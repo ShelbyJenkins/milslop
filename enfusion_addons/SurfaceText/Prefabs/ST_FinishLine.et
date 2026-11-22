@@ -1,0 +1,12 @@
+GenericEntity : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+ ID "A14AA32918486B70"
+ components {
+  ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+   m_iSurfaceMode 1
+   m_sText "▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄"
+   m_fWidth 8
+   m_fHeight 1
+  }
+ }
+ angles -90 180 0
+}

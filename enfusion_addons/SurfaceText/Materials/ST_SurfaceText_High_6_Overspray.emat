@@ -1,0 +1,11 @@
+MatPBRDecal : "{74690E408D244ACA}Materials/ST_SurfaceText_Overspray.emat" {
+ OpacityMap "{59124CB4F8DBB91B}Assets/ST_Font_High_6_Overspray_A.edds"
+ Refs {
+  "Color"
+  "ST_SurfaceTextComponent.m_vColor"
+  "Emissive"
+  "ST_SurfaceTextComponent.m_vEmissive"
+  "AlphaMul"
+  "ST_SurfaceTextComponent.m_fOversprayOpacity"
+ }
+}

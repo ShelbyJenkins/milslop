@@ -1,0 +1,18 @@
+Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
+ ID "4978CE2FC2D543BA"
+ {
+  GenericEntity ST_DemoVehicleText : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+   ID "4978CE2FC2D543BB"
+   components {
+    ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+     m_sText "ENGINE REPAIR"
+     m_sHexColor "#33AAFF"
+     m_fWidth 1.2
+     m_fHeight 0.25
+    }
+   }
+   coords 0 1.4 1.2
+   angles -90 180 0
+  }
+ }
+}

@@ -1,0 +1,14 @@
+GameProject {
+ ID "SurfaceText"
+ GUID "BA4A831D755A49F3"
+ TITLE "Surface Text"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

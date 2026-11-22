@@ -1,0 +1,70 @@
+SCR_AIWorld ST_DemoAIWorld : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" {
+}
+SCR_BaseGameMode ST_DemoGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ coords 128 2 128
+}
+SCR_FactionManager ST_DemoFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{2FD81BC8FCB64C74}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+SCR_SpawnPoint ST_DemoSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1 134
+ angles 180 0 0
+}
+SCR_LoadoutManager ST_DemoLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+}
+GenericEntity ST_DemoWhite : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+ components {
+  ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+   m_sText "HULL REPAIR"
+   m_fWidth 4
+   m_fHeight 1
+  }
+ }
+ coords 128 1.02 130
+ angles -90 180 0
+}
+GenericEntity ST_DemoYellow : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+ components {
+  ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+   m_sText "START / FINISH"
+   m_sHexColor "#FFCC33"
+   m_fWidth 4
+   m_fHeight 1
+  }
+ }
+ coords 128 1.02 128
+ angles -90 180 0
+}
+Vehicle ST_DemoVehicle : "{4978CE2FC2D543BA}Prefabs/ST_DemoVehicle.et" {
+ coords 133 1.1 130
+}
+SCR_DestructibleBuildingEntity ST_DemoBridge : "{2D0A93C80A6A5C5D}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_02/PierWooden_02_bridge.et" {
+ coords 142 -2.8 128
+}
+GenericEntity ST_DemoProjected : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+ components {
+  ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+   m_iSurfaceMode 1
+   m_fProjectionDepth 0.35
+   m_iDetail 1
+   m_sText "PAINT"
+   m_fPaintGrain 0.5
+   m_fOverspray 0.5
+   m_fWidth 4
+   m_fHeight 1.5
+  }
+ }
+ coords 142 1.3 128
+ angles -90 180 0
+}
+GenericEntity ST_DemoFinishLine : "{A14AA32918486B70}Prefabs/ST_FinishLine.et" {
+ components {
+  ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+   m_fWidth 5
+  }
+ }
+ coords 142 1.3 131
+}

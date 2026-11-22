@@ -1,0 +1,20 @@
+MatPBRDecal {
+ Cull none
+ Color 1 1 1 1
+ Emissive 0 0 0 1
+ EmissiveLV -3
+ EmissiveAbsoluteLV 0
+ AlphaMul 1
+ BlendMode AlphaBlend
+ AlphaTest 0.01
+ RoughnessScale 0.9
+ OpacityMap "{439D30E1FEE7EE07}Assets/ST_Font_A.edds"
+ Refs {
+  "Color"
+  "ST_SurfaceTextComponent.m_vColor"
+  "Emissive"
+  "ST_SurfaceTextComponent.m_vEmissive"
+  "AlphaMul"
+  "ST_SurfaceTextComponent.m_fOpacity"
+ }
+}

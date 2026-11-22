@@ -1,0 +1,11 @@
+MatPBRDecal : "{1EA2E96B4DB34DF0}Materials/ST_SurfaceText_Grain.emat" {
+ OpacityMap "{7EDB1FF95BA0E38F}Assets/ST_Font_High_5_Grain_A.edds"
+ Refs {
+  "Color"
+  "ST_SurfaceTextComponent.m_vColor"
+  "Emissive"
+  "ST_SurfaceTextComponent.m_vEmissive"
+  "AlphaMul"
+  "ST_SurfaceTextComponent.m_fOpacity"
+ }
+}

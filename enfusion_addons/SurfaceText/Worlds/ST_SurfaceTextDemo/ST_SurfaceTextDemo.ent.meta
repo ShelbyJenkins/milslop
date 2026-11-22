@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{3192CE80BB9D47AA}Worlds/ST_SurfaceTextDemo/ST_SurfaceTextDemo.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}
