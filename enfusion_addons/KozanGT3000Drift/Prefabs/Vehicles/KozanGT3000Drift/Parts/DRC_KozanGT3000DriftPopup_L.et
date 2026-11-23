@@ -1,0 +1,14 @@
+GenericEntity : "{E9ED837EDBFAD9D4}Prefabs/Vehicles/Parts/Variants/Car80s_popup_L_White.et" {
+ ID "6C48DC806BDA85B3"
+ components {
+  MeshObject "{EFE450BF552EB93B}" {
+   Materials {
+    MaterialAssignClass "{8DF29CC946DDE598}" {
+     AssignedMaterial "{262085DC0665EB5B}Assets/Vehicles/SportsCoupe/Data/AA_SportsCoupeBody.emat"
+    }
+   }
+  }
+  DRC_PaintComponent "{7FC59E55DF520E31}" {
+  }
+ }
+}

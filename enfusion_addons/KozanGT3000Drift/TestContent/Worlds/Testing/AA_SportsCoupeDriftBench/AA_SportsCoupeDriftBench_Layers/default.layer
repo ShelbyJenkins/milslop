@@ -1,0 +1,8 @@
+GenericEntity DriftBench {
+ components {
+  LBR_DriftBenchComponent "{E4EB9F20B7EBB7C8}" {
+   m_sCar "Coupe_Race"
+  }
+ }
+ coords 128 1 128
+}

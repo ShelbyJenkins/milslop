@@ -1,0 +1,31 @@
+Vehicle : "{C3FC1A1B85BA3B1A}Prefabs/Vehicles/KozanGT3000Drift/DRC_KozanGT3000Drift.et" {
+ ID "FB661C8E1576511F"
+ components {
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Kozan GT 3000 Drift (Randomized)"
+    Icon "{C431FD61793AA13F}UI/Textures/Editor/EditableEntities/Characters/EditableEntity_Random.edds"
+    m_aAuthoredLabels + {
+     TRAIT_RANDOMIZED
+    }
+   }
+   m_VariantData SCR_EditableEntityVariantData "{406DC899453A2334}" {
+    m_bRandomizeDefaultVariant 0
+    m_aVariants {
+     SCR_EditableEntityVariant "{62323DADBB4333D1}" {
+      m_sVariantPrefab "{C3FC1A1B85BA3B1A}Prefabs/Vehicles/KozanGT3000Drift/DRC_KozanGT3000Drift.et"
+     }
+     SCR_EditableEntityVariant "{BCF6154D1286484E}" {
+      m_sVariantPrefab "{112D5261A9613444}Prefabs/Vehicles/KozanGT3000Drift/Variants/DRC_KozanGT3000Drift_Blue.et"
+     }
+     SCR_EditableEntityVariant "{7D5B8443D1B908D3}" {
+      m_sVariantPrefab "{D8DACF589EA939C8}Prefabs/Vehicles/KozanGT3000Drift/Variants/DRC_KozanGT3000Drift_Red.et"
+     }
+     SCR_EditableEntityVariant "{46BB7BFB51D028AA}" {
+      m_sVariantPrefab "{F870D9CBB78F3403}Prefabs/Vehicles/KozanGT3000Drift/Variants/DRC_KozanGT3000Drift_Silver.et"
+     }
+    }
+   }
+  }
+ }
+}

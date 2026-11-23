@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D5DA792DB50B2BE2}Prefabs/Vehicles/KozanGT3000Drift/Parts/DRC_KozanGT3000DriftDoor_L.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

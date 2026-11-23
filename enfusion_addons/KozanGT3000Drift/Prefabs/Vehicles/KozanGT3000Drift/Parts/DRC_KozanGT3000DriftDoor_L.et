@@ -1,0 +1,14 @@
+GenericEntity : "{9CB65847943711C9}Prefabs/Vehicles/Parts/Variants/Car80s_door_L_White.et" {
+ ID "770030EBB9659192"
+ components {
+  MeshObject "{BCCF02FEA4E3F95F}" {
+   Materials {
+    MaterialAssignClass "{2CA7AA9BCB586FBF}" {
+     AssignedMaterial "{262085DC0665EB5B}Assets/Vehicles/SportsCoupe/Data/AA_SportsCoupeBody.emat"
+    }
+   }
+  }
+  DRC_PaintComponent "{56BD57B33BACB4EB}" {
+  }
+ }
+}

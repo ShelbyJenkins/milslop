@@ -1,0 +1,16 @@
+GameProject {
+ ID "KozanGT3000Drift"
+ GUID "B0FC99C547946A86"
+ TITLE "Kozan GT 3000 Drift"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "6AA5186CBAF307E5"
+  "20A292D50A16BAD4"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

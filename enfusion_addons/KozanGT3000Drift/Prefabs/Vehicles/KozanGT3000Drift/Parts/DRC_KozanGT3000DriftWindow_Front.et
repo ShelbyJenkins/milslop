@@ -1,0 +1,12 @@
+GenericEntity : "{6C80C3D4E5F6A701}Prefabs/Vehicles/Glass/Car80s_window_front.et" {
+ ID "6C80C3D4E5F6B701"
+ components {
+  SCR_DamageManagerComponent "{54ACA4E7F4367947}" {
+   "Additional hit zones" {
+    SCR_DestructibleHitzone Window {
+     MaxHealth 150
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{46EC6F8B712E3899}Worlds/Testing/AA_SportsCoupeDriftBench/AA_SportsCoupeDriftBench.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass XBOX_ONE : PC {
+  }
+  ENTResourceClass XBOX_SERIES : PC {
+  }
+  ENTResourceClass PS4 : PC {
+  }
+  ENTResourceClass PS5 : PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

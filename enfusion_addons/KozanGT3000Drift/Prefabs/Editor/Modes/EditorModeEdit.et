@@ -1,0 +1,13 @@
+SCR_EditorModeEntity : "{E56F54E533ACE527}Prefabs/Editor/Modes/EditorModeBase.et" {
+ ID "54F0A77282A3AA3B"
+ components {
+  SCR_PlacingEditorComponent "{5145484399BAA2E7}" {
+   m_Registries {
+    SCR_PlaceableEntitiesRegistry "{BA933DEC13066B3A}" : "{64D782620EDD4D26}Configs/Editor/PlaceableEntities/DRC_KozanGT3000Drift.conf" {
+    }
+    SCR_PlaceableEntitiesRegistry "{E9D0AB0534C40E88}" : "{D0BA93C78D1BBC30}Configs/Editor/PlaceableEntities/DRC_KozanGT3000Drift_Hidden.conf" {
+    }
+   }
+  }
+ }
+}

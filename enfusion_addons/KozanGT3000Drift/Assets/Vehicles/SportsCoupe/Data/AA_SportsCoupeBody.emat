@@ -1,0 +1,5 @@
+MatPBRMulti : "{E7A3079AF6E15779}Models/Data/N_Body_White.emat" {
+ Refs {
+  "Color_1" "DRC_PaintComponent.m_vPaintColor"
+ }
+}

@@ -1,0 +1,12 @@
+GenericEntity : "{0D86FC454CF13347}Prefabs/Vehicles/Car80s_Wheel.et" {
+ ID "59EA0BEE6EEE65FF"
+ components {
+  SCR_DamageManagerComponent "{3EBB276D48AFFF41}" {
+   "Additional hit zones" {
+    SCR_WheelHitZone Wheel {
+     MaxHealth 675
+    }
+   }
+  }
+ }
+}
