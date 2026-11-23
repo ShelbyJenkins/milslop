@@ -8,8 +8,8 @@ No verified Workshop releases yet.
 
 Add the author's opening to each Workshop description and select licenses for
 the six add-ons with a pending choice. Jumping Duckmobile already specifies
-the Arma Public License. Apply each draft in Workbench, validate the selected
-release revision, and verify the live listing after upload.
+the Arma Public License. Use the validated release revision when applying
+each draft in Workbench, and verify the live listing after upload.
 
 ### [Arcade Track Props](ArcadeTrackProps/README.md)
 
@@ -46,9 +46,10 @@ release revision, and verify the live listing after upload.
 
 ### [Surface Text](SurfaceText/README.md)
 
-- Verify the remaining authoring controls and their results on a connected
-  client, then retain the [PC release build](SurfaceText/README-TECHNICAL.md#release-build).
-- Use the [Workshop draft](SurfaceText/README-TECHNICAL.md#workshop-listing).
+Validation is complete. The author's opening and license selection are pending.
+
+- Apply the [Workshop draft](SurfaceText/README-TECHNICAL.md#workshop-listing)
+  in Workbench.
 
 ### [VoroDeploy](VoroDeploy/README.md)
 
