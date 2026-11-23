@@ -1,0 +1,221 @@
+// Clone this prefab to author a standalone VoroDeploy arena. The root polygon
+// is the overall spawn boundary; enabled team and no-spawn children are
+// compiled for the same arena key. The shipped children are inert until their
+// keys/modes are configured.
+PolylineShapeEntity {
+ components {
+  Hierarchy "{C81A4E209B7D356F}" {
+  }
+  VDEP_SpawnArenaConfigurationComponent "{D92B5F31AC8E4670}" {
+   m_sArenaKey ""
+   m_bUseOwnerPolylineAsOverallArea 1
+   m_BatchPolicy VDEP_SpawnBatchPolicy "{EA3C6042BD9F57C0}" {
+    m_bEnabled 1
+    m_iMaximumBatchSize 4
+    m_fMinimumMemberDistance 1.5
+    m_fMaximumMemberDistance 8
+    m_iRespawnDelayMs 0
+    m_iMaximumEligibleQueueTimeMs 3000
+   }
+  }
+ }
+ Points {
+  ShapePoint "{EA3C6042BD9F5781}" {
+   Position 200 0 0
+  }
+  ShapePoint "{EA3C6042BD9F5782}" {
+   Position 141.421 0 141.421
+  }
+  ShapePoint "{EA3C6042BD9F5783}" {
+   Position 0 0 200
+  }
+  ShapePoint "{EA3C6042BD9F5784}" {
+   Position -141.421 0 141.421
+  }
+  ShapePoint "{EA3C6042BD9F5785}" {
+   Position -200 0 0
+  }
+  ShapePoint "{EA3C6042BD9F5786}" {
+   Position -141.421 0 -141.421
+  }
+  ShapePoint "{EA3C6042BD9F5787}" {
+   Position 0 0 -200
+  }
+  ShapePoint "{EA3C6042BD9F5788}" {
+   Position 141.421 0 -141.421
+  }
+ }
+ IsClosed 1
+ LineColor 180 80 255 255
+ {
+  $grp VDEP_TeamSpawnGroupEntity {
+   VDEP_Team_Template_1 {
+    components {
+     Hierarchy "{EA3C6042BD9F5790}" {
+     }
+    }
+    coords -70 0 0
+    m_bEnabled 0
+    m_sTeamKey ""
+    m_eCapacityBehavior WAIT_FOR_CAPACITY
+    {
+     VDEP_TeamSpawnRegionEntity VDEP_Region_Template_1 {
+      components {
+       Hierarchy "{EA3C6042BD9F5791}" {
+       }
+      }
+      Points {
+       ShapePoint "{EA3C6042BD9F5792}" {
+        Position 50 0 0
+       }
+       ShapePoint "{EA3C6042BD9F5793}" {
+        Position 0 0 50
+       }
+       ShapePoint "{EA3C6042BD9F5794}" {
+        Position -50 0 0
+       }
+       ShapePoint "{EA3C6042BD9F5795}" {
+        Position 0 0 -50
+       }
+      }
+      IsClosed 1
+      LineColor 100 180 255 255
+      m_iPriority 0
+      m_bExclusive 0
+     }
+    }
+   }
+   VDEP_Team_Template_2 {
+    components {
+     Hierarchy "{EA3C6042BD9F5796}" {
+     }
+    }
+    coords 70 0 0
+    m_bEnabled 0
+    m_sTeamKey ""
+    m_eCapacityBehavior WAIT_FOR_CAPACITY
+    {
+     VDEP_TeamSpawnRegionEntity VDEP_Region_Template_2 {
+      components {
+       Hierarchy "{EA3C6042BD9F5797}" {
+       }
+      }
+      Points {
+       ShapePoint "{EA3C6042BD9F5798}" {
+        Position 50 0 0
+       }
+       ShapePoint "{EA3C6042BD9F5799}" {
+        Position 0 0 50
+       }
+       ShapePoint "{EA3C6042BD9F579A}" {
+        Position -50 0 0
+       }
+       ShapePoint "{EA3C6042BD9F579B}" {
+        Position 0 0 -50
+       }
+      }
+      IsClosed 1
+      LineColor 255 120 120 255
+      m_iPriority 0
+      m_bExclusive 0
+     }
+    }
+   }
+   VDEP_Teamless_Template {
+    components {
+     Hierarchy "{EA3C6042BD9F57B1}" {
+     }
+    }
+    coords 0 0 70
+    m_bEnabled 0
+    m_eAffiliation TEAMLESS
+    m_sTeamKey ""
+    m_eCapacityBehavior WAIT_FOR_CAPACITY
+    {
+     VDEP_TeamSpawnRegionEntity VDEP_Teamless_Region_Template {
+      components {
+       Hierarchy "{EA3C6042BD9F57B2}" {
+       }
+      }
+      Points {
+       ShapePoint "{EA3C6042BD9F57B3}" {
+        Position 50 0 0
+       }
+       ShapePoint "{EA3C6042BD9F57B4}" {
+        Position 0 0 50
+       }
+       ShapePoint "{EA3C6042BD9F57B5}" {
+        Position -50 0 0
+       }
+       ShapePoint "{EA3C6042BD9F57B6}" {
+        Position 0 0 -50
+       }
+      }
+      IsClosed 1
+      LineColor 235 235 235 255
+      m_iPriority 0
+      m_bExclusive 0
+     }
+    }
+   }
+  }
+  VDEP_NoSpawnRegionEntity VDEP_NoSpawn_Template {
+   components {
+    Hierarchy "{EA3C6042BD9F579C}" {
+    }
+   }
+   Points {
+    ShapePoint "{EA3C6042BD9F579D}" {
+     Position 35 0 0
+    }
+    ShapePoint "{EA3C6042BD9F579E}" {
+     Position 0 0 35
+    }
+    ShapePoint "{EA3C6042BD9F579F}" {
+     Position -35 0 0
+    }
+    ShapePoint "{EA3C6042BD9F57A0}" {
+     Position 0 0 -35
+    }
+   }
+   IsClosed 1
+   LineColor 255 215 40 255
+   m_eMode DISABLED
+  }
+  $grp VDEP_SpawnPadEntity {
+   VDEP_Pad_AllNamed_Template {
+    components {
+     Hierarchy "{EA3C6042BD9F57C1}" {
+     }
+    }
+    coords -12 0 -80
+    m_bEnabled 0
+    m_sPadKey ""
+    m_bAllowAllNamedTeams 1
+    m_bAllowTeamless 0
+   }
+   VDEP_Pad_EnumeratedTeams_Template {
+    components {
+     Hierarchy "{EA3C6042BD9F57C2}" {
+     }
+    }
+    coords 0 0 -80
+    m_bEnabled 0
+    m_sPadKey ""
+    m_bAllowAllNamedTeams 0
+    m_bAllowTeamless 0
+   }
+   VDEP_Pad_Teamless_Template {
+    components {
+     Hierarchy "{EA3C6042BD9F57C3}" {
+     }
+    }
+    coords 12 0 -80
+    m_bEnabled 0
+    m_sPadKey ""
+    m_bAllowAllNamedTeams 0
+    m_bAllowTeamless 1
+   }
+  }
+ }
+}

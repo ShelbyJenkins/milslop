@@ -1,0 +1,270 @@
+SCR_BaseGameMode VDEP_InfantryBatchGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  VDEP_SpawnGeometryComponent "{D9A330718647E100}" {
+   m_PlayArea VDEP_PlayAreaCircle "{D9A330718647E101}" {
+    m_vCentre 128 0 128
+    m_fRadius 85
+   }
+   m_GroundValidator VDEP_GroundValidator "{D9A330718647E102}" {
+    m_fWaterLevelThreshold -100
+    m_bRejectInlandWater 0
+    m_bRequireNavmesh 0
+   }
+   m_bLogQueries 0
+  }
+  VDEP_SpawnServiceComponent "{D9A330718647E103}" {
+   m_iMaximumFramePacedBatchSize 32
+  }
+  VDEP_InfantryBatchValidationComponent "{D9A330718647E104}" {
+  }
+ }
+ coords 128 1 70
+}
+SCR_FactionManager VDEP_InfantryBatchFactions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{D9A330718647E105}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+  SCR_Faction "{D9A330718647E106}" : "{5EB46557DF2AA24F}Configs/Factions/US.conf" {
+   m_bIsPlayable 0
+  }
+ }
+ coords 128 1 70
+}
+SCR_LoadoutManager VDEP_InfantryBatchLoadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 1 70
+}
+SCR_SpawnPoint VDEP_InfantryBatchObserverSpawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1 70
+}
+// The arena retains default four-member / 1.5 m formation settings.
+// Only the child zones change them, so the eight-member cases catch a lost override.
+PolylineShapeEntity VDEP_InfantryBatchArena {
+ components {
+  Hierarchy "{D9A330718647E107}" {
+  }
+  VDEP_SpawnArenaConfigurationComponent "{D9A330718647E108}" {
+   m_sArenaKey "infantry-batch-validation"
+   m_bUseOwnerPolylineAsOverallArea 1
+  }
+ }
+ coords 128 0 128
+ Points {
+  ShapePoint "{D9A330718647E109}" {
+   Position 66 0 52
+  }
+  ShapePoint "{D9A330718647E10A}" {
+   Position -66 0 52
+  }
+  ShapePoint "{D9A330718647E10B}" {
+   Position -66 0 -52
+  }
+  ShapePoint "{D9A330718647E10C}" {
+   Position 66 0 -52
+  }
+ }
+ IsClosed 1
+ LineColor 90 220 170 255
+ {
+  VDEP_TeamSpawnGroupEntity VDEP_InfantryBatchSoloGroup {
+   components {
+    Hierarchy "{D9A330718647E10D}" {
+    }
+   }
+   m_bEnabled 1
+   m_eAffiliation NAMED_TEAM
+   m_sTeamKey "solo"
+   m_eCapacityBehavior WAIT_FOR_CAPACITY
+   {
+    VDEP_TeamSpawnRegionEntity VDEP_InfantryBatchSoloZone {
+     components {
+      Hierarchy "{D9A330718647E10E}" {
+      }
+     }
+     coords -40 0 -24
+     Points {
+      ShapePoint "{D9A330718647E10F}" {
+       Position 12 0 12
+      }
+      ShapePoint "{D9A330718647E110}" {
+       Position -12 0 12
+      }
+      ShapePoint "{D9A330718647E111}" {
+       Position -12 0 -12
+      }
+      ShapePoint "{D9A330718647E112}" {
+       Position 12 0 -12
+      }
+     }
+     IsClosed 1
+     LineColor 80 150 255 255
+     m_vSpawnFacingDirection 0.601815 0 0.798636
+     m_iMaximumBatchSize 1
+     m_fBatchNeighborDistance 1.5
+     m_bExclusive 1
+     m_eRoundStartUsage ROUND_START_AND_STANDARD
+    }
+   }
+  }
+  VDEP_TeamSpawnGroupEntity VDEP_InfantryBatchPairGroup {
+   components {
+    Hierarchy "{D9A330718647E113}" {
+    }
+   }
+   m_bEnabled 1
+   m_eAffiliation NAMED_TEAM
+   m_sTeamKey "pair"
+   m_eCapacityBehavior WAIT_FOR_CAPACITY
+   {
+    VDEP_TeamSpawnRegionEntity VDEP_InfantryBatchPairZone {
+     components {
+      Hierarchy "{D9A330718647E114}" {
+      }
+     }
+     coords 0 0 -24
+     Points {
+      ShapePoint "{D9A330718647E115}" {
+       Position 12 0 12
+      }
+      ShapePoint "{D9A330718647E116}" {
+       Position -12 0 12
+      }
+      ShapePoint "{D9A330718647E117}" {
+       Position -12 0 -12
+      }
+      ShapePoint "{D9A330718647E118}" {
+       Position 12 0 -12
+      }
+     }
+     IsClosed 1
+     LineColor 80 150 255 255
+     m_vSpawnFacingDirection 0.819152 0 0.573576
+     m_iMaximumBatchSize 2
+     m_fBatchNeighborDistance 1.5
+     m_bExclusive 1
+     m_eRoundStartUsage ROUND_START_AND_STANDARD
+    }
+   }
+  }
+  VDEP_TeamSpawnGroupEntity VDEP_InfantryBatchFourGroup {
+   components {
+    Hierarchy "{D9A330718647E119}" {
+    }
+   }
+   m_bEnabled 1
+   m_eAffiliation NAMED_TEAM
+   m_sTeamKey "four"
+   m_eCapacityBehavior WAIT_FOR_CAPACITY
+   {
+    VDEP_TeamSpawnRegionEntity VDEP_InfantryBatchFourZone {
+     components {
+      Hierarchy "{D9A330718647E11A}" {
+      }
+     }
+     coords 40 0 -24
+     Points {
+      ShapePoint "{D9A330718647E11B}" {
+       Position 12 0 12
+      }
+      ShapePoint "{D9A330718647E11C}" {
+       Position -12 0 12
+      }
+      ShapePoint "{D9A330718647E11D}" {
+       Position -12 0 -12
+      }
+      ShapePoint "{D9A330718647E11E}" {
+       Position 12 0 -12
+      }
+     }
+     IsClosed 1
+     LineColor 80 150 255 255
+     m_vSpawnFacingDirection -0.731354 0 0.681998
+     m_iMaximumBatchSize 4
+     m_fBatchNeighborDistance 1.5
+     m_bExclusive 1
+     m_eRoundStartUsage ROUND_START_AND_STANDARD
+    }
+   }
+  }
+  VDEP_TeamSpawnGroupEntity VDEP_InfantryBatchEightTightGroup {
+   components {
+    Hierarchy "{D9A330718647E11F}" {
+    }
+   }
+   m_bEnabled 1
+   m_eAffiliation NAMED_TEAM
+   m_sTeamKey "eight-tight"
+   m_eCapacityBehavior WAIT_FOR_CAPACITY
+   {
+    VDEP_TeamSpawnRegionEntity VDEP_InfantryBatchEightTightZone {
+     components {
+      Hierarchy "{D9A330718647E120}" {
+      }
+     }
+     coords -20 0 20
+     Points {
+      ShapePoint "{D9A330718647E121}" {
+       Position 12 0 12
+      }
+      ShapePoint "{D9A330718647E122}" {
+       Position -12 0 12
+      }
+      ShapePoint "{D9A330718647E123}" {
+       Position -12 0 -12
+      }
+      ShapePoint "{D9A330718647E124}" {
+       Position 12 0 -12
+      }
+     }
+     IsClosed 1
+     LineColor 80 150 255 255
+     m_vSpawnFacingDirection -0.453990 0 -0.891007
+     m_iMaximumBatchSize 8
+     m_fBatchNeighborDistance 0.5
+     m_bExclusive 1
+     m_eRoundStartUsage ROUND_START_AND_STANDARD
+    }
+   }
+  }
+  VDEP_TeamSpawnGroupEntity VDEP_InfantryBatchEightWideGroup {
+   components {
+    Hierarchy "{D9A330718647E125}" {
+    }
+   }
+   m_bEnabled 1
+   m_eAffiliation NAMED_TEAM
+   m_sTeamKey "eight-wide"
+   m_eCapacityBehavior WAIT_FOR_CAPACITY
+   {
+    VDEP_TeamSpawnRegionEntity VDEP_InfantryBatchEightWideZone {
+     components {
+      Hierarchy "{D9A330718647E126}" {
+      }
+     }
+     coords 24 0 20
+     Points {
+      ShapePoint "{D9A330718647E127}" {
+       Position 12 0 12
+      }
+      ShapePoint "{D9A330718647E128}" {
+       Position -12 0 12
+      }
+      ShapePoint "{D9A330718647E129}" {
+       Position -12 0 -12
+      }
+      ShapePoint "{D9A330718647E12A}" {
+       Position 12 0 -12
+      }
+     }
+     IsClosed 1
+     LineColor 80 150 255 255
+     m_vSpawnFacingDirection 0.882948 0 -0.469472
+     m_iMaximumBatchSize 8
+     m_fBatchNeighborDistance 3
+     m_bExclusive 1
+     m_eRoundStartUsage ROUND_START_AND_STANDARD
+    }
+   }
+  }
+ }
+}

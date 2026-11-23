@@ -1,0 +1,327 @@
+SCR_FactionManager VDEP_ZoneBalanceFactions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{B7C4E9D21A5F6001}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+  SCR_Faction "{B7C4E9D21A5F6002}" : "{5EB46557DF2AA24F}Configs/Factions/US.conf" {
+   m_bIsPlayable 0
+  }
+ }
+ coords 128 1 70
+}
+SCR_BaseGameMode VDEP_ZoneBalanceGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  VDEP_SpawnGeometryComponent "{B7C4E9D21A5F6003}" {
+   m_PlayArea VDEP_PlayAreaCircle "{B7C4E9D21A5F6004}" {
+    m_vCentre 128 0 128
+    m_fRadius 85
+   }
+   m_GroundValidator VDEP_GroundValidator "{B7C4E9D21A5F6005}" {
+    m_fWaterLevelThreshold -100
+    m_bRejectInlandWater 0
+    m_bRequireNavmesh 0
+   }
+  }
+  VDEP_SpawnServiceComponent "{B7C4E9D21A5F6006}" {
+  }
+  VDEP_ZoneBalanceValidationComponent "{B7C4E9D21A5F6007}" {
+  }
+ }
+ coords 128 1 70
+}
+SCR_LoadoutManager VDEP_ZoneBalanceLoadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 1 70
+}
+SCR_SpawnPoint VDEP_ZoneBalanceObserverSpawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1 70
+}
+// A root-level building saves its height above the terrain, so 0 stands on the ground.
+SCR_DestructibleBuildingEntity VDEP_ZoneBalanceChurch : "{0FC00BDA43145B38}Prefabs/Structures/Ruins/Church_Ruin_02/Church_Ruin_02.et" {
+ coords 96 0 132
+}
+SCR_DestructibleBuildingEntity VDEP_ZoneBalanceHouse : "{69939183928BDF04}Prefabs/Structures/Ruins/House_Ruin_2I01/House_Ruin_2I01_V2.et" {
+ coords 160 0 132
+ angles 0 127.734 0
+}
+// One team owns every zone: three stacked on the floors of each ruin, and an
+// open yard wide enough to hold spots far from its allies.
+PolylineShapeEntity VDEP_ZoneBalanceArena {
+ components {
+  Hierarchy "{B7C4E9D21A5F6008}" {
+  }
+  VDEP_SpawnArenaConfigurationComponent "{B7C4E9D21A5F6009}" {
+   m_sArenaKey "zone-balance-validation"
+   m_bUseOwnerPolylineAsOverallArea 1
+  }
+ }
+ coords 128 0 128
+ Points {
+  ShapePoint "{B7C4E9D21A5F600A}" {
+   Position 66 0 52
+  }
+  ShapePoint "{B7C4E9D21A5F600B}" {
+   Position -66 0 52
+  }
+  ShapePoint "{B7C4E9D21A5F600C}" {
+   Position -66 0 -52
+  }
+  ShapePoint "{B7C4E9D21A5F600D}" {
+   Position 66 0 -52
+  }
+ }
+ IsClosed 1
+ LineColor 90 220 170 255
+ {
+  VDEP_TeamSpawnGroupEntity VDEP_ZoneBalanceGroup {
+   components {
+    Hierarchy "{B7C4E9D21A5F600E}" {
+    }
+   }
+   m_bEnabled 1
+   m_eAffiliation NAMED_TEAM
+   m_sTeamKey "defenders"
+   m_eCapacityBehavior WAIT_FOR_CAPACITY
+   {
+    VDEP_TeamSpawnRegionEntity VDEP_ZoneBalanceChurchGround {
+     components {
+      Hierarchy "{B7C4E9D21A5F600F}" {
+      }
+     }
+     coords -45.064 1.253 -4.355
+     Points {
+      ShapePoint "{B7C4E9D21A5F6010}" {
+       Position 0 0 0
+      }
+      ShapePoint "{B7C4E9D21A5F6011}" {
+       Position 1.937 0 -7.291
+      }
+      ShapePoint "{B7C4E9D21A5F6012}" {
+       Position 3.607 0 -8.556
+      }
+      ShapePoint "{B7C4E9D21A5F6013}" {
+       Position 13.871 0 -8.067
+      }
+      ShapePoint "{B7C4E9D21A5F6014}" {
+       Position 18.103 0 -5.251
+      }
+      ShapePoint "{B7C4E9D21A5F6015}" {
+       Position 21.043 0 -0.351
+      }
+      ShapePoint "{B7C4E9D21A5F6016}" {
+       Position 24.5 0 11.894
+      }
+      ShapePoint "{B7C4E9D21A5F6017}" {
+       Position 22.521 0 22.779
+      }
+      ShapePoint "{B7C4E9D21A5F6018}" {
+       Position 20.793 0 25.439
+      }
+      ShapePoint "{B7C4E9D21A5F6019}" {
+       Position 6.799 0 18.531
+      }
+      ShapePoint "{B7C4E9D21A5F601A}" {
+       Position 5.928 0 17.659
+      }
+      ShapePoint "{B7C4E9D21A5F601B}" {
+       Position 0 0 2.358
+      }
+     }
+     IsClosed 1
+     LineColor 80 150 255 255
+     m_bUsePolygonHeightRange 1
+     m_fFloorSearchAboveAndBelow 1.2
+    }
+    VDEP_TeamSpawnRegionEntity VDEP_ZoneBalanceChurchGallery {
+     components {
+      Hierarchy "{B7C4E9D21A5F601C}" {
+      }
+     }
+     coords -38.064 5.863 -2.916
+     Points {
+      ShapePoint "{B7C4E9D21A5F601D}" {
+       Position 0 0 0
+      }
+      ShapePoint "{B7C4E9D21A5F601E}" {
+       Position 10.691 0 0
+      }
+      ShapePoint "{B7C4E9D21A5F601F}" {
+       Position 10.504 0 14.864
+      }
+      ShapePoint "{B7C4E9D21A5F6020}" {
+       Position 7.703 0 20
+      }
+      ShapePoint "{B7C4E9D21A5F6021}" {
+       Position 4.322 0 20
+      }
+      ShapePoint "{B7C4E9D21A5F6022}" {
+       Position 1.983 0 14.856
+      }
+     }
+     IsClosed 1
+     LineColor 80 150 255 255
+     m_bUsePolygonHeightRange 1
+     m_fFloorSearchAboveAndBelow 1
+    }
+    VDEP_TeamSpawnRegionEntity VDEP_ZoneBalanceChurchTop {
+     components {
+      Hierarchy "{B7C4E9D21A5F6023}" {
+      }
+     }
+     coords -39.564 13.503 -4.582
+     Points {
+      ShapePoint "{B7C4E9D21A5F6024}" {
+       Position 0 0 0
+      }
+      ShapePoint "{B7C4E9D21A5F6025}" {
+       Position 8.882 0 -3.334
+      }
+      ShapePoint "{B7C4E9D21A5F6026}" {
+       Position 10.089 0 -2.538
+      }
+      ShapePoint "{B7C4E9D21A5F6027}" {
+       Position 11.015 0 -0.686
+      }
+      ShapePoint "{B7C4E9D21A5F6028}" {
+       Position 13 0 17.527
+      }
+      ShapePoint "{B7C4E9D21A5F6029}" {
+       Position 10.028 0 22.166
+      }
+      ShapePoint "{B7C4E9D21A5F602A}" {
+       Position 5.761 0 21.692
+      }
+      ShapePoint "{B7C4E9D21A5F602B}" {
+       Position 1.972 0 16.955
+      }
+      ShapePoint "{B7C4E9D21A5F602C}" {
+       Position 0 0 5.124
+      }
+     }
+     IsClosed 1
+     LineColor 80 150 255 255
+     m_bUsePolygonHeightRange 1
+     m_fFloorSearchAboveAndBelow 1.6
+    }
+    VDEP_TeamSpawnRegionEntity VDEP_ZoneBalanceHouseGround {
+     components {
+      Hierarchy "{B7C4E9D21A5F602D}" {
+      }
+     }
+     coords 21.955 1.194 -0.681
+     Points {
+      ShapePoint "{B7C4E9D21A5F602E}" {
+       Position 0 0 0
+      }
+      ShapePoint "{B7C4E9D21A5F602F}" {
+       Position 7.118 0 -4.745
+      }
+      ShapePoint "{B7C4E9D21A5F6030}" {
+       Position 13.296 0 1.931
+      }
+      ShapePoint "{B7C4E9D21A5F6031}" {
+       Position 18.11 0 8.976
+      }
+      ShapePoint "{B7C4E9D21A5F6032}" {
+       Position 11.934 0 14.167
+      }
+      ShapePoint "{B7C4E9D21A5F6033}" {
+       Position 10.817 0 14.539
+      }
+      ShapePoint "{B7C4E9D21A5F6034}" {
+       Position -0.318 0 0.936
+      }
+     }
+     IsClosed 1
+     LineColor 80 150 255 255
+     m_bUsePolygonHeightRange 1
+     m_fFloorSearchAboveAndBelow 1
+    }
+    VDEP_TeamSpawnRegionEntity VDEP_ZoneBalanceHouseUpper {
+     components {
+      Hierarchy "{B7C4E9D21A5F6035}" {
+      }
+     }
+     coords 25.965 4.514 -3.191
+     Points {
+      ShapePoint "{B7C4E9D21A5F6036}" {
+       Position 0 0 0
+      }
+      ShapePoint "{B7C4E9D21A5F6037}" {
+       Position 3.108 0 -2.236
+      }
+      ShapePoint "{B7C4E9D21A5F6038}" {
+       Position 13.841 0 11.745
+      }
+      ShapePoint "{B7C4E9D21A5F6039}" {
+       Position 6.543 0 16.785
+      }
+      ShapePoint "{B7C4E9D21A5F603A}" {
+       Position -0.399 0 8.356
+      }
+      ShapePoint "{B7C4E9D21A5F603B}" {
+       Position -2.328 0 4.015
+      }
+     }
+     IsClosed 1
+     LineColor 80 150 255 255
+     m_bUsePolygonHeightRange 1
+     m_fFloorSearchAboveAndBelow 1
+    }
+    VDEP_TeamSpawnRegionEntity VDEP_ZoneBalanceHouseAttic {
+     components {
+      Hierarchy "{B7C4E9D21A5F603C}" {
+      }
+     }
+     coords 24.637 7.794 -2.863
+     Points {
+      ShapePoint "{B7C4E9D21A5F603D}" {
+       Position 0 0 0
+      }
+      ShapePoint "{B7C4E9D21A5F603E}" {
+       Position 4.757 0 -3.707
+      }
+      ShapePoint "{B7C4E9D21A5F603F}" {
+       Position 15.941 0 11.293
+      }
+      ShapePoint "{B7C4E9D21A5F6040}" {
+       Position 8.133 0 17.604
+      }
+      ShapePoint "{B7C4E9D21A5F6041}" {
+       Position 2.454 0 9.083
+      }
+      ShapePoint "{B7C4E9D21A5F6042}" {
+       Position 0 0 2.712
+      }
+     }
+     IsClosed 1
+     LineColor 80 150 255 255
+     m_bUsePolygonHeightRange 1
+     m_fFloorSearchAboveAndBelow 1
+    }
+    VDEP_TeamSpawnRegionEntity VDEP_ZoneBalanceYard {
+     components {
+      Hierarchy "{B7C4E9D21A5F6043}" {
+      }
+     }
+     coords 0 1 0
+     Points {
+      ShapePoint "{B7C4E9D21A5F6044}" {
+       Position -22 0 -36
+      }
+      ShapePoint "{B7C4E9D21A5F6045}" {
+       Position 22 0 -36
+      }
+      ShapePoint "{B7C4E9D21A5F6046}" {
+       Position 22 0 -12
+      }
+      ShapePoint "{B7C4E9D21A5F6047}" {
+       Position -22 0 -12
+      }
+     }
+     IsClosed 1
+     LineColor 80 150 255 255
+    }
+   }
+  }
+ }
+}

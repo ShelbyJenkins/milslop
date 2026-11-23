@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{3F6B8A2D9C4E7A15}Worlds/Testing/VDEP_ZoneBalanceValidation/VDEP_ZoneBalanceValidation.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass XBOX_ONE : PC {
+  }
+  ENTResourceClass XBOX_SERIES : PC {
+  }
+  ENTResourceClass PS4 : PC {
+  }
+  ENTResourceClass PS5 : PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

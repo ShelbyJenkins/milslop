@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D9A330718647EEA1}Worlds/Testing/VDEP_InfantryBatchValidation/VDEP_InfantryBatchValidation.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass XBOX_ONE : PC {
+  }
+  ENTResourceClass XBOX_SERIES : PC {
+  }
+  ENTResourceClass PS4 : PC {
+  }
+  ENTResourceClass PS5 : PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

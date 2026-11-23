@@ -1,0 +1,331 @@
+SCR_BaseGameMode VDEP_InfantryBenchmarkGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  VDEP_InfantryBatchBenchmarkGeometry "{E1B63A7492050100}" {
+   m_PlayArea VDEP_PlayAreaCircle "{E1B63A7492050101}" {
+    m_vCentre 128 0 128
+    m_fRadius 110
+   }
+   m_GroundValidator VDEP_GroundValidator "{E1B63A7492050102}" {
+    m_fWaterLevelThreshold -100
+    m_bRejectInlandWater 0
+    m_bRequireNavmesh 0
+   }
+   m_bLogQueries 0
+  }
+  VDEP_InfantryBatchBenchmarkService "{E1B63A7492050103}" {
+  }
+  VDEP_InfantryBatchBenchmarkComponent "{E1B63A7492050104}" {
+  }
+ }
+ coords 128 1 70
+}
+SCR_FactionManager VDEP_InfantryBenchmarkFactions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{E1B63A7492050105}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+  SCR_Faction "{E1B63A7492050106}" : "{5EB46557DF2AA24F}Configs/Factions/US.conf" {
+   m_bIsPlayable 0
+  }
+ }
+ coords 128 1 70
+}
+SCR_LoadoutManager VDEP_InfantryBenchmarkLoadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 1 70
+}
+SCR_SpawnPoint VDEP_InfantryBenchmarkObserverSpawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1 70
+}
+PolylineShapeEntity VDEP_InfantryBenchmarkArena {
+ components {
+  Hierarchy "{E1B63A7492050201}" {
+  }
+  VDEP_SpawnArenaConfigurationComponent "{E1B63A7492050202}" {
+   m_sArenaKey "infantry-batch-benchmark"
+   m_bUseOwnerPolylineAsOverallArea 1
+  }
+ }
+ coords 128 0 128
+ Points {
+  ShapePoint "{E1B63A7492050203}" {
+   Position 100 0 100
+  }
+  ShapePoint "{E1B63A7492050204}" {
+   Position -100 0 100
+  }
+  ShapePoint "{E1B63A7492050205}" {
+   Position -100 0 -100
+  }
+  ShapePoint "{E1B63A7492050206}" {
+   Position 100 0 -100
+  }
+ }
+ IsClosed 1
+ LineColor 90 220 170 255
+ {
+  VDEP_TeamSpawnGroupEntity VDEP_Benchmark_openGroup {
+   components {
+    Hierarchy "{E1B63A7492050207}" {
+    }
+   }
+   m_bEnabled 1
+   m_eAffiliation NAMED_TEAM
+   m_sTeamKey "open"
+   m_eCapacityBehavior WAIT_FOR_CAPACITY
+   {
+    VDEP_InfantryBatchBenchmarkZone VDEP_Benchmark_openZone {
+     components {
+      Hierarchy "{E1B63A7492050208}" {
+      }
+     }
+     coords -38 0 0
+     Points {
+      ShapePoint "{E1B63A7492050209}" {
+       Position 24 0 24
+      }
+      ShapePoint "{E1B63A749205020A}" {
+       Position -24 0 24
+      }
+      ShapePoint "{E1B63A749205020B}" {
+       Position -24 0 -24
+      }
+      ShapePoint "{E1B63A749205020C}" {
+       Position 24 0 -24
+      }
+     }
+     IsClosed 1
+     LineColor 80 150 255 255
+     m_vSpawnFacingDirection 0.601815 0 0.798636
+     m_iMaximumBatchSize 4
+     m_fBatchNeighborDistance 1.5
+     m_bExclusive 1
+     m_eRoundStartUsage ROUND_START_AND_STANDARD
+    }
+   }
+  }
+  VDEP_TeamSpawnGroupEntity VDEP_Benchmark_obstructedGroup {
+   components {
+    Hierarchy "{E1B63A749205020D}" {
+    }
+   }
+   m_bEnabled 1
+   m_eAffiliation NAMED_TEAM
+   m_sTeamKey "obstructed"
+   m_eCapacityBehavior WAIT_FOR_CAPACITY
+   {
+    VDEP_InfantryBatchBenchmarkZone VDEP_Benchmark_obstructedZone {
+     components {
+      Hierarchy "{E1B63A749205020E}" {
+      }
+     }
+     coords 38 0 0
+     Points {
+      ShapePoint "{E1B63A749205020F}" {
+       Position 24 0 24
+      }
+      ShapePoint "{E1B63A7492050210}" {
+       Position -24 0 24
+      }
+      ShapePoint "{E1B63A7492050211}" {
+       Position -24 0 -24
+      }
+      ShapePoint "{E1B63A7492050212}" {
+       Position 24 0 -24
+      }
+     }
+     IsClosed 1
+     LineColor 80 150 255 255
+     m_vSpawnFacingDirection 0.601815 0 0.798636
+     m_iMaximumBatchSize 4
+     m_fBatchNeighborDistance 1.5
+     m_bExclusive 1
+     m_eRoundStartUsage ROUND_START_AND_STANDARD
+    }
+   }
+  }
+  VDEP_TeamSpawnGroupEntity VDEP_Benchmark_narrowGroup {
+   components {
+    Hierarchy "{E1B63A7492050213}" {
+    }
+   }
+   m_bEnabled 1
+   m_eAffiliation NAMED_TEAM
+   m_sTeamKey "narrow"
+   m_eCapacityBehavior WAIT_FOR_CAPACITY
+   {
+    VDEP_InfantryBatchBenchmarkZone VDEP_Benchmark_narrowZone {
+     components {
+      Hierarchy "{E1B63A7492050214}" {
+      }
+     }
+     coords 0 0 64
+     Points {
+      ShapePoint "{E1B63A7492050215}" {
+       Position 3 0 24
+      }
+      ShapePoint "{E1B63A7492050216}" {
+       Position -3 0 24
+      }
+      ShapePoint "{E1B63A7492050217}" {
+       Position -3 0 -24
+      }
+      ShapePoint "{E1B63A7492050218}" {
+       Position 3 0 -24
+      }
+     }
+     IsClosed 1
+     LineColor 80 150 255 255
+     m_vSpawnFacingDirection 0.601815 0 0.798636
+     m_iMaximumBatchSize 4
+     m_fBatchNeighborDistance 1.5
+     m_bExclusive 1
+     m_eRoundStartUsage ROUND_START_AND_STANDARD
+    }
+   }
+  }
+ }
+}
+GenericEntity VDEP_BenchmarkObstacle_0_0 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 148 0 110
+ angles 0 0 0
+}
+GenericEntity VDEP_BenchmarkObstacle_0_1 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 148 0 117
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_0_2 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 148 0 124
+ angles 0 0 0
+}
+GenericEntity VDEP_BenchmarkObstacle_0_3 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 148 0 131
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_0_4 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 148 0 138
+ angles 0 0 0
+}
+GenericEntity VDEP_BenchmarkObstacle_0_5 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 148 0 145
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_1_0 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 155 0 110
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_1_1 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 155 0 117
+ angles 0 0 0
+}
+GenericEntity VDEP_BenchmarkObstacle_1_2 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 155 0 124
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_1_3 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 155 0 131
+ angles 0 0 0
+}
+GenericEntity VDEP_BenchmarkObstacle_1_4 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 155 0 138
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_1_5 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 155 0 145
+ angles 0 0 0
+}
+GenericEntity VDEP_BenchmarkObstacle_2_0 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 162 0 110
+ angles 0 0 0
+}
+GenericEntity VDEP_BenchmarkObstacle_2_1 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 162 0 117
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_2_2 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 162 0 124
+ angles 0 0 0
+}
+GenericEntity VDEP_BenchmarkObstacle_2_3 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 162 0 131
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_2_4 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 162 0 138
+ angles 0 0 0
+}
+GenericEntity VDEP_BenchmarkObstacle_2_5 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 162 0 145
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_3_0 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 169 0 110
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_3_1 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 169 0 117
+ angles 0 0 0
+}
+GenericEntity VDEP_BenchmarkObstacle_3_2 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 169 0 124
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_3_3 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 169 0 131
+ angles 0 0 0
+}
+GenericEntity VDEP_BenchmarkObstacle_3_4 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 169 0 138
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_3_5 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 169 0 145
+ angles 0 0 0
+}
+GenericEntity VDEP_BenchmarkObstacle_4_0 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 176 0 110
+ angles 0 0 0
+}
+GenericEntity VDEP_BenchmarkObstacle_4_1 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 176 0 117
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_4_2 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 176 0 124
+ angles 0 0 0
+}
+GenericEntity VDEP_BenchmarkObstacle_4_3 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 176 0 131
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_4_4 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 176 0 138
+ angles 0 0 0
+}
+GenericEntity VDEP_BenchmarkObstacle_4_5 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 176 0 145
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_5_0 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 183 0 110
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_5_1 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 183 0 117
+ angles 0 0 0
+}
+GenericEntity VDEP_BenchmarkObstacle_5_2 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 183 0 124
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_5_3 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 183 0 131
+ angles 0 0 0
+}
+GenericEntity VDEP_BenchmarkObstacle_5_4 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 183 0 138
+ angles 0 90 0
+}
+GenericEntity VDEP_BenchmarkObstacle_5_5 : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 183 0 145
+ angles 0 0 0
+}

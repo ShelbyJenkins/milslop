@@ -1,0 +1,14 @@
+GameProject {
+ ID "VoroDeploy"
+ GUID "7A3E1C9B24D5F806"
+ TITLE "VoroDeploy"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

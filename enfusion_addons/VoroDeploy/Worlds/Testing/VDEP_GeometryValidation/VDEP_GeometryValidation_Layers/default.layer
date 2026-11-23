@@ -1,0 +1,337 @@
+SCR_BaseGameMode VDEP_GeometryValidationGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  VDEP_HardeningGeometry "{D84F97C1A3B24560B9E12C6F7A340D86}" {
+   m_PlayArea VDEP_PlayAreaCircle "{D84F97C1A3B24560B9E12C6F7A340D87}" {
+    m_vCentre 128 0 128
+    m_fRadius 60
+   }
+   m_GroundValidator VDEP_GroundValidator "{D84F97C1A3B24560B9E12C6F7A340D88}" {
+    m_fWaterLevelThreshold -100
+    m_bRejectInlandWater 0
+    m_bRequireNavmesh 0
+   }
+   m_bLogQueries 0
+  }
+  VDEP_HardeningService "{D84F97C1A3B24560B9E12C6F7A340D94}" {
+   m_iMaximumFramePacedBatchSize 32
+   m_aArenaConfigs {
+    VDEP_SpawnArenaConfig "{D84F97C1A3B24560B9E12C6F7A340D95}" {
+     m_sArenaKey "test-arena"
+     m_ePolicy DISABLED
+    }
+   }
+  }
+  VDEP_PlayerSpawnFinalizationHandlerComponent "{D84F97C1A3B24560B9E12C6F7A340D96}" {
+  }
+  VDEP_GeometryValidationComponent "{D84F97C1A3B24560B9E12C6F7A340D85}" {
+  }
+ }
+ coords 128 2 128
+}
+
+GenericEntity VDEP_TestPolylineAuthoringParent {
+ components {
+  Hierarchy "{E2CD3D3F78CF48B88F90E38383615F81}" {
+  }
+ }
+ coords 160 2 120
+ angles 0 25 0
+ scale 1.2
+ {
+  PolylineShapeEntity VDEP_TestPolylineSpawnArea {
+   components {
+    Hierarchy "{E2CD3D3F78CF48B88F90E38383615F82}" {
+    }
+   }
+   coords 10 0 8
+   angles 0 30 0
+   scale 0.5
+   Points {
+    ShapePoint "{D84F97C1A3B24560B9E12C6F7A340D90}" {
+     Position 20 0 10
+    }
+    ShapePoint "{D84F97C1A3B24560B9E12C6F7A340D91}" {
+     Position -20 0 10
+    }
+    ShapePoint "{D84F97C1A3B24560B9E12C6F7A340D92}" {
+     Position -20 0 -10
+    }
+    ShapePoint "{D84F97C1A3B24560B9E12C6F7A340D93}" {
+     Position 20 0 -10
+    }
+   }
+   IsClosed 1
+   LineColor 235 180 80 255
+  }
+ }
+}
+
+// Live integration fixture for authored affiliation zones, automatic and exact
+// pads, optional round-start destinations, batch transactions, and revalidation.
+// These entities exercise the same world compiler as a scenario.
+// The transaction cases enqueue pairs; both zone and pad destinations use
+// that same explicit two-member policy.
+PolylineShapeEntity VDEP_PadBatchTestArena {
+ components {
+  Hierarchy "{6A6F94A9E93C4F01B28DCA77A4511001}" {
+  }
+  VDEP_SpawnArenaConfigurationComponent "{6A6F94A9E93C4F01B28DCA77A4511002}" {
+   m_sArenaKey "pad-batch-test-arena"
+   m_bUseOwnerPolylineAsOverallArea 1
+   m_BatchPolicy VDEP_SpawnBatchPolicy "{6A6F94A9E93C4F01B28DCA77A4511003}" {
+    m_bEnabled 1
+    m_iMaximumBatchSize 2
+    m_fMinimumMemberDistance 2
+    m_fMaximumMemberDistance 6
+    m_iRespawnDelayMs 0
+    m_iMaximumEligibleQueueTimeMs 2000
+   }
+  }
+ }
+ coords 128 2 128
+ Points {
+  ShapePoint "{6A6F94A9E93C4F01B28DCA77A4511004}" {
+   Position 42 0 42
+  }
+  ShapePoint "{6A6F94A9E93C4F01B28DCA77A4511005}" {
+   Position -42 0 42
+  }
+  ShapePoint "{6A6F94A9E93C4F01B28DCA77A4511006}" {
+   Position -42 0 -42
+  }
+  ShapePoint "{6A6F94A9E93C4F01B28DCA77A4511007}" {
+   Position 42 0 -42
+  }
+ }
+ IsClosed 1
+ LineColor 90 220 170 255
+ {
+  VDEP_TeamSpawnGroupEntity VDEP_PadBatchNamedTeam {
+   components {
+    Hierarchy "{6A6F94A9E93C4F01B28DCA77A4511008}" {
+    }
+   }
+   m_bEnabled 1
+   m_eAffiliation NAMED_TEAM
+   m_sTeamKey "batch-team"
+   m_eCapacityBehavior WAIT_FOR_CAPACITY
+   {
+    VDEP_TeamSpawnRegionEntity VDEP_PadBatchStandardZone {
+     m_iMaximumBatchSize 2
+     m_fBatchNeighborDistance 2
+     components {
+      Hierarchy "{6A6F94A9E93C4F01B28DCA77A4511009}" {
+      }
+     }
+     coords -8 0 2
+     Points {
+      ShapePoint "{6A6F94A9E93C4F01B28DCA77A451100A}" {
+       Position 22 0 18
+      }
+      ShapePoint "{6A6F94A9E93C4F01B28DCA77A451100B}" {
+       Position -22 0 18
+      }
+      ShapePoint "{6A6F94A9E93C4F01B28DCA77A451100C}" {
+       Position -22 0 -18
+      }
+      ShapePoint "{6A6F94A9E93C4F01B28DCA77A451100D}" {
+       Position 22 0 -18
+      }
+     }
+     IsClosed 1
+     LineColor 80 150 255 255
+     m_iPriority 5
+     m_bExclusive 1
+     m_eRoundStartUsage STANDARD
+    }
+    VDEP_TeamSpawnRegionEntity VDEP_PadBatchRoundStartZone {
+     m_iMaximumBatchSize 2
+     m_fBatchNeighborDistance 2
+     components {
+      Hierarchy "{6A6F94A9E93C4F01B28DCA77A451100E}" {
+      }
+     }
+     coords -29 0 -25
+     Points {
+      ShapePoint "{6A6F94A9E93C4F01B28DCA77A451100F}" {
+       Position 8 0 8
+      }
+      ShapePoint "{6A6F94A9E93C4F01B28DCA77A4511010}" {
+       Position -8 0 8
+      }
+      ShapePoint "{6A6F94A9E93C4F01B28DCA77A4511011}" {
+       Position -8 0 -8
+      }
+      ShapePoint "{6A6F94A9E93C4F01B28DCA77A4511012}" {
+       Position 8 0 -8
+      }
+     }
+     IsClosed 1
+     LineColor 60 110 230 255
+     m_iPriority 10
+     m_bExclusive 1
+     m_eRoundStartUsage ROUND_START_ONLY
+    }
+   }
+  }
+  VDEP_TeamSpawnGroupEntity VDEP_PadBatchTeamless {
+   components {
+    Hierarchy "{6A6F94A9E93C4F01B28DCA77A4511013}" {
+    }
+   }
+   m_bEnabled 1
+   m_eAffiliation TEAMLESS
+   m_sTeamKey ""
+   m_eCapacityBehavior WAIT_FOR_CAPACITY
+   {
+    VDEP_TeamSpawnRegionEntity VDEP_PadBatchTeamlessZone {
+     components {
+      Hierarchy "{6A6F94A9E93C4F01B28DCA77A4511014}" {
+      }
+     }
+     coords 28 0 0
+     Points {
+      ShapePoint "{6A6F94A9E93C4F01B28DCA77A4511015}" {
+       Position 8 0 8
+      }
+      ShapePoint "{6A6F94A9E93C4F01B28DCA77A4511016}" {
+       Position -8 0 8
+      }
+      ShapePoint "{6A6F94A9E93C4F01B28DCA77A4511017}" {
+       Position -8 0 -8
+      }
+      ShapePoint "{6A6F94A9E93C4F01B28DCA77A4511018}" {
+       Position 8 0 -8
+      }
+     }
+     IsClosed 1
+     LineColor 235 235 235 255
+     m_iPriority 5
+     m_bExclusive 1
+     m_eRoundStartUsage ROUND_START_AND_STANDARD
+    }
+   }
+  }
+  $grp VDEP_SpawnPadEntity {
+   VDEP_PadBatchExactPad {
+    components {
+     Hierarchy "{6A6F94A9E93C4F01B28DCA77A4511019}" {
+     }
+    }
+    coords -8 0 8
+    angles 0 90 0
+    m_bEnabled 1
+    m_sPadKey "batch-pad"
+    m_bAllowAllNamedTeams 1
+    m_bAllowTeamless 0
+   }
+   VDEP_PadBatchRoundStartPad {
+    components {
+     Hierarchy "{6A6F94A9E93C4F01B28DCA77A4511023}" {
+     }
+    }
+    coords -29 0 -25
+    angles 0 90 0
+    m_bEnabled 1
+    m_sPadKey "round-start-pad"
+    m_eRoundStartUsage ROUND_START_ONLY
+    m_bAllowAllNamedTeams 0
+    m_bAllowTeamless 0
+    m_aAllowedTeamKeys {
+     "batch-team"
+    }
+   }
+   VDEP_PadBatchNoStartPad {
+    components {
+     Hierarchy "{6A6F94A9E93C4F01B28DCA77A4511024}" {
+     }
+    }
+    coords 30 0 -30
+    m_bEnabled 1
+    m_sPadKey "no-start-pad"
+    m_bAllowAllNamedTeams 0
+    m_bAllowTeamless 0
+    m_aAllowedTeamKeys {
+     "missing-round-start-team"
+    }
+   }
+   VDEP_PadBatchTeamlessPad {
+    components {
+     Hierarchy "{6A6F94A9E93C4F01B28DCA77A451101A}" {
+     }
+    }
+    coords 28 0 0
+    m_bEnabled 1
+    m_sPadKey "teamless-pad"
+    m_bAllowAllNamedTeams 0
+    m_bAllowTeamless 1
+   }
+   VDEP_PadBatchExcludedPad {
+    components {
+     Hierarchy "{6A6F94A9E93C4F01B28DCA77A451101B}" {
+     }
+    }
+    coords 28 0 28
+    m_bEnabled 1
+    m_sPadKey "excluded-pad"
+    m_bAllowAllNamedTeams 1
+    m_bAllowTeamless 1
+   }
+  }
+  VDEP_NoSpawnRegionEntity VDEP_PadBatchNoSpawn {
+   components {
+    Hierarchy "{6A6F94A9E93C4F01B28DCA77A451101C}" {
+    }
+   }
+   coords 28 0 28
+   Points {
+    ShapePoint "{6A6F94A9E93C4F01B28DCA77A451101D}" {
+     Position 4 0 4
+    }
+    ShapePoint "{6A6F94A9E93C4F01B28DCA77A451101E}" {
+     Position -4 0 4
+    }
+    ShapePoint "{6A6F94A9E93C4F01B28DCA77A451101F}" {
+     Position -4 0 -4
+    }
+    ShapePoint "{6A6F94A9E93C4F01B28DCA77A4511020}" {
+     Position 4 0 -4
+    }
+   }
+   IsClosed 1
+   LineColor 255 215 40 255
+   m_eMode BLOCK_ALL_SPAWNS
+  }
+  GenericEntity VDEP_BatchStandInA {
+   components {
+    Hierarchy "{6A6F94A9E93C4F01B28DCA77A4511021}" {
+    }
+   }
+   coords 36 0 -36
+  }
+  GenericEntity VDEP_BatchStandInB {
+   components {
+    Hierarchy "{6A6F94A9E93C4F01B28DCA77A4511022}" {
+    }
+   }
+   coords 38 0 -36
+  }
+ }
+}
+
+SCR_FactionManager VDEP_GeometryValidationFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{49A35BB9BFEE43FC8D6BB517C6CA6DA4}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+ coords 128 2 128
+}
+
+SCR_LoadoutManager VDEP_GeometryValidationLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}
+
+SCR_SpawnPoint VDEP_GeometryValidationSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1 132
+}
