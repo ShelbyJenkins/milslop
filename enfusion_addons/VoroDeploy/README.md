@@ -241,8 +241,8 @@ Placement keeps normal collision checks, inherits ship velocity and waits for
 CBM deck linking before possession. Terrain-navmesh requirements reject ship
 placements. A region open to bots permits normal AI, which can leave moving decks;
 deck navigation rebuilds after stopping. See the
-[Arcade example](../ArmaArcadeEveron/TestContent/Worlds/Testing/AA_ShipSpawns/README.md) and
-[standalone CBM prefabs](../CatalinaBoatMixer/docs/boat-runtime.md#crew-and-deck-behavior).
+Arcade example and
+standalone CBM prefabs.
 
 ## Integrate the service
 
