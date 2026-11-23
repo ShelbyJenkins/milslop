@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{44D8B1449697187D}Worlds/RL_RopeLadderDemo/RL_RopeLadderDemo.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

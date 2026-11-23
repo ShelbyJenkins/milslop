@@ -14,6 +14,12 @@ No verified Workshop releases yet.
 - Commit the final release revision and record validation against it. Release
   after Surface Text is available, with the matching Core and Everon updates.
 
+### [Rope Ladder](RopeLadder/README.md)
+
+- Add the author's opening paragraph and choose the license.
+- Verify climbing in the demo and on a moving ship.
+- Prepare the Workshop listing.
+
 ### [Surface Text](SurfaceText/README.md)
 
 - Add the author's opening paragraph and choose the license.

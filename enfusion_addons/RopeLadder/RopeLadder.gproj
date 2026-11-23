@@ -1,0 +1,14 @@
+GameProject {
+ ID "RopeLadder"
+ GUID "D2DB6C83F306AC44"
+ TITLE "Rope Ladder"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

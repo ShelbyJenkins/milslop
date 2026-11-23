@@ -1,0 +1,37 @@
+MetaFileClass {
+ Name "{27E2F0FF474E6F70}Assets/RopeLadder/RL_RopeLadder_1.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{E1F97405C5A0064C}" {
+     SourceMaterial "RL_Rope"
+     AssignedMaterial "{47ABB4C07A001552}Assets/RopeLadder/RL_Rope.emat"
+    }
+    MaterialAssignClass "{FC572A903E8D8A60}" {
+     SourceMaterial "RL_Step"
+     AssignedMaterial "{625BB57D21869BB9}Assets/RopeLadder/RL_Step.emat"
+    }
+   }
+   MeshParams {
+    MeshParam RL_RopeLadder_1 {
+    }
+   }
+   Common TXOCommonClass "{F7A17DFEB36CEF1E}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Enfusion Blender Tools"
+   ApplicationName "Enfusion Blender FBX Exporter - Validaton: Permissive"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+ Tags "EBTPermissiveExport"
+}

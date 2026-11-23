@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Color 1 0.83 0.55 1
+ MetalnessScale 0
+ BCRMap "{6D8FCF72B491F7C5}Assets/_SharedData/Fabric/ST_Rope_BW_BCR.edds"
+ NMOMap "{555774E06DE6A55B}Assets/_SharedData/Fabric/ST_Rope_BW_NMO.edds"
+}

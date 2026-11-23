@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Color 0.62 0.5 0.36 1
+ MetalnessScale 0
+ BCRMap "{12F7DB7333E60620}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_BCR.edds"
+ NMOMap "{6E8CE1807D694599}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_NMO.edds"
+}

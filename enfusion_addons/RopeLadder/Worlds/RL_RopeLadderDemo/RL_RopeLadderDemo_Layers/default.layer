@@ -1,0 +1,113 @@
+SCR_AIWorld RL_DemoAIWorld : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" {
+}
+SCR_BaseGameMode RL_DemoGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ coords 128 2 128
+}
+SCR_FactionManager RL_DemoFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{2FD81BC8FCB64C74}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+$grp RL_RopeLadderEntity : "{29902D8BE9C3E3C9}Prefabs/RL_RopeLadder.et" {
+ RL_DemoStraight {
+  components {
+   LadderComponent "{FD7617E8591A28D1}" {
+    BottomFrontPositionInfo PointInfo "{F9473CE4F54CD4ED}" {
+     Offset 0 -7.68 0.06
+    }
+   }
+   ActionsManagerComponent "{5E267B1BBC18B70B}" {
+    ActionContexts {
+     UserActionContext "{5916A63C9CED0D8A}" {
+      Position PointInfo "{5916A63CE468E545}" {
+       Offset 0 -5.68 0.3
+      }
+     }
+    }
+   }
+  }
+  coords 127.3 8.78 131.15
+  Points {
+   ShapePoint "{ABF07DE43B7F5F6C}" {
+    Position 0 -7.68 0
+   }
+  }
+ }
+ RL_DemoCurved {
+  components {
+   LadderComponent "{6ADCB2277A1BA071}" {
+    BottomFrontPositionInfo PointInfo "{6ADCB2277A1B9709}" {
+     Offset 0 -6.05703 0.58805
+     Angles 0 180 0
+    }
+    TopFrontPositionInfo PointInfo "{6ADCB2277A1BA830}" {
+     Offset 0 0 0.06
+     Angles 0 180 0
+    }
+   }
+   LadderComponent "{6ADCB2277A1BAD1F}" {
+    BottomFrontPositionInfo PointInfo "{6ADCB2277A1B84BB}" {
+     Offset 0 -7.56026 1.28277
+     Angles 0 180 0
+    }
+    TopFrontPositionInfo PointInfo "{6ADCB2277A1B9EFA}" {
+     Offset 0 0.45513 -0.65035
+     Angles 0 180 0
+    }
+   }
+   LadderComponent "{FD7617E8591A28D1}" {
+    BottomFrontPositionInfo PointInfo "{F9473CE4F54CD4ED}" {
+     Offset 0 -7.49371 1.50282
+    }
+    TopFrontPositionInfo PointInfo "{E53F75BF8A094620}" {
+     Offset 0 -1.39273 -0.72925
+    }
+   }
+   ActionsManagerComponent "{5E267B1BBC18B70B}" {
+    ActionContexts {
+     UserActionContext "{5916A63C9CED0D8A}" {
+      Position PointInfo "{5916A63CE468E545}" {
+       Offset 0 -5.61546 1.05566
+      }
+     }
+    }
+    additionalActions {
+     SCR_LadderUserAction "{6B0E3A51C2D94F17}" {
+      m_iLadderComponentIndex 2
+     }
+    }
+   }
+  }
+  coords 128.7 8.78 131.15
+  Points {
+   ShapePoint "{ABF07DE43B7F5F6C}" {
+    Position 0 -3.9 0.34
+   }
+   ShapePoint "{00C3F1D2F8417E41}" {
+    Position 0 -5.6 0.75
+   }
+   ShapePoint "{4F86128FDD9933D2}" {
+    Position 0 -7.65 1.5
+   }
+  }
+  m_bModern 1
+ }
+}
+SCR_SpawnPoint RL_DemoSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1 136
+ angles 0 180 0
+}
+$grp GenericEntity : "{88A64A32F78CFB77}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_20ft_blue.et" {
+ RL_DemoContainer1 {
+  coords 128 1 128
+ }
+ RL_DemoContainer2 {
+  coords 128 3.59 128
+ }
+ RL_DemoContainer3 {
+  coords 128 6.18 128
+ }
+}
+SCR_LoadoutManager RL_DemoLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+}

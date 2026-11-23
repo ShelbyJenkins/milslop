@@ -1,0 +1,66 @@
+RL_RopeLadderEntity {
+ ID "FC39B077C63CB67C"
+ components {
+  LadderComponent "{FD7617E8591A28D1}" {
+   BottomFrontPositionInfo PointInfo "{F9473CE4F54CD4ED}" {
+    Offset 0 -3.2 0.06
+    Angles 0 180 0
+   }
+   TopFrontPositionInfo PointInfo "{E53F75BF8A094620}" {
+    Offset 0 0 0.06
+    Angles 0 180 0
+   }
+   LadderStepLength 0.32
+  }
+  ActionsManagerComponent "{5E267B1BBC18B70B}" : "{F0F464A7853E5603}Prefabs/Structures/Core/Ladder_ActionsManager.ct" {
+   ActionContexts {
+    UserActionContext "{5916A63C9D2ABA4A}" {
+     Position PointInfo "{5916A63C9B51DDAE}" {
+      Offset 0 0.3 0.06
+      Angles 0 180 0
+     }
+     Radius 1.75
+     Omnidirectional 0
+    }
+    UserActionContext "{5916A63C9CED0D8A}" {
+     Position PointInfo "{5916A63CE468E545}" {
+      Offset 0 -1.2 0.3
+     }
+     Radius 2.5
+    }
+   }
+   additionalActions {
+    SCR_LadderUserAction "{5916A63CE01A4A0F}" {
+     ParentContextList {
+      "top"
+     }
+     UIInfo SCR_ActionUIInfo "{5916B9D98838DBC5}" {
+      m_sIconName "ladder"
+     }
+    }
+    SCR_LadderUserAction "{6B0E3A51C2D94F17}" {
+     ParentContextList {
+      "bottom"
+     }
+     UIInfo SCR_ActionUIInfo "{2C7D9E04A1B85F36}" {
+      Name "#AR-UserAction_ClimbLadder"
+      m_sIconName "ladder"
+     }
+     VisibilityRange 0.001
+    }
+   }
+  }
+  RplComponent "{9572A6782320F786}" {
+  }
+  Hierarchy "{3FFDDFED00DEEF1D}" {
+  }
+ }
+ Points {
+  ShapePoint "{7D9CA5229CAAF2A3}" {
+   Position 0 0 0
+  }
+  ShapePoint "{ABF07DE43B7F5F6C}" {
+   Position 0 -3.2 0
+  }
+ }
+}
