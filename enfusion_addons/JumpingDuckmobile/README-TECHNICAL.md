@@ -55,3 +55,24 @@ CypherStalker under the Arma Public License, reusing its meshes and prefabs with
 the changes above; the paint material starts from its yellow and the game
 materials reproduce paths its duck mesh embeds. This add-on is therefore published
 under the Arma Public License.
+
+## Release checks
+
+Build the production project and open the two-vehicle demo. In a hosted
+Game Master session, place the randomized entry and drive the jumping
+variant with a client connected. Verify boost, the second jump, paint,
+and damage on both peers.
+
+## Workshop listing
+
+| Workbench field | Draft value |
+| --- | --- |
+| Project name | Jumping Duckmobile |
+| Summary | Drive a repaired Duckmobile or use rechargeable boost and two jumps in the jumping variant. |
+| Description | [Workshop description](README.md) |
+| Category | Vehicles |
+| Tags | vehicles duckmobile amphibious boost jump |
+| Visibility | Public |
+| Version | 1.0.0 |
+| License | Arma Public License (APL) |
+| Change notes | Initial release with Duckmobile fixes and a paintable variant with boost, jumps, and vehicle damage. |

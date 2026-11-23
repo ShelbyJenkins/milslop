@@ -17,3 +17,24 @@ scores its handling.
 
 In a standalone checkout, load the corresponding project and test world in
 Workbench. Arcade launchers live in `EnfusionMods/tools/KozanGT3000Drift`.
+
+## Release checks
+
+Build the production and TestContent projects with both dependencies.
+Run the drift benchmark and review its handling targets. In a hosted Game
+Master session, place and drive both entries. Check boost, paint, and the
+exhaust pops with a connected client.
+
+## Workshop listing
+
+| Workbench field | Draft value |
+| --- | --- |
+| Project name | Kozan GT 3000 Drift |
+| Summary | Drive standard and boosted drift tunes of the Kozan GT 3000 sports coupe. |
+| Description | [Workshop description](README.md) |
+| Category | Vehicles |
+| Tags | vehicles drift racing boost coupe |
+| Visibility | Public |
+| Version | 1.0.0 |
+| License | Pending author selection |
+| Change notes | Initial release with standard and boosted drift tunes, adjustable paint, and randomized Game Master entries. |

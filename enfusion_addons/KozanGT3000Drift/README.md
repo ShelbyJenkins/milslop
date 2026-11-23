@@ -1,7 +1,14 @@
-# Kozan GT 3000 Drift
+<!-- Add the author-written opening before publishing. -->
 
-Drive a drift-tuned Kozan GT 3000 in standard and boosted versions. Find both randomized variants in Game Master. Requires Kozan GT 3000 and Lift, Boost, Race.
+Drive the Kozan GT 3000 with revised tyres, steering, and differential
+settings. The boost variant adds rechargeable boost and assisted drift
+controls.
 
-Source code is available at https://github.com/ShelbyJenkins/milslop/tree/main/enfusion_addons/KozanGT3000Drift
+In Game Master, look for Kozan GT 3000 Drift (Randomized) and Kozan GT
+3000 Drift (Boost, Randomized).
 
-[Technical guide](README-TECHNICAL.md)
+Requires Kozan GT 3000 and Lift, Boost, Race.
+
+The source link is omitted because the GitHub repository is private.
+
+<!-- Add the author-selected license and its public terms before publishing. -->

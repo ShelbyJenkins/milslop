@@ -99,6 +99,7 @@ The M151 shows how labels follow a vehicle.
 ## Release build
 
 Generate the source TIFFs with `tools/Generate-Font.py` on a fresh checkout.
+The PC build reads the generated TIFFs when packaging the texture atlases.
 Build `SurfaceText.gproj` for PC in an empty output directory. Confirm the
 output contains the label prefabs, materials and all glyph atlases. Verify the
 font license notice in the packed `Assets/ST_Font.conf`.

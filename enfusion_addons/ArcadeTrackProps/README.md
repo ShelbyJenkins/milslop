@@ -1,4 +1,4 @@
-[Author's opening paragraph]
+<!-- Add the author-written opening before publishing. -->
 
 Arcade Track Props adds physics-driven tire barricades and ramps for building
 race courses in Arma Reforger Workbench. Line a corner with plain, striped, or
@@ -13,4 +13,4 @@ Requires Surface Text for the painted stripes and arrows.
 
 The GitHub source link is omitted because the repository is private.
 
-[Add-on license name and public link to its terms]
+<!-- Add the author-selected license and its public terms before publishing. -->

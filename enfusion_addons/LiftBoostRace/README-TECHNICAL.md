@@ -74,3 +74,24 @@ and close it once with `Open-World-LBR_OffroadTest.cmd` to index the resources.
 `Run-LBR_OffroadTest.cmd` starts you in the boost Sirocco with a stock UAZ-469
 and the M151A2 kart parked to your left. The two poles on the ridge ahead mark a 170 m climb with
 an 18 m rise. Continue over the crest for the descent.
+
+## Release checks
+
+Build the production project and its TestContent project. Run the rally
+benchmark on the Sirocco and check its boost and non-boost measurements.
+In a hosted Game Master session, place both Sirocco entries, drive them
+with a client connected, and verify charge, recharge, and the kart launch.
+
+## Workshop listing
+
+| Workbench field | Draft value |
+| --- | --- |
+| Project name | Lift, Boost, Race |
+| Summary | Give wheeled vehicles adjustable lift and rechargeable boost, or drive the included S105 Sirocco. |
+| Description | [Workshop description](README.md) |
+| Category | Vehicles |
+| Tags | vehicles racing boost suspension sirocco |
+| Visibility | Public |
+| Version | 1.0.0 |
+| License | Pending author selection |
+| Change notes | Initial release with wheel lift, rechargeable boost, the S105 Sirocco, and the M151A2 kart. |

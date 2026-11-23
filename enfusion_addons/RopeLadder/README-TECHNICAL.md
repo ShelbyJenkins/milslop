@@ -43,3 +43,24 @@ two manila ropes a side. The model draws in sections of 16, 4 and 1 steps,
 created on each client; dedicated servers create none. Tick **Modern** on a
 ladder for black synthetic ropes and grey steps. Both looks tint the base
 game's shared textures.
+
+## Release checks
+
+Climb both demo ladders up and down. Check each bend, the two prompts, and
+the top and bottom dismounts. On a hosted ship, approach from the water,
+climb while the ship moves, and confirm a second client sees the climber
+remain aligned with the ladder.
+
+## Workshop listing
+
+| Workbench field | Draft value |
+| --- | --- |
+| Project name | Rope Ladder |
+| Summary | Draw climbable straight or bent rope ladders for structures and ships in Workbench. |
+| Description | [Workshop description](README.md) |
+| Category | Miscellaneous |
+| Tags | ladder climbing ships props workbench |
+| Visibility | Public |
+| Version | 1.0.0 |
+| License | Pending author selection |
+| Change notes | Initial release with polyline ladder authoring, traditional and modern finishes, and support for moving ship prefabs. |

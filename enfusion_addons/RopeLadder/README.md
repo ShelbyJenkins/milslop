@@ -1,12 +1,14 @@
-# Rope Ladder
+<!-- Add the author-written opening before publishing. -->
 
-Draw a climbable rope ladder along a polyline in the World Editor. Place it
-on terrain, a structure, or inside a ship prefab so it moves with the ship.
-The ladder follows bends and has traditional and modern appearances.
+Draw climbable rope ladders along a polyline in the World Editor. Make
+straight or bent ladders with traditional or modern finishes. Author a ladder
+inside a ship prefab and it moves with the ship.
 
-Rope Ladder requires only Arma Reforger. For authoring and the demo world,
-see the technical guide.
+Place Prefabs/RL_RopeLadder.et in Workbench. Draw the polyline from the top
+and orient the front away from the surface the ladder hangs against.
 
-Source code is available at https://github.com/ShelbyJenkins/milslop/tree/main/enfusion_addons/RopeLadder
+Requires Arma Reforger.
 
-[Technical guide](README-TECHNICAL.md)
+The source link is omitted because the GitHub repository is private.
+
+<!-- Add the author-selected license and its public terms before publishing. -->

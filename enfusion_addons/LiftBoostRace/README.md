@@ -1,7 +1,13 @@
-# Lift, Boost, Race
+<!-- Add the author-written opening before publishing. -->
 
-Use wheel lift and rechargeable boost on wheeled vehicles. The add-on includes the S105 Sirocco and the M151A2 kart. It requires only Arma Reforger.
+Equip wheeled vehicles with adjustable lift and rechargeable boost. The
+add-on includes the gravel-tuned S105 Sirocco and the M151A2 kart.
 
-Source code is available at https://github.com/ShelbyJenkins/milslop/tree/main/enfusion_addons/LiftBoostRace
+In Game Master, place S105 Sirocco (Randomized) or S105 Sirocco (Boost,
+Randomized). Hold the left mouse button to boost in the boost version.
 
-[Technical guide](README-TECHNICAL.md)
+Requires Arma Reforger.
+
+The source link is omitted because the GitHub repository is private.
+
+<!-- Add the author-selected license and its public terms before publishing. -->
