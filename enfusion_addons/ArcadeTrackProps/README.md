@@ -1,20 +1,16 @@
-# Arcade Track Props
+[Author's opening paragraph]
 
-Requires Arma Reforger and [Surface Text](../SurfaceText/README.md) for
-painted barricade markings.
+Arcade Track Props adds physics-driven tire barricades and ramps for building
+race courses in Arma Reforger Workbench. Line a corner with plain, striped, or
+directional arrow barricades. A hard hit can knock the boards loose and send
+individual tires across the track.
 
-- `Prefabs/Props/Tires` has loose tire stacks and plain, striped, and arrow
-  barricades.
-- `Prefabs/Props/Ramps` has terrain-fitting duckboard ramps and wooden car and
-  boat jump ramps.
+In Workbench, find the barricades and loose tire stacks under
+Prefabs/Props/Tires. Find terrain-fitting duckboard ramps and wooden jumps for
+cars and boats under Prefabs/Props/Ramps.
 
-Tune mass and damping on `AA_Tire_BTR70_Realistic.et` and friction in
-`Materials/Tires/AA_TireRubber.physmat`. Keep the surface reference in
-`AA_TireRubber.emat` so the engine loads the physics material.
+Requires Surface Text for the painted stripes and arrows.
 
-After knocking a barricade apart, check its settled positions on a
-late-joining client. Check that arena teardown removes all the parts and the
-next round restores the barricade.
+The GitHub source link is omitted because the repository is private.
 
-Release this add-on with the matching Core and Everon updates so the moved
-resources have one owner.
+[Add-on license name and public link to its terms]

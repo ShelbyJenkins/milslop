@@ -181,8 +181,11 @@ def main():
     for start in range(0, len(high_guids), 4):
         settings.append("  " + " ".join(f'"{guid}"' for guid in high_guids[start:start + 4]))
     settings += [" }", "}"]
-    (assets / "ST_Font.conf").write_text("\n".join(settings) + "\n", encoding="utf-8")
-    (assets / "LICENSE_DEJAVU.txt").write_text((path.parent / "LICENSE_DEJAVU").read_text(), encoding="utf-8")
+    license_text = (path.parent / "LICENSE_DEJAVU").read_text(encoding="utf-8")
+    # Workbench keeps the font config in the add-on pack and drops loose text files.
+    license_header = "\n".join(f"// {line}".rstrip() for line in license_text.splitlines())
+    (assets / "ST_Font.conf").write_text(license_header + "\n\n" + "\n".join(settings) + "\n", encoding="utf-8")
+    (assets / "LICENSE_DEJAVU.txt").write_text(license_text, encoding="utf-8")
     print(f"Generated {len(codepoints)} Standard glyphs and {len(high_codepoints)} High glyphs in {page_count} pages")
 
 
