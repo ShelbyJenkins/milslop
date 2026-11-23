@@ -6,62 +6,88 @@ No verified Workshop releases yet.
 
 ## In progress
 
-Add the author's opening to each Workshop description and select licenses for
-the six add-ons with a pending choice. Jumping Duckmobile already specifies
-the Arma Public License. Use the validated release revision when applying
-each draft in Workbench, and verify the live listing after upload.
-
 ### [Arcade Track Props](ArcadeTrackProps/README.md)
 
-- Observe painted variants, loose tires, and ramps in a live race and record
-  the [hosted impact, late-join, and reset checks](ArcadeTrackProps/README-TECHNICAL.md#release-checks)
+**Remaining**
+
+- [ ] Add the author's opening.
+- [ ] Select a license.
+- [ ] Observe painted barricades, loose tires, and ramps in a live race.
+- [ ] Record the [hosted impact, late-join, and reset checks](ArcadeTrackProps/README-TECHNICAL.md#release-checks)
   against the selected revision.
-- Use the [Workshop draft](ArcadeTrackProps/README-TECHNICAL.md#workshop-listing).
-  Release after Surface Text, with the matching Core and Everon updates.
+- [ ] Publish the validated revision through Workbench after Surface Text,
+  with the matching Core and Everon updates. Verify the live listing.
+  [Workshop draft](ArcadeTrackProps/README-TECHNICAL.md#workshop-listing)
 
 ### [Jumping Duckmobile](JumpingDuckmobile/README.md)
 
-- Complete the [hosted Game Master checks](JumpingDuckmobile/README-TECHNICAL.md#release-checks)
+**Remaining**
+
+- [ ] Add the author's opening.
+- [ ] Complete the [hosted Game Master checks](JumpingDuckmobile/README-TECHNICAL.md#release-checks)
   for placement, driving, boost, jumps, and damage.
-- Use the [Workshop draft](JumpingDuckmobile/README-TECHNICAL.md#workshop-listing).
+- [ ] Publish the validated revision through Workbench and verify the live listing.
+  [Workshop draft](JumpingDuckmobile/README-TECHNICAL.md#workshop-listing)
 
 ### [Kozan GT 3000 Drift](KozanGT3000Drift/README.md)
 
-- Review the handling targets and complete the
-  [hosted driving and Game Master checks](KozanGT3000Drift/README-TECHNICAL.md#release-checks).
-- Use the [Workshop draft](KozanGT3000Drift/README-TECHNICAL.md#workshop-listing).
-  Release after Lift, Boost, Race.
+**Remaining**
+
+- [ ] Add the author's opening.
+- [ ] Select a license.
+- [ ] Review the benchmark's handling targets.
+- [ ] Complete the [hosted driving and Game Master checks](KozanGT3000Drift/README-TECHNICAL.md#release-checks).
+- [ ] Publish the validated revision through Workbench after Lift, Boost, Race
+  and verify the live listing.
+  [Workshop draft](KozanGT3000Drift/README-TECHNICAL.md#workshop-listing)
 
 ### [Lift, Boost, Race](LiftBoostRace/README.md)
 
-- Complete the [hosted driving and Game Master checks](LiftBoostRace/README-TECHNICAL.md#release-checks)
+**Remaining**
+
+- [ ] Add the author's opening.
+- [ ] Select a license.
+- [ ] Complete the [hosted driving and Game Master checks](LiftBoostRace/README-TECHNICAL.md#release-checks)
   for both Sirocco entries and the kart.
-- Use the [Workshop draft](LiftBoostRace/README-TECHNICAL.md#workshop-listing).
+- [ ] Publish the validated revision through Workbench and verify the live listing.
+  [Workshop draft](LiftBoostRace/README-TECHNICAL.md#workshop-listing)
 
 ### [Rope Ladder](RopeLadder/README.md)
 
-- Verify climbing and dismounting in the demo and on a moving ship using the
+**Remaining**
+
+- [ ] Add the author's opening.
+- [ ] Select a license.
+- [ ] Verify climbing and dismounting in the demo and on a moving ship using the
   [release checks](RopeLadder/README-TECHNICAL.md#release-checks).
-- Use the [Workshop draft](RopeLadder/README-TECHNICAL.md#workshop-listing).
+- [ ] Publish the validated revision through Workbench and verify the live listing.
+  [Workshop draft](RopeLadder/README-TECHNICAL.md#workshop-listing)
 
 ### [Surface Text](SurfaceText/README.md)
 
-Validation is complete. The author's opening and license selection are pending.
+**Remaining**
 
-- Apply the [Workshop draft](SurfaceText/README-TECHNICAL.md#workshop-listing)
-  in Workbench.
+- [ ] Add the author's opening.
+- [ ] Select a license.
+- [ ] Publish the validated revision through Workbench and verify the live listing.
+  [Workshop draft](SurfaceText/README-TECHNICAL.md#workshop-listing)
 
 ### [VoroDeploy](VoroDeploy/README.md)
 
-- Complete the [standalone release checks](VoroDeploy/docs/validation.md#release-gate),
+**Remaining**
+
+- [ ] Add the author's opening.
+- [ ] Select a license.
+- [ ] Complete the [standalone release checks](VoroDeploy/docs/validation.md#release-gate),
   including the live authoring and wave-performance checks.
-- Use the [Workshop draft](VoroDeploy/README-TECHNICAL.md#workshop-listing).
+- [ ] Publish the validated revision through Workbench and verify the live listing.
+  [Workshop draft](VoroDeploy/README-TECHNICAL.md#workshop-listing)
 
 ## Maintaining this index
 
 Keep both sections alphabetical by add-on title. Add new projects under **In
-progress** and link each entry to its README. List the remaining work as
-concrete tasks and remove each task when it is complete. Keep detailed
+progress** and link each entry to its README. Under **Remaining**, use a
+checkbox for each task and remove the task when complete. Keep detailed
 validation procedures in the add-on's technical documentation.
 
 Once the intended release is available on the Workshop, move the entry to
@@ -79,5 +105,7 @@ Once the intended release is available on the Workshop, move the entry to
 
 ### [Add-on name](AddOnFolder/README.md)
 
-- Describe one remaining task.
+**Remaining**
+
+- [ ] Describe one remaining task.
 ```
