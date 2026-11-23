@@ -1,0 +1,18 @@
+AnimSrcGraph : "{9185B1D81B8B7C42}Assets/Vehicles/Wheeled/S105/workspace/S105.agr" {
+ ControlTemplate AnimSrcGCT "{5E14AA3721464490}" {
+  + Variables {
+   AnimSrcGCTVarBool LBR_LiftInitialized {
+   }
+   AnimSrcGCTVarFloat LBR_PhysicsActive {
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat LBR_WheelLift {
+    MinValue -1
+    MaxValue 1
+   }
+  }
+ }
+ GraphFilesResourceNames {
+  "{A414AD1A5BC248AD}Assets/Vehicles/S105/Animation/LBR_S105Lift.agf"
+ }
+}

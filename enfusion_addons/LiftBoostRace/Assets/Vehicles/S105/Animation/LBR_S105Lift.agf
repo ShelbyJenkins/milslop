@@ -1,0 +1,155 @@
+AnimSrcGraphFile : "{BE8BAF6285281572}Assets/Vehicles/Wheeled/S105/workspace/S105.agf" {
+ Sheets {
+  AnimSrcGraphSheet chassis {
+   Nodes {
+    AnimSrcNodeVarSet LBR_chassis_initialize {
+     Child "eco_chassis_out"
+     VarSet {
+      AnimSrcNodeVarSetBoolItem "{29CE43F59A3D0E21}" {
+       VariableName "LBR_LiftInitialized"
+       SetOnMainPath 1
+       PostEval 1
+       Value "1"
+      }
+     }
+    }
+    AnimSrcNodeSleep eco_chassis_out {
+     Child "LBR_chassis_lift"
+     AwakeExpr "!LBR_LiftInitialized || LBR_PhysicsActive > 0 || IsInVehicle == 1 || SPEED > 0"
+    }
+    AnimSrcNodeProcTransform LBR_chassis_lift {
+     Child "drive proc"
+     Expression "1"
+     Bones {
+      AnimSrcNodeProcTrBoneItem "{6A6DCF01AA955F9C}" {
+       Bone "v_suspension_rivet_01"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+      AnimSrcNodeProcTrBoneItem "{A765EDC9073C5782}" {
+       Bone "v_suspension_rivet_02"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+      AnimSrcNodeProcTrBoneItem "{D948F0CD14EFFB98}" {
+       Bone "v_suspension_upper_01"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+      AnimSrcNodeProcTrBoneItem "{B9A0D670FA860B12}" {
+       Bone "v_suspension_upper_02"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+      AnimSrcNodeProcTrBoneItem "{7E1AB76ADC80C370}" {
+       Bone "v_suspension_01"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+      AnimSrcNodeProcTrBoneItem "{5CB3F840C7417424}" {
+       Bone "v_suspension_02"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+      AnimSrcNodeProcTrBoneItem "{4E8AB3AF2F87E158}" {
+       Bone "v_suspension_03"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+      AnimSrcNodeProcTrBoneItem "{E2141C28201A7437}" {
+       Bone "v_suspension_04"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+      AnimSrcNodeProcTrBoneItem "{DB03B341E35B7853}" {
+       Bone "v_suspension_axis_ikTarget_01"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+      AnimSrcNodeProcTrBoneItem "{543E44F137B4DDFB}" {
+       Bone "v_suspension_axis_ikTarget_02"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+      AnimSrcNodeProcTrBoneItem "{E418646E26AB839A}" {
+       Bone "v_suspension_rivet_up_ikTarget_01"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+      AnimSrcNodeProcTrBoneItem "{B863FB4A0A17BBA4}" {
+       Bone "v_suspension_rivet_up_ikTarget_02"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+      AnimSrcNodeProcTrBoneItem "{19C5ECAE835D31DC}" {
+       Bone "v_spring_0_ikTarget"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+      AnimSrcNodeProcTrBoneItem "{0475A280E18373C2}" {
+       Bone "v_spring_1_ikTarget"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+      AnimSrcNodeProcTrBoneItem "{FBC2394DBE16BFF0}" {
+       Bone "v_spring_2_ikTarget"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+      AnimSrcNodeProcTrBoneItem "{AD6C306CF813A38E}" {
+       Bone "v_spring_3_ikTarget"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+      AnimSrcNodeProcTrBoneItem "{3809FA2B13297687}" {
+       Bone "v_axle_joint_0"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+      AnimSrcNodeProcTrBoneItem "{891633C4502CCC20}" {
+       Bone "v_axle_joint_1"
+       Space Model
+       Operation Translate
+       Axis Y
+       Amount "-LBR_WheelLift"
+      }
+     }
+    }
+   }
+  }
+ }
+}

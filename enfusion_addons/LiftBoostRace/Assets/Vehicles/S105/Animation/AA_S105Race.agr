@@ -1,0 +1,58 @@
+AnimSrcGraph : "{8AEAA100D65D4720}Assets/Vehicles/S105/Animation/LBR_S105Lift.agr" {
+ ControlTemplate AnimSrcGCT "{5E14AA3721464490}" {
+  + Variables {
+   // Body Offset has no authored range limit in the wheel slot settings.
+   AnimSrcGCTVarFloat AA_S105Offset0X {
+    MinValue -3.402823e+38
+    MaxValue 3.402823e+38
+   }
+   AnimSrcGCTVarFloat AA_S105Offset0Y {
+    MinValue -3.402823e+38
+    MaxValue 3.402823e+38
+   }
+   AnimSrcGCTVarFloat AA_S105Offset0Z {
+    MinValue -3.402823e+38
+    MaxValue 3.402823e+38
+   }
+   AnimSrcGCTVarFloat AA_S105Offset1X {
+    MinValue -3.402823e+38
+    MaxValue 3.402823e+38
+   }
+   AnimSrcGCTVarFloat AA_S105Offset1Y {
+    MinValue -3.402823e+38
+    MaxValue 3.402823e+38
+   }
+   AnimSrcGCTVarFloat AA_S105Offset1Z {
+    MinValue -3.402823e+38
+    MaxValue 3.402823e+38
+   }
+   AnimSrcGCTVarFloat AA_S105Offset2X {
+    MinValue -3.402823e+38
+    MaxValue 3.402823e+38
+   }
+   AnimSrcGCTVarFloat AA_S105Offset2Y {
+    MinValue -3.402823e+38
+    MaxValue 3.402823e+38
+   }
+   AnimSrcGCTVarFloat AA_S105Offset2Z {
+    MinValue -3.402823e+38
+    MaxValue 3.402823e+38
+   }
+   AnimSrcGCTVarFloat AA_S105Offset3X {
+    MinValue -3.402823e+38
+    MaxValue 3.402823e+38
+   }
+   AnimSrcGCTVarFloat AA_S105Offset3Y {
+    MinValue -3.402823e+38
+    MaxValue 3.402823e+38
+   }
+   AnimSrcGCTVarFloat AA_S105Offset3Z {
+    MinValue -3.402823e+38
+    MaxValue 3.402823e+38
+   }
+  }
+ }
+ GraphFilesResourceNames {
+  "{13DB0F036FD9317F}Assets/Vehicles/S105/Animation/AA_S105Race.agf"
+ }
+}

@@ -1,0 +1,86 @@
+Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  LBR_WheelLiftComponent "{1B647A1781D44170}" {
+   m_fWheelLift 0.08
+   m_fAppliedLift 0.08
+   m_aSuspensionBones {
+    "v_suspension_rivet_01" "v_suspension_rivet_02" "v_suspension_upper_01" "v_suspension_upper_02"
+    "v_suspension_01" "v_suspension_02" "v_suspension_03" "v_suspension_04"
+    "v_suspension_axis_ikTarget_01" "v_suspension_axis_ikTarget_02"
+    "v_suspension_rivet_up_ikTarget_01" "v_suspension_rivet_up_ikTarget_02"
+    "v_spring_0_ikTarget" "v_spring_1_ikTarget" "v_spring_2_ikTarget" "v_spring_3_ikTarget"
+    "v_axle_joint_0" "v_axle_joint_1"
+   }
+  }
+  LBR_BoostComponent "{0F3D457789664FFE}" {
+   m_fEngineTorqueMultiplier 1.75
+   m_aBoostWheels {
+    "Wheel_L02" "Wheel_R02"
+   }
+   m_fAcceleration 4
+   m_fReverseAcceleration 2
+   m_fForwardPitch 12
+  }
+  VehicleWheeledSimulation "{731B26FCA2F19855}" {
+   Animation VehicleAnimation "{5EFCE8533939DA6B}" {
+    AnimGraph "{8AEAA100D65D4720}Assets/Vehicles/S105/Animation/LBR_S105Lift.agr"
+    VehicleParts {
+     VehiclePartAnimation "{5EFCE8533939DA16}" {
+      StartNode "LBR_chassis_initialize"
+     }
+    }
+    + AnimVariables {
+     AnimationVariable "{CB76DEF8284A4468}" {
+      VariableName "LBR_WheelLift"
+      SignalName "LBR_WheelLift"
+     }
+     AnimationVariable "{E09715E86F154E9B}" {
+      VariableName "LBR_PhysicsActive"
+      SignalName "LBR_PhysicsActive"
+     }
+    }
+   }
+   Simulation Wheeled "{4D8B26DEA5F25978}" {
+    Axles {
+     Axle "{4D8B26DF957A8E1C}" {
+      Suspension Suspension "{4D8B26DFF8859A7B}" {
+       MaxTravelUp 0.185
+      }
+      WheelPositions {
+       WheelPosition Wheel_L01 {
+        Offset 0 0 -0.08
+       }
+       WheelPosition Wheel_R01 {
+        Offset 0 0 -0.08
+       }
+      }
+     }
+     Axle "{4D8B26DF8CF2F3D8}" {
+      Suspension Suspension "{4D8B26DF2B10AE05}" {
+       MaxTravelUp 0.27
+      }
+      WheelPositions {
+       WheelPosition Wheel_L02 {
+        Offset 0 0 -0.08
+       }
+       WheelPosition Wheel_R02 {
+        Offset 0 0 -0.08
+       }
+      }
+     }
+    }
+   }
+  }
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    SCR_BaseHUDComponent "{37C2676694790BC7}" {
+     + InfoDisplays {
+      LBR_BoostInfo "{E7BA5CA2E6CC4250}" : "{CB4721CD45D9419B}Configs/UI/LBR_BoostInfo.conf" {
+      }
+     }
+    }
+   }
+  }
+ }
+}

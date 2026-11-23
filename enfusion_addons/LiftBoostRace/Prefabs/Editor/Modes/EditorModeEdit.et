@@ -1,0 +1,13 @@
+SCR_EditorModeEntity : "{E56F54E533ACE527}Prefabs/Editor/Modes/EditorModeBase.et" {
+ ID "54F0A77282A3AA3B"
+ components {
+  SCR_PlacingEditorComponent "{5145484399BAA2E7}" {
+   m_Registries {
+    SCR_PlaceableEntitiesRegistry "{BFFCBD681FF51337}" : "{FB6596DC2718EF66}Configs/Editor/PlaceableEntities/SPR_S105Sirocco.conf" {
+    }
+    SCR_PlaceableEntitiesRegistry "{13FB073D880783CB}" : "{985ADF44AC1684D9}Configs/Editor/PlaceableEntities/SPR_S105Sirocco_Hidden.conf" {
+    }
+   }
+  }
+ }
+}

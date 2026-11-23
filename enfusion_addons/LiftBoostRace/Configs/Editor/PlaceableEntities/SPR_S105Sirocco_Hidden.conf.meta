@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{985ADF44AC1684D9}Configs/Editor/PlaceableEntities/SPR_S105Sirocco_Hidden.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass PS5 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

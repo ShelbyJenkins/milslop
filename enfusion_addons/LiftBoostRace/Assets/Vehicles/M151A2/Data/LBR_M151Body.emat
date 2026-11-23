@@ -1,0 +1,7 @@
+MatPBRMulti : "{51965F0CF2FEE72E}Assets/Vehicles/Wheeled/M151A2/Data/M151A2_Body.emat" {
+ BCR_1 "{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds"
+ Refs {
+  "Color_1" "LBR_PaintComponent.m_vPaintColor"
+  "Color_2" "LBR_PaintComponent.m_vPaintColor"
+ }
+}

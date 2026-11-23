@@ -1,0 +1,76 @@
+# Lift, Boost, Race
+
+Reusable wheel lift and boost components for wheeled vehicles. Includes the
+S105 Sirocco and depends only on Arma Reforger.
+
+In a standalone checkout, add the appropriate project in Workbench and open
+its test world in the World Editor. The launchers mentioned below live in
+the private repository under `EnfusionMods/tools/LiftBoostRace`.
+
+## Wheel lift
+
+Add `LBR_WheelLiftComponent` to a vehicle with a signals manager. **Wheel Lift**
+adjusts wheel offsets, compression travel, and placed height.
+
+`LBR_S105Test.et` shows the chassis graph and signal setup. Drive the top-level
+suspension bones down by `LBR_WheelLift` in model space, and list them in
+**Suspension Bones** for the editor preview. Use `LBR_PhysicsActive` to suspend
+graph updates when the vehicle sleeps.
+
+## Boost
+
+Add `LBR_BoostComponent` to a car with wheeled simulation. For a charge bar, add
+`Configs/UI/LBR_BoostInfo.conf` to the vehicle HUD's **Info Displays**.
+**Boost Wheels** lists the simulation wheels that receive push and slide
+damping. An empty list gives engine boost only.
+
+Hold left mouse to boost with the engine running. W/S selects direction in
+automatic gears. Without either pedal, boost supplies throttle in the travel
+direction, or forward at rest. Manual gears select direction directly. Held
+boost resumes at full charge. A fresh press can use partial charge.
+
+## Drift benchmark
+
+Depend on `LiftBoostRaceTestContent` for benchmark worlds. On the flat MP test
+terrain, add one `LBR_DriftBenchComponent` and set **Car** to the entity name of
+a placed boost car. Workbench Play and the shared `Run-Bench.ps1` runner
+drive the same five manoeuvres with a local player. A valid scorecard requires
+at least 50 FPS on average. See the Kozan drift bench.
+
+## Rally benchmark
+
+`Run-LBR_RallyBench.cmd` drives the off-road test world's Sirocco with a local
+player and prints what it measures, unscored: acceleration, top speed and
+braking on a dirt straight, the same run on boost, a rough climb with its crest
+jump, a grass bend and a level drop. To measure another boost car, place it in
+the `LBR_RallyBench` world and set **Car** on `LBR_RallyBenchComponent`. In a
+fresh checkout, open and close the world once with
+`Open-World-LBR_RallyBench.cmd` to index the resources.
+
+## S105 Sirocco
+
+The Sirocco is a lifted gravel tune with scaled UAZ469 wheels.
+Edit suspension on each axle in `SPR_S105Sirocco.et`. The boost prefab adds
+rear-wheel push, nose-up pitch and a drivetrain slip limit. Game Master lists
+a randomized prefab for each version.
+
+## M151A2 Kart
+
+`LBR_M151Kart.et` is the topless M151A2 on S105 wheels, lowered to rest
+near its bump stops. Its boost adds engine torque only. A raised, rear-biased
+centre of mass and high-grip rear tyres lift the front on boosted launches,
+not plain ones. Top gear's rev limiter holds it at 31 mph on level ground. Set
+**Paint Color** on its `LBR_PaintComponent`; the body and detail materials
+draw it.
+
+## Test worlds
+
+`Open-World-LBR_S105Test.cmd` opens the stock and lifted S105 comparison.
+The [Sirocco boost test world](Worlds/Testing/AA_S105SiroccoBoost/README.md) starts the
+player in the Sirocco.
+
+The off-road test uses Arland's terrain-only world. In a fresh checkout, open
+and close it once with `Open-World-LBR_OffroadTest.cmd` to index the resources.
+`Run-LBR_OffroadTest.cmd` starts you in the boost Sirocco with a stock UAZ-469
+and the M151A2 kart parked to your left. The two poles on the ridge ahead mark a 170 m climb with
+an 18 m rise. Continue over the crest for the descent.

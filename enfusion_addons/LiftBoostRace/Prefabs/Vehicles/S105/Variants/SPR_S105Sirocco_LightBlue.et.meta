@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6BBD8B674177B6AE}Prefabs/Vehicles/S105/Variants/SPR_S105Sirocco_LightBlue.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

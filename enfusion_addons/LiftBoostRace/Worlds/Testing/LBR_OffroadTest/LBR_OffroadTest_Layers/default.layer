@@ -1,0 +1,45 @@
+SCR_AIWorld Offroad_AI {
+}
+RadioManagerEntity Offroad_Radio {
+}
+SCR_BaseGameMode Offroad_GameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  SCR_PerceivedFactionManagerComponent "{61AA7E6E0C6A76F9}" {
+   m_sAIFallbackFaction "FFA"
+  }
+  LBR_DriverSeatSpawnComponent "{E8DCB8C4DB5C4B4E}" {
+   m_sVehicle "Offroad_Sirocco"
+  }
+ }
+}
+SCR_FactionManager Offroad_Factions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{4B8617D4A315B1A1}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+ScriptedChatEntity Offroad_Chat : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" {
+}
+SCR_LoadoutManager Offroad_Loadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+}
+SCR_SpawnPoint Offroad_Spawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 2356 66.2 1712
+ m_bForcedPosition 1
+}
+Vehicle Offroad_Sirocco : "{3FC55060F3EE2425}Prefabs/Vehicles/S105/SPR_S105SiroccoBoost.et" {
+ coords 2360 66.1 1718
+}
+Vehicle Offroad_UAZ : "{9B3A89DD33FF0483}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered_CIV_blue.et" {
+ coords 2352 66.15 1718
+}
+Vehicle Offroad_Kart : "{7A894DE35BDD8579}Prefabs/Vehicles/M151A2/LBR_M151Kart.et" {
+ coords 2344 65.8 1718
+}
+$grp GenericEntity : "{51F3E7BE7584AAEE}Prefabs/Structures/Signs/Forest/WoodenSnowPole_01/WoodenSnowPole_01.et" {
+ Offroad_CrestWest {
+  coords 2352 82.188 1888
+ }
+ Offroad_CrestEast {
+  coords 2368 85.094 1888
+ }
+}

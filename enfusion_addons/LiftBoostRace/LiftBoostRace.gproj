@@ -1,0 +1,14 @@
+GameProject {
+ ID "LiftBoostRace"
+ GUID "20A292D50A16BAD4"
+ TITLE "Lift, Boost, Race"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

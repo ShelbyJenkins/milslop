@@ -1,0 +1,10 @@
+MatPBRMulti : "{C7BB9473C68C4D84}Assets/Vehicles/Wheeled/S105/Data/S105Body_mat_white.emat" {
+ BCR_1 "{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds"
+ Roughness_1 1.6
+ Metalness_1 0
+ DirtOpacity 0.6
+ MudOpacity 0.94
+ Refs {
+  "Color_1" "LBR_PaintComponent.m_vPaintColor"
+ }
+}

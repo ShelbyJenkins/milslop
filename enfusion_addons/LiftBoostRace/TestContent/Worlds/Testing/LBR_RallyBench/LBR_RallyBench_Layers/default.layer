@@ -1,0 +1,8 @@
+GenericEntity RallyBench {
+ components {
+  LBR_RallyBenchComponent "{33B3B8F70B77DE8F}" {
+   m_sCar "Offroad_Sirocco"
+  }
+ }
+ coords 2360 67 1712
+}

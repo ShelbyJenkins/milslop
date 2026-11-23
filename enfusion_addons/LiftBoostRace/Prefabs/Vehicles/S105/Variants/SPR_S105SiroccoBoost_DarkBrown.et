@@ -1,0 +1,13 @@
+Vehicle : "{3FC55060F3EE2425}Prefabs/Vehicles/S105/SPR_S105SiroccoBoost.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  LBR_PaintComponent "{DAB7122F4CE3ED19}" {
+   m_PaintColor 0.114 0.085 0.057 1
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "S105 Sirocco (Boost, Dark Brown)"
+   }
+  }
+ }
+}

@@ -1,0 +1,31 @@
+SCR_AIWorld LBR_AI : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" {
+}
+RadioManagerEntity LBR_Radio {
+}
+SCR_BaseGameMode LBR_GameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+}
+SCR_FactionManager LBR_Factions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{4B8617D4A315B1A1}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+ScriptedChatEntity LBR_Chat : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" {
+}
+SCR_SpawnPoint LBR_Spawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1.2 10
+ m_bForcedPosition 1
+}
+Vehicle LBR_StockS105 : "{A6B0D2923262E755}Prefabs/Vehicles/Wheeled/S105/S105_yellow.et" {
+ coords 134 0.98 18
+}
+Vehicle LBR_LiftedS105 : "{ADE5466F33434EE6}Prefabs/Vehicles/S105/LBR_S105Test.et" {
+ components {
+  LBR_BoostComponent "{0F3D457789664FFE}" {
+   m_fAcceleration 6
+  }
+ }
+ coords 129 1.06 18
+}
+SCR_LoadoutManager LBR_Loadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+}

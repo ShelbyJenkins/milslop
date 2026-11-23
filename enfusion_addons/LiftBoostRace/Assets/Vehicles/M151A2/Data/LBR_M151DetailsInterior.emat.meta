@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{2DB4F3A95007DFF2}Assets/Vehicles/M151A2/Data/LBR_M151DetailsInterior.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
