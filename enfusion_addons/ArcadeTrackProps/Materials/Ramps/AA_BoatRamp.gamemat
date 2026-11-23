@@ -1,0 +1,3 @@
+GameMaterial : "{7898C33735EFBBB0}Common/Materials/Game/Core/default.gamemat" {
+ "Physics material" "{1FB280F60B8AA979}Materials/Ramps/AA_BoatRamp.physmat"
+}

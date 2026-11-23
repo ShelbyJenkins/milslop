@@ -1,0 +1,37 @@
+GenericEntity : "{400726A96697417B}Prefabs/Props/Tires/AA_Tire_BTR70.et" {
+ components {
+  AA_TireBarricadePartComponent "{BF42D2955C574AEC}" {
+  }
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{151D2C08392FF028}" {
+     SourceMaterial "Tire_BTR70"
+     AssignedMaterial "{BC3A20CAA537A78C}Materials/Tires/AA_TireRubber.emat"
+    }
+   }
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   Mass 165
+   CenterOfMass 0 0.18 0
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 0
+   Geometries {
+    PhysicsCylinderGeometry Tire {
+     Offset 0 0.1706 0
+     Radius 0.5534
+     Height 0.3412
+     LayerPreset "Prop"
+     SurfaceProperties "{4930C9513BE24DC6}Materials/Tires/AA_TireRubber.gamemat"
+    }
+    PhysicsCylinderGeometry TireFireView {
+     Offset 0 0.173 0
+     Radius 0.58
+     Height 0.398
+     LayerPreset "FireView"
+     SurfaceProperties "{FF2E0B286EC56463}Common/Materials/Game/RubberTire/rubber_tire_8mm_min.gamemat"
+    }
+   }
+  }
+ }
+}

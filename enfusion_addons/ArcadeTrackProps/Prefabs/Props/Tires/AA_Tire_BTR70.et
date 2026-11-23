@@ -1,0 +1,22 @@
+GenericEntity : "{C8806310DC354E8B}Prefabs/Props/VehicleParts/Tires/Tire_BTR70.et" {
+ components {
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   Static 0
+   Mass 150
+   Gravity 1
+   SimState Simulation
+   ResponseIndex "Normal"
+  }
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+   Enabled 0
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+  NwkPhysicsMovementComponent "{03A3763DBC1D4DD2}" {
+  }
+  Hierarchy "{F06EBF0BC0BD43EC}" {
+  }
+ }
+ coords 0 0 0
+}

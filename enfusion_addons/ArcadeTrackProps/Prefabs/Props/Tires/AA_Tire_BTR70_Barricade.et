@@ -1,0 +1,78 @@
+GenericEntity {
+ components {
+  AA_TireBarricadeComponent "{6AC8C9138E1FD277}" {
+  }
+  Hierarchy "{6AC8C9138E1FD278}" {
+  }
+ }
+ {
+  GenericEntity LeftStack : "{E2E3EB6B23894482}Prefabs/Props/Tires/AA_Tire_BTR70_pile.et" {
+   ID "6AC8C9138E1FD279"
+   coords 0 0 -1.114
+   angles 0 -57.873 0
+   {
+    GenericEntity {
+     ID "B284592931FF45CE"
+     coords 0 1.0221 0
+    }
+    GenericEntity {
+     ID "C1A32DC9B20D414C"
+     coords 0 0.3407 0
+    }
+    GenericEntity {
+     ID "A5F8180A64DD4BAD"
+     coords 0 0.6814 0
+    }
+   }
+  }
+  GenericEntity CentreStack : "{E2E3EB6B23894482}Prefabs/Props/Tires/AA_Tire_BTR70_pile.et" {
+   ID "6AC8C9138E1FD27A"
+   angles 0 -57.873 0
+   {
+    GenericEntity {
+     ID "B284592931FF45CE"
+     coords 0 1.0221 0
+    }
+    GenericEntity {
+     ID "C1A32DC9B20D414C"
+     coords 0 0.3407 0
+    }
+    GenericEntity {
+     ID "A5F8180A64DD4BAD"
+     coords 0 0.6814 0
+    }
+   }
+  }
+  GenericEntity RightStack : "{E2E3EB6B23894482}Prefabs/Props/Tires/AA_Tire_BTR70_pile.et" {
+   ID "6AC8C9138E1FD27B"
+   coords 0 0 1.114
+   angles 0 -57.873 0
+   {
+    GenericEntity {
+     ID "B284592931FF45CE"
+     coords 0 1.0221 0
+    }
+    GenericEntity {
+     ID "C1A32DC9B20D414C"
+     coords 0 0.3407 0
+    }
+    GenericEntity {
+     ID "A5F8180A64DD4BAD"
+     coords 0 0.6814 0
+    }
+   }
+  }
+  GenericEntity FrontBoard : "{6AC8C9138E1FD276}Prefabs/Props/Tires/AA_Duckboard_Dynamic.et" {
+   ID "6AC8C9138E1FD27C"
+   coords 0.562 0.545 0.009
+   angles 0 0 90
+   scale 0.853
+  }
+  GenericEntity BackBoard : "{6AC8C9138E1FD276}Prefabs/Props/Tires/AA_Duckboard_Dynamic.et" {
+   ID "6AC8C9138E1FD27D"
+   coords -0.562 0.545 0.009
+   angles 0 0 -90
+   scale 0.853
+  }
+ }
+}

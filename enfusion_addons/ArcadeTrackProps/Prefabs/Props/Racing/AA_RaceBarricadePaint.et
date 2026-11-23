@@ -1,0 +1,55 @@
+GenericEntity : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+ ID "477E70BC267338BD"
+ components {
+  ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+   m_sText ""
+  }
+  Hierarchy "{33ACDB8C11764D16}" {
+   AutoTransform 1
+  }
+ }
+ {
+  GenericEntity RedBands : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+   ID "1392470CB3B50237"
+   components {
+    ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+     m_iSurfaceMode 1
+     m_fProjectionDepth 0.11
+     m_iDetail 0
+     m_sText "█ █ █ █"
+     m_sHexColor "#D71920"
+     m_fEmissionStrength 1
+     m_fGloss 0.8
+     m_fPaintGrain 0.38
+     m_fOverspray 0.18
+     m_fWidth 3.05
+     m_fHeight 1.19
+    }
+    Hierarchy "{33ACDB8C11764D16}" {
+     AutoTransform 1
+    }
+   }
+  }
+  GenericEntity WhiteBands : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+   ID "ED5843451C101324"
+   components {
+    ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+     m_iSurfaceMode 1
+     m_fProjectionDepth 0.11
+     m_iDetail 0
+     m_sText " █ █ █ "
+     m_sHexColor "#F7F7F2"
+     m_fEmissionStrength 1
+     m_fGloss 0.8
+     m_fPaintGrain 0.38
+     m_fOverspray 0.18
+     m_fWidth 3.05
+     m_fHeight 1.19
+    }
+    Hierarchy "{33ACDB8C11764D16}" {
+     AutoTransform 1
+    }
+   }
+  }
+ }
+}

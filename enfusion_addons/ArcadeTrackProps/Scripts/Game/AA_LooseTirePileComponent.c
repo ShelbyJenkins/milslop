@@ -1,0 +1,140 @@
+[ComponentEditorProps(category: "GameScripted/ArcadeTrackProps", description: "Releases the pile's tires for independent physics and removes them with the pile.")]
+class AA_LooseTirePileComponentClass : ScriptComponentClass {}
+
+class AA_LooseTirePileComponent : ScriptComponent
+{
+	protected ref array<IEntity> m_aTires;
+	protected AA_TireBarricadePartComponent m_Support;
+	protected vector m_vFrontLow, m_vFrontHigh, m_vBackLow, m_vBackHigh;
+	protected float m_fRadiusSq;
+
+	protected void CaptureTires()
+	{
+		if (m_aTires)
+			return;
+		m_aTires = {};
+		for (IEntity tire = GetOwner().GetChildren(); tire; tire = tire.GetSibling())
+			m_aTires.Insert(tire);
+	}
+
+	void BindBoards(AA_TireBarricadeComponent barricade, IEntity front, IEntity back)
+	{
+		CaptureTires();
+		IEntity pile = GetOwner();
+		IEntity bottomTire;
+		vector low = Vector(0, float.MAX, 0), high = Vector(0, -float.MAX, 0);
+		foreach (IEntity tire : m_aTires)
+		{
+			if (!tire || !tire.GetPhysics())
+				continue;
+			vector centre = pile.CoordToLocal(tire.CoordToParent(tire.GetPhysics().GetCenterOfMass()));
+			if (centre[1] < low[1])
+			{
+				low = centre;
+				bottomTire = tire;
+			}
+			if (centre[1] > high[1])
+				high = centre;
+		}
+		if (!bottomTire)
+			return;
+
+		vector bottom = pile.CoordToParent(low), top = pile.CoordToParent(high);
+		m_vFrontLow = front.CoordToLocal(bottom);
+		m_vFrontHigh = front.CoordToLocal(top);
+		m_vBackLow = back.CoordToLocal(bottom);
+		m_vBackHigh = back.CoordToLocal(top);
+		float radius = 0.45 * pile.GetScale(); // Less than half the distance to the next stack.
+		m_fRadiusSq = radius * radius;
+		WatchSupport(barricade, bottomTire);
+	}
+
+	bool SupportsBoards(AA_TireBarricadeComponent barricade, vector front[4], vector back[4])
+	{
+		vector frontLow = m_vFrontLow.Multiply4(front), frontHigh = m_vFrontHigh.Multiply4(front);
+		vector backLow = m_vBackLow.Multiply4(back), backHigh = m_vBackHigh.Multiply4(back);
+		if (m_Support && InPlace(m_Support.GetOwner(), frontLow, frontHigh, backLow, backHigh))
+			return true;
+		foreach (IEntity tire : m_aTires)
+		{
+			if (InPlace(tire, frontLow, frontHigh, backLow, backHigh) && WatchSupport(barricade, tire))
+				return true;
+		}
+		return false;
+	}
+
+	// One tire in the column supports the stack regardless of where the others go.
+	protected bool WatchSupport(AA_TireBarricadeComponent barricade, IEntity tire)
+	{
+		AA_TireBarricadePartComponent support = AA_TireBarricadePartComponent.Find(tire);
+		if (!support)
+			return false;
+		StopWatching();
+		m_Support = support;
+		support.Watch(barricade);
+		return true;
+	}
+
+	bool IsSupportAwake()
+	{
+		return m_Support && m_Support.GetOwner().GetPhysics() && m_Support.GetOwner().GetPhysics().IsActive();
+	}
+
+	protected bool InPlace(IEntity tire, vector frontLow, vector frontHigh, vector backLow, vector backHigh)
+	{
+		if (!tire || tire.IsDeleted() || !tire.GetPhysics())
+			return false;
+		vector centre = tire.CoordToParent(tire.GetPhysics().GetCenterOfMass());
+		return InColumn(centre, frontLow, frontHigh) && InColumn(centre, backLow, backHigh);
+	}
+
+	void StopWatching()
+	{
+		if (m_Support)
+			m_Support.StopWatching();
+		m_Support = null;
+	}
+
+	protected bool InColumn(vector centre, vector low, vector high)
+	{
+		if (low == high)
+			return vector.DistanceSq(centre, low) <= m_fRadiusSq;
+		return Math3D.PointLineSegmentDistanceSqr(centre, low, high) <= m_fRadiusSq;
+	}
+
+	override void OnPostInit(IEntity owner)
+	{
+		if (SCR_Global.IsEditMode(owner))
+			return;
+
+		// Wait until the complete prefab hierarchy has entered replication.
+		GetGame().GetCallqueue().CallLater(ReleaseTires);
+	}
+
+	protected void ReleaseTires()
+	{
+		CaptureTires();
+		IEntity owner = GetOwner();
+		foreach (IEntity tire : m_aTires)
+		{
+			// Parented tires simulate, but their entity transforms do not follow the bodies.
+			if (tire && tire.GetParent() == owner)
+				owner.RemoveChild(tire, true);
+		}
+	}
+
+	override void OnDelete(IEntity owner)
+	{
+		if (GetGame())
+			GetGame().GetCallqueue().Remove(ReleaseTires);
+
+		if (Replication.IsClient() || !m_aTires)
+			return;
+
+		foreach (IEntity tire : m_aTires)
+		{
+			if (tire && !tire.IsDeleted() && tire.GetParent() != owner)
+				RplComponent.DeleteRplEntity(tire, false);
+		}
+	}
+}
