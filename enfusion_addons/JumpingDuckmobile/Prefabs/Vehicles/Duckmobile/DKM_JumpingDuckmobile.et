@@ -1,0 +1,83 @@
+Vehicle : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
+ ID "44EC665ABD2FF04B"
+ components {
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Jumping Duckmobile"
+   }
+  }
+  MeshObject "{51DAA09FEFBFC0E7}" {
+   Materials {
+    MaterialAssignClass "{65E877170B9DC92D}" {
+     AssignedMaterial "{7B02C404360ED553}Assets/Vehicles/Duckmobile/Data/AA_DuckmobilePaint.emat"
+    }
+    MaterialAssignClass "{65E877170B9DC91D}" {
+     AssignedMaterial "{7B02C404360ED553}Assets/Vehicles/Duckmobile/Data/AA_DuckmobilePaint.emat"
+    }
+   }
+  }
+  SCR_WheeledDamageManagerComponent "{141326E9FD94FE40}" {
+   "Additional hit zones" {
+    SCR_FlammableHitZone Hull {
+     MaxHealth 2000
+     m_pDestructionHandler SCR_DestructionBaseHandler "{5AD4F813E67ECAA7}" {
+      m_iWreckDelay 500
+      m_bDeleteAfterDestroyed 1
+     }
+    }
+    SCR_EngineHitZone Engine_01 {
+     BaseDamageMultiplier 1
+     MaxHealth 450
+     DamageReduction 8
+     "Kinetic multiplier" 5
+    }
+   }
+   EnableDamage 1
+   m_fEngineMalfunctioningThreshold 0.7
+  }
+  BaseSlotComponent "{65DAF0F861063DB0}" {
+   EntityPrefab "{7DD0ABED4B3D65E3}Prefabs/Vehicles/Duckmobile/Parts/AA_DuckShellRace.et"
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    RegisteringComponentSlotInfo Frame {
+     Prefab "{31AA002DC780CE90}Prefabs/Vehicles/Duckmobile/Parts/AA_DuckmobileRoofFrame.et"
+    }
+   }
+  }
+  DKM_DuckmobilePaintComponent "{4AEE7187A4AFFB7A}" {
+  }
+  SCR_VehicleCameraDataComponent "{216DA82C75CDD94B}" {
+   m_fDist_Max 9
+   m_fDist_Min 7.2
+   m_fDist_Desired 9
+   m_fFOV_SpeedAdjustMax 0
+   m_3rdPersonRollFactor 0
+   m_3rdPersonPitchFactor 0
+  }
+  DKM_JumpBoostComponent "{6C698504C3E994A6}" {
+   m_fJumpSpeed 64
+   m_fJumpHeight 1
+   m_fJumpCooldown 3
+  }
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    SCR_BaseHUDComponent "{37C2676694790BC7}" {
+     InfoDisplays {
+      DKM_BoostInfo "{C950A02200A3BA8A}" {
+       m_LayoutPath "{EBD4C763C45C8467}UI/layouts/HUD/DKM_BoostBar.layout"
+       m_aHandlers {
+        SCR_InfoDisplaySlotHandler "{CE99286345D0E2CF}" {
+         m_bCanUpdate 1
+         m_sSlotName "Slot_WeaponInfo"
+        }
+       }
+       m_eShow 7
+       m_sInterfaceSettingName "m_bShowVehicleInfo"
+      }
+     }
+    }
+   }
+  }
+ }
+}

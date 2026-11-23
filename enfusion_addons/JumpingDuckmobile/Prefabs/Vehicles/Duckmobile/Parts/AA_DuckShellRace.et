@@ -1,0 +1,8 @@
+GenericEntity : "{4E685B691A2BF3A4}Prefabs/Vehicles/Duckmobile/Parts/AA_DuckShell.et" {
+ ID "65DAF0FBEA1DCEA8"
+ components {
+  RigidBody "{65E6B1DF6FC91E2A}" {
+   Layers 268959748
+  }
+ }
+}

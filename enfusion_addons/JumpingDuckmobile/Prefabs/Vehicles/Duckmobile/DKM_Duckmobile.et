@@ -1,0 +1,88 @@
+Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmobile.et" {
+ ID "44EC665ABD2FF04B"
+ components {
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Duckmobile"
+   }
+  }
+  SCR_VehicleBuoyancyComponent "{5ECC936F0C77E390}" {
+   HydrodynamicScaleLinear 4 64 1
+  }
+  VehicleWheeledSimulation "{731B26FCA2F19855}" {
+   Simulation Wheeled "{4D8B26DEA5F25978}" {
+    Engine Engine Engine {
+     MaxTorque 189.2
+    }
+    Axles {
+     Axle "{4D8B26DF8CF2F3D8}" {
+      Tyre Tyre "{4D8B26DF33F76974}" {
+       LongitudinalFriction 1.595
+       LateralFriction 1.2375
+      }
+     }
+    }
+   }
+  }
+  SCR_VehicleSoundComponent "{55C2E66AD4EF2CA6}" {
+   Filenames {
+    "{74F7BCA1C7FF86EB}Sounds/Vehicles/Wheeled/UAZ469/Vehicles_UAZ469_Engine.acp"
+    "{37D58574EE96BDB8}Sounds/Vehicles/Wheeled/UAZ469/Vehicles_UAZ469_Animations.acp"
+    "{345DF0B94F61668A}Sounds/Vehicles/Wheeled/UAZ469/Vehicles_UAZ469_HornDucky.acp"
+    "{BA8A5BD290F5FB34}Sounds/Vehicles/_SharedData/Destruction/Vehicles_Destruction.acp"
+    "{F4331E5258AB85A0}Sounds/Vehicles/Wheeled/UAZ469/Vehicles_UAZ469_Rain_Canvas.acp"
+    "{D2DF25DD8B4A4B62}Sounds/Destruction/Multiphase/Destruction_Multiphase_Vehicle.acp"
+    "{A2BC939E17259004}Sounds/Vehicles/_SharedData/Crashes/Cars/Vehicles_Crashes_CarsDucky.acp"
+    "{F1030E91E4B33E24}Sounds/Vehicles/_SharedData/WaterInteractions/Vehicles_WaterInteractions.acp"
+    "{9DD9C6279F4489B4}Sounds/SupportStations/SupportStations_Vehicles.acp"
+    "{F41C3D53A2B69D85}Sounds/Vehicles/_SharedData/Destruction/Vehicles_Destruction_Fires.acp"
+   }
+  }
+  BaseSlotComponent "{65DAF0F861063DB0}" {
+   AttachType RegisteringComponentSlotInfo duckTurret {
+    Offset 0 2.69 1
+   }
+   EntityPrefab "{4E685B691A2BF3A4}Prefabs/Vehicles/Duckmobile/Parts/AA_DuckShell.et"
+  }
+  BaseSlotComponent "{65E8A2C5C21B72C2}" {
+   EntityPrefab "{BE5A0040F6417E4A}Prefabs/Vehicles/Duckmobile/Parts/AA_SmallDuck.et"
+  }
+  BaseSlotComponent "{65E8A2DF4D8614C0}" {
+   AttachType RegisteringComponentSlotInfo smallDucky {
+    Prefab "{5C5D3CF6E6025AE6}Prefabs/Vehicles/Duckmobile/Parts/AA_SmallDuckCool.et"
+   }
+   EntityPrefab "{BE5A0040F6417E4A}Prefabs/Vehicles/Duckmobile/Parts/AA_SmallDuck.et"
+  }
+  BaseSlotComponent "{65E8A2FBF78C13DE}" {
+   EntityPrefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/AA_Bread.et"
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    RegisteringComponentSlotInfo Door_R02 {
+     Prefab "{D6847E5A5449381F}Prefabs/Vehicles/Duckmobile/Parts/AA_Door_R02.et"
+    }
+    RegisteringComponentSlotInfo breadBack_1 {
+     Prefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/AA_Bread.et"
+    }
+    RegisteringComponentSlotInfo breadBack_2 {
+     Prefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/AA_Bread.et"
+    }
+    RegisteringComponentSlotInfo breadBack_3 {
+     Prefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/AA_Bread.et"
+    }
+    RegisteringComponentSlotInfo breadBack_4 {
+     Prefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/AA_Bread.et"
+    }
+    RegisteringComponentSlotInfo breadBack_5 {
+     Prefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/AA_Bread.et"
+    }
+    RegisteringComponentSlotInfo BreadCutter {
+     Prefab "{59CBE3760520CA20}Prefabs/Vehicles/Duckmobile/Parts/AA_BreadSlicer.et"
+    }
+   }
+  }
+  BaseSlotComponent "{65E8A2F6A225B66E}" {
+   EntityPrefab "{1B4899B81B3E4209}Prefabs/Vehicles/Duckmobile/Parts/AA_DuckmobileFlowerpot.et"
+  }
+ }
+}

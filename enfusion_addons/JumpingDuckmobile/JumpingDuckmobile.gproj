@@ -1,0 +1,15 @@
+GameProject {
+ ID "JumpingDuckmobile"
+ GUID "6323FB854E6746E1"
+ TITLE "Jumping Duckmobile"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "65DAF0F75569809D"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

@@ -1,0 +1,13 @@
+Vehicle : "{56AEFA1F5FACBC00}Prefabs/Vehicles/Duckmobile/DKM_JumpingDuckmobile.et" {
+ ID "44EC665ABD2FF04B"
+ components {
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Jumping Duckmobile (Lime Green)"
+   }
+  }
+  DKM_DuckmobilePaintComponent "{4AEE7187A4AFFB7A}" {
+   m_PaintColor 0.2 0.75 0 1
+  }
+ }
+}

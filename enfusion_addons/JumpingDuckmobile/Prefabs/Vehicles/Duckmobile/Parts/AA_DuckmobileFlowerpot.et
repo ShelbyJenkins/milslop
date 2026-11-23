@@ -1,0 +1,18 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{6FC15D8A92D1C794}Assets/Props/Decorations/FlowerpotFlowers/FlowerpotFlowers_01_tagetes.xob"
+  }
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+   Enabled 1
+   m_eMaterialSoundType BREAK_ROCK
+  }
+  Hierarchy "{E76017CB37AD455F}" {
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+   "Rpl State Override" Runtime
+  }
+ }
+}

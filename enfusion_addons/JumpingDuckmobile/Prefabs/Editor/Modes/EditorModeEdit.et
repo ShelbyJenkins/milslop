@@ -1,0 +1,13 @@
+SCR_EditorModeEntity : "{E56F54E533ACE527}Prefabs/Editor/Modes/EditorModeBase.et" {
+ ID "54F0A77282A3AA3B"
+ components {
+  SCR_PlacingEditorComponent "{5145484399BAA2E7}" {
+   m_Registries {
+    SCR_PlaceableEntitiesRegistry "{A8B911606B72DE5B}" : "{1646B0A9935C64BC}Configs/Editor/PlaceableEntities/DKM_JumpingDuckmobile.conf" {
+    }
+    SCR_PlaceableEntitiesRegistry "{4215F01665A01536}" : "{AEA49955F832D0E6}Configs/Editor/PlaceableEntities/DKM_JumpingDuckmobile_Hidden.conf" {
+    }
+   }
+  }
+ }
+}

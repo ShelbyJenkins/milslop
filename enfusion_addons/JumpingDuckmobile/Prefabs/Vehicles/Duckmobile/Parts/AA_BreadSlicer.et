@@ -1,0 +1,7 @@
+GenericEntity : "{D9905DCF76237146}Prefabs/Props/Civilian/BreadSlicer_01_orangeDucky.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  Hierarchy "{DE507AAA3756A742}" {
+  }
+ }
+}

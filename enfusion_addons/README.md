@@ -14,6 +14,12 @@ No verified Workshop releases yet.
 - Commit the final release revision and record validation against it. Release
   after Surface Text is available, with the matching Core and Everon updates.
 
+### [Jumping Duckmobile](JumpingDuckmobile/README.md)
+
+- Add the author’s opening paragraph and verify the Workshop listing.
+- Complete the manual driving and Game Master checks.
+- Prepare the Workshop listing.
+
 ### [Kozan GT 3000 Drift](KozanGT3000Drift/README.md)
 
 - Choose the license and add the author’s opening paragraph.

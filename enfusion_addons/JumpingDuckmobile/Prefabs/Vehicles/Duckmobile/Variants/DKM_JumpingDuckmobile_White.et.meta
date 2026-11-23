@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{E60E5CFED547B3AF}Prefabs/Vehicles/Duckmobile/Variants/DKM_JumpingDuckmobile_White.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

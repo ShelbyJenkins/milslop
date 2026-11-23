@@ -1,0 +1,11 @@
+GenericEntity {
+ ID "65E8A2FB20FF311C"
+ components {
+  MeshObject "{65E8A2FB20FF3115}" {
+   Object "{6956DA18F28A1F33}Meshes/BREAD/BREAD.xob"
+  }
+  Hierarchy "{17295E77965B9654}" {
+  }
+ }
+ coords -1.644 5.52 4.494
+}

@@ -1,0 +1,8 @@
+MatPBRBasic {
+ Color 1 0.46 0 1
+ RoughnessScale 0.6
+ MetalnessScale 0
+ Refs {
+  "Color" "DKM_DuckmobilePaintComponent.m_vPaintColor"
+ }
+}

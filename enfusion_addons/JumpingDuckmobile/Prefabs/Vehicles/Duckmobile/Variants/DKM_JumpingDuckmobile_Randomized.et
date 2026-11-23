@@ -1,0 +1,34 @@
+Vehicle : "{56AEFA1F5FACBC00}Prefabs/Vehicles/Duckmobile/DKM_JumpingDuckmobile.et" {
+ ID "44EC665ABD2FF04B"
+ components {
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Jumping Duckmobile (Randomized)"
+    Icon "{C431FD61793AA13F}UI/Textures/Editor/EditableEntities/Characters/EditableEntity_Random.edds"
+    m_aAuthoredLabels + {
+     TRAIT_RANDOMIZED
+    }
+   }
+   m_VariantData SCR_EditableEntityVariantData "{DF51CD1CA23B0BE0}" {
+    m_bRandomizeDefaultVariant 0
+    m_aVariants {
+     SCR_EditableEntityVariant "{B46431698C4CE60A}" {
+      m_sVariantPrefab "{56AEFA1F5FACBC00}Prefabs/Vehicles/Duckmobile/DKM_JumpingDuckmobile.et"
+     }
+     SCR_EditableEntityVariant "{ABB270B517419B67}" {
+      m_sVariantPrefab "{E60E5CFED547B3AF}Prefabs/Vehicles/Duckmobile/Variants/DKM_JumpingDuckmobile_White.et"
+     }
+     SCR_EditableEntityVariant "{369288B7120E5BC5}" {
+      m_sVariantPrefab "{331E8AC387027E96}Prefabs/Vehicles/Duckmobile/Variants/DKM_JumpingDuckmobile_Pink.et"
+     }
+     SCR_EditableEntityVariant "{53530D4C175A705A}" {
+      m_sVariantPrefab "{AB6D3FCC0907D2C0}Prefabs/Vehicles/Duckmobile/Variants/DKM_JumpingDuckmobile_SkyBlue.et"
+     }
+     SCR_EditableEntityVariant "{C8D0309F7D22589C}" {
+      m_sVariantPrefab "{8036064979C7070F}Prefabs/Vehicles/Duckmobile/Variants/DKM_JumpingDuckmobile_LimeGreen.et"
+     }
+    }
+   }
+  }
+ }
+}

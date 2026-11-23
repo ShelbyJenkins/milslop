@@ -1,0 +1,20 @@
+GenericEntity : "{100A6293942272BF}Meshes/Duck.et" {
+ ID "65DAF0FBEA1DCEA8"
+ components {
+  MeshObject "{65DAF0FB3699E5FA}" {
+   Materials {
+    MaterialAssignClass "{65E6B1DF4420342A}" {
+     AssignedMaterial "{7B02C404360ED553}Assets/Vehicles/Duckmobile/Data/AA_DuckmobilePaint.emat"
+    }
+   }
+  }
+  Hierarchy "{8ED0A79F2CD81DCF}" {
+  }
+  DKM_DuckmobilePaintComponent "{27B827C5AD4EDFBA}" {
+  }
+  DKM_SlotScaleComponent "{8CEBA0C8775A4B92}" {
+   m_fScale 1.02
+  }
+ }
+ scale 1.02
+}
