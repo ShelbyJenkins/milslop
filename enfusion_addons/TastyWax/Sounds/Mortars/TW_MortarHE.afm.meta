@@ -1,3 +1,17 @@
 MetaFileClass {
  Name "{76CE750EB8FD4CE0}Sounds/Mortars/TW_MortarHE.afm"
+ Configurations {
+  AudioOutputStateResourceClass PC {
+  }
+  AudioOutputStateResourceClass XBOX_ONE : PC {
+  }
+  AudioOutputStateResourceClass XBOX_SERIES : PC {
+  }
+  AudioOutputStateResourceClass PS4 : PC {
+  }
+  AudioOutputStateResourceClass PS5 : PC {
+  }
+  AudioOutputStateResourceClass HEADLESS : PC {
+  }
+ }
 }
