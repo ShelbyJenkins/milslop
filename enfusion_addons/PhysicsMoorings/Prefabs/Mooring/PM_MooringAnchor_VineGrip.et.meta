@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{86C7DB7F2F9E4D1A}Prefabs/Mooring/PM_MooringAnchor_VineGrip.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

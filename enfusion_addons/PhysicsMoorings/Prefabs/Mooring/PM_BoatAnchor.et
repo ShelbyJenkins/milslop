@@ -1,0 +1,73 @@
+GenericEntity {
+ ID "55E320216D21477F"
+ components {
+  PM_FittingEditorComponent "{CB0B580210270101}" {}
+  Hierarchy "{B9C3924E172B45A2}" {}
+  RplComponent "{85DD246D94A94809}" {}
+  PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+   m_sAnchorLabel "anchor"
+   m_sAnchorId ""
+   m_bStartLowered 0
+   m_bDriverOnly 0
+   m_fMaxLowerSpeed 0
+   m_fCommandHoldTime 1
+   m_fDeployTime 2
+   m_fWeighTime 4
+   m_bShowStowed 1
+   m_vStowedOffset 0 0 0
+   m_vStowedAngles 0 0 0
+   m_fAnchorModelScale 1
+   m_bAnimateAnchorVisuals 0
+   m_fVisualDepthScale 1
+   m_fAnchorMass 25
+   m_fSeabedDragMultiplier 110
+   m_fSurfaceSlack 0.15
+   m_fCatchResponseTime 0.0333333
+   m_bPredictOnOwner 1
+   m_fSlack 0.15
+   m_fStiffness 150000
+   m_fDamping 1000
+   m_fBreakStrain 0
+   m_fBreakTension 210000
+   m_fDamagedMountSnapRate 0.03
+   m_fDamageReferenceTension 30000
+   m_bUseWaterLevelReference 0
+   m_fReferenceHeightAboveWater 0
+   m_fSettleTime 0
+   m_RopeAnchorPrefab "{9C5A720F8B1E463D}Prefabs/Rope/PM_BoatAnchorRope.et"
+   m_CableMaterial ""
+   m_SnapEffect PM_BreakEffect "{8BD179D7E18D468A}" {
+    m_Particle "{6A57903619B5C050}Particles/Props/Dest_Prop_Metal_Small.ptc"
+    m_SoundProject "{5B79C73C52E6A74A}Sounds/Destruction/Multiphase/Destruction_Multiphase.acp"
+    m_sSoundEvent "SOUND_MPD_BREAK_METAL"
+    m_vOffset 0 0.2 0
+    m_fWaterClearance 0.15
+   }
+  }
+ }
+ {
+  GenericEntity DeploymentPoint : "{B6379DD37F254CB3}Prefabs/Mooring/PM_AnchorPoint.et" {
+   ID "2D72457261194C6F"
+   components {
+    PM_AnchorHitboxComponent "{45D4865D3789490F}" {
+     m_vSize 0.2 0.2 0.2
+    }
+    PM_FittingDamageManagerComponent "{5CA1DB6394124411}" {
+     "Additional hit zones" {
+      SCR_HitZone Anchor {
+       MaxHealth 300
+      }
+     }
+    }
+    PM_MooringPointComponent "{2EB7A94683C150DF}" {
+     m_fAnchorAngle 90
+     m_vLead 0 0 -1
+    }
+   }
+  }
+  GenericEntity Controls : "{DE4C865D4797442C}Prefabs/Mooring/PM_AnchorControls.et" {
+   ID "407D2DC31B0F4523"
+   coords -1 0 0
+  }
+ }
+}

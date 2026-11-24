@@ -1,0 +1,26 @@
+GenericEntity : "{1CA8E74369D20B5F}Prefabs/Mooring/PM_MooringAnchor.et" {
+ ID "B20EC3AE95284C48"
+ components {
+  PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+   m_sLineLabel "vine mooring"
+  }
+  PM_AnchorHitboxComponent "{0F547EC1CFF8D910}" {
+   m_vSize 0.74 0.45 0.8
+   m_vCenter 0 -0.155 0
+  }
+ }
+ {
+  GenericEntity LinePoint {
+   ID "AD3D7662CE44A105"
+   components {
+    MeshObject "{2BD3FBB54C2C4114}" {
+     Object "{C576CA673F7A8C6B}Assets/Mooring/VineGrip_01/VineGrip_01.xob"
+    }
+    PM_AnchorHitboxComponent "{45D4865D3789490F}" {
+     m_vSize 0.74 0.45 0.8
+     m_vCenter 0 -0.155 0
+    }
+   }
+  }
+ }
+}

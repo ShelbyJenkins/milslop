@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{BAE73519480CF26D}Prefabs/Mooring/PM_CableSocket_S3_P.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

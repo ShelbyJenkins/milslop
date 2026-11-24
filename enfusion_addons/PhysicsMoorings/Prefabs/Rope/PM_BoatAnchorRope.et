@@ -1,0 +1,10 @@
+GenericEntity : "{414E3FE6D0716400}Prefabs/Rope/PM_MooringRopeAnchor.et" {
+ ID "A08103235A6DAC59"
+ components {
+  PM_LocalRopeComponent "{A69FBA03970EA8E0}" {
+   m_fThicknessScale 0.12
+   m_fVisualSegmentLength 0.305
+   m_fNodeSpacing 0.61
+  }
+ }
+}

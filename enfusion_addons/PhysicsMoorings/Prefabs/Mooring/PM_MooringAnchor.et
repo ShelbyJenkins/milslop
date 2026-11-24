@@ -1,0 +1,89 @@
+GenericEntity {
+ ID "B45A781D409CEF30"
+ components {
+  PM_FittingEditorComponent "{CB0B580210270102}" {}
+  Hierarchy "{8A15F0E6C30B472D}" {}
+  RplComponent "{C6D83B01AAAE5708}" {}
+  PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+   m_sLineLabel "mooring point"
+   m_bStartTied 0
+   m_fMooredLength 0
+   m_sSpawnPair ""
+   m_bSnapInWorkbench 0
+   m_fWorkbenchSnapDistance 1
+   m_fMaximumTieDistance 6
+   m_fCaptureTime 3
+   m_fMaximumTieSpeed 1
+   m_fCommandHoldTime 1
+   m_bPredictOnOwner 1
+   m_fSlack 0.05
+   m_fStiffness 150000
+   m_fDamping 15000
+   m_fBreakStrain 0
+   m_fBreakTension 250000
+   m_bUseWaterLevelReference 0
+   m_fSettleTime 0
+   m_RopeAnchorPrefab "{9C5A720F8B1E463D}Prefabs/Rope/PM_BoatAnchorRope.et"
+   m_CableMaterial ""
+   m_TieOffWrap PM_TieOffWrapSettings "{9543A0C6EF862B17}" {
+    m_bEnabled 0
+    m_eShape CLEAT_FIGURE_EIGHT
+    m_vOffset 0 0 -0.034
+    m_vAngles 0 0 0
+    m_vScale 1 1 1
+   }
+  }
+  PM_AnchorHitboxComponent "{0F547EC1CFF8D910}" {
+   m_vSize 0.6 0.4 0.6
+  }
+  ActionsManagerComponent "{021B98CBA2E36D21}" {
+   ActionContexts {
+    UserActionContext "{3A7E3EC9F2DF4360}" {
+     ContextName "PM_Mooring"
+     UIInfo SCR_ActionContextUIInfo "{0E45B86D09C2BEA0}" {
+      Name "Mooring line"
+     }
+     Position PointInfo "{AC9A08B6F87D08AB}" { Offset 0 0 0 }
+     Radius 1.5
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    PM_TieMooringAction "{EF87232C970AC912}" {
+     ParentContextList { "PM_Mooring" }
+     UIInfo SCR_ActionUIInfo "{2CA7C2A93861BD70}" { Name "Tie off mooring line" }
+     VisibilityRange 3
+     Duration 1
+     m_fUseRange 3
+     m_eShownInVehicleState NOT_IN_VEHICLE
+    }
+    PM_UntieMooringAction "{C6B6C569D77B6DC3}" {
+     ParentContextList { "PM_Mooring" }
+     UIInfo SCR_ActionUIInfo "{6AA720C1FBD9466E}" { Name "Untie mooring line" }
+     VisibilityRange 3
+     Duration 1
+     m_fUseRange 3
+     m_eShownInVehicleState NOT_IN_VEHICLE
+    }
+   }
+   AllowCrossHierarchy 1
+  }
+ }
+ {
+  GenericEntity LinePoint : "{4DB0A598636A4202}Prefabs/Mooring/PM_CableFitting.et" {
+   ID "AD3D7662CE44A105"
+   components {
+    MeshObject "{2BD3FBB54C2C4114}" {
+     Object ""
+     LODFactors {
+      60 30 12
+     }
+    }
+    PM_CableFittingComponent "{6A34B9CB514C40F9}" {
+     m_fSnapDistance 2
+     m_fPullTime 2.5
+    }
+   }
+  }
+ }
+}

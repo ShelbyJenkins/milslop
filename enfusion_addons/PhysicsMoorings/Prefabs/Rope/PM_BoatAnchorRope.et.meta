@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{9C5A720F8B1E463D}Prefabs/Rope/PM_BoatAnchorRope.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,52 @@
+GenericEntity {
+ ID "30F0EC6D28334B12"
+ components {
+  PM_FittingEditorComponent "{CB0B580210270104}" {}
+  Hierarchy "{4FC2B5C359F34B4E}" {}
+  RplComponent "{52C57EE21467488A}" {}
+  ActionsManagerComponent "{1DC972E653174218}" {
+   ActionContexts {
+    UserActionContext "{F22A608A74944D25}" {
+     ContextName "PM_Anchor"
+     UIInfo SCR_ActionContextUIInfo "{ECBD72908CDA4A15}" {
+      Name "Anchor controls"
+     }
+     Position PointInfo "{A68ACB084544405B}" {
+      Offset 0 0 0
+     }
+     Radius 1.5
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    PM_LowerAnchorAction "{25907CDA369D4B98}" {
+     ParentContextList {
+      "PM_Anchor"
+     }
+     UIInfo SCR_ActionUIInfo "{C013639B3E6F4D94}" {
+      Name "Lower anchor"
+      Description "Lower this anchor from its deployment point."
+     }
+     VisibilityRange 3
+     Duration 1
+     m_fUseRange 3
+     m_eShownInVehicleState IGNORE
+    }
+    PM_WeighAnchorAction "{82280E4B66414636}" {
+     ParentContextList {
+      "PM_Anchor"
+     }
+     UIInfo SCR_ActionUIInfo "{4F1616CBE32148DF}" {
+      Name "Weigh anchor"
+      Description "Raise and stow this anchor, releasing its restraint on the boat."
+     }
+     VisibilityRange 3
+     Duration 1
+     m_fUseRange 3
+     m_eShownInVehicleState IGNORE
+    }
+   }
+   AllowCrossHierarchy 1
+  }
+ }
+}

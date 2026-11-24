@@ -61,6 +61,15 @@ No verified Workshop releases yet.
 - [ ] Publish the validated revision through Workbench and verify the live listing.
   [Workshop draft](NobodysSea/README-TECHNICAL.md#workshop-listing)
 
+### [Physics Moorings](PhysicsMoorings/README.md)
+
+**Remaining**
+
+- [ ] Write the author's opening for the Workshop description.
+- [ ] Select a license.
+- [ ] Publish the validated revision through Workbench and verify the live listing.
+  [Workshop draft](PhysicsMoorings/README-TECHNICAL.md#workshop-listing)
+
 ### [Rope Ladder](RopeLadder/README.md)
 
 **Remaining**

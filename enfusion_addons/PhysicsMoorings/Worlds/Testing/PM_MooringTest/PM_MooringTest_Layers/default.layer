@@ -1,0 +1,100 @@
+SCR_BaseGameMode PM_GameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ coords 2250 23 6900
+}
+SCR_FactionManager PM_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 2250 23 6900
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+SCR_LoadoutManager PM_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 2250 23 6900
+}
+SCR_SpawnPoint PM_SpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 2250 23 6900
+}
+GenericEntity PM_LightContainer {
+ components {
+  MeshObject "{363B7AA43785941B}" {
+   Object "{C18F31776C072B7D}Assets/Props/Industrial/CargoContainer_01/CargoContainer_01_20ft.xob"
+  }
+  RigidBody "{0E6E59B7C0730587}" {
+   Active AlwaysActive
+   Mass 2200
+   CenterOfMass 0 1 0
+   ModelGeometry 1
+   Static 0
+  }
+  BuoyancyComponent "{8FD1E30F990A42D7}" {
+   Buoyancy 3
+   BuoyancyDepthOffset 1
+   HydrodynamicScaleLinear 4 4 4
+   HydrodynamicScaleAngular 4 4 4
+  }
+  PM_MooringComponent "{BF19618FD3447B5E}" {
+   m_fSlack 0
+   m_bLogLines 1
+   m_SnapEffect PM_BreakEffect "{0B1FD3F50578BACB}" {
+    m_Particle "{66DAEB775AA8CA4C}Particles/Props/Dest_Prop_Metal_Medium.ptc"
+    m_SoundProject "{5B79C73C52E6A74A}Sounds/Destruction/Multiphase/Destruction_Multiphase.acp"
+    m_sSoundEvent "SOUND_MPD_BREAK_METAL_HUGE"
+   }
+  }
+  NwkPhysicsMovementComponent "{74F96A70B9D81CFF}" {
+  }
+  RplComponent "{04F7CA1B455F5708}" {
+  }
+ }
+ coords 1900 -0.8 6850
+ {
+  GenericEntity : "{03C1D7B8946FE2A5}Prefabs/Mooring/PM_MooringPoint.et" {
+    ID "D1784392F7A254D8"
+    components {
+     PM_MooringPointComponent "{2EB7A94683C150DF}" {
+      m_fAnchorAngle 45
+      m_fAnchorDistance 40
+      m_fMouthDistance 0
+      m_vLead 0.371 0 0.928
+     }
+    }
+    coords 1.15 2.5 2.95
+   }
+  GenericEntity : "{03C1D7B8946FE2A5}Prefabs/Mooring/PM_MooringPoint.et" {
+    ID "76552B63D6BC46A4"
+    components {
+     PM_MooringPointComponent "{2EB7A94683C150DF}" {
+      m_fAnchorAngle 45
+      m_fAnchorDistance 40
+      m_fMouthDistance 0
+      m_vLead -0.371 0 0.928
+     }
+    }
+    coords -1.15 2.5 2.95
+   }
+  GenericEntity : "{03C1D7B8946FE2A5}Prefabs/Mooring/PM_MooringPoint.et" {
+    ID "0C08A31AD6DEF59F"
+    components {
+     PM_MooringPointComponent "{2EB7A94683C150DF}" {
+      m_fAnchorAngle 45
+      m_fAnchorDistance 40
+      m_fMouthDistance 0
+      m_vLead -0.371 0 -0.928
+     }
+    }
+    coords -1.15 2.5 -2.95
+   }
+  GenericEntity : "{03C1D7B8946FE2A5}Prefabs/Mooring/PM_MooringPoint.et" {
+    ID "61228BF438128E9A"
+    components {
+     PM_MooringPointComponent "{2EB7A94683C150DF}" {
+      m_fAnchorAngle 45
+      m_fAnchorDistance 40
+      m_fMouthDistance 0
+      m_vLead 0.371 0 -0.928
+     }
+    }
+    coords 1.15 2.5 -2.95
+   }
+ }
+}

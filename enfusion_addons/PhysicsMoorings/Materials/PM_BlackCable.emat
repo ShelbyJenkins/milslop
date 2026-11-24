@@ -1,0 +1,6 @@
+MatPBRBasic : "{19737B87788ABD10}Materials/PM_MooringCable.emat" {
+ Color 0.025 0.027 0.03 1
+ SpecularMul 1
+ RoughnessScale 0.55
+ NormalPower 0.35
+}

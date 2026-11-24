@@ -1,0 +1,16 @@
+GenericEntity {
+ ID "4F82103EFD78C6A9"
+ components {
+  Hierarchy "{CE9B347A46051D2F}" {
+  }
+  MeshObject "{A915EC72FD683B40}" {
+   Object "{536F201D5022B437}Assets/Mooring/PM_CableSocket_S3/PM_CableSocket_S3_P.xob"
+   LODFactors {
+    60 30 12
+   }
+  }
+  PM_MooringSocketComponent "{3BEAD84609F217C5}" {
+   m_bSwivel 1
+  }
+ }
+}

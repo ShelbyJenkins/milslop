@@ -1,0 +1,13 @@
+GameProject {
+ ID "PhysicsMoorings"
+ GUID "DFEBE2D19F584025"
+ TITLE "Physics Moorings"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "69156B5B321244C9"
+ }
+ Configurations {
+  GameProjectConfig PC {}
+  GameProjectConfig HEADLESS {}
+ }
+}

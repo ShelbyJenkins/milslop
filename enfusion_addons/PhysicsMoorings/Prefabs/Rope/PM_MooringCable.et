@@ -1,0 +1,14 @@
+GenericEntity {
+ ID "2601BE77FBD8024E"
+ components {
+  Hierarchy "{432302B69A7A06DD}" {
+  }
+  MeshObject "{E0EC7FDFCDCAADA3}" {
+   Object "{DA706E2684B661DB}Assets/Rope/PM_MooringCableSegment_01/PM_MooringCableSegment_01.xob"
+   LODFactors {
+    1000
+   }
+   PixelSizeScale 10
+  }
+ }
+}

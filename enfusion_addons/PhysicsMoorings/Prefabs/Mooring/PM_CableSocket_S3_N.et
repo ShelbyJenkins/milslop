@@ -1,0 +1,8 @@
+GenericEntity : "{BAE73519480CF26D}Prefabs/Mooring/PM_CableSocket_S3_P.et" {
+ ID "E680C927F4BA103D"
+ components {
+  MeshObject "{A915EC72FD683B40}" {
+   Object "{A2641849237D81DB}Assets/Mooring/PM_CableSocket_S3/PM_CableSocket_S3_N.xob"
+  }
+ }
+}

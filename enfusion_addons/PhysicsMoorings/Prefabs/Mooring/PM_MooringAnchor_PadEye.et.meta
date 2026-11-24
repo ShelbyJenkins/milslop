@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

@@ -1,0 +1,11 @@
+MatPBRBasic {
+ Color 1 1 1 1
+ SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+ CastShadow 1
+ ReceiveShadow 1
+ SpecularMul 1
+ RoughnessScale 1
+ BCRMap "{054875CCC8EA2DE6}Textures/PM_CableSocket_S3_BCR.edds"
+ NormalPower 1
+ NMOMap "{3D90CE5E119D7F78}Textures/PM_CableSocket_S3_NMO.edds"
+}

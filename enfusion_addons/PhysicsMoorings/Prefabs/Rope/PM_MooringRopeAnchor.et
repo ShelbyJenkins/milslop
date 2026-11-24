@@ -1,0 +1,19 @@
+GenericEntity {
+ ID "A08103235A6DAC59"
+ components {
+  PM_LocalRopeComponent "{A69FBA03970EA8E0}" {
+   m_bStraightWhilePinned 1
+   m_fThicknessScale 1
+   m_fVisualSegmentLength 0
+   m_fNodeSpacing 0
+   m_sRopePrefab "{6A9754310C503527}Prefabs/Rope/PM_MooringCable.et"
+   m_sFillerPrefab "{364829D05B91C277}Prefabs/Rope/PM_MooringCableFiller.et"
+   m_fMeshLength 2.44
+   m_fRopeLength 38
+   m_fDamping 0.05
+   m_fRestitution 0
+   m_fGravityScale 0.2
+   m_fBreakTension -1
+  }
+ }
+}

@@ -1,0 +1,60 @@
+MetaFileClass {
+ Name "{AA9754481D3B2A61}Assets/Mooring/PadEye_01/PadEye_01.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6A540E8C6DB6EB47}" {
+     SourceMaterial "Mooring_PadEye_01"
+     AssignedMaterial "{996E31FC92E0AE5F}Materials/Mooring_PadEye_01.emat"
+    }
+   }
+   MeshParams {
+    MeshParam PadEye_01 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_PadEye_01_01 {
+     LayerPreset "PhyCol"
+     SurfaceProperties {
+      "{7898C33735EFBBB0}Common/Materials/Game/Core/default.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_PadEye_01_02 {
+     LayerPreset "PhyCol"
+     SurfaceProperties {
+      "{7898C33735EFBBB0}Common/Materials/Game/Core/default.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{6A540E8C6DB479DA}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Enfusion Blender Tools"
+   ApplicationName "Enfusion Blender FBX Exporter - Validaton: None"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{6A540E8C6DB47AA5}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{6A540E8C6DB47A1D}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{6A540E8C6DB47BC5}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{6A540E8C6DB47B9F}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{6A540E8C6DB47B54}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+ }
+}

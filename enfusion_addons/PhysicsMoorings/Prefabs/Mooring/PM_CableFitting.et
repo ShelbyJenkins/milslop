@@ -1,0 +1,77 @@
+GenericEntity {
+ ID "01F0C03E9CCE4561"
+ components {
+  PM_FittingEditorComponent "{CB0B580210270103}" {}
+  Hierarchy "{8A15F0E6C30B472D}" {}
+  RplComponent "{1E986C791B1C4A2E}" {}
+  PM_AnchorHitboxComponent "{45D4865D3789490F}" {
+   m_vSize 0.5 0.5 0.5
+   m_vCenter 0 0 0
+  }
+  PM_FittingDamageManagerComponent "{5CA1DB6394124411}" {
+   "Additional hit zones" {
+    SCR_HitZone Structure {
+     HZDefault 1
+     MaxHealth 1000
+     "Collision multiplier" 0
+     "Melee multiplier" 0
+     "Kinetic multiplier" 0
+     "Fragmentation multiplier" 0
+     "Incendiary multiplier" 0
+     "Explosive multiplier" 1
+    }
+    SCR_HitZone Anchor {
+     MaxHealth 3000
+     "Collision multiplier" 0
+     "Melee multiplier" 1
+     "Kinetic multiplier" 1
+     "Fragmentation multiplier" 1
+     "Incendiary multiplier" 1
+     "Explosive multiplier" 2.2
+    }
+   }
+   m_sFittingHitZone "Anchor"
+  }
+  ActionsManagerComponent "{6246472D266044A7}" {
+   ActionContexts {
+    UserActionContext "{AD3ED313C2BC4541}" {
+     ContextName "PM_AnchorFitting"
+     UIInfo SCR_ActionContextUIInfo "{6CA09B0662474D46}" {
+      Name "Cable fitting"
+      m_sIconName "repair"
+     }
+     Position PointInfo "{9880D213DA684762}" { Offset 0 0 0 }
+     Radius 0.5
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    PM_DismantleFittingAction "{2ABBA47D492C4D30}" {
+     ParentContextList { "PM_AnchorFitting" }
+     UIInfo SCR_ActionUIInfo "{25F4C364AB184DB7}" { Name "Dismantle cable fitting" }
+     VisibilityRange 3
+     Duration -10
+     PerformPerFrame 1
+     m_eShownInVehicleState NOT_IN_VEHICLE
+    }
+    PM_RepairFittingAction "{A825FBE371BE45AF}" {
+     ParentContextList { "PM_AnchorFitting" }
+     UIInfo SCR_ActionUIInfo "{409C1F7CA9DB4B60}" { Name "Repair cable fitting" }
+     VisibilityRange 3
+     Duration -2.5
+     PerformPerFrame 1
+     m_fRepairStep 0.25
+     m_eShownInVehicleState NOT_IN_VEHICLE
+    }
+    PM_ResetFittingAction "{6D45712635BE4C12}" {
+     ParentContextList { "PM_AnchorFitting" }
+     UIInfo SCR_ActionUIInfo "{53AF1160987949EE}" { Name "Reset cable fitting" }
+     VisibilityRange 3
+     Duration -10
+     PerformPerFrame 1
+     m_eShownInVehicleState NOT_IN_VEHICLE
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{4DB0A598636A4202}Prefabs/Mooring/PM_CableFitting.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

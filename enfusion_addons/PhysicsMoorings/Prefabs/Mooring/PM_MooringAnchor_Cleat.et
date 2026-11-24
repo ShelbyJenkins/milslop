@@ -1,0 +1,29 @@
+GenericEntity : "{1CA8E74369D20B5F}Prefabs/Mooring/PM_MooringAnchor.et" {
+ ID "C7AA91D8AE75421B"
+ components {
+  PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+   m_sLineLabel "cleat"
+   m_TieOffWrap PM_TieOffWrapSettings "{9543A0C6EF862B17}" {
+    m_bEnabled 1
+   }
+  }
+  PM_AnchorHitboxComponent "{0F547EC1CFF8D910}" {
+   m_vSize 0.32 0.12 0.1
+   m_vCenter 0 -0.002 -0.034
+  }
+ }
+ {
+  GenericEntity LinePoint {
+   ID "AD3D7662CE44A105"
+   components {
+    MeshObject "{2BD3FBB54C2C4114}" {
+     Object "{3D61E5B83BFE1141}Assets/Mooring/Cleat_01/Cleat_01.xob"
+    }
+    PM_AnchorHitboxComponent "{45D4865D3789490F}" {
+     m_vSize 0.32 0.12 0.1
+     m_vCenter 0 -0.002 -0.034
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,4 @@
+MatPBRBasic : "{5C1EA7B0D2F44A19}Materials/MooringMetal.emat" {
+ BCRMap "{0507098F051C592D}Textures/Cleat_01_BCR.edds"
+ NMOMap "{3DDFB21DDC6B0BB3}Textures/Cleat_01_NMO.edds"
+}

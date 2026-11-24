@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{414E3FE6D0716400}Prefabs/Rope/PM_MooringRopeAnchor.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

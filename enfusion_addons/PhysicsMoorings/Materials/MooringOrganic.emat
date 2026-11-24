@@ -1,0 +1,9 @@
+MatPBRBasic {
+ Color 1 1 1 1
+ SurfaceProperties "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+ CastShadow 1
+ ReceiveShadow 1
+ MetalnessScale 1
+ RoughnessScale 1
+ DielectricReflectance 0.05
+}

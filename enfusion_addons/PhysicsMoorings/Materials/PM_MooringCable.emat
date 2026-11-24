@@ -1,0 +1,15 @@
+MatPBRBasic {
+ Color 0.32 0.33 0.35 1
+ SurfaceProperties "{7898C33735EFBBB0}Common/Materials/Game/Core/default.gamemat"
+ CastShadow 1
+ ReceiveShadow 1
+ SpecularMul 2.5
+ RoughnessScale 0.9
+ BCRMap "{6D8FCF72B491F7C5}Assets/_SharedData/Fabric/ST_Rope_BW_BCR.edds"
+ NormalPower 1
+ NMOMap "{555774E06DE6A55B}Assets/_SharedData/Fabric/ST_Rope_BW_NMO.edds"
+ GlobalMapsUVTransform MatUVTransform "{715139179AF0B88F}" {
+  TilingU 1
+  TilingV 7.92
+ }
+}

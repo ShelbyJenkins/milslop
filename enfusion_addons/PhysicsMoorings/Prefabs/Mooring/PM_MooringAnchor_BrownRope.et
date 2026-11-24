@@ -1,0 +1,8 @@
+GenericEntity : "{1CA8E74369D20B5F}Prefabs/Mooring/PM_MooringAnchor.et" {
+ ID "E07B963F2CB04B2B"
+ components {
+  PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+   m_CableMaterial "{AFE1718C13734DE4}Materials/PM_BrownRope.emat"
+  }
+ }
+}

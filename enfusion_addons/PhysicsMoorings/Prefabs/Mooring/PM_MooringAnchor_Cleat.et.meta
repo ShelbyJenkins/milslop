@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{59904882C7D84E03}Prefabs/Mooring/PM_MooringAnchor_Cleat.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

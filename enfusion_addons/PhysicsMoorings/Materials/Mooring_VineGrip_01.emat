@@ -1,0 +1,4 @@
+MatPBRBasic : "{E99F85094E52F915}Materials/MooringOrganic.emat" {
+ BCRMap "{0FFBA28C7377E377}Textures/VineGrip_01_BCR.edds"
+ NMOMap "{3723191EAA00B1E9}Textures/VineGrip_01_NMO.edds"
+}

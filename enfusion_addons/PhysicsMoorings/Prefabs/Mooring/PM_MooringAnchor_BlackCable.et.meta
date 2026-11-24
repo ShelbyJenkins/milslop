@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{6477DBBDE17143BC}Prefabs/Mooring/PM_MooringAnchor_BlackCable.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}
