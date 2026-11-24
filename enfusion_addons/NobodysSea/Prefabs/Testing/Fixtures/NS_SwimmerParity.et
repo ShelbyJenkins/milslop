@@ -1,0 +1,52 @@
+GenericEntity {
+ ID "4C61FA9FCE9A90A6"
+ components {
+  Hierarchy "{16A0918B2AEE48A4}" {}
+  RplComponent "{752653F6D1054938}" {
+   Streamable Disabled
+  }
+ }
+ {
+  GenericEntity NS_SwimmerParityController {
+   ID "2720CAD86007A7CE"
+   components {
+    Hierarchy "{E5E78959F708427E}" {}
+    NS_SeaStateComponent "{6A3DF4EBC0E848DB}" {
+     m_iInitialCode 0
+     m_bAutoCycle 0
+     m_aTemplates {
+      NS_SeaStateTemplate "{72429414C0C46467}" {
+       m_iCode 0
+       m_fTransitionSeconds 0
+       m_fHoldSeconds 120
+       m_rSimulationPreset "{505CF84D1B4E49EE}Materials/SeaStates/NS_SeaState0_Simulation.emat"
+       m_rSurfacePreset "{86AB4FF7DF144010}Materials/SeaStates/NS_SeaState0_Surface.emat"
+      }
+      NS_SeaStateTemplate "{FD0CDF7261D40D78}" {
+       m_iCode 6
+       m_fWaveHeight 6.74
+       m_fTransitionSeconds 0
+       m_fHoldSeconds 120
+       m_rSimulationPreset "{A44F483060C647CF}Materials/SeaStates/NS_SeaState6_Simulation.emat"
+       m_rSurfacePreset "{AAF79087F2864AEF}Materials/SeaStates/NS_SeaState6_Surface.emat"
+      }
+     }
+    }
+    NS_CurrentComponent "{74269B3E29A05CFB}" {
+     m_bAffectSwimmingCharacters 1
+    }
+    NS_SwimmerParityTrialComponent "{2C49DB5BDAA2B494}" {
+     m_aStartPositions {
+      1230 0 6894 1230 0 6898 1230 0 6902 1230 0 6906
+     }
+    }
+    RplComponent "{6625F780EC14E8B5}" {
+     "Parent Node From Parent Entity" 0
+     Streamable Disabled
+    }
+   }
+   coords 1232 300 6900
+   Flags 0x400 0
+  }
+ }
+}

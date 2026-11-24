@@ -1,0 +1,27 @@
+GenericEntity {
+ ID "C681E38FB8294101"
+ components {
+  NS_RiverCurrentComponent "{C681E38FB8294102}" {
+   m_bEnabled 1
+   m_sRiverEntityName ""
+   m_bReverseFlow 0
+   m_fRiverSpeed 0.6
+   m_bScaleWithElevation 0
+   m_fMinimumRiverSpeed 0
+   m_fMaximumRiverSpeed 3
+   m_iPushPeriod 4
+   m_bAffectSwimmingCharacters 0
+   m_iSwimmerWaterQueriesPerStep 4
+   m_iInactiveSwimmerChecksPerStep 8
+   m_iCensusBodiesPerStep 32
+   m_fCensusIntervalSeconds 30
+   m_iDryCandidatesPerStep 8
+   m_iInactiveWetChecksPerStep 16
+   m_iWaterQueriesPerStep 8
+  }
+  RplComponent "{C681E38FB8294103}" {
+   Streamable Disabled
+  }
+ }
+ Flags 0x400 0
+}

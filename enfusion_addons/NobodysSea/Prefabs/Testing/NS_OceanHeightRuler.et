@@ -1,0 +1,5 @@
+NS_OceanHeightRulerEntity {
+ m_bEnabled 1
+ m_fLength 100
+ m_fOpacity 0.25
+}

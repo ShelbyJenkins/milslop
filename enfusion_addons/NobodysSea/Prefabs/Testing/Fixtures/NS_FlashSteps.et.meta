@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{DFE2EB994ABD4A73}Prefabs/Testing/Fixtures/NS_FlashSteps.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

@@ -1,0 +1,11 @@
+MetaFileClass {
+ Name "{04F9C26E75764157}UI/Layouts/Testing/NS_LiveSeaHeightOverlay.layout"
+ Configurations {
+  LayoutResourceClass PC {}
+  LayoutResourceClass XBOX_ONE : PC {}
+  LayoutResourceClass XBOX_SERIES : PC {}
+  LayoutResourceClass PS4 : PC {}
+  LayoutResourceClass PS5 : PC {}
+  LayoutResourceClass HEADLESS : PC {}
+ }
+}

@@ -1,0 +1,67 @@
+GenericEntity {
+ ID "934905934A52E02B"
+ components {
+  Hierarchy "{A38D428DBFA744EB}" {}
+  RplComponent "{80BCC414CA734BEF}" {
+   Streamable Disabled
+  }
+ }
+ {
+  GenericEntity NS_CurrentNetworkController {
+   ID "B852B2CF54C62E2E"
+   components {
+    Hierarchy "{33C98B1E57104529}" {}
+    NS_SeaStateComponent "{BEC5F7E68B454518}" {
+     m_iInitialCode 0
+     m_bAutoCycle 0
+     m_aTemplates {
+      NS_SeaStateTemplate "{D92D81C3FA077A11}" {
+       m_iCode 0
+       m_fTransitionSeconds 0
+       m_fHoldSeconds 120
+       m_rSimulationPreset "{505CF84D1B4E49EE}Materials/SeaStates/NS_SeaState0_Simulation.emat"
+       m_rSurfacePreset "{86AB4FF7DF144010}Materials/SeaStates/NS_SeaState0_Surface.emat"
+      }
+     }
+    }
+    NS_CurrentComponent "{D92D81C3FA077A05}" {
+     m_bEnabled 1
+     m_iPushPeriod 16
+     m_iCensusBodiesPerStep 32
+     m_fCensusIntervalSeconds 120
+     m_iWaterQueriesPerStep 8
+    }
+    NS_CurrentNetworkTrialComponent "{D92D81C3FA077A02}" {}
+    RplComponent "{D92D81C3FA077A03}" {
+     "Parent Node From Parent Entity" 0
+     Streamable Disabled
+    }
+   }
+   coords 1232 300 6900
+   Flags 0x400 0
+  }
+  GameEntity NS_SmoothFloater : "{5DE79DB943C1AB08}Prefabs/Props/NS_HeavyFloatSphere.et" {
+   ID "5028DACC9D9ECE5C"
+   components {
+    RplComponent "{A7E13496B0314807}" {
+     Streamable Disabled
+    }
+   }
+   coords 1229.5 -0.2 6900
+  }
+  GenericEntity NS_SmoothReference {
+   ID "AB2D3539C26C0A6B"
+   components {
+    Hierarchy "{722CD26E10864058}" {}
+    MeshObject "{D92D81C3FA075A08}" {
+     Object "{460B761B275F1C18}Assets/Props/Military/Generators/GeneratorFloodlight_01/GeneratorFloodlight_01.xob"
+    }
+    RigidBody "{5872F0EB7DFB5A9D}" {
+     ModelGeometry 1
+     Static 1
+    }
+   }
+   coords 1234 1.1 6902
+  }
+ }
+}

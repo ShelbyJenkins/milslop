@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{737A2E7ACF65433F}Prefabs/Testing/Fixtures/NS_SeaState.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

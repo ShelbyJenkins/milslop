@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "F3A28851582576C5"
+ components {
+  MeshObject "{DCE8BACC9B5246D8}" {
+   Object "{9319355DEE42A340}Assets/Structures/Infrastructure/Naval/Piers/FloatingDock_01/FloatingDock_01.xob"
+  }
+  RigidBody "{4D53F1A553D345AD}" {
+   Static 1
+   ModelGeometry 1
+  }
+ }
+}

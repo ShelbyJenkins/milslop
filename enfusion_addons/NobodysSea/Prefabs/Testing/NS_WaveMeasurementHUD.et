@@ -1,0 +1,16 @@
+GenericEntity {
+ ID "861E3614C4A84976"
+ components {
+  Hierarchy "{2171754312574D05}" {}
+  NS_LiveSeaHeightOverlayComponent "{157C582C91E14476}" {
+   m_bEnabled 1
+   m_vProbeOrigin 430 0 6900
+   m_fProbeSpan 1111
+   m_vWavelengthStart 430 0 6900
+   m_vWavelengthDirection 1 0 0
+   m_fWavelengthLineLength 1500
+   m_fWavelengthSampleSpacing 1
+   m_bLogMeasurements 0
+  }
+ }
+}

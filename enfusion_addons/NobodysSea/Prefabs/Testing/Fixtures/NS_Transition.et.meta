@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{006BE96AEBAA407B}Prefabs/Testing/Fixtures/NS_Transition.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

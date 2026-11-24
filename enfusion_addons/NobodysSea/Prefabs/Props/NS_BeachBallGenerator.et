@@ -1,0 +1,7 @@
+GenericEntity {
+ ID "141F210BAE20A710"
+ components {
+  NS_BeachBallGeneratorComponent "{1BCB90312AB44B8E}" {
+  }
+ }
+}

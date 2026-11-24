@@ -1,0 +1,23 @@
+OceanSimulation {
+ OceanGridSize "512x512"
+ OceanPatchSize 1111
+ OceanAmplitude 0.4
+ OceanGravity 4
+ OceanPerpWaves 0.16
+ OceanPerpWavesPower 16
+ OceanSmallWaveLength 0.122
+ OceanWindSpeed 9.1
+ OceanWindAngle 360
+ GaussParam 1.428
+ GaussInstance 13
+ OceanHeightCorrection 1.16
+ OceanDampeningDepthStart 2.961
+ OceanDampeningDepthEnd 0
+ OceanDampeningDepthExponent 1
+ UseOceanFoam 1
+ OceanFoamTreshold 0.288
+ OceanFoamPower 1.972
+ OceanFoamImmediatePower 0.861
+ OceanFoamDisolve 0.809
+ OceanChoppyParam -0.012
+}

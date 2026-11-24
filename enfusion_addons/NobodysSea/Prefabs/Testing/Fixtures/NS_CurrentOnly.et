@@ -1,0 +1,43 @@
+GenericEntity {
+ ID "49CEFD0A7FF01685"
+ components {
+  Hierarchy "{B869E93A93BF4993}" {}
+  RplComponent "{68A4C246604E4E51}" {
+   Streamable Disabled
+  }
+ }
+ {
+  GenericEntity NS_CurrentOnlyController {
+   ID "69ED8EF556499885"
+   components {
+    Hierarchy "{1EC60BA58CDF46D6}" {}
+    NS_SeaStateComponent "{D92D81C3FA078012}" {
+     m_iInitialCode 3
+     m_bAutoCycle 0
+     m_iWeatherCouplingMode 0
+     m_bWindDrivesCurrent 1
+     m_fCurrentPerWind 0.02
+     m_aTemplates {
+      NS_SeaStateTemplate "{D92D81C3FA078013}" {
+       m_iCode 3
+       m_fWaveHeight 1.232
+       m_fTransitionSeconds 0
+       m_fHoldSeconds 120
+       m_rSimulationPreset "{5DBAD57C181541BD}Materials/SeaStates/NS_SeaState3_Simulation.emat"
+       m_rSurfacePreset "{AB0266F4B5AE4EBF}Materials/SeaStates/NS_SeaState3_Surface.emat"
+      }
+     }
+    }
+    NS_WindCouplingTrialComponent "{D92D81C3FA078014}" {
+     m_bCurrentOnly 1
+    }
+    RplComponent "{D92D81C3FA078015}" {
+     "Parent Node From Parent Entity" 0
+     Streamable Disabled
+    }
+   }
+   coords 1232 2 6900
+   Flags 0x400 0
+  }
+ }
+}

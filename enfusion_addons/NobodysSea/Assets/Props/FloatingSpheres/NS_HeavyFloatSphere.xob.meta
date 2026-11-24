@@ -1,0 +1,50 @@
+MetaFileClass {
+ Name "{3006B83B4B534892}Assets/Props/FloatingSpheres/NS_HeavyFloatSphere.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6A9155A39DABF9FA}" {
+     SourceMaterial "NS_BuoyOrange"
+     AssignedMaterial "{5ABD4C7FAF933554}Assets/Props/FloatingSpheres/Data/NS_BuoyOrange.emat"
+    }
+    MaterialAssignClass "{6A9155A39DABF9B0}" {
+     SourceMaterial "NS_BuoyCharcoal"
+     AssignedMaterial "{41E9CAF1952EF2EE}Assets/Props/FloatingSpheres/Data/NS_BuoyCharcoal.emat"
+    }
+    MaterialAssignClass "{6A9155A39DABF9A3}" {
+     SourceMaterial "NS_BuoyIvory"
+     AssignedMaterial "{5DF344BF6955BDE3}Assets/Props/FloatingSpheres/Data/NS_BuoyIvory.emat"
+    }
+   }
+   MeshParams {
+    MeshParam NS_HeavyFloatSphere {
+    }
+   }
+   GeometryParams {
+    GeometryParam USP_NS_HeavyFloatSphere {
+     LayerPreset "PropFireView"
+     SurfaceProperties {
+      "{DB637BDA606D9117}Common/Materials/FloatingSpheres/NS_BallastShell.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{4D2A51152F8D4DB1}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Enfusion Blender Tools"
+   ApplicationName "Enfusion Blender FBX Exporter - Validaton: Permissive"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{63847DABCAA64CBD}Prefabs/Testing/NS_PerformanceHeavySphere.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

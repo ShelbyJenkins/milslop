@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{99D9ADD1E5DF4AF4}Prefabs/Testing/Fixtures/NS_WeatherModeIndependentWeatherDirection.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

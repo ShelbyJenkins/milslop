@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{C681E38FB8294740}Prefabs/Testing/Fixtures/NS_RiverElevation.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

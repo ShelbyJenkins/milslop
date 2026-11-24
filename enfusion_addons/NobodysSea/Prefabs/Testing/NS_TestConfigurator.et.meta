@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{24A1EC457E014AC7}Prefabs/Testing/NS_TestConfigurator.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{C681E38FB8294720}Prefabs/Testing/Fixtures/NS_RiverSwimmerParity.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

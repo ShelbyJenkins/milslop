@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{41E9CAF1952EF2EE}Assets/Props/FloatingSpheres/Data/NS_BuoyCharcoal.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

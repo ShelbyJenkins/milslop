@@ -1,0 +1,47 @@
+GenericEntity {
+ ID "DAB3C2A7221E60FB"
+ components {
+  Hierarchy "{11B7183650D84E84}" {}
+  RplComponent "{3CE75E0EB3CA4B10}" {
+   Streamable Disabled
+  }
+ }
+ {
+  GenericEntity NS_SeaStateTrialCamera {
+   ID "2458155E8370AEDE"
+   components {
+    Hierarchy "{41D512DA54254327}" {}
+    NS_SeaStateTrialCameraComponent "{A6C0CF505DA14136}" {
+    }
+   }
+   coords 1930 8 6900
+  }
+  GenericEntity NS_SeaStateController : "{43D3EDF0599D456D}Prefabs/NS_SeaStateController.et" {
+   ID "D0A29583346BCBC4"
+   components {
+    RplComponent "{E3795859C2F04655}" {
+     "Parent Node From Parent Entity" 0
+    }
+    Hierarchy "{C326EC27416344FB}" {}
+    NS_CurrentComponent "{C8477C33375A7C1C}" {
+     m_bEnabled 0
+    }
+    NS_SeaStateComponent "{BEC5F7E68B454518}" {
+     m_iInitialCode 8
+     m_bAutoCycle 0
+     m_fTimingScale 1
+     m_iWeatherCouplingMode 0
+     m_bWindDrivesCurrent 0
+    }
+    NS_WaveProbeComponent "{D524C3DC2D8D416B}" {
+     m_sBuoyName "NS_WaveMeasurementFloat"
+    }
+   }
+   coords 1930 2 6900
+  }
+  GameEntity NS_WaveMeasurementFloat : "{5DE79DB943C1AB08}Prefabs/Props/NS_HeavyFloatSphere.et" {
+   ID "6B1F3CD100DE0895"
+   coords 1930 2 6900
+  }
+ }
+}

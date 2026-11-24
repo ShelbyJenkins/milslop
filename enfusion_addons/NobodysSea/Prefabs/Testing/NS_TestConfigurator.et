@@ -1,0 +1,4 @@
+NS_TestConfiguratorEntity {
+ m_Settings NS_TestSettings "{5791B4FD2E9C4887}" : "{7F1D8A3C9042B601}Configs/Testing/NS_TestSettings.conf" {
+ }
+}

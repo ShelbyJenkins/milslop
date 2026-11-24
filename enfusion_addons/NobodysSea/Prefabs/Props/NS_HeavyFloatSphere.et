@@ -1,0 +1,40 @@
+GameEntity : "{635BA10C871CEBD7}Prefabs/Props/NS_BeachBall.et" {
+ ID "A7E13496B0314801"
+ components {
+  MeshObject "{A7E13496B0314802}" {
+   Object "{3006B83B4B534892}Assets/Props/FloatingSpheres/NS_HeavyFloatSphere.xob"
+  }
+  RigidBody "{A7E13496B0314804}" {
+   Active AlwaysActive
+   Mass 80
+   CenterOfMass 0 -0.1 0
+   LinearDamping 0.1
+   AngularDamping 0.15
+  }
+  BuoyancyComponent "{A7E13496B0314805}" {
+   Buoyancy 1
+   BuoyancyApplyDistanceScale 0.8
+   BuoyancyDepthOffset 0
+   HydrodynamicScaleLinear 4 4 4
+   HydrodynamicScaleAngular 3 3 3
+   BoundingBoxScale 0.8 0.7 0.9
+  }
+  NS_BeachBallComponent "{A7E13496B031480E}" {
+   Enabled 0
+  }
+  SCR_EditableEntityComponent "{A7E13496B0314808}" {
+   m_UIInfo SCR_EditableEntityUIInfo "{A7E13496B0314809}" {
+    Name "NS Heavy Floating Sphere"
+    Description "Original 80 cm ballasted test sphere. Mass: 80 kg. Native buoyancy; no wind force."
+    m_Image "{4B42B250602FFB26}UI/Textures/FloatingSpheres/NS_HeavyFloatSphere.edds"
+   }
+  }
+  SCR_PreviewEntityComponent "{A7E13496B031480B}" {
+   m_aEntries {
+    SCR_BasePreviewEntry "{A7E13496B031480C}" {
+     m_Mesh "{3006B83B4B534892}Assets/Props/FloatingSpheres/NS_HeavyFloatSphere.xob"
+    }
+   }
+  }
+ }
+}

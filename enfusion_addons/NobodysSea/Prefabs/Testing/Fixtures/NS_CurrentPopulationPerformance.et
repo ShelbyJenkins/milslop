@@ -1,0 +1,67 @@
+GenericEntity {
+ ID "92F2206DAB03EA62"
+ components {
+  Hierarchy "{45A1C634A48D4D04}" {}
+  RplComponent "{543F69908BFC404B}" {
+   Streamable Disabled
+  }
+  NS_TestPopulationComponent "{2AC35DD3EA1A4C09}" {
+   m_rPrefab "{63847DABCAA64CBD}Prefabs/Testing/NS_PerformanceHeavySphere.et"
+   m_iCount 999
+   m_bPerformanceLayout 1
+  }
+ }
+ {
+  GenericEntity NS_PlayerStand {
+   ID "AC34B87A3E6CCD72"
+   components {
+    Hierarchy "{BDD25A7B4CB141B1}" {}
+    RigidBody "{A9B8E6D413270019}" {
+     Static 1
+     ModelGeometry 0
+     Geometries {
+      PhysicsBoxGeometry NS_StandBox {
+       Extents 4 1 4
+      }
+     }
+    }
+   }
+   coords 2700 30 10300
+  }
+  GenericEntity NS_CurrentPerformanceController {
+   ID "A1F29C8AED77889E"
+   components {
+    Hierarchy "{97A3E51DE0DD4659}" {}
+    NS_SeaStateComponent "{A9B8E6D413270010}" {
+     m_iInitialCode 0
+     m_bAutoCycle 0
+     m_iWeatherCouplingMode 0
+     m_bWindDrivesCurrent 0
+     m_aTemplates {
+      NS_SeaStateTemplate "{A9B8E6D413270011}" {
+       m_iCode 0
+       m_fTransitionSeconds 0
+       m_fHoldSeconds 120
+       m_rSimulationPreset "{505CF84D1B4E49EE}Materials/SeaStates/NS_SeaState0_Simulation.emat"
+       m_rSurfacePreset "{86AB4FF7DF144010}Materials/SeaStates/NS_SeaState0_Surface.emat"
+      }
+     }
+    }
+    NS_PerformanceCurrentComponent "{A9B8E6D413270013}" {
+     m_bEnabled 1
+     m_iPushPeriod 16
+     m_iCensusBodiesPerStep 32
+     m_fCensusIntervalSeconds 120
+     m_iWaterQueriesPerStep 8
+    }
+    NS_CurrentPopulationPerformanceComponent "{A9B8E6D413270014}" {}
+    RplComponent "{A9B8E6D413270015}" {
+     "Parent Node From Parent Entity" 0
+     Streamable Disabled
+    }
+   }
+   coords 2700 300 10300
+   Flags 0x400 0
+  }
+ }
+}

@@ -1,0 +1,8 @@
+// The item component lets the stock garbage item rule collect generated balls.
+GameEntity : "{635BA10C871CEBD7}Prefabs/Props/NS_BeachBall.et" {
+ ID "A7E13496B0314801"
+ components {
+  InventoryItemComponent "{0356294DD31940CB}" {
+  }
+ }
+}

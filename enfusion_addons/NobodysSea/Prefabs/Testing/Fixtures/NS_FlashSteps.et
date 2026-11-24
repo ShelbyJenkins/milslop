@@ -1,0 +1,39 @@
+GenericEntity {
+ ID "B1F160F1579E490B"
+ components {
+  Hierarchy "{18E246930AC04775}" {}
+  RplComponent "{01154253476B4B34}" {
+   Streamable Disabled
+  }
+ }
+ {
+  GenericEntity NS_FlashStepsController : "{43D3EDF0599D456D}Prefabs/NS_SeaStateController.et" {
+   ID "AD98C1EF2B824727"
+   components {
+    RplComponent "{E3795859C2F04655}" {
+     "Parent Node From Parent Entity" 0
+    }
+    Hierarchy "{2E60B557783941B8}" {}
+    NS_SeaStateComponent "{BEC5F7E68B454518}" {
+     m_iInitialCode 3
+     m_fFlashHeightStep 0.5
+     m_fTimingScale 0.1
+     m_aTemplates {
+      NS_SeaStateTemplate "{1CAFEC0436E446B3}" {
+       m_fWaveHeight 1.25
+      }
+      NS_SeaStateTemplate "{F2D2885844DF4B70}" {
+       m_fWaveHeight 2.5
+      }
+      NS_SeaStateTemplate "{88F5C11EEDE3451D}" {
+       m_fWaveHeight 4
+      }
+     }
+    }
+    NS_FlashStepsTrialComponent "{28F4E55F7E4F4720}" {
+    }
+   }
+   coords 1232 2 6900
+  }
+ }
+}

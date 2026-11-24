@@ -1,0 +1,55 @@
+GenericEntity {
+ ID "D7BC397BEF0CF878"
+ components {
+  Hierarchy "{4C9B3C4FC06E4197}" {}
+  RplComponent "{89F6E4F8D9A642FD}" {
+   Streamable Disabled
+  }
+  NS_TestPopulationComponent "{A4285E4CEB484501}" {
+   m_rPrefab "{5DE79DB943C1AB08}Prefabs/Props/NS_HeavyFloatSphere.et"
+  }
+ }
+ {
+  GenericEntity NS_CurrentIntegrationController {
+   ID "B1E56D83E0F5F508"
+   components {
+    Hierarchy "{C9D19A14E7AE4720}" {}
+    NS_SeaStateComponent "{BEC5F7E68B454518}" {
+     m_iInitialCode 0
+     m_bAutoCycle 0
+     m_aTemplates {
+      NS_SeaStateTemplate "{D92D81C3FA076B02}" {
+       m_iCode 0
+       m_fTransitionSeconds 0
+       m_fHoldSeconds 120
+       m_rSimulationPreset "{505CF84D1B4E49EE}Materials/SeaStates/NS_SeaState0_Simulation.emat"
+       m_rSurfacePreset "{86AB4FF7DF144010}Materials/SeaStates/NS_SeaState0_Surface.emat"
+      }
+      NS_SeaStateTemplate "{D92D81C3FA076B03}" {
+       m_iCode 6
+       m_fWaveHeight 6.74
+       m_fTransitionSeconds 0
+       m_fHoldSeconds 120
+       m_rSimulationPreset "{A44F483060C647CF}Materials/SeaStates/NS_SeaState6_Simulation.emat"
+       m_rSurfacePreset "{AAF79087F2864AEF}Materials/SeaStates/NS_SeaState6_Surface.emat"
+      }
+     }
+    }
+    NS_CurrentComponent "{D92D81C3FA076B05}" {
+     m_bEnabled 1
+     m_iPushPeriod 16
+     m_iCensusBodiesPerStep 32
+     m_fCensusIntervalSeconds 120
+     m_iWaterQueriesPerStep 8
+    }
+    NS_CurrentIntegrationTrialComponent "{D92D81C3FA076B04}" {}
+    RplComponent "{D92D81C3FA076B06}" {
+     "Parent Node From Parent Entity" 0
+     Streamable Disabled
+    }
+   }
+   coords 1232 300 6900
+   Flags 0x400 0
+  }
+ }
+}

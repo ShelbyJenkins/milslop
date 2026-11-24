@@ -1,0 +1,39 @@
+GenericEntity {
+ ID "FC8C66DDD2D7DDB2"
+ components {
+  Hierarchy "{749065BA5C974F96}" {}
+  RplComponent "{BFE81CE85A5440D6}" {
+   Streamable Disabled
+  }
+ }
+ {
+  GenericEntity NS_SeaStateController : "{43D3EDF0599D456D}Prefabs/NS_SeaStateController.et" {
+   ID "DE9E0935884EEA23"
+   components {
+    RplComponent "{E3795859C2F04655}" {
+     "Parent Node From Parent Entity" 0
+    }
+    Hierarchy "{F8A4321DFE624441}" {}
+    NS_SeaStateComponent "{BEC5F7E68B454518}" {
+     m_iInitialCode 0
+     m_bAutoCycle 0
+    }
+   }
+   coords 1930 2 6900
+  }
+  GenericEntity NS_MultiplayerTrial {
+   ID "FC5F726A7FD45F1A"
+   components {
+    Hierarchy "{A0155630FC9A48B0}" {}
+    NS_MultiplayerTrialComponent "{B26BFF5CACB94E5D}" {
+    }
+    RplComponent "{AEFF301D52274F4D}" {
+     "Parent Node From Parent Entity" 0
+     Streamable Disabled
+    }
+   }
+   coords 1930 2 6900
+   Flags 0x400 0
+  }
+ }
+}

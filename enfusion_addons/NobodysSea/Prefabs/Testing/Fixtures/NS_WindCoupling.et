@@ -1,0 +1,29 @@
+GenericEntity {
+ ID "43EC3CA54FF4A0CD"
+ components {
+  Hierarchy "{A4D2378A6687428B}" {}
+  RplComponent "{F99277ED02424D62}" {
+   Streamable Disabled
+  }
+ }
+ {
+  GenericEntity NS_WindCouplingController : "{43D3EDF0599D456D}Prefabs/NS_SeaStateController.et" {
+   ID "A8791B0F295C02E6"
+   components {
+    RplComponent "{E3795859C2F04655}" {
+     "Parent Node From Parent Entity" 0
+    }
+    Hierarchy "{F0953762268D4E53}" {}
+    NS_SeaStateComponent "{BEC5F7E68B454518}" {
+     m_iInitialCode 3
+     m_bAutoCycle 0
+     m_iWeatherCouplingMode 1
+     m_bWindDrivesCurrent 1
+     m_fCurrentPerWind 0.02
+    }
+    NS_WindCouplingTrialComponent "{D92D81C3FA078002}" {}
+   }
+   coords 1232 2 6900
+  }
+ }
+}

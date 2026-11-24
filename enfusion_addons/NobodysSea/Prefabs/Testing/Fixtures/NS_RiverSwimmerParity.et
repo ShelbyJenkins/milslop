@@ -1,0 +1,32 @@
+GenericEntity {
+ ID "C681E38FB8294721"
+ components {
+  Hierarchy "{C681E38FB8294722}" {}
+  RplComponent "{C681E38FB8294723}" {
+   Streamable Disabled
+  }
+ }
+ {
+  GenericEntity NS_RiverParityController : "{C681E38FB8294100}Prefabs/NS_RiverCurrentController.et" {
+   ID "C681E38FB8294A01"
+   components {
+    Hierarchy "{C681E38FB8294AA1}" {}
+    NS_RiverCurrentComponent "{C681E38FB8294102}" {
+     m_bAffectSwimmingCharacters 1
+     m_sRiverEntityName "NS_PlaygroundCreek"
+     m_bReverseFlow 1
+     m_fRiverSpeed 0.8
+    }
+    NS_SwimmerParityTrialComponent "{FC4BEF60AE7D4181}" {
+     m_aStartPositions {
+      9368.61 44.5 1909.82
+      9366.79 44.5 1906.82
+      9375.48 44.5 1905.73
+      9373.66 44.5 1902.73
+     }
+    }
+   }
+   coords 9382 300 1900
+  }
+ }
+}

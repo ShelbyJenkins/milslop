@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{B0F6593878EE43DF}Prefabs/Testing/Fixtures/NS_OceanPlayground.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

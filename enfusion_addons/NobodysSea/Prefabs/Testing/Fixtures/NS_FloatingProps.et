@@ -1,0 +1,46 @@
+GenericEntity {
+ ID "FFE1C50057B51061"
+ components {
+  Hierarchy "{00AE522B73AD413D}" {}
+  RplComponent "{B9224FAAFDA64FCB}" {
+   Streamable Disabled
+  }
+ }
+ {
+  GenericEntity NS_FloatingPropsSea : "{AD4A0FB939D24211}Prefabs/NS_SeaState_Independent.et" {
+   ID "A72369BBD32B770E"
+   components {
+    RplComponent "{E3795859C2F04655}" {
+     "Parent Node From Parent Entity" 0
+    }
+    Hierarchy "{C8DE227CA9494508}" {}
+    NS_SeaStateComponent "{BEC5F7E68B454518}" {
+     m_iInitialCode 0
+     m_bAutoCycle 0
+    }
+    NS_FloatingPropsTrialComponent "{A7E13496B0314820}" {}
+   }
+   coords 1232 2 6900
+  }
+  GameEntity NS_LightSphere : "{635BA10C871CEBD7}Prefabs/Props/NS_BeachBall.et" {
+   ID "2EAF049F83AF35C5"
+   components {
+    RplComponent "{A7E13496B0314807}" {
+     "Parent Node From Parent Entity" 0
+     Streamable Disabled
+    }
+   }
+   coords 1230.8 0.25 6900
+  }
+  GameEntity NS_HeavySphere : "{5DE79DB943C1AB08}Prefabs/Props/NS_HeavyFloatSphere.et" {
+   ID "F4E4CBAFE9776687"
+   components {
+    RplComponent "{A7E13496B0314807}" {
+     "Parent Node From Parent Entity" 0
+     Streamable Disabled
+    }
+   }
+   coords 1233.2 0.25 6900
+  }
+ }
+}

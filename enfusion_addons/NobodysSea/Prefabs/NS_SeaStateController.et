@@ -1,0 +1,112 @@
+GenericEntity {
+ ID "4B19FDE4A90C47EE"
+ components {
+  NS_CurrentComponent "{C8477C33375A7C1C}" {
+   m_bEnabled 1
+   m_iPushPeriod 4
+   m_bAffectSwimmingCharacters 1
+   m_iSwimmerWaterQueriesPerStep 4
+   m_iInactiveSwimmerChecksPerStep 8
+   m_iCensusBodiesPerStep 32
+   m_fCensusIntervalSeconds 30
+   m_iDryCandidatesPerStep 8
+   m_iInactiveWetChecksPerStep 16
+   m_iWaterQueriesPerStep 8
+  }
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_bLiveMaterialTuning 0
+   m_iInitialCode 1
+   m_fTimingScale 1
+   m_fMaximumWindSpeed 45.3
+   m_fMaximumAmplitude 0.5
+   m_iWeatherCouplingMode 0
+   m_bWindDrivesCurrent 1
+   m_bWeatherDrivesWaveDirection 1
+   m_aTemplates {
+    NS_SeaStateTemplate "{AE82966B64BA4E6D}" {
+     m_iCode 0
+     m_rSimulationPreset "{505CF84D1B4E49EE}Materials/SeaStates/NS_SeaState0_Simulation.emat"
+     m_rSurfacePreset "{86AB4FF7DF144010}Materials/SeaStates/NS_SeaState0_Surface.emat"
+     m_fTransitionSeconds 60
+     m_fHoldSeconds 120
+    }
+    NS_SeaStateTemplate "{EB66DD51DD0D4205}" {
+     m_iCode 1
+     m_fWaveHeight 0.101
+     m_rSimulationPreset "{B312C75FB7B34106}Materials/SeaStates/NS_SeaState1_Simulation.emat"
+     m_rSurfacePreset "{ECF811F0EB514DA8}Materials/SeaStates/NS_SeaState1_Surface.emat"
+     m_fTransitionSeconds 75
+     m_fHoldSeconds 120
+    }
+    NS_SeaStateTemplate "{641611C50C714C00}" {
+     m_iCode 2
+     m_fWaveHeight 0.70
+     m_rSimulationPreset "{95C4E4F08E9D4472}Materials/SeaStates/NS_SeaState2_Simulation.emat"
+     m_rSurfacePreset "{40157D1F126E4781}Materials/SeaStates/NS_SeaState2_Surface.emat"
+     m_fTransitionSeconds 90
+     m_fHoldSeconds 120
+    }
+    NS_SeaStateTemplate "{1CAFEC0436E446B3}" {
+     m_iCode 3
+     m_fWaveHeight 1.232
+     m_rSimulationPreset "{5DBAD57C181541BD}Materials/SeaStates/NS_SeaState3_Simulation.emat"
+     m_rSurfacePreset "{AB0266F4B5AE4EBF}Materials/SeaStates/NS_SeaState3_Surface.emat"
+     m_fTransitionSeconds 120
+     m_fHoldSeconds 120
+    }
+    NS_SeaStateTemplate "{F2D2885844DF4B70}" {
+     m_iCode 4
+     m_fWaveHeight 2.506
+     m_rSimulationPreset "{7BFB84B139D94A1A}Materials/SeaStates/NS_SeaState4_Simulation.emat"
+     m_rSurfacePreset "{C7785D6C7B8E4801}Materials/SeaStates/NS_SeaState4_Surface.emat"
+     m_fTransitionSeconds 150
+     m_fHoldSeconds 150
+    }
+    NS_SeaStateTemplate "{88F5C11EEDE3451D}" {
+     m_iCode 5
+     m_fWaveHeight 4.31
+     m_rSimulationPreset "{E3B8014C5A7F4992}Materials/SeaStates/NS_SeaState5_Simulation.emat"
+     m_rSurfacePreset "{66AB7E3E1B134240}Materials/SeaStates/NS_SeaState5_Surface.emat"
+     m_fTransitionSeconds 180
+     m_fHoldSeconds 180
+    }
+    NS_SeaStateTemplate "{5962B1587E3B423E}" {
+     m_iCode 6
+     m_fWaveHeight 6.74
+     m_rSimulationPreset "{A44F483060C647CF}Materials/SeaStates/NS_SeaState6_Simulation.emat"
+     m_rSurfacePreset "{AAF79087F2864AEF}Materials/SeaStates/NS_SeaState6_Surface.emat"
+     m_fTransitionSeconds 210
+     m_fHoldSeconds 210
+    }
+    NS_SeaStateTemplate "{9D72418B0AAE4C71}" {
+     m_iCode 7
+     m_fWaveHeight 10.49
+     m_rSimulationPreset "{93A795A67C3A4FD1}Materials/SeaStates/NS_SeaState7_Simulation.emat"
+     m_rSurfacePreset "{74B672C5F1BC4F8A}Materials/SeaStates/NS_SeaState7_Surface.emat"
+     m_fTransitionSeconds 240
+     m_fHoldSeconds 240
+    }
+    NS_SeaStateTemplate "{A4D1E7C9932B4F86}" {
+     m_iCode 8
+     m_fWaveHeight 14.06
+     m_rSimulationPreset "{64356794CE5D4378}Materials/SeaStates/NS_SeaState8_Simulation.emat"
+     m_rSurfacePreset "{5E276A1739114CFC}Materials/SeaStates/NS_SeaState8_Surface.emat"
+     m_fTransitionSeconds 270
+     m_fHoldSeconds 270
+    }
+    NS_SeaStateTemplate "{51D9EF73BA3068B0}" {
+     m_iCode 9
+     m_fWaveHeight 34
+     m_rSimulationPreset "{4F3D91D85672D52F}Materials/SeaStates/NS_SeaState9_Simulation.emat"
+     m_rSurfacePreset "{AC48C4393013B088}Materials/SeaStates/NS_SeaState9_Surface.emat"
+     m_fTransitionSeconds 300
+     m_fHoldSeconds 300
+    }
+   }
+  }
+  RplComponent "{E3795859C2F04655}" {
+   Streamable Disabled
+  }
+ }
+ Flags 0x400 0
+}

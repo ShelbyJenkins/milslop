@@ -1,0 +1,14 @@
+GameProject {
+ ID "NobodysSea"
+ GUID "B2FC35E0102E446D"
+ TITLE "Nobody's Sea"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

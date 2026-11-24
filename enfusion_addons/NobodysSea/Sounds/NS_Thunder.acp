@@ -1,0 +1,102 @@
+AudioClass {
+ sounds {
+  SoundClass "2057" {
+   id 2057
+   name "SOUND_NS_THUNDER"
+   version 5
+   tl 128 0
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "1028:65" {
+       id 1028
+       port 65
+      }
+     }
+    }
+   }
+   outState 3083
+   outStatePort 79879
+  }
+ }
+ mixers {
+  MixerClass "3083" {
+   id 3083
+   name "OutputState"
+   version 4
+   tl 336 0
+   res "{B764D803219C775E}Sounds/FinalMix.afm"
+   ins {
+    ConnectionsClass "con:79879" {
+     id 79879
+     links {
+      ConnectionClass "2057:65" {
+       id 2057
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    8192 0
+   }
+   inputs {
+    "WPN_Handling" "WPN_Shots" "WPN_Explosions" "WNP_BulletHits" "CHAR" "ENV_AMB_2D" "VEH_Animations" "Impacts" "Dialog" "ENV_Doors" "VEH_Engine" "VEH_Tires" "VON" "SFX" "SFX_Reverb_OBSOLETE" "VON_Reverb_Small" "Dialog_Reverb" "Impacts_EXT" "ENV_AMB_3D" "WPN_SonicCracks" "CHAR_Gear" "PA" "SFX_Reverb_Exterior" "ENV_AMB_3D_Reverb_Exterior" "SFX_Direct" "SFX_Reverb_Small" "SFX_Reverb_Medium" "SFX_Reverb_Large" "WPN_Shots_Player" "Dialog_Reverb_Small" "Dialog_Reverb_Medium" "Dialog_Reverb_Large" "WPN_TravelingProjectile" "Dialog_Delay_Exterior" "SFX_Reverb_InCabin" "VON_Reverb_Medium" "VON_Reverb_Large"
+   }
+   visiblePorts {
+    79879
+   }
+  }
+ }
+ banks_local {
+  BankLocalClass "1028" {
+   id 1028
+   name "Thunder"
+   version 7
+   tl -96 0
+   Volume -4
+   "Volume variance" 2
+   "Pitch variance" 2
+   Samples {
+    AudioBankSampleClass "Environment_Thunder_1.wav" {
+     Filename "{3352A9509C12553F}Sounds/Environment/Ambients2D/Samples/Thunder/Environment_Thunder_1.wav"
+     Probability 100
+     Index 0
+     SampleMetadata ""
+    }
+    AudioBankSampleClass "Environment_Thunder_2.wav" {
+     Filename "{AA4C10C981F564AF}Sounds/Environment/Ambients2D/Samples/Thunder/Environment_Thunder_2.wav"
+     Probability 100
+     Index 1
+     SampleMetadata ""
+    }
+    AudioBankSampleClass "Environment_Thunder_3.wav" {
+     Filename "{DD46784175578BDF}Sounds/Environment/Ambients2D/Samples/Thunder/Environment_Thunder_3.wav"
+     Probability 100
+     Index 2
+     SampleMetadata ""
+    }
+    AudioBankSampleClass "Environment_Thunder_4.wav" {
+     Filename "{DA81821013D1311C}Sounds/Environment/Ambients2D/Samples/Thunder/Environment_Thunder_4.wav"
+     Probability 100
+     Index 3
+     SampleMetadata ""
+    }
+    AudioBankSampleClass "Environment_Thunder_5.wav" {
+     Filename "{AD8BEA98E773DE6C}Sounds/Environment/Ambients2D/Samples/Thunder/Environment_Thunder_5.wav"
+     Probability 100
+     Index 4
+     SampleMetadata ""
+    }
+    AudioBankSampleClass "Environment_Thunder_6.wav" {
+     Filename "{34955301FA94EFFC}Sounds/Environment/Ambients2D/Samples/Thunder/Environment_Thunder_6.wav"
+     Probability 100
+     Index 5
+     SampleMetadata ""
+    }
+   }
+  }
+ }
+ version 2
+}

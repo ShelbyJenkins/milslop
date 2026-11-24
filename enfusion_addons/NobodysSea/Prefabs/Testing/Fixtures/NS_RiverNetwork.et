@@ -1,0 +1,70 @@
+GenericEntity {
+ ID "C681E38FB8294701"
+ components {
+  Hierarchy "{C681E38FB8294702}" {}
+  RplComponent "{C681E38FB8294703}" {
+   Streamable Disabled
+  }
+ }
+ {
+  GenericEntity NS_RiverTrialController : "{C681E38FB8294100}Prefabs/NS_RiverCurrentController.et" {
+   ID "C681E38FB8294801"
+   components {
+    Hierarchy "{C681E38FB82948A1}" {}
+    NS_RiverCurrentComponent "{C681E38FB8294102}" {
+     m_sRiverEntityName "NS_PlaygroundCreek"
+     m_fRiverSpeed 0
+     m_fCensusIntervalSeconds 1
+    }
+    NS_RiverCurrentTrialComponent "{C681E38FB8294201}" {}
+   }
+   coords 9382 300 1900
+  }
+  GenericEntity NS_RiverTrialSecondController : "{C681E38FB8294100}Prefabs/NS_RiverCurrentController.et" {
+   ID "C681E38FB8294802"
+   components {
+    Hierarchy "{C681E38FB82948A2}" {}
+    NS_RiverCurrentComponent "{C681E38FB8294102}" {
+     m_sRiverEntityName "NS_TrialSecondRiver"
+     m_fRiverSpeed 0.35
+    }
+   }
+   coords 9740 300 660
+  }
+  GenericEntity NS_RiverTrialMissingController : "{C681E38FB8294100}Prefabs/NS_RiverCurrentController.et" {
+   ID "C681E38FB8294803"
+   components {
+    Hierarchy "{C681E38FB82948A3}" {}
+    NS_RiverCurrentComponent "{C681E38FB8294102}" {
+     m_sRiverEntityName "NS_TrialDoesNotExist"
+     m_fRiverSpeed 3
+    }
+   }
+   coords 9382 320 1900
+  }
+  GenericEntity NS_RiverTrialOceanController : "{AD4A0FB939D24211}Prefabs/NS_SeaState_Independent.et" {
+   ID "C681E38FB8294804"
+   components {
+    Hierarchy "{C681E38FB82948A4}" {}
+    NS_SeaStateComponent "{BEC5F7E68B454518}" {
+     m_iInitialCode 0
+     m_bWindDrivesCurrent 0
+     m_fIndependentCurrentX 0.8
+    }
+    NS_CurrentComponent "{C8477C33375A7C1C}" {
+     m_fCensusIntervalSeconds 1
+    }
+   }
+   coords 9382 310 1900
+  }
+  GameEntity NS_SmoothFloater : "{5DE79DB943C1AB08}Prefabs/Props/NS_HeavyFloatSphere.et" {
+   ID "C681E38FB8294805"
+   components {
+    RplComponent "{A7E13496B0314807}" {
+     Streamable Disabled
+    }
+   }
+   coords 9382.135 44.15 1899.973
+  }
+ }
+}

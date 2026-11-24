@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{2CC7E2544C4F44E0}Prefabs/Testing/Fixtures/NS_CurrentOnly.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

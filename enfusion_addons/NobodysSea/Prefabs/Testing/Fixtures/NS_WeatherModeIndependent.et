@@ -1,0 +1,47 @@
+GenericEntity {
+ ID "C2257E9389C4F500"
+ components {
+  Hierarchy "{17AFE3585A324A82}" {}
+  RplComponent "{30AB2D72640A441F}" {
+   Streamable Disabled
+  }
+ }
+ {
+  GenericEntity NS_WeatherModeController : "{AD4A0FB939D24211}Prefabs/NS_SeaState_Independent.et" {
+   ID "B6F66621A7BDA29E"
+   components {
+    RplComponent "{E3795859C2F04655}" {
+     "Parent Node From Parent Entity" 0
+    }
+    Hierarchy "{3704A80112CA4072}" {}
+    NS_SeaStateComponent "{BEC5F7E68B454518}" {
+     m_iInitialCode 3
+     m_bAutoCycle 1
+     m_bWindDrivesCurrent 0
+     m_fIndependentCurrentX 0.3
+     m_fIndependentCurrentZ 0.1
+     m_aTemplates {
+      NS_SeaStateTemplate "{1CAFEC0436E446B3}" {
+       m_iCode 3
+       m_fTransitionSeconds 0
+       m_fHoldSeconds 4
+       m_rSimulationPreset "{5DBAD57C181541BD}Materials/SeaStates/NS_SeaState3_Simulation.emat"
+       m_rSurfacePreset "{AB0266F4B5AE4EBF}Materials/SeaStates/NS_SeaState3_Surface.emat"
+      }
+      NS_SeaStateTemplate "{F2D2885844DF4B70}" {
+       m_iCode 4
+       m_fTransitionSeconds 2
+       m_fHoldSeconds 120
+       m_rSimulationPreset "{7BFB84B139D94A1A}Materials/SeaStates/NS_SeaState4_Simulation.emat"
+       m_rSurfacePreset "{C7785D6C7B8E4801}Materials/SeaStates/NS_SeaState4_Surface.emat"
+      }
+     }
+    }
+    NS_WeatherModeTrialComponent "{A104A26438CE4104}" {
+     m_iExpectedMode 0
+    }
+   }
+   coords 1232 2 6900
+  }
+ }
+}

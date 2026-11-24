@@ -1,0 +1,71 @@
+GenericEntity {
+ ID "B962C13456956DE4"
+ components {
+  Hierarchy "{4D818514975D4B45}" {}
+  RplComponent "{C8B37BA2F98746EC}" {
+   Streamable Disabled
+  }
+ }
+ {
+  GenericEntity NS_SeaStateController {
+   ID "E5799A220BF9C7C0"
+   components {
+    Hierarchy "{1D559022C0EC4B30}" {}
+    NS_SeaStateComponent "{BEC5F7E68B454518}" {
+     m_rSimulationMaterial "{7BFB84B139D94A1A}Materials/SeaStates/NS_SeaState4_Simulation.emat"
+     m_rSurfaceMaterial "{C7785D6C7B8E4801}Materials/SeaStates/NS_SeaState4_Surface.emat"
+     m_iInitialCode 3
+     m_bAutoCycle 1
+     m_fTimingScale 0.1
+     m_fFlashHeightStep 1
+     m_fMaximumWindSpeed 20
+     m_aTemplates {
+      NS_SeaStateTemplate "{C60B643D57AE4163}" {
+       m_iCode 3
+       m_fWaveHeight 1.232
+       m_fTransitionSeconds 120
+       m_fHoldSeconds 120
+       m_rSimulationPreset "{5DBAD57C181541BD}Materials/SeaStates/NS_SeaState3_Simulation.emat"
+       m_rSurfacePreset "{AB0266F4B5AE4EBF}Materials/SeaStates/NS_SeaState3_Surface.emat"
+      }
+      NS_SeaStateTemplate "{85A9730EF8764827}" {
+       m_iCode 4
+       m_fWaveHeight 2.506
+       m_fTransitionSeconds 150
+       m_fHoldSeconds 150
+       m_rSimulationPreset "{7BFB84B139D94A1A}Materials/SeaStates/NS_SeaState4_Simulation.emat"
+       m_rSurfacePreset "{C7785D6C7B8E4801}Materials/SeaStates/NS_SeaState4_Surface.emat"
+      }
+      NS_SeaStateTemplate "{2EB346048233424D}" {
+       m_iCode 0
+       m_fTransitionSeconds 60
+       m_fHoldSeconds 120
+       m_rSimulationPreset "{505CF84D1B4E49EE}Materials/SeaStates/NS_SeaState0_Simulation.emat"
+       m_rSurfacePreset "{86AB4FF7DF144010}Materials/SeaStates/NS_SeaState0_Surface.emat"
+      }
+      NS_SeaStateTemplate "{D2305D04B16F49AF}" {
+       m_iCode 1
+       m_fWaveHeight 0.101
+       m_rSimulationPreset "{B312C75FB7B34106}Materials/SeaStates/NS_SeaState1_Simulation.emat"
+       m_rSurfacePreset "{ECF811F0EB514DA8}Materials/SeaStates/NS_SeaState1_Surface.emat"
+      }
+      NS_SeaStateTemplate "{763CD3175A914BB9}" {
+       m_iCode 2
+       m_fWaveHeight 0.493
+       m_rSimulationPreset "{95C4E4F08E9D4472}Materials/SeaStates/NS_SeaState2_Simulation.emat"
+       m_rSurfacePreset "{40157D1F126E4781}Materials/SeaStates/NS_SeaState2_Surface.emat"
+      }
+     }
+    }
+    NS_TransitionTrialComponent "{A592F1A8896045F0}" {
+    }
+    RplComponent "{4EE99B226D994B47}" {
+     "Parent Node From Parent Entity" 0
+     Streamable Disabled
+    }
+   }
+   coords 1930 2 6900
+   Flags 0x400 0
+  }
+ }
+}

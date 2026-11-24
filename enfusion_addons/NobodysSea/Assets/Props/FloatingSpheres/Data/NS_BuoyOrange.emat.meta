@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5ABD4C7FAF933554}Assets/Props/FloatingSpheres/Data/NS_BuoyOrange.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

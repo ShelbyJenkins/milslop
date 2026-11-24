@@ -1,0 +1,5 @@
+NS_RiverMaskEntity {
+ ID "C681E38FB82946B1"
+ m_sRiverGUID ""
+ m_vOnTheRiver 0 0 0
+}

@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{C681E38FB8294730}Prefabs/Testing/Fixtures/NS_CurrentWetRoster.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

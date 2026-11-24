@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{AE0E5C6F11AC4BA6}Common/Materials/FloatingSpheres/NS_Inflatable.physmat"
+ Configurations {
+  PhysicsMaterialResourceClass PC {
+  }
+  PhysicsMaterialResourceClass XBOX_ONE : PC {
+  }
+  PhysicsMaterialResourceClass XBOX_SERIES : PC {
+  }
+  PhysicsMaterialResourceClass PS4 : PC {
+  }
+  PhysicsMaterialResourceClass PS5 : PC {
+  }
+  PhysicsMaterialResourceClass HEADLESS : PC {
+  }
+ }
+}

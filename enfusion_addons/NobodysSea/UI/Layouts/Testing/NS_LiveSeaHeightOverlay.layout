@@ -1,0 +1,248 @@
+FrameWidgetClass "{156BAD80F460456E}" {
+ Name "WaveMeasurementHUD"
+ Slot FrameWidgetSlot "{F5D0F95D0A7C4C1C}" {
+  Anchor 0 0 1 1
+  OffsetLeft 0
+  OffsetTop 0
+  OffsetRight 0
+  OffsetBottom 0
+ }
+ "Ignore Cursor" 1
+ {
+  SizeLayoutWidgetClass "{1FE6A6B7994A4620}" {
+   Name "PanelSize"
+   "Ignore Cursor" 1
+   Slot FrameWidgetSlot "{54393F18DBEC44CD}" {
+    Anchor 1 0 1 0
+    Alignment 1 0
+    OffsetLeft -24
+    OffsetTop 24
+    SizeToContent 1
+   }
+   AllowWidthOverride 1
+   WidthOverride 1000
+   AllowHeightOverride 1
+   HeightOverride 440
+   {
+    OverlayWidgetClass "{7BFFDA79FC1944CE}" {
+     "Ignore Cursor" 1
+     Slot AlignableSlot "{9C141DF41BD74334}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     {
+      PanelWidgetClass "{75439024E1104DD3}" {
+       "Ignore Cursor" 1
+       Slot OverlayWidgetSlot "{0E2F50D5593448E1}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+       }
+       Color 0.015 0.018 0.025 0.84
+       style blank
+      }
+      VerticalLayoutWidgetClass "{73A241F0A1000001}" {
+       "Ignore Cursor" 1
+       Slot OverlayWidgetSlot "{73A241F0A1000002}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+        Padding 16 12 16 12
+       }
+       {
+        TextWidgetClass "{73A241F010000001}" {
+         Name "Status"
+         "Ignore Cursor" 1
+         Slot LayoutSlot "{3C76F9A3AC324B63}" {
+          HorizontalAlign 3
+          Padding 0 0 0 10
+         }
+         Text "OFFSHORE WAVES"
+         "Font Size" 20
+         "Horizontal Alignment" Left
+         "Vertical Alignment" Top
+         Color 0.92 0.96 1 1
+         FontProperties FontProperties "{73A241F010000003}" {
+          Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+          ShadowSize 1
+          ShadowColor 0 0 0 1
+          ShadowOffset 1 1
+         }
+        }
+        SizeLayoutWidgetClass "{73A241F0A2000001}" {
+         Name "BodySize"
+         "Ignore Cursor" 1
+         Slot LayoutSlot "{73A241F0A2000002}" {
+          HorizontalAlign 3
+         }
+         AllowHeightOverride 1
+         HeightOverride 280
+         {
+          FrameWidgetClass "{73A241F0A2000003}" {
+           "Ignore Cursor" 1
+           Slot AlignableSlot "{73A241F0A2000004}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           {
+            TextWidgetClass "{73A241F000000001}" {
+             Name "Labels"
+             "Ignore Cursor" 1
+             Slot FrameWidgetSlot "{73A241F0A0000002}" {
+              Anchor 0 0 0.3 1
+              OffsetLeft 0
+              OffsetTop 0
+              OffsetRight 0
+              OffsetBottom 0
+             }
+             Text "WINDOW"
+             "Font Size" 20
+             "Horizontal Alignment" Left
+             "Vertical Alignment" Top
+             Color 0.92 0.96 1 1
+             FontProperties FontProperties "{73A241F000000003}" {
+              Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+              ShadowSize 1
+              ShadowColor 0 0 0 1
+              ShadowOffset 1 1
+             }
+            }
+            TextWidgetClass "{73A241F000100001}" {
+             Name "Window30"
+             "Ignore Cursor" 1
+             Slot FrameWidgetSlot "{73A241F0A0010002}" {
+              Anchor 0.3 0 0.44 1
+              OffsetLeft 0
+              OffsetTop 0
+              OffsetRight 0
+              OffsetBottom 0
+             }
+             Text "30 s"
+             "Font Size" 20
+             "Horizontal Alignment" Center
+             "Vertical Alignment" Top
+             Color 0.92 0.96 1 1
+             FontProperties FontProperties "{73A241F000100003}" {
+              Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+              ShadowSize 1
+              ShadowColor 0 0 0 1
+              ShadowOffset 1 1
+             }
+            }
+            TextWidgetClass "{73A241F000200001}" {
+             Name "Window60"
+             "Ignore Cursor" 1
+             Slot FrameWidgetSlot "{73A241F0A0020002}" {
+              Anchor 0.44 0 0.58 1
+              OffsetLeft 0
+              OffsetTop 0
+              OffsetRight 0
+              OffsetBottom 0
+             }
+             Text "60 s"
+             "Font Size" 20
+             "Horizontal Alignment" Center
+             "Vertical Alignment" Top
+             Color 0.92 0.96 1 1
+             FontProperties FontProperties "{73A241F000200003}" {
+              Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+              ShadowSize 1
+              ShadowColor 0 0 0 1
+              ShadowOffset 1 1
+             }
+            }
+            TextWidgetClass "{73A241F000300001}" {
+             Name "Window120"
+             "Ignore Cursor" 1
+             Slot FrameWidgetSlot "{73A241F0A0030002}" {
+              Anchor 0.58 0 0.72 1
+              OffsetLeft 0
+              OffsetTop 0
+              OffsetRight 0
+              OffsetBottom 0
+             }
+             Text "120 s"
+             "Font Size" 20
+             "Horizontal Alignment" Center
+             "Vertical Alignment" Top
+             Color 0.92 0.96 1 1
+             FontProperties FontProperties "{73A241F000300003}" {
+              Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+              ShadowSize 1
+              ShadowColor 0 0 0 1
+              ShadowOffset 1 1
+             }
+            }
+            TextWidgetClass "{73A241F000400001}" {
+             Name "Window180"
+             "Ignore Cursor" 1
+             Slot FrameWidgetSlot "{73A241F0A0040002}" {
+              Anchor 0.72 0 0.86 1
+              OffsetLeft 0
+              OffsetTop 0
+              OffsetRight 0
+              OffsetBottom 0
+             }
+             Text "180 s"
+             "Font Size" 20
+             "Horizontal Alignment" Center
+             "Vertical Alignment" Top
+             Color 0.92 0.96 1 1
+             FontProperties FontProperties "{73A241F000400003}" {
+              Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+              ShadowSize 1
+              ShadowColor 0 0 0 1
+              ShadowOffset 1 1
+             }
+            }
+            TextWidgetClass "{73A241F000500001}" {
+             Name "Window300"
+             "Ignore Cursor" 1
+             Slot FrameWidgetSlot "{73A241F0A0050002}" {
+              Anchor 0.86 0 1 1
+              OffsetLeft 0
+              OffsetTop 0
+              OffsetRight 0
+              OffsetBottom 0
+             }
+             Text "300 s"
+             "Font Size" 20
+             "Horizontal Alignment" Center
+             "Vertical Alignment" Top
+             Color 0.92 0.96 1 1
+             FontProperties FontProperties "{73A241F000500003}" {
+              Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+              ShadowSize 1
+              ShadowColor 0 0 0 1
+              ShadowOffset 1 1
+             }
+            }
+           }
+          }
+         }
+        }
+        TextWidgetClass "{73A241F030000001}" {
+         Name "Footer"
+         "Ignore Cursor" 1
+         Slot LayoutSlot "{73A241F0A3000002}" {
+          HorizontalAlign 3
+          Padding 0 10 0 0
+         }
+         Text "Waiting for offshore samples"
+         "Font Size" 20
+         "Horizontal Alignment" Left
+         "Vertical Alignment" Top
+         Color 0.92 0.96 1 1
+         FontProperties FontProperties "{73A241F030000003}" {
+          Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+          ShadowSize 1
+          ShadowColor 0 0 0 1
+          ShadowOffset 1 1
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

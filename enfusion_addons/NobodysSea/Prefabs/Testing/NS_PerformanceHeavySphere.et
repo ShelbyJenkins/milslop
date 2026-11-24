@@ -1,0 +1,11 @@
+GameEntity : "{5DE79DB943C1AB08}Prefabs/Props/NS_HeavyFloatSphere.et" {
+ ID "A7E13496B0314801"
+ components {
+  NS_TestBodyNameComponent "{560687F6341B4E32}" {}
+  RplComponent "{A7E13496B0314807}" {
+   "Parent Node From Parent Entity" 0
+   Streamable Enabled
+  }
+  NS_PerformanceFloaterComponent "{5C5A786D3B664D4E}" {}
+ }
+}

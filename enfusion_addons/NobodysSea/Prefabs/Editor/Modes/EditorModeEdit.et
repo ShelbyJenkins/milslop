@@ -1,0 +1,11 @@
+// Extend the stock edit-mode registry using its original component ID.
+SCR_EditorModeEntity : "{E56F54E533ACE527}Prefabs/Editor/Modes/EditorModeBase.et" {
+ ID "54F0A77282A3AA3B"
+ components {
+  SCR_PlacingEditorComponent "{5145484399BAA2E7}" {
+   m_Registries {
+    SCR_PlaceableEntitiesRegistry "{A7E13496B0314821}" : "{B353FF01A0261556}Configs/Editor/PlaceableEntities/NS_FloatingSpheres.conf" {}
+   }
+  }
+ }
+}

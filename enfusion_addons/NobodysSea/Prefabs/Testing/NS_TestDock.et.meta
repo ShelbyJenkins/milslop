@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{84E94CD11D654C53}Prefabs/Testing/NS_TestDock.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

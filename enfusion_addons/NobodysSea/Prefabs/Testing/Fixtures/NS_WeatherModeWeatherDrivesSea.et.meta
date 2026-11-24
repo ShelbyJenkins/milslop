@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{598DAD934B6A4254}Prefabs/Testing/Fixtures/NS_WeatherModeWeatherDrivesSea.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

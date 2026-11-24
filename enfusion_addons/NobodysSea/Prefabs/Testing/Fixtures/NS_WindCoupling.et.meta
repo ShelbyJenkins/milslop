@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{CE5E5186C51D41F2}Prefabs/Testing/Fixtures/NS_WindCoupling.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

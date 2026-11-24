@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{C681E38FB8294200}Worlds/Testing/NS_RiverTest/NS_RiverTest.ent"
+ Configurations {
+  ENTResourceClass PC {}
+  ENTResourceClass HEADLESS : PC {}
+ }
+}

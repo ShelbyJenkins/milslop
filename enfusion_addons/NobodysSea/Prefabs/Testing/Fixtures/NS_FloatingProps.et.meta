@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{D0ECAB388CA54FB1}Prefabs/Testing/Fixtures/NS_FloatingProps.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

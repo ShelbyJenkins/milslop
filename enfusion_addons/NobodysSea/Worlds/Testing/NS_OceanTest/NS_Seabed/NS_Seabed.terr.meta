@@ -1,0 +1,20 @@
+MetaFileClass {
+ Name "{E4F908C5DD1F4A21}Worlds/Testing/NS_OceanTest/NS_Seabed/NS_Seabed.terr"
+ Configurations {
+  TerrainResourceClass PC {
+   BlocksPerTile 4
+   TerrainSurfaceBits 8
+   TilesCount 1
+  }
+  TerrainResourceClass HEADLESS : PC {
+  }
+  TerrainResourceClass XBOX_ONE : PC {
+  }
+  TerrainResourceClass XBOX_SERIES : PC {
+  }
+  TerrainResourceClass PS4 : PC {
+  }
+  TerrainResourceClass PS5 : PC {
+  }
+ }
+}

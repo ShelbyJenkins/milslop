@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{B64F1DC133444DC9}Worlds/Testing/NS_OceanTest/NS_OceanTest.ent"
+ Configurations {
+  ENTResourceClass PC {}
+  ENTResourceClass HEADLESS : PC {}
+ }
+}

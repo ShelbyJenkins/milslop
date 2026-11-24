@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{DB5B0C468B6D4D10}Prefabs/Testing/Fixtures/NS_Multiplayer.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

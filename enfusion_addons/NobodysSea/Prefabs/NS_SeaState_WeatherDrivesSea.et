@@ -1,0 +1,10 @@
+GenericEntity : "{43D3EDF0599D456D}Prefabs/NS_SeaStateController.et" {
+ ID "669A5E771EEE4DEA"
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_iWeatherCouplingMode 1
+   m_fIndependentCurrentX 0
+   m_fIndependentCurrentZ 0
+  }
+ }
+}
