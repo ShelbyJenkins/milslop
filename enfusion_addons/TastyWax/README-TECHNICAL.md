@@ -34,13 +34,8 @@ For moving, colliding smoke see [physics puffs](docs/PHYSICS_PUFFS.md).
 
 ## Authoring workflow
 
-Follow the [implementation guide](docs/IMPLEMENTATION_GUIDE.md) to author a
-member composition, generate its palettes, and configure runtime parameters.
-New palettes require the explicit **TastyWax > Generate Chromatic Smoke
-Palettes** action; saving or rebuilding refreshes palettes that already exist.
-Generated PTCs and metadata are tracked resources. Commit changed outputs after
-regeneration; see [generated resource ownership](docs/STATIC_SMOKE_COLOR_SPEC.md#generated-files-are-tracked).
-Restart Workbench when generation introduces new resource names.
+Use the [implementation guide](docs/IMPLEMENTATION_GUIDE.md) to configure a
+smoke source and generate its palettes.
 
 ### Smoke and flare test world
 
@@ -307,34 +302,20 @@ production emitter and palette APIs.
 
 ## Release gate
 
-Run these from the private repository root against the release commit, with the
-Workbench, game `addons` and dedicated-server paths each page names. Every
-runner works in a disposable copy under `tmp/` and leaves the source untouched
-unless given `--apply`.
+Run the checks from the private repository. The validators in
+`EnfusionMods/tools/TastyWax` copy fixtures into a disposable add-on under `tmp/`.
 
-- `EnfusionMods/tools/TastyWax/Validate-TastyWaxSmokeGeneration.py`
-  ([palette definitions](docs/PALETTE_DEFINITIONS.md#validation))
-- `EnfusionMods/tools/TastyWax/Validate-TastyWaxM18.py`
-  ([shared grenade smoke](docs/M18_SMOKE.md#validation))
-- `EnfusionMods/tools/TastyWax/Validate-TastyWaxMortar.py`
-  ([mortar smoke](docs/MORTAR_SMOKE.md#validation-and-authoring))
-- `EnfusionMods/tools/TastyWax/Validate-TastyWaxFlares.py` with `--workbench`
-  ([flares](docs/FLARES.md#implementation-and-validation))
+- [Palette generation](docs/PALETTE_DEFINITIONS.md#validation)
+- [Grenade smoke](docs/M18_SMOKE.md#validation)
+- [Mortar smoke and drops](docs/MORTAR_SMOKE.md#validation-and-authoring)
+- [Flares](docs/FLARES.md#implementation-and-validation)
 
-`Run-MultiplayerValidation.cmd` is the combined runtime check. The same
-dedicated server first runs the M18, mortar smoke, mortar drop and flare native
-cases in sequence, preserving their individual assertions, results and cleanup.
-It then connects a client that equips,
-colors and throws or fires the handheld items through normal input, and
-connects a second client after the effects are running. Both clients open full
-screen and muted; keep the keyboard and mouse idle while it runs, because Freelook drives
-the color picker. All four native cases and all three peers must report their
-checks passed. The native cases remain individually under five minutes; the
-whole session may take longer. Workbench generation/configuration checks remain
-separate. Standalone server modes are diagnostic subsets of this runtime run.
-Rendered appearance
-and audio remain manual, as in the
-[mortar pattern live checks](Worlds/Testing/TW_MortarPatterns/README.md#live-checks).
+`Run-MultiplayerValidation.cmd` runs the M18, mortar, drop, and flare cases on
+a local dedicated server. The first client uses the handheld items through
+normal input. The second joins after the effects are active. All runtime cases
+and all three peers must pass. Leave input idle during a manual run.
+See [mortar pattern live checks](Worlds/Testing/TW_MortarPatterns/README.md#live-checks)
+for rendered effects and audio.
 
 Follow the shared publishing procedure.
 

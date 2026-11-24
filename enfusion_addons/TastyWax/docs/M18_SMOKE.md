@@ -51,7 +51,7 @@ The Near master and its palette stay generated so the
 layer can return. To re-add it, put Near back as the first entry of both
 grenade prefabs' `m_aReferenceParticleEffects`, point their
 `m_rReferenceParticleEffect` back to Near, and set `m_GrenadeSlots` in
-`tests/TW_M18SmokeValidationPlugin.c` to `{0, 1, 2}`.
+`EnfusionMods/tools/TastyWax/tests/TW_M18SmokeValidationPlugin.c` in the private repository to `{0, 1, 2}`.
 
 ## Runtime lifecycle
 

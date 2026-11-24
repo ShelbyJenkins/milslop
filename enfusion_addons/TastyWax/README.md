@@ -27,7 +27,3 @@ Tasty Wax can be used as a dependency. Workbench plugins generate color palettes
 
 REQUIREMENTS
 Arma Reforger only. No other mods are needed.
-
-The source link is omitted because the GitHub repository is private.
-
-<!-- Add the author-selected license and its public terms before publishing. -->
