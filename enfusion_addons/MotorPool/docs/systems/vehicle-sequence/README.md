@@ -31,7 +31,7 @@ course and arrival times. The forecast starts from rest and integrates forward,
 sideways and turning momentum against the authored propulsion and hull drag.
 It includes automatic braking, coasting and pod pivots. Outboard thrust uses RPM
 squared, estimating RPM between the engine's authored idle and maximum;
-arcade thrust remains proportional to throttle. Planned cruise speeds come from
+assisted thrust remains proportional to throttle. Planned cruise speeds come from
 that thrust balanced against drag. Pending Workbench handling values update the
 estimates without reloading scripts.
 
@@ -63,7 +63,7 @@ position and repeats continuously. It requires at least three route points;
 CBM rounds corners using the vessel's radius curve, Boat Navigation's minimum
 **Turn Radius**, and the distance covered during **Look Ahead**, whichever is
 larger. Boats inherit the curve from their production prefab. Navigation and
-preview adjust its turning response for available thrust and arcade handling,
+preview adjust its turning response for available thrust and assisted handling,
 and anticipate the hull's existing yaw momentum. Steering targets remain at
 least half a hull length ahead.
 
@@ -141,7 +141,7 @@ clearance. Author routes and recovery space accordingly.
 CBM's `CBM_Montique_Sequence` example world has four authored boats for arrival,
 timed cutoff, player takeover and timers without navigation. The focused code
 regressions are described in
-CBM-SEQUENCE.
+[CBM-SEQUENCE](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/CatalinaBoatMixer/docs/checks.md#cbm-sequence--sequence-logic).
 
 ## Integration
 

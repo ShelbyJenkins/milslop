@@ -2,9 +2,9 @@
 
 The production prefab is `Prefabs/Vehicles/Boats/Montique/Montique.et`. It inherits Catalina Boat Mixer's shared boat base. The black and navy colorways inherit Montique and set the paint color.
 
-`Missions/Montique_FreeDrive.conf` exposes **Try Montique**. It uses `Worlds/Testing/CBM_Montique_FreeDrive/CBM_Montique_FreeDrive.ent`. The other test worlds cover anchors, handling, flooding, effects and cabin access. The helm integration and sequence regression worlds belong to the Arcade development project.
+`Missions/Montique_FreeDrive.conf` exposes **Try Montique**. It uses `Worlds/Testing/CBM_Montique_FreeDrive/CBM_Montique_FreeDrive.ent`. The other test worlds cover anchors, handling, flooding, effects and cabin access. The helm integration and sequence regression worlds belong to the Mil Slop development project.
 
-The Blender sources and export tools are maintained in the Arcade workspace. See the [asset credits](PROVENANCE.md) before redistributing the boat or its textures.
+The Blender sources and export tools are maintained in the Mil Slop workspace. See the [asset credits](PROVENANCE.md) before redistributing the boat or its textures.
 
 ## Workshop listing
 

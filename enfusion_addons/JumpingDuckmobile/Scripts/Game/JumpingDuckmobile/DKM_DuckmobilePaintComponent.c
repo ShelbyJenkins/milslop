@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/Jumping Duckmobile", description: "Holds the color AA_DuckmobilePaint.emat draws on this Duckmobile or part.")]
+[ComponentEditorProps(category: "GameScripted/Jumping Duckmobile", description: "Holds the color DKM_DuckmobilePaint.emat draws on this Duckmobile or part.")]
 class DKM_DuckmobilePaintComponentClass : ScriptComponentClass {}
 
 // A material reference reads only the entity that draws the mesh, so every
@@ -8,7 +8,7 @@ class DKM_DuckmobilePaintComponent : ScriptComponent
 	[Attribute("1 0.46 0 1", UIWidgets.ColorPicker, "Linear paint color. Painted parts of a vehicle that has this component take the vehicle's color.")]
 	protected ref Color m_PaintColor;
 
-	// Read by AA_DuckmobilePaint.emat.
+	// Read by DKM_DuckmobilePaint.emat.
 	vector m_vPaintColor;
 
 	protected ref Color m_AssignedColor;

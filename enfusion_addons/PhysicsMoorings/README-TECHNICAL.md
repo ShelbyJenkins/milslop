@@ -37,7 +37,7 @@ It has no dependency on Baiae Bridge, Catalina Boat Mixer or Localized Low Gravi
   collision-only, so it draws the replicated pose. See [cable authoring](docs/cables.md).
 
 Configure settings in Workbench. Preserve inherited nested block IDs when
-overriding prefabs. Asset sources
+overriding prefabs. [Asset sources](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/PhysicsMoorings/tools/source-assets/README.md)
 contains the Blender masters; [NOTICE](NOTICE.md) records attribution and permissions.
 Boat-mounted fittings must first be selected in the hierarchy before they can be
 selected in the scene. Their placement and settings remain editable on the placed boat.
@@ -58,7 +58,7 @@ pilots for occupied boats. Ship the declared dependencies.
 ## Release gate
 
 Open the project or test world with the launchers under
-the private repository's Physics Moorings tools.
+[Mil Slop's Physics Moorings tools](https://github.com/ShelbyJenkins/mil-slop/tree/main/EnfusionMods/PhysicsMoorings/tools).
 
 `Run-MultiplayerValidation.cmd` runs the Physics Moorings integration suite.
 Its success marker is `PM result=PASS`. See the
@@ -78,4 +78,4 @@ Its success marker is `PM result=PASS`. See the
 | License | Pending author selection |
 | Change notes | Initial release with cable restraints, operated boat anchors and repairable mooring fittings. |
 
-Follow the shared publishing procedure.
+Follow the shared [publishing procedure](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/publishing.md).

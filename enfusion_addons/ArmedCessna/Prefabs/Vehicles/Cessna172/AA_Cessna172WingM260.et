@@ -14,7 +14,7 @@ GenericEntity : "{34061D40BE3AC345}Prefabs/Weapons/AircraftWeapons/RocketPods/Po
   }
  }
  {
-  GenericEntity HitBox : "{9834D9B57903FF40}Prefabs/Vehicles/Cessna172/AA_CessnaHitBox.et" {
+  GenericEntity HitBox : "{9834D9B57903FF40}Prefabs/Vehicles/Cessna172/ACS_CessnaHitBox.et" {
    ID "B4BC3745BC486965"
    components {
     ACS_CessnaHitBoxComponent "{041A08E75EECF3C5}" {

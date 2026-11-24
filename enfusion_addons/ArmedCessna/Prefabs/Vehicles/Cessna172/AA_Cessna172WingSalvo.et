@@ -1,4 +1,4 @@
-Turret : "{4FDE40A58D45F146}Prefabs/Vehicles/Cessna172/AA_Cessna172WingGuns.et" {
+Turret : "{4FDE40A58D45F146}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingGuns.et" {
  ID "4B42E71698F5739C"
  components {
   SCR_FireModeManagerComponent "{3A3C85869A968E01}" {

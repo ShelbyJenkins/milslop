@@ -3,11 +3,11 @@
 Placeable sphere and polygon low-gravity zones, with optional current.
 The runtime add-on depends only on Arma Reforger.
 Add this project's existing GUID `922E53352F3F4A35` as a dependency to reuse
-gravity in another project. Arcade Core, Everon and RainbowVeil consume this
+gravity in another project. Mil Slop Core, Everon and RainbowVeil consume this
 project; the gravity prefabs do not require them.
 
-`Prefabs/Gravity` contains `AA_LowGravitySphere.et` and
-`AA_LowGravityPolygon.et`, each with `_Current` and `_Radial` variants.
+`Prefabs/Gravity` contains `LLG_LowGravitySphere.et` and
+`LLG_LowGravityPolygon.et`, each with `_Current` and `_Radial` variants.
 The polygon defines the liftoff region; Blend Distance extends outward around
 its sides, top and bottom without moving that region. Sphere Radius defines
 the outer edge, with its blend inward. Across the blend, gravity fades to
@@ -42,7 +42,7 @@ steps for authored props; ordinary bodies retain the generic field path.
 
 Players, AI and equipment attached beneath them are excluded from these
 gravity-only spheres. Research into native character gravity is in
-native-gravity research. Start a fresh Play
+[native-gravity research](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/LocalizedLowGravity/docs/player-gravity-research.md). Start a fresh Play
 session after recompiling - an old running session can retain the old
 scripts.
 
@@ -51,11 +51,11 @@ hangs at its last position until cleanup.
 
 ## Workbench
 
-Add `LocalizedLowGravity.gproj` in Workbench or use the Arcade project launcher.
-The diagnostic worlds,
-rope sandbox, and
-validation procedures
-are in the private repository.
+Add `LocalizedLowGravity.gproj` in Workbench or use the Mil Slop project launcher.
+The [diagnostic worlds](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/LocalizedLowGravity/TestContent/README.md),
+[rope sandbox](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/LocalizedLowGravity/RopeTest/README.md), and
+[validation procedures](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/LocalizedLowGravity/docs/validation.md)
+are in Mil Slop.
 
 ## Workshop listing
 
@@ -71,4 +71,4 @@ are in the private repository.
 | License | Pending author selection |
 | Change notes | Initial release with sphere and polygon lift zones, current presets, and gravity-only spheres. |
 
-Follow the shared publishing procedure.
+Follow the shared [publishing procedure](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/publishing.md).

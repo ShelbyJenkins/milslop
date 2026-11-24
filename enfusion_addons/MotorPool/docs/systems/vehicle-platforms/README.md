@@ -16,5 +16,5 @@ Pass a surface or its child marker; its root defines the physical platform.
 - `IsOnFoot(character, surface)`: living character outside a compartment,
   with a downward trace hitting the platform.
 
-Landing uses two wheel contacts; takeoff uses one. Arcade's deck finish adds
+Landing uses two wheel contacts; takeoff uses one. Mil Slop's deck finish adds
 its volume and settling duration. CBM owns deck carrying and exit transitions.

@@ -1,6 +1,6 @@
 # Nobody's Sea validation
 
-Rules: validation. Worlds and settings: [test
+Rules: [validation](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/validation.md). Worlds and settings: [test
 configuration](testing.md).
 
 ## NS-SEA-001 — Template transitions

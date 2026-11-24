@@ -1,0 +1,17 @@
+GenericEntity : "{8E035498E9DCD601}Prefabs/Vehicles/Wheeled/UAZ469/VehParts/Roof/UAZ469_roof_assembledducky.et" {
+ ID "4B42E71698F5739C"
+ components {
+  MeshObject "{4B42E716914465B9}" {
+   Materials {
+    MaterialAssignClass "{65E877136EE0D665}" {
+     AssignedMaterial "{7B02C404360ED553}Assets/Vehicles/Duckmobile/Data/DKM_DuckmobilePaint.emat"
+    }
+    MaterialAssignClass "{65E877136EE0D64A}" {
+     AssignedMaterial "{7B02C404360ED553}Assets/Vehicles/Duckmobile/Data/DKM_DuckmobilePaint.emat"
+    }
+   }
+  }
+  DKM_DuckmobilePaintComponent "{92C0C93AA6BBBEC2}" {
+  }
+ }
+}

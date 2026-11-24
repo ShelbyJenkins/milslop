@@ -195,8 +195,8 @@ scans the world for overrides and never learns what the key means. A polygon
 may also carry settings components directly as patches over its Settings
 child. Overrides carry no geometry or runtime adapters.
 
-Arma Arcade uses each matchup entity as its own override host; see
-arena and matchup authoring.
+Mil Slop uses each matchup entity as its own override host; see
+[arena and matchup authoring](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopCore/docs/product/AUTHORING.md).
 
 See [Shared defaults](docs/SHARED_DEFAULTS.md) for the authoring/promotion
 workflow, native array behavior and consumer migration.
@@ -308,7 +308,7 @@ The straight-wall [ball](Worlds/Testing/RV_StraightWallLiftExperiment/README.md)
 [water](Worlds/Testing/RV_StraightWallWaterLiftExperiment/README.md) and
 [vehicle](Worlds/Testing/RV_StraightWallVehicleLiftExperiment/README.md) trials
 provide hands-on force and control checks. The repository's
-`EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1` runs
+[`EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1`](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1) runs
 the eight pass/fail worlds unattended. With no arguments it runs all eight in
 sequence, and `-World` selects one or more by name. It prints one
 `RV_VALIDATION` line per run, two for `RV_CurtainSmokeIntegrationValidation`,
@@ -369,7 +369,7 @@ purpose, which its world table lists. The game client is
 
 Everon performance of the moving straight, static straight and static closed
 walls is RV-PERF-001 in [RainbowVeil validation](docs/validation.md); the
-Everon benchmark runbook
+[Everon benchmark runbook](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopEveron/TestContent/docs/RV_EVERON_BENCHMARK.md)
 runs it.
 
 ## Repository layout
@@ -405,10 +405,10 @@ RainbowVeil/
 
 Aggressive Loitering is the first real consumer. Its typed arena roots are
 RainbowVeil zones; its game mode owns the provider, shared RV runtime entry
-point, and a scenario-local VoroDeploy bridge. `AA_VoroRainbowVeilPlayArea` reads a
+point, and a scenario-local VoroDeploy bridge. `MS_VoroRainbowVeilPlayArea` reads a
 detached provider query for containment, edge distance, boundary samples,
 per-query latching, and snapshot serials;
-`AA_VoroRainbowVeilArenaAuthoringSource` exposes the same registered zone roots.
+`MS_VoroRainbowVeilArenaAuthoringSource` exposes the same registered zone roots.
 Neither adapter contains a second arena boundary, and VoroDeploy does not depend
 on RainbowVeil.
 
@@ -441,7 +441,7 @@ work, see the [RainbowVeil follow-up ledger](docs/OUTSTANDING_AND_DEFERRED.md).
 
 ## Release gate
 
-Run `Run-Validation.cmd` from the private repository's RainbowVeil tools.
+Run `Run-Validation.cmd` from [Mil Slop's RainbowVeil tools](https://github.com/ShelbyJenkins/mil-slop/tree/main/EnfusionMods/RainbowVeil/tools).
 Every run prints `result=pass` on success. See [validation](docs/validation.md)
 for the other checks and [asset credits](NOTICE.md) for the bundled audio.
 
@@ -479,4 +479,4 @@ when regenerating them.
 | License | Pending author selection |
 | Change notes | Initial release with play-area curtains, boundary effects and moving straight walls. |
 
-Follow the shared publishing procedure.
+Follow the shared [publishing procedure](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/publishing.md).

@@ -4,7 +4,7 @@ GenericEntity : "{CF3A7D6CC7189E25}Prefabs/Props/Ramps/AA_WoodenJumpRamp.et" {
   GenericEntity Board_1 {
    ID "6AC94D5261924A9E"
    components {
-    AA_FixedLODComponent "{F44908C93CF6BF44}" {
+    MS_FixedLODComponent "{F44908C93CF6BF44}" {
      m_iLOD 2
     }
     MeshObject "{5872F0EB7FA40561}" {
@@ -23,7 +23,7 @@ GenericEntity : "{CF3A7D6CC7189E25}Prefabs/Props/Ramps/AA_WoodenJumpRamp.et" {
   GenericEntity Board_3 {
    ID "6AC94D52619245CD"
    components {
-    AA_FixedLODComponent "{54A64956C90CD6F5}" {
+    MS_FixedLODComponent "{54A64956C90CD6F5}" {
      m_iLOD 2
     }
     RigidBody "{5872F0EB7DFB5A9D}" {
@@ -34,7 +34,7 @@ GenericEntity : "{CF3A7D6CC7189E25}Prefabs/Props/Ramps/AA_WoodenJumpRamp.et" {
   GenericEntity Board_5 {
    ID "6AC94D52619335E1"
    components {
-    AA_FixedLODComponent "{4EA605AAB8B3462D}" {
+    MS_FixedLODComponent "{4EA605AAB8B3462D}" {
      m_iLOD 2
     }
     RigidBody "{5872F0EB7DFB5A9D}" {

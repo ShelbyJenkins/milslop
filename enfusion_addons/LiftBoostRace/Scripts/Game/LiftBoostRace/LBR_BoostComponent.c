@@ -355,9 +355,9 @@ class LBR_BoostComponent : ScriptComponent
 			acceleration = m_fReverseAcceleration;
 			forward = -forward;
 		}
-		bool arcade = requested && contact && acceleration > 0 && forward.LengthSq() > 0.01;
+		bool assisted = requested && contact && acceleration > 0 && forward.LengthSq() > 0.01;
 		bool engine = simulation.GetThrottle() > 0 && simulation.GetClutch() > 0 && m_fGuardMultiplier > 1;
-		float activeTime = AdvanceBoost(timeSlice, requested && (arcade || engine));
+		float activeTime = AdvanceBoost(timeSlice, requested && (assisted || engine));
 		if (activeTime <= 0)
 		{
 			RestoreEngine();
@@ -367,7 +367,7 @@ class LBR_BoostComponent : ScriptComponent
 		float multiplier = 1 + (m_fGuardMultiplier - 1) * envelope * (activeTime / timeSlice);
 		if (multiplier > 1 || m_bEngineBoosted)
 			SetEngineBoost(simulation, multiplier, efficiency);
-		if (arcade)
+		if (assisted)
 		{
 			forward.Normalize();
 			ApplyWheelBoost(simulation, body, forward, acceleration * activeTime * efficiency, envelope);

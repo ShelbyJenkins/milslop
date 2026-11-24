@@ -4,7 +4,7 @@ Add LocalizedLowGravity (`922E53352F3F4A35`) as a project dependency.
 
 ## Lift zones and current
 
-Place `AA_LowGravitySphere.et` or `AA_LowGravityPolygon.et` from
+Place `LLG_LowGravitySphere.et` or `LLG_LowGravityPolygon.et` from
 `Prefabs/Gravity`. The `_Current` variants add a heading and speed; `_Radial`
 variants flow away from or toward the entity's origin. Tune the zone and flow
 components in Object Properties.
@@ -88,7 +88,7 @@ when an area needs a closed outline and independent height.
 
 ## Check the result
 
-Use the authoring comparison world
+Use the [authoring comparison world](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/LocalizedLowGravity/TestContent/tools/Open-World-LLG_GravityAreaAuthoringTest.cmd)
 for the two placement presets beside an outside control. Its crate-only motion
 probes give each body an initial velocity and report motion; no player input
 driver is installed. Stop/restart Play to reset the fixtures. Drag additional
@@ -97,7 +97,7 @@ The fixtures use modest drop heights; they are not a high-speed collision or
 continuous-collision-detection test.
 
 Check preview updates, duplication, save/reload, entry/exit and disabled areas
-in Workbench. Review LLG-10 for
+in Workbench. Review [LLG-10](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/LocalizedLowGravity/docs/validation.md#llg-10-sphere-prefab-authoring) for
 the current acceptance limits. Trigger discovery is periodic, not query-free;
 very fast complete crossings can be missed. Hosted multiplayer and streamed
 or runtime-spawned area lifecycle remain unaccepted. See

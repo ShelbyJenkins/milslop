@@ -1,0 +1,16 @@
+// Draw the outline on the instance with the Vector Tool (V); the prefab
+// carries no points.
+PolylineShapeEntity {
+ components {
+  SimpleSoundComponent "{7CE1D96DE12B4B6F}" {
+   Filenames {
+    "{8BF703CBBF3244B6}Sounds/LLG_FieldHum.acp"
+   }
+   DistanceManagement 0
+  }
+  LLG_LowGravityPolygonComponent "{B914C5AD3C78E79B}" {
+  }
+ }
+ IsClosed 1
+ LineColor 255 195 80 255
+}

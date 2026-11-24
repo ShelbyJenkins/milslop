@@ -347,10 +347,10 @@ replicates the zone ID and the override key; proxies resolve the key back to
 the entity through `RV_OverrideHostRegistry`, and settings changes publish a
 provider revision for consumers.
 
-ArmaArcadeEveron's arenas are `AA_ArenaEntity` polygons, a subclass of
+MilSlopEveron's arenas are `MS_ArenaEntity` polygons, a subclass of
 `RV_ZonePolygonEntity`, and each matchup beneath an arena is the override host
 for its own matches. See
-arena and matchup authoring.
+[arena and matchup authoring](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopCore/docs/product/AUTHORING.md).
 
 For other consumers, start from `RV_PlayZonePolygon.et` (circle zones are
 `RV_ZoneCircleEntity` placed from the Create tab; no starter prefab ships).

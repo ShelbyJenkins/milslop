@@ -38,4 +38,4 @@ the native simulation and its collision distance limit; using a moving carrier
 is a separate implementation.
 
 Rainbow Veil uses this mode for RGB Plasma; its **Puff Motion** and **Puff
-Light** controls configure the carrier. See Curtain plasma and smoke.
+Light** controls configure the carrier. See [Curtain plasma and smoke](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/RainbowVeil/docs/CURTAIN_SMOKE.md).

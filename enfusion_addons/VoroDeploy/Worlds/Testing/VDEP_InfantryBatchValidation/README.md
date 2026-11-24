@@ -23,7 +23,7 @@ one; that production limit is covered by the geometry validation suite.
 
 1. Open
    `$VoroDeploy:Worlds/Testing/VDEP_InfantryBatchValidation/VDEP_InfantryBatchValidation.ent`
-   in World Editor. Inside the private repository, `Open-World-VDEP_InfantryBatchValidation.cmd`
+   in World Editor. In an Mil Slop checkout, `Open-World-VDEP_InfantryBatchValidation.cmd`
    opens the same world.
 2. Use **Play inside viewport** or **Play in fullscreen**. Wait for the observer
    to spawn. The test starts automatically after the service and observer are
@@ -79,5 +79,5 @@ waiting for a local observer, but the labels and debug arrows are drawn only
 on a graphical host. Remote clients can inspect the replicated bodies.
 
 Human possession, initial camera facing and human/bot batch separation still
-require an attended Aggressive Loitering session. Use AL's zone batch check
+require an attended Aggressive Loitering session. Use [AL's zone batch check](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopCore/docs/AggressiveLoitering/systems/players/endless-respawn/validation.md#al-obs-spawn-batch-zone--zone-settings-govern-real-infantry-batches)
 for those paths. Passing this isolated world does not substitute for that check.

@@ -1,7 +1,7 @@
 # Anchoring boats
 
 `PM_BoatAnchorComponent` adds Lower/Weigh controls to the mooring solver.
-The boat supplies physics, buoyancy and movement replication. CBM Core
+The boat supplies physics, buoyancy and movement replication. [CBM Core](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/CatalinaBoatMixer/README.md)
 supplies boat presets; no extra mooring component is needed on the boat root.
 
 ## Place an operated anchor assembly
@@ -219,5 +219,5 @@ attachments provide yaw lever arms but still permit motion. For a floating dock,
 use Manual points targeting uniquely named `PM_MooringAnchorComponent` children
 on the dock. Breast lines restrain separation/yaw; fore/aft spring lines restrain
 sliding. Dynamic endpoints receive equal opposite forces. A missing marker
-delays setup. Adelaide provides
+delays setup. [Adelaide](https://github.com/ShelbyJenkins/mil-slop/blob/main/ArmaAssets/Adelaide/README.md) provides
 four-anchor integration; use the [boat checks](validation.md#pm-p09-boat-anchors-use-the-dock-runtime).

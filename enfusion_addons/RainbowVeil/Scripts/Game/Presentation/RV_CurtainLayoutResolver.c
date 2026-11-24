@@ -143,7 +143,7 @@ class RV_CurtainLayoutResolver
 		RV_CurtainLayoutResult layout;
 		if (!ValidateAuthoredShape(configuration, shape, layout, failureReason, movingWall))
 			return false;
-		// Arcade validates every zone and matchup at server start, so keep the layout
+		// Mil Slop validates every zone and matchup at server start, so keep the layout
 		// a match will resolve. A straight wall's also depends on its travel and top.
 		if (GetGame().InPlayMode() && !shape.HasOpenBoundary())
 		{

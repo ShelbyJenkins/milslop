@@ -10,13 +10,13 @@ Arma Reforger and [Surface Text](../SurfaceText/README.md).
   direction.
 - `Prefabs/Props/Ramps` contains terrain-fitting duckboard ramps and wooden
   car and boat jump ramps.
-- Tune tire mass and damping on `AA_Tire_BTR70_Realistic.et` and friction in
+- Tune tire mass and damping on `MS_Tire_BTR70_Realistic.et` and friction in
   `Materials/Tires/AA_TireRubber.physmat`. Keep the surface reference in
   `AA_TireRubber.emat` so the engine loads the physics material.
 
 ## Release checks
 
-In a hosted Arma Arcade race, knock a barricade apart. Check the settled
+In a hosted Mil Slop race, knock a barricade apart. Check the settled
 positions on a late-joining client, then check that arena teardown removes all
 parts and the next round restores the barricade. Observe the painted variants,
 loose tire stacks, and ramps in use with a client connected.

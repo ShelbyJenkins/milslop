@@ -11,10 +11,10 @@ swimming ladders and a toolbox stocked with a wrench.
 GUID `2F9D7B2082E0CD14`. It depends on Arma Reforger and
 [Physics Moorings](../PhysicsMoorings/README.md), which brings the
 [PhysicsRope Workshop add-on](https://reforger.armaplatform.com/workshop/69156B5B321244C9-PhysicsRope).
-Use the launchers in the private repository's Baiae Bridge tools. Opening the project builds its local, unversioned `resourceDatabase.rdb`.
+Use the launchers in [Mil Slop's Baiae Bridge tools](https://github.com/ShelbyJenkins/mil-slop/tree/main/EnfusionMods/BaiaeBridge/tools). Opening the project builds its local, unversioned `resourceDatabase.rdb`.
 
-Follow the repository's setup and
-validation rules. Resource paths in
+Follow the repository's [setup](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/setup.md) and
+[validation rules](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/validation.md). Resource paths in
 prefabs and `.meta` files are relative to this project.
 
 ## Placing docks and bridges
@@ -78,7 +78,7 @@ On a dock or shore bridge, set **Starting Health Percent** on
 and applies once on the server after each spawn. Lower values damage the hull
 or deck without changing maximum health or child fitting health; zero destroys
 it. Partial dock hull damage reduces buoyant reserve, letting it settle lower.
-The bridge has no dock flooding component. Refresh the owning Arcade area's
+The bridge has no dock flooding component. Refresh the owning Mil Slop area's
 snapshot after changing the slider, then save before Play.
 
 Under **Starting Mooring Damage** on the same component, select **Break Right
@@ -183,7 +183,7 @@ physics behaviour, interaction reach, seating or multiplayer presentation.
 
 ## Asset sources
 
-Editable models and packed textures live in source assets.
+Editable models and packed textures live in [source assets](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/BaiaeBridge/tools/source-assets/README.md).
 Keep imported FBXs beside their `.xob` and `.meta` files.
 Workbench builds the fitting textures from the BCR and NMO TIFFs in `Textures/`.
 
@@ -206,4 +206,4 @@ Workbench builds the fitting textures from the BCR and NMO TIFFs in `Textures/`.
 | License | Pending author selection |
 | Change notes | Initial release with hinged floating docks, shore bridges, flooding and repairable fittings. |
 
-Follow the shared publishing procedure.
+Follow the shared [publishing procedure](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/publishing.md).

@@ -1,0 +1,12 @@
+GenericEntity {
+ components {
+  SimpleSoundComponent "{D8DF3F7E5427494F}" {
+   Filenames {
+    "{8BF703CBBF3244B6}Sounds/LLG_FieldHum.acp"
+   }
+   DistanceManagement 0
+  }
+  LLG_LowGravitySphereComponent "{08A3C6D3AF2D005A}" {
+  }
+ }
+}

@@ -1,0 +1,6 @@
+GenericEntity : "{1CC1714048E1EBC0}Prefabs/Gravity/LLG_LowGravitySphere.et" {
+ components {
+  LLG_LowGravityCurrentComponent "{9C1132BD39481C73}" {
+  }
+ }
+}

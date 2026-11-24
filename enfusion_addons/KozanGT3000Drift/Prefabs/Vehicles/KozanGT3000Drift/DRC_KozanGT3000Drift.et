@@ -47,7 +47,7 @@ Vehicle : "{4FB22CC502EE0723}Prefabs/Vehicles/Variants/Car80s_Vehicle_White.et" 
   MeshObject "{51DAA09FEFBFC0E7}" {
    Materials {
     MaterialAssignClass "{392F77367550E93C}" {
-     AssignedMaterial "{262085DC0665EB5B}Assets/Vehicles/SportsCoupe/Data/AA_SportsCoupeBody.emat"
+     AssignedMaterial "{262085DC0665EB5B}Assets/Vehicles/SportsCoupe/Data/DRC_SportsCoupeBody.emat"
     }
    }
   }

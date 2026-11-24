@@ -197,7 +197,7 @@ vehicles streaming in; `SetColor(0)` clears an assignment.
 The base component stores color without changing materials. A vehicle's add-on
 can derive from it and override `ApplyColor(int packedColor)` to apply its
 own material bindings locally, restoring the original appearance at zero, as
-Everon's Cessna
+Everon's [Cessna](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopEveron/docs/DEPENDENCY_COMPATIBILITY.md#cessna)
 does. MotorPool pads need no vehicle-specific rules.
 
 ## Clearance box
@@ -222,7 +222,7 @@ block it, while map-loaded entities, inert bodies, dropped gear, proxies and
 corpses do not. A wreck blocks until the pad deletes it. Place pads clear of
 map objects; terrain under the vehicle is VoroDeploy's ground check. Objects
 created during play block the pad too, fixed ones included, unless the
-consuming mode exempts them: Arma Arcade exempts the fixed scenery an arena
+consuming mode exempts them: Mil Slop exempts the fixed scenery an arena
 rebuilds. A ground pad may sit under a roof or net that clears the vehicle.
 
 ## Spawn areas
@@ -401,10 +401,10 @@ Requests containing player bodies still seat those players normally.
 
 Ordinary ground and water pads also work beneath CBM boats. Their points,
 clearance checks and departure tracking follow the ship; CBM supplies deck
-support and motion handover. See ship motorpool points
+support and motion handover. See [ship motorpool points](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/CatalinaBoatMixer/docs/flight-deck.md#on-demand-motorpool-points)
 for solid-deck and wet-dock authoring.
 
-The test project's MP_PadVehicleSpawn
+The test project's [MP_PadVehicleSpawn](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MotorPool/TestContent/Worlds/Testing/MP_PadVehicleSpawn/README.md)
 is the reference world.
 
 1. Set up a VoroDeploy arena as its [README](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_addons/VoroDeploy/README.md)

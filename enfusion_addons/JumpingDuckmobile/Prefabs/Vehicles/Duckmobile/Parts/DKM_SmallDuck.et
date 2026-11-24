@@ -1,0 +1,16 @@
+GenericEntity : "{8D5A014725703DB1}Meshes/smallDuck.et" {
+ ID "65E8A2D0FD7F0249"
+ components {
+  MeshObject "{65E8A2D0FD7F0241}" {
+   Materials {
+    MaterialAssignClass "{65E8A2D0FD7F0235}" {
+     AssignedMaterial "{7B02C404360ED553}Assets/Vehicles/Duckmobile/Data/DKM_DuckmobilePaint.emat"
+    }
+   }
+  }
+  Hierarchy "{32C9E203B3580700}" {
+  }
+  DKM_DuckmobilePaintComponent "{D5E63D09DCB25E35}" {
+  }
+ }
+}

@@ -92,7 +92,7 @@ the low-gravity work rather than reimplemented. For anything carrying
 vehicle movement keeps a server simulation while the owning client predicts it,
 and an owner-only force is reconciled away by `NwkCarMovement`. That was
 observed live. See the [physics guide](https://github.com/ShelbyJenkins/milslop/blob/9c357a4b7d69d9967b8a9d81fd7f901cb7c64a29/enfusion_addons/LocalizedLowGravity/docs/physics.md) and
-LLG-11. The same rule appears independently in
+[LLG-11](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/LocalizedLowGravity/docs/validation.md#llg-11-authored-body-physics-step). The same rule appears independently in
 `SCR_PushVehicleAction.c:107-108`.
 
 ## Runs

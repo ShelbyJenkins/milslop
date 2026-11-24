@@ -1,5 +1,5 @@
 [ComponentEditorProps(category: "GameScripted/ArcadeTrackProps", description: "Fits hidden wheel ramps over the duckboard's edges.")]
-class AA_DuckboardRampComponentClass : ScriptComponentClass
+class MS_DuckboardRampComponentClass : ScriptComponentClass
 {
 }
 
@@ -16,7 +16,7 @@ class AA_DuckboardRampPiece
 }
 
 //! Raycast wheels stop at a lip of about 10 cm, so a board leaned on a curb still catches them at its ends.
-class AA_DuckboardRampComponent : ScriptComponent
+class MS_DuckboardRampComponent : ScriptComponent
 {
 	[Attribute("0", UIWidgets.CheckBox, "Preview this board's hidden collision pieces and their slopes in the Workbench World Editor.", category: "Debug")]
 	protected bool m_bShowRamps;
@@ -149,7 +149,7 @@ class AA_DuckboardRampComponent : ScriptComponent
 		if (landing < 0)
 		{
 			if (!owner.GetWorld().IsEditMode())
-				Print(string.Format("AA_DuckboardRampComponent: the board at %1 %2 within %3 m past an end, so that end keeps its edge", owner.GetOrigin(), problem, MAXIMUM_LENGTH), LogLevel.WARNING);
+				Print(string.Format("MS_DuckboardRampComponent: the board at %1 %2 within %3 m past an end, so that end keeps its edge", owner.GetOrigin(), problem, MAXIMUM_LENGTH), LogLevel.WARNING);
 			return false;
 		}
 

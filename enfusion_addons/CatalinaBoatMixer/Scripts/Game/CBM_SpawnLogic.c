@@ -175,7 +175,7 @@ class CBM_SpawnMaterializer : VDEP_SpawnMaterializer
 }
 
 // Standalone CBM scenarios use native faction/loadout selection and possession,
-// with the same VoroDeploy placement service used by Arcade.
+// with the same VoroDeploy placement service used by Assisted.
 [BaseContainerProps(category: "Respawn")]
 class CBM_SpawnLogic : SCR_AutoSpawnLogic
 {

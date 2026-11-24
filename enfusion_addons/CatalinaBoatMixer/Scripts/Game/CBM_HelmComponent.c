@@ -15,7 +15,7 @@ class CBM_HelmComponentClass : ScriptComponentClass
 //! stop, so an order of power or rudder wakes it, as the vehicle controller wakes a vehicle for
 //! its captain's throttle or wheel.
 //!
-//! Above handling setting 1 the helm adds arcade thrust, drag and turn wherever the boat is
+//! Above handling setting 1 the helm adds assisted thrust, drag and turn wherever the boat is
 //! simulated, as vanilla vehicle forces do, so a captain and a script see the same handling.
 //!
 //! A boat whose slots hold CBM_OutboardComponent entities is pushed at them instead of at native
@@ -82,40 +82,40 @@ class CBM_HelmComponent : ScriptComponent
 	[Attribute("0", UIWidgets.CheckBox, "Treat this boat and its parts as moving walls for vehicle crash damage. Uses the contacting vehicle's mass and closing speed into the surface, with the same rule on decks, in docks and outside. Off uses stock vehicle collision damage.", category: "Collision Damage")]
 	protected bool m_bSurfaceRelativeCrashDamage;
 
-	[Attribute("1", UIWidgets.Slider, "Handling from realistic to arcade. 1 is the handling the native buoyancy tune gives, 3 the arcade handling the Arcade values give, or Arcade Seconds To Speed and Arcade Turn Scale where those are 0; settings between blend the two.", params: "1 3 0.1")]
+	[Attribute("1", UIWidgets.Slider, "Handling from realistic to assisted. 1 is the handling the native buoyancy tune gives, 3 the assisted handling the Assisted values give, or Assisted Seconds To Speed and Assisted Turn Scale where those are 0; settings between blend the two.", params: "1 3 0.1")]
 	protected float m_fHandling;
 
-	[Attribute("0", UIWidgets.EditBox, "Arcade handling: acceleration at full ahead, m/s2. It replaces the native thrust's at setting 3. 0 keeps the native thrust, or Arcade Seconds To Speed scales it.")]
-	protected float m_fArcadeAhead;
+	[Attribute("0", UIWidgets.EditBox, "Assisted handling: acceleration at full ahead, m/s2. It replaces the native thrust's at setting 3. 0 keeps the native thrust, or Assisted Seconds To Speed scales it.")]
+	protected float m_fAssistedAhead;
 
-	[Attribute("0", UIWidgets.EditBox, "Arcade handling: acceleration at full astern, m/s2. 0 keeps the native thrust, or Arcade Seconds To Speed scales it.")]
-	protected float m_fArcadeAstern;
+	[Attribute("0", UIWidgets.EditBox, "Assisted handling: acceleration at full astern, m/s2. 0 keeps the native thrust, or Assisted Seconds To Speed scales it.")]
+	protected float m_fAssistedAstern;
 
-	[Attribute("0", UIWidgets.EditBox, "Arcade handling: hull drag per metre; the deceleration in m/s2 is this times the speed squared. It replaces the native drag along the hull at setting 3. 0 keeps the native drag, or Arcade Seconds To Speed scales it.")]
-	protected float m_fArcadeQuadraticDrag;
+	[Attribute("0", UIWidgets.EditBox, "Assisted handling: hull drag per metre; the deceleration in m/s2 is this times the speed squared. It replaces the native drag along the hull at setting 3. 0 keeps the native drag, or Assisted Seconds To Speed scales it.")]
+	protected float m_fAssistedQuadraticDrag;
 
-	[Attribute("0", UIWidgets.EditBox, "Arcade handling: hull drag per second; the deceleration in m/s2 is this times the speed. It replaces Measured Linear Drag at setting 3. 0 keeps that, or Arcade Seconds To Speed scales it.")]
-	protected float m_fArcadeLinearDrag;
+	[Attribute("0", UIWidgets.EditBox, "Assisted handling: hull drag per second; the deceleration in m/s2 is this times the speed. It replaces Measured Linear Drag at setting 3. 0 keeps that, or Assisted Seconds To Speed scales it.")]
+	protected float m_fAssistedLinearDrag;
 
-	[Attribute("0", UIWidgets.EditBox, "Arcade handling: yaw acceleration added at full rudder, in rad/s2 per m/s of speed ahead, which tightens the native turning circle. 0 takes it from Arcade Turn Scale.")]
-	protected float m_fArcadeTurn;
+	[Attribute("0", UIWidgets.EditBox, "Assisted handling: yaw acceleration added at full rudder, in rad/s2 per m/s of speed ahead, which tightens the native turning circle. 0 takes it from Assisted Turn Scale.")]
+	protected float m_fAssistedTurn;
 
-	[Attribute("0", UIWidgets.EditBox, "Arcade handling where the Arcade thrust and drag values are 0: seconds from rest to 90% of top speed at setting 3. The native thrust ahead and astern and the measured drag along the hull are all scaled by the factor that gets there, so the top speed stays the native one and the boat stops as many times sooner. The native push follows the propeller's spin-up, which adds to the time. Needs Measured Quadratic Drag. 0 keeps the native thrust and drag.", params: "0 600 0.1")]
-	protected float m_fArcadeSecondsToSpeed;
+	[Attribute("0", UIWidgets.EditBox, "Assisted handling where the Assisted thrust and drag values are 0: seconds from rest to 90% of top speed at setting 3. The native thrust ahead and astern and the measured drag along the hull are all scaled by the factor that gets there, so the top speed stays the native one and the boat stops as many times sooner. The native push follows the propeller's spin-up, which adds to the time. Needs Measured Quadratic Drag. 0 keeps the native thrust and drag.", params: "0 600 0.1")]
+	protected float m_fAssistedSecondsToSpeed;
 
-	[Attribute("1", UIWidgets.EditBox, "Arcade handling where Arcade Turn is 0: how many times tighter than the native turning circle the boat turns ahead at setting 3. Its yaw is brought up to its speed over a turning radius of Measured Turn Radius divided by this, in proportion to the rudder. Needs Measured Turn Radius. 1 keeps the native turn.", params: "1 10 0.1")]
-	protected float m_fArcadeTurnScale;
+	[Attribute("1", UIWidgets.EditBox, "Assisted handling where Assisted Turn is 0: how many times tighter than the native turning circle the boat turns ahead at setting 3. Its yaw is brought up to its speed over a turning radius of Measured Turn Radius divided by this, in proportion to the rudder. Needs Measured Turn Radius. 1 keeps the native turn.", params: "1 10 0.1")]
+	protected float m_fAssistedTurnScale;
 
-	[Attribute("0", UIWidgets.EditBox, "Native drag along the hull per metre, measured by measure_arcade.py in the boat's calm driving trials; the deceleration in m/s2 is this times the speed squared. 0 uses the estimate from HydrodynamicScaleLinear z, which fits the HMAS Adelaide.", params: "0 inf 0.0001", precision: 5)]
+	[Attribute("0", UIWidgets.EditBox, "Native drag along the hull per metre, measured by measure_handling.py in the boat's calm driving trials; the deceleration in m/s2 is this times the speed squared. 0 uses the estimate from HydrodynamicScaleLinear z, which fits the HMAS Adelaide.", params: "0 inf 0.0001", precision: 5)]
 	protected float m_fMeasuredQuadraticDrag;
 
-	[Attribute("0", UIWidgets.EditBox, "Native drag along the hull per second, measured by measure_arcade.py; the deceleration in m/s2 is this times the speed.", params: "0 inf 0.0001", precision: 5)]
+	[Attribute("0", UIWidgets.EditBox, "Native drag along the hull per second, measured by measure_handling.py; the deceleration in m/s2 is this times the speed.", params: "0 inf 0.0001", precision: 5)]
 	protected float m_fMeasuredLinearDrag;
 
-	[Attribute("0", UIWidgets.EditBox, "Native turning radius at full ahead and full rudder, in metres, measured by measure_arcade.py in the driving trials' turn.", params: "0 inf 0.01")]
+	[Attribute("0", UIWidgets.EditBox, "Native turning radius at full ahead and full rudder, in metres, measured by measure_handling.py in the driving trials' turn.", params: "0 inf 0.01")]
 	protected float m_fMeasuredTurnRadius;
 
-	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Boat-supplied native full-steering turning radius. X is speed in km/h; Y is radius in metres. Arcade handling adjusts this response. Instances inherit their vessel's curve; pivoting is separate.", params: "type=Linear, ends=OpenFlat, paramRange=0 100, valueRange=0 10000", category: "Navigation")]
+	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Boat-supplied native full-steering turning radius. X is speed in km/h; Y is radius in metres. Assisted handling adjusts this response. Instances inherit their vessel's curve; pivoting is separate.", params: "type=Linear, ends=OpenFlat, paramRange=0 100, valueRange=0 10000", category: "Navigation")]
 	protected ref CurveFloat m_TurnRadiusBySpeed;
 
 	[Attribute("0", UIWidgets.EditBox, "Hull drag per metre added while the boat moves astern, at every handling setting; the deceleration in m/s2 is this times the speed astern squared. A square transom ploughs where a bow parts the water, and the native drag along the hull is the same both ways, so this lets a boat push hard astern and still top out at a low speed.", params: "0 10 0.0001", precision: 4)]
@@ -164,7 +164,7 @@ class CBM_HelmComponent : ScriptComponent
 	static const float PUSH_SHARE_INTERVAL = 0.1;
 	//! Sternway, m/s, at which the astern yaw relief is whole.
 	static const float ASTERN_RELIEF_SPEED = 1;
-	//! Seconds Arcade Turn Scale takes to ease the yaw it holds from rest up to its turn.
+	//! Seconds Assisted Turn Scale takes to ease the yaw it holds from rest up to its turn.
 	static const float TURN_IN_SECONDS = 1;
 	//! Seconds the boat carries a character put on it whom the deck link has not taken.
 	static const float BOARDING_SECONDS = 1;
@@ -255,7 +255,7 @@ class CBM_HelmComponent : ScriptComponent
 	protected float m_fAddedAstern;
 	protected float m_fAddedQuadraticDrag;
 	protected float m_fAddedLinearDrag;
-	//! Whether setting 3 turns the boat over Measured Turn Radius scaled by Arcade Turn Scale.
+	//! Whether setting 3 turns the boat over Measured Turn Radius scaled by Assisted Turn Scale.
 	protected bool m_bScaledTurn;
 	//! Yaw rate the scaled turn holds the boat to, rad/s, eased toward its turn over TURN_IN_SECONDS.
 	protected float m_fScaledYawRate;
@@ -493,11 +493,11 @@ class CBM_HelmComponent : ScriptComponent
 	//------------------------------------------------------------------------------------------------
 	//! Sets the handling setting on this machine only. It is not replicated: each machine applies
 	//! its own setting where it simulates the boat, so a server call changes a boat no player drives.
-	//! \param handling 1, the native tune, to 3, the arcade handling; clamped to that range
+	//! \param handling 1, the native tune, to 3, the assisted handling; clamped to that range
 	void SetHandling(float handling)
 	{
 		m_fHandling = Math.Clamp(handling, 1, 3);
-		WarnIfNoArcade();
+		WarnIfNoAssisted();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -606,8 +606,8 @@ class CBM_HelmComponent : ScriptComponent
 
 	//------------------------------------------------------------------------------------------------
 	//! Sets what setting 3 adds from the thrust and drag the buoyancy component authors, so the top
-	//! setting stays the arcade handling whatever the native tune. An Arcade value left at 0 keeps
-	//! its native one, scaled by Arcade Seconds To Speed or Arcade Turn Scale where those apply.
+	//! setting stays the assisted handling whatever the native tune. An Assisted value left at 0 keeps
+	//! its native one, scaled by Assisted Seconds To Speed or Assisted Turn Scale where those apply.
 	protected void ReadNativeTune(IEntity owner, bool warn = true)
 	{
 		float thrustAhead;
@@ -673,28 +673,28 @@ class CBM_HelmComponent : ScriptComponent
 
 		float factor = 1;
 		float nativeSeconds = SecondsToSpeed(m_fNativeAhead, quadraticDrag, m_fMeasuredLinearDrag);
-		if (m_fArcadeSecondsToSpeed > 0 && m_fMeasuredQuadraticDrag > 0 && nativeSeconds > 0)
-			factor = nativeSeconds / m_fArcadeSecondsToSpeed;
-		else if (warn && m_fArcadeSecondsToSpeed > 0)
-			Print(string.Format("CBM_HelmComponent: %1 has Arcade Seconds To Speed but no Measured Quadratic Drag or native thrust ahead, so setting 3 keeps its native thrust and drag; measure_arcade.py measures the drag", OwnerLabel()), LogLevel.WARNING);
+		if (m_fAssistedSecondsToSpeed > 0 && m_fMeasuredQuadraticDrag > 0 && nativeSeconds > 0)
+			factor = nativeSeconds / m_fAssistedSecondsToSpeed;
+		else if (warn && m_fAssistedSecondsToSpeed > 0)
+			Print(string.Format("CBM_HelmComponent: %1 has Assisted Seconds To Speed but no Measured Quadratic Drag or native thrust ahead, so setting 3 keeps its native thrust and drag; measure_handling.py measures the drag", OwnerLabel()), LogLevel.WARNING);
 
-		m_fAddedAhead = ArcadeValue(m_fArcadeAhead, m_fNativeAhead, factor) - m_fNativeAhead;
-		m_fAddedAstern = ArcadeValue(m_fArcadeAstern, m_fNativeAstern, factor) - m_fNativeAstern;
-		m_fAddedQuadraticDrag = ArcadeValue(m_fArcadeQuadraticDrag, quadraticDrag, factor) - quadraticDrag;
-		m_fAddedLinearDrag = ArcadeValue(m_fArcadeLinearDrag, m_fMeasuredLinearDrag, factor) - m_fMeasuredLinearDrag;
-		m_bScaledTurn = m_fArcadeTurn == 0 && m_fArcadeTurnScale != 1 && m_fMeasuredTurnRadius > 0;
-		if (warn && m_fArcadeTurn == 0 && m_fArcadeTurnScale != 1 && m_fMeasuredTurnRadius <= 0)
-			Print(string.Format("CBM_HelmComponent: %1 has Arcade Turn Scale but no Measured Turn Radius, so setting 3 keeps its native turn; measure_arcade.py measures it", OwnerLabel()), LogLevel.WARNING);
+		m_fAddedAhead = AssistedValue(m_fAssistedAhead, m_fNativeAhead, factor) - m_fNativeAhead;
+		m_fAddedAstern = AssistedValue(m_fAssistedAstern, m_fNativeAstern, factor) - m_fNativeAstern;
+		m_fAddedQuadraticDrag = AssistedValue(m_fAssistedQuadraticDrag, quadraticDrag, factor) - quadraticDrag;
+		m_fAddedLinearDrag = AssistedValue(m_fAssistedLinearDrag, m_fMeasuredLinearDrag, factor) - m_fMeasuredLinearDrag;
+		m_bScaledTurn = m_fAssistedTurn == 0 && m_fAssistedTurnScale != 1 && m_fMeasuredTurnRadius > 0;
+		if (warn && m_fAssistedTurn == 0 && m_fAssistedTurnScale != 1 && m_fMeasuredTurnRadius <= 0)
+			Print(string.Format("CBM_HelmComponent: %1 has Assisted Turn Scale but no Measured Turn Radius, so setting 3 keeps its native turn; measure_handling.py measures it", OwnerLabel()), LogLevel.WARNING);
 
-		if (warn) WarnIfNoArcade();
+		if (warn) WarnIfNoAssisted();
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The value setting 3 uses: the authored arcade value, or with none the native one times factor.
-	protected static float ArcadeValue(float arcade, float nativeValue, float factor)
+	//! The value setting 3 uses: the authored assisted value, or with none the native one times factor.
+	protected static float AssistedValue(float assisted, float nativeValue, float factor)
 	{
-		if (arcade != 0)
-			return arcade;
+		if (assisted != 0)
+			return assisted;
 
 		return nativeValue * factor;
 	}
@@ -754,13 +754,13 @@ class CBM_HelmComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Logs a warning when the handling setting asks for arcade handling the boat has no values for.
-	protected void WarnIfNoArcade()
+	//! Logs a warning when the handling setting asks for assisted handling the boat has no values for.
+	protected void WarnIfNoAssisted()
 	{
-		if (m_fHandling <= 1 || m_fAddedAhead != 0 || m_fAddedAstern != 0 || m_fAddedQuadraticDrag != 0 || m_fAddedLinearDrag != 0 || m_fArcadeTurn != 0 || m_bScaledTurn)
+		if (m_fHandling <= 1 || m_fAddedAhead != 0 || m_fAddedAstern != 0 || m_fAddedQuadraticDrag != 0 || m_fAddedLinearDrag != 0 || m_fAssistedTurn != 0 || m_bScaledTurn)
 			return;
 
-		Print(string.Format("CBM_HelmComponent: %1 has handling %2 but no arcade values, so it keeps its native handling", OwnerLabel(), m_fHandling), LogLevel.WARNING);
+		Print(string.Format("CBM_HelmComponent: %1 has handling %2 but no assisted values, so it keeps its native handling", OwnerLabel(), m_fHandling), LogLevel.WARNING);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1580,7 +1580,7 @@ class CBM_HelmComponent : ScriptComponent
 	//! pushes by the square of that share. An engine given more than its rated power, as a boost
 	//! gives it, turns past those revs and pushes harder by the same law, and its full revs are
 	//! learned only at its rated power or less. Each push turns with the simulation's steering. Engine
-	//! damage scales the push by the native engine efficiency, as it scales the arcade thrust. Every
+	//! damage scales the push by the native engine efficiency, as it scales the assisted thrust. Every
 	//! outboard also gets its rudder force every step, the coasting rudder's share left by the push,
 	//! and an outboard that is a CBM_PodComponent its half of a pivot while the engine runs with
 	//! neither throttle nor brake ordered.
@@ -1763,9 +1763,9 @@ class CBM_HelmComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Adds the share of the arcade thrust, drag and turn the handling setting asks for, while the
+	//! Adds the share of the assisted thrust, drag and turn the handling setting asks for, while the
 	//! hull is in the water. Thrust follows the simulation's throttle and gear, as the native thrust
-	//! does, and the turn its steering and the speed through the water, as a rudder's does. Arcade
+	//! does, and the turn its steering and the speed through the water, as a rudder's does. Assisted
 	//! Turn Scale instead holds the boat to the yaw of its scaled radius ahead, eased in over
 	//! TURN_IN_SECONDS, never easing a turn the native tune makes tighter.
 	protected void ApplyHandling(CBM_VesselStep step)
@@ -1807,7 +1807,7 @@ class CBM_HelmComponent : ScriptComponent
 		float steering = m_Simulation.GetSteering();
 		if (!m_bScaledTurn)
 		{
-			step.AngularDelta += step.Pose[1] * (blend * m_fArcadeTurn * steering * surge * step.Seconds);
+			step.AngularDelta += step.Pose[1] * (blend * m_fAssistedTurn * steering * surge * step.Seconds);
 			return;
 		}
 
@@ -1818,7 +1818,7 @@ class CBM_HelmComponent : ScriptComponent
 		{
 			vector velocity = step.Velocity;
 			velocity[1] = 0;
-			target = steering * velocity.Length() * (1 + blend * (m_fArcadeTurnScale - 1)) / m_fMeasuredTurnRadius;
+			target = steering * velocity.Length() * (1 + blend * (m_fAssistedTurnScale - 1)) / m_fMeasuredTurnRadius;
 		}
 
 		float most = Math.Max(Math.AbsFloat(target), Math.AbsFloat(m_fScaledYawRate)) * step.Seconds / TURN_IN_SECONDS;
@@ -1899,7 +1899,7 @@ class CBM_HelmComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Full thrust ahead or astern now, m/s2: the native tune's and the handling setting's arcade
+	//! Full thrust ahead or astern now, m/s2: the native tune's and the handling setting's assisted
 	//! share, with the engine's damage where the helm applies it. The native thrust's law ignores it.
 	protected float GetFullThrust(bool ahead)
 	{
@@ -1910,13 +1910,13 @@ class CBM_HelmComponent : ScriptComponent
 		if (m_Damage && m_aOutboards && !m_aOutboards.IsEmpty())
 			tune *= m_Damage.GetEngineEfficiency();
 
-		return tune + GetArcadeThrust(ahead);
+		return tune + GetAssistedThrust(ahead);
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The handling setting's arcade share of the full thrust ahead or astern now, m/s2, with the
+	//! The handling setting's assisted share of the full thrust ahead or astern now, m/s2, with the
 	//! engine's damage. It answers the throttle at once, where the outboards' push follows the revs.
-	protected float GetArcadeThrust(bool ahead)
+	protected float GetAssistedThrust(bool ahead)
 	{
 		float added = m_fAddedAstern;
 		if (ahead)
@@ -1961,16 +1961,16 @@ class CBM_HelmComponent : ScriptComponent
 				BaseContainer component = source.GetComponent(i);
 				if (component.GetClassName() != "CBM_HelmComponent") continue;
 				component.Get("m_fHandling", m_fHandling);
-				component.Get("m_fArcadeAhead", m_fArcadeAhead);
-				component.Get("m_fArcadeAstern", m_fArcadeAstern);
-				component.Get("m_fArcadeQuadraticDrag", m_fArcadeQuadraticDrag);
-				component.Get("m_fArcadeLinearDrag", m_fArcadeLinearDrag);
-				component.Get("m_fArcadeSecondsToSpeed", m_fArcadeSecondsToSpeed);
+				component.Get("m_fAssistedAhead", m_fAssistedAhead);
+				component.Get("m_fAssistedAstern", m_fAssistedAstern);
+				component.Get("m_fAssistedQuadraticDrag", m_fAssistedQuadraticDrag);
+				component.Get("m_fAssistedLinearDrag", m_fAssistedLinearDrag);
+				component.Get("m_fAssistedSecondsToSpeed", m_fAssistedSecondsToSpeed);
 				component.Get("m_fMeasuredQuadraticDrag", m_fMeasuredQuadraticDrag);
 				component.Get("m_fMeasuredLinearDrag", m_fMeasuredLinearDrag);
 				component.Get("m_fMeasuredTurnRadius", m_fMeasuredTurnRadius);
-				component.Get("m_fArcadeTurn", m_fArcadeTurn);
-				component.Get("m_fArcadeTurnScale", m_fArcadeTurnScale);
+				component.Get("m_fAssistedTurn", m_fAssistedTurn);
+				component.Get("m_fAssistedTurnScale", m_fAssistedTurnScale);
 				component.Get("m_fRestYawRelief", m_fRestYawRelief);
 				component.Get("m_fDriftResistance", m_fDriftResistance);
 				component.Get("m_fCoastingRudder", m_fCoastingRudder);
@@ -1997,7 +1997,7 @@ class CBM_HelmComponent : ScriptComponent
 		inputs.Insert(Vector(m_fPropellerSpinUpSeconds, m_fPropellerSpinDownSeconds, m_fHandling));
 		inputs.Insert(Vector(m_fPreviewRevsUp, m_fPreviewRevsDown, m_fNativeTopSpeed));
 		inputs.Insert(Vector(m_fPreviewIdleRevs, m_fPreviewMaxRevs, m_fCoastingRudder));
-		inputs.Insert(Vector(m_fArcadeTurn, m_fArcadeTurnScale, m_bScaledTurn));
+		inputs.Insert(Vector(m_fAssistedTurn, m_fAssistedTurnScale, m_bScaledTurn));
 		inputs.Insert(PreviewSteering(0, 1, true, 1));
 		inputs.Insert(PreviewSteering(1, 1, false, 1));
 	}
@@ -2059,7 +2059,7 @@ class CBM_HelmComponent : ScriptComponent
 		if (speed <= targetSpeed) return 0;
 		vector dynamics = GetAuthoredPreviewDynamics(-1);
 		float astern = m_fNativeAstern * state.Thrust;
-		float arcade = Math.Max((m_fHandling - 1) * 0.5, 0) * m_fAddedAstern * state.Thrust;
+		float assisted = Math.Max((m_fHandling - 1) * 0.5, 0) * m_fAddedAstern * state.Thrust;
 		CBM_BoatRouteState braking = new CBM_BoatRouteState();
 		braking.Revs = state.Revs;
 		braking.FullRevs = state.FullRevs;
@@ -2069,7 +2069,7 @@ class CBM_HelmComponent : ScriptComponent
 		{
 			AdvanceRoutePropulsion(braking, -1, 0.25);
 			if (braking.Power <= -0.999) break;
-			float deceleration = astern * Math.AbsFloat(braking.Power) + arcade + dynamics[1] * speed * speed + dynamics[2] * speed;
+			float deceleration = astern * Math.AbsFloat(braking.Power) + assisted + dynamics[1] * speed * speed + dynamics[2] * speed;
 			float next = Math.Max(targetSpeed, speed - deceleration * 0.25);
 			if (next <= targetSpeed && deceleration > 0) return distance + (speed * speed - next * next) / (2 * deceleration);
 			distance += (speed + next) * 0.125;
@@ -2202,7 +2202,7 @@ class CBM_HelmComponent : ScriptComponent
 		float drive;
 		if (referenceMoment[1] > 0) drive = referenceYaw * PreviewYawKept(referenceSpeed, referenceYaw, hullLength) * actual[1] / referenceMoment[1];
 		float blend = Math.Max((m_fHandling - 1) * 0.5, 0);
-		if (!m_bScaledTurn && m_fNativeYawDamping > 0) drive += blend * m_fArcadeTurn * steering * surge / m_fNativeYawDamping;
+		if (!m_bScaledTurn && m_fNativeYawDamping > 0) drive += blend * m_fAssistedTurn * steering * surge / m_fNativeYawDamping;
 		float sign = 1;
 		if (drive < 0) sign = -1;
 		drive = Math.AbsFloat(drive);
@@ -2260,10 +2260,10 @@ class CBM_HelmComponent : ScriptComponent
 			radius = m_TurnRadiusBySpeed.Compute(Math.Max(speedKmh, 0));
 		if (radius <= 0) return 0;
 		float blend = Math.Max((m_fHandling - 1) * 0.5, 0);
-		if (m_bScaledTurn) return radius / (1 + blend * (m_fArcadeTurnScale - 1));
+		if (m_bScaledTurn) return radius / (1 + blend * (m_fAssistedTurnScale - 1));
 		// Added yaw acceleration gives this steady curvature against the authored yaw damping.
-		if (m_fArcadeTurn > 0 && m_fNativeYawDamping > 0)
-			return 1 / (1 / radius + blend * m_fArcadeTurn / m_fNativeYawDamping);
+		if (m_fAssistedTurn > 0 && m_fNativeYawDamping > 0)
+			return 1 / (1 / radius + blend * m_fAssistedTurn / m_fNativeYawDamping);
 		return radius;
 	}
 
@@ -2282,7 +2282,7 @@ class CBM_HelmComponent : ScriptComponent
 	//! the boat shows and its thrust astern, with the engine's damage. The outboards push nothing while
 	//! the propeller runs down to turn astern, then by the square of the engine's share of its full
 	//! revs, as the revs climb at the rate they climbed in gear at full throttle; with no climb
-	//! measured yet they push in full once the propeller has run down. The handling setting's arcade
+	//! measured yet they push in full once the propeller has run down. The handling setting's assisted
 	//! share pushes from the order on. With no thrust astern the boat coasts down to STOP_SPEED.
 	float GetStoppingDistance(float speed, float targetSpeed = 0)
 	{
@@ -2299,7 +2299,7 @@ class CBM_HelmComponent : ScriptComponent
 			return coasted + Math.Log(Math.Max(speed / Math.Max(targetSpeed, STOP_SPEED), 1)) / drag;
 		}
 
-		float arcade = GetArcadeThrust(false);
+		float assisted = GetAssistedThrust(false);
 		float revs = m_fFullRevs;
 		float climb;
 		if (m_fClimbSeconds > 0)
@@ -2317,7 +2317,7 @@ class CBM_HelmComponent : ScriptComponent
 		float seconds;
 		while (seconds < wait || revs < m_fFullRevs)
 		{
-			float push = arcade;
+			float push = assisted;
 			float step = longest;
 			if (seconds < wait)
 			{
@@ -2326,7 +2326,7 @@ class CBM_HelmComponent : ScriptComponent
 			else
 			{
 				float share = revs / m_fFullRevs;
-				push += (astern - arcade) * share * share;
+				push += (astern - assisted) * share * share;
 			}
 
 			float deceleration = drag * speed * speed + push;

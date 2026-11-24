@@ -1,7 +1,7 @@
 [ComponentEditorProps(category: "GameScripted/ArcadeTrackProps", description: "Releases the pile's tires for independent physics and removes them with the pile.")]
-class AA_LooseTirePileComponentClass : ScriptComponentClass {}
+class MS_LooseTirePileComponentClass : ScriptComponentClass {}
 
-class AA_LooseTirePileComponent : ScriptComponent
+class MS_LooseTirePileComponent : ScriptComponent
 {
 	protected ref array<IEntity> m_aTires;
 	protected AA_TireBarricadePartComponent m_Support;
@@ -17,7 +17,7 @@ class AA_LooseTirePileComponent : ScriptComponent
 			m_aTires.Insert(tire);
 	}
 
-	void BindBoards(AA_TireBarricadeComponent barricade, IEntity front, IEntity back)
+	void BindBoards(MS_TireBarricadeComponent barricade, IEntity front, IEntity back)
 	{
 		CaptureTires();
 		IEntity pile = GetOwner();
@@ -49,7 +49,7 @@ class AA_LooseTirePileComponent : ScriptComponent
 		WatchSupport(barricade, bottomTire);
 	}
 
-	bool SupportsBoards(AA_TireBarricadeComponent barricade, vector front[4], vector back[4])
+	bool SupportsBoards(MS_TireBarricadeComponent barricade, vector front[4], vector back[4])
 	{
 		vector frontLow = m_vFrontLow.Multiply4(front), frontHigh = m_vFrontHigh.Multiply4(front);
 		vector backLow = m_vBackLow.Multiply4(back), backHigh = m_vBackHigh.Multiply4(back);
@@ -64,7 +64,7 @@ class AA_LooseTirePileComponent : ScriptComponent
 	}
 
 	// One tire in the column supports the stack regardless of where the others go.
-	protected bool WatchSupport(AA_TireBarricadeComponent barricade, IEntity tire)
+	protected bool WatchSupport(MS_TireBarricadeComponent barricade, IEntity tire)
 	{
 		AA_TireBarricadePartComponent support = AA_TireBarricadePartComponent.Find(tire);
 		if (!support)

@@ -348,7 +348,7 @@ class ACS_CessnaGunMountsComponent : ScriptComponent
 		SlotManagerComponent manager = SlotManagerComponent.Cast(owner.FindComponent(SlotManagerComponent));
 		if (!manager)
 			return;
-		EntitySlotInfo hardpointSlot = manager.GetSlotByName("AA_WingGuns");
+		EntitySlotInfo hardpointSlot = manager.GetSlotByName("ACS_WingGuns");
 		if (!hardpointSlot || !hardpointSlot.GetAttachedEntity())
 			return;
 		IEntity hardpoint = hardpointSlot.GetAttachedEntity();

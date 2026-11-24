@@ -8,7 +8,7 @@ before.
 ## The decisions
 
 1. **An arena is its Rainbow Veil geometry.** The zone polygon entity
-   (`RV_ZonePolygonEntity`, or `AA_ArenaEntityClosed` in Aggressive Loitering)
+   (`RV_ZonePolygonEntity`, or `MS_ArenaEntityClosed` in Aggressive Loitering)
    is the one authored geometry of a venue. There is no arena without a veil,
    and no veil without an arena. Reusing one geographic location with two
    different veil shapes means authoring two arenas.

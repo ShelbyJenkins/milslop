@@ -1,0 +1,8 @@
+// Draw the outline on the instance with the Vector Tool (V); the prefab
+// carries no points.
+PolylineShapeEntity : "{02CF93A94FB968BF}Prefabs/Gravity/LLG_LowGravityPolygon.et" {
+ components {
+  LLG_LowGravityCurrentComponent "{BBD6AFFEC5E120E0}" {
+  }
+ }
+}

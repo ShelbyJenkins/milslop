@@ -144,7 +144,7 @@ preview. An arena or matchup inherits them as prefab array members: authoring
 more extra walls there adds to them rather than replacing them. Disable an
 inherited entry to drop it for one arena.
 
-An Arma Arcade arena's Settings child is an `RV_DefaultSettings.et` instance.
+A Mil Slop arena's Settings child is an `RV_DefaultSettings.et` instance.
 Keep shared tuning in the RV prefab; existing arena and matchup overrides still
 take precedence until reset.
 
@@ -203,7 +203,7 @@ component on that entity. For example, Everon uses this for the curtain's
 match-root binding and teardown. A direct lookup on the game mode misses the
 shared instance.
 Changes to this ownership or a consumer's lifecycle adapter must pass
-Everon's runtime regression gate,
+[Everon's runtime regression gate](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopEveron/docs/RUNTIME_VALIDATION.md),
 which exercises the actual consumer lookup and a complete host handoff.
 
 To add a new RV feature:

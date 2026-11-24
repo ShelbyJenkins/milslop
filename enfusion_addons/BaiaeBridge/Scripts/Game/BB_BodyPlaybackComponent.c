@@ -198,7 +198,7 @@ class BB_BodyPlaybackComponent : ScriptComponent
 }
 
 //! Use the same phases as CBM, on a system whose CBM extensions preserve these points.
-//! This works when both independently owned add-ons are loaded in an Arcade world.
+//! This works when both independently owned add-ons are loaded in an Mil Slop world.
 modded class FuelConsumptionSystem
 {
 	protected ref BB_BodyPlaybackClock m_BBPlaybackClock = new BB_BodyPlaybackClock();

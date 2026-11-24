@@ -4,7 +4,7 @@ Open straight-wall checks are [RV-WALL-001 through RV-WALL-004](STRAIGHT_WALL.md
 
 The checks RainbowVeil must pass. Each item states what must be true and how a
 reviewer establishes it. See the repository
-validation rule for why a fixture
+[validation rule](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/validation.md) for why a fixture
 or build result is a regression guard and never the proof.
 
 Engine-facing mesh, physics, audio, UI, damage, and replication paths need a new
@@ -862,7 +862,7 @@ not two.
 ## RV-TORNADO-001 - Spawn location and roaming permission
 
 Use `RV_TornadoTest` to observe the native closed-wall director. For straight
-walls, run `$ArmaArcadeTestContent:Worlds/Testing/AL_ArenaGeometryValidation/AL_ArenaGeometryValidation.ent`.
+walls, run `$MilSlopTestContent:Worlds/Testing/AL_ArenaGeometryValidation/AL_ArenaGeometryValidation.ent`.
 Its loaded-world observer selects both roaming settings and records the initial
 native spawn position and subsequent signed distances.
 
@@ -895,10 +895,10 @@ its correctness gate holds: the match stays live in the scenario's arena with
 no script or configuration error, and the moving straight wall moves without
 wall or smoke rebuilds. A faster capture that fails its gate is not a result.
 
-Run `EnfusionMods/ArmaArcadeEveron/TestContent/tools/Invoke-AAEveronWallBenchmark.ps1` from the repository root.
+Run `EnfusionMods/MilSlopEveron/TestContent/tools/Invoke-MSEveronWallBenchmark.ps1` from the repository root.
 `-Scenario` selects `straight-moving`, `straight-stationary` or
 `closed-stationary`, and the default runs all three. The
-Everon benchmark runbook
+[Everon benchmark runbook](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopEveron/TestContent/docs/RV_EVERON_BENCHMARK.md)
 owns the arenas, cameras, capture timing, repeat count, baseline promotion and
 comparison. Results and baselines stay in the ledger outside the checkout and
 are never committed.

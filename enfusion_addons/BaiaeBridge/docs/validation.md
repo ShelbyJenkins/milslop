@@ -1,11 +1,11 @@
 # Baiae Bridge validation
 
-Follow the shared validation rule.
+Follow the [shared validation rule](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/validation.md).
 Compilation checks code and resource structure; it does not establish game behavior.
 Run these checks in fresh `BB_MooringDemo` sessions with a host and connected client.
 Change settings in Workbench before Play. Restart between destructive cases.
 
-Automated regressions cover
+[Automated regressions](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/BaiaeBridge/tools/tests/README.md) cover
 damage, reset, teardown, sea-state breaking, flooding, a single-line dock's
 turn in current, AI crossing before and after hinge reset, removal of a deleted
 deck's navigation surface, and physics cost. Player interaction, alternate

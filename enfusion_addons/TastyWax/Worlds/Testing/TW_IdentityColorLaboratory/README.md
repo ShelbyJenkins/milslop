@@ -68,8 +68,8 @@ candidate colors. Timing brackets only `RequestColor()`.
 ## Validation boundary
 
 This world intentionally contains no OPZO component or
-`AA_OPZOIdentityAdapterComponent`; consumer event/reset validation belongs in
-the separate Arma Arcade validation fixture. This area is for palette
+`MS_OPZOIdentityAdapterComponent`; consumer event/reset validation belongs in
+the separate Mil Slop validation fixture. This area is for palette
 progression and generator-only stress behavior. It inherits the prefab's
 generator defaults, including the full neutral range.
 

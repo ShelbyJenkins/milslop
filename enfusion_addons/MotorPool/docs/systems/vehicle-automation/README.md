@@ -1,7 +1,7 @@
 # Vehicle automation
 
 `MP_VehicleAI` supplies native noncombat driving for a vehicle, AI driver and
-dedicated `SCR_AIGroup`. Arcade races and
+dedicated `SCR_AIGroup`. Mil Slop races and
 [vehicle navigation](../vehicle-navigation/README.md) use it. Call on
 authority after seating crew and assigning their group. Consumers own actors,
 waypoints, routes and recovery; native AI owns ground pathfinding and speed.

@@ -204,7 +204,7 @@ The world has no mission header; the dedicated server selects it by path:
 ```text
 ArmaReforgerServerDiag.exe -gproj <repo>\EnfusionMods\RainbowVeil\RainbowVeil.gproj
   -server "$RainbowVeil:Worlds/Testing/RV_VehicleEffectsTest/RV_VehicleEffectsTest.ent"
-  -addonsDir "<server addons>,<repo>\ArmaArcade,<repo>\EnfusionMods"
+  -addonsDir "<server addons>,<repo>\EnfusionMods"
   -profile <scratch> -logsDir <name> -maxFPS 30 -noBackend -noThrow -disableCrashReporter
 ```
 

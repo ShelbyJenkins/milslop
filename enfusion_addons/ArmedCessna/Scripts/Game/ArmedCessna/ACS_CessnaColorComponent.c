@@ -3,13 +3,13 @@ class ACS_CessnaColorComponentClass : ScriptComponentClass {}
 
 class ACS_CessnaColorComponent : ScriptComponent
 {
-	// The livery's own red, linear. AA_Cessna172_Exterior.emat rebuilds the
+	// The livery's own red, linear. ACS_Cessna172_Exterior.emat rebuilds the
 	// original paint from it when the airplane has no color.
 	protected static const vector LIVERY_RED = "0.1812 0 0";
 
 	// The steady anti-collision beacon on the fin; the rudder's blinking light stays
 	// white. Lights have no color getter, so the beacon's own red is kept here.
-	protected static const ResourceName BEACON = "{F3B5929BFDD26FB2}Prefabs/Vehicles/Cessna172/AA_Cessna172TailLight.et";
+	protected static const ResourceName BEACON = "{F3B5929BFDD26FB2}Prefabs/Vehicles/Cessna172/ACS_Cessna172TailLight.et";
 	protected static const vector BEACON_RED = "1 0.068 0";
 	protected static const float BEACON_LV = 4.42;
 
@@ -19,7 +19,7 @@ class ACS_CessnaColorComponent : ScriptComponent
 	[Attribute("0.39", UIWidgets.Slider, "A light shows a color only by being that bright, so the fin beacon brightens a color whose brightest channel is below this to it, keeping its hue; black shows as white. Brighter colors show as they are. Linear brightness.", "0 1 0.01", category: "Cessna Color")]
 	protected float m_fMinimumBeaconBrightness;
 
-	// Read by AA_Cessna172_Exterior.emat.
+	// Read by ACS_Cessna172_Exterior.emat.
 	vector m_vStripeColor = "0.1812 0 0";
 
 	// Packed sRGB ARGB; zero is the airplane's own appearance.

@@ -17,7 +17,7 @@ class SPR_WheelLiftComponent : LBR_WheelLiftComponent
 		foreach (int index, string name : WHEEL_SLOTS)
 		{
 			vector offset = GetWheelOffset(name);
-			string signal = "AA_S105Offset" + index.ToString();
+			string signal = "SPR_S105Offset" + index.ToString();
 			foreach (int axis, string suffix : axes)
 				m_Signals.SetSignalValue(m_Signals.AddOrFindSignal(signal + suffix), offset[axis]);
 		}

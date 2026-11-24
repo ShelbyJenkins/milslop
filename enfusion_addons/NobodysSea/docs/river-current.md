@@ -23,8 +23,8 @@ follows nearby spline segments. A game mode can call `SetRiverSpeed(speed)` or
 river. NS_RiverTest's playground and river suites exercise the controller; see [test
 worlds](testing.md) and [validation](validation.md).
 
-Arma Arcade arenas and matchups can override individual controllers with
-`AA_RiverCurrentOverride.et`; see Core authoring.
+Mil Slop arenas and matchups can override individual controllers with
+`MS_RiverCurrentOverride.et`; see [Core authoring](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopCore/README.md).
 The controller remains the river's default, including **Enabled**. Disabled river
 controllers still prepare their geometry so a match can enable them. On the authority,
 `SetRiverCurrent(enabled, speed, reverse)` changes all three replicated values, and

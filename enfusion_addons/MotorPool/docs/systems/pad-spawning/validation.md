@@ -1,7 +1,7 @@
 # Pad spawning validation
 
-Follow the shared validation rule.
-Open the test project's MP_PadVehicleSpawn
+Follow the shared [validation rule](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/validation.md).
+Open the test project's [MP_PadVehicleSpawn](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MotorPool/TestContent/Worlds/Testing/MP_PadVehicleSpawn/README.md)
 with its launcher and play it as a server.
 Its `MP_PadSpawnTestHarnessComponent` asks for every pad when a round starts,
 sends each AI crew to the drive destination and, when `Auto Kill Delay Ms` is
@@ -11,7 +11,7 @@ startup; ordinary pad requests and automatic restocking leave engines off.
 
 ## MP-PAD-RESPAWN
 
-Run the hosted respawning-pad exercise
+Run the hosted [respawning-pad exercise](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MotorPool/TestContent/Worlds/Testing/MP_RespawningVehiclePad/README.md#mp-pad-respawn)
 for continuous vacancy, return, wrecks, abandonment, living occupants, random
 choices, a second pad group and ground/water peer assertions. The launcher requires passing completion
 records from both the host and observer; visual placement remains a manual check.
@@ -75,7 +75,7 @@ Host with a connected client and pads whose **Vehicle Lifetime Seconds** are
 crew away from living players. Native collection must use 30 seconds for the
 configured pad's eligible vehicles and the normal world policy for the other
 pad and a vehicle placed directly in the world. Check the configured lifetime
-survives changing pad roots. Repeat with Arcade's world policy enabled to
+survives changing pad roots. Repeat with Mil Slop's world policy enabled to
 verify the pad override takes precedence. Dead crew retain the normal corpse
 policy. Occupancy, nearby players and supply-based extensions must retain
 their native protection. Confirm deletion on both peers without stale vehicle
@@ -158,8 +158,8 @@ gives `not_a_vehicle_prefab`. Restore the valid resources and verify spawning.
 
 ## MP-PAD-PREFAB
 
-In `AA_Everon`, Solo Favorite Movie and run **Plugins >
-Arma Arcade > Validate Server Startup** in Edit mode. Valid pads pass without
+In `MS_Everon`, Solo Favorite Movie and run **Plugins >
+Mil Slop > Validate Server Startup** in Edit mode. Valid pads pass without
 Play initializing native catalogs. Unsaved vehicle and slot edits must be
 reflected, including the invalid cases in MP-PAD-SLOT. Repeat with a valid
 vehicle prefab absent from all entity catalogs, using a box that contains it.
@@ -221,7 +221,7 @@ protected; the last occupant leaving or dying starts a fresh grace period.
 Include an attached shooting-seat passenger and crew in a carried vehicle.
 When deleting an empty carrier also removes a queued child vehicle, cleanup
 must stop at the cap without removing another vehicle unnecessarily.
-Repeat with no humans to check oldest-first ordering. In Arcade, a marked
+Repeat with no humans to check oldest-first ordering. In Mil Slop, a marked
 special item in a trunk, seated corpse or carried vehicle protects its vehicle;
 an ordinary fuel can does not. Repeat with the world's garbage policy disabled:
 marked items still remain protected. Native expiry, pad reclamation and match
@@ -229,7 +229,7 @@ teardown still work.
 
 ## MP-PAD-AIRPLANE-GROUND
 
-Open Everon's AA_AirplanePads world.
+Open Everon's [MS_AirplanePads world](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopEveron/Worlds/Testing/MS_AirplanePads/README.md).
 Its hosted launcher covers ground, air and network cases in one attended
 session. Both the host and connected pilot use the controls beside the spawn
 point to request each start; record each case separately on both peers.

@@ -1,8 +1,8 @@
 Vehicle : "{F39D5836929C7684}Prefabs/Vehicles/Cessna172/ACS_Cessna172Armed_Base.et" {
  ID "BBCBA43A9778AE21"
  {
-  $grp GenericEntity : "{8F4A7A7B664828AE}Prefabs/Vehicles/Cessna172/AA_Cessna172WingNSV.et" {
-   AA_LeftWingGun {
+  $grp GenericEntity : "{8F4A7A7B664828AE}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingNSV.et" {
+   ACS_LeftWingGun {
     ID "C7B5E0A92F13486D"
     components {
      ACS_CessnaGunMountComponent "{DA7FAF31B5D96041}" {
@@ -12,7 +12,7 @@ Vehicle : "{F39D5836929C7684}Prefabs/Vehicles/Cessna172/ACS_Cessna172Armed_Base.
     coords -1.873 1.715 0.652
     angles 0 0.537 0
    }
-   AA_RightWingGun {
+   ACS_RightWingGun {
     ID "D8C6F1BA3024597E"
     components {
      ACS_CessnaGunMountComponent "{DA7FAF31B5D96042}" {
@@ -21,7 +21,7 @@ Vehicle : "{F39D5836929C7684}Prefabs/Vehicles/Cessna172/ACS_Cessna172Armed_Base.
      WeaponComponent "{CFBAA4B706BA66E8}" {
       components {
        MuzzleComponent "{50F64C4591CD7AA6}" {
-        MagazineTemplate "{A657DC1087E13055}Prefabs/Vehicles/Cessna172/AA_Cessna172WingNSVBeltRight.et"
+        MagazineTemplate "{A657DC1087E13055}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingNSVBeltRight.et"
        }
       }
      }

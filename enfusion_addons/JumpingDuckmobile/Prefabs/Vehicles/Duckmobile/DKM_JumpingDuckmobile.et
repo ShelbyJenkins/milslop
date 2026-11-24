@@ -9,10 +9,10 @@ Vehicle : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
   MeshObject "{51DAA09FEFBFC0E7}" {
    Materials {
     MaterialAssignClass "{65E877170B9DC92D}" {
-     AssignedMaterial "{7B02C404360ED553}Assets/Vehicles/Duckmobile/Data/AA_DuckmobilePaint.emat"
+     AssignedMaterial "{7B02C404360ED553}Assets/Vehicles/Duckmobile/Data/DKM_DuckmobilePaint.emat"
     }
     MaterialAssignClass "{65E877170B9DC91D}" {
-     AssignedMaterial "{7B02C404360ED553}Assets/Vehicles/Duckmobile/Data/AA_DuckmobilePaint.emat"
+     AssignedMaterial "{7B02C404360ED553}Assets/Vehicles/Duckmobile/Data/DKM_DuckmobilePaint.emat"
     }
    }
   }
@@ -36,12 +36,12 @@ Vehicle : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
    m_fEngineMalfunctioningThreshold 0.7
   }
   BaseSlotComponent "{65DAF0F861063DB0}" {
-   EntityPrefab "{7DD0ABED4B3D65E3}Prefabs/Vehicles/Duckmobile/Parts/AA_DuckShellRace.et"
+   EntityPrefab "{7DD0ABED4B3D65E3}Prefabs/Vehicles/Duckmobile/Parts/DKM_DuckShellRace.et"
   }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
     RegisteringComponentSlotInfo Frame {
-     Prefab "{31AA002DC780CE90}Prefabs/Vehicles/Duckmobile/Parts/AA_DuckmobileRoofFrame.et"
+     Prefab "{31AA002DC780CE90}Prefabs/Vehicles/Duckmobile/Parts/DKM_DuckmobileRoofFrame.et"
     }
    }
   }

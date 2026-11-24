@@ -1,7 +1,7 @@
 [ComponentEditorProps(category: "GameScripted/ArcadeTrackProps", description: "Joins two duckboards around the tire stacks. Both boards release when a stack empties, a board breaks, or the settle timeout expires.")]
-class AA_TireBarricadeComponentClass : ScriptComponentClass {}
+class MS_TireBarricadeComponentClass : ScriptComponentClass {}
 
-class AA_TireBarricadeComponent : ScriptComponent
+class MS_TireBarricadeComponent : ScriptComponent
 {
 	[Attribute("0", UIWidgets.CheckBox, "Swap the painted ❰ and ❱ arrows so they point the other way.", category: "Barricade")]
 	protected bool m_bFlipArrows;
@@ -28,7 +28,7 @@ class AA_TireBarricadeComponent : ScriptComponent
 	protected static const int SUPPORT_CHECK_MS = 100;
 
 	protected ref array<IEntity> m_aBoards = {};
-	protected ref array<AA_LooseTirePileComponent> m_aStacks = {};
+	protected ref array<MS_LooseTirePileComponent> m_aStacks = {};
 	protected PhysicsJoint m_Spring;
 	protected ref array<PhysicsJoint> m_aBolts = {};
 	protected bool m_bTornDown;
@@ -51,7 +51,7 @@ class AA_TireBarricadeComponent : ScriptComponent
 				m_aBoards.Insert(child);
 			else if (collectStacks)
 			{
-				AA_LooseTirePileComponent pile = AA_LooseTirePileComponent.Cast(child.FindComponent(AA_LooseTirePileComponent));
+				MS_LooseTirePileComponent pile = MS_LooseTirePileComponent.Cast(child.FindComponent(MS_LooseTirePileComponent));
 				if (pile)
 					m_aStacks.Insert(pile);
 			}
@@ -64,7 +64,7 @@ class AA_TireBarricadeComponent : ScriptComponent
 		CollectParts(owner, true);
 		if (BoardsHavePhysics())
 		{
-			foreach (AA_LooseTirePileComponent pile : m_aStacks)
+			foreach (MS_LooseTirePileComponent pile : m_aStacks)
 				pile.BindBoards(this, m_aBoards[0], m_aBoards[1]);
 		}
 	}
@@ -113,7 +113,7 @@ class AA_TireBarricadeComponent : ScriptComponent
 	{
 		if (m_aBoards.Count() != 2)
 		{
-			Print("AA_TireBarricadeComponent: needs exactly two duckboards", LogLevel.ERROR);
+			Print("MS_TireBarricadeComponent: needs exactly two duckboards", LogLevel.ERROR);
 			return false;
 		}
 
@@ -149,7 +149,7 @@ class AA_TireBarricadeComponent : ScriptComponent
 			if (board && board.GetPhysics() && board.GetPhysics().IsActive())
 				return true;
 		}
-		foreach (AA_LooseTirePileComponent pile : m_aStacks)
+		foreach (MS_LooseTirePileComponent pile : m_aStacks)
 		{
 			if (pile && pile.IsSupportAwake())
 				return true;
@@ -192,7 +192,7 @@ class AA_TireBarricadeComponent : ScriptComponent
 		vector front[4], back[4];
 		m_aBoards[0].GetWorldTransform(front);
 		m_aBoards[1].GetWorldTransform(back);
-		foreach (AA_LooseTirePileComponent pile : m_aStacks)
+		foreach (MS_LooseTirePileComponent pile : m_aStacks)
 		{
 			if (!pile || !pile.SupportsBoards(this, front, back))
 				return false;
@@ -230,7 +230,7 @@ class AA_TireBarricadeComponent : ScriptComponent
 
 	protected void Release()
 	{
-		foreach (AA_LooseTirePileComponent pile : m_aStacks)
+		foreach (MS_LooseTirePileComponent pile : m_aStacks)
 		{
 			if (pile)
 				pile.StopWatching();
@@ -282,7 +282,7 @@ class AA_TireBarricadeComponent : ScriptComponent
 		Physics6DOFSpringJoint bolt = PhysicsJoint.Create6DOFSpring(board, null, boardFrame, anchor, false, m_fBoltStrength * PhysicsWorld.GetTimeSlice(board));
 		if (!bolt)
 		{
-			Print("AA_TireBarricadeComponent: could not bolt a duckboard down", LogLevel.ERROR);
+			Print("MS_TireBarricadeComponent: could not bolt a duckboard down", LogLevel.ERROR);
 			return null;
 		}
 
@@ -312,7 +312,7 @@ class AA_TireBarricadeComponent : ScriptComponent
 		Physics6DOFSpringJoint spring = PhysicsJoint.Create6DOFSpring(front, back, frontFrame, backFrame, false, -1);
 		if (!spring)
 		{
-			Print("AA_TireBarricadeComponent: could not join the duckboards", LogLevel.ERROR);
+			Print("MS_TireBarricadeComponent: could not join the duckboards", LogLevel.ERROR);
 			return;
 		}
 
@@ -375,14 +375,14 @@ class AA_TireBarricadePartComponentClass : ScriptComponentClass {}
 
 class AA_TireBarricadePartComponent : ScriptComponent
 {
-	protected AA_TireBarricadeComponent m_Barricade;
+	protected MS_TireBarricadeComponent m_Barricade;
 
 	static AA_TireBarricadePartComponent Find(IEntity part)
 	{
 		return AA_TireBarricadePartComponent.Cast(part.FindComponent(AA_TireBarricadePartComponent));
 	}
 
-	void Watch(AA_TireBarricadeComponent barricade)
+	void Watch(MS_TireBarricadeComponent barricade)
 	{
 		m_Barricade = barricade;
 		SetEventMask(GetOwner(), EntityEvent.PHYSICSACTIVE);
@@ -414,9 +414,9 @@ class AA_TireBarricadePartComponent : ScriptComponent
 	}
 }
 
-class AA_TireBarricadeBoardComponentClass : AA_TireBarricadePartComponentClass {}
+class MS_TireBarricadeBoardComponentClass : AA_TireBarricadePartComponentClass {}
 
-class AA_TireBarricadeBoardComponent : AA_TireBarricadePartComponent
+class MS_TireBarricadeBoardComponent : AA_TireBarricadePartComponent
 {
 	override void EOnPhysicsActive(IEntity owner, bool activeState)
 	{

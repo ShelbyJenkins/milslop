@@ -1,0 +1,80 @@
+AnimSrcGraphFile : "{A414AD1A5BC248AD}Assets/Vehicles/S105/Animation/LBR_S105Lift.agf" {
+ Sheets {
+  AnimSrcGraphSheet chassis {
+   Nodes {
+    AnimSrcNodeProcTransform LBR_chassis_lift {
+     + Bones {
+      AnimSrcNodeProcTrBoneItem "{AB791DD1DCC1D5D8}" {
+       Bone "v_suspension_01"
+       Space Model
+       Operation Translate
+       Axis X
+       Amount "SPR_S105Offset0X"
+      }
+      AnimSrcNodeProcTrBoneItem "{7E1AB76ADC80C370}" {
+       Amount "-LBR_WheelLift + SPR_S105Offset0Y"
+      }
+      AnimSrcNodeProcTrBoneItem "{2D1CFF88794C9480}" {
+       Bone "v_suspension_01"
+       Space Model
+       Operation Translate
+       Axis Z
+       Amount "SPR_S105Offset0Z"
+      }
+      AnimSrcNodeProcTrBoneItem "{5B71EC6719CB9DAC}" {
+       Bone "v_suspension_02"
+       Space Model
+       Operation Translate
+       Axis X
+       Amount "SPR_S105Offset1X"
+      }
+      AnimSrcNodeProcTrBoneItem "{5CB3F840C7417424}" {
+       Amount "-LBR_WheelLift + SPR_S105Offset1Y"
+      }
+      AnimSrcNodeProcTrBoneItem "{AABADFC628F81EA8}" {
+       Bone "v_suspension_02"
+       Space Model
+       Operation Translate
+       Axis Z
+       Amount "SPR_S105Offset1Z"
+      }
+      AnimSrcNodeProcTrBoneItem "{3031A241282F464C}" {
+       Bone "v_suspension_03"
+       Space Model
+       Operation Translate
+       Axis X
+       Amount "SPR_S105Offset2X"
+      }
+      AnimSrcNodeProcTrBoneItem "{4E8AB3AF2F87E158}" {
+       Amount "-LBR_WheelLift + SPR_S105Offset2Y"
+      }
+      AnimSrcNodeProcTrBoneItem "{26CBB55469417C1D}" {
+       Bone "v_suspension_03"
+       Space Model
+       Operation Translate
+       Axis Z
+       Amount "SPR_S105Offset2Z"
+      }
+      AnimSrcNodeProcTrBoneItem "{833E9C97A7B66954}" {
+       Bone "v_suspension_04"
+       Space Model
+       Operation Translate
+       Axis X
+       Amount "SPR_S105Offset3X"
+      }
+      AnimSrcNodeProcTrBoneItem "{E2141C28201A7437}" {
+       Amount "-LBR_WheelLift + SPR_S105Offset3Y"
+      }
+      AnimSrcNodeProcTrBoneItem "{93D4D15CA6C3C12E}" {
+       Bone "v_suspension_04"
+       Space Model
+       Operation Translate
+       Axis Z
+       Amount "SPR_S105Offset3Z"
+      }
+     }
+    }
+   }
+  }
+ }
+}

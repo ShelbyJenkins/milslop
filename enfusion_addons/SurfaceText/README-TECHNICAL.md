@@ -75,7 +75,7 @@ attached to an M151, and projected text and a finish stripe across a wooden
 bridge's raised boards. In a standalone checkout, add `SurfaceText.gproj` in
 Workbench and open `Worlds/ST_SurfaceTextDemo/ST_SurfaceTextDemo.ent` in the
 World Editor.
-In Arma Arcade, open it with `Open-World-ST_SurfaceTextDemo.cmd`, or use
+In Mil Slop, open it with `Open-World-ST_SurfaceTextDemo.cmd`, or use
 `Run-SurfaceTextDemo.cmd` for a host and connected observer.
 
 Use the demo to check live edits, multiline text, picker and hex colors, and

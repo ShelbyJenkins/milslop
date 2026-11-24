@@ -68,12 +68,12 @@ class ACS_CessnaWeaponInfo : SCR_WeaponInfo_MultiWeaponTurret
 		m_Smoke = ACS_CessnaSmokeComponent.Cast(owner.FindComponent(ACS_CessnaSmokeComponent));
 		if (m_Smoke)
 		{
-			Widget row = GetGame().GetWorkspace().CreateWidgets("{D9815B0D857B467A}UI/layouts/HUD/AA_CessnaSmokeBar.layout", m_Widgets.m_wWeaponInfoPanel);
+			Widget row = GetGame().GetWorkspace().CreateWidgets("{D9815B0D857B467A}UI/layouts/HUD/ACS_CessnaSmokeBar.layout", m_Widgets.m_wWeaponInfoPanel);
 			if (row)
 				m_SmokeBar = ProgressBarWidget.Cast(row.FindAnyWidget("SmokeCharge"));
 		}
 		if (m_bGunCrossFirstPerson || m_bGunCrossThirdPerson)
-			m_wGunCross = m_HUDManager.CreateLayout("{CC1018B2245CEAF0}UI/layouts/HUD/AA_CessnaGunCross.layout", EHudLayers.LOW);
+			m_wGunCross = m_HUDManager.CreateLayout("{CC1018B2245CEAF0}UI/layouts/HUD/ACS_CessnaGunCross.layout", EHudLayers.LOW);
 		if (m_wGunCross)
 		{
 			m_wGunCrossMark = m_wGunCross.FindAnyWidget("Cross");

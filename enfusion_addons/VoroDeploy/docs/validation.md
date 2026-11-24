@@ -9,11 +9,11 @@ solver test agreeing with the solver.
 VoroDeploy's player-facing presentation checks belong to the consuming mode.
 Aggressive Loitering's initial spawn facing and no-bootstrap-frame presentation
 are covered by
-AL's endless-respawn validation.
+[AL's endless-respawn validation](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopCore/docs/AggressiveLoitering/systems/players/endless-respawn/validation.md).
 That page also owns the shared
-zone batch authoring check
+[zone batch authoring check](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopCore/docs/AggressiveLoitering/systems/players/endless-respawn/validation.md#al-obs-spawn-batch-editor--zone-size-and-spacing-controls)
 and
-zone batch placement check,
+[zone batch placement check](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopCore/docs/AggressiveLoitering/systems/players/endless-respawn/validation.md#al-obs-spawn-batch-zone--zone-settings-govern-real-infantry-batches),
 including their standalone VoroDeploy cases.
 
 For a focused playable check of actual infantry bodies, use the
@@ -200,7 +200,7 @@ server-side all-or-nothing publication only.
 Aggressive Loitering is the integration fixture for an external boundary
 provider. Its gate requires:
 
-- Arma Arcade Core compiles with both VoroDeploy and RainbowVeil;
+- Mil Slop Core compiles with both VoroDeploy and RainbowVeil;
 - the AL-owned bridge installs before VoroDeploy initialization;
 - RainbowVeil remains the single combat-boundary definition;
 - all three registered location keys map to their VoroDeploy arena configs;

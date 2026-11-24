@@ -5,7 +5,7 @@ The five versions of zboq0's Cessna 172 live in `Prefabs/Vehicles/Cessna172`.
 `ACS_Cessna172Armed_Base.et`. Game Master lists a randomized prefab for each
 version with its available stripe colors.
 
-`AA_Cessna172_Engine.acp` lowers propeller gain with distance and gives the
+`ACS_Cessna172_Engine.acp` lowers propeller gain with distance and gives the
 local pilot's engine loops higher priority. MotorPool supplies the Reforger
 1.9 compatibility fixes for Propeller Flight Core. Tasty Wax supplies the smoke
 effects and AutoTurretCore identifies all five variants as aircraft.
@@ -40,7 +40,7 @@ equivalent at 50 ft and 39 at touchdown, accounting for the supplement's
 airspeed correction. It measures rollout from first main-wheel contact to a
 sustained stop. [Robertson R/STOL supplement](https://www.lsvr.de/de/wp-content/uploads/2019/10/POH-Cessna-172-P-D-EKRM.pdf)
 
-The separate ArmedCessnaTrials project contains `ACS_CessnaHandling`.
+The separate [ArmedCessnaTrials](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/ArmedCessna/Trials/ArmedCessnaTrials.gproj) project contains `ACS_CessnaHandling`.
 Play it in Workbench and filter the log on `ACS_FLIGHT` for dive recovery,
 loops, lift and glide, turns, climb, hands-off cruise and rated level speed. A 114-knot
 aileron test compares roll rate with the measured 18.3°/s. The landing runs
@@ -57,7 +57,7 @@ per-frame exhaust log are gone.
 
 Each aileron, elevator half, flap and the rudder is a hit zone that keeps less
 of the pilot's deflection as it is damaged and none once it is destroyed
-(`AA_CessnaControlSurface.conf`). Crash damage reaches the surface nearest the
+(`ACS_CessnaControlSurface.conf`). Crash damage reaches the surface nearest the
 contact, so a wing tip in a tree damages that aileron.
 
 Fire is the base game's vehicle fire on the Hull, which lights more easily
@@ -87,19 +87,19 @@ rearms the turrets; its rocket pod rearm reloads the pods. The gunship HUD names
 the gun and its ammunition or next rocket, shows both counts, amber below
 **Low Ammo Fraction** on `ACS_CessnaWeaponInfo` and red when empty, and marks
 where the rounds cross (**Gun Cross First Person**, **Gun Cross Third
-Person**). Move the `AA_LeftWingGun` and `AA_RightWingGun` children with the
+Person**). Move the `ACS_LeftWingGun` and `ACS_RightWingGun` children with the
 gizmos to set where the rounds meet. A gun whose box is destroyed (**Size** on
-`ACS_CessnaHitBoxComponent`, health in `AA_CessnaHitBox.et`) loses its belt,
+`ACS_CessnaHitBoxComponent`, health in `ACS_CessnaHitBox.et`) loses its belt,
 so the other gun fires every cycle; a pod whose box is destroyed loses its
 rockets.
 
 The **Horn** binding (middle mouse) turns smoke on and off. The supply refills
 while the smoke is off and shows as a bar under the gun label; leaving the
-seat, or destroying the airplane or the tail's `AA_SmokeEmitter` box, stops
+seat, or destroying the airplane or the tail's `ACS_SmokeEmitter` box, stops
 it. **Capacity**, **Recharge Time**, **Outlet** and **Particle** are on
 `ACS_CessnaSmokeComponent`. With a color the trail is the nearest Tasty Wax
-swatch; after editing `AA_CessnaSmoke.ptc`, run **TastyWax > Generate Static
-Color Smokes**. `Worlds/Testing/AA_CessnaTest` parks the stock, unarmed and
+swatch; after editing `ACS_CessnaSmoke.ptc`, run **TastyWax > Generate Static
+Color Smokes**. `Worlds/Testing/ACS_CessnaTest` parks the stock, unarmed and
 armed airplanes side by side.
 
 [Cessna 172](https://reforger.armaplatform.com/workshop/69BAEE0D439966FE) is by
@@ -125,4 +125,4 @@ the APL. Propeller Flight Core by PandaMods is a dependency only.
 | License | [Arma Public License](https://www.bohemia.net/community/licenses/arma-public-license) |
 | Change notes | Initial release with one unarmed variant, four armed variants, quieter engine audio and revised flight handling. |
 
-Follow the shared publishing procedure.
+Follow the shared [publishing procedure](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/publishing.md).

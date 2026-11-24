@@ -1,0 +1,59 @@
+Turret : "{2790BE61055D3318}Prefabs/Vehicles/Core/Aircraft_hardpoint_base.et" {
+ ID "4B42E71698F5739C"
+ components {
+  MeshObject "{51ACD09C4E0B7D16}" {
+   Object ""
+  }
+  RigidBody "{51ACD09C423F175F}" {
+   ModelGeometry 0
+  }
+  SCR_FireModeManagerComponent "{3A3C85869A968E01}" {
+   m_aWeaponGroups {
+    SCR_WeaponGroup "{D8359EF7BC90D22A}" {
+     m_sWeaponGroupName "Twin NSV"
+     m_aWeaponsGroupIds {
+      0 1
+     }
+     m_eFireMode SEQUENTIAL
+    }
+   }
+  }
+  TurretControllerComponent "{51ACD09C61C183E4}" {
+   GetUpdateEventsWhenEmpty 1
+   CanBeOverridden 1
+   UniqueTurretName "ACS_CessnaWingGuns"
+   LimitsHoriz 0 0
+   LimitsVert 0 0
+  }
+  TurretComponent "{61A689C2DC700896}" {
+   SignalsSourceAccess SignalsSourceAccessClass "{A44680BA24F3418E}" {
+    signalsSuffix "Turret"
+   }
+  }
+  WeaponSlotComponent "{51ACD09C6BFEEE6A}" {
+   useAimingType Weapon
+   AttachType InventoryStorageSlot "{0AACE7470E421D82}" {
+    PivotID ""
+    Offset 0 0 0
+    Angles 0 0 0
+    DisablePhysicsInteraction 1
+    UpdateReplicationParent 1
+   }
+   WeaponTemplate ""
+  }
+  WeaponSlotComponent "{986C074ADA7BF1B5}" {
+   SignalsSourceAccess SignalsSourceAccessClass "{EC476C624F1246EF}" {
+    signalsSuffix "Turret"
+   }
+   useAimingType Weapon
+   AttachType InventoryStorageSlot "{FF107719283AC0D7}" {
+    Offset 0 0 0
+    Angles 0 0 0
+    DisablePhysicsInteraction 1
+    UpdateReplicationParent 1
+   }
+   WeaponTemplate ""
+   WeaponSlotIndex 1
+  }
+ }
+}

@@ -161,8 +161,8 @@ Vehicle : "{ADE1A1DE00000030}Prefabs/Vehicles/Boats/CBM_Boat_Base.et" {
    }
   }
   CBM_HelmComponent "{ADE1A1DE00000110}" {
-   m_fArcadeSecondsToSpeed 4.2
-   m_fArcadeTurnScale 2
+   m_fAssistedSecondsToSpeed 4.2
+   m_fAssistedTurnScale 2
    m_fMeasuredQuadraticDrag 0.0201
    m_fMeasuredLinearDrag 0.00709
    m_fMeasuredTurnRadius 11.5

@@ -58,7 +58,7 @@ traversal time; there is no separate duration control.
 
 Selecting the path shows `Match +720 s`-style offsets on each point, rounded to the nearest second.
 Times include Start Delay Seconds and use the authored speed curves, measured
-from the movement trigger (match start in Arcade). Start shows when movement
+from the movement trigger (match start in Mil Slop). Start shows when movement
 begins. Point speeds and the path's start delay define the timing; matchups
 cannot override either. Paths whose
 schedule cannot be calculated show `timing unavailable` instead of an arrival time.

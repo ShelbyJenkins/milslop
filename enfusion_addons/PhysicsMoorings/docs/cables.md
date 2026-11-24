@@ -108,7 +108,7 @@ endpoint forces currently use server simulation. Fitting damage, cable breaks
 and rope presentation use the shared mooring system. Anchor counts and group
 commands exclude these mooring points.
 
-In Arcade, put boat points in the boat prefab so arena snapshots preserve
+In Mil Slop, put boat points in the boat prefab so arena snapshots preserve
 native ancestry. Spawn Pair does not depend on scene entity names, including
 points captured inside arena content.
 

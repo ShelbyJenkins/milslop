@@ -3,7 +3,7 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
  components {
   SCR_VehicleSoundComponent "{55C2E66AD4EF2CA6}" {
    Filenames {
-    "{9DD9C6279F4489B4}Sounds/SupportStations/SupportStations_Vehicles.acp" "{1E4E57FCBAA4E206}Sounds/Vehicles/_SharedData/Vehicles_Wind_.acp" "{F41C3D53A2B69D85}Sounds/Vehicles/_SharedData/Destruction/Vehicles_Destruction_Fires.acp" "{BA8A5BD290F5FB34}Sounds/Vehicles/_SharedData/Destruction/Vehicles_Destruction.acp" "{D2DF25DD8B4A4B62}Sounds/Destruction/Multiphase/Destruction_Multiphase_Vehicle.acp" "{F1030E91E4B33E24}Sounds/Vehicles/_SharedData/WaterInteractions/Vehicles_WaterInteractions.acp" "{9ED0F3FFA47AE27D}Sounds/Vehicles/S105/AA_S105_Engine.acp" "{9F4F6867343A547A}Sounds/Vehicles/S105/AA_S105_Animations.acp" "{847E37181C9AD2C2}Sounds/Vehicles/Wheeled/S105/Vehicles_S105_Horn.acp" "{0E29FA31A7D0A498}Sounds/Vehicles/Wheeled/S105/Vehicles_S105_Rain.acp" "{465B31754AAAE693}Sounds/Vehicles/_SharedData/Crashes/Cars/Vehicles_Crashes_Cars.acp"
+    "{9DD9C6279F4489B4}Sounds/SupportStations/SupportStations_Vehicles.acp" "{1E4E57FCBAA4E206}Sounds/Vehicles/_SharedData/Vehicles_Wind_.acp" "{F41C3D53A2B69D85}Sounds/Vehicles/_SharedData/Destruction/Vehicles_Destruction_Fires.acp" "{BA8A5BD290F5FB34}Sounds/Vehicles/_SharedData/Destruction/Vehicles_Destruction.acp" "{D2DF25DD8B4A4B62}Sounds/Destruction/Multiphase/Destruction_Multiphase_Vehicle.acp" "{F1030E91E4B33E24}Sounds/Vehicles/_SharedData/WaterInteractions/Vehicles_WaterInteractions.acp" "{9ED0F3FFA47AE27D}Sounds/Vehicles/S105/SPR_S105_Engine.acp" "{9F4F6867343A547A}Sounds/Vehicles/S105/SPR_S105_Animations.acp" "{847E37181C9AD2C2}Sounds/Vehicles/Wheeled/S105/Vehicles_S105_Horn.acp" "{0E29FA31A7D0A498}Sounds/Vehicles/Wheeled/S105/Vehicles_S105_Rain.acp" "{465B31754AAAE693}Sounds/Vehicles/_SharedData/Crashes/Cars/Vehicles_Crashes_Cars.acp"
    }
    m_aNormalizeSignalData {
     SCR_NormalizedSignalData "{698F2D67DAB43DC0}" {
@@ -28,11 +28,11 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
    Materials {
     MaterialAssignClass "{64D877CE0E0C094D}" {
      SourceMaterial "S105Body_mat"
-     AssignedMaterial "{C5844FA763B94871}Assets/Vehicles/S105/Data/AA_S105Body.emat"
+     AssignedMaterial "{C5844FA763B94871}Assets/Vehicles/S105/Data/SPR_S105Body.emat"
     }
     MaterialAssignClass "{64D877CE0E0C0965}" {
      SourceMaterial "S105Body_mat_int_FC800CBC7671EDFD"
-     AssignedMaterial "{E960579F55C6459D}Assets/Vehicles/S105/Data/AA_S105BodyInterior.emat"
+     AssignedMaterial "{E960579F55C6459D}Assets/Vehicles/S105/Data/SPR_S105BodyInterior.emat"
     }
    }
   }
@@ -79,7 +79,7 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
   }
   VehicleWheeledSimulation "{731B26FCA2F19855}" {
    Animation VehicleAnimation "{5EFCE8533939DA6B}" {
-    AnimGraph "{AB5A1EFAB36E17EC}Assets/Vehicles/S105/Animation/AA_S105Race.agr"
+    AnimGraph "{AB5A1EFAB36E17EC}Assets/Vehicles/S105/Animation/SPR_S105Race.agr"
     VehicleParts {
      VehiclePartAnimation "{5EFCE8533939DA16}" {
       StartNode "LBR_chassis_initialize"
@@ -95,52 +95,52 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
       SignalName "LBR_PhysicsActive"
      }
      AnimationVariable "{94EBC57762BDCA42}" {
-      VariableName "AA_S105Offset0X"
-      SignalName "AA_S105Offset0X"
+      VariableName "SPR_S105Offset0X"
+      SignalName "SPR_S105Offset0X"
      }
      AnimationVariable "{EFA303F9C3A53F4F}" {
-      VariableName "AA_S105Offset0Y"
-      SignalName "AA_S105Offset0Y"
+      VariableName "SPR_S105Offset0Y"
+      SignalName "SPR_S105Offset0Y"
      }
      AnimationVariable "{416FAF4F38EE3B41}" {
-      VariableName "AA_S105Offset0Z"
-      SignalName "AA_S105Offset0Z"
+      VariableName "SPR_S105Offset0Z"
+      SignalName "SPR_S105Offset0Z"
      }
      AnimationVariable "{EE38E6C8487105E0}" {
-      VariableName "AA_S105Offset1X"
-      SignalName "AA_S105Offset1X"
+      VariableName "SPR_S105Offset1X"
+      SignalName "SPR_S105Offset1X"
      }
      AnimationVariable "{6836FA93A66BFA90}" {
-      VariableName "AA_S105Offset1Y"
-      SignalName "AA_S105Offset1Y"
+      VariableName "SPR_S105Offset1Y"
+      SignalName "SPR_S105Offset1Y"
      }
      AnimationVariable "{C6EAEE9F21076E6E}" {
-      VariableName "AA_S105Offset1Z"
-      SignalName "AA_S105Offset1Z"
+      VariableName "SPR_S105Offset1Z"
+      SignalName "SPR_S105Offset1Z"
      }
      AnimationVariable "{A2F437785C588715}" {
-      VariableName "AA_S105Offset2X"
-      SignalName "AA_S105Offset2X"
+      VariableName "SPR_S105Offset2X"
+      SignalName "SPR_S105Offset2X"
      }
      AnimationVariable "{664F81FD78B9D4C5}" {
-      VariableName "AA_S105Offset2Y"
-      SignalName "AA_S105Offset2Y"
+      VariableName "SPR_S105Offset2Y"
+      SignalName "SPR_S105Offset2Y"
      }
      AnimationVariable "{97B43404335BD7AC}" {
-      VariableName "AA_S105Offset2Z"
-      SignalName "AA_S105Offset2Z"
+      VariableName "SPR_S105Offset2Z"
+      SignalName "SPR_S105Offset2Z"
      }
      AnimationVariable "{4A868721EFA122F4}" {
-      VariableName "AA_S105Offset3X"
-      SignalName "AA_S105Offset3X"
+      VariableName "SPR_S105Offset3X"
+      SignalName "SPR_S105Offset3X"
      }
      AnimationVariable "{242C4AF3A07E8D60}" {
-      VariableName "AA_S105Offset3Y"
-      SignalName "AA_S105Offset3Y"
+      VariableName "SPR_S105Offset3Y"
+      SignalName "SPR_S105Offset3Y"
      }
      AnimationVariable "{176050D66522D2B4}" {
-      VariableName "AA_S105Offset3Z"
-      SignalName "AA_S105Offset3Z"
+      VariableName "SPR_S105Offset3Z"
+      SignalName "SPR_S105Offset3Z"
      }
     }
    }

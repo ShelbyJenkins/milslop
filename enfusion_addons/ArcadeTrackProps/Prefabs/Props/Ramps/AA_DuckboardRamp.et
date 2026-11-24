@@ -1,7 +1,7 @@
 GenericEntity : "{C1E318C4198DFA2A}PrefabLibrary/DefaultLibrary/Props/Military/Duckboard_01.et" {
  ID "49E025FA7F7D8923"
  components {
-  AA_DuckboardRampComponent "{253AC09DA8318816}" {
+  MS_DuckboardRampComponent "{253AC09DA8318816}" {
   }
  }
 }

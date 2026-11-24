@@ -8,7 +8,7 @@ Vehicle : "{C6E40907236297A6}Prefabs/Vehicles/Cessna172/ACS_Cessna172ArmedRocket
   }
  }
  {
-  GenericEntity AA_LeftWingGun {
+  GenericEntity ACS_LeftWingGun {
    ID "1007605923019860"
    components {
     WeaponComponent "{CFBAA4B706BA66E8}" {
@@ -43,7 +43,7 @@ Vehicle : "{C6E40907236297A6}Prefabs/Vehicles/Cessna172/ACS_Cessna172ArmedRocket
     }
    }
   }
-  GenericEntity AA_RightWingGun {
+  GenericEntity ACS_RightWingGun {
    ID "408195CDEA1D8B6F"
    components {
     WeaponComponent "{CFBAA4B706BA66E8}" {

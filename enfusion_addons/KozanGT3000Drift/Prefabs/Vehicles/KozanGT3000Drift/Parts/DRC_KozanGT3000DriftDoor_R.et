@@ -4,7 +4,7 @@ GenericEntity : "{14DCCFF48C769FA1}Prefabs/Vehicles/Parts/Variants/Car80s_door_R
   MeshObject "{223A0E43E7644034}" {
    Materials {
     MaterialAssignClass "{29E935B389A0B016}" {
-     AssignedMaterial "{262085DC0665EB5B}Assets/Vehicles/SportsCoupe/Data/AA_SportsCoupeBody.emat"
+     AssignedMaterial "{262085DC0665EB5B}Assets/Vehicles/SportsCoupe/Data/DRC_SportsCoupeBody.emat"
     }
    }
   }

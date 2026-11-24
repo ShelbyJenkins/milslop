@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/Catalina Boat Mixer", description: "Wet dock: water that moves with this ship. A boat with its centre of mass in the box keeps its push but not the helm's hull drag, drift resistance, yaw relief, rudder or arcade handling, which take its speed over the ground for its speed through the water. Add one per dock to the ship root.")]
+[ComponentEditorProps(category: "GameScripted/Catalina Boat Mixer", description: "Wet dock: water that moves with this ship. A boat with its centre of mass in the box keeps its push but not the helm's hull drag, drift resistance, yaw relief, rudder or assisted handling, which take its speed over the ground for its speed through the water. Add one per dock to the ship root.")]
 class CBM_WetDockComponentClass : CBM_RegionEditorComponentClass {}
 
 class CBM_WetDockComponent : CBM_RegionEditorComponent

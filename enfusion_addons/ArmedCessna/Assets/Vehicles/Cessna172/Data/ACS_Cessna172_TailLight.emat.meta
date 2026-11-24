@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{BF5BB45EEE4B86C4}Assets/Vehicles/Cessna172/Data/ACS_Cessna172_TailLight.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -3,7 +3,7 @@
 Armed Cessna adds one unarmed and four armed variants of zboq0's Cessna 172
 with revised handling, quieter audio and a working combined fuel gauge.
 Game Master lists each variant with randomized stripe colors.
-The AA_CessnaTest world lines up the stock aircraft and the new variants.
+The ACS_CessnaTest world lines up the stock aircraft and the new variants.
 
 REQUIREMENTS
 Arma Reforger, Motor Pool, Tasty Wax, and these Workshop add-ons:

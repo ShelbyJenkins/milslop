@@ -42,47 +42,47 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
    AttachType RegisteringComponentSlotInfo duckTurret {
     Offset 0 2.69 1
    }
-   EntityPrefab "{4E685B691A2BF3A4}Prefabs/Vehicles/Duckmobile/Parts/AA_DuckShell.et"
+   EntityPrefab "{4E685B691A2BF3A4}Prefabs/Vehicles/Duckmobile/Parts/DKM_DuckShell.et"
   }
   BaseSlotComponent "{65E8A2C5C21B72C2}" {
-   EntityPrefab "{BE5A0040F6417E4A}Prefabs/Vehicles/Duckmobile/Parts/AA_SmallDuck.et"
+   EntityPrefab "{BE5A0040F6417E4A}Prefabs/Vehicles/Duckmobile/Parts/DKM_SmallDuck.et"
   }
   BaseSlotComponent "{65E8A2DF4D8614C0}" {
    AttachType RegisteringComponentSlotInfo smallDucky {
-    Prefab "{5C5D3CF6E6025AE6}Prefabs/Vehicles/Duckmobile/Parts/AA_SmallDuckCool.et"
+    Prefab "{5C5D3CF6E6025AE6}Prefabs/Vehicles/Duckmobile/Parts/DKM_SmallDuckCool.et"
    }
-   EntityPrefab "{BE5A0040F6417E4A}Prefabs/Vehicles/Duckmobile/Parts/AA_SmallDuck.et"
+   EntityPrefab "{BE5A0040F6417E4A}Prefabs/Vehicles/Duckmobile/Parts/DKM_SmallDuck.et"
   }
   BaseSlotComponent "{65E8A2FBF78C13DE}" {
-   EntityPrefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/AA_Bread.et"
+   EntityPrefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/DKM_Bread.et"
   }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
     RegisteringComponentSlotInfo Door_R02 {
-     Prefab "{D6847E5A5449381F}Prefabs/Vehicles/Duckmobile/Parts/AA_Door_R02.et"
+     Prefab "{D6847E5A5449381F}Prefabs/Vehicles/Duckmobile/Parts/DKM_Door_R02.et"
     }
     RegisteringComponentSlotInfo breadBack_1 {
-     Prefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/AA_Bread.et"
+     Prefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/DKM_Bread.et"
     }
     RegisteringComponentSlotInfo breadBack_2 {
-     Prefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/AA_Bread.et"
+     Prefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/DKM_Bread.et"
     }
     RegisteringComponentSlotInfo breadBack_3 {
-     Prefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/AA_Bread.et"
+     Prefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/DKM_Bread.et"
     }
     RegisteringComponentSlotInfo breadBack_4 {
-     Prefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/AA_Bread.et"
+     Prefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/DKM_Bread.et"
     }
     RegisteringComponentSlotInfo breadBack_5 {
-     Prefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/AA_Bread.et"
+     Prefab "{D833568004D5981E}Prefabs/Vehicles/Duckmobile/Parts/DKM_Bread.et"
     }
     RegisteringComponentSlotInfo BreadCutter {
-     Prefab "{59CBE3760520CA20}Prefabs/Vehicles/Duckmobile/Parts/AA_BreadSlicer.et"
+     Prefab "{59CBE3760520CA20}Prefabs/Vehicles/Duckmobile/Parts/DKM_BreadSlicer.et"
     }
    }
   }
   BaseSlotComponent "{65E8A2F6A225B66E}" {
-   EntityPrefab "{1B4899B81B3E4209}Prefabs/Vehicles/Duckmobile/Parts/AA_DuckmobileFlowerpot.et"
+   EntityPrefab "{1B4899B81B3E4209}Prefabs/Vehicles/Duckmobile/Parts/DKM_DuckmobileFlowerpot.et"
   }
  }
 }

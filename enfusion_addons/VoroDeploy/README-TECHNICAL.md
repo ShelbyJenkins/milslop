@@ -223,7 +223,7 @@ shows stacked floors filling evenly with real infantry.
 Select the region to preview the floor-search volume: cyan above, orange below,
 joined by vertical edges. Drag the range slider to update the bounds live.
 
-Arcade zones stay under their `AA_MatchupTeamEntity` with `AUTHORED_ZONES`, linked
+Mil Slop zones stay under their `MS_MatchupTeamEntity` with `AUTHORED_ZONES`, linked
 to a named captured ship. Refresh the arena snapshot after editing. Each round
 rebinds the zones; queued placements cannot follow a replacement ship. Standalone
 consumers can parent zones to ships or use `BindSpawnVehicle`/`ReleaseSpawnVehicle`.
@@ -241,8 +241,8 @@ Placement keeps normal collision checks, inherits ship velocity and waits for
 CBM deck linking before possession. Terrain-navmesh requirements reject ship
 placements. A region open to bots permits normal AI, which can leave moving decks;
 deck navigation rebuilds after stopping. See the
-Arcade example and
-standalone CBM prefabs.
+[Mil Slop example](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopEveron/TestContent/Worlds/Testing/MS_ShipSpawns/README.md) and
+[standalone CBM prefabs](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/CatalinaBoatMixer/docs/boat-runtime.md#crew-and-deck-behavior).
 
 ## Integrate the service
 
@@ -481,7 +481,7 @@ It also records achieved nearest-enemy and nearest-ally distances, arena and
 team-route metadata, selected region, pad key, final facing, and snapshot
 serials. `m_vFacingDirection` applies to every position source. Materializers
 use `result.GetFacingYawPitchRoll()` with `Math3D.AnglesToMatrix`, or
-`result.GetFacingRotationXYZ()` with `AA_SpawnLogic.SpawnCharacter`.
+`result.GetFacingRotationXYZ()` with `MS_SpawnLogic.SpawnCharacter`.
 The latter takes rotations around X, Y, and Z, so horizontal yaw belongs on Y.
 Aggressive Loitering applies facing at creation for both human and bot infantry,
 before possession. Facing must not be applied by rotating an already possessed

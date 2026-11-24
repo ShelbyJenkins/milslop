@@ -9,7 +9,7 @@ Vehicle : "{F39D5836929C7684}Prefabs/Vehicles/Cessna172/ACS_Cessna172Armed_Base.
  }
  {
   $grp GenericEntity : "{586C8F9384B714FC}Prefabs/Vehicles/Cessna172/AA_Cessna172WingM260.et" {
-   AA_LeftWingGun {
+   ACS_LeftWingGun {
     ID "1007605923019860"
     components {
      ACS_CessnaGunMountComponent "{DA7FAF31B5D96041}" {
@@ -19,7 +19,7 @@ Vehicle : "{F39D5836929C7684}Prefabs/Vehicles/Cessna172/ACS_Cessna172Armed_Base.
     coords -1.5 2.194 1.528
     angles -0.177 0.43 180
    }
-   AA_RightWingGun {
+   ACS_RightWingGun {
     ID "408195CDEA1D8B6F"
     components {
      ACS_CessnaGunMountComponent "{DA7FAF31B5D96042}" {

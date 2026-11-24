@@ -59,7 +59,7 @@ Vehicle : "{951C7732B5124D98}Prefabs/Vehicles/Cessna172/ACS_Cessna172_Base.et" {
   BaseLightManagerComponent "{51E210F17D2534F7}" {
    LightSlots {
     SCR_LightSlot "{5E3EDDEBCBCE7D76}" {
-     LightPrefab "{F3B5929BFDD26FB2}Prefabs/Vehicles/Cessna172/AA_Cessna172TailLight.et"
+     LightPrefab "{F3B5929BFDD26FB2}Prefabs/Vehicles/Cessna172/ACS_Cessna172TailLight.et"
     }
    }
   }
@@ -136,13 +136,13 @@ Vehicle : "{951C7732B5124D98}Prefabs/Vehicles/Cessna172/ACS_Cessna172_Base.et" {
   MeshObject "{51DAA09FEFBFC0E7}" {
    Materials {
     MaterialAssignClass "{69D5164F35D069B1}" {
-     AssignedMaterial "{2FB35826EBF74881}Assets/Vehicles/Cessna172/Data/AA_Cessna172_Exterior.emat"
+     AssignedMaterial "{2FB35826EBF74881}Assets/Vehicles/Cessna172/Data/ACS_Cessna172_Exterior.emat"
     }
    }
   }
   SCR_HelicopterSoundComponent "{55C2E66AD4EF2CA6}" {
    Filenames {
-    "{B71E888CBC0BBD22}Sounds/Vehicles/Cessna172/AA_Cessna172_Engine.acp" "{E5B7F94F44F36F00}Sounds/Vehicles/Helicopters/UH1H/Vehicles_UH1H_Animations.acp" "{5D4DDB6D802EFD9C}Sounds/Vehicles/_SharedData/Crashes/Helicopters/Vehicles_Crashes_Helicopters.acp" "{2F7A88127617CD05}Sounds/Vehicles/Helicopters/UH1H/Vehicles_UH1H_Rain.acp" "{BA8A5BD290F5FB34}Sounds/Vehicles/_SharedData/Destruction/Vehicles_Destruction.acp" "{A7C5E95EF428C013}Sounds/Vehicles/Cessna172/AA_Cessna172_Dampers.acp" "{17189463513F5EA6}Sounds/Vehicles/Helicopters/UH1H/Vehicles_UH1H_Warnings.acp" "{F41C3D53A2B69D85}Sounds/Vehicles/_SharedData/Destruction/Vehicles_Destruction_Fires.acp" "{9DD9C6279F4489B4}Sounds/SupportStations/SupportStations_Vehicles.acp" "{F1030E91E4B33E24}Sounds/Vehicles/_SharedData/WaterInteractions/Vehicles_WaterInteractions.acp"
+    "{B71E888CBC0BBD22}Sounds/Vehicles/Cessna172/ACS_Cessna172_Engine.acp" "{E5B7F94F44F36F00}Sounds/Vehicles/Helicopters/UH1H/Vehicles_UH1H_Animations.acp" "{5D4DDB6D802EFD9C}Sounds/Vehicles/_SharedData/Crashes/Helicopters/Vehicles_Crashes_Helicopters.acp" "{2F7A88127617CD05}Sounds/Vehicles/Helicopters/UH1H/Vehicles_UH1H_Rain.acp" "{BA8A5BD290F5FB34}Sounds/Vehicles/_SharedData/Destruction/Vehicles_Destruction.acp" "{A7C5E95EF428C013}Sounds/Vehicles/Cessna172/AA_Cessna172_Dampers.acp" "{17189463513F5EA6}Sounds/Vehicles/Helicopters/UH1H/Vehicles_UH1H_Warnings.acp" "{F41C3D53A2B69D85}Sounds/Vehicles/_SharedData/Destruction/Vehicles_Destruction_Fires.acp" "{9DD9C6279F4489B4}Sounds/SupportStations/SupportStations_Vehicles.acp" "{F1030E91E4B33E24}Sounds/Vehicles/_SharedData/WaterInteractions/Vehicles_WaterInteractions.acp"
    }
   }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
@@ -160,45 +160,45 @@ Vehicle : "{951C7732B5124D98}Prefabs/Vehicles/Cessna172/ACS_Cessna172_Base.et" {
      m_fMinFireBurningTime 120
      m_fMaxFireBurningTime 120
     }
-    ACS_CessnaControlSurfaceHitZone AileronLeft : "{7E56F396EC575150}Prefabs/Vehicles/Cessna172/AA_CessnaControlSurface.conf" {
+    ACS_CessnaControlSurfaceHitZone AileronLeft : "{7E56F396EC575150}Prefabs/Vehicles/Cessna172/ACS_CessnaControlSurface.conf" {
      ColliderNames {
       "UTM_FG_aileronleft"
      }
      m_iControlAxis AILERON
     }
-    ACS_CessnaControlSurfaceHitZone AileronRight : "{7E56F396EC575150}Prefabs/Vehicles/Cessna172/AA_CessnaControlSurface.conf" {
+    ACS_CessnaControlSurfaceHitZone AileronRight : "{7E56F396EC575150}Prefabs/Vehicles/Cessna172/ACS_CessnaControlSurface.conf" {
      ColliderNames {
       "UTM_FG_aileronright"
      }
      m_iControlAxis AILERON
      m_bRightSide 1
     }
-    ACS_CessnaControlSurfaceHitZone ElevatorLeft : "{7E56F396EC575150}Prefabs/Vehicles/Cessna172/AA_CessnaControlSurface.conf" {
+    ACS_CessnaControlSurfaceHitZone ElevatorLeft : "{7E56F396EC575150}Prefabs/Vehicles/Cessna172/ACS_CessnaControlSurface.conf" {
      ColliderNames {
       "UTM_FG_elevatorleft"
      }
      m_iControlAxis ELEVATOR
     }
-    ACS_CessnaControlSurfaceHitZone ElevatorRight : "{7E56F396EC575150}Prefabs/Vehicles/Cessna172/AA_CessnaControlSurface.conf" {
+    ACS_CessnaControlSurfaceHitZone ElevatorRight : "{7E56F396EC575150}Prefabs/Vehicles/Cessna172/ACS_CessnaControlSurface.conf" {
      ColliderNames {
       "UTM_FG_elevatorright"
      }
      m_iControlAxis ELEVATOR
      m_bRightSide 1
     }
-    ACS_CessnaControlSurfaceHitZone Rudder : "{7E56F396EC575150}Prefabs/Vehicles/Cessna172/AA_CessnaControlSurface.conf" {
+    ACS_CessnaControlSurfaceHitZone Rudder : "{7E56F396EC575150}Prefabs/Vehicles/Cessna172/ACS_CessnaControlSurface.conf" {
      ColliderNames {
       "UTM_FG_rudder"
      }
      m_iControlAxis RUDDER
     }
-    ACS_CessnaControlSurfaceHitZone FlapLeft : "{7E56F396EC575150}Prefabs/Vehicles/Cessna172/AA_CessnaControlSurface.conf" {
+    ACS_CessnaControlSurfaceHitZone FlapLeft : "{7E56F396EC575150}Prefabs/Vehicles/Cessna172/ACS_CessnaControlSurface.conf" {
      ColliderNames {
       "UTM_FG_flapleft"
      }
      m_iControlAxis FLAPS
     }
-    ACS_CessnaControlSurfaceHitZone FlapRight : "{7E56F396EC575150}Prefabs/Vehicles/Cessna172/AA_CessnaControlSurface.conf" {
+    ACS_CessnaControlSurfaceHitZone FlapRight : "{7E56F396EC575150}Prefabs/Vehicles/Cessna172/ACS_CessnaControlSurface.conf" {
      ColliderNames {
       "UTM_FG_flapright"
      }

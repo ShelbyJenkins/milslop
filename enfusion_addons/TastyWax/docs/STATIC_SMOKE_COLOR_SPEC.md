@@ -34,9 +34,9 @@ regenerates it through the build hook. A commandline run
 (`-wbModule=ResourceManager -plugin=TW_StaticColorSmokeGeneratorPlugin
 -autoclose=1`) writes the same files.
 
-The first consumer is `ArmaArcadeCore/Configs/AA_StaticColorSmokes.conf`,
+The first consumer is `MilSlopCore/Configs/MS_StaticColorSmokes.conf`,
 which bakes the three team-selection smokes from
-`Particles/Teams/AA_TeamSelectionSmoke_Base.ptc` in place over their original
+`Particles/Teams/MS_TeamSelectionSmoke_Base.ptc` in place over their original
 paths and GUIDs.
 
 ## Contract

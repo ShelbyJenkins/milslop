@@ -12,10 +12,10 @@ class ACS_CessnaSmokeComponent : ScriptComponent
 	[Attribute("0 0.65 3.1", UIWidgets.Coords, "Smoke outlet below the engine, relative to the aircraft.")]
 	protected vector m_vOutlet;
 
-	[Attribute("{AB29D493C2054F81}Particles/Vehicles/Cessna172/AA_CessnaSmoke.ptc", UIWidgets.ResourceNamePicker, "World-space smoke trail. Edit cloud size and lifetime in the particle resource.", "ptc")]
+	[Attribute("{AB29D493C2054F81}Particles/Vehicles/Cessna172/ACS_CessnaSmoke.ptc", UIWidgets.ResourceNamePicker, "World-space smoke trail. Edit cloud size and lifetime in the particle resource.", "ptc")]
 	protected ResourceName m_sParticle;
 
-	[Attribute("{499E687F1CF05ACD}Particles/Vehicles/Cessna172/AA_CessnaStaticColorSmokes.conf", UIWidgets.ResourceNamePicker, "TastyWax palette of the particle resource baked in every catalog color, used when the airplane has a color. Run its static color smoke generation after editing the particle resource.", "conf")]
+	[Attribute("{499E687F1CF05ACD}Particles/Vehicles/Cessna172/ACS_CessnaStaticColorSmokes.conf", UIWidgets.ResourceNamePicker, "TastyWax palette of the particle resource baked in every catalog color, used when the airplane has a color. Run its static color smoke generation after editing the particle resource.", "conf")]
 	protected ResourceName m_rColorSmokes;
 
 	[RplProp()]

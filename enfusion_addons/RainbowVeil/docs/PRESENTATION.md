@@ -408,7 +408,7 @@ or inverted sector. The shadow caster pairs its own inner and outer edge loops
 with the same non-crossing validation; a caster whose loops cannot be paired is
 skipped and the walls still build. See [Shadow caster](#shadow-caster).
 
-Arcade startup validation checks wall geometry for each effective matchup.
+Mil Slop startup validation checks wall geometry for each effective matchup.
 It pairs the loops when the roof or environment probes are enabled and plans
 probe boxes and shadow casters when their respective features are enabled.
 A geometry failure in these checks stops the server.
@@ -500,7 +500,7 @@ pairedPoints=<n> paired=<0|1> resolveMs=<n>` and wall-relative smoke logs
 `resolveMs` on its `wall_layout_resolved` line; read those first when a rebuild
 coincides with a frame stall. The curtain, its smoke and the ground line share
 one resolve per provider revision, so whichever runs first reports its cost.
-A server keeps the runtime layout that Arcade startup validation resolves for
+A server keeps the runtime layout that Mil Slop startup validation resolves for
 each closed zone and matchup, so an activation with the same outline and
 settings reuses it; clients, straight walls and a moved veil still resolve.
 Only the roof and the environment probes use the paired loops, and only a host
@@ -647,7 +647,7 @@ measures this.
 
 Vehicle impairment's climb resistance and inbound drag cancel the lift and
 shove, so a soft-contact zone must turn off **Vehicle Impairment** or its
-rules. Zone validation rejects the pair: an Arcade server refuses to start,
+rules. Zone validation rejects the pair: a Mil Slop server refuses to start,
 and other hosts reject the wall build.
 
 Under **Outer Curtain - Contact**, distances run inward from the outer
@@ -927,7 +927,7 @@ The strip is fitted once per zone and never rebuilt during a match: rebuilding
 it every step of a moving wall held a client at 9 fps on a 23.9 km wall. An
 enabled strip on a straight wall that moves on a path is invalid authoring:
 `RV_ZoneConfigurationComponent.ValidateCurtainForOverride` rejects the zone
-with `rgb_ground_line_requires_static_veil`, which fails Arma Arcade's server
+with `rgb_ground_line_requires_static_veil`, which fails Mil Slop's server
 start and its Validate Server Startup action. A host that never validates
 draws no strip and logs `RV_MARKERS event=rgb_line_skipped` as an error. A
 boundary that changes under a built strip by any other route leaves the strip

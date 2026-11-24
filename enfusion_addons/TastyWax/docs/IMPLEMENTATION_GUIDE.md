@@ -19,7 +19,7 @@
 
 ## Command-line generation
 
-From Arma Arcade, run `EnfusionMods/tools/TastyWax/Invoke-TastyWaxPaletteGeneration.ps1`.
+From Mil Slop, run `EnfusionMods/tools/TastyWax/Invoke-TastyWaxPaletteGeneration.ps1`.
 It accepts `-Master` with optional `-Palette`, `-Prefab`, or `-All` with
 `-ProjectPath`. The target project must load Tasty Wax. Use `-Create` to
 generate missing palettes. Close other editors using the same project before

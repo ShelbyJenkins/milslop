@@ -13,7 +13,7 @@ reclaims occupied AFK vehicles when requested, and is cleared by `StartRound`.
 Check [Propeller Flight Core](https://reforger.armaplatform.com/workshop/69A8A34027DA65C5)
 weekly for a release fixing the removed `GetGamepadControlAircraft` call in 1.0.18.
 Retire MotorPool's `PFC_PilotUtil.c` and `PFC_FreeLookController.c` overrides once
-`MotorPoolTestContent` and `ArmaArcadeEveron` compile against the updated dependency
+`MotorPoolTestContent` and `MilSlopEveron` compile against the updated dependency
 without them. Remove this reminder when resolved.
 
 ## Deferred

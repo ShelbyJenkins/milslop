@@ -8,12 +8,12 @@ Vehicle : "{AB120CC126AAB2D5}Prefabs/Vehicles/Cessna172/ACS_Cessna172.et" {
    m_iCapacity 15
    m_fRechargeTime 60
    m_vOutlet 0 0.65 3.1
-   m_sParticle "{AB29D493C2054F81}Particles/Vehicles/Cessna172/AA_CessnaSmoke.ptc"
+   m_sParticle "{AB29D493C2054F81}Particles/Vehicles/Cessna172/ACS_CessnaSmoke.ptc"
   }
   SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
    CompartmentSlots {
     PilotCompartmentSlot PilotCompartment {
-     AutoConnectToTurret "AA_CessnaWingGuns"
+     AutoConnectToTurret "ACS_CessnaWingGuns"
      AutoConnectContextIndices 0x8 0
     }
     PilotCompartmentSlot CopilotCompartment {
@@ -41,7 +41,7 @@ Vehicle : "{AB120CC126AAB2D5}Prefabs/Vehicles/Cessna172/ACS_Cessna172.et" {
        }
        m_eShow 7
        m_sInterfaceSettingName "m_bShowWeaponInfo"
-       m_sTurretSlot "AA_WingGuns"
+       m_sTurretSlot "ACS_WingGuns"
        m_AmmoTypeIcons SCR_AmmoTypeInfoConfig "{E4B1965DC72F3096}" : "{8D3E102893955B15}Configs/Inventory/ItemHints/MagazineAmmoType.conf" {
        }
        m_bIsPilotOnly 1
@@ -55,16 +55,16 @@ Vehicle : "{AB120CC126AAB2D5}Prefabs/Vehicles/Cessna172/ACS_Cessna172.et" {
   }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
-    SCR_WeaponRackSlotInfo AA_WingGuns {
+    SCR_WeaponRackSlotInfo ACS_WingGuns {
      MergePhysics 1
-     Prefab "{4FDE40A58D45F146}Prefabs/Vehicles/Cessna172/AA_Cessna172WingGuns.et"
+     Prefab "{4FDE40A58D45F146}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingGuns.et"
      RegisterCompartments 1
     }
    }
   }
  }
  {
-  GenericEntity AA_SmokeEmitter : "{9834D9B57903FF40}Prefabs/Vehicles/Cessna172/AA_CessnaHitBox.et" {
+  GenericEntity ACS_SmokeEmitter : "{9834D9B57903FF40}Prefabs/Vehicles/Cessna172/ACS_CessnaHitBox.et" {
    ID "27C09C476FB40055"
    components {
     ACS_CessnaHitBoxComponent "{041A08E75EECF3C5}" {

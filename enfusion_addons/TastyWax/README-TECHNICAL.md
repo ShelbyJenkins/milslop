@@ -4,11 +4,11 @@ TastyWax provides static-color smoke, selectable-color M18 and RDG-2 smoke
 grenades, reusable mortar smoke, selectable handheld flares, scriptable smoke
 and flare mortar events, spline-authored colored HE mortar patterns, a polygon
 that drops randomly colored flares, and the independent identity-color generator
-used by Arma Arcade.
+used by Mil Slop.
 
 ## Open the project
 
-Add `TastyWax.gproj` in Workbench. Inside the private repository, use the launchers
+Add `TastyWax.gproj` in Workbench. In an Mil Slop checkout, use the launchers
 in `EnfusionMods/tools/TastyWax` for the project and its example worlds.
 
 ## Prefab layout
@@ -302,7 +302,7 @@ production emitter and palette APIs.
 
 ## Release gate
 
-Run the checks from the private repository. The validators in
+Run the checks from the Mil Slop checkout. The validators in
 `EnfusionMods/tools/TastyWax` copy fixtures into a disposable add-on under `tmp/`.
 
 - [Palette generation](docs/PALETTE_DEFINITIONS.md#validation)
@@ -317,7 +317,7 @@ and all three peers must pass. Leave input idle during a manual run.
 See [mortar pattern live checks](Worlds/Testing/TW_MortarPatterns/README.md#live-checks)
 for rendered effects and audio.
 
-Follow the shared publishing procedure.
+Follow the shared [publishing procedure](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/publishing.md).
 
 ## Workshop listing
 
