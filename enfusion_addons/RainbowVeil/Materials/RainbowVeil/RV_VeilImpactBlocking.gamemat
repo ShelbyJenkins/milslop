@@ -1,0 +1,17 @@
+GameMaterial {
+ "Physics material" "{5A4BB4C311993752}Common/Materials/Physics/stone.physmat"
+ SoundInfo SoundInfo "{5F1A20C4B7E30011}" {
+  SurfaceSignalValue 8000
+ }
+ HitEffectInfo HitEffectInfo "{5F1A20C4B7E30012}" {
+  ParticleEffect "{CCADA92B843FA711}Particles/RainbowVeil/RV_VeilImpact.ptc"
+ }
+ CollisionInfo CollisionInfo "{5F1A20C4B7E30013}" {
+  ParticleEffect "{CCADA92B843FA711}Particles/RainbowVeil/RV_VeilImpact.ptc"
+ }
+ BallisticInfo BallisticInfo "{5F1A20C4B7E30014}" {
+  Density 2.75
+  KineticPenetrationResistance 0.4
+  ChemicalPenetrationResistance 0.4
+ }
+}

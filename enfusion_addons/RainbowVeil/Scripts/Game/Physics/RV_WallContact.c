@@ -1,0 +1,573 @@
+class RV_WallContactState
+{
+	bool IsVehicle;
+	bool IsBuoyant;
+	bool WasWithin;
+	bool ImpactApplied;
+	float NextDamageTime;
+	float ContactBottom;
+	bool Lifting;
+	bool ReleasePending;
+	vector ReleaseVelocity;
+	vector LiftDirection;
+	ref array<ref RV_WallLiftPoint> LiftPoints;
+}
+
+// One body's standing against the wall for the current step. Reused rather
+// than allocated per body per physics update.
+class RV_WallSample
+{
+	vector Origin;
+	vector Inward;
+	// Signed distance inward from the outer centreline, positive inside.
+	float OriginDistance;
+	float CentreDistance;
+	// Half the body's oriented bounds along Inward.
+	float Extent;
+}
+
+// Launch characters and rebound vehicles without a map-wide physics body.
+// Soft contact has no outer physics wall. Rebound precedes the visible face;
+// the authored outer reference plane remains the lethal boundary.
+class RV_WallContact : RV_WallWake
+{
+	protected static const int ROSTER_REFRESH_MS = 1000;
+	protected RV_BoundaryCurtainGeneration m_Generation;
+	protected IEntity m_Owner;
+	protected ref RV_OuterCurtainSettings m_Settings;
+	protected ref RV_WallGravity m_Field;
+	protected ref map<IEntity, ref RV_WallContactState> m_Contacts = new map<IEntity, ref RV_WallContactState>();
+	protected ref RV_EditableSubjectRoster m_Roster = new RV_EditableSubjectRoster();
+	protected ref map<IEntity, bool> m_Nearby = new map<IEntity, bool>();
+	protected float m_RosterWallSpeed;
+	protected RV_RuleOuterWallDeathComponent m_DeathRule;
+	protected RV_VeilMotionComponent m_Motion;
+	protected ref RV_WallSample m_Sample = new RV_WallSample();
+	// A closed zone's built outer loop. Null for an open wall, which is one
+	// plane and keeps the live line translation maintains.
+	protected ref RV_LoopSegmentIndex m_OuterLoop;
+	protected vector m_BoundsCentre;
+	protected float m_BoundsRadius;
+	protected vector m_Inward;
+	protected vector m_Line;
+	protected bool m_bEnabled;
+
+	void Bind(RV_BoundaryCurtainGeneration generation, IEntity owner, RV_OuterCurtainSettings settings, bool enabled)
+	{
+		Release();
+		m_Owner = owner;
+		m_Generation = generation;
+		m_Settings = settings;
+		m_bEnabled = enabled;
+		if (!Enabled()) return;
+		if (!BindGeometry(generation))
+		{
+			Print("RV_CURTAIN event=soft_contact_geometry_unavailable", LogLevel.ERROR);
+			m_bEnabled = false;
+			return;
+		}
+		m_DeathRule = RV_RuleOuterWallDeathComponent.Cast(owner.FindComponent(RV_RuleOuterWallDeathComponent));
+		// Only an open wall moves. A closed zone's walls stand still while a wall crosses the zone.
+		RV_PlayZoneComponent provider = RV_BoundaryRuntime.ResolvePlayZone(owner);
+		if (provider && !m_OuterLoop) m_Motion = RV_VeilMotionComponent.Cast(provider.GetOwner().FindComponent(RV_VeilMotionComponent));
+		if (m_Motion)
+		{
+			float duration;
+			string failure;
+			m_Motion.CheckStraightWallMovement(m_RosterWallSpeed, duration, failure);
+		}
+		float gravity = Math.Max(0, -PhysicsWorld.GetGravity(owner)[1]);
+		m_Field = new RV_WallGravity();
+		m_Field.StartDistance = settings.m_fGravityStartDistance;
+		m_Field.LiftoffDistance = settings.m_fLiftoffDistance;
+		m_Field.ContactDistance = settings.GetContactDistance(generation.SourceShape);
+		m_Field.TargetClearance = settings.m_fLiftHeight;
+		m_Field.Gravity = gravity;
+		m_Field.ApproachGravityScale = settings.m_fApproachGravityScale;
+		m_Field.EntryFadeDistance = settings.m_fGravityEntryFadeDistance;
+		m_Field.MaxDriftAcceleration = settings.m_fDriftAcceleration;
+		m_Roster.GetOnChanged().Insert(OnRosterChanged);
+		RefreshRoster();
+		GetGame().GetCallqueue().CallLater(RefreshRoster, ROSTER_REFRESH_MS, true);
+	}
+
+	// An open wall is one world-spanning plane, kept current by translation.
+	// A closed wall samples the mitred outer loop the curtain actually built,
+	// which near a convex corner stands beyond Outer Bounds; that built face
+	// is the one a body meets, and the death rule tests the same loop.
+	protected bool BindGeometry(notnull RV_BoundaryCurtainGeneration generation)
+	{
+		m_OuterLoop = null;
+		if (generation.SourceShape.HasOpenBoundary())
+		{
+			m_Line = generation.StraightOuterStart;
+			return generation.SourceShape.GetBoundaryInwardNormal(generation.SourceShape.GetCentre(), m_Inward);
+		}
+
+		m_OuterLoop = RV_LoopSegmentIndex.FromLoop(generation.Layout.OuterLoop);
+		m_BoundsCentre = generation.SourceShape.GetCentre();
+		m_BoundsCentre[1] = (generation.Layout.BottomY + generation.Layout.WallTopY) * 0.5;
+		float radiusSq;
+		foreach (vector point : generation.Layout.OuterLoop)
+			radiusSq = Math.Max(radiusSq, vector.DistanceSqXZ(point, m_BoundsCentre));
+		float halfHeight = (generation.Layout.WallTopY - generation.Layout.BottomY) * 0.5;
+		m_BoundsRadius = Math.Sqrt(radiusSq + halfHeight * halfHeight);
+		return m_OuterLoop != null;
+	}
+
+	protected bool WithinReach(vector minimum, vector maximum, float reach)
+	{
+		vector centre = (minimum + maximum) * 0.5;
+		reach += vector.Distance(minimum, maximum) * 0.5;
+		// Open walls retain their infinite-plane contact semantics as they move.
+		if (!m_OuterLoop)
+			return Math.AbsFloat(vector.Dot(centre - m_Line, m_Inward)) <= reach;
+		reach += m_BoundsRadius;
+		return vector.DistanceSq(centre, m_BoundsCentre) <= reach * reach;
+	}
+
+	protected bool IsCandidate(IEntity subject)
+	{
+		if (!Enabled() || !subject || subject.IsDeleted()) return false;
+		vector minimum, maximum;
+		subject.GetWorldBounds(minimum, maximum);
+		float speed = m_RosterWallSpeed;
+		Physics physics = subject.GetPhysics();
+		if (physics) speed += physics.GetVelocity().Length();
+		// Registration events do not report movement. Retain bodies that can
+		// reach the wall before the next roster/contact refresh. Use the wall's
+		// peak speed even while it waits to start or accelerates.
+		return WithinReach(minimum, maximum,
+			m_Settings.m_fGravityStartDistance + 4 + speed * ((ROSTER_REFRESH_MS + RV_WallCollisionActivity.REFRESH_MS) * 0.001));
+	}
+
+	bool Enabled()
+	{
+		return m_bEnabled && m_Generation && m_Generation.Layout && m_Settings;
+	}
+
+	// Signed distance inward from the outer centreline, positive inside, with
+	// the inward normal there. The search radius bounds the closed-loop lookup
+	// to the field; a body beyond it has no contact to evaluate.
+	protected bool SampleWall(vector position, float searchRadius, out vector inward, out float distance)
+	{
+		if (!m_OuterLoop)
+		{
+			inward = m_Inward;
+			distance = vector.Dot(position - m_Line, m_Inward);
+			return true;
+		}
+
+		return m_OuterLoop.NearestInward(position, searchRadius, inward, distance);
+	}
+
+	// One wall sample per body per step. Bounds centre and extent are taken
+	// along the sampled normal, so the straight path is unchanged arithmetic.
+	protected bool SampleSubject(IEntity subject)
+	{
+		vector minimum, maximum;
+		subject.GetWorldBounds(minimum, maximum);
+		if (m_OuterLoop && !WithinReach(minimum, maximum, m_Settings.m_fGravityStartDistance + 4))
+			return false;
+		m_Sample.Origin = subject.GetOrigin();
+		// The lookup starts at the entity pivot, which can be offset from its bounds.
+		float searchRadius = m_Settings.m_fGravityStartDistance
+			+ (vector.DistanceXZ(minimum, maximum) * 0.5)
+			+ vector.DistanceXZ(m_Sample.Origin, (minimum + maximum) * 0.5) + 4;
+		if (!SampleWall(m_Sample.Origin, searchRadius, m_Sample.Inward, m_Sample.OriginDistance))
+			return false;
+
+		vector centre;
+		m_Sample.Extent = RV_WallLift.Extent(subject, m_Sample.Inward, centre);
+		m_Sample.CentreDistance = PointDistance(centre);
+		return true;
+	}
+
+	// Distance inward from the outer centreline at a point on the sampled
+	// body, linearized from its normal. Exact against a plane; a closed loop's
+	// curvature only separates the two within a metre or so of a corner.
+	protected float PointDistance(vector position)
+	{
+		return m_Sample.OriginDistance + vector.Dot(position - m_Sample.Origin, m_Sample.Inward);
+	}
+
+	override void BeforeMove(BaseWorld world, array<vector> nextOuterLine, float bottomY,
+		float topY, float thickness, vector delta, RV_BoundaryCurtainComponent curtain)
+	{
+		if (Enabled())
+		{
+			m_Line = nextOuterLine[0];
+			CollectContacts();
+			return;
+		}
+		super.BeforeMove(world, nextOuterLine, bottomY, topY, thickness, delta, curtain);
+	}
+
+	// Also discover bodies walking into a wall while it is waiting or finished,
+	// including buoyant props and vehicle prefabs without editable metadata.
+	// A straight wall spans the map and a closed loop can have hundreds of
+	// edges, so query around each registered body near the wall rather than
+	// along it. The cost follows the bodies at the wall; a loose body with
+	// none of them nearby goes undiscovered.
+	void Refresh()
+	{
+		if (!Enabled()) return;
+		CollectContacts();
+		float reach = m_Settings.m_fGravityStartDistance + 4;
+		array<vector> around = {vector.Zero, vector.Zero};
+		vector inward;
+		float distance;
+		foreach (IEntity subject, bool vehicle : m_Nearby)
+		{
+			if (!subject || subject.IsDeleted()) continue;
+			vector minimum, maximum;
+			subject.GetWorldBounds(minimum, maximum);
+			if (!WithinReach(minimum, maximum, reach)) continue;
+			vector origin = subject.GetOrigin();
+			if (!SampleWall(origin, reach, inward, distance)) continue;
+			around[0] = origin - Vector(reach, 0, 0);
+			around[1] = origin + Vector(reach, 0, 0);
+			QuerySegment(around, reach * 2);
+		}
+	}
+
+	protected void QuerySegment(notnull array<vector> line, float thickness)
+	{
+		QuerySubjects(m_Owner.GetWorld(), line, m_Generation.Layout.BottomY,
+			m_Generation.Layout.WallTopY, thickness, vector.Zero);
+		foreach (IEntity subject, bool vehicle : m_Subjects)
+			PrepareContact(subject, vehicle);
+		m_Subjects.Clear();
+	}
+
+	override protected bool CollectSubject(IEntity entity)
+	{
+		IEntity subject = entity;
+		while (subject && !subject.IsDeleted())
+		{
+			if (subject.GetPhysics() && subject.FindComponent(BuoyancyComponent))
+			{
+				m_Subjects.Set(subject, subject.FindComponent(BaseVehicleControllerComponent) != null);
+				return true;
+			}
+			subject = subject.GetParent();
+		}
+		return super.CollectSubject(entity);
+	}
+
+	protected void RefreshRoster()
+	{
+		if (!m_Roster.Bind()) return;
+		m_Nearby.Clear();
+		foreach (IEntity subject, bool vehicle : m_Roster.GetSubjects())
+		{
+			if (IsCandidate(subject)) m_Nearby.Set(subject, vehicle);
+		}
+	}
+
+	protected void OnRosterChanged(IEntity subject, bool vehicle, bool registered)
+	{
+		if (!registered) m_Nearby.Remove(subject);
+		else if (m_Roster.IsBound() && IsCandidate(subject)) m_Nearby.Set(subject, vehicle);
+	}
+
+	protected void CollectContacts()
+	{
+		// Kinematic player capsules are absent from the dynamic-body query.
+		// The same native editable roster used by the death rule covers them.
+		foreach (IEntity subject, bool vehicle : m_Nearby)
+		{
+			PrepareContact(subject, vehicle);
+		}
+	}
+
+	protected void PrepareContact(IEntity subject, bool vehicle)
+	{
+		if (!subject || subject.IsDeleted() || !subject.GetPhysics() || m_Contacts.Contains(subject)) return;
+		if (ChimeraCharacter.Cast(subject) && CompartmentAccessComponent.GetVehicleIn(subject)) return;
+		DamageManagerComponent damage = DamageManagerComponent.Cast(subject.FindComponent(DamageManagerComponent));
+		ChimeraCharacter character = ChimeraCharacter.Cast(subject);
+		// The dead stay only while they float or are still a ragdoll.
+		if (damage && damage.IsDestroyed() && (!character || !character.GetAnimationComponent().IsRagdollActive())
+			&& (character || !subject.FindComponent(BuoyancyComponent))) return;
+		if (!SampleSubject(subject)) return;
+		float extent = m_Sample.Extent;
+		float distance = m_Sample.CentreDistance;
+		if (distance - extent > m_Settings.m_fGravityStartDistance + 2 || distance + extent < -2) return;
+		vector minimum, maximum;
+		subject.GetWorldBounds(minimum, maximum);
+		if (minimum[1] > m_Generation.Layout.WallTopY || maximum[1] < m_Generation.Layout.BottomY) return;
+		RV_WallContactState state = new RV_WallContactState();
+		state.IsVehicle = vehicle;
+		state.IsBuoyant = subject.FindComponent(BuoyancyComponent) != null;
+		m_Contacts.Set(subject, state);
+	}
+
+	void Step(float timeSlice)
+	{
+		if (!Enabled() || timeSlice <= 0) return;
+		RV_BoundaryCurtainGeneration generation = m_Generation;
+		float step = Math.Min(timeSlice, 0.1);
+		float now = m_Owner.GetWorld().GetWorldTime();
+		float speed;
+		if (m_Motion) speed = m_Motion.GetStraightWallSpeed();
+		for (int index = m_Contacts.Count() - 1; index >= 0; index--)
+		{
+			IEntity subject = m_Contacts.GetKey(index);
+			RV_WallContactState state = m_Contacts.GetElement(index);
+			state.Lifting = false;
+			if (!subject || subject.IsDeleted() || (ChimeraCharacter.Cast(subject) && CompartmentAccessComponent.GetVehicleIn(subject)))
+			{
+				m_Contacts.RemoveElement(index);
+				continue;
+			}
+			ChimeraCharacter character = ChimeraCharacter.Cast(subject);
+			RplComponent replication = RplComponent.Cast(subject.FindComponent(RplComponent));
+			LLG_RagdollBones bones;
+			bool ragdollActive = character && LLG_RagdollBones.Find(character, bones);
+			if (!SampleSubject(subject))
+			{
+				m_Contacts.Remove(subject);
+				continue;
+			}
+			float extent = m_Sample.Extent;
+			float distance = m_Sample.CentreDistance;
+			float gap = distance - extent;
+			float beyondWall = -m_Sample.OriginDistance;
+			DamageManagerComponent damage = DamageManagerComponent.Cast(subject.FindComponent(DamageManagerComponent));
+			if (damage && damage.IsDestroyed() && !ragdollActive && (!state.IsBuoyant || character))
+			{
+				m_Contacts.Remove(subject);
+				continue;
+			}
+			if (beyondWall <= 0 && damage && !damage.IsDestroyed() && damage.IsDamageHandlingEnabled())
+				state.WasWithin = true;
+			vector minimum, maximum;
+			subject.GetWorldBounds(minimum, maximum);
+			Physics physics = subject.GetPhysics();
+			if (!physics) continue;
+			float closingSpeed = RV_WallGravity.ClosingSpeed(speed, physics.GetVelocity(), m_Sample.Inward);
+			float contactDistance = m_Field.ContactDistance + closingSpeed * Math.Max(step, 1.0 / 30);
+			bool touching = gap <= contactDistance && minimum[1] <= m_Generation.Layout.WallTopY
+				&& maximum[1] >= m_Generation.Layout.BottomY;
+			if (!touching) state.NextDamageTime = 0;
+			// Rearm only after separation, rather than treating resting contact
+			// or velocity maintenance as another crash or character launch.
+			if (gap > contactDistance + 0.2) state.ImpactApplied = false;
+			bool impact = touching && !state.ImpactApplied;
+			if (impact) state.ImpactApplied = true;
+			if (m_DeathRule && state.WasWithin)
+			{
+				// Repeat at the wall's 50 ms target cadence, even on fast clients.
+				// A new touch hits immediately; remaining trapped keeps hitting.
+				if (beyondWall > 0 || (touching && now >= state.NextDamageTime))
+				{
+					state.NextDamageTime = now + 50;
+					m_DeathRule.OnWallContact(subject, state.IsVehicle, m_Settings.m_fContactDamageFraction, beyondWall);
+					// A lethal hit can end the match and replace or remove its wall.
+					if (!Enabled() || m_Generation != generation) return;
+					if (!subject || subject.IsDeleted())
+					{
+						m_Contacts.RemoveElement(index);
+						continue;
+					}
+				}
+			}
+			if (gap > m_Settings.m_fGravityStartDistance + 2 || distance + extent < -2
+				|| minimum[1] > m_Generation.Layout.WallTopY || maximum[1] < m_Generation.Layout.BottomY)
+			{
+				m_Contacts.Remove(subject);
+				continue;
+			}
+			if (damage && damage.IsDestroyed() && !ragdollActive && (!state.IsBuoyant || character)) continue;
+			if (impact && state.IsVehicle && beyondWall <= 0 && closingSpeed > 0)
+			{
+				ApplyVehicleImpact(subject, physics, closingSpeed, speed);
+				if (!Enabled() || m_Generation != generation) return;
+				if (!subject || subject.IsDeleted()) continue;
+				physics = subject.GetPhysics();
+				if (!physics) continue;
+			}
+			// Every machine simulates its own copy of a ragdoll, so each moves the bones
+			// of its own, without the chance in the shove and the lift: it would part
+			// the copies.
+			if (!bones)
+			{
+				if (ragdollActive) continue;
+				if (replication && replication.IsProxy() && !replication.IsOwnerProxy()) continue;
+				if (!replication && Replication.IsClient()) continue;
+				if (character && replication && !replication.IsOwner()) continue;
+				if (!character && (!physics.IsDynamic() || physics.IsKinematic() || physics.GetMass() <= 0
+					|| physics.GetSimulationState() != SimulationState.SIMULATION)) continue;
+			}
+			ApplyLift(subject, character, physics, gap, speed, step, impact, bones);
+		}
+	}
+
+	protected void ApplyLift(IEntity subject, ChimeraCharacter character, Physics physics,
+		float gap, float speed, float dt, bool impact, LLG_RagdollBones bones)
+	{
+		RV_WallContactState state = m_Contacts.Get(subject);
+		if (gap > m_Settings.m_fGravityStartDistance)
+		{
+			state.LiftPoints = null;
+			return;
+		}
+		if (m_Sample.OriginDistance < 0) return;
+		if (!state.LiftPoints || impact)
+			state.LiftDirection = RV_WallLift.RandomizeDirection(vector.Up);
+		if (!state.LiftPoints)
+		{
+			if (!character) state.ContactBottom = RV_WallLift.ContactBottom(subject);
+			state.LiftPoints = RV_WallLift.CreatePoints(subject, physics, character, state.ContactBottom);
+		}
+		// Apply contact velocity before gravity so the field samples that velocity
+		// and its counterforce remains available for this native physics step.
+		if (impact) ApplyShove(subject, character, physics, gap, speed, state.ContactBottom, bones);
+		vector velocity = physics.GetVelocity();
+		vector ragdollBottom;
+		if (bones) bones.Measure(velocity, ragdollBottom);
+		vector transform[4];
+		// The displayed entity pose can lag and make balanced lift act off-centre.
+		physics.GetWorldTransform(transform);
+		m_Field.TargetClearance = m_Settings.m_fLiftHeight;
+		if (state.IsVehicle) m_Field.TargetClearance = m_Settings.m_fVehicleLiftHeight;
+		physics.SetActive(ActiveState.ACTIVE);
+		bool multiplePoints = state.LiftPoints.Count() > 1;
+		// Sample all point velocities before any point's impulse changes the body.
+		foreach (RV_WallLiftPoint point : state.LiftPoints)
+		{
+			vector position = point.LocalPosition.Multiply4(transform);
+			float pointGap = gap;
+			if (multiplePoints) pointGap = PointDistance(position);
+			vector bottom = point.LocalBottom.Multiply4(transform);
+			if (bones) bottom = ragdollBottom;
+			else if (!multiplePoints) bottom = RV_WallLift.Bottom(subject, state.ContactBottom);
+			vector pointVelocity = velocity;
+			if (!character) pointVelocity = physics.GetVelocityAt(bottom);
+			float clearance;
+			if (pointGap < m_Field.LiftoffDistance)
+				clearance = bottom[1] - RV_WallLift.SurfaceHeight(subject, bottom);
+			float pointClosingSpeed = speed - vector.Dot(pointVelocity, m_Sample.Inward);
+			point.Acceleration = m_Field.Acceleration(pointGap, clearance, pointVelocity[1], pointClosingSpeed, point.Acceleration, dt);
+		}
+		foreach (RV_WallLiftPoint forcePoint : state.LiftPoints)
+		{
+			float correction = m_Field.Gravity + forcePoint.Acceleration;
+			vector forcePosition = forcePoint.LocalPosition.Multiply4(transform);
+			float forceGap = gap;
+			if (multiplePoints) forceGap = PointDistance(forcePosition);
+			vector acceleration = vector.Up * correction + m_Sample.Inward * m_Field.DriftAcceleration(forceGap);
+			// Vary net upward lift, keeping native-gravity cancellation vertical.
+			if (forcePoint.Acceleration > 0 && !bones)
+				acceleration += (state.LiftDirection - vector.Up) * forcePoint.Acceleration;
+			if (character)
+			{
+				ApplyVelocityDelta(physics, character, acceleration * dt, bones);
+				state.Lifting = correction > m_Field.Gravity;
+				if (state.Lifting && !bones && !state.ReleasePending && !character.GetAnimationComponent().PhysicsIsFalling())
+				{
+					state.ReleasePending = true;
+					state.ReleaseVelocity = physics.GetVelocity();
+					GetGame().GetCallqueue().CallLater(ReleaseCharacter, 0, false, character, state);
+				}
+			}
+			else physics.ApplyImpulseAt(forcePosition, acceleration * (physics.GetMass() * forcePoint.Weight * dt));
+		}
+	}
+
+	protected void ReleaseCharacter(ChimeraCharacter character, RV_WallContactState state)
+	{
+		if (!state) return;
+		state.ReleasePending = false;
+		if (!Enabled() || !character || character.IsDeleted() || m_Contacts.Get(character) != state || !state.Lifting) return;
+		CharacterControllerComponent controller = character.GetCharacterController();
+		CharacterAnimationComponent animation = character.GetAnimationComponent();
+		if (!controller || !animation || !character.GetPhysics() || controller.IsDead()
+			|| CompartmentAccessComponent.GetVehicleIn(character) || animation.IsRagdollActive()) return;
+		RplComponent replication = RplComponent.Cast(character.FindComponent(RplComponent));
+		if ((replication && !replication.IsOwner()) || (!replication && Replication.IsClient())) return;
+		RV_WallLift.ReleaseCharacter(character, state.ReleaseVelocity);
+	}
+
+	protected void ApplyShove(IEntity subject, ChimeraCharacter character, Physics physics, float gap, float speed,
+		float contactBottom, LLG_RagdollBones bones)
+	{
+		vector bottom = RV_WallLift.Bottom(subject, contactBottom);
+		vector velocity = physics.GetVelocity();
+		if (bones) bones.Measure(velocity, bottom);
+		float clearance = bottom[1] - RV_WallLift.SurfaceHeight(subject, bottom);
+		float closingSpeed = RV_WallGravity.ClosingSpeed(speed, velocity, m_Sample.Inward);
+		float forward, vertical, flight;
+		if (!RV_WallShove.Calculate(m_Field, gap, clearance, speed, closingSpeed,
+			m_Settings.m_fPushMaxFlightSeconds, forward, vertical, flight)) return;
+		vector delta = m_Sample.Inward * (forward - vector.Dot(velocity, m_Sample.Inward)) + vector.Up * (vertical - velocity[1]);
+		if (!bones) delta = RV_WallShove.RandomizeDirection(delta,
+			m_Settings.m_fShoveHorizontalRandomness, m_Settings.m_fShoveVerticalRandomness);
+		ApplyVelocityDelta(physics, character, delta, bones);
+	}
+
+	protected void ApplyVelocityDelta(Physics physics, ChimeraCharacter character, vector delta, LLG_RagdollBones bones)
+	{
+		physics.SetActive(ActiveState.ACTIVE);
+		if (bones) bones.AddVelocity(delta);
+		else if (character)
+		{
+			physics.SetVelocity(physics.GetVelocity() + delta);
+			RV_WallContactState state = m_Contacts.Get(character);
+			if (state.ReleasePending) state.ReleaseVelocity += delta;
+		}
+		else physics.ApplyImpulse(delta * physics.GetMass());
+	}
+
+	protected void ApplyVehicleImpact(IEntity subject, Physics physics, float closingSpeed, float speed)
+	{
+		if (!Replication.IsServer()) return;
+		SCR_VehicleDamageManagerComponent damage = SCR_VehicleDamageManagerComponent.Cast(subject.FindComponent(SCR_VehicleDamageManagerComponent));
+		if (!damage || damage.IsDestroyed() || !damage.IsDamageHandlingEnabled()) return;
+		vector minimum, maximum, transform[4];
+		subject.GetBounds(minimum, maximum);
+		subject.GetWorldTransform(transform);
+		vector normal = m_Sample.Inward.InvMultiply3(transform);
+		vector point = (minimum + maximum) * 0.5;
+		for (int axis = 0; axis < 3; axis++)
+		{
+			if (normal[axis] > 0.001) point[axis] = minimum[axis];
+			else if (normal[axis] < -0.001) point[axis] = maximum[axis];
+		}
+		vector before = physics.GetVelocity();
+		vector wallVelocity = m_Sample.Inward * speed;
+		float momentum = physics.GetMass() * closingSpeed;
+		SCR_CollisionDamageContainer collision = new SCR_CollisionDamageContainer(subject, m_Owner,
+			momentum, before, before + m_Sample.Inward * closingSpeed, wallVelocity, wallVelocity, point, m_Sample.Inward);
+		// Feed the native crash rules the speed lost against the moving face,
+		// independently of the extra outward speed supplied by the shove.
+		collision.m_fTotalMomentumOwner = momentum;
+		collision.m_fTotalMomentumOther = 0;
+		collision.m_fDamageShare = 1;
+		damage.ProcessCollision(collision);
+	}
+
+	void Release()
+	{
+		if (GetGame())
+		{
+			GetGame().GetCallqueue().Remove(ReleaseCharacter);
+			GetGame().GetCallqueue().Remove(RefreshRoster);
+		}
+		m_Roster.GetOnChanged().Remove(OnRosterChanged);
+		m_Roster.Unbind();
+		m_Nearby.Clear();
+		m_RosterWallSpeed = 0;
+		m_Contacts.Clear();
+		m_Subjects.Clear();
+		m_Generation = null;
+		m_Field = null;
+		m_OuterLoop = null;
+		m_DeathRule = null;
+		m_Motion = null;
+		m_Settings = null;
+		m_Owner = null;
+		m_bEnabled = false;
+	}
+}

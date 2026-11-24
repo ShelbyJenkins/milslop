@@ -1,0 +1,179 @@
+RV_ZoneSettingsEntity {
+ ID "6A6159E47D504A41"
+ components {
+  RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+   m_fCornerRoundness 1
+   m_fOuterBounds 100
+   m_bRoofEnabled 0
+   m_fMinimumClearanceAboveHighestTerrain 100
+   m_bInnerCurtainParticleContainmentEnabled 0
+   m_bSoftContactEnabled 0
+   m_fContactLeadDistance 1
+   m_fGravityStartDistance 25
+   m_fLiftoffDistance 14
+   m_fApproachGravityScale 0.01
+   m_fGravityEntryFadeDistance 2
+   m_fDriftAcceleration 0.1
+   m_fLiftHeight 1.5
+   m_fVehicleLiftHeight 2
+   m_fPushMaxFlightSeconds 10
+   m_fShoveHorizontalRandomness 0.1
+   m_fShoveVerticalRandomness 0.1
+   m_fContactDamageFraction 0.1
+   m_rWallContactSoundProject "{586B5A2044A2CE5B}Sounds/Structures/BuildingParts/Electrical/TransmitterControlPanel_02/Structures_TransmitterControlPanel_02_Sparks.acp"
+   m_sWallContactSoundEvent "SOUND_SPARKLES"
+   m_rWallDeathSoundProject "{E59C77F94B1AE155}Sounds/Character/Character_Jump_Landing.acp"
+   m_sWallDeathSoundEvent "SOUND_BODYFALL_TERMINAL"
+   m_rOuterCurtainMaterial "{8E3D72C1A64F9B05}Materials/RainbowVeil/RV_BoundaryCurtainVariant2.emat"
+   m_aExtraWalls {
+    RV_CurtainExtraWallConfiguration "{6A7562F2E17DDDDB}" {
+     m_eWallReference OUTER_WALL
+     m_fHorizontalOffset -0.3
+     m_bParticleContainmentEnabled 0
+     m_rMaterial "{44B90785AE54CE17}Materials/RainbowVeil/RV_BoundaryCurtainVariant3.emat"
+     m_bBackingEnabled 0
+    }
+    RV_CurtainExtraWallConfiguration "{6A73744962500732}" {
+     m_eWallReference OUTER_WALL
+     m_fHorizontalOffset 30
+     m_rMaterial "{3951E61A854EC468}Common/Materials/Glass_generic.emat"
+     m_bBackingEnabled 0
+    }
+    RV_CurtainExtraWallConfiguration "{6A7648469352257E}" {
+     m_fHorizontalOffset -30
+     m_rMaterial "{3951E61A854EC468}Common/Materials/Glass_generic.emat"
+     m_bBackingEnabled 0
+    }
+   }
+  }
+  RV_DebugSettingsComponent "{D41EAD815C1B9B69}" {
+   m_bGroundLineEnabled 0
+   m_fGroundLineWidth 1
+  }
+  RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+   m_fCornerMinimumTurnDegrees 10
+   m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
+    m_eUpdateMode INITIAL_ONLY
+    m_fUpdateIntervalSeconds 0.5
+    m_fSaturation 0.71
+    m_fValue 1
+   }
+   m_RGBGroundLine RV_RGBGroundLineSettings "{A92363D828A34F22}" {
+    m_bEnabled 1
+    m_eWallReference INNER_WALL
+    m_fTransparency 0.95
+    m_fFadeRange 5
+    m_eNearestLOD LOD1
+    m_fWidth 0.133
+    m_fThickness 0.333
+    m_fVerticalOffset -0.2
+   }
+   m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" {
+    m_bEnabled 0
+    m_fSpacing 222
+    m_vOffset 0 33 -33
+    m_eWallReference INNER_WALL
+    m_vEmissionAngles 22 -1 -90
+    m_bPuffCollisionsEnabled 1
+    m_fPuffCollisionRadius 5
+    m_fPuffBounce 0.88
+    m_iMaxPhysicsPuffs 1
+    m_fPuffsPerSecond 0
+    m_fPuffsPerSecondRandom 0.1
+    m_fPuffGravityScale -0.005
+    m_fPuffGravityScaleRandom -0.004
+    m_fPuffLightRadius 111
+    m_fPuffLightLV 9.5
+   }
+   m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{6B753DDB85084702}" {
+    m_bEnabled 1
+    m_fSpacing 10
+    m_vOffset 0 0 0
+    m_eWallReference OUTER_WALL
+    m_eVerticalReference TOP_OF_WALL
+   }
+   m_Flares RV_CurtainFlareConfiguration "{6C1E84F2B7A0D935}" {
+    m_bEnabled 1
+    m_vOffset 0 0 0
+    m_eWallReference OUTER_WALL
+    m_eVerticalReference TOP_OF_WALL
+    m_fRefreshIntervalSeconds 51
+   }
+   m_aRegularSmokes {
+    RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" {
+     m_fOccurrenceDistance 22
+     m_bEnabled 1
+     m_rParticleEffect "{71B58A1DA15B3536}Particles/RainbowVeil/RV_CurtainSmoke_Sky.ptc"
+     m_eWallReference INNER_WALL
+     m_eVerticalReference TOP_OF_WALL
+     m_fHorizontalOffset -50
+     m_fVerticalOffset 0
+    }
+    RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" {
+     m_fOccurrenceDistance 40
+     m_bEnabled 1
+     m_rParticleEffect "{370D44D2B1164C36}Particles/RainbowVeil/RV_CurtainSmoke_InnerWall.ptc"
+     m_eWallReference OUTER_WALL
+     m_eVerticalReference TOP_OF_WALL
+     m_fHorizontalOffset 40
+     m_fVerticalOffset 0
+    }
+   }
+   m_bGlintsEnabled 0
+   m_bCurtainEnvironmentProbeEnabled 1
+   m_fCurtainEnvironmentProbeInterval 50
+   m_fCurtainEnvironmentProbePositionOffset -1
+   m_iCurtainEnvironmentProbePriority 5
+   m_fCurtainEnvironmentProbeDiffuseEV -1
+   m_fCurtainEnvironmentProbeReflectionEV -1
+   m_bRoofShadowCasterEnabled 1
+   m_fRoofShadowCasterInnerEdgeOffset 2
+   m_fRoofShadowCasterOuterEdgeOffset 2
+   m_bTornadoesEnabled 0
+   m_iTornadoMaximumCount 2
+   m_fTornadoMaximumSpeed 11
+   m_fTornadoWallClearance 20
+   m_fTornadoMinimumSeparation 240
+  }
+  RV_ZoneRulesSettingsComponent "{FE5D8AC6E6FF2A39}" {
+   m_bRulesEnabled 0
+   m_iLocalTickIntervalMs 20
+   m_bBleedEnabled 0
+   m_bVehicleEffectsEnabled 1
+   m_iVehicleEffectsTickIntervalMs 250
+   m_fVehicleEffectsStartPercentage 5
+   m_fVehicleEffectsEndPercentage 100
+   m_fVehicleEffectsStrengthExponent 1
+   m_bVehicleImpairmentEnabled 1
+   m_fVehicleImpairmentDragCoefficient 3
+   m_fVehicleImpairmentMaximumDeceleration 7
+   m_bVehicleImpairmentResistClimb 1
+   m_fVehicleImpairmentMaximumClimbDeceleration 3
+   m_fVehicleImpairmentInboundScale 0.333
+   m_bVehicleDamageEnabled 1
+   m_fMaximumVehicleDamageFractionPerSecond 0.05
+   m_bVehicleFeedbackEnabled 1
+   m_vVehicleFeedbackLocalOffset 0 0 0
+   m_rVehicleFeedbackCoronaParticle "{6A1F3C4D5E7B8911}Particles/RainbowVeil/RV_VehicleCorona.ptc"
+   m_fVehicleFeedbackMaximumRandomBirthRate 55
+   m_sVehicleFeedbackSoundEventPrefix "RV_VEHICLE_STATIC_"
+   m_fVehicleFeedbackSoundVolume 0.5
+   m_rVehicleFeedbackPrefab "{89B7631F266A4FB0}Prefabs/Presentation/RV_VehicleDamageFeedbackAnchor.et"
+   m_bRadioRangeEnabled 1
+   m_bVisionDarkeningEnabled 0
+   m_fVisionDarkeningStartPercentage -15
+   m_fVisionDarkeningEndPercentage 100
+   m_fVisionDarkeningEarlyOpacity 0.6
+   m_fVisionDarkeningMidpointOpacity 0.701
+   m_fVisionDarkeningMaximumOpacity 0.997
+   m_bVisionDarkeningExposureAdjustmentEnabled 0
+   m_fVisionDarkeningMaximumEV -20
+   m_bChromaticAberrationEnabled 0
+   m_fChromaticAberrationStartPercentage -15
+   m_fChromaticAberrationEndPercentage 75
+   m_fChromaticAberrationMaximumPower 0.02
+  }
+  Hierarchy "{83C6E869FBC44D88}" {
+  }
+ }
+}

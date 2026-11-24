@@ -1,0 +1,134 @@
+SCR_FactionManager RV_MatchAcrossFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 128
+ Factions {
+  SCR_FreeForAllFaction "{8D6BB517C6CA6DA4}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+SCR_BaseGameMode RV_MatchAcrossGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  RV_AuthoringNightComponent "{3E62350C460FFA9A}" {
+  }
+  RV_PlayZoneComponent "{93AD4144D0534EB1}" {
+   m_sAuthoredZoneId "match_across_test"
+  }
+  RV_RuntimeComponent "{C928C5A8410A4A19}" {
+  }
+  SCR_RespawnSystemComponent "{56B2B4793051E7C9}" {
+   m_SpawnLogic SCR_SpawnLogic "{5D36888CC966608A}" {
+   }
+   m_bEnableRespawn 0
+   m_bEnablePauseMenuRespawn 0
+   m_sLoadingLayout ""
+  }
+ }
+ coords 128 2 128
+ m_bAutoPlayerRespawn 0
+}
+RV_ZonePolygonEntity RV_MatchAcrossTrack {
+ components {
+  RV_ZoneConfigurationComponent "{4C59BA1E5D404A08}" {
+   m_sZoneId "match_across_test"
+  }
+  Hierarchy "{666ECA1B7BACEF74}" {
+  }
+ }
+ coords 128 1 128
+ Points {
+  ShapePoint "{5206BDAFF5B14101}" {
+   Position -108 0 -108
+  }
+  ShapePoint "{5206BDAFF5B14102}" {
+   Position 102 0 -108
+  }
+  ShapePoint "{5206BDAFF5B14103}" {
+   Position 102 0 10
+  }
+  ShapePoint "{5206BDAFF5B14104}" {
+   Position -78 0 10
+  }
+  ShapePoint "{5206BDAFF5B14105}" {
+   Position -78 0 88
+  }
+  ShapePoint "{5206BDAFF5B14106}" {
+   Position 108 0 88
+  }
+  ShapePoint "{5206BDAFF5B14107}" {
+   Position 108 0 108
+  }
+  ShapePoint "{5206BDAFF5B14108}" {
+   Position -98 0 108
+  }
+  ShapePoint "{5206BDAFF5B14109}" {
+   Position -98 0 -10
+  }
+  ShapePoint "{5206BDAFF5B1410A}" {
+   Position 82 0 -10
+  }
+  ShapePoint "{5206BDAFF5B1410B}" {
+   Position 82 0 -88
+  }
+  ShapePoint "{5206BDAFF5B1410C}" {
+   Position -108 0 -88
+  }
+ }
+ IsClosed 1
+ LineColor 180 80 255 255
+ {
+  RV_ZoneSettingsEntity Settings : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_fOuterBounds 20
+     m_aExtraWalls {
+      RV_CurtainExtraWallConfiguration "{6A7562F2E17DDDDB}" {
+      }
+      RV_CurtainExtraWallConfiguration "{6A73744962500732}" {
+       m_bEnabled 0
+      }
+      RV_CurtainExtraWallConfiguration "{6A7648469352257E}" {
+       m_bEnabled 0
+      }
+     }
+    }
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
+      m_fRGBCycleDistance 100
+      m_bMatchAcross 1
+     }
+
+     m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" {
+      m_bEnabled 0
+     }
+     m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{6B753DDB85084702}" {
+      m_fSpacing 5
+      m_vOffset 0 0.1 0
+      m_eWallReference INNER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     m_aRegularSmokes {
+      RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" {
+       m_bEnabled 0
+      }
+      RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" {
+       m_bEnabled 0
+      }
+     }
+    }
+   }
+   coords 0 0 0
+  }
+ }
+}
+ScriptCamera RV_MatchAcrossCamera {
+ coords 28 10 30
+ angles -10 90 0
+ FOV 62
+ NearPlane 0.1
+ FarPlane 2000
+ FreeFly 0
+ Inverted 1
+}
+SCR_LoadoutManager RV_MatchAcrossLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}

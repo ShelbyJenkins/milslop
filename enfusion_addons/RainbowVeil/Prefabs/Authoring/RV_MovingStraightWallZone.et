@@ -1,0 +1,8 @@
+// Set Zone ID; edit the wall heading, then rotate the movement path and position its points.
+RV_ZoneStraightEntity : "{158BF5541A7C4237}Prefabs/Authoring/RV_StraightWall.et" {
+ {
+  RV_StraightWallPathEntity : "{41A4C7B53BF14401}Prefabs/Authoring/RV_StraightWallPath.et" {
+   ID "B5F9A03576164EC1"
+  }
+ }
+}

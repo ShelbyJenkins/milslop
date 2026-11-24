@@ -1,0 +1,38 @@
+SCR_BaseGameMode RV_MembershipRegressionGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  RV_PlayZoneComponent "{97A2D5186CEB4A10}" {
+  }
+  RV_ZoneConfigurationComponent "{97A2D5186CEB4A11}" {
+  }
+  RV_DebugSettingsComponent "{61C24D885B4EE29A}" {
+  }
+  RV_MembershipRegressionServiceComponent "{97A2D5186CEB4A13}" {
+  }
+  RV_MembershipRegressionConsumerComponent "{97A2D5186CEB4A14}" {
+  }
+  RV_MembershipRegressionSlowConsumerComponent "{97A2D5186CEB4A15}" {
+  }
+  RV_MembershipRegressionBleedComponent "{97A2D5186CEB4A16}" {
+  }
+  RV_ZoneMembershipRegressionComponent "{97A2D5186CEB4A17}" {
+  }
+ }
+ coords 128 2 128
+}
+
+SCR_FactionManager RV_MembershipRegressionFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{97A2D5186CEB4A20}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+ coords 128 2 128
+}
+
+SCR_LoadoutManager RV_MembershipRegressionLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}
+
+SCR_SpawnPoint RV_MembershipRegressionSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1 132
+}

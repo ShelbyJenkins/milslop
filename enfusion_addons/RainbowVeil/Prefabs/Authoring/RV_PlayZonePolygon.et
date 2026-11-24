@@ -1,0 +1,30 @@
+// Starter polygon. Set Zone ID and geometry before requesting this zone.
+RV_ZonePolygonEntity {
+ components {
+  RV_ZoneConfigurationComponent "{78294C552A9E4AAE}" {
+  }
+  Hierarchy "{ACC7B0A46B334B0B}" {
+  }
+ }
+ Points {
+  ShapePoint "{C235DA1A6B7A4301}" {
+   Position 200 0 0
+  }
+  ShapePoint "{C235DA1A6B7A4302}" {
+   Position 0 0 200
+  }
+  ShapePoint "{C235DA1A6B7A4303}" {
+   Position -200 0 0
+  }
+  ShapePoint "{C235DA1A6B7A4304}" {
+   Position 0 0 -200
+  }
+ }
+ IsClosed 1
+ LineColor 180 80 255 255
+ {
+  RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   ID "56063AEFB19F4CF2"
+  }
+ }
+}

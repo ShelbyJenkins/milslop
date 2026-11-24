@@ -1,0 +1,28 @@
+MatRiver {
+ Color 0 0 0 1
+ Emissive 1 1 1 0
+ EmissiveLV -6
+ Cull none
+ Sort translucent
+ CastShadow 1
+ ReceiveShadow 0
+ OccludeRain 0
+ OccludeWetness 0
+ DisableFog 1
+ DisableInteriorProbes 1
+ DisablePriorityProbes 1
+ CoastColor 0 0 0 0
+ BumpNormalEnabled 1
+ BumpNormalMapping 0.5
+ BumpNormal2Mapping 0.5
+ BumpNormalPowerMin 0
+ BumpNormalPowerMax 0.129
+ BumpNormalWavesInterfence 0
+ WaterVisibility 100
+ HalfLightDistance 100
+ GeometryBlend 1
+ ReflectionColor 1 0.558 0 1
+ ReflectionColorInfluence 0.15
+ Fresnel 0.27
+ GreyModifier 0.34
+}

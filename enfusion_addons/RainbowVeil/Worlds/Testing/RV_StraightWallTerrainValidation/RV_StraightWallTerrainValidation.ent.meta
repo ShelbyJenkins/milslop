@@ -1,0 +1,11 @@
+MetaFileClass {
+ Name "{B91F25738D604CC1}Worlds/Testing/RV_StraightWallTerrainValidation/RV_StraightWallTerrainValidation.ent"
+ Configurations {
+  ENTResourceClass PC { }
+  ENTResourceClass XBOX_ONE : PC { }
+  ENTResourceClass XBOX_SERIES : PC { }
+  ENTResourceClass PS4 : PC { }
+  ENTResourceClass PS5 : PC { }
+  ENTResourceClass HEADLESS : PC { }
+ }
+}

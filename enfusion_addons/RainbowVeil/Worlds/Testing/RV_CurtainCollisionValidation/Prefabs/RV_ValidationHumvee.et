@@ -1,0 +1,6 @@
+Vehicle : "{B55C6990A6A9411B}Prefabs/Vehicles/Wheeled/M998/M998_covered.et" {
+ components {
+  RV_CurtainGameplayObserverComponent "{A4179C23E0D64C04}" {
+  }
+ }
+}

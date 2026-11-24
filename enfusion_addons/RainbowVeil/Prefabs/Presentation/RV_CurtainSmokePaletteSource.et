@@ -1,0 +1,14 @@
+// Generator opt-in for Rainbow Veil's private chromatic-smoke palette. This
+// entity is authoring-only and is never spawned; its disabled TastyWax emitter
+// component lets Workbench discover the consumer-owned master PTC.
+TW_ChromaticSmokeEmitterEntity {
+ components {
+  Hierarchy "{D9B4A1E62C73F852}" {
+  }
+  TW_ChromaticSmokeEmitterComponent "{D9B4A1E62C73F853}" {
+   m_bEnabled 0
+   m_bEmitOnStart 0
+   m_rReferenceParticleEffect "{D9B4A1E62C73F850}Particles/RainbowVeil/RV_TWSmokeProfile_Master.ptc"
+  }
+ }
+}

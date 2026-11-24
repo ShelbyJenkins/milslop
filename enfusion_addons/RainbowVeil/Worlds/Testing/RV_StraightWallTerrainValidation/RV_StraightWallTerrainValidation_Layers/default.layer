@@ -1,0 +1,73 @@
+SCR_FactionManager TravelFactions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 4519 20 10564
+ Factions {
+  SCR_FreeForAllFaction "{B91F25738D604CC2}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+SCR_BaseGameMode TravelGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  RV_PlayZoneComponent "{B91F25738D604CC3}" { m_sAuthoredZoneId "terrain_route" }
+  RV_VeilMotionComponent "{B91F25738D604CC4}" { }
+  RV_RuntimeComponent "{B91F25738D604CC5}" { }
+  RV_StraightWallTerrainValidationComponent "{B91F25738D604CC6}" { }
+  SCR_RespawnSystemComponent "{56B2B4793051E7C9}" {
+   m_SpawnLogic SCR_SpawnLogic "{5D36888CC966608A}" { }
+   m_bEnableRespawn 0
+   m_bEnablePauseMenuRespawn 0
+   m_sLoadingLayout ""
+  }
+ }
+ coords 4519 20 10564
+ m_bAutoPlayerRespawn 0
+}
+RV_ZoneStraightEntity terrain_route {
+ components {
+  RV_ZoneConfigurationComponent "{B91F25738D604CC7}" { m_sZoneId "terrain_route" }
+  RV_StraightWallConfigurationComponent "{A8A920017A514D42}" { }
+  Hierarchy "{B91F25738D604CC8}" { }
+ }
+ coords 4366.213 4.202 10790.864
+ Points {
+  ShapePoint "{3A9ECF657F13A87B}" { Position 105.616 18.878 -304.347 }
+  ShapePoint "{ACA16DCB278C411F}" { Position 200.891 13.084 -147.895 }
+ }
+ IsClosed 0
+ {
+  RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_bCurtainSmokeEnabled 0
+     m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" { m_bEnabled 0 }
+    }
+   }
+  }
+  RV_StraightWallPathEntity terrain_route_Path : "{41A4C7B53BF14401}Prefabs/Authoring/RV_StraightWallPath.et" {
+   coords 153.2535 15.981 -226.121
+   angles 0 -52.303463 0
+   {
+    RV_StraightWallStartPointEntity terrain_route_Path_Start {
+     ID "B4F16C8D709E2A53"
+     components {
+      RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
+       m_fSpeedMetresPerSecond 2
+       m_eTransition HOLD_SPEED
+      }
+     }
+     coords 0 0 0
+    }
+    RV_StraightWallPointEntity terrain_route_Path_Finish {
+     ID "CB70E891D4A62F35"
+     components {
+      RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
+       m_fSpeedMetresPerSecond 2
+       m_eTransition HOLD_SPEED
+      }
+     }
+     coords 0 0 724.616615
+    }
+   }
+  }
+ }
+}

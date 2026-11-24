@@ -1,0 +1,12 @@
+// Spawn template for one runtime-sized RainbowVeil object occluder. The
+// BoundingVolume must exist before native WorldOccluderEntity initialization;
+// RV_BoundaryCurtainComponent clones this container and changes Box.Size.
+WorldOccluderEntity {
+ components {
+  Hierarchy "{F829B6ACFD5C3C62}" {
+  }
+ }
+ Box BoundingVolumeScr {
+  Size 1 1 1
+ }
+}

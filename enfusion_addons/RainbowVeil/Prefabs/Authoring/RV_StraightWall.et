@@ -1,0 +1,19 @@
+// Standalone world-spanning wall, with shared RainbowVeil settings.
+RV_ZoneStraightEntity {
+ components {
+  RV_ZoneConfigurationComponent "{78294C552A9E4AAE}" { }
+  RV_StraightWallConfigurationComponent "{A8A920017A514D42}" { }
+  Hierarchy "{ACC7B0A46B334B0B}" { }
+ }
+ Points {
+  ShapePoint "{3A9ECF657F13A87B}" { Position -300 0 0 }
+  ShapePoint "{ACA16DCB278C411F}" { Position 300 0 0 }
+ }
+ IsClosed 0
+ LineColor 255 120 200 255
+ {
+  RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   ID "56063AEFB19F4CF2"
+  }
+ }
+}

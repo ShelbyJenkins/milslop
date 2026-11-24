@@ -1,0 +1,37 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef rainbow_master {
+   ShapeType Box
+   ShapeSize 2 2 1
+   MaxNum 7
+   BirthRate 0
+   BirthRateRND 0.4
+   LodMin 0
+   LodMax 1
+   Material "{959B2BA2112FB9C5}Particles/_Materials/Smoke_loop_dense_01.emat"
+   SizeMultiplier 22
+   SizeRND 11
+   RotMultiplier 1
+   RandomAngle 1
+   FlipU Random
+   FlipV Random
+   Velocity 0
+   GravityMultiply 0.07
+   GravityMultiplyRND 0.03
+   NormalRestitution 0.001
+   Friction 0.001
+   Spring 0.000001
+   AnimFPS 24
+   Lifetime 15
+   LifetimeRND 2
+   Alpha {
+    0 0 0.482 1 1 0
+   }
+   Size {
+    0 0.5039 0.6 0.4673 1 1
+   }
+   EmittingTime 500
+  }
+ }
+}

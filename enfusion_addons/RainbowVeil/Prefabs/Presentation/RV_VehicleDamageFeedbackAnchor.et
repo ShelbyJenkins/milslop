@@ -1,0 +1,40 @@
+// Replicated, vehicle-parented presentation anchor. Graphical peers create the
+// corona particle and the positional static bed locally; dedicated servers own
+// only this replicated state.
+//
+// The corona's look is authored in Particles/RainbowVeil/RV_VehicleCorona.ptc,
+// the sheet at the tyre line and its light, which opens in the Particle Editor
+// with live preview. Nothing here changes emitter geometry; these values only
+// decide how the effect responds to the replicated strength. The effect itself
+// is replicated from the zone configurator, because a different look is only
+// a different .ptc.
+//
+// The SoundComponent carries the audio project, because BaseSoundComponent
+// cannot be pointed at a different project at runtime. That makes the bed a
+// property of this prefab rather than of the zone configurator, which is why
+// swapping beds means authoring a variant of this prefab and selecting it with
+// the configurator's feedback-prefab field.
+GenericEntity {
+ ID "89B7631F266A4FB1"
+ components {
+  Hierarchy "{B0C045E3094243E9}" {
+  }
+  RplComponent "{3F94D00A3E204EF1}" {
+   "Rpl State Override" Runtime
+  }
+  SoundComponent "{5BD9A1E07B754ADB}" {
+   Filenames {
+    "{6A1F3C4D5E7B8902}Sounds/VehicleEffects/RV_VehicleStatic.acp"
+   }
+   IncludeInactive 1
+  }
+  RV_VehicleDamageFeedbackComponent "{5BD9A1E07B754ADA}" {
+   m_rCoronaEffect "{6A1F3C4D5E7B8911}Particles/RainbowVeil/RV_VehicleCorona.ptc"
+   m_bCoronaRidesStrength 1
+   m_fCoronaMinimumDensity 0.35
+   m_fCoronaMinimumLight 0.25
+   m_iStaticStageCount 11
+   m_fStaticCrossfadeSeconds 0.45
+  }
+ }
+}

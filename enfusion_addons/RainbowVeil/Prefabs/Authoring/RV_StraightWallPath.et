@@ -1,0 +1,15 @@
+RV_StraightWallPathEntity {
+ components {
+  RV_VeilModifierLinkComponent "{C27298EF147C4B31}" { }
+  Hierarchy "{E621346DC67A447C}" { }
+ }
+ {
+  RV_StraightWallStartPointEntity Start : "{16AC3BD527E04F89}Prefabs/Authoring/RV_StraightWallStartPoint.et" {
+   ID "B4F16C8D709E2A53"
+  }
+  RV_StraightWallPointEntity Finish : "{AE4C36E7D9814F26}Prefabs/Authoring/RV_StraightWallPoint.et" {
+   ID "CB70E891D4A62F35"
+   coords 0 0 100
+  }
+ }
+}

@@ -1,0 +1,92 @@
+SCR_BaseGameMode RV_PhysicsGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  RV_PlayZoneComponent "{542E607FA6D342BC}" { m_sAuthoredZoneId "normal" }
+  RV_VeilMotionComponent "{22A3F4D4F1AB4CB2}" { }
+  RV_RuntimeComponent "{631CE43126E74BC8}" {
+   m_rRuntimePrefab "{92FEE0263E184AC9}Prefabs/Runtime/RV_DefaultRuntime.et"
+  }
+  RV_StraightWallPhysicsExperimentComponent "{8BD6094F31C747B1}" { }
+  SCR_RespawnSystemComponent "{56B2B4793051E7C9}" {
+   m_SpawnLogic SCR_SpawnLogic "{5D36888CC966608A}" { }
+   m_bEnableRespawn 0
+   m_bEnablePauseMenuRespawn 0
+   m_sLoadingLayout ""
+  }
+ }
+ coords 128 2 128
+ m_bAutoPlayerRespawn 0
+}
+RV_ZoneStraightEntity RV_Physics_normal {
+ components {
+  RV_StraightWallConfigurationComponent "{A8A920017A514D42}" { }
+  RV_ZoneConfigurationComponent "{747C7B79AE6A4302}" { m_sZoneId "normal" }
+  Hierarchy "{F0F4C102089646F1}" { }
+ }
+ coords 128 1 110
+ Points {
+  ShapePoint "{3A9ECF657F13A87B}" { Position -110 0 0 }
+  ShapePoint "{ACA16DCB278C411F}" { Position 110 0 0 }
+ }
+ IsClosed 0
+ {
+  RV_ZoneSettingsEntity normal_Settings : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_bInnerCurtainEnabled 0
+     m_fOuterBounds 15
+    }
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" { m_bEnvironmentEnabled 0 }
+    RV_ZoneRulesSettingsComponent "{FE5D8AC6E6FF2A39}" { m_bRulesEnabled 0 }
+    RV_DebugSettingsComponent "{D41EAD815C1B9B69}" {
+     m_bGroundLineEnabled 0
+    }
+   }
+  }
+
+  RV_StraightWallPathEntity normal_Path : "{41A4C7B53BF14401}Prefabs/Authoring/RV_StraightWallPath.et" {
+   coords 0 0 0
+   angles 0 0 0
+   m_fStartDelaySeconds 5
+   {
+    RV_StraightWallStartPointEntity normal_Path_Start {
+     ID "B4F16C8D709E2A53"
+     components {
+      RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
+       m_fSpeedMetresPerSecond 4.5
+       m_eTransition HOLD_SPEED
+      }
+     }
+     coords 0 0 0
+    }
+    RV_StraightWallPointEntity normal_Path_Finish {
+     ID "CB70E891D4A62F35"
+     components {
+      RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
+       m_fSpeedMetresPerSecond 4.5
+       m_eTransition HOLD_SPEED
+      }
+     }
+     coords 0 0 40
+    }
+   }
+  }
+ }
+}
+SCR_FactionManager RV_PhysicsFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 128
+ Factions {
+  SCR_FreeForAllFaction "{8D6BB517C6CA6DA4}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+SCR_LoadoutManager RV_PhysicsLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}
+
+SCR_AIWorld RV_PhysicsAIWorld : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" {
+ coords 128 1 128
+}
+RadioManagerEntity RV_PhysicsRadioManager {
+ coords 128 1 128
+}

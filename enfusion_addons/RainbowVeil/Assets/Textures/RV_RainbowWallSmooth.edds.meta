@@ -1,0 +1,20 @@
+MetaFileClass {
+ Name "{CF67843234F33CE4}Assets/Textures/RV_RainbowWallSmooth.edds"
+ Configurations {
+  DDSResourceClass PC {
+   Conversion None
+   ContainsMips 0
+   GenerateMips 0
+  }
+  DDSResourceClass XBOX_ONE : PC {
+  }
+  DDSResourceClass XBOX_SERIES : PC {
+  }
+  DDSResourceClass PS4 : PC {
+  }
+  DDSResourceClass PS5 : PC {
+  }
+  DDSResourceClass HEADLESS : PC {
+  }
+ }
+}

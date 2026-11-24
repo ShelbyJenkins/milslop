@@ -1,0 +1,101 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef cluster {
+   ShapeSize 3 3 3
+   MaxNum 8
+   BirthRate 0
+   BirthRateVel 1
+   LocalTransform 1
+   Material "{FEF48BF86D5A1F25}Particles/_Materials/RV_RainbowGlow.emat"
+   StreakFullUV 1
+   RotRND 1
+   FlipU Random
+   FlipV Random
+   VelAffect 0
+   ParentVelRelToAir 0
+   CollisionDistThresh 1
+   Friction 0.001
+   Spring 0.000001
+   Color {
+    0 0.6392 0.902 0.2706
+    1 0.6392 0.902 0.2706
+   }
+   Alpha {
+    0 0
+    0.5998 0.1671
+    0.8908 1
+    1 0
+   }
+   Size {
+    0 0
+    0.5005 0.5354
+    1 0
+   }
+  }
+  EmitterDef trail {
+   MaxNum 22
+   BirthRate 0
+   BirthRateVel 4
+   LocalTransform 0
+   Material "{FEF48BF86D5A1F25}Particles/_Materials/RV_RainbowGlow.emat"
+   StreakFullUV 1
+   RotRND 1
+   FlipU Random
+   FlipV Random
+   VelAffect 0
+   WindInfluence 0.001
+   EnableCollisions 1
+   CollisionDistThresh 0
+   Friction 0.001
+   Spring 0.000001
+   Color {
+    0 0.6392 0.902 0.2706
+    1 0.6392 0.902 0.2706
+   }
+   Alpha {
+    0 0
+    0.1379 1
+    1 0
+   }
+   Size {
+    0 0.5
+    0.7713 0.1893
+    0.9166 0.3298
+    1 1
+   }
+  }
+  EmitterDef trail_glow {
+   MaxNum 55
+   BirthRate 0
+   BirthRateVel 4
+   LocalTransform 0
+   Material "{FEF48BF86D5A1F25}Particles/_Materials/RV_RainbowGlow.emat"
+   StreakFullUV 1
+   RotRND 1
+   FlipU Random
+   FlipV Random
+   VelAffect 0
+   WindInfluence 0.001
+   EnableCollisions 1
+   CollisionDistThresh 0
+   Friction 0.001
+   Spring 0.000001
+   Color {
+    0 0.6392 0.902 0.2706
+    1 0.6392 0.902 0.2706
+   }
+   Alpha {
+    0 0
+    0.3924 1
+    1 0
+   }
+   Size {
+    0 0.6397
+    0.3988 0.3929
+    1 0.1931
+   }
+  }
+ }
+ CollisionPreset "{5DC8DBF6E2ACBAF5}"
+}

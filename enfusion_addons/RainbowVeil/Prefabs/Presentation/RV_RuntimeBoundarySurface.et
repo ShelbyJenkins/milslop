@@ -1,0 +1,11 @@
+// Empty local runtime host for a generated RainbowVeil mesh and optional
+// custom static physics. Geometry is attached by RV_BoundaryCurtainComponent.
+GenericEntity {
+ components {
+  Hierarchy "{7218CFF84E56A6B2}" {
+  }
+  ParametricMaterialInstanceComponent "{7218CFF84E56A6B1}" {
+   ApplyPropertiesWhenMeshChanged 1
+  }
+ }
+}

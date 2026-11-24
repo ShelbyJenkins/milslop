@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{AE59199983244922}Worlds/Testing/RV_StraightWallPhysicsExperiment/RV_StraightWallPhysicsExperiment.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass XBOX_ONE : PC {
+  }
+  ENTResourceClass XBOX_SERIES : PC {
+  }
+  ENTResourceClass PS4 : PC {
+  }
+  ENTResourceClass PS5 : PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

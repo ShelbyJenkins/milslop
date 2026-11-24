@@ -1,0 +1,65 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef skin_bottom {
+   ShapeType Box
+   ShapeSize 1 0.18 4
+   ConeAngle 360 90 0
+   MaxNum 222
+   BirthRate 1
+   BirthRateRND 55
+   Offset 0 0 0
+   LodMin 0
+   LodMax 0
+   Material "{6A1F3C4D5E7B8910}Particles/_Materials/RV_CoronaGlow.emat"
+   StretchMultiplier 1.1
+   SizeMultiplier 0.04
+   SizeRND 0.1
+   BillboardingType Full
+   RandomAngle 1
+   FlipU Random
+   FlipV Random
+   VelocityRND 4
+   VelAffect 0.1
+   AirResistance 0.1
+   WindInfluence 0
+   ParentVelRelToAir 0
+   GravityMultiply 0.353
+   GravityMultiplyRND 0.039
+   EnableCollisions 1
+   CollisionDistThresh 0.5
+   Lifetime 1.6
+   LifetimeRND 6
+   Color {
+    0 0 0 1 0.5906 0.2748 0.8892 0
+   }
+   Alpha {
+    0 0 0.12 0.846 0.7781 0.8618 0.8142 0.1332 1 0
+   }
+   Size {
+    0 0.2508 0.5026 0.176 0.9998 1
+   }
+   EmittingTime 7200
+  }
+  EmitterDef corona_light {
+   ShapeType Point
+   BirthRate 0
+   Offset 0 0 0
+   LocalTransform 1
+   LodMin 0
+   LodMax 2
+   EmittingTime 2
+   EnableLight 1
+   MaxLV 5
+   RelativeLV 1
+   LightColorMast {
+    0 0.2 0.8 1
+   }
+   LightIntensityMast {
+    0 0.55 0.12 0.95 0.2 0.6 0.34 1 0.48 0.5 0.62 0.9 0.75 0.55 0.88 0.85 1 0.6
+   }
+  }
+ }
+ LightRadius 9
+ CastShadow 0
+}

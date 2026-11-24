@@ -1,0 +1,48 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef lod2_wall {
+   ShapeType Box
+   ShapeSize 1 1 1
+   ConeAngle 360 11 0
+   MaxNum 2
+   BirthRate 0.001
+   BirthRateRND 0.05
+   LodMin 0
+   LodMax 2
+   Material "{FB2FB00F02295531}Particles/_Materials/Gas/Smoke_Base_01.emat"
+   StretchMultiplier 1
+   SizeMultiplier 150
+   SizeRND 50
+   RotRND 1
+   RandomRotDir 1
+   RandomAngle 1
+   FlipU Random
+   FlipV Random
+   Velocity 0.5
+   VelocityRND 0.5
+   AirResistance 0.001
+   AirResistanceRND 0.001
+   WindInfluence 0.07
+   GravityMultiply -0.003
+   GravityMultiplyRND -0.005
+   CollisionDistThresh 10
+   NormalRestitution 0.333
+   TagentialRestitution 1
+   Friction 0.001
+   RandomFrame 1
+   Lifetime 60
+   Alpha {
+    0 0 0.2032 1 0.5104 0.9023 0.6907 0.376 1 0
+   }
+   Emissivity {
+    0 0 1 0
+   }
+   Size {
+    0 0.965 1 1
+   }
+   EmittingTime 33
+  }
+ }
+ CastShadow 0
+}

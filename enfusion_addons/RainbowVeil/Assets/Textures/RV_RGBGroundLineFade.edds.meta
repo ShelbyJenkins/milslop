@@ -1,0 +1,20 @@
+MetaFileClass {
+ Name "{5EA872D1844A4DAA}Assets/Textures/RV_RGBGroundLineFade.edds"
+ Configurations {
+  DDSResourceClass PC {
+   Conversion None
+   ContainsMips 1
+   GenerateMips 0
+  }
+  DDSResourceClass XBOX_ONE : PC {
+  }
+  DDSResourceClass XBOX_SERIES : PC {
+  }
+  DDSResourceClass PS4 : PC {
+  }
+  DDSResourceClass PS5 : PC {
+  }
+  DDSResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B0255D39AD19F663}Materials/RainbowVeil/RV_BoundaryCurtainVariant1.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

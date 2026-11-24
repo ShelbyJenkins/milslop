@@ -1,0 +1,441 @@
+SCR_BaseGameMode RV_CurtainSmokeIntegrationValidationGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  RV_CurtainSmokeComponent "{D9C4000000000103}" {
+  }
+  RV_CurtainSmokeIntegrationValidationComponent "{D9C4000000000105}" {
+   m_bRunOnStart 1
+  }
+  RV_PlayZoneComponent "{D9C4000000000101}" {
+  }
+  RV_PlayZoneSelectionComponent "{D9C4000000000102}" {
+  }
+ }
+ coords 128 2 128
+}
+SCR_FactionManager RV_CurtainSmokeIntegrationValidationFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 128
+ Factions {
+  SCR_FreeForAllFaction "{D9C4000000000701}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+$grp RV_ZonePolygonEntity {
+ RV_CurtainSmokeFullLiveZone {
+  components {
+   RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+    m_fInnerCurtainPositionOffset 0
+    m_fOuterBounds 20
+   }
+   RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+    m_bCurtainSmokeEnabled 1
+    m_fCornerMinimumTurnDegrees 10
+    m_iMaximumOccurrences 64
+    m_iOccurrenceSpawnBatchSize 4
+    m_RGBLayout RV_RGBLayoutSettings "{C45E3C0BDBB4410F}" {
+     m_eUpdateMode LIVE_WHEN_GEOMETRY_CHANGES
+     m_fUpdateIntervalSeconds 0.1
+     m_fSaturation 1
+     m_fValue 1
+    }
+    m_Plasma RV_CurtainSmokeIntegrationPlasmaConfiguration "{D9C4000000000203}" {
+     m_bEnabled 1
+     m_fSpacing 8
+     m_vOffset 0 0.1 0
+     m_eWallReference INNER_WALL
+     m_eVerticalReference BOTTOM_OF_WALL
+    }
+    m_aRegularSmokes {
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000204}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 1
+      m_rParticleEffect "{71B58A1DA15B3536}Particles/RainbowVeil/RV_CurtainSmoke_Sky.ptc"
+      m_eWallReference OUTER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000205}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 1
+      m_rParticleEffect "{ECD7717C7319CD27}Particles/RainbowVeil/RV_CurtainSmoke_Ground.ptc"
+      m_eWallReference OUTER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000206}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 1
+      m_rParticleEffect "{05CE77FA1D78C926}Particles/RainbowVeil/RV_CurtainSmoke_OuterWall.ptc"
+      m_eWallReference OUTER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000207}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 1
+      m_rParticleEffect "{370D44D2B1164C36}Particles/RainbowVeil/RV_CurtainSmoke_InnerWall.ptc"
+      m_eWallReference INNER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+    }
+    m_bGlintsEnabled 0
+    m_bCurtainEnvironmentProbeEnabled 0
+   }
+   RV_ZoneConfigurationComponent "{D9C4000000000201}" {
+    m_sZoneId "rv_smoke_full_live"
+   }
+   RV_DebugSettingsComponent "{61C24D885B4EE29A}" {
+    m_bGroundLineEnabled 0
+   }
+  }
+  coords 128 1 128
+  Points {
+   ShapePoint "{D9C4000000000211}" {
+    Position -12 0 -12
+   }
+   ShapePoint "{D9C4000000000212}" {
+    Position 12 0 -12
+   }
+   ShapePoint "{D9C4000000000213}" {
+    Position 12 0 12
+   }
+   ShapePoint "{D9C4000000000214}" {
+    Position -12 0 12
+   }
+  }
+  IsClosed 1
+ }
+ RV_CurtainSmokeInitialZone {
+  components {
+   RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+    m_fInnerCurtainPositionOffset 0
+    m_fOuterBounds 20
+   }
+   RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+    m_bCurtainSmokeEnabled 1
+    m_fCornerMinimumTurnDegrees 10
+    m_iMaximumOccurrences 48
+    m_iOccurrenceSpawnBatchSize 5
+    m_RGBLayout RV_RGBLayoutSettings "{57AB68C45F3B4C6D}" {
+     m_eUpdateMode INITIAL_ONLY
+     m_fUpdateIntervalSeconds 0.1
+     m_fSaturation 0.5
+     m_fValue 0.75
+    }
+    m_Plasma RV_CurtainPlasmaConfiguration "{D9C4000000000303}" {
+     m_bEnabled 1
+     m_fSpacing 12
+     m_vOffset 0 0.1 0
+     m_eWallReference INNER_WALL
+     m_eVerticalReference BOTTOM_OF_WALL
+    }
+    m_aRegularSmokes {
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000304}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 0
+      m_rParticleEffect "{71B58A1DA15B3536}Particles/RainbowVeil/RV_CurtainSmoke_Sky.ptc"
+      m_eWallReference OUTER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000305}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 0
+      m_rParticleEffect "{ECD7717C7319CD27}Particles/RainbowVeil/RV_CurtainSmoke_Ground.ptc"
+      m_eWallReference OUTER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000306}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 0
+      m_rParticleEffect "{05CE77FA1D78C926}Particles/RainbowVeil/RV_CurtainSmoke_OuterWall.ptc"
+      m_eWallReference OUTER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000307}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 1
+      m_rParticleEffect "{370D44D2B1164C36}Particles/RainbowVeil/RV_CurtainSmoke_InnerWall.ptc"
+      m_eWallReference INNER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+    }
+    m_bGlintsEnabled 0
+    m_bCurtainEnvironmentProbeEnabled 0
+   }
+   RV_ZoneConfigurationComponent "{D9C4000000000301}" {
+    m_sZoneId "rv_smoke_initial"
+   }
+   RV_DebugSettingsComponent "{61C24D885B4EE29A}" {
+    m_bGroundLineEnabled 0
+   }
+  }
+  coords 128 1 128
+  Points {
+   ShapePoint "{D9C4000000000311}" {
+    Position -12 0 -12
+   }
+   ShapePoint "{D9C4000000000312}" {
+    Position 12 0 -12
+   }
+   ShapePoint "{D9C4000000000313}" {
+    Position 12 0 12
+   }
+   ShapePoint "{D9C4000000000314}" {
+    Position -12 0 12
+   }
+  }
+  IsClosed 1
+ }
+ RV_CurtainSmokeRegularOnlyZone {
+  components {
+   RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+    m_fInnerCurtainPositionOffset 0
+    m_fOuterBounds 20
+   }
+   RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+    m_fWallParticleRange 100
+    m_bCurtainSmokeEnabled 1
+    m_fCornerMinimumTurnDegrees 10
+    m_iMaximumOccurrences 48
+    m_iOccurrenceSpawnBatchSize 5
+    m_RGBLayout RV_RGBLayoutSettings "{87F50EC7C84243EF}" {
+     m_eUpdateMode INITIAL_ONLY
+     m_fUpdateIntervalSeconds 0.1
+     m_fSaturation 1
+     m_fValue 1
+    }
+    m_Plasma RV_CurtainPlasmaConfiguration "{D9C4000000000403}" {
+     m_bEnabled 0
+     m_fSpacing 8
+     m_vOffset 0 0.1 0
+     m_eWallReference INNER_WALL
+     m_eVerticalReference BOTTOM_OF_WALL
+    }
+    m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{D9C4000000000408}" {
+     m_rMasterParticleEffect "{C5043DDB85084702}Particles/RainbowVeil/RV_TWRGBSmoke_Master.ptc"
+     m_bEnabled 1
+     m_fSpacing 8
+    }
+    m_aRegularSmokes {
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000404}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 0
+      m_rParticleEffect "{71B58A1DA15B3536}Particles/RainbowVeil/RV_CurtainSmoke_Sky.ptc"
+      m_eWallReference OUTER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000405}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 0
+      m_rParticleEffect "{ECD7717C7319CD27}Particles/RainbowVeil/RV_CurtainSmoke_Ground.ptc"
+      m_eWallReference OUTER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000406}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 0
+      m_rParticleEffect "{05CE77FA1D78C926}Particles/RainbowVeil/RV_CurtainSmoke_OuterWall.ptc"
+      m_eWallReference OUTER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000407}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 1
+      m_rParticleEffect "{370D44D2B1164C36}Particles/RainbowVeil/RV_CurtainSmoke_InnerWall.ptc"
+      m_eWallReference INNER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+    }
+    m_bGlintsEnabled 0
+    m_bCurtainEnvironmentProbeEnabled 0
+   }
+   RV_ZoneConfigurationComponent "{D9C4000000000401}" {
+    m_sZoneId "rv_smoke_regular_only"
+   }
+   RV_DebugSettingsComponent "{61C24D885B4EE29A}" {
+    m_bGroundLineEnabled 0
+   }
+  }
+  coords 128 1 128
+  Points {
+   ShapePoint "{D9C4000000000411}" {
+    Position -12 0 -12
+   }
+   ShapePoint "{D9C4000000000412}" {
+    Position 12 0 -12
+   }
+   ShapePoint "{D9C4000000000413}" {
+    Position 12 0 12
+   }
+   ShapePoint "{D9C4000000000414}" {
+    Position -12 0 12
+   }
+  }
+  IsClosed 1
+ }
+ RV_CurtainSmokePartialFailureZone {
+  components {
+   RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+    m_fInnerCurtainPositionOffset 0
+    m_fOuterBounds 20
+   }
+   RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+    m_bCurtainSmokeEnabled 1
+    m_fCornerMinimumTurnDegrees 10
+    m_iMaximumOccurrences 64
+    m_iOccurrenceSpawnBatchSize 4
+    m_RGBLayout RV_RGBLayoutSettings "{93B36C7326E44F1A}" {
+     m_eUpdateMode LIVE_WHEN_GEOMETRY_CHANGES
+     m_fUpdateIntervalSeconds 0.1
+     m_fSaturation 1
+     m_fValue 1
+    }
+    m_Plasma RV_CurtainPlasmaConfiguration "{D9C4000000000503}" {
+     m_bEnabled 1
+     m_fSpacing 8
+     m_vOffset 0 0.1 0
+     m_eWallReference INNER_WALL
+     m_eVerticalReference BOTTOM_OF_WALL
+    }
+    m_aRegularSmokes {
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000504}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 1
+      m_rParticleEffect ""
+      m_eWallReference OUTER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000505}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 1
+      m_rParticleEffect "{ECD7717C7319CD27}Particles/RainbowVeil/RV_CurtainSmoke_Ground.ptc"
+      m_eWallReference OUTER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000506}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 1
+      m_rParticleEffect "{05CE77FA1D78C926}Particles/RainbowVeil/RV_CurtainSmoke_OuterWall.ptc"
+      m_eWallReference OUTER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000507}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 1
+      m_rParticleEffect "{370D44D2B1164C36}Particles/RainbowVeil/RV_CurtainSmoke_InnerWall.ptc"
+      m_eWallReference INNER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+    }
+    m_bGlintsEnabled 0
+    m_bCurtainEnvironmentProbeEnabled 0
+   }
+   RV_ZoneConfigurationComponent "{D9C4000000000501}" {
+    m_sZoneId "rv_smoke_partial_failure"
+   }
+   RV_DebugSettingsComponent "{61C24D885B4EE29A}" {
+    m_bGroundLineEnabled 0
+   }
+  }
+  coords 128 1 128
+  Points {
+   ShapePoint "{D9C4000000000511}" {
+    Position -12 0 -12
+   }
+   ShapePoint "{D9C4000000000512}" {
+    Position 12 0 -12
+   }
+   ShapePoint "{D9C4000000000513}" {
+    Position 12 0 12
+   }
+   ShapePoint "{D9C4000000000514}" {
+    Position -12 0 12
+   }
+  }
+  IsClosed 1
+ }
+ RV_CurtainSmokeDisabledZone {
+  components {
+   RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+    m_fInnerCurtainPositionOffset 0
+    m_fOuterBounds 20
+   }
+   RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+    m_bCurtainSmokeEnabled 0
+    m_fCornerMinimumTurnDegrees 10
+    m_iMaximumOccurrences 64
+    m_iOccurrenceSpawnBatchSize 4
+    m_RGBLayout RV_RGBLayoutSettings "{2C7FA390738348A3}" {
+     m_eUpdateMode LIVE_WHEN_GEOMETRY_CHANGES
+     m_fUpdateIntervalSeconds 0.1
+     m_fSaturation 1
+     m_fValue 1
+    }
+    m_Plasma RV_CurtainPlasmaConfiguration "{D9C4000000000603}" {
+     m_bEnabled 1
+     m_fSpacing 8
+     m_vOffset 0 0.1 0
+     m_eWallReference INNER_WALL
+     m_eVerticalReference BOTTOM_OF_WALL
+    }
+    m_aRegularSmokes {
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000604}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 1
+      m_rParticleEffect "{71B58A1DA15B3536}Particles/RainbowVeil/RV_CurtainSmoke_Sky.ptc"
+      m_eWallReference OUTER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000605}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 1
+      m_rParticleEffect "{ECD7717C7319CD27}Particles/RainbowVeil/RV_CurtainSmoke_Ground.ptc"
+      m_eWallReference OUTER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000606}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 1
+      m_rParticleEffect "{05CE77FA1D78C926}Particles/RainbowVeil/RV_CurtainSmoke_OuterWall.ptc"
+      m_eWallReference OUTER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     RV_CurtainSmokeGroupConfiguration "{D9C4000000000607}" {
+      m_fOccurrenceDistance 8
+      m_bEnabled 1
+      m_rParticleEffect "{370D44D2B1164C36}Particles/RainbowVeil/RV_CurtainSmoke_InnerWall.ptc"
+      m_eWallReference INNER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+    }
+    m_bGlintsEnabled 0
+    m_bCurtainEnvironmentProbeEnabled 0
+   }
+   RV_ZoneConfigurationComponent "{D9C4000000000601}" {
+    m_sZoneId "rv_smoke_disabled"
+   }
+   RV_DebugSettingsComponent "{61C24D885B4EE29A}" {
+    m_bGroundLineEnabled 0
+   }
+  }
+  coords 128 1 128
+  Points {
+   ShapePoint "{D9C4000000000611}" {
+    Position -12 0 -12
+   }
+   ShapePoint "{D9C4000000000612}" {
+    Position 12 0 -12
+   }
+   ShapePoint "{D9C4000000000613}" {
+    Position 12 0 12
+   }
+   ShapePoint "{D9C4000000000614}" {
+    Position -12 0 12
+   }
+  }
+  IsClosed 1
+ }
+}
+SCR_SpawnPoint RV_CurtainSmokeIntegrationValidationSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1 128
+}
+SCR_LoadoutManager RV_CurtainSmokeIntegrationValidationLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}

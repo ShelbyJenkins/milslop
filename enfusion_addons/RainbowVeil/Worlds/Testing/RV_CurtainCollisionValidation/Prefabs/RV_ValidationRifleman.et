@@ -1,0 +1,6 @@
+SCR_ChimeraCharacter : "{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et" {
+ components {
+  RV_CurtainGameplayObserverComponent "{A4179C23E0D64C03}" {
+  }
+ }
+}

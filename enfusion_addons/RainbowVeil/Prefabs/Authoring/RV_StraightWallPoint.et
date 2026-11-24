@@ -1,0 +1,6 @@
+RV_StraightWallPointEntity {
+ components {
+  Hierarchy "{84F1BA39D27C506E}" { }
+  RV_StraightWallPointComponent "{D18F93A2C45B7E60}" { }
+ }
+}

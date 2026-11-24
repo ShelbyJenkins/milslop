@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6FE0E5EAB9BCC745}Worlds/Testing/RV_GeometryValidation/RV_GeometryValidation.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass XBOX_ONE : PC {
+  }
+  ENTResourceClass XBOX_SERIES : PC {
+  }
+  ENTResourceClass PS4 : PC {
+  }
+  ENTResourceClass PS5 : PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

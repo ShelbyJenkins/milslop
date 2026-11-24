@@ -1,0 +1,109 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef cluster {
+   ShapeSize 3 3 3
+   ConeAngle 360 0 6
+   MaxNum 8
+   BirthRateRND 1
+   BirthRateVel 1
+   LocalTransform 1
+   Material "{FEF48BF86D5A1F25}Particles/_Materials/RV_RainbowGlow.emat"
+   StreakFullUV 1
+   SizeMultiplier 29
+   SizeRND 1
+   RotMultiplier 2
+   RotRND 1
+   RandomAngle 1
+   FlipU Random
+   FlipV Random
+   Velocity 0
+   VelAffect 0
+   ParentVelRelToAir 0
+   GravityMultiply 0
+   CollisionDistThresh 1
+   Friction 0.001
+   Spring 0.000001
+   Lifetime 2
+   LifetimeRND 1
+   Alpha {
+    0 0 0.5998 0.1671 0.8908 1 1 0
+   }
+   Size {
+    0 0 0.5005 0.5354 1 0
+   }
+   EmittingTime 33
+  }
+  EmitterDef trail {
+   ConeAngle 360 0 6
+   MaxNum 22
+   BirthRate 6
+   BirthRateVel 4
+   LocalTransform 0
+   Material "{FEF48BF86D5A1F25}Particles/_Materials/RV_RainbowGlow.emat"
+   StreakFullUV 1
+   SizeMultiplier 11
+   SizeRND 6
+   RotMultiplier 9
+   RotRND 1
+   RandomAngle 1
+   FlipU Random
+   FlipV Random
+   Velocity 0
+   VelAffect 0
+   AirResistance 0.5
+   AirResistanceRND 0.25
+   WindInfluence 0.001
+   GravityMultiply -0.008
+   GravityMultiplyRND -0.001
+   EnableCollisions 1
+   CollisionDistThresh 0
+   Friction 0.001
+   Spring 0.000001
+   Lifetime 2
+   LifetimeRND 1
+   Alpha {
+    0 0 0.1379 1 1 0
+   }
+   Size {
+    0 0.5 0.7713 0.1893 0.9166 0.3298 1 1
+   }
+   EmittingTime 33
+  }
+  EmitterDef trail_glow {
+   ConeAngle 360 0 6
+   MaxNum 55
+   BirthRate 17
+   BirthRateVel 4
+   LocalTransform 0
+   Material "{FEF48BF86D5A1F25}Particles/_Materials/RV_RainbowGlow.emat"
+   StreakFullUV 1
+   SizeMultiplier 26
+   SizeRND 2
+   RotMultiplier 9
+   RotRND 1
+   RandomAngle 1
+   FlipU Random
+   FlipV Random
+   Velocity 0
+   VelAffect 0
+   AirResistance 0.5
+   AirResistanceRND 0.25
+   WindInfluence 0.001
+   GravityMultiply -0.008
+   GravityMultiplyRND -0.001
+   EnableCollisions 1
+   CollisionDistThresh 0
+   Friction 0.001
+   Spring 0.000001
+   Alpha {
+    0 0 0.3924 1 1 0
+   }
+   Size {
+    0 0.6397 0.3988 0.3929 1 0.1931
+   }
+   EmittingTime 33
+  }
+ }
+ CollisionPreset "{5DC8DBF6E2ACBAF5}"
+}

@@ -1,0 +1,146 @@
+AudioClass {
+ sounds {
+  SoundClass "5129" {
+   id 5129
+   name "RV_Tornado_Light"
+   version 5
+   tl 128 -32
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "2066:65" {
+       id 2066
+       port 65
+      }
+     }
+    }
+   }
+   outState 6155
+   outStatePort 79879
+  }
+ }
+ mixers {
+  MixerClass "6155" {
+   id 6155
+   name "OutputState 6"
+   version 4
+   tl 336 0
+   res "{B764D803219C775E}Sounds/FinalMix.afm"
+   ins {
+    ConnectionsClass "con:79879" {
+     id 79879
+     links {
+      ConnectionClass "5129:65" {
+       id 5129
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    8192 0
+   }
+   inputs {
+    "WPN_Handling" "WPN_Shots" "WPN_Explosions" "WNP_BulletHits" "CHAR" "ENV_AMB_2D" "VEH_Animations" "Impacts" "Dialog" "ENV_Doors" "VEH_Engine" "VEH_Tires" "VON" "SFX" "SFX_Reverb_OBSOLETE" "VON_Reverb_Small" "Dialog_Reverb" "Impacts_EXT" "ENV_AMB_3D" "WPN_SonicCracks" "CHAR_Gear" "PA" "SFX_Reverb_Exterior" "ENV_AMB_3D_Reverb_Exterior" "SFX_Direct" "SFX_Reverb_Small" "SFX_Reverb_Medium" "SFX_Reverb_Large" "WPN_Shots_Player" "Dialog_Reverb_Small" "Dialog_Reverb_Medium" "Dialog_Reverb_Large" "WPN_TravelingProjectile" "Dialog_Delay_Exterior" "SFX_Reverb_InCabin" "VON_Reverb_Medium" "VON_Reverb_Large"
+   }
+   visiblePorts {
+    79879
+   }
+  }
+ }
+ shaders {
+  ShaderClass "2066" {
+   id 2066
+   name "Shader 2"
+   version 5
+   tl -48 -32
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "3100:65" {
+       id 3100
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "4115:65" {
+       id 4115
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "1028:65" {
+       id 1028
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+  }
+ }
+ amplitudes {
+  AmplitudeClass "4115" {
+   id 4115
+   name "RV_Tornado_Light attenuation"
+   version 5
+   tl -272 128
+   curve Custom
+   AttenuationCurve {
+    CurvePoint "1" {
+     X 10
+     Y 0.45
+    }
+    CurvePoint "2" {
+     X 90
+     Y 0.06
+    }
+    CurvePoint "3" {
+     X 250
+     Y 0.005
+    }
+    CurvePoint "4" {
+     X 1000
+     Y 0
+    }
+    CurvePoint "5" {
+     X 10000
+    }
+   }
+  }
+ }
+ banks_local {
+  BankLocalClass "1028" {
+   id 1028
+   name "RV_Tornado_Light"
+   version 7
+   tl -272 -32
+   "Loop count" 255
+   "Infinite loop" 1
+   Samples {
+    AudioBankSampleClass "tornado.wav" {
+     Filename "{6E1C532979A687A7}Sounds/WAVs/tornado.wav"
+    }
+   }
+  }
+ }
+ spatialities {
+  SpatialityClass "3100" {
+   id 3100
+   name "Spatiality 3"
+   version 5
+   tl -272 48
+  }
+ }
+ version 2
+}

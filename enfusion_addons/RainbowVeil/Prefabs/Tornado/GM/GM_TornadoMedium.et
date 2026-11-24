@@ -1,0 +1,14 @@
+ParticleEffectEntity {
+ ID "69E728B2CA30ADE0"
+ EffectPath "{5458996D38A85C74}Particles/_Materials/Tornado_Medium.ptc"
+ components {
+  SoundComponent "{69E728B5C2A4A0CF}" {
+   Filenames {
+    "{42F48C8A4F40231C}Sounds/Tornado/RV_Tornado_Medium.acp"
+   }
+  }
+  C3Tornado_Component "{69E728B2CA30ADED}" {
+   m_sLoopSoundEvent "RV_Tornado_Medium"
+  }
+ }
+}

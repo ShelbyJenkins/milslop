@@ -1,0 +1,18 @@
+// Spawn-ready cave probe whose influence volume is already part of the entity
+// hierarchy when native probe initialization runs. Runtime code clones this
+// container and replaces the child box dimensions before spawning it.
+GameEnvironmentProbeEntity : "{94B6B47CDA125A62}Prefabs/Structures/Core/ProbeEnvCave_base.et" {
+ ID "6A2F9C47D3158BE0"
+ components {
+  Hierarchy "{6A2F9C47D3158BE2}" {
+  }
+ }
+ {
+  ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+   ID "6A2F9C47D3158BE1"
+   Box BoundingVolumeScr {
+    Size 1 1 1
+   }
+  }
+ }
+}

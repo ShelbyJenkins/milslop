@@ -1,0 +1,32 @@
+// Shared installation. Each machine creates one local host during world init.
+// The game-mode start event activates its rules.
+RV_RuntimeEntity {
+ components {
+  Hierarchy "{F25FEC7860D5436F}" {
+  }
+  RV_ZoneMembershipComponent "{4C59BA1E5D404A08}" {
+  }
+  RV_BoundaryCurtainComponent "{D8F9C1A2746B5E03}" {
+  }
+  RV_BoundaryMarkerComponent "{21A60CB9A2764D41}" {
+  }
+  RV_CurtainSmokeComponent "{D8F9C1A2746B5E04}" {
+  }
+  RV_TornadoDirectorComponent "{23F2FDB928232B59}" {
+  }
+  RV_FlareDirectorComponent "{7D3B91C6E05A42F8}" {
+  }
+  RV_RuleBleedComponent "{4C59BA1E5D404A07}" {
+  }
+  RV_RuleChromaticAberrationComponent "{68E307A21C0B4D91}" {
+  }
+  RV_RuleRadioRangeComponent "{DA492A98131F4E7C}" {
+  }
+  RV_RuleVehicleEffectsComponent "{F52E73B9018246CF}" {
+  }
+  RV_RuleOuterWallDeathComponent "{8E35C0D732A74BD1}" {
+  }
+  RV_RuleVisionDarkeningComponent "{68E307A21C0B4D92}" {
+  }
+ }
+}

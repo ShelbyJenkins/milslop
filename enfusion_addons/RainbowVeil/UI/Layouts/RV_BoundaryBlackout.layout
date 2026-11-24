@@ -1,0 +1,22 @@
+// Client-local presentation overlay. Script controls root opacity from zero to one.
+FrameWidgetClass "{262BB88FAD133B22}" {
+ Name "RV_BoundaryBlackoutRoot"
+ Opacity 0
+ {
+  ImageWidgetClass "{B903654C9137C4E7}" {
+   Name "BlackoutFill"
+   Slot FrameWidgetSlot "{3E57BDF97B81B3A7}" {
+    Anchor 0 0 1 1
+    PositionX 0
+    OffsetLeft 0
+    PositionY 0
+    OffsetTop 0
+    SizeX 0
+    OffsetRight 0
+    SizeY 0
+    OffsetBottom 0
+   }
+   Color 0 0 0 1
+  }
+ }
+}

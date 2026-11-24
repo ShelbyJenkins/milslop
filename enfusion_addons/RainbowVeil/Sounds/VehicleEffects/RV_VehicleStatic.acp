@@ -1,0 +1,386 @@
+AudioClass {
+ sounds {
+  SoundClass "5129" {
+   id 5129
+   name "RV_VEHICLE_STATIC_1"
+   version 5
+   tl 128 -32
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "2066:65" {
+       id 2066
+       port 65
+      }
+     }
+    }
+   }
+   volume_dB -21
+   outState 6155
+   outStatePort 79879
+  }
+  SoundClass "5130" {
+   id 5130
+   name "RV_VEHICLE_STATIC_2"
+   version 5
+   tl 128 32
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "2066:65" {
+       id 2066
+       port 65
+      }
+     }
+    }
+   }
+   volume_dB -18
+   outState 6155
+   outStatePort 79879
+  }
+  SoundClass "5131" {
+   id 5131
+   name "RV_VEHICLE_STATIC_3"
+   version 5
+   tl 128 96
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "2066:65" {
+       id 2066
+       port 65
+      }
+     }
+    }
+   }
+   volume_dB -15
+   outState 6155
+   outStatePort 79879
+  }
+  SoundClass "5132" {
+   id 5132
+   name "RV_VEHICLE_STATIC_4"
+   version 5
+   tl 128 160
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "2066:65" {
+       id 2066
+       port 65
+      }
+     }
+    }
+   }
+   volume_dB -12
+   outState 6155
+   outStatePort 79879
+  }
+  SoundClass "5133" {
+   id 5133
+   name "RV_VEHICLE_STATIC_5"
+   version 5
+   tl 128 224
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "2066:65" {
+       id 2066
+       port 65
+      }
+     }
+    }
+   }
+   volume_dB -9
+   outState 6155
+   outStatePort 79879
+  }
+  SoundClass "5134" {
+   id 5134
+   name "RV_VEHICLE_STATIC_6"
+   version 5
+   tl 128 288
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "2066:65" {
+       id 2066
+       port 65
+      }
+     }
+    }
+   }
+   volume_dB -6
+   outState 6155
+   outStatePort 79879
+  }
+  SoundClass "5135" {
+   id 5135
+   name "RV_VEHICLE_STATIC_7"
+   version 5
+   tl 128 352
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "2066:65" {
+       id 2066
+       port 65
+      }
+     }
+    }
+   }
+   volume_dB -3
+   outState 6155
+   outStatePort 79879
+  }
+  SoundClass "5136" {
+   id 5136
+   name "RV_VEHICLE_STATIC_8"
+   version 5
+   tl 128 416
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "2066:65" {
+       id 2066
+       port 65
+      }
+     }
+    }
+   }
+   volume_dB 0
+   outState 6155
+   outStatePort 79879
+  }
+  SoundClass "5137" {
+   id 5137
+   name "RV_VEHICLE_STATIC_9"
+   version 5
+   tl 128 480
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "2066:65" {
+       id 2066
+       port 65
+      }
+     }
+    }
+   }
+   volume_dB 3
+   outState 6155
+   outStatePort 79879
+  }
+  SoundClass "5138" {
+   id 5138
+   name "RV_VEHICLE_STATIC_10"
+   version 5
+   tl 128 544
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "2066:65" {
+       id 2066
+       port 65
+      }
+     }
+    }
+   }
+   volume_dB 6
+   outState 6155
+   outStatePort 79879
+  }
+  SoundClass "5139" {
+   id 5139
+   name "RV_VEHICLE_STATIC_11"
+   version 5
+   tl 128 608
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "2066:65" {
+       id 2066
+       port 65
+      }
+     }
+    }
+   }
+   volume_dB 9
+   outState 6155
+   outStatePort 79879
+  }
+ }
+ mixers {
+  MixerClass "6155" {
+   id 6155
+   name "OutputState 6"
+   version 4
+   tl 336 0
+   res "{B764D803219C775E}Sounds/FinalMix.afm"
+   ins {
+    ConnectionsClass "con:79879" {
+     id 79879
+     links {
+      ConnectionClass "5129:65" {
+       id 5129
+       port 65
+      }
+      ConnectionClass "5130:65" {
+       id 5130
+       port 65
+      }
+      ConnectionClass "5131:65" {
+       id 5131
+       port 65
+      }
+      ConnectionClass "5132:65" {
+       id 5132
+       port 65
+      }
+      ConnectionClass "5133:65" {
+       id 5133
+       port 65
+      }
+      ConnectionClass "5134:65" {
+       id 5134
+       port 65
+      }
+      ConnectionClass "5135:65" {
+       id 5135
+       port 65
+      }
+      ConnectionClass "5136:65" {
+       id 5136
+       port 65
+      }
+      ConnectionClass "5137:65" {
+       id 5137
+       port 65
+      }
+      ConnectionClass "5138:65" {
+       id 5138
+       port 65
+      }
+      ConnectionClass "5139:65" {
+       id 5139
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    8192 0
+   }
+   inputs {
+    "WPN_Handling" "WPN_Shots" "WPN_Explosions" "WNP_BulletHits" "CHAR" "ENV_AMB_2D" "VEH_Animations" "Impacts" "Dialog" "ENV_Doors" "VEH_Engine" "VEH_Tires" "VON" "SFX" "SFX_Reverb_OBSOLETE" "VON_Reverb_Small" "Dialog_Reverb" "Impacts_EXT" "ENV_AMB_3D" "WPN_SonicCracks" "CHAR_Gear" "PA" "SFX_Reverb_Exterior" "ENV_AMB_3D_Reverb_Exterior" "SFX_Direct" "SFX_Reverb_Small" "SFX_Reverb_Medium" "SFX_Reverb_Large" "WPN_Shots_Player" "Dialog_Reverb_Small" "Dialog_Reverb_Medium" "Dialog_Reverb_Large" "WPN_TravelingProjectile" "Dialog_Delay_Exterior" "SFX_Reverb_InCabin" "VON_Reverb_Medium" "VON_Reverb_Large"
+   }
+   visiblePorts {
+    79879
+   }
+  }
+ }
+ shaders {
+  ShaderClass "2066" {
+   id 2066
+   name "Shader 2"
+   version 5
+   tl -48 -32
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "3100:65" {
+       id 3100
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "4115:65" {
+       id 4115
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "1028:65" {
+       id 1028
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+  }
+ }
+ amplitudes {
+  AmplitudeClass "4115" {
+   id 4115
+   name "RV_VehicleStatic attenuation"
+   version 5
+   tl -272 128
+   curve Custom
+   AttenuationCurve {
+    CurvePoint "1" {
+     Y 1
+    }
+    CurvePoint "2" {
+     X 5
+     Y 0.1
+    }
+    CurvePoint "3" {
+     X 60
+     Y 0.025
+    }
+    CurvePoint "4" {
+     X 150
+     Y 0
+    }
+    CurvePoint "5" {
+     X 10000
+    }
+   }
+  }
+ }
+ banks_local {
+  BankLocalClass "1028" {
+   id 1028
+   name "RV_VehicleStatic"
+   version 7
+   tl -272 -32
+   "Loop count" 255
+   "Infinite loop" 1
+   Samples {
+    AudioBankSampleClass "RV_VehicleStatic_LP.wav" {
+     Filename "{6A1F3C4D5E7B8901}Sounds/VehicleEffects/Samples/RV_VehicleStatic_LP.wav"
+    }
+   }
+  }
+ }
+ spatialities {
+  SpatialityClass "3100" {
+   id 3100
+   name "Spatiality 3"
+   version 5
+   tl -272 48
+  }
+ }
+ version 2
+}

@@ -1,0 +1,151 @@
+SCR_AIWorld RV_VehicleEffectsAIWorld : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" {
+ coords 100 1 106
+}
+RadioManagerEntity RV_VehicleEffectsRadioManager {
+ coords 100 1 110
+}
+SCR_BaseGameMode RV_VehicleEffectsGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  RV_PlayZoneComponent "{7D10A1C2E4B60001}" {
+   m_sAuthoredZoneId "vehicle_effects_test"
+  }
+  RV_RuntimeComponent "{7D10A1C2E4B60002}" {
+  }
+  SCR_TimeAndWeatherHandlerComponent "{6A6E584A8EDD0DB6}" {
+   m_iStartingHours 0
+  }
+ }
+ coords 100 1 100
+}
+SCR_FactionManager RV_VehicleEffectsFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 100 1 102
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+ScriptedChatEntity RV_VehicleEffectsChat : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" {
+ coords 100 1 108
+}
+GenericEntity RV_VehicleEffectsDriveRunout {
+ components {
+  MeshObject "{A8B63F1D572E9C40}" {
+   Object "{B185028A18B33874}Assets/Editor/Plane_01/Plane_01_100x100.xob"
+  }
+  RigidBody "{C24E195A807BD63F}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+ coords 356 1.01 120
+ scale 2
+}
+RV_ZonePolygonEntity RV_VehicleEffectsZone {
+ components {
+  RV_EnvironmentSettingsComponent "{7D10A1C2E4B60014}" {
+   m_bEnvironmentEnabled 1
+   m_bCurtainSmokeEnabled 0
+   m_Plasma RV_CurtainPlasmaConfiguration "{7D10A1C2E4B60015}" { m_bEnabled 0 }
+   m_fCornerMinimumTurnDegrees 10
+   m_iMaximumOccurrences 2048
+   m_iOccurrenceSpawnBatchSize 16
+   m_bGlintsEnabled 0
+   m_rGlintEffect "{F25571FF8F6B2501}Particles/RainbowVeil/RV_BoundaryGlints.ptc"
+   m_fGlintSpacing 25
+   m_fGlintTerrainOffset 0.1
+   m_iMaximumGlints 512
+   m_iGlintSpawnBatchSize 16
+   m_bCurtainEnvironmentProbeEnabled 0
+   m_fCurtainEnvironmentProbeInterval 10
+   m_fCurtainEnvironmentProbePositionOffset 0
+   m_rCurtainEnvironmentProbePrefab "{94B6B47CDA125A62}Prefabs/Structures/Core/ProbeEnvCave_base.et"
+   m_iCurtainEnvironmentProbePriority 5
+   m_fCurtainEnvironmentProbeDiffuseEV -5
+   m_fCurtainEnvironmentProbeReflectionEV -8
+   m_bCurtainEnvironmentProbeDebugBounds 0
+  }
+  RV_ZoneConfigurationComponent "{7D10A1C2E4B60010}" {
+   m_sZoneId "vehicle_effects_test"
+  }
+  RV_CurtainSettingsComponent "{7D10A1C2E4B60011}" {
+   m_fOuterBounds 100
+  }
+  RV_ZoneRulesSettingsComponent "{7D10A1C2E4B60012}" {
+   m_bRulesEnabled 1
+   m_iLocalTickIntervalMs 250
+   m_iServerPlayerTickIntervalMs 1000
+   m_bBleedEnabled 0
+   m_sBleedTorsoHitZone "Torso"
+   m_bVehicleEffectsEnabled 1
+   m_iVehicleEffectsTickIntervalMs 250
+   m_fVehicleEffectsStartPercentage 5
+   m_fVehicleEffectsEndPercentage 100
+   m_fVehicleEffectsStrengthExponent 1
+   m_bVehicleImpairmentEnabled 0
+   m_fVehicleImpairmentDragCoefficient 3
+   m_fVehicleImpairmentMaximumDeceleration 7
+   m_bVehicleImpairmentResistClimb 1
+   m_fVehicleImpairmentMaximumClimbDeceleration 3
+   m_fVehicleImpairmentInboundScale 0.333
+   m_bVehicleDamageEnabled 0
+   m_fMaximumVehicleDamageFractionPerSecond 0.001
+   m_bVehicleFeedbackEnabled 1
+   m_vVehicleFeedbackLocalOffset 0 0 0
+   m_rVehicleFeedbackCoronaParticle "{6A1F3C4D5E7B8911}Particles/RainbowVeil/RV_VehicleCorona.ptc"
+   m_sVehicleFeedbackSoundEventPrefix "RV_VEHICLE_STATIC_"
+   m_fVehicleFeedbackSoundVolume 0.5
+   m_rVehicleFeedbackPrefab "{89B7631F266A4FB0}Prefabs/Presentation/RV_VehicleDamageFeedbackAnchor.et"
+   m_bRadioRangeEnabled 0
+   m_fRadioRangeStartPercentage 5
+   m_fRadioRangeEndPercentage 100
+   m_fRadioMinimumRange 50
+   m_bVisionDarkeningEnabled 0
+   m_fVisionDarkeningStartPercentage 5
+   m_fVisionDarkeningEndPercentage 100
+   m_fVisionDarkeningEarlyOpacity 0.1
+   m_fVisionDarkeningMidpointOpacity 0.35
+   m_fVisionDarkeningMaximumOpacity 0.9
+   m_bVisionDarkeningExposureAdjustmentEnabled 0
+   m_fVisionDarkeningMaximumEV 2
+   m_bChromaticAberrationEnabled 0
+   m_fChromaticAberrationStartPercentage 5
+   m_fChromaticAberrationEndPercentage 100
+   m_fChromaticAberrationMaximumPower 0.05
+  }
+  Hierarchy "{7D10A1C2E4B60013}" {
+  }
+ }
+ coords 70 0 60
+ Points {
+  ShapePoint "{7D10A1C2E4B60020}" {
+   Position -50 0 -120
+  }
+  ShapePoint "{7D10A1C2E4B60021}" {
+   Position 50 0 -120
+  }
+  ShapePoint "{7D10A1C2E4B60022}" {
+   Position 50 0 120
+  }
+  ShapePoint "{7D10A1C2E4B60023}" {
+   Position -50 0 120
+  }
+ }
+ IsClosed 1
+ LineColor 180 80 255 255
+}
+SCR_SpawnPoint RV_VehicleEffectsSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 32 1 100
+ angles 0 90 0
+}
+Vehicle RV_VehicleEffectsHeli : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
+ coords 135.109 9.694 140.707
+ angles 0 90 -1.7
+}
+SCR_LoadoutManager RV_VehicleEffectsLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 100 1 104
+}
+Vehicle RV_VehicleEffectsCar : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
+ coords 130.199 3.81 100.377
+ angles 0 90 0.094
+}

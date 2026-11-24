@@ -1,0 +1,115 @@
+SCR_BaseGameMode RV_TornadoTestGameMode {
+ components {
+  RV_PlayZoneComponent "{13D8F29C7684CDC0}" {
+   m_sAuthoredZoneId "tornado_test"
+  }
+  RV_RuntimeComponent "{90A8431AD0E39BE1}" {
+  }
+  RV_TornadoContainmentValidationComponent "{C787B674DA80304E}" {
+  }
+  SCR_RespawnSystemComponent "{1B841967681F7E08}" {
+   components {
+    SCR_FreeSpawnHandlerComponent "{B3D7BC02FC562988}" {
+    }
+    SCR_PossessSpawnHandlerComponent "{4623ED271392D57C}" {
+    }
+    SCR_SpawnPointSpawnHandlerComponent "{C179356E47B3D052}" {
+    }
+   }
+   m_SpawnLogic SCR_SpawnLogic "{EB434463932F7C98}" {
+   }
+   m_bEnableRespawn 0
+   m_bEnablePauseMenuRespawn 0
+   m_sLoadingLayout ""
+  }
+  RplComponent "{25EAC5E18A4A5F48}" {
+  }
+ }
+ m_bAutoPlayerRespawn 0
+}
+RV_ZonePolygonEntity RV_TornadoTestZone {
+ components {
+  RV_ZoneConfigurationComponent "{93073B6506137AE5}" {
+   m_sZoneId "tornado_test"
+  }
+  Hierarchy "{2C2F9EA3E6232E0C}" {
+  }
+ }
+ coords 128 1 128
+ Points {
+  ShapePoint "{1F2725207F571001}" {
+   Position 40 0 0
+  }
+  ShapePoint "{1F2725207F571002}" {
+   Position 28.284 0 28.284
+  }
+  ShapePoint "{1F2725207F571003}" {
+   Position 0 0 40
+  }
+  ShapePoint "{1F2725207F571004}" {
+   Position -28.284 0 28.284
+  }
+  ShapePoint "{1F2725207F571005}" {
+   Position -40 0 0
+  }
+  ShapePoint "{1F2725207F571006}" {
+   Position -28.284 0 -28.284
+  }
+  ShapePoint "{1F2725207F571007}" {
+   Position 0 0 -40
+  }
+  ShapePoint "{1F2725207F571008}" {
+   Position 28.284 0 -28.284
+  }
+ }
+ IsClosed 1
+ LineColor 180 80 255 255
+ {
+  RV_ZoneSettingsEntity Settings : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_bCurtainEnabled 1
+     m_fMinimumClearanceAboveHighestTerrain 80
+     m_bInnerCurtainEnabled 1
+     m_rInnerCurtainMaterial "{3951E61A854EC468}Common/Materials/Glass_generic.emat"
+     m_bOuterCurtainEnabled 1
+     m_bOuterCurtainCollisionEnabled 0
+     m_rOuterCurtainMaterial "{3951E61A854EC468}Common/Materials/Glass_generic.emat"
+     m_fOuterBounds 80
+    }
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_bCurtainSmokeEnabled 0
+     m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" { m_bEnabled 0 }
+     m_bGlintsEnabled 0
+     m_bRoofShadowCasterEnabled 0
+     m_bTornadoesEnabled 1
+     m_eTornadoVariant LIGHT
+     m_iTornadoMaximumCount 1
+     m_fTornadoSpawnChancePercent 50
+     m_fTornadoMinimumLifetimeSeconds 60
+     m_fTornadoMaximumLifetimeSeconds 150
+     m_fTornadoMinimumSpeed 4
+     m_fTornadoMaximumSpeed 10
+     m_bTornadoAllowWanderingIntoPlayArea 0
+     m_fTornadoWallClearance 5
+     m_fTornadoMinimumSeparation 100
+     m_fTornadoPlayerProximityMetres 0
+     m_fTornadoSpawnAttemptSeconds 1
+    }
+    RV_ZoneRulesSettingsComponent "{FE5D8AC6E6FF2A39}" {
+     m_bRulesEnabled 0
+    }
+    RV_DebugSettingsComponent "{D41EAD815C1B9B69}" {
+     m_bGroundLineEnabled 1
+    }
+   }
+  }
+ }
+}
+ScriptCamera RV_TornadoTestCamera {
+ coords 128 260 -35
+ angles -58 0 0
+ FOV 62
+ NearPlane 0.1
+ FarPlane 2000
+}

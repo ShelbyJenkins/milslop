@@ -1,0 +1,19 @@
+// Spawn template for one far-shadow stand-in of a RainbowVeil wall edge. The
+// base-game 1 m cube carries the occupancy grid the distant-shadow heightmap
+// stamps; RV_FarShadowProxies stretches it over one edge. Static and visible
+// so the heightmap collects it, not traceable, with a fully transparent
+// material that casts no realtime shadow.
+GenericEntity {
+ components {
+  MeshObject "{D9F34F52AE91679C}" {
+   Object "{A4048C2AA75EF832}Common/Models/Default.xob"
+   Materials {
+    MaterialAssignClass "{A832673346A49F4D}" {
+     SourceMaterial "Common/Materials/Default"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+   }
+  }
+ }
+ Flags 0x401 0x2
+}

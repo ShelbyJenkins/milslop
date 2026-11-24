@@ -1,0 +1,20 @@
+MetaFileClass {
+ Name "{AC56EC2B597C40E5}Assets/Textures/RV_RGBGroundLineHue.edds"
+ Configurations {
+  DDSResourceClass PC {
+   Conversion None
+   ContainsMips 0
+   GenerateMips 0
+  }
+  DDSResourceClass XBOX_ONE : PC {
+  }
+  DDSResourceClass XBOX_SERIES : PC {
+  }
+  DDSResourceClass PS4 : PC {
+  }
+  DDSResourceClass PS5 : PC {
+  }
+  DDSResourceClass HEADLESS : PC {
+  }
+ }
+}

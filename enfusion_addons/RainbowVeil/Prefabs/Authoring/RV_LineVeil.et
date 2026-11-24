@@ -1,0 +1,24 @@
+// Straight-line veil. Drop it beneath a zone polygon (the nearest ancestor
+// zone owns it), then use the Vector Tool (V) to place its two points so the
+// line crosses the polygon. Inside Side names the half that keeps the veil;
+// the zone polygon stays the rules boundary. Untick the link component only
+// to park the line without deleting it.
+RV_LineVeilEntity {
+ components {
+  RV_VeilModifierLinkComponent "{B463B5ACCA85621D}" {
+   m_bEnabled 1
+  }
+  Hierarchy "{2D93F20252C8A969}" {
+  }
+ }
+ Points {
+  ShapePoint "{3A9ECF657F13A87B}" {
+   Position -300 0 0
+  }
+  ShapePoint "{ACA16DCB278C411F}" {
+   Position 300 0 0
+  }
+ }
+ IsClosed 0
+ LineColor 255 120 200 255
+}

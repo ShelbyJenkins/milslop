@@ -1,0 +1,179 @@
+SCR_FactionManager RV_RGB_Factions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 128
+ Factions {
+  SCR_FreeForAllFaction "{C8F5A720A1B2C302}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+SCR_BaseGameMode RV_RGB_GameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  RV_PlayZoneComponent "{C8F5A72000000001}" { m_sAuthoredZoneId "rgb_short" }
+  RV_VeilMotionComponent "{C8F5A72000000002}" { }
+  RV_CurtainSmokeComponent "{C8F5A72000000003}" { }
+  RV_StraightWallRainbowValidationComponent "{C8F5A72000000004}" { }
+  SCR_RespawnSystemComponent "{56B2B4793051E7C9}" {
+   m_SpawnLogic SCR_SpawnLogic "{5D36888CC966608A}" { }
+   m_bEnableRespawn 0
+   m_bEnablePauseMenuRespawn 0
+   m_sLoadingLayout ""
+  }
+ }
+ coords 128 2 128
+ m_bAutoPlayerRespawn 0
+}
+RV_ZoneStraightEntity rgb_short {
+ components {
+  RV_StraightWallConfigurationComponent "{A8A920017A514D42}" { m_fRGBCycleDistance 100 }
+  RV_ZoneConfigurationComponent "{C8F5A72000000007}" { m_sZoneId "rgb_short" }
+  Hierarchy "{C8F5A72000000008}" { }
+ }
+ coords 400 1 150
+ IsClosed 0
+ Points {
+  ShapePoint "{3A9ECF657F13A87B}" { Position -325 0 0 }
+  ShapePoint "{ACA16DCB278C411F}" { Position 325 0 0 }
+ }
+ {
+  RV_ZoneSettingsEntity rgb_short_Settings : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_iMaximumOccurrences 512
+     m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
+      m_eUpdateMode LIVE_WHEN_GEOMETRY_CHANGES
+      m_fSaturation 1
+     }
+     m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" {
+      m_bEnabled 1
+      m_fSpacing 10
+      m_eWallReference INNER_WALL
+      m_vOffset 0 4 0
+      m_vEmissionAngles 0 0 0
+      m_bPuffCollisionsEnabled 0
+      m_iMaxPhysicsPuffs 1
+     }
+     m_aRegularSmokes {
+      RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" { m_bEnabled 0 }
+      RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" { m_bEnabled 0 }
+     }
+    }
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_fOuterBounds 25
+    }
+   }
+  }
+  RV_StraightWallPathEntity rgb_short_Movement : "{41A4C7B53BF14401}Prefabs/Authoring/RV_StraightWallPath.et" {
+   coords 0 0 0
+   angles 0 0 0
+   {
+    RV_StraightWallStartPointEntity rgb_short_Movement_Start {
+     ID "B4F16C8D709E2A53"
+     components {
+      RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
+       m_fSpeedMetresPerSecond 2
+       m_eTransition HOLD_SPEED
+      }
+     }
+     coords 0 0 0
+    }
+    RV_StraightWallPointEntity rgb_short_Movement_Finish {
+     ID "CB70E891D4A62F35"
+     components {
+      RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
+       m_fSpeedMetresPerSecond 2
+       m_eTransition HOLD_SPEED
+      }
+     }
+     coords 0 0 10
+    }
+   }
+  }
+ }
+}
+RV_ZoneStraightEntity rgb_right {
+ components {
+  RV_StraightWallConfigurationComponent "{A8A920017A514D42}" {
+   m_eInsideSide 1
+   m_fRGBCycleDistance 100
+  }
+  RV_ZoneConfigurationComponent "{C8F5A72000000016}" { m_sZoneId "rgb_right" }
+  Hierarchy "{C8F5A72000000017}" { }
+ }
+ coords 400 1 150
+ IsClosed 0
+ Points {
+  ShapePoint "{3A9ECF657F13A87B}" { Position -325 0 0 }
+  ShapePoint "{ACA16DCB278C411F}" { Position 325 0 0 }
+ }
+ {
+  RV_ZoneSettingsEntity rgb_right_Settings : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_iMaximumOccurrences 512
+     m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
+      m_eUpdateMode LIVE_WHEN_GEOMETRY_CHANGES
+      m_fSaturation 1
+     }
+     m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" {
+      m_bEnabled 1
+      m_fSpacing 10
+      m_eWallReference INNER_WALL
+      m_vOffset 0 4 0
+      m_vEmissionAngles 0 0 0
+      m_bPuffCollisionsEnabled 0
+      m_iMaxPhysicsPuffs 1
+     }
+     m_aRegularSmokes {
+      RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" { m_bEnabled 0 }
+      RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" { m_bEnabled 0 }
+     }
+    }
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_fOuterBounds 25
+    }
+   }
+  }
+ }
+}
+RV_ZoneStraightEntity rgb_long {
+ components {
+  RV_StraightWallConfigurationComponent "{A8A920017A514D42}" { }
+  RV_ZoneConfigurationComponent "{C8F5A72000000023}" { m_sZoneId "rgb_long" }
+  Hierarchy "{C8F5A72000000024}" { }
+ }
+ coords 30000 1 150
+ IsClosed 0
+ Points {
+  ShapePoint "{3A9ECF657F13A87B}" { Position -30000 0 0 }
+  ShapePoint "{ACA16DCB278C411F}" { Position 30000 0 0 }
+ }
+ {
+  RV_ZoneSettingsEntity rgb_long_Settings : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_iMaximumOccurrences 512
+     m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
+      m_eUpdateMode LIVE_WHEN_GEOMETRY_CHANGES
+      m_fSaturation 1
+     }
+     m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" {
+      m_bEnabled 1
+      m_fSpacing 200
+      m_eWallReference INNER_WALL
+      m_vOffset 0 4 0
+      m_vEmissionAngles 0 0 0
+      m_bPuffCollisionsEnabled 0
+      m_iMaxPhysicsPuffs 1
+     }
+     m_aRegularSmokes {
+      RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" { m_bEnabled 0 }
+      RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" { m_bEnabled 0 }
+     }
+    }
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_fOuterBounds 25
+    }
+   }
+  }
+ }
+}

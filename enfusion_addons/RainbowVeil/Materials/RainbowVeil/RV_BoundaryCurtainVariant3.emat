@@ -1,0 +1,19 @@
+MatPBRBasic {
+ Color 0.007 0 0.034 1
+ DiffuseIBL 0 0 0 1
+ SpecularIBL 0 0 0 1
+ Diffuse 0 0 0 1
+ Emissive 0.01 0 0.063 0
+ EmissiveLV -6
+ ZWrite 0
+ Cull none
+ SortBias 7
+ CastShadow 0
+ ReceiveShadow 0
+ OccludeRain 0
+ OccludeWetness 0
+ DisableFog 1
+ DisableInteriorProbes 1
+ DisablePriorityProbes 1
+ Specular 0 0 0 1
+}

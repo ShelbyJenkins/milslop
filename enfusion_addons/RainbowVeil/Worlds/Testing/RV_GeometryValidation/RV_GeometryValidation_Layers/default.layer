@@ -1,0 +1,212 @@
+SCR_BaseGameMode RV_GeometryValidationGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  RV_GeometryValidationComponent "{A4FB3C793B904D85A82934FD4877D2AE}" {
+  }
+  RV_PlayZoneComponent "{A4FB3C793B904D85A82934FD4877D2AF}" {
+  }
+  RV_PlayZoneSelectionComponent "{A4FB3C793B904D85A82934FD4877D2B1}" {
+  }
+  RV_VeilMotionComponent "{24D609F94D9D0968}" {
+  }
+  RV_PlayZoneRegistryValidationComponent "{A4FB3C793B904D85A82934FD4877D2B0}" {
+  }
+ }
+ coords 128 2 128
+}
+
+RV_ZonePolygonEntity RV_RegistryZoneA {
+ components {
+  RV_ZoneConfigurationComponent "{A4FB3C793B904D85A82934FD4877D301}" {
+   m_sZoneId "registry_a"
+  }
+  RV_DebugSettingsComponent "{61C24D885B4EE29A}" {
+  }
+  RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+  }
+  RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+   m_bGlintsEnabled 0
+   m_bCurtainEnvironmentProbeEnabled 0
+  }
+ }
+ coords 64 1 128
+ Points {
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D302}" {
+   Position -20 0 -20
+  }
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D303}" {
+   Position 20 0 -20
+  }
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D304}" {
+   Position 20 0 20
+  }
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D305}" {
+   Position -20 0 20
+  }
+ }
+ IsClosed 1
+}
+
+RV_ZonePolygonEntity RV_RegistryZoneB {
+ components {
+  RV_ZoneConfigurationComponent "{A4FB3C793B904D85A82934FD4877D311}" {
+   m_sZoneId "registry_b"
+  }
+  RV_DebugSettingsComponent "{61C24D885B4EE29A}" {
+  }
+  RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+  }
+  RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+   m_bGlintsEnabled 0
+   m_bCurtainEnvironmentProbeEnabled 0
+  }
+ }
+ coords 192 1 128
+ Points {
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D312}" {
+   Position -20 0 -20
+  }
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D313}" {
+   Position 20 0 -20
+  }
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D314}" {
+   Position 20 0 20
+  }
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D315}" {
+   Position -20 0 20
+  }
+ }
+ IsClosed 1
+ {
+  RV_LineVeilEntity {
+   components {
+    RV_VeilModifierLinkComponent "{308CF73B1111C8BD}" {
+     m_bEnabled 1
+    }
+    Hierarchy "{B0994A427DA7C559}" {
+    }
+   }
+   Points {
+    ShapePoint "{B7A7E10049F64CA8}" {
+     Position 10 0 -50
+    }
+    ShapePoint "{6A319F3ACCFC4652}" {
+     Position 10 0 50
+    }
+   }
+   IsClosed 0
+  }
+ }
+}
+
+RV_ZonePolygonEntity RV_RegistryDuplicateA {
+ components {
+  RV_ZoneConfigurationComponent "{A4FB3C793B904D85A82934FD4877D321}" {
+   m_sZoneId "registry_duplicate"
+  }
+  RV_DebugSettingsComponent "{61C24D885B4EE29A}" {
+  }
+  RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+  }
+  RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+   m_bGlintsEnabled 0
+   m_bCurtainEnvironmentProbeEnabled 0
+  }
+ }
+ coords 64 1 64
+ Points {
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D322}" {
+   Position -10 0 -10
+  }
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D323}" {
+   Position 10 0 -10
+  }
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D324}" {
+   Position 10 0 10
+  }
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D325}" {
+   Position -10 0 10
+  }
+ }
+ IsClosed 1
+}
+
+RV_ZonePolygonEntity RV_RegistryDuplicateB {
+ components {
+  RV_ZoneConfigurationComponent "{A4FB3C793B904D85A82934FD4877D331}" {
+   m_sZoneId "registry_duplicate"
+  }
+  RV_DebugSettingsComponent "{61C24D885B4EE29A}" {
+  }
+  RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+  }
+  RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+   m_bGlintsEnabled 0
+   m_bCurtainEnvironmentProbeEnabled 0
+  }
+ }
+ coords 192 1 64
+ Points {
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D332}" {
+   Position -10 0 -10
+  }
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D333}" {
+   Position 10 0 -10
+  }
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D334}" {
+   Position 10 0 10
+  }
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D335}" {
+   Position -10 0 10
+  }
+ }
+ IsClosed 1
+}
+
+RV_ZonePolygonEntity RV_RegistryTemplate {
+ components {
+  RV_ZoneConfigurationComponent "{A4FB3C793B904D85A82934FD4877D341}" {
+   m_sZoneId ""
+  }
+  RV_DebugSettingsComponent "{61C24D885B4EE29A}" {
+  }
+  RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+  }
+  RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+   m_bGlintsEnabled 0
+   m_bCurtainEnvironmentProbeEnabled 0
+  }
+ }
+ coords 128 1 192
+ Points {
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D342}" {
+   Position -10 0 -10
+  }
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D343}" {
+   Position 10 0 -10
+  }
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D344}" {
+   Position 10 0 10
+  }
+  ShapePoint "{A4FB3C793B904D85A82934FD4877D345}" {
+   Position -10 0 10
+  }
+ }
+ IsClosed 1
+}
+
+SCR_FactionManager RV_GeometryValidationFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{49A35BB9BFEE43FC8D6BB517C6CA6DA4}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+ coords 128 2 128
+}
+
+SCR_LoadoutManager RV_GeometryValidationLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}
+
+SCR_SpawnPoint RV_GeometryValidationSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1 132
+}

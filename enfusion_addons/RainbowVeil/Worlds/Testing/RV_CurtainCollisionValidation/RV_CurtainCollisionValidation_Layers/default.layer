@@ -1,0 +1,25 @@
+GenericEntity RV_CurtainCollisionValidation {
+ components {
+  RV_CurtainCollisionFixtureComponent "{0F16A16D66D54AFA}" {
+  }
+  RV_CurtainCollisionValidationComponent "{6673EF14F52B4216}" {
+   m_bProbeCCD 1
+  }
+ }
+ coords 128 1000 128
+}
+GenericEntity RV_CurtainGameplayValidation {
+ components {
+  RV_CurtainCollisionFixtureComponent "{A4179C23E0D64C01}" {
+  }
+  RV_CurtainGameplayValidationComponent "{A4179C23E0D64C02}" {
+  }
+ }
+ coords 128 1 128
+}
+ScriptCamera RV_CurtainGameplayCamera {
+ coords 145 12 95
+ FOV 65
+ NearPlane 0.1
+ FarPlane 20000
+}

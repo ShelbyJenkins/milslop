@@ -1,0 +1,101 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef fireflies {
+   ShapeType Box
+   ShapeSize 5 21.9 30
+   ConeAngle 360 180 0
+   MaxNum 3
+   BirthRate 3
+   BirthRateRND 0.333
+   Offset 0 6.1 -5
+   LodMin 0
+   LodMax 2
+   Material "Particles/_Materials/Glow_Flare.emat"
+   StretchMultiplier 1
+   SizeMultiplier 0.005
+   SizeRND 0.07
+   RotMultiplier 1
+   RandomRotDir 1
+   BillboardingType Full
+   RandomAngle 1
+   FlipU Random
+   Velocity -0.5
+   VelocityRND 3
+   AirResistance 0.25
+   AirResistanceRND 0.08
+   WindInfluence 0.04
+   ParentVelRelToAir 0
+   GravityMultiplyRND -0.001
+   NormalRestitution 0.5
+   Lifetime 15
+   LifetimeRND 5.25
+   Color {
+    0 0.7249 0.7249 0 0.5356 0.2602 0.2602 0.6324 0.9667 0.677 0.6547 0
+   }
+   Alpha {
+    0 0 0.0002 0 0.1046 0.091 0.2146 0.0509 0.2592 0.2315 0.32 0.1016 0.3694 0.3652 0.4806 0.1312 0.5466 0.4746 0.6382 0.1601 0.6922 0.5169 0.7472 0.2683 0.7938 0.618 0.8505 0.3514 0.8802 0.798 0.9235 0.4686 0.9632 0.9465 1 0
+   }
+   Emissivity {
+    0 1 0.3019 0.4431 0.9041 0.1194 1 0.7346
+   }
+   RotationSpeed {
+    0 0 1 0
+   }
+   Size {
+    0 0.7472 0.5971 0.3613 1 0.6919
+   }
+   EmittingTime 7200
+  }
+  EmitterDef falling {
+   ShapeType Box
+   ShapeSize 23.3 1.2 14.3
+   ConeAngle 360 180 0
+   MaxNum 3
+   BirthRate 0.1
+   BirthRateRND 1
+   Offset 0 37.9 -26.6
+   LodMin 0
+   LodMax 0
+   Material "Particles/_Materials/Glow_Flare.emat"
+   StretchMultiplier 1.1
+   StreakFullUV 1
+   SizeMultiplier 0.005
+   SizeRND 0.05
+   RotMultiplier 4.9
+   RotRND 9.1
+   RandomRotDir 1
+   BillboardingType Full
+   RandomAngle 1
+   FlipU Random
+   Velocity 0.8
+   VelocityRND -0.5
+   AirResistanceRND 0.08
+   WindInfluence 1
+   ParentVelRelToAir 0
+   GravityMultiply 0.09
+   GravityMultiplyRND 0.02
+   EnableCollisions 1
+   NormalRestitution 0.089
+   Lifetime 11
+   LifetimeRND 3.2
+   Color {
+    0 1 1 1 0.996 0.1836 0.1836 1
+   }
+   Alpha {
+    0 0 0.4726 0.3256 0.7309 1 0.8538 0.7883 1 0
+   }
+   Emissivity {
+    0 0 1 1
+   }
+   RotationSpeed {
+    0 1 1 1
+   }
+   Size {
+    0 1 1 0
+   }
+   EmittingTime 7200
+  }
+ }
+ CastShadow 0
+}

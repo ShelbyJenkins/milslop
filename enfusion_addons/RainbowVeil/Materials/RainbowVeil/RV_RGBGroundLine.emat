@@ -1,0 +1,27 @@
+MatPBRBasic {
+ Color 1 1 1 1
+ BCRMap "{AC56EC2B597C40E5}Assets/Textures/RV_RGBGroundLineHue.edds"
+ Specular 0 0 0 1
+ SpecularIBL 0 0 0 1
+ RoughnessScale 1
+ MetalnessScale 0
+ Emissive 1 1 1 1
+ EmissiveLV -6
+ ApplyAlbedoToEmissive 1
+ OpacityMap "{5EA872D1844A4DAA}Assets/Textures/RV_RGBGroundLineFade.edds"
+ AlphaMul 0.75
+ AlphaTest 0.001
+ BlendMode AlphaBlend
+ Sort translucent
+ Cull none
+ CastShadow 0
+ ReceiveShadow 0
+ DisableFog 1
+ ZWrite 0
+ Refs {
+  "Color"
+  "RV_RGBGroundLineMaterialComponent.m_vColor"
+  "AlphaMul"
+  "RV_RGBGroundLineMaterialComponent.m_fOpacity"
+ }
+}

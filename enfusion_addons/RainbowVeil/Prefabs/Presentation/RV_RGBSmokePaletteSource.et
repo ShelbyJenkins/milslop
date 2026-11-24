@@ -1,0 +1,13 @@
+// Generator opt-in for Rainbow Veil's stationary RGB smoke palette. This
+// entity is authoring-only and is never spawned.
+TW_ChromaticSmokeEmitterEntity {
+ components {
+  Hierarchy "{78DA362163AE4E2E}" {
+  }
+  TW_ChromaticSmokeEmitterComponent "{78DA362163AE4E2F}" {
+   m_bEnabled 0
+   m_bEmitOnStart 0
+   m_rReferenceParticleEffect "{C5043DDB85084702}Particles/RainbowVeil/RV_TWRGBSmoke_Master.ptc"
+  }
+ }
+}

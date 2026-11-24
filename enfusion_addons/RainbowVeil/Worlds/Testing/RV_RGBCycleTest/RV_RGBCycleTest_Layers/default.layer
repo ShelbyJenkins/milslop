@@ -1,0 +1,108 @@
+SCR_FactionManager RV_RGBCycleFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 128
+ Factions {
+  SCR_FreeForAllFaction "{8D6BB517C6CA6DA4}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+SCR_BaseGameMode RV_RGBCycleGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  RV_AuthoringNightComponent "{3E62350C460FFA9A}" {
+  }
+  RV_PlayZoneComponent "{93AD4144D0534EB1}" {
+   m_sAuthoredZoneId "rgb_cycle_test"
+  }
+  RV_RuntimeComponent "{C928C5A8410A4A19}" {
+  }
+  SCR_RespawnSystemComponent "{56B2B4793051E7C9}" {
+   m_SpawnLogic SCR_SpawnLogic "{5D36888CC966608A}" {
+   }
+   m_bEnableRespawn 0
+   m_bEnablePauseMenuRespawn 0
+   m_sLoadingLayout ""
+  }
+ }
+ coords 128 2 128
+ m_bAutoPlayerRespawn 0
+}
+RV_ZonePolygonEntity RV_RGBCycleZone {
+ components {
+  RV_ZoneConfigurationComponent "{4C59BA1E5D404A08}" {
+   m_sZoneId "rgb_cycle_test"
+  }
+  Hierarchy "{666ECA1B7BACEF74}" {
+  }
+ }
+ coords 128 1 128
+ scale 2
+ Points {
+  ShapePoint "{5206BDAFF5B14001}" {
+   Position 60 0 0
+  }
+  ShapePoint "{5206BDAFF5B14002}" {
+   Position 42.426 0 42.426
+  }
+  ShapePoint "{5206BDAFF5B14003}" {
+   Position 0 0 60
+  }
+  ShapePoint "{5206BDAFF5B14004}" {
+   Position -42.426 0 42.426
+  }
+  ShapePoint "{5206BDAFF5B14005}" {
+   Position -60 0 0
+  }
+  ShapePoint "{5206BDAFF5B14006}" {
+   Position -42.426 0 -42.426
+  }
+  ShapePoint "{5206BDAFF5B14007}" {
+   Position 0 0 -60
+  }
+  ShapePoint "{5206BDAFF5B14008}" {
+   Position 42.426 0 -42.426
+  }
+ }
+ IsClosed 1
+ LineColor 180 80 255 255
+ {
+  RV_ZoneSettingsEntity Settings : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
+      m_fRGBCycleDistance 100
+     }
+
+     m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" {
+      m_bEnabled 0
+     }
+     m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{6B753DDB85084702}" {
+      m_fSpacing 5
+      m_vOffset 0 0.1 0
+      m_eWallReference INNER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     m_aRegularSmokes {
+      RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" {
+       m_bEnabled 0
+      }
+      RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" {
+       m_bEnabled 0
+      }
+     }
+    }
+   }
+   coords 0 0 0
+  }
+ }
+}
+ScriptCamera RV_RGBCycleCamera {
+ coords 128 3 100
+ FOV 62
+ NearPlane 0.1
+ FarPlane 2000
+ FreeFly 0
+ Inverted 1
+}
+SCR_LoadoutManager RV_RGBCycleLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}

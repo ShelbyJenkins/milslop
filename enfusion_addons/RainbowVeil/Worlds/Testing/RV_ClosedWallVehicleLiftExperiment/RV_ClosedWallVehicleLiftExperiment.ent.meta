@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5C1F8A3D7B40E296}Worlds/Testing/RV_ClosedWallVehicleLiftExperiment/RV_ClosedWallVehicleLiftExperiment.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass XBOX_ONE : PC {
+  }
+  ENTResourceClass XBOX_SERIES : PC {
+  }
+  ENTResourceClass PS4 : PC {
+  }
+  ENTResourceClass PS5 : PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

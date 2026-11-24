@@ -88,6 +88,15 @@ No verified Workshop releases yet.
 - [ ] Publish the validated revision through Workbench and verify the live listing.
   [Workshop draft](PhysicsMoorings/README-TECHNICAL.md#workshop-listing)
 
+### [Rainbow Veil](RainbowVeil/README.md)
+
+**Remaining**
+
+- [ ] Write the author's opening for the Workshop description.
+- [ ] Select a license.
+- [ ] Publish Localized Low Gravity and Tasty Wax first, then publish Rainbow Veil through Workbench and verify the live listing.
+  [Workshop draft](RainbowVeil/README-TECHNICAL.md#workshop-listing)
+
 ### [Rope Ladder](RopeLadder/README.md)
 
 **Remaining**

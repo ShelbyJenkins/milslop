@@ -1,0 +1,83 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef base_1 {
+   ShapeType Box
+   ShapeSize 20 5 70
+   ConeAngle 360 0 33
+   MaxNum 6
+   BirthRate 0
+   BirthRateRND 0.5
+   Offset 0 10 0
+   Angles 0 0 -180
+   LodMin 0
+   LodMax 1
+   Material "{959B2BA2112FB9C5}Particles/_Materials/Smoke_loop_dense_01.emat"
+   StretchMultiplier 1
+   SizeMultiplier 19
+   SizeRND 7
+   RandomAngle 1
+   FlipU Random
+   FlipV Random
+   Velocity 0.2
+   VelocityRND 0.2
+   AirResistanceRND 0.002
+   GravityMultiply 0.01
+   GravityMultiplyRND 0.01
+   CollisionDistThresh 10
+   NormalRestitution 1
+   TagentialRestitution 1
+   Friction 0
+   AnimFPS 24
+   Lifetime 30
+   LifetimeRND 1
+   LifetimeShortening 0
+   Alpha {
+    0 0.006 0.2003 0.0651 0.4049 0.4919 0.5776 1 1 0
+   }
+   EmittingTime 33
+   LightIntensityMast {
+    0 0
+   }
+  }
+  EmitterDef base_2 {
+   ShapeType Box
+   ShapeSize 20 5 70
+   ConeAngle 360 0 33
+   MaxNum 1
+   BirthRate 0
+   BirthRateRND 0.05
+   Offset 0 10 0
+   Angles 0 0 -180
+   LodMin 0
+   LodMax 2
+   Material "{959B2BA2112FB9C5}Particles/_Materials/Smoke_loop_dense_01.emat"
+   StretchMultiplier 1
+   SizeMultiplier 22
+   SizeRND 11
+   RandomAngle 1
+   FlipU Random
+   FlipV Random
+   Velocity 0.2
+   VelocityRND 0.2
+   AirResistanceRND 0.002
+   GravityMultiply 0.01
+   GravityMultiplyRND 0.01
+   CollisionDistThresh 10
+   NormalRestitution 1
+   TagentialRestitution 1
+   Friction 0
+   AnimFPS 24
+   Lifetime 30
+   LifetimeRND 1
+   LifetimeShortening 0
+   Alpha {
+    0 0.006 0.2003 0.0651 0.4049 0.4919 0.5776 1 1 0
+   }
+   EmittingTime 33
+   LightIntensityMast {
+    0 0
+   }
+  }
+ }
+}

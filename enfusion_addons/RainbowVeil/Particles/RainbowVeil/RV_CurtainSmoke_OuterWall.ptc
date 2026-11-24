@@ -1,0 +1,23 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef rainbow_4 {
+   ShapeType Box
+   MaxNum 1
+   BirthRate 1
+   Offset 0 20 0
+   LodMin 0
+   LodMax 1
+   Material "{959B2BA2112FB9C5}Particles/_Materials/Smoke_loop_dense_01.emat"
+   SizeMultiplier 11
+   RandomAngle 1
+   FlipU Random
+   FlipV Random
+   Velocity 33
+   EnableCollisions 1
+   AnimFPS 1
+   Lifetime 60
+   EmittingTime 500
+  }
+ }
+}

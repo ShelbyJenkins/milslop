@@ -1,0 +1,10 @@
+Particle {
+ Color 1 1 1 1
+ AlbedoMap "{00DB5AFE43BFC32C}Particles/_Textures/Steam_cloud_01_BCA.edds"
+ Emissive 0.125 0.125 0.125 0
+ ReceiveShadow 0
+ ReceiveProbesLighting 1
+ ReceiveLights 1
+ Softness 2
+ CameraBlendFar 0.001
+}
