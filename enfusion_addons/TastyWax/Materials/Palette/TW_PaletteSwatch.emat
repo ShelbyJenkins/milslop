@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 1 1 1 1
+ SpecularIBL 0 0 0 1
+ SpecularMul 0
+ MetalnessScale 0
+ RoughnessScale 1
+}

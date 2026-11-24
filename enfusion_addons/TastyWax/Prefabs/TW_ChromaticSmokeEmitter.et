@@ -1,0 +1,12 @@
+TW_ChromaticSmokeEmitterEntity {
+ components {
+  Hierarchy "{C644000000000000}" {
+  }
+  TW_ChromaticSmokeEmitterComponent "{C644000000000001}" {
+   m_bEmitOnStart 1
+   m_iInitialRed 255
+   m_iInitialGreen 255
+   m_iInitialBlue 255
+  }
+ }
+}

@@ -1,0 +1,25 @@
+PolylineShapeEntity {
+ ID "6530AD13A4C2F9E4"
+ components {
+  TW_FogBankComponent "{C64D000000000517}" {
+   m_fEmitterSpacing 20
+  }
+  Hierarchy "{C64D000000000510}" {
+  }
+ }
+ Points {
+  ShapePoint "{C64D000000000511}" {
+   Position -40 0 -40
+  }
+  ShapePoint "{C64D000000000512}" {
+   Position -40 0 40
+  }
+  ShapePoint "{C64D000000000513}" {
+   Position 40 0 40
+  }
+  ShapePoint "{C64D000000000514}" {
+   Position 40 0 -40
+  }
+ }
+ IsClosed 1
+}

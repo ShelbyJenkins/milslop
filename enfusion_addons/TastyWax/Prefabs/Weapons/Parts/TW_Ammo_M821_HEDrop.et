@@ -1,0 +1,19 @@
+Projectile : "{8AEB3E3846780747}Prefabs/Weapons/Ammo/Ammo_Shell_81mm_HE_M821_EffectModule.et" {
+ ID "7BB77D695EA14CE7"
+ components {
+  TW_MortarShellGlowComponent "{C67F000000000005}" {
+   m_rManifest "{C67F000000000001}Configs/Mortars/TW_MortarGlowStaticColorSmokes.conf"
+  }
+  CollisionTriggerComponent "{60AC9441243E3504}" {
+   PROJECTILE_EFFECTS {
+    ExplosionEffect "{66448E9CBD7626AB}" {
+     TriggerOnce 1
+     EffectPrefab "{A119F173D59F4B6D}Prefabs/Weapons/Parts/TW_Warhead_M821_HEDrop.et"
+     ParticleEffect ""
+    }
+    TW_MortarLightImpactEffect "{3001876527AF4691}" {
+    }
+   }
+  }
+ }
+}

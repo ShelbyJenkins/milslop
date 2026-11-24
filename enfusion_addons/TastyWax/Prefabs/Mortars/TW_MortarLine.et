@@ -1,0 +1,21 @@
+SplineShapeEntity {
+ components {
+  Hierarchy "{BBC8D0EB02C34861}" {
+  }
+  TW_MortarLineComponent "{C6D217B184A44087}" {
+   m_fDamageScale 1
+   m_bUseNativeEffects 0
+   m_bShellGlow 0
+  }
+ }
+ Points {
+  ShapePoint "{042FA82C26964AE5}" {
+   Position 0 0 0
+  }
+  ShapePoint "{D9824FF5E3B84740}" {
+   Position 100 0 0
+  }
+ }
+ IsClosed 0
+ LineColor 255 100 80 255
+}

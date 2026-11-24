@@ -1,0 +1,6 @@
+// Faint albedo-tinted emission keeps the selected casing color legible at night.
+MatPBRBasic : "{E58F9F6F98EB1BCC}Assets/Weapons/Flares/RSP30/Data/RSP30.emat" {
+ Emissive 1 1 1 0
+ EmissiveLV -5
+ ApplyAlbedoToEmissive 1
+}

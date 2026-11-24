@@ -1,0 +1,16 @@
+SplineShapeEntity : "{C67E000000000001}Prefabs/Mortars/TW_MortarSmokeLine.et" {
+ ID "6AE677E81FB9009A"
+ components {
+  TW_AttachedMortarSmokeLineComponent "{C67E000000000003}" {
+   m_fRepeatDelay 90
+  }
+ }
+ Points {
+  ShapePoint "{C67E000000000004}" {
+   Position -50 0 0
+  }
+  ShapePoint "{C67E000000000005}" {
+   Position 50 0 0
+  }
+ }
+}

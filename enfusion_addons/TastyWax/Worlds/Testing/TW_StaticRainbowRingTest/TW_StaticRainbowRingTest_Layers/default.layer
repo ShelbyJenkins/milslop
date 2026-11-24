@@ -1,0 +1,29 @@
+SCR_BaseGameMode TW_StaticRainbowRingTestGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  SCR_TimeAndWeatherHandlerComponent "{6A700B888A4DECA1}" {
+   m_iStartingHours 0
+  }
+ }
+ coords 128 2 128
+}
+SCR_FactionManager TW_StaticRainbowRingTestFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 128
+ Factions {
+  SCR_FreeForAllFaction "{C66C000000000020}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+SCR_SpawnPoint TW_StaticRainbowRingTestSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1 128
+}
+SCR_LoadoutManager TW_StaticRainbowRingTestLoadoutManager : "{AA4E7419A1FF65B0}Prefabs/MP/Managers/Loadouts/LoadoutManager_Base.et" {
+ coords 128 2 128
+ m_aPlayerLoadouts {
+  SCR_FactionPlayerLoadout "{C66D000000000051}" {
+   m_sLoadoutName "TastyWax smoke and flare test"
+   m_sLoadoutResource "{C66C000000000034}Prefabs/Testing/TW_SmokeFlareTestPlayer.et"
+   m_sAffiliatedFaction "FFA"
+  }
+ }
+}

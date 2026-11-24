@@ -1,0 +1,13 @@
+GenericEntity : "{6B8EE808E69A69E0}Prefabs/Weapons/Warheads/Warhead_Shell_HE_M821.et" {
+ ID "1E893E25F20B45EF"
+ components {
+  HitEffectComponent "{9D9BE68D6F65A10F}" {
+   ParticleEffect ""
+  }
+  SoundComponent "{D092A75ECEFAE456}" {
+   Filenames {
+    "{A91735E6AA1E43C2}Sounds/Mortars/TW_MortarHE.acp"
+   }
+  }
+ }
+}

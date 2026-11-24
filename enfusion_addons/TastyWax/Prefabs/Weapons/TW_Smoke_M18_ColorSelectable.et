@@ -1,0 +1,69 @@
+// Standard M18 model, animation, fuse, audio, and physics with its inherited
+// green particle effect cleared. TastyWax starts the three vanilla smoke layers
+// in the selected replicated color when the stock timer triggers.
+GenericEntity : "{AD2709F5F6F0D871}Prefabs/Weapons/Grenades/M18/Smoke_M18_Base.et" {
+ ID "C64D000000000200"
+ components {
+  MeshObject "{51EC93F29BA5F234}" {
+   Materials {
+    MaterialAssignClass "{C64D000000000610}" {
+     SourceMaterial "m18"
+     AssignedMaterial "{C664000000000011}Materials/Weapons/TW_Chromatic_M18.emat"
+    }
+   }
+  }
+  InventoryItemComponent "{51FAA3E3CF6F087A}" {
+   Attributes SCR_ItemAttributeCollection "{51FAA3E3C2D19BD4}" {
+    ItemDisplayName WeaponUIInfo "{C64D000000000611}" {
+     Name "#TW-ChromaticM18_Name"
+     Description "#TW-ChromaticM18_Description"
+     Icon "{C666000000000001}UI/Textures/Items/TW_Chromatic_M18.edds"
+    }
+   }
+  }
+  SCR_WeaponAttachmentsStorageComponent "{5260C447D58750FE}" {
+   Attributes SCR_ItemAttributeCollection "{5260C447CBDC5D43}" {
+    ItemDisplayName WeaponUIInfo "{5270794ED1D0FAF9}" {
+     Name "#TW-ChromaticM18_Name"
+     Description "#TW-ChromaticM18_Description"
+     Icon "{C666000000000001}UI/Textures/Items/TW_Chromatic_M18.edds"
+    }
+   }
+  }
+  WeaponComponent "{6D23670EA18BF513}" {
+   UIInfo GrenadeUIInfo "{172367262E10E042}" {
+     Name "#TW-ChromaticM18_Name"
+     Description "#TW-ChromaticM18_Description"
+     Icon "{C666000000000001}UI/Textures/Items/TW_Chromatic_M18.edds"
+   }
+  }
+  TimerTriggerComponent "{5934C8C5C9FDF999}" {
+   PROJECTILE_EFFECTS {
+    SpawnParticleEffect "{5CAADB9AD0C61F3F}" {
+     ParticleEffect ""
+    }
+   }
+  }
+  TW_ChromaticSmokeEmitterComponent "{C64D000000000201}" {
+   m_bEmitOnStart 0
+   m_rReferenceParticleEffect "{C640000000000211}Particles/Smoke/Grenades/M18/TW_Smoke_M18_Main.ptc"
+   m_aReferenceParticleEffects {
+    "{C640000000000211}Particles/Smoke/Grenades/M18/TW_Smoke_M18_Main.ptc"
+    "{C640000000000212}Particles/Smoke/Grenades/M18/TW_Smoke_M18_Far.ptc"
+   }
+   m_bUseParentAsVelocitySource 1
+   m_bPlayOnHeadlessClient 1
+   m_iInitialRed 255
+   m_iInitialGreen 0
+   m_iInitialBlue 0
+  }
+  ParametricMaterialInstanceComponent "{C64D000000000203}" {
+   ApplyPropertiesWhenMeshChanged 1
+  }
+  TW_ColorSelectableSmokeGrenadeComponent "{C64D000000000202}" {
+   m_iInitialRedQuantized 30
+   m_iInitialGreenQuantized 0
+   m_iInitialBlueQuantized 0
+  }
+ }
+}

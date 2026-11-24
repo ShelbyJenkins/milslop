@@ -1,0 +1,60 @@
+// Flat night pad with one flare drop zone: a 100 m octagon 100 m north of the
+// spawn, using the prefab defaults. The faction manager stays first so the
+// entity catalog finds it during preload.
+SCR_FactionManager TW_FlareDropZoneTestFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 40
+ Factions {
+  SCR_FreeForAllFaction "{C66C000000000040}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+SCR_BaseGameMode TW_FlareDropZoneTestGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  SCR_TimeAndWeatherHandlerComponent "{C66C000000000041}" {
+   m_iStartingHours 0
+  }
+ }
+ coords 128 2 40
+}
+SCR_SpawnPoint TW_FlareDropZoneTestSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1 40
+}
+SCR_LoadoutManager TW_FlareDropZoneTestLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 40
+}
+PolylineShapeEntity TW_FlareDropZoneTestZone : "{C643000000000039}Prefabs/Flares/TW_FlareDropZone.et" {
+ components {
+  TW_FlareDropZoneComponent "{C64D000000000491}" {
+   m_bLogDropDetails 1
+  }
+ }
+ coords 128 0 140
+ Points {
+  ShapePoint "{C66C000000000051}" {
+   Position 50 0 0
+  }
+  ShapePoint "{C66C000000000052}" {
+   Position 35.355 0 35.355
+  }
+  ShapePoint "{C66C000000000053}" {
+   Position 0 0 50
+  }
+  ShapePoint "{C66C000000000054}" {
+   Position -35.355 0 35.355
+  }
+  ShapePoint "{C66C000000000055}" {
+   Position -50 0 0
+  }
+  ShapePoint "{C66C000000000056}" {
+   Position -35.355 0 -35.355
+  }
+  ShapePoint "{C66C000000000057}" {
+   Position 0 0 -50
+  }
+  ShapePoint "{C66C000000000058}" {
+   Position 35.355 0 -35.355
+  }
+ }
+ IsClosed 1
+}

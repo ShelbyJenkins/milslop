@@ -1,0 +1,49 @@
+// Test player with three of each chromatic smoke grenade and handheld flare.
+SCR_ChimeraCharacter : "{836E7E39AAC5888B}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Base.et" {
+ ID "C66C000000000035"
+ components {
+  SCR_CharacterFactionAffiliationComponent "{520EC961FB0A2E90}" {
+   "faction affiliation" "FFA"
+  }
+  BaseLoadoutManagerComponent "{520EA1D2DB11821E}" {
+   Slots {
+    LoadoutSlotInfo Hat {
+     Prefab "{F545C1BE7C99954A}Prefabs/Characters/HeadGear/Hat_Patrol_US_01/Hat_Patrol_US_01.et"
+    }
+    LoadoutSlotInfo Jacket {
+     Prefab "{C7861F11D5334C0E}Prefabs/Characters/Uniforms/Jacket_US_BDU.et"
+    }
+    LoadoutSlotInfo Pants {
+     Prefab "{604BB72BE8E023C2}Prefabs/Characters/Uniforms/Pants_US_BDU.et"
+    }
+    SCR_FeetLoadoutSlotInfo Boots {
+     Prefab "{DAAFD15478BDE1C3}Prefabs/Characters/Footwear/CombatBoots_US_01.et"
+    }
+    LoadoutSlotInfo Back {
+     Prefab "{5C5C6EE05EE2FF1A}Prefabs/Items/Equipment/Backpacks/Backpack_ALICE_Medium_assembled.et"
+    }
+   }
+  }
+  SCR_InventoryStorageManagerComponent "{520EA1D2DB118DE5}" {
+   InitialInventoryItems {
+    ItemsInitConfigurationItem "{C66D000000000050}" {
+     TargetStorage "Back/Backpack_ALICE_Medium_assembled.et"
+     PrefabsToSpawn {
+      "{C643000000000003}Prefabs/Weapons/TW_Smoke_M18_ColorSelectable.et"
+      "{C643000000000003}Prefabs/Weapons/TW_Smoke_M18_ColorSelectable.et"
+      "{C643000000000003}Prefabs/Weapons/TW_Smoke_M18_ColorSelectable.et"
+      "{C643000000000004}Prefabs/Weapons/TW_Smoke_RDG2_ColorSelectable.et"
+      "{C643000000000004}Prefabs/Weapons/TW_Smoke_RDG2_ColorSelectable.et"
+      "{C643000000000004}Prefabs/Weapons/TW_Smoke_RDG2_ColorSelectable.et"
+      "{C643000000000037}Prefabs/Weapons/TW_Flare_M127A1_ColorSelectable.et"
+      "{C643000000000037}Prefabs/Weapons/TW_Flare_M127A1_ColorSelectable.et"
+      "{C643000000000037}Prefabs/Weapons/TW_Flare_M127A1_ColorSelectable.et"
+      "{C643000000000038}Prefabs/Weapons/TW_Flare_RSP30_ColorSelectable.et"
+      "{C643000000000038}Prefabs/Weapons/TW_Flare_RSP30_ColorSelectable.et"
+      "{C643000000000038}Prefabs/Weapons/TW_Flare_RSP30_ColorSelectable.et"
+     }
+    }
+   }
+  }
+ }
+}

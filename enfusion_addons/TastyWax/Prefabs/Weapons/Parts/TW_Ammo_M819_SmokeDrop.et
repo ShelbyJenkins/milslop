@@ -1,0 +1,16 @@
+Projectile : "{6F041895D8456D90}Prefabs/Weapons/Ammo/Ammo_Shell_81mm_Smoke_M819_EffectModule.et" {
+ ID "C64D000000000260"
+ components {
+  CollisionTriggerComponent "{60AC9441243E3504}" {
+   PROJECTILE_EFFECTS {
+    ExplosionEffect "{66448E9CBD7626AB}" {
+     TriggerOnce 1
+     EffectPrefab "{C643000000000013}Prefabs/Weapons/Parts/TW_Warhead_M819_SmokeDrop.et"
+     ParticleEffect "{C640000000000224}Particles/Smoke/Mortar/TW_MortarSmoke_Impact.ptc"
+    }
+    TW_MortarSmokeImpactEffect "{C64D000000000261}" {
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,13 @@
+// Internal networked cloud created once by the shell's impact effect.
+TW_ChromaticSmokeEmitterEntity : "{C643000000000010}Prefabs/Smoke/TW_Smoke_Mortar.et" {
+ ID "C64D000000000280"
+ components {
+  TW_ChromaticSmokeEmitterComponent "{C644000000000001}" {
+   m_bEmitOnStart 0
+  }
+  RplComponent "{C64D000000000281}" {
+  }
+  TW_MortarSmokeCloudComponent "{C64D000000000282}" {
+  }
+ }
+}

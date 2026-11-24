@@ -1,0 +1,18 @@
+// Reusable cloud from the common vanilla M819/D832DU mortar smoke effect.
+// Instant, dense, and lingering layers retain their native timing and curves.
+// Impact flash, sparks, blast, and phosphor trails belong to the weapon effect.
+TW_ChromaticSmokeEmitterEntity : "{C643000000000000}Prefabs/TW_ChromaticSmokeEmitter.et" {
+ ID "C64D000000000240"
+ components {
+  TW_ChromaticSmokeEmitterComponent "{C644000000000001}" {
+   m_bEmitOnStart 1
+   m_bPlayOnHeadlessClient 1
+   m_rReferenceParticleEffect "{C640000000000221}Particles/Smoke/Mortar/TW_Smoke_Mortar_Instant.ptc"
+   m_aReferenceParticleEffects {
+    "{C640000000000221}Particles/Smoke/Mortar/TW_Smoke_Mortar_Instant.ptc"
+    "{C640000000000222}Particles/Smoke/Mortar/TW_Smoke_Mortar_Dense.ptc"
+    "{C640000000000223}Particles/Smoke/Mortar/TW_Smoke_Mortar_After.ptc"
+   }
+  }
+ }
+}

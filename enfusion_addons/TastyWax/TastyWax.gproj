@@ -1,0 +1,84 @@
+GameProject {
+ ID "TastyWax"
+ GUID "C640000000000001"
+ TITLE "Tasty Wax"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+ Configurations {
+  GameProjectConfig PC {
+   WidgetManagerSettings WidgetManagerSettings "{AC4BE58770485E02}" {
+    StringTables {
+     StringTableDefinition "{C64D000000000740}" {
+      StringTableSource "{C667000000000001}Language/TW_ChromaticItems.st"
+      Languages {
+       LanguageDefinition "{C64D000000000750}" {
+        Code "en_us"
+        StringTableRuntime "{C667000000000002}Language/TW_ChromaticItems.en_us.conf"
+       }
+       LanguageDefinition "{C64D000000000751}" {
+        Code "fr_fr"
+        StringTableRuntime "{C667000000000002}Language/TW_ChromaticItems.en_us.conf"
+       }
+       LanguageDefinition "{C64D000000000752}" {
+        Code "it_it"
+        StringTableRuntime "{C667000000000002}Language/TW_ChromaticItems.en_us.conf"
+       }
+       LanguageDefinition "{C64D000000000753}" {
+        Code "de_de"
+        StringTableRuntime "{C667000000000002}Language/TW_ChromaticItems.en_us.conf"
+       }
+       LanguageDefinition "{C64D000000000754}" {
+        Code "es_es"
+        StringTableRuntime "{C667000000000002}Language/TW_ChromaticItems.en_us.conf"
+       }
+       LanguageDefinition "{C64D000000000755}" {
+        Code "cs_cz"
+        StringTableRuntime "{C667000000000002}Language/TW_ChromaticItems.en_us.conf"
+       }
+       LanguageDefinition "{C64D000000000756}" {
+        Code "pl_pl"
+        StringTableRuntime "{C667000000000002}Language/TW_ChromaticItems.en_us.conf"
+       }
+       LanguageDefinition "{C64D000000000757}" {
+        Code "ru_ru"
+        StringTableRuntime "{C667000000000002}Language/TW_ChromaticItems.en_us.conf"
+       }
+       LanguageDefinition "{C64D000000000758}" {
+        Code "ja_jp"
+        StringTableRuntime "{C667000000000002}Language/TW_ChromaticItems.en_us.conf"
+       }
+       LanguageDefinition "{C64D000000000759}" {
+        Code "ko_kr"
+        StringTableRuntime "{C667000000000002}Language/TW_ChromaticItems.en_us.conf"
+       }
+       LanguageDefinition "{C64D00000000075A}" {
+        Code "pt_br"
+        StringTableRuntime "{C667000000000002}Language/TW_ChromaticItems.en_us.conf"
+       }
+       LanguageDefinition "{C64D00000000075B}" {
+        Code "zh_cn"
+        StringTableRuntime "{C667000000000002}Language/TW_ChromaticItems.en_us.conf"
+       }
+       LanguageDefinition "{C64D00000000075C}" {
+        Code "uk_ua"
+        StringTableRuntime "{C667000000000002}Language/TW_ChromaticItems.en_us.conf"
+       }
+      }
+     }
+    }
+   }
+   InputManagerSettings InputManagerSettings "{C64D000000000300}" {
+    Default "{C64D000000000001}Configs/System/TW_Input.conf"
+    UiMappings "{0AD37213EFEB0B61}Configs/System/chimeraMapping.conf"
+    HoldDuration 250
+    ClickDuration 250
+    DoubleClickDuration 250
+    RepeatInitialInterval 400
+    RepeatInterval 50
+   }
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

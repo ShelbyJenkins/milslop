@@ -1,0 +1,29 @@
+SCR_AIWorld TW_PaletteEditorAIWorld : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" {
+ coords 0 0 0
+}
+SCR_BaseGameMode TW_PaletteEditorGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ coords 128 2 128
+}
+SCR_FactionManager TW_PaletteEditorFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 128
+ Factions {
+  SCR_FreeForAllFaction "{C647000000000003}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+SCR_SpawnPoint TW_PaletteEditorOffscreenSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 230 1 230
+}
+SCR_LoadoutManager TW_PaletteEditorLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}
+TW_PaletteColorWheelEntity TW_PaletteColorWheel : "{C643000000000107}Prefabs/Authoring/TW_PaletteColorWheel.et" {
+ components {
+  TW_PaletteColorWheelComponent "{C646000000000062}" {
+   m_bEnabled 1
+   m_bBuildWheel 1
+  }
+ }
+ coords 128 0.05 128
+}

@@ -1,0 +1,20 @@
+// Placeable inventory item; color is selected while holding it.
+GenericEntity : "{C643000000000003}Prefabs/Weapons/TW_Smoke_M18_ColorSelectable.et" {
+ ID "C64D000000000220"
+ components {
+  SCR_EditableEntityComponent "{C64D000000000221}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_EntityType ITEM
+   m_UIInfo SCR_EditableEntityUIInfo "{C64D000000000222}" {
+     Name "#TW-ChromaticM18_Name"
+     Description "#TW-ChromaticM18_Description"
+     Icon "{C666000000000001}UI/Textures/Items/TW_Chromatic_M18.edds"
+    m_Image "{C666000000000001}UI/Textures/Items/TW_Chromatic_M18.edds"
+    m_sFaction "US"
+    m_aAuthoredLabels {
+     ENTITYTYPE_ITEM FACTION_US CONTENT_MODDED TRAIT_EXPLOSIVE ITEMTYPE_THROWABLE
+    }
+    m_bFullBackgroundAssetCard 0
+   }
+  }
+ }
+}

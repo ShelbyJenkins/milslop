@@ -1,0 +1,14 @@
+// Scriptable one-shot version of the vanilla mortar illumination event.
+GenericEntity {
+ ID "C64D000000000410"
+ components {
+  Hierarchy "{C64D000000000411}" {}
+  RplComponent "{C64D000000000412}" {}
+  TW_MortarFlareDropComponent "{C64D000000000413}" {
+   m_bExecuteOnInit 0
+   m_EffectConfig TW_MortarFlareDropModule "{C64D000000000414}" : "{E5D881582A3DE13C}Configs/EffectModules/Flare/Mortar_Flare_EffectModule.conf" {
+    m_sModuleEntityPrefab "{C643000000000032}Prefabs/Flares/Parts/TW_Flare_S832S.et"
+   }
+  }
+ }
+}

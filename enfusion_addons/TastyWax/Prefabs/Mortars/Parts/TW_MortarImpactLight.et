@@ -1,0 +1,9 @@
+GenericEntity {
+ ID "430B3AA25E114D43"
+ components {
+  RplComponent "{430B3AA25E114D41}" {}
+  TW_MortarImpactLightComponent "{430B3AA25E114D42}" {
+   m_rManifest "{C67C000000000001}Configs/Mortars/TW_MortarFlashStaticColorSmokes.conf"
+  }
+ }
+}

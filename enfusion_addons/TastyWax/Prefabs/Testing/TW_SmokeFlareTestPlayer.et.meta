@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{C66C000000000034}Prefabs/Testing/TW_SmokeFlareTestPlayer.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

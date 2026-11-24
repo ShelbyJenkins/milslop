@@ -1,0 +1,23 @@
+PolylineShapeEntity : "{C643000000000039}Prefabs/Flares/TW_FlareDropZone.et" {
+ ID "6AE25CCFC9601270"
+ components {
+  TW_AttachedFlareDropZoneComponent "{C64D000000000491}" {
+   m_fMinHeight 100
+   m_fMinDropInterval 12
+  }
+ }
+ Points {
+  ShapePoint "{C64D000000000492}" {
+   Position -50 0 -50
+  }
+  ShapePoint "{C64D000000000493}" {
+   Position 50 0 -50
+  }
+  ShapePoint "{C64D000000000494}" {
+   Position 50 0 50
+  }
+  ShapePoint "{C64D000000000495}" {
+   Position -50 0 50
+  }
+ }
+}

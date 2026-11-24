@@ -1,0 +1,6 @@
+Projectile : "{A090D9A11955DF54}Prefabs/Weapons/Ammo/FlareEffect_30mm_RSP30_White.et" {
+ ID "C64D000000000440"
+ components {
+  TW_FlareEffectComponent "{611868B460E2F003}" {}
+ }
+}

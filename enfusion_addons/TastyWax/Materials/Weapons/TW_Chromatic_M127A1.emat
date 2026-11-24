@@ -1,0 +1,6 @@
+// Faint albedo-tinted emission keeps the selected casing color legible at night.
+MatPBRBasic : "{BA52773781E9E28C}Assets/Weapons/Flares/M126A1/Data/FlareStarParachute.emat" {
+ Emissive 1 1 1 0
+ EmissiveLV -5
+ ApplyAlbedoToEmissive 1
+}

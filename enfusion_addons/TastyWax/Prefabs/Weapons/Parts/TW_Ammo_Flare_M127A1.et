@@ -1,0 +1,80 @@
+// Native Ammo_Flare_40mm_StarParachute_Base.et profile over Ammo_GrenadeLauncher_Base.
+// Own the timer array so color begin/submunition/end execute in that order;
+// a derived array otherwise keeps its inherited submunition first.
+Projectile : "{D40A105437369C1D}Prefabs/Weapons/Core/Ammo_GrenadeLauncher_Base.et" {
+ ID "C64D000000000450"
+ components {
+  TW_FlareProjectileColorComponent "{C64D000000000451}" {}
+  SCR_ShellSoundComponent "{60C2960A4FB4346A}" {
+   Filenames {
+    "{D745CE1C49A3CBA9}Sounds/_SharedData/Signals/Weapons/Flares/RSP30/Weapons_Flares_ProjectileTravelling_RSP30.acp"
+   }
+  }
+  TimerTriggerComponent "{62EAC9F6705716CE}" {
+   PROJECTILE_EFFECTS {
+    TW_FlareColorBeginEffect "{C64D000000000452}" {}
+    SubmunitionEffect "{62EAC9F6705716EF}" {
+     Prefab "{C643000000000033}Prefabs/Flares/Parts/TW_Flare_M127A1.et"
+     SoundEvent "SOUND_DEPLOY"
+    }
+    TW_FlareColorEndEffect "{C64D000000000453}" {}
+   }
+   TIMER 2
+  }
+  AICombatPropertiesComponent "{59C92CB12877478B}" {
+   Priority 0
+   PriorityAgainstVehicles 0
+   UsedAgainst 0 0x7
+   IndirectlyUsedAgainst 0 0x1
+   Traits 0x1 0
+  }
+  InventoryItemComponent "{52627A12350994B6}" {
+   Attributes SCR_ItemAttributeCollection "{52627A1234AD20A4}" {
+    ItemDisplayName UIInfo "{62EAC9F67057170D}" {
+     Name "#AR-Item_M127A1_Name"
+     Description "#AR-Item_M127A1_Description"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{62EAC9F67057170E}" {
+     Weight 0.25
+     SizeSetupStrategy Manual
+     ItemDimensions 5 5 5
+     ItemVolume 100
+     DimensionScaler 1
+     RestingAdditiveRotationLS 0 0 0
+     RestingAdditiveOffsetLS 0 0 0
+    }
+    CustomAttributes {
+     PreviewRenderAttributes "{56E711941DDE376E}" {
+     }
+    }
+    m_Size SLOT_1x1
+    m_bDraggable 0
+    m_bVisible 0
+   }
+  }
+  MagazineComponent "{62EAC9F670571734}" {
+   UIInfo MagazineUIInfo "{62EAC9F670571737}" {
+    Name "#AR-Item_Flare_Name"
+    m_sAmmoCaliber "#AR-AmmunitionID_40mm"
+    m_eAmmoTypeFlags ILLUMINATION
+    m_MagIndicator SCR_MagazineIndicatorConfiguration "{62EAC9F67057173D}" {
+     m_sOutline "throwable-flare"
+     m_bProgressBar 0
+    }
+   }
+   MaxAmmo 1
+  }
+  MeshObject "{851AA4A2AE0A56BF}" {
+   Object "{75F5E0918F7FF306}Assets/Weapons/Ammo/Grenades/Flare_40mm_M583A1_White/Flare_40mm_M583A1_White_projectile.xob"
+  }
+  RigidBody "{60D6E88A632CC06B}" {
+   Mass 0.25
+  }
+  RocketTraceEffectComponent "{62EAC9F670571723}" {
+   ParticleEffect "{0F364F4CD1D72350}Particles/Weapon/Trail_PG7VL.ptc"
+  }
+ }
+ SpawnAsCartridge 0
+ ProjectileModel "{75F5E0918F7FF306}Assets/Weapons/Ammo/Grenades/Flare_40mm_M583A1_White/Flare_40mm_M583A1_White_projectile.xob"
+ CartridgeModel "{75F5E0918F7FF306}Assets/Weapons/Ammo/Grenades/Flare_40mm_M583A1_White/Flare_40mm_M583A1_White_projectile.xob"
+}

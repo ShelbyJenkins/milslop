@@ -1,0 +1,6 @@
+Projectile : "{4C0308FA410EFC44}Prefabs/Weapons/Ammo/FlareEffect_40mm_M127A1_White.et" {
+ ID "C64D000000000430"
+ components {
+  TW_FlareEffectComponent "{611868B460E2F003}" {}
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C647000000000002}Worlds/Authoring/TW_PaletteEditor/TW_PaletteEditor.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass XBOX_ONE : PC {
+  }
+  ENTResourceClass XBOX_SERIES : PC {
+  }
+  ENTResourceClass PS4 : PC {
+  }
+  ENTResourceClass PS5 : PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,43 @@
+// Native handheld behavior with a per-shot color snapshot.
+GenericEntity : "{327103CB218E7CA1}Prefabs/Weapons/Flares/Flare_RSP30_white.et" {
+ ID "C64D000000000480"
+ components {
+  MeshObject "{CFBAA4B701F95D69}" {
+   Materials {
+    MaterialAssignClass "{549023DF4588C940}" {
+     SourceMaterial "RSP30"
+     AssignedMaterial "{C664000000000014}Materials/Weapons/TW_Chromatic_RSP30.emat"
+    }
+   }
+  }
+  SCR_WeaponAttachmentsStorageComponent "{51F080D5CE45A1A2}" {
+   Attributes SCR_ItemAttributeCollection "{51F080D5C64F12C5}" {
+    ItemDisplayName WeaponUIInfo "{5222CB047B845168}" {
+     Name "#TW-ChromaticRSP30_Name"
+     Description "#TW-ChromaticRSP30_Description"
+     Icon "{C666000000000004}UI/Textures/Items/TW_Chromatic_RSP30.edds"
+    }
+   }
+  }
+  SCR_WeaponComponent "{CFBAA4B706BA66E8}" {
+   UIInfo WeaponUIInfo "{CC3BA6A2C42F09F4}" {
+     Name "#TW-ChromaticRSP30_Name"
+     Description "#TW-ChromaticRSP30_Description"
+     Icon "{C666000000000004}UI/Textures/Items/TW_Chromatic_RSP30.edds"
+   }
+   components {
+    SCR_MuzzleInMagComponent "{50F65D04F21F7633}" {
+     AmmoTemplate "{C643000000000036}Prefabs/Weapons/Parts/TW_Ammo_Flare_RSP30.et"
+    }
+   }
+  }
+  ParametricMaterialInstanceComponent "{C64D000000000481}" {
+   ApplyPropertiesWhenMeshChanged 1
+  }
+  TW_ColorSelectableFlareComponent "{C64D000000000482}" {
+   m_iInitialRedQuantized 30
+   m_iInitialGreenQuantized 0
+   m_iInitialBlueQuantized 0
+  }
+ }
+}

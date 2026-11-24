@@ -1,0 +1,16 @@
+GenericEntity {
+ ID "F62A2349283F4AF7"
+ components {
+  Hierarchy "{5CEA395DFFC44884}" {
+  }
+  RplComponent "{1EA4F9FCDA9B4262}" {
+  }
+  TW_MortarHEDropComponent "{05772C6E44E14F4D}" {
+   m_fDamageScale 1
+   m_bExecuteOnInit 0
+   m_EffectConfig TW_MortarSmokeDropModule "{EAC44FC3A2304334}" : "{14EB0728258CAAF4}Configs/EffectModules/Mortar/MortarShell_EffectModule.conf" {
+    m_sModuleEntityPrefab "{299797A3649C44C9}Prefabs/Weapons/Parts/TW_Ammo_M821_HEDrop.et"
+   }
+  }
+ }
+}

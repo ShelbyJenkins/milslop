@@ -1,0 +1,7 @@
+GenericEntity : "{5286AE99BB2E936B}Prefabs/Particles/Blasts/Blast_Mortar_Invisible_Trigger.et" {
+ components {
+  TW_MortarBlastContactComponent "{618C69909F36D3D2}" {
+   m_bPlayParticle 0
+  }
+ }
+}

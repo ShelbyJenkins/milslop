@@ -1,0 +1,43 @@
+SCR_BaseGameMode TW_MortarPatternsGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ coords 128 2 40
+}
+SCR_FactionManager TW_MortarPatternsFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 40
+ Factions {
+  SCR_FreeForAllFaction "{5387721BAC904061}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+SplineShapeEntity TW_CreepingMortars : "{02961B891CDA4121}Prefabs/Mortars/TW_MortarCreepingBarrage.et" {
+ components {
+  TW_MortarCreepingBarrageComponent "{590FAFE42BDE424A}" {
+   m_fStartDelay 1
+   m_iRepeatCount 0
+   m_fHueSweep 14
+   m_fSaturation 0.75
+   m_fBrightness 0.83
+   m_bShellGlow 1
+   m_iShellsPerRow 8
+   m_fAdvancePerRow 10
+   m_fRowInterval 0.3
+   m_fRowSweepTime 0.15
+   m_fHueShiftPerRow 60
+  }
+ }
+ coords 183.689 1.964 162.414
+ Points {
+  ShapePoint "{07545FE645044407}" {
+   Position -4.639 -0.964 -8.036
+  }
+  ShapePoint "{7846D27626A14726}" {
+   Position 31.517 -0.964 84.263
+  }
+ }
+}
+SCR_SpawnPoint TW_MortarPatternsSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1 40
+}
+SCR_LoadoutManager TW_MortarPatternsLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 40
+}

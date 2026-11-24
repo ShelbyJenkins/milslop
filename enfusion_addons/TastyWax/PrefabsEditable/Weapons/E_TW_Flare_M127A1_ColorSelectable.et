@@ -1,0 +1,20 @@
+// Placeable inventory item; color is selected while holding it.
+GenericEntity : "{C643000000000037}Prefabs/Weapons/TW_Flare_M127A1_ColorSelectable.et" {
+ ID "C64D000000000632"
+ components {
+  SCR_EditableEntityComponent "{C64D000000000633}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_EntityType ITEM
+   m_UIInfo SCR_EditableEntityUIInfo "{C64D000000000634}" {
+     Name "#TW-ChromaticM127A1_Name"
+     Description "#TW-ChromaticM127A1_Description"
+     Icon "{C666000000000003}UI/Textures/Items/TW_Chromatic_M127A1.edds"
+    m_Image "{C666000000000003}UI/Textures/Items/TW_Chromatic_M127A1.edds"
+    m_sFaction "US"
+    m_aAuthoredLabels {
+     ENTITYTYPE_ITEM FACTION_US CONTENT_MODDED
+    }
+    m_bFullBackgroundAssetCard 0
+   }
+  }
+ }
+}

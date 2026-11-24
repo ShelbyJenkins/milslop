@@ -1,0 +1,52 @@
+TW_PaletteColorWheelEntity {
+ components {
+  Hierarchy "{C646000000000060}" {
+  }
+  TW_PaletteColorWheelComponent "{C646000000000062}" {
+   m_bEnabled 1
+   m_rPaletteDefinition "{C66B000000000001}Configs/Authoring/TW_PaletteEditorDraft.conf"
+   m_rSwatchPrefab "{C643000000000108}Prefabs/Authoring/Parts/TW_PaletteSwatch.et"
+   m_rSwatchMaterial "{C664000000000001}Materials/Palette/TW_PaletteSwatch.emat"
+   m_bBuildAtlas 1
+   m_bBuildHueStrip 1
+   m_bBuildWheel 0
+   m_bBuildRainbowAcceptance 1
+   m_fAtlasCenterX -12.5
+   m_fAtlasCenterZ -1
+   m_iAtlasPanelColumns 4
+   m_iAtlasHueSampleCount 16
+   m_fAtlasCellSize 0.9
+   m_fAtlasCellGap 0.08
+   m_fAtlasPanelGap 0.55
+   m_fHueStripCenterX 0
+   m_fHueStripCenterZ 7.5
+   m_fHueStripCellWidth 1.15
+   m_fHueStripCellHeight 1.1
+   m_fHueStripCellGap 0.08
+   m_iHueStripSampleCount 60
+   m_iHueStripSaturation 100
+   m_iHueStripValue 100
+   m_fWheelCenterX 12.5
+   m_fWheelCenterZ -1
+   m_fInnerRadius 3.4
+   m_fRingWidth 2.4
+   m_fRadialGap 0.06
+   m_fAngularGapDegrees 0
+   m_fRainbowCenterX 12.5
+   m_fRainbowCenterZ -1
+   m_fRainbowInnerRadius 2.4
+   m_fRainbowResolvedWidth 2.1
+   m_fRainbowComparisonGap 0.14
+   m_fRainbowReferenceWidth 0.65
+   m_fRainbowSaturation 1
+   m_fRainbowValue 1
+   m_fRainbowStartAngleDegrees 0
+   m_fHeight 0.08
+  }
+  TW_PaletteEditorCameraComponent "{C646000000000063}" {
+   m_fHeight 55
+   m_fFieldOfView 50
+   m_fFarPlane 1000
+  }
+ }
+}

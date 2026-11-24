@@ -1,0 +1,24 @@
+SplineShapeEntity {
+ components {
+  Hierarchy "{C67E000000000002}" {
+  }
+  TW_MortarSmokeLineComponent "{C67E000000000003}" {
+   m_fDamageScale 1
+   m_iShellCount 10
+   m_fShellInterval 0.5
+   m_fHueSweep 0
+   m_fSaturation 0
+   m_fBrightness 1
+  }
+ }
+ Points {
+  ShapePoint "{C67E000000000004}" {
+   Position 0 0 0
+  }
+  ShapePoint "{C67E000000000005}" {
+   Position 100 0 0
+  }
+ }
+ IsClosed 0
+ LineColor 255 255 255 255
+}

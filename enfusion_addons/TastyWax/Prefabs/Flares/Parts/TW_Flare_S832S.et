@@ -1,0 +1,6 @@
+Projectile : "{DD82A3F3C81F45E1}Prefabs/Weapons/Ammo/FlareEffect_82mm_S832S_White_EffectModule.et" {
+ ID "C64D000000000420"
+ components {
+  TW_FlareEffectComponent "{611868B460E2F003}" {}
+ }
+}

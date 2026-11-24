@@ -1,0 +1,43 @@
+// Native handheld behavior with a per-shot color snapshot.
+GenericEntity : "{EC9BDA3D9DDD8795}Prefabs/Weapons/Flares/FlareStarParachute_M127A1_white.et" {
+ ID "C64D000000000470"
+ components {
+  MeshObject "{CFBAA4B701F95D69}" {
+   Materials {
+    MaterialAssignClass "{C64D000000000630}" {
+     SourceMaterial "FlareStarParachute"
+     AssignedMaterial "{C664000000000013}Materials/Weapons/TW_Chromatic_M127A1.emat"
+    }
+   }
+  }
+  SCR_WeaponAttachmentsStorageComponent "{51F080D5CE45A1A2}" {
+   Attributes SCR_ItemAttributeCollection "{51F080D5C64F12C5}" {
+    ItemDisplayName WeaponUIInfo "{5222CB047B845168}" {
+     Name "#TW-ChromaticM127A1_Name"
+     Description "#TW-ChromaticM127A1_Description"
+     Icon "{C666000000000003}UI/Textures/Items/TW_Chromatic_M127A1.edds"
+    }
+   }
+  }
+  SCR_WeaponComponent "{CFBAA4B706BA66E8}" {
+   UIInfo WeaponUIInfo "{CC3BA6A2C42F09F4}" {
+     Name "#TW-ChromaticM127A1_Name"
+     Description "#TW-ChromaticM127A1_Description"
+     Icon "{C666000000000003}UI/Textures/Items/TW_Chromatic_M127A1.edds"
+   }
+   components {
+    SCR_MuzzleInMagComponent "{50F65D04F21F7633}" {
+     AmmoTemplate "{C643000000000035}Prefabs/Weapons/Parts/TW_Ammo_Flare_M127A1.et"
+    }
+   }
+  }
+  ParametricMaterialInstanceComponent "{C64D000000000471}" {
+   ApplyPropertiesWhenMeshChanged 1
+  }
+  TW_ColorSelectableFlareComponent "{C64D000000000472}" {
+   m_iInitialRedQuantized 30
+   m_iInitialGreenQuantized 0
+   m_iInitialBlueQuantized 0
+  }
+ }
+}

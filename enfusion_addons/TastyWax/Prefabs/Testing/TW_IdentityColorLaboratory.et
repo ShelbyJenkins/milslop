@@ -1,0 +1,35 @@
+GenericEntity {
+ ID "C66C000000000009"
+ components {
+  Hierarchy "{C66C00000000000A}" {
+  }
+  RplComponent "{C66C00000000000B}" {
+   "Rpl State Override" Runtime
+  }
+  TW_IdentityColorLaboratoryComponent "{C66C00000000000C}" {
+   m_rSamplePrefab "{C643000000000108}Prefabs/Authoring/Parts/TW_PaletteSwatch.et"
+   m_rSampleMaterial "{C664000000000001}Materials/Palette/TW_PaletteSwatch.emat"
+   m_fSampleHalfExtent 5
+   m_fSampleHeight 0.05
+   m_fSaturationMinimum 0
+   m_fSaturationMaximum 1
+   m_fBrightnessMinimum 0
+   m_fBrightnessMaximum 1
+   m_bVisualModeEnabled 1
+   m_iIssuanceIntervalMs 111
+   m_iVisibleSampleCount 1000
+   m_iGridWidth 32
+   m_fGridSpacing 12
+   m_fPlayAreaHalfWidth 112
+   m_fPlayAreaHalfDepth 112
+   m_fSampleGap 0.5
+   m_bStressModeEnabled 0
+   m_iStressIssuanceCount 5000
+  }
+  TW_PaletteEditorCameraComponent "{C66C00000000000D}" {
+   m_fHeight 220
+   m_fFieldOfView 55
+   m_fFarPlane 1000
+  }
+ }
+}

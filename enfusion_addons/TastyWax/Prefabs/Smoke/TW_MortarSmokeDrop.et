@@ -1,0 +1,17 @@
+// Scriptable version of vanilla's single M819 mortar-smoke effect module.
+GenericEntity {
+ ID "C64D000000000250"
+ components {
+  Hierarchy "{C64D000000000251}" {
+  }
+  RplComponent "{C64D000000000252}" {
+  }
+  TW_MortarSmokeDropComponent "{C64D000000000253}" {
+   m_fDamageScale 1
+   m_bExecuteOnInit 0
+   m_EffectConfig TW_MortarSmokeDropModule "{C64D000000000254}" : "{14EB0728258CAAF4}Configs/EffectModules/Mortar/MortarShell_EffectModule.conf" {
+    m_sModuleEntityPrefab "{C643000000000012}Prefabs/Weapons/Parts/TW_Ammo_M819_SmokeDrop.et"
+   }
+  }
+ }
+}

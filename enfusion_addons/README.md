@@ -61,6 +61,14 @@ No verified Workshop releases yet.
 - [ ] Publish the validated revision through Workbench and verify the live listing.
   [Workshop draft](SurfaceText/README-TECHNICAL.md#workshop-listing)
 
+### [Tasty Wax](TastyWax/README.md)
+
+**Remaining**
+
+- [ ] Select a license.
+- [ ] Publish the validated revision through Workbench and verify the live listing.
+  [Workshop draft](TastyWax/README-TECHNICAL.md#workshop-listing)
+
 ### [VoroDeploy](VoroDeploy/README.md)
 
 **Remaining**

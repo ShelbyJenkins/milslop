@@ -1,0 +1,6 @@
+// Faint albedo-tinted emission keeps the selected casing color legible at night.
+MatPBRBasic : "{3E546E6BDB6DC926}Assets/Weapons/Grenades/M18/Data/m18_red.emat" {
+ Emissive 1 1 1 0
+ EmissiveLV -5
+ ApplyAlbedoToEmissive 1
+}

@@ -1,0 +1,20 @@
+// Placeable inventory item; color is selected while holding it.
+GenericEntity : "{C643000000000038}Prefabs/Weapons/TW_Flare_RSP30_ColorSelectable.et" {
+ ID "C64D000000000642"
+ components {
+  SCR_EditableEntityComponent "{C64D000000000643}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_EntityType ITEM
+   m_UIInfo SCR_EditableEntityUIInfo "{C64D000000000644}" {
+     Name "#TW-ChromaticRSP30_Name"
+     Description "#TW-ChromaticRSP30_Description"
+     Icon "{C666000000000004}UI/Textures/Items/TW_Chromatic_RSP30.edds"
+    m_Image "{C666000000000004}UI/Textures/Items/TW_Chromatic_RSP30.edds"
+    m_sFaction "USSR"
+    m_aAuthoredLabels {
+     ENTITYTYPE_ITEM FACTION_USSR CONTENT_MODDED
+    }
+    m_bFullBackgroundAssetCard 0
+   }
+  }
+ }
+}

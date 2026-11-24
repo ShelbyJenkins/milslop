@@ -1,0 +1,20 @@
+// Placeable inventory item; color is selected while holding it.
+GenericEntity : "{C643000000000004}Prefabs/Weapons/TW_Smoke_RDG2_ColorSelectable.et" {
+ ID "C64D000000000230"
+ components {
+  SCR_EditableEntityComponent "{C64D000000000231}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_EntityType ITEM
+   m_UIInfo SCR_EditableEntityUIInfo "{C64D000000000232}" {
+     Name "#TW-ChromaticRDG2_Name"
+     Description "#TW-ChromaticRDG2_Description"
+     Icon "{C666000000000002}UI/Textures/Items/TW_Chromatic_RDG2.edds"
+    m_Image "{C666000000000002}UI/Textures/Items/TW_Chromatic_RDG2.edds"
+    m_sFaction "USSR"
+    m_aAuthoredLabels {
+     ENTITYTYPE_ITEM FACTION_USSR CONTENT_MODDED TRAIT_EXPLOSIVE ITEMTYPE_THROWABLE
+    }
+    m_bFullBackgroundAssetCard 0
+   }
+  }
+ }
+}

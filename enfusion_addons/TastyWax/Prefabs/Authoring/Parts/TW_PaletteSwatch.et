@@ -1,0 +1,9 @@
+// Empty runtime host for one generated palette rectangle or wheel wedge.
+// Geometry and per-object color are assigned by TW_PaletteColorWheelComponent.
+GenericEntity {
+ components {
+  ParametricMaterialInstanceComponent "{C646000000000061}" {
+   ApplyPropertiesWhenMeshChanged 1
+  }
+ }
+}

@@ -1,0 +1,22 @@
+SplineShapeEntity {
+ ID "6AA87639674E169D"
+ components {
+  TW_MortarCreepingBarrageComponent "{590FAFE42BDE424A}" {
+   m_fDamageScale 1
+   m_bUseNativeEffects 0
+   m_bShellGlow 1
+  }
+  Hierarchy "{578B22DDB1554336}" {
+  }
+ }
+ Points {
+  ShapePoint "{07545FE645044407}" {
+   Position 0 0 0
+  }
+  ShapePoint "{7846D27626A14726}" {
+   Position 0 0 50
+  }
+ }
+ IsClosed 0
+ LineColor 255 100 80 255
+}

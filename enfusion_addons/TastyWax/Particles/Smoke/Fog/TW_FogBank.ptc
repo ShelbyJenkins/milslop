@@ -1,0 +1,40 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef fog {
+   ShapeType Box
+   ShapeSize 20 3 20
+   ConeAngle 360 0 90
+   MaxNum 7
+   BirthRate 0.25
+   Offset 0 3.5 0
+   LodMin 0
+   LodMax 2
+   Material "{DBA4D7125E51FA61}Particles/_Materials/Gas/Water_Mist_Big_01.emat"
+   SizeMultiplier 48
+   ScaleX 1
+   ScaleY 0.25
+   FlipU Random
+   Velocity 0.05
+   VelocityRND 0.05
+   AirResistance 0.05
+   AnimFPS 4
+   Lifetime 30
+   LifetimeRND 10
+   Alpha {
+    0 0 0.15 1 0.7 1 1 0
+   }
+   Emissivity {
+    0 0
+   }
+   Size {
+    0 0.8 1 1
+   }
+   EmittingTime 60
+   AlphaMast {
+    0 0.2
+   }
+  }
+ }
+ CastShadow 0
+}

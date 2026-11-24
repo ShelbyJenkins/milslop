@@ -1,0 +1,5 @@
+Particle {
+ AlbedoMap "{8E8D09E6F3B55FBD}Particles/_Textures/Glow_01_BCA.edds"
+ Emissive 1 1 1 0
+ EmissiveLV -2
+}

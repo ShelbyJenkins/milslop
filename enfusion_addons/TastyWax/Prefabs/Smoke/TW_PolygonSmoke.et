@@ -1,0 +1,22 @@
+PolylineShapeEntity {
+ ID "C64D000000000518"
+ components {
+  TW_PolygonSmokeComponent "{C64D000000000519}" {
+  }
+ }
+ Points {
+  ShapePoint "{C64D000000000520}" {
+   Position -20 0 -20
+  }
+  ShapePoint "{C64D000000000521}" {
+   Position -20 0 20
+  }
+  ShapePoint "{C64D000000000522}" {
+   Position 20 0 20
+  }
+  ShapePoint "{C64D000000000523}" {
+   Position 20 0 -20
+  }
+ }
+ IsClosed 1
+}

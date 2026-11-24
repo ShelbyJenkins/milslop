@@ -1,0 +1,14 @@
+// Add the TastyWax registry to Game Master's edit-mode content browser. This
+// file intentionally uses the stock root/component IDs so Enfusion applies it
+// as a prefab override and appends only this registry entry.
+SCR_EditorModeEntity : "{E56F54E533ACE527}Prefabs/Editor/Modes/EditorModeBase.et" {
+ ID "54F0A77282A3AA3B"
+ components {
+  SCR_PlacingEditorComponent "{5145484399BAA2E7}" {
+   m_Registries {
+    SCR_PlaceableEntitiesRegistry "{C64D000000000240}" : "{C643000000000007}Configs/Editor/PlaceableEntities/Items/SmokeGrenades_TastyWax.conf" {
+    }
+   }
+  }
+ }
+}
