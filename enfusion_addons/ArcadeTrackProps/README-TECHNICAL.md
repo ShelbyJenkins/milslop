@@ -32,10 +32,10 @@ have one owner.
 | --- | --- |
 | Project name | Arcade Track Props |
 | Summary | Build race courses with impact-reactive tire barricades, loose tire stacks, and ramps for cars and boats. |
-| Description | Use [README.md](README.md) after the author adds the opening and license. |
+| Description | Use [README.md](README.md) after the author adds the opening. |
 | Category | Miscellaneous |
 | Tags | props racing tires barricades ramps |
 | Visibility | Public |
-| License | Author's selection |
+| License | Custom: Community Code License ([license.txt](license.txt)) |
 | Version | 1.0.0 |
 | Change notes | Initial release with loose tire stacks, plain and painted physics barricades, and ramps for cars and boats. |

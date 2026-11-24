@@ -476,7 +476,7 @@ when regenerating them.
 | Tags | boundary zone playzone wall scenario gamemode framework modding smoke |
 | Visibility | Public |
 | Version | 1.0.0 |
-| License | Pending author selection |
+| License | Custom: Community Code License ([license.txt](license.txt)) |
 | Change notes | Initial release with play-area curtains, boundary effects and moving straight walls. |
 
 Follow the shared publishing procedure.

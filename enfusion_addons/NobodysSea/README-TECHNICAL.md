@@ -197,7 +197,7 @@ after checkout or resource GUID changes. See [test worlds and suites](docs/testi
 | Tags | ocean sea waves weather current river boats water scenario gamemaster |
 | Visibility | Public |
 | Version | 1.0.0 |
-| License | Pending author selection |
+| License | Custom: Community Code License ([license.txt](license.txt)) |
 | Change notes | Initial release with ten sea states, ocean and river current, floating props, and scenario authoring tools. |
 
 Follow the shared publishing procedure.

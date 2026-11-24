@@ -14,4 +14,5 @@ Requires Arma Reforger. A game mode must integrate the service in script.
 
 The source link is omitted because the GitHub repository is private.
 
-<!-- Add the author-selected license and its public terms before publishing. -->
+Licensed under the Community Code License.
+<!-- Add the public terms URL here before publishing. -->

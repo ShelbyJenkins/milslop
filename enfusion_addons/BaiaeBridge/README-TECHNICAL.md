@@ -203,7 +203,7 @@ Workbench builds the fitting textures from the BCR and NMO TIFFs in `Textures/`.
 | Tags | dock bridge pontoon boats water mooring repair scenario |
 | Visibility | Public |
 | Version | 1.0.0 |
-| License | Pending author selection |
+| License | Custom: Community Code License ([license.txt](license.txt)) |
 | Change notes | Initial release with hinged floating docks, shore bridges, flooding and repairable fittings. |
 
 Follow the shared publishing procedure.

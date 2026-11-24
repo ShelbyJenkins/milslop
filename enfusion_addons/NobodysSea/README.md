@@ -30,3 +30,7 @@ REQUIREMENTS
 Arma Reforger only. No other mods are needed.
 
 The source link is omitted because the GitHub repository is private.
+
+LICENSE
+Community Code License
+<!-- Add the public terms URL here before publishing. -->

@@ -68,7 +68,7 @@ are in the private repository.
 | Tags | gravity physics scenario environment workbench |
 | Visibility | Public |
 | Version | 1.0.0 |
-| License | Pending author selection |
+| License | Custom: Community Code License ([license.txt](license.txt)) |
 | Change notes | Initial release with sphere and polygon lift zones, current presets, and gravity-only spheres. |
 
 Follow the shared publishing procedure.

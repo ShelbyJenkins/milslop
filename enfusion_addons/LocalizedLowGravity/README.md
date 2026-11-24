@@ -10,3 +10,6 @@ Find the lift prefabs under `Prefabs/Gravity` and the gravity-only spheres under
 Localized Low Gravity as a dependency.
 
 The source link is omitted because the GitHub repository is private.
+
+Licensed under the Community Code License.
+<!-- Add the public terms URL here before publishing. -->

@@ -21,4 +21,5 @@ license terms and copyright notices are included in Assets/ST_Font.conf and
 available from DejaVu Fonts.
 https://dejavu-fonts.github.io/License.html
 
-<!-- Add the add-on license name and public terms URL here before publishing. -->
+Licensed under the Community Code License.
+<!-- Add the public terms URL here before publishing. -->

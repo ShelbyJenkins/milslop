@@ -23,3 +23,7 @@ REQUIREMENTS
 Arma Reforger, VoroDeploy, Physics Moorings, and Propeller Flight Core (https://reforger.armaplatform.com/workshop/69A8A34027DA65C5).
 
 The source link is omitted because the GitHub repository is private.
+
+LICENSE
+Community Code License
+<!-- Add the public terms URL here before publishing. -->

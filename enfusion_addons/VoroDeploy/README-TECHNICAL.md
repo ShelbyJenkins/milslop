@@ -642,5 +642,5 @@ are manual.
 | Tags | spawning library game-mode workbench |
 | Visibility | Public |
 | Version | 1.0.0 |
-| License | Pending author selection |
+| License | Custom: Community Code License ([license.txt](license.txt)) |
 | Change notes | Initial release with authored spawn regions and pads, placement validation, squad batching, and frame-paced waves. |
