@@ -12,9 +12,6 @@ No verified Workshop releases yet.
 
 - [ ] Add the author's opening.
 - [ ] Select a license.
-- [ ] Observe painted barricades, loose tires, and ramps in a live race.
-- [ ] Record the [hosted impact, late-join, and reset checks](ArcadeTrackProps/README-TECHNICAL.md#release-checks)
-  against the selected revision.
 - [ ] Publish the validated revision through Workbench after Surface Text,
   with the matching Core and Everon updates. Verify the live listing.
   [Workshop draft](ArcadeTrackProps/README-TECHNICAL.md#workshop-listing)
@@ -24,8 +21,6 @@ No verified Workshop releases yet.
 **Remaining**
 
 - [ ] Add the author's opening.
-- [ ] Complete the [hosted Game Master checks](JumpingDuckmobile/README-TECHNICAL.md#release-checks)
-  for placement, driving, boost, jumps, and damage.
 - [ ] Publish the validated revision through Workbench and verify the live listing.
   [Workshop draft](JumpingDuckmobile/README-TECHNICAL.md#workshop-listing)
 
@@ -35,8 +30,6 @@ No verified Workshop releases yet.
 
 - [ ] Add the author's opening.
 - [ ] Select a license.
-- [ ] Review the benchmark's handling targets.
-- [ ] Complete the [hosted driving and Game Master checks](KozanGT3000Drift/README-TECHNICAL.md#release-checks).
 - [ ] Publish the validated revision through Workbench after Lift, Boost, Race
   and verify the live listing.
   [Workshop draft](KozanGT3000Drift/README-TECHNICAL.md#workshop-listing)
@@ -47,8 +40,6 @@ No verified Workshop releases yet.
 
 - [ ] Add the author's opening.
 - [ ] Select a license.
-- [ ] Complete the [hosted driving and Game Master checks](LiftBoostRace/README-TECHNICAL.md#release-checks)
-  for both Sirocco entries and the kart.
 - [ ] Publish the validated revision through Workbench and verify the live listing.
   [Workshop draft](LiftBoostRace/README-TECHNICAL.md#workshop-listing)
 
@@ -58,8 +49,6 @@ No verified Workshop releases yet.
 
 - [ ] Add the author's opening.
 - [ ] Select a license.
-- [ ] Verify climbing and dismounting in the demo and on a moving ship using the
-  [release checks](RopeLadder/README-TECHNICAL.md#release-checks).
 - [ ] Publish the validated revision through Workbench and verify the live listing.
   [Workshop draft](RopeLadder/README-TECHNICAL.md#workshop-listing)
 
@@ -78,8 +67,6 @@ No verified Workshop releases yet.
 
 - [ ] Add the author's opening.
 - [ ] Select a license.
-- [ ] Complete the [standalone release checks](VoroDeploy/docs/validation.md#release-gate),
-  including the live authoring and wave-performance checks.
 - [ ] Publish the validated revision through Workbench and verify the live listing.
   [Workshop draft](VoroDeploy/README-TECHNICAL.md#workshop-listing)
 
