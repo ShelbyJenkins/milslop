@@ -26,9 +26,6 @@ FOR SCENARIO MAKERS (WORKBENCH)
 - Script queries give the signed distance to the boundary for other systems, such as spawn placement.
 - Includes an authoring world and test worlds.
 
-CREDITS
-The vehicle static is adapted from a NASA Stardust mission recording.
-
 REQUIREMENTS
 Arma Reforger, Tasty Wax, Localized Low Gravity and TornadoAndEarthquake (https://reforger.armaplatform.com/workshop/69E70AC1B8CCA0CB-TornadoAndEarthquake).
 
