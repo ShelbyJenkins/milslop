@@ -1,0 +1,40 @@
+BB_DockConfiguratorEntity {
+ ID "C381057DB50E4459"
+ components {
+  PM_MooringSettingsComponent "{E524CFD5820AB40C}" {
+   m_fSlack 0.3
+   m_fStiffness 2000000
+   m_fDamping 750000
+   m_bUseWaterLevelReference 1
+   m_fReferenceHeightAboveWater 2.69
+   m_fBreakStrain 0.035
+   m_fSnapStrengthChangeMinPercent 0
+   m_fSnapStrengthChangeMaxPercent 0
+   m_SnapEffect PM_BreakEffect "{9226E12CDDAB749C}" {
+    m_Particle "{66DAEB775AA8CA4C}Particles/Props/Dest_Prop_Metal_Medium.ptc"
+    m_SoundProject "{5B79C73C52E6A74A}Sounds/Destruction/Multiphase/Destruction_Multiphase.acp"
+    m_sSoundEvent "SOUND_MPD_BREAK_METAL_HUGE"
+   }
+  }
+  BB_DockHingeSettingsComponent "{7463A99E4F1C05C7}" {
+   m_fTargetEndZ -25.075
+   m_fPitchLimit 0.8
+   m_fBottomPitchLimit 0.8
+   m_fTopPitchLimit 2.2
+   m_fYawLimit 0.75
+   m_fRollLimit 0.75
+   m_fBreakImpulse 150000
+   m_fBreakSeparation 0.2
+   m_fBreakHoldTime 0.3
+   m_BreakEffect PM_BreakEffect "{4B47A76F52BAC4EC}" {
+    m_Particle "{66DAEB775AA8CA4C}Particles/Props/Dest_Prop_Metal_Medium.ptc"
+    m_SoundProject "{5B79C73C52E6A74A}Sounds/Destruction/Multiphase/Destruction_Multiphase.acp"
+    m_sSoundEvent "SOUND_MPD_BREAK_METAL_HUGE"
+   }
+   m_fPinOffset 2.75
+  }
+  BB_DockFloodingSettingsComponent "{1E0A07ED4A49A777}" {
+  }
+ }
+ m_bEnabled 1
+}

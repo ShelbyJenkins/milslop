@@ -1,0 +1,13 @@
+GameProject {
+ ID "BaiaeBridge"
+ GUID "2F9D7B2082E0CD14"
+ TITLE "Baiae Bridge"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "DFEBE2D19F584025"
+ }
+ Configurations {
+  GameProjectConfig PC {}
+  GameProjectConfig HEADLESS {}
+ }
+}

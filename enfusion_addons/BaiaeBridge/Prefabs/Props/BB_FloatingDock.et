@@ -1,0 +1,314 @@
+GenericEntity {
+ ID "EF63F9E0DEEE807A"
+ components {
+  BB_BodyPlaybackComponent "{1DB7A590C8643E2F}" {
+  }
+  BB_SpawnDamageComponent "{66B61518DD8944AA}" {
+   m_fStartingHealthPercent 100
+   m_bBreakRightFront 0
+   m_bBreakLeftFront 0
+   m_bBreakRightRear 0
+   m_bBreakLeftRear 0
+  }
+  BB_DockConfigurationComponent "{736BEDD7E16F403B}" {
+   m_bUseGlobalConfiguration 1
+  }
+  BB_DockFloodingComponent "{442B98B848EB3F3F}" {
+   m_fFloodSeconds 60
+   m_fDrainSeconds 60
+  }
+  BB_NavmeshBakeComponent "{7BCC475183874755}" {
+   m_sFillerMesh "{9319355DEE42A340}Assets/Structures/Infrastructure/Naval/Piers/FloatingDock_01/FloatingDock_01.xob"
+   m_vFillerOffset 0 0 0.12
+  }
+  BB_DockJointSolverComponent "{5B725804A28A43CE}" {
+   m_fTargetEndZ -25.075
+   m_fPitchLimit 0.8
+   m_fBottomPitchLimit 0.8
+   m_fTopPitchLimit 2.2
+   m_fYawLimit 0.75
+   m_fRollLimit 0.75
+   m_fBreakImpulse 150000
+   m_fBreakSeparation 0.2
+   m_fBreakHoldTime 0.3
+   m_BreakEffect PM_BreakEffect "{4DEABB4B11D74699}" {
+    m_Particle "{66DAEB775AA8CA4C}Particles/Props/Dest_Prop_Metal_Medium.ptc"
+    m_SoundProject "{5B79C73C52E6A74A}Sounds/Destruction/Multiphase/Destruction_Multiphase.acp"
+    m_sSoundEvent "SOUND_MPD_BREAK_METAL_HUGE"
+   }
+   m_fPinOffset 2.75
+  }
+  PM_MooringComponent "{AB8A0A555442AB9B}" {
+   m_fSlack 0.3
+   m_bUseWaterLevelReference 1
+   m_fReferenceHeightAboveWater 2.69
+   m_fStiffness 2000000
+   m_fDamping 750000
+   m_fBreakStrain 0.035
+   m_fSnapStrengthChangeMinPercent 0
+   m_fSnapStrengthChangeMaxPercent 0
+   m_RopeAnchorPrefab "{414E3FE6D0716400}Prefabs/Rope/PM_MooringRopeAnchor.et"
+   m_SnapEffect PM_BreakEffect "{54EE35D8894B768A}" {
+    m_Particle "{66DAEB775AA8CA4C}Particles/Props/Dest_Prop_Metal_Medium.ptc"
+    m_SoundProject "{5B79C73C52E6A74A}Sounds/Destruction/Multiphase/Destruction_Multiphase.acp"
+    m_sSoundEvent "SOUND_MPD_BREAK_METAL_HUGE"
+   }
+  }
+  BB_SupportBoxesComponent "{A63A743E2F3AB6F7}" {
+   m_aBoxes {
+    BB_SupportBox "{26DCFFBA1B7CC060}" {
+     m_vCenter 0 -1.95 0
+     m_vSize 13 4.1 49.8
+    }
+   }
+  }
+  BuoyancyComponent "{FCDF613C412A308C}" {
+   Buoyancy 3
+   BuoyancyApplyDistanceScale 0.8
+   BuoyancyDepthOffset 1
+   HydrodynamicScaleLinear 15 4 4
+   HydrodynamicScaleAngular 15 0.02 2.5
+   BoundingBoxScale 0.78 0.14 1
+   BoundingBoxOffset 0 -0.092 0
+  }
+  InventoryItemComponent "{CB16B29AB1A8D268}" {
+  }
+  LadderComponent "{078D6C4F3044FE8C}" {
+   BottomFrontPositionInfo PointInfo "{D16F668299CCBB42}" {
+    Offset 7.15 -4.269 -1.255
+    Angles 0 -90 0
+   }
+   TopFrontPositionInfo PointInfo "{727E6D3D8D5E2555}" {
+    Offset 7.15 0.211 -1.255
+    Angles 0 90 0
+   }
+   TopVariant WithHandles
+  }
+  LadderComponent "{CE0C27D0F0D673C8}" {
+   BottomFrontPositionInfo PointInfo "{1BE66BA14EAD3DB7}" {
+    Offset -7.15 -4.269 -1.255
+    Angles 0 90 0
+   }
+   TopFrontPositionInfo PointInfo "{32462528AF577659}" {
+    Offset -7.15 0.211 -1.255
+    Angles 0 -90 0
+   }
+   TopVariant WithHandles
+  }
+  MeshObject "{499FADE2A301B936}" {
+   Object "{9319355DEE42A340}Assets/Structures/Infrastructure/Naval/Piers/FloatingDock_01/FloatingDock_01.xob"
+  }
+  RigidBody "{00191A0D07D83F42}" {
+   Active AlwaysActive
+   Mass 600000
+   CenterOfMass 0 -3.45 0
+   ModelGeometry 1
+   Static 0
+  }
+  SCR_DamageManagerComponent "{DA56E60137011DAB}" {
+   "Additional hit zones" {
+    SCR_HitZone Hull {
+     HZDefault 1
+     MaxHealth 10000
+     "Collision multiplier" 0
+     "Melee multiplier" 0
+     "Kinetic multiplier" 0.01
+     "Fragmentation multiplier" 0.1
+     "Incendiary multiplier" 0
+    }
+   }
+  }
+  ActionsManagerComponent "{57AADC2CFD893A7C}" {
+   ActionContexts {
+    UserActionContext "{719C5216C9882964}" {
+     ContextName "ladder_px_bottom"
+     Position PointInfo "{DEC1BE36EDB78074}" {
+      Offset 7.27 -2.69 -1.255
+     }
+     Radius 1.25
+     VisibilityAngle 85
+    }
+    UserActionContext "{30B62E178C31A8EE}" {
+     ContextName "ladder_nx_bottom"
+     Position PointInfo "{76F79B1C2B62B12D}" {
+      Offset -7.27 -2.69 -1.255
+     }
+     Radius 1.25
+     VisibilityAngle 85
+    }
+    UserActionContext "{2CC36AF0BF5BAB43}" {
+     ContextName "BB_HullRepair"
+     UIInfo SCR_ActionContextUIInfo "{6F35DACC7E6EE355}" {
+      Name "Dock hull"
+      m_sIconName "repair"
+     }
+     Position PointInfo "{3ECA8456D084F9AF}" {
+      Offset -4.75 1 13.111
+     }
+     Radius 1.5
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    SCR_LadderUserAction "{F690B00822591FE9}" {
+     ParentContextList {
+      "ladder_px_bottom"
+     }
+     UIInfo UIInfo "{7568BE0EBA751263}" {
+      Name "#AR-UserAction_ClimbLadder"
+     }
+     m_iLadderComponentIndex 0
+    }
+    SCR_LadderUserAction "{74BBBBF21FC7A69B}" {
+     ParentContextList {
+      "ladder_nx_bottom"
+     }
+     UIInfo UIInfo "{D4AE303DC83A1B67}" {
+      Name "#AR-UserAction_ClimbLadder"
+     }
+     m_iLadderComponentIndex 1
+    }
+    BB_RepairDockHullAction "{786ABA957C109CF5}" {
+     ParentContextList {
+      "BB_HullRepair"
+     }
+     UIInfo SCR_ActionUIInfo "{D4EEF38EB0FBF670}" {
+      Name "Repair dock hull"
+      Description "Use the wrench to repair this dock's hull a quarter of its health at a time. Keep holding to repair it fully."
+      m_sIconName "repair"
+     }
+     VisibilityRange 3
+     Duration -2.5
+     PerformPerFrame 1
+     m_vUseOffset -4.75 1 13.111
+     m_eShownInVehicleState NOT_IN_VEHICLE
+    }
+   }
+  }
+  NwkPhysicsMovementComponent "{89A7B8D1B6A7F89D}" {
+  }
+  RplComponent "{B23F15A5B7110342}" {
+   "Parent Node From Parent Entity" 0
+  }
+ }
+ {
+  $grp GenericEntity {
+   BB_LadderVisual_PX {
+    ID "474CF7B99DC268DC"
+    components {
+     MeshObject "{14B0DB92DF8A6B84}" {
+      Object "{273EEA5E97EA682C}Assets/Structures/BuildingsParts/Ladders/Ladder_Pier/Ladder_Pier_520_B.xob"
+     }
+     Hierarchy "{DB874031B4ABCD31}" {
+     }
+    }
+    coords 6.83 0.211 -1.255
+    angles 0 90 0
+   }
+   BB_LadderVisual_NX {
+    ID "EF894221E92736A8"
+    components {
+     MeshObject "{3A1F6E2B9C47D058}" {
+      Object "{273EEA5E97EA682C}Assets/Structures/BuildingsParts/Ladders/Ladder_Pier/Ladder_Pier_520_B.xob"
+     }
+     Hierarchy "{70CBB731D8E0FEE6}" {
+     }
+    }
+    coords -6.83 0.211 -1.255
+    angles 0 -90 0
+   }
+  }
+  GenericEntity : "{3854F469A02871C9}Prefabs/Props/Parts/BB_TriangularMooringMountFit_T1_PX_PZ.et" {
+   ID "2C446F721AF629A1"
+   coords 8.1 1.85 21.199
+  }
+  GenericEntity : "{737838F49F60530A}Prefabs/Props/Parts/BB_TriangularMooringMountFit_T1_NX_NZ.et" {
+   ID "D5C301ADBD74477F"
+   coords -8.1 1.85 -21.27
+   angles 0 180 0
+  }
+  GenericEntity BB_HingeCentre : "{7A0B4F60324F8CD6}Prefabs/Props/Parts/BB_DockHingeMarker.et" {
+   ID "D50D41A982E7BC64"
+   coords 0 0.335 25.075
+  }
+  GenericEntity : "{827300A0EC3F66E6}Prefabs/Props/Parts/BB_TriangularMooringMountFit_T1_NX_PZ.et" {
+   ID "4A870F987F37C6FD"
+   coords -8.1 1.85 21.199
+   angles 0 180 0
+  }
+  $grp GenericEntity : "{8C5CC79CC14BA681}Prefabs/Props/Parts/BB_DockClevis.et" {
+   BB_HingeClevis_NX {
+    ID "86A9AD0630E54989"
+    coords -2.75 0.335 25.075
+   }
+   BB_HingeClevis_PX {
+    ID "F81635B3C17F4765"
+    coords 2.75 0.335 25.075
+   }
+  }
+  $grp GenericEntity : "{9773806D74BC641B}Prefabs/Props/Parts/BB_DockClevisFemale.et" {
+   BB_HingeClevisFemale_NX {
+    ID "5D2607D2424A429D"
+    coords -2.75 0.335 -25.075
+    angles 0 180 0
+   }
+   BB_HingeClevisFemale_PX {
+    ID "F51F7DCD9BEF4E2A"
+    coords 2.75 0.335 -25.075
+    angles 0 180 0
+   }
+  }
+  GenericEntity : "{C95FCC3DD3774425}Prefabs/Props/Parts/BB_TriangularMooringMountFit_T1_PX_NZ.et" {
+   ID "7FF073D7CF51B0E7"
+   coords 8.1 1.85 -21.27
+  }
+  GenericEntity BB_ElectricityBox {
+   ID "6A8770B93F5BD9A2"
+   components {
+    Hierarchy "{9E41C7A25B08D36F}" {
+    }
+    MeshObject "{2C7F85D14A96E0B3}" {
+     Object "{156992367A2F5213}Assets/Structures/BuildingsParts/Electrical/ElectricityBox/ElectricityBox_Small_01.xob"
+    }
+    SCR_UniversalInventoryStorageComponent "{32AF3F16C56F9BAC}" {
+     Attributes SCR_ItemAttributeCollection "{7CD48EBC7C3D8A86}" {
+      ItemDisplayName SCR_InventoryUIInfo "{2E45C5CC9C6AAC76}" {
+       Name "Toolbox"
+       Description "Toolbox"
+      }
+     }
+     UseCapacityCoefficient 0
+     MaxCumulativeVolume 10000
+     m_fMaxWeight 100
+     MultiSlots {
+      MultiSlotConfiguration "{856873AA48367D3F}" {
+       SlotTemplate InventoryStorageSlot Wrench {
+        Prefab "{33B2DFDCD0EBA3DB}Prefabs/Items/Equipment/Kits/RepairKit_01/RepairKit_01_wrench.et"
+       }
+       NumSlots 1
+      }
+     }
+    }
+    ActionsManagerComponent "{104BC9D3CA949998}" {
+     ActionContexts {
+      UserActionContext "{5CCF202A8B555CD6}" {
+       ContextName "default"
+       Position PointInfo "{5AA63FC8E4C4703A}" {
+        Offset 0 0.25 0
+       }
+       Radius 0.75
+      }
+     }
+     additionalActions {
+      SCR_OpenStorageAction "{AE82ADA33C21A9A6}" : "{E9B4646CB9AA14B4}Prefabs/Characters/Core/OpenStorageAction.conf" {
+      }
+     }
+    }
+    RplComponent "{F31660D3AB799262}" {
+    }
+   }
+   coords 5.105 1.269 -13.111
+   angles 0 -90 0
+  }
+ }
+}

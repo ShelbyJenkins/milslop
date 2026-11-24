@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{7BDBA482E0228C72}Prefabs/Characters/BB_DemoEngineer.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

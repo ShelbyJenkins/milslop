@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{4872D8CF4AD0BC6C}Prefabs/Props/BB_FloatingDock.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

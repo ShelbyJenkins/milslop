@@ -1,0 +1,8 @@
+GenericEntity : "{782A857B392919A6}Prefabs/Props/Parts/BB_TriangularMooringMountFit_T1.et" {
+ ID "3771B88C0B4C5DF2"
+ components {
+  MeshObject "{1A4BFBCD30652C14}" {
+   Object "{B74C58552FB8BFD9}Assets/BB_TriangularMooringMountFit/BB_TriangularMooringMountFit_rusted_bridge_steel_PX_PZ.xob"
+  }
+ }
+}

@@ -1,0 +1,11 @@
+MatPBRBasic {
+ Color 0.5 0.75 1 1
+ SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+ CastShadow 1
+ ReceiveShadow 1
+ SpecularMul 1
+ RoughnessScale 1
+ BCRMap "{E9B1CC3E07C7D293}Textures/BB_DockClevisMale_T1_LOD2_BCR.edds"
+ NormalPower 1
+ NMOMap "{D16977ACDEB0800D}Textures/BB_DockClevisMale_T1_LOD2_NMO.edds"
+}

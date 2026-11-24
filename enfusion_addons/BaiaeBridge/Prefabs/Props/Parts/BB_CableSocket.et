@@ -1,0 +1,16 @@
+GenericEntity : "{BAE73519480CF26D}Prefabs/Mooring/PM_CableSocket_S3_P.et" {
+ ID "7C1A5E2B9D40F311"
+ components {
+  PM_MooringSocketComponent "{3BEAD84609F217C5}" {
+   m_bSwivel 1
+   m_vPitchBearing 0.214125514 0.054999948 0
+   m_fDownYawLimit 70
+   m_fMinElevation -70
+   m_fMaxElevation 90
+   m_fRaisedYawLimit 70
+   m_aLiftKeys {
+    -33.9205663 0 0 -26 -0.006 0.008 3 -0.054 0.028 17 -0.08 0.028 35 -0.1 0.028 44 -0.112 0.018 90 -0.156 -0.026
+   }
+  }
+ }
+}

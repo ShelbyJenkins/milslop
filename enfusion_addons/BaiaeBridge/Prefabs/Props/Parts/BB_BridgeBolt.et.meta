@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{D14CB0CD8F08BFBD}Prefabs/Props/Parts/BB_BridgeBolt.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

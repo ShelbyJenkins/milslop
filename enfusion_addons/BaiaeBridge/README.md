@@ -1,0 +1,26 @@
+<!-- Author opening pending. -->
+
+FLOATING DOCKS
+- A floating dock with four mooring cables, swimming ladders and a toolbox stocked with a repair wrench.
+- Docks join end to end on breakable hinges and ride the waves together. A shore bridge bolts onto a dock and the beach.
+- Players and vehicles can cross, and AI navigation follows the docks once they settle.
+
+DAMAGE
+- Mooring mounts, bridge bolts and hinge clevises each have their own health. Destroying one releases its cable, bolt or joint.
+- A hinge holds while either of its two clevises survives; an overload breaks both.
+- A damaged hull takes on water and settles lower. A destroyed dock sinks and is cleaned up as a wreck.
+- Docks can start damaged or with chosen moorings already broken.
+
+REPAIR
+- With the repair wrench, dismantle a fitting, repair a damaged one, or reset a destroyed one. A reset within reach pulls the bodies back into place.
+- Repair a dock's hull at its wall repair point to let the water drain.
+
+FOR SCENARIO MAKERS (WORKBENCH)
+- Place docks 50.15 m apart along their forward axis. Hinge markers show green, amber or red alignment, and one action lines up the rest of the chain.
+- One configurator sets mooring, hinge and flooding values for every dock, and any dock can override them.
+- A demo world on Everon has a four-dock shore chain, its bridge and a separate offshore dock.
+
+REQUIREMENTS
+Arma Reforger, Physics Moorings and PhysicsRope (https://reforger.armaplatform.com/workshop/69156B5B321244C9).
+
+The source link is omitted because the GitHub repository is private.

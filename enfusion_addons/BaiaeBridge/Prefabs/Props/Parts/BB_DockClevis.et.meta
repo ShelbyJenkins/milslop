@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{8C5CC79CC14BA681}Prefabs/Props/Parts/BB_DockClevis.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

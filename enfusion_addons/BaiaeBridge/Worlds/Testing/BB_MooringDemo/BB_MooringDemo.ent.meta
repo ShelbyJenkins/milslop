@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{FC710C330F0BBE22}Worlds/Testing/BB_MooringDemo/BB_MooringDemo.ent"
+ Configurations {
+  ENTResourceClass PC {}
+  ENTResourceClass HEADLESS : PC {}
+ }
+}

@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{5E2C0B7A94D3F118}Prefabs/Props/Parts/BB_CableSocket.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,126 @@
+GenericEntity {
+ ID "AD125D5C5E7ADC4E"
+ components {
+  BB_BodyPlaybackComponent "{3C5A78D16E9240BF}" {
+  }
+  BB_SpawnDamageComponent "{4059098EAB984E7E}" {
+   m_fStartingHealthPercent 100
+   m_bBreakRightFront 0
+   m_bBreakLeftFront 0
+   m_bBreakRightRear 0
+   m_bBreakLeftRear 0
+  }
+  MeshObject "{B27BE35514CF0B6A}" {
+   Object "{3949138760302871}Assets/Structures/Infrastructure/Naval/Piers/FloatingDock_01/FloatingDock_01_bridge.xob"
+  }
+  RigidBody "{6F430EB97FBB3ABC}" {
+   Active AlwaysActive
+   Mass 20000
+   CenterOfMass 0 -0.25 0.5
+   ModelGeometry 1
+   Static 0
+  }
+  BB_NavmeshBakeComponent "{A40BB71B35871972}" {
+  }
+  BB_BridgeRampComponent "{F96D3031A8F56CCF}" {
+   m_aEnds {
+    BB_BridgeRampEnd "{210D9C6C97DE8155}" {
+     m_vTop 0 0.075 -11.947
+     m_vEdge 0 -0.741 -16.7
+    }
+    BB_BridgeRampEnd "{8990DCEF663B3EA0}" {
+     m_vTop 0 0.075 14.821
+     m_vEdge 0 -0.089 16.9
+    }
+   }
+   m_sPlateMesh "{84880463B951C7AD}Assets/BB_RampPlate/BB_RampPlate.xob"
+  }
+  BB_SupportBoxesComponent "{ECD51C6D1A42121B}" {
+   m_aBoxes {
+    BB_SupportBox "{DD1410DCF8473C26}" {
+     m_vCenter 0 -0.245 1.375
+     m_vSize 9 0.59 26.75
+    }
+    BB_SupportBox "{5BA0F949A92F4B4C}" {
+     m_vCenter 0 -0.3907 15.7225
+     m_vSize 9 0.1 1.9668
+     m_fPitch 6.28
+    }
+   }
+  }
+  NwkPhysicsMovementComponent "{2D0894CD6A31016B}" {
+  }
+  RplComponent "{7D2E4B9A1C6F3058}" {
+   "Parent Node From Parent Entity" 0
+  }
+  SCR_DamageManagerComponent "{5A8C1D3E7B2F4961}" {
+   "Additional hit zones" {
+    SCR_HitZone Deck {
+     HZDefault 1
+     MaxHealth 10000
+     "Collision multiplier" 0
+     "Melee multiplier" 0
+     "Kinetic multiplier" 0
+     "Fragmentation multiplier" 0
+     "Incendiary multiplier" 0
+    }
+   }
+  }
+  InventoryItemComponent "{9E3B7C1A5D2F8046}" {
+  }
+  PM_MooringComponent "{7B3E9D1C4A6F2085}" {
+   m_fSlack 0.02
+   m_fSettleTime 0
+   m_fStiffness 1000000
+   m_fDamping 200000
+   m_RopeAnchorPrefab ""
+   m_SnapEffect PM_BreakEffect "{649D5CFF24B47A9B}" {
+    m_Particle "{6A57903619B5C050}Particles/Props/Dest_Prop_Metal_Small.ptc"
+    m_SoundProject "{5B79C73C52E6A74A}Sounds/Destruction/Multiphase/Destruction_Multiphase.acp"
+    m_sSoundEvent "SOUND_MPD_BREAK_METAL"
+   }
+  }
+ }
+ {
+  GenericEntity : "{D14CB0CD8F08BFBD}Prefabs/Props/Parts/BB_BridgeBolt.et" {
+   ID "6F2A8B4D1C9E7350"
+   components {
+    PM_MooringPointComponent "{4E9C2B7A6D1F3082}" {
+     m_fSeatHeight 0.16
+    }
+   }
+   coords -3.5 -0.78 -16.44
+   angles 13.8 0 0
+  }
+  GenericEntity : "{D14CB0CD8F08BFBD}Prefabs/Props/Parts/BB_BridgeBolt.et" {
+   ID "2D9C4E7A8B1F6053"
+   components {
+    PM_MooringPointComponent "{4E9C2B7A6D1F3082}" {
+     m_fSeatHeight 0.16
+    }
+   }
+   coords 3.5 -0.776 -16.44
+   angles 13.8 0 0
+  }
+  GenericEntity : "{D14CB0CD8F08BFBD}Prefabs/Props/Parts/BB_BridgeBolt.et" {
+   ID "37DBE59DE33539AB"
+   components {
+    PM_MooringPointComponent "{4E9C2B7A6D1F3082}" {
+     m_fSeatHeight 0.16
+    }
+   }
+   coords -3.5 -0.158 16.65
+   angles -6.6 0 0
+  }
+  GenericEntity : "{D14CB0CD8F08BFBD}Prefabs/Props/Parts/BB_BridgeBolt.et" {
+   ID "2BE753234284007D"
+   components {
+    PM_MooringPointComponent "{4E9C2B7A6D1F3082}" {
+     m_fSeatHeight 0.16
+    }
+   }
+   coords 3.5 -0.161 16.65
+   angles -6.6 0 0
+  }
+ }
+}

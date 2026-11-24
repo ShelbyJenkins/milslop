@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{D45DC133118AF42E}Prefabs/Configuration/BB_DockConfigurator.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

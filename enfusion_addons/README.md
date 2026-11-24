@@ -16,6 +16,15 @@ No verified Workshop releases yet.
   with the matching Core and Everon updates. Verify the live listing.
   [Workshop draft](ArcadeTrackProps/README-TECHNICAL.md#workshop-listing)
 
+### [Baiae Bridge](BaiaeBridge/README.md)
+
+**Remaining**
+
+- [ ] Write the author's opening for the Workshop description.
+- [ ] Select a license.
+- [ ] Publish Physics Moorings first, then publish Baiae Bridge through Workbench and verify the live listing.
+  [Workshop draft](BaiaeBridge/README-TECHNICAL.md#workshop-listing)
+
 ### [Jumping Duckmobile](JumpingDuckmobile/README.md)
 
 **Remaining**

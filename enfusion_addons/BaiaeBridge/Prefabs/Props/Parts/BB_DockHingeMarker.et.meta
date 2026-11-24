@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{7A0B4F60324F8CD6}Prefabs/Props/Parts/BB_DockHingeMarker.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

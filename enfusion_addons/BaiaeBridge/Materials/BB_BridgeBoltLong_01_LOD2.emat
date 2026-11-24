@@ -1,0 +1,15 @@
+MatPBRBasic {
+ Color 0.5 0.3 0.25 1
+ SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+ CastShadow 1
+ ReceiveShadow 1
+ SpecularMul 1
+ RoughnessScale 1
+ BCRMap "{310855ECE5143FBA}Textures/BB_BridgeBoltLong_01_LOD2_BCR.edds"
+ NormalPower 1
+ NMOMap "{09D0EE7E3C636D24}Textures/BB_BridgeBoltLong_01_LOD2_NMO.edds"
+ GlobalMapsUVTransform MatUVTransform "{80B3D086D40C4EEA}" {
+  TilingU 1
+  TilingV 1
+ }
+}

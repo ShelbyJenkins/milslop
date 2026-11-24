@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C95FCC3DD3774425}Prefabs/Props/Parts/BB_TriangularMooringMountFit_T1_PX_NZ.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

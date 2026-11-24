@@ -1,0 +1,9 @@
+GenericEntity {
+ ID "7767865DFE9BE048"
+ components {
+  Hierarchy "{27807F5E3E5B6AC0}" {
+  }
+  BB_DockCouplerComponent "{44C1D85A9D1C9AB2}" {
+  }
+ }
+}

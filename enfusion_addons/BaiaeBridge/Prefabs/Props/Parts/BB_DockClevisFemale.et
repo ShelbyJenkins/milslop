@@ -1,0 +1,62 @@
+GenericEntity {
+ ID "F819541DEDE2880F"
+ components {
+  Hierarchy "{52315C2CDFEB5CC0}" {
+  }
+  RplComponent "{3C7F1A9E5D2B6048}" {
+  }
+  BB_DockClevisHalfDamageManagerComponent "{A92E6D4B1F8C3075}" {
+   "Additional hit zones" {
+    SCR_HitZone Structure {
+     HZDefault 1
+     MaxHealth 1000
+     "Collision multiplier" 0
+    }
+   }
+  }
+  BB_FittingHitBoxesComponent "{5D1B8F3A7C9E2604}" {
+   m_aBoxes {
+    BB_HitBox "{F6A3C9E1B4D72058}" {
+     m_vCenter 0 -0.114 -1.04
+     m_vSize 1.56 0.05 1.92
+    }
+    BB_HitBox "{0B7E5C2A9D4F1863}" {
+     m_vCenter 0 0 0
+     m_vSize 0.74 0.18 0.18
+    }
+    BB_HitBox "{BF2D7F96D9A4E254}" {
+     m_vCenter 0 -0.069 -0.309
+     m_vSize 0.714 0.054 0.522
+    }
+   }
+  }
+  BB_DockClevisHalfComponent "{3FA5C503CC526176}" {
+  }
+ }
+ {
+  GenericEntity {
+   ID "D2F8B5A1C7E39406"
+   components {
+    Hierarchy "{4E9C6A2F8B1D5370}" {
+    }
+    RplComponent "{997DF06C1F5BA286}" {
+    }
+    BB_DockClevisMeshDamageManagerComponent "{B27BDD84CA305B07}" {
+     "Additional hit zones" {
+      SCR_HitZone Structure {
+       HZDefault 1
+       MaxHealth 1000
+       "Collision multiplier" 0
+      }
+     }
+    }
+    MeshObject "{5F20DA920AF6D1CC}" {
+     Object "{6729D2E11EC1AF18}Assets/BB_DockCoupler_01/BB_DockClevisFemale_01.xob"
+     LODFactors {
+      60 30 12
+     }
+    }
+   }
+  }
+ }
+}

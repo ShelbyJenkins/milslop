@@ -1,0 +1,124 @@
+GenericEntity {
+ ID "B92A3254C2C7E9B6"
+ components {
+  Hierarchy "{FD31C61D2430CA42}" {
+  }
+  RplComponent "{5F1069C59005390D}" {
+  }
+  PM_FittingDamageManagerComponent "{541F8B8F1649FC11}" {
+   "Additional hit zones" {
+    SCR_HitZone Structure {
+     HZDefault 1
+     MaxHealth 1000
+     "Collision multiplier" 0
+     "Melee multiplier" 0
+     "Kinetic multiplier" 0
+     "Fragmentation multiplier" 0
+     "Incendiary multiplier" 0
+     "Explosive multiplier" 1
+    }
+    SCR_HitZone Bolt {
+     MaxHealth 3000
+     "Collision multiplier" 0
+     "Melee multiplier" 1
+     "Kinetic multiplier" 1
+     "Fragmentation multiplier" 1
+     "Incendiary multiplier" 1
+     "Explosive multiplier" 2.5
+    }
+   }
+   m_sFittingHitZone "Bolt"
+  }
+  BB_FittingHitBoxesComponent "{48AC34641E33BFD1}" {
+   m_aBoxes {
+    BB_HitBox "{B23107F4F99146BA}" {
+     m_vCenter 0 0.052 0
+     m_vSize 0.28 0.106 0.28
+    }
+   }
+   m_vBlastPoint 0 0.052 0
+  }
+  MeshObject "{CBD4FBBC1A6F9A76}" {
+   Object "{3C596F929B3B4AE1}Assets/BB_BridgeBoltLong_01/BB_BridgeBoltLong_01.xob"
+   LODFactors {
+    60 30 12
+   }
+  }
+  PM_MooringPointComponent "{4E9C2B7A6D1F3082}" {
+   m_eAnchorMode 2
+   m_fAnchorDistance 2
+   m_fMouthDistance 0
+   m_vLead 0 -1 0
+   m_fFastenerBreakStretch 0.07
+   m_fSnapDistance 2
+   m_fPullTime 2.5
+   m_bPin 1
+   m_fPinPlay 0
+  }
+  BB_BridgeBoltComponent "{A84FB07E533C6694}" {
+  }
+  ActionsManagerComponent "{A373CED55F123BC1}" {
+   ActionContexts {
+    UserActionContext "{8169DE05CF918CCA}" {
+     ContextName "PM_Fitting"
+     UIInfo SCR_ActionContextUIInfo "{A4315F220BE16806}" {
+      Name "Bridge bolt"
+      m_sIconName "repair"
+     }
+     Position PointInfo "{FC8256219A538ED1}" {
+      Offset 0 0.05 0
+     }
+     Radius 0.75
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    PM_DismantleFittingAction "{B5D6C1AB45B40C22}" {
+     ParentContextList {
+      "PM_Fitting"
+     }
+     UIInfo SCR_ActionUIInfo "{5F238B3135418D48}" {
+      Name "Dismantle bridge bolt"
+      Description "Use the wrench to take this bridge bolt apart."
+      m_sIconName "repair"
+     }
+     VisibilityRange 3
+     Duration -10
+     PerformPerFrame 1
+     m_vUseOffset 0 0.05 0
+     m_eShownInVehicleState NOT_IN_VEHICLE
+    }
+    PM_RepairFittingAction "{FD2315B74196EB88}" {
+     ParentContextList {
+      "PM_Fitting"
+     }
+     UIInfo SCR_ActionUIInfo "{B619EFA4B0A4270A}" {
+      Name "Repair bridge bolt"
+      Description "Use the wrench to repair this damaged bridge bolt a quarter of its health at a time. Keep holding to repair it fully."
+      m_sIconName "repair"
+     }
+     VisibilityRange 3
+     Duration -2.5
+     PerformPerFrame 1
+     m_vUseOffset 0 0.05 0
+     m_eShownInVehicleState NOT_IN_VEHICLE
+    }
+    PM_ResetFittingAction "{C985E89639A2E49A}" {
+     ParentContextList {
+      "PM_Fitting"
+     }
+     UIInfo SCR_ActionUIInfo "{24AF74C3E9A1D9AF}" {
+      Name "Reset bridge bolt"
+      Description "Use the wrench to rebuild this bridge bolt and pull it back into place."
+      m_sIconName "repair"
+     }
+     VisibilityRange 3
+     Duration -10
+     PerformPerFrame 1
+     m_vUseOffset 0 0.05 0
+     m_eShownInVehicleState NOT_IN_VEHICLE
+    }
+   }
+  }
+ }
+}

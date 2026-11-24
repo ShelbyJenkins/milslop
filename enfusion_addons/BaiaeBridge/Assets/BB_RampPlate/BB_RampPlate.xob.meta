@@ -1,0 +1,42 @@
+MetaFileClass {
+ Name "{84880463B951C7AD}Assets/BB_RampPlate/BB_RampPlate.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6ABF7E0C75407AAD}" {
+     SourceMaterial "BB_RampBounds"
+     AssignedMaterial "{CDB8B513AD9F99B3}Materials/BB_DockClevisMale_T1_LOD0.emat"
+    }
+   }
+   MeshParams {
+    MeshParam BB_RampPlate {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_RampPlate {
+     LayerPreset "Terrain"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{59B69F00B71E7D9C}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Enfusion Blender Tools"
+   ApplicationName "Enfusion Blender FBX Exporter - Validaton: Permissive"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

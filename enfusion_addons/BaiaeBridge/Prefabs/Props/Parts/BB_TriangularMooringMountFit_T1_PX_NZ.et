@@ -1,0 +1,24 @@
+GenericEntity : "{782A857B392919A6}Prefabs/Props/Parts/BB_TriangularMooringMountFit_T1.et" {
+ ID "98CD227A9A1946BD"
+ components {
+  MeshObject "{1A4BFBCD30652C14}" {
+   Object "{783C8318FF1BBE99}Assets/BB_TriangularMooringMountFit/BB_TriangularMooringMountFit_rusted_bridge_steel_PX_NZ.xob"
+  }
+ }
+ {
+  GenericEntity {
+   ID "8C10DE8DB621E5A9"
+   angles -46.1 -44.332722 90
+   {
+    GenericEntity {
+     ID "83312980A5B5A3A4"
+     components {
+      MeshObject "{A915EC72FD683B40}" {
+       Object "{A2641849237D81DB}Assets/Mooring/PM_CableSocket_S3/PM_CableSocket_S3_N.xob"
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,9 @@
+MatPBRBasic {
+ Color 0.055 0.06 0.065 1
+ SurfaceProperties "{7898C33735EFBBB0}Common/Materials/Game/Core/default.gamemat"
+ CastShadow 1
+ ReceiveShadow 1
+ MetalnessScale 0
+ RoughnessScale 1
+ DielectricReflectance 0.04
+}

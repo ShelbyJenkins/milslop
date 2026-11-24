@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{E2AD60EF18699709}Prefabs/Props/BB_FloatingDockBridge.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

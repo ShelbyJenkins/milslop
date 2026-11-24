@@ -1,0 +1,126 @@
+GenericEntity {
+ ID "17B6BB1123E36867"
+ components {
+  RplComponent "{DC310010D0401200}" {
+  }
+  BB_MooringMountDamageComponent "{DC310010D0401000}" {
+  }
+  PM_FittingDamageManagerComponent "{DC310010D0401100}" {
+   "Additional hit zones" {
+    SCR_HitZone Structure {
+     HZDefault 1
+     MaxHealth 1000
+     "Collision multiplier" 0
+     "Melee multiplier" 0
+     "Kinetic multiplier" 0
+     "Fragmentation multiplier" 0
+     "Incendiary multiplier" 0
+     "Explosive multiplier" 1
+    }
+    SCR_HitZone Mount {
+     MaxHealth 3000
+     "Collision multiplier" 0
+     "Melee multiplier" 1
+     "Kinetic multiplier" 1
+     "Fragmentation multiplier" 1
+     "Incendiary multiplier" 1
+     "Explosive multiplier" 2.2
+    }
+   }
+   m_sFittingHitZone "Mount"
+  }
+  ActionsManagerComponent "{DC310010A02101F0}" {
+   ActionContexts {
+    UserActionContext "{DC310010A02102F0}" {
+     ContextName "PM_Mooring"
+     UIInfo SCR_ActionContextUIInfo "{DC310010A02103F0}" {
+      Name "Mooring anchor"
+      m_sIconName "repair"
+     }
+     Position PointInfo "{DC310010A02104F0}" {
+      Offset -2.8 -0.25 0
+     }
+     Radius 1.25
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    PM_DismantleFittingAction "{72926BECA90AD957}" {
+     ParentContextList {
+      "PM_Mooring"
+     }
+     UIInfo SCR_ActionUIInfo "{738722BD06E843D4}" {
+      Name "Dismantle mooring mount"
+      Description "Use the wrench to take this mount apart. Its cable is released."
+      m_sIconName "repair"
+     }
+     VisibilityRange 3
+     Duration -10
+     PerformPerFrame 1
+     m_vUseOffset -2.8 -0.25 0
+     m_eShownInVehicleState NOT_IN_VEHICLE
+    }
+    PM_RepairFittingAction "{A7EE774547AE3278}" {
+     ParentContextList {
+      "PM_Mooring"
+     }
+     UIInfo SCR_ActionUIInfo "{A055CD5B172ADD14}" {
+      Name "Repair mooring mount"
+      Description "Use the wrench to repair this damaged mount a quarter of its health at a time. Keep holding to repair it fully."
+      m_sIconName "repair"
+     }
+     VisibilityRange 3
+     Duration -2.5
+     PerformPerFrame 1
+     m_vUseOffset -2.8 -0.25 0
+     m_eShownInVehicleState NOT_IN_VEHICLE
+    }
+    PM_ResetFittingAction "{8DDA9B73F4635BDA}" {
+     ParentContextList {
+      "PM_Mooring"
+     }
+     UIInfo SCR_ActionUIInfo "{90A56066EBEBE546}" {
+      Name "Reset mooring mount"
+      Description "Use the wrench to rebuild this mount and winch its cable back in."
+      m_sIconName "repair"
+     }
+     VisibilityRange 3
+     Duration -10
+     PerformPerFrame 1
+     m_vUseOffset -2.8 -0.25 0
+     m_eShownInVehicleState NOT_IN_VEHICLE
+    }
+   }
+  }
+  Hierarchy "{D2FE70477572CEA8}" {
+  }
+  MeshObject "{1A4BFBCD30652C14}" {
+  }
+  PM_MooringPointComponent "{78F5171D64D3E9A0}" {
+   m_eAnchorMode 0
+   m_fAnchorAngle 34
+   m_fAnchorDistance 36.2
+   m_fMouthDistance 0.75
+   m_bUseSocketLead 0
+   m_vLead 0.829812 -0.558043 0
+   m_fSnapDistance 2
+   m_fPullTime 2.5
+  }
+ }
+ {
+  GenericEntity {
+   ID "8C10DE8DB621E5A9"
+   components {
+    Hierarchy "{78D9AFD2DF529498}" {
+    }
+   }
+   angles 46.1 44.332722 90
+   {
+    GenericEntity : "{5E2C0B7A94D3F118}Prefabs/Props/Parts/BB_CableSocket.et" {
+     ID "83312980A5B5A3A4"
+     angles 0 0 -36.41
+    }
+   }
+  }
+ }
+}

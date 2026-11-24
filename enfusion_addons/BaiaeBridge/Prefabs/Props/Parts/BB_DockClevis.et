@@ -1,0 +1,154 @@
+GenericEntity {
+ ID "E910F107C1CF911A"
+ components {
+  Hierarchy "{0F38836F8A79CE53}" {
+  }
+  RplComponent "{28BA46AF56858AFC}" {
+  }
+  BB_DockClevisDamageManagerComponent "{EDFE132C5AFF9043}" {
+   "Additional hit zones" {
+    SCR_HitZone Structure {
+     HZDefault 1
+     MaxHealth 1000
+     "Collision multiplier" 0
+     "Melee multiplier" 0
+     "Kinetic multiplier" 0
+     "Fragmentation multiplier" 0
+     "Incendiary multiplier" 0
+     "Explosive multiplier" 0
+    }
+    SCR_HitZone Clevis {
+     MaxHealth 1700
+     "Collision multiplier" 0
+     "Melee multiplier" 1
+     "Kinetic multiplier" 1
+     "Fragmentation multiplier" 1
+     "Incendiary multiplier" 1
+     "Explosive multiplier" 0.4
+    }
+   }
+   m_sFittingHitZone "Clevis"
+  }
+  BB_FittingHitBoxesComponent "{44CEE88D4756102C}" {
+   m_aBoxes {
+    BB_HitBox "{467AA1A25488A829}" {
+     m_vCenter 0 -0.114 -1.04
+     m_vSize 1.56 0.05 1.92
+    }
+    BB_HitBox "{7DE39BE140E65635}" {
+     m_vCenter 0 0 0
+     m_vSize 1.47 0.15 0.15
+    }
+    BB_HitBox "{FEC9FCB849B4376C}" {
+     m_vCenter 0.495 0 0
+     m_vSize 0.21 0.18 0.18
+    }
+    BB_HitBox "{FB3D549ED8A2AA3E}" {
+     m_vCenter -0.495 0 0
+     m_vSize 0.21 0.18 0.18
+    }
+    BB_HitBox "{753C7C6A877B37FC}" {
+     m_vCenter 0.495 -0.069 -0.309
+     m_vSize 0.21 0.054 0.522
+    }
+    BB_HitBox "{1BB9490BB27ADC65}" {
+     m_vCenter -0.495 -0.069 -0.309
+     m_vSize 0.21 0.054 0.522
+    }
+   }
+  }
+  BB_DockClevisComponent "{A45B43BB032F7BE9}" {
+   m_fSnapDistance 2
+   m_fPullTime 2.5
+  }
+  ActionsManagerComponent "{BB71032400522B5C}" {
+   ActionContexts {
+    UserActionContext "{4A50CD7EB78AD9DA}" {
+     ContextName "PM_Fitting"
+     UIInfo SCR_ActionContextUIInfo "{1D0C6E5B2A9F4371}" {
+      Name "Dock hinge"
+      m_sIconName "repair"
+     }
+     Position PointInfo "{6C3E8A1F5B7D2094}" {
+      Offset 0 0 0
+     }
+     Radius 2
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    PM_DismantleFittingAction "{93B1D7E4C2A85F06}" {
+     ParentContextList {
+      "PM_Fitting"
+     }
+     UIInfo SCR_ActionUIInfo "{2F8A6C1D9E4B7350}" {
+      Name "Dismantle hinge clevis"
+      Description "Use the wrench to take this hinge clevis apart. The dock hinge parts."
+      m_sIconName "repair"
+     }
+     VisibilityRange 3
+     Duration -10
+     PerformPerFrame 1
+     m_vUseOffset 0 0 0
+     m_eShownInVehicleState NOT_IN_VEHICLE
+    }
+    PM_RepairFittingAction "{C47E2B9A1F6D3085}" {
+     ParentContextList {
+      "PM_Fitting"
+     }
+     UIInfo SCR_ActionUIInfo "{5A9D3F7C1E2B8604}" {
+      Name "Repair hinge clevis"
+      Description "Use the wrench to repair this damaged hinge clevis a quarter of its health at a time. Keep holding to repair it fully."
+      m_sIconName "repair"
+     }
+     VisibilityRange 3
+     Duration -2.5
+     PerformPerFrame 1
+     m_vUseOffset 0 0 0
+     m_eShownInVehicleState NOT_IN_VEHICLE
+    }
+    PM_ResetFittingAction "{E1B6C9A3D5F70842}" {
+     ParentContextList {
+      "PM_Fitting"
+     }
+     UIInfo SCR_ActionUIInfo "{8F2D4A6C1B3E9570}" {
+      Name "Reset hinge clevis"
+      Description "Use the wrench to rebuild this hinge clevis, pull the docks together and rejoin the hinge."
+      m_sIconName "repair"
+     }
+     VisibilityRange 3
+     Duration -10
+     PerformPerFrame 1
+     m_vUseOffset 0 0 0
+     m_eShownInVehicleState NOT_IN_VEHICLE
+    }
+   }
+  }
+ }
+ {
+  GenericEntity {
+   ID "D63FA0CC94DDC864"
+   components {
+    Hierarchy "{6A11E57E71A1E31A}" {
+    }
+    RplComponent "{00B02F1B6EA5143A}" {
+    }
+    BB_DockClevisMeshDamageManagerComponent "{E7996474EBCF29FE}" {
+     "Additional hit zones" {
+      SCR_HitZone Structure {
+       HZDefault 1
+       MaxHealth 1000
+       "Collision multiplier" 0
+      }
+     }
+    }
+    MeshObject "{3F58EC64B702DD07}" {
+     Object "{BF569F5BBEE0ACCF}Assets/BB_DockCoupler_01/BB_DockClevisMale_01.xob"
+     LODFactors {
+      60 30 12
+     }
+    }
+   }
+  }
+ }
+}
