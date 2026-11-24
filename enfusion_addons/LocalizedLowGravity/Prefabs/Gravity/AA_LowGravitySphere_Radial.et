@@ -1,0 +1,6 @@
+GenericEntity : "{1CC1714048E1EBC0}Prefabs/Gravity/AA_LowGravitySphere.et" {
+ components {
+  AA_LowGravityRadialComponent "{6A009C2FC28C2058}" {
+  }
+ }
+}

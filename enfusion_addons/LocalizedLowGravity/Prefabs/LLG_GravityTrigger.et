@@ -1,0 +1,8 @@
+LLG_GravityTriggerEntity {
+ TriggerShapeType 1
+ SphereRadius 10
+ TriggerActivationType 3
+ PeriodicQueries 0
+ UpdatePeriod 0.1
+ RunDefaultQueryFirst 0
+}

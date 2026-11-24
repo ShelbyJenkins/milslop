@@ -43,6 +43,15 @@ No verified Workshop releases yet.
 - [ ] Publish the validated revision through Workbench and verify the live listing.
   [Workshop draft](LiftBoostRace/README-TECHNICAL.md#workshop-listing)
 
+### [Localized Low Gravity](LocalizedLowGravity/README.md)
+
+**Remaining**
+
+- [ ] Write the author's opening for the Workshop description.
+- [ ] Select a license.
+- [ ] Publish the validated revision through Workbench and verify the live listing.
+  [Workshop draft](LocalizedLowGravity/README-TECHNICAL.md#workshop-listing)
+
 ### [Rope Ladder](RopeLadder/README.md)
 
 **Remaining**

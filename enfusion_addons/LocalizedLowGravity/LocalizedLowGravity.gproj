@@ -1,0 +1,14 @@
+GameProject {
+ ID "LocalizedLowGravity"
+ GUID "922E53352F3F4A35"
+ TITLE "Localized Low Gravity"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

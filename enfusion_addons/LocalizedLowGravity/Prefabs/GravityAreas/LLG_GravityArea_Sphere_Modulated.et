@@ -1,0 +1,10 @@
+GenericEntity : "{45E8A2639D1B70CF}Prefabs/GravityAreas/LLG_GravityArea_Sphere.et" {
+ ID "BD53786ACF1042E9"
+ components {
+  LLG_LowGravityVolumeComponent "{42682075BFF34D07}" {
+   m_fGravityMultiplier 0
+   m_fGravityVariation 0.05
+   m_fFieldWavelength 16
+  }
+ }
+}

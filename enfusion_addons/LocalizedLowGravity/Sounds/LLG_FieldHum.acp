@@ -1,0 +1,95 @@
+AudioClass {
+ signals {
+  SignalClass "4109" {
+   id 4109
+   name "Field strength"
+   tl 0 -160
+   res "{7334DACA40144CEA}Sounds/LLG_FieldHumVolume.sig"
+   inputsport { 1 }
+   outputsport { 2 }
+   inputvalues { 0 }
+   inputvaluesmin { 0 }
+   inputvaluesmax { 1 }
+  }
+ }
+ sounds {
+  SoundClass "2057" {
+   id 2057
+   name "SOUND_LLG_HUM"
+   version 5
+   tl 256 0
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "1028:65" {
+       id 1028
+       port 65
+      }
+     }
+    }
+   }
+   volume_dB -36
+   outState 3083
+   outStatePort 79879
+  }
+ }
+ mixers {
+  MixerClass "3083" {
+   id 3083
+   name "OutputState"
+   version 4
+   tl 512 0
+   res "{B764D803219C775E}Sounds/FinalMix.afm"
+   ins {
+    ConnectionsClass "con:79879" {
+     id 79879
+     links {
+      ConnectionClass "2057:65" {
+       id 2057
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    8192 0
+   }
+   inputs {
+    "WPN_Handling" "WPN_Shots" "WPN_Explosions" "WNP_BulletHits" "CHAR" "ENV_AMB_2D" "VEH_Animations" "Impacts" "Dialog" "ENV_Doors" "VEH_Engine" "VEH_Tires" "VON" "SFX" "SFX_Reverb_OBSOLETE" "VON_Reverb_Small" "Dialog_Reverb" "Impacts_EXT" "ENV_AMB_3D" "WPN_SonicCracks" "CHAR_Gear" "PA" "SFX_Reverb_Exterior" "ENV_AMB_3D_Reverb_Exterior" "SFX_Direct" "SFX_Reverb_Small" "SFX_Reverb_Medium" "SFX_Reverb_Large" "WPN_Shots_Player" "Dialog_Reverb_Small" "Dialog_Reverb_Medium" "Dialog_Reverb_Large" "WPN_TravelingProjectile" "Dialog_Delay_Exterior" "SFX_Reverb_InCabin" "VON_Reverb_Medium" "VON_Reverb_Large"
+   }
+  }
+ }
+ banks_local {
+  BankLocalClass "1028" {
+   id 1028
+   name "Fluorescent hum"
+   version 7
+   tl 0 0
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "4109:2" {
+       id 4109
+       port 2
+      }
+     }
+    }
+   }
+   pi { 1 0 }
+   pu { 1 0 }
+   Volume 0
+   "Loop count" 255
+   "Infinite loop" 1
+   "Random start offset" 1
+   "Fade in time" 500
+   Samples {
+    AudioBankSampleClass "Props_LampFluorescent_Hum_LP.wav" {
+     Filename "{E9B61BF3E73CE174}Sounds/Props/Furniture/LampFluorescent/Samples/Props_LampFluorescent_Hum_LP.wav"
+    }
+   }
+  }
+ }
+ version 2
+}
