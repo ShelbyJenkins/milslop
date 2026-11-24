@@ -1,0 +1,27 @@
+GenericEntity : "{34061D40BE3AC345}Prefabs/Weapons/AircraftWeapons/RocketPods/Pod_M260_Loaded_HE_M229.et" {
+ ID "5102FE5B14D4181C"
+ components {
+  WeaponComponent "{CFBAA4B706BA66E8}" {
+   components {
+    SCR_RocketEjectorMuzzleComponent "{61A6977B6DC1FE72}" {
+     FireModes {
+      BaseFireMode "{61A6A08EA527A7A9}" {
+       MaxBurst -1
+      }
+     }
+    }
+   }
+  }
+ }
+ {
+  GenericEntity HitBox : "{9834D9B57903FF40}Prefabs/Vehicles/Cessna172/AA_CessnaHitBox.et" {
+   ID "B4BC3745BC486965"
+   components {
+    ACS_CessnaHitBoxComponent "{041A08E75EECF3C5}" {
+     m_vSize 0.26 0.3 1.68
+    }
+   }
+   coords -0.01 -0.08 -0.05
+  }
+ }
+}

@@ -1,0 +1,13 @@
+Vehicle : "{AB120CC126AAB2D5}Prefabs/Vehicles/Cessna172/ACS_Cessna172.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  ACS_CessnaColorComponent "{E28641E79E2A00CB}" {
+   m_Color 0.658 0.429 0.038 1
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Cessna 172 (Unarmed, Gold)"
+   }
+  }
+ }
+}

@@ -1,0 +1,4 @@
+LightEntity : "{FF5D8ABF8AFBC7CD}Prefabs/Vehicles/Helicopters/UH1H/Lights/VehicleLight_UH1H_AntiCollision.et" {
+ ID "514ED7499ABC27FE"
+ SourceMaterial "{BF5BB45EEE4B86C4}Assets/Vehicles/Cessna172/Data/AA_Cessna172_TailLight.emat"
+}

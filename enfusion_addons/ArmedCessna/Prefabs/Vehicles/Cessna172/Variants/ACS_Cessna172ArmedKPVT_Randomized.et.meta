@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{44C3AD9D816DA7CF}Prefabs/Vehicles/Cessna172/Variants/ACS_Cessna172ArmedKPVT_Randomized.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

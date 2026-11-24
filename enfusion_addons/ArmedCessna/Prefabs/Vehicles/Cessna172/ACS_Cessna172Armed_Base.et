@@ -1,0 +1,77 @@
+Vehicle : "{AB120CC126AAB2D5}Prefabs/Vehicles/Cessna172/ACS_Cessna172.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  ACS_CessnaGunMountsComponent "{E9A31756F24B806C}" {
+   m_iRoundsPerGun 500
+  }
+  ACS_CessnaSmokeComponent "{D6F2C3B142EB48D1}" {
+   m_iCapacity 15
+   m_fRechargeTime 60
+   m_vOutlet 0 0.65 3.1
+   m_sParticle "{AB29D493C2054F81}Particles/Vehicles/Cessna172/AA_CessnaSmoke.ptc"
+  }
+  SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
+   CompartmentSlots {
+    PilotCompartmentSlot PilotCompartment {
+     AutoConnectToTurret "AA_CessnaWingGuns"
+     AutoConnectContextIndices 0x8 0
+    }
+    PilotCompartmentSlot CopilotCompartment {
+     AutoConnectToTurret ""
+     AutoConnectContextIndices 0 0
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Cessna 172 (Armed)"
+   }
+  }
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    SCR_BaseHUDComponent "{37C2676694790BC7}" {
+     InfoDisplays {
+      ACS_CessnaWeaponInfo "{E4B1965DC72F308A}" {
+       m_LayoutPath "{1FE821A29ACEA938}UI/layouts/HUD/WeaponInfo/WeaponInfo_MultiWeaponTurret.layout"
+       m_aHandlers {
+        SCR_InfoDisplaySlotHandler "{E4B1965DC72F308C}" {
+         m_bCanUpdate 1
+         m_sSlotName "Slot_WeaponInfo"
+        }
+       }
+       m_eShow 7
+       m_sInterfaceSettingName "m_bShowWeaponInfo"
+       m_sTurretSlot "AA_WingGuns"
+       m_AmmoTypeIcons SCR_AmmoTypeInfoConfig "{E4B1965DC72F3096}" : "{8D3E102893955B15}Configs/Inventory/ItemHints/MagazineAmmoType.conf" {
+       }
+       m_bIsPilotOnly 1
+       m_bShouldFade 0
+       m_sPilotCompartment "PilotCompartment"
+       m_fLowAmmoFraction 0.2
+      }
+     }
+    }
+   }
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    SCR_WeaponRackSlotInfo AA_WingGuns {
+     MergePhysics 1
+     Prefab "{4FDE40A58D45F146}Prefabs/Vehicles/Cessna172/AA_Cessna172WingGuns.et"
+     RegisterCompartments 1
+    }
+   }
+  }
+ }
+ {
+  GenericEntity AA_SmokeEmitter : "{9834D9B57903FF40}Prefabs/Vehicles/Cessna172/AA_CessnaHitBox.et" {
+   ID "27C09C476FB40055"
+   components {
+    ACS_CessnaHitBoxComponent "{041A08E75EECF3C5}" {
+     m_vSize 0.35 0.4 0.6
+    }
+   }
+   coords 0 1.1 -1.9
+  }
+ }
+}

@@ -1,0 +1,19 @@
+GameProject {
+ ID "ArmedCessna"
+ GUID "C87DEAA4AA32FF94"
+ TITLE "Armed Cessna"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "69BAEE0D439966FE"
+  "69A8A34027DA65C5"
+  "4EB83A64B83E0A74"
+  "C640000000000001"
+  "621E93B201310954"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

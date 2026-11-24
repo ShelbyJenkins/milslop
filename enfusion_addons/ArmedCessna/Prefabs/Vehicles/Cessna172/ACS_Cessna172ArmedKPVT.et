@@ -1,0 +1,48 @@
+Vehicle : "{F39D5836929C7684}Prefabs/Vehicles/Cessna172/ACS_Cessna172Armed_Base.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Cessna 172 (Armed KPVT)"
+   }
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    SCR_WeaponRackSlotInfo AA_WingGuns {
+     Prefab "{37A65DBC20B483C2}Prefabs/Vehicles/Cessna172/AA_Cessna172WingSalvo.et"
+    }
+   }
+  }
+ }
+ {
+  $grp GenericEntity : "{F0951073B48C43FD}Prefabs/Vehicles/Cessna172/AA_Cessna172WingKPVT.et" {
+   AA_LeftWingGun {
+    ID "37010084AE56D9D6"
+    components {
+     ACS_CessnaGunMountComponent "{DA7FAF31B5D96041}" {
+      m_iWeaponSlot 0
+     }
+    }
+    coords -1.873 1.635 1.25
+    angles 0 0.537 0
+   }
+   AA_RightWingGun {
+    ID "1A99A7CB1DEBE01C"
+    components {
+     ACS_CessnaGunMountComponent "{DA7FAF31B5D96042}" {
+      m_iWeaponSlot 1
+     }
+     WeaponComponent "{CFBAA4B706BA66E8}" {
+      components {
+       MuzzleComponent "{50F64C4591CD7AA6}" {
+        MagazineTemplate "{85A1A541BBE5D084}Prefabs/Vehicles/Cessna172/AA_Cessna172WingKPVTBeltRight.et"
+       }
+      }
+     }
+    }
+    coords 1.873 1.635 1.25
+    angles 0 -0.537 0
+   }
+  }
+ }
+}

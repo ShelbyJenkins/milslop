@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C6BD39CDC20F1485}Assets/Weapons/Ammo/Tracers/AA_CessnaTracerStaticColorSmokes.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass PS5 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

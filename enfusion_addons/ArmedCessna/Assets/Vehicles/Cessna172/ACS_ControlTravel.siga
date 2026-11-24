@@ -1,0 +1,197 @@
+ProcAnimSignalResClass {
+ Inputs {
+  IOPItemInputClass {
+   id 3
+   name "AileronAngle"
+   tl -520 0
+   children { 15 16 }
+   valueMin -45
+   valueMax 45
+  }
+  IOPItemInputClass {
+   id 8
+   name "FlapAngle"
+   tl -520 280
+   children { 6 21 }
+   valueMax 40
+  }
+  IOPItemInputClass {
+   id 9
+   name "ElevatorAngle"
+   tl -520 380
+   children { 13 }
+   valueMin -45
+   valueMax 45
+  }
+  IOPItemInputClass {
+   id 12
+   name "RudderAngle"
+   tl -520 -160
+   children { 18 }
+   valueMin -45
+   valueMax 45
+  }
+ }
+ Ops {
+  IOPItemOpInterpolateClass {
+   id 15
+   name "Down travel"
+   tl -300 -40
+   children { 19 20 }
+   inputs {
+    ConnectionClass "3:0" {
+     id 3
+     port 0
+    }
+   }
+   "X min" -30
+   "X max" 30
+   "Y min" -15
+   "Y max" 15
+  }
+  IOPItemOpInterpolateClass {
+   id 16
+   name "Up travel"
+   tl -300 65
+   children { 19 20 }
+   inputs {
+    ConnectionClass "3:0" {
+     id 3
+     port 0
+    }
+   }
+   "X min" -30
+   "X max" 30
+   "Y min" -20
+   "Y max" 20
+  }
+  IOPItemOpInterpolateClass {
+   id 18
+   name "Rudder hinge travel"
+   tl -300 -160
+   children { 4 }
+   inputs {
+    ConnectionClass "12:0" {
+     id 12
+     port 0
+    }
+   }
+   "X min" -30
+   "X max" 30
+   "Y min" -17.733
+   "Y max" 17.733
+  }
+  IOPItemOpMinClass {
+   id 19
+   name "Left aileron"
+   tl -90 -40
+   children { 22 }
+   inputs {
+    ConnectionClass "15:0" {
+     id 15
+     port 0
+    }
+    ConnectionClass "16:0" {
+     id 16
+     port 0
+    }
+   }
+  }
+  IOPItemOpMaxClass {
+   id 20
+   name "Right aileron"
+   tl -90 65
+   children { 23 }
+   inputs {
+    ConnectionClass "15:0" {
+     id 15
+     port 0
+    }
+    ConnectionClass "16:0" {
+     id 16
+     port 0
+    }
+   }
+  }
+  IOPItemOpInterpolateClass {
+   id 21
+   name "Flap linkage droop"
+   tl -230 225
+   children { 22 23 }
+   inputs {
+    ConnectionClass "8:0" {
+     id 8
+     port 0
+    }
+   }
+   "X min" 0
+   "X max" 40
+   "Y min" 0
+   "Y max" 13
+  }
+  IOPItemOpSumClass {
+   id 22
+   name "Left aileron with flaps"
+   tl 230 -40
+   children { 10 }
+   inputs {
+    ConnectionClass "19:0" {
+     id 19
+     port 0
+    }
+    ConnectionClass "21:0" {
+     id 21
+     port 0
+    }
+   }
+  }
+  IOPItemOpSubClass {
+   id 23
+   name "Right aileron with flaps"
+   tl 230 65
+   children { 11 }
+   inputs {
+    ConnectionClass "21:0" {
+     id 21
+     port 0
+    }
+    ConnectionClass "20:1" {
+     id 20
+     port 1
+    }
+   }
+  }
+ }
+ Outputs {
+  IOPItemOutputClass {
+   id 4
+   name "RudderAngle"
+   tl 290 -160
+   input 18
+  }
+  IOPItemOutputClass {
+   id 6
+   name "FlapAngle"
+   tl 290 280
+   input 8
+  }
+  IOPItemOutputClass {
+   id 10
+   name "AileronAngleRight"
+   tl 290 -40
+   input 22
+  }
+  IOPItemOutputClass {
+   id 11
+   name "AileronAngleLeft"
+   tl 290 65
+   input 23
+  }
+  IOPItemOutputClass {
+   id 13
+   name "ElevatorAngle"
+   tl 290 380
+   input 9
+  }
+ }
+}

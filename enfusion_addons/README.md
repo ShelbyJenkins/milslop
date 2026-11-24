@@ -16,6 +16,15 @@ No verified Workshop releases yet.
   with the matching Core and Everon updates. Verify the live listing.
   [Workshop draft](ArcadeTrackProps/README-TECHNICAL.md#workshop-listing)
 
+### [Armed Cessna](ArmedCessna/README.md)
+
+**Remaining**
+
+- [ ] Write the author's opening for the Workshop description.
+- [ ] Fix the Workbench tracer-palette generator save error and rerun the PC build.
+- [ ] Publish Motor Pool and Tasty Wax first, then publish Armed Cessna through Workbench and verify the live listing.
+  [Workshop draft](ArmedCessna/README-TECHNICAL.md#workshop-listing)
+
 ### [Baiae Bridge](BaiaeBridge/README.md)
 
 **Remaining**

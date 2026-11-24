@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B91A2E84BD5FFA64}Configs/Editor/PlaceableEntities/ACS_ArmedCessna_Hidden.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass PS5 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

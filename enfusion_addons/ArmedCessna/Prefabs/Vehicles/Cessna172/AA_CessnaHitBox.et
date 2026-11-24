@@ -1,0 +1,23 @@
+GenericEntity {
+ ID "BB01854A4B86A1AD"
+ components {
+  Hierarchy "{0FB82BD77CAC6404}" {
+  }
+  RplComponent "{07A4F18EF69EE227}" {
+  }
+  SCR_DamageManagerComponent "{C7028EF02BD83C99}" {
+   "Additional hit zones" {
+    SCR_HitZone Part {
+     HZDefault 1
+     MaxHealth 100
+     "Collision multiplier" 0
+     "Melee multiplier" 0
+     "Kinetic multiplier" 3
+     "Incendiary multiplier" 0
+    }
+   }
+  }
+  ACS_CessnaHitBoxComponent "{041A08E75EECF3C5}" {
+  }
+ }
+}

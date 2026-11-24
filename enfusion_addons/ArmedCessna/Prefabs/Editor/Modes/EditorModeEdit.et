@@ -1,0 +1,13 @@
+SCR_EditorModeEntity : "{E56F54E533ACE527}Prefabs/Editor/Modes/EditorModeBase.et" {
+ ID "54F0A77282A3AA3B"
+ components {
+  SCR_PlacingEditorComponent "{5145484399BAA2E7}" {
+   m_Registries {
+    SCR_PlaceableEntitiesRegistry "{FE8FC5352487AFED}" : "{7309EE6AA2B1E458}Configs/Editor/PlaceableEntities/ACS_ArmedCessna.conf" {
+    }
+    SCR_PlaceableEntitiesRegistry "{FD9F68A11200B136}" : "{B91A2E84BD5FFA64}Configs/Editor/PlaceableEntities/ACS_ArmedCessna_Hidden.conf" {
+    }
+   }
+  }
+ }
+}

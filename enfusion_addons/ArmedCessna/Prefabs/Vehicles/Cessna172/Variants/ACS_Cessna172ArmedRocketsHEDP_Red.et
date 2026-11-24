@@ -1,0 +1,13 @@
+Vehicle : "{7DAF5B1B5E7072EB}Prefabs/Vehicles/Cessna172/ACS_Cessna172ArmedRocketsHEDP.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  ACS_CessnaColorComponent "{E28641E79E2A00CB}" {
+   m_Color 0.5 0.01 0.01 1
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Cessna 172 (Armed Rockets HEDP, Red)"
+   }
+  }
+ }
+}

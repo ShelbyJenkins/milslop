@@ -1,0 +1,148 @@
+GenericEntity : "{2C26C7CBD33A74C6}Prefabs/Vehicles/Helicopters/UH1H/VehParts/Cockpit/VehPart_UH1H_cockpitpanel_base.et" {
+ ID "4B42E71698F5739C"
+ components {
+  SignalsManagerComponent "{6A312A0BEBCC974F}" {
+  }
+  ACS_CessnaCockpitSignalRelayComponent "{6A312A0BCBF13741}" {
+  }
+  MeshObject "{4B42E716914465B9}" {
+   Object "{090DF09CF0CD9BD8}models/CessnaCockpit.xob"
+  }
+  AnimationControllerComponent "{6A312A0E6A3BE7C7}" {
+   Enabled 0
+   AnimGraph "{D1D873614A246DFE}Anim/workspace/c172.agr"
+   AnimInstance "{3CB226BA562D3F10}Anim/workspace/c172.asi"
+   StartNode "eco_dashboard_out"
+   AnimVariables {
+    AnimationVariable "{6A312A0E1A01EFD5}" {
+     VariableName "IsInVehicle"
+     SignalName "IsOccupied"
+    }
+    AnimationVariable "{6A312A0E1D34D9A3}" {
+     VariableName "SECONDS"
+     SignalName "TimeInSeconds"
+    }
+    AnimationVariable "{6A312A0E1C507C97}" {
+     VariableName "SECOND_OFFSET"
+     SignalName "MissionOffsetInSec"
+    }
+    AnimationVariable "{6A312A0E29E85F63}" {
+     VariableName "CyclicForward"
+     SignalName "MainRotorCyclicForward"
+    }
+   }
+  }
+  VehicleAnimationComponent "{6A312A0F8C87D716}" {
+   AnimGraph "{D1D873614A246DFE}Anim/workspace/c172.agr"
+   AnimInstance "{3CB226BA562D3F10}Anim/workspace/c172.asi"
+   StartNode "eco_dashboard_out"
+   AnimVariables {
+    AnimationVariable "{6A312A0FA35FA781}" {
+     VariableName "IsInVehicle"
+     SignalName "IsOccupied"
+    }
+    AnimationVariable "{6A312A0C54FFDE9B}" {
+     VariableName "SECONDS"
+     SignalName "TimeInSeconds"
+    }
+    AnimationVariable "{6A312A0C57DEEBF1}" {
+     VariableName "SECOND_OFFSET"
+     SignalName "MissionOffsetInSec"
+    }
+    AnimationVariable "{6A312A0C56B627AD}" {
+     VariableName "CyclicForward"
+     SignalName "MainRotorCyclicForward"
+    }
+    AnimationVariable "{6A312A0CF2544DF8}" {
+     VariableName "Collective"
+     SignalName "MainRotorCollective"
+    }
+    AnimationVariable "{6A312A0CE9F1037E}" {
+     VariableName "CyclicAside"
+     SignalName "MainRotorCyclicAside"
+    }
+    AnimationVariable "{6A312A0C95369751}" {
+     VariableName "AntiTorque"
+     SignalName "MainRotorAntiTorque"
+    }
+    AnimationVariable "{6A312A0C8A737B58}" {
+     VariableName "MAGNETIC_compass"
+     SignalName "YawAngle"
+    }
+    AnimationVariable "{6A312A0CBCAC51CC}" {
+     VariableName "RotorState0"
+     SignalName "MainRotorState"
+    }
+    AnimationVariable "{6A312A0CA37D63A7}" {
+     VariableName "RotorState1"
+     SignalName "TailRotorState"
+    }
+    AnimationVariable "{6A312A0D5BB5D53A}" {
+     VariableName "ROTOR_RPM_0"
+     SignalName "MainRotorRPM"
+    }
+    AnimationVariable "{6A312A0D47D2D883}" {
+     VariableName "ROTOR_RPM_1"
+     SignalName "TailRotorRPM"
+    }
+    AnimationVariable "{6A312A0D75B62C69}" {
+     VariableName "ENGINE_RPM_0"
+     SignalName "ACS_PropellerRPM"
+    }
+    AnimationVariable "{6A312A0D7E5C7DE2}" {
+     VariableName "angle_mainRotor"
+     SignalName "MainRotorAngle"
+    }
+    AnimationVariable "{6A312A0D68ED4844}" {
+     VariableName "angle_tailRotor"
+     SignalName "TailRotorAngle"
+    }
+    AnimationVariable "{6A312A0D08774D4D}" {
+     VariableName "POWER_IO"
+     SignalName "DashboardPowerOn"
+    }
+    AnimationVariable "{6A312A0D22902F5E}" {
+     VariableName "VERTICAL_SPEED"
+     SignalName "ACS_ClimbRate"
+    }
+    AnimationVariable "{6A312A0DD2B464F7}" {
+     VariableName "SPEED"
+     SignalName "ACS_IndicatedAirspeed"
+    }
+    AnimationVariable "{6A312A0DC3BD4968}" {
+     VariableName "ALTITUDE"
+     SignalName "ACS_Altitude"
+    }
+    AnimationVariable "{6A312A0DCE939162}" {
+     VariableName "PITCH"
+     SignalName "PitchAngle"
+    }
+    AnimationVariable "{6A312A0DFEAC3E0A}" {
+     VariableName "BANK"
+     SignalName "RollAngle"
+    }
+    AnimationVariable "{6A312A0DE8596B92}" {
+     VariableName "DEVIATION_H"
+     SignalName "HoverLongitudinal"
+    }
+    AnimationVariable "{6A312A0D9796DCD4}" {
+     VariableName "DEVIATION_V"
+     SignalName "HoverLateral"
+    }
+    AnimationVariable "{6A312A0D804B6533}" {
+     VariableName "TURN"
+     SignalName "TurnRate"
+    }
+    AnimationVariable "{6A312A0D8D63DB28}" {
+     VariableName "SLIP"
+     SignalName "SlipAngle"
+    }
+    AnimationVariable "{6A312A0DBBC5B7E0}" {
+     VariableName "FUEL"
+     SignalName "FuelGauge"
+    }
+   }
+   AlwaysActive 1
+  }
+ }
+}

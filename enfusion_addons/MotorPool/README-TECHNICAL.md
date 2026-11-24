@@ -40,7 +40,7 @@ match ownership.
 MotorPool depends on Arma Reforger, [VoroDeploy](../VoroDeploy/README.md),
 [Propeller Flight Core](https://reforger.armaplatform.com/workshop/69A8A34027DA65C5), and
 [Physics Moorings](../PhysicsMoorings/README.md).
-Everon depends on the Armed Cessna add-on and owns
+Everon depends on the [Armed Cessna](../ArmedCessna/README.md) add-on and owns
 the Cessna's adapter, race, CBM deck integration and the worlds that exercise
 MotorPool with it.
 

@@ -1,0 +1,12 @@
+Turret : "{4FDE40A58D45F146}Prefabs/Vehicles/Cessna172/AA_Cessna172WingGuns.et" {
+ ID "4B42E71698F5739C"
+ components {
+  SCR_FireModeManagerComponent "{3A3C85869A968E01}" {
+   m_aWeaponGroups {
+    SCR_WeaponGroup "{D8359EF7BC90D22A}" {
+     m_eFireMode SALVO
+    }
+   }
+  }
+ }
+}

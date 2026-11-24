@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{105E7B3E1C288EFD}Prefabs/Vehicles/Cessna172/Variants/ACS_Cessna172ArmedRocketsHEDP_ForestGreen.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

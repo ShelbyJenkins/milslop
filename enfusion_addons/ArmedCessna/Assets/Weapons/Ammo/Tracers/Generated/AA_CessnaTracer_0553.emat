@@ -1,0 +1,10 @@
+MatCommon {
+ Color 0.042 0.153 0.216 0
+ Emissive 0.042 0.153 0.216 0
+ EmissiveLV 6
+ EmissiveAbsoluteLV 0
+ CastShadow 0
+ ReceiveShadow 0
+ NoDecals 1
+ CrossFade 0
+}

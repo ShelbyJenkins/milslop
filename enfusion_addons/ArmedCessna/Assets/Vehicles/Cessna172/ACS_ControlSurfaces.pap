@@ -1,0 +1,560 @@
+ProcAnimProjectClass {
+ signals {
+  SignalClass {
+   id 26628
+   name "Signal 26"
+   tl -740.199 -579.785
+   res "{2EBE06E03508C459}Assets/Vehicles/Cessna172/ACS_ControlTravel.siga"
+   inputsport {
+    3 8 9 12
+   }
+   outputsport {
+    4 6 10 11 13
+   }
+   inputvalues {
+    0 0 0 0
+   }
+   inputvaluesmin {
+    -45 0 -45 -45
+   }
+   inputvaluesmax {
+    45 40 45 45
+   }
+  }
+ }
+ funcs {
+  RotationSetClass {
+   id 1030
+   name "Set rudder_jnt"
+   tl 57.667 -463
+   funcs {
+    IOPConnectionClass "iop:0" {
+     port 0
+     conn {
+      ConnectionsClass connections {
+       id 2
+       links {
+        ConnectionClass "28678:0" {
+         id 28678
+         port 0
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:1" {
+     port 1
+     conn {
+      ConnectionsClass connections {
+       id 2
+       links {
+        ConnectionClass "13318:0" {
+         id 13318
+         port 0
+        }
+       }
+      }
+     }
+    }
+   }
+   UpdateCollider 1
+  }
+  RotationSetClass {
+   id 2054
+   name "set lf_inner_flap_jnt"
+   tl 49.667 113
+   funcs {
+    IOPConnectionClass "iop:0" {
+     port 0
+     conn {
+      ConnectionsClass connections {
+       id 2
+       links {
+        ConnectionClass "33798:0" {
+         id 33798
+         port 0
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:1" {
+     port 1
+     conn {
+      ConnectionsClass connections {
+       id 2
+       links {
+        ConnectionClass "20486:0" {
+         id 20486
+         port 0
+        }
+       }
+      }
+     }
+    }
+   }
+   UpdateCollider 1
+  }
+  RotationMakeClass {
+   id 3078
+   name "ElevatorRot"
+   tl -342.333 -763
+   iops {
+    IOPConnectionClass "iop:1" {
+     port 1
+     conn {
+      ConnectionsClass connections {
+       id 0
+       links {
+        ConnectionClass "26628:13" {
+         id 26628
+         port 13
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  RotationSetClass {
+   id 6150
+   name "Set lf_elevator_jnt"
+   tl 57.667 -863
+   funcs {
+    IOPConnectionClass "iop:0" {
+     port 0
+     conn {
+      ConnectionsClass connections {
+       id 2
+       links {
+        ConnectionClass "25606:0" {
+         id 25606
+         port 0
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:1" {
+     port 1
+     conn {
+      ConnectionsClass connections {
+       id 2
+       links {
+        ConnectionClass "3078:0" {
+         id 3078
+         port 0
+        }
+       }
+      }
+     }
+    }
+   }
+   UpdateCollider 1
+  }
+  RotationSetClass {
+   id 7174
+   name "Set rt_elevator_jnt"
+   tl 57.667 -663
+   funcs {
+    IOPConnectionClass "iop:0" {
+     port 0
+     conn {
+      ConnectionsClass connections {
+       id 2
+       links {
+        ConnectionClass "27654:0" {
+         id 27654
+         port 0
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:1" {
+     port 1
+     conn {
+      ConnectionsClass connections {
+       id 2
+       links {
+        ConnectionClass "3078:0" {
+         id 3078
+         port 0
+        }
+       }
+      }
+     }
+    }
+   }
+   UpdateCollider 1
+  }
+  RotationSetClass {
+   id 8198
+   name "set rt_inner_flap_jnt"
+   tl 49.667 305
+   funcs {
+    IOPConnectionClass "iop:0" {
+     port 0
+     conn {
+      ConnectionsClass connections {
+       id 2
+       links {
+        ConnectionClass "34822:0" {
+         id 34822
+         port 0
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:1" {
+     port 1
+     conn {
+      ConnectionsClass connections {
+       id 2
+       links {
+        ConnectionClass "20486:0" {
+         id 20486
+         port 0
+        }
+       }
+      }
+     }
+    }
+   }
+   UpdateCollider 1
+  }
+  RotationSetClass {
+   id 10246
+   name "Set rt_outer_flap_jnt"
+   tl 57.667 -63
+   funcs {
+    IOPConnectionClass "iop:1" {
+     port 1
+     conn {
+      ConnectionsClass connections {
+       id 2
+       links {
+        ConnectionClass "12294:0" {
+         id 12294
+         port 0
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:0" {
+     port 0
+     conn {
+      ConnectionsClass connections {
+       id 2
+       links {
+        ConnectionClass "32774:0" {
+         id 32774
+         port 0
+        }
+       }
+      }
+     }
+    }
+   }
+   UpdateCollider 1
+  }
+  RotationMakeClass {
+   id 12294
+   name "AileronRightRot"
+   tl -342.333 -63
+   iops {
+    IOPConnectionClass "iop:1" {
+     port 1
+     conn {
+      ConnectionsClass connections {
+       id 0
+       links {
+        ConnectionClass "26628:11" {
+         id 26628
+         port 11
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  RotationMakeClass {
+   id 13318
+   name "RudderRot"
+   tl -342.333 -463
+   iops {
+    IOPConnectionClass "iop:2" {
+     port 2
+     conn {
+      ConnectionsClass connections {
+       id 0
+       links {
+        ConnectionClass "26628:4" {
+         id 26628
+         port 4
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  RotationSetClass {
+   id 17414
+   name "Set lf_outer_flap_jnt"
+   tl 57.667 -263
+   funcs {
+    IOPConnectionClass "iop:1" {
+     port 1
+     conn {
+      ConnectionsClass connections {
+       id 2
+       links {
+        ConnectionClass "19462:0" {
+         id 19462
+         port 0
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:0" {
+     port 0
+     conn {
+      ConnectionsClass connections {
+       id 2
+       links {
+        ConnectionClass "31750:0" {
+         id 31750
+         port 0
+        }
+       }
+      }
+     }
+    }
+   }
+   UpdateCollider 1
+  }
+  RotationMakeClass {
+   id 19462
+   name "AileronLeftRot"
+   tl -342.333 -263
+   iops {
+    IOPConnectionClass "iop:1" {
+     port 1
+     conn {
+      ConnectionsClass connections {
+       id 0
+       links {
+        ConnectionClass "26628:10" {
+         id 26628
+         port 10
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  RotationMakeClass {
+   id 20486
+   name "FlapsRot"
+   tl -350.333 177
+   iops {
+    IOPConnectionClass "iop:1" {
+     port 1
+     conn {
+      ConnectionsClass connections {
+       id 0
+       links {
+        ConnectionClass "26628:6" {
+         id 26628
+         port 6
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  BoneClass {
+   id 25606
+   name "lf_elevator"
+   version 0
+   tl -355.757 -854.222
+   outs {
+    6150
+   }
+   bone "lf_elevator"
+  }
+  BoneClass {
+   id 27654
+   name "rt_elevator"
+   version 0
+   tl -344.514 -640.335
+   outs {
+    7174
+   }
+   bone "rt_elevator"
+  }
+  BoneClass {
+   id 28678
+   name "zb_rudder"
+   version 0
+   tl -338.943 -534.283
+   outs {
+    1030
+   }
+   bone "zb_rudder"
+  }
+  BoneClass {
+   id 31750
+   name "lf_aileron"
+   version 0
+   tl -343.005 -327.837
+   outs {
+    17414
+   }
+   bone "lf_aileron"
+  }
+  BoneClass {
+   id 32774
+   name "rt_aileron"
+   version 0
+   tl -339.037 -128.139
+   outs {
+    10246
+   }
+   bone "rt_aileron"
+  }
+  BoneClass {
+   id 33798
+   name "lf_flap"
+   version 0
+   tl -346.906 101.622
+   outs {
+    2054
+   }
+   bone "lf_flap"
+  }
+  BoneClass {
+   id 34822
+   name "rt_flap"
+   version 0
+   tl -341.617 303.965
+   outs {
+    8198
+   }
+   bone "rt_flap"
+  }
+ }
+ model "{267B883EEA521242}models/Cessna172model.xob"
+ version 1
+ compiled ProcAnimCompiledClass {
+  visited {
+   2305 641 2177 129 2049 769 1921 1153 1793 1 1665 513 1537 385 1409 1281 1025 897 257
+  }
+  ops {
+   ProcAnimCompiledOp {
+    data {
+     0 4 917504 0 524288 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     0 4 1114112 0 720896 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     0 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     0 4 786432 0 131072 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     0 4 851968 0 131072 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     0 4 1179648 0 720896 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     0 4 458752 0 1048576 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     0 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     0 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     0 4 655360 0 983040 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     0 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     0 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     1 196608 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     1 262144 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     1 0 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     1 589824 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     1 393216 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     1 65536 0
+    }
+   }
+   ProcAnimCompiledOp {
+    data {
+     1 327680 0
+    }
+   }
+  }
+  version 2
+  argsize 29
+ }
+}

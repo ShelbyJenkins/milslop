@@ -1,0 +1,55 @@
+SizeLayoutWidgetClass {
+ Name "CessnaSmokeBar"
+ Slot LayoutSlot "{BF8BDF2E02914805}" {
+  HorizontalAlign 1
+  Padding 0 10 10 0
+ }
+ "Ignore Cursor" 1
+ AllowWidthOverride 1
+ WidthOverride 220
+ AllowHeightOverride 1
+ HeightOverride 12
+ {
+  OverlayWidgetClass "{10D921E251554EC6}" {
+   Name "SmokeBarOutline"
+   Slot AlignableSlot "{E61AF3F340CE41FA}" {
+    HorizontalAlign 3
+    VerticalAlign 3
+   }
+   {
+    PanelWidgetClass "{AB35DD1F2B814D09}" {
+     Name "Outline"
+     Slot OverlayWidgetSlot "{F40710BD56AA4444}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     Color 1 1 1 0.7
+     style full
+    }
+    PanelWidgetClass "{613AEAC52A0C4A12}" {
+     Name "Background"
+     Slot OverlayWidgetSlot "{27BAF53ACFE64C60}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+      Padding 1 1 1 1
+     }
+     Color 0 0 0 0.7
+     style full
+    }
+    ProgressBarWidgetClass "{2F2AFCEB9A1A46B0}" {
+     Name "SmokeCharge"
+     Slot OverlayWidgetSlot "{44643F8F8E4649DF}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+      Padding 3 3 3 3
+     }
+     Color 1 1 1 0.7
+     style Simple
+     "no focus" 1
+     Maximum 1
+     Current 1
+    }
+   }
+  }
+ }
+}

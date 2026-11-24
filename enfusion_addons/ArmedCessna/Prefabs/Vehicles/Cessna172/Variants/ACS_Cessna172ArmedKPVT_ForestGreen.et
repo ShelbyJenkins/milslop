@@ -1,0 +1,13 @@
+Vehicle : "{5AD66B13DC0B360F}Prefabs/Vehicles/Cessna172/ACS_Cessna172ArmedKPVT.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  ACS_CessnaColorComponent "{E28641E79E2A00CB}" {
+   m_Color 0.016 0.258 0.016 1
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Cessna 172 (Armed KPVT, Forest Green)"
+   }
+  }
+ }
+}

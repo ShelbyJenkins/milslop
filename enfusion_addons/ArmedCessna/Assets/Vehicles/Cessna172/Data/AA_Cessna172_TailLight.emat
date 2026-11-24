@@ -1,0 +1,5 @@
+MatLightSource : "{256A40F608390FD8}Common/Materials/LightSourceVisualization/LightSourceVisualization_base.emat" {
+ IntensityMax 0.7
+ InnerFadeCoef 16
+ SmallIntensityCoef 1
+}

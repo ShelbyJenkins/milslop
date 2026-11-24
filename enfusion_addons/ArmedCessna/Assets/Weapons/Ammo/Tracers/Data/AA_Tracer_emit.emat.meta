@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1AF8CA11A3E96E1C}Assets/Weapons/Ammo/Tracers/Data/AA_Tracer_emit.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

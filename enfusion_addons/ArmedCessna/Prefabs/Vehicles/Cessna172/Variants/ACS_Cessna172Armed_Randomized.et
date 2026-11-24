@@ -1,0 +1,37 @@
+Vehicle : "{431B66A5F9262520}Prefabs/Vehicles/Cessna172/ACS_Cessna172Armed.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Cessna 172 (Armed, Randomized)"
+    Icon "{C431FD61793AA13F}UI/Textures/Editor/EditableEntities/Characters/EditableEntity_Random.edds"
+    m_aAuthoredLabels + {
+     TRAIT_RANDOMIZED
+    }
+   }
+   m_VariantData SCR_EditableEntityVariantData "{3A5799696F6FBA1E}" {
+    m_bRandomizeDefaultVariant 0
+    m_aVariants {
+     SCR_EditableEntityVariant "{5B9DD7E0447BC04D}" {
+      m_sVariantPrefab "{431B66A5F9262520}Prefabs/Vehicles/Cessna172/ACS_Cessna172Armed.et"
+     }
+     SCR_EditableEntityVariant "{7871CBEFD81BB74E}" {
+      m_sVariantPrefab "{BF102890B2C90B25}Prefabs/Vehicles/Cessna172/Variants/ACS_Cessna172Armed_Navy.et"
+     }
+     SCR_EditableEntityVariant "{363945A2710F819A}" {
+      m_sVariantPrefab "{C5127F83C7A364AE}Prefabs/Vehicles/Cessna172/Variants/ACS_Cessna172Armed_Red.et"
+     }
+     SCR_EditableEntityVariant "{417A3AB5A8846025}" {
+      m_sVariantPrefab "{407A24627FAD450E}Prefabs/Vehicles/Cessna172/Variants/ACS_Cessna172Armed_ForestGreen.et"
+     }
+     SCR_EditableEntityVariant "{057B76B6D77A5463}" {
+      m_sVariantPrefab "{FBA584B3760CAEFD}Prefabs/Vehicles/Cessna172/Variants/ACS_Cessna172Armed_Gold.et"
+     }
+     SCR_EditableEntityVariant "{282641365DD3111D}" {
+      m_sVariantPrefab "{3280E55E4FC9A3C7}Prefabs/Vehicles/Cessna172/Variants/ACS_Cessna172Armed_SkyBlue.et"
+     }
+    }
+   }
+  }
+ }
+}
