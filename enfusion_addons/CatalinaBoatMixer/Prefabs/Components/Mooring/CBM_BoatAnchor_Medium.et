@@ -1,0 +1,13 @@
+GenericEntity : "{4AD1FABE812B49E9}Prefabs/Components/Mooring/CBM_BoatAnchor.et" {
+ ID "55E320216D21477F"
+ {
+  GenericEntity DeploymentPoint {
+   ID "2D72457261194C6F"
+   components {
+    PM_AnchorPresentationComponent "{7F09002E26D144DF}" {
+     m_AnchorModel "{ADE1A1DEF6000015}Assets/Vehicles/Boats/Core/Anchor_Claw/CBM_Anchor_Claw.xob"
+    }
+   }
+  }
+ }
+}

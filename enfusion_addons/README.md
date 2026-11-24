@@ -33,6 +33,15 @@ No verified Workshop releases yet.
 - [ ] Publish Physics Moorings first, then publish Baiae Bridge through Workbench and verify the live listing.
   [Workshop draft](BaiaeBridge/README-TECHNICAL.md#workshop-listing)
 
+### [Catalina Boat Mixer](CatalinaBoatMixer/README.md)
+
+**Remaining**
+
+- [ ] Write the author's opening for the Workshop description.
+- [ ] Select a license.
+- [ ] Publish after Nobody's Sea, Physics Moorings, Motor Pool and VoroDeploy, then verify the live listing.
+  [Workshop draft](CatalinaBoatMixer/README-TECHNICAL.md#workshop-listing)
+
 ### [Jumping Duckmobile](JumpingDuckmobile/README.md)
 
 **Remaining**

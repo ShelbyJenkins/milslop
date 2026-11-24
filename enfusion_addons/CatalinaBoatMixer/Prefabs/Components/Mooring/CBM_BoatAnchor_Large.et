@@ -1,0 +1,57 @@
+GenericEntity : "{4AD1FABE812B49E9}Prefabs/Components/Mooring/CBM_BoatAnchor.et" {
+ ID "55E320216D21477F"
+ components {
+  PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+   m_fMaxLowerSpeed 2
+   m_fAnchorMass 100
+   m_fSeabedDragMultiplier 10
+   m_fSurfaceSlack 1
+   m_fStiffness 2000000
+   m_fDamping 750000
+   m_fBreakStrain 0.035
+   m_fBreakTension 2500000
+   m_fDamageReferenceTension 150000
+   m_RopeAnchorPrefab "{414E3FE6D0716400}Prefabs/Rope/PM_MooringRopeAnchor.et"
+   m_SnapEffect PM_BreakEffect "{8BD179D7E18D468A}" {
+    m_Particle "{66DAEB775AA8CA4C}Particles/Props/Dest_Prop_Metal_Medium.ptc"
+    m_sSoundEvent "SOUND_MPD_BREAK_METAL_HUGE"
+    m_vOffset 0 0 0
+    m_fWaterClearance 0
+   }
+  }
+ }
+ {
+  GenericEntity DeploymentPoint {
+   ID "2D72457261194C6F"
+   components {
+    PM_AnchorHitboxComponent "{45D4865D3789490F}" {
+     m_vSize 0.5 0.5 0.5
+    }
+    PM_FittingDamageManagerComponent "{5CA1DB6394124411}" {
+     "Additional hit zones" {
+      SCR_HitZone Anchor {
+       MaxHealth 3000
+      }
+     }
+    }
+    PM_MooringPointComponent "{2EB7A94683C150DF}" {
+     m_vLead 1 0 0
+    }
+    SoundComponent "{36980975A3F64D65}" {
+     Filenames {
+      "{6FFFD79FC8CD4ADE}Sounds/Boats/Anchors/CBM_Anchor_Large.acp"
+     }
+    }
+    PM_AnchorPresentationComponent "{7F09002E26D144DF}" {
+     m_AnchorModel "{0C0C4F4DC11F4F79}Assets/Vehicles/Boats/Core/Anchor_Stockless/CBM_Anchor_Stockless.xob"
+     m_fSoundRange 230.82
+     m_sDeploySound "SOUND_CBM_ANCHOR_LARGE_LP"
+     m_sWeighSound "SOUND_CBM_ANCHOR_LARGE_LP"
+     m_SoundFalloff CurveCubicSplineFloat "{5722B64C581A4481}" {
+      Values { 1 0.65 0.3 0.1 0.03 0.005 0 }
+     }
+    }
+   }
+  }
+ }
+}

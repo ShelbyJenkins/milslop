@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Color 1 1 1 1
+ AlphaMul 1
+ BCRMap "{8E043CFB3C1B0F58}Assets/Vehicles/Boats/Core/KeyFloat/Data/CBM_KeyFloat_Fittings_BCR.edds"
+ NMOMap "{B6DC8769E56C5DC6}Assets/Vehicles/Boats/Core/KeyFloat/Data/CBM_KeyFloat_Fittings_NMO.edds"
+}

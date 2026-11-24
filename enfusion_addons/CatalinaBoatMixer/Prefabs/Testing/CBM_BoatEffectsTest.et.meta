@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{B2A1B457D0184D08}Prefabs/Testing/CBM_BoatEffectsTest.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

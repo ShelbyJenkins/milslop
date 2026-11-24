@@ -1,0 +1,4 @@
+PhysicsMaterial {
+ Friction 0.3
+ Restitution 0
+}

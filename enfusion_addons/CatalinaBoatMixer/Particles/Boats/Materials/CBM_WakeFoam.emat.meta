@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{ADE1A1DEF6000011}Particles/Boats/Materials/CBM_WakeFoam.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{BE470960581C4B09}Prefabs/Components/Mooring/CBM_BoatAnchor_Large.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

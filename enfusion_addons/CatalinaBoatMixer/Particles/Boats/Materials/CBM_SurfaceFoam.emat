@@ -1,0 +1,11 @@
+Particle {
+ AlbedoMap "{8B9E0435A23DFE52}Particles/_Textures/Water_splash_02_BCA.edds"
+ Ambient 1 1 1 1
+ ReceiveShadow 1
+ ReceiveProbesLighting 1
+ ReceiveLights 1
+ OverdrawWater 1
+ SphereSizeMultiplier 0
+ NormalMapPower 0
+ Softness 0.05
+}

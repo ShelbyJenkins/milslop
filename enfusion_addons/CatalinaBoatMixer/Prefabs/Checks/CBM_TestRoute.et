@@ -1,0 +1,11 @@
+PolylineShapeEntity {
+ ID "ADE1A1DE00000405"
+ components {
+  CBMC_TestRouteComponent "{ADE1A1DE00000406}" {
+  }
+  Hierarchy "{ADE1A1DE00000407}" {
+  }
+ }
+ IsClosed 0
+ LineColor 255 220 0 255
+}

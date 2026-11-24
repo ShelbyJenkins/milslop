@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{34AD47620133B386}Assets/Vehicles/Boats/Core/KeyFloat/Data/CBM_KeyFloat_Lettering.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

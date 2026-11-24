@@ -1,0 +1,11 @@
+GenericEntity {
+ ID "ADE1A1DE00000051"
+ components {
+  CBM_OutboardComponent "{ADE1A1DE00000052}" {
+  }
+  CBM_PropWashComponent "{ADE1A1DE00000058}" {
+  }
+  Hierarchy "{ADE1A1DE00000053}" {
+  }
+ }
+}

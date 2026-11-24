@@ -1,0 +1,15 @@
+GenericEntity {
+ ID "ADE1A1DE0000005A"
+ components {
+  CBM_PodComponent "{ADE1A1DE0000005B}" {
+   m_fRudder 0.00032
+   m_fPivotShare 1
+  }
+  CBM_PropWashComponent "{B345136673EB4C11}" {
+   m_fDiameter 4
+   m_fFlowOutletOffset 0.55
+  }
+  Hierarchy "{ADE1A1DE0000005C}" {
+  }
+ }
+}

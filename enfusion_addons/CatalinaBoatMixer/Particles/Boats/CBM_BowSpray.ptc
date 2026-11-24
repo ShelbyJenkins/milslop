@@ -1,0 +1,40 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef water {
+   LodMin 0
+   LodMax 0
+   ShapeType Ellipse
+   ShapeSize 0.06 0.04 0.06
+   ConeAngle 360 0 12
+   MaxNum 240
+   BirthRate 180
+   BirthRateRND 4
+   BirthRateVel 0
+   Material "{507F2DF151A0E45C}Particles/_Materials/Fluid/Water_Base_Splash_05.emat"
+   SizeMultiplier 0.4
+   SizeRND 0.08
+   RandomAngle 1
+   FlipU Random
+   Velocity 2.5
+   VelocityRND 0.3
+   VelAffect 0
+   AirResistance 0.1
+   GravityMultiply 0.35
+   GravityMultiplyRND 0.1
+   AnimOnce 1
+   AnimFPS 40
+   LifetimeByAnim 0
+   Lifetime 0.18
+   LifetimeRND 0.04
+   Alpha {
+    0 0 0.15 0.15 0.65 0.06 1 0
+   }
+   Size {
+    0 0.25 1 1
+   }
+   EmittingTime 1
+   Repeat 1
+  }
+ }
+}

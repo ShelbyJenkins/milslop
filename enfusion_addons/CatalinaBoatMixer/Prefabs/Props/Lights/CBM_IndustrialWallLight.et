@@ -1,0 +1,15 @@
+GameEntity {
+ ID "CB11A17E00000040"
+ components {
+  ParametricMaterialInstanceComponent "{CB11A17E00000041}" {
+   EmissiveMultiplier 0
+   ApplyPropertiesWhenMeshChanged 1
+  }
+  MeshObject "{CB11A17E00000042}" {
+   Object "{CB11A17E00000001}Assets/Props/IndustrialWallLight/CBM_IndustrialWallLight.xob"
+   CastFarShadow 0
+  }
+  Hierarchy "{CB11A17E00000044}" {
+  }
+ }
+}

@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{CBF0A00000000003}Prefabs/Testing/CBM_WakeValidation.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{E7F47CE8108E46A1}Configs/Actions/Mooring/CBM_WeighAnchor.conf"
+ Configurations {
+  CONFResourceClass PC {}
+  CONFResourceClass HEADLESS : PC {}
+ }
+}

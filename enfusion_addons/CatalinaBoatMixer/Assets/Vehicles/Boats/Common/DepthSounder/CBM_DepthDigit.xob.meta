@@ -1,0 +1,32 @@
+MetaFileClass {
+ Name "{5A54193445885031}Assets/Vehicles/Boats/Common/DepthSounder/CBM_DepthDigit.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{5B0FCEA3FFCE53D1}" {
+     SourceMaterial "MTQ_DepthDigitBlank"
+     AssignedMaterial "{418902CC9AE05F56}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigitBlank.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Montique_DepthDigit {
+    }
+   }
+   Common TXOCommonClass "{66A9A38E77515678}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

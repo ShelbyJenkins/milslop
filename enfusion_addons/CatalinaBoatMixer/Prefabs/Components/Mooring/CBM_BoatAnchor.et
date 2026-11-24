@@ -1,0 +1,33 @@
+GenericEntity : "{61E04A6B7CBC4EB9}Prefabs/Mooring/PM_BoatAnchor.et" {
+ ID "55E320216D21477F"
+ components {
+  PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+   m_bDriverOnly 1
+   m_bUseWaterLevelReference 1
+   m_bAnimateAnchorVisuals 1
+   m_fVisualDepthScale 0.5
+  }
+ }
+ {
+  GenericEntity DeploymentPoint {
+   ID "2D72457261194C6F"
+   components {
+    SoundComponent "{36980975A3F64D65}" {
+     Filenames {
+      "{8DF9958F007E4148}Sounds/Boats/Anchors/CBM_Anchor_Small.acp"
+     }
+    }
+    PM_AnchorPresentationComponent "{7F09002E26D144DF}" {
+     m_AnchorModel "{ADE1A1DEF600000B}Assets/Vehicles/Boats/Core/Anchor_Fluke/CBM_Anchor_Fluke.xob"
+     m_bWaterEntrySplash 1
+     m_fSoundRange 8.7
+     m_sDeploySound "SOUND_CBM_ANCHOR_SMALL_LP"
+     m_sWeighSound "SOUND_CBM_ANCHOR_SMALL_LP"
+     m_SoundFalloff CurveCubicSplineFloat "{5722B64C581A4481}" {
+      Values { 1 0.95 0.8 0.6 0.35 0.12 0 }
+     }
+    }
+   }
+  }
+ }
+}

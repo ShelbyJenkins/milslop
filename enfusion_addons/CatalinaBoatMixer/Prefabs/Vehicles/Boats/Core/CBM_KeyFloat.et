@@ -1,0 +1,29 @@
+GameEntity {
+ ID "ADE1A1DE00000374"
+ components {
+  MeshObject "{ADE1A1DE00000375}" {
+   Object "{ADE1A1DE00000371}Assets/Vehicles/Boats/Core/KeyFloat/CBM_KeyFloat.xob"
+  }
+  SCR_BaseInteractiveLightComponent "{ADE1A1DE00000377}" {
+   m_aLightData {
+    SCR_BaseLightData "{ADE1A1DE00000378}" {
+     m_eLightType SPOT
+     m_vLightOffset 0 -0.0593 0
+     m_vLightColor 0.3 0.85 0.07
+     m_vLightConeDirection 0 -1 0
+     m_fConeAngle 170
+     m_fRadius 4
+     m_fIntensityClipEV -10
+     m_eLightFlags 3
+    }
+   }
+   m_fLV -6
+   m_fDistanceAttenuation 3
+   m_eInitialLightState LIT
+  }
+  Hierarchy "{ADE1A1DE00000376}" {
+  }
+  CBM_KeyFloatPendulumComponent "{ADE1A1DE00000370}" {
+  }
+ }
+}

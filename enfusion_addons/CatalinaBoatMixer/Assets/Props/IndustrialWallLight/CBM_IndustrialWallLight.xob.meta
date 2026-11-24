@@ -1,0 +1,41 @@
+MetaFileClass {
+ Name "{CB11A17E00000001}Assets/Props/IndustrialWallLight/CBM_IndustrialWallLight.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6A9E7526270F832B}" {
+     SourceMaterial "Lens"
+     AssignedMaterial "{BFBA93D39069AB3A}Assets/Props/IndustrialWallLight/Data/CBM_IndustrialWallLight_Lens.emat"
+    }
+    MaterialAssignClass "{6A9E7526270F8CEC}" {
+     SourceMaterial "Cage"
+     AssignedMaterial "{A673CC206E693824}Assets/Props/IndustrialWallLight/Data/CBM_IndustrialWallLight_Cage.emat"
+    }
+    MaterialAssignClass "{6A9E7526270F8C84}" {
+     SourceMaterial "Housing"
+     AssignedMaterial "{16B3C7B56811FFF1}Assets/Props/IndustrialWallLight/Data/CBM_IndustrialWallLight_Housing.emat"
+    }
+   }
+   MeshParams {
+    MeshParam CBM_IndustrialWallLight {
+    }
+   }
+   Common TXOCommonClass "{CB11A17E00000002}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Enfusion Blender Tools"
+   ApplicationName "Enfusion Blender FBX Exporter - Validaton: Permissive"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+ Tags "EBTPermissiveExport"
+}

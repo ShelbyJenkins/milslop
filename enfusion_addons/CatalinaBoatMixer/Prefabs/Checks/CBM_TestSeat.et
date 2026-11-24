@@ -1,0 +1,9 @@
+GenericEntity {
+ ID "ADE1A1DE00000409"
+ components {
+  CBMC_TestSeatComponent "{ADE1A1DE00000410}" {
+  }
+  Hierarchy "{ADE1A1DE00000411}" {
+  }
+ }
+}

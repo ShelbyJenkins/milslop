@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{564AC2F191E84237}Configs/Actions/Mooring/CBM_LowerAllAnchors.conf"
+ Configurations {
+  CONFResourceClass PC {}
+  CONFResourceClass HEADLESS : PC {}
+ }
+}

@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Emissive 0 0 0 1
+ AlphaMul 1
+ BCRMap "{A7501A1A0DD7AF34}Assets/Props/IndustrialWallLight/Data/CBM_IndustrialWallLight_Housing_BCR.edds"
+ NMOMap "{9F88A188D4A0FDAA}Assets/Props/IndustrialWallLight/Data/CBM_IndustrialWallLight_Housing_NMO.edds"
+}

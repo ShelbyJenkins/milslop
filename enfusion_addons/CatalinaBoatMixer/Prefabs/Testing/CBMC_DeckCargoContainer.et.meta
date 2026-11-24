@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{ADE1A1DE5CA10005}Prefabs/Testing/CBMC_DeckCargoContainer.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

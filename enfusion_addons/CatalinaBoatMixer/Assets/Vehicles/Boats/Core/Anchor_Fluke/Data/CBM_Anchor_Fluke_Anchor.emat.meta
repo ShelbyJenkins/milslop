@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1E29D1B420CAAE86}Assets/Vehicles/Boats/Core/Anchor_Fluke/Data/CBM_Anchor_Fluke_Anchor.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

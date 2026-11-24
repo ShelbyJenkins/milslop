@@ -1,0 +1,14 @@
+GameEntity {
+ ID "CB11A17E00000081"
+ components {
+  BaseLightManagerComponent "{CB11A17E00000061}" {
+   Enabled 1
+  }
+  CBM_InteriorLightsComponent "{CB11A17E00000020}" {
+  }
+  RplComponent "{CB11A17E00000063}" {
+  }
+  Hierarchy "{CB11A17E00000064}" {
+  }
+ }
+}

@@ -1,0 +1,5 @@
+LightEntity : "{AC3C94673108FF53}Prefabs/Vehicles/Helicopters/Mi8MT/Lights/VehicleLight_Mi8_Navigating_Red.et" {
+ ID "514ED7499ABC27FE"
+ Color 1 1 1 1
+ SourceMaterial "{256A40F608390FD8}Common/Materials/LightSourceVisualization/LightSourceVisualization_base.emat"
+}

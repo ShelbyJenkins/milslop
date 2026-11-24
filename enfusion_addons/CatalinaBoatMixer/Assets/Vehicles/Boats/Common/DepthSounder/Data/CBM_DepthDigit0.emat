@@ -1,0 +1,10 @@
+MatPBRBasic {
+ BCRMap "{0D90E25A49985496}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit0_BCR.edds"
+ EmissiveMap "{0D90E25A49985496}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit0_BCR.edds"
+ Color 1 1 1 1
+ Emissive 1 1 1 1
+ EmissiveLV -1
+ RoughnessScale 1
+ MetalnessScale 0
+ WetnessScale 0
+}

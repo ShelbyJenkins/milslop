@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Emissive 0 0 0 1
+ AlphaMul 1
+ BCRMap "{1BFB7F68D30EB8C6}Assets/Vehicles/Boats/Core/PoleLight/Data/CBM_PoleLight_Pole_BCR.edds"
+ NMOMap "{2323C4FA0A79EA58}Assets/Vehicles/Boats/Core/PoleLight/Data/CBM_PoleLight_Pole_NMO.edds"
+}

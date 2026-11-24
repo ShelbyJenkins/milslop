@@ -1,0 +1,216 @@
+Vehicle : "{62F416029692CE40}Prefabs/Vehicles/Core/Wheeled_Base.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  Hierarchy "{ADE1A1DE00000301}" {
+  }
+  CBM_ShipMotionComponent "{ADE1A1DEB0000001}" {
+   m_Settings CBM_ShipMotionSettings "{ADE1A1DEB0000002}" {
+    m_bEnabled 0
+    m_fLinearDamping 0
+    m_fAngularDamping 0.01
+    m_fSleepSeconds 5
+    m_fSleepMovementPercent 0.5
+   }
+  }
+  RigidBody "{51DAA09FECF52BBF}" {
+   Active Active
+   LinearDamping 0
+  }
+  SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
+   DoorInfoList {
+    CompartmentDoorInfo "{ADE1A1DE00000101}" {
+     ContextName "helm_door"
+     EntryPositionInfo PointInfo "{ADE1A1DE00000102}" {
+     }
+     ExitPositionInfo PointInfo "{ADE1A1DE00000103}" {
+     }
+     GetInTeleport 1
+     GetOutTeleport 1
+     AccessibilitySettings CompartmentAccessibilityContext "{ADE1A1DE00000106}" : "{C6C8039240ECE494}Prefabs/Vehicles/Core/Configs/CompartmentAccess_base.conf" {
+      BBHalfExtents 0.5 0.4 0.005
+      TraceOffset 0 0.7 1
+     }
+    }
+   }
+   CompartmentSlots {
+    PilotCompartmentSlot PilotCompartment : "{FA11A8598F401058}Prefabs/Vehicles/Core/Configs/PilotCompartment_Base.conf" {
+     CompartmentAction CBM_HelmGetInUserAction "{5086DB209BDE8253}" {
+      ParentContextList {
+       "helm_door"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{509D56667AFC4BD5}" {
+      ParentContextList {
+       "helm_seat"
+      }
+     }
+     SwitchSeatAction SCR_SwitchSeatAction "{509D56667885A8DC}" {
+      ParentContextList {
+       "helm_seat"
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{A1CB25848A3D93A8}" {
+     }
+     DoorInfoList {
+      0
+     }
+     UIInfo SCR_ActionUIInfo "{50870A1DC44BA836}" {
+      Name "Captain"
+      m_sIconName "mountAsDriverCommand"
+     }
+    }
+   }
+  }
+  CBM_HelmComponent "{ADE1A1DE00000110}" {
+   m_bHelmHold 1
+   m_fThrottleRate 20
+   m_fThrottleFastRate 60
+   m_fThrottlePreciseRate 2
+   m_fRudderRate 50
+   m_fRudderFastRate 100
+   m_fRudderPreciseRate 5
+   m_bInfiniteFuel 0
+   m_bSurfaceRelativeCrashDamage 0
+   m_fAsternDrag 0.0355
+   m_fAsternYawRelief 0.55
+   m_TurnRadiusBySpeed CurveCubicSplineFloat "{4F1E4D9F793545CC}" {
+    SplineType Linear
+    EndCondition OpenFlat
+    Knots {}
+    ParamMin 0
+    ParamMax 100
+    ValueMin 0
+    ValueMax 10000
+    UnrestrictedFlags 0
+    Values {}
+   }
+  }
+  CBM_HullWaterEffectsComponent "{ADE1A1DE00000064}" {
+  }
+  CBM_FactionFlagComponent "{ADE1A1DEF1A60005}" {
+  }
+  CBM_ReserveBuoyancyComponent "{ADE1A1DE00000113}" {
+   m_fGain 0
+   m_fWaterMotion 0
+  }
+  SCR_VehicleDustPerWheel "{5476BC43E4910F64}" {
+   m_fMaxDistanceVisible 0
+  }
+  SCR_VehicleBuoyancyComponent "{5ECC936F0C77E390}" {
+   Buoyancy 1
+   BuoyancyLoss 0
+   BuoyancyLossDestroyed 3
+   BuoyancyLossThreshold 0.01
+   BuoyancyGain 0
+  }
+  VehicleWheeledSimulation "{731B26FCA2F19855}" : "{A25CB790B888B786}Prefabs/Vehicles/Core/Components/VehicleWheeledSimulation_Base.ct" {
+   Simulation Wheeled "{4D8B26DEA5F25978}" {
+    Engine Engine Engine : "{835ED4CC5493F05E}Prefabs/Vehicles/Core/Configs/Engines/Engine_L142.conf" {
+     Inertia 0.3
+     Friction 320
+     RpmRedline 6000
+     Output "Clutch"
+    }
+    Gearbox Gearbox Gearbox {
+     Output "Diff_C"
+    }
+    Differentials {
+     Differential Diff_C {
+      Type LSD
+      Output0 "Diff_01"
+      Output1 "Diff_02"
+     }
+    }
+    Axles {
+     Axle "{4D8B26DF957A8E1C}" {
+      TorqueShare 0.5
+      Differential Differential Diff_01 {
+       Type LSD
+       Output0 "Wheel_L01"
+       Output1 "Wheel_R01"
+      }
+      Wheel Wheel "{4D8B26DFFE211745}" {
+       Radius 0.1
+       Mass 15
+       BrakeTorque 0
+      }
+      Tyre Tyre "{ADE1A1DE00000111}" {
+       LongitudinalFriction 0
+       LateralFriction 0
+      }
+     }
+     Axle "{4D8B26DF8CF2F3D8}" {
+      HasHandbrake 0
+      TorqueShare 0.5
+      Differential Differential Diff_02 {
+       Type LSD
+       Output0 "Wheel_L02"
+       Output1 "Wheel_R02"
+      }
+      Wheel Wheel "{4D8B26DF30A4E4D7}" {
+       Radius 0.1
+       Mass 15
+       BrakeTorque 0
+      }
+      Tyre Tyre "{ADE1A1DE00000112}" {
+       LongitudinalFriction 0
+       LateralFriction 0
+      }
+     }
+    }
+    RaycastLayer "None"
+   }
+  }
+  CarProcAnimComponent "{A201E6A6F82F2CDA}" {
+   Enabled 0
+  }
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    SCR_CarControllerComponent "{20FB66C5BC92275B}" {
+     ReverseCurve {
+      0 1 6000 1
+     }
+    }
+    SCR_BaseHUDComponent "{37C2676694790BC7}" {
+     InfoDisplays {
+      SCR_InfoDisplay "{50E6E6F81354B90F}" {
+       InfoDisplays {
+        SCR_HandBrakeInfo "{5A76D38944ABC993}" : "{DD279161CC88E212}Configs/VehicleHUD/VehicleInfo_Handbrake.conf" {
+         m_bIsEnabled 0
+        }
+        CBM_AnchorInfo "{E5A607D451064A78}" {
+         m_LayoutPath "{256E13DB54164173}UI/Layouts/HUD/CBM_AnchorInfo.layout"
+         m_bShowWhenCreated 0
+         m_sParentSlot "Slot-HandBrake"
+         m_bAdaptiveOpacity 0
+         m_bIsEnabled 1
+         m_eShow IN_3RD_PERSON
+         m_sInterfaceSettingName "m_bShowVehicleInfo"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   ActionContexts {
+    UserActionContext "{ADE1A1DE00000104}" {
+     ContextName "helm_door"
+     Position PointInfo "{ADE1A1DE00000105}" {
+     }
+     Radius 1.5
+     Height 2
+    }
+    UserActionContext "{ADE1A1DE00000107}" {
+     ContextName "helm_seat"
+     Position PointInfo "{ADE1A1DE00000108}" {
+     }
+     Radius 2
+     Height 2
+    }
+   }
+   AllowCrossHierarchy 1
+  }
+ }
+}

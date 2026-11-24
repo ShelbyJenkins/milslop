@@ -1,0 +1,48 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef swirl {
+   ShapeType Sphere
+   ShapeSize 0.001 0.001 0.001
+   ConeAngle 360 0 190
+   MaxNum 444
+   BirthRate 55
+   BirthRateRND 44
+   Angles 0 0 90
+   LodMin 0
+   LodMax 2
+   Material "{ADE1A1DEF7000007}Particles/Boats/Materials/CBM_ThrustSmoke.emat"
+   SizeMultiplier 5
+   SizeRND 5
+   RotMultiplier 11
+   RotRND 11
+   FlipU Random
+   FlipV Random
+   Velocity 0.1
+   VelocityRND 0.15
+   VelAffect 0
+   GravityMultiply 0.001
+   GravityMultiplyRND 0
+   AnimOnce 1
+   AnimFPS 24
+   LifetimeByAnim 1
+   Lifetime 2
+   LifetimeRND 1
+   LifetimeVelFactor 0.05
+   LifetimeVelSmoothing 0
+   Color {
+    0 0.4214 0.6867 0.6666 0.2342 0.8308 1 0.956 1 0.0011 0.0558 0.0931
+   }
+   Alpha {
+    0 0.3705 0.5014 0.1322 1 0
+   }
+   RotationSpeed {
+    0 1 1 0
+   }
+   Size {
+    0 0.0531 0.6402 0.3759 1 1
+   }
+   EmittingTime 500
+  }
+ }
+}

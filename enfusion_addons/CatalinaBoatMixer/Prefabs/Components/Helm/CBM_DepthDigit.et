@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "6CD2A21D13F55749"
+ components {
+  MeshObject "{9ADC498180FA5378}" {
+   Object "{5A54193445885031}Assets/Vehicles/Boats/Common/DepthSounder/CBM_DepthDigit.xob"
+  }
+  Hierarchy "{8715BC1043AD56AF}" {
+  }
+ }
+}

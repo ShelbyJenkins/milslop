@@ -1,0 +1,25 @@
+SCR_BaseGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ m_bUseSpawnPreload 1
+ components {
+  VDEP_SpawnArenaConfigurationComponent "{E94B5F70C1B24D8E}" {
+   m_sArenaKey "cbm"
+   m_bUseOwnerPolylineAsOverallArea 0
+  }
+  SCR_RespawnSystemComponent "{56B2B4793051E7C9}" {
+   m_SpawnLogic CBM_SpawnLogic "{5D36888CC966608A}" {
+   }
+  }
+  VDEP_SpawnGeometryComponent "{F3AD91DA314340D1}" {
+   m_PlayArea VDEP_PlayAreaRect "{FCB0FDF178D64442}" {
+    m_vCentre 8000 0 8000
+    m_fHalfExtentX 16000
+    m_fHalfExtentZ 16000
+   }
+   m_GroundValidator VDEP_GroundValidator "{97A4258A8F24434B}" {
+    m_bRequireNavmesh 0
+   }
+  }
+  VDEP_SpawnServiceComponent "{F0EC88239FF943D0}" {
+  }
+ }
+}

@@ -1,0 +1,52 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef foam {
+   LodMin 0
+   LodMax 2
+   ShapeType Box
+   ShapeSize 0.5 0 0.12
+   ConeAngle 360 0 0
+   MaxNum 4096
+   BirthRate 8
+   BirthRateRND 0
+   BirthRateVel 0
+   Angles 0 0 0
+   Material "{CBAEFFECA7900011}Particles/Boats/Materials/CBM_SurfaceFoam.emat"
+   SizeMultiplier 4
+   SizeRND 0.4
+   RotMultiplier 0
+   RotRND 0
+   RandomRotDir 0
+   BillboardingType None
+   AngularFadeOutStart 0
+   AngularFadeOutEnd 0
+   VelAngle 0
+   FlipU Random
+   FlipV Random
+   Velocity 0
+   VelocityRND 0
+   VelAffect 0
+   AirResistance 0.5
+   GravityMultiply 0
+   GravityMultiplyRND 0
+   AnimOnce 0
+   RandomFrame 0
+   AnimFPS 0
+   LifetimeByAnim 0
+   Lifetime 9.72
+   LifetimeRND 0
+   Color {
+    0 1 1 1 1 0 0 0
+   }
+   Alpha {
+    0 0.12 0.15 0.12 0.55 0.07 1 0
+   }
+   Size {
+    0 0.8 0.4 0.9 1 1
+   }
+   EmittingTime 1
+   Repeat 1
+  }
+ }
+}

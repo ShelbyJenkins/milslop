@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 0.7 1 0.342 1
+ Emissive 0.571 1 0.156 1
+ EmissiveLV -4
+ AlphaMul 1
+ NMOMap "{36FEB34181C46143}Assets/Vehicles/Boats/Core/KeyFloat/Data/CBM_KeyFloat_Float_NMO.edds"
+}

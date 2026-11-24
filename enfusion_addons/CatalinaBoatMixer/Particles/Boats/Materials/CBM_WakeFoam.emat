@@ -1,0 +1,11 @@
+Particle {
+ Color 0.811 0.858 0.888 1
+ AlbedoMap "{759E4470576F921E}Particles/_Textures/Water_splash_03_BCA.edds"
+ Diffuse 0.133 0.168 0.188 1
+ Ambient 0.443 0.583 0.723 1
+ AlphaTest 0
+ SphereSizeMultiplier 0
+ VertexNormalPower 0
+ NormalMapPower 0
+ Softness 0.05
+}

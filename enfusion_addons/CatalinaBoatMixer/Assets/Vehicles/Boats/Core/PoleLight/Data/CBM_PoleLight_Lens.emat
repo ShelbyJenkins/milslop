@@ -1,0 +1,8 @@
+MatPBRBasic {
+ Emissive 1 1 1 1
+ AlphaMul 1
+ BCRMap "{6F9E37564BA3FDBF}Assets/Vehicles/Boats/Core/PoleLight/Data/CBM_PoleLight_Lens_BCR.edds"
+ NMOMap "{57468CC492D4AF21}Assets/Vehicles/Boats/Core/PoleLight/Data/CBM_PoleLight_Lens_NMO.edds"
+ EmissiveLV 0
+ ApplyAlbedoToEmissive 0
+}

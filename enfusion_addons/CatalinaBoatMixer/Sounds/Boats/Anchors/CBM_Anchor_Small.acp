@@ -1,0 +1,180 @@
+AudioClass {
+ signals {
+  SignalClass "51213" {
+   id 51213
+   name "Anchor Volume"
+   tl -256 -160
+   res "{666894F506494F2B}Sounds/Boats/Anchors/CBM_AnchorVolume.sig"
+   inputsport { 1 }
+   outputsport { 2 }
+   inputvalues { 1 }
+   inputvaluesmin { 0 }
+   inputvaluesmax { 4 }
+  }
+ }
+ sounds {
+  SoundClass "1033" {
+   id 1033
+   name "SOUND_CBM_ANCHOR_SMALL_LP"
+   version 5
+   tl 512 0
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "1042:65" {
+       id 1042
+       port 65
+      }
+     }
+    }
+   }
+   outState 2059
+   outStatePort 79879
+  }
+ }
+ mixers {
+  MixerClass "2059" {
+   id 2059
+   name "OutputState"
+   version 4
+   tl 768 0
+   res "{B764D803219C775E}Sounds/FinalMix.afm"
+   ins {
+    ConnectionsClass "con:79879" {
+     id 79879
+     links {
+      ConnectionClass "1033:65" {
+       id 1033
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    8192 0
+   }
+   path "{B764D803219C775E}Sounds/FinalMix.afm"
+   inputs {
+    "WPN_Handling" "WPN_Shots" "WPN_Explosions" "WNP_BulletHits" "CHAR" "ENV_AMB_2D" "VEH_Animations" "Impacts" "Dialog" "ENV_Doors" "VEH_Engine" "VEH_Tires" "VON" "SFX" "SFX_Reverb_OBSOLETE" "VON_Reverb_Small" "Dialog_Reverb" "Impacts_EXT" "ENV_AMB_3D" "WPN_SonicCracks" "CHAR_Gear" "PA" "SFX_Reverb_Exterior" "ENV_AMB_3D_Reverb_Exterior" "SFX_Direct" "SFX_Reverb_Small" "SFX_Reverb_Medium" "SFX_Reverb_Large" "WPN_Shots_Player" "Dialog_Reverb_Small" "Dialog_Reverb_Medium" "Dialog_Reverb_Large" "WPN_TravelingProjectile" "Dialog_Delay_Exterior" "SFX_Reverb_InCabin" "VON_Reverb_Medium" "VON_Reverb_Large"
+   }
+   visiblePorts {
+    79879
+   }
+  }
+ }
+ shaders {
+  ShaderClass "1042" {
+   id 1042
+   name "Anchor Small Shader"
+   version 5
+   tl 256 0
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "1052:65" {
+       id 1052
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "1043:65" {
+       id 1043
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "1028:65" {
+       id 1028
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+  }
+ }
+ amplitudes {
+  AmplitudeClass "1043" : "{9F8145144171C64B}Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_-40LUFS_to_-35LUFS.conf" {
+   id 1043
+   version 5
+   tl 256 -256
+   parent "{9F8145144171C64B}Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_-40LUFS_to_-35LUFS.conf"
+   curve Custom
+   innerRange 0
+   outerRange 1001
+   AttenuationCurve {
+    CurvePoint "1" {
+     X 0
+     Y 1
+     Shape Linear
+    }
+    CurvePoint "2" {
+     X 1000
+     Y 1
+     Shape Linear
+    }
+    CurvePoint "3" {
+     X 1001
+     Y 0
+     Shape Linear
+    }
+   }
+  }
+ }
+ banks_local {
+  BankLocalClass "1028" {
+   id 1028
+   name "Anchor Small"
+   version 7
+   tl 0 0
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "51213:2" {
+       id 51213
+       port 2
+      }
+     }
+    }
+   }
+   pi { 1 0 }
+   pu { 1 0 }
+   Volume 0
+   "Loop count" 255
+   "Loop begin" 0
+   "Loop length" 401280
+   "Infinite loop" 1
+   "Terminate Loop" 1
+   "Termination Fade Out" 150
+   "Fade in time" 30
+   Resampler FIR_4
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{0311327714DD4005}Sounds/Boats/Anchors/Samples/CBM_Anchor_Small_LP.wav"
+    }
+   }
+  }
+ }
+ spatialities {
+  SpatialityClass "1052" {
+   id 1052
+   name "Anchor Small Spatiality"
+   version 5
+   tl 256 -336
+   spatialFactor 1
+  }
+ }
+ sourcesLimit 16
+ version 1
+}

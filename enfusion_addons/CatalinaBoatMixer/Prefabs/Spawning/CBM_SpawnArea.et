@@ -1,0 +1,44 @@
+GenericEntity {
+ components {
+  Hierarchy "{89B8E33947A44188}" {
+  }
+ }
+ {
+  CBM_SpawnGroupEntity CBM_SpawnGroup {
+   ID "FCA162B367BA4CE1"
+   components {
+    Hierarchy "{4D8B780936944839}" {
+    }
+   }
+   m_bEnabled 1
+   m_eAffiliation TEAMLESS
+   m_eCapacityBehavior WAIT_FOR_CAPACITY
+   {
+    VDEP_TeamSpawnRegionEntity CBM_SpawnZone {
+     ID "C9BF8FB54E2A47DE"
+     components {
+      Hierarchy "{0AC92AE0FC754FBC}" {
+      }
+     }
+     Points {
+      ShapePoint "{FB63AFBE909A4DC3}" {
+       Position -1 0 -1.5
+      }
+      ShapePoint "{818EC3787F704A0A}" {
+       Position 1 0 -1.5
+      }
+      ShapePoint "{22A3A32CB1074FA6}" {
+       Position 1 0 1.5
+      }
+      ShapePoint "{9A03200CB3924C70}" {
+       Position -1 0 1.5
+      }
+     }
+     IsClosed 1
+     m_fFloorSearchAboveAndBelow 0.25
+     m_iMaximumBatchSize 1
+    }
+   }
+  }
+ }
+}

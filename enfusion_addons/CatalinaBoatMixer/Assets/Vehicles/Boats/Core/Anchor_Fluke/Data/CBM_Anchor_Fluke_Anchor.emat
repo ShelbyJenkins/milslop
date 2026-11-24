@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Emissive 0 0 0 1
+ AlphaMul 1
+ BCRMap "{BF83A119F517B891}Assets/Vehicles/Boats/Core/Anchor_Fluke/Data/CBM_Anchor_Fluke_Anchor_BCR.edds"
+ NMOMap "{875B1A8B2C60EA0F}Assets/Vehicles/Boats/Core/Anchor_Fluke/Data/CBM_Anchor_Fluke_Anchor_NMO.edds"
+}

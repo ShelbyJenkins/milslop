@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4973A8B2391EF1E1}Assets/Vehicles/Boats/Core/Anchor_Stockless/Data/CBM_Anchor_Stockless_Anchor.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

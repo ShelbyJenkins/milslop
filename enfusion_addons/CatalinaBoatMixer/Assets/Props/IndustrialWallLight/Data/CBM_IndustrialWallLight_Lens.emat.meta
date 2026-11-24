@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{BFBA93D39069AB3A}Assets/Props/IndustrialWallLight/Data/CBM_IndustrialWallLight_Lens.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

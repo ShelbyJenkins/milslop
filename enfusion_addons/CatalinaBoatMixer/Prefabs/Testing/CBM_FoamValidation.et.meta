@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{CBF0A00000000001}Prefabs/Testing/CBM_FoamValidation.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

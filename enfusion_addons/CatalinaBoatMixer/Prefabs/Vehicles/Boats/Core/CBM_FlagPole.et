@@ -1,0 +1,18 @@
+GenericEntity {
+ ID "ADE1A1DEF1A60001"
+ components {
+  MeshObject "{ADE1A1DEF1A60002}" {
+   Object "{C41BFB78E6FFFBCB}Assets/Structures/Military/Flags/FlagPole_01/FlagPole_01.xob"
+  }
+  SlotManagerComponent "{ADE1A1DEF1A60003}" {
+   Slots {
+    EntitySlotInfo Flag {
+     Offset 0 5.2 -0.18
+     Prefab "{AB72A0D9CB73483A}Prefabs/Props/Fabric/Flags/Flag_1_2_White_01.et"
+    }
+   }
+  }
+  Hierarchy "{ADE1A1DEF1A60004}" {
+  }
+ }
+}

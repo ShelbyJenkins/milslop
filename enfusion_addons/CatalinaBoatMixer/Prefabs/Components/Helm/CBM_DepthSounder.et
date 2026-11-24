@@ -1,0 +1,20 @@
+GenericEntity {
+ components {
+  CBM_DepthSounderComponent "{74F0BDD96CD053BE}" {
+   m_aMaterials {
+    "{9B8933C6C41B5DB4}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit0.emat"
+    "{EF90389C6467542E}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit1.emat"
+    "{29DFF3F9D56A5208}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit2.emat"
+    "{53A0E929217F5636}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit3.emat"
+    "{AEBB9F3C57BB5312}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit4.emat"
+    "{CE92F6F0EE42532D}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit5.emat"
+    "{36A0F52A60A9554B}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit6.emat"
+    "{A4010B74C92D5F53}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit7.emat"
+    "{881632510DA65393}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit8.emat"
+    "{0724FB6168395338}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit9.emat"
+    "{89A374E838CB54F0}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigitDash.emat"
+    "{418902CC9AE05F56}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigitBlank.emat"
+   }
+  }
+ }
+}

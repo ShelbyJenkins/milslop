@@ -1,0 +1,9 @@
+GenericEntity {
+ ID "ADE1A1DE00000055"
+ components {
+  CBM_PropWashComponent "{ADE1A1DE00000056}" {
+  }
+  Hierarchy "{ADE1A1DE00000057}" {
+  }
+ }
+}

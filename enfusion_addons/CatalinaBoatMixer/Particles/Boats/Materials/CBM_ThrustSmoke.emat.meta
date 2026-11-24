@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{ADE1A1DEF7000007}Particles/Boats/Materials/CBM_ThrustSmoke.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,8 @@
+MatPBRBasic {
+ Emissive 1 0.88 0.72 1
+ AlphaMul 1
+ BCRMap "{0FB3E2366B8743C0}Assets/Props/IndustrialWallLight/Data/CBM_IndustrialWallLight_Lens_BCR.edds"
+ NMOMap "{376B59A4B2F0115E}Assets/Props/IndustrialWallLight/Data/CBM_IndustrialWallLight_Lens_NMO.edds"
+ EmissiveLV 5
+ EmissiveMap "{EBF47DAAB0179CD8}Assets/Props/IndustrialWallLight/Data/CBM_IndustrialWallLight_Lens_EM.edds"
+}

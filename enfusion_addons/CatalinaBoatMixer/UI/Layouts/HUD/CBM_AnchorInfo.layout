@@ -1,0 +1,123 @@
+FrameWidgetClass {
+ Name "CBM_AnchorStatus"
+ {
+  HorizontalLayoutWidgetClass "{23E4F38C612E4943}" {
+   Name "AnchorContent"
+   Slot FrameWidgetSlot "{A0C17D4F912D4501}" {
+    Anchor 0.5 0.5 0.5 0.5
+    OffsetLeft 0
+    OffsetTop 0
+    SizeX 100
+    OffsetRight -100
+    SizeY 40
+    OffsetBottom -40
+    Alignment 0.5 0.5
+    SizeToContent 1
+   }
+   {
+    VerticalLayoutWidgetClass "{E8C1AA5043404891}" {
+     Name "HelmControls"
+     Slot LayoutSlot "{E8C1AA5043404892}" {
+      VerticalAlign 1
+      Padding 4 0 14 0
+     }
+     {
+      RichTextWidgetClass "{E8C1AA5043404893}" {
+       Name "HelmMode"
+       Slot LayoutSlot "{E8C1AA5043404894}" {
+       }
+       Color 0.95 0.95 0.95 1
+       Text "HELM HOLD   <action name='CBM_ToggleHelmHold'/> Direct"
+       "Font Size" 18
+       "Min Font Size" 18
+       FontProperties FontProperties "{E8C1AA5043404895}" {
+        Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+        ShadowSize 2
+       }
+      }
+      TextWidgetClass "{B9E69821EDB84694}" {
+       Name "ThrottlePosition"
+       Slot LayoutSlot "{3D18F1B746354088}" {
+       }
+       Color 0.95 0.95 0.95 1
+       Text "THR 0.0% NEUTRAL"
+       "Font Size" 20
+       "Min Font Size" 20
+       FontProperties FontProperties "{391C641BC9AB4797}" {
+        Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+        ShadowSize 2
+       }
+      }
+      TextWidgetClass "{E8C1AA5043404896}" {
+       Name "RudderPosition"
+       Slot LayoutSlot "{E8C1AA5043404897}" {
+       }
+       Color 0.95 0.95 0.95 1
+       Text "RUD 0.0% CENTRE"
+       "Font Size" 20
+       "Min Font Size" 20
+       FontProperties FontProperties "{E8C1AA5043404898}" {
+        Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+        ShadowSize 2
+       }
+      }
+     }
+    }
+    FrameWidgetClass "{A0C17D4F912D4502}" {
+     Name "AnchorIconFrame"
+     Slot LayoutSlot "{A0C17D4F912D4503}" {
+      VerticalAlign 1
+      Padding 4 2 6 2
+     }
+     {
+      CanvasWidgetClass "{A0C17D4F912D4504}" {
+       Name "AnchorIcon"
+       Slot FrameWidgetSlot "{A0C17D4F912D4505}" {
+        OffsetLeft 0
+        OffsetTop 0
+        SizeX 36
+        OffsetRight -36
+        SizeY 36
+        OffsetBottom -36
+       }
+       Clear 1
+      }
+     }
+    }
+    TextWidgetClass "{A0C17D4F912D4506}" {
+     Name "AnchorCount"
+     Slot LayoutSlot "{A0C17D4F912D4507}" {
+      VerticalAlign 1
+      Padding 0 0 10 0
+     }
+     Color 0.95 0.95 0.95 1
+     Text "0/0"
+     "Font Size" 26
+     "Min Font Size" 26
+     "Vertical Alignment" Center
+     FontProperties FontProperties "{A0C17D4F912D4508}" {
+      Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+      ShadowSize 2
+     }
+    }
+    TextWidgetClass "{C1D1E42AD3CB4D6D}" {
+     Name "AnchorBroken"
+     Slot LayoutSlot "{25BBF104C7334E85}" {
+      VerticalAlign 1
+      Padding 0 0 10 0
+     }
+     "Is Visible" 0
+     Color 1 0.25 0.2 1
+     Text "1 BROKEN"
+     "Font Size" 20
+     "Min Font Size" 20
+     "Vertical Alignment" Center
+     FontProperties FontProperties "{DEBC78C504894DC0}" {
+      Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+      ShadowSize 2
+     }
+    }
+   }
+  }
+ }
+}

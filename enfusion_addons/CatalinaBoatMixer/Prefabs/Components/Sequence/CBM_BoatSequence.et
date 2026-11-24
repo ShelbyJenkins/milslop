@@ -1,0 +1,20 @@
+MP_VehicleRouteEntity : "{693F26E8EBE54350}Prefabs/Authoring/MotorPool/MP_VehicleSequence.et" {
+ ID "A7DB955117664813"
+ components {
+  CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+   m_eNavigation CBM
+   m_fDefaultThrottlePercent 100
+   m_bNavigate 1
+   m_fDepartureTime 0
+   m_bStopAtEnd 1
+   m_bLoopRoute 0
+   m_fStopTime 0
+   m_bStartAnchorsDeployed 0
+   m_aSpawnAnchorIds {
+   }
+   m_fVariation 0
+   m_fTurnRadius 12
+   m_fLookAhead 3
+  }
+ }
+}

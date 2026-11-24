@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{CBAEFFECA7900011}Particles/Boats/Materials/CBM_SurfaceFoam.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

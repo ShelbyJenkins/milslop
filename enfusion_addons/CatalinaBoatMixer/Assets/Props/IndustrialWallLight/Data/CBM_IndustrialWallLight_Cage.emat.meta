@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A673CC206E693824}Assets/Props/IndustrialWallLight/Data/CBM_IndustrialWallLight_Cage.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

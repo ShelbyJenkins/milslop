@@ -1,0 +1,18 @@
+GameProject {
+ ID "CatalinaBoatMixer"
+ GUID "ADE1A1DE00000001"
+ TITLE "Catalina Boat Mixer"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "DFEBE2D19F584025"
+  "B2FC35E0102E446D"
+  "4EB83A64B83E0A74"
+  "7A3E1C9B24D5F806"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

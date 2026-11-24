@@ -1,0 +1,40 @@
+MetaFileClass {
+ Name "{ADE1A1DE00000371}Assets/Vehicles/Boats/Core/KeyFloat/CBM_KeyFloat.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6A886AD91CDF971E}" {
+     SourceMaterial "Float"
+     AssignedMaterial "{358CB548AB102E02}Assets/Vehicles/Boats/Core/KeyFloat/Data/CBM_KeyFloat_Float.emat"
+    }
+    MaterialAssignClass "{6A886AD91CDF90D6}" {
+     SourceMaterial "Lettering"
+     AssignedMaterial "{34AD47620133B386}Assets/Vehicles/Boats/Core/KeyFloat/Data/CBM_KeyFloat_Lettering.emat"
+    }
+    MaterialAssignClass "{6A886AD91CDF90C8}" {
+     SourceMaterial "Fittings"
+     AssignedMaterial "{F00F4749D24066E7}Assets/Vehicles/Boats/Core/KeyFloat/Data/CBM_KeyFloat_Fittings.emat"
+    }
+   }
+   MeshParams {
+    MeshParam CBM_KeyFloat {
+    }
+   }
+   Common TXOCommonClass "{ADE1A1DE00000372}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

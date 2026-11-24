@@ -1,0 +1,12 @@
+GenericEntity : "{B2A1B457D0184D08}Prefabs/Testing/CBM_BoatEffectsTest.et" {
+ components {
+  CBM_BoatEffectsTestComponent "{E6603E1D190F4CD3}" {
+   m_bValidateFoam 1
+   m_bInspectFoam 0
+   m_bCapture 0
+   m_fValidationTargetKnots 20
+   m_fValidationAsternKnots 5
+   m_fValidationLegSeconds 180
+  }
+ }
+}

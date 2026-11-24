@@ -1,0 +1,32 @@
+MetaFileClass {
+ Name "{ADE1A1DEF6000015}Assets/Vehicles/Boats/Core/Anchor_Claw/CBM_Anchor_Claw.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6A98318F8ABFB35C}" {
+     SourceMaterial "Anchor"
+     AssignedMaterial "{EC75657FE30BA166}Assets/Vehicles/Boats/Core/Anchor_Claw/Data/CBM_Anchor_Claw_Anchor.emat"
+    }
+   }
+   MeshParams {
+    MeshParam CBM_Anchor_Claw {
+    }
+   }
+   Common TXOCommonClass "{ADE1A1DEF6000016}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

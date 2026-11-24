@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B159A951161A98E9}Assets/Vehicles/Boats/Core/PoleLight/Data/CBM_PoleLight_Lens.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{EC75657FE30BA166}Assets/Vehicles/Boats/Core/Anchor_Claw/Data/CBM_Anchor_Claw_Anchor.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

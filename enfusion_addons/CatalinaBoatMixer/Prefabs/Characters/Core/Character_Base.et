@@ -1,0 +1,19 @@
+SCR_ChimeraCharacter {
+ ID "520EC961A090B1EE"
+ components {
+  SCR_CharacterAnimationComponent "{520EA1D2F659C994}" {
+   LinkingObjects LinkingObjectArray "{649C9A0C1A1B1AFF}" {
+    LinkingObjects {
+     LinkingObject "{CB0B580200000091}" {
+      Prefab "{ADE1A1DE00000030}Prefabs/Vehicles/Boats/CBM_Boat_Base.et"
+      LinkingColliderConfig {
+       LinkingColliderConfig "{CB0B580200000092}" {
+        LinkingConfig "{ADE1A1DE00000040}Configs/CharacterLinking/CBM_Deck.conf"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

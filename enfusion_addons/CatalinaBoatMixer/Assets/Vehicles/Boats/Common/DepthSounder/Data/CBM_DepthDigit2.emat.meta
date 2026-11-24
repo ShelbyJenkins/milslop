@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{29DFF3F9D56A5208}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit2.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

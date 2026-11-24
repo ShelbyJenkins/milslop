@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{CBF0A00000000002}Prefabs/Testing/CBM_MistValidation.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

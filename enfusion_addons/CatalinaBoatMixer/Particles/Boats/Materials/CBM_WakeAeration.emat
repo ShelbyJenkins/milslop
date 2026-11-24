@@ -1,0 +1,11 @@
+Particle {
+ AlbedoMap "{00DB5AFE43BFC32C}Particles/_Textures/Steam_cloud_01_BCA.edds"
+ Ambient 1 1 1 1
+ ReceiveProbesLighting 1
+ ReceiveLights 1
+ OverdrawWater 1
+ SphereSizeMultiplier 0
+ VertexNormalPower 0
+ NormalMapPower 0
+ Softness 0.05
+}

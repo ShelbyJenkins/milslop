@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "496A822EED7A4B57"
+ components {
+  CBM_SpawnDamageComponent "{30BB4A92C5724D71}" {
+   m_fHullCompartmentsHealthPercent 100
+   m_fEngineHealthPercent 100
+   m_bStartOnFire 0
+  }
+  Hierarchy "{7AB99655231146B5}" {
+  }
+ }
+}

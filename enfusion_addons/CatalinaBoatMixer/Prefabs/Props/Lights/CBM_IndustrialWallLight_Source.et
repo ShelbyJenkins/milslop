@@ -1,0 +1,16 @@
+LightEntity : "{E4B503F14228950A}Prefabs/Vehicles/Core/Lights/VehicleLight_Base.et" {
+ ID "514ED7499ABC27FE"
+ coords 0 0 0
+ angles 0 0 0
+ Color 1 0.92 0.83 1
+ LV 5.3875
+ ClipEV -10
+ Type Spot
+ SpotAngle 150
+ Radius 10
+ NearPlane 0.1
+ DistanceAttenuation 1
+ Dynamic 1
+ CastShadow 0
+ LensFlareType Disabled
+}

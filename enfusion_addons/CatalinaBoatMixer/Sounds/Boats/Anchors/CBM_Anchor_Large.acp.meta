@@ -1,0 +1,11 @@
+MetaFileClass {
+ Name "{6FFFD79FC8CD4ADE}Sounds/Boats/Anchors/CBM_Anchor_Large.acp"
+ Configurations {
+  AudioProjectResourceClass PC {}
+  AudioProjectResourceClass XBOX_ONE : PC {}
+  AudioProjectResourceClass XBOX_SERIES : PC {}
+  AudioProjectResourceClass PS4 : PC {}
+  AudioProjectResourceClass PS5 : PC {}
+  AudioProjectResourceClass HEADLESS : PC {}
+ }
+}

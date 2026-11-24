@@ -1,0 +1,36 @@
+MetaFileClass {
+ Name "{ADE1A1DE00000285}Assets/Vehicles/Boats/Core/PoleLight/CBM_PoleLight.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6A866EC5FFFB8FE1}" {
+     SourceMaterial "Pole"
+     AssignedMaterial "{93E74B6C6669BB05}Assets/Vehicles/Boats/Core/PoleLight/Data/CBM_PoleLight_Pole.emat"
+    }
+    MaterialAssignClass "{6A866EC5FFFB8FB5}" {
+     SourceMaterial "Lens"
+     AssignedMaterial "{B159A951161A98E9}Assets/Vehicles/Boats/Core/PoleLight/Data/CBM_PoleLight_Lens.emat"
+    }
+   }
+   MeshParams {
+    MeshParam CBM_PoleLight {
+    }
+   }
+   Common TXOCommonClass "{ADE1A1DE00000286}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

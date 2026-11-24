@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "A948EEA278524DB1"
+ components {
+  CBM_BoatEffectsTestComponent "{E6603E1D190F4CD3}" {
+   m_sBoatName "CBM_Boat"
+   m_fThrottle 0.5
+   m_bHullEffects 0
+   m_bFoamMat 1
+   m_bInspectFoam 1
+   m_iMotorIndex 0
+  }
+ }
+}
