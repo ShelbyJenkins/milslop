@@ -1,0 +1,8 @@
+MatPBRBasic {
+ BCRMap "{66D3F1DC5C6E476A}Assets/Vehicles/Boats/Montique/Data/Montique_HelmMetal_BCR.edds"
+ NMOMap "{E15AF69F142A431A}Assets/Vehicles/Boats/Montique/Data/Montique_HelmMetal_NMO.edds"
+ Color 1 1 1 1
+ RoughnessScale 1
+ MetalnessScale 1
+ WetnessScale 0
+}

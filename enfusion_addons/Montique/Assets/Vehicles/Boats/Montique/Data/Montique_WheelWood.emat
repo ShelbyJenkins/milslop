@@ -1,0 +1,8 @@
+MatPBRBasic {
+ BCRMap "{BA05BB5732D24AF6}Assets/Vehicles/Boats/Montique/Data/Montique_DashWood_BCR.edds"
+ NMOMap "{7D1C8FD80E274ED7}Assets/Vehicles/Boats/Montique/Data/Montique_DashWood_NMO.edds"
+ Color 1 1 1 1
+ RoughnessScale 1
+ MetalnessScale 1
+ WetnessScale 0
+}

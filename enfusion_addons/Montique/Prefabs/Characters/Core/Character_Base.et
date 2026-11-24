@@ -1,0 +1,20 @@
+SCR_ChimeraCharacter {
+ ID "520EC961A090B1EE"
+ components {
+  SCR_CharacterAnimationComponent "{520EA1D2F659C994}" {
+   LinkingObjects LinkingObjectArray "{649C9A0C1A1B1AFF}" {
+    LinkingObjects {
+     LinkingObject "{F2657E5DA9BA5EF5}" {
+      Prefab "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et"
+      LinkingColliderConfig {
+       LinkingColliderConfig "{D0A41A80A11067F1}" {
+        Collider "UTM_hull"
+        LinkingConfig "{ADE1A1DE00000040}Configs/CharacterLinking/CBM_Deck.conf"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

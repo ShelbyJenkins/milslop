@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{546A3179E0069F9F}Prefabs/Vehicles/Boats/Montique/Parts/Montique_HelmRocker_Navigation.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,11 @@
+GenericEntity : "{ADE1A1DE0000B0D0}Prefabs/Vehicles/Boats/Core/CBM_Pod.et" {
+ components {
+  CBM_PodComponent "{ADE1A1DE0000005B}" {
+   m_fPivotShare 0
+  }
+  CBM_PropWashComponent "{B345136673EB4C11}" {
+   m_fDiameter 0.65
+   m_fFlowOutletOffset 0
+  }
+ }
+}

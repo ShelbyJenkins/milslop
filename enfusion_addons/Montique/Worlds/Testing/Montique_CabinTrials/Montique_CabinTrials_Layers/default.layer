@@ -1,0 +1,30 @@
+RadioManagerEntity Montique_RadioManager {
+ coords 2250 23 6900
+}
+SCR_BaseGameMode Montique_GameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ components {
+  SCR_TimeAndWeatherHandlerComponent "{6A856AA1B84110B3}" {
+   m_iStartingHours 12
+  }
+ }
+ coords 2250 23 6900
+}
+SCR_FactionManager Montique_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 2250 23 6900
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+Vehicle Montique_Boat : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique_SeatLayoutPrototype.et" {
+ coords 1300 0.2 7500
+ angles 0 -17.711 0
+ {
+  GenericEntity Montique_CabinSpawn : "{C8629B0F1CF34822}Prefabs/Spawning/CBM_SpawnArea.et" {
+   coords -0.9 0.74 -3
+  }
+ }
+}
+SCR_LoadoutManager Montique_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 2250 23 6900
+}

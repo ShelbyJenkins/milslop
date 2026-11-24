@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Color 0.08 0.25 0.1 1
+ Emissive 0.35 0.85 0.4 1
+ AlphaMul 1
+ EmissiveLV 5
+}

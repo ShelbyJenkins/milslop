@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1FE7D0C1A8D2D2EE}Assets/Vehicles/Boats/Montique/Compass/Data/MTQ_FabCompass_Glow.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

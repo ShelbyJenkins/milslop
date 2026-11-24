@@ -1,0 +1,18 @@
+GenericEntity : "{823A4F104743F718}Prefabs/Vehicles/Core/DestructibleVehicleGlass_Base.et" {
+ ID "54ACA4E7EDB33945"
+ components {
+  MeshObject "{54ACA4E7F43678F8}" {
+   Object "{76F2D792BCF208ED}Assets/Vehicles/Boats/Montique/Windows/Montique_Window_WindshieldStarboard.xob"
+  }
+  SCR_DamageManagerComponent "{54ACA4E7F4367947}" {
+   "Additional hit zones" {
+    SCR_DestructibleHitzone Window {
+     MaxHealth 600
+     m_pDestructionHandler SCR_DestructionBaseHandler "{5584D7FD19D422CB}" {
+      m_sWreckModel "{2209BE4835A1E0CB}Assets/Vehicles/Boats/Montique/Windows/Montique_Window_WindshieldStarboard_dst.xob"
+     }
+    }
+   }
+  }
+ }
+}

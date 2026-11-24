@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9EAD66530D3FF3F7}Assets/Vehicles/Boats/Montique/KeyFloat/Montique_KeyFloat_Float.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

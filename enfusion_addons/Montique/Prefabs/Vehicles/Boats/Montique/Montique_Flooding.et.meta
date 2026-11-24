@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{ADE1A1DE00006430}Prefabs/Vehicles/Boats/Montique/Montique_Flooding.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

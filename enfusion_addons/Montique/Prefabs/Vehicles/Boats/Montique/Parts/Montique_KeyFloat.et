@@ -1,0 +1,21 @@
+GameEntity : "{ADE1A1DE00000373}Prefabs/Vehicles/Boats/Core/CBM_KeyFloat.et" {
+ ID "ADE1A1DE00000374"
+ components {
+  MeshObject "{ADE1A1DE00000375}" {
+   Materials {
+    MaterialAssignClass "{FB11E4337DCC7A04}" {
+     SourceMaterial "Float"
+     AssignedMaterial "{9EAD66530D3FF3F7}Assets/Vehicles/Boats/Montique/KeyFloat/Montique_KeyFloat_Float.emat"
+    }
+   }
+  }
+  SCR_BaseInteractiveLightComponent "{ADE1A1DE00000377}" {
+   m_aLightData {
+    SCR_BaseLightData "{ADE1A1DE00000378}" {
+     m_vLightColor 0.2 0.5 1
+    }
+   }
+   m_fLV -4.5
+  }
+ }
+}

@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "C44336BE1D894C5D"
+ components {
+  MeshObject "{C78BEFDF3D594FD6}" {
+   Object "{DDCC5E5AE06342FA}Assets/Vehicles/Boats/Montique/Montique_Wheel.xob"
+  }
+  MTQ_SteeringWheelComponent "{ADE1A1DE00000540}" {
+  }
+  Hierarchy "{A9F1C5E9F8B84437}" {
+  }
+ }
+}

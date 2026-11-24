@@ -1,0 +1,7 @@
+LightEntity : "{6C28B142AAC672A3}Prefabs/Vehicles/Core/Lights/VehicleLight_Interior_Bright_Base.et" {
+ ID "514ED7499ABC27FE"
+ Color 1 0.86 0.66 1
+ LV -1
+ ClipEV -10
+ Radius 3
+}

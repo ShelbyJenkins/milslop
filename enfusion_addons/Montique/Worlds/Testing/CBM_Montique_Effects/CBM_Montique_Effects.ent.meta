@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{ADE1A1DE00006421}Worlds/Testing/CBM_Montique_Effects/CBM_Montique_Effects.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

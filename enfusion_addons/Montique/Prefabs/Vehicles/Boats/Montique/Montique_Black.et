@@ -1,0 +1,14 @@
+Vehicle : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  CBM_PaintComponent "{ADE1A1DE00006900}" {
+   m_PaintColor 0.013 0.013 0.0144 1
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Montique (Black)"
+    m_Image "{2006F81486B4CD4C}UI/Textures/EditorPreviews/Vehicles/Boats/Montique/Montique_Black.edds"
+   }
+  }
+ }
+}

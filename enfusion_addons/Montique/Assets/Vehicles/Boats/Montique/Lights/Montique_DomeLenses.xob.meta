@@ -1,0 +1,32 @@
+MetaFileClass {
+ Name "{ADE1A1DE00006203}Assets/Vehicles/Boats/Montique/Lights/Montique_DomeLenses.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{ADE1A1DE00006214}" {
+     SourceMaterial "Montique_LampLens"
+     AssignedMaterial "{ADE1A1DE00000527}Assets/Vehicles/Boats/Montique/Data/Montique_LampLens.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Montique_DomeLenses {
+    }
+   }
+   Common TXOCommonClass "{ADE1A1DE00006218}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

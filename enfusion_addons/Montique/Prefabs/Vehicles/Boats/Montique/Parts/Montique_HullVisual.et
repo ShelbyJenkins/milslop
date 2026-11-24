@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "46D061264E7731B3"
+ components {
+  MeshObject "{95C9463B7E79F1D6}" {
+   Object "{ADE1A1DE00000500}Assets/Vehicles/Boats/Montique/Montique.xob"
+  }
+  Hierarchy "{1B8B0DECD3C3C550}" {
+  }
+ }
+}

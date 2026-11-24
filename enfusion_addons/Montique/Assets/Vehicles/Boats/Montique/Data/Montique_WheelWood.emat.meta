@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9E5E6B97F06544D2}Assets/Vehicles/Boats/Montique/Data/Montique_WheelWood.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

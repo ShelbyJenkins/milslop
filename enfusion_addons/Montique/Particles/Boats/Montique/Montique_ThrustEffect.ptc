@@ -1,0 +1,51 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef smoke {
+   ShapeType Ellipse
+   ShapeSize 0.263 0.132 0.132
+   ConeAngle 360 12 4
+   MaxNum 300
+   BirthRate 8
+   BirthRateRND 4
+   BirthRateVel 0.5
+   Angles 0 90 98.9
+   LodMin 0
+   LodMax 2
+   Material "{031FE7ECE62675CA}Particles/Boats/Montique/Montique_ThrustSmoke.emat"
+   SizeMultiplier 5
+   SizeRND 4
+   RotMultiplier 2.25
+   RotRND 2.25
+   RandomRotDir 1
+   VelAngle 0
+   FlipU Random
+   FlipV Random
+   Velocity 1.5
+   VelocityRND 0.4
+   AirResistance 0
+   ParentVelRelToAir 0
+   GravityMultiply 0
+   GravityMultiplyRND 0
+   AnimOnce 1
+   AnimFPS 1.79
+   LifetimeByAnim 0
+   Lifetime 16
+   LifetimeRND 1.34
+   Color {
+    0 0.8131 0.873 0.8689 0.1979 0.7608 0.9613 0.9471 1 0.393 0.4501 0.5451
+   }
+   Alpha {
+    0 0 0.0092 0.3785 0.1978 0.1326 1 0
+   }
+   RotationSpeed {
+    0 1 0.02 0 1 0
+   }
+   Size {
+    0 0.2023 1 1
+   }
+   EmittingTime 1
+   Repeat 1
+  }
+ }
+}

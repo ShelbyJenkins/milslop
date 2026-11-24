@@ -1,0 +1,36 @@
+MetaFileClass {
+ Name "{735F4C3494F922B2}Assets/Vehicles/Boats/Montique/Compass/MTQ_FabCompass_Card.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{42A5767537BE448B}" {
+     SourceMaterial "MTQ_FabCompass_Face"
+     AssignedMaterial "{158F544D43F0BFC1}Assets/Vehicles/Boats/Montique/Compass/Data/MTQ_FabCompass_Face.emat"
+    }
+    MaterialAssignClass "{D6A0CA47CA6B8D0D}" {
+     SourceMaterial "MTQ_FabCompass_Metal"
+     AssignedMaterial "{22960237E7BE44CF}Assets/Vehicles/Boats/Montique/Compass/Data/MTQ_FabCompass_Metal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam MTQ_FabCompass_Card {
+    }
+   }
+   Common TXOCommonClass "{A903B4040D0C7132}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,5 @@
+MatPBRBasic {
+ Color 0.24 0.17 0.065 1
+ AlphaMul 1
+ WetnessScale 0
+}

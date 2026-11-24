@@ -1,0 +1,7 @@
+MatPBRBasic {
+ BCRMap "{25FCD7E5A5AF13CC}Assets/Vehicles/Boats/Montique/Data/Montique_CabinCeiling_BCR.edds"
+ Color 1 1 1 1
+ RoughnessScale 1
+ MetalnessScale 0
+ WetnessScale 0
+}

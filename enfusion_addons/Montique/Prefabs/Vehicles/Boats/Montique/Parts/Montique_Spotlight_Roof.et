@@ -1,0 +1,98 @@
+Turret : "{7D3A107D05AA0C17}Prefabs/Vehicles/Boats/Montique/Parts/Montique_Spotlight.et" {
+ ID "51ACD0965653D003"
+ components {
+  BaseLightManagerComponent "{C545F470CFB69ACB}" {
+   LightAction {
+    SCR_LightsSearchLightUserAction "{7E97ACC481AEBA22}" {
+     ParentContextList {
+      "spotlight_roof_lamp"
+     }
+    }
+    SCR_LightsSearchLightUserAction "{F98FFED8447F93EF}" {
+     ParentContextList {
+      "light_spotlight_roof"
+     }
+     UIInfo SCR_ActionUIInfo "{CCEF12D8A8D77FBA}" {
+      Name "Roof Spotlight"
+     }
+    }
+   }
+  }
+  SCR_BaseCompartmentManagerComponent "{51ACFBB07A14CFA6}" {
+   DoorInfoList {
+    CompartmentDoorInfo "{157C7FA3731F2E68}" {
+     ContextName "spotlight_roof"
+     EntryPositionInfo PointInfo "{CEBB4EC79215FC9C}" {
+      Offset 0.25 -1.307 -1.12
+     }
+     AIEntryPositionInfo PointInfo "{5109E21B35904436}" {
+      Offset 5.6 -2.695 2.18
+     }
+     ExitPositionInfo PointInfo "{55171C55FAABBC36}" {
+      Offset 0.25 -1.307 -1.12
+     }
+    }
+   }
+   CompartmentSlots {
+    TurretCompartmentSlot TurretCompartment {
+     AdditionalActions {
+      CBM_RemoveCasualtyUserAction "{5D56867A46DBE769}" {
+       ParentContextList {
+        "spotlight_roof_seat"
+       }
+      }
+      CBM_RemoveCasualtyUserAction "{61089D59F48D7BD2}" {
+       ParentContextList {
+        "spotlight_roof"
+       }
+      }
+     }
+     CompartmentAction SCR_GetInUserAction "{5086CC2CFDD3A05A}" {
+      ParentContextList {
+       "spotlight_roof"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{509D56664FF79DDB}" {
+      ParentContextList {
+       "spotlight_roof_seat"
+      }
+     }
+     SwitchSeatAction SCR_SwitchSeatAction "{509D566648F37562}" {
+      ParentContextList {
+       "spotlight_roof_seat"
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{B1CB25848A3D93A8}" {
+      Offset 0.161 -1.307 -0.399
+      Angles 0 -22 0
+     }
+     UIInfo SCR_ActionUIInfo "{50870A10DCCDED83}" {
+      Name "Roof Spotlight"
+     }
+    }
+   }
+  }
+  SCR_TurretControllerComponent "{51ACD09C61C183E4}" {
+   LimitsVert -45 30
+  }
+  ActionsManagerComponent "{51ACD09C7181BA0B}" {
+   ActionContexts {
+    UserActionContext "{51ACFBB064390C6E}" {
+     ContextName "spotlight_roof"
+     Position PointInfo "{51ACFBB061993925}" {
+      Offset 0.161 -0.007 -0.399
+     }
+    }
+    UserActionContext "{5B7D0E9FC058E8CE}" {
+     ContextName "spotlight_roof_seat"
+     Position PointInfo "{7F3A6A0F0281F43D}" {
+      Offset 0.161 0.343 -0.399
+     }
+    }
+    UserActionContext "{CB1439940A157FDF}" {
+     ContextName "spotlight_roof_lamp"
+    }
+   }
+  }
+ }
+}

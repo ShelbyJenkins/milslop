@@ -1,0 +1,14 @@
+GameEntity : "{A50B7F75B249F351}Prefabs/Vehicles/Core/Lights/VehicleEmissiveSurface_Base.et" {
+ ID "54DEF484EE00449D"
+ components {
+  MeshObject "{54DEF48745980A1F}" {
+   Object "{ADE1A1DE00006202}Assets/Vehicles/Boats/Montique/Lights/Montique_AnchorLightLens.xob"
+  }
+  RigidBody "{607AF91C6961EB71}" {
+   Enabled 0
+  }
+  SCR_DamageManagerComponent "{607AD7DE2D704BD9}" {
+   Enabled 0
+  }
+ }
+}

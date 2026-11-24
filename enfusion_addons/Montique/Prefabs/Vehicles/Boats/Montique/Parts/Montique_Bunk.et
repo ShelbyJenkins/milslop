@@ -1,0 +1,92 @@
+GenericEntity : "{278E487E19D82680}Prefabs/Vehicles/Core/Vehicle_Cargo_Base.et" {
+ ID "4B42E71698F5739C"
+ components {
+  SCR_BaseCompartmentManagerComponent "{2CD4A765A7D52986}" {
+   DoorInfoList {
+    CompartmentDoorInfo "{ADE1A1DE00006501}" {
+     ContextName "lower_bunk_entry"
+     EntryPositionInfo PointInfo "{ADE1A1DE00006502}" {
+      Offset -0.1 -0.03 2.25
+     }
+     AIEntryPositionInfo PointInfo "{FFAA2F20D8B94DAE}" {
+      Offset -4.5 1.4 -4
+     }
+     ExitPositionInfo PointInfo "{ADE1A1DE00006503}" {
+      Offset -0.1 -0.03 2.25
+     }
+     GetInTeleport 1
+     GetOutTeleport 1
+     AccessibilitySettings CompartmentAccessibilityContext "{ADE1A1DE00006504}" : "{C6C8039240ECE494}Prefabs/Vehicles/Core/Configs/CompartmentAccess_base.conf" {
+      BBHalfExtents 0.5 0.4 0.005
+      TraceOffset 0 0.7 1
+     }
+    }
+   }
+   CompartmentSlots {
+    CargoCompartmentSlot LowerBunk : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     AdditionalActions {
+      CBM_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+       ParentContextList {
+        "lower_bunk"
+       }
+      }
+      CBM_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+       ParentContextList {
+        "lower_bunk_entry"
+       }
+      }
+     }
+     CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+      ParentContextList {
+       "lower_bunk_entry"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+      ParentContextList {
+       "lower_bunk"
+      }
+     }
+     SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+      ParentContextList {
+       "lower_bunk"
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+      Offset 0.82 0.36 2.29
+     }
+     SeatType 2
+     DoorInfoList {
+      0
+     }
+     UIInfo SCR_ActionUIInfo "{50870A10CE897250}" {
+      Name "Bunk"
+     }
+     ContextName "lower_bunk"
+    }
+   }
+  }
+  SCR_UniversalInventoryStorageComponent "{5E58C207959A9200}" {
+   Enabled 0
+  }
+  ActionsManagerComponent "{2CD4A765B4482F53}" {
+   ActionContexts {
+    UserActionContext "{ADE1A1DE00006505}" {
+     ContextName "lower_bunk"
+     Position PointInfo "{ADE1A1DE00006506}" {
+      Offset 0.82 0.55 2.29
+     }
+     Radius 0.6
+    }
+   }
+  }
+  VehicleAnimationComponent "{50B812962B17E60B}" {
+   AnimGraph "{F69E99A97BC62086}Assets/Vehicles/Wheeled/M998/workspaces/M997.agr"
+   AnimInstance "{EF6D5ADDBDE1A838}Assets/Vehicles/Wheeled/M998/workspaces/M997_vehicle.asi"
+   StartNode "VehicleMasterControl"
+   AnimInjection AnimationAttachmentInfo "{50B812961A339FD2}" {
+    AnimGraph "{F69E99A97BC62086}Assets/Vehicles/Wheeled/M998/workspaces/M997.agr"
+    AnimInstance "{3E1B9F266F041170}Assets/Vehicles/Wheeled/M998/workspaces/M997_player.asi"
+   }
+  }
+ }
+}

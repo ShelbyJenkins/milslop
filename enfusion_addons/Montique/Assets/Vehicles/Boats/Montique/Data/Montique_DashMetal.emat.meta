@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4E13B8E812E845AA}Assets/Vehicles/Boats/Montique/Data/Montique_DashMetal.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,1540 @@
+Vehicle : "{ADE1A1DE00000030}Prefabs/Vehicles/Boats/CBM_Boat_Base.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  SCR_VehicleSoundComponent "{55C2E66AD4EF2CA6}" {
+   Filenames + {
+    "{ADE1A1DE00006700}Sounds/Vehicles/Boats/Montique/Montique_Engine.acp" "{ADE1A1DE00006400}Sounds/Vehicles/Boats/Montique/Montique_Crashes.acp" "{C5C2F46ECAB7B1DB}Sounds/Vehicles/Wheeled/M923A1/Vehicles_M923A1_Horn.acp" "{1D5DCA291E5C5106}Sounds/Vehicles/Wheeled/Ural4320/Vehicles_Ural4320_Rain.acp"
+   }
+   SoundPoints {
+    SoundPointInfo FuelTank {
+     Offset -1 0.2 -3.2
+    }
+    SoundPointInfo Supplies {
+     Offset -0.75 0.8 -1.4
+    }
+    SoundPointInfo Engine {
+     Offset 0 0.05 -0.85
+    }
+    SoundPointInfo Propeller {
+     Offset 0 -0.471 -5.6711
+    }
+    SoundPointInfo Rain_Window_Front {
+     Offset 0.5 2.4 0.95
+    }
+    SoundPointInfo Horn {
+     Offset 0 3.2 -0.8
+    }
+   }
+  }
+  BaseLightManagerComponent "{51E210F17D2534F7}" {
+   LightSlots {
+    SCR_LightSlot "{80E3A6CAF57631B6}" : "{063B2D24469B8951}Prefabs/Vehicles/Helicopters/Mi8MT/Lights/SCR_LightSlot_Navigation_Red.conf" {
+     LightPositionInfo EntitySlotInfo s {
+      Offset -1.538 3.089 -0.158
+     }
+    }
+    SCR_LightSlot "{49AF3FB137EFAABF}" : "{A5096C9EA95B7DB8}Prefabs/Vehicles/Helicopters/Mi8MT/Lights/SCR_LightSlot_Navigation_Green.conf" {
+     LightPositionInfo EntitySlotInfo s {
+      Offset 1.515 3.089 -0.158
+     }
+    }
+    SCR_LightSlot "{85AB4D336F39BCC6}" : "{063B2D24469B8951}Prefabs/Vehicles/Helicopters/Mi8MT/Lights/SCR_LightSlot_Navigation_Red.conf" {
+     LightPositionInfo EntitySlotInfo s {
+      Offset -0.004 1.318 -6.77
+     }
+     LightPrefab "{ADE1A1DE00000284}Prefabs/Vehicles/Boats/Core/CBM_Light_AllRound_White.et"
+    }
+    SCR_LightSlot "{ADE1A1DE00006230}" : "{063B2D24469B8951}Prefabs/Vehicles/Helicopters/Mi8MT/Lights/SCR_LightSlot_Navigation_Red.conf" {
+     LightType SearchLight
+     LightPositionInfo EntitySlotInfo s {
+      Offset -0.004 1.318 -6.77
+     }
+     LightPrefab "{ADE1A1DE00000284}Prefabs/Vehicles/Boats/Core/CBM_Light_AllRound_White.et"
+    }
+    SCR_LightSlot "{B221AC1B96F196CA}" : "{50D459CD2CEC9DAD}Prefabs/Vehicles/Core/Lights/Light_Dashboard.conf" {
+     LightPositionInfo EntitySlotInfo "{51E2210D04212E5A}" {
+      Offset 0.6 1.9312 0.9578
+      Angles -30 180 0
+     }
+     LightPrefab "{C57033B6629A6490}Prefabs/Vehicles/Boats/Montique/Parts/Montique_DashLight.et"
+     LightRadiusOverride 1
+     LightConeAngleOverride 160
+    }
+   }
+   EmissiveSurfaceSlots {
+    EmissiveLightSurfaceSlot NavLenses {
+     Prefab "{ADE1A1DE00006205}Prefabs/Vehicles/Boats/Montique/Parts/Montique_NavLenses.et"
+     LightType 0x10 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{ADE1A1DE00006236}" {
+       ForLightType 16
+       EmissiveMultiplier 2
+       EmissiveColorTint 1 1 1 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot AnchorLightLens {
+     Prefab "{ADE1A1DE00006206}Prefabs/Vehicles/Boats/Montique/Parts/Montique_AnchorLightLens.et"
+     LightType 0x410 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{ADE1A1DE00006A03}" {
+       ForLightType 16
+       EmissiveMultiplier 2
+       EmissiveColorTint 1 1 1 1
+      }
+      SurfaceLightConfigItem "{ADE1A1DE00006238}" {
+       ForLightType 1024
+       EmissiveMultiplier 2
+       EmissiveColorTint 1 1 1 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot GaugeFaces {
+     Prefab "{ADE1A1DE00006208}Prefabs/Vehicles/Boats/Montique/Parts/Montique_GaugeFaces.et"
+     LightType 0x80 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{ADE1A1DE0000623A}" {
+       ForLightType 128
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 1 1 1
+      }
+     }
+    }
+   }
+   LightAction {
+    CBM_ExclusiveLightUserAction "{F9F8FFFAA3A909F4}" {
+     ParentContextList {
+      "light_navigation"
+     }
+     UIInfo SCR_ActionUIInfo "{12C777B9C1B9344F}" {
+      Name "#AR-UserAction_NavigationLights"
+      m_sIconName "veh_beam_light"
+     }
+     CanAggregate 1
+     m_eLightType Rear
+     m_bInteriorOnly 0
+     m_bPilotOnly 0
+     m_bPilotUncapableOverride 0
+     m_sBlockedByPilotText "#AR-UserAction_ControlledByPilot"
+     m_eExclusiveWith SearchLight
+    }
+    CBM_ExclusiveLightUserAction "{ADE1A1DE0000623C}" {
+     ParentContextList {
+      "light_anchor"
+     }
+     UIInfo SCR_ActionUIInfo "{ADE1A1DE0000623D}" {
+      Name "Anchor Light"
+      m_sIconName "veh_beam_light"
+     }
+     CanAggregate 1
+     "Sort Priority" 1
+     m_eLightType SearchLight
+     m_bInteriorOnly 0
+     m_bPilotOnly 0
+     m_bPilotUncapableOverride 0
+     m_sBlockedByPilotText "#AR-UserAction_ControlledByPilot"
+     m_eExclusiveWith Rear
+    }
+   }
+  }
+  CBM_DepthSounderComponent "{74F0BDD96CD053BE}" {
+   m_aMaterials {
+    "{9B8933C6C41B5DB4}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit0.emat" "{EF90389C6467542E}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit1.emat" "{29DFF3F9D56A5208}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit2.emat" "{53A0E929217F5636}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit3.emat" "{AEBB9F3C57BB5312}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit4.emat" "{CE92F6F0EE42532D}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit5.emat" "{36A0F52A60A9554B}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit6.emat" "{A4010B74C92D5F53}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit7.emat" "{881632510DA65393}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit8.emat" "{0724FB6168395338}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigit9.emat" "{89A374E838CB54F0}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigitDash.emat" "{418902CC9AE05F56}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigitBlank.emat"
+   }
+  }
+  CBM_EngineAirIntakeComponent "{DD265D36D6C78C13}" {
+   m_fSubmergedGrace 3
+  }
+  CBM_EngineAirIntakePointComponent "{A971E99A90A7849C}" {
+   m_vOffset -0.008 0.957 -0.258
+  }
+  CBM_EngineCompartmentComponent "{8E07A2084624079D}" {
+   m_vOffset 0 -0.1 -0.85
+   m_iSlot 1
+   m_sName "Engine compartment"
+   m_vHalfExtents 0.55 0.5 0.85
+   m_bOverrideOvertopHeight 1
+   m_fOvertopHeight 0.743
+  }
+  CBM_FloodingComponent "{43F1798A862B8D38}" {
+   m_Settings CBM_FloodingSettings "{07F93D8E1D07736B}" : "{ADE1A1DEF2000002}Configs/Flooding/CBM_FloodingDefaults.conf" {
+   }
+  }
+  CBM_HelmComponent "{ADE1A1DE00000110}" {
+   m_fArcadeSecondsToSpeed 4.2
+   m_fArcadeTurnScale 2
+   m_fMeasuredQuadraticDrag 0.0201
+   m_fMeasuredLinearDrag 0.00709
+   m_fMeasuredTurnRadius 11.5
+   m_TurnRadiusBySpeed CurveCubicSplineFloat "{4F1E4D9F793545CC}" {
+    Knots {
+     0 100
+    }
+    Values {
+     11.5 11.5
+    }
+   }
+   m_fRestYawRelief 0.75
+   m_fDriftResistance 0.5
+   m_fLockAngle 35
+   m_fCoastingRudder 0.004
+   m_fPropellerSpinUpSeconds 4
+   m_fPropellerSpinDownSeconds 2
+  }
+  CBM_HullCompartmentComponent "{1BEE984BA3750242}" {
+   m_vOffset 0 0.042 3.263
+   m_iSlot 0
+   m_sName "Bow"
+   m_vHalfExtents 1.7 0.74 2
+   m_fCapacityOverride 0.33
+   m_bOverrideOvertopHeight 1
+   m_fOvertopHeight 1.847
+  }
+  CBM_HullCompartmentComponent "{861EFB7C6B0D9D34}" {
+   m_vOffset 0 0.043 -2.738
+   m_iSlot 2
+   m_sName "Stern"
+   m_vHalfExtents 1.7 0.74 4
+   m_fCapacityOverride 0.67
+   m_bOverrideOvertopHeight 1
+   m_fOvertopHeight 1.347
+  }
+  CBM_HullWaterEffectsComponent "{ADE1A1DE00000064}" {
+   m_vSternPoint 0 0.244 -6.952
+   m_fWaterlineBeam 3.55
+   m_fWaterlineLength 12.48
+   m_fFullSpeed 21
+   m_fStartSpeed 1.71
+   m_aBowPoints {
+    CBM_BowPoint "{2D688DEDA3350F64}" {
+     m_vOffset -1.584 0.244 4.606
+     m_vSprayDirection -0.77 0.42 0.481
+    }
+    CBM_BowPoint "{334930288AFF3441}" {
+     m_vOffset 1.584 0.244 4.606
+     m_vSprayDirection 0.77 0.42 0.481
+    }
+   }
+   m_aSternPoints {
+    CBM_BowPoint "{61F5772F6EB4E113}" {
+     m_vOffset -1.772 0.244 -6.44
+     m_vSprayDirection -0.78 0.3 -0.21
+    }
+    CBM_BowPoint "{FF6E038469444EDE}" {
+     m_vOffset 1.772 0.244 -6.44
+     m_vSprayDirection 0.78 0.3 -0.21
+    }
+   }
+   m_sBowSpray "{0F7F744D657C5E1A}Particles/Boats/Montique/Montique_BowSpray.ptc"
+   m_fMistVelocityWeight 1
+   m_fMistSizeWeight 8
+   m_fMistSprayAngle 58
+   m_fMistSprayElevation 11
+   m_bFoamEnabled 1
+   m_sFoamTrail "{E1D768AA506D6F2D}Particles/Boats/Montique/Montique_Foam.ptc"
+   m_fFoamStartSpeed 0.107
+   m_aInteriorPoints {
+    CBM_InteriorPoint "{81CB318322EA5C88}" {
+     m_vPoint 0 0.64 -1.85
+    }
+    CBM_InteriorPoint "{73DA2EDC422ECF91}" {
+     m_vPoint 0 -0.08 0.77
+    }
+    CBM_InteriorPoint "{29AA4962FFD53811}" {
+     m_vPoint 0 -0.08 4.31
+    }
+   }
+   m_fBirthWeight 1.5
+   m_sThrustEffect "{0489C2A750E3183A}Particles/Boats/Montique/Montique_ThrustEffect.ptc"
+   m_vForwardThrustOffset 0.8 -0.527 0.5
+   m_vReverseThrustOffset 0.79 -0.527 -1.421
+   m_fThrustAngle 96
+   m_fThrustBirthFloor 95
+   m_fThrustSizeWeight 4
+   m_bSwirlEnabled 1
+   m_sSwirlEffect "{C5E339575982645E}Particles/Boats/Montique/Montique_PropSwirl.ptc"
+   m_fSwirlRadiusScale 0.9
+   m_vForwardSwirlOffset 0 0 -0.081
+   m_vReverseSwirlOffset 0 0 0.081
+   m_fSwirlBirthFloor 50
+  }
+  CBM_PaintComponent "{ADE1A1DE00006900}" {
+   m_PaintColor 0.44 0.401 0.396 1
+  }
+  CBM_ReserveBuoyancyComponent "{ADE1A1DE00000113}" {
+   Enabled 1
+   m_aStations {
+    CBM_ReserveStation "{ADE1A1DE00006600}" {
+     m_vWaterline 0 0.245 -6.6
+     m_fLength 0.654
+     m_fBeam 2.563
+     m_fFlare 1.571
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE00006601}" {
+     m_vWaterline 0 0.245 -6
+     m_fLength 0.6
+     m_fBeam 2.802
+     m_fFlare 1.501
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE00006602}" {
+     m_vWaterline 0 0.245 -5.4
+     m_fLength 0.6
+     m_fBeam 2.932
+     m_fFlare 1.53
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE00006603}" {
+     m_vWaterline 0 0.245 -4.8
+     m_fLength 0.6
+     m_fBeam 3.055
+     m_fFlare 1.516
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE00006604}" {
+     m_vWaterline 0 0.245 -4.2
+     m_fLength 0.6
+     m_fBeam 3.19
+     m_fFlare 1.481
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE00006605}" {
+     m_vWaterline 0 0.245 -3.6
+     m_fLength 0.6
+     m_fBeam 3.286
+     m_fFlare 1.45
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE00006606}" {
+     m_vWaterline 0 0.245 -3
+     m_fLength 0.6
+     m_fBeam 3.371
+     m_fFlare 1.442
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE00006607}" {
+     m_vWaterline 0 0.245 -2.4
+     m_fLength 0.6
+     m_fBeam 3.44
+     m_fFlare 1.415
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE00006608}" {
+     m_vWaterline 0 0.245 -1.8
+     m_fLength 0.6
+     m_fBeam 3.507
+     m_fFlare 1.404
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE00006609}" {
+     m_vWaterline 0 0.245 -1.2
+     m_fLength 0.6
+     m_fBeam 3.527
+     m_fFlare 1.409
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE0000660A}" {
+     m_vWaterline 0 0.245 -0.6
+     m_fLength 0.6
+     m_fBeam 3.543
+     m_fFlare 1.418
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE0000660B}" {
+     m_vWaterline 0 0.245 0
+     m_fLength 0.6
+     m_fBeam 3.494
+     m_fFlare 1.418
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE0000660C}" {
+     m_vWaterline 0 0.245 0.6
+     m_fLength 0.6
+     m_fBeam 3.432
+     m_fFlare 1.374
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE0000660D}" {
+     m_vWaterline 0 0.245 1.2
+     m_fLength 0.6
+     m_fBeam 3.382
+     m_fFlare 1.311
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE0000660E}" {
+     m_vWaterline 0 0.245 1.8
+     m_fLength 0.6
+     m_fBeam 3.317
+     m_fFlare 1.361
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE0000660F}" {
+     m_vWaterline 0 0.245 2.4
+     m_fLength 0.6
+     m_fBeam 3.176
+     m_fFlare 1.34
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE00006610}" {
+     m_vWaterline 0 0.245 3
+     m_fLength 0.6
+     m_fBeam 2.964
+     m_fFlare 1.315
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE00006611}" {
+     m_vWaterline 0 0.245 3.6
+     m_fLength 0.6
+     m_fBeam 2.659
+     m_fFlare 1.303
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE00006612}" {
+     m_vWaterline 0 0.245 4.2
+     m_fLength 0.6
+     m_fBeam 2.231
+     m_fFlare 1.26
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE00006613}" {
+     m_vWaterline 0 0.245 4.8
+     m_fLength 0.6
+     m_fBeam 1.537
+     m_fFlare 1.675
+     m_fFreeboard 0.398
+    }
+    CBM_ReserveStation "{ADE1A1DE00006614}" {
+     m_vWaterline 0 0.245 5.4
+     m_fLength 0.6
+     m_fBeam 0.568
+     m_fFlare 2.365
+     m_fFreeboard 0.398
+    }
+   }
+   m_fDisplacement 19.463
+   m_fGain 1
+   m_fWaterMotion 1
+  }
+  LadderComponent "{13BBAF40186F5681}" {
+   BottomFrontPositionInfo PointInfo "{EE56D696BB8F141D}" {
+    Offset -0.8 -0.44 -7.05
+   }
+   TopFrontPositionInfo LadderExitPointInfo "{E6A85DF42568A3AB}" {
+    Offset -0.8 1.227 -7.05
+    FinalTransform PointInfo "{49E6DABD8FA02C46}" {
+     Offset -0.8 0.62 -6
+    }
+   }
+   TopVariant WithHandles
+   LadderStepLength 0.333
+  }
+  LadderComponent "{76B6E183C12EF62C}" {
+   BottomFrontPositionInfo PointInfo "{506E03D45D91802E}" {
+    Offset -0.737 0.78 -2.252
+   }
+   TopFrontPositionInfo LadderExitPointInfo "{23E28C2559221489}" {
+    Offset -0.737 2.788 -2.252
+    FinalTransform PointInfo "{44750F79C81AA826}" {
+     Offset -0.737 2.79 -1.4
+    }
+   }
+   TopVariant WithHandles
+   LadderStepLength 0.333
+  }
+  MTQ_PennantComponent "{465926139471E70C}" {
+  }
+  MTQ_RudderComponent "{0A9E3EB67263972C}" {
+  }
+  MeshObject "{51DAA09FEFBFC0E7}" {
+   Object "{9D3CAE0F97C44D03}Assets/Vehicles/Boats/Montique/Montique_Collision.xob"
+  }
+  RigidBody "{51DAA09FECF52BBF}" {
+   Mass 20000
+   CenterOfMass 0 -0.282 0
+   LinearSleepingThreashold 0.1
+   AngularSleepingThreashold 0.1
+  }
+  SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
+   DoorInfoList {
+    CompartmentDoorInfo "{ADE1A1DE00000101}" {
+     EntryPositionInfo PointInfo "{ADE1A1DE00000102}" {
+      Offset 0.94 0.7 -1.05
+     }
+     AIEntryPositionInfo PointInfo "{AB13020ACFED4F2A}" {
+      Offset -4.5 1.4 -4
+     }
+     ExitPositionInfo PointInfo "{ADE1A1DE00000103}" {
+      Offset 0.94 0.7 -1.05
+     }
+    }
+    CompartmentDoorInfo "{ADE1A1DE00006530}" {
+     ContextName "corner_couch_aft_inboard_entry"
+     EntryPositionInfo PointInfo "{ADE1A1DE00006531}" {
+      Offset 0.3 0.7 -1.25
+     }
+     AIEntryPositionInfo PointInfo "{3B77AA17FC6249D1}" {
+      Offset -4.5 1.4 -4
+     }
+     ExitPositionInfo PointInfo "{ADE1A1DE00006532}" {
+      Offset 0.3 0.7 -1.25
+     }
+     GetInTeleport 1
+     GetOutTeleport 1
+     AccessibilitySettings CompartmentAccessibilityContext "{ADE1A1DE00006533}" : "{C6C8039240ECE494}Prefabs/Vehicles/Core/Configs/CompartmentAccess_base.conf" {
+      BBHalfExtents 0.5 0.4 0.005
+      TraceOffset 0 0.7 1
+     }
+    }
+    CompartmentDoorInfo "{ADE1A1DE00006534}" {
+     ContextName "corner_couch_port_turn_entry"
+     EntryPositionInfo PointInfo "{ADE1A1DE00006535}" {
+      Offset 0.1 0.7 -0.95
+     }
+     AIEntryPositionInfo PointInfo "{9E0A1A2BEE784132}" {
+      Offset -4.5 1.4 -4
+     }
+     ExitPositionInfo PointInfo "{ADE1A1DE00006536}" {
+      Offset 0.1 0.7 -0.95
+     }
+     GetInTeleport 1
+     GetOutTeleport 1
+     AccessibilitySettings CompartmentAccessibilityContext "{ADE1A1DE00006537}" : "{C6C8039240ECE494}Prefabs/Vehicles/Core/Configs/CompartmentAccess_base.conf" {
+      BBHalfExtents 0.5 0.4 0.005
+      TraceOffset 0 0.7 1
+     }
+    }
+    CompartmentDoorInfo "{ADE1A1DE00006538}" {
+     ContextName "corner_couch_port_return_entry"
+     EntryPositionInfo PointInfo "{ADE1A1DE00006539}" {
+      Offset 0.1 0.7 -0.5
+     }
+     AIEntryPositionInfo PointInfo "{C76F03BCAE4A48B6}" {
+      Offset -4.5 1.4 -4
+     }
+     ExitPositionInfo PointInfo "{ADE1A1DE0000653A}" {
+      Offset 0.1 0.7 -0.5
+     }
+     GetInTeleport 1
+     GetOutTeleport 1
+     AccessibilitySettings CompartmentAccessibilityContext "{ADE1A1DE0000653B}" : "{C6C8039240ECE494}Prefabs/Vehicles/Core/Configs/CompartmentAccess_base.conf" {
+      BBHalfExtents 0.5 0.4 0.005
+      TraceOffset 0 0.7 1
+     }
+    }
+   }
+   CompartmentSlots {
+    PilotCompartmentSlot PilotCompartment {
+     AdditionalActions {
+      CBM_RemoveCasualtyUserAction "{5D528254D8CE5491}" {
+       ParentContextList {
+        "helm_seat"
+       }
+      }
+      CBM_RemoveCasualtyUserAction "{61089D5E93B44D65}" {
+       ParentContextList {
+        "helm_door"
+       }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{A1CB25848A3D93A8}" {
+      Offset 0.94 1.535 -0.13
+     }
+    }
+    CargoCompartmentSlot CornerCouchPortTurn : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+      ParentContextList {
+       "corner_couch_port_turn_entry"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+      ParentContextList {
+       "corner_couch_port_turn"
+      }
+     }
+     SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+      ParentContextList {
+       "corner_couch_port_turn"
+      }
+     }
+     AdditionalActions {
+      CBM_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+       ParentContextList {
+        "corner_couch_port_turn"
+       }
+      }
+      CBM_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+       ParentContextList {
+        "corner_couch_port_turn_entry"
+       }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+      Offset -1.29 1.07 -0.9
+      Angles 0 90 0
+     }
+     SeatType 2
+     DoorInfoList {
+      2
+     }
+     ContextName "corner_couch_port_turn"
+    }
+    CargoCompartmentSlot CornerCouchAftInboard : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+      ParentContextList {
+       "corner_couch_aft_inboard_entry"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+      ParentContextList {
+       "corner_couch_aft_inboard"
+      }
+     }
+     SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+      ParentContextList {
+       "corner_couch_aft_inboard"
+      }
+     }
+     AdditionalActions {
+      CBM_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+       ParentContextList {
+        "corner_couch_aft_inboard"
+       }
+      }
+      CBM_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+       ParentContextList {
+        "corner_couch_aft_inboard_entry"
+       }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+      Offset -0.6 1.07 -1.592
+      Angles 0 0 0
+     }
+     SeatType 3
+     DoorInfoList {
+      1
+     }
+     ContextName "corner_couch_aft_inboard"
+    }
+    CargoCompartmentSlot CornerCouchPortReturn : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+      ParentContextList {
+       "corner_couch_port_return_entry"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+      ParentContextList {
+       "corner_couch_port_return"
+      }
+     }
+     SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+      ParentContextList {
+       "corner_couch_port_return"
+      }
+     }
+     AdditionalActions {
+      CBM_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+       ParentContextList {
+        "corner_couch_port_return"
+       }
+      }
+      CBM_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+       ParentContextList {
+        "corner_couch_port_return_entry"
+       }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+      Offset -1.29 1.07 -0.33
+      Angles 0 90 0
+     }
+     SeatType 3
+     DoorInfoList {
+      3
+     }
+     ContextName "corner_couch_port_return"
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Montique"
+    m_Image "{1A7768F9F5B448D0}UI/Textures/EditorPreviews/Vehicles/Boats/Montique/Montique.edds"
+   }
+  }
+  SCR_FuelConsumptionComponent "{512CC5B0F07DA8F9}" {
+   m_fFuelConsumption 30
+  }
+  SCR_FuelManagerComponent "{5622A70CD78A9E2C}" {
+   FuelNodes {
+    SCR_FuelNode "{5622A70CD4036C5A}" {
+     MaxFuel 800
+     m_fInitialFuelTankState 800
+    }
+   }
+  }
+  SCR_ImpactEffectComponent "{5EFCAAC9739EAE6E}" {
+   m_iEffectMagnitude 0
+   m_bCBM_HardStopsOnly 1
+  }
+  SCR_UniversalInventoryStorageComponent "{86A1ED772AB235C7}" : "{3D4D6B80EF015627}Prefabs/Vehicles/Core/Components/Vehicle_UniInvStorage_base.ct" {
+   MaxCumulativeVolume 120000
+   MaxItemSize 50 200 50
+   MultiSlots {
+    MultiSlotConfiguration "{5006A7B71FE9B95A}" {
+     SlotTemplate InventoryStorageSlot Bandages {
+      Prefab "{A81F501D3EF6F38E}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_US_01.et"
+     }
+     NumSlots 2
+    }
+    MultiSlotConfiguration "{8469FEA4EF635D10}" {
+     SlotTemplate InventoryStorageSlot Flares {
+      Prefab "{756231FF84F158A4}Prefabs/Weapons/Flares/FlareStarParachute_M126A1_red.et"
+     }
+     NumSlots 2
+    }
+    MultiSlotConfiguration "{724CAC72058F9D1F}" {
+     SlotTemplate InventoryStorageSlot Wrench {
+      Prefab "{33B2DFDCD0EBA3DB}Prefabs/Items/Equipment/Kits/RepairKit_01/RepairKit_01_wrench.et"
+     }
+     NumSlots 1
+    }
+   }
+   m_fMaxWeight 800
+  }
+  SCR_VehicleBuoyancyComponent "{5ECC936F0C77E390}" {
+   BuoyancyApplyDistanceScale 0.859
+   BuoyancyDepthOffset 1
+   HydrodynamicScaleLinear 4 4 0.964
+   HydrodynamicScaleAngular 1.8 0.6 1.2
+   BoundingBoxScale 0.607 0.3 0.85
+   BoundingBoxOffset 0.001 -0.282 -0.02
+   ThurstForward 0.78
+   ThurstReverse 0.338
+   ThurstSteering 0.236
+  }
+  SCR_VehicleCameraDataComponent "{216DA82C75CDD94B}" {
+   m_fDist_Max 36
+   m_fDist_Min 9
+   m_fDist_Desired 18
+   m_pPivot PointInfo "{6238F969181C2A2A}" {
+    Offset 0 2.6 -1
+   }
+  }
+  SCR_WheeledDamageManagerComponent "{141326E9FD94FE40}" {
+   "Additional hit zones" {
+    CBM_HullHitZone Hull {
+     HZDefault 1
+     MaxHealth 8000
+     DamageReduction 0
+     DamageThreshold 0.1
+     "Kinetic multiplier" 1
+     "Fragmentation multiplier" 0
+     "Explosive multiplier" 0.33
+     m_pDestructionHandler SCR_DestructionBaseHandler "{5584C42C773FDFBF}" {
+      m_sWreckModel "{9D3CAE0F97C44D03}Assets/Vehicles/Boats/Montique/Montique_Collision.xob"
+      m_iWreckDelay 250
+     }
+     m_sDestructionParticle "{3528DFF4EE2BBD7C}Particles/Vehicle/Vehicle_explosion_medium_01.ptc"
+     m_eHitZoneGroup HULL
+     m_fExplosiveReduction 10
+     m_fExplosiveThreshold 2
+    }
+    CBM_CompartmentEngineHitZone Engine_01 : "{ADE1A1DEF5000001}Configs/Damage/CBM_EngineHitZone.conf" {
+     ColliderNames {
+      "UBX_FG_Engine_01"
+     }
+     MaxHealth 2000
+     m_iCompartmentSlot 1
+    }
+   }
+   m_fVehicleDestroyDamage 6000
+  }
+  VehicleWheeledSimulation "{731B26FCA2F19855}" {
+   Simulation Wheeled "{4D8B26DEA5F25978}" {
+    Axles {
+     Axle "{4D8B26DF957A8E1C}" {
+      WheelPositions {
+       WheelPosition Wheel_L01 {
+        Offset 0 -0.006 0
+       }
+       WheelPosition Wheel_R01 {
+        Offset 0 -0.006 0
+       }
+      }
+     }
+     Axle "{4D8B26DF8CF2F3D8}" {
+      WheelPositions {
+       WheelPosition Wheel_L02 {
+        Offset 0 -0.006 0
+       }
+       WheelPosition Wheel_R02 {
+        Offset 0 -0.006 0
+       }
+      }
+     }
+    }
+   }
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    EntitySlotInfo DepthDigit0 {
+     Offset 1.318 1.49 0.7663
+     Prefab "{CE73FEF747315B94}Prefabs/Components/Helm/CBM_DepthDigit.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo DepthDigit1 {
+     Offset 1.357 1.49 0.7663
+     Prefab "{CE73FEF747315B94}Prefabs/Components/Helm/CBM_DepthDigit.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo DepthDigit2 {
+     Offset 1.416 1.49 0.7663
+     Prefab "{CE73FEF747315B94}Prefabs/Components/Helm/CBM_DepthDigit.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo HullVisual {
+     Prefab "{F83DD2504BB13809}Prefabs/Vehicles/Boats/Montique/Parts/Montique_HullVisual.et"
+    }
+    EntitySlotInfo WaterErase {
+     Prefab "{ADE1A1DE00006302}Prefabs/Vehicles/Boats/Montique/Parts/Montique_WaterErase.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CabinDoor {
+     Offset 1.095 0.605 -1.96
+     Prefab "{C865BD9D443E3542}Prefabs/Vehicles/Boats/Montique/Parts/Montique_CabinDoor.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CompanionwayHatch {
+     Offset -0.425 1.858 3.405
+     Angles -90 0 0
+     Prefab "{ADE1A1DE00006320}Prefabs/Vehicles/Boats/Montique/Parts/Montique_CompanionwayHatch.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo SteeringWheel {
+     Offset 0.94 1.95 0.45
+     Prefab "{522EF539A629497D}Prefabs/Vehicles/Boats/Montique/Parts/Montique_SteeringWheel.et"
+    }
+    EntitySlotInfo SwitchBank {
+     Offset 0.5098 1.1435 0.82
+     Prefab "{A9049C0AC1FB8D94}Prefabs/Vehicles/Boats/Montique/Parts/Montique_HelmSwitchBank7.et"
+    }
+    EntitySlotInfo RockerDeckLight {
+     Offset 0.6118 1.1235 0.794
+     Prefab "{BDE4CF93CD2835A6}Prefabs/Vehicles/Boats/Montique/Parts/Montique_HelmRocker_DeckLight.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo RockerNavigation {
+     Offset 0.4418 1.1235 0.794
+     Prefab "{546A3179E0069F9F}Prefabs/Vehicles/Boats/Montique/Parts/Montique_HelmRocker_Navigation.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo RockerAnchor {
+     Offset 0.4078 1.1235 0.794
+     Prefab "{EEEC0C8858C3AEC5}Prefabs/Vehicles/Boats/Montique/Parts/Montique_HelmRocker_Anchor.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo FuelNeedle {
+     Offset 0.4 1.82344 0.96738
+     Angles 23.9625 0 0
+     Prefab "{D9E839C90D66543C}Prefabs/Vehicles/Boats/Montique/Parts/Montique_FuelNeedle.et"
+    }
+    EntitySlotInfo RpmNeedle {
+     Offset 0.7 1.82344 0.96738
+     Angles 23.9625 0 0
+     Prefab "{E360A555CD7159B5}Prefabs/Vehicles/Boats/Montique/Parts/Montique_RpmNeedle.et"
+    }
+    EntitySlotInfo FuelHousing {
+     Offset 0.4 1.8207 0.9686
+     Angles 23.9625 0 0
+     Prefab "{7C59DCD963AB5B28}Prefabs/Vehicles/Boats/Montique/Parts/MTQ_FabCompass_Housing.et"
+    }
+    EntitySlotInfo RpmHousing {
+     Offset 0.7 1.8207 0.9686
+     Angles 23.9625 0 0
+     Prefab "{7C59DCD963AB5B28}Prefabs/Vehicles/Boats/Montique/Parts/MTQ_FabCompass_Housing.et"
+    }
+    EntitySlotInfo CompassHousing {
+     Offset 1.3214 1.8207 0.9686
+     Angles 23.9625 0 0
+     Prefab "{7C59DCD963AB5B28}Prefabs/Vehicles/Boats/Montique/Parts/MTQ_FabCompass_Housing.et"
+    }
+    EntitySlotInfo CompassCard {
+     Offset 1.3214 1.8207 0.9686
+     Angles 23.9625 0 0
+     Prefab "{FF25DDB5A4D5B851}Prefabs/Vehicles/Boats/Montique/Parts/MTQ_FabCompass_Card.et"
+    }
+    EntitySlotInfo CompassNeedle {
+     Offset 1.3214 1.8207 0.9686
+     Angles 23.9625 0 0
+     Prefab "{495DF51EFC710D83}Prefabs/Vehicles/Boats/Montique/Parts/MTQ_FabCompass_Needle.et"
+    }
+    RegisteringComponentSlotInfo SpotlightWall {
+     Offset 0 4.107 0.27
+     Prefab "{7B0C3B532A7E31A6}Prefabs/Vehicles/Boats/Montique/Parts/Montique_Spotlight_Wall.et"
+     RegisterActions 1
+     RegisterDamage 1
+     RegisterControllers 1
+     RegisterWeapons 1
+     RegisterCompartments 1
+    }
+    RegisteringComponentSlotInfo SpotlightRoof {
+     Offset 1.1 4.095 -1.82
+     Angles 0 180 0
+     Prefab "{91288DC7F68C0CCC}Prefabs/Vehicles/Boats/Montique/Parts/Montique_Spotlight_Roof.et"
+     RegisterActions 1
+     RegisterDamage 1
+     RegisterControllers 1
+     RegisterWeapons 1
+     RegisterCompartments 1
+    }
+    EntitySlotInfo RockerSpotlightWall {
+     Offset 0.5098 1.1235 0.794
+     Prefab "{B9568BAEB3EB8D16}Prefabs/Vehicles/Boats/Montique/Parts/Montique_HelmRocker_SpotWall.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo RockerSpotlightRoof {
+     Offset 0.5438 1.1235 0.794
+     Prefab "{C141DA7C7786E334}Prefabs/Vehicles/Boats/Montique/Parts/Montique_HelmRocker_SpotRoof.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo RockerCabinLights {
+     Offset 0.5778 1.1235 0.794
+     Prefab "{ADE1A1DE00006226}Prefabs/Vehicles/Boats/Montique/Parts/Montique_HelmRocker_CabinLights.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo RockerAnchorLight {
+     Offset 0.4758 1.1235 0.794
+     Prefab "{ADE1A1DE00006227}Prefabs/Vehicles/Boats/Montique/Parts/Montique_HelmRocker_AnchorLight.et"
+     DisablePhysicsInteraction 1
+    }
+    RegisteringComponentSlotInfo DeckLight {
+     Offset 0 8.171 -3.568
+     Prefab "{ADE1A1DE00006250}Prefabs/Vehicles/Boats/Montique/Parts/Montique_DeckLight.et"
+     RegisterActions 1
+    }
+    RegisteringComponentSlotInfo CabinLights {
+     Prefab "{ADE1A1DE0000625A}Prefabs/Vehicles/Boats/Montique/Parts/Montique_CabinLights.et"
+     RegisterActions 1
+    }
+    RegisteringComponentSlotInfo LowerBunk {
+     Prefab "{ADE1A1DE00006500}Prefabs/Vehicles/Boats/Montique/Parts/Montique_Bunk.et"
+     RegisterActions 1
+     RegisterCompartments 1
+    }
+    EntitySlotInfo Pennant {
+     Offset 0 9.09 -2.2475
+     Prefab "{992E60A81230165E}Prefabs/Vehicles/Boats/Montique/Parts/Montique_Pennant.et"
+    }
+    EntitySlotInfo ChartLamp {
+     Offset 1.6735 1.6631 -1.2548
+     Prefab "{ADE1A1DE00000537}Prefabs/Vehicles/Boats/Montique/Parts/Montique_ChartLamp.et"
+    }
+    EntitySlotInfo IgnitionSwitch {
+     Offset 0.76 1.1435 0.82
+     Prefab "{10BCDB3BE9B54D08}Prefabs/Vehicles/Boats/Montique/Parts/Montique_IgnitionSwitch.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo KeyFloat {
+     Offset 0.76 1.1412 0.785
+     Prefab "{3E55C17293ADD437}Prefabs/Vehicles/Boats/Montique/Parts/Montique_KeyFloat.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo SwimLadder {
+     Offset -0.8 1.227 -7.05
+     Angles 0 180 0
+     Prefab "{C1E3C684EB12E24A}Prefabs/Vehicles/Boats/Montique/Parts/Montique_SwimLadder.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo Propeller {
+     Offset 0 -0.471 -5.6711
+     Angles 0 -90 -4.712
+     Prefab "{2A0FCA24C254D056}Prefabs/Vehicles/Boats/Montique/Parts/Montique_Propeller.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo Rudder {
+     Offset 0 -0.4396 -6.3721
+     Prefab "{966AE1FAD3F99A00}Prefabs/Vehicles/Boats/Montique/Parts/Montique_Rudder.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo Screw {
+     Offset 0 -0.471 -5.6711
+     Prefab "{4DA9E855C7A658FB}Prefabs/Vehicles/Boats/Montique/Parts/Montique_Screw.et"
+    }
+    RegisteringComponentSlotInfo WindowAftPort {
+     Prefab "{D0B15537D92A6746}Prefabs/Vehicles/Boats/Montique/Parts/Windows/Montique_Window_AftPort.et"
+     DeactivatePhysicsOnAtaching 1
+     RegisterDamage 1
+    }
+    RegisteringComponentSlotInfo WindowPortAft {
+     Prefab "{3D105EB1035501A2}Prefabs/Vehicles/Boats/Montique/Parts/Windows/Montique_Window_PortAft.et"
+     DeactivatePhysicsOnAtaching 1
+     RegisterDamage 1
+    }
+    RegisteringComponentSlotInfo WindowPortForward {
+     Prefab "{77638C88453C6E5B}Prefabs/Vehicles/Boats/Montique/Parts/Windows/Montique_Window_PortForward.et"
+     DeactivatePhysicsOnAtaching 1
+     RegisterDamage 1
+    }
+    RegisteringComponentSlotInfo WindowPortMiddle {
+     Prefab "{511831242D4AB7DC}Prefabs/Vehicles/Boats/Montique/Parts/Windows/Montique_Window_PortMiddle.et"
+     DeactivatePhysicsOnAtaching 1
+     RegisterDamage 1
+    }
+    RegisteringComponentSlotInfo WindowPortholePortAft {
+     Prefab "{B8FF052AE03CF186}Prefabs/Vehicles/Boats/Montique/Parts/Windows/Montique_Window_PortholePortAft.et"
+     DeactivatePhysicsOnAtaching 1
+     RegisterDamage 1
+    }
+    RegisteringComponentSlotInfo WindowPortholePortForward {
+     Prefab "{F99D77D3DFC151AB}Prefabs/Vehicles/Boats/Montique/Parts/Windows/Montique_Window_PortholePortForward.et"
+     DeactivatePhysicsOnAtaching 1
+     RegisterDamage 1
+    }
+    RegisteringComponentSlotInfo WindowPortholeStarboardAft {
+     Prefab "{5AA294CBAB572013}Prefabs/Vehicles/Boats/Montique/Parts/Windows/Montique_Window_PortholeStarboardAft.et"
+     DeactivatePhysicsOnAtaching 1
+     RegisterDamage 1
+    }
+    RegisteringComponentSlotInfo WindowPortholeStarboardForward {
+     Prefab "{D593E1320CE8BB5E}Prefabs/Vehicles/Boats/Montique/Parts/Windows/Montique_Window_PortholeStarboardForward.et"
+     DeactivatePhysicsOnAtaching 1
+     RegisterDamage 1
+    }
+    RegisteringComponentSlotInfo WindowStarboardAft {
+     Prefab "{8FA6CF52C4FEE6DB}Prefabs/Vehicles/Boats/Montique/Parts/Windows/Montique_Window_StarboardAft.et"
+     DeactivatePhysicsOnAtaching 1
+     RegisterDamage 1
+    }
+    RegisteringComponentSlotInfo WindowStarboardForward {
+     Prefab "{9684F4D91022D9CC}Prefabs/Vehicles/Boats/Montique/Parts/Windows/Montique_Window_StarboardForward.et"
+     DeactivatePhysicsOnAtaching 1
+     RegisterDamage 1
+    }
+    RegisteringComponentSlotInfo WindowStarboardMiddle {
+     Prefab "{12F83F719200EA62}Prefabs/Vehicles/Boats/Montique/Parts/Windows/Montique_Window_StarboardMiddle.et"
+     DeactivatePhysicsOnAtaching 1
+     RegisterDamage 1
+    }
+    RegisteringComponentSlotInfo WindowWindshieldPort {
+     Prefab "{AD4A8E2C79DAF016}Prefabs/Vehicles/Boats/Montique/Parts/Windows/Montique_Window_WindshieldPort.et"
+     DeactivatePhysicsOnAtaching 1
+     RegisterDamage 1
+    }
+    RegisteringComponentSlotInfo WindowWindshieldStarboard {
+     Prefab "{BA866086902B4524}Prefabs/Vehicles/Boats/Montique/Parts/Windows/Montique_Window_WindshieldStarboard.et"
+     DeactivatePhysicsOnAtaching 1
+     RegisterDamage 1
+    }
+    EntitySlotInfo CBM_WheelhouseVolumes {
+     Offset 0 1.7 -0.6
+     Prefab "{C6C71E57A33840DC}Prefabs/Vehicles/Boats/Montique/Parts/Montique_WheelhouseVolumes.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CBM_LowerCabinVolumes {
+     Offset -0.3 0.9 2.6
+     Prefab "{579B372707483D4F}Prefabs/Vehicles/Boats/Montique/Parts/Montique_LowerCabinVolumes.et"
+     DisablePhysicsInteraction 1
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   ActionContexts {
+    UserActionContext "{ADE1A1DE00000104}" {
+     Position PointInfo "{ADE1A1DE00000105}" {
+      Offset 0.94 1.55 0.62
+      Angles 30 195 0
+     }
+     Radius 0.25
+     Height 0
+     Omnidirectional 0
+     VisibilityAngle 52
+     LineOfSightCheck 1
+    }
+    UserActionContext "{ADE1A1DE00000107}" {
+     Position PointInfo "{ADE1A1DE00000108}" {
+      Offset 0.94 1.58 -0.0852
+     }
+     Height 1.6
+     LineOfSightCheck 1
+    }
+    UserActionContext "{CB51CC8255D96836}" {
+     ContextName "corner_couch_port_turn"
+     Position PointInfo "{A44F65BB3A1D66DB}" {
+      Offset -1.29 1.25 -0.9
+     }
+     Radius 0.9
+     Height 1.6
+    }
+    UserActionContext "{DD226E50A21F99B5}" {
+     ContextName "corner_couch_aft_inboard"
+     Position PointInfo "{EF383922A13B521D}" {
+      Offset -0.6 1.25 -1.592
+     }
+     Radius 0.9
+     Height 1.6
+    }
+    UserActionContext "{C659B5C4E305D76A}" {
+     ContextName "corner_couch_port_return"
+     Position PointInfo "{4F9E2D692792ED0C}" {
+      Offset -1.29 1.25 -0.33
+     }
+     Radius 0.9
+     Height 1.6
+    }
+    UserActionContext "{ADE1A1DE00006510}" {
+     ContextName "corner_couch_aft_inboard_entry"
+     Position PointInfo "{ADE1A1DE00006511}" {
+      Offset -0.62 1.35 -1.45
+      Angles 45 15 0
+     }
+     Radius 0.3
+     Omnidirectional 0
+     VisibilityAngle 45
+     LineOfSightCheck 1
+    }
+    UserActionContext "{ADE1A1DE00006512}" {
+     ContextName "corner_couch_port_turn_entry"
+     Position PointInfo "{ADE1A1DE00006513}" {
+      Offset -1.25 1.35 -0.9
+      Angles 45 60 0
+     }
+     Radius 0.3
+     Omnidirectional 0
+     VisibilityAngle 38
+     LineOfSightCheck 1
+    }
+    UserActionContext "{ADE1A1DE00006514}" {
+     ContextName "corner_couch_port_return_entry"
+     Position PointInfo "{ADE1A1DE00006515}" {
+      Offset -1.25 1.35 -0.33
+      Angles 30 90 0
+     }
+     Radius 0.3
+     Omnidirectional 0
+     VisibilityAngle 32
+     LineOfSightCheck 1
+    }
+    UserActionContext "{ADE1A1DE00006C00}" {
+     ContextName "lower_bunk_entry"
+     Position PointInfo "{ADE1A1DE00006C01}" {
+      Offset 0.85 0.6 2.2
+      Angles 45 -90 0
+     }
+     Radius 0.35
+     Omnidirectional 0
+     VisibilityAngle 38
+     LineOfSightCheck 1
+    }
+    UserActionContext "{7421BED9704D486B}" {
+     UIInfo SCR_ActionContextUIInfo "{7659131640E74F12}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+     }
+     ContextName "light_decklamp"
+     Position PointInfo "{A9D5AD40A00C5CD7}" {
+      Offset 0.7182 1.1235 0.7864
+      Angles 0 180 0
+     }
+     Omnidirectional 0
+     VisibilityAngle 120
+    }
+    UserActionContext "{50F5C6249472197E}" {
+     UIInfo SCR_ActionContextUIInfo "{9AC5609A53D74DEE}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+     }
+     ContextName "light_navigation"
+     Position PointInfo "{E9223C54F56471FF}" {
+      Offset 0.4251 1.1235 0.7864
+      Angles 0 180 0
+     }
+     Omnidirectional 0
+     VisibilityAngle 120
+    }
+    UserActionContext "{42E5DC38FAA3503B}" {
+     UIInfo SCR_ActionContextUIInfo "{1F625F521EFF403A}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+      Name "Bow anchor"
+     }
+     ContextName "anchor_winch"
+     Position PointInfo "{5B82521F5AF51576}" {
+      Offset 0.3406 1.1235 0.7864
+      Angles 0 180 0
+     }
+     Omnidirectional 0
+     VisibilityAngle 120
+    }
+    UserActionContext "{68086DD482C41606}" {
+     ContextName "stern_ladder_bottom"
+     Position PointInfo "{6319933B93EFBE8B}" {
+      Offset -0.8 0.1 -7.275
+     }
+     Radius 0.8
+     VisibilityAngle 85
+    }
+    UserActionContext "{39E290ECF875F090}" {
+     ContextName "roof_ladder_bottom"
+     Position PointInfo "{00EAD5EF4526F99D}" {
+      Offset -0.737 1.4 -2.45
+     }
+     Radius 0.6
+     VisibilityAngle 85
+    }
+    UserActionContext "{2DF5A07B9BADB289}" {
+     ContextName "roof_ladder_top"
+     Position PointInfo "{0A2CFF7E148B2476}" {
+      Offset -0.737 3.2 -2
+     }
+     Radius 0.5
+     Omnidirectional 1
+    }
+    UserActionContext "{CE16907B74CB7057}" {
+     UIInfo SCR_ActionContextUIInfo "{EA206655516F25EF}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+     }
+     ContextName "light_spotlight_wall"
+     Position PointInfo "{9649E1C8458272F1}" {
+      Offset 0.5484 1.1235 0.7864
+      Angles 0 180 0
+     }
+     Omnidirectional 0
+     VisibilityAngle 120
+    }
+    UserActionContext "{936E9D032CBE2674}" {
+     UIInfo SCR_ActionContextUIInfo "{6020CB5732356812}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+     }
+     ContextName "light_spotlight_roof"
+     Position PointInfo "{E32C3D947F3B7C8D}" {
+      Offset 0.6253 1.1235 0.7864
+      Angles 0 180 0
+     }
+     Omnidirectional 0
+     VisibilityAngle 120
+    }
+    UserActionContext "{ADE1A1DE00006240}" {
+     UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00006241}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+     }
+     ContextName "light_cabin"
+     Position PointInfo "{ADE1A1DE00006242}" {
+      Offset 0.6819 1.1235 0.7864
+      Angles 0 180 0
+     }
+     Omnidirectional 0
+     VisibilityAngle 120
+    }
+    UserActionContext "{ADE1A1DE00006243}" {
+     UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00006244}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+     }
+     ContextName "light_anchor"
+     Position PointInfo "{ADE1A1DE00006245}" {
+      Offset 0.474 1.1235 0.7864
+      Angles 0 180 0
+     }
+     Omnidirectional 0
+     VisibilityAngle 120
+    }
+    UserActionContext "{70FA73EF9399F2C1}" {
+     UIInfo SCR_ActionContextUIInfo "{9BE076E5F2CCF044}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+     }
+     ContextName "storage"
+     Position PointInfo "{A232779A2F2A3B67}" {
+      Offset -0.75 0.815 -1.28
+     }
+     Radius 0.3
+     Omnidirectional 0
+     VisibilityAngle 120
+    }
+    UserActionContext "{FCCA1EE64EE7CCD9}" {
+     UIInfo SCR_ActionContextUIInfo "{E1C13E849BF42DB4}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+     }
+     ContextName "fuel_cap"
+     Position PointInfo "{A6B3AE781185BFE1}" {
+      Offset 0.1 1 -6.15
+     }
+     Radius 0.5
+    }
+    UserActionContext "{0337110591E8BFDE}" {
+     UIInfo SCR_ActionContextUIInfo "{B6A415EBBAAF5120}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+      Name "Hull"
+      m_sIconName "repair"
+     }
+     ContextName "repair_hull"
+     Position PointInfo "{53D605C5253F44D2}" {
+      Offset 0 0.07 2.2
+     }
+     Radius 0.35
+     Omnidirectional 1
+    }
+    UserActionContext "{D4C8267DC8D9311C}" {
+     UIInfo SCR_ActionContextUIInfo "{00ABCA8E515BEE23}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+      Name "Engine compartment"
+      m_sIconName "repair"
+     }
+     ContextName "repair_engine_compartment"
+     Position PointInfo "{FC88EBEED83AB4A8}" {
+      Offset 0 0.7 -0.225
+     }
+     Radius 0.35
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    SCR_RefuelAtSupportStationAction "{5B02B547EDCF6F99}" {
+     VisibilityRange 2.5
+    }
+    SCR_LadderUserAction "{6D3B3D4FDABC775A}" {
+     ParentContextList {
+      "stern_ladder_bottom"
+     }
+     UIInfo UIInfo "{D857B98E1841F127}" {
+      Name "#AR-UserAction_ClimbLadder"
+     }
+     m_iLadderComponentIndex 0
+    }
+    SCR_LadderUserAction "{D4EE3CE9D0203212}" {
+     ParentContextList {
+      "roof_ladder_bottom" "roof_ladder_top"
+     }
+     UIInfo UIInfo "{2B2FBF6618C005F0}" {
+      Name "#AR-UserAction_ClimbLadder"
+     }
+     m_iLadderComponentIndex 1
+    }
+    PM_LowerAnchorAction "{F46D1A1E4F5DE6D6}" : "{8BEE744EF5DA425C}Configs/Actions/Mooring/CBM_LowerAnchor.conf" {
+     ParentContextList {
+      "anchor_winch"
+     }
+     m_eShownInVehicleState IGNORE
+     m_sAnchorId "bow"
+    }
+    PM_WeighAnchorAction "{6D2FAF0E223662CB}" : "{E7F47CE8108E46A1}Configs/Actions/Mooring/CBM_WeighAnchor.conf" {
+     ParentContextList {
+      "anchor_winch"
+     }
+     m_eShownInVehicleState IGNORE
+     m_sAnchorId "bow"
+    }
+    CBM_RepairAtSeaAction "{1B722A65041F9EB4}" : "{E589495887384951}Configs/Actions/SupportStationActions/Repair/Hull/Repair_Hull.conf" {
+     ParentContextList {
+      "repair_hull"
+     }
+     m_fAtSeaHealthCeiling 0.8
+     m_sAtSeaLimitReason "Wrench repair stops at 80% health; use a placed repair station."
+    }
+    CBM_RepairAtSeaAction "{663499EE2A9B65D5}" : "{6D2371E1DD804BA2}Configs/Actions/SupportStationActions/Repair/Engine/Repair_Engine.conf" {
+     ParentContextList {
+      "repair_engine_compartment"
+     }
+     m_fAtSeaHealthCeiling 0.8
+     m_fAtSeaHealPerUse 100
+     m_sAtSeaLimitReason "Wrench repair stops at 80% health; use a placed repair station."
+    }
+    SCR_OpenVehicleStorageAction "{3B3E073319968F3F}" : "{4758882BA3638A5D}Prefabs/Vehicles/Core/Configs/Actions/OpenVehicleStorageAction.conf" {
+     ParentContextList {
+      "storage"
+     }
+    }
+   }
+  }
+  VehicleAnimationComponent "{50B803EAA459B0AF}" {
+   AnimGraph "{A270F08F211EF378}Assets/Vehicles/Wheeled/M923A1/workspaces/M923A1.agr"
+   AnimInstance "{CEB3A5D28295FF9F}Assets/Vehicles/Wheeled/M923A1/workspaces/M923A1_vehicle.asi"
+   StartNode "VehicleMasterControl"
+   AnimInjection AnimationAttachmentInfo "{50B803EA8AD25BC8}" {
+    AnimGraph "{A270F08F211EF378}Assets/Vehicles/Wheeled/M923A1/workspaces/M923A1.agr"
+    AnimInstance "{B9429978D9B22BE4}Assets/Vehicles/Wheeled/M923A1/workspaces/M923A1_player.asi"
+   }
+  }
+ }
+ coords 1300 -0.244 7500
+ angles 0 90 0
+ {
+  $grp GenericEntity : "{AC48C2AB0D674B93}Prefabs/Mooring/PM_MooringAnchor_BrownRope.et" {
+   Montique_Mooring_ForwardPort {
+    ID "01EB083FC72B497E"
+    components {
+     PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+      m_sLineLabel "port forward"
+      m_fMooredLength 1
+      m_TieOffWrap PM_TieOffWrapSettings "{9543A0C6EF862B17}" {
+       m_bEnabled 1
+       m_vOffset 0 0.005 0
+       m_vAngles 90 0 0
+       m_vScale 1.4 1.1 1.6
+      }
+     }
+    }
+    coords -1.948 1.38 1.969
+   }
+   Montique_Mooring_AftPort {
+    ID "05181419BBD54E10"
+    components {
+     PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+      m_sLineLabel "port aft"
+      m_fMooredLength 1
+      m_TieOffWrap PM_TieOffWrapSettings "{9543A0C6EF862B17}" {
+       m_bEnabled 1
+       m_vOffset 0 0.005 0
+       m_vAngles 90 0 0
+       m_vScale 1.4 1.1 1.6
+      }
+     }
+    }
+    coords -1.902 1.242 -3.077
+   }
+   Montique_Mooring_SternStarboard {
+    ID "0E40078F0ECF475E"
+    components {
+     PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+      m_sLineLabel "starboard stern"
+      m_fMooredLength 1
+      m_TieOffWrap PM_TieOffWrapSettings "{9543A0C6EF862B17}" {
+       m_bEnabled 1
+       m_vOffset 0 0.005 0
+       m_vScale 1.4 1.1 1.6
+      }
+     }
+    }
+    coords 1.367 1.246 -6.537
+   }
+   Montique_Mooring_ForwardStarboard {
+    ID "B325CDEEAE034590"
+    components {
+     PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+      m_sLineLabel "starboard forward"
+      m_fMooredLength 1
+      m_TieOffWrap PM_TieOffWrapSettings "{9543A0C6EF862B17}" {
+       m_bEnabled 1
+       m_vOffset 0 0.005 0
+       m_vAngles 90 0 0
+       m_vScale 1.4 1.1 1.6
+      }
+     }
+    }
+    coords 1.948 1.38 1.969
+   }
+   Montique_Mooring_AftStarboard {
+    ID "CF509615964F4114"
+    components {
+     PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+      m_sLineLabel "starboard aft"
+      m_fMooredLength 1
+      m_TieOffWrap PM_TieOffWrapSettings "{9543A0C6EF862B17}" {
+       m_bEnabled 1
+       m_vOffset 0 0.005 0
+       m_vAngles 90 0 0
+       m_vScale 1.4 1.1 1.6
+      }
+     }
+    }
+    coords 1.902 1.242 -3.077
+   }
+   Montique_Mooring_SternPort {
+    ID "EE828E8238CB7D30"
+    components {
+     PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+      m_sLineLabel "port stern"
+      m_fMooredLength 1
+      m_TieOffWrap PM_TieOffWrapSettings "{9543A0C6EF862B17}" {
+       m_bEnabled 1
+       m_vOffset 0 0.005 0
+       m_vScale 1.4 1.1 1.6
+      }
+     }
+    }
+    coords -1.37 1.246 -6.537
+   }
+  }
+  GenericEntity Montique_Anchor_Bow : "{ADE1A1DEF6000020}Prefabs/Components/Mooring/CBM_BoatAnchor_Medium.et" {
+   ID "766AA22830B681B0"
+   components {
+    PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+     m_fStiffness 65000
+     m_fDamping 7200
+     m_fReferenceHeightAboveWater -0.244
+     m_fBreakTension 51000
+     m_sAnchorLabel "bow anchor"
+     m_sAnchorId "bow"
+     m_bDriverOnly 0
+     m_fDeployTime 6
+     m_fWeighTime 10
+     m_vStowedOffset 0 -0.02 -0.55
+     m_vStowedAngles -90 0 -90
+     m_fAnchorModelScale 0.7
+     m_fAnchorMass 18
+     m_fSeabedDragMultiplier 64
+    }
+   }
+   coords 0 1.9 7
+   {
+    GenericEntity Controls {
+     ID "407D2DC31B0F4523"
+     components {
+      ActionsManagerComponent "{1DC972E653174218}" {
+       Enabled 0
+      }
+     }
+     coords 0.408 -0.776 -6.207
+    }
+    GenericEntity DeploymentPoint {
+     ID "2D72457261194C6F"
+     components {
+      PM_AnchorPresentationComponent "{7F09002E26D144DF}" {
+       m_fSoundRange 14
+      }
+      PM_MooringPointComponent "{2EB7A94683C150DF}" {
+       m_vLead 0 0 1
+      }
+     }
+    }
+   }
+  }
+  $grp GenericEntity : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+   MTQ_Label_HullRepair {
+    ID "CB1ABE1500001100"
+    components {
+     ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+      m_iSurfaceMode "Projected Paint"
+      m_sText "HULL REPAIR"
+      m_sHexColor "#BDB7A7"
+      m_fEmissionStrength 0.1
+      m_fPaintGrain 0.71
+      m_fOverspray 0.71
+      m_fWidth 0.25
+      m_fHeight 0.045
+     }
+    }
+    coords -0.012 -0.056 2.2
+    angles -90 0 0
+   }
+   MTQ_Label_EngineRepair {
+    ID "CB1ABE1500001101"
+    components {
+     ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+      m_sText "ENGINE REPAIR"
+      m_sHexColor "#BDB7A7"
+      m_fEmissionStrength 0.1
+      m_fPaintGrain 0.71
+      m_fOverspray 0.71
+      m_fWidth 0.3
+      m_fHeight 0.045
+     }
+    }
+    coords 0 0.647 -0.225
+    angles -90 0 0
+   }
+   MTQ_Label_Fuel {
+    ID "CB1ABE1500001102"
+    components {
+     ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+      m_sText "FUEL"
+      m_sHexColor "#BDB7A7"
+      m_fEmissionStrength 0.1
+      m_fPaintGrain 0.71
+      m_fOverspray 0.71
+      m_fWidth 0.11
+      m_fHeight 0.045
+     }
+    }
+    coords 0.562 1.211 -6.18
+    angles 0 180 0
+   }
+  }
+ }
+}

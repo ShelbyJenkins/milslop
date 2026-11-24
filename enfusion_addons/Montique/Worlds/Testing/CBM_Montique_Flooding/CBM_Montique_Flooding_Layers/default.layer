@@ -1,0 +1,25 @@
+SCR_BaseGameMode CBM_GameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ coords 2250 23 6900
+}
+SCR_FactionManager CBM_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 2250 23 6900
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+Vehicle CBM_Boat : "{ADE1A1DE00006430}Prefabs/Vehicles/Boats/Montique/Montique_Flooding.et" {
+ coords 1300 -0.244 7500
+ angles 0 90 0
+ {
+  GenericEntity CBM_DeckSpawn : "{C8629B0F1CF34822}Prefabs/Spawning/CBM_SpawnArea.et" {
+   coords 0 0.655 -3.4
+  }
+ }
+}
+SCR_LoadoutManager CBM_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 2250 23 6900
+}
+RadioManagerEntity CBM_RadioManager {
+ coords 2250 23 6900
+}

@@ -1,0 +1,2517 @@
+AudioClass {
+ signals {
+  SignalClass "58381" {
+   id 58381
+   name "Signal 5"
+   tl -210.005 -548.357
+   res "{D4A1555B02A77EDA}Sounds/_SharedData/Signals/Vehicles/Vehicles_Occlusion_OutsideVehicleSource.sig"
+   inputsport {
+    45 55 103 111
+   }
+   outputsport {
+    74
+   }
+   inputvalues {
+    0 0 0 0
+   }
+   inputvaluesmin {
+    0 0 0 0
+   }
+   inputvaluesmax {
+    1 1 10000 1
+   }
+  }
+  SignalClass "73741" {
+   id 73741
+   name "Signal 3"
+   tl -14 -196.643
+   res "{19E4EAA0270C979F}Sounds/_SharedData/Signals/OneSignal/EngineOn.sig"
+   inputsport {
+    303
+   }
+   outputsport {
+    160
+   }
+   inputvalues {
+    1
+   }
+   inputvaluesmin {
+    0
+   }
+   inputvaluesmax {
+    1
+   }
+  }
+  SignalClass "79885" {
+   id 79885
+   name "Signal 1"
+   tl -596.43 -235.534
+   res "{765F5236A74145AB}Sounds/_SharedData/Signals/Vehicles/Vehicles_Engine_Loops_5.sig"
+   conns {
+    IOPConnectionClass "iop:16" {
+     port 16
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass "80908:1" {
+         id 80908
+         port 1
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:17" {
+     port 17
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass "80908:2" {
+         id 80908
+         port 2
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:18" {
+     port 18
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass "80908:3" {
+         id 80908
+         port 3
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:19" {
+     port 19
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass "80908:4" {
+         id 80908
+         port 4
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:251" {
+     port 251
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass "80908:5" {
+         id 80908
+         port 5
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:301" {
+     port 301
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass "80908:9" {
+         id 80908
+         port 9
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:302" {
+     port 302
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass "80908:10" {
+         id 80908
+         port 10
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:303" {
+     port 303
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass "80908:11" {
+         id 80908
+         port 11
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:304" {
+     port 304
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass "80908:12" {
+         id 80908
+         port 12
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:305" {
+     port 305
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass "80908:13" {
+         id 80908
+         port 13
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:300" {
+     port 300
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass "80908:8" {
+         id 80908
+         port 8
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:298" {
+     port 298
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass "80908:6" {
+         id 80908
+         port 6
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:1" {
+     port 1
+     conn {
+      ConnectionsClass connections {
+       id 9
+       links {
+        ConnectionClass "86029:74" {
+         id 86029
+         port 74
+        }
+       }
+      }
+     }
+    }
+   }
+   inputsport {
+    1 16 17 18 19 251 298 300 301 302 303 304 305
+   }
+   outputsport {
+    68 69 70 71 72 83 84 85 86 273
+   }
+   inputvalues {
+    3000 42 75 93 125 200 0 0 0 0 0 0 0
+   }
+   inputvaluesmin {
+    600 0 0 0 0 0 0 0 0 0 0 0 0
+   }
+   inputvaluesmax {
+    3000 10000 10000 10000 10000 5000 1 1 1 1 1 1 1
+   }
+  }
+  SignalClass "86029" {
+   id 86029
+   name "Signal 6"
+   tl -596.831 135.484
+   res "{0F2BB4F41D40CE33}Sounds/Vehicles/Wheeled/UAZ469/Vehicles_UAZ469_Engine_Damaged.sig"
+   conns {
+    IOPConnectionClass "iop:7" {
+     port 7
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass "80908:6" {
+         id 80908
+         port 6
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:115" {
+     port 115
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass "105484:1" {
+         id 105484
+         port 1
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:117" {
+     port 117
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass "80908:7" {
+         id 80908
+         port 7
+        }
+       }
+      }
+     }
+    }
+   }
+   inputsport {
+    1 2 3 7 115 117 131 162 184
+   }
+   outputsport {
+    17 18 24 30 36 37 41 57 74 86 139 150 159 199 201
+   }
+   inputvalues {
+    0 1 3000 850 -9 4800 0 0 0
+   }
+   inputvaluesmin {
+    0 0 600 0 0 0 0 0 0
+   }
+   inputvaluesmax {
+    4 1 3000 1 1 4000 1 1 1
+   }
+  }
+  SignalClass "119821" {
+   id 119821
+   name "Signal 2"
+   tl -413.194 938.697
+   res "{F86E1AFEC42AB990}Sounds/_SharedData/Signals/Vehicles/Vehicles_Fuel.sig"
+   inputsport {
+    1 5
+   }
+   outputsport {
+    2
+   }
+   inputvalues {
+    1 0
+   }
+   inputvaluesmin {
+    0 0
+   }
+   inputvaluesmax {
+    1 1
+   }
+  }
+  SignalClass "143373" {
+   id 143373
+   name "Signal Spatiality"
+   tl -208 -672
+   res "{7B73D2ADA6A4AAD7}Sounds/_SharedData/Signals/Vehicles/Vehicles_Engine_Spatiality.sig"
+   inputsport {
+    13
+   }
+   outputsport {
+    7 9 12
+   }
+   inputvalues {
+    0
+   }
+   inputvaluesmin {
+    0
+   }
+   inputvaluesmax {
+    1
+   }
+  }
+  SignalClass "145421" {
+   id 145421
+   name "Signal Reverb"
+   tl 272 -208
+   res "{B1B671A158D8C2C0}Sounds/_SharedData/Signals/Reverb/Reverb_Vehicles_OutsideCabin.sig"
+   inputsport {
+    1 35 112 157
+   }
+   outputsport {
+    39 105 107 106 110 150
+   }
+   inputvalues {
+    0 0 0 0
+   }
+   inputvaluesmin {
+    0 0 0 0
+   }
+   inputvaluesmax {
+    100 1 16000 1
+   }
+  }
+ }
+ filters {
+  FilterClass "45078" {
+   id 45078
+   name "OFFLOAD"
+   version 5
+   tl -223.032 1465.65
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "86029:199" {
+       id 86029
+       port 199
+      }
+     }
+    }
+   }
+   pi {
+    1 0
+   }
+   pu {
+    1 0
+   }
+   volume_dB -3
+   DSPObject BiquadDSPTypeClass dsp {
+    biquadType HighShelf
+    fc 3951
+    gain -6
+   }
+  }
+  FilterClass "46102" {
+   id 46102
+   name "OFFLOAD"
+   version 5
+   tl -224.46 1564.699
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "86029:199" {
+       id 86029
+       port 199
+      }
+     }
+    }
+   }
+   pi {
+    1 0
+   }
+   pu {
+    1 0
+   }
+   DSPObject BiquadDSPTypeClass dsp {
+    biquadType PeakingEQ
+    fc 987
+    Q 1
+    gain -12
+   }
+  }
+  FilterClass "128022" {
+   id 128022
+   name "ALWAYS"
+   version 5
+   tl -225.472 1665.978
+   pi {
+    1 0
+   }
+   DSPObject BiquadDSPTypeClass dsp {
+    biquadType PeakingEQ
+    fc 100
+    Q 1
+    gain -3
+   }
+  }
+ }
+ filter_chain {
+  FilterChainClass "72727" {
+   id 72727
+   name "FilterChain 1"
+   version 5
+   tl -33.889 1538.833
+   ins {
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "45078:65" {
+       id 45078
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:2" {
+     id 2
+     links {
+      ConnectionClass "46102:65" {
+       id 46102
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:3" {
+     id 3
+     links {
+      ConnectionClass "128022:65" {
+       id 128022
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    14 0
+   }
+   ports 3
+  }
+ }
+ sounds {
+  SoundClass "71689" : "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf" {
+   id 71689
+   name "SOUND_ENGINE_LP"
+   version 5
+   tl -16 -96
+   ctl 0 -21
+   parent "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf"
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "73741:160" {
+       id 73741
+       port 160
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "86029:86" {
+       id 86029
+       port 86
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "39954:65" {
+       id 39954
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+   pu {
+    2 0
+   }
+   volume_dB -8
+   varName "Vehicles_Engine"
+   varResource "{A60F08955792B575}Sounds/_SharedData/Variables/GlobalVariables.conf"
+   outState 63499
+   outStatePort 70663
+   offsetName "Propeller"
+  }
+  SoundClass "87049" : "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf" {
+   id 87049
+   name "SOUND_ENGINE_RATTLE_LP"
+   version 5
+   tl -50.123 2346.853
+   parent "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf"
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "86029:30" {
+       id 86029
+       port 30
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "93202:65" {
+       id 93202
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    1 0
+   }
+   volume_dB -8
+   priority 45
+   outState 63499
+   outStatePort 70663
+   offsetName "Propeller"
+  }
+  SoundClass "89097" : "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf" {
+   id 89097
+   name "SOUND_TIMING_BELT"
+   version 5
+   tl -50.123 2028.182
+   parent "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf"
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "86029:24" {
+       id 86029
+       port 24
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "96274:65" {
+       id 96274
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    1 0
+   }
+   volume_dB -8
+   priority 40
+   outState 63499
+   outStatePort 70663
+   type Timer
+   offsetName "Propeller"
+  }
+  SoundClass "98313" : "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf" {
+   id 98313
+   name "SOUND_BACK_FIRE"
+   version 5
+   tl -50.123 2636.365
+   parent "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf"
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "86029:57" {
+       id 86029
+       port 57
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "100370:65" {
+       id 100370
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    1 0
+   }
+   volume_dB -8
+   priority 49
+   outState 63499
+   outStatePort 70663
+   type "One shot"
+   threshold 200
+   reset 200
+   offsetName "Propeller"
+  }
+  SoundClass "108553" : "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf" {
+   id 108553
+   name "SOUND_ENGINE_START"
+   version 5
+   tl -20 344.286
+   parent "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf"
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "109586:65" {
+       id 109586
+       port 65
+      }
+     }
+    }
+   }
+   volume_dB -8
+   outState 63499
+   outStatePort 70663
+   offsetName "Propeller"
+  }
+  SoundClass "113673" : "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf" {
+   id 113673
+   name "SOUND_ENGINE_STARTER_LP"
+   version 5
+   tl -21.429 553.857
+   parent "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf"
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "112658:65" {
+       id 112658
+       port 65
+      }
+     }
+    }
+   }
+   volume_dB -8
+   outState 63499
+   outStatePort 70663
+   offsetName "Propeller"
+  }
+  SoundClass "115721" : "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf" {
+   id 115721
+   name "SOUND_ENGINE_START_FAILED"
+   version 5
+   tl -25.143 757.047
+   parent "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf"
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "116754:65" {
+       id 116754
+       port 65
+      }
+     }
+    }
+   }
+   volume_dB -8
+   outState 63499
+   outStatePort 70663
+   offsetName "Propeller"
+  }
+  SoundClass "118793" : "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf" {
+   id 118793
+   name "SOUND_ENGINE_STOP"
+   version 5
+   tl -26.354 1044.071
+   parent "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf"
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "122898:65" {
+       id 122898
+       port 65
+      }
+     }
+    }
+   }
+   volume_dB -8
+   outState 63499
+   outStatePort 70663
+   offsetName "Propeller"
+  }
+  SoundClass "131081" : "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf" {
+   id 131081
+   name "SOUND_EXHAUST_SUBMERGED_LP"
+   version 5
+   tl -50.636 2887.542
+   parent "{502CEF856F0FDAC5}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Engine_Truck.conf"
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "86029:139" {
+       id 86029
+       port 139
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "134162:65" {
+       id 134162
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    1 0
+   }
+   volume_dB -8
+   priority 49
+   outState 63499
+   outStatePort 70663
+   threshold 200
+   reset 200
+   offsetName "Propeller"
+  }
+ }
+ selectors {
+  SelectorClass "117766" : "{43C0772A1C068A62}Sounds/_SharedData/Configs/Selector/Vehicles/Selector_Vehicles_NoFuel_Fuel.conf" {
+   id 117766
+   version 5
+   tl -413.194 1043.341
+   parent "{43C0772A1C068A62}Sounds/_SharedData/Configs/Selector/Vehicles/Selector_Vehicles_NoFuel_Fuel.conf"
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "119821:2" {
+       id 119821
+       port 2
+      }
+     }
+    }
+    ConnectionsClass "con:3709728" {
+     id 3709728
+     links {
+      ConnectionClass "120836:65" {
+       id 120836
+       port 65
+      }
+      ConnectionClass "123908:65" {
+       id 123908
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:1325602949" {
+     id 1325602949
+     links {
+      ConnectionClass "121860:65" {
+       id 121860
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    1 0
+   }
+  }
+ }
+ mixers {
+  MixerClass "63499" {
+   id 63499
+   name "OutputState"
+   version 4
+   tl 512 0
+   res "{B764D803219C775E}Sounds/FinalMix.afm"
+   ins {
+    ConnectionsClass "con:70663" {
+     id 70663
+     links {
+      ConnectionClass "71689:65" {
+       id 71689
+       port 65
+      }
+      ConnectionClass "89097:65" {
+       id 89097
+       port 65
+      }
+      ConnectionClass "87049:65" {
+       id 87049
+       port 65
+      }
+      ConnectionClass "98313:65" {
+       id 98313
+       port 65
+      }
+      ConnectionClass "108553:65" {
+       id 108553
+       port 65
+      }
+      ConnectionClass "113673:65" {
+       id 113673
+       port 65
+      }
+      ConnectionClass "115721:65" {
+       id 115721
+       port 65
+      }
+      ConnectionClass "118793:65" {
+       id 118793
+       port 65
+      }
+      ConnectionClass "131081:65" {
+       id 131081
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:300039" {
+     id 300039
+     links {
+      ConnectionClass "142365:65" {
+       id 142365
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:301063" {
+     id 301063
+     links {
+      ConnectionClass "139293:65" {
+       id 139293
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:302087" {
+     id 302087
+     links {
+      ConnectionClass "141341:65" {
+       id 141341
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:346119" {
+     id 346119
+     links {
+      ConnectionClass "144413:65" {
+       id 144413
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    234882048 4
+   }
+   inputs {
+    "WPN_Handling" "WPN_Shots" "WPN_Explosions" "WNP_BulletHits" "CHAR" "ENV_AMB_2D" "VEH_Animations" "Impacts" "Dialog" "ENV_Doors" "VEH_Engine" "VEH_Tires" "VON" "SFX" "SFX_Reverb_OBSOLETE" "VON_Reverb_Small" "Dialog_Reverb" "Impacts_EXT" "ENV_AMB_3D" "WPN_SonicCracks" "CHAR_Gear" "PA" "SFX_Reverb_Exterior" "ENV_AMB_3D_Reverb_Exterior" "SFX_Direct" "SFX_Reverb_Small" "SFX_Reverb_Medium" "SFX_Reverb_Large" "WPN_Shots_Player" "Dialog_Reverb_Small" "Dialog_Reverb_Medium" "Dialog_Reverb_Large" "WPN_TravelingProjectile" "Dialog_Delay_Exterior" "SFX_Reverb_InCabin" "VON_Reverb_Medium" "VON_Reverb_Large"
+   }
+   visiblePorts {
+    346119
+   }
+  }
+ }
+ constants {
+  ConstantClass "80908" {
+   id 80908
+   name "Constant 1"
+   version 5
+   tl -816.918 -223.242
+   "Constant values" {
+    IOPConstantsValueClass RPM0 {
+     Key "RPM0"
+     Value 84.58
+     Port 1
+    }
+    IOPConstantsValueClass RPM1 {
+     Key "RPM1"
+     Value 98.73
+     Port 2
+    }
+    IOPConstantsValueClass RPM2 {
+     Key "RPM2"
+     Value 118.81
+     Port 3
+    }
+    IOPConstantsValueClass RPM3 {
+     Key "RPM3"
+     Value 142.57
+     Port 4
+    }
+    IOPConstantsValueClass RPM4 {
+     Key "RPM4"
+     Value 171.43
+     Port 5
+    }
+    IOPConstantsValueClass RPM_IDLE {
+     Key "RPM_IDLE"
+     Value 840
+     Port 6
+    }
+    IOPConstantsValueClass RPM_RED_LINE {
+     Key "RPM_RED_LINE"
+     Value 4500
+     Port 7
+    }
+    IOPConstantsValueClass RPM_MAX {
+     Key "RPM_MAX"
+     Value 6000
+     Port 8
+    }
+    IOPConstantsValueClass CF_01 {
+     Key "CF_01"
+     Value 1
+     Port 9
+    }
+    IOPConstantsValueClass CF_12 {
+     Key "CF_12"
+     Value 1
+     Port 10
+    }
+    IOPConstantsValueClass CF_23 {
+     Key "CF_23"
+     Value 1
+     Port 11
+    }
+    IOPConstantsValueClass CF_34 {
+     Key "CF_34"
+     Value 1
+     Port 12
+    }
+    IOPConstantsValueClass ENGINE_PITCH {
+     Key "ENGINE_PITCH"
+     Value 0.9506
+     Port 13
+    }
+   }
+  }
+  ConstantClass "105484" {
+   id 105484
+   name "Constant 170"
+   version 5
+   tl -780.517 303.316
+   "Constant values" {
+    IOPConstantsValueClass DYNAMIC_RANGE {
+     Key "DYNAMIC_RANGE"
+     Value -9
+     Port 1
+    }
+   }
+  }
+ }
+ shaders {
+  ShaderClass "39954" {
+   id 39954
+   name "Shader 1"
+   version 5
+   tl -203.756 -90.587
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "85020:65" {
+       id 85020
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "42003:65" {
+       id 42003
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:2" {
+     id 2
+     links {
+      ConnectionClass "43029:65" {
+       id 43029
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:4" {
+     id 4
+     links {
+      ConnectionClass "72727:65" {
+       id 72727
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "66564:65" {
+       id 66564
+       port 65
+      }
+      ConnectionClass "67588:65" {
+       id 67588
+       port 65
+      }
+      ConnectionClass "68612:65" {
+       id 68612
+       port 65
+      }
+      ConnectionClass "69636:65" {
+       id 69636
+       port 65
+      }
+      ConnectionClass "70660:65" {
+       id 70660
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    23 0
+   }
+   ITD 0
+  }
+  ShaderClass "93202" {
+   id 93202
+   name "Shader 3"
+   version 5
+   tl -228.983 2349.281
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "85020:65" {
+       id 85020
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "42003:65" {
+       id 42003
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:2" {
+     id 2
+     links {
+      ConnectionClass "43029:65" {
+       id 43029
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "104452:65" {
+       id 104452
+       port 65
+      }
+      ConnectionClass "94212:65" {
+       id 94212
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+   ITD 0
+  }
+  ShaderClass "96274" {
+   id 96274
+   name "Shader 2"
+   version 5
+   tl -228.983 2026.896
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "85020:65" {
+       id 85020
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "42003:65" {
+       id 42003
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:2" {
+     id 2
+     links {
+      ConnectionClass "43029:65" {
+       id 43029
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:4" {
+     id 4
+     links {
+      ConnectionClass "46102:65" {
+       id 46102
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "97284:65" {
+       id 97284
+       port 65
+      }
+      ConnectionClass "92164:65" {
+       id 92164
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    23 0
+   }
+   ITD 0
+  }
+  ShaderClass "100370" {
+   id 100370
+   name "Shader 4"
+   version 5
+   tl -228.983 2636.227
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "85020:65" {
+       id 85020
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "42003:65" {
+       id 42003
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:2" {
+     id 2
+     links {
+      ConnectionClass "43029:65" {
+       id 43029
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "95236:65" {
+       id 95236
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+   ITD 0
+  }
+  ShaderClass "109586" {
+   id 109586
+   name "Shader 107"
+   version 5
+   tl -211.905 344.444
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "85020:65" {
+       id 85020
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "42003:65" {
+       id 42003
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:2" {
+     id 2
+     links {
+      ConnectionClass "43029:65" {
+       id 43029
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:4" {
+     id 4
+     links {
+      ConnectionClass "72727:65" {
+       id 72727
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "106500:65" {
+       id 106500
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    23 0
+   }
+   ITD 0
+  }
+  ShaderClass "112658" {
+   id 112658
+   name "Shader 107"
+   version 5
+   tl -211.905 554.286
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "85020:65" {
+       id 85020
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "42003:65" {
+       id 42003
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:2" {
+     id 2
+     links {
+      ConnectionClass "43029:65" {
+       id 43029
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:4" {
+     id 4
+     links {
+      ConnectionClass "72727:65" {
+       id 72727
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "110596:65" {
+       id 110596
+       port 65
+      }
+      ConnectionClass "111620:65" {
+       id 111620
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    23 0
+   }
+   ITD 0
+  }
+  ShaderClass "116754" {
+   id 116754
+   name "Shader 107"
+   version 5
+   tl -211.905 758.047
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "85020:65" {
+       id 85020
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "42003:65" {
+       id 42003
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:2" {
+     id 2
+     links {
+      ConnectionClass "43029:65" {
+       id 43029
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:4" {
+     id 4
+     links {
+      ConnectionClass "72727:65" {
+       id 72727
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "121860:65" {
+       id 121860
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    23 0
+   }
+   ITD 0
+  }
+  ShaderClass "122898" {
+   id 122898
+   name "Shader 2"
+   version 5
+   tl -211.905 1044.065
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "85020:65" {
+       id 85020
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "42003:65" {
+       id 42003
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:2" {
+     id 2
+     links {
+      ConnectionClass "43029:65" {
+       id 43029
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:4" {
+     id 4
+     links {
+      ConnectionClass "72727:65" {
+       id 72727
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "117766:65" {
+       id 117766
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    23 0
+   }
+   ITD 0
+  }
+  ShaderClass "134162" {
+   id 134162
+   name "Shader Submerged"
+   version 5
+   tl -231.305 2888.664
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "85020:65" {
+       id 85020
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "42003:65" {
+       id 42003
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:2" {
+     id 2
+     links {
+      ConnectionClass "135189:65" {
+       id 135189
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "136196:65" {
+       id 136196
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+ }
+ amplitudes {
+  AmplitudeClass "42003" : "{6AF012E167B3F145}Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_-25LUFS_to_-20LUFS.conf" {
+   id 42003
+   version 5
+   tl -208.836 -267.965
+   parent "{6AF012E167B3F145}Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_-25LUFS_to_-20LUFS.conf"
+   slopeFactor 7.5
+  }
+ }
+ frequency {
+  FrequencyClass "43029" : "{07C98062176673FD}Sounds/_SharedData/Configs/Frequency/Vehicles/Frequency_Vehicle_Engine_base.conf" {
+   id 43029
+   version 5
+   tl -205.943 -190.195
+   parent "{07C98062176673FD}Sounds/_SharedData/Configs/Frequency/Vehicles/Frequency_Vehicle_Engine_base.conf"
+   ins {
+    ConnectionsClass "con:4" {
+     id 4
+     links {
+      ConnectionClass "58381:74" {
+       id 58381
+       port 74
+      }
+     }
+    }
+   }
+   pi {
+    16 0
+   }
+   pu {
+    16 0
+   }
+  }
+  FrequencyClass "135189" : "{07C98062176673FD}Sounds/_SharedData/Configs/Frequency/Vehicles/Frequency_Vehicle_Engine_base.conf" {
+   id 135189
+   name "Frequency Engine Exhaust"
+   version 5
+   tl -231.538 2812.308
+   parent "{07C98062176673FD}Sounds/_SharedData/Configs/Frequency/Vehicles/Frequency_Vehicle_Engine_base.conf"
+   ins {
+    ConnectionsClass "con:4" {
+     id 4
+     links {
+      ConnectionClass "58381:74" {
+       id 58381
+       port 74
+      }
+     }
+    }
+   }
+   pi {
+    16 0
+   }
+   pu {
+    16 0
+   }
+   enableDirectivity 0
+   terrainEffects 0
+  }
+ }
+ banks_local {
+  BankLocalClass "66564" {
+   id 66564
+   name "Ural4320_Engine_RPM_0"
+   version 7
+   tl -400 -256
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "79885:68" {
+       id 79885
+       port 68
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "79885:83" {
+       id 79885
+       port 83
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+   pu {
+    3 0
+   }
+   Volume 11
+   "Pitch variance" 0.17
+   "Loop count" 255
+   "Infinite loop" 1
+   "Termination Fade Out" 200
+   Selection Random
+   Resampler FIR_8
+   "Fade in time" 1500
+   "Disable streaming" 1
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{7370CD6AD9B6FF87}Sounds/Vehicles/Wheeled/Ural4320/Samples/Engine/Ural4320_Engine_RPM_0.wav"
+    }
+   }
+  }
+  BankLocalClass "67588" {
+   id 67588
+   name "Ural4320_Engine_RPM_1"
+   version 7
+   tl -395.167 -159.583
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "79885:69" {
+       id 79885
+       port 69
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "79885:84" {
+       id 79885
+       port 84
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+   pu {
+    3 0
+   }
+   Volume 11
+   "Pitch variance" 0.17
+   "Loop count" 255
+   "Infinite loop" 1
+   "Termination Fade Out" 200
+   Selection Random
+   Resampler FIR_8
+   "Fade in time" 1500
+   "Disable streaming" 1
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{047AA5E22D1410F7}Sounds/Vehicles/Wheeled/Ural4320/Samples/Engine/Ural4320_Engine_RPM_1.wav"
+    }
+   }
+  }
+  BankLocalClass "68612" {
+   id 68612
+   name "Ural4320_Engine_RPM_2"
+   version 7
+   tl -393.917 -59.333
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "79885:70" {
+       id 79885
+       port 70
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "79885:85" {
+       id 79885
+       port 85
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+   pu {
+    3 0
+   }
+   Volume 11
+   "Pitch variance" 0.17
+   "Loop count" 255
+   "Infinite loop" 1
+   "Termination Fade Out" 200
+   Selection Random
+   Resampler FIR_8
+   "Fade in time" 1500
+   "Disable streaming" 1
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{9D641C7B30F32167}Sounds/Vehicles/Wheeled/Ural4320/Samples/Engine/Ural4320_Engine_RPM_2.wav"
+    }
+   }
+  }
+  BankLocalClass "69636" {
+   id 69636
+   name "Ural4320_Engine_RPM_3"
+   version 7
+   tl -393.917 44.417
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "79885:71" {
+       id 79885
+       port 71
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "79885:86" {
+       id 79885
+       port 86
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+   pu {
+    3 0
+   }
+   Volume 11
+   "Pitch variance" 0.17
+   "Loop count" 255
+   "Infinite loop" 1
+   "Termination Fade Out" 200
+   Selection Random
+   Resampler FIR_8
+   "Fade in time" 1500
+   "Disable streaming" 1
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{EA6E74F3C451CE17}Sounds/Vehicles/Wheeled/Ural4320/Samples/Engine/Ural4320_Engine_RPM_3.wav"
+    }
+   }
+  }
+  BankLocalClass "70660" {
+   id 70660
+   name "Ural4320_Engine_RPM_4"
+   version 7
+   tl -393.917 149
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "79885:72" {
+       id 79885
+       port 72
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "79885:273" {
+       id 79885
+       port 273
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+   pu {
+    3 0
+   }
+   Volume 11
+   "Pitch variance" 0.17
+   "Loop count" 255
+   "Infinite loop" 1
+   "Termination Fade Out" 200
+   Selection Random
+   Resampler FIR_8
+   "Fade in time" 1500
+   "Disable streaming" 1
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{EDA98EA2A2D774D4}Sounds/Vehicles/Wheeled/Ural4320/Samples/Engine/Ural4320_Engine_RPM_4.wav"
+    }
+   }
+  }
+  BankLocalClass "92164" {
+   id 92164
+   name "Slow"
+   version 7
+   tl -416 2096
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "86029:18" {
+       id 86029
+       port 18
+      }
+     }
+    }
+   }
+   pi {
+    1 0
+   }
+   Volume -3
+   Pitch -1.53
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{F766B8A0C58C0262}Sounds/Vehicles/_SharedData/TimingBelt/Vehicles_TimmingBelt_Dark_Slow_1.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{6E780139D86B33F2}Sounds/Vehicles/_SharedData/TimingBelt/Vehicles_TimmingBelt_Dark_Slow_2.wav"
+     Index 1
+    }
+    AudioBankSampleClass Sample {
+     Filename "{197269B12CC9DC82}Sounds/Vehicles/_SharedData/TimingBelt/Vehicles_TimmingBelt_Dark_Slow_3.wav"
+     Index 2
+    }
+    AudioBankSampleClass Sample {
+     Filename "{1EB593E04A4F6641}Sounds/Vehicles/_SharedData/TimingBelt/Vehicles_TimmingBelt_Dark_Slow_4.wav"
+     Index 3
+    }
+    AudioBankSampleClass Sample {
+     Filename "{69BFFB68BEED8931}Sounds/Vehicles/_SharedData/TimingBelt/Vehicles_TimmingBelt_Dark_Slow_5.wav"
+     Index 4
+    }
+    AudioBankSampleClass Sample {
+     Filename "{F0A142F1A30AB8A1}Sounds/Vehicles/_SharedData/TimingBelt/Vehicles_TimmingBelt_Dark_Slow_6.wav"
+     Index 5
+    }
+   }
+  }
+  BankLocalClass "94212" {
+   id 94212
+   name "EngineRattle Offload"
+   version 7
+   tl -414.079 2414.696
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "86029:37" {
+       id 86029
+       port 37
+      }
+     }
+    }
+   }
+   pi {
+    1 0
+   }
+   pu {
+    1 0
+   }
+   Volume -11
+   Pitch -0.53
+   "Loop count" 255
+   "Infinite loop" 1
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{06E364B17ED9523B}Sounds/Vehicles/_SharedData/EngineDamaged/Vehicles_Engine_Damaged_Offload_Grind_LP.wav"
+    }
+   }
+  }
+  BankLocalClass "95236" {
+   id 95236
+   name "Exhaust BackFire"
+   version 7
+   tl -414.079 2639.005
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "86029:41" {
+       id 86029
+       port 41
+      }
+     }
+    }
+   }
+   pi {
+    1 0
+   }
+   Volume 4
+   Pitch -2.53
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{C10996E80C508713}Sounds/Vehicles/_SharedData/ExhaustBackFire/Vehicles_ExhaustBackFire_1.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{313C266990CC3786}Sounds/Vehicles/_SharedData/ExhaustBackFire/Vehicles_ExhaustBackFire_10.wav"
+     Index 1
+    }
+    AudioBankSampleClass Sample {
+     Filename "{46364EE1646ED8F6}Sounds/Vehicles/_SharedData/ExhaustBackFire/Vehicles_ExhaustBackFire_11.wav"
+     Index 2
+    }
+    AudioBankSampleClass Sample {
+     Filename "{DF28F7787989E966}Sounds/Vehicles/_SharedData/ExhaustBackFire/Vehicles_ExhaustBackFire_12.wav"
+     Index 3
+    }
+    AudioBankSampleClass Sample {
+     Filename "{58172F7111B7B683}Sounds/Vehicles/_SharedData/ExhaustBackFire/Vehicles_ExhaustBackFire_2.wav"
+     Index 4
+    }
+    AudioBankSampleClass Sample {
+     Filename "{2F1D47F9E51559F3}Sounds/Vehicles/_SharedData/ExhaustBackFire/Vehicles_ExhaustBackFire_3.wav"
+     Index 5
+    }
+    AudioBankSampleClass Sample {
+     Filename "{28DABDA88393E330}Sounds/Vehicles/_SharedData/ExhaustBackFire/Vehicles_ExhaustBackFire_4.wav"
+     Index 6
+    }
+    AudioBankSampleClass Sample {
+     Filename "{5FD0D52077310C40}Sounds/Vehicles/_SharedData/ExhaustBackFire/Vehicles_ExhaustBackFire_5.wav"
+     Index 7
+    }
+    AudioBankSampleClass Sample {
+     Filename "{C6CE6CB96AD63DD0}Sounds/Vehicles/_SharedData/ExhaustBackFire/Vehicles_ExhaustBackFire_6.wav"
+     Index 8
+    }
+    AudioBankSampleClass Sample {
+     Filename "{B1C404319E74D2A0}Sounds/Vehicles/_SharedData/ExhaustBackFire/Vehicles_ExhaustBackFire_7.wav"
+     Index 9
+    }
+    AudioBankSampleClass Sample {
+     Filename "{C941981BA7DB4856}Sounds/Vehicles/_SharedData/ExhaustBackFire/Vehicles_ExhaustBackFire_8.wav"
+     Index 10
+    }
+    AudioBankSampleClass Sample {
+     Filename "{BE4BF0935379A726}Sounds/Vehicles/_SharedData/ExhaustBackFire/Vehicles_ExhaustBackFire_9.wav"
+     Index 11
+    }
+   }
+  }
+  BankLocalClass "97284" {
+   id 97284
+   name "Fast"
+   version 7
+   tl -414.912 1979.227
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "86029:17" {
+       id 86029
+       port 17
+      }
+     }
+    }
+   }
+   pi {
+    1 0
+   }
+   Pitch -1.53
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{9BA25DB32E3CD2D9}Sounds/Vehicles/_SharedData/TimingBelt/Vehicles_TimmingBelt_Dark_Fast_1.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{02BCE42A33DBE349}Sounds/Vehicles/_SharedData/TimingBelt/Vehicles_TimmingBelt_Dark_Fast_2.wav"
+     Index 1
+    }
+    AudioBankSampleClass Sample {
+     Filename "{75B68CA2C7790C39}Sounds/Vehicles/_SharedData/TimingBelt/Vehicles_TimmingBelt_Dark_Fast_3.wav"
+     Index 2
+    }
+    AudioBankSampleClass Sample {
+     Filename "{727176F3A1FFB6FA}Sounds/Vehicles/_SharedData/TimingBelt/Vehicles_TimmingBelt_Dark_Fast_4.wav"
+     Index 3
+    }
+    AudioBankSampleClass Sample {
+     Filename "{057B1E7B555D598A}Sounds/Vehicles/_SharedData/TimingBelt/Vehicles_TimmingBelt_Dark_Fast_5.wav"
+     Index 4
+    }
+    AudioBankSampleClass Sample {
+     Filename "{9C65A7E248BA681A}Sounds/Vehicles/_SharedData/TimingBelt/Vehicles_TimmingBelt_Dark_Fast_6.wav"
+     Index 5
+    }
+    AudioBankSampleClass Sample {
+     Filename "{EB6FCF6ABC18876A}Sounds/Vehicles/_SharedData/TimingBelt/Vehicles_TimmingBelt_Dark_Fast_7.wav"
+     Index 6
+    }
+    AudioBankSampleClass Sample {
+     Filename "{93EA534085B71D9C}Sounds/Vehicles/_SharedData/TimingBelt/Vehicles_TimmingBelt_Dark_Fast_8.wav"
+     Index 7
+    }
+   }
+  }
+  BankLocalClass "104452" {
+   id 104452
+   name "EngineRattle OnLoad"
+   version 7
+   tl -416 2304
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "86029:36" {
+       id 86029
+       port 36
+      }
+     }
+    }
+   }
+   pi {
+    1 0
+   }
+   pu {
+    1 0
+   }
+   Volume -6
+   Pitch -0.53
+   "Loop count" 255
+   "Infinite loop" 1
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{598336D43788EE1A}Sounds/Vehicles/_SharedData/EngineDamaged/Vehicles_Engine_Damaged_Onload_Clank_Loose_LP.wav"
+    }
+   }
+  }
+  BankLocalClass "106500" {
+   id 106500
+   name "Ural4320_Engine_Start_Out"
+   version 7
+   tl -413.194 342.778
+   Volume -6
+   Pitch -0.53
+   "Termination Fade Out" 150
+   Selection Random
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{868A7ABC5F4066EF}Sounds/Vehicles/Wheeled/Ural4320/Samples/Engine/Ural4320_Engine_Start_Out_1.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{1F94C32542A7577F}Sounds/Vehicles/Wheeled/Ural4320/Samples/Engine/Ural4320_Engine_Start_Out_2.wav"
+    }
+   }
+  }
+  BankLocalClass "110596" {
+   id 110596
+   name "Ural4320_Engine_Start_In"
+   version 7
+   tl -413.194 524.883
+   Volume -5
+   Pitch -0.53
+   "Termination Fade Out" 150
+   Selection Random
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{CB0EEE144CE9BFB2}Sounds/Vehicles/Wheeled/Ural4320/Samples/Engine/Ural4320_Engine_Start_In_1.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{5210578D510E8E22}Sounds/Vehicles/Wheeled/Ural4320/Samples/Engine/Ural4320_Engine_Start_In_2.wav"
+    }
+   }
+  }
+  BankLocalClass "111620" {
+   id 111620
+   name "Ural4320_Engine_Start_Loop"
+   version 7
+   tl -413.194 621.974
+   Volume -4
+   Pitch -0.53
+   "Loop count" 6
+   "Termination Fade Out" 300
+   Selection Random
+   "Fade in time" 150
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{307AA844E707743B}Sounds/Vehicles/Wheeled/Ural4320/Samples/Engine/Ural4320_Engine_Start_Loop.wav"
+    }
+   }
+  }
+  BankLocalClass "120836" {
+   id 120836
+   name "Ural4320_Engine_Stop"
+   version 7
+   tl -666.951 1028.045
+   Volume -5
+   Pitch -0.53
+   "Termination Fade Out" 150
+   Selection Random
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{1C86EAD7BE007E78}Sounds/Vehicles/Wheeled/Ural4320/Samples/Engine/Ural4320_Engine_Stop_1.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{8598534EA3E74FE8}Sounds/Vehicles/Wheeled/Ural4320/Samples/Engine/Ural4320_Engine_Stop_2.wav"
+    }
+   }
+  }
+  BankLocalClass "121860" {
+   id 121860
+   name "Ural4320_Engine_Stop_NoFuel"
+   version 7
+   tl -662.602 912.785
+   Volume -5
+   Pitch -0.53
+   "Termination Fade Out" 150
+   Selection Random
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{3BE3777E42B0B63E}Sounds/Vehicles/Wheeled/Ural4320/Samples/Engine/Ural4320_Engine_Stop_NoFuel_1.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{A2FDCEE75F5787AE}Sounds/Vehicles/Wheeled/Ural4320/Samples/Engine/Ural4320_Engine_Stop_NoFuel_2.wav"
+    }
+   }
+  }
+  BankLocalClass "123908" {
+   id 123908
+   name "_Shared_EngineCoolDown"
+   version 7
+   tl -668.951 1143.305
+   Volume -32
+   Pitch -0.53
+   "Termination Fade Out" 200
+   Selection Random
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{0BF9CD99AF425F80}Sounds/Vehicles/_SharedData/EngineCooldown/Vehicles_Engine_Cooldown_1.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{92E77400B2A56E10}Sounds/Vehicles/_SharedData/EngineCooldown/Vehicles_Engine_Cooldown_2.wav"
+    }
+   }
+  }
+  BankLocalClass "136196" {
+   id 136196
+   name "Submerged"
+   version 7
+   tl -424.521 2889.192
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "86029:159" {
+       id 86029
+       port 159
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "86029:150" {
+       id 86029
+       port 150
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+   pu {
+    3 0
+   }
+   Pitch -0.53
+   "Loop count" 255
+   "Infinite loop" 1
+   "Random start offset" 1
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{95EDB209A110F58F}Sounds/Vehicles/_SharedData/ExhaustSubmerged/Vehicles_Exhaust_Submerged_LP.wav"
+    }
+   }
+  }
+ }
+ spatialities {
+  SpatialityClass "85020" : "{E7A5A6AD7326FC7B}Sounds/_SharedData/Configs/Spatiality/Spatiality_Signal.conf" {
+   id 85020
+   version 5
+   tl -207 -350
+   parent "{E7A5A6AD7326FC7B}Sounds/_SharedData/Configs/Spatiality/Spatiality_Signal.conf"
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "143373:7" {
+       id 143373
+       port 7
+      }
+     }
+    }
+   }
+   pi + {
+    0
+   }
+   pu {
+    1 0
+   }
+  }
+ }
+ auxOuts {
+  AuxOutClass "139293" {
+   id 139293
+   name "AuxOut Reverb INT Medium"
+   version 5
+   tl 272 128
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "71689:5" {
+       id 71689
+       port 5
+      }
+      ConnectionClass "108553:5" {
+       id 108553
+       port 5
+      }
+      ConnectionClass "113673:5" {
+       id 113673
+       port 5
+      }
+      ConnectionClass "115721:5" {
+       id 115721
+       port 5
+      }
+      ConnectionClass "118793:5" {
+       id 118793
+       port 5
+      }
+      ConnectionClass "89097:5" {
+       id 89097
+       port 5
+      }
+      ConnectionClass "87049:5" {
+       id 87049
+       port 5
+      }
+      ConnectionClass "98313:5" {
+       id 98313
+       port 5
+      }
+      ConnectionClass "131081:5" {
+       id 131081
+       port 5
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "145421:106" {
+       id 145421
+       port 106
+      }
+     }
+    }
+    ConnectionsClass "con:2" {
+     id 2
+     links {
+      ConnectionClass "145421:39" {
+       id 145421
+       port 39
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+   pu {
+    6 0
+   }
+   OSPort 301063
+  }
+  AuxOutClass "141341" {
+   id 141341
+   name "AuxOut Revverb INT Large"
+   version 5
+   tl 272 256
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "71689:5" {
+       id 71689
+       port 5
+      }
+      ConnectionClass "108553:5" {
+       id 108553
+       port 5
+      }
+      ConnectionClass "113673:5" {
+       id 113673
+       port 5
+      }
+      ConnectionClass "115721:5" {
+       id 115721
+       port 5
+      }
+      ConnectionClass "118793:5" {
+       id 118793
+       port 5
+      }
+      ConnectionClass "89097:5" {
+       id 89097
+       port 5
+      }
+      ConnectionClass "87049:5" {
+       id 87049
+       port 5
+      }
+      ConnectionClass "98313:5" {
+       id 98313
+       port 5
+      }
+      ConnectionClass "131081:5" {
+       id 131081
+       port 5
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "145421:110" {
+       id 145421
+       port 110
+      }
+     }
+    }
+    ConnectionsClass "con:2" {
+     id 2
+     links {
+      ConnectionClass "145421:39" {
+       id 145421
+       port 39
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+   pu {
+    6 0
+   }
+   OSPort 302087
+  }
+  AuxOutClass "142365" {
+   id 142365
+   name "AuxOut Reverb INT Small"
+   version 5
+   tl 270.479 1.521
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "71689:5" {
+       id 71689
+       port 5
+      }
+      ConnectionClass "108553:5" {
+       id 108553
+       port 5
+      }
+      ConnectionClass "113673:5" {
+       id 113673
+       port 5
+      }
+      ConnectionClass "115721:5" {
+       id 115721
+       port 5
+      }
+      ConnectionClass "118793:5" {
+       id 118793
+       port 5
+      }
+      ConnectionClass "89097:5" {
+       id 89097
+       port 5
+      }
+      ConnectionClass "87049:5" {
+       id 87049
+       port 5
+      }
+      ConnectionClass "98313:5" {
+       id 98313
+       port 5
+      }
+      ConnectionClass "131081:5" {
+       id 131081
+       port 5
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "145421:107" {
+       id 145421
+       port 107
+      }
+     }
+    }
+    ConnectionsClass "con:2" {
+     id 2
+     links {
+      ConnectionClass "145421:39" {
+       id 145421
+       port 39
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+   pu {
+    6 0
+   }
+   OSPort 300039
+  }
+  AuxOutClass "144413" {
+   id 144413
+   name "AuxOut Revverb INT Large"
+   version 5
+   tl 272 384
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "71689:5" {
+       id 71689
+       port 5
+      }
+      ConnectionClass "108553:5" {
+       id 108553
+       port 5
+      }
+      ConnectionClass "113673:5" {
+       id 113673
+       port 5
+      }
+      ConnectionClass "115721:5" {
+       id 115721
+       port 5
+      }
+      ConnectionClass "118793:5" {
+       id 118793
+       port 5
+      }
+      ConnectionClass "89097:5" {
+       id 89097
+       port 5
+      }
+      ConnectionClass "87049:5" {
+       id 87049
+       port 5
+      }
+      ConnectionClass "98313:5" {
+       id 98313
+       port 5
+      }
+      ConnectionClass "131081:5" {
+       id 131081
+       port 5
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "145421:150" {
+       id 145421
+       port 150
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+   pu {
+    2 0
+   }
+   OSPort 346119
+   MonoMix 1
+  }
+ }
+ version 2
+ listenerWindowModel "{06C865EC0B9277E5}Assets/Vehicles/Wheeled/Ural4320/Ural_4320_base.xob"
+}

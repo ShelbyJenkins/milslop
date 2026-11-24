@@ -1,0 +1,32 @@
+MetaFileClass {
+ Name "{CA868101AC23B49A}Assets/Vehicles/Boats/Montique/Windows/Montique_Window_PortholeStarboardForward_dst.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{317AC40BD81B27D2}" {
+     SourceMaterial "Montique_Glass"
+     AssignedMaterial "{4E0FC92E88FBB095}Assets/Vehicles/Boats/Montique/Data/Montique_Glass.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Montique_Window_PortholeStarboardForward_dst {
+    }
+   }
+   Common TXOCommonClass "{11A38DB7BAADF4D2}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "ADE1A1DE00006303"
+ components {
+  MeshObject "{ADE1A1DE00006304}" {
+   Object "{ADE1A1DE00006300}Assets/Vehicles/Boats/Montique/Montique_WaterErase.xob"
+  }
+  Hierarchy "{ADE1A1DE00006305}" {
+  }
+ }
+}

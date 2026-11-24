@@ -1,0 +1,28 @@
+GenericEntity {
+ ID "ADE1A1DE00006B33"
+ components {
+  MeshObject "{ADE1A1DE00006B29}" {
+   Object "{ADE1A1DE00006B21}Assets/Vehicles/Boats/Montique/ProbeVolumes/Montique_LowerCabinVolumes.xob"
+   CastShadow 0
+  }
+  Hierarchy "{ADE1A1DE00006B2A}" {
+  }
+ }
+ {
+  GameEnvironmentProbeEntity CBM_EnvProbe_LowerCabin : "{79BB71A18DF7E99C}Prefabs/Vehicles/Core/Vehicle_Probe_base.et" {
+   ID "ADE1A1DE00006B2B"
+   coords 0 0 0
+   Priority 2
+   NearPlane 0.01
+   LVReflectionBrightness -3.5
+   LVDiffuseBrightness -4.5
+   DiffuseDesaturation 0.08
+   EnableHDRModifications 1
+   VisiblePercentWhite 71
+   VisiblePercentBlack 31
+   BottomColorEV 2
+   BottomAngleMin -35
+   BottomAngleLerp 1
+  }
+ }
+}

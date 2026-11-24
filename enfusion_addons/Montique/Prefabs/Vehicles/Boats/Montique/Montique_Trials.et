@@ -1,0 +1,24 @@
+Vehicle : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_sVariant "shipped"
+   m_vWaterplaneMin -1.77 0 -6.95
+   m_vWaterplaneMax 1.77 0 5.53
+   m_fKeelY -0.846
+   m_fDeckY 0.643
+   m_fDeckEdgeX 1.74
+   m_vBowTop 0 2.164 6.759
+   m_vTransomTop 0 1.227 -6.954
+   m_vTransomKeel 0 -0.035 -6.9
+   m_aBowKeel {
+    0 -0.788 1.5 0 -0.692 3 0 -0.565 4 0 -0.171 5
+   }
+   m_aAftDeckPoints {
+    -1 0.605 -6 1 0.605 -6
+   }
+   m_fSettleDepth 0.526
+   m_fShoalClearance 3
+  }
+ }
+}

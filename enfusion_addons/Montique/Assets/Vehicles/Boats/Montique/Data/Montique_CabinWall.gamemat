@@ -1,0 +1,5 @@
+GameMaterial : "{EDB153DC99889624}Common/Materials/Game/Metal/metal_3mm.gamemat" {
+ BallisticInfo BallisticInfo "{527AC07820E8FEB9}" {
+  Thickness 4
+ }
+}

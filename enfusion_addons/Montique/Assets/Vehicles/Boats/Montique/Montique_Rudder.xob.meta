@@ -1,0 +1,32 @@
+MetaFileClass {
+ Name "{10A9A8A930063EB5}Assets/Vehicles/Boats/Montique/Montique_Rudder.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{1E16AF6C70878629}" {
+     SourceMaterial "Montique_Paint01"
+     AssignedMaterial "{A6B61D1E843C5FC4}Assets/Vehicles/Boats/Montique/Data/Montique_Paint01.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Montique_Rudder {
+    }
+   }
+   Common TXOCommonClass "{F40714994D315330}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,107 @@
+GenericEntity {
+ ID "ADE1A1DE00006402"
+ components {
+  RplComponent "{ADE1A1DE00006403}" {
+   Streamable Disabled
+  }
+  Hierarchy "{ADE1A1DE00006404}" {
+  }
+ }
+ {
+  GenericEntity : "{ADE1A1DE00000400}Prefabs/Checks/CBM_TestSpot.et" {
+   ID "ADE1A1DE00006405"
+   components {
+    CBMC_TestSpotComponent "{ADE1A1DE00000402}" {
+     m_sLabel "aft_deck"
+    }
+   }
+   coords 0 0.655 -4.5
+  }
+  GenericEntity : "{ADE1A1DE00000400}Prefabs/Checks/CBM_TestSpot.et" {
+   ID "ADE1A1DE00006406"
+   components {
+    CBMC_TestSpotComponent "{ADE1A1DE00000402}" {
+     m_sLabel "lower_cabin"
+    }
+   }
+   coords -0.75 -0.03 2.95
+  }
+  GenericEntity : "{ADE1A1DE00000400}Prefabs/Checks/CBM_TestSpot.et" {
+   ID "ADE1A1DE00006407"
+   components {
+    CBMC_TestSpotComponent "{ADE1A1DE00000402}" {
+     m_sLabel "roof"
+    }
+   }
+   coords -0.3 2.838 -0.9
+  }
+  PolylineShapeEntity : "{ADE1A1DE00000404}Prefabs/Checks/CBM_TestRoute.et" {
+   ID "ADE1A1DE00006408"
+   components {
+    CBMC_TestRouteComponent "{ADE1A1DE00000406}" {
+     m_sLabel "stairs"
+    }
+   }
+   coords -0.35 0.693 -0.9
+   Points {
+    ShapePoint "{ADE1A1DE00006409}" {
+     Position 0 0 0
+    }
+    ShapePoint "{ADE1A1DE0000640A}" {
+     Position -0.05 0 1
+    }
+    ShapePoint "{ADE1A1DE0000640B}" {
+     Position -0.05 -0.723 1.95
+    }
+    ShapePoint "{ADE1A1DE0000640C}" {
+     Position 0.15 -0.723 2.55
+    }
+   }
+  }
+  GenericEntity : "{ADE1A1DE00000408}Prefabs/Checks/CBM_TestSeat.et" {
+   ID "ADE1A1DE0000640D"
+   components {
+    CBMC_TestSeatComponent "{ADE1A1DE00000410}" {
+     m_sLabel "couch_port_return"
+    }
+   }
+   coords 0.1 0.7 -0.5
+  }
+  GenericEntity : "{ADE1A1DE00000408}Prefabs/Checks/CBM_TestSeat.et" {
+   ID "ADE1A1DE0000640E"
+   components {
+    CBMC_TestSeatComponent "{ADE1A1DE00000410}" {
+     m_sLabel "couch_aft_inboard"
+    }
+   }
+   coords 0.3 0.7 -1.25
+  }
+  GenericEntity : "{ADE1A1DE00000408}Prefabs/Checks/CBM_TestSeat.et" {
+   ID "ADE1A1DE0000640F"
+   components {
+    CBMC_TestSeatComponent "{ADE1A1DE00000410}" {
+     m_sLabel "couch_port_turn"
+    }
+   }
+   coords 0.1 0.7 -0.95
+  }
+  GenericEntity : "{ADE1A1DE00000408}Prefabs/Checks/CBM_TestSeat.et" {
+   ID "ADE1A1DE00006410"
+   components {
+    CBMC_TestSeatComponent "{ADE1A1DE00000410}" {
+     m_sLabel "helm"
+    }
+   }
+   coords 0.94 0.7 -1.05
+  }
+  GenericEntity : "{ADE1A1DE00000408}Prefabs/Checks/CBM_TestSeat.et" {
+   ID "ADE1A1DE00006520"
+   components {
+    CBMC_TestSeatComponent "{ADE1A1DE00000410}" {
+     m_sLabel "bunk"
+    }
+   }
+   coords -0.1 -0.03 2.25
+  }
+ }
+}

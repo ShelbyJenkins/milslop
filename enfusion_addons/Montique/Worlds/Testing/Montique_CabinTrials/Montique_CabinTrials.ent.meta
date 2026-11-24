@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{ADE1A1DE00000550}Worlds/Testing/Montique_CabinTrials/Montique_CabinTrials.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

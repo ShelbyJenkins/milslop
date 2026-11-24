@@ -1,0 +1,215 @@
+Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
+ ID "51ACD0965653D003"
+ components {
+  WeaponSoundComponent "{4EF387E414D7529D}" {
+   Filenames {
+    "{B6CB06467220FF76}Sounds/Vehicles/Wheeled/BRDM2/Vehicles_BRDM2_Periscope.acp"
+   }
+   DistanceManagement 0
+   IncludeInactive 1
+  }
+  BaseLightManagerComponent "{C545F470CFB69ACB}" {
+   HighBeamTurnsOffHeadLights 0
+   LightSlots {
+    SCR_LightSlot "{98818CC20FC78F60}" {
+     LightType SearchLight
+     LightPositionInfo EntitySlotInfo position {
+      PivotID "Socket_glass_light"
+      Offset 0 0 -0.0804
+     }
+     LightPrefab "{A5E796DC98B00064}Prefabs/Vehicles/Wheeled/BRDM2/VehParts/VehicleLight_Searchlight_BRDM2_base.et"
+     ParentSurface "SearchLight"
+    }
+   }
+   EmissiveSurfaceSlots {
+    SCR_EmissiveLightSurfaceSlot SearchLight {
+     PivotID "Socket_glass_light"
+     Prefab "{A048A572755C8B4C}Prefabs/Vehicles/Wheeled/BRDM2/VehParts/Lights/VehPart_ES_BRDM2_Reflector.et"
+     RegisterActions 1
+     RegisterDamage 1
+     RegisterLights 1
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{46ADF59BB291862D}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 40
+       EmissiveColorTint 1 0.9117 0.4499 1
+      }
+     }
+    }
+   }
+   LightAction {
+    SCR_LightsSearchLightUserAction "{7E97ACC481AEBA22}" {
+     ParentContextList {
+      "searchlight"
+     }
+     UIInfo SCR_ActionUIInfo "{ACA6647973B7FC49}" : "{EF53580E5E98F4DF}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_LightSearch.conf" {
+     }
+     VisibilityRange 1.2
+     m_eLightType SearchLight
+     m_bPilotOnly 0
+    }
+    SCR_LightsSearchLightUserAction "{F98FFED8447F93EF}" {
+     UIInfo SCR_ActionUIInfo "{CCEF12D8A8D77FBA}" : "{EF53580E5E98F4DF}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_LightSearch.conf" {
+     }
+     m_eLightType SearchLight
+     m_bInteriorOnly 0
+     m_bPilotOnly 0
+     m_bPilotUncapableOverride 0
+     m_sBlockedByPilotText "#AR-UserAction_ControlledByPilot"
+    }
+   }
+  }
+  MeshObject "{51ACD09C4E0B7D16}" {
+   Object "{E74D9D1DDB29520B}Assets/Vehicles/Wheeled/BRDM2/BRDM2_commander.xob"
+   Materials {
+    MaterialAssignClass "{12B278526A64A156}" {
+     SourceMaterial "TPKU_B11EE829C417FACB"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+   }
+  }
+  RigidBody "{51ACD09C423F175F}" {
+   Static 0
+   Kinematic 1
+  }
+  ProcAnimComponent "{51ACD09DB14C45C0}" {
+   Parameters {
+    ProcAnimParams "{3BAB35C606F84F8F}" {
+     ResourceName "{F41BA441BB78161D}anims/proc/turret.pap"
+     BoneNames {
+      "v_turret" "v_gun"
+     }
+     SimulationDistance 1000
+     AlwaysSimulateOwner 1
+    }
+   }
+  }
+  SCR_BaseCompartmentManagerComponent "{51ACFBB07A14CFA6}" {
+   DoorInfoList {
+    CompartmentDoorInfo "{157C7FA3731F2E68}" {
+     ContextName "default"
+     EntryPositionInfo PointInfo "{CEBB4EC79215FC9C}" {
+      Offset 0 -1.319 -1.17
+     }
+     AIEntryPositionInfo PointInfo "{5109E21B35904436}" {
+      Offset -4.5 -2.707 -4.27
+     }
+     ExitPositionInfo PointInfo "{55171C55FAABBC36}" {
+      Offset 0 -1.319 -1.17
+     }
+     GetInTeleport 1
+     GetOutTeleport 1
+     AccessibilitySettings CompartmentAccessibilityContext "{42401B5D62B1951C}" : "{C6C8039240ECE494}Prefabs/Vehicles/Core/Configs/CompartmentAccess_base.conf" {
+      BBHalfExtents 0.5 0.4 0.005
+      TraceOffset 0 0.7 1
+     }
+    }
+   }
+   CompartmentSlots {
+    TurretCompartmentSlot TurretCompartment {
+     AdditionalActions {
+      CBM_RemoveCasualtyUserAction "{5D56867A46DBE769}" {
+       ParentContextList {
+        "number_one_seat"
+       }
+      }
+      CBM_RemoveCasualtyUserAction "{61089D59F48D7BD2}" {
+       ParentContextList {
+        "default"
+       }
+      }
+     }
+     CompartmentAction SCR_GetInUserAction "{5086CC2CFDD3A05A}" {
+      UIInfo SCR_ActionUIInfo "{5086CC2CF6E6E730}" {
+       Icon "{04EF6B438A9F69A1}UI/Textures/UserActions/getinaction.edds"
+       m_sIconName "veh_commander"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{509D56664FF79DDB}" {
+      ParentContextList {
+       "number_one_seat"
+      }
+     }
+     SwitchSeatAction SCR_SwitchSeatAction "{509D566648F37562}" {
+      ParentContextList {
+       "number_one_seat"
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{B1CB25848A3D93A8}" {
+      Offset 0 -1.319 -0.48
+     }
+     DoorInfoList {
+      0
+     }
+     UIInfo SCR_ActionUIInfo "{50870A10DCCDED83}" {
+      Name "Spotlight"
+      m_sIconName "veh_commander"
+     }
+    }
+   }
+  }
+  SCR_BaseHUDComponent "{51ACD09C5E194510}" {
+   InfoDisplays {
+    SCR_WeaponInfoVehicle "{5194B831C2F89FB5}" {
+     m_bIsEnabled 0
+    }
+   }
+  }
+  SCR_TurretControllerComponent "{51ACD09C61C183E4}" {
+   LimitsHoriz -95 95
+   LimitsVert -30 30
+  }
+  TurretComponent "{7123A2AFEEA37692}" {
+   SignalsSourceAccess SignalsSourceAccessClass "{F9B19174F3DA2613}" {
+    signalsSuffix "Turret"
+   }
+   ProvideAimingType MainTurret
+   aimDirection PointInfo "{1FEAF29274B571AE}" {
+    PivotID "v_gun"
+   }
+   TurretSpeed 100 100
+   TurretAcceleration 200 200
+   TurretDeceleration 400 400
+   UseWeaponSights 0
+  }
+  WeaponSlotComponent "{51ACD09C6BFEEE6A}" {
+   AllowedRaise "Only raised"
+   shouldHandleObstruction 0
+   AttachType InventoryStorageSlot "{0AACE7470E421D82}" {
+    PivotID "v_gun"
+    Offset 0 0 0
+    MergePhysics 1
+   }
+   WeaponTemplate "{7E1DD1CE4D6A23F4}Prefabs/Weapons/Core/VehiclePeriscope_DummyWeapon_Base.et"
+  }
+  ActionsManagerComponent "{51ACD09C7181BA0B}" {
+   ActionContexts {
+    UserActionContext "{51ACFBB064390C6E}" {
+     Position PointInfo "{51ACFBB061993925}" {
+      Offset 0 -0.019 -0.48
+     }
+     Radius 0.55
+    }
+    UserActionContext "{5B7D0E9FC058E8CE}" {
+     ContextName "number_one_seat"
+     Position PointInfo "{7F3A6A0F0281F43D}" {
+      Offset 0 0.331 -0.48
+     }
+     Radius 0.5
+    }
+    UserActionContext "{CB1439940A157FDF}" {
+     UIInfo SCR_ActionContextUIInfo "{70AA1A8569713A3F}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+     }
+     ContextName "searchlight"
+     Position PointInfo "{53CE3C6E962BEE7B}" {
+      Offset 0 0.06 0
+     }
+     Radius 0.15
+    }
+   }
+   AllowCrossHierarchy 1
+  }
+ }
+}

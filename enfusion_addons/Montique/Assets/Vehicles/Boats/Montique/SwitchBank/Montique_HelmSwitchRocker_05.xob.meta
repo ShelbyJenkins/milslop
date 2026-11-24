@@ -1,0 +1,32 @@
+MetaFileClass {
+ Name "{BF5F8BB99AE29824}Assets/Vehicles/Boats/Montique/SwitchBank/Montique_HelmSwitchRocker_05.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{8462AC82E1DE58E6}" {
+     SourceMaterial "MTQ_HelmSwitchRocker"
+     AssignedMaterial "{D2EC98F8B14DAC29}Assets/Vehicles/Boats/Montique/SwitchBank/Data/MTQ_HelmSwitchRocker.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Montique_HelmSwitchRocker_05 {
+    }
+   }
+   Common TXOCommonClass "{A42E4F527AF68D4C}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

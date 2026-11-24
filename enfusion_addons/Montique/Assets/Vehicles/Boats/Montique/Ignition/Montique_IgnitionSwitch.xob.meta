@@ -1,0 +1,40 @@
+MetaFileClass {
+ Name "{1204D6033970905C}Assets/Vehicles/Boats/Montique/Ignition/Montique_IgnitionSwitch.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{B8A272BBA4818D7C}" {
+     SourceMaterial "CBM_KeyFloat_Fittings"
+     AssignedMaterial "{F00F4749D24066E7}Assets/Vehicles/Boats/Core/KeyFloat/Data/CBM_KeyFloat_Fittings.emat"
+    }
+    MaterialAssignClass "{219FF9D17F6D98B1}" {
+     SourceMaterial "Montique_DashMetal"
+     AssignedMaterial "{4E13B8E812E845AA}Assets/Vehicles/Boats/Montique/Data/Montique_DashMetal.emat"
+    }
+    MaterialAssignClass "{259C6C26F4F7E36C}" {
+     SourceMaterial "Montique_DashGauge"
+     AssignedMaterial "{CB5FBB31CA1E4C6F}Assets/Vehicles/Boats/Montique/Data/Montique_DashGauge.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Montique_IgnitionSwitch {
+    }
+   }
+   Common TXOCommonClass "{5E301F35C03C2DFF}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

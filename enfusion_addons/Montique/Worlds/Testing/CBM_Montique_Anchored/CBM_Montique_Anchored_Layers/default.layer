@@ -1,0 +1,272 @@
+SCR_BaseGameMode CBM_GameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ coords 9000 21 5500
+}
+SCR_FactionManager CBM_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 9000 21 5500
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+SCR_LoadoutManager CBM_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 9000 21 5500
+}
+GenericEntity CBM_SpawnPoint : "{C8629B0F1CF34822}Prefabs/Spawning/CBM_SpawnArea.et" {
+ coords 9000 21 5500
+ angles 0 45 0
+}
+GenericEntity CBM_Sea : "{AD4A0FB939D24211}Prefabs/NS_SeaState_Independent.et" {
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_iInitialCode 0
+  }
+ }
+ coords 9000 21 5490
+}
+GenericEntity CBM_Trials {
+ components {
+  CBM_TrialsComponent "{96B99996704F8CFF}" {
+   m_eProgramme 1
+   m_fSeaBuildSeconds 15
+   m_sManoeuvreSeconds "65 70 30 60 45 80 60"
+   m_bCalmBlock 0
+  }
+ }
+ coords 9000 21 5490
+}
+Vehicle MTQ_HoldAstern : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_sVariant "MTQ_HoldAstern"
+   m_eManoeuvre 1
+  }
+ }
+ coords 2200 -0.244 8300
+ {
+  GenericEntity MTQ_HoldAstern_Anchor {
+   ID "766AA22830B681B0"
+   components {
+    PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+     m_bStartLowered 1
+     m_fSettleTime 14
+     m_bLogLines 1
+    }
+   }
+  }
+ }
+}
+Vehicle MTQ_HoldAhead : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_sVariant "MTQ_HoldAhead"
+   m_eManoeuvre 0
+  }
+ }
+ coords 2240 -0.244 8300
+ {
+  GenericEntity MTQ_HoldAhead_Anchor {
+   ID "766AA22830B681B0"
+   components {
+    PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+     m_bStartLowered 1
+     m_fSettleTime 14
+     m_bLogLines 1
+    }
+   }
+  }
+ }
+}
+Vehicle MTQ_DragAstern : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_sVariant "MTQ_DragAstern"
+   m_eManoeuvre 1
+  }
+ }
+ coords 2280 -0.244 8300
+ {
+  GenericEntity MTQ_DragAstern_Anchor {
+   ID "766AA22830B681B0"
+   components {
+    PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+     m_bStartLowered 1
+     m_fSeabedDragMultiplier 30
+     m_fSettleTime 14
+     m_bLogLines 1
+    }
+   }
+  }
+ }
+}
+Vehicle MTQ_CatchSlow : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_sVariant "MTQ_CatchSlow"
+   m_eManoeuvre 0
+  }
+ }
+ coords 2320 -0.244 8300
+ {
+  GenericEntity MTQ_CatchSlow_Anchor {
+   ID "766AA22830B681B0"
+   components {
+    PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+     m_bStartLowered 1
+     m_fSettleTime 24
+     m_bLogLines 1
+    }
+   }
+  }
+ }
+}
+Vehicle MTQ_CatchSlowProbe : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_sVariant "MTQ_CatchSlowProbe"
+   m_eManoeuvre 0
+  }
+ }
+ coords 2360 -0.244 8300
+ {
+  GenericEntity MTQ_CatchSlowProbe_Anchor {
+   ID "766AA22830B681B0"
+   components {
+    PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+     m_bStartLowered 1
+     m_fSettleTime 24
+     m_fBreakTension 12000
+     m_bLogLines 1
+    }
+   }
+  }
+ }
+}
+Vehicle MTQ_CatchCruise : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_sVariant "MTQ_CatchCruise"
+   m_eManoeuvre 0
+  }
+ }
+ coords 2400 -0.244 8300
+ {
+  GenericEntity MTQ_CatchCruise_Anchor {
+   ID "766AA22830B681B0"
+   components {
+    PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+     m_bStartLowered 1
+     m_fSettleTime 30
+     m_bLogLines 1
+    }
+   }
+  }
+ }
+}
+Vehicle MTQ_CatchCruiseProbe : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_sVariant "MTQ_CatchCruiseProbe"
+   m_eManoeuvre 0
+  }
+ }
+ coords 2440 -0.244 8300
+ {
+  GenericEntity MTQ_CatchCruiseProbe_Anchor {
+   ID "766AA22830B681B0"
+   components {
+    PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+     m_bStartLowered 1
+     m_fSettleTime 30
+     m_fBreakTension 12000
+     m_bLogLines 1
+    }
+   }
+  }
+ }
+}
+Vehicle MTQ_CatchNearTop : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_sVariant "MTQ_CatchNearTop"
+   m_eManoeuvre 0
+  }
+ }
+ coords 2480 -0.244 8300
+ {
+  GenericEntity MTQ_CatchNearTop_Anchor {
+   ID "766AA22830B681B0"
+   components {
+    PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+     m_bStartLowered 1
+     m_fSettleTime 35.5
+     m_bLogLines 1
+    }
+   }
+  }
+ }
+}
+Vehicle MTQ_CatchNearTopProbe : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_sVariant "MTQ_CatchNearTopProbe"
+   m_eManoeuvre 0
+  }
+ }
+ coords 2520 -0.244 8300
+ {
+  GenericEntity MTQ_CatchNearTopProbe_Anchor {
+   ID "766AA22830B681B0"
+   components {
+    PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+     m_bStartLowered 1
+     m_fSettleTime 35.5
+     m_fBreakTension 12000
+     m_bLogLines 1
+    }
+   }
+  }
+ }
+}
+Vehicle MTQ_CatchTerminal : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_sVariant "MTQ_CatchTerminal"
+   m_eManoeuvre 0
+  }
+ }
+ coords 2560 -0.244 8300
+ {
+  GenericEntity MTQ_CatchTerminal_Anchor {
+   ID "766AA22830B681B0"
+   components {
+    PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+     m_bStartLowered 1
+     m_fSettleTime 60
+     m_bLogLines 1
+    }
+   }
+  }
+ }
+}
+Vehicle MTQ_CatchTerminalProbe : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_sVariant "MTQ_CatchTerminalProbe"
+   m_eManoeuvre 0
+  }
+ }
+ coords 2600 -0.244 8300
+ {
+  GenericEntity MTQ_CatchTerminalProbe_Anchor {
+   ID "766AA22830B681B0"
+   components {
+    PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+     m_bStartLowered 1
+     m_fSettleTime 60
+     m_fBreakTension 12000
+     m_bLogLines 1
+    }
+   }
+  }
+ }
+}

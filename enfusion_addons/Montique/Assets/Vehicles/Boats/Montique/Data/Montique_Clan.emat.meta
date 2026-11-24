@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{67B0E41E4F9AF396}Assets/Vehicles/Boats/Montique/Data/Montique_Clan.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

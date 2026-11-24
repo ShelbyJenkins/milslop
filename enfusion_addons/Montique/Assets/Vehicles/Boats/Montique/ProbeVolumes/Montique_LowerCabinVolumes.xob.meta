@@ -1,0 +1,42 @@
+MetaFileClass {
+ Name "{ADE1A1DE00006B21}Assets/Vehicles/Boats/Montique/ProbeVolumes/Montique_LowerCabinVolumes.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{ADE1A1DE00006B2F}" {
+     SourceMaterial "CBM_BoundsAnchor"
+     AssignedMaterial "{ADE1A1DE00000010}Assets/Vehicles/Boats/Core/CBM_BoundsAnchor.emat"
+    }
+    MaterialAssignClass "{ADE1A1DE00006B30}" {
+     SourceMaterial "dummyvolume_D3975B51F51E6BD5"
+     AssignedMaterial "{D3975B51F51E6BD5}Common/Materials/dummyvolume.emat"
+    }
+   }
+   VolumeParams {
+    VolumeParam BOXVOL_LowerCabin {
+     Lerp 10
+     Ev 2
+    }
+   }
+   MeshParams {
+    MeshParam Montique_LowerCabinVolumes {
+    }
+   }
+   Common TXOCommonClass "{ADE1A1DE00006B31}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

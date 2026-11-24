@@ -1,0 +1,46 @@
+MetaFileClass {
+ Name "{ADE1A1DE00006312}Assets/Vehicles/Boats/Montique/Montique_CompanionwayHatchFold.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{ADE1A1DE00006316}" {
+     SourceMaterial "Montique_Paint02"
+     AssignedMaterial "{F85E345D3BB1D1CB}Assets/Vehicles/Boats/Montique/Data/Montique_Paint02.emat"
+    }
+    MaterialAssignClass "{ADE1A1DE00006317}" {
+     SourceMaterial "Montique_Interior"
+     AssignedMaterial "{C5AD549EC39D5D98}Assets/Vehicles/Boats/Montique/Data/Montique_Interior.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Montique_CompanionwayHatchFold {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_MontiqueHatchFoldFire {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{ADE1A1DE00006801}Assets/Vehicles/Boats/Montique/Data/Montique_CabinWall.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{ADE1A1DE00006313}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

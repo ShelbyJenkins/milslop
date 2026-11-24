@@ -1,0 +1,47 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef foam {
+   ShapeType Box
+   ShapeSize 3 1 0.5
+   ConeAngle 360 0 33
+   MaxNum 500
+   BirthRate 0.01
+   BirthRateRND 0.01
+   BirthRateVel 0.333
+   Offset 0 -2 0
+   LodMin 0
+   LodMax 2
+   Material "{FEFE4F2E5960335C}Particles/Boats/Montique/Montique_Foam.emat"
+   SizeMultiplier 19
+   SizeRND 4
+   BillboardingType None
+   AngularFadeOutEnd 0.1
+   VelAngle 0
+   FlipU Random
+   Velocity 0
+   VelocityRND 0.5
+   AirResistance 0
+   AirResistanceRND 0.301
+   GravityMultiply 0
+   GravityMultiplyRND 0
+   Lifetime 11
+   LifetimeRND 33
+   Color {
+    0 1 1 1 1 0 0 0
+   }
+   Alpha {
+    0 0.0574 0.005 0.1934 1 0
+   }
+   Size {
+    0 0.1539 1 1
+   }
+   EmittingTime 1
+   Repeat 1
+  }
+ }
+ MinFPS 30
+ LightOffset 0 3 0
+ LightClipEV -16
+ LightRadius 30
+}

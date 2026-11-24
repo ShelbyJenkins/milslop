@@ -1,0 +1,8 @@
+MatPBRBasic {
+ Color 0.95 0.81 0.58 1
+ RoughnessScale 0.42
+ MetalnessScale 0
+ Emissive 1 1 1 1
+ EmissiveLV 0
+ ApplyAlbedoToEmissive 1
+}

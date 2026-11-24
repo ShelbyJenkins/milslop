@@ -1,0 +1,32 @@
+MetaFileClass {
+ Name "{3D87982B86F2582E}Assets/Vehicles/Boats/Montique/Montique_Propeller.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{9D51700DA67F8923}" {
+     SourceMaterial "Montique_Paint01"
+     AssignedMaterial "{A6B61D1E843C5FC4}Assets/Vehicles/Boats/Montique/Data/Montique_Paint01.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Montique_Propeller {
+    }
+   }
+   Common TXOCommonClass "{330A8C031CD3C6BC}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

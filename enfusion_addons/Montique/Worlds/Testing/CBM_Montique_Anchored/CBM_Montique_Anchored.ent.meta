@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{0FFB9FB33A1165D3}Worlds/Testing/CBM_Montique_Anchored/CBM_Montique_Anchored.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

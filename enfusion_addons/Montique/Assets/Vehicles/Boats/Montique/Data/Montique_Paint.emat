@@ -1,0 +1,14 @@
+MatPBRMulti {
+ DisablePriorityProbes 1
+ MaskMap "{ADE1A1DE00006904}Assets/Vehicles/Boats/Montique/Data/Montique_Paint_MASK.edds"
+ Enabled_2 1
+ Color_2 0.44 0.4015 0.3962 1
+ BCR_2 "{ADE1A1DE00006903}Assets/Vehicles/Boats/Montique/Data/Montique_Paint_BCR.edds"
+ Metalness_2 0
+ BCR_1 "{ADE1A1DE0000610B}Assets/Vehicles/Boats/Montique/Data/Montique_Paint01_BCR.edds"
+ Metalness_1 0
+ Refs {
+  "Color_2"
+  "CBM_PaintComponent.m_vPaintColor"
+ }
+}

@@ -1,0 +1,70 @@
+GameEntity {
+ ID "ADE1A1DE0000625B"
+ components {
+  BaseLightManagerComponent "{ADE1A1DE0000625C}" {
+   LightSlots {
+    SCR_LightSlot "{ADE1A1DE0000625D}" {
+     LightType SearchLight
+     LightPositionInfo EntitySlotInfo "{ADE1A1DE0000625F}" {
+      Offset 0 2.6 -0.93
+      Angles -90 0 0
+     }
+     LightPrefab "{ADE1A1DE00006228}Prefabs/Vehicles/Boats/Montique/Parts/Montique_DomeLight.et"
+    }
+    SCR_LightSlot "{ADE1A1DE0000625E}" {
+     LightType SearchLight
+     LightPositionInfo EntitySlotInfo "{ADE1A1DE00006260}" {
+      Offset 0 2.6 0.3
+      Angles -90 0 0
+     }
+     LightPrefab "{ADE1A1DE00006228}Prefabs/Vehicles/Boats/Montique/Parts/Montique_DomeLight.et"
+    }
+    SCR_LightSlot "{ADE1A1DE00006A00}" {
+     LightType SearchLight
+     LightPositionInfo EntitySlotInfo "{ADE1A1DE00006A01}" {
+      Offset 0 1.75 1.95
+      Angles -90 0 0
+     }
+     LightPrefab "{ADE1A1DE00006228}Prefabs/Vehicles/Boats/Montique/Parts/Montique_DomeLight.et"
+    }
+   }
+   EmissiveSurfaceSlots {
+    EmissiveLightSurfaceSlot DomeLenses {
+     Prefab "{ADE1A1DE00006207}Prefabs/Vehicles/Boats/Montique/Parts/Montique_DomeLenses.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{ADE1A1DE00006261}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.4 0.4 0.4 1
+      }
+     }
+    }
+   }
+   LightAction {
+    LightUserAction "{ADE1A1DE00006262}" {
+     ParentContextList {
+      "light_cabin"
+     }
+     UIInfo SCR_ActionUIInfo "{ADE1A1DE00006263}" {
+      Name "Cabin Lights"
+      m_sIconName "light"
+     }
+     CanAggregate 1
+     m_eLightType SearchLight
+     m_bInteriorOnly 0
+     m_bPilotOnly 0
+     m_bPilotUncapableOverride 0
+     m_sBlockedByPilotText "#AR-UserAction_ControlledByPilot"
+    }
+   }
+  }
+  ActionsManagerComponent "{ADE1A1DE00006264}" {
+   AllowCrossHierarchy 1
+  }
+  RplComponent "{ADE1A1DE00006265}" {
+  }
+  Hierarchy "{ADE1A1DE00006266}" {
+  }
+ }
+}

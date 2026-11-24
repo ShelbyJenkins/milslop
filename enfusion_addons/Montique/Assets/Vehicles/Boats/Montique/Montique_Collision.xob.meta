@@ -1,0 +1,240 @@
+MetaFileClass {
+ Name "{9D3CAE0F97C44D03}Assets/Vehicles/Boats/Montique/Montique_Collision.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6E0D68F3D1254E1D}" {
+     SourceMaterial "CBM_BoundsAnchor"
+     AssignedMaterial "{ADE1A1DE00000010}Assets/Vehicles/Boats/Core/CBM_BoundsAnchor.emat"
+    }
+    MaterialAssignClass "{ADE1A1DE00006906}" {
+     SourceMaterial "Montique_Paint"
+     AssignedMaterial "{ADE1A1DE00006905}Assets/Vehicles/Boats/Montique/Data/Montique_Paint.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Montique_Collision {
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_FG_Engine_01 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{0B9EB7B9C8DCC6A5}Common/Materials/Game/VehicleParts/engine.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_flight_01 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{ADE1A1DE00006802}Assets/Vehicles/Boats/Montique/Data/Montique_Wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_flight_02 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{ADE1A1DE00006802}Assets/Vehicles/Boats/Montique/Data/Montique_Wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_flight_03 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{ADE1A1DE00006802}Assets/Vehicles/Boats/Montique/Data/Montique_Wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_flight_04 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{ADE1A1DE00006802}Assets/Vehicles/Boats/Montique/Data/Montique_Wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_flight_05 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{ADE1A1DE00006802}Assets/Vehicles/Boats/Montique/Data/Montique_Wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_flight_06 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{ADE1A1DE00006802}Assets/Vehicles/Boats/Montique/Data/Montique_Wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_flight_07 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{ADE1A1DE00006802}Assets/Vehicles/Boats/Montique/Data/Montique_Wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_FV_DoorHead {
+     LayerPreset "FireView"
+     SurfaceProperties {
+      "{ADE1A1DE00006801}Assets/Vehicles/Boats/Montique/Data/Montique_CabinWall.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_FV_DoorHingeJamb {
+     LayerPreset "FireView"
+     SurfaceProperties {
+      "{ADE1A1DE00006801}Assets/Vehicles/Boats/Montique/Data/Montique_CabinWall.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_FV_DoorLatchJamb {
+     LayerPreset "FireView"
+     SurfaceProperties {
+      "{ADE1A1DE00006801}Assets/Vehicles/Boats/Montique/Data/Montique_CabinWall.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_lower_floor_01 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{ADE1A1DE00006802}Assets/Vehicles/Boats/Montique/Data/Montique_Wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_lower_floor_02 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{ADE1A1DE00006802}Assets/Vehicles/Boats/Montique/Data/Montique_Wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_lower_floor_03 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{ADE1A1DE00006802}Assets/Vehicles/Boats/Montique/Data/Montique_Wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_lower_floor_04 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{ADE1A1DE00006802}Assets/Vehicles/Boats/Montique/Data/Montique_Wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_lower_floor_05 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{ADE1A1DE00006802}Assets/Vehicles/Boats/Montique/Data/Montique_Wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_lower_floor_06 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{ADE1A1DE00006802}Assets/Vehicles/Boats/Montique/Data/Montique_Wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_step_down_01 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{ADE1A1DE00006802}Assets/Vehicles/Boats/Montique/Data/Montique_Wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_step_down_02 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{ADE1A1DE00006802}Assets/Vehicles/Boats/Montique/Data/Montique_Wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_step_down_03 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{ADE1A1DE00006802}Assets/Vehicles/Boats/Montique/Data/Montique_Wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_keel_aft {
+     LayerPreset "VehicleSimple"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_keel_bow {
+     LayerPreset "VehicleSimple"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_keel_mid {
+     LayerPreset "VehicleSimple"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_hull {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{ADE1A1DE00006802}Assets/Vehicles/Boats/Montique/Data/Montique_Wood.gamemat"
+      "{ADE1A1DE00006800}Assets/Vehicles/Boats/Montique/Data/Montique_HullSkin.gamemat"
+      "{ADE1A1DE00006801}Assets/Vehicles/Boats/Montique/Data/Montique_CabinWall.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_shell {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{ADE1A1DE00006800}Assets/Vehicles/Boats/Montique/Data/Montique_HullSkin.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{EF7CD880C9584FF4}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

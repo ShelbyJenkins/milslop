@@ -1,0 +1,36 @@
+MetaFileClass {
+ Name "{DDCC5E5AE06342FA}Assets/Vehicles/Boats/Montique/Montique_Wheel.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{B1EC836C9BDD44E5}" {
+     SourceMaterial "Montique_WheelWood"
+     AssignedMaterial "{9E5E6B97F06544D2}Assets/Vehicles/Boats/Montique/Data/Montique_WheelWood.emat"
+    }
+    MaterialAssignClass "{9E023915620B717F}" {
+     SourceMaterial "Montique_DashMetal"
+     AssignedMaterial "{4E13B8E812E845AA}Assets/Vehicles/Boats/Montique/Data/Montique_DashMetal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Montique_Wheel {
+    }
+   }
+   Common TXOCommonClass "{F7E522D8E2E04B6A}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

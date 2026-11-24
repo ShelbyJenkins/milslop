@@ -1,0 +1,108 @@
+MetaFileClass {
+ Name "{ADE1A1DE00000500}Assets/Vehicles/Boats/Montique/Montique.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6A9458C9676640D7}" {
+     SourceMaterial "Montique_Paint02"
+     AssignedMaterial "{F85E345D3BB1D1CB}Assets/Vehicles/Boats/Montique/Data/Montique_Paint02.emat"
+    }
+    MaterialAssignClass "{6A9458C9676640C6}" {
+     SourceMaterial "Montique_Paint01"
+     AssignedMaterial "{A6B61D1E843C5FC4}Assets/Vehicles/Boats/Montique/Data/Montique_Paint01.emat"
+    }
+    MaterialAssignClass "{6A9458C9676640C8}" {
+     SourceMaterial "Montique_Clan"
+     AssignedMaterial "{67B0E41E4F9AF396}Assets/Vehicles/Boats/Montique/Data/Montique_Clan.emat"
+    }
+    MaterialAssignClass "{6A9458C9676640CA}" {
+     SourceMaterial "Montique_Flare"
+     AssignedMaterial "{96D3BA02C2CB6A5F}Assets/Vehicles/Boats/Montique/Data/Montique_Flare.emat"
+    }
+    MaterialAssignClass "{ADE1A1DE00006110}" {
+     SourceMaterial "Montique_DeckWood"
+     AssignedMaterial "{ADE1A1DE00006100}Assets/Vehicles/Boats/Montique/Data/Montique_DeckWood.emat"
+    }
+    MaterialAssignClass "{6A94632C464072D5}" {
+     SourceMaterial "Montique_Interior"
+     AssignedMaterial "{C5AD549EC39D5D98}Assets/Vehicles/Boats/Montique/Data/Montique_Interior.emat"
+    }
+    MaterialAssignClass "{6A94632F5A01E36C}" {
+     SourceMaterial "Montique_CabinFloor"
+     AssignedMaterial "{6B1002ED41D5935A}Assets/Vehicles/Boats/Montique/Data/Montique_CabinFloor.emat"
+    }
+    MaterialAssignClass "{ADE1A1DE00000530}" {
+     SourceMaterial "Montique_CabinCeiling"
+     AssignedMaterial "{ADE1A1DE00000522}Assets/Vehicles/Boats/Montique/Data/Montique_CabinCeiling.emat"
+    }
+    MaterialAssignClass "{B03F8A263C2A4099}" {
+     SourceMaterial "Montique_DashBody"
+     AssignedMaterial "{1E3598DB0A8740A3}Assets/Vehicles/Boats/Montique/Data/Montique_DashBody.emat"
+    }
+    MaterialAssignClass "{F56B241511AF46DB}" {
+     SourceMaterial "Montique_DashWood"
+     AssignedMaterial "{99CFAABE94DB4CEA}Assets/Vehicles/Boats/Montique/Data/Montique_DashWood.emat"
+    }
+    MaterialAssignClass "{B0C563B95C2141FE}" {
+     SourceMaterial "Montique_DashMetal"
+     AssignedMaterial "{4E13B8E812E845AA}Assets/Vehicles/Boats/Montique/Data/Montique_DashMetal.emat"
+    }
+    MaterialAssignClass "{25BFD8B9FF764628}" {
+     SourceMaterial "Montique_DashGauge"
+     AssignedMaterial "{CB5FBB31CA1E4C6F}Assets/Vehicles/Boats/Montique/Data/Montique_DashGauge.emat"
+    }
+    MaterialAssignClass "{ADE1A1DE00006113}" {
+     SourceMaterial "Montique_Extinguisher"
+     AssignedMaterial "{ADE1A1DE00006109}Assets/Vehicles/Boats/Montique/Data/Montique_Extinguisher.emat"
+    }
+    MaterialAssignClass "{ADE1A1DE00000532}" {
+     SourceMaterial "Montique_SeatVinyl"
+     AssignedMaterial "{ADE1A1DE00000526}Assets/Vehicles/Boats/Montique/Data/Montique_SeatVinyl.emat"
+    }
+    MaterialAssignClass "{ADE1A1DE00006112}" {
+     SourceMaterial "Montique_CabinPaint"
+     AssignedMaterial "{ADE1A1DE00006106}Assets/Vehicles/Boats/Montique/Data/Montique_CabinPaint.emat"
+    }
+    MaterialAssignClass "{ADE1A1DE00006111}" {
+     SourceMaterial "Montique_AftDeck"
+     AssignedMaterial "{ADE1A1DE00006103}Assets/Vehicles/Boats/Montique/Data/Montique_AftDeck.emat"
+    }
+    MaterialAssignClass "{ADE1A1DE00000535}" {
+     SourceMaterial "Montique_SourceChartPrint"
+     AssignedMaterial "{ADE1A1DE00000529}Assets/Vehicles/Boats/Montique/Data/Montique_ChartPrint.emat"
+    }
+    MaterialAssignClass "{ADE1A1DE00000536}" {
+     SourceMaterial "Montique_ChartLampBulb"
+     AssignedMaterial "{ADE1A1DE0000052A}Assets/Vehicles/Boats/Montique/Data/Montique_ChartLampBulb.emat"
+    }
+    MaterialAssignClass "{6AA8787975A401F4}" {
+     SourceMaterial "Montique_HelmMetal"
+     AssignedMaterial "{69F9ECE323334DC2}Assets/Vehicles/Boats/Montique/Data/Montique_HelmMetal.emat"
+    }
+    MaterialAssignClass "{6AA882131473B18F}" {
+     SourceMaterial "MTQ_DepthDigitBlank"
+     AssignedMaterial "{418902CC9AE05F56}Assets/Vehicles/Boats/Common/DepthSounder/Data/CBM_DepthDigitBlank.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Montique {
+    }
+   }
+   Common TXOCommonClass "{ADE1A1DE00000501}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,26 @@
+Turret : "{7D3A107D05AA0C17}Prefabs/Vehicles/Boats/Montique/Parts/Montique_Spotlight.et" {
+ ID "51ACD0965653D003"
+ components {
+  BaseLightManagerComponent "{C545F470CFB69ACB}" {
+   LightAction {
+    SCR_LightsSearchLightUserAction "{F98FFED8447F93EF}" {
+     ParentContextList {
+      "light_spotlight_wall"
+     }
+     UIInfo SCR_ActionUIInfo "{CCEF12D8A8D77FBA}" {
+      Name "Wall Spotlight"
+     }
+    }
+   }
+  }
+  SCR_BaseCompartmentManagerComponent "{51ACFBB07A14CFA6}" {
+   CompartmentSlots {
+    TurretCompartmentSlot TurretCompartment {
+     UIInfo SCR_ActionUIInfo "{50870A10DCCDED83}" {
+      Name "Wall Spotlight"
+     }
+    }
+   }
+  }
+ }
+}

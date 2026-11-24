@@ -1,0 +1,14 @@
+MatPBRBasicGlass {
+ Emissive 0 0 0 1
+ BCRMap "{E2F4C83E63C6A8A1}Assets/Vehicles/Boats/Montique/Data/Montique_Glass_BCR.edds"
+ AlphaMul 0.34
+ Color 0.78 0.82 0.81 1
+ ZWrite 0
+ Sort translucent
+ CastShadow 0
+ ReceiveShadow 1
+ DisablePriorityProbes 1
+ AlphaTest 0.001
+ BlendMode AlphaBlend
+ FresnelBias 0.1
+}

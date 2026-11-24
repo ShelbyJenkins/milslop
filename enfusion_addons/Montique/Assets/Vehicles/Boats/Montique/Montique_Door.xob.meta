@@ -1,0 +1,54 @@
+MetaFileClass {
+ Name "{EE4116A4A784B454}Assets/Vehicles/Boats/Montique/Montique_Door.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{9DE6CEC97B03EF0A}" {
+     SourceMaterial "Montique_Paint02"
+     AssignedMaterial "{F85E345D3BB1D1CB}Assets/Vehicles/Boats/Montique/Data/Montique_Paint02.emat"
+    }
+    MaterialAssignClass "{9B781F7CB9A96BBE}" {
+     SourceMaterial "Montique_DashMetal"
+     AssignedMaterial "{4E13B8E812E845AA}Assets/Vehicles/Boats/Montique/Data/Montique_DashMetal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Montique_Door {
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_MontiqueDoor {
+     LayerPreset "VehicleSimple"
+     SurfaceProperties {
+      "{3B84577B924A202E}Common/Materials/Game/Wood/wood_50mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_MontiqueDoorFire {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{ADE1A1DE00006801}Assets/Vehicles/Boats/Montique/Data/Montique_CabinWall.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{228503B0F114F103}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

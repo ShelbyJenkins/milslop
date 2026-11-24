@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "DCFDDF4F5EEE6C67"
+ components {
+  MeshObject "{47D5A4B0EF8CA67C}" {
+   Object "{3D87982B86F2582E}Assets/Vehicles/Boats/Montique/Montique_Propeller.xob"
+  }
+  Hierarchy "{1CFA1610BD86617B}" {
+  }
+  CBM_PropellerComponent "{C2AEA8A4E7E77B88}" {
+  }
+ }
+}

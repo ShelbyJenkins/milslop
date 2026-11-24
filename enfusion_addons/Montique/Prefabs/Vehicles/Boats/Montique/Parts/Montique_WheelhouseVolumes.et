@@ -1,0 +1,23 @@
+GenericEntity {
+ ID "ADE1A1DE00006B32"
+ components {
+  MeshObject "{ADE1A1DE00006B25}" {
+   Object "{ADE1A1DE00006B20}Assets/Vehicles/Boats/Montique/ProbeVolumes/Montique_WheelhouseVolumes.xob"
+   CastShadow 0
+  }
+  Hierarchy "{ADE1A1DE00006B26}" {
+  }
+ }
+ {
+  GameEnvironmentProbeEntity CBM_EnvProbe_Wheelhouse : "{79BB71A18DF7E99C}Prefabs/Vehicles/Core/Vehicle_Probe_base.et" {
+   ID "ADE1A1DE00006B27"
+   coords 0 0 0
+   Priority 1
+   LVReflectionBrightness -2
+   LVDiffuseBrightness -1.18
+   EnableHDRModifications 1
+   VisiblePercentWhite 100
+   VisiblePercentBlack 32
+  }
+ }
+}

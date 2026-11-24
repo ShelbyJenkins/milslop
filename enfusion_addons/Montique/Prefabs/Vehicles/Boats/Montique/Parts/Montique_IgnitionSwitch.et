@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "1F81837B702957BC"
+ components {
+  MeshObject "{97FABB29ACDC812B}" {
+   Object "{1204D6033970905C}Assets/Vehicles/Boats/Montique/Ignition/Montique_IgnitionSwitch.xob"
+  }
+  Hierarchy "{760C1666AD02F1C3}" {
+  }
+ }
+}

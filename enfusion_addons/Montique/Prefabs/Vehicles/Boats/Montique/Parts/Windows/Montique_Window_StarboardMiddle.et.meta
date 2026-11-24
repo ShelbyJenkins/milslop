@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{12F83F719200EA62}Prefabs/Vehicles/Boats/Montique/Parts/Windows/Montique_Window_StarboardMiddle.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

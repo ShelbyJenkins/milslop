@@ -1,0 +1,110 @@
+SCR_BaseGameMode CBM_GameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ coords 9000 21 5500
+}
+SCR_FactionManager CBM_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 9000 21 5500
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+SCR_LoadoutManager CBM_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 9000 21 5500
+}
+GenericEntity CBM_SpawnPoint : "{C8629B0F1CF34822}Prefabs/Spawning/CBM_SpawnArea.et" {
+ coords 9000 21 5500
+ angles 0 45 0
+}
+GenericEntity CBM_Sea : "{AD4A0FB939D24211}Prefabs/NS_SeaState_Independent.et" {
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_iInitialCode 0
+  }
+ }
+ coords 9000 21 5490
+}
+GenericEntity CBM_Trials {
+ components {
+  CBM_TrialsComponent "{ADE1A1DE5EA00206}" {
+   m_eProgramme 1
+   m_fSeaBuildSeconds 15
+   m_sManoeuvreSeconds "60 45 30 60 45 80 60"
+  }
+ }
+ coords 9000 21 5490
+}
+Vehicle CBM_Montique_Ahead : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_eManoeuvre 0
+  }
+ }
+ coords 1812 -0.244 10060
+ angles 0 198.43 0
+}
+Vehicle CBM_Montique_Astern : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_eManoeuvre 1
+  }
+ }
+ coords 9200 -0.244 7800
+ angles 0 90 0
+}
+Vehicle CBM_Montique_Spin : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_eManoeuvre 2
+  }
+ }
+ coords 8800 -0.244 8600
+ angles 0 0 0
+}
+Vehicle CBM_Montique_Coast : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_eManoeuvre 3
+  }
+ }
+ coords 9200 -0.244 7200
+ angles 0 90 0
+}
+Vehicle CBM_Montique_CrashStop : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_eManoeuvre 4
+  }
+ }
+ coords 1200 -0.244 8200
+ angles 0 180 0
+}
+Vehicle CBM_Montique_Turn : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_eManoeuvre 5
+   m_iTurnSide -1
+  }
+ }
+ coords 1800 -0.244 9400
+ angles 0 90 0
+}
+Vehicle CBM_Montique_AsternTurn : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_eManoeuvre 6
+  }
+ }
+ coords 8000 -0.244 9400
+ angles 0 90 0
+}
+Vehicle CBM_Montique_DeepWater : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00141}" {
+   m_sVariant "shipped in deep water"
+   m_bWatchOnly 1
+   m_fDestroyAfterSeconds 30
+  }
+ }
+ coords 9400 -0.244 9600
+ angles 0 90 0
+}

@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{ADE1A1DE00006422}Worlds/Testing/CBM_Montique_Flooding/CBM_Montique_Flooding.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

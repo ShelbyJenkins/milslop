@@ -1,0 +1,16 @@
+GenericEntity {
+ components {
+  MeshObject "{F7227C8A2CA85ABC}" {
+   Object "{D78BB6F8919F5EF3}Assets/Vehicles/Boats/Montique/Montique_GaugeNeedle.xob"
+  }
+  Hierarchy "{94BC4F6ED2CA518E}" {
+  }
+  CBM_GaugeNeedleComponent "{EAEE43F2EEEB52DE}" {
+   m_eReading 1
+   m_fMinimumAngle -135
+   m_fMaximumAngle 135
+   m_fMaximumRPM 3000
+   m_fSettlingSeconds 0.35
+  }
+ }
+}

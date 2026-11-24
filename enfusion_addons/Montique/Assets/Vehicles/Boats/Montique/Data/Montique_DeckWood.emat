@@ -1,0 +1,8 @@
+MatPBRBasic {
+ BCRMap "{ADE1A1DE00006101}Assets/Vehicles/Boats/Montique/Data/Montique_DeckWood_BCR.edds"
+ NMOMap "{ADE1A1DE00006102}Assets/Vehicles/Boats/Montique/Data/Montique_DeckWood_NMO.edds"
+ Color 1 1 1 1
+ DisablePriorityProbes 1
+ RoughnessScale 1
+ MetalnessScale 0
+}

@@ -1,0 +1,5 @@
+GameMaterial : "{3B84577B924A202E}Common/Materials/Game/Wood/wood_50mm.gamemat" {
+ BallisticInfo BallisticInfo "{527AC0799C19FB85}" {
+  Thickness 48
+ }
+}

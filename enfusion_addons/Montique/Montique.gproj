@@ -1,0 +1,16 @@
+GameProject {
+ ID "Montique"
+ GUID "ADE1A1DE00000005"
+ TITLE "Montique"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "BA4A831D755A49F3"
+  "ADE1A1DE00000001"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

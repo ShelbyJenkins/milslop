@@ -1,0 +1,9 @@
+MatPBRBasic {
+ BCRMap "{FF34CB6E5B197E3D}Assets/Vehicles/Boats/Montique/Compass/Data/MTQ_FabCompass_Housing_BCR.edds"
+ NMOMap "{BA5E0B3AEC1B974C}Assets/Vehicles/Boats/Montique/Compass/Data/MTQ_FabCompass_Housing_NMO.edds"
+ Color 1 1 1 1
+ RoughnessScale 1
+ MetalnessScale 1
+ AlphaMul 1
+ WetnessScale 0
+}

@@ -1,0 +1,93 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef sheet {
+   ShapeType Ellipse
+   ShapeSize 0.271 0.271 0.678
+   ConeAngle 360 0 11
+   MaxNum 333
+   BirthRate 1
+   BirthRateRND 2.99
+   BirthRateVel 2.34
+   LodMin 0
+   LodMax 1
+   Material "{5A1E6414FFFE3EE2}Particles/Boats/Montique/Montique_BowSpray.emat"
+   StretchMultiplier 1
+   SizeMultiplier 0.4
+   SizeRND 1.5
+   RotMultiplier 0.861
+   RotRND 1.72
+   RandomRotDir 1
+   RandomAngle 1
+   FlipU Random
+   FlipV Random
+   Velocity 1
+   VelocityRND 2.01
+   AirResistance 0.598
+   AirResistanceRND 1.72
+   ParentVelRelToAir 0
+   GravityMultiply 0.1
+   GravityMultiplyRND -0.2
+   AnimOnce 1
+   AnimFPS 71.7
+   LifetimeByAnim 0
+   Lifetime 1.16
+   LifetimeRND 0.582
+   Color {
+    0 0.0187 0.0425 0.0782 0.0931 0.8614 0.8875 0.9141 1 1 1 1
+   }
+   Alpha {
+    0 0.5748 0.0234 0.3103 0.1933 0.1242 1 0
+   }
+   Size {
+    0 1 1 0.6921
+   }
+   EmittingTime 1
+   Repeat 1
+  }
+  EmitterDef sheet_3 {
+   ShapeType Ellipse
+   ShapeSize 0.271 0.271 0.678
+   ConeAngle 360 0 11
+   MaxNum 333
+   BirthRate 2.99
+   BirthRateRND 5.98
+   BirthRateVel 1.17
+   LodMin 0
+   LodMax 1
+   Material "{FEFE4F2E5960335C}Particles/Boats/Montique/Montique_Foam.emat"
+   StretchMultiplier 1
+   SizeMultiplier 0.336
+   SizeRND 0.224
+   RotMultiplier 65.7
+   RotRND 65.7
+   RandomRotDir 1
+   RandomAngle 1
+   FlipU Random
+   FlipV Random
+   Velocity 2.34
+   VelocityRND 2.01
+   AirResistance 0.598
+   AirResistanceRND 1.72
+   ParentVelRelToAir 0
+   GravityMultiply 0.1
+   GravityMultiplyRND -0.2
+   AnimOnce 1
+   AnimFPS 71.7
+   LifetimeByAnim 0
+   Lifetime 0.669
+   LifetimeRND 0.335
+   Color {
+    0 0.0187 0.0425 0.0782 0.0931 0.8614 0.8875 0.9141 1 1 1 1
+   }
+   Alpha {
+    0 0.5655 0.0216 0.301 0.1915 0.1149 1 0
+   }
+   Size {
+    0 0.5686 1 0.9901
+   }
+   EmittingTime 1
+   Repeat 1
+  }
+ }
+}

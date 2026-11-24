@@ -1,0 +1,13 @@
+MatPBRBasic {
+ BCRMap "{AD6DE7D0B09469E6}Assets/Vehicles/Boats/Montique/SwitchBank/Data/MTQ_HelmSwitchBank7_BCR.edds"
+ NMOMap "{B2A7BF820988549F}Assets/Vehicles/Boats/Montique/SwitchBank/Data/MTQ_HelmSwitchBank7_NMO.edds"
+ Color 1 1 1 1
+ Emissive 1 1 1 1
+ ApplyAlbedoToEmissive 1
+ EmissiveLV 0
+ EmissiveAbsoluteLV 0
+ RoughnessScale 1
+ MetalnessScale 1
+ AlphaMul 1
+ WetnessScale 0
+}

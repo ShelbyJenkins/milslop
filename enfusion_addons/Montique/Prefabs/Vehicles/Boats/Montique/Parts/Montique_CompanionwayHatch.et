@@ -1,0 +1,36 @@
+GenericEntity : "{F1793FE006FDF888}Prefabs/Structures/BuildingParts/Doors/Door_Base.et" {
+ ID "ADE1A1DE00006321"
+ components {
+  DoorComponent "{221C667A9F7D4B69}" {
+   SoundFilename "{2F20845AF7BCD111}Sounds/Structures/_ShaderData/Doors/Structures_Door_Metal_Hatch.acp"
+   DoorWidthIsXYZ X
+   AngleRange 95
+   OpenTime 1.5
+   TestContacts 0
+   TestCollider "UCX_MontiqueHatch"
+  }
+  MeshObject "{309366462BDAFB24}" {
+   Object "{ADE1A1DE00006310}Assets/Vehicles/Boats/Montique/Montique_CompanionwayHatch.xob"
+  }
+  ActionsManagerComponent "{F32B667C3C823800}" {
+   ActionContexts {
+    UserActionContext "{50888D37F529F720}" {
+     Position PointInfo "{50888D37F0EB77E0}" {
+      Offset 0.425 0 0
+     }
+     Radius 1.2
+    }
+   }
+  }
+  SlotManagerComponent "{ADE1A1DE00006322}" {
+   Slots {
+    EntitySlotInfo FoldLeaf {
+     Offset 0.425 0 0
+     Prefab "{ADE1A1DE00006324}Prefabs/Vehicles/Boats/Montique/Parts/Montique_CompanionwayHatchFold.et"
+    }
+   }
+  }
+  MTQ_HatchFoldComponent "{ADE1A1DE00006323}" {
+  }
+ }
+}

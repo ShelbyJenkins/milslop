@@ -1,0 +1,36 @@
+MetaFileClass {
+ Name "{ADE1A1DE00006201}Assets/Vehicles/Boats/Montique/Lights/Montique_NavLenses.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{ADE1A1DE00006210}" {
+     SourceMaterial "Montique_NavLensRed"
+     AssignedMaterial "{ADE1A1DE00006200}Assets/Vehicles/Boats/Montique/Data/Montique_NavLensRed.emat"
+    }
+    MaterialAssignClass "{ADE1A1DE00006211}" {
+     SourceMaterial "Montique_NavLensGreen"
+     AssignedMaterial "{ADE1A1DE00000528}Assets/Vehicles/Boats/Montique/Data/Montique_NavLensGreen.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Montique_NavLenses {
+    }
+   }
+   Common TXOCommonClass "{ADE1A1DE00006216}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

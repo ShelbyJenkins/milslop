@@ -1,0 +1,117 @@
+SCR_BaseGameMode CBM_GameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ components {
+  SCR_TimeAndWeatherHandlerComponent "{6A856AA1B84110B3}" {
+   m_iStartingHours 12
+   m_bDateOverride 1
+   m_iDay 7
+   m_iMonth 12
+  }
+ }
+ coords 2250 23 6900
+}
+SCR_FactionManager CBM_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 2250 23 6900
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+GenericEntity CBM_EffectsTest : "{B2A1B457D0184D08}Prefabs/Testing/CBM_BoatEffectsTest.et" {
+ components {
+  CBM_BoatEffectsTestComponent "{E6603E1D190F4CD3}" {
+   Enabled 0
+   m_fThrottle 1
+   m_bInspectFoam 0
+   m_bFoamMat 0
+   m_bShowcase 1
+   m_fShowcaseKnots 9
+   m_aShowcaseStations {
+    CBM_EffectsCameraStation "{ADE1A1DE00006440}" {
+     m_sName "wake_aerial"
+     m_vEye -30 20 -55
+     m_vTarget 0 0 -25
+     m_fFov 50
+    }
+    CBM_EffectsCameraStation "{ADE1A1DE00006441}" {
+     m_sName "wake_long"
+     m_vEye 0 33 -33
+     m_vTarget 0 0 -22
+     m_fFov 50
+    }
+    CBM_EffectsCameraStation "{ADE1A1DE00006442}" {
+     m_sName "stern_quarter"
+     m_vEye 9 3 -20
+     m_vTarget 0 0.5 -8
+     m_fFov 50
+    }
+    CBM_EffectsCameraStation "{ADE1A1DE00006443}" {
+     m_sName "bow_side"
+     m_vEye 30 2 6
+     m_vTarget 0 0.5 4
+     m_fFov 50
+    }
+    CBM_EffectsCameraStation "{ADE1A1DE00006444}" {
+     m_sName "bow_ahead"
+     m_vEye 12 4 35
+     m_vTarget 0 0.5 4
+     m_fFov 45
+     m_bSolo 1
+    }
+    CBM_EffectsCameraStation "{ADE1A1DE00006445}" {
+     m_sName "beam_low"
+     m_vEye -30 1.5 0
+     m_vTarget 0 1 0
+     m_fFov 40
+    }
+    CBM_EffectsCameraStation "{ADE1A1DE00006446}" {
+     m_sName "overhead"
+     m_vEye 0 50 30
+     m_vTarget 0 0 -30
+     m_fFov 55
+    }
+    CBM_EffectsCameraStation "{ADE1A1DE00006447}" {
+     m_sName "helm"
+     m_vEye 0.94 2.3 -0.2
+     m_vTarget 0.6 1 14
+     m_fFov 70
+     m_bAttached 1
+    }
+    CBM_EffectsCameraStation "{ADE1A1DE00006448}" {
+     m_sName "stern_look"
+     m_vEye 0.2 4.5 -1.5
+     m_vTarget 0 0 -16
+     m_fFov 70
+     m_bAttached 1
+    }
+    CBM_EffectsCameraStation "{ADE1A1DE00006449}" {
+     m_sName "prop_quarter"
+     m_vEye 1.6 -1 -8.5
+     m_vTarget 0 -0.47 -5.67
+     m_fFov 60
+    }
+    CBM_EffectsCameraStation "{ADE1A1DE0000644A}" {
+     m_sName "prop_below"
+     m_vEye 0 -2.5 -6.5
+     m_vTarget 0 -0.47 -5.67
+     m_fFov 70
+    }
+   }
+  }
+ }
+ coords 1300 1 7500
+}
+Vehicle CBM_Boat : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et" {
+ coords 1300 1.655 7500
+ angles 0 90 0
+ {
+  GenericEntity CBM_DeckSpawn : "{C8629B0F1CF34822}Prefabs/Spawning/CBM_SpawnArea.et" {
+   coords 0 0.655 -3.4
+  }
+  GenericEntity CBM_Tests : "{ADE1A1DE00006401}Prefabs/Vehicles/Boats/Montique/Montique_Tests.et" {
+   coords 0 0 0
+  }
+ }
+}
+SCR_LoadoutManager CBM_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 2250 23 6900
+}

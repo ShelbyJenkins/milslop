@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{5AFFA36A64F82D81}Particles/Boats/Montique/Montique_PropSwirl.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

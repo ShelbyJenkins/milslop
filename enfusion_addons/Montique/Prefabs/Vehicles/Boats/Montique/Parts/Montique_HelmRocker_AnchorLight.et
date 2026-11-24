@@ -1,0 +1,11 @@
+GameEntity : "{F896FE0AE3CA1549}Prefabs/Vehicles/Boats/Montique/Parts/Montique_HelmRocker.et" {
+ ID "54DEF484EE00449D"
+ components {
+  MeshObject "{54DEF48745980A1F}" {
+   Object "{486D64E2238FAC64}Assets/Vehicles/Boats/Montique/SwitchBank/Montique_HelmSwitchRocker_03.xob"
+  }
+  MTQ_RockerSwitchComponent "{E5F65B6721DEB9C2}" {
+   m_eLightType SearchLight
+  }
+ }
+}

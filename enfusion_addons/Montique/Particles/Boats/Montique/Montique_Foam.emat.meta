@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{FEFE4F2E5960335C}Particles/Boats/Montique/Montique_Foam.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

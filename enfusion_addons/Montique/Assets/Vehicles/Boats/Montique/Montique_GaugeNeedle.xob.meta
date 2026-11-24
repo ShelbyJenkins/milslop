@@ -1,0 +1,32 @@
+MetaFileClass {
+ Name "{D78BB6F8919F5EF3}Assets/Vehicles/Boats/Montique/Montique_GaugeNeedle.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{AC24755B4D3C5466}" {
+     SourceMaterial "Montique_DashMetal"
+     AssignedMaterial "{4E13B8E812E845AA}Assets/Vehicles/Boats/Montique/Data/Montique_DashMetal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Montique_GaugeNeedle {
+    }
+   }
+   Common TXOCommonClass "{AEC932D2DFEB587D}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

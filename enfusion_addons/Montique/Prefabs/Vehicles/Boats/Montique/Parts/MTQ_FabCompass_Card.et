@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "069E6B4BA55F9736"
+ components {
+  MeshObject "{FA51182722CEFDB1}" {
+   Object "{735F4C3494F922B2}Assets/Vehicles/Boats/Montique/Compass/MTQ_FabCompass_Card.xob"
+  }
+  Hierarchy "{9B28A707E4837823}" {
+  }
+ }
+}

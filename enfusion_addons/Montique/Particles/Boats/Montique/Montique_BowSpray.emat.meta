@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{5A1E6414FFFE3EE2}Particles/Boats/Montique/Montique_BowSpray.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

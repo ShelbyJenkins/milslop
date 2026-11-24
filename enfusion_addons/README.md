@@ -78,6 +78,15 @@ No verified Workshop releases yet.
 - [ ] Publish the validated revision through Workbench and verify the live listing.
   [Workshop draft](LocalizedLowGravity/README-TECHNICAL.md#workshop-listing)
 
+### [Montique](Montique/README.md)
+
+**Remaining**
+
+- [ ] Write the author's opening for the Workshop description.
+- [ ] Select a Workshop license that preserves the Arma Public License terms for the adapted assets.
+- [ ] Publish after Catalina Boat Mixer and Surface Text, then verify the live listing.
+  [Workshop draft](Montique/README-TECHNICAL.md#workshop-listing)
+
 ### [Motor Pool](MotorPool/README.md)
 
 **Remaining**

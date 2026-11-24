@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "B981CE7B8CC27A3E"
+ components {
+  MeshObject "{97A3C2FD2F6D43D8}" {
+   Object "{725360102BB812A3}Assets/Structures/BuildingsParts/Ladders/Ladder_RecreationCenter_01_153_B/Ladder_RecreationCenter_01_153_B.xob"
+  }
+  Hierarchy "{5458106EB03CD3C4}" {
+  }
+ }
+}

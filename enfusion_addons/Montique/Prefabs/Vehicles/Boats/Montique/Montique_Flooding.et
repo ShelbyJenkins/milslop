@@ -1,0 +1,60 @@
+Vehicle : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   additionalActions {
+    CBM_FloodDamageUserAction "{ADE1A1DE00006431}" {
+     ParentContextList {
+      "helm_door" "helm_seat"
+     }
+     UIInfo SCR_ActionUIInfo "{ADE1A1DE00006432}" {
+      Name "Test: damage bow"
+     }
+     m_iCompartment 0
+     m_fDamage 500
+    }
+    CBM_FloodDamageUserAction "{ADE1A1DE00006437}" {
+     ParentContextList {
+      "helm_door" "helm_seat"
+     }
+     UIInfo SCR_ActionUIInfo "{ADE1A1DE00006438}" {
+      Name "Test: damage stern"
+     }
+     m_iCompartment 2
+     m_fDamage 500
+    }
+    CBM_FloodRepairUserAction "{ADE1A1DE00006433}" {
+     ParentContextList {
+      "helm_door" "helm_seat"
+     }
+     UIInfo SCR_ActionUIInfo "{ADE1A1DE00006434}" {
+      Name "Test: repair hull"
+     }
+    }
+    CBM_FloodStatusUserAction "{ADE1A1DE00006435}" {
+     ParentContextList {
+      "helm_door" "helm_seat"
+     }
+     UIInfo SCR_ActionUIInfo "{ADE1A1DE00006436}" {
+      Name "Test: flooding report"
+     }
+    }
+   }
+  }
+  CBM_HullCompartmentComponent "{1BEE984BA3750242}" {
+  }
+  CBM_FloodCompartmentTestComponent "{CEF9302B7CA5361A}" {
+   m_iSlot 0
+  }
+  CBM_EngineCompartmentComponent "{8E07A2084624079D}" {
+  }
+  CBM_FloodCompartmentTestComponent "{8C86793C13CFD0B3}" {
+   m_iSlot 1
+  }
+  CBM_HullCompartmentComponent "{861EFB7C6B0D9D34}" {
+  }
+  CBM_FloodCompartmentTestComponent "{89CF75931E4D9F3B}" {
+   m_iSlot 2
+  }
+ }
+}

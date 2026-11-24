@@ -1,0 +1,49 @@
+GenericEntity : "{F1793FE006FDF888}Prefabs/Structures/BuildingParts/Doors/Door_Base.et" {
+ ID "0F74E21AA29DAF11"
+ components {
+  DoorComponent "{221C667A9F7D4B69}" {
+   SoundFilename "{F7FB24742F7DE941}Sounds/Structures/_ShaderData/Doors/Structures_Gate_Wooden_Large_NoHandle.acp"
+   DoorWidthIsXYZ X
+   AngleRange -95
+   OpenTime 1.2
+   TestContacts 0
+   TestCollider "UCX_MontiqueDoor"
+  }
+  MeshObject "{309366462BDAFB24}" {
+   Object "{EE4116A4A784B454}Assets/Vehicles/Boats/Montique/Montique_Door.xob"
+  }
+  NavmeshCustomLinkComponent "{559E7AC91AFA25BA}" {
+   LinkType NavmeshDoorLink "{559E7AC9151D5867}" {
+    "Navmesh setting presets" {
+     NavmeshCustomLinkSetting "{5C90F7CD794C3D21}" {
+      BeginPoint -0.44 0 -0.55
+      EndPoint -0.44 0 0.55
+      Radius 0.45
+     }
+    }
+   }
+  }
+  SCR_AISmartActionComponent "{5890ED6117CBB20D}" {
+   ActionOffset -0.72 0 0
+  }
+  ActionsManagerComponent "{F32B667C3C823800}" {
+   ActionContexts {
+    UserActionContext "{50888D37F529F720}" {
+     Position PointInfo "{50888D37F0EB77E0}" {
+      Offset -0.72 0.94 0
+     }
+     Radius 1.1
+    }
+   }
+  }
+  SlotManagerComponent "{2553F17711F06180}" {
+   Slots {
+    RegisteringComponentSlotInfo Window {
+     Prefab "{A9EBFA39D226DD01}Prefabs/Vehicles/Boats/Montique/Parts/Windows/Montique_Window_Door.et"
+     DeactivatePhysicsOnAtaching 1
+     RegisterDamage 1
+    }
+   }
+  }
+ }
+}

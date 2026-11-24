@@ -1,0 +1,48 @@
+SCR_BaseGameMode CBM_GameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ coords 2250 23 6900
+}
+SCR_FactionManager CBM_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 2250 23 6900
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+SCR_LoadoutManager CBM_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 2250 23 6900
+}
+GenericEntity CBM_SpawnPoint : "{C8629B0F1CF34822}Prefabs/Spawning/CBM_SpawnArea.et" {
+ coords 2250 23 6900
+ angles 0 270 0
+}
+GenericEntity CBM_Sea : "{AD4A0FB939D24211}Prefabs/NS_SeaState_Independent.et" {
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_iInitialCode 0
+  }
+ }
+ coords 2250 23 6890
+}
+GenericEntity CBM_Trials {
+ components {
+  CBM_TrialsComponent "{ADE1A1DE5EA00205}" {
+   m_sStormSeaStates ""
+   m_fAuthoredSeaSeconds 45
+   m_fStormSeconds 45
+   m_fSeaBuildSeconds 15
+   m_fRollReleaseDegrees 5
+   m_fPitchReleaseDegrees 2
+   m_fHeaveReleaseMetres 0.15
+   m_fDeckLoadTonnes 1.5
+  }
+ }
+ coords 2250 23 6890
+}
+Vehicle CBM_Montique_HeadSea : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ coords 1232 -0.244 6900
+ angles 0 140 0
+}
+Vehicle CBM_Montique_BeamSea : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Montique_Trials.et" {
+ coords 976 -0.244 6900
+ angles 0 50 0
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{ADE1A1DE00000522}Assets/Vehicles/Boats/Montique/Data/Montique_CabinCeiling.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

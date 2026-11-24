@@ -1,0 +1,36 @@
+MetaFileClass {
+ Name "{E1E0063AAFBFC905}Assets/Vehicles/Boats/Montique/Compass/MTQ_FabCompass_Needle.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{68A2AD2975177602}" {
+     SourceMaterial "MTQ_FabCompass_Metal"
+     AssignedMaterial "{22960237E7BE44CF}Assets/Vehicles/Boats/Montique/Compass/Data/MTQ_FabCompass_Metal.emat"
+    }
+    MaterialAssignClass "{47790FE68AA42078}" {
+     SourceMaterial "MTQ_FabCompass_Glow"
+     AssignedMaterial "{1FE7D0C1A8D2D2EE}Assets/Vehicles/Boats/Montique/Compass/Data/MTQ_FabCompass_Glow.emat"
+    }
+   }
+   MeshParams {
+    MeshParam MTQ_FabCompass_Needle {
+    }
+   }
+   Common TXOCommonClass "{BBA5C811BE08636F}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

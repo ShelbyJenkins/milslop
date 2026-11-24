@@ -1,0 +1,5 @@
+MatPBRBasic {
+ BCRMap "{CD4B87AD3C78B8C2}Assets/Vehicles/Boats/Montique/Compass/Data/MTQ_FabCompass_Face_BCR.edds"
+ WetnessScale 0
+ AlphaMul 1
+}

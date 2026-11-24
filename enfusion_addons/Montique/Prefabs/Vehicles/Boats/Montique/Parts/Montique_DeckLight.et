@@ -1,0 +1,53 @@
+GameEntity {
+ ID "ADE1A1DE00006251"
+ components {
+  BaseLightManagerComponent "{ADE1A1DE00006252}" {
+   LightSlots {
+    SCR_LightSlot "{ADE1A1DE00006253}" : "{BC5990B6EFDADBAF}Prefabs/Vehicles/Core/Lights/Light_Searchlight.conf" {
+     LightPositionInfo EntitySlotInfo "5DD6BB25F0B075F2" {
+      Offset 0 -0.601 0
+      Angles -90 0 0
+     }
+     LightPrefab "{ADE1A1DE00006A02}Prefabs/Vehicles/Boats/Montique/Parts/Montique_DeckLampLight.et"
+     LightRadiusOverride 15
+     LightConeAngleOverride 120
+    }
+   }
+   EmissiveSurfaceSlots {
+    EmissiveLightSurfaceSlot DeckLamp {
+     Prefab "{20650F2A2CCA33A6}Prefabs/Vehicles/Boats/Montique/Parts/Montique_DeckLamp.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{ADE1A1DE00006254}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.25 0.25 0.25 1
+      }
+     }
+    }
+   }
+   LightAction {
+    SCR_LightsSearchLightUserAction "{ADE1A1DE00006255}" {
+     ParentContextList {
+      "light_decklamp"
+     }
+     UIInfo SCR_ActionUIInfo "{ADE1A1DE00006256}" : "{EF53580E5E98F4DF}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_LightSearch.conf" {
+      Name "Deck Light"
+     }
+     CanAggregate 1
+     m_bInteriorOnly 0
+     m_bPilotOnly 0
+     m_bPilotUncapableOverride 0
+     m_sBlockedByPilotText "#AR-UserAction_ControlledByPilot"
+    }
+   }
+  }
+  ActionsManagerComponent "{ADE1A1DE00006257}" {
+   AllowCrossHierarchy 1
+  }
+  RplComponent "{ADE1A1DE00006258}" {
+  }
+  Hierarchy "{ADE1A1DE00006259}" {
+  }
+ }
+}

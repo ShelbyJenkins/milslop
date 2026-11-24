@@ -1,0 +1,32 @@
+MetaFileClass {
+ Name "{ADE1A1DE00006300}Assets/Vehicles/Boats/Montique/Montique_WaterErase.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6A9F6B2955360932}" {
+     SourceMaterial "CBM_WaterErase_ADE1A1DE00000016"
+     AssignedMaterial "{ADE1A1DE00000016}Assets/Vehicles/Boats/Core/CBM_WaterErase.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Montique_WaterErase {
+    }
+   }
+   Common TXOCommonClass "{ADE1A1DE00006301}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Enfusion Blender Tools"
+   ApplicationName "Enfusion Blender FBX Exporter - Validaton: Permissive"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

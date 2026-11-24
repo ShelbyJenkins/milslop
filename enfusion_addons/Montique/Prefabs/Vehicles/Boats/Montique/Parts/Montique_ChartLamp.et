@@ -1,0 +1,24 @@
+GameEntity {
+ ID "6553A08E987B4645"
+ components {
+  SCR_BaseInteractiveLightComponent "{18F675048C8CB1BC}" {
+   m_aLightData {
+    SCR_BaseLightData "{504842E8992113E7}" {
+     m_eLightType SPOT
+     m_vLightOffset 0 0 0
+     m_vLightColor 1 0.56 0.22
+     m_vLightConeDirection -0.552 -0.833 -0.04
+     m_fConeAngle 110
+     m_fRadius 1
+     m_fIntensityClipEV -10
+     m_eLightFlags 0
+    }
+   }
+   m_fLV -3
+   m_fDistanceAttenuation 2
+   m_eInitialLightState LIT
+  }
+  Hierarchy "{23A8FD7E01EEEA54}" {
+  }
+ }
+}

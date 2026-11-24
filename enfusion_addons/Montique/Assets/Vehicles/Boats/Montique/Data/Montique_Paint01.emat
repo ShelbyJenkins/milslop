@@ -1,0 +1,7 @@
+MatPBRBasic {
+ BCRMap "{ADE1A1DE0000610B}Assets/Vehicles/Boats/Montique/Data/Montique_Paint01_BCR.edds"
+ Color 1 1 1 1
+ DisablePriorityProbes 1
+ RoughnessScale 1
+ MetalnessScale 0
+}

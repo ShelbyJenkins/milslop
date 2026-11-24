@@ -1,0 +1,84 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef close {
+   ShapeType Sphere
+   ShapeSize 0.001 0.001 0.001
+   ConeAngle 360 0 6
+   MaxNum 333
+   BirthRate 77
+   BirthRateRND 11
+   BirthRateVel 0.1
+   Angles 0 0 -90
+   LodMin 0
+   LodMax 1
+   Material "{5AFFA36A64F82D81}Particles/Boats/Montique/Montique_PropSwirl.emat"
+   SizeMultiplier 0.8
+   SizeRND 0.4
+   RotMultiplier 27.3
+   RotRND 27.3
+   FlipU Random
+   FlipV Random
+   Velocity 1.21
+   VelocityRND 0.06
+   VelAffect 0
+   GravityMultiply 0.001
+   GravityMultiplyRND 0
+   AnimOnce 1
+   AnimFPS 48
+   LifetimeByAnim 1
+   Lifetime 0.806
+   LifetimeRND 0.403
+   LifetimeVelFactor 0.05
+   LifetimeVelSmoothing 0
+   Alpha {
+    0 0.157 1 0
+   }
+   Size {
+    0 0.3142 1 1
+   }
+   EmittingTime 500
+  }
+  EmitterDef far {
+   ShapeType Sphere
+   ShapeSize 0.001 0.001 0.001
+   ConeAngle 360 0 1
+   MaxNum 333
+   BirthRate 4
+   BirthRateRND 4
+   BirthRateVel 1
+   Angles 0 0 -90
+   LodMin 0
+   LodMax 2
+   Material "{5AFFA36A64F82D81}Particles/Boats/Montique/Montique_PropSwirl.emat"
+   SizeMultiplier 2
+   SizeRND 3
+   RotMultiplier 27.3
+   RotRND 27.3
+   FlipU Random
+   FlipV Random
+   Velocity 1.21
+   VelocityRND 0.06
+   VelAffect 0
+   GravityMultiply 0.005
+   GravityMultiplyRND 0
+   AnimOnce 1
+   AnimFPS 28
+   LifetimeByAnim 1
+   Lifetime 0.806
+   LifetimeRND 0.403
+   LifetimeVelFactor 0.05
+   LifetimeVelSmoothing 0
+   Alpha {
+    0.0018 0.248 0.4395 0.0787 1 0
+   }
+   RotationSpeed {
+    0 1 1 0
+   }
+   Size {
+    0 0.1014 1 1
+   }
+   EmittingTime 500
+  }
+ }
+}

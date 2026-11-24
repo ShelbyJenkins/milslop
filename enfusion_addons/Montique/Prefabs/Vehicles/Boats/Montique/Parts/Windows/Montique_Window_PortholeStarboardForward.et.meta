@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D593E1320CE8BB5E}Prefabs/Vehicles/Boats/Montique/Parts/Windows/Montique_Window_PortholeStarboardForward.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

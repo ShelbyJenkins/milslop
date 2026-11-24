@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "ADE1A1DE00006325"
+ components {
+  MeshObject "{ADE1A1DE00006326}" {
+   Object "{ADE1A1DE00006312}Assets/Vehicles/Boats/Montique/Montique_CompanionwayHatchFold.xob"
+  }
+  Hierarchy "{ADE1A1DE00006327}" {
+  }
+ }
+}

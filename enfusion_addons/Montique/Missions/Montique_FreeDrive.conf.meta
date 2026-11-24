@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{996BA35AD0314894}Missions/Montique_FreeDrive.conf"
+ Configurations {
+  CONFResourceClass PC {}
+  CONFResourceClass HEADLESS : PC {}
+ }
+}

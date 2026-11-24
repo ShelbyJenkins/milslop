@@ -1,0 +1,32 @@
+MetaFileClass {
+ Name "{ADE1A1DE00006204}Assets/Vehicles/Boats/Montique/Lights/Montique_GaugeFaces.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{ADE1A1DE00006215}" {
+     SourceMaterial "Montique_GaugeFace"
+     AssignedMaterial "{ADE1A1DE00000524}Assets/Vehicles/Boats/Montique/Data/Montique_GaugeFace.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Montique_GaugeFaces {
+    }
+   }
+   Common TXOCommonClass "{ADE1A1DE00006219}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

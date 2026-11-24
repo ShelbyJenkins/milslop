@@ -1,0 +1,6 @@
+LightEntity : "{354FD1DA18DA9383}Prefabs/Vehicles/Core/Lights/VehicleLight_Searchlight_Base.et" {
+ ID "514ED7499ABC27FE"
+ LV 1
+ Radius 65.09
+ SpotAngle 25
+}
