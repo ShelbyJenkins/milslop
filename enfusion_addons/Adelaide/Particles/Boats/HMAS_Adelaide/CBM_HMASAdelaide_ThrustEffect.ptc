@@ -1,0 +1,49 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef smoke {
+   ShapeType Ellipse
+   ShapeSize 1.62 0.81 0.81
+   ConeAngle 360 12 6
+   MaxNum 300
+   BirthRate 4
+   BirthRateVel 0.1
+   Angles 0 90 98.9
+   LodMin 0
+   LodMax 2
+   Material "{ADE1A1DEF600000A}Particles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_ThrustSmoke.emat"
+   SizeMultiplier 8
+   SizeRND 6
+   RotMultiplier 2.12
+   RotRND 2.12
+   RandomRotDir 1
+   VelAngle 0
+   FlipU Random
+   FlipV Random
+   VelocityRND 0.8
+   AirResistance 0
+   ParentVelRelToAir 0
+   GravityMultiply 0
+   GravityMultiplyRND 0
+   AnimOnce 1
+   AnimFPS 1.69
+   LifetimeByAnim 0
+   Lifetime 16
+   LifetimeRND 1.42
+   Color {
+    0 0.8131 0.873 0.8689 0.1979 0.7608 0.9613 0.9471 1 0.775 0.8321 0.9271
+   }
+   Alpha {
+    0 0 0.0458 0.2764 0.1978 0.1963 1 0
+   }
+   RotationSpeed {
+    0 1 0.02 0 1 0
+   }
+   Size {
+    0 0.4697 0.0809 0.4304 1 1
+   }
+   EmittingTime 1
+   Repeat 1
+  }
+ }
+}

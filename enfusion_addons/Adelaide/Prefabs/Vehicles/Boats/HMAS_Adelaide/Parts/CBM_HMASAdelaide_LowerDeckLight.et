@@ -1,0 +1,7 @@
+LightEntity : "{CB11A17E00000011}Prefabs/Props/Lights/CBM_IndustrialWallLight_Source.et" {
+ ID "514ED7499ABC27FE"
+ ProjectionMap "{19A36A9ACDA8EDAB}Common/Textures/Light_profiles/light_profile_vehicles_02_EM.edds"
+ SpotAngleAttenuation 0
+ Radius 12
+ DistanceAttenuation 1.5
+}

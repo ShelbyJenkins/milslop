@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{ADE1A1DE00000026}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_Doors.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

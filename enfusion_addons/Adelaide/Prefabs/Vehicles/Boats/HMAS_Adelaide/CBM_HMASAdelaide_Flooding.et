@@ -1,0 +1,140 @@
+Vehicle : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   additionalActions {
+    CBM_FloodDamageUserAction "{ADE1A1DEF1000200}" {
+     ParentContextList {
+      "helm_door" "helm_seat"
+     }
+     UIInfo SCR_ActionUIInfo "{6A837EF9788C6A53}" {
+      Name "Test: compartment damage"
+     }
+     m_iCompartment 0
+     m_fDamage 250
+    }
+    CBM_FloodDamageUserAction "{ADE1A1DEF1000201}" {
+     ParentContextList {
+      "helm_door" "helm_seat"
+     }
+     UIInfo SCR_ActionUIInfo "{6A837EF9788C6A4D}" {
+      Name "Test: compartment damage"
+     }
+     m_iCompartment 1
+     m_fDamage 250
+    }
+    CBM_FloodDamageUserAction "{ADE1A1DEF1000202}" {
+     ParentContextList {
+      "helm_door" "helm_seat"
+     }
+     UIInfo SCR_ActionUIInfo "{6A837EF9788C6A76}" {
+      Name "Test: compartment damage"
+     }
+     m_iCompartment 2
+     m_fDamage 250
+    }
+    CBM_FloodDamageUserAction "{ADE1A1DEF1000203}" {
+     ParentContextList {
+      "helm_door" "helm_seat"
+     }
+     UIInfo SCR_ActionUIInfo "{6A837EF9788C6A60}" {
+      Name "Test: compartment damage"
+     }
+     m_iCompartment 3
+     m_fDamage 250
+    }
+    CBM_FloodDamageUserAction "{ADE1A1DEF1000204}" {
+     ParentContextList {
+      "helm_door" "helm_seat"
+     }
+     UIInfo SCR_ActionUIInfo "{6A837EF9788C6A6A}" {
+      Name "Test: compartment damage"
+     }
+     m_iCompartment 0
+     m_fDamage 625
+    }
+    CBM_FloodDamageUserAction "{ADE1A1DEF1000205}" {
+     ParentContextList {
+      "helm_door" "helm_seat"
+     }
+     UIInfo SCR_ActionUIInfo "{6A837EF9788C6A19}" {
+      Name "Test: compartment damage"
+     }
+     m_iCompartment 1
+     m_fDamage 625
+    }
+    CBM_FloodDamageUserAction "{ADE1A1DEF1000206}" {
+     ParentContextList {
+      "helm_door" "helm_seat"
+     }
+     UIInfo SCR_ActionUIInfo "{6A837EF9788C6A03}" {
+      Name "Test: compartment damage"
+     }
+     m_iCompartment 2
+     m_fDamage 625
+    }
+    CBM_FloodDamageUserAction "{ADE1A1DEF1000207}" {
+     ParentContextList {
+      "helm_door" "helm_seat"
+     }
+     UIInfo SCR_ActionUIInfo "{6A837EF9788C6A0A}" {
+      Name "Test: compartment damage"
+     }
+     m_iCompartment 3
+     m_fDamage 625
+    }
+    CBM_FloodRepairUserAction "{ADE1A1DEF1000208}" {
+     ParentContextList {
+      "helm_door" "helm_seat"
+     }
+     UIInfo SCR_ActionUIInfo "{6A837EF9788C6A25}" {
+      Name "Test: repair hull"
+     }
+    }
+    CBM_FloodStatusUserAction "{ADE1A1DEF1000209}" {
+     ParentContextList {
+      "helm_door" "helm_seat"
+     }
+     UIInfo SCR_ActionUIInfo "{6A837EF9788C6BC0}" {
+      Name "Test: flooding report"
+     }
+    }
+   }
+  }
+  CBM_HullCompartmentComponent "{6A837EF87C5ADB0A}" {
+  }
+  CBM_FloodCompartmentTestComponent "{9A4B32F2A8719216}" {
+   m_iSlot 4
+  }
+  CBM_HullCompartmentComponent "{6A837EF87C5ADB49}" {
+  }
+  CBM_FloodCompartmentTestComponent "{489AE0FDAFCF29AB}" {
+   m_iSlot 5
+  }
+  CBM_HullCompartmentComponent "{ADE1A1DEF2000100}" {
+  }
+  CBM_FloodCompartmentTestComponent "{0A7853EF31062989}" {
+   m_iSlot 0
+  }
+  CBM_HullCompartmentComponent "{ADE1A1DEF2000101}" {
+  }
+  CBM_FloodCompartmentTestComponent "{1E80106272B003FF}" {
+   m_iSlot 1
+  }
+  CBM_HullCompartmentComponent "{ADE1A1DEF2000102}" {
+  }
+  CBM_FloodCompartmentTestComponent "{C8393521E13F26CC}" {
+   m_iSlot 2
+  }
+  CBM_HullCompartmentComponent "{ADE1A1DEF2000103}" {
+  }
+  CBM_FloodCompartmentTestComponent "{2F860423098D0A48}" {
+   m_iSlot 3
+  }
+  CBM_EngineCompartmentComponent "{ADE1A1DEF3000100}" {
+  }
+  CBM_FloodCompartmentTestComponent "{8C38768A8930932B}" {
+   m_iSlot 6
+  }
+ }
+}

@@ -1,0 +1,20 @@
+Particle {
+ AlbedoMap "{C5F6406AFDB03C4C}Particles/_Textures/Water/Water_Splash_01.edds"
+ NormalMap "{D60C31C252578351}Particles/_Textures/8x8_sphere_N.edds"
+ Diffuse 0.501 0.702 0.847 1
+ Ambient 0.056 0.153 0.283 1
+ EmissiveAbsoluteLV 0
+ ApplyAlbedoToEmissive 0
+ AlphaToEmissiveLV PerPixel
+ ReceiveShadow 0
+ ReceiveLights 1
+ AlphaTest 0
+ AlphaMul 0.1
+ TileU 8
+ TileV 8
+ SphereSizeMultiplier 0.25
+ NormalMapPower 0
+ Softness 0.23
+ DepthScale 0
+ CameraBlendFar 0.001
+}

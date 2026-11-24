@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4921CD1D33D8E83D}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_SternWalkwayBolt.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

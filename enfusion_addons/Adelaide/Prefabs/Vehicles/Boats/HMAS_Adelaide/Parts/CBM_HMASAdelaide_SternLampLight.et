@@ -1,0 +1,25 @@
+LightEntity : "{CB11A17E00000011}Prefabs/Props/Lights/CBM_IndustrialWallLight_Source.et" {
+ ID "514ED7499ABC27FE"
+ components {
+  Hierarchy "{7512466AD2ACE263}" {
+  }
+ }
+ Color 0.823 0.131 0.106 1
+ LV 3.5
+ Radius 3
+ SpotAngle 122.07
+ SpotAngleAttenuation 0.86
+ Visualization Disabled
+ {
+  LightEntity : "{5A9683E2DC0239EC}Prefabs/Vehicles/Helicopters/UH1H/Lights/VehicleLight_UH1H_Navigating_Base.et" {
+   ID "D86BA588AEFDC5F9"
+   components {
+    Hierarchy "{FFE6418485942B67}" {
+    }
+   }
+   coords 0 0 0
+   Color 0.823 0.131 0.106 1
+   Radius 0.01
+  }
+ }
+}

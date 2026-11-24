@@ -1,0 +1,136 @@
+SCR_BaseGameMode CBM_GameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ coords 9000 21 5500
+}
+SCR_FactionManager CBM_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 9000 21 5500
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+SCR_LoadoutManager CBM_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 9000 21 5500
+}
+GenericEntity CBM_SpawnPoint : "{C8629B0F1CF34822}Prefabs/Spawning/CBM_SpawnArea.et" {
+ coords 9000 21 5500
+ angles 0 45 0
+}
+GenericEntity CBM_Sea : "{AD4A0FB939D24211}Prefabs/NS_SeaState_Independent.et" {
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_iInitialCode 0
+  }
+ }
+ coords 9000 21 5490
+}
+GenericEntity CBM_Trials {
+ components {
+  CBM_TrialsComponent "{ADE1A1DE5EA00202}" {
+   m_eProgramme 1
+  }
+ }
+ coords 9000 21 5490
+}
+Vehicle CBM_HMASAdelaide_Ahead : "{ADE1A1DE5EA00020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00101}" {
+   m_aDeckCargo {
+    CBM_DeckCargo "{ADE1A1DE5EA00301}" {
+     m_sPrefab "{F1FBD0972FA5FE09}Prefabs/Vehicles/Wheeled/M923A1/M923A1_transport.et"
+     m_vOffset -6 17.1588 -29.9256
+    }
+   }
+  }
+ }
+ coords 600 0 8000
+ angles 0 0 0
+}
+Vehicle CBM_HMASAdelaide_Astern : "{ADE1A1DE5EA00020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00101}" {
+   m_eManoeuvre 1
+   m_aDeckCargo {
+    CBM_DeckCargo "{ADE1A1DE5EA00303}" {
+     m_sPrefab "{F1FBD0972FA5FE09}Prefabs/Vehicles/Wheeled/M923A1/M923A1_transport.et"
+     m_vOffset -6 17.1588 -29.9256
+    }
+   }
+  }
+ }
+ coords 9200 0 7800
+ angles 0 90 0
+}
+Vehicle CBM_HMASAdelaide_Spin : "{ADE1A1DE5EA00020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00101}" {
+   m_eManoeuvre 2
+   m_aDeckCargo {
+    CBM_DeckCargo "{ADE1A1DE5EA00305}" {
+     m_sPrefab "{F1FBD0972FA5FE09}Prefabs/Vehicles/Wheeled/M923A1/M923A1_transport.et"
+     m_vOffset -6 17.1588 -29.9256
+    }
+   }
+  }
+ }
+ coords 8800 0 8600
+ angles 0 0 0
+}
+Vehicle CBM_HMASAdelaide_Coast : "{ADE1A1DE5EA00020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00101}" {
+   m_eManoeuvre 3
+  }
+ }
+ coords 9200 0 7200
+ angles 0 90 0
+}
+Vehicle CBM_HMASAdelaide_CrashStop : "{ADE1A1DE5EA00020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00101}" {
+   m_eManoeuvre 4
+  }
+ }
+ coords 1200 0 8200
+ angles 0 180 0
+}
+Vehicle CBM_HMASAdelaide_Turn : "{ADE1A1DE5EA00020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00101}" {
+   m_eManoeuvre 5
+   m_iTurnSide -1
+  }
+ }
+ coords 1800 0 9400
+ angles 0 90 0
+}
+Vehicle CBM_HMASAdelaide_AsternTurn : "{ADE1A1DE5EA00020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00101}" {
+   m_eManoeuvre 6
+  }
+ }
+ coords 8000 0 9400
+ angles 0 90 0
+}
+Vehicle CBM_HMASAdelaide_SaintPierre : "{ADE1A1DE5EA00020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00101}" {
+   m_sVariant "shipped at Saint-Pierre"
+   m_bWatchOnly 1
+   m_fDestroyAfterSeconds 150
+  }
+ }
+ coords 9885.572 3.141 1441.532
+ angles 0 -51.471 0
+}
+Vehicle CBM_HMASAdelaide_DeepWater : "{ADE1A1DE5EA00020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Trials.et" {
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00101}" {
+   m_sVariant "shipped in deep water"
+   m_bWatchOnly 1
+   m_fDestroyAfterSeconds 150
+  }
+ }
+ coords 9400 0 9600
+ angles 0 90 0
+}

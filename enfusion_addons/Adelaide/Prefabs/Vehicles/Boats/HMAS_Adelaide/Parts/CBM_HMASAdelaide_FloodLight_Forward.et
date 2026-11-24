@@ -1,0 +1,21 @@
+GenericEntity : "{2FBD01028F1E8B16}Prefabs/Props/Furniture/FloodLight.et" {
+ ID "6093E737D8CF46A0"
+ components {
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 0
+  }
+ }
+ {
+  LightEntity {
+   ID "5AA6443BC5924E24"
+   components {
+    RplComponent "{585699AC653DD54C}" {
+     Enabled 0
+    }
+   }
+   LV 9
+   Radius 15
+   SpotAngle 170
+  }
+ }
+}

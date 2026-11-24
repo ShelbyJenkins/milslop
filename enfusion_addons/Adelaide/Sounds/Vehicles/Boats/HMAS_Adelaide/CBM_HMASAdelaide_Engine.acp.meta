@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{ADE1A1DE00000633}Sounds/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Engine.acp"
+ Configurations {
+  AudioProjectResourceClass PC {
+  }
+  AudioProjectResourceClass XBOX_ONE : PC {
+  }
+  AudioProjectResourceClass XBOX_SERIES : PC {
+  }
+  AudioProjectResourceClass PS4 : PC {
+  }
+  AudioProjectResourceClass PS5 : PC {
+  }
+  AudioProjectResourceClass HEADLESS : PC {
+  }
+ }
+}

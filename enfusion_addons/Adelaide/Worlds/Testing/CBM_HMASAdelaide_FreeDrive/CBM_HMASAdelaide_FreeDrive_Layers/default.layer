@@ -1,0 +1,50 @@
+SCR_AIWorld CBM_AIWorld : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" {
+ coords 600 1 8000
+}
+RadioManagerEntity CBM_RadioManager {
+ coords 600 1 8000
+}
+SCR_BaseGameMode CBM_GameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ coords 2250 23 6900
+}
+SCR_FactionManager CBM_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 2250 23 6900
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+GenericEntity : "{AD4A0FB939D24211}Prefabs/NS_SeaState_Independent.et" {
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_iInitialCode 0
+  }
+ }
+ coords 6401.247 159.413 6419.942
+}
+Vehicle CBM_Boat : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide.et" {
+ components {
+  CBM_HelmComponent "{ADE1A1DE00000110}" {
+   m_bInfiniteFuel 1
+   m_fHandling 3
+  }
+  SCR_VehicleBuoyancyComponent "{5ECC936F0C77E390}" {
+   DrawDebug 1
+  }
+  CBM_EngineAirIntakePointComponent "{ADE1A1DEF4000100}" {
+   m_vOffset 12.403 20.841 -26.52
+  }
+ }
+ coords 600 1.42 8000
+ {
+  GenericEntity CBM_DeckSpawn : "{9F9A36669A7A4EEA}Prefabs/Spawning/CBM_HMASAdelaide_SpawnArea.et" {
+   coords 2 16.959 -4.926
+   angles 0 90 0.611
+  }
+  GenericEntity CBM_Tests : "{ADE1A1DE00000440}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Tests.et" {
+  }
+ }
+}
+SCR_LoadoutManager CBM_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 2250 23 6900
+}

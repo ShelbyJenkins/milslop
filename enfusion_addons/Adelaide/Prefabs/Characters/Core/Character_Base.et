@@ -1,0 +1,59 @@
+SCR_ChimeraCharacter {
+ ID "520EC961A090B1EE"
+ components {
+  SCR_CharacterAnimationComponent "{520EA1D2F659C994}" {
+   LinkingObjects LinkingObjectArray "{649C9A0C1A1B1AFF}" {
+    LinkingObjects {
+     LinkingObject "{ADE1A1DE00000171}" {
+      Prefab "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide.et"
+      LinkingColliderConfig {
+       LinkingColliderConfig "{ADE1A1DE00000172}" {
+        LinkingConfig "{ADE1A1DE00000040}Configs/CharacterLinking/CBM_Deck.conf"
+       }
+      }
+     }
+     LinkingObject "{ADE1A1DE00000173}" {
+      Prefab "{ADE1A1DE0000002C}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_Fence.et"
+      LinkingColliderConfig {
+       LinkingColliderConfig "{ADE1A1DE00000174}" {
+        LinkingConfig "{ADE1A1DE00000040}Configs/CharacterLinking/CBM_Deck.conf"
+       }
+      }
+     }
+     LinkingObject "{ADE1A1DE00000175}" {
+      Prefab "{ADE1A1DE00000025}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_StairAft.et"
+      LinkingColliderConfig {
+       LinkingColliderConfig "{ADE1A1DE00000176}" {
+        LinkingConfig "{ADE1A1DE00000040}Configs/CharacterLinking/CBM_Deck.conf"
+       }
+      }
+     }
+     LinkingObject "{ADE1A1DE00000177}" {
+      Prefab "{ADE1A1DE00000022}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_ElevatorRear.et"
+      LinkingColliderConfig {
+       LinkingColliderConfig "{ADE1A1DE00000178}" {
+        LinkingConfig "{ADE1A1DE00000040}Configs/CharacterLinking/CBM_Deck.conf"
+       }
+      }
+     }
+     LinkingObject "{ADE1A1DE00000179}" {
+      Prefab "{ADE1A1DE00000027}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_StairFront.et"
+      LinkingColliderConfig {
+       LinkingColliderConfig "{ADE1A1DE0000017A}" {
+        LinkingConfig "{ADE1A1DE00000040}Configs/CharacterLinking/CBM_Deck.conf"
+       }
+      }
+     }
+     LinkingObject "{ADE1A1DE0000017B}" {
+      Prefab "{ADE1A1DE00000023}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_ElevatorFront.et"
+      LinkingColliderConfig {
+       LinkingColliderConfig "{ADE1A1DE0000017C}" {
+        LinkingConfig "{ADE1A1DE00000040}Configs/CharacterLinking/CBM_Deck.conf"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

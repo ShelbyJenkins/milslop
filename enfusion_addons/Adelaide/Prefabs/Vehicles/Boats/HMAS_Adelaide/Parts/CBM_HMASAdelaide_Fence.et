@@ -1,0 +1,176 @@
+GenericEntity : "{57BFA83364388FF9}Prefabs/Structures/Military/Vessel/VesselHMAS_Adelaide_01/VessleHMAS_Adelaide_01_Fence.et" {
+ ID "5111E74D4E7A8DB6"
+ components {
+  MeshObject "{5111E74D5E891458}" {
+   Object "{CBF3ACE31C580301}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_AdelaideFences.xob"
+   CastFarShadow 0
+  }
+  RigidBody "{5111E74C06F5C1E1}" {
+   Mass 1
+   SimState Collision
+   Static 0
+  }
+ }
+ {
+  GenericEntity CBM_AdelaideFence_Port1 {
+   ID "CBF3ACE31C580330"
+   coords -10.0318699 12.25811 -93.9153442
+   components {
+    Hierarchy "{CBF3ACE31C580370}" {
+    }
+    MeshObject "{CBF3ACE31C580350}" {
+     Object "{CBF3ACE31C580310}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_AdelaideFence_Port1.xob"
+     CastShadow 1
+     CastFarShadow 0
+     LODFactors {
+      20 1 1
+     }
+    }
+   }
+  }
+  GenericEntity CBM_AdelaideFence_Port2 {
+   ID "CBF3ACE31C580331"
+   coords -18.0626316 15.7761478 -49.4721451
+   components {
+    Hierarchy "{CBF3ACE31C580371}" {
+    }
+    MeshObject "{CBF3ACE31C580351}" {
+     Object "{CBF3ACE31C580311}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_AdelaideFence_Port2.xob"
+     CastShadow 1
+     CastFarShadow 0
+     LODFactors {
+      20 1 1
+     }
+    }
+   }
+  }
+  GenericEntity CBM_AdelaideFence_Port3 {
+   ID "CBF3ACE31C580332"
+   coords -17.9855156 13.4611721 -2.36382103
+   components {
+    Hierarchy "{CBF3ACE31C580372}" {
+    }
+    MeshObject "{CBF3ACE31C580352}" {
+     Object "{CBF3ACE31C580312}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_AdelaideFence_Port3.xob"
+     CastShadow 1
+     CastFarShadow 0
+     LODFactors {
+      20 1 1
+     }
+    }
+   }
+  }
+  GenericEntity CBM_AdelaideFence_Port4 {
+   ID "CBF3ACE31C580333"
+   coords -18.0626411 17.1684456 44.9949455
+   components {
+    Hierarchy "{CBF3ACE31C580373}" {
+    }
+    MeshObject "{CBF3ACE31C580353}" {
+     Object "{CBF3ACE31C580313}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_AdelaideFence_Port4.xob"
+     CastShadow 1
+     CastFarShadow 0
+     LODFactors {
+      20 1 1
+     }
+    }
+   }
+  }
+  GenericEntity CBM_AdelaideFence_Port5 {
+   ID "CBF3ACE31C580334"
+   coords -9.70807838 18.7083797 91.3632889
+   components {
+    Hierarchy "{CBF3ACE31C580374}" {
+    }
+    MeshObject "{CBF3ACE31C580354}" {
+     Object "{CBF3ACE31C580314}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_AdelaideFence_Port5.xob"
+     CastShadow 1
+     CastFarShadow 0
+     LODFactors {
+      20 1 1
+     }
+    }
+   }
+  }
+  GenericEntity CBM_AdelaideFence_Starboard1 {
+   ID "CBF3ACE31C580335"
+   coords 9.30537128 12.2407608 -94.0732422
+   components {
+    Hierarchy "{CBF3ACE31C580375}" {
+    }
+    MeshObject "{CBF3ACE31C580355}" {
+     Object "{CBF3ACE31C580315}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_AdelaideFence_Starboard1.xob"
+     CastShadow 1
+     CastFarShadow 0
+     LODFactors {
+      20 1 1
+     }
+    }
+   }
+  }
+  GenericEntity CBM_AdelaideFence_Starboard2 {
+   ID "CBF3ACE31C580336"
+   coords 13.6958256 21.3262043 -48.7050095
+   components {
+    Hierarchy "{CBF3ACE31C580376}" {
+    }
+    MeshObject "{CBF3ACE31C580356}" {
+     Object "{CBF3ACE31C580316}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_AdelaideFence_Starboard2.xob"
+     CastShadow 1
+     CastFarShadow 0
+     LODFactors {
+      20 1 1
+     }
+    }
+   }
+  }
+  GenericEntity CBM_AdelaideFence_Starboard3 {
+   ID "CBF3ACE31C580337"
+   coords 11.7557831 29.6705246 -8.39209747
+   components {
+    Hierarchy "{CBF3ACE31C580377}" {
+    }
+    MeshObject "{CBF3ACE31C580357}" {
+     Object "{CBF3ACE31C580317}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_AdelaideFence_Starboard3.xob"
+     CastShadow 1
+     CastFarShadow 0
+     LODFactors {
+      20 1 1
+     }
+    }
+   }
+  }
+  GenericEntity CBM_AdelaideFence_Starboard4 {
+   ID "CBF3ACE31C580338"
+   coords 17.4319 17.1967278 47.5961609
+   components {
+    Hierarchy "{CBF3ACE31C580378}" {
+    }
+    MeshObject "{CBF3ACE31C580358}" {
+     Object "{CBF3ACE31C580318}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_AdelaideFence_Starboard4.xob"
+     CastShadow 1
+     CastFarShadow 0
+     LODFactors {
+      20 1 1
+     }
+    }
+   }
+  }
+  GenericEntity CBM_AdelaideFence_Starboard5 {
+   ID "CBF3ACE31C580339"
+   coords 9.11860275 19.7252789 92.7012558
+   components {
+    Hierarchy "{CBF3ACE31C580379}" {
+    }
+    MeshObject "{CBF3ACE31C580359}" {
+     Object "{CBF3ACE31C580319}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_AdelaideFence_Starboard5.xob"
+     CastShadow 1
+     CastFarShadow 0
+     LODFactors {
+      20 1 1
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,25 @@
+Vehicle : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  CBM_TrialProbeComponent "{ADE1A1DE5EA00101}" {
+   m_sVariant "shipped"
+   m_vWaterplaneMin -14 0 -108
+   m_vWaterplaneMax 14 0 106
+   m_iWaterplaneColumns 5
+   m_iWaterplaneRows 23
+   m_fKeelY -8.0678
+   m_fDeckY 16.8501
+   m_fDeckEdgeX 14.5
+   m_vBowTop 0 21.7182 113.162
+   m_vTransomTop 0 -1.5954 -112.952
+   m_vTransomKeel 0 -3.6195 -112.381
+   m_aBowKeel {
+    0 -8.7375 20.0815 0 -8.7778 60.0842 0 -8.8424 80.086 0 -7.4434 95.072
+   }
+   m_aAftDeckPoints {
+    -12 15.7737 -100.187 12 15.7737 -100.187
+   }
+   m_fSettleDepth 1.9091
+  }
+ }
+}

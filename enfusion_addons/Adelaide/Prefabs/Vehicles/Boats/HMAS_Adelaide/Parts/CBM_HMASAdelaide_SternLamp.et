@@ -1,0 +1,16 @@
+GenericEntity {
+ ID "B8DAD8E65E431738"
+ components {
+  MeshObject "{F4AC1B68DBFB867E}" {
+   Object "{9374FFE7DE10E9E5}Assets/Structures/BuildingsParts/Lights/LightIndustrial_02.xob"
+   Materials {
+    MaterialAssignClass "{9BD2DC8A4F1B11B4}" {
+     SourceMaterial "Glass"
+     AssignedMaterial "{08D2B2A355691902}Assets/Structures/BuildingsParts/Lights/Data/Glass_red.emat"
+    }
+   }
+  }
+  Hierarchy "{D065B8D50C5F820B}" {
+  }
+ }
+}

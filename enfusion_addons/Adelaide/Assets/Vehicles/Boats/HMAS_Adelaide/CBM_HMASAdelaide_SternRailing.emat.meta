@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{7236C18CD9F70A2A}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_SternRailing.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

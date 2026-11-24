@@ -1,0 +1,83 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef close {
+   ShapeType Sphere
+   ShapeSize 0.001 0.001 0.001
+   ConeAngle 360 0 6
+   MaxNum 333
+   BirthRate 11
+   BirthRateRND 3
+   Angles 0 0 -90
+   LodMin 0
+   LodMax 1
+   Material "{3189B171C24543F9}Particles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_PropSwirl.emat"
+   SizeMultiplier 4
+   SizeRND 3
+   RotMultiplier 11
+   RotRND 11
+   FlipU Random
+   FlipV Random
+   Velocity 3
+   VelocityRND 0.15
+   VelAffect 0
+   GravityMultiply 0.001
+   GravityMultiplyRND 0
+   AnimOnce 1
+   AnimFPS 36
+   LifetimeByAnim 1
+   Lifetime 2
+   LifetimeRND 1
+   LifetimeVelFactor 0.05
+   LifetimeVelSmoothing 0
+   Alpha {
+    0 0.3763 1 0
+   }
+   Size {
+    0 0.3142 1 1
+   }
+   EmittingTime 500
+  }
+  EmitterDef far {
+   ShapeType Sphere
+   ShapeSize 0.001 0.001 0.001
+   ConeAngle 360 0 1
+   MaxNum 333
+   BirthRate 1
+   BirthRateRND 1
+   BirthRateVel 0.5
+   Angles 0 0 -90
+   LodMin 0
+   LodMax 2
+   Material "{3189B171C24543F9}Particles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_PropSwirl.emat"
+   SizeMultiplier 22
+   SizeRND 15
+   RotMultiplier 11
+   RotRND 11
+   FlipU Random
+   FlipV Random
+   Velocity 3
+   VelocityRND 0.15
+   VelAffect 0
+   GravityMultiply 0.005
+   GravityMultiplyRND 0
+   AnimOnce 1
+   AnimFPS 8
+   LifetimeByAnim 1
+   Lifetime 2
+   LifetimeRND 1
+   LifetimeVelFactor 0.05
+   LifetimeVelSmoothing 0
+   Alpha {
+    0.0018 0.248 0.4395 0.0787 1 0
+   }
+   RotationSpeed {
+    0 1 1 0
+   }
+   Size {
+    0 0.0998 1 1
+   }
+   EmittingTime 500
+  }
+ }
+}

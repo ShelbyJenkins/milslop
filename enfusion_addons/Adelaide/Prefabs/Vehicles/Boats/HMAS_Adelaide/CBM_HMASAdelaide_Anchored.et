@@ -1,0 +1,41 @@
+Vehicle : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide.et" {
+ ID "BBCBA43A9778AE21"
+ {
+  GenericEntity CBM_Anchor_BowPort {
+   ID "301D670FD158423A"
+   components {
+    PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+     m_fSettleTime 5
+     m_bStartLowered 1
+    }
+   }
+  }
+  GenericEntity CBM_Anchor_BowStarboard {
+   ID "7FCB2C7FB77049E4"
+   components {
+    PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+     m_fSettleTime 5
+     m_bStartLowered 1
+    }
+   }
+  }
+  GenericEntity CBM_Anchor_SternPort {
+   ID "7BE49EA6AD0A4209"
+   components {
+    PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+     m_fSettleTime 5
+     m_bStartLowered 1
+    }
+   }
+  }
+  GenericEntity CBM_Anchor_SternStarboard {
+   ID "DFFBFBEC9FCA449E"
+   components {
+    PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+     m_fSettleTime 5
+     m_bStartLowered 1
+    }
+   }
+  }
+ }
+}

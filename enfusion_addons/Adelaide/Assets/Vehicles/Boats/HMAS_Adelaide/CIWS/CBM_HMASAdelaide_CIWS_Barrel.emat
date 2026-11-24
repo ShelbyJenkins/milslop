@@ -1,0 +1,9 @@
+MatPBRBasic {
+ Color 0.075 0.08 0.085 1
+ BCRMap "{884C38B4DD0DD84A}Assets/_SharedData/Metal/ST_Metal_Worn_01_BCR.edds"
+ NMOMap "{B0948326047A8AD4}Assets/_SharedData/Metal/ST_Metal_Worn_01_NMO.edds"
+ GlobalMapsUVTransform MatUVTransform "{ADE1A1DECE000014}" {
+  TilingU 8
+  TilingV 8
+ }
+}

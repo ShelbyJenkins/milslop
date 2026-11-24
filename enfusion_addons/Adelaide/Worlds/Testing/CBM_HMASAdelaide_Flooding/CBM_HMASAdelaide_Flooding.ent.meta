@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{ADE1A1DEF1000101}Worlds/Testing/CBM_HMASAdelaide_Flooding/CBM_HMASAdelaide_Flooding.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

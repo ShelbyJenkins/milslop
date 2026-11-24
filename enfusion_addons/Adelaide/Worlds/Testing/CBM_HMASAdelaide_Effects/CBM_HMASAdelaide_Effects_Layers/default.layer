@@ -1,0 +1,148 @@
+SCR_BaseGameMode CBM_GameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ components {
+  SCR_TimeAndWeatherHandlerComponent "{6A856AA1B84110B3}" {
+   m_iStartingHours 12
+  }
+ }
+ coords 2250 23 6900
+}
+SCR_FactionManager CBM_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 2250 23 6900
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+Vehicle CBM_Boat : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide.et" {
+ components {
+  CBM_HelmComponent "{ADE1A1DE00000110}" {
+   m_fHandling 3
+  }
+ }
+ coords 600 1.42 8000
+ angles 0 90.808 0
+ {
+  GenericEntity CBM_DeckSpawn : "{9F9A36669A7A4EEA}Prefabs/Spawning/CBM_HMASAdelaide_SpawnArea.et" {
+   coords 2 16.959 -4.926
+   angles 0 90 0.611
+  }
+  GenericEntity CBM_Tests : "{ADE1A1DE00000440}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Tests.et" {
+  }
+ }
+}
+GenericEntity CBM_EffectsTest : "{B2A1B457D0184D08}Prefabs/Testing/CBM_BoatEffectsTest.et" {
+ components {
+  CBM_BoatEffectsTestComponent "{E6603E1D190F4CD3}" {
+   Enabled 0
+   m_bInspectFoam 0
+   m_bFoamMat 0
+   m_bShowcase 1
+   m_aShowcaseStations {
+    CBM_EffectsCameraStation "{511299988087E61F}" {
+     m_sName "wake_aerial"
+     m_vEye -140 90 -260
+     m_vTarget 0 0 -190
+    }
+    CBM_EffectsCameraStation "{573D6D1719E7B183}" {
+     m_sName "wake_long"
+     m_vEye 0 88 -111
+     m_vTarget 0 0 -155
+    }
+    CBM_EffectsCameraStation "{6883C3424B3BFBF7}" {
+     m_sName "stern_quarter"
+     m_vEye 45 14 -111
+     m_vTarget 0 0 -118
+    }
+    CBM_EffectsCameraStation "{5FC99334F17E0C38}" {
+     m_sName "bow_side"
+     m_vEye 60 10 85
+     m_vTarget 0 1 84
+    }
+    CBM_EffectsCameraStation "{EDD83D85FC97259F}" {
+     m_sName "bow_ahead"
+     m_vEye 70 24 260
+     m_vTarget 0 2 100
+     m_fFov 45
+    }
+    CBM_EffectsCameraStation "{FC63B575E9A8E3E9}" {
+     m_sName "stem_close"
+     m_vEye 30 6 125
+     m_vTarget 0 1 87
+     m_fFov 45
+     m_bSolo 1
+    }
+    CBM_EffectsCameraStation "{98E42F84BC55100C}" {
+     m_sName "beam_low"
+     m_vEye -230 3 10
+     m_vTarget 0 3 10
+     m_fFov 45
+    }
+    CBM_EffectsCameraStation "{CA2C94C46C5FCBB5}" {
+     m_sName "overhead"
+     m_vEye 0 430 -90
+     m_vTarget 0 0 -150
+     m_fFov 55
+    }
+    CBM_EffectsCameraStation "{379C602012EA3BC4}" {
+     m_sName "deck_aft"
+     m_vEye 0 18.2 -106
+     m_vTarget 0 -2 -170
+     m_fFov 70
+     m_bAttached 1
+    }
+    CBM_EffectsCameraStation "{C3D513A1A1837201}" {
+     m_sName "bridge"
+     m_vEye 11.5 26.9 27
+     m_vTarget 35 -1 90
+     m_fFov 70
+     m_bAttached 1
+    }
+    CBM_EffectsCameraStation "{5736AA8456EAC58C}" {
+     m_sName "bow_rail"
+     m_vEye 16.8 18 62
+     m_vTarget 24 -1.4 84
+     m_fFov 70
+     m_bAttached 1
+    }
+    CBM_EffectsCameraStation "{CFD555192D00AC68}" {
+     m_sName "lanes_quarter"
+     m_vEye 40 8 -160
+     m_vTarget 0 0 -128
+     m_fFov 55
+    }
+    CBM_EffectsCameraStation "{50096F0FED11DD21}" {
+     m_sName "prop_side"
+     m_vEye 16.5 -4.3 -110.5
+     m_vTarget 9.8 -4.3 -114
+     m_fFov 70
+     m_bEnabled 0
+    }
+    CBM_EffectsCameraStation "{0E7EB15907132AEF}" {
+     m_sName "prop_quarter"
+     m_vEye 13.5 -3.8 -118.5
+     m_vTarget 9.8 -4.3 -110.4
+     m_fFov 55
+     m_bEnabled 0
+    }
+    CBM_EffectsCameraStation "{CE0FCC4C5D345B08}" {
+     m_sName "prop_below"
+     m_vEye 9.8 -10.5 -116.5
+     m_vTarget 9.8 -4.3 -112.5
+     m_fFov 60
+     m_bEnabled 0
+    }
+    CBM_EffectsCameraStation "{472A8ACF933AAA85}" {
+     m_sName "prop_astern"
+     m_vEye 11 -4.6 -121
+     m_vTarget 9.8 -4.3 -110.4
+     m_fFov 60
+     m_bEnabled 0
+    }
+   }
+  }
+ }
+ coords 600 1 8000
+}
+SCR_LoadoutManager CBM_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 2250 23 6900
+}

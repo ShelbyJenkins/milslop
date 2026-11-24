@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{CF5D1834F25941D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Anchored.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

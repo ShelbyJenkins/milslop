@@ -1,0 +1,52 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef closure {
+   LodMin 0
+   LodMax 2
+   ShapeType Ellipse
+   ShapeSize 0.6 0.6 0.05
+   ConeAngle 360 0 30
+   MaxNum 400
+   BirthRate 0.6
+   BirthRateRND 0
+   BirthRateVel 0
+   Material "{ADE1A1DEF6000011}Particles/Boats/Materials/CBM_WakeFoam.emat"
+   SizeMultiplier 6
+   SizeRND 2
+   RotMultiplier 30
+   RotRND 30
+   RandomRotDir 1
+   BillboardingType None
+   VelAngle 0
+   FlipU Random
+   FlipV Random
+   Velocity 0.1
+   VelocityRND 0.05
+   VelAffect 0
+   AirResistance 0.3
+   GravityMultiply 0
+   GravityMultiplyRND 0
+   AnimOnce 0
+   RandomFrame 0
+   AnimFPS 0
+   LifetimeByAnim 0
+   Lifetime 6
+   LifetimeRND 1.5
+   Color {
+    0 1 1 1
+   }
+   Alpha {
+    0 0 0.04 0.4 0.4 0.25 1 0
+   }
+   RotationSpeed {
+    0 1 0.02 0 1 0
+   }
+   Size {
+    0 0.5 1 2
+   }
+   EmittingTime 1
+   Repeat 1
+  }
+ }
+}

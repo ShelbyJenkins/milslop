@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{DAE3B62926774E16}Worlds/Testing/CBM_HMASAdelaide_Anchored/CBM_HMASAdelaide_Anchored.ent"
+ Configurations {
+  ENTResourceClass PC {}
+  ENTResourceClass HEADLESS : PC {}
+ }
+}

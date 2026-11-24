@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{ADE1A1DEF6000008}Particles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_BowSpray.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

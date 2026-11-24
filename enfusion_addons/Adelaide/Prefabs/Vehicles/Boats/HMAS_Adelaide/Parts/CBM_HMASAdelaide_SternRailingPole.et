@@ -1,0 +1,20 @@
+GenericEntity {
+ ID "91D590C7121CC174"
+ components {
+  MeshObject "{3156FAF0632069FA}" {
+   Object "{1F6686BFD95541BC}Assets/Structures/Walls/Pipe/Dst/PipeRailing_01_3m_Old_00_dst.xob"
+   Materials {
+    MaterialAssignClass "{8AEFB47C6E8A1A38}" {
+     SourceMaterial "PipeFence_01_Metal"
+     AssignedMaterial "{7236C18CD9F70A2A}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_SternRailing.emat"
+    }
+    MaterialAssignClass "{15E92E754FADACBC}" {
+     SourceMaterial "ColorPallete"
+     AssignedMaterial "{16ED40E83C282ED0}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_SternRailing_MLOD.emat"
+    }
+   }
+  }
+  Hierarchy "{E99BACD3F19989B2}" {
+  }
+ }
+}

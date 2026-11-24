@@ -1,0 +1,5 @@
+LightEntity : "{CB11A17E00000011}Prefabs/Props/Lights/CBM_IndustrialWallLight_Source.et" {
+ ID "514ED7499ABC27FE"
+ Radius 14
+ SpotAngle 50
+}

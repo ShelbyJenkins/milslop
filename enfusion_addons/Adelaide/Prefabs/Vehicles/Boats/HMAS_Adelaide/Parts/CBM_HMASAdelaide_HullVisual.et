@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "ADE1A1DE00000121"
+ components {
+  MeshObject "{ADE1A1DE00000122}" {
+   Object "{5A81847CF2C1F17E}Assets/Vehicles/Naval/Adelaide/AdelaideHull.xob"
+   CastShadow 1
+   CastFarShadow 0
+   ClutterOccluder 1
+  }
+  Hierarchy "{ADE1A1DE00000123}" {
+  }
+ }
+}

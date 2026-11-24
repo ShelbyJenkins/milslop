@@ -1,0 +1,16 @@
+GenericEntity {
+ ID "ADE1A1DE00000028"
+ components {
+  MeshObject "{ADE1A1DE00000029}" {
+   Object "{ADE1A1DE0000001B}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_NettingCollision.xob"
+  }
+  RigidBody "{ADE1A1DE0000002A}" {
+   Mass 1
+   ModelGeometry 1
+   SimState Collision
+   Static 0
+  }
+  Hierarchy "{ADE1A1DE0000002B}" {
+  }
+ }
+}

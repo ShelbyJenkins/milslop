@@ -1,0 +1,15 @@
+GenericEntity {
+ ID "ADE1A1DE00000151"
+ components {
+  MeshObject "{ADE1A1DE00000152}" {
+   Object "{9FE08FB54809A981}Assets/Vehicles/Naval/RHIB/J3RHIB.xob"
+   CastFarShadow 0
+  }
+  RigidBody "{ADE1A1DE00000153}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{ADE1A1DE00000154}" {
+  }
+ }
+}

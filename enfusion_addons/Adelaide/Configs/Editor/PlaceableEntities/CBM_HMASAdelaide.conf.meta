@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{ADE1A1DE00000190}Configs/Editor/PlaceableEntities/CBM_HMASAdelaide.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass PS5 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

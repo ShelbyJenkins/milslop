@@ -1,0 +1,88 @@
+GenericEntity {
+ ID "ADE1A1DE00000441"
+ components {
+  RplComponent "{ADE1A1DE00000453}" {
+   Streamable Disabled
+  }
+  Hierarchy "{ADE1A1DE00000442}" {
+  }
+ }
+ {
+  GenericEntity : "{ADE1A1DE00000400}Prefabs/Checks/CBM_TestSpot.et" {
+   ID "ADE1A1DE00000443"
+   components {
+    CBMC_TestSpotComponent "{ADE1A1DE00000402}" {
+     m_sLabel "aft_deck"
+    }
+   }
+   coords -6 16.5019 -40.1912
+   angles 0.6113 0 0
+  }
+  GenericEntity : "{ADE1A1DE00000400}Prefabs/Checks/CBM_TestSpot.et" {
+   ID "ADE1A1DE00000444"
+   components {
+    CBMC_TestSpotComponent "{ADE1A1DE00000402}" {
+     m_sLabel "fore_deck"
+    }
+   }
+   coords -4 17.6687 59.802
+   angles 0.6113 0 0
+  }
+  GenericEntity : "{ADE1A1DE00000400}Prefabs/Checks/CBM_TestSpot.et" {
+   ID "ADE1A1DE00000445"
+   components {
+    CBMC_TestSpotComponent "{ADE1A1DE00000402}" {
+     m_sLabel "rear_elevator"
+    }
+   }
+   coords 0 16.0577 -91.1894
+   angles 0.6113 0 0
+  }
+  PolylineShapeEntity : "{ADE1A1DE00000404}Prefabs/Checks/CBM_TestRoute.et" {
+   ID "ADE1A1DE00000446"
+   components {
+    CBMC_TestRouteComponent "{ADE1A1DE00000406}" {
+     m_sLabel "fore_stair"
+    }
+   }
+   coords 9.604 17.3444 29.4038
+   Points {
+    ShapePoint "{ADE1A1DE00000447}" {
+     Position 0 0 0
+    }
+    ShapePoint "{ADE1A1DE00000448}" {
+     Position 0 -3 3.5
+    }
+   }
+   angles 0.6113 0 0
+  }
+  PolylineShapeEntity : "{ADE1A1DE00000404}Prefabs/Checks/CBM_TestRoute.et" {
+   ID "ADE1A1DE00000449"
+   components {
+    CBMC_TestRouteComponent "{ADE1A1DE00000406}" {
+     m_sLabel "aft_stair"
+    }
+   }
+   coords 10.75 14.0224 -103.868
+   Points {
+    ShapePoint "{ADE1A1DE00000450}" {
+     Position 0 0 0
+    }
+    ShapePoint "{ADE1A1DE00000451}" {
+     Position -0.05 -3.75 -3.8
+    }
+   }
+   angles 0.6113 0 0
+  }
+  GenericEntity : "{ADE1A1DE00000408}Prefabs/Checks/CBM_TestSeat.et" {
+   ID "ADE1A1DE00000452"
+   components {
+    CBMC_TestSeatComponent "{ADE1A1DE00000410}" {
+     m_sLabel "helm"
+    }
+   }
+   coords 8.4368 17.0631 3.0371
+   angles 0.6113 0 0
+  }
+ }
+}

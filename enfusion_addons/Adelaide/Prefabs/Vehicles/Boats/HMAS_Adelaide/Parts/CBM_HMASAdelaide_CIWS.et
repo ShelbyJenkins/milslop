@@ -1,0 +1,34 @@
+GenericEntity {
+ ID "394428EBF2A9BF68"
+ components {
+  MeshObject "{AEB10E79E0DC12ED}" {
+   Object "{22231BFF749287E1}Assets/Weapons/AutoTurrets/CIWS/CIWS.xob"
+   Materials {
+    MaterialAssignClass "{ADE1A1DECE000101}" {
+     SourceMaterial "Body"
+     AssignedMaterial "{ADE1A1DECE000001}Assets/Vehicles/Boats/HMAS_Adelaide/CIWS/CBM_HMASAdelaide_CIWS_Body.emat"
+    }
+    MaterialAssignClass "{ADE1A1DECE000102}" {
+     SourceMaterial "Sensor"
+     AssignedMaterial "{ADE1A1DECE000002}Assets/Vehicles/Boats/HMAS_Adelaide/CIWS/CBM_HMASAdelaide_CIWS_Sensor.emat"
+    }
+    MaterialAssignClass "{ADE1A1DECE000103}" {
+     SourceMaterial "Top"
+     AssignedMaterial "{ADE1A1DECE000003}Assets/Vehicles/Boats/HMAS_Adelaide/CIWS/CBM_HMASAdelaide_CIWS_Top.emat"
+    }
+    MaterialAssignClass "{ADE1A1DECE000104}" {
+     SourceMaterial "Barrel"
+     AssignedMaterial "{ADE1A1DECE000004}Assets/Vehicles/Boats/HMAS_Adelaide/CIWS/CBM_HMASAdelaide_CIWS_Barrel.emat"
+    }
+   }
+  }
+  RigidBody "{5CFFB99533B8F3E8}" {
+   Mass 1
+   ModelGeometry 1
+   SimState Collision
+   Static 0
+  }
+  Hierarchy "{AD7FD2119912A284}" {
+  }
+ }
+}

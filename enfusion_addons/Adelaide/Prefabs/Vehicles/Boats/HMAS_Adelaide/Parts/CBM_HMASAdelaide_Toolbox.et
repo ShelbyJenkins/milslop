@@ -1,0 +1,57 @@
+GenericEntity {
+ ID "ACCF150C3A3C480D"
+ components {
+  Hierarchy "{FA9976EBAD2D4649}" {
+  }
+  MeshObject "{6D1C597A39544324}" {
+   Object "{156992367A2F5213}Assets/Structures/BuildingsParts/Electrical/ElectricityBox/ElectricityBox_Small_01.xob"
+   CastFarShadow 0
+  }
+  ScriptedInventoryStorageManagerComponent "{46924962B53C4E3D}" {
+  }
+  CBM_ToolboxRefillComponent "{7A03AB36852C4E8D}" {
+  }
+  SCR_UniversalInventoryStorageComponent "{ACCFC916C4384CD9}" {
+   Attributes SCR_ItemAttributeCollection "{1FF352618BC649D9}" {
+    ItemDisplayName SCR_InventoryUIInfo "{36D9FD1CD0E14ADE}" {
+     Name "Toolbox"
+     Description "Toolbox"
+    }
+   }
+   UseCapacityCoefficient 0
+   MaxCumulativeVolume 10000
+   m_fMaxWeight 100
+   MultiSlots {
+    MultiSlotConfiguration "{2F6F03CB9E3C4DED}" {
+     SlotTemplate InventoryStorageSlot Wrench {
+      Prefab "{33B2DFDCD0EBA3DB}Prefabs/Items/Equipment/Kits/RepairKit_01/RepairKit_01_wrench.et"
+     }
+     NumSlots 1
+    }
+    MultiSlotConfiguration "{20F1CC0EAA6A491A}" {
+     SlotTemplate InventoryStorageSlot Bandage {
+      Prefab "{A81F501D3EF6F38E}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_US_01.et"
+     }
+     NumSlots 2
+    }
+   }
+  }
+  ActionsManagerComponent "{945BE49BB9864895}" {
+   ActionContexts {
+    UserActionContext "{3FE6D3DECFD64964}" {
+     ContextName "default"
+     Position PointInfo "{822CA3C5F49E4EE1}" {
+      Offset 0 0.25 0
+     }
+     Radius 0.75
+    }
+   }
+   additionalActions {
+    SCR_OpenStorageAction "{82D78E7A8ECF4EBA}" : "{E9B4646CB9AA14B4}Prefabs/Characters/Core/OpenStorageAction.conf" {
+    }
+   }
+  }
+  RplComponent "{68ED01525D9E4A1B}" {
+  }
+ }
+}

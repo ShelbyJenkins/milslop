@@ -1,0 +1,21 @@
+Particle {
+ Color 0.485 0.503 0.502 1
+ AlbedoMap "{14BFCA25647E8E20}Particles/_Textures/Smoke_loop_1_BCA.edds"
+ NormalMap "{ECDF6CF529CBA04F}Particles/_Textures/Smoke_loop_NRM.edds"
+ Diffuse 0 0 0 1
+ Ambient 0.973 0.973 0.973 1
+ EmissiveAbsoluteLV 0
+ AlphaMul 0.069
+ TileU 8
+ TileV 16
+ SphereSizeMultiplier 0
+ OverdrawWater 1
+ NormalMapPower 1
+ NormalStretching 0
+ Backlight 0.9
+ BacklightStretching 0.5
+ Softness 0.3
+ DepthScale 0.3
+ CameraBlendNear 0.5
+ CameraBlendFar 2
+}

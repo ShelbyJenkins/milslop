@@ -1,0 +1,1465 @@
+Vehicle : "{ADE1A1DE00000030}Prefabs/Vehicles/Boats/CBM_Boat_Base.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  SCR_VehicleSoundComponent "{55C2E66AD4EF2CA6}" {
+   Filenames + {
+    "{ADE1A1DE00000631}Sounds/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Horn.acp" "{ADE1A1DE00000633}Sounds/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Engine.acp" "{ADE1A1DE00000635}Sounds/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Rain.acp" "{ADE1A1DE00000640}Sounds/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Crashes.acp"
+   }
+   SoundPoints {
+    SoundPointInfo Engine {
+     Offset -0.1046 -3.7365 -39.8916
+    }
+    SoundPointInfo Stern {
+     Offset 0 -3.7365 -82.047
+    }
+    SoundPointInfo Hangar {
+     Offset 0 13.3058 82.047
+    }
+    SoundPointInfo Bridge {
+     Offset 11.5 16.7719 -3.8069
+    }
+    SoundPointInfo Horn {
+     Offset 13.1867 28.1447 -26.8621
+    }
+   }
+  }
+  BaseLightManagerComponent "{51E210F17D2534F7}" {
+   Enabled 0
+  }
+  CBM_AdelaideProbeVisibilityComponent "{CB0B580200000050}" {
+  }
+  CBM_BlastDamageComponent "{ADE1A1DEBD000001}" {
+  }
+  CBM_DeckColliderComponent "{ADE1A1DEDC000001}" {
+   m_aBoxes {
+    CBM_DeckColliderBox "{ADE1A1DEDC000002}" {
+     m_vCenter -6.6 16.694 1.352
+     m_vSize 20.8 0.3 165.874
+     m_vAngles 0 0.614 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000003}" {
+     m_vCenter 10.05 15.945 -68.39
+     m_vSize 12.5 0.3 26.382
+     m_vAngles 0 0.614 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000004}" {
+     m_vCenter 6.35 16.525 -14.375
+     m_vSize 5.1 0.3 81.655
+     m_vAngles 0 0.614 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000005}" {
+     m_vCenter 5.925 16.986 28.625
+     m_vSize 4.25 0.3 4.35
+     m_vAngles 0 0.614 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000006}" {
+     m_vCenter 10.075 17.374 64.793
+     m_vSize 12.55 0.3 38.987
+     m_vAngles 0 0.614 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000007}" {
+     m_vCenter -13.275 15.696 -91.665
+     m_vSize 6.95 0.3 20.171
+     m_vAngles 0 0.614 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000008}" {
+     m_vCenter 12.55 15.696 -91.665
+     m_vSize 7.1 0.3 20.171
+     m_vAngles 0 0.614 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000009}" {
+     m_vCenter -0.425 15.687 -92.45
+     m_vSize 18.55 0.3 18.801
+     m_vAngles 0 0.614 0
+     m_bGroundQueries 1
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC00000A}" {
+     m_vCenter -0.675 15.796 -82.315
+     m_vSize 16.35 0.3 1.47
+     m_vAngles 0 0.614 0
+     m_bGroundQueries 1
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC00000B}" {
+     m_vCenter -5.865 17.65 85.777
+     m_vSize 22.27 0.3 2.973
+     m_vAngles 0 2.873 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC00000C}" {
+     m_vCenter -5.865 17.986 90.062
+     m_vSize 22.27 0.3 5.612
+     m_vAngles 0 5.347 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC00000D}" {
+     m_vCenter -5.865 18.54 95.659
+     m_vSize 22.27 0.3 5.634
+     m_vAngles 0 5.961 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC00000E}" {
+     m_vCenter -5.865 19.109 100.76
+     m_vSize 22.27 0.3 4.628
+     m_vAngles 0 6.838 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC00000F}" {
+     m_vCenter -5.865 19.854 105.601
+     m_vSize 22.27 0.3 5.154
+     m_vAngles 0 10.475 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000010}" {
+     m_vCenter -5.865 20.93 110.48
+     m_vSize 22.27 0.3 4.822
+     m_vAngles 0 14.532 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000011}" {
+     m_vCenter -5.865 21.534 112.976
+     m_vSize 22.27 0.3 0.394
+     m_vAngles 0 1.018 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000012}" {
+     m_vCenter -0.4 1.505 16.652
+     m_vSize 21.5 0.3 123.707
+     m_vAngles 0 0.618 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000013}" {
+     m_vCenter -13.4 1.655 30.512
+     m_vSize 3.9 0.3 18.621
+     m_vAngles 0 0.618 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000014}" {
+     m_vCenter -0.5 0.644 -63.648
+     m_vSize 2 0.3 36.902
+     m_vAngles 0 0.605 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000015}" {
+     m_vCenter -1.1 9.715 0.702
+     m_vSize 20 0.3 161.609
+     m_vAngles 0 0.615 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000016}" {
+     m_vCenter 12.4 10.266 56.227
+     m_vSize 7 0.3 50.553
+     m_vAngles 0 0.615 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000017}" {
+     m_vCenter -13.25 10.497 73.422
+     m_vSize 4.3 0.3 16.161
+     m_vAngles 0 0.615 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000018}" {
+     m_vCenter -0.35 8.591 -86.733
+     m_vSize 18.5 0.3 10.451
+     m_vAngles 0 0.615 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000019}" {
+     m_vCenter -0.35 8.647 -96.908
+     m_vSize 18.5 0.3 9.892
+     m_vAngles 0 -1.299 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC00001A}" {
+     m_vCenter -0.35 8.867 -108.943
+     m_vSize 33.1 0.3 14.011
+     m_vAngles 0 0.615 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC00001B}" {
+     m_vCenter -14.225 9.405 -4.748
+     m_vSize 5.35 0.3 11.101
+     m_vAngles 0 0.615 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC00001C}" {
+     m_vCenter 14.3 8.85 -66.923
+     m_vSize 3.9 0.3 11.051
+     m_vAngles 0 0.615 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC00001D}" {
+     m_vCenter -0.375 -1.871 -97.551
+     m_vSize 21.45 0.3 30.701
+     m_vAngles 0 -0.421 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC00001E}" {
+     m_vCenter -6.35 -2.057 -67.301
+     m_vSize 9.5 0.3 29.7
+     m_vAngles 0 -0.281 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC00001F}" {
+     m_vCenter 5.475 -2.067 -67.301
+     m_vSize 9.75 0.3 29.7
+     m_vAngles 0 -0.281 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000020}" {
+     m_vCenter -0.35 8.84 -80.793
+     m_vSize 18.5 0.3 1.39
+     m_vAngles 0 0.615 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000021}" {
+     m_vCenter 6.825 -0.643 -48.757
+     m_vSize 7.05 0.3 7.721
+     m_vAngles 0 22.563 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000022}" {
+     m_vCenter -13.4 1.778 40.149
+     m_vSize 3.9 0.3 0.635
+     m_vAngles 0 3.991 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000023}" {
+     m_vCenter -13.4 1.859 40.846
+     m_vSize 3.9 0.3 0.744
+     m_vAngles 0 8.844 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000024}" {
+     m_vCenter -13.4 2.002 41.586
+     m_vSize 3.9 0.3 0.744
+     m_vAngles 0 12.977 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000025}" {
+     m_vCenter -13.4 2.186 42.263
+     m_vSize 3.9 0.3 0.635
+     m_vAngles 0 17.819 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000026}" {
+     m_vCenter -13.4 6.001 52.154
+     m_vSize 3.9 0.3 20.552
+     m_vAngles 0 21.204 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000027}" {
+     m_vCenter -13.4 9.846 62.135
+     m_vSize 3.9 0.3 0.859
+     m_vAngles 0 17.823 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000028}" {
+     m_vCenter -13.4 10.087 63.023
+     m_vSize 3.9 0.3 1.007
+     m_vAngles 0 12.972 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC000029}" {
+     m_vCenter -13.4 10.275 64
+     m_vSize 3.9 0.3 1.007
+     m_vAngles 0 8.856 0
+    }
+    CBM_DeckColliderBox "{ADE1A1DEDC00002A}" {
+     m_vCenter -13.4 10.381 64.913
+     m_vSize 3.9 0.3 0.859
+     m_vAngles 0 4.004 0
+    }
+   }
+   m_bDeckPlacement 1
+   m_bSnapOnStart 1
+   m_fSnapDistance 2
+   m_aGroundGeometryNames {
+    "UTM_elevator"
+   }
+  }
+  CBM_DeckNavmeshComponent "{ADE1A1DEA1000001}" {
+  }
+  CBM_EngineAirIntakeComponent "{ADE1A1DEF4000004}" {
+  }
+  CBM_EngineAirIntakePointComponent "{ADE1A1DEF4000100}" {
+   m_vOffset 12.403 20.841 -26.52
+  }
+  CBM_EngineCompartmentComponent "{ADE1A1DEF3000100}" {
+   m_vOffset 12.489 6 -0.168
+   m_vAngles 0 0.611 0
+   m_iSlot 6
+   m_sName "Engine room"
+   m_vHalfExtents 2 10 20
+   m_fCapacityOverride 6
+   m_fEngineShutdownPercentOverride 100
+  }
+  CBM_FlightDeckComponent "{ADE1A1DE00000180}" {
+  }
+  CBM_FloodingComponent "{ADE1A1DEF1000001}" {
+   m_Settings CBM_FloodingSettings "{ADE1A1DEF2000010}" : "{ADE1A1DEF2000002}Configs/Flooding/CBM_FloodingDefaults.conf" {
+    m_fCapacity 13
+    m_fListStrength 0.05
+    m_fTrimStrength 0.2
+   }
+  }
+  CBM_HelmComponent "{ADE1A1DE00000110}" {
+   m_bInfiniteFuel 1
+   m_bSurfaceRelativeCrashDamage 1
+   m_fArcadeAhead 1
+   m_fArcadeAstern 0.5
+   m_fArcadeQuadraticDrag 0.007
+   m_fArcadeLinearDrag 0.01
+   m_fArcadeTurn 0.001
+   m_TurnRadiusBySpeed CurveCubicSplineFloat "{4F1E4D9F793545CC}" {
+    Knots {
+     0 5 10 20 40
+    }
+    Values {
+     1600 1600 800 400 200
+    }
+   }
+   m_fAsternDrag 0
+   m_fAsternYawRelief 0
+   m_fRestYawRelief 0.4
+   m_fDriftResistance 0.02
+  }
+  CBM_HullCompartmentComponent "{6A837EF87C5ADB0A}" {
+   m_vOffset -10.051 2.026 -1.66
+   m_vAngles 0 0.611 0
+   m_iSlot 4
+   m_sName "Mid port"
+   m_vHalfExtents 8 10 45
+  }
+  CBM_HullCompartmentComponent "{6A837EF87C5ADB49}" {
+   m_vOffset 10 2.026 -1.66
+   m_vAngles 0 0.611 0
+   m_iSlot 5
+   m_sName "Mid starboard"
+   m_vHalfExtents 8 10 45
+  }
+  CBM_HullCompartmentComponent "{ADE1A1DEF2000100}" {
+   m_vOffset -10.051 2.844 74.971
+   m_vAngles 0 0.611 0
+   m_iSlot 0
+   m_sName "Fore port"
+   m_vHalfExtents 8 10 30
+  }
+  CBM_HullCompartmentComponent "{ADE1A1DEF2000101}" {
+   m_vOffset 10 2.844 74.971
+   m_vAngles 0 0.611 0
+   m_iSlot 1
+   m_sName "Fore starboard"
+   m_vHalfExtents 8 10 30
+  }
+  CBM_HullCompartmentComponent "{ADE1A1DEF2000102}" {
+   m_vOffset -10.051 1.191 -79.886
+   m_vAngles 0 0.611 0
+   m_iSlot 2
+   m_sName "Aft port"
+   m_vHalfExtents 8 10 30
+  }
+  CBM_HullCompartmentComponent "{ADE1A1DEF2000103}" {
+   m_vOffset 10 1.191 -79.886
+   m_vAngles 0 0.611 0
+   m_iSlot 3
+   m_sName "Aft starboard"
+   m_vHalfExtents 8 10 30
+  }
+  CBM_HullWaterEffectsComponent "{ADE1A1DE00000064}" {
+   m_vSternPoint -0.278 -0.988 -113.166
+   m_fWaterlineBeam 31.697
+   m_fWaterlineLength 200.7
+   m_fFullSpeed 40
+   m_fStartSpeed 4
+   m_aBowPoints {
+    CBM_BowPoint "{ADE1A1DE00000069}" {
+     m_vOffset -1.8 0.012 86.648
+     m_vSprayDirection -0.67 0.6 0.75
+    }
+    CBM_BowPoint "{ADE1A1DE0000006A}" {
+     m_vOffset 1.33 0.012 86.648
+     m_vSprayDirection 0.67 0.6 0.75
+    }
+   }
+   m_aSternPoints {
+    CBM_BowPoint "{ADE1A1DEF6000021}" {
+     m_vOffset -13.5 -0.988 -112.932
+     m_vSprayDirection -0.95 0.3 -0.3
+    }
+    CBM_BowPoint "{ADE1A1DEF6000022}" {
+     m_vOffset 13.05 -0.988 -112.932
+     m_vSprayDirection 0.95 0.3 -0.3
+    }
+   }
+   m_sBowSpray "{ADE1A1DEF6000003}Particles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_BowSpray.ptc"
+   m_fMistVelocityWeight 3
+   m_fMistSizeWeight 8
+   m_fMistSprayAngle 58
+   m_fMistSprayElevation 11
+   m_bFoamEnabled 1
+   m_sFoamTrail "{ADE1A1DEF6000006}Particles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Foam.ptc"
+   m_fFoamStartSpeed 0.25
+   m_aInteriorPoints {
+    CBM_InteriorPoint "{7029240B76DCD5EA}" {
+     m_vPoint -0.4 -0.886 -111.958
+    }
+    CBM_InteriorPoint "{E4EEA4145CAC364E}" {
+     m_vPoint -0.4 2.339 78.5
+    }
+   }
+   m_fBirthWeight 1.5
+   m_bThrustEffectEnabled 1
+   m_sThrustEffect "{ADE1A1DEF6000007}Particles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_ThrustEffect.ptc"
+   m_vForwardThrustOffset 2.5 -3.24 -0.5
+   m_vReverseThrustOffset 4.86 -3.24 0.5
+   m_fThrustAngle 97
+   m_fThrustBirthFloor 95
+   m_fThrustSizeWeight 4
+   m_bSwirlEnabled 1
+   m_sSwirlEffect "{A08F6D92714249E8}Particles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_PropSwirl.ptc"
+   m_fSwirlRadiusScale 0.9
+   m_vForwardSwirlOffset 0 0 -0.5
+   m_vReverseSwirlOffset 0 0 0.5
+   m_fSwirlBirthFloor 50
+  }
+  CBM_ShipMotionComponent "{ADE1A1DEB0000001}" {
+   m_Settings CBM_ShipMotionSettings "{ADE1A1DEB0000002}" {
+    m_bEnabled 1
+    m_fSleepSeconds 1
+    m_fSleepMovementPercent 0.1
+   }
+  }
+  CBM_ShipPlaybackComponent "{ADE1A1DE00000185}" {
+  }
+  CBM_WetDockComponent "{ADE1A1DEDD000001}" {
+   m_vOffset -6.42 0 -79.1
+   m_vHalfExtents 4.77 2.5 33.9
+  }
+  CBM_WetDockComponent "{ADE1A1DEDD000002}" {
+   m_vOffset 5.505 0 -79.1
+   m_vHalfExtents 4.885 2.5 33.9
+  }
+  LadderComponent "{ADE1A1DE1AD00001}" {
+   BottomFrontPositionInfo PointInfo "{ADE1A1DE1AD00002}" {
+    Offset 5.51 13.14 93.85
+    Angles 0 -90 0
+   }
+   TopLeftPositionInfo LadderExitPointInfo "{ADE1A1DE1AD00003}" {
+    Offset 5.51 17.86 93.85
+    Angles 0 -90 0
+    FinalTransform PointInfo "{ADE1A1DE1AD00004}" {
+     Offset 5.91 17.86 92.75
+     Angles 0 180 0
+    }
+    ApplyOrientation 1
+    UseAsEntryAlignment 1
+   }
+   LadderStepLength 0.3
+  }
+  LadderComponent "{ADE1A1DE1AD0000B}" {
+   BottomFrontPositionInfo PointInfo "{0A9D02F3AE41B828}" {
+    Offset -14.996 -2.4828 -114.5
+    Angles 0 90 0
+   }
+   TopFrontPositionInfo LadderExitPointInfo "{237440EB0C63DD95}" {
+    Offset -14.996 -1.52 -114.5
+    Angles 0 90 0
+    FinalTransform PointInfo "{1D7311ED66DA6141}" {
+     Offset -14.496 -1.52 -114.5
+     Angles 0 90 0
+    }
+   }
+   TopVariant WithHandles
+  }
+  LadderComponent "{ADE1A1DE1AD0000C}" {
+   BottomFrontPositionInfo PointInfo "{1F615547D3DB6ACA}" {
+    Offset 14.616 -2.4828 -114.5
+    Angles 0 -90 0
+   }
+   TopFrontPositionInfo LadderExitPointInfo "{A2C5C8E39A3222B6}" {
+    Offset 14.616 -1.52 -114.5
+    Angles 0 -90 0
+    FinalTransform PointInfo "{031F181BE49BE99D}" {
+     Offset 14.116 -1.52 -114.5
+     Angles 0 -90 0
+    }
+   }
+   TopVariant WithHandles
+  }
+  MeshObject "{51DAA09FEFBFC0E7}" {
+   Object "{ADE1A1DE00000011}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Collision.xob"
+  }
+  RigidBody "{51DAA09FECF52BBF}" {
+   Mass 5000000
+   CenterOfMass 0 -2.897 0
+   LinearSleepingThreashold 0.4
+   AngularSleepingThreashold 0.5
+  }
+  SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
+   DoorInfoList {
+    CompartmentDoorInfo "{ADE1A1DE00000101}" {
+     EntryPositionInfo PointInfo "{ADE1A1DE00000102}" {
+      Offset 8.4368 16.9938 3.0378
+      Angles 0 90 0
+     }
+     ExitPositionInfo PointInfo "{ADE1A1DE00000103}" {
+      Offset 8.4368 16.9938 3.0378
+      Angles 0 -90 0
+     }
+    }
+   }
+   CompartmentSlots {
+    PilotCompartmentSlot PilotCompartment {
+     PassengerPositionInfo EntitySlotInfo "{A1CB25848A3D93A8}" {
+      Offset 11.5 25.9407 24.61
+     }
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "HMAS Adelaide"
+    m_Image "{604B3B9A70221F83}UI/Textures/EditorPreviews/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide.edds"
+   }
+  }
+  SCR_FuelManagerComponent "{5622A70CD78A9E2C}" {
+   FuelNodes {
+    SCR_FuelNode "{5622A70CD4036C5A}" {
+     MaxFuel 8000
+     m_fInitialFuelTankState 8000
+    }
+   }
+  }
+  SCR_ImpactEffectComponent "{5EFCAAC9739EAE6E}" {
+   m_bCBM_HardStopsOnly 1
+   m_fCBM_MinCrashSpeed 2
+   m_fCBM_MaxRemainingSpeed 0.5
+  }
+  SCR_VehicleBuoyancyComponent "{5ECC936F0C77E390}" {
+   Buoyancy 2
+   BuoyancyApplyDistanceScale 0.093
+   BuoyancyDepthOffset 0
+   HydrodynamicScaleLinear 3 1 0.088
+   HydrodynamicScaleAngular 0.35 0.054 0.168
+   BoundingBoxScale 0.667 0.1 0.9
+   BoundingBoxOffset 0.315 -2.897 1.28
+   ThurstForward 0.057
+   ThurstReverse 0.062
+   ThurstSteering 0.028
+  }
+  SCR_VehicleCameraDataComponent "{216DA82C75CDD94B}" {
+   m_fDist_Max 120
+   m_fDist_Min 30
+   m_fDist_Desired 60
+   m_pPivot PointInfo "{6238F969181C2A2A}" {
+    Offset 0 19.8388 0.0854
+   }
+  }
+  SCR_WheeledDamageManagerComponent "{141326E9FD94FE40}" {
+   "Additional hit zones" {
+    CBM_CompartmentHullHitZone Hull {
+     HZDefault 1
+     MaxHealth 1050000
+     DamageReduction 0
+     DamageThreshold 0
+     "Kinetic multiplier" 1
+     "Fragmentation multiplier" 0
+     "Explosive multiplier" 0.33
+     m_pDestructionHandler SCR_DestructionBaseHandler "{5584C42C773FDFBF}" {
+      m_sWreckModel "{ADE1A1DE00000011}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Collision.xob"
+      m_iWreckDelay 250
+     }
+     m_sDestructionParticle "{3528DFF4EE2BBD7C}Particles/Vehicle/Vehicle_explosion_medium_01.ptc"
+     m_vParticleOffset 15 9.744 -26.868
+     m_eHitZoneGroup HULL
+     m_fFireDamageOccupants 0
+     m_fMinFireBurningTime 600
+     m_fMaxFireBurningTime 600
+     m_fIgnitingSmokeThreshold 0.83
+     m_sBurningParticle "{ADE1A1DE00000650}Particles/Boats/CBM_LargeShipFire.ptc"
+     m_fExplosiveReduction 40
+     m_fExplosiveThreshold 8
+    }
+    CBM_CompartmentEngineHitZone Engine_01 : "{ADE1A1DEF5000001}Configs/Damage/CBM_EngineHitZone.conf" {
+     ColliderNames {
+      "UBX_FG_Engine_01"
+     }
+     MaxHealth 75000
+     DamageReduction 0
+     DamageThreshold 0
+     "Kinetic multiplier" 1
+     "Fragmentation multiplier" 0
+     "Explosive multiplier" 0.5
+     "Fire multiplier" 0.1
+     m_iCompartmentSlot 6
+    }
+   }
+   m_iMinimumBurningState SMOKING_IGNITING
+   m_fVehicleDestroyDamage 2100000
+  }
+  VehicleWheeledSimulation "{731B26FCA2F19855}" {
+   Simulation Wheeled "{4D8B26DEA5F25978}" {
+    Engine Engine Engine {
+     Inertia 1.2
+    }
+    Axles {
+     Axle "{4D8B26DF957A8E1C}" {
+      Wheel Wheel "{4D8B26DFFE211745}" {
+       Parent "Diff_01"
+       Mass 60
+      }
+      WheelPositions {
+       WheelPosition Wheel_L01 {
+        Offset 0 -1.2404 0.0004
+       }
+       WheelPosition Wheel_R01 {
+        Offset 0 -1.2404 0.0004
+       }
+      }
+     }
+     Axle "{4D8B26DF8CF2F3D8}" {
+      Wheel Wheel "{4D8B26DF30A4E4D7}" {
+       Parent "Diff_02"
+       Mass 60
+      }
+      WheelPositions {
+       WheelPosition Wheel_L02 {
+        Offset 0 -1.2404 0.0004
+       }
+       WheelPosition Wheel_R02 {
+        Offset 0 -1.2404 0.0004
+       }
+      }
+     }
+    }
+   }
+  }
+  BaseFlattenGrassComponent "{55FCDD8048D3AE17}" {
+   Enabled 0
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    EntitySlotInfo CBM_WetDock_PortOuter_01 {
+     Offset -11.1075 0.5864 -53.5
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortOuter_02 {
+     Offset -11.1072 0.5279 -59.038
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortOuter_03 {
+     Offset -11.1069 0.4695 -64.576
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortOuter_04 {
+     Offset -11.1066 0.4111 -70.114
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortOuter_05 {
+     Offset -11.1066 0.3526 -75.652
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortOuter_06 {
+     Offset -11.1067 0.2942 -81.19
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortOuter_07 {
+     Offset -11.1069 0.2393 -86.3917
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortOuter_08 {
+     Offset -11.107 0.1844 -91.5933
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortOuter_09 {
+     Offset -11.1071 0.1295 -96.795
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortOuter_10 {
+     Offset -11.1066 0.0746 -101.9967
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortOuter_11 {
+     Offset -11.1062 0.0197 -107.1983
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortOuter_12 {
+     Offset -11.1058 -0.0352 -112.4
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortInner_01 {
+     Offset -1.6425 0.5864 -53.5
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortInner_02 {
+     Offset -1.6446 0.5279 -59.038
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortInner_03 {
+     Offset -1.6468 0.4695 -64.576
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortInner_04 {
+     Offset -1.649 0.4111 -70.114
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortInner_05 {
+     Offset -1.6512 0.3526 -75.652
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortInner_06 {
+     Offset -1.6516 0.2942 -81.19
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardInner_01 {
+     Offset 0.629 0.5864 -53.5
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardInner_02 {
+     Offset 0.6269 0.5279 -59.038
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardInner_03 {
+     Offset 0.6247 0.4695 -64.576
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardInner_04 {
+     Offset 0.6225 0.4111 -70.114
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardInner_05 {
+     Offset 0.6204 0.3526 -75.652
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardInner_06 {
+     Offset 0.62 0.2942 -81.19
+     Angles 0.6046 0 90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardOuter_01 {
+     Offset 10.3198 0.5864 -53.5
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardOuter_02 {
+     Offset 10.3204 0.5279 -59.038
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardOuter_03 {
+     Offset 10.3209 0.4695 -64.576
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardOuter_04 {
+     Offset 10.3215 0.4111 -70.114
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardOuter_05 {
+     Offset 10.322 0.3526 -75.652
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardOuter_06 {
+     Offset 10.3217 0.2942 -81.19
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardOuter_07 {
+     Offset 10.3193 0.2393 -86.3917
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardOuter_08 {
+     Offset 10.3177 0.1844 -91.5933
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardOuter_09 {
+     Offset 10.3162 0.1295 -96.795
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardOuter_10 {
+     Offset 10.3147 0.0746 -101.9967
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardOuter_11 {
+     Offset 10.3131 0.0197 -107.1983
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_WetDock_StarboardOuter_12 {
+     Offset 10.3116 -0.0352 -112.4
+     Angles 0.6046 0 -90
+     Prefab "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et"
+    }
+    EntitySlotInfo CBM_Signage_Repair_ForePort {
+     Offset -0.6164 4.5696 78.4958
+     Angles 0.6153 0 0
+     Prefab "{7A5C65FD95D9405B}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/Signage/CBM_HMASAdelaide_Label_Repair_ForePort.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CBM_Signage_Repair_ForeStarboard {
+     Offset -1.3195 13.7209 81.5013
+     Angles 0.6153 0 0
+     Prefab "{8098A4C6975248FE}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/Signage/CBM_HMASAdelaide_Label_Repair_ForeStarboard.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CBM_Signage_Repair_AftPort {
+     Offset -11.1674 3.2114 -8.2957
+     Angles 0 -90 0.6153
+     Prefab "{C0F1E53931294095}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/Signage/CBM_HMASAdelaide_Label_Repair_AftPort.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CBM_Signage_Repair_AftStarboard {
+     Offset 8.9218 10.8873 -73.2027
+     Angles 0 90 -0.6153
+     Prefab "{EEF1A61DB5494AFD}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/Signage/CBM_HMASAdelaide_Label_Repair_AftStarboard.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CBM_Signage_Repair_MidPort {
+     Offset -11.1084 11.8206 -1.7641
+     Angles 0 -90 0.6153
+     Prefab "{F960DA2A74954E32}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/Signage/CBM_HMASAdelaide_Label_Repair_MidPort.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CBM_Signage_Repair_MidStarboard {
+     Offset 10.3728 2.6121 -1.6658
+     Angles 0 90 -0.6153
+     Prefab "{BD235DDB99E24ACE}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/Signage/CBM_HMASAdelaide_Label_Repair_MidStarboard.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CBM_Signage_Repair_Engine {
+     Offset 8.9222 11.9947 -0.1408
+     Angles 0 90 -0.6153
+     Prefab "{184B027513594E26}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/Signage/CBM_HMASAdelaide_Label_Repair_Engine.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CBM_Signage_CaptainEntry {
+     Offset 7.6917 16.9015 3.0289
+     Angles -89.3855 0 90
+     Prefab "{23F2F289A8A443A9}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/Signage/CBM_HMASAdelaide_Label_CaptainEntry.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo InteriorLights {
+     Prefab "{CB11A17E00000060}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_InteriorLights.et"
+    }
+    EntitySlotInfo WaterErase {
+     Prefab "{539A5ABFF13E420C}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_WaterErase.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo HullVisual {
+     Offset 0 -0.1611 0.0054
+     Angles -0.2292 0 0
+     Prefab "{ADE1A1DE00000021}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_HullVisual.et"
+    }
+    EntitySlotInfo Doors {
+     Offset 0 -0.1611 0.0054
+     Angles -0.2292 0 0
+     MergePhysics 1
+     Prefab "{ADE1A1DE00000026}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_Doors.et"
+    }
+    EntitySlotInfo Fence {
+     Offset 0 -0.1611 0.0054
+     Angles -0.2292 0 0
+     MergePhysics 1
+     Prefab "{ADE1A1DE0000002C}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_Fence.et"
+     InheritParentSkeleton 1
+    }
+    EntitySlotInfo NettingCollision {
+     Offset 0 -0.1611 0.0054
+     Angles -0.2292 0 0
+     MergePhysics 1
+     Prefab "{ADE1A1DE00000028}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_NettingCollision.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo SternRailCollision {
+     Offset 0 -0.1611 0.0054
+     Angles -0.2292 0 0
+     MergePhysics 1
+     Prefab "{C7A2049D4E1B7F01}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_SternRailCollision.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo Fittings_01 {
+     Offset 0 -0.1611 0.0054
+     Angles -0.2292 0 0
+     MergePhysics 1
+     Prefab "{ADE1A1DE0000002D}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_Fittings1.et"
+    }
+    EntitySlotInfo Fittings_02 {
+     Offset 0 -0.1611 0.0054
+     Angles -0.2292 0 0
+     MergePhysics 1
+     Prefab "{ADE1A1DE0000002E}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_Fittings2.et"
+    }
+    EntitySlotInfo Elevator_Rear {
+     Offset 0 6.3588 0.0314
+     Angles -0.2292 0 0
+     MergePhysics 1
+     Prefab "{ADE1A1DE00000022}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_ElevatorRear.et"
+    }
+    EntitySlotInfo Elevator_Front {
+     Offset 0 -6.8051 -0.0279
+     Angles -0.2292 0 0
+     MergePhysics 1
+     Prefab "{ADE1A1DE00000023}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_ElevatorFront.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo Flood_01 {
+     Offset 8.531 21.2534 -32.5973
+     Angles -0.2292 0 0
+     Prefab "{5AC94BF3B697405F}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_FloodLight_Low.et"
+    }
+    EntitySlotInfo Flood_02 {
+     Offset 8.531 21.4057 -18.1446
+     Angles -0.2292 0 0
+     Prefab "{5AC94BF3B697405F}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_FloodLight_Low.et"
+    }
+    EntitySlotInfo Flood_03 {
+     Offset 8.531 21.5952 0.2154
+     Angles -0.2292 0 0
+     Prefab "{5AC94BF3B697405F}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_FloodLight_Low.et"
+    }
+    EntitySlotInfo Flood_04 {
+     Offset 10.553 23.1435 27.4138
+     Angles -0.1429 51.4332 -0.1792
+     Prefab "{5EE556EF623D42E0}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_FloodLight_Forward.et"
+    }
+    EntitySlotInfo Flood_05 {
+     Offset 14.325 23.1574 27.4178
+     Angles -0.0001 89.973 -0.2292
+     Prefab "{5EE556EF623D42E0}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_FloodLight_Forward.et"
+    }
+    EntitySlotInfo Flood_06 {
+     Offset 8.926 27.6755 23.6519
+     Angles -0.2292 0 0
+     Prefab "{111FA45C583B4398}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_FloodLight_High.et"
+    }
+    EntitySlotInfo Flood_07 {
+     Offset 12.517 21.8285 -54.8322
+     Angles 0.01 -92.5019 0.229
+     Prefab "{913E126FD6514ABD}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_FloodLight_Aft.et"
+    }
+    EntitySlotInfo Flood_08 {
+     Offset 8.531 21.1895 -38.3315
+     Angles -0.2292 0 0
+     Prefab "{5AC94BF3B697405F}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_FloodLight_Low.et"
+    }
+    EntitySlotInfo RHIB_L {
+     Offset -18.7333 9.943 -5.7912
+     Angles 1.8666 0 0
+     Prefab "{ADE1A1DE00000024}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_RHIB.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo RHIB_R {
+     Offset 18.1571 9.5368 -67.5259
+     Angles 1.8666 0 0
+     Prefab "{ADE1A1DE00000024}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_RHIB.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo Stair_Aft_Upper {
+     Offset 10.76 15.6056 -101.879
+     Angles 0.2292 -179.741 0.001
+     MergePhysics 1
+     Prefab "{ADE1A1DE00000025}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_StairAft.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo Stair_Aft_Lower {
+     Offset 10.74 11.8097 -105.687
+     Angles 0.2292 -178.74001 0.0051
+     MergePhysics 1
+     Prefab "{ADE1A1DE00000025}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_StairAft.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo Stair_Front {
+     Offset 9.604 17.0441 30.7445
+     Angles -0.2292 0 0
+     Prefab "{ADE1A1DE00000027}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_StairFront.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo Ladder_Side {
+     Offset 8.5737 24.527 3.0334
+     Angles 0 -90 0.2292
+     Prefab "{972668206FAECF86}Prefabs/Structures/BuildingParts/Ladders/Ladder_ProductPipeline_01_480_B/Ladder_ProductPipeline_01_480_B_base.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo Pod_L {
+     Offset -9.7136 -6.2055 -108.121
+     Angles 0.6113 0 0
+     Prefab "{ADE1A1DEF6000030}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_Pod.et"
+    }
+    EntitySlotInfo Pod_R {
+     Offset 9.7832 -6.2055 -108.121
+     Angles 0.6113 0 0
+     Prefab "{ADE1A1DEF6000030}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_Pod.et"
+    }
+    EntitySlotInfo CBM_Toolbox_Vehicle_Forward {
+     Offset -11.195 3.5593 42.5926
+     Angles 0 90 0.6113
+     Prefab "{9AD69E8A3B074ECE}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_Toolbox.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CBM_Toolbox_Vehicle_Aft {
+     Offset 10.402 3.35 -35.0496
+     Angles 0 -90 -0.6113
+     Prefab "{9AD69E8A3B074ECE}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_Toolbox.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CBM_Toolbox_Aft {
+     Offset 14.546 17.4201 -51.9867
+     Angles 0 -90 -0.6113
+     Prefab "{9AD69E8A3B074ECE}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_Toolbox.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CBM_Toolbox_Hangar_Forward {
+     Offset 8.952 12.3112 28.4754
+     Angles 0 -90 -0.6113
+     Prefab "{9AD69E8A3B074ECE}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_Toolbox.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CBM_Toolbox_Forward {
+     Offset 8.969 17.9239 5.3622
+     Angles 0 -90 -0.6113
+     Prefab "{9AD69E8A3B074ECE}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_Toolbox.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CBM_Toolbox_Hangar_Aft {
+     Offset 8.951 10.3057 -79.5403
+     Angles 0 -90 -0.6113
+     Prefab "{9AD69E8A3B074ECE}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_Toolbox.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CBM_VehicleDeckVolumes {
+     Offset -0.4 4.5 0
+     Angles 0.6113 0 0
+     Prefab "{CE4742C5025C4E86}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_VehicleDeckVolumes.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CBM_HangarVolumes {
+     Offset -1.1 13 0
+     Angles 0.6113 0 0
+     Prefab "{0F63D7B41E9348DC}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HangarVolumes.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CBM_InteriorVeil {
+     Prefab "{CB0B580200000005}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_InteriorVeil.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CIWS_Bow {
+     Offset 8.75 13.47 98.25
+     Angles -0.2292 60 0
+     MergePhysics 1
+     Prefab "{4112ED23293BFBC9}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_CIWS.et"
+    }
+    EntitySlotInfo CIWS_Bridge {
+     Offset 12.5 27.96 22.5
+     Angles -0.2292 0 0
+     MergePhysics 1
+     Prefab "{4112ED23293BFBC9}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_CIWS.et"
+    }
+    EntitySlotInfo CIWS_Stern {
+     Offset 0 9.28 -113.5
+     Angles -0.2292 180 0
+     MergePhysics 1
+     Prefab "{4112ED23293BFBC9}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_CIWS.et"
+    }
+    EntitySlotInfo FlagPole {
+     Offset 12.4924 34.5357 16.2162
+     Prefab "{ADE1A1DEF1A60000}Prefabs/Vehicles/Boats/Core/CBM_FlagPole.et"
+    }
+    EntitySlotInfo FlagLight {
+     Offset 12.4924 33.76 16.0362
+     Angles 90 0 0
+     Prefab "{C93B82F10EAB1DBD}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_FlagLight.et"
+    }
+    EntitySlotInfo SternWalkway_Port {
+     Offset -12.5 -1.52 -114
+     MergePhysics 1
+     Prefab "{79D86AF2E31B2608}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_SternWalkway_Port.et"
+    }
+    EntitySlotInfo SternWalkway_Starboard {
+     Offset 12 -1.52 -114
+     MergePhysics 1
+     Prefab "{3585BFDA44504808}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_SternWalkway_Starboard.et"
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   ActionContexts {
+    UserActionContext "{ADE1A1DE00000104}" {
+     Position PointInfo "{ADE1A1DE00000105}" {
+      Offset 8.2578 17.0988 3.0289
+     }
+     Radius 3
+    }
+    UserActionContext "{ADE1A1DE00000107}" {
+     Position PointInfo "{ADE1A1DE00000108}" {
+      Offset 11.5 26.354 25.8614
+     }
+     Radius 0.35
+     Height 0
+     Omnidirectional 1
+    }
+    UserActionContext "{ADE1A1DE00000700}" {
+     UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000701}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+      Name "Hull repair: Fore port"
+      m_sIconName "repair"
+     }
+     ContextName "repair_hull_fore_port"
+     Position PointInfo "{ADE1A1DE00000702}" {
+      Offset -0.6164 4.5696 78.4311
+     }
+     Radius 1.5
+     Omnidirectional 1
+    }
+    UserActionContext "{ADE1A1DE00000704}" {
+     UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000705}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+      Name "Hull repair: Fore starboard"
+      m_sIconName "repair"
+     }
+     ContextName "repair_hull_fore_starboard"
+     Position PointInfo "{ADE1A1DE00000706}" {
+      Offset -1.3195 13.7211 81.403
+     }
+     Radius 1.5
+     Omnidirectional 1
+    }
+    UserActionContext "{ADE1A1DE00000708}" {
+     UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000709}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+      Name "Hull repair: Aft port"
+      m_sIconName "repair"
+     }
+     ContextName "repair_hull_aft_port"
+     Position PointInfo "{ADE1A1DE0000070A}" {
+      Offset -11.1181 3.2114 -8.2957
+     }
+     Radius 1.5
+     Omnidirectional 1
+    }
+    UserActionContext "{ADE1A1DE0000070C}" {
+     UIInfo SCR_ActionContextUIInfo "{ADE1A1DE0000070D}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+      Name "Hull repair: Aft starboard"
+      m_sIconName "repair"
+     }
+     ContextName "repair_hull_aft_starboard"
+     Position PointInfo "{ADE1A1DE0000070E}" {
+      Offset 8.9307 10.8873 -72.4027
+     }
+     Radius 1.5
+     Omnidirectional 1
+    }
+    UserActionContext "{ADE1A1DE00000710}" {
+     UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000711}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+      Name "Hull repair: Mid port"
+      m_sIconName "repair"
+     }
+     ContextName "repair_hull_mid_port"
+     Position PointInfo "{ADE1A1DE00000712}" {
+      Offset -11.0983 11.8206 -1.7641
+     }
+     Radius 1.5
+     Omnidirectional 1
+    }
+    UserActionContext "{ADE1A1DE00000714}" {
+     UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000715}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+      Name "Hull repair: Mid starboard"
+      m_sIconName "repair"
+     }
+     ContextName "repair_hull_mid_starboard"
+     Position PointInfo "{ADE1A1DE00000716}" {
+      Offset 10.4655 2.6121 -1.6658
+     }
+     Radius 1.5
+     Omnidirectional 1
+    }
+    UserActionContext "{ADE1A1DE00000640}" {
+     UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000641}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+      Name "Engine compartment"
+      m_sIconName "repair"
+     }
+     ContextName "repair_engine_compartment"
+     Position PointInfo "{ADE1A1DE00000642}" {
+      Offset 8.6647 11.9947 -0.1408
+     }
+     Radius 1.5
+     Omnidirectional 1
+    }
+    UserActionContext "{ADE1A1DE1AD00005}" {
+     ContextName "forward_deck_ladder_bottom"
+     Position PointInfo "{ADE1A1DE1AD00006}" {
+      Offset 5.75 14.35 93.85
+     }
+     Radius 0.6
+     Omnidirectional 1
+    }
+    UserActionContext "{ADE1A1DE1AD00007}" {
+     ContextName "forward_deck_ladder_top"
+     Position PointInfo "{ADE1A1DE1AD00008}" {
+      Offset 5.6 18.2 93.85
+     }
+     Radius 0.5
+     Omnidirectional 1
+    }
+    UserActionContext "{A40299AA206F35E5}" {
+     ContextName "stern_ladder_port"
+     Position PointInfo "{E631C4CE5ED321F9}" {
+      Offset -15.296 -1.52 -114.5
+      Angles 0 -90 0
+     }
+     Radius 2.5
+     Omnidirectional 0
+     VisibilityAngle 85
+    }
+    UserActionContext "{34F9D48684EF9B68}" {
+     ContextName "stern_ladder_starboard"
+     Position PointInfo "{DEF4948A900B581B}" {
+      Offset 14.916 -1.52 -114.5
+      Angles 0 90 0
+     }
+     Radius 2.5
+     Omnidirectional 0
+     VisibilityAngle 85
+    }
+   }
+   additionalActions {
+    PM_LowerAllAnchorsAction "{DCF0396BC71647ED}" : "{564AC2F191E84237}Configs/Actions/Mooring/CBM_LowerAllAnchors.conf" {
+    }
+    PM_WeighAllAnchorsAction "{39E8AE4E75C74E3B}" : "{C4B731489D884712}Configs/Actions/Mooring/CBM_WeighAllAnchors.conf" {
+    }
+    PM_LowerAnchorAction "{B7F3E1A2045C6801}" : "{8BEE744EF5DA425C}Configs/Actions/Mooring/CBM_LowerAnchor.conf" {
+     m_sAnchorId "bow_port"
+    }
+    PM_WeighAnchorAction "{B7F3E1A2045C6803}" : "{E7F47CE8108E46A1}Configs/Actions/Mooring/CBM_WeighAnchor.conf" {
+     m_sAnchorId "bow_port"
+    }
+    PM_LowerAnchorAction "{B7F3E1A2045C6805}" : "{8BEE744EF5DA425C}Configs/Actions/Mooring/CBM_LowerAnchor.conf" {
+     m_sAnchorId "bow_starboard"
+    }
+    PM_WeighAnchorAction "{B7F3E1A2045C6807}" : "{E7F47CE8108E46A1}Configs/Actions/Mooring/CBM_WeighAnchor.conf" {
+     m_sAnchorId "bow_starboard"
+    }
+    PM_LowerAnchorAction "{B7F3E1A2045C6809}" : "{8BEE744EF5DA425C}Configs/Actions/Mooring/CBM_LowerAnchor.conf" {
+     m_sAnchorId "stern_port"
+    }
+    PM_WeighAnchorAction "{B7F3E1A2045C680B}" : "{E7F47CE8108E46A1}Configs/Actions/Mooring/CBM_WeighAnchor.conf" {
+     m_sAnchorId "stern_port"
+    }
+    PM_LowerAnchorAction "{B7F3E1A2045C680D}" : "{8BEE744EF5DA425C}Configs/Actions/Mooring/CBM_LowerAnchor.conf" {
+     m_sAnchorId "stern_starboard"
+    }
+    PM_WeighAnchorAction "{B7F3E1A2045C680F}" : "{E7F47CE8108E46A1}Configs/Actions/Mooring/CBM_WeighAnchor.conf" {
+     m_sAnchorId "stern_starboard"
+    }
+    CBM_HullRepairAtSeaAction "{ADE1A1DE00000703}" : "{E589495887384951}Configs/Actions/SupportStationActions/Repair/Hull/Repair_Hull.conf" {
+     ParentContextList {
+      "repair_hull_fore_port"
+     }
+     Duration -5
+     m_fQualifiedPersonnelBonusUseSpeedFactor 1
+     m_fAtSeaHealthCeiling 1
+     m_fAtSeaHealPerUse 8125
+    }
+    CBM_HullRepairAtSeaAction "{ADE1A1DE00000707}" : "{E589495887384951}Configs/Actions/SupportStationActions/Repair/Hull/Repair_Hull.conf" {
+     ParentContextList {
+      "repair_hull_fore_starboard"
+     }
+     Duration -5
+     m_fQualifiedPersonnelBonusUseSpeedFactor 1
+     m_fAtSeaHealthCeiling 1
+     m_fAtSeaHealPerUse 8125
+    }
+    CBM_HullRepairAtSeaAction "{ADE1A1DE0000070B}" : "{E589495887384951}Configs/Actions/SupportStationActions/Repair/Hull/Repair_Hull.conf" {
+     ParentContextList {
+      "repair_hull_aft_port"
+     }
+     Duration -5
+     m_fQualifiedPersonnelBonusUseSpeedFactor 1
+     m_fAtSeaHealthCeiling 1
+     m_fAtSeaHealPerUse 8125
+    }
+    CBM_HullRepairAtSeaAction "{ADE1A1DE0000070F}" : "{E589495887384951}Configs/Actions/SupportStationActions/Repair/Hull/Repair_Hull.conf" {
+     ParentContextList {
+      "repair_hull_aft_starboard"
+     }
+     Duration -5
+     m_fQualifiedPersonnelBonusUseSpeedFactor 1
+     m_fAtSeaHealthCeiling 1
+     m_fAtSeaHealPerUse 8125
+    }
+    CBM_HullRepairAtSeaAction "{ADE1A1DE00000713}" : "{E589495887384951}Configs/Actions/SupportStationActions/Repair/Hull/Repair_Hull.conf" {
+     ParentContextList {
+      "repair_hull_mid_port"
+     }
+     Duration -5
+     m_fQualifiedPersonnelBonusUseSpeedFactor 1
+     m_fAtSeaHealthCeiling 1
+     m_fAtSeaHealPerUse 8125
+    }
+    CBM_HullRepairAtSeaAction "{ADE1A1DE00000717}" : "{E589495887384951}Configs/Actions/SupportStationActions/Repair/Hull/Repair_Hull.conf" {
+     ParentContextList {
+      "repair_hull_mid_starboard"
+     }
+     Duration -5
+     m_fQualifiedPersonnelBonusUseSpeedFactor 1
+     m_fAtSeaHealthCeiling 1
+     m_fAtSeaHealPerUse 8125
+    }
+    CBM_RepairAtSeaAction "{ADE1A1DE00000643}" : "{6D2371E1DD804BA2}Configs/Actions/SupportStationActions/Repair/Engine/Repair_Engine.conf" {
+     ParentContextList {
+      "repair_engine_compartment"
+     }
+     Duration -5
+     m_fQualifiedPersonnelBonusUseSpeedFactor 1
+     m_fAtSeaHealthCeiling 1
+     m_fAtSeaHealPerUse 3750
+    }
+    SCR_LadderUserAction "{ADE1A1DE1AD00009}" {
+     ParentContextList {
+      "forward_deck_ladder_bottom" "forward_deck_ladder_top"
+     }
+     UIInfo UIInfo "{ADE1A1DE1AD0000A}" {
+      Name "#AR-UserAction_ClimbLadder"
+     }
+    }
+    SCR_LadderUserAction "{35175B8B01B1C189}" {
+     ParentContextList {
+      "stern_ladder_port"
+     }
+     UIInfo UIInfo "{261A0EC55834EC09}" {
+      Name "#AR-UserAction_ClimbLadder"
+     }
+     m_iLadderComponentIndex 1
+    }
+    SCR_LadderUserAction "{15F80AC1C04E8488}" {
+     ParentContextList {
+      "stern_ladder_starboard"
+     }
+     UIInfo UIInfo "{4BC2D9B75A36878A}" {
+      Name "#AR-UserAction_ClimbLadder"
+     }
+     m_iLadderComponentIndex 2
+    }
+   }
+  }
+ }
+ coords 0 4.917 0
+ {
+  $grp GenericEntity : "{506F36296FC744D8}Prefabs/Components/Mooring/CBM_BoatAnchor_Adelaide.et" {
+   CBM_Anchor_BowPort {
+    ID "301D670FD158423A"
+    components {
+     PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+      m_fReferenceHeightAboveWater 0.988
+      m_sAnchorLabel "port bow anchor"
+      m_sAnchorId "bow_port"
+      m_vStowedOffset -1 0 0.5
+      m_vStowedAngles -57.261 0.351 -0.311
+      m_fAnchorModelScale 1.5
+     }
+    }
+    coords -11.607 6.107 85.184
+    angles 0.611 0 0
+    {
+     GenericEntity DeploymentPoint {
+      ID "2D72457261194C6F"
+      components {
+       PM_MooringPointComponent "{2EB7A94683C150DF}" {
+        m_vLead -1 0 1
+       }
+      }
+      coords 0 0 0
+      angles -5.694 1.144 -11.376
+     }
+     GenericEntity Controls {
+      ID "407D2DC31B0F4523"
+      coords 22.707 21.032 -59.857
+     }
+    }
+   }
+   CBM_Anchor_SternPort {
+    ID "7BE49EA6AD0A4209"
+    components {
+     PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+      m_fReferenceHeightAboveWater 0.988
+      m_sAnchorLabel "port stern anchor"
+      m_sAnchorId "stern_port"
+      m_bShowStowed 0
+      m_vStowedAngles 84.143 2.494 -1.998
+      m_fAnchorModelScale 1.5
+     }
+    }
+    coords -16.2 2.941 -108.806
+    angles 0.611 0 0
+    {
+     GenericEntity DeploymentPoint {
+      ID "2D72457261194C6F"
+      components {
+       PM_MooringPointComponent "{2EB7A94683C150DF}" {
+        m_vLead -1 0 -1
+       }
+      }
+     }
+     GenericEntity Controls {
+      ID "407D2DC31B0F4523"
+      coords 27.9 22.128 134.156
+     }
+    }
+   }
+   CBM_Anchor_BowStarboard {
+    ID "7FCB2C7FB77049E4"
+    components {
+     PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+      m_fReferenceHeightAboveWater 0.988
+      m_sAnchorLabel "starboard bow anchor"
+      m_sAnchorId "bow_starboard"
+      m_vStowedOffset 1 0 0.5
+      m_vStowedAngles 56.965 -7.887 1.733
+      m_fAnchorModelScale 1.5
+     }
+    }
+    coords 11.061 6.045 85.019
+    angles 0.611 0 0
+    {
+     GenericEntity DeploymentPoint {
+      ID "2D72457261194C6F"
+      components {
+       PM_MooringPointComponent "{2EB7A94683C150DF}" {
+        m_vLead 1 0 1
+       }
+      }
+     }
+     GenericEntity Controls {
+      ID "407D2DC31B0F4523"
+      coords 0.339 21.092 -59.691
+     }
+    }
+   }
+   CBM_Anchor_SternStarboard {
+    ID "DFFBFBEC9FCA449E"
+    components {
+     PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+      m_fReferenceHeightAboveWater 0.988
+      m_sAnchorLabel "starboard stern anchor"
+      m_sAnchorId "stern_starboard"
+      m_bShowStowed 0
+      m_vStowedOffset 0.387 0 0
+      m_vStowedAngles 90.002 2 -2.49
+      m_fAnchorModelScale 1.5
+     }
+    }
+    coords 15.454 2.526 -108.591
+    angles 0.611 0 0
+    {
+     GenericEntity DeploymentPoint {
+      ID "2D72457261194C6F"
+      components {
+       PM_MooringPointComponent "{2EB7A94683C150DF}" {
+        m_vLead 1 0 -1
+       }
+      }
+     }
+     GenericEntity Controls {
+      ID "407D2DC31B0F4523"
+      coords -3.454 22.545 133.945
+     }
+    }
+   }
+  }
+ }
+}

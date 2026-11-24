@@ -1,0 +1,16 @@
+GenericEntity {
+ ID "CB0B580200000023"
+ components {
+  MeshObject "{CB0B580200000033}" {
+   InheritVisibility 1
+   Object "{CB0B580200000003}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_InteriorVeil.xob"
+   CastShadow 0
+   CastFarShadow 0
+   LODFactors {
+    200 1
+   }
+  }
+  Hierarchy "{CB0B580200000043}" {
+  }
+ }
+}

@@ -1,0 +1,11 @@
+MetaFileClass {
+ Name "{F960DA2A74954E32}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/Signage/CBM_HMASAdelaide_Label_Repair_MidPort.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass XBOX_ONE : PC {}
+  EntityTemplateResourceClass XBOX_SERIES : PC {}
+  EntityTemplateResourceClass PS4 : PC {}
+  EntityTemplateResourceClass PS5 : PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}
