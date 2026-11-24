@@ -1,0 +1,11 @@
+MetaFileClass {
+ Name "{E4B271A0658C3D9F}Prefabs/Authoring/MotorPool/MP_RouteEvent.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+  EntityTemplateResourceClass XBOX_ONE : PC {}
+  EntityTemplateResourceClass XBOX_SERIES : PC {}
+  EntityTemplateResourceClass PS4 : PC {}
+  EntityTemplateResourceClass PS5 : PC {}
+ }
+}

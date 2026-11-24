@@ -1,0 +1,12 @@
+// Place beneath a VoroDeploy arena root. Local +Z is the vehicle nose.
+MP_VehiclePadEntity MP_Pad {
+ components {
+  Hierarchy "{78B0DFC25C2746CE}" {
+  }
+ }
+ coords 0 0 0
+ angles 0 0 0
+ m_bEnabled 0
+ m_sPadKey ""
+ m_fVehicleLifetimeSeconds 0
+}

@@ -1,0 +1,9 @@
+MP_RouteWaypointEntity {
+ components {
+  Hierarchy "{1E046BB2FA7C3D95}" {
+  }
+ }
+ m_aEvents {
+ }
+ m_fThrottlePercent -1
+}

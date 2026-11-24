@@ -1,0 +1,3 @@
+MP_ParkedAirplanePadEntity : "{D3508728594942CB}Prefabs/Authoring/MotorPool/MP_AirplanePad_Ground.et" {
+ m_fParkingHold 0.5
+}

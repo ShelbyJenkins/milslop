@@ -1,0 +1,9 @@
+GenericEntity {
+ components {
+  SCR_EntitySpawnerSlotComponent "{90A4A0D33EE94F01}" {
+   m_eSlotType VEHICLE_LARGE
+   m_vMinBounds -6 -0.5 -5
+   m_vMaxBounds 6 4 5
+  }
+ }
+}

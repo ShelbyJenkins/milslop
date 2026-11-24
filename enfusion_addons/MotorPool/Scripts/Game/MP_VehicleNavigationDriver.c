@@ -1,0 +1,891 @@
+// The steps of a direct move's recovery, in order.
+enum MP_EDirectRecovery
+{
+	DRIVING,
+	PAUSE,
+	RETRY,
+	SETTLE,
+	REVERSE,
+	LAST_TRY,
+	LEAVE
+}
+
+// Shared driving state owned by a native navigator or a boat sequence.
+class MP_VehicleNavigationDriver
+{
+	IEntity m_Owner;
+	// Native AI completes a waypoint 15 m early, so one held at a turn moves on just before then.
+	static const float TURN_RELEASE_METRES = 20;
+	// The course turns by more than 20 degrees.
+	protected static const float SHARP_TURN_COSINE = 0.94;
+
+	ref MP_VehiclePath m_Path = new MP_VehiclePath();
+	bool m_bFullThrottle;
+	bool m_bStopAtEnd = true;
+	int m_iLastGroundPoint = -1;
+	int m_iReturnGroundPoint = -1;
+	float m_fHandoverDistance = 25;
+	float m_fWaypointLead = 60;
+	float m_fWaypointSpacing = 20;
+	float m_fOverrun = 60;
+	float m_fTurnRadius;
+	float m_fLookAhead;
+	float m_fVariation;
+
+	protected IEntity m_Vehicle;
+	protected CarControllerComponent m_Controller;
+	protected VehicleWheeledSimulation m_Simulation;
+	protected BuoyancyComponent m_Buoyancy;
+	protected IEntity m_Pilot;
+	protected SCR_AIGroup m_Group;
+	protected ref array<AIWaypoint> m_aWaypoints = {};
+	protected bool m_bDriving;
+	protected bool m_bUncrewed;
+	protected bool m_bStarted;
+	protected bool m_bGroundDriver;
+	// Native AI drives the rest of the course: a dry course, or the land after the water.
+	protected bool m_bNativeToEnd;
+	protected bool m_bLockedControls;
+	protected bool m_bWater;
+	// Course distances of native AI's waypoint and of the end of its land.
+	protected float m_fWaypointDistance;
+	protected float m_fNativeEnd;
+	protected float m_fModeSeconds;
+	protected float m_fWaterShare;
+	protected float m_fStarted;
+	protected float m_fTrim;
+	protected MP_ControlRule m_Controls;
+	protected bool m_bArrived;
+	protected float m_fThrottleScale = 1;
+	protected float m_fSteeringScale = 1;
+	// World points a consumer supplied in place of the named Path, until navigation stops.
+	protected ref array<vector> m_aCourse;
+	protected bool m_bDirectMove;
+	protected bool m_bDirectStopAtEnd;
+	protected float m_fDirectSpeedKmh;
+	protected float m_fDirectThrottle;
+	protected static const float DIRECT_UPDATE_SECONDS = 0.1;
+	protected float m_fDirectCountdown;
+	protected float m_fDirectElapsed;
+	protected vector m_vDirectInput;
+	// A direct move that advances less than STUCK_METRES along its course in STUCK_SECONDS
+	// stops, tries again, stops, reverses straight and tries once more; then its driver leaves.
+	protected static const float STUCK_SECONDS = 15;
+	protected static const float STUCK_METRES = 2;
+	protected MP_EDirectRecovery m_eRecovery;
+	protected float m_fRecoverySeconds;
+	protected float m_fRecoveryMark;
+
+	//! The navigator may belong to an authoring entity beneath its vehicle.
+	IEntity GetVehicle()
+	{
+		if (!m_Vehicle) m_Vehicle = MP_VehicleSequenceComponent.FindVehicle(m_Owner);
+		return m_Vehicle;
+	}
+
+	bool InitializeVehicle()
+	{
+		IEntity vehicle = GetVehicle();
+		if (!vehicle) return false;
+		m_Controller = CarControllerComponent.Cast(vehicle.FindComponent(CarControllerComponent));
+		m_Simulation = VehicleWheeledSimulation.Cast(vehicle.FindComponent(VehicleWheeledSimulation));
+		m_Buoyancy = BuoyancyComponent.Cast(vehicle.FindComponent(BuoyancyComponent));
+		return m_Controller && m_Simulation;
+	}
+
+	MP_VehiclePath GetPath() { return m_Path; }
+	float GetDirectCourseLead(float speedKmh) { return Math.Max(60, GetLookAheadDistance(speedKmh / 3.6) * 2); }
+	bool IsRunning() { return m_bDriving; }
+	bool IsFollowingPath() { return m_bDriving && !m_Controls; }
+	bool IsWaitingForPilot() { return false; }
+	bool HasArrived() { return m_bArrived; }
+	bool UsesScriptedControls() { return !m_bGroundDriver && ControlsPilot(); }
+
+	protected bool ControlsPilot()
+	{
+		if (!m_bDriving || !m_Controller || !GetVehicle()) return false;
+		BaseCompartmentSlot seat = MP_VehicleCrew.PilotSeat(GetVehicle());
+		if (m_bUncrewed) return seat && !seat.GetOccupant();
+		return MP_VehicleCrew.IsConscious(m_Pilot) && !MP_VehicleCrew.IsPlayer(m_Pilot) && MP_VehicleCrew.IsPilotSeated(GetVehicle(), m_Pilot);
+	}
+
+	protected bool InitializeCourse(bool readPath = true)
+	{
+		if (!InitializeVehicle() || !m_Path || !GetVehicle().GetPhysics()) return false;
+		string reason;
+		if (readPath)
+		{
+			if (m_aCourse) reason = m_Path.SetPoints(m_aCourse);
+			else reason = m_Path.ReadPath(GetVehicle().GetWorld());
+		}
+		if (m_Path.m_aPoints.Count() < 2) reason = "Course needs at least two points";
+		if (!m_bDirectMove && reason == string.Empty && (m_iLastGroundPoint == 0 || m_iLastGroundPoint >= m_Path.m_aPoints.Count()))
+			reason = "Last Ground Point must be -1 or an existing point after the start";
+		if (!m_bDirectMove && reason == string.Empty && m_iReturnGroundPoint >= 0
+			&& (m_iReturnGroundPoint <= Math.Max(0, m_iLastGroundPoint) || m_iReturnGroundPoint >= m_Path.m_aPoints.Count() - 1 || m_Path.m_bClosed))
+			reason = "Return Ground Point needs an open course, a point after Last Ground Point and a further ground waypoint";
+		if (reason != string.Empty)
+		{
+			PrintFormat("MotorPool navigation: %1", reason, level: LogLevel.ERROR);
+			return false;
+		}
+		if (readPath)
+		{
+			m_Path.m_fProgress = -1;
+			m_Path.m_bBraking = false;
+			m_Path.m_bEnded = false;
+		}
+		return true;
+	}
+
+	bool Start(IEntity pilot, SCR_AIGroup group = null)
+	{
+		if (m_bDriving) return false;
+		m_Controls = null;
+		if (!InitializeCourse()) return false;
+		return StartDriving(pilot, group);
+	}
+
+	bool StartSequence(MP_VehicleSequenceRule rule, float startTime = -1)
+	{
+		if (m_bDriving || !InitializeVehicle()) return false;
+		BaseCompartmentSlot seat = MP_VehicleCrew.PilotSeat(GetVehicle());
+		if (!seat) return false;
+		IEntity pilot = seat.GetOccupant();
+		if (MP_VehicleCrew.IsPlayer(pilot)) return false;
+		SCR_AIGroup group;
+		if (pilot)
+		{
+			AIControlComponent control = AIControlComponent.Cast(pilot.FindComponent(AIControlComponent));
+			if (control && control.GetControlAIAgent()) group = SCR_AIGroup.Cast(control.GetControlAIAgent().GetParentGroup());
+		}
+		m_Controls = MP_ControlRule.Cast(rule);
+		MP_PathRule path = MP_PathRule.Cast(rule);
+		if (path)
+		{
+			m_Path = path.m_Path;
+			m_bStopAtEnd = path.m_bStopAtEnd;
+			if (!InitializeCourse(false)) return false;
+		}
+		else if (!m_Controls) return false;
+		if (!StartDriving(pilot, group)) return false;
+		if (startTime >= 0) m_fStarted = startTime;
+		return true;
+	}
+
+	bool SetEngineRunning(bool running)
+	{
+		if (!InitializeVehicle()) return false;
+		return MP_EngineRule.SetNativeEngineRunning(GetVehicle(), running);
+	}
+
+	bool StartDirectCourse(IEntity pilot, SCR_AIGroup group, notnull array<vector> points, bool stopAtEnd, float speedKmh, float throttle)
+	{
+		if (SCR_Global.IsEditMode() || Replication.IsClient()) return false;
+		if (speedKmh <= 0 || throttle < -1 || throttle > 1) return false;
+		if (!InitializeVehicle() || !m_Path || points.Count() < 2) return false;
+		bool redirect = m_bDriving && m_bDirectMove && pilot == m_Pilot && group == m_Group;
+		if (m_bDriving && !redirect) Stop();
+		m_bDirectMove = true;
+		m_bDirectStopAtEnd = stopAtEnd;
+		m_fDirectSpeedKmh = speedKmh;
+		m_fDirectThrottle = throttle;
+		m_fDirectCountdown = 0;
+		m_fDirectElapsed = 0;
+		m_fTrim = 0;
+		m_eRecovery = MP_EDirectRecovery.DRIVING;
+		m_fRecoverySeconds = 0;
+		m_fRecoveryMark = 0;
+		m_Controls = null;
+		m_aCourse = points;
+		if (InitializeCourse())
+		{
+			m_bArrived = false;
+			if (redirect) return true;
+			if (StartDriving(pilot, group))
+			{
+				TakeScriptedControl();
+				m_bStarted = true;
+				return true;
+			}
+		}
+		Stop();
+		m_aCourse = null;
+		m_bDirectMove = false;
+		return false;
+	}
+
+	protected bool StartDriving(IEntity pilot, SCR_AIGroup group)
+	{
+		if (SCR_Global.IsEditMode() || Replication.IsClient() || m_bDriving || !m_Controller || !m_Simulation
+			|| !GetVehicle().GetPhysics() || m_Controller.ArePilotControlsLocked()) return false;
+		m_Pilot = pilot;
+		m_Group = group;
+		m_bUncrewed = !pilot;
+		m_bDriving = true;
+		if (!ControlsPilot() || (m_bUncrewed && !CanDriveUncrewed()) || (pilot && !pilot.FindComponent(AIControlComponent)))
+		{
+			m_bDriving = false;
+			m_Pilot = null;
+			m_Group = null;
+			return false;
+		}
+		m_bWater = m_Buoyancy && m_Buoyancy.IsInWater() && GroundedWheels() < 2;
+		if (!m_aCourse)
+			m_bNativeToEnd = !m_Controls && m_iReturnGroundPoint >= 1
+				&& m_Path.m_fProgress >= m_Path.m_aDistances[m_iReturnGroundPoint];
+		m_bStarted = false;
+		m_bGroundDriver = UsesGroundDriver();
+		if (m_bGroundDriver && !PrepareGroundDriver(GetNativeEnd()))
+		{
+			Stop();
+			return false;
+		}
+		MP_VehicleAI.PauseDriver(m_Pilot, m_Group);
+		m_fStarted = GetVehicle().GetWorld().GetWorldTime();
+		m_fTrim = 0;
+		m_bArrived = false;
+		m_fThrottleScale = 1 + Math.RandomFloat(-1, 1) * m_fVariation / 100;
+		m_fSteeringScale = 1 + Math.RandomFloat(-1, 1) * m_fVariation / 100;
+		if (m_bWater) m_fWaterShare = 1;
+		else m_fWaterShare = 0;
+		m_fModeSeconds = 0;
+		m_Controller.SetPersistentHandBrake(false);
+		if (!m_Controls) SetEngineRunning(true);
+		return true;
+	}
+
+	// Follows an open course of world points in place of the named Path,
+	// and runs on past its last point by Overrun. Native AI
+	// drives the land, scripted control takes over Handover Distance before the first water on the
+	// course, and native AI resumes at the shore after the last. A new course for the same crew
+	// replaces the current one without stopping.
+	bool StartCourse(IEntity pilot, SCR_AIGroup group, notnull array<vector> points)
+	{
+		if (points.Count() < 2)
+		{
+			Print("MotorPool navigation: a supplied course needs two points", LogLevel.ERROR);
+			return false;
+		}
+		bool redirect = m_bDriving && !m_bDirectMove && pilot == m_Pilot && group == m_Group;
+		if (m_bDriving && !redirect) Stop();
+		m_Controls = null;
+		m_aCourse = {points[0]};
+		for (int point = 1; point < points.Count(); point++)
+		{
+			vector leg = points[point] - points[point - 1];
+			m_aCourse.Insert(points[point] + Vector(leg[2], 0, -leg[0]) * (Math.RandomFloat(-1, 1) * m_fVariation / 100));
+		}
+		vector lastLeg = m_aCourse[m_aCourse.Count() - 1] - m_aCourse[m_aCourse.Count() - 2];
+		lastLeg[1] = 0;
+		if (m_fOverrun > 0 && lastLeg.Length() > 0)
+			m_aCourse.Insert(m_aCourse[m_aCourse.Count() - 1] + lastLeg.Normalized() * m_fOverrun);
+		PlanWater();
+		if (redirect) return Redirect();
+		if (Start(pilot, group)) return true;
+		m_aCourse = null;
+		m_bNativeToEnd = false;
+		return false;
+	}
+
+	// Samples the supplied course every two metres for its first and last water. Native AI's land
+	// ends at the shore before the first and resumes at the shore after the last when more course
+	// follows. A dry course is native AI's.
+	protected void PlanWater()
+	{
+		BaseWorld world = GetVehicle().GetWorld();
+		float waterY;
+		float firstWet = -1;
+		float lastWet = -1;
+		float length;
+		for (int leg = 1; leg < m_aCourse.Count(); leg++)
+		{
+			float span = vector.DistanceXZ(m_aCourse[leg - 1], m_aCourse[leg]);
+			for (float along = 0; along < span; along += 2)
+			{
+				if (!MP_PadVehicleSpawnComponent.TryGetStillWaterY(world, vector.Lerp(m_aCourse[leg - 1], m_aCourse[leg], along / span), waterY))
+					continue;
+				if (firstWet < 0) firstWet = length + along;
+				lastWet = length + along;
+			}
+			length += span;
+		}
+		m_iLastGroundPoint = -1;
+		m_iReturnGroundPoint = -1;
+		m_bNativeToEnd = firstWet < 0;
+		if (m_bNativeToEnd) return;
+		bool returns = lastWet + 2 < length - 1;
+		bool ashore = firstWet - 2 > m_fHandoverDistance;
+		if (returns) InsertCoursePoint(lastWet + 2);
+		if (ashore)
+		{
+			InsertCoursePoint(firstWet - 2);
+			m_iLastGroundPoint = FindCoursePoint(firstWet - 2);
+		}
+		if (returns) m_iReturnGroundPoint = FindCoursePoint(lastWet + 2);
+	}
+
+	// Adds a course point at a level distance along the course, unless one stands within half a metre.
+	protected void InsertCoursePoint(float distance)
+	{
+		float travelled;
+		for (int point = 1; point < m_aCourse.Count(); point++)
+		{
+			float span = vector.DistanceXZ(m_aCourse[point - 1], m_aCourse[point]);
+			if (distance < travelled + span - 0.5)
+			{
+				if (distance > travelled + 0.5)
+					m_aCourse.InsertAt(vector.Lerp(m_aCourse[point - 1], m_aCourse[point], (distance - travelled) / span), point);
+				return;
+			}
+			travelled += span;
+		}
+	}
+
+	// The course point nearest a level distance along the course.
+	protected int FindCoursePoint(float distance)
+	{
+		int nearest;
+		float nearestGap = Math.AbsFloat(distance);
+		float travelled;
+		for (int point = 1; point < m_aCourse.Count(); point++)
+		{
+			travelled += vector.DistanceXZ(m_aCourse[point - 1], m_aCourse[point]);
+			float gap = Math.AbsFloat(travelled - distance);
+			if (gap >= nearestGap) continue;
+			nearest = point;
+			nearestGap = gap;
+		}
+		return nearest;
+	}
+
+	// Native AI drives the course up to a distance along it.
+	protected bool PrepareGroundDriver(float end)
+	{
+		string reason;
+		if (!MP_VehicleAI.PrepareDriver(GetVehicle(), m_Pilot, m_Group, reason))
+		{
+			PrintFormat("MotorPool navigation: %1", reason, level: LogLevel.ERROR);
+			return false;
+		}
+		m_fNativeEnd = end;
+		return PlaceWaypoint(GetWaypointDistance(Math.Max(m_Path.m_fProgress, 0)));
+	}
+
+	protected float GetNativeEnd()
+	{
+		if (m_bNativeToEnd)
+		{
+			// A native waypoint completes 15 m early; a named path needs an overrun.
+			float end = m_Path.GetLength();
+			if (!m_aCourse) end += 60;
+			return end;
+		}
+		return m_Path.m_aDistances[m_iLastGroundPoint];
+	}
+
+	// Where native AI's waypoint belongs: Waypoint Lead ahead of the vehicle along the course, up to
+	// the end of its land, and held at a sharp turn until the vehicle is within TURN_RELEASE_METRES.
+	protected float GetWaypointDistance(float progress)
+	{
+		float target = Math.Min(progress + m_fWaypointLead, m_fNativeEnd);
+		for (int point = 1; point < m_Path.m_aPoints.Count() - 1; point++)
+		{
+			float distance = m_Path.m_aDistances[point];
+			if (distance >= target) break;
+			if (distance <= progress + TURN_RELEASE_METRES) continue;
+			vector incoming = m_Path.m_aPoints[point] - m_Path.m_aPoints[point - 1];
+			vector outgoing = m_Path.m_aPoints[point + 1] - m_Path.m_aPoints[point];
+			incoming[1] = 0;
+			outgoing[1] = 0;
+			if (vector.Dot(incoming.Normalized(), outgoing.Normalized()) < SHARP_TURN_COSINE) return distance;
+		}
+		return target;
+	}
+
+	// A point a distance along the course, carrying on along its last leg past the end.
+	protected vector GetCoursePoint(float distance)
+	{
+		if (distance <= m_Path.GetLength()) return m_Path.PointAt(distance);
+		int last = m_Path.m_aPoints.Count() - 1;
+		vector direction = m_Path.m_aPoints[last] - m_Path.m_aPoints[last - 1];
+		direction[1] = 0;
+		direction.Normalize();
+		return m_Path.m_aPoints[last] + direction * (distance - m_Path.GetLength());
+	}
+
+	// Native AI follows its waypoint as it moves, but brakes to a stop for a new one as it does for
+	// each waypoint it reaches. A new waypoint replaces one only when the group no longer has it.
+	protected bool PlaceWaypoint(float distance)
+	{
+		vector point = GetCoursePoint(distance);
+		point[1] = GetVehicle().GetWorld().GetSurfaceY(point[0], point[2]);
+		m_fWaypointDistance = distance;
+		AIWaypoint current;
+		if (!m_aWaypoints.IsEmpty()) current = m_aWaypoints[0];
+		if (current && m_Group && m_Group.GetCurrentWaypoint() == current)
+		{
+			current.SetOrigin(point);
+			return true;
+		}
+		ClearWaypoints();
+		SCR_AIWaypoint waypoint = MP_VehicleAI.CreateWaypoint(GetVehicle().GetWorld(), point);
+		if (!waypoint) return false;
+		m_aWaypoints.Insert(waypoint);
+		if (m_bGroundDriver && m_bStarted) m_Group.AddWaypointToGroup(waypoint);
+		return true;
+	}
+
+	protected void ReturnToGroundDriver()
+	{
+		m_bNativeToEnd = true;
+		if (!PrepareGroundDriver(GetNativeEnd()))
+		{
+			Stop();
+			return;
+		}
+		ApplyInput(0, 0, 0);
+		m_Controller.LockPilotControls(false);
+		m_bLockedControls = false;
+		m_bGroundDriver = true;
+		MP_VehicleAI.FollowWaypoints(m_Pilot, m_Group, m_aWaypoints);
+		PrintFormat("MP_NAVIGATION vehicle=%1 event=native_resume progress=%2 position=%3", GetVehicle().GetName(), m_Path.m_fProgress, GetVehicle().GetOrigin());
+	}
+
+	// Takes a new supplied course while driving: native AI's waypoint moves onto it on land, and
+	// scripted control carries on afloat or near the water.
+	protected bool Redirect()
+	{
+		if (!InitializeCourse())
+		{
+			Stop();
+			return false;
+		}
+		if (!UsesGroundDriver())
+		{
+			if (m_bGroundDriver && m_bStarted) TakeScriptedControl();
+			else ClearWaypoints();
+			m_bGroundDriver = false;
+			return true;
+		}
+		bool prepared;
+		if (m_bGroundDriver)
+		{
+			m_fNativeEnd = GetNativeEnd();
+			prepared = PlaceWaypoint(GetWaypointDistance(0));
+		}
+		else prepared = PrepareGroundDriver(GetNativeEnd());
+		if (!prepared)
+		{
+			Stop();
+			return false;
+		}
+		if (m_bGroundDriver) return true;
+		if (m_bLockedControls)
+		{
+			ApplyInput(0, 0, 0);
+			m_Controller.LockPilotControls(false);
+			m_bLockedControls = false;
+		}
+		m_bGroundDriver = true;
+		if (m_bStarted) MP_VehicleAI.FollowWaypoints(m_Pilot, m_Group, m_aWaypoints);
+		return true;
+	}
+
+	protected void ClearWaypoints()
+	{
+		foreach (AIWaypoint waypoint : m_aWaypoints)
+		{
+			if (!waypoint) continue;
+			if (m_Group) m_Group.RemoveWaypoint(waypoint);
+			SCR_EntityHelper.DeleteEntityAndChildren(waypoint);
+		}
+		m_aWaypoints.Clear();
+	}
+
+	protected void TakeScriptedControl()
+	{
+		MP_VehicleAI.PauseDriver(m_Pilot, m_Group);
+		ClearWaypoints();
+		m_bGroundDriver = false;
+		m_Controller.LockPilotControls(true);
+		m_bLockedControls = true;
+		m_fTrim = 0;
+	}
+
+	// Called when native AI's move fails. Native AI that cannot reach the final dry waypoint from
+	// within Handover Distance and one Waypoint Lead of it hands over to scripted control, which
+	// drives into the water. Anywhere else the move is sent again.
+	bool TakeOverFailedMove()
+	{
+		if (!m_bDriving || !m_bStarted || !m_bGroundDriver || m_bNativeToEnd || m_iLastGroundPoint < 1
+			|| vector.DistanceXZ(GetVehicle().GetOrigin(), m_Path.m_aPoints[m_iLastGroundPoint]) > m_fHandoverDistance + m_fWaypointLead)
+			return false;
+		TakeScriptedControl();
+		PrintFormat("MP_NAVIGATION vehicle=%1 event=handover_after_failed_move progress=%2 position=%3", GetVehicle().GetName(), m_Path.m_fProgress, GetVehicle().GetOrigin());
+		return true;
+	}
+
+	void Stop()
+	{
+		if (!m_bDriving) return;
+		m_bDriving = false;
+		m_aCourse = null;
+		m_bDirectMove = false;
+		m_bNativeToEnd = false;
+		MP_VehicleAI.PauseDriver(m_Pilot, m_Group);
+		ClearWaypoints();
+		if (m_bLockedControls && m_Controller) m_Controller.LockPilotControls(false);
+		m_bLockedControls = false;
+		PilotCompartmentSlot seat;
+		if (m_Controller)
+		{
+			m_Controller.SetPersistentHandBrake(false);
+			seat = m_Controller.GetPilotCompartmentSlot();
+		}
+		if (m_Controller && (!seat || !MP_VehicleCrew.IsPlayer(seat.GetOccupant())))
+		{
+			ReleaseInput();
+		}
+		m_Pilot = null;
+		m_Group = null;
+	}
+
+	void CopyConfigurationTo(MP_VehicleNavigationDriver next)
+	{
+		next.m_Path.m_sPath = m_Path.m_sPath;
+		next.m_Path.m_fStartTime = m_Path.m_fStartTime;
+		next.m_Path.m_fStopTime = m_Path.m_fStopTime;
+		next.m_Path.m_fSpeed = m_Path.m_fSpeed;
+		next.m_bFullThrottle = m_bFullThrottle;
+		next.m_bStopAtEnd = m_bStopAtEnd;
+		next.m_iLastGroundPoint = m_iLastGroundPoint;
+		next.m_iReturnGroundPoint = m_iReturnGroundPoint;
+		next.m_fHandoverDistance = m_fHandoverDistance;
+		next.m_fWaypointLead = m_fWaypointLead;
+		next.m_fWaypointSpacing = m_fWaypointSpacing;
+		next.m_fOverrun = m_fOverrun;
+		next.m_fTurnRadius = m_fTurnRadius;
+		next.m_fLookAhead = m_fLookAhead;
+		next.m_fVariation = m_fVariation;
+	}
+	void Simulate(float timeSlice)
+	{
+		if (!m_bGroundDriver) Drive(timeSlice);
+	}
+
+	void Update(float timeSlice)
+	{
+		if (!m_bDriving) return;
+		// The physics step decides; the driver leaves outside it. Its consumer gives the foot orders.
+		if (m_bDirectMove && m_eRecovery == MP_EDirectRecovery.LEAVE)
+		{
+			IEntity pilot = m_Pilot;
+			SCR_AIGroup group = m_Group;
+			Stop();
+			MP_VehicleAI.LeaveVehicle(GetVehicle(), pilot, group);
+			return;
+		}
+		if (m_bGroundDriver || !m_bStarted) Drive(timeSlice);
+		else if (!ControlsPilot()) Stop();
+		if (!m_bDriving || m_bGroundDriver) return;
+		WakeVehicle();
+	}
+
+	void Shutdown()
+	{
+		Stop();
+	}
+
+	void Drive(float timeSlice)
+	{
+		if (!m_bDriving) return;
+		if (!ControlsPilot() || !MP_VehicleCrew.IsAlive(GetVehicle()))
+		{
+			Stop();
+			return;
+		}
+		if (m_Controls)
+		{
+			if (!m_bStarted) { TakeScriptedControl(); m_bStarted = true; }
+			float throttle;
+			if (m_Controls.m_bEngineRunning) throttle = Math.Clamp(m_Controls.m_fThrottle, -1, 1);
+			ApplyInput(throttle, Math.Clamp(m_Controls.m_fSteering, -1, 1), 0);
+			return;
+		}
+		float elapsed = (GetVehicle().GetWorld().GetWorldTime() - m_fStarted) / 1000;
+		if (!m_bDirectMove && m_Path.m_fStopTime > 0 && elapsed >= m_Path.m_fStopTime)
+		{
+			m_Path.m_bEnded = true;
+			Stop();
+			PrintFormat("MP_NAVIGATION vehicle=%1 event=time_limit", GetVehicle().GetName());
+			return;
+		}
+		if (!m_bDirectMove && elapsed < Math.Max(m_Path.m_fStartTime, 0)) return;
+		if (!m_bStarted)
+		{
+			m_bStarted = true;
+			m_Controller.SetPersistentHandBrake(false);
+			if (m_bGroundDriver)
+				MP_VehicleAI.FollowWaypoints(m_Pilot, m_Group, m_aWaypoints);
+			else TakeScriptedControl();
+		}
+		if (m_bDirectMove)
+		{
+			m_fDirectElapsed += timeSlice;
+			m_fDirectCountdown -= timeSlice;
+			if (m_fDirectCountdown > 0)
+			{
+				ApplyInput(m_vDirectInput[0], m_vDirectInput[1], m_vDirectInput[2]);
+				return;
+			}
+			timeSlice = m_fDirectElapsed;
+			m_fDirectElapsed = 0;
+			m_fDirectCountdown = Math.Max(0, m_fDirectCountdown + DIRECT_UPDATE_SECONDS);
+		}
+		FollowCourse(timeSlice);
+	}
+
+	protected void FollowCourse(float timeSlice)
+	{
+		UpdateSurface(timeSlice);
+		vector pose[4];
+		GetVehicle().GetWorldTransform(pose);
+		Physics physics = GetVehicle().GetPhysics();
+		vector velocity = physics.GetVelocity();
+		float surge = vector.DotXZ(velocity, pose[2]);
+		float speed = Math.Max(1, m_Path.m_fSpeed) / 3.6;
+		if (m_bDirectMove) speed = m_fDirectSpeedKmh / 3.6;
+		if (m_Path.m_fProgress < 0) m_Path.Join(pose[3]);
+		float lookAhead = GetLookAheadDistance(speed);
+		m_Path.Advance(pose[3], Math.Max(60, lookAhead * 2));
+		bool stopAtEnd = m_bStopAtEnd;
+		if (m_bDirectMove) stopAtEnd = m_bDirectStopAtEnd;
+		vector target = m_Path.TargetAhead(pose[3], lookAhead, stopAtEnd);
+		if (m_Path.m_bEnded)
+		{
+			if (!m_bGroundDriver) ApplyInput(0, 0, 1 - m_fWaterShare);
+			return;
+		}
+		if (m_bDirectMove && !Recover(timeSlice)) return;
+		if (m_bGroundDriver)
+		{
+			float waypointDistance = GetWaypointDistance(m_Path.m_fProgress);
+			if (waypointDistance - m_fWaypointDistance >= m_fWaypointSpacing
+				|| (waypointDistance > m_fWaypointDistance && waypointDistance >= m_fNativeEnd))
+				PlaceWaypoint(waypointDistance);
+			// Native AI drives to the end, which comes with its last waypoint.
+			if (m_bNativeToEnd)
+			{
+				if (!m_Group.GetCurrentWaypoint() && vector.DistanceXZ(velocity, vector.Zero) < 0.6)
+				{
+					m_Path.m_bEnded = true;
+					m_bArrived = m_bStopAtEnd && !m_Path.m_bClosed;
+				}
+				return;
+			}
+			if (m_Path.m_fProgress < m_Path.m_aDistances[m_iLastGroundPoint] - m_fHandoverDistance
+				|| vector.DistanceXZ(pose[3], m_Path.m_aPoints[m_iLastGroundPoint]) > m_fHandoverDistance)
+				return;
+			TakeScriptedControl();
+			PrintFormat("MP_NAVIGATION vehicle=%1 event=handover progress=%2 water=%3 position=%4", GetVehicle().GetName(), m_Path.m_fProgress, m_bWater, pose[3]);
+		}
+		else if (!m_bDirectMove && !m_bUncrewed && CanUseGroundDriver() && !m_bNativeToEnd && m_iReturnGroundPoint >= 1
+			&& m_Path.m_fProgress >= m_Path.m_aDistances[m_iReturnGroundPoint]
+			&& !m_bWater && m_fWaterShare <= 0 && GroundedWheels() >= 2 && (!m_Buoyancy || !m_Buoyancy.IsInWater()))
+		{
+			ReturnToGroundDriver();
+			return;
+		}
+		float remaining = m_Path.GetLength() - m_Path.m_fProgress;
+		if (!m_Path.m_bClosed) remaining = Math.Max(remaining, vector.DistanceXZ(pose[3], m_Path.m_aPoints[m_Path.m_aPoints.Count() - 1]));
+		float horizontalSpeed = vector.DistanceXZ(velocity, vector.Zero);
+		float stoppingDistance = GetStoppingDistance(horizontalSpeed);
+		float heading = Math.Atan2(pose[2][0], pose[2][2]);
+		float error = WrapAngle(Math.Atan2(target[0] - pose[3][0], target[2] - pose[3][2]) - heading);
+		if (surge > 1)
+			error -= Math.Clamp(WrapAngle(Math.Atan2(velocity[0], velocity[2]) - heading), -Math.PI / 2, Math.PI / 2) * m_fWaterShare;
+		// A vehicle knocked off the course steers back as hard as it would at the look-ahead
+		// distance, rather than easing off as it drifts away.
+		float targetDistance = Math.Min(vector.DistanceXZ(target, pose[3]), lookAhead);
+		float curvature = 2 * Math.Sin(Math.Clamp(error, -Math.PI / 2, Math.PI / 2)) / Math.Max(2, targetDistance);
+		float radius = GetTurnRadius();
+		float track = vector.Dot(physics.GetAngularVelocity(), pose[1]) / Math.Max(Math.AbsFloat(surge), 1);
+		float steering = Math.Clamp((curvature + m_fWaterShare * 0.5 * (curvature - track)) * radius, -1, 1);
+		// A bump or stronger-than-estimated braking can stop us short of the finish.
+		if (horizontalSpeed < 0.6 && remaining >= 10) m_Path.m_bBraking = false;
+		if (!m_Path.m_bClosed && stopAtEnd && (m_Path.m_bBraking || remaining <= stoppingDistance))
+		{
+			m_Path.m_bBraking = true;
+			if (horizontalSpeed < 0.6 && vector.DistanceXZ(pose[3], m_Path.m_aPoints[m_Path.m_aPoints.Count() - 1]) < 10)
+			{
+				m_Path.m_bEnded = true;
+				m_bArrived = true;
+				ApplyInput(0, 0, 1 - m_fWaterShare);
+				return;
+			}
+			// Astern through a turned propeller swings the stern; stop on the current heading.
+			float stoppingThrottle;
+			if (m_fWaterShare > 0.5)
+			{
+				if (surge > 0.3) stoppingThrottle = -1;
+				else if (surge < -0.3) stoppingThrottle = 1;
+			}
+			ApplyInput(stoppingThrottle, 0, 1 - m_fWaterShare);
+			return;
+		}
+		float shortfall = speed - surge;
+		float throttle = m_fTrim + 0.5 * shortfall;
+		if (throttle > 0 && throttle < 1) m_fTrim = Math.Clamp(m_fTrim + shortfall * timeSlice * 0.1, 0, 1);
+		float brake = Math.Clamp(-shortfall * 0.5, 0, 1);
+		float throttleScale = m_fThrottleScale;
+		if (m_bDirectMove)
+		{
+			throttleScale = 1;
+			if (m_fDirectThrottle >= 0)
+			{
+				throttle = m_fDirectThrottle;
+				brake = 0;
+			}
+		}
+		else if (m_bFullThrottle)
+		{
+			throttle = 1;
+			brake = 0;
+		}
+		ApplyInput(Math.Clamp(throttle * throttleScale, 0, 1), Math.Clamp(steering * m_fSteeringScale, -1, 1), brake * (1 - m_fWaterShare));
+	}
+
+	// Whether a direct move drives on; otherwise its recovery has applied the controls.
+	protected bool Recover(float timeSlice)
+	{
+		bool driving = m_eRecovery == MP_EDirectRecovery.DRIVING || m_eRecovery == MP_EDirectRecovery.RETRY
+			|| m_eRecovery == MP_EDirectRecovery.LAST_TRY;
+		if (driving && m_Path.m_fProgress >= m_fRecoveryMark + STUCK_METRES)
+		{
+			if (m_eRecovery != MP_EDirectRecovery.DRIVING) SetRecovery(MP_EDirectRecovery.DRIVING);
+			m_fRecoverySeconds = 0;
+			m_fRecoveryMark = m_Path.m_fProgress;
+			return true;
+		}
+		m_fRecoverySeconds += timeSlice;
+		float duration = 5;
+		if (m_eRecovery == MP_EDirectRecovery.RETRY) duration = 10;
+		else if (driving) duration = STUCK_SECONDS;
+		if (m_eRecovery != MP_EDirectRecovery.LEAVE && m_fRecoverySeconds >= duration)
+		{
+			// Recovery ends once the vehicle passes the furthest point it reached.
+			if (m_eRecovery == MP_EDirectRecovery.DRIVING) m_fRecoveryMark = m_Path.m_fProgress;
+			SetRecovery(m_eRecovery + 1);
+		}
+		if (m_eRecovery == MP_EDirectRecovery.REVERSE) ApplyInput(-1, 0, 0);
+		else if (m_eRecovery == MP_EDirectRecovery.PAUSE || m_eRecovery == MP_EDirectRecovery.SETTLE || m_eRecovery == MP_EDirectRecovery.LEAVE)
+			ApplyInput(0, 0, 1);
+		else return true;
+		return false;
+	}
+
+	protected void SetRecovery(MP_EDirectRecovery step)
+	{
+		m_eRecovery = step;
+		m_fRecoverySeconds = 0;
+		PrintFormat("MP_NAVIGATION vehicle=%1 event=direct_recovery step=%2 progress=%3 position=%4", GetVehicle().GetName(),
+			typename.EnumToString(MP_EDirectRecovery, step), m_Path.m_fProgress, GetVehicle().GetOrigin());
+	}
+
+	protected float WrapAngle(float angle)
+	{
+		return Math.Repeat(angle + Math.PI, Math.PI2) - Math.PI;
+	}
+
+	protected int GroundedWheels()
+	{
+		int count;
+		for (int wheel = 0; wheel < m_Simulation.WheelCount(); wheel++)
+			if (m_Simulation.WheelHasContact(wheel)) count++;
+		return count;
+	}
+
+	protected void UpdateSurface(float timeSlice)
+	{
+		bool afloat = m_Buoyancy && m_Buoyancy.IsInWater() && GroundedWheels() < 2;
+		if (afloat == m_bWater) m_fModeSeconds = 0;
+		else m_fModeSeconds += timeSlice;
+		if (m_fModeSeconds >= 1)
+		{
+			m_bWater = afloat;
+			m_fModeSeconds = 0;
+			PrintFormat("MP_NAVIGATION vehicle=%1 event=surface water=%2 progress=%3 position=%4", GetVehicle().GetName(), m_bWater, m_Path.m_fProgress, GetVehicle().GetOrigin());
+		}
+		float desired;
+		if (m_bWater) desired = 1;
+		m_fWaterShare += Math.Clamp(desired - m_fWaterShare, -timeSlice, timeSlice);
+	}
+
+	protected bool CanUseGroundDriver() { return true; }
+
+	// Native AI drives the remaining land before or after the water.
+	protected bool UsesGroundDriver()
+	{
+		return !m_bDirectMove && !m_Controls && !m_bUncrewed && !m_bWater && CanUseGroundDriver()
+			&& (m_bNativeToEnd || (m_iLastGroundPoint >= 1 && m_Path.m_fProgress < m_Path.m_aDistances[m_iLastGroundPoint]));
+	}
+
+	//! Whether the vehicle's add-on applies navigation input with nobody in the pilot seat.
+	protected bool CanDriveUncrewed() { return false; }
+
+	protected float GetLookAheadDistance(float speed)
+	{
+		return Math.Max(6, speed * m_fLookAhead * Math.Lerp(0.5, 1, m_fWaterShare));
+	}
+
+	protected float GetStoppingDistance(float speed)
+	{
+		float deceleration = Math.Lerp(3, 1.5, m_fWaterShare);
+		return speed * speed / (2 * deceleration) + 1;
+	}
+
+	protected float GetTurnRadius()
+	{
+		return m_fTurnRadius * Math.Lerp(0.5, 1, m_fWaterShare);
+	}
+
+	protected void WakeVehicle()
+	{
+		if (GetVehicle().GetPhysics()) GetVehicle().GetPhysics().SetActive(ActiveState.ACTIVE);
+	}
+
+	protected void ReleaseInput()
+	{
+		ApplyInput(0, 0, 0);
+	}
+
+	// The seated pilot's controls, for adapters whose own helm reads them.
+	protected void ApplyPilotInput(float throttle, float steering, float brake)
+	{
+		if (!m_Pilot || MP_VehicleCrew.IsPlayer(m_Pilot)) return;
+		CharacterControllerComponent controller = CharacterControllerComponent.Cast(m_Pilot.FindComponent(CharacterControllerComponent));
+		if (!controller || !controller.GetInputContext()) return;
+		CharacterInputContext input = controller.GetInputContext();
+		input.SetVehicleThrottle(throttle);
+		input.SetVehicleSteering(steering);
+		input.SetVehicleBrake(brake);
+	}
+
+	// Drives like a player with an automatic gearbox: throttle, brake and steering, with drive or
+	// reverse selected when the direction changes; the vehicle shifts its own gears. A paused AI
+	// pilot's controls never reach the vehicle's controller, so the commands go to the simulation,
+	// and the clutch stays engaged because the controller's launch clutch never sees the throttle.
+	protected void ApplyInput(float throttle, float steering, float brake)
+	{
+		if (m_bDirectMove) m_vDirectInput = Vector(throttle, steering, brake);
+		int neutral = m_Simulation.GearboxGearsCount() - m_Simulation.GearboxForwardGearsCount() - 1;
+		int gear = m_Simulation.GetGear();
+		if (throttle > 0 && gear <= neutral) m_Simulation.SetGear(neutral + 1);
+		if (throttle < 0 && gear >= neutral) m_Simulation.SetGear(neutral - 1);
+		m_Simulation.SetThrottle(Math.AbsFloat(throttle));
+		m_Simulation.SetClutch(1);
+		m_Simulation.SetSteering(steering);
+		m_Simulation.SetBreak(brake, false);
+	}
+}

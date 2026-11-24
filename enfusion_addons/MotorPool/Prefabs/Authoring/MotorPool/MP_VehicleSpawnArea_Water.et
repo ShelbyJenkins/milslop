@@ -1,0 +1,9 @@
+MP_WaterSpawnAreaEntity {
+ components {
+  Hierarchy "{FE666EC1EDEE3D5B}" {
+  }
+ }
+ m_bEnabled 0
+ m_sPadKey ""
+ m_ePlacement POLYGON
+}

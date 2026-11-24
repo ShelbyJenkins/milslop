@@ -1,0 +1,15 @@
+MP_VehicleRouteEntity : "{686FDFB27AF547FB}Prefabs/Authoring/MotorPool/MP_VehicleRoute.et" {
+ ID "A7DB955117664813"
+ components {
+  MP_VehicleSequenceComponent "{F36D99A9DB2C413A}" {
+   m_bAutoStart 1
+   m_bStartEngineOnSpawn 0
+   m_aRules {
+   }
+   m_aEvents {
+   }
+   m_aArrivalEvents {
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+GameProject {
+ ID "MotorPool"
+ GUID "4EB83A64B83E0A74"
+ TITLE "Motor Pool"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "7A3E1C9B24D5F806"
+  "69A8A34027DA65C5"
+  "DFEBE2D19F584025"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

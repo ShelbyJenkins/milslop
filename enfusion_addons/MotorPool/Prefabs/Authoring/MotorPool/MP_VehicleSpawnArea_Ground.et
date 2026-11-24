@@ -1,0 +1,9 @@
+MP_GroundSpawnAreaEntity {
+ components {
+  Hierarchy "{523BB86ABEA74AEC}" {
+  }
+ }
+ m_bEnabled 0
+ m_sPadKey ""
+ m_ePlacement POLYGON
+}

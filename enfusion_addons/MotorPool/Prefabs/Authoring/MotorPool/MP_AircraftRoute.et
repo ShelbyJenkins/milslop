@@ -1,0 +1,19 @@
+GenericEntity {
+ components {
+  Hierarchy "{0C8360D0AB5F4696}" {
+  }
+  MP_AircraftRouteComponent "{CA12C4C403954360}" {
+   m_fOffCourseDistance 500
+   m_fMaximumBank 35
+   m_fMaximumHeightAboveTerrain 250
+   m_fProgressTimeout 180
+   m_fSpeed 50
+   m_fThrottle 0.75
+   m_fVariation 5
+   m_sLandingTarget ""
+   m_vTouchdownOffset 0 0.3 0
+   m_fApproachSpeed 45
+   m_fGlideSlope 3.5
+  }
+ }
+}

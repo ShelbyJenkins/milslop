@@ -1,0 +1,3 @@
+MP_VehiclePadEntity : "{107E1ED284C74C98}Prefabs/Authoring/MotorPool/MP_MotorPoolPad.et" {
+ m_rSlotPrefab "{E1E2B9F6A6954DBD}Prefabs/Authoring/MotorPool/MP_AirplaneSlot.et"
+}

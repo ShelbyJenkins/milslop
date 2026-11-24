@@ -61,6 +61,15 @@ No verified Workshop releases yet.
 - [ ] Publish the validated revision through Workbench and verify the live listing.
   [Workshop draft](LocalizedLowGravity/README-TECHNICAL.md#workshop-listing)
 
+### [Motor Pool](MotorPool/README.md)
+
+**Remaining**
+
+- [ ] Write the author's opening for the Workshop description.
+- [ ] Select a license.
+- [ ] Publish VoroDeploy and Physics Moorings first, then publish Motor Pool through Workbench and verify the live listing.
+  [Workshop draft](MotorPool/README-TECHNICAL.md#workshop-listing)
+
 ### [Nobody's Sea](NobodysSea/README.md)
 
 **Remaining**

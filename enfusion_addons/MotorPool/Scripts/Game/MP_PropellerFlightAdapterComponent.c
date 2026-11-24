@@ -1,0 +1,151 @@
+[ComponentEditorProps(category: "GameScripted/MotorPool/Flight", description: "MotorPool adapter for aircraft using Propeller Flight Core's standard controller, flight model and native engine. Aircraft with custom power, trim or flap systems can extend this adapter.")]
+class MP_PropellerFlightAdapterComponentClass : MP_AircraftAdapterComponentClass {}
+
+class MP_PropellerFlightAdapterComponent : MP_AircraftAdapterComponent
+{
+	override bool SupportsControls()
+	{
+		return GetOwner().FindComponent(PFC_FlightController) && GetOwner().FindComponent(PFC_FlightModel);
+	}
+
+	override bool StartAircraft(float throttle)
+	{
+		PFC_FlightController flight = PFC_FlightController.Cast(GetOwner().FindComponent(PFC_FlightController));
+		PFC_FlightModel model = PFC_FlightModel.Cast(GetOwner().FindComponent(PFC_FlightModel));
+		if (!m_Controller || !flight || !model || !model.MP_SetSpawnRPM(throttle)) return false;
+		m_Controller.ForceStartEngine();
+		flight.MP_SetThrottle(throttle);
+		return m_Controller.IsEngineOn();
+	}
+
+	protected override void UpdateReleasedBrakes(VehicleWheeledSimulation wheels)
+	{
+		// PFC suppresses CarThrust, which reapplies the native idle brake each step.
+		float brake;
+		if (m_Controller.GetHandBrake()) brake = 1;
+		wheels.SetBreak(brake, m_Controller.GetHandBrake());
+	}
+
+	protected override float GroundSteering(float yaw)
+	{
+		PFC_FlightController flight = PFC_FlightController.Cast(GetOwner().FindComponent(PFC_FlightController));
+		if (flight) return yaw * flight.GetGroundSteerScale();
+		return 0;
+	}
+
+	protected override void ReleaseControls(float pitchTrim)
+	{
+		PFC_FlightController flight = PFC_FlightController.Cast(GetOwner().FindComponent(PFC_FlightController));
+		if (flight) flight.MP_ReleaseControls(pitchTrim);
+	}
+
+	protected override void StopAircraft()
+	{
+		PFC_FlightController flight = PFC_FlightController.Cast(GetOwner().FindComponent(PFC_FlightController));
+		if (flight) flight.MP_SetThrottle(0);
+		super.StopAircraft();
+	}
+}
+
+modded class PFC_FlightController
+{
+	protected MP_AircraftAdapterComponent m_MPAircraft;
+	protected bool m_bMPAutomated;
+
+	override void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+		m_MPAircraft = MP_AircraftAdapterComponent.Cast(owner.FindComponent(MP_AircraftAdapterComponent));
+	}
+
+	override void PollInput(float timeSlice)
+	{
+		MP_AircraftControlSource source;
+		if (m_MPAircraft && (!m_RplComponent || m_RplComponent.IsOwner()))
+			source = m_MPAircraft.PollControls(timeSlice);
+		m_bMPAutomated = source != null;
+		if (!source)
+		{
+			super.PollInput(timeSlice);
+			return;
+		}
+		m_bLocalPilotActive = false;
+		m_fPitchInput = Math.Clamp(source.m_fPitch, -1, 1);
+		m_fRollInput = Math.Clamp(source.m_fRoll, -1, 1);
+		m_fYawInput = Math.Clamp(source.m_fYaw, -1, 1);
+		MP_SetThrottle(source.m_fThrottle);
+	}
+
+	void MP_SetThrottle(float throttle) { SetThrottleLocal(throttle); }
+
+	void MP_ReleaseControls(float pitchTrim)
+	{
+		m_bMPAutomated = false;
+		m_fPitchInput = 0;
+		m_fRollInput = 0;
+		m_fYawInput = 0;
+	}
+}
+
+modded class PFC_FlightModel
+{
+	protected bool m_bMPSleepCrewDirty = true;
+
+	void MP_InvalidateSleepCrew() { m_bMPSleepCrewDirty = true; }
+
+	protected override void OnSleepCompartmentEntered(IEntity vehicle, BaseCompartmentManagerComponent mgr, IEntity occupant, int managerId, int slotID)
+	{
+		super.OnSleepCompartmentEntered(vehicle, mgr, occupant, managerId, slotID);
+		MP_InvalidateSleepCrew();
+	}
+
+	protected override void OnSleepCompartmentLeft(IEntity vehicle, BaseCompartmentManagerComponent mgr, IEntity occupant, int managerId, int slotID)
+	{
+		super.OnSleepCompartmentLeft(vehicle, mgr, occupant, managerId, slotID);
+		MP_InvalidateSleepCrew();
+	}
+
+	protected override bool UpdateSimSleep(IEntity owner, Physics physics, float throttle)
+	{
+		if (m_bMPSleepCrewDirty)
+		{
+			BaseCompartmentManagerComponent manager = BaseCompartmentManagerComponent.Cast(owner.FindComponent(BaseCompartmentManagerComponent));
+			array<BaseCompartmentSlot> seats = {};
+			if (manager) manager.GetCompartments(seats);
+			m_iOccupantCount = 0;
+			// Only managed seats raise the events that invalidate this count.
+			foreach (BaseCompartmentSlot seat : seats)
+				if (seat && MP_VehicleCrew.IsAlive(seat.GetOccupant())) m_iOccupantCount++;
+			m_bMPSleepCrewDirty = false;
+		}
+		return super.UpdateSimSleep(owner, physics, throttle);
+	}
+
+	protected float MP_StartupIdleRPM() { return m_fIdleRPM; }
+
+	bool MP_SetSpawnRPM(float throttle)
+	{
+		if (m_aEngineRPMs.IsEmpty()) return false;
+		m_fEngineRPM = Math.Lerp(MP_StartupIdleRPM(), m_fMaxRPM, Math.Clamp(throttle, 0, 1));
+		for (int engine = 0; engine < m_aEngineRPMs.Count(); engine++)
+		{
+			m_aEngineRPMs[engine] = m_fEngineRPM;
+			if (m_SignalsMgr && engine < m_aSigEngineRPMs.Count() && m_fMaxRPM > 0)
+				m_SignalsMgr.SetSignalValue(m_aSigEngineRPMs[engine], m_fEngineRPM / m_fMaxRPM);
+		}
+		return true;
+	}
+
+	void MP_RestoreRPM()
+	{
+		if (!m_SignalsMgr || m_aSigEngineRPMs.Count() != m_aEngineRPMs.Count()) return;
+		float total;
+		for (int engine = 0; engine < m_aEngineRPMs.Count(); engine++)
+		{
+			float rpm = m_SignalsMgr.GetSignalValue(m_aSigEngineRPMs[engine]) * m_fMaxRPM;
+			m_aEngineRPMs[engine] = rpm;
+			total += rpm;
+		}
+		if (!m_aEngineRPMs.IsEmpty()) m_fEngineRPM = total / m_aEngineRPMs.Count();
+	}
+}

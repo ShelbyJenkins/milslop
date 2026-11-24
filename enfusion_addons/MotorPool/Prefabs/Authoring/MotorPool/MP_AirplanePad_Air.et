@@ -1,0 +1,12 @@
+MP_AirborneAirplanePadEntity : "{D3508728594942CB}Prefabs/Authoring/MotorPool/MP_AirplanePad_Ground.et" {
+ components {
+  MP_AircraftLegComponent "{9E3A5D8071B24FC6}" {
+   m_bFollowTerrain 0
+   m_fLookAheadSeconds 90
+   m_fPlanningClimbRate 3
+  }
+ }
+ m_fAirThrottle 0.75
+ m_fAirSpeed 50
+ m_fAirSpawnWidth 0
+}
