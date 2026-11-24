@@ -275,7 +275,7 @@ class TW_StaticColorSmokeGeneratorPlugin : ResourceManagerPlugin
 			m_bRestartRequired = true;
 
 		string changedToken = "true";
-		if (registerPaths.IsEmpty() && rebuildPaths.IsEmpty())
+		if (unchangedCount == requestCount)
 			changedToken = "false";
 		details = "changed=" + changedToken + " manifest=" + manifestResource
 			+ " requests=" + requestCount.ToString()

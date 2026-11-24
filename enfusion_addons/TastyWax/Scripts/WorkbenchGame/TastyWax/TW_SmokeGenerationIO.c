@@ -24,6 +24,9 @@ class TW_SmokeGenerationIO
 	{
 		unchanged = false;
 		bool metaExisted = resourceManager.GetMetaFile(outputPath) != null;
+		bool material = outputPath.EndsWith(".emat");
+		if (material)
+			scratchPath = "$profile:tw-material-generation-scratch.emat";
 
 		// Serialize into the scratch file first. Comparing it against the
 		// existing output decides whether this file participates in the
@@ -40,6 +43,8 @@ class TW_SmokeGenerationIO
 		}
 		bool contentUnchanged = metaExisted
 			&& OutputMatchesScratch(scratchPath, outputPath, desiredResource);
+		if (material)
+			FileIO.DeleteFile(scratchPath);
 
 		if (!metaExisted)
 		{
@@ -73,8 +78,14 @@ class TW_SmokeGenerationIO
 			return true;
 		}
 
-		if (!SaveOutputWithRetry(effect, outputPath))
+		// Saving through the registered identity updates the material directly.
+		ResourceName registeredMaterial;
+		if (material && metaExisted)
+			registeredMaterial = desiredResource;
+		if (!SaveOutputWithRetry(effect, outputPath, registeredMaterial))
 			return false;
+		if (registeredMaterial != ResourceName.Empty)
+			return true;
 		if (metaExisted)
 			rebuildPaths.Insert(outputPath);
 		else
@@ -87,11 +98,12 @@ class TW_SmokeGenerationIO
 	// generator can retry this output on a later pass, so exhausted local
 	// attempts are a warning; the caller reports a terminal generation error
 	// only when its recovery policy has also been exhausted.
-	protected static bool SaveOutputWithRetry(BaseContainer effect, string outputPath)
+	protected static bool SaveOutputWithRetry(BaseContainer effect, string outputPath,
+		ResourceName registeredMaterial)
 	{
 		for (int attempt = 1; attempt <= OUTPUT_SAVE_ATTEMPTS; attempt++)
 		{
-			if (SaveShell(effect, outputPath))
+			if (SaveShell(effect, outputPath, registeredMaterial))
 			{
 				if (attempt > 1)
 					PrintFormat("TW_SMOKE_GENERATION_IO event=output_save_recovered path=%1 attempt=%2",
@@ -127,6 +139,8 @@ class TW_SmokeGenerationIO
 		if (!existing)
 			return false;
 		string existingScratchPath = "$profile:tw-generation-scratch-existing.ptc";
+		if (outputPath.EndsWith(".emat"))
+			existingScratchPath = "$profile:tw-generation-scratch-existing.emat";
 		bool saved = SaveShell(existing, existingScratchPath);
 		if (!saved)
 			return false;
@@ -135,15 +149,27 @@ class TW_SmokeGenerationIO
 		return roundTripComparison == 1;
 	}
 
-	static bool SaveShell(BaseContainer effect, string outputPath)
+	static bool SaveShell(BaseContainer effect, string outputPath,
+		ResourceName registeredMaterial = ResourceName.Empty)
 	{
-		bool saved = BaseContainerTools.SaveContainer(effect, ResourceName.Empty,
-			outputPath);
+		// A loaded material's name would serialize as an inherited resource.
+		string originalName;
+		if (outputPath.EndsWith(".emat"))
+		{
+			originalName = effect.GetName();
+			effect.SetName("");
+		}
+
+		bool saved;
+		if (registeredMaterial != ResourceName.Empty)
+			saved = BaseContainerTools.SaveContainer(effect, registeredMaterial);
+		else
+			saved = BaseContainerTools.SaveContainer(effect, ResourceName.Empty, outputPath);
 		// SaveContainer assigns the output resource as the root container's
 		// class-name. Callers reuse the container for the next output, so
 		// retaining that transient identity would make later files inherit
 		// from the first one.
-		effect.SetName("");
+		effect.SetName(originalName);
 		return saved;
 	}
 
