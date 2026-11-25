@@ -1,0 +1,16 @@
+GenericEntity {
+ ID "7DBECA1DA8B6AEDE"
+ components {
+  MeshObject "{96BF55A972F41C6B}" {
+   Object "{FD780226F10A29F0}Assets/Structures/BuildingsParts/Ladders/Ladder_RecreationCenter_01_134_B/Ladder_RecreationCenter_01_134_B.xob"
+   Materials {
+    MaterialAssignClass "{76227346AC6920F5}" {
+     SourceMaterial "RecreationCenter_01_INT_Metal"
+     AssignedMaterial "{2DE1E563DEE45D05}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_SternLadder.emat"
+    }
+   }
+  }
+  Hierarchy "{42E35C468B3A6632}" {
+  }
+ }
+}

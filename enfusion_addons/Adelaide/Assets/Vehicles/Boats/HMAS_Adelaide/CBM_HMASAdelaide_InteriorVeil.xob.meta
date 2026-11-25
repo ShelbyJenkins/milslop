@@ -1,0 +1,36 @@
+MetaFileClass {
+ Name "{CB0B580200000003}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_InteriorVeil.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{DEF8650C4F8778EA}" {
+     SourceMaterial "CBM_BoundsAnchor"
+     AssignedMaterial "{ADE1A1DE00000010}Assets/Vehicles/Boats/Core/CBM_BoundsAnchor.emat"
+    }
+    MaterialAssignClass "{83B756C933A4A12B}" {
+     SourceMaterial "CBM_HMASAdelaide_InteriorVeil"
+     AssignedMaterial "{3A6BBE8132EF5ED8}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_InteriorVeil.emat"
+    }
+   }
+   MeshParams {
+    MeshParam CBM_HMASAdelaide_InteriorVeil {
+    }
+   }
+   Common TXOCommonClass "{A81DAAD9F730D914}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

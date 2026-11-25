@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{BB664B1EE12340F0}Missions/CBM_HMASAdelaide_DemoDeck.conf"
+ Configurations {
+  CONFResourceClass PC {}
+  CONFResourceClass HEADLESS : PC {}
+ }
+}

@@ -1,0 +1,73 @@
+SCR_BaseGameMode CBM_GameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ coords 2250 23 6900
+}
+SCR_FactionManager CBM_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 2250 23 6900
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+Vehicle CBM_Boat : "{ADE1A1DEF1000100}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Flooding.et" {
+ components {
+  CBM_FloodingComponent "{ADE1A1DEF1000001}" {
+   m_Settings CBM_FloodingSettings "{ADE1A1DEF2000010}" {
+    m_fListStrength 0.05
+    m_fTrimStrength 0.2
+   }
+   m_bDebug 1
+  }
+  CBM_HelmComponent "{ADE1A1DE00000110}" {
+   m_fHandling 3
+   m_fArcadeAhead 1.5
+   m_fArcadeAstern 0.75
+   m_fArcadeTurn 0.002
+  }
+  CBM_FloodCompartmentTestComponent "{0A7853EF31062989}" {
+   m_iSlot 0
+   m_bEnabled 1
+   m_fDamagePercent 11
+   m_fWaterPercent 100
+   m_bHoldWaterLevel 1
+  }
+  CBM_FloodCompartmentTestComponent "{1E80106272B003FF}" {
+   m_iSlot 1
+   m_bEnabled 1
+   m_fDamagePercent 11
+  }
+  CBM_FloodCompartmentTestComponent "{C8393521E13F26CC}" {
+   m_iSlot 2
+   m_bEnabled 1
+   m_fDamagePercent 11
+   m_fWaterPercent 100
+   m_bHoldWaterLevel 1
+  }
+  CBM_FloodCompartmentTestComponent "{2F860423098D0A48}" {
+   m_iSlot 3
+   m_bEnabled 1
+   m_fDamagePercent 11
+  }
+  CBM_FloodCompartmentTestComponent "{9A4B32F2A8719216}" {
+   m_iSlot 4
+   m_bEnabled 1
+   m_fDamagePercent 11
+   m_fWaterPercent 100
+   m_bHoldWaterLevel 1
+  }
+  CBM_FloodCompartmentTestComponent "{489AE0FDAFCF29AB}" {
+   m_iSlot 5
+   m_bEnabled 1
+   m_fDamagePercent 11
+  }
+ }
+ coords 600 1.42 8000
+ {
+  GenericEntity CBM_DeckSpawn : "{9F9A36669A7A4EEA}Prefabs/Spawning/CBM_HMASAdelaide_SpawnArea.et" {
+   coords 2 16.9591 -4.9261
+   angles 0 90 0.6113
+  }
+ }
+}
+SCR_LoadoutManager CBM_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 2250 23 6900
+}

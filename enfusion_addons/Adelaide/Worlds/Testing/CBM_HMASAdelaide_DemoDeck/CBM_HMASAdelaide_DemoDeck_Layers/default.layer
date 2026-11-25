@@ -1,0 +1,8 @@
+$grp Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
+ CBM_VehicleDeck_M151 {
+  coords 594.739 2.952 7971.223
+ }
+ CBM_Hangar_M151 {
+  coords 594 11.27 7970
+ }
+}

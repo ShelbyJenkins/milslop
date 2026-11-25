@@ -82,7 +82,7 @@ are manual.
 | Tags | vehicle vehicles spawn ai driving aircraft boats framework modding gamemode |
 | Visibility | Public |
 | Version | 1.0.0 |
-| License | Pending author selection |
+| License | Custom: Community Code License ([license.txt](license.txt)) |
 | Change notes | Initial release with vehicle pads, spawn areas, respawning stock and vehicle automation. |
 
 Follow the shared [publishing procedure](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/publishing.md).

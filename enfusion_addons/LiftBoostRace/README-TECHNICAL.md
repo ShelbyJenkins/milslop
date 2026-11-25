@@ -93,5 +93,5 @@ with a client connected, and verify charge, recharge, and the kart launch.
 | Tags | vehicles racing boost suspension sirocco |
 | Visibility | Public |
 | Version | 1.0.0 |
-| License | Pending author selection |
+| License | Custom: Community Code License ([license.txt](license.txt)) |
 | Change notes | Initial release with wheel lift, rechargeable boost, the S105 Sirocco, and the M151A2 kart. |

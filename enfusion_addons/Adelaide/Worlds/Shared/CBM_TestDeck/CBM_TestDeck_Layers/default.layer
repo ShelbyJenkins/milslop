@@ -1,0 +1,145 @@
+SCR_FactionManager CBM_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 2250 23 6900
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+SCR_BaseGameMode CBM_GameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ components {
+  MP_PadVehicleSpawnComponent "{CAA6B9E46AC64C28}" {
+   m_bEnabled 1
+   m_sArenaKey "adelaide-motorpool"
+   m_sPadRootEntityName "CBM_MotorPool"
+   m_sFactionKey "FFA"
+   m_iCrewSize 0
+  }
+ }
+ coords 2250 23 6900
+}
+GenericEntity CBM_DeckSea : "{43D3EDF0599D456D}Prefabs/NS_SeaStateController.et" {
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_rSimulationMaterial "{505CF84D1B4E49EE}Materials/SeaStates/NS_SeaState0_Simulation.emat"
+   m_rSurfaceMaterial "{86AB4FF7DF144010}Materials/SeaStates/NS_SeaState0_Surface.emat"
+   m_bLiveMaterialTuning 1
+   m_iInitialCode 0
+  }
+ }
+ coords 600 25 8000
+}
+$grp Vehicle : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
+ CBM_Deck_Huey_01 {
+  coords 590.75 17.649 7934
+  angles 0 0.614 0
+ }
+ CBM_Deck_Huey_02 {
+  coords 609.25 17.649 7934
+  angles 0 0.614 0
+ }
+ CBM_Deck_Huey_03 {
+  coords 590.75 18.829 8044
+  angles 0 0.614 0
+ }
+ CBM_Deck_Huey_04 {
+  coords 590.75 19.043 8064
+  angles 0 0.614 0
+ }
+ CBM_Deck_Huey_05 {
+  coords 609.25 19.043 8064
+  angles 0 0.614 0
+ }
+ CBM_Deck_Huey_06 {
+  coords 590.75 19.247 8083
+  angles 0 0.614 0
+ }
+ CBM_Deck_Huey_07 {
+  coords 609.25 19.215 8080
+  angles 0 0.614 0
+ }
+}
+$grp Vehicle : "{7BD282AF716ED639}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_armed.et" {
+ CBM_Deck_Mi8_01 {
+  coords 594 17.845 7960
+  angles 0 0.614 0
+ }
+ CBM_Deck_Mi8_02 {
+  coords 594 18.145 7988
+  angles 0 0.614 0
+ }
+ CBM_Deck_Mi8_03 {
+  coords 594 18.446 8016
+  angles 0 0.614 0
+ }
+}
+Vehicle CBM_Boat : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide.et" {
+ components {
+  CBM_DeckHierarchyBoatDriveComponent "{ADE1A1DE5EA00050}" {
+   m_fStartDelaySeconds 3
+   m_fCruiseSpeed 3
+   m_fMultiplayerCheckSpeed 20
+   m_fMultiplayerCheckRudder -1
+   m_fMultiplayerCargoKick 4
+   m_fAcceleration 0.2
+   m_vOpenWaterMin 0 0 0
+   m_vOpenWaterMax 16000 0 16000
+  }
+  CBM_EngineAirIntakePointComponent "{ADE1A1DEF4000100}" {
+   m_vOffset 12.403 20.841 -26.52
+  }
+  CBM_HelmComponent "{ADE1A1DE00000110}" {
+   m_bPlayerHelm 0
+   m_bInfiniteFuel 1
+   m_fHandling 3
+  }
+  CBM_HullWaterEffectsComponent "{ADE1A1DE00000064}" {
+   m_bWakeEnabled 1
+   m_bFoamEnabled 1
+  }
+ }
+ coords 600 1.42 8000
+ {
+  GenericEntity CBM_MotorPool {
+   components {
+    Hierarchy "{D8C3428A0D1D4C32}" {
+    }
+    VDEP_SpawnArenaConfigurationComponent "{D693496CD2E34396}" {
+     m_sArenaKey "adelaide-motorpool"
+     m_bUseOwnerPolylineAsOverallArea 0
+    }
+   }
+   {
+    MP_VehiclePadEntity CBM_DeckPad : "{AD8EE048F586C317}Prefabs/Authoring/MotorPool/MP_RespawningVehiclePad_Ground.et" {
+     coords -5 1.92 20
+     angles 0 0.618 0
+     m_bEnabled 1
+     m_sPadKey "adelaide-deck"
+     m_rVehiclePrefab "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et"
+    }
+    MP_WaterPadEntity CBM_WetDockPad : "{F831096074BD2A5E}Prefabs/Authoring/MotorPool/MP_RespawningVehiclePad_Water.et" {
+     coords -5 -1 -90
+     angles 0 180 0
+     m_bEnabled 1
+     m_sPadKey "adelaide-wet-dock"
+     m_rVehiclePrefab "{C012BB3488BEA0C2}Prefabs/Vehicles/Wheeled/BTR70/BTR70.et"
+     m_fWaterDepth 0.5
+    }
+   }
+  }
+  GenericEntity CBM_DeckSpawn : "{9F9A36669A7A4EEA}Prefabs/Spawning/CBM_HMASAdelaide_SpawnArea.et" {
+   coords 2 16.959 -4.926
+   angles 0 -90 -0.611
+  }
+  GenericEntity CBM_Tests : "{ADE1A1DE00000440}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Tests.et" {
+  }
+ }
+}
+GenericEntity CBM_Deck_Cargo : "{ADE1A1DE5CA10005}Prefabs/Testing/CBMC_DeckCargoContainer.et" {
+ coords 603 18.27 8051
+}
+SCR_LoadoutManager CBM_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 2250 23 6900
+}
+Vehicle CBM_Deck_M151 : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
+ coords 604 18.27 8000
+}

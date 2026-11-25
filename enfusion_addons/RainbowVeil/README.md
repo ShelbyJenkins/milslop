@@ -39,3 +39,7 @@ https://www.nasa.gov/nasa-brand-center/images-and-media/
 Tornadoes and their sound presets use TornadoAndEarthquake by Zwanidinho (Arma Public License).
 https://reforger.armaplatform.com/workshop/69E70AC1B8CCA0CB-TornadoAndEarthquake
 https://www.bohemia.net/community/licenses/arma-public-license
+
+LICENSE
+Community Code License
+<!-- Add the public terms URL here before publishing. -->

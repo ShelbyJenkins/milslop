@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{ADE1A1DEF6000030}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_Pod.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

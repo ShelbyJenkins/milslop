@@ -1,0 +1,2472 @@
+GameEntity : "{CB11A17E00000080}Prefabs/Props/Lights/CBM_InteriorLights.et" {
+ ID "CB11A17E00000062"
+ components {
+  BaseLightManagerComponent "{CB11A17E00000061}" {
+   LightSlots {
+    SCR_LightSlot "{CB11A17E00001000}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{ADE1A1DE00000942}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_EntranceLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 6.3534 -105.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001001}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{ADE1A1DE00000942}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_EntranceLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 6.3534 -105.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001002}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{ADE1A1DE00000942}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_EntranceLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 6.4555 -96.4979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001003}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{ADE1A1DE00000942}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_EntranceLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 6.4555 -96.4979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001004}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 6.5575 -86.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001005}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 6.5575 -86.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001006}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 6.6596 -77.4979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001007}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 6.6596 -77.4979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001008}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 6.7616 -67.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001009}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 6.7616 -67.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000100A}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 6.8636 -58.4979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000100B}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 6.8636 -58.4979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000100C}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 6.9657 -48.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000100D}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 6.9657 -48.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000100E}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 7.0677 -39.4979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000100F}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 7.0677 -39.4979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001010}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 7.1697 -29.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001011}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 7.1697 -29.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001012}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 7.2718 -20.4979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001013}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 7.2718 -20.4979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001014}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 7.3738 -10.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001015}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 7.3738 -10.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001016}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 7.4758 -1.4979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001017}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 7.4758 -1.4979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001018}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 7.5779 8.0021
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001019}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 7.5779 8.0021
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000101A}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 7.6799 17.5021
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000101B}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 7.6799 17.5021
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000101C}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 7.782 27.0021
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000101D}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 7.782 27.0021
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000101E}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 7.884 36.5021
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000101F}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 7.884 36.5021
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001020}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 7.9844 45.8521
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001021}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 7.9844 45.8521
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001022}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 8.0848 55.2021
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001023}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 8.0848 55.2021
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001024}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 8.1869 64.7021
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001025}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 8.1869 64.7021
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001026}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 8.2889 74.2021
+      Angles -89.3887 0 0
+     }
+     LightRadiusOverride 9.5
+    }
+    SCR_LightSlot "{CB11A17E00001027}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 8.2889 74.2021
+      Angles -89.3887 0 0
+     }
+     LightRadiusOverride 9.5
+    }
+    SCR_LightSlot "{CB11A17E00001028}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -9.8 15.5318 -97.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001029}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 9.8 15.5209 -97.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000102A}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -9.8 15.5958 -91.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000102B}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 9.8 15.5957 -91.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000102C}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -9.8 15.6823 -83.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000102D}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 9.8 15.6815 -83.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000102E}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{ADE1A1DE00000942}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_EntranceLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 15.1183 -76.0729
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000102F}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{ADE1A1DE00000942}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_EntranceLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 15.1165 -76.0729
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001030}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 15.2024 -68.2229
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001031}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 15.1997 -68.2229
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001032}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 15.2865 -60.3729
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001033}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 15.2829 -60.3729
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001034}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 15.3693 -52.5229
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001035}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 15.3661 -52.5229
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001036}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 15.4535 -44.6729
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001037}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 15.4493 -44.6729
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001038}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 15.5377 -36.8229
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001039}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 15.5325 -36.8229
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000103A}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 15.6218 -28.9729
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000103B}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 15.6156 -28.9729
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000103C}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 15.706 -21.1229
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000103D}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 15.6988 -21.1229
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000103E}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 15.7902 -13.2729
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000103F}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 15.782 -13.2729
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001040}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 15.8744 -5.4229
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001041}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 15.8652 -5.4229
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001042}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 15.9585 2.4271
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001043}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 15.9484 2.4271
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001044}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 16.0427 10.2771
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001045}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 16.0316 10.2771
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001046}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 16.1269 18.1271
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001047}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 16.1147 18.1271
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001048}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 16.2111 25.9771
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001049}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 16.1979 25.9771
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000104A}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 16.2953 33.8271
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000104B}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 14.7 16.2541 33.8271
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000104C}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 16.3796 41.6771
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000104D}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 14.7 16.3384 41.6771
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000104E}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 16.4639 49.5271
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000104F}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 16.449 49.5271
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001050}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 16.5482 57.3771
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001051}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 16.5362 57.3771
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001052}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 16.6326 65.2271
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001053}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 16.6235 65.2271
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001054}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 16.7169 73.0771
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001055}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPrefab "{3A57878B37E942D8}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_LowerDeckLight.et"
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 16.7107 73.0771
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00001056}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightType Head
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -14.2 13.4539 -9.9979
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000940}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_BayLight.et"
+    }
+    SCR_LightSlot "{CB11A17E00001057}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightType Head
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -14.2 13.3774 -7.9979
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000940}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_BayLight.et"
+    }
+    SCR_LightSlot "{CB11A17E00001058}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightType Head
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -14.2 13.5346 -3.9979
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000940}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_BayLight.et"
+    }
+    SCR_LightSlot "{CB11A17E00001059}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightType Head
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 14.2 13.3394 -71.9979
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000940}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_BayLight.et"
+    }
+    SCR_LightSlot "{CB11A17E0000105A}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightType Head
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 14.2 13.3388 -67.9979
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000940}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_BayLight.et"
+    }
+    SCR_LightSlot "{CB11A17E0000105B}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightType Head
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 14.2 13.3597 -63.9979
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000940}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_BayLight.et"
+    }
+    SCR_LightSlot "{CB11A17E00006000}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightType Rear
+     LightState 0
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -14.2 13.4539 -9.9979
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000945}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_BayLight_Night.et"
+    }
+    SCR_LightSlot "{CB11A17E00006001}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightType Rear
+     LightState 0
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -14.2 13.3774 -7.9979
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000945}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_BayLight_Night.et"
+    }
+    SCR_LightSlot "{CB11A17E00006002}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightType Rear
+     LightState 0
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -14.2 13.5346 -3.9979
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000945}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_BayLight_Night.et"
+    }
+    SCR_LightSlot "{CB11A17E00006003}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightType Rear
+     LightState 0
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 14.2 13.3394 -71.9979
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000945}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_BayLight_Night.et"
+    }
+    SCR_LightSlot "{CB11A17E00006004}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightType Rear
+     LightState 0
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 14.2 13.3388 -67.9979
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000945}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_BayLight_Night.et"
+    }
+    SCR_LightSlot "{CB11A17E00006005}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightType Rear
+     LightState 0
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 14.2 13.3597 -63.9979
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000945}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_BayLight_Night.et"
+    }
+    SCR_LightSlot "{CB11A17E00006006}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightType Head
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 12.35 19.1655 -50.0979
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000943}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_RoomLight.et"
+    }
+    SCR_LightSlot "{CB11A17E00006007}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightType Rear
+     LightState 0
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 12.35 19.1655 -50.0979
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000944}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_RoomLight_Night.et"
+    }
+    SCR_LightSlot "{CB11A17E0000105C}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -13 7.9323 41.0021
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000941}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_RampLight.et"
+     LightRadiusOverride 8
+    }
+    SCR_LightSlot "{CB11A17E0000105D}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -13 9.4558 44.0021
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000941}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_RampLight.et"
+     LightRadiusOverride 8.5
+    }
+    SCR_LightSlot "{CB11A17E0000105E}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -13 16.4448 47.0021
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000941}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_RampLight.et"
+    }
+    SCR_LightSlot "{CB11A17E0000105F}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -13 16.4772 50.0021
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000941}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_RampLight.et"
+    }
+    SCR_LightSlot "{CB11A17E00001060}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -13 16.5096 53.0021
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000941}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_RampLight.et"
+    }
+    SCR_LightSlot "{CB11A17E00001061}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -13 16.542 56.0021
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000941}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_RampLight.et"
+    }
+    SCR_LightSlot "{CB11A17E00001062}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -13 16.5744 59.0021
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000941}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_RampLight.et"
+    }
+    SCR_LightSlot "{CB11A17E00001063}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -13 16.6068 62.0021
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000941}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_RampLight.et"
+    }
+    SCR_LightSlot "{CB11A17E00001064}" : "{CB11A17E00000012}Configs/Lights/CBM_IndustrialWallLight.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -13 16.6391 65.0021
+      Angles -89.3887 0 0
+     }
+     LightPrefab "{ADE1A1DE00000941}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_RampLight.et"
+    }
+    SCR_LightSlot "{CB11A17E00004000}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 6.3534 -105.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004005}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 6.5575 -86.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004008}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 6.7616 -67.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000400D}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 6.9657 -48.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004010}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 7.1697 -29.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004015}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 7.3738 -10.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004018}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 7.5779 8.0021
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000401D}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 7.782 27.0021
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004020}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 7.9844 45.8521
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004025}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 8.1869 64.7021
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004028}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -9.8 15.5318 -97.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000402D}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 9.8 15.6815 -83.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004030}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 15.2024 -68.2229
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004035}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 15.3661 -52.5229
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004038}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 15.5377 -36.8229
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000403D}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 15.6988 -21.1229
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004040}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 15.8744 -5.4229
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004045}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 16.0316 10.2771
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004048}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 16.2111 25.9771
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000404D}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 14.7 16.3384 41.6771
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004050}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -5 16.5482 57.3771
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004055}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 5 16.7107 73.0771
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004057}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -14.2 13.3774 -7.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000405A}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset 14.2 13.3388 -67.9979
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E0000405E}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -13 16.4448 47.0021
+      Angles -89.3887 0 0
+     }
+    }
+    SCR_LightSlot "{CB11A17E00004062}" : "{CB11A17E00000031}Configs/Lights/CBM_IndustrialWallLight_Emergency.conf" {
+     LightPositionInfo EntitySlotInfo "{CB11A17E00000013}" {
+      Offset -13 16.5744 59.0021
+      Angles -89.3887 0 0
+     }
+    }
+   }
+   EmissiveSurfaceSlots {
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_01 {
+     Offset -5 6.5534 -106
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002000}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005000}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_01 {
+     Offset 5 6.5534 -106
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002001}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_02 {
+     Offset -5 6.6555 -96.5
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002002}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_02 {
+     Offset 5 6.6555 -96.5
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002003}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_03 {
+     Offset -5 6.7575 -87
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002004}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_03 {
+     Offset 5 6.7575 -87
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002005}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005005}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_04 {
+     Offset -5 6.8595 -77.5
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002006}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_04 {
+     Offset 5 6.8595 -77.5
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002007}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_05 {
+     Offset -5 6.9616 -68
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002008}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005008}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_05 {
+     Offset 5 6.9616 -68
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002009}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_06 {
+     Offset -5 7.0636 -58.5
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000200A}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_06 {
+     Offset 5 7.0636 -58.5
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000200B}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_07 {
+     Offset -5 7.1657 -49
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000200C}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_07 {
+     Offset 5 7.1657 -49
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000200D}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E0000500D}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_08 {
+     Offset -5 7.2677 -39.5
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000200E}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_08 {
+     Offset 5 7.2677 -39.5
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000200F}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_09 {
+     Offset -5 7.3697 -30
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002010}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005010}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_09 {
+     Offset 5 7.3697 -30
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002011}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_10 {
+     Offset -5 7.4718 -20.5
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002012}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_10 {
+     Offset 5 7.4718 -20.5
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002013}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_11 {
+     Offset -5 7.5738 -11
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002014}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_11 {
+     Offset 5 7.5738 -11
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002015}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005015}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_12 {
+     Offset -5 7.6758 -1.5
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002016}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_12 {
+     Offset 5 7.6758 -1.5
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002017}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_13 {
+     Offset -5 7.7779 8
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002018}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005018}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_13 {
+     Offset 5 7.7779 8
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002019}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_14 {
+     Offset -5 7.8799 17.5
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000201A}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_14 {
+     Offset 5 7.8799 17.5
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000201B}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_15 {
+     Offset -5 7.982 27
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000201C}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_15 {
+     Offset 5 7.9819 27
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000201D}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E0000501D}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_16 {
+     Offset -5 8.084 36.5
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000201E}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_16 {
+     Offset 5 8.084 36.5
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000201F}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_17 {
+     Offset -5 8.1844 45.85
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002020}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005020}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_17 {
+     Offset 5 8.1844 45.85
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002021}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_18 {
+     Offset -5 8.2848 55.2
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002022}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_18 {
+     Offset 5 8.2848 55.2
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002023}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_19 {
+     Offset -5 8.3869 64.7
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002024}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_19 {
+     Offset 5 8.3869 64.7
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002025}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005025}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Port_20 {
+     Offset -5 8.4889 74.2
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002026}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Vehicle_Starboard_20 {
+     Offset 5 8.4889 74.2
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002027}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_01 {
+     Offset -9.8 15.7317 -98
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002028}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005028}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_01 {
+     Offset 9.8 15.7209 -98
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002029}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_02 {
+     Offset -9.8 15.7958 -92
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000202A}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_02 {
+     Offset 9.8 15.7957 -92
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000202B}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_03 {
+     Offset -9.8 15.8823 -84
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000202C}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_03 {
+     Offset 9.8 15.8815 -84
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000202D}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E0000502D}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_04 {
+     Offset -5 15.3183 -76.075
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000202E}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_04 {
+     Offset 5 15.3165 -76.075
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000202F}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_05 {
+     Offset -5 15.4024 -68.225
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002030}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005030}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_05 {
+     Offset 5 15.3997 -68.225
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002031}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_06 {
+     Offset -5 15.4865 -60.375
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002032}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_06 {
+     Offset 5 15.4829 -60.375
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002033}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_07 {
+     Offset -5 15.5693 -52.525
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002034}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_07 {
+     Offset 5 15.5661 -52.525
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002035}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005035}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_08 {
+     Offset -5 15.6535 -44.675
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002036}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_08 {
+     Offset 5 15.6493 -44.675
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002037}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_09 {
+     Offset -5 15.7377 -36.825
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002038}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005038}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_09 {
+     Offset 5 15.7325 -36.825
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002039}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_10 {
+     Offset -5 15.8218 -28.975
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000203A}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_10 {
+     Offset 5 15.8156 -28.975
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000203B}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_11 {
+     Offset -5 15.906 -21.125
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000203C}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_11 {
+     Offset 5 15.8988 -21.125
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000203D}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E0000503D}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_12 {
+     Offset -5 15.9902 -13.275
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000203E}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_12 {
+     Offset 5 15.982 -13.275
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000203F}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_13 {
+     Offset -5 16.0744 -5.425
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002040}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005040}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_13 {
+     Offset 5 16.0652 -5.425
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002041}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_14 {
+     Offset -5 16.1585 2.425
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002042}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_14 {
+     Offset 5 16.1484 2.425
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002043}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_15 {
+     Offset -5 16.2427 10.275
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002044}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_15 {
+     Offset 5 16.2316 10.275
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002045}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005045}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_16 {
+     Offset -5 16.3269 18.125
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002046}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_16 {
+     Offset 5 16.3147 18.125
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002047}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_17 {
+     Offset -5 16.4111 25.975
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002048}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005048}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_17 {
+     Offset 5 16.3979 25.975
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002049}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_18 {
+     Offset -5 16.4953 33.825
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000204A}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_18 {
+     Offset 14.7 16.4541 33.825
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000204B}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_19 {
+     Offset -5 16.5796 41.675
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000204C}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_19 {
+     Offset 14.7 16.5384 41.675
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000204D}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E0000504D}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_20 {
+     Offset -5 16.6639 49.525
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000204E}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_20 {
+     Offset 5 16.649 49.525
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000204F}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_21 {
+     Offset -5 16.7483 57.375
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002050}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005050}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_21 {
+     Offset 5 16.7362 57.375
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002051}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_22 {
+     Offset -5 16.8326 65.225
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002052}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_22 {
+     Offset 5 16.8235 65.225
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002053}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Port_23 {
+     Offset -5 16.9169 73.075
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002054}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Hangar_Starboard_23 {
+     Offset 5 16.9107 73.075
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002055}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005055}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Launch_Port_01 {
+     Offset -14.2 13.6539 -10
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x18 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00006010}" {
+       ForLightType 16
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.823 0.131 0.106 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00002056}" {
+       ForLightType 8
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Launch_Port_02 {
+     Offset -14.2 13.5774 -8
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x218 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00006011}" {
+       ForLightType 16
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.823 0.131 0.106 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00002057}" {
+       ForLightType 8
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005057}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Launch_Port_03 {
+     Offset -14.2 13.7346 -4
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x18 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00006012}" {
+       ForLightType 16
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.823 0.131 0.106 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00002058}" {
+       ForLightType 8
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Launch_Starboard_01 {
+     Offset 14.2 13.5394 -72
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x18 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00006013}" {
+       ForLightType 16
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.823 0.131 0.106 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00002059}" {
+       ForLightType 8
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Launch_Starboard_02 {
+     Offset 14.2 13.5388 -68
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x218 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00006014}" {
+       ForLightType 16
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.823 0.131 0.106 1
+      }
+      SurfaceLightConfigItem "{CB11A17E0000205A}" {
+       ForLightType 8
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E0000505A}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Launch_Starboard_03 {
+     Offset 14.2 13.5597 -64
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x18 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00006015}" {
+       ForLightType 16
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.823 0.131 0.106 1
+      }
+      SurfaceLightConfigItem "{CB11A17E0000205B}" {
+       ForLightType 8
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_IslandAft_01 {
+     Offset 12.35 19.3655 -50.1
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x18 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00006016}" {
+       ForLightType 8
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00006017}" {
+       ForLightType 16
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.823 0.131 0.106 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Ramp_01 {
+     Offset -13 8.1323 41
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000205C}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Ramp_02 {
+     Offset -13 9.6558 44
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000205D}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Ramp_03 {
+     Offset -13 16.6448 47
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000205E}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E0000505E}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Ramp_04 {
+     Offset -13 16.6772 50
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E0000205F}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Ramp_05 {
+     Offset -13 16.7096 53
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002060}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Ramp_06 {
+     Offset -13 16.742 56
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002061}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Ramp_07 {
+     Offset -13 16.7744 59
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x600 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002062}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+      SurfaceLightConfigItem "{CB11A17E00005062}" {
+       ForLightType 512
+       EmissiveMultiplier 1
+       EmissiveColorTint 0.04 0.001 0.0005 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Ramp_08 {
+     Offset -13 16.8068 62
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002063}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+    EmissiveLightSurfaceSlot Interior_Ramp_09 {
+     Offset -13 16.8392 65
+     Angles -89.3887 0 0
+     Prefab "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et"
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{CB11A17E00002064}" {
+       ForLightType 1024
+       EmissiveMultiplier 1
+       EmissiveColorTint 1 0.88 0.72 1
+      }
+     }
+    }
+   }
+  }
+ }
+}

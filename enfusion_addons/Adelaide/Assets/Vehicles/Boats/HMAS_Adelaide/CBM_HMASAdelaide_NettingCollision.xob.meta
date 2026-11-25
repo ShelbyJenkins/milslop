@@ -1,0 +1,42 @@
+MetaFileClass {
+ Name "{ADE1A1DE0000001B}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_NettingCollision.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{ADE1A1DE0000001C}" {
+     SourceMaterial "CBM_BoundsAnchor"
+     AssignedMaterial "{ADE1A1DE00000010}Assets/Vehicles/Boats/Core/CBM_BoundsAnchor.emat"
+    }
+   }
+   MeshParams {
+    MeshParam CBM_HMASAdelaide_NettingCollision {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_deck_netting {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{1950188BB10D20EA}Common/Materials/Game/Metal/metal_5mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{ADE1A1DE0000001D}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Enfusion Blender Tools"
+   ApplicationName "Enfusion Blender FBX Exporter - Validaton: Permissive"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

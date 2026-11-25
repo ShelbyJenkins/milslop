@@ -1,0 +1,5 @@
+LightEntity : "{ADE1A1DE00000940}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_BayLight.et" {
+ ID "514ED7499ABC27FE"
+ Color 0.823 0.131 0.106 1
+ LV 6.1875
+}

@@ -1,0 +1,3558 @@
+MetaFileClass {
+ Name "{ADE1A1DE00000011}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Collision.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{ADE1A1DE00000012}" {
+     SourceMaterial "CBM_BoundsAnchor"
+     AssignedMaterial "{ADE1A1DE00000010}Assets/Vehicles/Boats/Core/CBM_BoundsAnchor.emat"
+    }
+   }
+   MeshParams {
+    MeshParam CBM_HMASAdelaide_Collision {
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_FG_Engine_01 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{0B9EB7B9C8DCC6A5}Common/Materials/Game/VehicleParts/engine.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_glass {
+     LayerPreset "VehicleFireView"
+     SurfaceProperties {
+      "{94B76D276C6A1DE3}Common/Materials/Game/Glass/glass_4mm_min.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_hull {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{ADE1A1DE00000660}Assets/Vehicles/Boats/Core/CBM_ShipArmor.gamemat"
+      "{3B84577B924A202E}Common/Materials/Game/Wood/wood_50mm.gamemat"
+      "{4D354EFA1F2688D2}Common/Materials/Game/asphalt_roof.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_keel_fore {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_keel_island_aft {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_keel_island_base {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_keel_island_bridge {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_keel_island_bridge_top {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_1_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_1_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_1_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_1_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_1_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_1_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_1_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_1_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_1_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_1_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_1_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_1_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_1_5a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_1_5b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_1_5c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_2_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_2_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_2_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_2_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_2_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_2_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_2_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_2_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_2_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_2_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_2_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_2_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_2_5a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_2_5b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_2_5c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_3_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_3_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_3_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_3_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_3_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_3_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_3_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_3_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_3_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_3_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_3_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_3_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_3_5a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_3_5b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_3_5c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_4_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_4_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_4_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_4_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_4_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_4_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_4_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_4_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_4_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_4_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_4_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_4_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_4_5a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_4_5b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_4_5c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_5_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_5_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_5_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_5_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_5_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_5_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_5_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_5_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_5_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_5_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_5_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_5_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_5_5a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_5_5b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_5_5c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_6_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_6_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_6_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_6_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_6_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_6_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_6_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_6_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_6_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_6_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_6_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_6_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_6_5a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_6_5b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_6_5c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_7_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_7_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_7_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_7_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_7_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_7_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_7_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_7_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_7_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_7_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_7_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_7_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_7_5a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_7_5b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_centre_7_5c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_deck_port_aft_1 {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_deck_port_aft_2 {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_deck_port_aft_3 {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_deck_port_aft_4 {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_deck_port_fore_1 {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_deck_port_fore_2 {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_deck_port_fore_3 {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_deck_port_fore_4 {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_deck_starboard_aft_1 {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_deck_starboard_fore_1 {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_deck_starboard_fore_2 {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_deck_starboard_fore_3 {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_deck_starboard_fore_4 {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_deck_starboard_fore_5 {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_deck_starboard_fore_6 {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_1_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_1_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_1_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_1_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_1_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_1_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_1_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_1_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_1_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_1_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_1_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_1_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_2_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_2_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_2_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_2_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_2_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_2_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_2_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_2_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_2_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_2_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_2_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_2_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_3_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_3_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_3_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_3_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_3_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_3_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_3_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_3_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_3_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_3_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_3_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_aft_3_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_1_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_1_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_1_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_1_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_1_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_1_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_1_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_1_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_1_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_1_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_1_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_1_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_2_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_2_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_2_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_2_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_2_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_2_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_2_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_2_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_2_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_2_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_2_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_bow_2_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_1_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_1_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_1_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_1_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_1_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_1_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_1_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_1_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_1_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_1_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_1_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_1_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_2_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_2_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_2_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_2_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_2_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_2_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_2_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_2_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_2_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_2_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_2_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_2_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_3_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_3_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_3_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_3_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_3_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_3_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_3_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_3_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_3_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_3_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_3_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_3_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_4_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_4_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_4_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_4_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_4_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_4_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_4_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_4_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_4_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_4_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_4_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_port_mid_4_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_1_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_1_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_1_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_1_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_1_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_1_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_1_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_1_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_1_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_1_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_1_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_1_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_2_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_2_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_2_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_2_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_2_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_2_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_2_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_2_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_2_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_2_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_2_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_2_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_3_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_3_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_3_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_3_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_3_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_3_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_3_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_3_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_3_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_3_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_3_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_aft_3_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_1_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_1_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_1_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_1_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_1_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_1_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_1_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_1_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_1_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_1_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_1_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_1_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_2_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_2_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_2_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_2_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_2_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_2_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_2_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_2_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_2_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_2_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_2_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_bow_2_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_1_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_1_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_1_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_1_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_1_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_1_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_1_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_1_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_1_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_1_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_1_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_1_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_2_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_2_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_2_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_2_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_2_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_2_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_2_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_2_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_2_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_2_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_2_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_2_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_3_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_3_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_3_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_3_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_3_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_3_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_3_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_3_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_3_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_3_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_3_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_3_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_4_1a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_4_1b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_4_1c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_4_2a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_4_2b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_4_2c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_4_3a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_4_3b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_4_3c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_4_4a {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_4_4b {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCS_keel_starboard_mid_4_4c {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_high_1a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_high_1b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_high_1c {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_1b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_1c {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_1d {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_1e {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_1f {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_1g {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_1h {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_1i {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_2b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_2c {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_2d {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_2e {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_2f {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_2g {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_2h {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_2i {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_3b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_3c {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_3d {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_3f {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_3g {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_3h {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_3i {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_4h {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_low_4i {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_side_port_1a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_side_port_1b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_side_port_2a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_side_port_2b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_side_starboard_1a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_side_starboard_1b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_side_starboard_2a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_side_starboard_2b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_under_1a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_under_1b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_under_1c {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_under_2a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_under_2b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_under_2c {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_under_3a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_under_3b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_bow_under_3c {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_island {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_aft {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_fore {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_mid {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_recess {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_recess_top {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_stern_1b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_stern_1c {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_stern_1d {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_stern_2a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_stern_2b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_stern_2c {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_stern_2d {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_stern_3b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_stern_3c {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_stern_3d {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_stern_4a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_stern_4b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_stern_4c {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_stern_4d {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_wide_high {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_port_wide_low {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_aft {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_fore {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_mid {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_recess {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_recess_top {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_stern_1b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_stern_1c {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_stern_1d {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_stern_2a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_stern_2b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_stern_2c {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_stern_2d {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_stern_3a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_stern_3b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_stern_3c {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_stern_3d {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_stern_4a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_stern_4b {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_stern_4c {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_starboard_stern_4d {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_under_dock_1a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_under_dock_2a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_under_dock_3a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_under_dock_4a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_under_dock_5a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_under_dock_6a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_under_dock_7a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_side_under_dock_8a {
+     LayerPreset "BuildingNoNavmesh"
+     SurfaceProperties {
+      "{ADE1A1DE00000015}Assets/Vehicles/Boats/Core/CBM_Keel.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_hull_side {
+     LayerPreset "FireView"
+     SurfaceProperties {
+      "{ADE1A1DE00000660}Assets/Vehicles/Boats/Core/CBM_ShipArmor.gamemat"
+      "{3B84577B924A202E}Common/Materials/Game/Wood/wood_50mm.gamemat"
+      "{4D354EFA1F2688D2}Common/Materials/Game/asphalt_roof.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{ADE1A1DE00000013}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

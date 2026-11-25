@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "ADE1A1DE00000181"
+ components {
+  MeshObject "{ADE1A1DE00000182}" {
+   Object "{ED3105160BBCAB8B}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02_Stairs.xob"
+   CastFarShadow 0
+  }
+  RigidBody "{ADE1A1DE00000183}" {
+   Mass 1
+   ModelGeometry 1
+   SimState Collision
+   Static 0
+  }
+  Hierarchy "{ADE1A1DE00000184}" {
+  }
+ }
+}

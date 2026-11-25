@@ -1,0 +1,36 @@
+GenericEntity {
+ ID "CB0B580200000022"
+ components {
+  MeshObject "{CB0B580200000032}" {
+   Object "{CB0B580200000002}Assets/Vehicles/Boats/HMAS_Adelaide/ProbeVolumes/CBM_HMASAdelaide_HangarVolumes.xob"
+   CastShadow 0
+  }
+  Hierarchy "{CB0B580200000042}" {
+  }
+ }
+ {
+  GameEnvironmentProbeEntity CBM_EnvProbe_Hangar : "{79BB71A18DF7E99C}Prefabs/Vehicles/Core/Vehicle_Probe_base.et" {
+   ID "ADE1A1DE00000910"
+   coords 0 0 0
+   Priority 1
+   NearPlane 5
+   FarPlane 120
+   VisibleDistance 1000
+   InteriorProbe 1
+   ExtProbeDiffuseWeight 0.4
+   PriorityProbe 0
+   CaptureLights 1
+   LVReflectionBrightness -1.09
+   ReflectionColor 0.048 0.048 0.048 1
+   LVDiffuseBrightness -2
+   DiffuseColor 0.0588 0.0588 0.0588 1
+   EnableHDRModifications 0
+   TopColorEV 5
+   TopAngleMin 0
+   TopAngleLerp 1
+   BottomColorEV 2
+   BottomAngleMin 0
+   BottomAngleLerp 1
+  }
+ }
+}

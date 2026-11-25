@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{2EDA34CE70894363}Worlds/Testing/CBM_HMASAdelaide_DemoDeck/CBM_HMASAdelaide_DemoDeck.ent"
+ Configurations {
+  ENTResourceClass PC {}
+  ENTResourceClass HEADLESS : PC {}
+ }
+}

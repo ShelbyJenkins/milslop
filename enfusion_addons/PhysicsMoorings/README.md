@@ -37,3 +37,7 @@ metal steel texture by Sisters.seamless (CC0). The material was rebaked to the
 cleaned mesh.
 https://commons.wikimedia.org/wiki/File:Feuerverzinkte_Oberfl%C3%A4che.jpg
 https://commons.wikimedia.org/wiki/File:Light_grey_galvanized_slightly_scuffed_dirty_seamless_metal_steel_texture.jpg
+
+LICENSE
+Community Code License
+<!-- Add the public terms URL here before publishing. -->

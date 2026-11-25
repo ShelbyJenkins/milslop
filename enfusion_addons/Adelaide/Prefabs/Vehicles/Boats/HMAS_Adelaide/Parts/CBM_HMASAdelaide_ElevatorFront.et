@@ -1,0 +1,18 @@
+GenericEntity {
+ ID "ADE1A1DE00000141"
+ components {
+  MeshObject "{ADE1A1DE00000142}" {
+   Object "{2A927D95888D05C4}Assets/Vehicles/Naval/Adelaide/AdelaideForwardElevator.xob"
+   CastShadow 1
+   CastFarShadow 0
+  }
+  RigidBody "{ADE1A1DE00000143}" {
+   Mass 1
+   ModelGeometry 1
+   SimState Collision
+   Static 0
+  }
+  Hierarchy "{ADE1A1DE00000144}" {
+  }
+ }
+}

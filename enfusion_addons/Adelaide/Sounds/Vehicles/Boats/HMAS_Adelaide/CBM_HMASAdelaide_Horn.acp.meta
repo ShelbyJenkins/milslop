@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{ADE1A1DE00000631}Sounds/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Horn.acp"
+ Configurations {
+  AudioProjectResourceClass PC {
+  }
+  AudioProjectResourceClass XBOX_ONE : PC {
+  }
+  AudioProjectResourceClass XBOX_SERIES : PC {
+  }
+  AudioProjectResourceClass PS4 : PC {
+  }
+  AudioProjectResourceClass PS5 : PC {
+  }
+  AudioProjectResourceClass HEADLESS : PC {
+  }
+ }
+}

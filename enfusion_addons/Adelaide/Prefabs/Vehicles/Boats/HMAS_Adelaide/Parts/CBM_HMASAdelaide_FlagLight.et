@@ -1,0 +1,23 @@
+GameEntity : "{CB11A17E00000010}Prefabs/Props/Lights/CBM_IndustrialWallLight.et" {
+ ID "CB11A17E00000040"
+ {
+  LightEntity : "{8CAD466D49510CDF}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_03/LightPrefabs/LampStreet_E_03_light.et" {
+   ID "ADE1A1DEF1A6F001"
+   components {
+    RplComponent "{585699AC653DD54C}" {
+     Enabled 0
+    }
+   }
+   coords 0 0 0.189
+   angleX 0
+   Color 1 0.92 0.83 0
+   LV 8
+   Radius 10
+   SpotAngle 100
+   ShowSource 0
+   VolLightScale 1
+   VolLightIntensity 0.01
+   LensFlareScale 0.5
+  }
+ }
+}

@@ -26,3 +26,8 @@ Fishing Boat model and textures © Bohemia Interactive a.s., adapted for Montiqu
 Dieselpunk Compass by ChickenHatMan, licensed under CC BY 4.0, adapted for Montique.
 
 The adapted Arma 2 assets use the [Arma Public License](https://www.bohemia.net/community/licenses/arma-public-license).
+
+## License
+
+Montique's original work uses the Community Code License. The adapted assets credited above keep their own licenses.
+<!-- Add the public terms URL here before publishing. -->

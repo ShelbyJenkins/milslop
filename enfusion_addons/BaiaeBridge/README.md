@@ -24,3 +24,7 @@ REQUIREMENTS
 Arma Reforger, Physics Moorings and PhysicsRope (https://reforger.armaplatform.com/workshop/69156B5B321244C9).
 
 The source link is omitted because the GitHub repository is private.
+
+LICENSE
+Community Code License
+<!-- Add the public terms URL here before publishing. -->

@@ -1,0 +1,27 @@
+MatPBRMulti {
+ GlobalMCRMap "{7027A90E9B8E643B}Assets/Vehicles/Naval/Adelaide/data/adelaide_fittings_Material_BCR.edds"
+ MaskMap "{C5EA8EF5BD6D92E5}Assets/Vehicles/Naval/Adelaide/data/adelaide_fittings_Material_GLOBAL_MASK.edds"
+ VFXMap "{388D17341E9D87C9}Assets/Vehicles/Naval/Adelaide/data/adelaide_fittings_Material_VFX.edds"
+ GlobalNMOMap "{48FF129C42F936A5}Assets/Vehicles/Naval/Adelaide/data/adelaide_fittings_Material_NMO.edds"
+ Enabled_3 1
+ BCR_3 "{CF89BBD2398AE81A}Assets/_SharedData/Fabric/ST_Fabric_RoughAligned01_1m_BCR.edds"
+ NMO_3 "{F7510040E0FDBA84}Assets/_SharedData/Fabric/ST_Fabric_RoughAligned01_1m_NMO.edds"
+ UVTransform_3 MatUVTransform "{5A784B9AB2AB1320}" {
+  TilingU 15
+  TilingV 30
+ }
+ DetNormal_3 0
+ Enabled_2 1
+ BCR_2 "{5F54C1714DAA5E23}Assets/_SharedData/Plastic/ST_Plastic_Fine01_1m_BCR.edds"
+ NMO_2 "{678C7AE394DD0CBD}Assets/_SharedData/Plastic/ST_Plastic_Fine01_1m_NMO.edds"
+ UVTransform_2 MatUVTransform "{5A784B9B4EF573CD}" {
+  TilingU 5
+  TilingV 5
+ }
+ BCR_1 "{8EADB31D864DD0FC}Assets/_SharedData/Metal/ST_MetalBare_01_BCR.edds"
+ NMO_1 "{0470164F98BC8DD2}Assets/_SharedData/Metal/ST_MetalBare_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{5A784B9B3C28C048}" {
+  TilingU 10
+  TilingV 10
+ }
+}

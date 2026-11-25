@@ -62,5 +62,5 @@ remain aligned with the ladder.
 | Tags | ladder climbing ships props workbench |
 | Visibility | Public |
 | Version | 1.0.0 |
-| License | Pending author selection |
+| License | Custom: Community Code License ([license.txt](license.txt)) |
 | Change notes | Initial release with polyline ladder authoring, traditional and modern finishes, and support for moving ship prefabs. |

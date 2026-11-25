@@ -13,4 +13,5 @@ Requires Surface Text for the painted stripes and arrows.
 
 The GitHub source link is omitted because the repository is private.
 
-<!-- Add the author-selected license and its public terms before publishing. -->
+Licensed under the Community Code License.
+<!-- Add the public terms URL here before publishing. -->

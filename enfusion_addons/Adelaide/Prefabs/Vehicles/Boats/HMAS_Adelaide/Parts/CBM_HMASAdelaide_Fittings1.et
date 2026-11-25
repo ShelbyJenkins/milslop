@@ -1,0 +1,13 @@
+GenericEntity : "{53A99461B277506E}Prefabs/Structures/Military/Vessel/VesselHMAS_Adelaide_01/VessleHMAS_Adelaide_01_Fittings_01.et" {
+ ID "5111E74D4E7A8DB6"
+ components {
+  MeshObject "{5111E74D5E891458}" {
+   CastFarShadow 0
+  }
+  RigidBody "{5111E74C06F5C1E1}" {
+   Mass 1
+   SimState Collision
+   Static 0
+  }
+ }
+}

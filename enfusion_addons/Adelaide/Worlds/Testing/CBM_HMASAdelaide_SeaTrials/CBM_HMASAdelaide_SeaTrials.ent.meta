@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{ADE1A1DE5EA00010}Worlds/Testing/CBM_HMASAdelaide_SeaTrials/CBM_HMASAdelaide_SeaTrials.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

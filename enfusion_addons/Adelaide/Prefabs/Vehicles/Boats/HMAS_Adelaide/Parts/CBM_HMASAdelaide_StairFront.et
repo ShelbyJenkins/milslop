@@ -1,0 +1,11 @@
+StaticModelEntity : "{D2D7B4DDC43D80DA}Prefabs/Structures/Military/Houses/GuardTower_USSR_01/BuildingAddons/GuardTower_USSR_01_stairs_green.et" {
+ ID "ADE1A1DE00000189"
+ components {
+  MeshObject "{547A8804AA50F719}" {
+   CastFarShadow 0
+  }
+  CBM_SlotScaleComponent "{ADE1A1DE0000018A}" {
+  }
+ }
+ scale 1.434
+}

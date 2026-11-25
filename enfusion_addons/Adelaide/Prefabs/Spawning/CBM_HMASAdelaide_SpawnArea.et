@@ -1,0 +1,26 @@
+GenericEntity : "{C8629B0F1CF34822}Prefabs/Spawning/CBM_SpawnArea.et" {
+ {
+  CBM_SpawnGroupEntity CBM_SpawnGroup {
+   ID "FCA162B367BA4CE1"
+   {
+    VDEP_TeamSpawnRegionEntity CBM_SpawnZone {
+     ID "C9BF8FB54E2A47DE"
+     Points {
+      ShapePoint "{FB63AFBE909A4DC3}" {
+       Position -3 0 -4
+      }
+      ShapePoint "{818EC3787F704A0A}" {
+       Position 3 0 -4
+      }
+      ShapePoint "{22A3A32CB1074FA6}" {
+       Position 3 0 4
+      }
+      ShapePoint "{9A03200CB3924C70}" {
+       Position -3 0 4
+      }
+     }
+    }
+   }
+  }
+ }
+}

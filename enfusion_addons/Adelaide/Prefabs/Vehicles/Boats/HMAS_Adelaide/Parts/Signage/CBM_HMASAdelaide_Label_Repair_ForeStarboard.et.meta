@@ -1,0 +1,11 @@
+MetaFileClass {
+ Name "{8098A4C6975248FE}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/Signage/CBM_HMASAdelaide_Label_Repair_ForeStarboard.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass XBOX_ONE : PC {}
+  EntityTemplateResourceClass XBOX_SERIES : PC {}
+  EntityTemplateResourceClass PS4 : PC {}
+  EntityTemplateResourceClass PS5 : PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

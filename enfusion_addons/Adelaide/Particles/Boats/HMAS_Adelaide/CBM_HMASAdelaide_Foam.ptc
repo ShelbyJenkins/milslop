@@ -1,0 +1,48 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef foam {
+   ShapeType Box
+   ShapeSize 22.2 150 0.4
+   ConeAngle 360 0 1
+   MaxNum 500
+   BirthRate 1.25
+   BirthRateRND 0.1
+   BirthRateVel 0.05
+   Offset 0 -100 -1.5
+   LodMin 0
+   LodMax 2
+   Material "{ADE1A1DEF6000009}Particles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Foam.emat"
+   Prefab "{CBF0A00000000001}Prefabs/Testing/CBM_FoamValidation.et"
+   SizeMultiplier 111
+   SizeRND 22
+   BillboardingType None
+   AngularFadeOutEnd 0.1
+   VelAngle 0
+   FlipU Random
+   Velocity 0
+   VelocityRND 0
+   AirResistance 0
+   AirResistanceRND 0.236
+   GravityMultiply 0
+   GravityMultiplyRND 0
+   Lifetime 45
+   LifetimeRND 21.2
+   Color {
+    0 1 1 1 1 0 0 0
+   }
+   Alpha {
+    0 0.0574 0.0168 0.1728 1 0
+   }
+   Size {
+    0 0.0552 1 1
+   }
+   EmittingTime 1
+   Repeat 1
+  }
+ }
+ MinFPS 30
+ LightOffset 0 3 0
+ LightClipEV -16
+ LightRadius 30
+}

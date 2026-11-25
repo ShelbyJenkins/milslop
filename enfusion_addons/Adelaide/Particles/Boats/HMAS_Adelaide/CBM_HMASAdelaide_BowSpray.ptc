@@ -1,0 +1,93 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef sheet {
+   ShapeType Ellipse
+   ShapeSize 2.42 2.42 6.05
+   ConeAngle 360 0 11
+   MaxNum 333
+   BirthRate 0.1
+   BirthRateRND 1
+   BirthRateVel 1
+   LodMin 0
+   LodMax 1
+   Material "{ADE1A1DEF6000008}Particles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_BowSpray.emat"
+   StretchMultiplier 1
+   SizeMultiplier 4
+   SizeRND 17
+   RotMultiplier 0.288
+   RotRND 0.575
+   RandomRotDir 1
+   RandomAngle 1
+   FlipU Random
+   FlipV Random
+   Velocity 6
+   VelocityRND 6
+   AirResistance 0.2
+   AirResistanceRND 0.575
+   ParentVelRelToAir 0
+   GravityMultiply 0.1
+   GravityMultiplyRND -0.2
+   AnimOnce 1
+   AnimFPS 24
+   LifetimeByAnim 0
+   Lifetime 3.48
+   LifetimeRND 1.74
+   Color {
+    0 0.0187 0.0425 0.0782 0.0931 0.8614 0.8875 0.9141 1 1 1 1
+   }
+   Alpha {
+    0 0.5748 0.0234 0.3103 0.1933 0.1242 1 0
+   }
+   Size {
+    0 0.6259 1 0.6921
+   }
+   EmittingTime 1
+   Repeat 1
+  }
+  EmitterDef sheet_3 {
+   ShapeType Ellipse
+   ShapeSize 2.42 2.42 6.05
+   ConeAngle 360 0 11
+   MaxNum 333
+   BirthRate 1
+   BirthRateRND 2
+   BirthRateVel 0.5
+   LodMin 0
+   LodMax 1
+   Material "{ADE1A1DEF6000009}Particles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Foam.emat"
+   StretchMultiplier 1
+   SizeMultiplier 3
+   SizeRND 2
+   RotMultiplier 22
+   RotRND 22
+   RandomRotDir 1
+   RandomAngle 1
+   FlipU Random
+   FlipV Random
+   Velocity 7
+   VelocityRND 6
+   AirResistance 0.2
+   AirResistanceRND 0.575
+   ParentVelRelToAir 0
+   GravityMultiply 0.1
+   GravityMultiplyRND -0.2
+   AnimOnce 1
+   AnimFPS 24
+   LifetimeByAnim 0
+   Lifetime 2
+   LifetimeRND 1
+   Color {
+    0 0.0187 0.0425 0.0782 0.0931 0.8614 0.8875 0.9141 1 1 1 1
+   }
+   Alpha {
+    0 0.5655 0.0216 0.301 0.1915 0.1149 1 0
+   }
+   Size {
+    0 0.5686 1 0.6921
+   }
+   EmittingTime 1
+   Repeat 1
+  }
+ }
+}

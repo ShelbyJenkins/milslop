@@ -29,3 +29,8 @@ Arma Reforger, Nobody's Sea, Physics Moorings, Motor Pool and VoroDeploy. For a 
 ## Credits
 
 The small anchor chain loop is adapted from chain movement by castlegardener. The large anchor loop is adapted from anchor raising, uploaded to Pixabay by freesound_community.
+
+## License
+
+Community Code License.
+<!-- Add the public terms URL here before publishing. -->

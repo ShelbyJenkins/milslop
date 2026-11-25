@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{E015272A2AC54A05}Missions/CBM_HMASAdelaide_FreeDrive.conf"
+ Configurations {
+  CONFResourceClass PC {}
+  CONFResourceClass HEADLESS : PC {}
+ }
+}

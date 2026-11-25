@@ -1,0 +1,16 @@
+GenericEntity : "{BE470960581C4B09}Prefabs/Components/Mooring/CBM_BoatAnchor_Large.et" {
+ ID "55E320216D21477F"
+ components {
+  PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+   m_fMaxLowerSpeed 0
+   m_fAnchorMass 12000
+   m_fSeabedDragMultiplier 22.25
+   m_fSurfaceSlack 2
+   m_fStiffness 10000000
+   m_fDamping 500000
+   m_fBreakStrain 0
+   m_fBreakTension 12500000
+   m_fDamageReferenceTension 2620000
+  }
+ }
+}

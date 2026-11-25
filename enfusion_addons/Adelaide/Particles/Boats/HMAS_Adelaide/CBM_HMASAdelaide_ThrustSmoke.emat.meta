@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{ADE1A1DEF600000A}Particles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_ThrustSmoke.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

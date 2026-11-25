@@ -1,0 +1,82 @@
+GenericEntity {
+ ID "E8C73B38D6D941E8"
+ components {
+  MeshObject "{9AB28FAB21464875}" {
+   Object "{A772ACE8A85DCC53}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_SternWalkway_Port.xob"
+  }
+  RigidBody "{B9A4405421A84AA3}" {
+   Mass 1
+   ModelGeometry 1
+   SimState Collision
+   Static 0
+  }
+  Hierarchy "{165B0A3EA76F4155}" {
+  }
+  SlotManagerComponent "{BD969D874768480C}" {
+   Slots {
+    EntitySlotInfo SternLadder_Port {
+     Offset -2.496 0 -0.5
+     Angles 0 -90 0
+     Prefab "{52BAF51DD9A04D8D}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_SternLadder.et"
+    }
+    EntitySlotInfo SternLampLight_Port_1 {
+     Offset 2.27479 0.91276 -0.90036
+     Angles -90 0 0
+     Prefab "{2F3E8C9D937B54F9}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_SternLampLight.et"
+    }
+    EntitySlotInfo SternLampLight_Port_2 {
+     Offset 0.01179 0.91276 -0.90036
+     Angles -90 0 0
+     Prefab "{2F3E8C9D937B54F9}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_SternLampLight.et"
+    }
+    EntitySlotInfo SternLampLight_Port_3 {
+     Offset -2.25121 0.91276 -0.90036
+     Angles -90 0 0
+     Prefab "{2F3E8C9D937B54F9}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_SternLampLight.et"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity SternRailing_Port_1 : "{0F08E8E8544A4232}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_SternRailing.et" {
+   ID "73C49CD7CFF999C0"
+   coords -0.0133 0.28736 -0.982
+   scale 0.763
+  }
+  GenericEntity SternRailing_Port_2 : "{0F08E8E8544A4232}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_SternRailing.et" {
+   ID "9DEA3C8D61A6B163"
+   coords -2.2763 0.28736 -0.982
+   scale 0.763
+  }
+  GenericEntity SternRailingPole_Port_1 : "{C99F10D306C5E7BD}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_SternRailingPole.et" {
+   ID "7F15E5C56CA6CA89"
+   coords 2.2508 -0.004 -0.982
+   scale 1.066
+  }
+  GenericEntity SternRailingPole_Port_2 : "{C99F10D306C5E7BD}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_SternRailingPole.et" {
+   ID "7AE076693229D54B"
+   coords -0.0122 -0.004 -0.982
+   scale 1.066
+  }
+  GenericEntity SternRailingPole_Port_3 : "{C99F10D306C5E7BD}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_SternRailingPole.et" {
+   ID "7DB4964B975D4B15"
+   coords -2.2752 -0.004 -0.982
+   scale 1.066
+  }
+  GenericEntity SternLamp_Port_1 : "{4DB652B52260D900}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_SternLamp.et" {
+   ID "5502BBE68553722E"
+   coords 2.27479 0.91276 -0.93136
+   scale 0.3
+  }
+  GenericEntity SternLamp_Port_2 : "{4DB652B52260D900}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_SternLamp.et" {
+   ID "1907578B11588967"
+   coords 0.01179 0.91276 -0.93136
+   scale 0.3
+  }
+  GenericEntity SternLamp_Port_3 : "{4DB652B52260D900}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_SternLamp.et" {
+   ID "406729B820282397"
+   coords -2.25121 0.91276 -0.93136
+   scale 0.3
+  }
+ }
+}

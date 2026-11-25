@@ -1,0 +1,351 @@
+AudioClass {
+ signals {
+  SignalClass "131085" {
+   id 131085
+   name "Impact volume"
+   tl 256 -176
+   res "{B26BB6E5ED9CF421}Sounds/_SharedData/Signals/Vehicles/Vehicles_Crashes_MomentumToVolume.sig"
+   inputsport {
+    1
+   }
+   outputsport {
+    2
+   }
+   inputvalues {
+    0
+   }
+   inputvaluesmin {
+    0
+   }
+   inputvaluesmax {
+    100000
+   }
+  }
+ }
+ sounds {
+  SoundClass "78857" : "{6EA6061900ECBF55}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Impact_base.conf" {
+   id 78857
+   name "SOUND_VEHICLE_IMPACT_FRONT"
+   version 5
+   tl 256 0
+   parent "{6EA6061900ECBF55}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Impact_base.conf"
+   ins {
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "131085:2" {
+       id 131085
+       port 2
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "77842:65" {
+       id 77842
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    2 0
+   }
+   outState 33803
+   outStatePort 18439
+  }
+  SoundClass "37897" : "{6EA6061900ECBF55}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Impact_base.conf" {
+   id 37897
+   name "SOUND_VEHICLE_IMPACT_SIDE"
+   version 5
+   tl 256 128
+   parent "{6EA6061900ECBF55}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Impact_base.conf"
+   ins {
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "131085:2" {
+       id 131085
+       port 2
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "77842:65" {
+       id 77842
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    2 0
+   }
+   outState 33803
+   outStatePort 18439
+  }
+  SoundClass "38921" : "{6EA6061900ECBF55}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Impact_base.conf" {
+   id 38921
+   name "SOUND_VEHICLE_IMPACT_TOP"
+   version 5
+   tl 256 256
+   parent "{6EA6061900ECBF55}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Impact_base.conf"
+   ins {
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "131085:2" {
+       id 131085
+       port 2
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "77842:65" {
+       id 77842
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    2 0
+   }
+   outState 33803
+   outStatePort 18439
+  }
+  SoundClass "39945" : "{6EA6061900ECBF55}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Impact_base.conf" {
+   id 39945
+   name "SOUND_VEHICLE_IMPACT_BOTTOM"
+   version 5
+   tl 256 384
+   parent "{6EA6061900ECBF55}Sounds/_SharedData/Configs/Sound/Vehicles/Sound_Vehicles_Impact_base.conf"
+   ins {
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "131085:2" {
+       id 131085
+       port 2
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "77842:65" {
+       id 77842
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    2 0
+   }
+   outState 33803
+   outStatePort 18439
+  }
+ }
+ mixers {
+  MixerClass "33803" {
+   id 33803
+   name "OutputState"
+   version 4
+   tl 576 128
+   res "{B764D803219C775E}Sounds/FinalMix.afm"
+   ins {
+    ConnectionsClass "con:18439" {
+     id 18439
+     links {
+      ConnectionClass "78857:65" {
+       id 78857
+       port 65
+      }
+      ConnectionClass "37897:65" {
+       id 37897
+       port 65
+      }
+      ConnectionClass "38921:65" {
+       id 38921
+       port 65
+      }
+      ConnectionClass "39945:65" {
+       id 39945
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    128 0
+   }
+   inputs {
+    "WPN_Handling" "WPN_Shots" "WPN_Explosions" "WNP_BulletHits" "CHAR" "ENV_AMB_2D" "VEH_Animations" "Impacts" "Dialog" "ENV_Doors" "VEH_Engine" "VEH_Tires" "VON" "SFX" "SFX_Reverb_OBSOLETE" "VON_Reverb_Small" "Dialog_Reverb" "Impacts_EXT" "ENV_AMB_3D" "WPN_SonicCracks" "CHAR_Gear" "PA" "SFX_Reverb_Exterior" "ENV_AMB_3D_Reverb_Exterior" "SFX_Direct" "SFX_Reverb_Small" "SFX_Reverb_Medium" "SFX_Reverb_Large" "WPN_Shots_Player" "Dialog_Reverb_Small" "Dialog_Reverb_Medium" "Dialog_Reverb_Large" "WPN_TravelingProjectile" "Dialog_Delay_Exterior" "SFX_Reverb_InCabin" "VON_Reverb_Medium" "VON_Reverb_Large"
+   }
+  }
+ }
+ shaders {
+  ShaderClass "77842" {
+   id 77842
+   name "Hull impact"
+   version 5
+   tl 0 128
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "36892:65" {
+       id 36892
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "6163:65" {
+       id 6163
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:2" {
+     id 2
+     links {
+      ConnectionClass "94229:65" {
+       id 94229
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "133124:65" {
+       id 133124
+       port 65
+      }
+      ConnectionClass "138244:65" {
+       id 138244
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+ }
+ amplitudes {
+  AmplitudeClass "6163" {
+   id 6163
+   name "Hull impact steep falloff"
+   version 5
+   tl 0 -128
+   curve Custom
+   innerRange 15
+   outerRange 400
+   AttenuationCurve {
+    CurvePoint "1" {
+     X 0
+     Y 1
+     Shape Linear
+    }
+    CurvePoint "2" {
+     X 15
+     Y 1
+     Shape Reciprocal
+     Modifier 0.07
+    }
+    CurvePoint "3" {
+     X 300
+     Y 0.01
+     Shape SCurve
+    }
+    CurvePoint "4" {
+     X 400
+     Y 0
+    }
+   }
+   varName "Vehicles_Impacts"
+   varResource "{A60F08955792B575}Sounds/_SharedData/Variables/GlobalVariables.conf"
+  }
+ }
+ frequency {
+  FrequencyClass "94229" : "{CA912C59A9267045}Sounds/_SharedData/Configs/Frequency/_SharedData/Frequency_Base.conf" {
+   id 94229
+   version 5
+   tl 0 -64
+   parent "{CA912C59A9267045}Sounds/_SharedData/Configs/Frequency/_SharedData/Frequency_Base.conf"
+  }
+ }
+ banks_local {
+  BankLocalClass "133124" {
+   id 133124
+   name "Metal hull impact"
+   version 7
+   tl -320 64
+   Volume 3
+   "Volume variance" 2
+   Pitch -6
+   "Pitch variance" 1
+   "Termination Fade Out" 150
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{DAFB3312E2B1A002}Sounds/Vehicles/_SharedData/Crashes/APC/Samples/Vehicles_Crash_APC_Body_Heavy_1.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{43E58A8BFF569192}Sounds/Vehicles/_SharedData/Crashes/APC/Samples/Vehicles_Crash_APC_Body_Heavy_2.wav"
+     Index 1
+    }
+    AudioBankSampleClass Sample {
+     Filename "{34EFE2030BF47EE2}Sounds/Vehicles/_SharedData/Crashes/APC/Samples/Vehicles_Crash_APC_Body_Heavy_3.wav"
+     Index 2
+    }
+   }
+  }
+  BankLocalClass "138244" {
+   id 138244
+   name "Metal hull decay"
+   version 7
+   tl -320 224
+   Volume -4
+   "Volume variance" 2
+   Pitch -6
+   "Pitch variance" 1
+   "Termination Fade Out" 150
+   Silence 100
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{9979DDF057CCD6F2}Sounds/Vehicles/_SharedData/Crashes/APC/Samples/Vehicles_Crash_APC_Decay_1.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{006764694A2BE762}Sounds/Vehicles/_SharedData/Crashes/APC/Samples/Vehicles_Crash_APC_Decay_2.wav"
+     Index 1
+    }
+    AudioBankSampleClass Sample {
+     Filename "{776D0CE1BE890812}Sounds/Vehicles/_SharedData/Crashes/APC/Samples/Vehicles_Crash_APC_Decay_3.wav"
+     Index 2
+    }
+   }
+  }
+ }
+ spatialities {
+  SpatialityClass "36892" {
+   id 36892
+   name "Impact position"
+   version 5
+   tl 0 -192
+   spatialFactor 1
+  }
+ }
+ version 2
+ sourcesLimit 4
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4791B5B9C61EC796}Assets/Vehicles/Naval/Adelaide/data/adelaide_fittings_Material.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

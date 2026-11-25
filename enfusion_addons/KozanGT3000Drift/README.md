@@ -11,4 +11,5 @@ Requires Kozan GT 3000 and Lift, Boost, Race.
 
 The source link is omitted because the GitHub repository is private.
 
-<!-- Add the author-selected license and its public terms before publishing. -->
+Licensed under the Community Code License.
+<!-- Add the public terms URL here before publishing. -->

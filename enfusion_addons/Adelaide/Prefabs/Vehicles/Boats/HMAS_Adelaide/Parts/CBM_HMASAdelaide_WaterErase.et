@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "B90F5EEDFAC24ED1"
+ components {
+  MeshObject "{DA5012C922A246CF}" {
+   Object "{BEDEFD02DBB64A02}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_WaterErase.xob"
+   CastShadow 0
+   CastFarShadow 0
+  }
+  Hierarchy "{1EAF0607E97B4BD9}" {
+  }
+ }
+}

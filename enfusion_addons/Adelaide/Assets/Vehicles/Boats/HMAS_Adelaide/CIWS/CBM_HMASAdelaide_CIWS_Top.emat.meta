@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{ADE1A1DECE000003}Assets/Vehicles/Boats/HMAS_Adelaide/CIWS/CBM_HMASAdelaide_CIWS_Top.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,8 @@
+Particle {
+ AlbedoMap "{8B9E0435A23DFE52}Particles/_Textures/Water_splash_02_BCA.edds"
+ NormalMap "{405090183DA33C98}Particles/_Textures/Water_splash_02_N.edds"
+ AlphaMul 0.07
+ SphereSizeMultiplier 1
+ OverdrawWater 1
+ NormalMapPower 0
+}

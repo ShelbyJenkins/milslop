@@ -1,0 +1,32 @@
+MetaFileClass {
+ Name "{BEDEFD02DBB64A02}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_WaterErase.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{D1728D7602BE46A1}" {
+     SourceMaterial "CBM_WaterErase_ADE1A1DE00000016"
+     AssignedMaterial "{ADE1A1DE00000016}Assets/Vehicles/Boats/Core/CBM_WaterErase.emat"
+    }
+   }
+   MeshParams {
+    MeshParam CBM_HMASAdelaide_WaterErase {
+    }
+   }
+   Common TXOCommonClass "{4E8A208AE634443C}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}
