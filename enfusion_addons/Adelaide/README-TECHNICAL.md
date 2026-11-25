@@ -381,7 +381,7 @@ Play from camera position disabled on initial spawn.
 
 ## Workshop listing
 
-- **Name** Catalina Boat Mixer: HMAS Adelaide
+- **Name** CBM: HMAS Adelaide
 - **Summary** Makes Worst Case Scenario's HMAS Adelaide driveable. Crew walk its decks under way, vehicles and helicopters ride the moving flight deck, and the captain works four anchors from the bridge. Its compartments flood and the wreck sinks to the seabed. Requires Catalina Boat Mixer, Surface Text, AutoTurretCore and HMAS Adelaide.
 - **Description** [Workshop draft](README.md)
 - **Tags** boat boats ship vehicle water naval navy carrier helicopter

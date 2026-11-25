@@ -42,7 +42,7 @@ No verified Workshop releases yet.
 - [ ] Publish after Nobody's Sea, Physics Moorings, Motor Pool and VoroDeploy, then verify the live listing.
   [Workshop draft](CatalinaBoatMixer/README-TECHNICAL.md#workshop-listing)
 
-### [Catalina Boat Mixer: HMAS Adelaide](Adelaide/README.md)
+### [CBM: HMAS Adelaide](Adelaide/README.md)
 
 **Remaining**
 

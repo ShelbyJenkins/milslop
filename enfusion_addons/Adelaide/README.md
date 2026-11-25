@@ -10,7 +10,7 @@ ON BOARD
 - Crew stand, walk and climb the stairs while the ship moves, and can spawn aboard.
 - Cars, trucks and helicopters ride the flight deck, hangars, vehicle deck and well dock, and drive or take off from them.
 - The well dock has water over its floor for launching boats.
-- 101 interior lamps light the decks and hangars, and switch to emergency lighting when the ship is wrecked.
+- 102 interior lamps light the decks and hangars, and switch to emergency lighting when the ship is wrecked.
 - Supply boxes on every level refill their wrenches and bandages.
 
 DAMAGE
