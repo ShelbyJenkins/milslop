@@ -7,5 +7,5 @@ The world uses the small flat base-game terrain.
 You spawn in the driver seat of `Coupe_Race`, the Kozan GT 3000 Drift's boost version.
 Edit its boost component to tune it; the [add-on README](../../../README.md)
 describes the drift boost. The
-[drift bench](../../../TestContent/Worlds/Testing/MS_SportsCoupeDriftBench/README.md) scores how the car drifts
+[drift bench](../../../TestContent/Worlds/Testing/AA_SportsCoupeDriftBench/README.md) scores how the car drifts
 as saved here.

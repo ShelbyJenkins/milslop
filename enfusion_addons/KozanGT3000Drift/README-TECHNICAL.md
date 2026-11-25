@@ -12,7 +12,7 @@ shifts and a first-drive hint. Game Master lists a Randomized prefab for each
 version in `Variants/`.
 
 The [test world](Worlds/Testing/MS_SportsCoupeTest/README.md) seats the driver
-in the boost car. The [drift bench](TestContent/Worlds/Testing/MS_SportsCoupeDriftBench/README.md)
+in the boost car. The [drift bench](TestContent/Worlds/Testing/AA_SportsCoupeDriftBench/README.md)
 scores its handling.
 
 In a standalone checkout, load the corresponding project and test world in
