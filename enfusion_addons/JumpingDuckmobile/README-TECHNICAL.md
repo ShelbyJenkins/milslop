@@ -50,11 +50,14 @@ open `Worlds/Testing/DKM_DuckmobileTest/DKM_DuckmobileTest.ent`.
 `Open-World-DKM_DuckmobileTest.cmd` opens the test world, which parks one of each
 beside a player spawn; the sea past the pad's edge has no bottom.
 
-The vehicles, parts and paint material adapt The Duckmobile MANW_2025 by
+## Asset credits
+
+The vehicles, parts and `DKM_DuckmobilePaint.emat` adapt [The Duckmobile MANW_2025](https://reforger.armaplatform.com/workshop/65DAF0F75569809D) by
 CypherStalker under the Arma Public License, reusing its meshes and prefabs with
 the changes above; the paint material starts from its yellow and the game
 materials reproduce paths its duck mesh embeds. This add-on is therefore published
 under the Arma Public License.
+No open licensing questions were recorded for the adapted Duckmobile paint material and parts.
 
 ## Release checks
 

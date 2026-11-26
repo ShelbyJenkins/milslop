@@ -5,8 +5,7 @@ The five versions of zboq0's Cessna 172 live in `Prefabs/Vehicles/Cessna172`.
 `ACS_Cessna172Armed_Base.et`. Game Master lists a randomized prefab for each
 version with its available stripe colors.
 
-`ACS_Cessna172_Engine.acp` lowers propeller gain with distance and gives the
-local pilot's engine loops higher priority. MotorPool supplies the Reforger
+MotorPool supplies the Reforger
 1.9 compatibility fixes for Propeller Flight Core. Tasty Wax supplies the smoke
 effects and AutoTurretCore identifies all five variants as aircraft.
 
@@ -102,14 +101,19 @@ swatch; after editing `ACS_CessnaSmoke.ptc`, run **TastyWax > Generate Static
 Color Smokes**. `Worlds/Testing/ACS_CessnaTest` parks the stock, unarmed and
 armed airplanes side by side.
 
+## Asset credits
+
 [Cessna 172](https://reforger.armaplatform.com/workshop/69BAEE0D439966FE) is by
 zboq0 under the [Arma Public License](https://www.bohemia.net/community/licenses/arma-public-license).
 `ACS_Cessna172_Base.et` removes obsolete wheel data and an unused sound
 reference for Reforger 1.9. `AA_Cessna172_CockpitPanel.et` updates the
-animation bindings and shows the combined fuel level of both tanks. The
-engine audio graph, revised control-surface animation and burgundy stripe
-mask also derive from the Workshop aircraft. This add-on is published under
+animation bindings and shows the combined fuel level of both tanks.
+`ACS_Cessna172_Engine.acp` lowers propeller gain with distance and gives the
+local pilot's engine loops higher priority. The revised control-surface animation
+and `ACS_Cessna172_Stripe_Mask.edds` also derive from the Workshop aircraft
+and its burgundy livery. This add-on is published under
 the APL. Propeller Flight Core by PandaMods is a dependency only.
+No open licensing questions were recorded for the Cessna engine graph or stripe mask.
 
 ## Workshop listing
 

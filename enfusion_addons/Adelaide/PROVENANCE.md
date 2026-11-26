@@ -49,8 +49,8 @@ The doors, fence and both fittings parts inherit the Workshop part prefabs throu
 merge collision into the moving ship. The Fence wrapper owns the independent
 visual sections.
 
-The files listed above stay under APL-SA. The rest of the add-on is original work
-under the Community Code License in [license.txt](license.txt).
+The files listed above stay under APL-SA. Adelaide's original work uses the
+[Community Code License](license.txt). The horn keeps its separate recording licence.
 
 ## References and other Adelaide implementations
 
@@ -71,11 +71,10 @@ propulsion and damage tuning are authored for CBM.
 ## HMAS Adelaide horn, a recording by Jeff Rice
 
 `CBM_HMASAdelaide_Horn.wav` is [Ferry boat horn](https://acousticatlas.org/item/2476)
-by Jeff Rice, recorded for the Western Soundscape Archive and published by The
-Acoustic Atlas under
-[CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/).
+by Jeff Rice, recorded for the Western Soundscape Archive. The project's review
+recorded the Acoustic Atlas licence as [CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/).
 The owner-supplied `aa0002476.wav` is trimmed and not otherwise edited.
-Required attribution:
+The review closed with the following attribution in the [Workshop description](README.md).
 
 **Ferry boat horn © 2011 Jeff Rice and the Western Soundscape Archive at the
 University of Utah J. Willard Marriott Library, http://westernsoundscape.org,
