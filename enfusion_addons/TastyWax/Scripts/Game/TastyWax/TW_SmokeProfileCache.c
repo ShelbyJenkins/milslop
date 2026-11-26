@@ -295,13 +295,6 @@ class TW_SmokeProfileCache
 		}
 
 		s_mProfiles.Insert(sourceParticleEffect, snapshot);
-		PrintFormat(
-			"TW_SMOKE_PROFILE event=setup_complete resource=%1 emitters=%2 birthRate=%3",
-			sourceParticleEffect,
-			snapshot.GetEmitterCount(),
-			snapshot.GetBirthRate(),
-			level: LogLevel.DEBUG
-		);
 		return snapshot;
 	}
 

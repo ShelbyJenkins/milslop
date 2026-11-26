@@ -32,8 +32,8 @@ each body stays where it was created, that it stands on the floor of the zone
 the service reported, and that no zone ends more than one body above or below
 its share. One body of slack covers the first spawns, which run while the
 service is still testing each zone's spots and can sample a hole or rubble on
-the ruins' upper levels. The `VDEP_SPAWN event=region_spots` lines list how
-many spots each zone kept.
+the ruins' upper levels. A `VDEP_SPAWN event=region_spots` warning identifies
+a zone with no usable spots.
 
 ## Change a case
 

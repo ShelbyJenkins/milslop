@@ -93,7 +93,7 @@ class RV_TornadoDirectorComponent : RV_RuntimeRuleComponent
 		if (GetGame())
 			GetGame().GetCallqueue().Remove(EvaluatePopulation);
 
-		ClearTornadoes(reason);
+		ClearTornadoes();
 		m_Containment = null;
 		m_iContainmentSerial = -1;
 	}
@@ -128,7 +128,7 @@ class RV_TornadoDirectorComponent : RV_RuntimeRuleComponent
 	override void OnDelete(IEntity owner)
 	{
 		// The director reports its own deletion reason when it clears funnels.
-		ClearTornadoes("director_deleted");
+		ClearTornadoes();
 		super.OnDelete(owner);
 	}
 
@@ -385,20 +385,16 @@ class RV_TornadoDirectorComponent : RV_RuntimeRuleComponent
 		return m_aVariantResources.GetRandomElement();
 	}
 
-	protected void ClearTornadoes(string reason)
+	protected void ClearTornadoes()
 	{
-		int cleared;
 		foreach (IEntity tornado : m_aTornadoes)
 		{
 			if (!tornado || tornado.IsDeleted())
 				continue;
 
 			SCR_EntityHelper.DeleteEntityAndChildren(tornado);
-			cleared++;
 		}
 
 		m_aTornadoes.Clear();
-		if (cleared > 0)
-			PrintFormat("RV_TORNADO event=cleared count=%1 reason=%2", cleared, reason, level: LogLevel.DEBUG);
 	}
 }

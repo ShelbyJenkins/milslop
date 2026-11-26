@@ -105,14 +105,6 @@ class TW_ColorSelectableSmokeGrenadeComponent : TW_ColorSelectableWeaponComponen
 			m_SmokeEmitter.StartEmission();
 		if (m_Owner)
 			ClearEventMask(m_Owner, EntityEvent.FRAME);
-
-		PrintFormat(
-			"TW_SMOKE_GRENADE event=smoke_started rgb30=%1,%2,%3",
-			m_iRedQuantized,
-			m_iGreenQuantized,
-			m_iBlueQuantized,
-			level: LogLevel.DEBUG
-		);
 	}
 
 }

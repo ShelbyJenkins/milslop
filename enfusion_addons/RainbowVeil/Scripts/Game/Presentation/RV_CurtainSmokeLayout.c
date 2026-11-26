@@ -712,7 +712,6 @@ class RV_CurtainSmokeAnchorLayout
 		if (!shape || !world)
 			return false;
 
-		int startedAt = System.GetTickCount();
 		RV_MatchedRainbowSmokeLayout layout = new RV_MatchedRainbowSmokeLayout();
 		if (!layout.Build(shape, configuredSpacing, configuredMaximum))
 		{
@@ -734,9 +733,6 @@ class RV_CurtainSmokeAnchorLayout
 			anchor.RainbowCycleDistance = cycleDistance;
 		}
 
-		PrintFormat("RV_CURTAIN_SMOKE event=rainbow_matched_layout boundaryLength=%1 walkingLength=%2 cellSize=%3 configuredSpacing=%4 levelSpacing=%5 cycleDistance=%6 selected=%7 elapsedMs=%8 snapshot=%9",
-			shape.GetBoundaryLength(), layout.WalkingLength, layout.CellSize, configuredSpacing, layout.LevelSpacing,
-			cycleDistance, outAnchors.Count(), System.GetTickCount() - startedAt, snapshotSerial, level: LogLevel.DEBUG);
 		if (configuredSpacing > 0 && layout.LevelSpacing > configuredSpacing)
 			PrintFormat("RV_CURTAIN_SMOKE event=rainbow_occurrence_limit limit=%1 configuredSpacing=%2 levelSpacing=%3 snapshot=%4",
 				configuredMaximum, configuredSpacing, layout.LevelSpacing, snapshotSerial, level: LogLevel.DEBUG);
@@ -796,9 +792,6 @@ class RV_CurtainSmokeAnchorLayout
 			}
 		}
 
-		if (edgeCount > 0)
-			PrintFormat("RV_CURTAIN_SMOKE event=corner_occurrences qualifyingCorners=%1 occurrences=%2 occurrencesPerCorner=1 minimumTurnDegrees=%3 snapshot=%4",
-				cornerAnchorCount, cornerAnchorCount, cornerMinimumTurnDegrees, snapshotSerial, level: LogLevel.DEBUG);
 
 		int requestedCount = requestedRegularCount + cornerAnchorCount;
 		int remaining = maximum - outAnchors.Count();

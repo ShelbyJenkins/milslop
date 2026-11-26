@@ -537,7 +537,6 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		IEntity padRoot = world.FindEntityByName(m_sPadRootEntityName);
 		if (!padRoot || padRoot.IsDeleted())
 		{
-			PrintFormat("MOTORPOOL_PADSPAWN event=inactive reason=no_pad_root padRoot=%1", m_sPadRootEntityName, level: LogLevel.DEBUG);
 			m_bRunning = false;
 			return;
 		}
@@ -952,8 +951,8 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 			result.m_Vehicle = record.m_Vehicle;
 			results.Insert(result);
 		}
-		PrintFormat("MOTORPOOL_PADSPAWN event=area_batch_finished area=%1 requested=%2 committed=%3 reason=%4",
-			areaKey, requests.Count(), results.Count(), failureReason, level: LogLevel.DEBUG);
+		if (!success)
+			PrintFormat("MOTORPOOL_PADSPAWN event=area_batch_finished area=%1 requested=%2 committed=%3 reason=%4", areaKey, requests.Count(), results.Count(), failureReason, level: LogLevel.DEBUG);
 		return success;
 	}
 
@@ -1096,8 +1095,6 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 				MP_VehicleActivity activity = ObserveActivity(record.m_Vehicle, record.m_bWaterPad);
 				if (!activity.IsInactive(m_iInactivitySeconds))
 					return MP_EPadRequestStatus.BUSY;
-				PrintFormat("MOTORPOOL_PADSPAWN event=pad_reclaimed pad=%1 serial=%2 occupied=%3",
-					record.m_sPadKey, record.m_iSerial, activity.HasLivingOccupants(), level: LogLevel.DEBUG);
 				ClearPadSet(record, true, true);
 			}
 		}
@@ -1229,12 +1226,6 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 			return false;
 		}
 
-		PrintFormat(
-			"MOTORPOOL_PADSPAWN event=round_started session=%1 pads=%2",
-			m_iLastSessionId,
-			m_aRecords.Count(),
-			level: LogLevel.DEBUG
-		);
 		return true;
 	}
 
@@ -1501,13 +1492,6 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 				reason = "inactive";
 			}
 
-			PrintFormat(
-				"MOTORPOOL_PADSPAWN event=pad_released pad=%1 serial=%2 reason=%3",
-				record.m_sPadKey,
-				record.m_iSerial,
-				reason,
-				level: LogLevel.DEBUG
-			);
 			ClearPadSet(record, reason == "inactive", true);
 		}
 		PruneAreaRecords();
@@ -1569,8 +1553,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 			return;
 		}
 		record.m_Respawn.OnRequested(reason);
-		if (TryRequestPadVehicle(record.m_sPadKey, teamKey: GetRespawnTeamKey(record)) == MP_EPadRequestStatus.ACCEPTED)
-			PrintFormat("MOTORPOOL_RESPAWN event=requested pad=%1 reason=%2", record.m_sPadKey, reason, level: LogLevel.DEBUG);
+		TryRequestPadVehicle(record.m_sPadKey, teamKey: GetRespawnTeamKey(record));
 	}
 
 	// The pad's own replacement policy governs these vehicles until handover.
@@ -1705,12 +1688,6 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		else if (!activity.IsInactive(m_iInactivitySeconds))
 			return;
 
-		PrintFormat(
-			"MOTORPOOL_PADSPAWN event=obstruction_removed pad=%1 vehicle=%2",
-			record.m_sPadKey,
-			vehicle,
-			level: LogLevel.DEBUG
-		);
 		if (record.m_Respawn && record.m_Vehicle == vehicle)
 			ClearPadSet(record, true, true);
 		else
@@ -2238,19 +2215,6 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		if (record.m_bStartEngine && record.m_PadEntity.GetSpawnMode() == MP_EVehicleSpawnMode.GROUND && record.m_bSeatingComplete)
 			RequestEngineStart(record.m_Vehicle, false);
 		GetGame().GetCallqueue().CallLater(ConfirmSpawn, ENGINE_RETRY_MS, false, record.m_sPadKey, record.m_iSerial, 1);
-
-		PrintFormat(
-			"MOTORPOOL_PADSPAWN event=spawned pad=%1 serial=%2 team=%3 crew=%4 occupants=%5 position=%6 source=%7 prefab=%8",
-			record.m_sPadKey,
-			record.m_iSerial,
-			record.m_sTeamKey,
-			record.m_aCrew.Count(),
-			record.m_aOccupants.Count(),
-			vehicle.GetOrigin(),
-			typename.EnumToString(VDEP_ESpawnPositionSource, result.m_ePositionSource),
-			record.m_VehicleResource.GetResource().GetResourceName(),
-			level: LogLevel.DEBUG
-		);
 
 		committedEntity = vehicle;
 		return VDEP_ESpawnMaterializeOutcome.COMMITTED;
@@ -3042,14 +3006,6 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		if (seated && engineOn && !awaitingPilot && (record.m_aOccupants.IsEmpty()
 			|| record.m_PadEntity.GetSpawnMode() != MP_EVehicleSpawnMode.GROUND || AreRotorsAtSpeed(record.m_Vehicle)))
 		{
-			PrintFormat(
-				"MOTORPOOL_PADSPAWN event=engine_running pad=%1 serial=%2 attempts=%3 occupants=%4",
-				padKey,
-				serial,
-				attempt,
-				record.m_aOccupants.Count(),
-				level: LogLevel.DEBUG
-			);
 			return;
 		}
 

@@ -84,7 +84,6 @@ class BB_SupportBoxesComponent : ScriptComponent
 			return;
 
 		ClearEventMask(owner, EntityEvent.FRAME);
-		Print(string.Format("BB_SupportBoxesComponent: %1 sank to %2, %3 m under the water", owner.GetName(), origin, water - origin[1]), LogLevel.DEBUG);
 
 		DamageManagerComponent damageManager = DamageManagerComponent.Cast(owner.FindComponent(DamageManagerComponent));
 		if (damageManager && !damageManager.IsDestroyed())

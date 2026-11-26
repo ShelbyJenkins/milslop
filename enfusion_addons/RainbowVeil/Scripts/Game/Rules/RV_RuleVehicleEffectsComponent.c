@@ -392,8 +392,6 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 			// is the only thing that silences its corona and static bed.
 			if (IsVehicleDestroyed(vehicle))
 			{
-				if (m_bDebugLogging && state.FeedbackAnchor)
-					PrintFormat("RV_VEHICLE_EFFECTS event=feedback_stopped vehicle=%1 reason=vehicle_destroyed", state.VehicleID, level: LogLevel.DEBUG);
 				DestroyVehicleFeedback(state);
 			}
 			else if (created)
@@ -601,12 +599,6 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 		state.LastFeedbackLocalAnchor = localAnchor;
 		state.LastFeedbackCoronaOffset = coronaOffset;
 		PushFeedbackState(state);
-		if (strengthChanged)
-		{
-			if (m_bDebugLogging)
-				PrintFormat("RV_VEHICLE_EFFECTS event=feedback_strength_changed vehicle=%1 strength=%2",
-					state.VehicleID, feedbackStrength, level: LogLevel.DEBUG);
-		}
 	}
 
 	// With an Engine sound point the anchor sits on the engine and the corona

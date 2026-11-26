@@ -142,8 +142,19 @@ class MS_DuckboardRampComponent : ScriptComponent
 				}
 			}
 		}
-		if (landing < 0 || (start > 0 && landing == 0))
+		if (start > 0 && landing <= 0)
 			return false;
+		if (landing < 0)
+		{
+			if (!owner.GetWorld().IsEditMode())
+			{
+				string problem = "found no surface";
+				if (!distances.IsEmpty())
+					problem = string.Format("needs more than %1 degrees", MAXIMUM_SLOPE);
+				PrintFormat("MS_DuckboardRampComponent: the board at %1 %2 within %3 m of %4; that end keeps its edge", owner.GetOrigin(), problem, MAXIMUM_LENGTH, hinge, level: LogLevel.WARNING);
+			}
+			return false;
+		}
 
 		vector transform[4];
 		vector forward = outward - vector.Up * tangent;

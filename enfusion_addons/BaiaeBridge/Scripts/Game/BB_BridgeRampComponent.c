@@ -266,7 +266,6 @@ class BB_BridgeRampComponent : ScriptComponent
 			m_aRamps[at + 1] = 1;
 			surface = anchor.GetName();
 		}
-		string summary;
 		for (int lane = 0; lane < 2; lane++)
 		{
 			float tangent;
@@ -274,7 +273,6 @@ class BB_BridgeRampComponent : ScriptComponent
 			string problem = FitLane(owner, config, LaneCentre(lane), tangent, landing);
 			m_aRamps[at + 2 + lane * 2] = tangent;
 			m_aRamps[at + 3 + lane * 2] = Math.Ceil((landing * Math.Sqrt(1 + tangent * tangent) + OVERRUN) / PLATE_LENGTH);
-			summary += string.Format(" lands %1 m out at %2 degrees;", landing, Math.Atan2(tangent, 1) * Math.RAD2DEG);
 			if (!problem.IsEmpty())
 				Print(string.Format("BB_BridgeRampComponent: %1 end %2 lane %3 on %4 %5", owner.GetName(), EndName(config), lane, surface, problem), LogLevel.WARNING);
 		}
@@ -287,7 +285,6 @@ class BB_BridgeRampComponent : ScriptComponent
 			for (int component = 0; component < 3; component++)
 				m_aRamps[at + 6 + axis * 3 + component] = row[component];
 		}
-		Print(string.Format("BB_BridgeRampComponent: %1 fitted its %2 end on %3:%4", owner.GetName(), EndName(config), surface, summary), LogLevel.DEBUG);
 	}
 
 	//! A straight run from the end's edge down to the first surface beyond it. It continues the slope from

@@ -693,14 +693,5 @@ modded class SCR_PlayerFactionAffiliationComponent
 			);
 			return;
 		}
-
-		PrintFormat(
-			"TW_WEAPON_COLOR event=color_committed playerId=%1 rgb30=%2,%3,%4",
-			GetPlayerId(),
-			redQuantized,
-			greenQuantized,
-			blueQuantized,
-			level: LogLevel.DEBUG
-		);
 	}
 }

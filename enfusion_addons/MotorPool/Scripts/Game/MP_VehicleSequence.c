@@ -118,7 +118,7 @@ class MP_VehicleSequence
 			else if (!m_Navigation.IsRunning())
 			{
 				m_bMovementCancelled = true;
-				PrintFormat("MP_SEQUENCE vehicle=%1 event=movement_cancelled", m_Vehicle.GetName(), level: LogLevel.DEBUG);
+				PrintFormat("MP_SEQUENCE vehicle=%1 event=movement_cancelled reason=navigation_stopped", m_Vehicle.GetName(), level: LogLevel.DEBUG);
 			}
 			else if (!m_bRestartEngine && HasEngineFailed())
 			{
@@ -232,7 +232,6 @@ class MP_VehicleSequence
 				if (elapsed - DueTime(action) < 5) break;
 				PrintFormat("MP_SEQUENCE vehicle=%1 event=action_skipped type=%2 reason=%3", m_Vehicle.GetName(), action.Type(), reason, level: LogLevel.WARNING);
 			}
-			else PrintFormat("MP_SEQUENCE vehicle=%1 event=action type=%2 elapsed=%3", m_Vehicle.GetName(), action.Type(), elapsed, level: LogLevel.DEBUG);
 			m_aActions.RemoveItemOrdered(action);
 		}
 	}

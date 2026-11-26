@@ -20,9 +20,7 @@ records from both the host and observer; visual placement remains a manual check
 
 Every enabled pad receives one vehicle facing along its arrow, with its crew
 seated and its engine running, and the crews drive to the destination. The
-server log has one `MOTORPOOL_PADSPAWN event=spawned` with
-`source=AUTHORED_PAD` and one `event=engine_running` for each pad, then
-`event=pad_released` once that vehicle has wholly left the clearance box.
+pad becomes available once the vehicle has wholly left the clearance box.
 
 ## MP-PAD-AREA
 
@@ -119,10 +117,8 @@ Workbench Edit cannot validate inland-water surfaces; run Play for that check.
 
 Set the harness's `Stand In Prefab` to a character. A stand-in appears on foot
 beside each pad that holds a vehicle, and a new vehicle replaces the old one
-with the stand-in in its driver's seat. The server log shows
-`MOTORPOOL_HARNESS event=seat_stand_in`, then `event=spawned` and
-`event=engine_running`, both with `occupants=1`; the engine starts only after
-the stand-in is seated. A new round removes the stand-ins with their vehicles
+with the stand-in in its driver's seat. The engine starts once the stand-in
+is seated. A new round removes the stand-ins with their vehicles
 and seats new ones.
 
 `Seat Players` does the same for the players in a Workbench session, one pad
@@ -137,15 +133,15 @@ it was left.
 ## MP-PAD-ROUND
 
 Set `Round Length Ms`, and an `Auto Kill Delay Ms` that leaves replacements
-still on their pads when a round ends. Each round logs `event=round_started`;
-the vehicles still on the pads disappear, the harness removes the sets it was
+still on their pads when a round ends. At each new round the vehicles still
+on the pads disappear, the harness removes the sets it was
 handed that had left, and every pad receives a new running vehicle.
 
 ## MP-PAD-BLOCKED
 
 Stand in a pad's clearance box, or park another occupied vehicle in it, while
-the pad is requested. The pad logs `event=request_deferred` and creates nothing, the other
-pads keep serving, and it serves once the box is clear.
+the pad is requested. The other pads keep serving. The blocked pad spawns its
+vehicle once the box is clear.
 
 ## MP-PAD-SLOT
 
@@ -177,7 +173,7 @@ serving.
 
 Set `Afk Request Delay Ms` below the spawner's **Inactivity Seconds**. Each occupied
 vehicle stays parked while requests report busy during the grace period.
-After it expires, the pad logs `event=pad_reclaimed`, the parked vehicle
+After it expires, the parked vehicle
 disappears with its seated crew, and one new vehicle appears on the pad.
 
 With a connected human client seated on a pad, request that pad repeatedly.
@@ -194,8 +190,7 @@ that together reach **Activity Movement Meters**.
 ## MP-PAD-WRECK
 
 Set `Wreck On Pad Delay Ms`. Each vehicle is destroyed with its crew on its
-pad. After **Inactivity Seconds**, the pad logs `event=pad_released` with
-`reason=inactive`. The wreck disappears before another request is needed. A
+pad. After **Inactivity Seconds**, the wreck disappears before another request is needed. A
 replacement appears on the cleared pad, never inside a wreck.
 
 ## MP-PAD-EMPTY
@@ -204,8 +199,8 @@ Get every living occupant out of a pad's vehicle. The empty vehicle is removed
 after **Inactivity Seconds** from the last occupant leaving, and the occupants
 on foot stay alive. Repeat by killing the driver while leaving the jeep intact:
 the same grace period starts at death. Repeat by parking an empty vehicle from
-elsewhere in a requested pad's box: after the timeout it logs
-`event=obstruction_removed` and serves the replacement. A newly created driver
+elsewhere in a requested pad's box. After the timeout the spawner removes the
+obstruction and serves the replacement. A newly created driver
 still being seated must remain protected from empty-vehicle cleanup.
 
 ## MP-VEHICLE-OVERFLOW

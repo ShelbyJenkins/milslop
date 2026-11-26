@@ -385,8 +385,8 @@ faces or horizontal shelves. The complete shell remains closed; individual
 chunks can be open at shared boundaries.
 
 `event=wall_chunks` reports the total chunks, subdivided spans, vertical rows,
-vertices, and triangles for each wall. `event=wall_chunk` and
-`event=wall_collision` describe individual hosts. Generation ownership retains
+vertices, and triangles for each wall. `event=wall_collision` describes individual
+hosts. Generation ownership retains
 all chunk meshes until their hosts are deleted, including cleanup after a
 partially failed build. Subdivision adds geometry and hosts; it bounds face
 dimensions and local coordinates, without claiming an FPS improvement or

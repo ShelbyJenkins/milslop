@@ -301,11 +301,7 @@ class CBM_DeckPlacement
 			vector margin = vector.One * deck.SnapDistance();
 			world.QueryEntitiesByAABB(mins - margin, maxs + margin, Collect, null, EQueryEntitiesFlags.ALL);
 			foreach (IEntity body : s_Candidates)
-			{
-				CBM_DeckColliderComponent placed = Snap(body, deck.SnapDistance(), deck);
-				if (placed)
-					Print(string.Format("CBM_DECK event=start_placed ship=%1 body=%2 local=%3", placed.GetOwner().GetName(), body.GetName(), placed.GetOwner().CoordToLocal(body.GetOrigin())), LogLevel.DEBUG);
-			}
+				Snap(body, deck.SnapDistance(), deck);
 		}
 		s_Candidates.Clear();
 	}

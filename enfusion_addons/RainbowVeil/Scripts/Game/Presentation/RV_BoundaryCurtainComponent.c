@@ -216,8 +216,6 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		CancelPresentationInitializationRetry();
 		CancelCurtainRebuildRetry();
 		UnbindPlayZoneProvider();
-		if (m_bDebugLogging)
-			Print("RV_CURTAIN event=spawning_stopped", LogLevel.DEBUG);
 	}
 
 	override protected string GetPresentationLogTag() { return "RV_CURTAIN"; }
@@ -982,10 +980,6 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 
 	protected void PrintCurtainBuildComplete(notnull RV_BoundaryCurtainGeneration generation)
 	{
-		PrintFormat("RV_CURTAIN event=build_complete passThroughWalls=%1 innerMeshes=%2 outerMeshes=%3 innerOccluders=%4 outerOccluders=%5 outerCollisionMeshes=%6 innerCollisionMeshes=%7",
-			generation.ActivePassThroughWalls, generation.ActiveInnerMeshes, generation.ActiveOuterMeshes,
-			generation.ActiveInnerOccluders, generation.ActiveOuterOccluders, generation.ActiveOuterCollisionMeshes,
-			generation.ActiveInnerCollisionMeshes, level: LogLevel.DEBUG);
 		if (!m_bDebugLogging)
 			return;
 
@@ -1583,11 +1577,9 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		surface.SetObject(meshObject, "");
 		if (!visible)
 			surface.SetCameraMask(0);
-		FinalizeSurfaceLink(surface, label);
+		FinalizeSurfaceLink(surface);
 		if (visible)
 			ApplyCurtainColor(surface, label, curtainColor);
-		if (m_bDebugLogging)
-			PrintFormat("RV_CURTAIN event=wall_chunk wall=%1 vertices=%2 triangles=%3", label, vertexCount, indexCount / 3, level: LogLevel.DEBUG);
 		return meshResource;
 	}
 
@@ -1703,7 +1695,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		return meshResource;
 	}
 
-	protected void FinalizeSurfaceLink(IEntity surface, string label)
+	protected void FinalizeSurfaceLink(IEntity surface)
 	{
 		if (!surface || surface.IsDeleted())
 			return;
@@ -1712,12 +1704,6 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 			surface.SetVComponentFlags(VCFlags.DYNAMICBBOX | VCFlags.NOFILTER);
 		surface.SetFlags(EntityFlags.UPDATE_LINK);
 		surface.Update();
-		vector worldMinimum;
-		vector worldMaximum;
-		surface.GetWorldBounds(worldMinimum, worldMaximum);
-		if (m_bDebugLogging)
-			PrintFormat("RV_CURTAIN event=world_bounds wall=%1 phase=relinked minimum=%2 maximum=%3 size=%4", label,
-				worldMinimum, worldMaximum, worldMaximum - worldMinimum, level: LogLevel.DEBUG);
 	}
 
 	protected bool AttachWallCollision(IEntity surface, string label, int vertexCount, int indexCount, int layers)
@@ -1755,7 +1741,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		}
 
 		surface.SetFlags(EntityFlags.TRACEABLE, true);
-		FinalizeSurfaceLink(surface, label);
+		FinalizeSurfaceLink(surface);
 		// Report the mask stored on the native collider after surface linking.
 		int geometryCount = physics.GetNumGeoms();
 		int actualLayers = -1;
@@ -1810,7 +1796,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 			return false;
 		}
 		surface.SetFlags(EntityFlags.TRACEABLE, true);
-		FinalizeSurfaceLink(surface, label);
+		FinalizeSurfaceLink(surface);
 		return true;
 	}
 
@@ -2131,8 +2117,6 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		m_iSettledSnapshot = snapshotSerial;
 		if (m_bPresentationInitialized)
 			CancelPresentationInitializationRetry();
-		if (m_bDebugLogging)
-			Print("RV_CURTAIN event=provider_cleared action=cleared", LogLevel.DEBUG);
 	}
 
 	override protected void OnConfigurationUnavailable(int snapshotSerial)

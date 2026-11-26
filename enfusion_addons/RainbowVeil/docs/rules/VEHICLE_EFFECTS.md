@@ -591,9 +591,8 @@ All markers share the `RV_VEHICLE_EFFECTS` prefix; the pre-merge
 - `event=outward` — once per vehicle when its outward normal first resolves, so
   authored geometry can be sanity-checked against the direction the rule
   believes is out.
-- `event=feedback_spawned` / `event=feedback_strength_changed` /
-  `event=feedback_spawn_failed` / `event=feedback_resource_unavailable` /
-  `event=feedback_stopped reason=vehicle_destroyed`.
+- `event=feedback_spawned` / `event=feedback_spawn_failed` /
+  `event=feedback_resource_unavailable`.
 - `event=true_dot_write_begin` / `event=true_dot_write_complete` — bracketing
   each effective `SetDamageOverTime()` call.
 - `event=cleared` — a tracked vehicle dropped, with the reason.

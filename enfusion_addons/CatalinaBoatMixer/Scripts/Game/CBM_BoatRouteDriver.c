@@ -101,7 +101,6 @@ class CBM_BoatRouteDriver : MP_VehicleNavigationDriver
 				if (m_bLockedControls) m_Controller.LockPilotControls(false);
 				m_bLockedControls = false;
 				m_Helm.ReleaseHelm();
-				PrintFormat("MP_NAVIGATION boat=%1 event=player_helm", GetVehicle().GetName(), level: LogLevel.DEBUG);
 			}
 			return false;
 		}
@@ -341,7 +340,6 @@ class CBM_BoatRouteDriver : MP_VehicleNavigationDriver
 		m_bReturnStopping = vector.DistanceXZ(start, goal) < 1;
 		m_State.Pivoting = false;
 		m_State.Manoeuvring = false;
-		PrintFormat("MP_NAVIGATION boat=%1 event=return target=%2", GetVehicle().GetName(), goal, level: LogLevel.DEBUG);
 	}
 
 	protected vector ReturnOrders(float timeSlice, float lookAhead)
@@ -452,8 +450,7 @@ class CBM_BoatRouteDriver : MP_VehicleNavigationDriver
 		if (ended || !m_Path.m_bEnded) return;
 		float fromEnd = vector.DistanceXZ(pose[3], m_Path.m_aPoints[m_Path.m_aPoints.Count() - 1]);
 		m_bArrived = fromEnd <= Math.Max(3, m_fBoatLength * 0.5);
-		PrintFormat("MP_NAVIGATION boat=%1 path=%2 event=end fromEnd=%3", boat.GetName(), m_Path.m_sPath, fromEnd, level: LogLevel.DEBUG);
-		if (!m_bArrived) PrintFormat("MotorPool navigation: %1 stopped outside the endpoint tolerance; arrival events will not run", boat.GetName(), level: LogLevel.WARNING);
+		if (!m_bArrived) PrintFormat("MotorPool navigation: %1 stopped %2 m from the end of %3, outside the endpoint tolerance; arrival events will not run", boat.GetName(), fromEnd, m_Path.m_sPath, level: LogLevel.WARNING);
 	}
 
 	// Direct steering deliberately uses only the next waypoint and its authored throttle.

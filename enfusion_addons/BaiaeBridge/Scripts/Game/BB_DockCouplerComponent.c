@@ -257,7 +257,6 @@ class BB_DockCouplerComponent : ScriptComponent
 		m_ConnectedDock = target;
 		m_LastConnectedDock = target;
 		BindClevises(source, target);
-		PrintFormat("BB_DockCouplerComponent: joined %1 to %2, pin error %3 m", source.GetName(), target.GetName(), fitError, level: LogLevel.DEBUG);
 	}
 
 	protected void BindClevises(IEntity source, IEntity target)
@@ -403,7 +402,6 @@ class BB_DockCouplerComponent : ScriptComponent
 
 		m_ResetPull = CreateSeatPull(source, target, clevis.GetPullTime());
 		m_ResettingClevis = clevis;
-		Print(string.Format("BB_DockCouplerComponent: reset pulling %1 back to %2", target.GetName(), source.GetName()), LogLevel.DEBUG);
 		return true;
 	}
 
@@ -582,7 +580,6 @@ class BB_DockCouplerComponent : ScriptComponent
 		m_bPinUnbreakable = false;
 		m_iBreakMonitorSteps = 0;
 		m_fSeparatedTime = 0;
-		Print(string.Format("BB_DockCouplerComponent: the hinge between %1 and %2 can break from now on", m_SourceDock.GetName(), m_ConnectedDock.GetName()), LogLevel.DEBUG);
 	}
 
 	// Call only while both bodies exist.

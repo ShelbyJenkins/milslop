@@ -96,14 +96,6 @@ modded class SCR_CharacterControllerComponent
 		{
 			return;
 		}
-
-		PrintFormat(
-			"TW_SMOKE_GRENADE event=color_restored rgb30=%1,%2,%3",
-			m_iTWSmokeGrenadeRedQuantized,
-			m_iTWSmokeGrenadeGreenQuantized,
-			m_iTWSmokeGrenadeBlueQuantized,
-			level: LogLevel.DEBUG
-		);
 	}
 
 	protected TW_ColorSelectableSmokeGrenadeComponent TW_FindSmokeGrenadeSelection(

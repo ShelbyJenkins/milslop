@@ -192,11 +192,7 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		{
 			if (m_PlayArea.CanResolveAtRuntime())
 			{
-				PrintFormat(
-					"VDEP_SPAWN event=deferred reason=play_area_not_ready area=%1",
-					m_PlayArea.GetDebugName(),
-					level: LogLevel.DEBUG
-				);
+				PrintFormat("VDEP_SPAWN event=deferred reason=play_area_not_ready area=%1", m_PlayArea.GetDebugName(), level: LogLevel.DEBUG);
 				return;
 			}
 
@@ -207,11 +203,6 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 			return;
 		}
 
-		PrintFormat("VDEP_SPAWN event=ready area=%1 preferred=%2 relaxation=%3x%4",
-			m_PlayArea.GetDebugName(),
-			m_fPreferredThreatDistance,
-			m_fRelaxationFactor,
-			m_iRelaxationSteps, level: LogLevel.DEBUG);
 	}
 
 	// Structured, already-latched entry point used exclusively by the spawn

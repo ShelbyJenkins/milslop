@@ -182,8 +182,6 @@ class RV_PlayZoneSelectionComponent : SCR_BaseGameModeComponent
 		if (playZone && playZone.SelectZoneById(m_sReplicatedActiveZoneId) && ApplyReplicatedOverride(playZone))
 		{
 			m_iProxyApplyAttempts = 0;
-			PrintFormat("RV_PLAY_ZONE event=selection_replica_applied zoneId=%1 overrideKey=%2 snapshot=%3",
-				m_sReplicatedActiveZoneId, m_sReplicatedActiveOverrideKey, playZone.GetSnapshotSerial(), level: LogLevel.DEBUG);
 			return;
 		}
 

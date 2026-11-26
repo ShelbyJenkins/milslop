@@ -17,7 +17,6 @@ class RV_RuleChromaticAberrationComponent : RV_RuntimeRuleComponent
 	protected float m_fMaximumChromAberPower;
 
 	protected bool m_bChromaticAberrationApplied;
-	protected int m_iLastLoggedState = -1;
 
 	override protected bool ShouldRunOnThisMachine()
 	{
@@ -68,14 +67,11 @@ class RV_RuleChromaticAberrationComponent : RV_RuntimeRuleComponent
 			return false;
 		}
 
-		PrintFormat("RV_CHROMATIC_ABERRATION event=started tickMs=%1 startPercentage=%2 endPercentage=%3 maximumChromAberPower=%4 attempts=%5",
-			m_iTickIntervalMs, m_fStartPercentage, m_fEndPercentage, m_fMaximumChromAberPower, m_iStartupAttempts, level: LogLevel.DEBUG);
 		return true;
 	}
 
 	override protected void StopRule(string reason)
 	{
-		m_iLastLoggedState = -1;
 		RestoreEffects();
 	}
 
@@ -94,7 +90,7 @@ class RV_RuleChromaticAberrationComponent : RV_RuntimeRuleComponent
 		float percentage = observation.GetSignedPercentage();
 		float strength = ResolveStrength(percentage, m_fStartPercentage, m_fEndPercentage, -100);
 		float power = ResolveChromAberPower(strength, m_fMaximumChromAberPower);
-		ApplyEffects(power, strength, percentage, observation.GetSignedDistance(), observation.GetSnapshotSerial());
+		ApplyEffects(power);
 	}
 
 	static float ResolveChromAberPower(float strength, float maximumPower)
@@ -103,7 +99,7 @@ class RV_RuleChromaticAberrationComponent : RV_RuntimeRuleComponent
 		return Math.Clamp(strength, 0, 1) * maximum;
 	}
 
-	protected void ApplyEffects(float power, float strength, float percentage, float signedDistance, int snapshotSerial)
+	protected void ApplyEffects(float power)
 	{
 		BaseWorld world = m_Owner.GetWorld();
 		if (!world)
@@ -116,29 +112,14 @@ class RV_RuleChromaticAberrationComponent : RV_RuntimeRuleComponent
 			return;
 		}
 
-		bool active = power > RV_CHROMATIC_ABERRATION_POWER_EPSILON;
-		if (active)
+		if (power > RV_CHROMATIC_ABERRATION_POWER_EPSILON)
 		{
 			RV_ZoneMembershipMetrics.IncrementNativeEffectWrites();
 			SCR_RegenerationScreenEffect.RV_SetZoneChromAberPower(power);
 			m_bChromaticAberrationApplied = true;
 		}
 		else
-		{
 			RestoreEffects();
-			power = 0;
-		}
-
-		int state = 0;
-		if (active)
-			state = 1;
-		if (state == m_iLastLoggedState)
-			return;
-
-		m_iLastLoggedState = state;
-		PrintFormat("RV_CHROMATIC_ABERRATION event=state_changed active=%1 signedPercentage=%2 strength=%3 chromAberPower=%4 startPercentage=%5 endPercentage=%6 signedDistance=%7 cameraId=%8 snapshot=%9",
-			active, percentage, strength, power, m_fStartPercentage, m_fEndPercentage, signedDistance, cameraId,
-			snapshotSerial, level: LogLevel.DEBUG);
 	}
 
 	protected void RestoreEffects()

@@ -135,7 +135,6 @@ class NS_RiverMaskEntity : GenericEntity
 			SCR_EntityHelper.DeleteEntityAndChildren(lake);
 		}
 
-		Print("NS_RIVER_MASK hid the lake named " + m_sLakeName, LogLevel.DEBUG);
 		m_aLakes = null;
 	}
 
@@ -195,8 +194,6 @@ class NS_RiverMaskEntity : GenericEntity
 			SCR_EntityHelper.DeleteEntityAndChildren(carrier);
 		else
 			SCR_EntityHelper.DeleteEntityAndChildren(found);
-
-		Print("NS_RIVER_MASK hid the river at " + m_vOnTheRiver.ToString(false) + ", GUID " + m_sRiverGUID, LogLevel.DEBUG);
 	}
 
 #ifdef WORKBENCH

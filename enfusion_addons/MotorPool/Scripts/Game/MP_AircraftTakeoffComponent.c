@@ -66,8 +66,6 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 		{
 			m_fNextEngineStart = elapsed + 1;
 			m_bEnginePending = !StartEngine();
-			if (!m_bEnginePending)
-				Log("engine", elapsed);
 		}
 		if (!m_bFinished)
 			UpdateTakeoff(elapsed, timeSlice);
@@ -81,7 +79,7 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 		{
 			if (IsPiloted())
 			{
-				Finish(elapsed, "skipped reason=pilot_seated");
+				Finish();
 				return;
 			}
 			if (!FindSurface())
@@ -89,16 +87,15 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 				if (elapsed - m_fStartTime < 5)
 					return;
 				Print("MotorPool takeoff: no runway or supporting deck was found; takeoff skipped after five seconds", LogLevel.ERROR);
-				Finish(elapsed, "skipped reason=no_surface");
+				Finish();
 				return;
 			}
 			if (!Engage())
 			{
 				Print("MotorPool takeoff: needs a supported aircraft; takeoff skipped", LogLevel.ERROR);
-				Finish(elapsed, "skipped reason=unsupported_aircraft");
+				Finish();
 				return;
 			}
-			Log("brakes_set", elapsed);
 		}
 
 		string reason = ReleaseReason();
@@ -106,14 +103,16 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 			reason = "stop_time";
 		if (!reason.IsEmpty())
 		{
+			if (reason != "pilot_seated" && reason != "stop_time")
+				PrintFormat("MP_FLIGHT_TAKEOFF event=released reason=%1 t=%2 position=%3", reason, elapsed, m_Plane.GetOrigin(), level: LogLevel.DEBUG);
 			Release();
-			Finish(elapsed, "released reason=" + reason);
+			Finish();
 			return;
 		}
 		if (elapsed < m_fStartTime)
 		{
 			if (!m_TieDown)
-				TieDown(elapsed);
+				TieDown();
 			return;
 		}
 
@@ -124,12 +123,8 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 			m_vRunway = m_Surface.CoordToLocal(m_Plane.GetOrigin());
 			m_bRolling = true;
 			m_Controls.m_bBrake = false;
-			Log("takeoff", elapsed);
 		}
-		bool climbing = m_bClimbing;
 		Fly(timeSlice);
-		if (!climbing && m_bClimbing)
-			Log("rotate", elapsed);
 	}
 
 	//! Takes the plane's controls, held at idle with its brakes set, until the roll starts.
@@ -184,7 +179,7 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 		return adapter && adapter.StartAircraft(0);
 	}
 
-	protected void TieDown(float elapsed)
+	protected void TieDown()
 	{
 		if (!WheelsOnSurface()) return;
 		IEntity surface = m_Surface.GetRootParent();
@@ -207,7 +202,6 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 		if (!m_TieDown) return;
 		m_TieDown.SetLinearLimits(vector.Zero, vector.Zero);
 		m_TieDown.SetAngularLimits(vector.Zero, vector.Zero);
-		Log("tied_down", elapsed);
 	}
 
 	protected void ReleaseTieDown()
@@ -268,19 +262,10 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 		m_Controls = null;
 	}
 
-	protected void Finish(float elapsed, string action)
+	protected void Finish()
 	{
 		m_bFinished = true;
 		m_bEnginePending = false;
-		Log(action, elapsed);
-	}
-
-	protected void Log(string action, float elapsed)
-	{
-		vector velocity;
-		if (m_Plane.GetPhysics())
-			velocity = m_Plane.GetPhysics().GetVelocity();
-		PrintFormat("MP_FLIGHT_TAKEOFF event=%1 t=%2 position=%3 velocity=%4", action, elapsed, m_Plane.GetOrigin(), velocity, level: LogLevel.DEBUG);
 	}
 
 	override void OnDelete(IEntity owner)

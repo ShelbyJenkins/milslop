@@ -56,8 +56,7 @@ When every eligible region is covered and the overall area resolves at
 runtime, the request waits and retries instead of failing. A team that routes
 only through its regions therefore waits out a moving wall rather than
 spawning outside it. A static provider-backed area also resolves at runtime,
-so a region authored wholly outside it makes its team wait rather than fail;
-the region's one `region_unavailable` warning names it.
+so a team waits when its region is authored wholly outside it.
 
 ### 2. Cull irrelevant participants
 
@@ -172,8 +171,7 @@ radius, 2 m tall). A region with a floor band or on a vehicle is tested against
 its own structure, ignoring characters, loose bodies and other vehicles. The
 spots that pass are kept in the region's frame, so a region on a ship carries
 them along. The pass takes 4 ms of each frame beside the spawn worker and
-prints one `VDEP_SPAWN event=region_spots` line per region, at warning level
-when no spot passed.
+logs a `VDEP_SPAWN event=region_spots` warning for any region where no spot passed.
 
 A search for a lone character no larger than the stock one draws its generated
 candidates for such a region from the kept spots, and tests only what moves:

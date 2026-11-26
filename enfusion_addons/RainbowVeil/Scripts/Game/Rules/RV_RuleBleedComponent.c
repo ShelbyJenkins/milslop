@@ -9,7 +9,6 @@ class RV_RuleBleedPlayerState
 	ref SCR_BleedingDamageEffect Effect;
 	float BaselineDPS;
 	float LastAppliedDPS = -1;
-	bool Logged;
 	bool CreatedByRule;
 
 	void RV_RuleBleedPlayerState(IEntity character)
@@ -22,7 +21,6 @@ class RV_RuleBleedPlayerState
 		Effect = null;
 		BaselineDPS = 0;
 		LastAppliedDPS = -1;
-		Logged = false;
 		CreatedByRule = false;
 	}
 
@@ -87,7 +85,6 @@ class RV_RuleBleedComponent : RV_RuntimeRuleComponent
 			return false;
 		}
 
-		PrintFormat("RV_BLEED event=ready torso=%1 tickMs=%2", m_sTorsoHitZone, m_iTickIntervalMs, level: LogLevel.DEBUG);
 		return true;
 	}
 
@@ -225,13 +222,6 @@ class RV_RuleBleedComponent : RV_RuntimeRuleComponent
 		RV_ZoneMembershipMetrics.IncrementNativeEffectWrites();
 		state.Effect.SetDPS(appliedDPS);
 		state.LastAppliedDPS = appliedDPS;
-		if (state.Logged)
-			return;
-
-		state.Logged = true;
-		PrintFormat("RV_BLEED event=applied player=%1 outsideDistance=%2 percentage=%3 zoneDps=%4 baselineDps=%5 appliedDps=%6 snapshot=%7",
-			playerId, observation.GetOutsideDistance(), observation.GetOutsideProgress01() * 100, zoneRate,
-			state.BaselineDPS, appliedDPS, observation.GetSnapshotSerial(), level: LogLevel.DEBUG);
 	}
 
 	protected SCR_CharacterHitZone ResolveTorso(IEntity character,

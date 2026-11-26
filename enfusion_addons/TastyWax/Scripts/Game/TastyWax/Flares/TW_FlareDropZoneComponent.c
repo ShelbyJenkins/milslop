@@ -70,11 +70,6 @@ class TW_FlareDropZoneComponent : ScriptComponent
 			return;
 		}
 
-		PrintFormat("TW_FLARE_DROP_ZONE event=initialized zone=%1 origin=%2 points=%3 maxFlares=%4 heightOffset=%5 spacingRadius=%6 interval=%7 saturation=%8 value=%9",
-			owner.GetName(), owner.GetOrigin(), m_aFootprint.Count(), m_iMaxFlaresAtOnce,
-			string.Format("%1..%2", m_fMinHeight, m_fMaxHeight), m_fSpacingRadius,
-			string.Format("%1..%2", m_fMinDropInterval, m_fMaxDropInterval),
-			m_fSaturation, m_fValue, level: LogLevel.DEBUG);
 		ScheduleNextDrop();
 	}
 
@@ -163,7 +158,6 @@ class TW_FlareDropZoneComponent : ScriptComponent
 		int alive = CountLiveFlares();
 		if (alive >= m_iMaxFlaresAtOnce)
 		{
-			PrintFormat("TW_FLARE_DROP_ZONE event=full zone=%1 alive=%2 max=%3", owner.GetName(), alive, m_iMaxFlaresAtOnce, level: LogLevel.DEBUG);
 			ScheduleNextDrop();
 			return;
 		}

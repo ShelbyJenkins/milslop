@@ -164,7 +164,6 @@ class VDEP_SpawnTeamCooldown
 	string m_sFairnessKey;
 	float m_fUntilMs;
 	float m_fDeferredSinceMs;
-	float m_fLastDiagnosticMs;
 	int m_iFailureStreak;
 }
 
@@ -196,9 +195,6 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 	[Attribute("30000", UIWidgets.EditBox, "Maximum session NO_VALID_POSITION cooldown after exponential backoff.", "1000 120000 1000", category: "VoroDeploy/Service")]
 	protected int m_iNoValidPositionCooldownMaxMs;
 
-	[Attribute("5000", UIWidgets.EditBox, "Interval between repeated capacity diagnostics for one session and fairness group.", "1000 60000 1000", category: "VoroDeploy/Service")]
-	protected int m_iCapacityDiagnosticIntervalMs;
-
 	[Attribute("500", UIWidgets.EditBox, "Retry delay after a participant provider or materializer reports a temporary condition.", "100 30000 100", category: "VoroDeploy/Service")]
 	protected int m_iTransientRetryDelayMs;
 
@@ -220,7 +216,6 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 	protected bool m_bSpawnSpotPassScheduled;
 	protected bool m_bProcessing;
 	protected float m_fWorkerDueAtMs;
-	protected int m_iInitializationAttempts;
 	protected int m_iNextRequestId;
 	protected int m_iNextOrder;
 	protected int m_iNextBatchId;
@@ -759,14 +754,6 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		scope.m_ArenaConfig = arena;
 		scope.m_bActive = true;
 		m_aSessions.Insert(scope);
-		PrintFormat(
-			"VDEP_SPAWN event=session_opened arena=%1 session=%2 arenaRevision=%3 policy=%4",
-			arenaKey,
-			sessionId,
-			arena.m_iRevision,
-			typename.EnumToString(VDEP_ETeamSpawnAreaPolicy, arena.m_ePolicy),
-			level: LogLevel.DEBUG
-		);
 		StartSpawnSpotPass(scope);
 		return true;
 	}
@@ -847,16 +834,13 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		return true;
 	}
 
-	// One line a region: a region nobody can stand in would otherwise fail
-	// every search without a word.
 	protected void LogRegionSpawnSpots(
 		VDEP_SpawnSession scope,
 		VDEP_TeamSpawnAreaBinding binding,
 		VDEP_TeamSpawnRegionBinding region)
 	{
-		LogLevel level = LogLevel.DEBUG;
-		if (region.m_aSpawnSpots.IsEmpty())
-			level = LogLevel.WARNING;
+		if (!region.m_aSpawnSpots.IsEmpty())
+			return;
 		PrintFormat(
 			"VDEP_SPAWN event=region_spots arena=%1 session=%2 team=%3 region=%4 spots=%5 tried=%6",
 			scope.m_sArenaKey,
@@ -865,7 +849,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			region.m_sRegionKey,
 			region.m_aSpawnSpots.Count(),
 			region.m_iSpawnSpotSamples,
-			level: level
+			level: LogLevel.WARNING
 		);
 	}
 
@@ -909,12 +893,6 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			Wake();
 		}
 
-		PrintFormat(
-			"VDEP_SPAWN event=session_closed arena=%1 session=%2",
-			arenaKey,
-			sessionId,
-			level: LogLevel.DEBUG
-		);
 	}
 
 	bool Enqueue(
@@ -1184,12 +1162,6 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			}
 
 			m_aAnchors.Remove(index);
-			PrintFormat(
-				"VDEP_SPAWN event=anchor_released requestId=%1 entity=%2",
-				requestHandle,
-				expectedEntity,
-				level: LogLevel.DEBUG
-			);
 			return true;
 		}
 
@@ -1267,7 +1239,6 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		}
 		if (!m_Geometry || !m_Geometry.IsStructuredServiceReady())
 		{
-			m_iInitializationAttempts++;
 			GetGame().GetCallqueue().CallLater(TryInitialize, 100, false);
 			return;
 		}
@@ -1296,15 +1267,6 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			m_sInitializationFailure = "world team spawn authoring: " + authoringFailure;
 			return;
 		}
-		if (authoredArenaCount > 0)
-		{
-			PrintFormat(
-				"VDEP_TEAM_SPAWN_AREA event=world_hierarchy_compiled arenas=%1 bindings=%2",
-				authoredArenaCount,
-				authoredBindingCount,
-				level: LogLevel.DEBUG
-			);
-		}
 
 		m_TeamSpawnAreaRouter = new VDEP_TeamSpawnAreaRouter();
 		if (!m_TeamSpawnAreaRouter.Compile(m_aArenaConfigs))
@@ -1324,16 +1286,6 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			return;
 		}
 		m_bReady = true;
-		PrintFormat(
-			"VDEP_SPAWN event=service_ready arenas=%1 minimumAttemptIntervalMs=%2 capacityCooldownMs=%3 noValidPositionCooldownMs=%4 noValidPositionCooldownMaxMs=%5 initializationAttempts=%6",
-			m_aArenaConfigs.Count(),
-			GetMinimumAttemptIntervalMs(),
-			GetCapacityCooldownMs(),
-			GetNoValidPositionCooldownMs(),
-			GetNoValidPositionCooldownMaxMs(),
-			m_iInitializationAttempts,
-			level: LogLevel.DEBUG
-		);
 	}
 
 	protected void ScheduleWorker(
@@ -3042,13 +2994,6 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			// Not a spatial verdict: the pass ran out of planning work units. A
 			// short defer resumes with a fresh budget and an advanced selection
 			// attempt instead of escalating capacity backoff.
-			PrintFormat(
-				"VDEP_SPAWN event=batch_deferred reason=budget_exhausted arena=%1 session=%2 detail=%3",
-				record.m_Request.m_sArenaKey,
-				record.m_Request.m_iSessionId,
-				planningFailure.m_sDetail,
-				level: LogLevel.DEBUG
-			);
 			DeferRequest(
 				record,
 				now + GetTransientRetryDelayMs(),
@@ -4334,6 +4279,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		int cooldownMs = VDEP_SpawnRetryPolicy.DelayMs(
 			scope.m_iOperationalFailureStreak, baseCooldownMs, maximumCooldownMs);
 		bool cooldownActive = scope.m_fOperationalCooldownUntilMs > now;
+		if (scope.m_iOperationalFailureStreak == 1)
+			PrintFormat("VDEP_SPAWN event=session_deferred arena=%1 session=%2 reason=NO_VALID_POSITION cooldownMs=%3", request.m_sArenaKey, request.m_iSessionId, cooldownMs, level: LogLevel.DEBUG);
 		if (!cooldownActive)
 			scope.m_fOperationalCooldownSinceMs = now;
 		scope.m_fOperationalCooldownUntilMs = Math.Max(
@@ -4341,15 +4288,6 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			now + cooldownMs
 		);
 
-		PrintFormat(
-			"VDEP_SPAWN event=session_deferred arena=%1 session=%2 reason=NO_VALID_POSITION failureStreak=%3 cooldownMs=%4 pending=%5",
-			request.m_sArenaKey,
-			request.m_iSessionId,
-			scope.m_iOperationalFailureStreak,
-			cooldownMs,
-			CountPendingForSession(request.m_sArenaKey, request.m_iSessionId),
-			level: LogLevel.DEBUG
-		);
 		DeferRequest(record, scope.m_fOperationalCooldownUntilMs, result);
 	}
 
@@ -4365,14 +4303,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			return;
 		}
 
-		PrintFormat(
-			"VDEP_SPAWN event=session_retry_resumed arena=%1 session=%2 failureStreak=%3 deferredMs=%4",
-			scope.m_sArenaKey,
-			scope.m_iSessionId,
-			scope.m_iOperationalFailureStreak,
-			now - scope.m_fOperationalCooldownSinceMs,
-			level: LogLevel.DEBUG
-		);
+		if (scope.m_iOperationalFailureStreak == 1)
+			PrintFormat("VDEP_SPAWN event=session_retry_resumed arena=%1 session=%2 deferredMs=%3", scope.m_sArenaKey, scope.m_iSessionId, now - scope.m_fOperationalCooldownSinceMs, level: LogLevel.DEBUG);
 		scope.m_fOperationalCooldownUntilMs = 0;
 		scope.m_fOperationalCooldownSinceMs = 0;
 	}
@@ -4388,15 +4320,9 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			return;
 		}
 
-		PrintFormat(
-			"VDEP_SPAWN event=session_recovered arena=%1 session=%2 failures=%3",
-			scope.m_sArenaKey,
-			scope.m_iSessionId,
-			scope.m_iOperationalFailureStreak,
-			level: LogLevel.DEBUG
-		);
 		scope.m_fOperationalCooldownUntilMs = 0;
 		scope.m_fOperationalCooldownSinceMs = 0;
+		PrintFormat("VDEP_SPAWN event=session_recovered arena=%1 session=%2 failures=%3", scope.m_sArenaKey, scope.m_iSessionId, scope.m_iOperationalFailureStreak, level: LogLevel.DEBUG);
 		scope.m_iOperationalFailureStreak = 0;
 	}
 
@@ -4413,7 +4339,10 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		}
 		VDEP_SpawnTeamCooldown cooldown = GetOrCreateCooldown(request);
 		if (cooldown.m_fDeferredSinceMs <= 0)
+		{
 			cooldown.m_fDeferredSinceMs = now;
+			PrintFormat("VDEP_SPAWN event=team_deferred arena=%1 session=%2 team=%3 reason=CAPACITY_EXHAUSTED", request.m_sArenaKey, request.m_iSessionId, request.m_sFairnessKey, level: LogLevel.DEBUG);
+		}
 		int cooldownMs = GetCapacityCooldownMs();
 		if (request.m_ePacing == VDEP_ESpawnPacing.FRAME_PACED)
 		{
@@ -4425,21 +4354,6 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 				cooldown.m_iFailureStreak, 1, GetCapacityCooldownMs());
 		}
 		cooldown.m_fUntilMs = now + cooldownMs;
-		if (cooldown.m_fLastDiagnosticMs <= 0
-			|| now - cooldown.m_fLastDiagnosticMs
-				>= Math.Max(m_iCapacityDiagnosticIntervalMs, 1000))
-		{
-			cooldown.m_fLastDiagnosticMs = now;
-			PrintFormat(
-				"VDEP_SPAWN event=team_deferred arena=%1 session=%2 team=%3 reason=CAPACITY_EXHAUSTED cooldownMs=%4 pending=%5",
-				request.m_sArenaKey,
-				request.m_iSessionId,
-				request.m_sFairnessKey,
-				cooldownMs,
-				CountPendingForTeam(request),
-				level: LogLevel.DEBUG
-			);
-		}
 		DeferRequest(record, cooldown.m_fUntilMs, result);
 	}
 
@@ -4456,16 +4370,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			return;
 
 		if (cooldown.m_fDeferredSinceMs > 0)
-		{
-			PrintFormat(
-				"VDEP_SPAWN event=team_recovered arena=%1 session=%2 team=%3 deferredMs=%4",
-				request.m_sArenaKey,
-				request.m_iSessionId,
-				request.m_sFairnessKey,
-				now - cooldown.m_fDeferredSinceMs,
-				level: LogLevel.DEBUG
-			);
-		}
+			PrintFormat("VDEP_SPAWN event=team_recovered arena=%1 session=%2 team=%3 deferredMs=%4", request.m_sArenaKey, request.m_iSessionId, request.m_sFairnessKey, now - cooldown.m_fDeferredSinceMs, level: LogLevel.DEBUG);
 		m_aCooldowns.RemoveItem(cooldown);
 	}
 
@@ -4810,37 +4715,6 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			}
 		}
 		return null;
-	}
-
-	protected int CountPendingForTeam(VDEP_SpawnRequest request)
-	{
-		int count;
-		foreach (VDEP_SpawnRequestRecord record : m_aRequests)
-		{
-			if (record && record.m_Request
-				&& record.m_Request.m_sArenaKey == request.m_sArenaKey
-				&& record.m_Request.m_iSessionId == request.m_iSessionId
-				&& record.m_Request.m_sFairnessKey == request.m_sFairnessKey)
-			{
-				count++;
-			}
-		}
-		return count;
-	}
-
-	protected int CountPendingForSession(string arenaKey, int sessionId)
-	{
-		int count;
-		foreach (VDEP_SpawnRequestRecord record : m_aRequests)
-		{
-			if (record && record.m_Request
-				&& record.m_Request.m_sArenaKey == arenaKey
-				&& record.m_Request.m_iSessionId == sessionId)
-			{
-				count++;
-			}
-		}
-		return count;
 	}
 
 	protected bool HasPendingFramePacedRequest()

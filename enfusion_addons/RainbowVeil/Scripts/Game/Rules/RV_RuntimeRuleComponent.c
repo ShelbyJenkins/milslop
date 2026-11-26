@@ -30,7 +30,6 @@ class RV_RuntimeRuleComponent : ScriptComponent
 	protected bool m_bRunning;
 	protected bool m_bStartupPending;
 	protected bool m_bMembershipRegistered;
-	protected int m_iStartupAttempts;
 	protected int m_iStartupRetryDelayMs = RV_RULE_START_RETRY_MS;
 	protected string m_sStartupWaitReason;
 
@@ -168,7 +167,6 @@ class RV_RuntimeRuleComponent : ScriptComponent
 		if (!m_bStartupPending || m_bRunning || !m_Owner || !GetGame())
 			return;
 
-		m_iStartupAttempts++;
 		if (reason != m_sStartupWaitReason)
 		{
 			m_sStartupWaitReason = reason;
@@ -212,8 +210,6 @@ class RV_RuntimeRuleComponent : ScriptComponent
 		if (!m_Owner || provider != m_PlayZone || !ShouldRestartOnSnapshot(provider, status))
 			return;
 
-		PrintFormat("%1 event=zone_configuration_changed zoneId=%2 snapshot=%3 status=%4",
-			GetRuleLogTag(), provider.GetActiveZoneId(), snapshotSerial, status, level: LogLevel.DEBUG);
 		StopStartupRetry();
 		StopRunning("zone_configuration_changed");
 		m_bStartupPending = true;

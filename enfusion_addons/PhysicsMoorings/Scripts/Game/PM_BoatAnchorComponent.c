@@ -710,7 +710,6 @@ class PM_BoatAnchorComponent : PM_OperatedCableComponent
 		if (Replication.IsClient() || !CanLower(reason))
 			return false;
 		DeployLines();
-		Print(string.Format("PM_BoatAnchorComponent: %1 lowering %2 on %3", GetOwner().GetName(), m_sAnchorLabel, m_DeploymentBody.GetName()), LogLevel.DEBUG);
 		return true;
 	}
 
@@ -728,7 +727,6 @@ class PM_BoatAnchorComponent : PM_OperatedCableComponent
 		ClearManualAnchorVisualPreview();
 		if (!super.ReleaseLines())
 			return false;
-		Print(string.Format("PM_BoatAnchorComponent: %1 weighed %2", GetOwner().GetName(), m_sAnchorLabel), LogLevel.DEBUG);
 		return true;
 	}
 

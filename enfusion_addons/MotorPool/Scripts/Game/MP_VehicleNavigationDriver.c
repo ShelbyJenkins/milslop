@@ -449,7 +449,6 @@ class MP_VehicleNavigationDriver
 		m_bLockedControls = false;
 		m_bGroundDriver = true;
 		MP_VehicleAI.FollowWaypoints(m_Pilot, m_Group, m_aWaypoints);
-		PrintFormat("MP_NAVIGATION vehicle=%1 event=native_resume progress=%2 position=%3", GetVehicle().GetName(), m_Path.m_fProgress, GetVehicle().GetOrigin(), level: LogLevel.DEBUG);
 	}
 
 	// Takes a new supplied course while driving: native AI's waypoint moves onto it on land, and
@@ -618,7 +617,6 @@ class MP_VehicleNavigationDriver
 		{
 			m_Path.m_bEnded = true;
 			Stop();
-			PrintFormat("MP_NAVIGATION vehicle=%1 event=time_limit", GetVehicle().GetName(), level: LogLevel.DEBUG);
 			return;
 		}
 		if (!m_bDirectMove && elapsed < Math.Max(m_Path.m_fStartTime, 0)) return;
@@ -688,7 +686,6 @@ class MP_VehicleNavigationDriver
 				|| vector.DistanceXZ(pose[3], m_Path.m_aPoints[m_iLastGroundPoint]) > m_fHandoverDistance)
 				return;
 			TakeScriptedControl();
-			PrintFormat("MP_NAVIGATION vehicle=%1 event=handover progress=%2 water=%3 position=%4", GetVehicle().GetName(), m_Path.m_fProgress, m_bWater, pose[3], level: LogLevel.DEBUG);
 		}
 		else if (!m_bDirectMove && !m_bUncrewed && CanUseGroundDriver() && !m_bNativeToEnd && m_iReturnGroundPoint >= 1
 			&& m_Path.m_fProgress >= m_Path.m_aDistances[m_iReturnGroundPoint]
@@ -815,7 +812,6 @@ class MP_VehicleNavigationDriver
 		{
 			m_bWater = afloat;
 			m_fModeSeconds = 0;
-			PrintFormat("MP_NAVIGATION vehicle=%1 event=surface water=%2 progress=%3 position=%4", GetVehicle().GetName(), m_bWater, m_Path.m_fProgress, GetVehicle().GetOrigin(), level: LogLevel.DEBUG);
 		}
 		float desired;
 		if (m_bWater) desired = 1;

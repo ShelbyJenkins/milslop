@@ -95,7 +95,6 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 
 		if (ShouldAwaitExternalSelection())
 		{
-			Print("RV_PLAY_ZONE event=awaiting_external_selection", LogLevel.DEBUG);
 			return;
 		}
 
@@ -238,7 +237,7 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 		PrintFormat(
 			"RV_PLAY_ZONE event=presentation_rejected reason=%1 zoneId=%2 snapshot=%3 proxy=%4",
 			reason, m_sActiveZoneId, expectedSnapshotSerial, m_bIsProxy, level: LogLevel.ERROR);
-		PublishProviderChanged("presentation_unavailable");
+		NotifyRevision();
 		return true;
 	}
 
@@ -270,7 +269,7 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 		m_iRetainedQueryScopeDepth = 0;
 		m_bRuntimeAvailable = true;
 		Replication.BumpMe();
-		PublishProviderChanged();
+		NotifyRevision();
 		return true;
 	}
 
@@ -288,7 +287,7 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 
 		m_bRuntimeAvailable = available;
 		Replication.BumpMe();
-		PublishProviderChanged();
+		NotifyRevision();
 		return true;
 	}
 
@@ -395,9 +394,7 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 			CommitSnapshot(shape, sourceSerial, snapshot, RV_EPlayZoneStatus.READY);
 		}
 		else
-			PublishProviderChanged("settings_changed");
-		PrintFormat("RV_PLAY_ZONE event=override_selected overrideKey=%1 zoneId=%2",
-			overrideKey, m_sActiveZoneId, level: LogLevel.DEBUG);
+			NotifyRevision();
 		return true;
 	}
 
@@ -440,7 +437,6 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 				m_aRequestedZoneOwners.Insert(owner);
 			FindZoneRegistryCandidate(zone);
 		}
-		PrintFormat("RV_PLAY_ZONE event=usage_configured zones=%1", m_aRequestedZoneOwners.Count(), level: LogLevel.DEBUG);
 		return m_aDuplicateZoneIds.IsEmpty() && m_mZoneRegistry.Count() == zones.Count();
 	}
 
@@ -682,19 +678,12 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 		if (!m_bIsProxy)
 			return;
 
-		PublishProviderChanged();
-	}
-
-	protected void PublishProviderChanged(string changeEvent = "runtime_availability")
-	{
-		RV_EPlayZoneStatus status = NotifyRevision();
-		PrintFormat("RV_PLAY_ZONE event=%1 available=%2 zoneId=%3 snapshot=%4 status=%5",
-			changeEvent, IsRuntimeAvailable(), m_sActiveZoneId, m_iSnapshotSerial, status, level: LogLevel.DEBUG);
+		NotifyRevision();
 	}
 
 	// Moves the serial before availability is read, so a revision withdrawn by
 	// RejectPresentation publishes as CLEARED.
-	protected RV_EPlayZoneStatus NotifyRevision()
+	protected void NotifyRevision()
 	{
 		m_iSnapshotSerial++;
 		if (m_iSnapshotSerial <= 0)
@@ -704,7 +693,6 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 		RV_EPlayZoneStatus status = GetPublishedState(snapshot);
 		if (m_OnChanged)
 			m_OnChanged.Invoke(this, snapshot, m_iSnapshotSerial, status);
-		return status;
 	}
 
 	// What consumers see: an unavailable runtime reads as CLEARED with no shape.

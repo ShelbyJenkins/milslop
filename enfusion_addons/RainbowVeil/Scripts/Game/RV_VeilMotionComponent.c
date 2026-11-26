@@ -596,15 +596,6 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 					level: LogLevel.ERROR);
 			}
 		}
-		if (wasRunning)
-		{
-			PrintFormat(
-				"RV_VEIL_MOTION event=stopped zoneId=%1 restored=%2",
-				m_sRunningZoneId,
-				restoreAuthoredVeil,
-				level: LogLevel.DEBUG
-			);
-		}
 		m_Descriptor = null;
 		m_TravelSchedule = null;
 		m_sRunningZoneId = "";

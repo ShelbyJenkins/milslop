@@ -833,29 +833,6 @@ class VDEP_TeamSpawnAreaRouter
 				return false;
 
 			m_aArenaConfigs.Insert(arena);
-			int bindingCount = 0;
-			if (arena.m_aTeamBindings)
-				bindingCount = arena.m_aTeamBindings.Count();
-			int noSpawnAreaCount = 0;
-			if (arena.m_aNoSpawnAreas)
-				noSpawnAreaCount = arena.m_aNoSpawnAreas.Count();
-			int padCount = 0;
-			if (arena.m_aPads)
-				padCount = arena.m_aPads.Count();
-
-			PrintFormat(
-				"VDEP_TEAM_SPAWN_AREA event=compiled arena=%1 policy=%2 bindings=%3 noSpawnAreas=%4 pads=%5 revision=%6 overallOverride=%7 batching=%8 label=%9",
-				arena.m_sArenaKey,
-				typename.EnumToString(VDEP_ETeamSpawnAreaPolicy, arena.m_ePolicy),
-				bindingCount,
-				noSpawnAreaCount,
-				padCount,
-				arena.m_iRevision,
-				arena.m_OverallAreaOverride != null,
-				arena.m_BatchPolicy.m_bEnabled,
-				arena.m_sDiagnosticLabel,
-				level: LogLevel.DEBUG
-			);
 		}
 
 		m_bCompiled = true;

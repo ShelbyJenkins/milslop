@@ -109,8 +109,6 @@ class RV_VehicleDamageFeedbackComponent : ScriptComponent
 	protected bool m_bSpawnFailureLogged;
 	protected bool m_bAudioFailureLogged;
 	protected bool m_bParticleStartedLogged;
-	protected bool m_bAudioStartedLogged;
-	protected bool m_bLocallyActive;
 
 	override void OnPostInit(IEntity owner)
 	{
@@ -132,7 +130,6 @@ class RV_VehicleDamageFeedbackComponent : ScriptComponent
 		m_EngineResource = null;
 		m_rLoadedEngineEffect = "";
 		m_SoundComponent = null;
-		m_bLocallyActive = false;
 		m_Owner = null;
 		super.OnDelete(owner);
 	}
@@ -181,16 +178,8 @@ class RV_VehicleDamageFeedbackComponent : ScriptComponent
 			DestroyCoronaEffect();
 			DestroyEngineEffect();
 			TerminateStaticBed();
-			m_bLocallyActive = false;
 			return;
 		}
-
-		if (!m_bLocallyActive)
-		{
-			PrintFormat("RV_VEHICLE_FEEDBACK event=local_activated anchor=%1 server=%2 strength=%3 stages=%4",
-				m_Owner.GetID(), Replication.IsServer(), m_fStrength, m_iStaticStageCount, level: LogLevel.DEBUG);
-		}
-		m_bLocallyActive = true;
 
 		ApplyCorona();
 		ApplyEngineEffect();
@@ -274,6 +263,9 @@ class RV_VehicleDamageFeedbackComponent : ScriptComponent
 			return;
 		}
 
+		if (m_bAudioFailureLogged)
+			PrintFormat("RV_VEHICLE_FEEDBACK event=audio_started anchor=%1 soundEvent=%2 stage=%3 of=%4 volumeScale=%5",
+				m_Owner.GetID(), eventName, stage, m_iStaticStageCount, m_fStaticVolumeScale, level: LogLevel.DEBUG);
 		m_bAudioFailureLogged = false;
 		m_StaticHandle = started;
 		m_iActiveStaticStage = stage;
@@ -282,13 +274,6 @@ class RV_VehicleDamageFeedbackComponent : ScriptComponent
 		// never drops to silence while stepping.
 		if (previous != AudioHandle.Invalid)
 			AudioSystem.TerminateSoundFadeOut(previous, true, Math.Max(m_fStaticCrossfadeSeconds, 0));
-
-		if (!m_bAudioStartedLogged)
-		{
-			m_bAudioStartedLogged = true;
-			PrintFormat("RV_VEHICLE_FEEDBACK event=audio_started anchor=%1 soundEvent=%2 stage=%3 of=%4 volumeScale=%5",
-				m_Owner.GetID(), eventName, stage, m_iStaticStageCount, m_fStaticVolumeScale, level: LogLevel.DEBUG);
-		}
 	}
 
 	protected void TerminateStaticBed()
@@ -300,7 +285,6 @@ class RV_VehicleDamageFeedbackComponent : ScriptComponent
 		}
 
 		m_iActiveStaticStage = -1;
-		m_bAudioStartedLogged = false;
 	}
 
 	// Sustained, not retriggered: spawned once and re-driven in place whenever

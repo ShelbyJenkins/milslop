@@ -24,6 +24,6 @@ Seat exit, loss of consciousness, and player takeover release the trigger.
 Pilots that lack these notifications are checked on each update.
 Between bursts the controller sleeps until its next scan
 or the end of the firing pause. Extend `IsEligibleTarget` for
-additional target policy. `MP_VEHICLE_GUNFIRE` logs bursts.
+additional target policy.
 The [Armed Cessna](../../../../ArmedCessna/README.md) add-on owns the Cessna's
 weapon assets, and Everon its gunfire settings.

@@ -28,7 +28,6 @@ class RV_RuleVisionDarkeningComponent : RV_RuntimeRuleComponent
 	protected float m_fAppliedBlackoutOpacity;
 	protected bool m_bBlackoutCreateFailureLogged;
 	protected int m_iAppliedCameraId = -1;
-	protected int m_iLastLoggedState = -1;
 
 	override protected bool ShouldRunOnThisMachine()
 	{
@@ -101,15 +100,11 @@ class RV_RuleVisionDarkeningComponent : RV_RuntimeRuleComponent
 		}
 
 		EnsureBlackoutWidget();
-		PrintFormat("RV_VISION_DARKENING event=started tickMs=%1 startPercentage=%2 endPercentage=%3 earlyOpacity=%4 midpointOpacity=%5 maximumOpacity=%6 maxEV=%7 exclusiveEV=%8 attempts=%9",
-			m_iTickIntervalMs, m_fStartPercentage, m_fEndPercentage, m_fEarlyOpacity, m_fMidpointOpacity, m_fMaximumOpacity,
-			m_fMaximumDarknessEV, m_bExposureAdjustmentEnabled, m_iStartupAttempts, level: LogLevel.DEBUG);
 		return true;
 	}
 
 	override protected void StopRule(string reason)
 	{
-		m_iLastLoggedState = -1;
 		RestoreVision();
 		RemoveBlackoutWidget();
 		m_bBlackoutCreateFailureLogged = false;
@@ -129,7 +124,7 @@ class RV_RuleVisionDarkeningComponent : RV_RuntimeRuleComponent
 
 		float percentage = observation.GetSignedPercentage();
 		float strength = ResolveStrength(percentage, m_fStartPercentage, m_fEndPercentage, -100);
-		ApplyVision(strength, percentage, observation.GetSignedDistance(), observation.GetSnapshotSerial());
+		ApplyVision(strength);
 	}
 
 	static float ResolveExposureEV(float strength, float maximumDarknessEV)
@@ -156,7 +151,7 @@ class RV_RuleVisionDarkeningComponent : RV_RuntimeRuleComponent
 		return Math.Lerp(midpoint, maximum, (positionStrength - 0.5) * 2);
 	}
 
-	protected void ApplyVision(float strength, float percentage, float signedDistance, int snapshotSerial)
+	protected void ApplyVision(float strength)
 	{
 		BaseWorld world = m_Owner.GetWorld();
 		if (!world)
@@ -174,14 +169,12 @@ class RV_RuleVisionDarkeningComponent : RV_RuntimeRuleComponent
 
 		strength = Math.Clamp(strength, 0, 1);
 		float visualStrength = ResolveVisualStrength(strength, m_fEarlyOpacity, m_fMidpointOpacity, m_fMaximumOpacity);
-		bool active = false;
 		if (visualStrength <= RV_VISION_EFFECT_EPSILON)
 		{
 			RestoreVision();
 		}
 		else
 		{
-			active = true;
 			m_iAppliedCameraId = cameraId;
 			if (m_bExposureAdjustmentEnabled)
 			{
@@ -193,16 +186,6 @@ class RV_RuleVisionDarkeningComponent : RV_RuntimeRuleComponent
 			EnsureBlackoutWidget();
 			ApplyBlackout(visualStrength);
 		}
-
-		int state = 0;
-		if (active)
-			state = 1;
-		if (state == m_iLastLoggedState)
-			return;
-
-		m_iLastLoggedState = state;
-		PrintFormat("RV_VISION_DARKENING event=state_changed active=%1 signedPercentage=%2 strength=%3 startPercentage=%4 endPercentage=%5 signedDistance=%6 cameraId=%7 snapshot=%8",
-			active, percentage, strength, m_fStartPercentage, m_fEndPercentage, signedDistance, cameraId, snapshotSerial, level: LogLevel.DEBUG);
 	}
 
 	protected void RestoreVision()
@@ -245,7 +228,6 @@ class RV_RuleVisionDarkeningComponent : RV_RuntimeRuleComponent
 		m_wBlackoutRoot.SetOpacity(0);
 		m_fAppliedBlackoutOpacity = 0;
 		m_wBlackoutRoot.SetZOrder(RV_VISION_BLACKOUT_Z_ORDER);
-		Print("RV_VISION_DARKENING event=blackout_widget_ready", LogLevel.DEBUG);
 	}
 
 	protected void ApplyBlackout(float opacity)

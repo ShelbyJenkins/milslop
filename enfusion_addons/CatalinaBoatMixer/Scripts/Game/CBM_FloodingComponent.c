@@ -128,7 +128,6 @@ class CBM_FloodingComponent : ScriptComponent
 		PM_BoatAnchorComponent.GetOnBoat(owner, anchors);
 		foreach (PM_BoatAnchorComponent anchor : anchors) anchor.SetGrounded(grounded);
 		Replication.BumpMe();
-		PrintFormat("CBM_ANCHORS boat=%1 grounded=%2", owner.GetName(), grounded, level: LogLevel.DEBUG);
 	}
 
 	//! A wreck is settled once the hull's motion has put it to sleep: its flooding is over and its deck lets go.
@@ -138,7 +137,6 @@ class CBM_FloodingComponent : ScriptComponent
 		m_bWreckSettled = true;
 		OnWreckSettled();
 		Replication.BumpMe();
-		PrintFormat("CBM_WRECK event=settled boat=%1 position=%2", owner.GetName(), owner.GetOrigin(), level: LogLevel.DEBUG);
 	}
 
 	protected void OnWreckSettled()

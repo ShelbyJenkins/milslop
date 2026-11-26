@@ -225,8 +225,8 @@ class CBM_ShipMotionComponent : ScriptComponent
 		body.GetDirectWorldTransform(pose);
 		if (m_bAsleep)
 		{
-			if (pushing || !sleeper) SetAsleep(false, "push");
-			else if (vector.Distance(pose[3], m_vStillCentre) > allowance) SetAsleep(false, "moved");
+			if (pushing || !sleeper) SetAsleep(false);
+			else if (vector.Distance(pose[3], m_vStillCentre) > allowance) SetAsleep(false);
 			return;
 		}
 		// The engine reports ground metres below a hull, and a hull afloat can keep as still as one aground: ground must
@@ -246,10 +246,10 @@ class CBM_ShipMotionComponent : ScriptComponent
 			return;
 		}
 		m_fStillSeconds += dt;
-		if (m_fStillSeconds >= seconds) SetAsleep(true, "still");
+		if (m_fStillSeconds >= seconds) SetAsleep(true);
 	}
 
-	protected void SetAsleep(bool asleep, string reason)
+	protected void SetAsleep(bool asleep)
 	{
 		m_bAsleep = asleep;
 		m_bStillCentreKnown = asleep;
@@ -262,7 +262,6 @@ class CBM_ShipMotionComponent : ScriptComponent
 			m_fTravelSinceGround = float.MAX;
 		}
 		Replication.BumpMe();
-		PrintFormat("CBM_SLEEP boat=%1 asleep=%2 reason=%3 position=%4", GetOwner().GetName(), asleep, reason, GetOwner().GetOrigin(), level: LogLevel.DEBUG);
 	}
 
 	protected void TickResponseClass()
@@ -329,7 +328,7 @@ class CBM_ShipMotionComponent : ScriptComponent
 			return;
 		}
 		// EOnSimulate gives the body the blow its collider took.
-		SetAsleep(false, "blow");
+		SetAsleep(false);
 	}
 
 	override void EOnSimulate(IEntity owner, float timeSlice)

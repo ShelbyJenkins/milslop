@@ -98,8 +98,6 @@ class RV_CurtainObjectOccluders
 		else
 			generation.ActiveOuterOccluders = createdCount;
 
-		PrintFormat("RV_CURTAIN event=object_occluders_activated wall=%1 count=%2 topY=%3 bottomY=%4", label, createdCount,
-			topY, bottomY, level: LogLevel.DEBUG);
 		return true;
 	}
 

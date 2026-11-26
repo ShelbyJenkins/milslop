@@ -342,7 +342,6 @@ class RV_CurtainSmokeComponent : RV_WallParticlePresentationComponent
 		if (!m_Owner || !m_bEnvironmentEnabled || (!smokeEnabled && !plasmaEnabled))
 		{
 			ClearPresentation();
-			Print("RV_CURTAIN_SMOKE event=build_complete enabled=0 occurrenceRoots=0 particleChildren=0", LogLevel.DEBUG);
 			return;
 		}
 
@@ -378,15 +377,12 @@ class RV_CurtainSmokeComponent : RV_WallParticlePresentationComponent
 		{
 			CancelParticleBatches();
 			// Everything switched off in authoring is a deliberate bare curtain, not an error.
-			bool nothingEnabled = m_aRuntimeGroups.IsEmpty() && !plasmaEnabled && !rgbSmokeEnabled;
-			LogLevel level = LogLevel.ERROR;
-			if (nothingEnabled)
-				level = LogLevel.DEBUG;
+			if (m_aRuntimeGroups.IsEmpty() && !plasmaEnabled && !rgbSmokeEnabled)
+				return;
 			PrintFormat("RV_CURTAIN_SMOKE event=build_complete occurrenceRoots=0 enabledRegularGroups=%1 validRegularGroups=0 rainbowEnabled=%2 rainbowReady=%3 staticRGBEnabled=%4 staticRGBReady=%5 particleChildren=0 nothingEnabled=%6 snapshot=%7",
-				m_aRuntimeGroups.Count(), plasmaEnabled, plasmaReady, rgbSmokeEnabled, rgbSmokeReady, nothingEnabled, snapshotSerial,
-				level: level);
-			if (!nothingEnabled)
-				PrintGroupDiagnostics();
+				m_aRuntimeGroups.Count(), plasmaEnabled, plasmaReady, rgbSmokeEnabled, rgbSmokeReady, false, snapshotSerial,
+				level: LogLevel.ERROR);
+			PrintGroupDiagnostics();
 			return;
 		}
 
@@ -409,9 +405,6 @@ class RV_CurtainSmokeComponent : RV_WallParticlePresentationComponent
 			PrintFormat("RV_CURTAIN_SMOKE event=regular_occurrences_skipped reason=rgb_reserved_root_limit limit=%1 plasmaRoots=%2 staticRGBRoots=%3 snapshot=%4",
 				occurrenceLimit, plasmaPoints, rgbSmokePoints, snapshotSerial, level: LogLevel.WARNING);
 
-		PrintFormat("RV_CURTAIN_SMOKE event=build_started requestedOccurrenceRoots=%1 regularRoots=%2 rainbowRoots=%3 staticRGBRoots=%4 enabledRegularGroups=%5 validRegularGroups=%6 batchSize=%7 snapshot=%8",
-			GetParticleSiteCount(), m_aRegularOccurrences.Count(), plasmaPoints, rgbSmokePoints, m_aRuntimeGroups.Count(),
-			validRegularGroupCount, m_SmokeConfiguration.GetOccurrenceSpawnBatchSize(), snapshotSerial, level: LogLevel.DEBUG);
 		StartParticleLayout(m_SmokeConfiguration.GetOccurrenceSpawnBatchSize());
 	}
 
@@ -870,15 +863,15 @@ class RV_CurtainSmokeComponent : RV_WallParticlePresentationComponent
 
 	override protected void OnParticleLayoutReady()
 	{
-		int regular = GetRegularOccurrenceRootCount();
-		int plasma = GetRainbowOccurrenceCount();
-		int rgb = GetStaticRainbowOccurrenceCount();
-		LogLevel level = LogLevel.DEBUG;
 		if (m_iRootSpawnFailures > 0)
-			level = LogLevel.WARNING;
-		PrintFormat("RV_CURTAIN_SMOKE event=build_complete occurrenceRoots=%1 regularRoots=%2 rainbowRoots=%3 staticRGBRoots=%4 enabledRegularGroups=%5 validRegularGroups=%6 particleChildren=%7 rootFailures=%8 snapshot=%9",
-			regular + plasma + rgb, regular, plasma, rgb, m_aRuntimeGroups.Count(), CountValidRuntimeGroups(), CountRegularChildren() + plasma + rgb,
-			m_iRootSpawnFailures, m_iLastProviderSnapshotSerial, level: level);
+		{
+			int regular = GetRegularOccurrenceRootCount();
+			int plasma = GetRainbowOccurrenceCount();
+			int rgb = GetStaticRainbowOccurrenceCount();
+			PrintFormat("RV_CURTAIN_SMOKE event=build_complete occurrenceRoots=%1 regularRoots=%2 rainbowRoots=%3 staticRGBRoots=%4 enabledRegularGroups=%5 validRegularGroups=%6 particleChildren=%7 rootFailures=%8 snapshot=%9",
+				regular + plasma + rgb, regular, plasma, rgb, m_aRuntimeGroups.Count(), CountValidRuntimeGroups(), CountRegularChildren() + plasma + rgb,
+				m_iRootSpawnFailures, m_iLastProviderSnapshotSerial, level: LogLevel.WARNING);
+		}
 		PrintGroupDiagnostics();
 	}
 
@@ -1155,11 +1148,7 @@ class RV_CurtainSmokeComponent : RV_WallParticlePresentationComponent
 		foreach (RV_CurtainRainbowOccurrence occurrence : channel.m_aOccurrences)
 			appliedAnchors.Insert(occurrence.Anchor);
 		if (!RV_CurtainSmokeGeometryChangeDetector.HasChanged(appliedAnchors, currentAnchors))
-		{
-			if (channel.m_bPlasma)
-				PrintFormat("RV_CURTAIN_SMOKE event=rainbow_geometry_unchanged points=%1 snapshot=%2 action=skipped", currentAnchors.Count(), snapshotSerial, level: LogLevel.DEBUG);
 			return;
-		}
 
 		ReconcileRGB(channel, currentAnchors, snapshotSerial);
 		if (channel.m_bPlasma && channel.m_iPendingSnapshotSerial > snapshotSerial)
@@ -1239,9 +1228,6 @@ class RV_CurtainSmokeComponent : RV_WallParticlePresentationComponent
 			m_iLastReconciliationAdded = addedCount;
 			m_iLastReconciliationRemoved = removedCount;
 		}
-		PrintFormat("RV_CURTAIN_SMOKE event=%1_geometry_reconciled previousPoints=%2 currentPoints=%3 moved=%4 recolored=%5 added=%6 removed=%7 snapshot=%8",
-			channel.m_sLogName, previousCount, channel.m_aOccurrences.Count(), movedCount, recoloredCount, addedCount, removedCount,
-			snapshotSerial, level: LogLevel.DEBUG);
 		if (previousCount != channel.m_aOccurrences.Count())
 			RequestRebuild();
 		else if (m_fSpawnRangeSq > 0)
@@ -1293,11 +1279,9 @@ class RV_CurtainSmokeComponent : RV_WallParticlePresentationComponent
 	{
 		foreach (RV_CurtainSmokeRuntimeGroup group : m_aRuntimeGroups)
 		{
-			LogLevel level = LogLevel.DEBUG;
 			if (group.Failures > 0)
-				level = LogLevel.WARNING;
-			PrintFormat("RV_CURTAIN_SMOKE event=group_complete group=%1 valid=%2 particleChildren=%3 failures=%4 reason=%5",
-				group.Key, group.Valid, group.SpawnedChildren, group.Failures, group.FailureReason, level: level);
+				PrintFormat("RV_CURTAIN_SMOKE event=group_complete group=%1 valid=%2 particleChildren=%3 failures=%4 reason=%5",
+					group.Key, group.Valid, group.SpawnedChildren, group.Failures, group.FailureReason, level: LogLevel.WARNING);
 		}
 	}
 

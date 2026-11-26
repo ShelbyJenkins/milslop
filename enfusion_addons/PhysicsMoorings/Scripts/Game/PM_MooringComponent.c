@@ -782,7 +782,7 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 			}
 			float restLength = state.m_fRestLength;
 			if (state.m_bResetting)
-				restLength = WinchLength(index, state, timeSlice);
+				restLength = WinchLength(state, timeSlice);
 			if (state.m_Socket && (m_iSwivelTick + index) % SWIVEL_INTERVAL == 0)
 				state.m_vMouth = state.m_Socket.UpdateForAnchor(bodyWorld, state.m_vAnchor, restLength, m_bShowsVisuals);
 			float forceRestLength = GetCableForceRestLength(state, restLength);
@@ -943,13 +943,12 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 
 	//! The length a resetting line's spring pulls to: from the span it reconnected at down to its
 	//! rest length over its point's pull time, on a smooth ramp. Ends the reset once the line is in.
-	protected float WinchLength(int index, PM_MooringLineState state, float timeSlice)
+	protected float WinchLength(PM_MooringLineState state, float timeSlice)
 	{
 		state.m_fResetElapsed += timeSlice;
 		float ramp = Math.Clamp(state.m_fResetElapsed / state.m_Point.GetPullTime(), 0, 1);
 		if (ramp >= 1)
 		{
-			Print(string.Format("PM_MooringComponent: %1 %2 %3 winched in to its rest length %4 m, span %5 m", GetOwner().GetName(), state.GetKindName(), index, state.m_fRestLength, state.m_fRestLength + state.m_fStretch), LogLevel.DEBUG);
 			EndReset(state, true);
 			return state.m_fRestLength;
 		}
@@ -969,6 +968,7 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 			return;
 
 		SetUnfastened(state, false);
+		PrintFormat("PM_MooringComponent: %1 fastener %2 regained contact at %3", owner.GetName(), index, state.m_vAnchor, level: LogLevel.DEBUG);
 		state.m_vSeat = mouth;
 		if (state.m_AnchorBody)
 			state.m_vSeat = state.m_AnchorBody.CoordToLocal(mouth);
@@ -1028,7 +1028,6 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 			s_aPinHolders.Insert(this);
 		if (!anchorPhysics && IsFixedGroundPin(state))
 			SetEventMask(owner, EntityEvent.POSTSIMULATE);
-		Print(string.Format("PM_MooringComponent: %1 fastener %2 pinned to %3 at %4 with %5 m of play", owner.GetName(), index, target, mouth, play), LogLevel.DEBUG);
 	}
 
 	//! A fastener pinned to the ground or a static body with no play, which only damage or stretch breaks.
@@ -1062,7 +1061,6 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 			state.m_iPinMate = otherIndex;
 			other.m_iPinMate = index;
 			SetEventMask(owner, EntityEvent.POSTSIMULATE);
-			Print(string.Format("PM_MooringComponent: %1 fixed fasteners %2 and %3 share a ground hinge", owner.GetName(), otherIndex, index), LogLevel.DEBUG);
 			return true;
 		}
 		return false;
@@ -1291,7 +1289,6 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 		if (state.IsFastener() && span <= state.m_fRestLength)
 			state.m_fResetElapsed = state.m_Point.GetPullTime();
 		ReattachLine(owner, index);
-		Print(string.Format("PM_MooringComponent: %1 %2 %3 reset: winching in from %4 m to %5 m", owner.GetName(), state.GetKindName(), index, state.m_fWinchFromLength, state.m_fRestLength), LogLevel.DEBUG);
 		return true;
 	}
 
@@ -1376,7 +1373,6 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 		Math3D.AnglesToMatrix(Vector(Math3D.MatrixToAngles(initial)[0], 0, 0), m_WaterReference);
 		m_WaterReference[3] = Vector(initial[3][0], waterLevel + m_fReferenceHeightAboveWater, initial[3][2]);
 		m_bHasWaterReference = true;
-		Print(string.Format("PM_MooringComponent: %1 water reference=%2 neutralOrigin=%3 slack=%4 m", owner.GetName(), waterLevel, m_WaterReference[3], m_fSlack), LogLevel.DEBUG);
 		if (!placeBody)
 			return;
 
@@ -1396,8 +1392,6 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 			physics.SetVelocity(vector.Zero);
 			physics.SetAngularVelocity(vector.Zero);
 		}
-		if (vector.DistanceSq(initial[3], m_WaterReference[3]) > 0.0001)
-			Print(string.Format("PM_MooringComponent: %1 moved from its placed %2 to its floating pose", owner.GetName(), initial[3]), LogLevel.DEBUG);
 	}
 
 	protected bool QueryReferenceWaterLevel(BaseWorld world, vector position, out float height, out EWaterSurfaceType surfaceType)
@@ -1479,7 +1473,6 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 			settledWorld[3] = PointInWorld(settledWorld, -physics.GetCenterOfMass());
 		}
 
-		int onBodies;
 		foreach (int index, PM_MooringLineState state : m_aStates)
 		{
 			vector mouth = PM_GuidedPull.ModelPointInWorld(owner, state.m_vMouth);
@@ -1506,7 +1499,6 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 						if (!state.m_AnchorBody.FindComponent(RplComponent))
 							Print(string.Format("PM_MooringComponent: %1 line %2 moving anchor body '%3' has no RplComponent; remote clients cannot draw this cable", owner.GetName(), index, state.m_AnchorBody.GetName()), LogLevel.WARNING);
 					}
-					Print(string.Format("PM_MooringComponent: %1 line %2 manual anchor=%3 at %4", owner.GetName(), index, state.m_sAnchorName, state.m_vAnchor), LogLevel.DEBUG);
 				}
 				else
 				{
@@ -1518,7 +1510,7 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 					if (state.m_Socket)
 						startInBody = state.m_Socket.UpdateForAnchor(referenceWorld, provisional, 0, false);
 					vector start = PointInWorld(referenceWorld, startInBody);
-					state.m_vAnchor = TraceTerrainAnchor(owner, start, direction, reach, index);
+					state.m_vAnchor = TraceTerrainAnchor(owner, start, direction, reach);
 				}
 
 				// All cable modes keep one assigned length. Articulation and later
@@ -1529,8 +1521,6 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 				mouth = PointInWorld(referenceWorld, referenceMouth);
 			}
 			state.m_bDynamicAnchor = state.m_AnchorBody != null;
-			if (state.m_bDynamicAnchor)
-				onBodies++;
 			state.m_fRestLength = GetAssignedCableLength(state, mouth, state.m_vAnchor);
 			// Inland sockets need the settled pose before the first strain check; later solves are staggered.
 			if (state.m_Socket && !m_bHasWaterReference)
@@ -1538,13 +1528,12 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 			state.m_bHasPulled = false;
 		}
 		m_bAnchored = true;
-		Print(string.Format("PM_MooringComponent: %1 anchored %2 lines at %3, %4 on bodies", owner.GetName(), m_aStates.Count(), owner.GetOrigin(), onBodies), LogLevel.DEBUG);
 		return true;
 	}
 
 	//! Terrain only: ocean surfaces and passing boats are not ground. A miss
 	//! retains the maximum-distance point exactly, as authored.
-	protected vector TraceTerrainAnchor(IEntity owner, vector start, vector direction, float reach, int index)
+	protected vector TraceTerrainAnchor(IEntity owner, vector start, vector direction, float reach)
 	{
 		TraceParam param = new TraceParam();
 		param.Start = start;
@@ -1554,7 +1543,6 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 		param.LayerMask = EPhysicsLayerPresets.Projectile;
 		float fraction = owner.GetWorld().TraceMove(param, null);
 		vector anchor = param.Start + (param.End - param.Start) * fraction;
-		Print(string.Format("PM_MooringComponent: %1 line %2 auto terrainHit=%3 reach=%4 actual=%5 anchor=%6", owner.GetName(), index, fraction < 1, reach, reach * fraction, anchor), LogLevel.DEBUG);
 		return anchor;
 	}
 
@@ -1567,24 +1555,21 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 		float distance;
 		if (!TraceLead(owner, mouth, leadInWorld, FASTENER_TRACE_BACKOFF, state.m_fAnchorDistance, state.m_vAnchor, body, distance))
 		{
-			Print(string.Format("PM_MooringComponent: %1 fastener %2 met nothing within %3 m down the lead from %4; unfastened until it does", owner.GetName(), index, state.m_fAnchorDistance, mouth), LogLevel.DEBUG);
+			if (!state.m_bUnfastened)
+				PrintFormat("PM_MooringComponent: %1 fastener %2 found no anchor within %3 m of %4", owner.GetName(), index, state.m_fAnchorDistance, mouth, level: LogLevel.DEBUG);
 			return false;
 		}
 
-		string met = "terrain, fixed";
 		if (body)
 		{
-			met = string.Format("static %1, fixed", body.GetName());
 			Physics bodyPhysics = body.GetPhysics();
 			if (bodyPhysics && bodyPhysics.IsDynamic())
 			{
 				state.m_AnchorBody = body;
 				state.m_vAnchorInBody = body.CoordToLocal(state.m_vAnchor);
-				met = "body " + body.GetName();
 			}
 		}
 
-		Print(string.Format("PM_MooringComponent: %1 fastener %2 anchored on %3 at %4, %5 m down the lead", owner.GetName(), index, met, state.m_vAnchor, distance), LogLevel.DEBUG);
 		return true;
 	}
 
@@ -1706,7 +1691,6 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 		owner.Update();
 		physics.SetVelocity(vector.Zero);
 		physics.SetAngularVelocity(vector.Zero);
-		Print(string.Format("PM_MooringComponent: %1 placed at %2 seated fasteners at t=%3: lifted %4 m, pitched %5 and rolled %6 degrees from %7", owner.GetName(), count, m_fSimulatedTime, lift, Math.Atan2(pitchSlope, 1) * Math.RAD2DEG, Math.Atan2(rollSlope, 1) * Math.RAD2DEG, transform[3]), LogLevel.DEBUG);
 		return true;
 	}
 
@@ -1771,32 +1755,32 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 				failure = string.Format("a fastener on fixed ground would rise %1 m, past the %2 m its lead reaches", rise, groundReach[fastener]);
 		}
 
-		// Each obstacle once, at its deepest column.
-		array<float> deepest = {};
-		deepest.Resize(m_aHullObstacles.Count());
-		foreach (int at, int obstacleIndex : columnObstacles)
-			deepest[obstacleIndex] = Math.Max(deepest[obstacleIndex], rises[at]);
-		foreach (int index, IEntity obstacle : m_aHullObstacles)
+		if (!failure.IsEmpty())
 		{
-			if (deepest[index] <= 0)
-				continue;
-			string name = "terrain";
-			vector position = transform[3];
-			if (obstacle)
+			// Each obstacle once, at its deepest column.
+			array<float> deepest = {};
+			deepest.Resize(m_aHullObstacles.Count());
+			foreach (int at, int obstacleIndex : columnObstacles)
+				deepest[obstacleIndex] = Math.Max(deepest[obstacleIndex], rises[at]);
+			foreach (int index, IEntity obstacle : m_aHullObstacles)
 			{
-				name = obstacle.GetName();
-				position = obstacle.GetOrigin();
-				if (name.IsEmpty() && obstacle.GetPrefabData())
-					name = obstacle.GetPrefabData().GetPrefabName();
-			}
-			if (failure.IsEmpty())
-				Print(string.Format("PM_MooringComponent: %1 rides over %2 at %3, requiring %4 m more hull clearance", owner.GetName(), name, position, deepest[index]), LogLevel.DEBUG);
-			else
+				if (deepest[index] <= 0)
+					continue;
+				string name = "terrain";
+				vector position = transform[3];
+				if (obstacle)
+				{
+					name = obstacle.GetName();
+					position = obstacle.GetOrigin();
+					if (name.IsEmpty() && obstacle.GetPrefabData())
+						name = obstacle.GetPrefabData().GetPrefabName();
+				}
 				Print(string.Format("PM_MooringComponent: %1 cannot ride over %2 at %3, requiring %4 m more hull clearance: %5", owner.GetName(), name, position, deepest[index], failure), LogLevel.ERROR);
+			}
+			m_aHullObstacles.Clear();
+			return;
 		}
 		m_aHullObstacles.Clear();
-		if (!failure.IsEmpty())
-			return;
 		lift += liftChange;
 		pitchSlope += slopeChange;
 	}
@@ -2545,7 +2529,6 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 			if (state.m_bSnapped || state.IsFastener())
 				continue;
 			state.m_fBreakStrengthChangePercent += change;
-			Print(string.Format("PM_MooringComponent: %1 line %2 strength change=%3 percent, total=%4 percent, break extension=%5 m", owner.GetName(), index, change, state.m_fBreakStrengthChangePercent, CableBreakExtension(state)), LogLevel.DEBUG);
 		}
 	}
 

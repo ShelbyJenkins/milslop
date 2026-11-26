@@ -74,10 +74,7 @@ class RV_BoundaryMarkerComponent : RV_WallParticlePresentationComponent
 		BuildGroundLine(shape, world);
 		RequestRGBGroundLine(shape, world);
 		if (!m_bEnvironmentEnabled)
-		{
-			PrintFormat("RV_MARKERS event=build_complete effectsEnabled=0 active=0 groundLineSegments=%1", m_iActiveGroundLineSegments, level: LogLevel.DEBUG);
 			return;
-		}
 
 		if (m_Glints && m_Glints.m_bGlintsEnabled)
 		{
@@ -95,13 +92,9 @@ class RV_BoundaryMarkerComponent : RV_WallParticlePresentationComponent
 		}
 
 		if (m_aGlintPositions.IsEmpty())
-		{
-			PrintFormat("RV_MARKERS event=build_complete glints=0 groundLineSegments=%1", m_iActiveGroundLineSegments, level: LogLevel.DEBUG);
 			return;
-		}
 
 		m_aGlintEffects.Resize(m_aGlintPositions.Count());
-		PrintFormat("RV_MARKERS event=build_started glints=%1 snapshot=%2", m_aGlintPositions.Count(), m_iLastProviderSnapshotSerial, level: LogLevel.DEBUG);
 		StartParticleLayout(m_Glints.m_iGlintSpawnBatchSize);
 	}
 
@@ -696,10 +689,8 @@ class RV_BoundaryMarkerComponent : RV_WallParticlePresentationComponent
 
 	override protected void OnParticleLayoutReady()
 	{
-		LogLevel level = LogLevel.DEBUG;
 		if (m_iGlintSpawnFailures > 0)
-			level = LogLevel.WARNING;
-		PrintFormat("RV_MARKERS event=effect_complete effect=glints active=%1 failed=%2", GetActiveGlintCount(), m_iGlintSpawnFailures, level: level);
+			PrintFormat("RV_MARKERS event=effect_complete effect=glints active=%1 failed=%2", GetActiveGlintCount(), m_iGlintSpawnFailures, level: LogLevel.WARNING);
 	}
 
 	protected ParticleEffectEntity SpawnGlint(vector position)

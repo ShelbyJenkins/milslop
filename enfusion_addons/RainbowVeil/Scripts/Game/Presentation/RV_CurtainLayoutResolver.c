@@ -625,7 +625,6 @@ class RV_CurtainLayoutResolver
 		RV_CurtainTravelHeight heights = FindTravelHeight(travel, minimumOffset, maximumOffset);
 		if (!heights)
 		{
-			int started = System.GetTickCount();
 			RV_CurtainSurfaceHeightResolver resolver = new RV_CurtainSurfaceHeightResolver(world, travel.GetStart());
 			heights = new RV_CurtainTravelHeight();
 			heights.Travel = travel;
@@ -640,9 +639,10 @@ class RV_CurtainLayoutResolver
 			heights.CellSizeZ = resolver.GetCellSizeZ();
 			next.TerrainSampleCount = resolver.GetEdgeSampleCount();
 			s_aTravelHeights.Insert(heights);
-			PrintFormat("RV_CURTAIN event=travel_height_resolved samples=%1 terrainMaximumY=%2 waterMaximumY=%3 terrainBoundsFallback=%4 elapsedMs=%5 terrainMinimumY=%6 bottomY=%7",
-				next.TerrainSampleCount, heights.TerrainMaximumY, heights.WaterMaximumY, usedTerrainBounds, System.GetTickCount() - started,
-				heights.TerrainMinimumY, heights.BottomY, level: LogLevel.DEBUG);
+			if (usedTerrainBounds)
+				PrintFormat("RV_CURTAIN event=travel_height_resolved samples=%1 terrainMaximumY=%2 waterMaximumY=%3 terrainBoundsFallback=1 terrainMinimumY=%4 bottomY=%5",
+					next.TerrainSampleCount, heights.TerrainMaximumY, heights.WaterMaximumY,
+					heights.TerrainMinimumY, heights.BottomY, level: LogLevel.DEBUG);
 		}
 		bool hasWater = heights.HasWater;
 		float waterMaximumY = heights.WaterMaximumY;

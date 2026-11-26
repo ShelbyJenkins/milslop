@@ -681,10 +681,7 @@ class NS_SeaStateComponent : ScriptComponent
 		if (!CanCommand())
 			return false;
 		if (m_iWeatherCouplingMode == 1 && m_bSeaSelected)
-		{
-			Print("NS_SEA ignored scheduled sea-state request while global weather drives the sea", LogLevel.DEBUG);
 			return false;
-		}
 
 		NS_SeaStateTemplate selected = FindTemplate(code);
 		if (!IsUsable(selected))

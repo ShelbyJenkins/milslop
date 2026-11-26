@@ -49,7 +49,6 @@ class LLG_LowGravityVolumeComponent : ScriptComponent
 	protected int m_iAppliedBodySteps;
 	protected ref Shape m_DebugSphere;
 	protected float m_fAccumulator;
-	protected float m_fLogTime;
 
 #ifdef WORKBENCH
 	override int _WB_GetAfterWorldUpdateSpecs(IEntity owner, IEntitySource src)
@@ -268,7 +267,6 @@ class LLG_LowGravityVolumeComponent : ScriptComponent
 		{
 			m_bDiscoveryRunning = true;
 			m_DiscoveryTrigger.Bind(this, radius, interval);
-			Print(string.Format("[LLG] Trigger bound: %1 discovery=%2 force=%3 client=%4 physicsBody=%5", owner.GetName(), interval, m_fUpdateInterval, Replication.IsClient(), m_DiscoveryTrigger.GetPhysics() != null), LogLevel.DEBUG);
 		}
 	}
 
@@ -407,7 +405,6 @@ class LLG_LowGravityVolumeComponent : ScriptComponent
 		if (!m_bEnabled || !m_bDiscoveryRunning)
 			return;
 		m_fAccumulator += timeSlice;
-		m_fLogTime += timeSlice;
 		if (m_fAccumulator < Math.Max(0.01, m_fUpdateInterval))
 			return;
 		float dt = Math.Min(m_fAccumulator, 0.1);
@@ -426,11 +423,6 @@ class LLG_LowGravityVolumeComponent : ScriptComponent
 			if (handler && handler.IsEnabled())
 				continue;
 			ApplyBodyCorrection(body, dt);
-		}
-		if (m_bLogActivity && m_fLogTime >= 5)
-		{
-			Print(string.Format("[LLG] %1 bodies=%2 discoveryQueries=%3 forceUpdates=%4 appliedBodySteps=%5", owner.GetName(), m_Targets.Count(), m_iDiscoveryQueries, m_iForceUpdates, m_iAppliedBodySteps), LogLevel.DEBUG);
-			m_fLogTime = 0;
 		}
 	}
 }
