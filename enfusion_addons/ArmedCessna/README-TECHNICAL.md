@@ -39,7 +39,7 @@ equivalent at 50 ft and 39 at touchdown, accounting for the supplement's
 airspeed correction. It measures rollout from first main-wheel contact to a
 sustained stop. [Robertson R/STOL supplement](https://www.lsvr.de/de/wp-content/uploads/2019/10/POH-Cessna-172-P-D-EKRM.pdf)
 
-The separate [ArmedCessnaTrials](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/ArmedCessna/Trials/ArmedCessnaTrials.gproj) project contains `ACS_CessnaHandling`.
+The separate ArmedCessnaTrials (`EnfusionMods/ArmedCessna/Trials/ArmedCessnaTrials.gproj`) project contains `ACS_CessnaHandling`.
 Play it in Workbench and filter the log on `ACS_FLIGHT` for dive recovery,
 loops, lift and glide, turns, climb, hands-off cruise and rated level speed. A 114-knot
 aileron test compares roll rate with the measured 18.3°/s. The landing runs
@@ -76,10 +76,10 @@ Brightness** is brightened on it.
 The armed pilot fires the wing guns with the turret fire binding (left
 mouse): the NSVs and the pods in turn, the KPVTs together. The pods sit on top
 of the wings, clear of the flaps. With a color, the tracers and rocket flames
-take the nearest color in `AA_CessnaTracerPalette.conf`, whose colors are all
+take the nearest color in `ACS_CessnaTracerPalette.conf`, whose colors are all
 at half value or brighter; a darker color glows at half value in its own hue
 and saturation. **Color Tracers** and **Color Flames** bake them from
-`AA_Tracer_emit.emat` and `Particles/Weapons/AA_RocketFlame.ptc`; after editing
+`ACS_Tracer_emit.emat` and `Particles/Weapons/ACS_RocketFlame.ptc`; after editing
 either, run **TastyWax > Generate Static Color Smokes**. **Rounds Per Gun** on
 `ACS_CessnaGunMountsComponent` loads each belt at spawn and when Game Master
 rearms the turrets; its rocket pod rearm reloads the pods. The gunship HUD names
@@ -106,7 +106,7 @@ armed airplanes side by side.
 [Cessna 172](https://reforger.armaplatform.com/workshop/69BAEE0D439966FE) is by
 zboq0 under the [Arma Public License](https://www.bohemia.net/community/licenses/arma-public-license).
 `ACS_Cessna172_Base.et` removes obsolete wheel data and an unused sound
-reference for Reforger 1.9. `AA_Cessna172_CockpitPanel.et` updates the
+reference for Reforger 1.9. `ACS_Cessna172_CockpitPanel.et` updates the
 animation bindings and shows the combined fuel level of both tanks.
 `ACS_Cessna172_Engine.acp` lowers propeller gain with distance and gives the
 local pilot's engine loops higher priority. The revised control-surface animation
@@ -129,4 +129,4 @@ No open licensing questions were recorded for the Cessna engine graph or stripe 
 | License | [Arma Public License](https://www.bohemia.net/community/licenses/arma-public-license) |
 | Change notes | Initial release with one unarmed variant, four armed variants, quieter engine audio and revised flight handling. |
 
-Follow the shared [publishing procedure](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/publishing.md).
+Follow the shared publishing procedure (`docs/development/publishing.md`).

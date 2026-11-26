@@ -141,7 +141,7 @@ clearance. Author routes and recovery space accordingly.
 CBM's `CBM_Montique_Sequence` example world has four authored boats for arrival,
 timed cutoff, player takeover and timers without navigation. The focused code
 regressions are described in
-[CBM-SEQUENCE](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/CatalinaBoatMixer/docs/checks.md#cbm-sequence--sequence-logic).
+CBM-SEQUENCE (`EnfusionMods/CatalinaBoatMixer/docs/checks.md`).
 
 ## Integration
 

@@ -1,0 +1,25 @@
+GenericEntity : "{6AC8C9138E1FD27E}Prefabs/Props/Tires/MS_Tire_BTR70_Barricade.et" {
+ ID "B0F99C836D392103"
+ {
+  GenericEntity {
+   ID "6AC8C9138E1FD27C"
+   {
+    GenericEntity RacePaint : "{477E70BC267338BD}Prefabs/Props/Racing/MS_RaceBarricadePaint.et" {
+     ID "E4B2BD26EA65AFBC"
+     coords -0.0022 0.102 -0.0109
+     angles -90 -90 0
+    }
+   }
+  }
+  GenericEntity {
+   ID "6AC8C9138E1FD27D"
+   {
+    GenericEntity RacePaint : "{477E70BC267338BD}Prefabs/Props/Racing/MS_RaceBarricadePaint.et" {
+     ID "580CC2AC58A84C15"
+     coords -0.0022 0.102 -0.0109
+     angles -90 -90 0
+    }
+   }
+  }
+ }
+}

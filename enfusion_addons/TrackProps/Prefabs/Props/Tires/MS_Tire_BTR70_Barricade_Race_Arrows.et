@@ -1,0 +1,57 @@
+GenericEntity : "{B0F99C836D392103}Prefabs/Props/Tires/MS_Tire_BTR70_Barricade_Race.et" {
+ ID "808FF3CEDB9BA970"
+ {
+  GenericEntity {
+   ID "6AC8C9138E1FD27C"
+   {
+    GenericEntity {
+     ID "E4B2BD26EA65AFBC"
+     {
+      GenericEntity {
+       ID "1392470CB3B50237"
+       components {
+        ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+         m_sText "❰ ❰ ❰"
+        }
+       }
+      }
+      GenericEntity {
+       ID "ED5843451C101324"
+       components {
+        ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+         m_sText " ❰ ❰ "
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  GenericEntity {
+   ID "6AC8C9138E1FD27D"
+   {
+    GenericEntity {
+     ID "580CC2AC58A84C15"
+     {
+      GenericEntity {
+       ID "1392470CB3B50237"
+       components {
+        ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+         m_sText "❰ ❰ ❰"
+        }
+       }
+      }
+      GenericEntity {
+       ID "ED5843451C101324"
+       components {
+        ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+         m_sText " ❰ ❰ "
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

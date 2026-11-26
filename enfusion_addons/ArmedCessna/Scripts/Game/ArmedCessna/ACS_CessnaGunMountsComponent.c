@@ -281,10 +281,10 @@ class ACS_CessnaGunMountsComponentClass : ScriptComponentClass {}
 
 class ACS_CessnaGunMountsComponent : ScriptComponent
 {
-	[Attribute("{C6BD39CDC20F1485}Assets/Weapons/Ammo/Tracers/AA_CessnaTracerStaticColorSmokes.conf", UIWidgets.ResourceNamePicker, "TastyWax palette of the tracer material baked in every catalog color, used when the airplane has a color. Run its static color smoke generation after editing the material.", "conf")]
+	[Attribute("{C6BD39CDC20F1485}Assets/Weapons/Ammo/Tracers/ACS_CessnaTracerStaticColorSmokes.conf", UIWidgets.ResourceNamePicker, "TastyWax palette of the tracer material baked in every catalog color, used when the airplane has a color. Run its static color smoke generation after editing the material.", "conf")]
 	protected ResourceName m_rColorTracers;
 
-	[Attribute("{D9223AB862919AE3}Particles/Weapons/AA_RocketFlameStaticColorSmokes.conf", UIWidgets.ResourceNamePicker, "TastyWax palette of the rocket flame baked in every tracer palette color, used when the airplane has a color. Run its static color smoke generation after editing AA_RocketFlame.ptc.", "conf")]
+	[Attribute("{D9223AB862919AE3}Particles/Weapons/ACS_RocketFlameStaticColorSmokes.conf", UIWidgets.ResourceNamePicker, "TastyWax palette of the rocket flame baked in every tracer palette color, used when the airplane has a color. Run its static color smoke generation after editing ACS_RocketFlame.ptc.", "conf")]
 	protected ResourceName m_rColorFlames;
 
 	[Attribute("250", UIWidgets.Slider, "Rounds in each gun's belt when the airplane spawns.", "1 2000 1")]

@@ -196,7 +196,7 @@ may also carry settings components directly as patches over its Settings
 child. Overrides carry no geometry or runtime adapters.
 
 Mil Slop uses each matchup entity as its own override host; see
-[arena and matchup authoring](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopCore/docs/product/AUTHORING.md).
+arena and matchup authoring (`EnfusionMods/MilSlopCore/docs/product/AUTHORING.md`).
 
 See [Shared defaults](docs/SHARED_DEFAULTS.md) for the authoring/promotion
 workflow, native array behavior and consumer migration.
@@ -308,7 +308,7 @@ The straight-wall [ball](Worlds/Testing/RV_StraightWallLiftExperiment/README.md)
 [water](Worlds/Testing/RV_StraightWallWaterLiftExperiment/README.md) and
 [vehicle](Worlds/Testing/RV_StraightWallVehicleLiftExperiment/README.md) trials
 provide hands-on force and control checks. The repository's
-[`EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1`](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1) runs
+`EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1` runs
 the eight pass/fail worlds unattended. With no arguments it runs all eight in
 sequence, and `-World` selects one or more by name. It prints one
 `RV_VALIDATION` line per run, two for `RV_CurtainSmokeIntegrationValidation`,
@@ -369,7 +369,7 @@ purpose, which its world table lists. The game client is
 
 Everon performance of the moving straight, static straight and static closed
 walls is RV-PERF-001 in [RainbowVeil validation](docs/validation.md); the
-[Everon benchmark runbook](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopEveron/TestContent/docs/RV_EVERON_BENCHMARK.md)
+Everon benchmark runbook (`EnfusionMods/MilSlopEveron/TestContent/docs/RV_EVERON_BENCHMARK.md`)
 runs it.
 
 ## Repository layout
@@ -441,7 +441,7 @@ work, see the [RainbowVeil follow-up ledger](docs/OUTSTANDING_AND_DEFERRED.md).
 
 ## Release gate
 
-Run `Run-Validation.cmd` from [Mil Slop's RainbowVeil tools](https://github.com/ShelbyJenkins/mil-slop/tree/main/EnfusionMods/RainbowVeil/tools).
+Run `Run-Validation.cmd` from Mil Slop's RainbowVeil tools (`EnfusionMods/RainbowVeil/tools`).
 Every run prints `result=pass` on success. See [validation](docs/validation.md)
 for the other checks and [asset credits](NOTICE.md) for the bundled audio.
 
@@ -479,4 +479,4 @@ when regenerating them.
 | License | Custom: Community Code License ([license.txt](license.txt)) |
 | Change notes | Initial release with play-area curtains, boundary effects and moving straight walls. |
 
-Follow the shared [publishing procedure](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/publishing.md).
+Follow the shared publishing procedure (`docs/development/publishing.md`).

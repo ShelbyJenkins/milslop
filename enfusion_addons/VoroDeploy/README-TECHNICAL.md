@@ -241,8 +241,8 @@ Placement keeps normal collision checks, inherits ship velocity and waits for
 CBM deck linking before possession. Terrain-navmesh requirements reject ship
 placements. A region open to bots permits normal AI, which can leave moving decks;
 deck navigation rebuilds after stopping. See the
-[Mil Slop example](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopEveron/TestContent/Worlds/Testing/MS_ShipSpawns/README.md) and
-[standalone CBM prefabs](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/CatalinaBoatMixer/docs/boat-runtime.md#crew-and-deck-behavior).
+Mil Slop example (`EnfusionMods/MilSlopEveron/TestContent/Worlds/Testing/MS_ShipSpawns/README.md`) and
+standalone CBM prefabs (`EnfusionMods/CatalinaBoatMixer/docs/boat-runtime.md`).
 
 ## Integrate the service
 

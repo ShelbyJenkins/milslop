@@ -203,7 +203,7 @@ component on that entity. For example, Everon uses this for the curtain's
 match-root binding and teardown. A direct lookup on the game mode misses the
 shared instance.
 Changes to this ownership or a consumer's lifecycle adapter must pass
-[Everon's runtime regression gate](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopEveron/docs/RUNTIME_VALIDATION.md),
+Everon's runtime regression gate (`EnfusionMods/MilSlopEveron/docs/RUNTIME_VALIDATION.md`),
 which exercises the actual consumer lookup and a complete host handoff.
 
 To add a new RV feature:

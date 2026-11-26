@@ -8,7 +8,7 @@ used by Mil Slop.
 
 ## Open the project
 
-Add `TastyWax.gproj` in Workbench. In an Mil Slop checkout, use the launchers
+Add `TastyWax.gproj` in Workbench. In a Mil Slop checkout, use the launchers
 in `EnfusionMods/tools/TastyWax` for the project and its example worlds.
 
 ## Prefab layout
@@ -317,7 +317,7 @@ and all three peers must pass. Leave input idle during a manual run.
 See [mortar pattern live checks](Worlds/Testing/TW_MortarPatterns/README.md#live-checks)
 for rendered effects and audio.
 
-Follow the shared [publishing procedure](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/publishing.md).
+Follow the shared publishing procedure (`docs/development/publishing.md`).
 
 ## Workshop listing
 

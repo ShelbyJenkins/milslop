@@ -66,7 +66,7 @@ leave the characters and obstacles untouched.
 
 1. Open
    `$VoroDeploy:Worlds/Testing/VDEP_InfantryBatchBenchmark/VDEP_InfantryBatchBenchmark.ent`
-   in World Editor. In an Mil Slop checkout, `Open-World-VDEP_InfantryBatchBenchmark.cmd`
+   in World Editor. In a Mil Slop checkout, `Open-World-VDEP_InfantryBatchBenchmark.cmd`
    opens the same world.
 2. Select the game-mode entity. The benchmark component exposes batch sizes,
    neighbor distances, wave size, warm-up and measured wave counts, timeout,
@@ -226,6 +226,6 @@ This fixture measures unpossessed infantry on a small test map, with AI motion
 disabled. It does not measure AL's complete player/bot adapters, combat threat
 load, real-map terrain, human possession or network arrival timing. Verify the
 chosen settings in an attended AL match using the
-[zone batch check](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopCore/docs/AggressiveLoitering/systems/players/endless-respawn/validation.md#al-obs-spawn-batch-zone--zone-settings-govern-real-infantry-batches).
+zone batch check (`EnfusionMods/MilSlopCore/docs/AggressiveLoitering/systems/players/endless-respawn/validation.md`).
 For detailed geometric and facing correctness, use the separate
 [infantry batch validation world](../VDEP_InfantryBatchValidation/README.md).

@@ -1,7 +1,7 @@
 # Pad spawning validation
 
-Follow the shared [validation rule](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/validation.md).
-Open the test project's [MP_PadVehicleSpawn](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MotorPool/TestContent/Worlds/Testing/MP_PadVehicleSpawn/README.md)
+Follow the shared validation rule (`docs/development/validation.md`).
+Open the test project's MP_PadVehicleSpawn (`EnfusionMods/MotorPool/TestContent/Worlds/Testing/MP_PadVehicleSpawn/README.md`)
 with its launcher and play it as a server.
 Its `MP_PadSpawnTestHarnessComponent` asks for every pad when a round starts,
 sends each AI crew to the drive destination and, when `Auto Kill Delay Ms` is
@@ -11,7 +11,7 @@ startup; ordinary pad requests and automatic restocking leave engines off.
 
 ## MP-PAD-RESPAWN
 
-Run the hosted [respawning-pad exercise](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MotorPool/TestContent/Worlds/Testing/MP_RespawningVehiclePad/README.md#mp-pad-respawn)
+Run the hosted respawning-pad exercise (`EnfusionMods/MotorPool/TestContent/Worlds/Testing/MP_RespawningVehiclePad/README.md`)
 for continuous vacancy, return, wrecks, abandonment, living occupants, random
 choices, a second pad group and ground/water peer assertions. The launcher requires passing completion
 records from both the host and observer; visual placement remains a manual check.
@@ -229,7 +229,7 @@ teardown still work.
 
 ## MP-PAD-AIRPLANE-GROUND
 
-Open Everon's [MS_AirplanePads world](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopEveron/Worlds/Testing/MS_AirplanePads/README.md).
+Open Everon's MS_AirplanePads world (`EnfusionMods/MilSlopEveron/Worlds/Testing/MS_AirplanePads/README.md`).
 Its hosted launcher covers ground, air and network cases in one attended
 session. Both the host and connected pilot use the controls beside the spawn
 point to request each start; record each case separately on both peers.

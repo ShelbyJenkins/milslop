@@ -1,0 +1,29 @@
+GenericEntity {
+ components {
+  MS_LooseTirePileComponent "{5780A521EBB7435E}" {
+  }
+  Hierarchy "{FD0FB70492784E99}" {
+  }
+ }
+ {
+  GenericEntity : "{8A1B22803D858EEB}Prefabs/Props/Tires/MS_Tire_BTR70_Realistic.et" {
+   ID "0AAB6447EF484A84"
+   coords 0 0 0
+  }
+  GenericEntity : "{8A1B22803D858EEB}Prefabs/Props/Tires/MS_Tire_BTR70_Realistic.et" {
+   ID "B284592931FF45CE"
+   coords 0.02 1.0221 0.051
+   angles 0 -50.627 0
+  }
+  GenericEntity : "{8A1B22803D858EEB}Prefabs/Props/Tires/MS_Tire_BTR70_Realistic.et" {
+   ID "C1A32DC9B20D414C"
+   coords 0.016 0.3407 0.036
+   angles 0 51.777 0
+  }
+  GenericEntity : "{8A1B22803D858EEB}Prefabs/Props/Tires/MS_Tire_BTR70_Realistic.et" {
+   ID "A5F8180A64DD4BAD"
+   coords -0.02 0.6814 0.056
+   angles 0 -132.985 0
+  }
+ }
+}

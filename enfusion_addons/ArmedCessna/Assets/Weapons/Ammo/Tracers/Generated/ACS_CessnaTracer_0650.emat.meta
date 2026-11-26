@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C0D114C700000650}Assets/Weapons/Ammo/Tracers/Generated/ACS_CessnaTracer_0650.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

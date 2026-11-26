@@ -1,8 +1,8 @@
 # Physics Moorings validation
 
-Follow the [repository validation rule](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/validation.md).
+Follow the repository validation rule (`docs/development/validation.md`).
 Compilation checks loading; live rendered sessions establish behavior.
-[Integration suites](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/PhysicsMoorings/tools/tests/README.md) cover line
+Integration suites (`EnfusionMods/PhysicsMoorings/tools/tests/README.md`) cover line
 state, teardown, operated anchors and cost. Use Workbench to change fixture settings.
 
 Fixtures:
@@ -220,7 +220,7 @@ extension; above grip, the endpoint slides. Damping alone may creep. Both K/C
 zero remove rode force while destruction/retrieval still work. Shallow/deep drops
 retain the same Surface Slack.
 
-Use the [Catalina anchor check](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/CatalinaBoatMixer/docs/checks.md) for sustained
+Use the Catalina anchor check (`EnfusionMods/CatalinaBoatMixer/docs/checks.md`) for sustained
 full-throttle holds and native moving catches. Repeat late join, owner transfer
 and rapid redeploy. Incomplete snapshots must not reuse prior deployments.
 Dragging, damage and breaks remain server decisions; Manual, Fastener, dynamic

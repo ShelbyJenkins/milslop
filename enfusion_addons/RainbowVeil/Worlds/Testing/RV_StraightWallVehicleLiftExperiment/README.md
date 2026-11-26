@@ -27,6 +27,6 @@ in the observer's reports. The native crash calculation must add damage to the
 fixed contact hit; sufficiently hard impacts can destroy the vehicle. Repeat
 at lower approach speeds to inspect nonfatal impacts.
 
-Use Everon's [Montique trial](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/MilSlopEveron/Worlds/Testing/MS_MontiqueLiftExperiment/README.md)
+Use Everon's Montique trial (`EnfusionMods/MilSlopEveron/Worlds/Testing/MS_MontiqueLiftExperiment/README.md`)
 for hull clearance and water re-entry. See [soft contact](../../../docs/PRESENTATION.md#soft-contact)
 for the shared field and shove rules.

@@ -11,10 +11,10 @@ swimming ladders and a toolbox stocked with a wrench.
 GUID `2F9D7B2082E0CD14`. It depends on Arma Reforger and
 [Physics Moorings](../PhysicsMoorings/README.md), which brings the
 [PhysicsRope Workshop add-on](https://reforger.armaplatform.com/workshop/69156B5B321244C9-PhysicsRope).
-Use the launchers in [Mil Slop's Baiae Bridge tools](https://github.com/ShelbyJenkins/mil-slop/tree/main/EnfusionMods/BaiaeBridge/tools). Opening the project builds its local, unversioned `resourceDatabase.rdb`.
+Use the launchers in Mil Slop's Baiae Bridge tools (`EnfusionMods/BaiaeBridge/tools`). Opening the project builds its local, unversioned `resourceDatabase.rdb`.
 
-Follow the repository's [setup](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/setup.md) and
-[validation rules](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/validation.md). Resource paths in
+Follow the repository's setup (`docs/development/setup.md`) and
+validation rules (`docs/development/validation.md`). Resource paths in
 prefabs and `.meta` files are relative to this project.
 
 ## Placing docks and bridges
@@ -183,7 +183,7 @@ physics behaviour, interaction reach, seating or multiplayer presentation.
 
 ## Asset sources
 
-Editable models and packed textures live in [source assets](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/BaiaeBridge/tools/source-assets/README.md).
+Editable models and packed textures live in source assets (`EnfusionMods/BaiaeBridge/tools/source-assets/README.md`).
 Keep imported FBXs beside their `.xob` and `.meta` files.
 Workbench builds the fitting textures from the BCR and NMO TIFFs in `Textures/`.
 
@@ -206,4 +206,4 @@ Workbench builds the fitting textures from the BCR and NMO TIFFs in `Textures/`.
 | License | Custom: Community Code License ([license.txt](license.txt)) |
 | Change notes | Initial release with hinged floating docks, shore bridges, flooding and repairable fittings. |
 
-Follow the shared [publishing procedure](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/publishing.md).
+Follow the shared publishing procedure (`docs/development/publishing.md`).

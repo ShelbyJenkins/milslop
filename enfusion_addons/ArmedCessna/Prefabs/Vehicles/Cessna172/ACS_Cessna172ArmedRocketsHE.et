@@ -8,7 +8,7 @@ Vehicle : "{F39D5836929C7684}Prefabs/Vehicles/Cessna172/ACS_Cessna172Armed_Base.
   }
  }
  {
-  $grp GenericEntity : "{586C8F9384B714FC}Prefabs/Vehicles/Cessna172/AA_Cessna172WingM260.et" {
+  $grp GenericEntity : "{586C8F9384B714FC}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingM260.et" {
    ACS_LeftWingGun {
     ID "1007605923019860"
     components {

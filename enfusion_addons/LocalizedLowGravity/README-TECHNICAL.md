@@ -23,10 +23,8 @@ A quiet base-game electrical hum plays locally inside these zones, including
 their blend. Its volume follows the strongest blend at the listener;
 overlapping fields share one loop, and leaving the field stops it.
 
-The `AA_` prefab names, component names, paths and resource GUIDs are retained
-so existing worlds and arena snapshots keep their fields. The shared geometry,
-subject roster and lift helpers also retain their `RV_` class names; RainbowVeil
-uses them through its dependency. See [placement and tuning](docs/authoring.md).
+RainbowVeil uses the shared `RV_` geometry, subject roster and lift helpers
+through its dependency. See [placement and tuning](docs/authoring.md).
 
 The sphere prefabs in `Prefabs/GravityAreas` provide a gravity-only field with a
 uniform preset and a spatially modulated variant, with selected editor previews
@@ -42,7 +40,7 @@ steps for authored props; ordinary bodies retain the generic field path.
 
 Players, AI and equipment attached beneath them are excluded from these
 gravity-only spheres. Research into native character gravity is in
-[native-gravity research](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/LocalizedLowGravity/docs/player-gravity-research.md). Start a fresh Play
+native-gravity research (`EnfusionMods/LocalizedLowGravity/docs/player-gravity-research.md`). Start a fresh Play
 session after recompiling - an old running session can retain the old
 scripts.
 
@@ -52,9 +50,9 @@ hangs at its last position until cleanup.
 ## Workbench
 
 Add `LocalizedLowGravity.gproj` in Workbench or use the Mil Slop project launcher.
-The [diagnostic worlds](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/LocalizedLowGravity/TestContent/README.md),
-[rope sandbox](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/LocalizedLowGravity/RopeTest/README.md), and
-[validation procedures](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/LocalizedLowGravity/docs/validation.md)
+The diagnostic worlds (`EnfusionMods/LocalizedLowGravity/TestContent/README.md`),
+rope sandbox (`EnfusionMods/LocalizedLowGravity/RopeTest/README.md`), and
+validation procedures (`EnfusionMods/LocalizedLowGravity/docs/validation.md`)
 are in Mil Slop.
 
 ## Workshop listing
@@ -71,4 +69,4 @@ are in Mil Slop.
 | License | Custom: Community Code License ([license.txt](license.txt)) |
 | Change notes | Initial release with sphere and polygon lift zones, current presets, and gravity-only spheres. |
 
-Follow the shared [publishing procedure](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/publishing.md).
+Follow the shared publishing procedure (`docs/development/publishing.md`).

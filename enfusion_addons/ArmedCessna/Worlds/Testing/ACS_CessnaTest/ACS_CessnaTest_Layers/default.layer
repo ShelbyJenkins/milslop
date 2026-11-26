@@ -39,7 +39,7 @@ Vehicle ACS_Cessna_Armed : "{431B66A5F9262520}Prefabs/Vehicles/Cessna172/ACS_Ces
   }
  }
 }
-Vehicle AA_Cessna_ArmedKPVT : "{5AD66B13DC0B360F}Prefabs/Vehicles/Cessna172/ACS_Cessna172ArmedKPVT.et" {
+Vehicle ACS_Cessna_ArmedKPVT : "{5AD66B13DC0B360F}Prefabs/Vehicles/Cessna172/ACS_Cessna172ArmedKPVT.et" {
  coords 176 1.5 19.423
  {
   GameEnvironmentProbeEntity {
@@ -48,7 +48,7 @@ Vehicle AA_Cessna_ArmedKPVT : "{5AD66B13DC0B360F}Prefabs/Vehicles/Cessna172/ACS_
   }
  }
 }
-Vehicle AA_Cessna_ArmedRocketsHE : "{C6E40907236297A6}Prefabs/Vehicles/Cessna172/ACS_Cessna172ArmedRocketsHE.et" {
+Vehicle ACS_Cessna_ArmedRocketsHE : "{C6E40907236297A6}Prefabs/Vehicles/Cessna172/ACS_Cessna172ArmedRocketsHE.et" {
  coords 200 1.5 19.423
  {
   GameEnvironmentProbeEntity {
@@ -57,7 +57,7 @@ Vehicle AA_Cessna_ArmedRocketsHE : "{C6E40907236297A6}Prefabs/Vehicles/Cessna172
   }
  }
 }
-Vehicle AA_Cessna_ArmedRocketsHEDP : "{6A1E83EDB47569BB}Prefabs/Vehicles/Cessna172/Variants/ACS_Cessna172ArmedRocketsHEDP_SkyBlue.et" {
+Vehicle ACS_Cessna_ArmedRocketsHEDP : "{6A1E83EDB47569BB}Prefabs/Vehicles/Cessna172/Variants/ACS_Cessna172ArmedRocketsHEDP_SkyBlue.et" {
  coords 224 1.5 19.423
  {
   GameEnvironmentProbeEntity {

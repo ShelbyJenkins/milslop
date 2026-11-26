@@ -184,7 +184,7 @@ component added.
 Use the project and world launchers in Mil Slop's
 `EnfusionMods/NobodysSea/tools`. Workbench refreshes the resource database
 after checkout or resource GUID changes. See [test worlds and suites](docs/testing.md),
-[validation](docs/validation.md), and the [Everon trials](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/NobodysSea/Trials/README.md).
+[validation](docs/validation.md), and the Everon trials (`EnfusionMods/NobodysSea/Trials/README.md`).
 
 ## Workshop listing
 
@@ -200,4 +200,4 @@ after checkout or resource GUID changes. See [test worlds and suites](docs/testi
 | License | Custom: Community Code License ([license.txt](license.txt)) |
 | Change notes | Initial release with ten sea states, ocean and river current, floating props, and scenario authoring tools. |
 
-Follow the shared [publishing procedure](https://github.com/ShelbyJenkins/mil-slop/blob/main/docs/development/publishing.md).
+Follow the shared publishing procedure (`docs/development/publishing.md`).

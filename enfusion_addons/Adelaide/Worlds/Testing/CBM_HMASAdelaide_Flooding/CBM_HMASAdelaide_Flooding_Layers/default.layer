@@ -19,9 +19,9 @@ Vehicle CBM_Boat : "{ADE1A1DEF1000100}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_H
   }
   CBM_HelmComponent "{ADE1A1DE00000110}" {
    m_fHandling 3
-   m_fArcadeAhead 1.5
-   m_fArcadeAstern 0.75
-   m_fArcadeTurn 0.002
+   m_fAssistedAhead 1.5
+   m_fAssistedAstern 0.75
+   m_fAssistedTurn 0.002
   }
   CBM_FloodCompartmentTestComponent "{0A7853EF31062989}" {
    m_iSlot 0

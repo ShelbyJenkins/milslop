@@ -1,0 +1,9 @@
+GenericEntity : "{8530E4B598752709}Prefabs/Props/Ramps/MS_DuckboardRamp.et" {
+ ID "49E025FA7F7D8923"
+ components {
+  SCR_DestructionMultiPhaseComponent "{5EAEA75B0523F392}" {
+   Enabled 0
+   EnableDamage 0
+  }
+ }
+}

@@ -1197,7 +1197,7 @@ Vehicle : "{62F416029692CE40}Prefabs/Vehicles/Core/Wheeled_Base.et" {
    Slots {
     RegisteringComponentSlotInfo cockpitMain {
      MergePhysics 1
-     Prefab "{FB5C7AA7D5016F49}Prefabs/Vehicles/Cessna172/AA_Cessna172_CockpitPanel.et"
+     Prefab "{FB5C7AA7D5016F49}Prefabs/Vehicles/Cessna172/ACS_Cessna172_CockpitPanel.et"
      DisablePhysicsInteraction 1
      SyncAnims 1
      RegisterActions 1

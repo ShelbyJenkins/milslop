@@ -6,7 +6,7 @@ No verified Workshop releases yet.
 
 ## In progress
 
-### [Arcade Track Props](ArcadeTrackProps/README.md)
+### [Track Props](TrackProps/README.md)
 
 **Remaining**
 
@@ -14,7 +14,7 @@ No verified Workshop releases yet.
 - [ ] Add the public license terms URL to the README.
 - [ ] Publish the validated revision through Workbench after Surface Text,
   with the matching Core and Everon updates. Verify the live listing.
-  [Workshop draft](ArcadeTrackProps/README-TECHNICAL.md#workshop-listing)
+  [Workshop draft](TrackProps/README-TECHNICAL.md#workshop-listing)
 
 ### [Armed Cessna](ArmedCessna/README.md)
 

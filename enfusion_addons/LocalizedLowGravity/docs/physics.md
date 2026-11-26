@@ -3,13 +3,13 @@
 This page describes the gravity-only spheres in `Prefabs/GravityAreas`.
 They affect loose dynamic bodies and vehicles; characters and their attached
 equipment are excluded. Native character gravity is a separate
-[research topic](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/LocalizedLowGravity/docs/player-gravity-research.md), not an authored zone option.
+research topic (`EnfusionMods/LocalizedLowGravity/docs/player-gravity-research.md`), not an authored zone option.
 
 For a free rigid body, uniform gravity produces the same observable result as
 a force through its centre of mass: translation without a turning moment.
 A rigid body can contain many collision shapes, but those are not independent
 hull sections with separate gravity. Separate bodies joined by constraints are
-a different case. The [live hull comparison](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/LocalizedLowGravity/docs/validation.md#llg-02-gravity-distribution)
+a different case. The live hull comparison (`EnfusionMods/LocalizedLowGravity/docs/validation.md`)
 checks this distinction in Enfusion.
 
 The public engine API exposes a global gravity vector, a per-body gravity
@@ -74,7 +74,7 @@ query. No swept-crossing or CCD policy is added by this change.
 Ordinary affected objects need no new prefab component. Membership is local
 runtime state; the existing per-target physics-authority check still determines
 which peer may apply forces. Remote-client discovery, authority changes and
-runtime networked-zone lifecycle require the [hosted review](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/LocalizedLowGravity/docs/validation.md#llg-06-trigger-driven-gravity)
+runtime networked-zone lifecycle require the hosted review (`EnfusionMods/LocalizedLowGravity/docs/validation.md`)
 before multiplayer acceptance. No CPU-performance improvement is claimed from
 query counts alone.
 
@@ -96,7 +96,7 @@ one larger impulse can produce an alternating velocity even though the average
 acceleration is correct. The handler still uses centre counter-impulses and
 leaves native/world gravity unchanged; it is not a buoyancy implementation.
 Unmodified objects retain the generic path and are not silently converted.
-See [physics-step validation](https://github.com/ShelbyJenkins/mil-slop/blob/main/EnfusionMods/LocalizedLowGravity/docs/validation.md#llg-11-authored-body-physics-step).
+See physics-step validation (`EnfusionMods/LocalizedLowGravity/docs/validation.md`).
 
 The direct physics transform is centred on the rigid body's centre of mass,
 not its model pivot. Sampling that transform's translation avoids adding the

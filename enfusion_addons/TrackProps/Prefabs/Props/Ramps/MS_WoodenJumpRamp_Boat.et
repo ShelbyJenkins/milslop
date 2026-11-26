@@ -1,0 +1,70 @@
+GenericEntity : "{CF3A7D6CC7189E25}Prefabs/Props/Ramps/MS_WoodenJumpRamp.et" {
+ ID "6AC94D5261924A9C"
+ {
+  GenericEntity Board_1 {
+   ID "6AC94D5261924A9E"
+   components {
+    MS_FixedLODComponent "{F44908C93CF6BF44}" {
+     m_iLOD 2
+    }
+    MeshObject "{5872F0EB7FA40561}" {
+     Materials {
+      MaterialAssignClass "{ECFDA5A5D8C3F6B8}" {
+       SourceMaterial "ObstacleBridge_01_Start"
+       AssignedMaterial "{50E3DBF031E504CA}Materials/Ramps/MS_BoatRamp.emat"
+      }
+     }
+    }
+    RigidBody "{5872F0EB7DFB5A9D}" {
+     ModelGeometry 0
+    }
+   }
+  }
+  GenericEntity Board_3 {
+   ID "6AC94D52619245CD"
+   components {
+    MS_FixedLODComponent "{54A64956C90CD6F5}" {
+     m_iLOD 2
+    }
+    RigidBody "{5872F0EB7DFB5A9D}" {
+     ModelGeometry 0
+    }
+   }
+  }
+  GenericEntity Board_5 {
+   ID "6AC94D52619335E1"
+   components {
+    MS_FixedLODComponent "{4EA605AAB8B3462D}" {
+     m_iLOD 2
+    }
+    RigidBody "{5872F0EB7DFB5A9D}" {
+     ModelGeometry 0
+    }
+   }
+  }
+  GenericEntity DriveSurface_Entry {
+   ID "D4930A54E83310A1"
+   components {
+    RigidBody "{D4930A54E83310B1}" {
+     Geometries {
+      PhysicsBoxGeometry RampDeck {
+       SurfaceProperties "{0B07F5ABD271B2F1}Materials/Ramps/MS_BoatRamp.gamemat"
+      }
+     }
+    }
+   }
+  }
+  GenericEntity DriveSurface_Exit {
+   ID "D4930A54E83310A2"
+   components {
+    RigidBody "{D4930A54E83310B2}" {
+     Geometries {
+      PhysicsBoxGeometry RampDeck {
+       SurfaceProperties "{0B07F5ABD271B2F1}Materials/Ramps/MS_BoatRamp.gamemat"
+      }
+     }
+    }
+   }
+  }
+ }
+}

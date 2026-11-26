@@ -15,7 +15,7 @@ spawned.
 
 1. Open
    `$VoroDeploy:Worlds/Testing/VDEP_ZoneBalanceValidation/VDEP_ZoneBalanceValidation.ent`
-   in World Editor. In an Mil Slop checkout, `Open-World-VDEP_ZoneBalanceValidation.cmd`
+   in World Editor. In a Mil Slop checkout, `Open-World-VDEP_ZoneBalanceValidation.cmd`
    opens the same world.
 2. Use **Play inside viewport** or **Play in fullscreen** and wait for the
    observer to spawn. The test starts by itself.

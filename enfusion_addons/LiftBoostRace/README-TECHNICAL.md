@@ -35,7 +35,7 @@ Depend on `LiftBoostRaceTestContent` for benchmark worlds. On the flat MP test
 terrain, add one `LBR_DriftBenchComponent` and set **Car** to the entity name of
 a placed boost car. Workbench Play and the shared `Run-Bench.ps1` runner
 drive the same five manoeuvres with a local player. A valid scorecard requires
-at least 50 FPS on average. See the [Kozan drift bench](../KozanGT3000Drift/TestContent/Worlds/Testing/AA_SportsCoupeDriftBench/README.md).
+at least 50 FPS on average. See the [Kozan drift bench](../KozanGT3000Drift/TestContent/Worlds/Testing/MS_SportsCoupeDriftBench/README.md).
 
 ## Rally benchmark
 
@@ -66,7 +66,7 @@ draw it.
 ## Test worlds
 
 `Open-World-LBR_S105Test.cmd` opens the stock and lifted S105 comparison.
-The [Sirocco boost test world](Worlds/Testing/AA_S105SiroccoBoost/README.md) starts the
+The [Sirocco boost test world](Worlds/Testing/MS_S105SiroccoBoost/README.md) starts the
 player in the Sirocco.
 
 The off-road test uses Arland's terrain-only world. In a fresh checkout, open
