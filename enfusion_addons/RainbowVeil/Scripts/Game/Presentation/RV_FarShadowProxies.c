@@ -76,7 +76,7 @@ class RV_FarShadowProxies
 			created++;
 		}
 
-		LogLevel logLevel = LogLevel.NORMAL;
+		LogLevel logLevel = LogLevel.DEBUG;
 		if (failed > 0)
 			logLevel = LogLevel.WARNING;
 		PrintFormat("RV_CURTAIN event=far_shadow_proxies wall=%1 count=%2 failed=%3 thickness=%4 topY=%5 bottomY=%6",

@@ -104,7 +104,7 @@ class CBM_SpawnContext : VDEP_SpawnRequestObserver
 		{
 			m_Result = result;
 			m_fPossessionDeadline = GetGame().GetWorld().GetWorldTime() + 30000;
-			PrintFormat("CBM_SPAWN event=committed player=%1 entity=%2 position=%3", m_iPlayerId, m_Entity, result.m_vPosition);
+			PrintFormat("CBM_SPAWN event=committed player=%1 entity=%2 position=%3", m_iPlayerId, m_Entity, result.m_vPosition, level: LogLevel.DEBUG);
 			if (m_iPlayerId > 0) m_Logic.Possess(this);
 		}
 		else if (state == VDEP_ESpawnRequestState.FAILED || state == VDEP_ESpawnRequestState.CANCELLED)
@@ -302,7 +302,7 @@ class CBM_SpawnLogic : SCR_AutoSpawnLogic
 		spawn.m_bPossessed = true;
 		if (spawn.m_Result.m_Surface)
 			spawn.m_Result.m_Surface.OnPossessed(entity);
-		PrintFormat("CBM_SPAWN event=possessed player=%1 entity=%2", playerId, entity);
+		PrintFormat("CBM_SPAWN event=possessed player=%1 entity=%2", playerId, entity, level: LogLevel.DEBUG);
 	}
 
 	protected void Cancel(int playerId)

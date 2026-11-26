@@ -304,7 +304,7 @@ class CBM_DeckPlacement
 			{
 				CBM_DeckColliderComponent placed = Snap(body, deck.SnapDistance(), deck);
 				if (placed)
-					Print(string.Format("CBM_DECK event=start_placed ship=%1 body=%2 local=%3", placed.GetOwner().GetName(), body.GetName(), placed.GetOwner().CoordToLocal(body.GetOrigin())));
+					Print(string.Format("CBM_DECK event=start_placed ship=%1 body=%2 local=%3", placed.GetOwner().GetName(), body.GetName(), placed.GetOwner().CoordToLocal(body.GetOrigin())), LogLevel.DEBUG);
 			}
 		}
 		s_Candidates.Clear();

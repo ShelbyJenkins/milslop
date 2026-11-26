@@ -262,7 +262,7 @@ class CBM_ShipMotionComponent : ScriptComponent
 			m_fTravelSinceGround = float.MAX;
 		}
 		Replication.BumpMe();
-		PrintFormat("CBM_SLEEP boat=%1 asleep=%2 reason=%3 position=%4", GetOwner().GetName(), asleep, reason, GetOwner().GetOrigin());
+		PrintFormat("CBM_SLEEP boat=%1 asleep=%2 reason=%3 position=%4", GetOwner().GetName(), asleep, reason, GetOwner().GetOrigin(), level: LogLevel.DEBUG);
 	}
 
 	protected void TickResponseClass()

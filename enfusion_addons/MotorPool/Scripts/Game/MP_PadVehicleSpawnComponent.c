@@ -471,7 +471,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 			m_aAreaTemplates.Insert(area);
 		}
 		m_aGroups.Insert(group);
-		PrintFormat("MOTORPOOL_PADSPAWN event=ready arena=%1 pads=%2 areas=%3", arenaKey, pads.Count(), areas.Count());
+		PrintFormat("MOTORPOOL_PADSPAWN event=ready arena=%1 pads=%2 areas=%3", arenaKey, pads.Count(), areas.Count(), level: LogLevel.DEBUG);
 		if (m_aGroups.Count() == 1)
 			GetGame().GetCallqueue().CallLater(CheckPads, PAD_CHECK_MS, true);
 		return true;
@@ -537,7 +537,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		IEntity padRoot = world.FindEntityByName(m_sPadRootEntityName);
 		if (!padRoot || padRoot.IsDeleted())
 		{
-			PrintFormat("MOTORPOOL_PADSPAWN event=inactive reason=no_pad_root padRoot=%1", m_sPadRootEntityName);
+			PrintFormat("MOTORPOOL_PADSPAWN event=inactive reason=no_pad_root padRoot=%1", m_sPadRootEntityName, level: LogLevel.DEBUG);
 			m_bRunning = false;
 			return;
 		}
@@ -953,7 +953,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 			results.Insert(result);
 		}
 		PrintFormat("MOTORPOOL_PADSPAWN event=area_batch_finished area=%1 requested=%2 committed=%3 reason=%4",
-			areaKey, requests.Count(), results.Count(), failureReason);
+			areaKey, requests.Count(), results.Count(), failureReason, level: LogLevel.DEBUG);
 		return success;
 	}
 
@@ -1097,7 +1097,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 				if (!activity.IsInactive(m_iInactivitySeconds))
 					return MP_EPadRequestStatus.BUSY;
 				PrintFormat("MOTORPOOL_PADSPAWN event=pad_reclaimed pad=%1 serial=%2 occupied=%3",
-					record.m_sPadKey, record.m_iSerial, activity.HasLivingOccupants());
+					record.m_sPadKey, record.m_iSerial, activity.HasLivingOccupants(), level: LogLevel.DEBUG);
 				ClearPadSet(record, true, true);
 			}
 		}
@@ -1232,7 +1232,8 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		PrintFormat(
 			"MOTORPOOL_PADSPAWN event=round_started session=%1 pads=%2",
 			m_iLastSessionId,
-			m_aRecords.Count()
+			m_aRecords.Count(),
+			level: LogLevel.DEBUG
 		);
 		return true;
 	}
@@ -1504,7 +1505,8 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 				"MOTORPOOL_PADSPAWN event=pad_released pad=%1 serial=%2 reason=%3",
 				record.m_sPadKey,
 				record.m_iSerial,
-				reason
+				reason,
+				level: LogLevel.DEBUG
 			);
 			ClearPadSet(record, reason == "inactive", true);
 		}
@@ -1568,7 +1570,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		}
 		record.m_Respawn.OnRequested(reason);
 		if (TryRequestPadVehicle(record.m_sPadKey, teamKey: GetRespawnTeamKey(record)) == MP_EPadRequestStatus.ACCEPTED)
-			PrintFormat("MOTORPOOL_RESPAWN event=requested pad=%1 reason=%2", record.m_sPadKey, reason);
+			PrintFormat("MOTORPOOL_RESPAWN event=requested pad=%1 reason=%2", record.m_sPadKey, reason, level: LogLevel.DEBUG);
 	}
 
 	// The pad's own replacement policy governs these vehicles until handover.
@@ -1706,7 +1708,8 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		PrintFormat(
 			"MOTORPOOL_PADSPAWN event=obstruction_removed pad=%1 vehicle=%2",
 			record.m_sPadKey,
-			vehicle
+			vehicle,
+			level: LogLevel.DEBUG
 		);
 		if (record.m_Respawn && record.m_Vehicle == vehicle)
 			ClearPadSet(record, true, true);
@@ -1954,10 +1957,23 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		// Synchronous batches report one aggregate result to their caller.
 		bool reportRequest = !record.m_bAreaPlacement || MP_PadSpawnContext.Cast(request.m_Context).m_bNotifySpawned;
 
-		// A deferral is VoroDeploy retrying rather than failing, so it is not an
-		// error - but a pad that is deferred forever looks identical to a pad that
-		// was never requested. The verdict is only carried on the deferral, so the
-		// first couple are logged: without them an unusable pad is silent.
+		VDEP_ESpawnFailure failure = VDEP_ESpawnFailure.NONE;
+		VDEP_ESpawnFailureDisposition disposition = VDEP_ESpawnFailureDisposition.NONE;
+		if (result)
+		{
+			failure = result.m_eFailure;
+			disposition = result.GetFailureDisposition();
+		}
+
+		LogLevel level = LogLevel.WARNING;
+		if (disposition == VDEP_ESpawnFailureDisposition.TERMINAL)
+			level = LogLevel.ERROR;
+		else if (state == VDEP_ESpawnRequestState.CANCELLED || disposition == VDEP_ESpawnFailureDisposition.CANCELLED
+			|| failure == VDEP_ESpawnFailure.NONE || failure == VDEP_ESpawnFailure.CAPACITY_EXHAUSTED
+			|| failure == VDEP_ESpawnFailure.NO_VALID_POSITION || failure == VDEP_ESpawnFailure.SEARCH_BUDGET_EXHAUSTED)
+			level = LogLevel.DEBUG;
+
+		// A deferred request carries its placement verdict before its next attempt.
 		if (state == VDEP_ESpawnRequestState.DEFERRED)
 		{
 			record.m_iDeferrals++;
@@ -1966,9 +1982,9 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 				PrintFormat(
 					"MOTORPOOL_PADSPAWN event=request_deferred pad=%1 failure=%2 detail=%3",
 					record.m_sPadKey,
-					typename.EnumToString(VDEP_ESpawnFailure, result.m_eFailure),
+					typename.EnumToString(VDEP_ESpawnFailure, failure),
 					result.m_sDetail,
-					level: LogLevel.WARNING
+					level: level
 				);
 			}
 			return;
@@ -1976,22 +1992,9 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 
 		// VoroDeploy is done with this request and nothing was created, so the pad
 		// goes back to idle and may be requested again.
-		VDEP_ESpawnFailure failure = VDEP_ESpawnFailure.NONE;
-		VDEP_ESpawnFailureDisposition disposition =
-			VDEP_ESpawnFailureDisposition.NONE;
-		if (result)
-		{
-			failure = result.m_eFailure;
-			disposition = result.GetFailureDisposition();
-		}
-
 		bool terminal = disposition == VDEP_ESpawnFailureDisposition.TERMINAL;
 		if (terminal)
 			record.m_bTerminallyInvalid = true;
-
-		LogLevel level = LogLevel.WARNING;
-		if (terminal)
-			level = LogLevel.ERROR;
 
 		if (reportRequest)
 		{
@@ -2104,12 +2107,8 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		}
 		if (clearanceBlocked)
 		{
-			PrintFormat(
-				"MOTORPOOL_PADSPAWN event=fit_blocked pad=%1 blocker=%2",
-				record.m_sPadKey,
-				blocker,
-				level: LogLevel.WARNING
-			);
+			if (record.m_iDeferrals == 0)
+				PrintFormat("MOTORPOOL_PADSPAWN event=fit_blocked pad=%1 blocker=%2", record.m_sPadKey, blocker, level: LogLevel.DEBUG);
 			return VDEP_ESpawnMaterializeOutcome.RETRY;
 		}
 		if (!respawnReady)
@@ -2249,7 +2248,8 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 			record.m_aOccupants.Count(),
 			vehicle.GetOrigin(),
 			typename.EnumToString(VDEP_ESpawnPositionSource, result.m_ePositionSource),
-			record.m_VehicleResource.GetResource().GetResourceName()
+			record.m_VehicleResource.GetResource().GetResourceName(),
+			level: LogLevel.DEBUG
 		);
 
 		committedEntity = vehicle;
@@ -3047,7 +3047,8 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 				padKey,
 				serial,
 				attempt,
-				record.m_aOccupants.Count()
+				record.m_aOccupants.Count(),
+				level: LogLevel.DEBUG
 			);
 			return;
 		}

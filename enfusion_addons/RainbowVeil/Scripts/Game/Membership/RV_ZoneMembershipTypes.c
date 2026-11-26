@@ -176,7 +176,8 @@ class RV_ZoneMembershipMetrics
 			s_iVehicleWorldCensuses,
 			s_iVehicleRootsDiscovered,
 			s_iCallbacksDispatched,
-			s_iNativeEffectWrites
+			s_iNativeEffectWrites,
+			level: LogLevel.DEBUG
 		);
 	}
 }

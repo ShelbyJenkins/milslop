@@ -770,7 +770,8 @@ class VDEP_PlayerSpawnFinalizationHandlerComponent :
 			PrintFormat(
 				"VDEP_PLAYER_SPAWN event=%1 reason=%2",
 				eventName,
-				reason
+				reason,
+				level: LogLevel.DEBUG
 			);
 			return;
 		}
@@ -804,6 +805,6 @@ class VDEP_PlayerSpawnFinalizationHandlerComponent :
 				record.m_Request.m_iSessionId
 			);
 		}
-		Print(checkpoint);
+		Print(checkpoint, LogLevel.DEBUG);
 	}
 }

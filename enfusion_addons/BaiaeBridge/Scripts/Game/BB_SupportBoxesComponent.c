@@ -84,7 +84,7 @@ class BB_SupportBoxesComponent : ScriptComponent
 			return;
 
 		ClearEventMask(owner, EntityEvent.FRAME);
-		Print(string.Format("BB_SupportBoxesComponent: %1 sank to %2, %3 m under the water", owner.GetName(), origin, water - origin[1]), LogLevel.WARNING);
+		Print(string.Format("BB_SupportBoxesComponent: %1 sank to %2, %3 m under the water", owner.GetName(), origin, water - origin[1]), LogLevel.DEBUG);
 
 		DamageManagerComponent damageManager = DamageManagerComponent.Cast(owner.FindComponent(DamageManagerComponent));
 		if (damageManager && !damageManager.IsDestroyed())
@@ -92,8 +92,6 @@ class BB_SupportBoxesComponent : ScriptComponent
 			HitZone hull = damageManager.GetDefaultHitZone();
 			if (hull)
 				hull.HandleDamage(hull.GetMaxHealth(), EDamageType.TRUE, null);
-
-			Print(string.Format("BB_SupportBoxesComponent: %1 destroyed=%2", owner.GetName(), damageManager.IsDestroyed()), LogLevel.NORMAL);
 		}
 
 		HandOverWreck(owner);
@@ -107,16 +105,9 @@ class BB_SupportBoxesComponent : ScriptComponent
 
 		SCR_GarbageSystem garbage = SCR_GarbageSystem.GetByEntityWorld(owner);
 		if (garbage && garbage.IsInserted(owner))
-		{
-			Print(string.Format("BB_SupportBoxesComponent: %1 is already tracked by the garbage system", owner.GetName()), LogLevel.NORMAL);
 			return;
-		}
-
-		bool inserted;
-		if (garbage)
-			inserted = garbage.Insert(owner, m_fWreckLifetime);
-
-		Print(string.Format("BB_SupportBoxesComponent: %1 handed to the garbage system: inserted=%2 lifetime=%3", owner.GetName(), inserted, m_fWreckLifetime), LogLevel.NORMAL);
+		if (!garbage || !garbage.Insert(owner, m_fWreckLifetime))
+			PrintFormat("BB_SupportBoxesComponent: could not register wreck %1 for cleanup", owner, level: LogLevel.WARNING);
 	}
 
 	//! Probe below the body for local water; fall back to the ocean when present.

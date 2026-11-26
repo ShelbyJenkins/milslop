@@ -61,7 +61,7 @@ class CBM_DeckInventoryDrop
 	protected InventoryItemComponent m_Item;
 	protected ChimeraCharacter m_Character;
 	protected IEntity m_Part;
-	protected Physics m_Body;
+	protected string m_sBodyIdentity;
 	protected int m_ReplacementLayer;
 	protected int m_CheckInterval = MIN_CHECK_MS;
 	protected ref TraceBox m_Nearby = new TraceBox();
@@ -86,10 +86,10 @@ class CBM_DeckInventoryDrop
 		drop.m_Item = inventory;
 		drop.m_Character = character;
 		drop.m_Part = part;
-		drop.m_Body = body;
+		drop.m_sBodyIdentity = body.ToString();
 		drop.m_Nearby.TargetLayers = CHARACTER_LAYERS | EPhysicsLayerDefs.CharCollide;
 		drop.m_Nearby.Flags = TraceFlags.ENTS;
-		if (!drop.FilterContact(streamed || vector.DistanceSq(character.GetOrigin(), part.GetOrigin()) <= 0.25))
+		if (!drop.FilterContact(body, streamed || vector.DistanceSq(character.GetOrigin(), part.GetOrigin()) <= 0.25))
 			return guarded;
 		// A replicated item can arrive ahead of the displayed deck.
 		CBM_ShipPlaybackComponent playback = CBM_ShipPlaybackComponent.Cast(ship.FindComponent(CBM_ShipPlaybackComponent));
@@ -108,10 +108,10 @@ class CBM_DeckInventoryDrop
 		return ChimeraCharacter.Cast(entity) != null;
 	}
 
-	protected bool OverlapsCharacter(int geom)
+	protected bool OverlapsCharacter(Physics body, int geom)
 	{
 		vector low, high;
-		m_Body.GetGeomWorldBounds(geom, low, high);
+		body.GetGeomWorldBounds(geom, low, high);
 		// Deck playback can put the visible feet ahead of the physical capsule.
 		if (m_Character)
 		{
@@ -125,26 +125,26 @@ class CBM_DeckInventoryDrop
 		return m_Part.GetWorld().TracePosition(m_Nearby, IsCharacter) < 0;
 	}
 
-	protected bool FilterContact(bool nearFeet)
+	protected bool FilterContact(Physics body, bool nearFeet)
 	{
 		array<int> originals = {};
-		for (int i = 0, count = m_Body.GetNumGeoms(); i < count; i++)
+		for (int i = 0, count = body.GetNumGeoms(); i < count; i++)
 		{
-			originals.Insert(m_Body.GetGeomInteractionLayer(i));
+			originals.Insert(body.GetGeomInteractionLayer(i));
 			if (!nearFeet)
-				nearFeet = OverlapsCharacter(i);
+				nearFeet = OverlapsCharacter(body, i);
 		}
 		if (!nearFeet)
 			return false;
 		// Query the loaded world's collision matrix synchronously, then restore each shape's other layers.
 		int contacts;
-		int originalLayers = m_Body.GetInteractionLayer();
+		int originalLayers = body.GetInteractionLayer();
 		int used = originalLayers | EPhysicsLayerDefs.CharNoCollide;
-		m_Body.SetInteractionLayer(CHARACTER_LAYERS);
+		body.SetInteractionLayer(CHARACTER_LAYERS);
 		for (int bit = 0; bit < 32; bit++)
 		{
 			int layer = 1 << bit;
-			if ((used & layer) && m_Body.HasInteractionEnabled(layer))
+			if ((used & layer) && body.HasInteractionEnabled(layer))
 				contacts |= layer;
 		}
 		m_ReplacementLayer = EPhysicsLayerDefs.CharNoCollide & ~contacts;
@@ -153,21 +153,22 @@ class CBM_DeckInventoryDrop
 			int filtered = original;
 			if (original & contacts)
 				filtered = (original & ~contacts) | m_ReplacementLayer;
-			m_Body.SetGeomInteractionLayer(index, filtered);
+			body.SetGeomInteractionLayer(index, filtered);
 			m_ChangedBits.Insert(original ^ filtered);
-			m_Names.Insert(m_Body.GetGeomName(index));
+			m_Names.Insert(body.GetGeomName(index));
 		}
 		return (originalLayers & contacts) != 0;
 	}
 
 	protected static void CheckClearance(CBM_DeckInventoryDrop drop)
 	{
-		if (drop.HasBody() && drop.m_Item && !drop.m_Item.GetParentSlot())
+		Physics body = drop.GetOriginalBody();
+		if (body && drop.m_Item && !drop.m_Item.GetParentSlot())
 		{
 			for (int i = 0, count = drop.m_ChangedBits.Count(); i < count; i++)
 			{
-				int geom = drop.ContactGeom(i);
-				if (geom < 0 || !drop.OverlapsCharacter(geom))
+				int geom = drop.ContactGeom(body, i);
+				if (geom < 0 || !drop.OverlapsCharacter(body, geom))
 					continue;
 				drop.m_CheckInterval = Math.Min(drop.m_CheckInterval * 2, MAX_CHECK_MS);
 				GetGame().GetCallqueue().CallLater(CheckClearance, drop.m_CheckInterval, false, drop);
@@ -183,21 +184,26 @@ class CBM_DeckInventoryDrop
 			End();
 	}
 
-	protected bool HasBody()
+	protected Physics GetOriginalBody()
 	{
-		return m_Part && !m_Part.IsDeleted() && m_Body && m_Part.GetPhysics() == m_Body;
+		if (!m_Part || m_Part.IsDeleted())
+			return null;
+		Physics body = m_Part.GetPhysics();
+		if (!body || body.ToString() != m_sBodyIdentity)
+			return null;
+		return body;
 	}
 
-	protected int ContactGeom(int index)
+	protected int ContactGeom(Physics body, int index)
 	{
 		if (!m_ChangedBits[index])
 			return -1;
 		string name = m_Names[index];
-		if (index < m_Body.GetNumGeoms() && m_Body.GetGeomName(index) == name)
+		if (index < body.GetNumGeoms() && body.GetGeomName(index) == name)
 			return index;
 		if (name.IsEmpty())
 			return -1;
-		return m_Body.GetGeom(name);
+		return body.GetGeom(name);
 	}
 
 	protected void End()
@@ -207,18 +213,19 @@ class CBM_DeckInventoryDrop
 			m_Item.m_OnParentSlotChangedInvoker.Remove(SlotChanged);
 			m_Item = null;
 		}
-		if (!HasBody())
+		Physics body = GetOriginalBody();
+		if (!body)
 			return;
 		foreach (int i, int changed : m_ChangedBits)
 		{
-			int geom = ContactGeom(i);
+			int geom = ContactGeom(body, i);
 			if (geom < 0)
 				continue;
 			// Only the replacement bit could have been added. Restore our delta while preserving other edits.
-			int current = m_Body.GetGeomInteractionLayer(geom);
+			int current = body.GetGeomInteractionLayer(geom);
 			if ((current & changed) == (m_ReplacementLayer & changed))
-				m_Body.SetGeomInteractionLayer(geom, current ^ changed);
+				body.SetGeomInteractionLayer(geom, current ^ changed);
 		}
-		m_Body = null;
+		m_Part = null;
 	}
 }

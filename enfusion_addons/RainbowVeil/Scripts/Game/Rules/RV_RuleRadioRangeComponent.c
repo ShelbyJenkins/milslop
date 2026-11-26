@@ -129,7 +129,7 @@ class RV_RuleRadioRangeComponent : RV_RuntimeRuleComponent
 		}
 
 		PrintFormat("RV_RADIO_RANGE event=ready tickMs=%1 startPercentage=%2 endPercentage=%3 minimumRange=%4",
-			m_iTickIntervalMs, m_fStartPercentage, m_fEndPercentage, m_fMinimumRange);
+			m_iTickIntervalMs, m_fStartPercentage, m_fEndPercentage, m_fMinimumRange, level: LogLevel.DEBUG);
 		return true;
 	}
 

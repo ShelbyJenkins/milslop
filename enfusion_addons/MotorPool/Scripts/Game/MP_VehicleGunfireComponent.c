@@ -178,7 +178,7 @@ class MP_VehicleGunfireComponent : ScriptComponent
 	protected void SetFiring(bool firing)
 	{
 		if (firing && !m_bFiring && m_Target)
-			PrintFormat("MP_VEHICLE_GUNFIRE event=burst vehicle=%1 target=%2 range=%3", GetOwner().GetID(), m_Target.GetID(), m_fTargetDistance);
+			PrintFormat("MP_VEHICLE_GUNFIRE event=burst vehicle=%1 target=%2 range=%3", GetOwner().GetID(), m_Target.GetID(), m_fTargetDistance, level: LogLevel.DEBUG);
 		m_bFiring = firing;
 		if (m_Turret)
 			m_Turret.SetFireWeaponWanted(firing);

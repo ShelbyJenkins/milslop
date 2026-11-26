@@ -764,7 +764,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			arenaKey,
 			sessionId,
 			arena.m_iRevision,
-			typename.EnumToString(VDEP_ETeamSpawnAreaPolicy, arena.m_ePolicy)
+			typename.EnumToString(VDEP_ETeamSpawnAreaPolicy, arena.m_ePolicy),
+			level: LogLevel.DEBUG
 		);
 		StartSpawnSpotPass(scope);
 		return true;
@@ -853,7 +854,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		VDEP_TeamSpawnAreaBinding binding,
 		VDEP_TeamSpawnRegionBinding region)
 	{
-		LogLevel level = LogLevel.NORMAL;
+		LogLevel level = LogLevel.DEBUG;
 		if (region.m_aSpawnSpots.IsEmpty())
 			level = LogLevel.WARNING;
 		PrintFormat(
@@ -911,7 +912,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		PrintFormat(
 			"VDEP_SPAWN event=session_closed arena=%1 session=%2",
 			arenaKey,
-			sessionId
+			sessionId,
+			level: LogLevel.DEBUG
 		);
 	}
 
@@ -1185,7 +1187,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			PrintFormat(
 				"VDEP_SPAWN event=anchor_released requestId=%1 entity=%2",
 				requestHandle,
-				expectedEntity
+				expectedEntity,
+				level: LogLevel.DEBUG
 			);
 			return true;
 		}
@@ -1298,7 +1301,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			PrintFormat(
 				"VDEP_TEAM_SPAWN_AREA event=world_hierarchy_compiled arenas=%1 bindings=%2",
 				authoredArenaCount,
-				authoredBindingCount
+				authoredBindingCount,
+				level: LogLevel.DEBUG
 			);
 		}
 
@@ -1327,7 +1331,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			GetCapacityCooldownMs(),
 			GetNoValidPositionCooldownMs(),
 			GetNoValidPositionCooldownMaxMs(),
-			m_iInitializationAttempts
+			m_iInitializationAttempts,
+			level: LogLevel.DEBUG
 		);
 	}
 
@@ -1440,7 +1445,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 				requestId = record.m_Request.m_iRequestId;
 			PrintFormat(
 				"VDEP_SPAWN_PERF event=worker frame=%1 durationMs=%2 requestId=%3",
-				GetCurrentFrameNumber(), workerTimeMs, requestId
+				GetCurrentFrameNumber(), workerTimeMs, requestId,
+				level: LogLevel.DEBUG
 			);
 		}
 		if (m_PendingFramePacedMaterialization)
@@ -3040,7 +3046,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 				"VDEP_SPAWN event=batch_deferred reason=budget_exhausted arena=%1 session=%2 detail=%3",
 				record.m_Request.m_sArenaKey,
 				record.m_Request.m_iSessionId,
-				planningFailure.m_sDetail
+				planningFailure.m_sDetail,
+				level: LogLevel.DEBUG
 			);
 			DeferRequest(
 				record,
@@ -3486,7 +3493,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			);
 			PrintFormat(
 				"VDEP_SPAWN_PERF event=materialization_job frame=%1 durationMs=%2 requestId=%3 deferred=%4",
-				currentFrame, jobTimeMs, record.m_Request.m_iRequestId, deferNextSearch
+				currentFrame, jobTimeMs, record.m_Request.m_iRequestId, deferNextSearch,
+				level: LogLevel.DEBUG
 			);
 		}
 		ScheduleAfterFramePacedMaterialization(deferNextSearch);
@@ -4339,7 +4347,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			request.m_iSessionId,
 			scope.m_iOperationalFailureStreak,
 			cooldownMs,
-			CountPendingForSession(request.m_sArenaKey, request.m_iSessionId)
+			CountPendingForSession(request.m_sArenaKey, request.m_iSessionId),
+			level: LogLevel.DEBUG
 		);
 		DeferRequest(record, scope.m_fOperationalCooldownUntilMs, result);
 	}
@@ -4361,7 +4370,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			scope.m_sArenaKey,
 			scope.m_iSessionId,
 			scope.m_iOperationalFailureStreak,
-			now - scope.m_fOperationalCooldownSinceMs
+			now - scope.m_fOperationalCooldownSinceMs,
+			level: LogLevel.DEBUG
 		);
 		scope.m_fOperationalCooldownUntilMs = 0;
 		scope.m_fOperationalCooldownSinceMs = 0;
@@ -4382,7 +4392,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			"VDEP_SPAWN event=session_recovered arena=%1 session=%2 failures=%3",
 			scope.m_sArenaKey,
 			scope.m_iSessionId,
-			scope.m_iOperationalFailureStreak
+			scope.m_iOperationalFailureStreak,
+			level: LogLevel.DEBUG
 		);
 		scope.m_fOperationalCooldownUntilMs = 0;
 		scope.m_fOperationalCooldownSinceMs = 0;
@@ -4425,7 +4436,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 				request.m_iSessionId,
 				request.m_sFairnessKey,
 				cooldownMs,
-				CountPendingForTeam(request)
+				CountPendingForTeam(request),
+				level: LogLevel.DEBUG
 			);
 		}
 		DeferRequest(record, cooldown.m_fUntilMs, result);
@@ -4450,7 +4462,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 				request.m_sArenaKey,
 				request.m_iSessionId,
 				request.m_sFairnessKey,
-				now - cooldown.m_fDeferredSinceMs
+				now - cooldown.m_fDeferredSinceMs,
+				level: LogLevel.DEBUG
 			);
 		}
 		m_aCooldowns.RemoveItem(cooldown);
@@ -4976,6 +4989,16 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 	{
 		if (!request || !result)
 			return;
+		LogLevel level = LogLevel.DEBUG;
+		if (result.GetFailureDisposition() == VDEP_ESpawnFailureDisposition.TERMINAL || result.m_eFailure == VDEP_ESpawnFailure.MATERIALIZER_FATAL)
+			level = LogLevel.ERROR;
+		if (!m_bPerformanceTelemetry)
+		{
+			PrintFormat("VDEP_SPAWN event=placement_attempt requestId=%1 arena=%2 session=%3 team=%4 outcome=%5 position=%6 failure=%7 detail=%8",
+				request.m_iRequestId, request.m_sArenaKey, request.m_iSessionId, request.m_sTeamKey,
+				outcome, result.m_vPosition, typename.EnumToString(VDEP_ESpawnFailure, result.m_eFailure), result.m_sDetail, level: level);
+			return;
+		}
 		float allyThreshold;
 		if (result.m_eAllySeparation
 			== VDEP_EAllySeparationTier.PREFERRED)
@@ -5083,7 +5106,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			System.GetFrameTimeS() * 1000,
 			frameNumber
 		);
-		Print(checkpoint);
+		Print(checkpoint, level);
 	}
 
 	protected void LogPerformanceWindow(string reason)
@@ -5148,7 +5171,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			System.MemoryAllocationCount(),
 			System.MemoryAllocationKB()
 		);
-		Print(checkpoint);
+		Print(checkpoint, LogLevel.DEBUG);
 		ResetPerformanceWindow();
 	}
 

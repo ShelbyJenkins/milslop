@@ -280,7 +280,7 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 		vector velocity;
 		if (m_Plane.GetPhysics())
 			velocity = m_Plane.GetPhysics().GetVelocity();
-		PrintFormat("MP_FLIGHT_TAKEOFF event=%1 t=%2 position=%3 velocity=%4", action, elapsed, m_Plane.GetOrigin(), velocity);
+		PrintFormat("MP_FLIGHT_TAKEOFF event=%1 t=%2 position=%3 velocity=%4", action, elapsed, m_Plane.GetOrigin(), velocity, level: LogLevel.DEBUG);
 	}
 
 	override void OnDelete(IEntity owner)

@@ -268,7 +268,7 @@ class RV_RuleOuterWallDeathComponent : RV_RuntimeRuleComponent
 		// suicide/GM kill. A runtime/game-mode entity is INSTIGATOR_OTHER,
 		// which vanilla character death accounting does not support.
 		damage.Kill(Instigator.CreateInstigator(null));
-		PrintFormat("RV_WALL_DEATH event=outside kind=%1 position=%2 beyondWallMetres=%3", kind, position, beyondWall);
+		PrintFormat("RV_WALL_DEATH event=outside kind=%1 position=%2 beyondWallMetres=%3", kind, position, beyondWall, level: LogLevel.DEBUG);
 	}
 
 	protected void PlayWallSound(IEntity subject, bool lethal)

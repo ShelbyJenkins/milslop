@@ -87,7 +87,7 @@ class RV_RuleBleedComponent : RV_RuntimeRuleComponent
 			return false;
 		}
 
-		PrintFormat("RV_BLEED event=ready torso=%1 tickMs=%2", m_sTorsoHitZone, m_iTickIntervalMs);
+		PrintFormat("RV_BLEED event=ready torso=%1 tickMs=%2", m_sTorsoHitZone, m_iTickIntervalMs, level: LogLevel.DEBUG);
 		return true;
 	}
 
@@ -231,7 +231,7 @@ class RV_RuleBleedComponent : RV_RuntimeRuleComponent
 		state.Logged = true;
 		PrintFormat("RV_BLEED event=applied player=%1 outsideDistance=%2 percentage=%3 zoneDps=%4 baselineDps=%5 appliedDps=%6 snapshot=%7",
 			playerId, observation.GetOutsideDistance(), observation.GetOutsideProgress01() * 100, zoneRate,
-			state.BaselineDPS, appliedDPS, observation.GetSnapshotSerial());
+			state.BaselineDPS, appliedDPS, observation.GetSnapshotSerial(), level: LogLevel.DEBUG);
 	}
 
 	protected SCR_CharacterHitZone ResolveTorso(IEntity character,
@@ -286,7 +286,7 @@ class RV_RuleBleedComponent : RV_RuntimeRuleComponent
 			return;
 
 		RestoreBaseline(state);
-		PrintFormat("RV_BLEED event=cleared player=%1 reason=%2 baselineDps=%3", playerId, reason, state.BaselineDPS);
+		PrintFormat("RV_BLEED event=cleared player=%1 reason=%2 baselineDps=%3", playerId, reason, state.BaselineDPS, level: LogLevel.DEBUG);
 	}
 
 	protected void ClearAllPlayerStates(string reason)

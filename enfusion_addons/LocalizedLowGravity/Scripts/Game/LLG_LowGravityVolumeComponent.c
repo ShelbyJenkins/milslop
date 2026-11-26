@@ -110,8 +110,6 @@ class LLG_LowGravityVolumeComponent : ScriptComponent
 		s_Volumes.Insert(this);
 		if (m_bDrawDebugSphere && !System.IsConsoleApp())
 			m_DebugSphere = Shape.CreateSphere(Color.FromRGBA(80, 180, 255, 180).PackToInt(), ShapeFlags.VISIBLE | ShapeFlags.WIREFRAME, owner.GetOrigin(), Math.Max(0.25, m_fRadius));
-		Print(string.Format("[LLG] Ready: %1 radius=%2 baseGravity=%3 variation=%4. COM-sampled field; no buoyancy or forced ragdoll.", owner.GetName(), m_fRadius, Math.Clamp(m_fGravityMultiplier, 0, 1), m_fGravityVariation), LogLevel.NORMAL);
-		Print("[LLG] Targets: loose bodies and vehicles only; characters and held equipment are excluded.", LogLevel.NORMAL);
 	}
 
 	override void OnDelete(IEntity owner)
@@ -270,7 +268,7 @@ class LLG_LowGravityVolumeComponent : ScriptComponent
 		{
 			m_bDiscoveryRunning = true;
 			m_DiscoveryTrigger.Bind(this, radius, interval);
-			Print(string.Format("[LLG] Trigger bound: %1 discovery=%2 force=%3 client=%4 physicsBody=%5", owner.GetName(), interval, m_fUpdateInterval, Replication.IsClient(), m_DiscoveryTrigger.GetPhysics() != null), LogLevel.NORMAL);
+			Print(string.Format("[LLG] Trigger bound: %1 discovery=%2 force=%3 client=%4 physicsBody=%5", owner.GetName(), interval, m_fUpdateInterval, Replication.IsClient(), m_DiscoveryTrigger.GetPhysics() != null), LogLevel.DEBUG);
 		}
 	}
 
@@ -308,7 +306,7 @@ class LLG_LowGravityVolumeComponent : ScriptComponent
 		string name = "<deleted>";
 		if (target && !target.IsDeleted())
 			name = target.GetName();
-		Print(string.Format("[LLG-MEMBERSHIP] %1 zone=%2 target=%3", action, GetOwner().GetName(), name), LogLevel.NORMAL);
+		Print(string.Format("[LLG-MEMBERSHIP] %1 zone=%2 target=%3", action, GetOwner().GetName(), name), LogLevel.DEBUG);
 	}
 
 	protected void RegisterTarget(IEntity target)
@@ -431,7 +429,7 @@ class LLG_LowGravityVolumeComponent : ScriptComponent
 		}
 		if (m_bLogActivity && m_fLogTime >= 5)
 		{
-			Print(string.Format("[LLG] %1 bodies=%2 discoveryQueries=%3 forceUpdates=%4 appliedBodySteps=%5", owner.GetName(), m_Targets.Count(), m_iDiscoveryQueries, m_iForceUpdates, m_iAppliedBodySteps), LogLevel.NORMAL);
+			Print(string.Format("[LLG] %1 bodies=%2 discoveryQueries=%3 forceUpdates=%4 appliedBodySteps=%5", owner.GetName(), m_Targets.Count(), m_iDiscoveryQueries, m_iForceUpdates, m_iAppliedBodySteps), LogLevel.DEBUG);
 			m_fLogTime = 0;
 		}
 	}

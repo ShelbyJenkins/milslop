@@ -125,7 +125,6 @@ class MS_DuckboardRampComponent : ScriptComponent
 			drops.Insert(hinge[1] - surface);
 		}
 
-		string problem = "found no surface";
 		int landing = -1;
 		float tangent;
 		if (!distances.IsEmpty())
@@ -142,16 +141,9 @@ class MS_DuckboardRampComponent : ScriptComponent
 					break;
 				}
 			}
-			problem = string.Format("needs more than %1 degrees", MAXIMUM_SLOPE);
 		}
-		if (start > 0 && landing <= 0)
+		if (landing < 0 || (start > 0 && landing == 0))
 			return false;
-		if (landing < 0)
-		{
-			if (!owner.GetWorld().IsEditMode())
-				Print(string.Format("MS_DuckboardRampComponent: the board at %1 %2 within %3 m past an end, so that end keeps its edge", owner.GetOrigin(), problem, MAXIMUM_LENGTH), LogLevel.WARNING);
-			return false;
-		}
 
 		vector transform[4];
 		vector forward = outward - vector.Up * tangent;

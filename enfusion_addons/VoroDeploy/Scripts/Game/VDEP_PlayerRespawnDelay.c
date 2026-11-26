@@ -188,7 +188,8 @@ class VDEP_PlayerRespawnDelayController
 					"VDEP_RESPAWN_DELAY event=stale_callback playerId=%1 generation=%2 reason=%3",
 					playerId,
 					generation,
-					reason
+					reason,
+					level: LogLevel.DEBUG
 				);
 			}
 			return false;
@@ -259,7 +260,8 @@ class VDEP_PlayerRespawnDelayController
 			snapshot.m_sContext,
 			snapshot.m_iDurationMs,
 			snapshot.m_iDeadlineMs,
-			reason
+			reason,
+			level: LogLevel.DEBUG
 		);
 	}
 }

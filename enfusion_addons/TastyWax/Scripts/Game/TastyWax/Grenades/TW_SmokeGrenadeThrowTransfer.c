@@ -101,7 +101,8 @@ modded class SCR_CharacterControllerComponent
 			"TW_SMOKE_GRENADE event=color_restored rgb30=%1,%2,%3",
 			m_iTWSmokeGrenadeRedQuantized,
 			m_iTWSmokeGrenadeGreenQuantized,
-			m_iTWSmokeGrenadeBlueQuantized
+			m_iTWSmokeGrenadeBlueQuantized,
+			level: LogLevel.DEBUG
 		);
 	}
 

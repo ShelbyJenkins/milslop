@@ -62,7 +62,7 @@ class RV_CurtainCaveProbes
 				return false;
 		}
 		PrintFormat("RV_CURTAIN event=probe_activated volumes=%1 mode=runtime_cave interval=%2",
-			generation.ActiveProbeVolumes, interval);
+			generation.ActiveProbeVolumes, interval, level: LogLevel.DEBUG);
 		return generation.ActiveProbeVolumes > 0;
 	}
 

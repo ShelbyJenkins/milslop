@@ -91,7 +91,7 @@ class BB_DockFloodingComponent : BB_DockFloodingSettingsComponent
 			if (m_fLogTime >= 1)
 			{
 				m_fLogTime = 0;
-				Print(string.Format("BB_DockFloodingComponent: %1 health=%2 water=%3 pull=%4 weights origin=%5", owner.GetName(), health, m_fFlood, pull, owner.GetOrigin()), LogLevel.NORMAL);
+				Print(string.Format("BB_DockFloodingComponent: %1 health=%2 water=%3 pull=%4 weights origin=%5", owner.GetName(), health, m_fFlood, pull, owner.GetOrigin()), LogLevel.DEBUG);
 			}
 		}
 
@@ -99,7 +99,7 @@ class BB_DockFloodingComponent : BB_DockFloodingSettingsComponent
 			return;
 
 		m_bWrecked = true;
-		Print(string.Format("BB_DockFloodingComponent: %1 is destroyed at %2 and sinking", owner.GetName(), owner.GetOrigin()), LogLevel.WARNING);
+		Print(string.Format("BB_DockFloodingComponent: %1 is destroyed at %2 and sinking", owner.GetName(), owner.GetOrigin()), LogLevel.DEBUG);
 		BB_SupportBoxesComponent supportBoxes = BB_SupportBoxesComponent.Cast(owner.FindComponent(BB_SupportBoxesComponent));
 		if (supportBoxes)
 			supportBoxes.HandOverWreck(owner);

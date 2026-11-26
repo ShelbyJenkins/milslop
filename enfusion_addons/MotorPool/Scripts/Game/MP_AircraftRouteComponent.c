@@ -195,7 +195,7 @@ class MP_AircraftRouteComponent : ScriptComponent
 		float offset = route.m_Flight.GetOffset();
 		if (offset > m_fOffCourseDistance)
 		{
-			PrintFormat("MP_AIRCRAFT_ROUTE event=off_course offset_metres=%1 progress_metres=%2", offset, route.m_fProgress);
+			PrintFormat("MP_AIRCRAFT_ROUTE event=off_course offset_metres=%1 progress_metres=%2", offset, route.m_fProgress, level: LogLevel.DEBUG);
 			Fail(route, "off_course");
 			return;
 		}

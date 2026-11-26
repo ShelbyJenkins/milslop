@@ -69,7 +69,7 @@ class RV_RuleChromaticAberrationComponent : RV_RuntimeRuleComponent
 		}
 
 		PrintFormat("RV_CHROMATIC_ABERRATION event=started tickMs=%1 startPercentage=%2 endPercentage=%3 maximumChromAberPower=%4 attempts=%5",
-			m_iTickIntervalMs, m_fStartPercentage, m_fEndPercentage, m_fMaximumChromAberPower, m_iStartupAttempts);
+			m_iTickIntervalMs, m_fStartPercentage, m_fEndPercentage, m_fMaximumChromAberPower, m_iStartupAttempts, level: LogLevel.DEBUG);
 		return true;
 	}
 
@@ -138,7 +138,7 @@ class RV_RuleChromaticAberrationComponent : RV_RuntimeRuleComponent
 		m_iLastLoggedState = state;
 		PrintFormat("RV_CHROMATIC_ABERRATION event=state_changed active=%1 signedPercentage=%2 strength=%3 chromAberPower=%4 startPercentage=%5 endPercentage=%6 signedDistance=%7 cameraId=%8 snapshot=%9",
 			active, percentage, strength, power, m_fStartPercentage, m_fEndPercentage, signedDistance, cameraId,
-			snapshotSerial);
+			snapshotSerial, level: LogLevel.DEBUG);
 	}
 
 	protected void RestoreEffects()

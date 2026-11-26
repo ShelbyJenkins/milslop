@@ -172,7 +172,7 @@ class RV_RuntimeRuleComponent : ScriptComponent
 		if (reason != m_sStartupWaitReason)
 		{
 			m_sStartupWaitReason = reason;
-			PrintFormat("%1 event=startup_deferred reason=%2", GetRuleLogTag(), reason, level: LogLevel.NORMAL);
+			PrintFormat("%1 event=startup_deferred reason=%2", GetRuleLogTag(), reason, level: LogLevel.DEBUG);
 		}
 
 		GetGame().GetCallqueue().Remove(TryStartRule);
@@ -213,7 +213,7 @@ class RV_RuntimeRuleComponent : ScriptComponent
 			return;
 
 		PrintFormat("%1 event=zone_configuration_changed zoneId=%2 snapshot=%3 status=%4",
-			GetRuleLogTag(), provider.GetActiveZoneId(), snapshotSerial, status);
+			GetRuleLogTag(), provider.GetActiveZoneId(), snapshotSerial, status, level: LogLevel.DEBUG);
 		StopStartupRetry();
 		StopRunning("zone_configuration_changed");
 		m_bStartupPending = true;

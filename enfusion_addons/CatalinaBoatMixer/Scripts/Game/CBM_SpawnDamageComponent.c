@@ -63,6 +63,6 @@ class CBM_SpawnDamageComponent : ScriptComponent
 		SCR_FlammableHitZone hull = SCR_FlammableHitZone.Cast(damage.GetDefaultHitZone());
 		if (m_bStartOnFire && hull)
 			hull.SetFireState(SCR_EBurningState.BURNING);
-		PrintFormat("CBM_SPAWN_DAMAGE boat=%1 hullCompartmentsPercent=%2 enginePercent=%3 hullHP=%4 maxHullHP=%5 startOnFire=%6", helm.GetOwner().GetName(), m_fHullCompartmentsHealthPercent, m_fEngineHealthPercent, damage.GetDefaultHitZone().GetHealth(), damage.GetDefaultHitZone().GetMaxHealth(), m_bStartOnFire);
+		PrintFormat("CBM_SPAWN_DAMAGE boat=%1 hullCompartmentsPercent=%2 enginePercent=%3 hullHP=%4 maxHullHP=%5 startOnFire=%6", helm.GetOwner().GetName(), m_fHullCompartmentsHealthPercent, m_fEngineHealthPercent, damage.GetDefaultHitZone().GetHealth(), damage.GetDefaultHitZone().GetMaxHealth(), m_bStartOnFire, level: LogLevel.DEBUG);
 	}
 }

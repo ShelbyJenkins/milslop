@@ -161,7 +161,7 @@ class RV_FlareDirectorComponent : RV_RuntimeRuleComponent
 		array<vector> wallLoop = layout.InnerLoop;
 		if (m_Settings.GetWallReference() == RV_ECurtainSmokeWallReference.OUTER_WALL)
 			wallLoop = layout.OuterLoop;
-		LogLevel level = LogLevel.NORMAL;
+		LogLevel level = LogLevel.DEBUG;
 		if (!RV_CurtainSmokeAnchorLayout.BuildRGBAnchors(m_Settings, RV_CurtainSmokeAnchorLayout.CreateWallShape(wallLoop),
 			m_PlayZone, world, m_iMaximumPoints, serial, true, layout.WallTopY, m_aPoints))
 			level = LogLevel.ERROR;

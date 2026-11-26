@@ -43,7 +43,7 @@ class MP_AircraftLandingPilot
 		m_fVerticalTrim = pitch - Math.Asin(Math.Clamp(velocity[1] / Math.Max(velocity.Length(), 1), -1, 1)) * Math.RAD2DEG;
 		pilot.m_Adapter.SetLandingConfiguration();
 		pilot.m_bGroundControls = true;
-		Print("MP_FLIGHT_LANDING event=approach");
+		Print("MP_FLIGHT_LANDING event=approach", LogLevel.DEBUG);
 	}
 
 	bool Controls(MP_AircraftPilot pilot, float timeSlice)
@@ -70,12 +70,12 @@ class MP_AircraftLandingPilot
 		if (!m_bFlare && pilot.m_Plane.GetOrigin()[1] - touchdown[1] < profile.m_fFlareHeight && ahead > -150)
 		{
 			m_bFlare = true;
-			Print("MP_FLIGHT_LANDING event=flare");
+			Print("MP_FLIGHT_LANDING event=flare", LogLevel.DEBUG);
 		}
 		if (!m_bRollout && m_Finish.HasWheelContact(pilot.m_Plane))
 		{
 			m_bRollout = true;
-			Print("MP_FLIGHT_LANDING event=touchdown");
+			Print("MP_FLIGHT_LANDING event=touchdown", LogLevel.DEBUG);
 		}
 		if (m_bRollout)
 		{
@@ -95,7 +95,7 @@ class MP_AircraftLandingPilot
 			MP_AircraftAdapterComponent adapter = pilot.m_Adapter;
 			pilot.Stop();
 			adapter.ParkAircraft();
-			Print("MP_FLIGHT_LANDING event=parked");
+			Print("MP_FLIGHT_LANDING event=parked", LogLevel.DEBUG);
 			return false;
 		}
 		if (m_bFlare)

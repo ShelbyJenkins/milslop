@@ -95,7 +95,7 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 
 		if (ShouldAwaitExternalSelection())
 		{
-			Print("RV_PLAY_ZONE event=awaiting_external_selection");
+			Print("RV_PLAY_ZONE event=awaiting_external_selection", LogLevel.DEBUG);
 			return;
 		}
 
@@ -114,7 +114,7 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 			return;
 		}
 
-		PrintFormat("RV_PLAY_ZONE event=ready shape=%1 snapshot=%2", m_ZoneShape.GetDebugName(), m_iSnapshotSerial);
+		PrintFormat("RV_PLAY_ZONE event=ready shape=%1 snapshot=%2", m_ZoneShape.GetDebugName(), m_iSnapshotSerial, level: LogLevel.DEBUG);
 	}
 
 	protected bool ShouldAwaitExternalSelection()
@@ -397,7 +397,7 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 		else
 			PublishProviderChanged("settings_changed");
 		PrintFormat("RV_PLAY_ZONE event=override_selected overrideKey=%1 zoneId=%2",
-			overrideKey, m_sActiveZoneId);
+			overrideKey, m_sActiveZoneId, level: LogLevel.DEBUG);
 		return true;
 	}
 
@@ -440,7 +440,7 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 				m_aRequestedZoneOwners.Insert(owner);
 			FindZoneRegistryCandidate(zone);
 		}
-		PrintFormat("RV_PLAY_ZONE event=usage_configured zones=%1", m_aRequestedZoneOwners.Count());
+		PrintFormat("RV_PLAY_ZONE event=usage_configured zones=%1", m_aRequestedZoneOwners.Count(), level: LogLevel.DEBUG);
 		return m_aDuplicateZoneIds.IsEmpty() && m_mZoneRegistry.Count() == zones.Count();
 	}
 
@@ -689,7 +689,7 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 	{
 		RV_EPlayZoneStatus status = NotifyRevision();
 		PrintFormat("RV_PLAY_ZONE event=%1 available=%2 zoneId=%3 snapshot=%4 status=%5",
-			changeEvent, IsRuntimeAvailable(), m_sActiveZoneId, m_iSnapshotSerial, status);
+			changeEvent, IsRuntimeAvailable(), m_sActiveZoneId, m_iSnapshotSerial, status, level: LogLevel.DEBUG);
 	}
 
 	// Moves the serial before availability is read, so a revision withdrawn by

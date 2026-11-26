@@ -50,7 +50,8 @@ The internal `LLG_GravityTrigger.et` is not a placement prefab.
    `07 Authoring / m_bDrawEditorPreview` off to hide the preview.
 7. Save, start Play, and move or drop a dynamic prop through the area. The
    placement presets have runtime debug drawing and activity logging off;
-   opt into either under `06 Debug` when inspecting behavior.
+   opt into either under `06 Debug` when inspecting behavior. Activity messages
+   appear at `-logLevel debug`.
 
 An ordinary static scenery object will not become dynamic just because it is
 inside a field. Use a prefab with an enabled dynamic rigid body; ordinary

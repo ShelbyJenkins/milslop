@@ -109,7 +109,7 @@ class MP_VehicleCleanup
 			if (best.m_fNearestHumanDistanceSq >= 0)
 				distance = Math.Sqrt(best.m_fNearestHumanDistanceSq);
 			PrintFormat("MOTORPOOL_CLEANUP event=removal_requested vehicle=%1 queued=%2 ageSeconds=%3 nearestHumanDistance=%4",
-				best.m_Vehicle, count, (GetGame().GetWorld().GetWorldTime() - best.m_fLastActiveMs) * 0.001, distance);
+				best.m_Vehicle, count, (GetGame().GetWorld().GetWorldTime() - best.m_fLastActiveMs) * 0.001, distance, level: LogLevel.DEBUG);
 			SCR_EntityHelper.DeleteEntityAndChildren(best.m_Vehicle);
 			queued.RemoveItem(best);
 			m_aVehicles.RemoveItem(best);

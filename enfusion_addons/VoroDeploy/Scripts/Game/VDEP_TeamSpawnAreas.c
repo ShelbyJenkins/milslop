@@ -853,7 +853,8 @@ class VDEP_TeamSpawnAreaRouter
 				arena.m_iRevision,
 				arena.m_OverallAreaOverride != null,
 				arena.m_BatchPolicy.m_bEnabled,
-				arena.m_sDiagnosticLabel
+				arena.m_sDiagnosticLabel,
+				level: LogLevel.DEBUG
 			);
 		}
 
@@ -1324,7 +1325,7 @@ class VDEP_TeamSpawnAreaRouter
 							GetAffiliationDiagnosticKey(affiliation, teamKey),
 							region.m_sRegionKey,
 							region.m_iPriority,
-							level: LogLevel.WARNING
+							level: LogLevel.DEBUG
 						);
 					}
 					continue;
@@ -1337,7 +1338,8 @@ class VDEP_TeamSpawnAreaRouter
 						arena.m_sArenaKey,
 						GetAffiliationDiagnosticKey(affiliation, teamKey),
 						region.m_sRegionKey,
-						region.m_iPriority
+						region.m_iPriority,
+						level: LogLevel.DEBUG
 					);
 				}
 
@@ -1433,7 +1435,7 @@ class VDEP_TeamSpawnAreaRouter
 			typename.EnumToString(VDEP_ESpawnTiming, query.m_eTiming),
 			aiControlled
 		);
-		Print(checkpoint);
+		Print(checkpoint, LogLevel.DEBUG);
 		return true;
 	}
 

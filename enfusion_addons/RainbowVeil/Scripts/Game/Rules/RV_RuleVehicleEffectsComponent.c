@@ -216,7 +216,7 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 		PrintFormat("RV_VEHICLE_EFFECTS event=ready tickMs=%1 window=%2..%3 exponent=%4 impairment=%5 damage=%6 feedback=%7",
 			interval, m_Settings.m_fVehicleEffectsStartPercentage, m_Settings.m_fVehicleEffectsEndPercentage,
 			m_Settings.m_fVehicleEffectsStrengthExponent, m_Settings.m_bVehicleImpairmentEnabled,
-			m_Settings.m_bVehicleDamageEnabled, m_Settings.m_bVehicleFeedbackEnabled);
+			m_Settings.m_bVehicleDamageEnabled, m_Settings.m_bVehicleFeedbackEnabled, level: LogLevel.DEBUG);
 		if (m_Settings.m_bVehicleImpairmentEnabled)
 		{
 			if (m_bDebugLogging)
@@ -224,13 +224,13 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 					m_Settings.m_fVehicleImpairmentDragCoefficient, m_Settings.m_fVehicleImpairmentMaximumDeceleration,
 					m_Settings.m_bVehicleImpairmentResistClimb, m_Settings.m_fVehicleImpairmentMaximumClimbDeceleration,
 					m_Settings.m_fVehicleImpairmentInboundScale, RV_VEHICLE_EFFECTS_CLIMB_FILTER_SECONDS,
-					m_bDirectionTracking);
+					m_bDirectionTracking, level: LogLevel.DEBUG);
 		}
 		if (m_Settings.m_bVehicleDamageEnabled || m_Settings.m_bVehicleFeedbackEnabled)
 		{
 			if (m_bDebugLogging)
 				PrintFormat("RV_VEHICLE_EFFECTS event=ready_damage maximumFractionPerSecond=%1 soundVolume=%2",
-					m_Settings.m_fMaximumVehicleDamageFractionPerSecond, m_Settings.m_fVehicleFeedbackSoundVolume);
+					m_Settings.m_fMaximumVehicleDamageFractionPerSecond, m_Settings.m_fVehicleFeedbackSoundVolume, level: LogLevel.DEBUG);
 		}
 	}
 
@@ -299,7 +299,7 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 			// Once per acquisition, to check the geometry against the direction
 			// the rule believes is out.
 			if (m_bDebugLogging && firstResolve)
-				PrintFormat("RV_VEHICLE_EFFECTS event=outward vehicle=%1 outward=%2", state.VehicleID, state.Outward);
+				PrintFormat("RV_VEHICLE_EFFECTS event=outward vehicle=%1 outward=%2", state.VehicleID, state.Outward, level: LogLevel.DEBUG);
 		}
 	}
 
@@ -393,7 +393,7 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 			if (IsVehicleDestroyed(vehicle))
 			{
 				if (m_bDebugLogging && state.FeedbackAnchor)
-					PrintFormat("RV_VEHICLE_EFFECTS event=feedback_stopped vehicle=%1 reason=vehicle_destroyed", state.VehicleID);
+					PrintFormat("RV_VEHICLE_EFFECTS event=feedback_stopped vehicle=%1 reason=vehicle_destroyed", state.VehicleID, level: LogLevel.DEBUG);
 				DestroyVehicleFeedback(state);
 			}
 			else if (created)
@@ -508,12 +508,12 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 	{
 		if (m_bDebugLogging)
 			PrintFormat("RV_VEHICLE_EFFECTS event=true_dot_write_begin vehicle=%1 operation=%2 currentDps=%3 requestedDps=%4",
-				state.VehicleID, operation, currentTrueDPS, requestedTrueDPS);
+				state.VehicleID, operation, currentTrueDPS, requestedTrueDPS, level: LogLevel.DEBUG);
 		RV_ZoneMembershipMetrics.IncrementNativeEffectWrites();
 		healthHitZone.SetDamageOverTime(EDamageType.TRUE, requestedTrueDPS);
 		if (m_bDebugLogging)
 			PrintFormat("RV_VEHICLE_EFFECTS event=true_dot_write_complete vehicle=%1 operation=%2 requestedDps=%3",
-				state.VehicleID, operation, requestedTrueDPS);
+				state.VehicleID, operation, requestedTrueDPS, level: LogLevel.DEBUG);
 	}
 
 	protected void CreateVehicleFeedback(RV_RuleVehicleEffectsState state, float strength)
@@ -569,7 +569,7 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 		if (m_bDebugLogging)
 			PrintFormat("RV_VEHICLE_EFFECTS event=feedback_spawned vehicle=%1 vehicleName=%2 localAnchor=%3 enginePoint=%4 coronaOffset=%5 footprint=%6 strength=%7",
 				state.VehicleID, state.m_Vehicle.GetName(), localAnchor, state.FeedbackHasEnginePoint, coronaOffset, footprint,
-				feedbackStrength);
+				feedbackStrength, level: LogLevel.DEBUG);
 	}
 
 	// The tyre line is read as a world-space height, so re-resolving it every
@@ -605,7 +605,7 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 		{
 			if (m_bDebugLogging)
 				PrintFormat("RV_VEHICLE_EFFECTS event=feedback_strength_changed vehicle=%1 strength=%2",
-					state.VehicleID, feedbackStrength);
+					state.VehicleID, feedbackStrength, level: LogLevel.DEBUG);
 		}
 	}
 
@@ -795,7 +795,7 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 		state.LastLoggedStrength = step;
 		PrintFormat("RV_VEHICLE_EFFECTS event=strength vehicle=%1 strength=%2 outsideMetres=%3 percentage=%4 deceleration=%5 directionScale=%6 climbFiltered=%7 appliedDps=%8 snapshot=%9",
 			state.VehicleID, state.Strength, outsideDistance, percentage, state.LastAppliedDeceleration,
-			state.DirectionScale, state.ClimbFiltered, appliedDPS, snapshotSerial);
+			state.DirectionScale, state.ClimbFiltered, appliedDPS, snapshotSerial, level: LogLevel.DEBUG);
 	}
 
 	protected void ClearVehicleState(IEntity vehicle, string reason)
@@ -808,7 +808,7 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 		DestroyVehicleFeedback(state);
 		ReleaseDamageContract(state);
 		if (m_bDebugLogging && state.LastLoggedStrength >= 0)
-			PrintFormat("RV_VEHICLE_EFFECTS event=cleared vehicle=%1 reason=%2", state.VehicleID, reason);
+			PrintFormat("RV_VEHICLE_EFFECTS event=cleared vehicle=%1 reason=%2", state.VehicleID, reason, level: LogLevel.DEBUG);
 	}
 
 	protected void ClearAllVehicleStates(string reason)

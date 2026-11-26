@@ -82,7 +82,7 @@ class RV_TornadoDirectorComponent : RV_RuntimeRuleComponent
 		PrintFormat("RV_TORNADO event=ready variant=%1 allowIntoPlayArea=%2 spawnDistance=%3 chance=%4 maximum=%5 attemptSeconds=%6 playerRadius=%7",
 			m_Settings.m_eTornadoVariant, m_Settings.m_bTornadoAllowWanderingIntoPlayArea,
 			m_Containment.GetMinimumSignedDistance(), m_Settings.m_fTornadoSpawnChancePercent, m_Settings.GetMaximumCount(),
-			m_Settings.m_fTornadoSpawnAttemptSeconds, m_Settings.GetPlayerProximityRadius());
+			m_Settings.m_fTornadoSpawnAttemptSeconds, m_Settings.GetPlayerProximityRadius(), level: LogLevel.DEBUG);
 		return true;
 	}
 
@@ -399,6 +399,6 @@ class RV_TornadoDirectorComponent : RV_RuntimeRuleComponent
 
 		m_aTornadoes.Clear();
 		if (cleared > 0)
-			PrintFormat("RV_TORNADO event=cleared count=%1 reason=%2", cleared, reason);
+			PrintFormat("RV_TORNADO event=cleared count=%1 reason=%2", cleared, reason, level: LogLevel.DEBUG);
 	}
 }

@@ -699,7 +699,8 @@ modded class SCR_PlayerFactionAffiliationComponent
 			GetPlayerId(),
 			redQuantized,
 			greenQuantized,
-			blueQuantized
+			blueQuantized,
+			level: LogLevel.DEBUG
 		);
 	}
 }

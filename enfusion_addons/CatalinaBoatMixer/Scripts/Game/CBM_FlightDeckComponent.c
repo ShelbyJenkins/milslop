@@ -1094,7 +1094,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 			piloted.ClearSince = GetOwner().GetWorld().GetWorldTime() / 1000;
 		}
 		if (m_bDebugLogging)
-			Print(string.Format("CBM_DECK event=pilot_flight ship=%1 vehicle=%2 flying=%3", GetOwner().GetName(), Describe(piloted.Entity), flying), LogLevel.NORMAL);
+			Print(string.Format("CBM_DECK event=pilot_flight ship=%1 vehicle=%2 flying=%3", GetOwner().GetName(), Describe(piloted.Entity), flying), LogLevel.DEBUG);
 	}
 
 	//! The deck track shows the server's copy a playback delay late. Once it reports the pilot's
@@ -1408,7 +1408,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 		physics.SetAngularVelocity(turn);
 		physics.SetActive(ActiveState.ACTIVE);
 		if (m_bDebugLogging)
-			Print(string.Format("CBM_DECK event=pilot_landing ship=%1 vehicle=%2 local=%3 age_ms=%4", owner.GetName(), Describe(body), local[3], age), LogLevel.NORMAL);
+			Print(string.Format("CBM_DECK event=pilot_landing ship=%1 vehicle=%2 local=%3 age_ms=%4", owner.GetName(), Describe(body), local[3], age), LogLevel.DEBUG);
 	}
 
 	//! Remote angular velocity is unavailable; estimate yaw only to reject network tilt noise.
@@ -1560,7 +1560,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 		{
 			physics.SetActive(ActiveState.ACTIVE);
 			if (m_bDebugLogging)
-				Print(string.Format("CBM_DECK event=carry ship=%1 vehicle=%2 local=%3 ship_speed=%4 damping=%5", GetOwner().GetName(), Describe(vehicle), GetOwner().CoordToLocal(vehicle.GetOrigin()), GetOwner().GetPhysics().GetVelocity().Length().ToString(-1, 2), carried.Damping), LogLevel.NORMAL);
+				Print(string.Format("CBM_DECK event=carry ship=%1 vehicle=%2 local=%3 ship_speed=%4 damping=%5", GetOwner().GetName(), Describe(vehicle), GetOwner().CoordToLocal(vehicle.GetOrigin()), GetOwner().GetPhysics().GetVelocity().Length().ToString(-1, 2), carried.Damping), LogLevel.DEBUG);
 		}
 
 		// Lead the deck's velocity by its gain over the last step. Remote proxies use
@@ -1654,7 +1654,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 			if (cargo.Steps == 0)
 			{
 				if (m_bDebugLogging)
-					Print(string.Format("CBM_DECK event=cargo ship=%1 cargo=%2 local=%3 mass=%4 ship_speed=%5", owner.GetName(), Describe(body), owner.CoordToLocal(centre), physics.GetMass().ToString(-1, 0), ship.GetVelocity().Length().ToString(-1, 2)), LogLevel.NORMAL);
+					Print(string.Format("CBM_DECK event=cargo ship=%1 cargo=%2 local=%3 mass=%4 ship_speed=%5", owner.GetName(), Describe(body), owner.CoordToLocal(centre), physics.GetMass().ToString(-1, 0), ship.GetVelocity().Length().ToString(-1, 2)), LogLevel.DEBUG);
 			}
 
 			cargo.Steps++;
@@ -2184,7 +2184,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 		cargo.OwnResponse = response;
 		physics.SetResponseIndex(SCR_EPhysicsResponseIndex.NORMAL);
 		if (m_bDebugLogging)
-			Print(string.Format("CBM_DECK event=cargo_contact ship=%1 cargo=%2 own_response=%3 local=%4", owner.GetName(), Describe(cargo.Entity), response, owner.CoordToLocal(cargo.Entity.GetOrigin())), LogLevel.NORMAL);
+			Print(string.Format("CBM_DECK event=cargo_contact ship=%1 cargo=%2 own_response=%3 local=%4", owner.GetName(), Describe(cargo.Entity), response, owner.CoordToLocal(cargo.Entity.GetOrigin())), LogLevel.DEBUG);
 	}
 
 	//! Restore only our override; preserve changes made by other systems.
@@ -2205,7 +2205,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 
 		physics.SetResponseIndex(response);
 		if (m_bDebugLogging)
-			Print(string.Format("CBM_DECK event=cargo_contact_restored ship=%1 cargo=%2 own_response=%3 local=%4", owner.GetName(), Describe(body), response, owner.CoordToLocal(body.GetOrigin())), LogLevel.NORMAL);
+			Print(string.Format("CBM_DECK event=cargo_contact_restored ship=%1 cargo=%2 own_response=%3 local=%4", owner.GetName(), Describe(body), response, owner.CoordToLocal(body.GetOrigin())), LogLevel.DEBUG);
 	}
 
 	//! Joint frames are centred on body mass. Break impulse = hold force * physics time slice.
@@ -2390,7 +2390,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 		cargo.HoldN = hold;
 		cargo.RollingHoldN = rollingHold;
 		if (m_bDebugLogging)
-			Print(string.Format("CBM_DECK event=cargo_lock ship=%1 cargo=%2 local=%3 ship_speed=%4 mass=%5 wheels=%6 hold_g=%7 rolling_g=%8 hold_N=%9", owner.GetName(), Describe(body), cargo.LockedLocal, ship.GetVelocity().Length().ToString(-1, 2), physics.GetMass().ToString(-1, 0), wheels, (hold / weight).ToString(-1, 3), (rollingHold / weight).ToString(-1, 3), hold.ToString(-1, 0)), LogLevel.NORMAL);
+			Print(string.Format("CBM_DECK event=cargo_lock ship=%1 cargo=%2 local=%3 ship_speed=%4 mass=%5 wheels=%6 hold_g=%7 rolling_g=%8 hold_N=%9", owner.GetName(), Describe(body), cargo.LockedLocal, ship.GetVelocity().Length().ToString(-1, 2), physics.GetMass().ToString(-1, 0), wheels, (hold / weight).ToString(-1, 3), (rollingHold / weight).ToString(-1, 3), hold.ToString(-1, 0)), LogLevel.DEBUG);
 	}
 
 	//! Roll back all rows if any joint creation fails.
@@ -2640,7 +2640,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 		cargo.HoldN = 0;
 		cargo.RollingHoldN = 0;
 		if (m_bDebugLogging)
-			Print(string.Format("CBM_DECK event=cargo_unlock ship=%1 cargo=%2 reason=%3 local=%4 ship_speed=%5 %6", owner.GetName(), Describe(cargo.Entity), reason, owner.CoordToLocal(cargo.Entity.GetOrigin()), owner.GetPhysics().GetVelocity().Length().ToString(-1, 2), details), LogLevel.NORMAL);
+			Print(string.Format("CBM_DECK event=cargo_unlock ship=%1 cargo=%2 reason=%3 local=%4 ship_speed=%5 %6", owner.GetName(), Describe(cargo.Entity), reason, owner.CoordToLocal(cargo.Entity.GetOrigin()), owner.GetPhysics().GetVelocity().Length().ToString(-1, 2), details), LogLevel.DEBUG);
 	}
 
 	//! Stops tracking the body and frees its hold.
@@ -2663,7 +2663,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 		{
 			body.GetPhysics().SetActive(ActiveState.ACTIVE);
 			if (m_bDebugLogging)
-				Print(string.Format("CBM_DECK event=cargo_release ship=%1 cargo=%2 reason=%3 steps=%4 local=%5", GetOwner().GetName(), Describe(body), reason, cargo.Steps, GetOwner().CoordToLocal(body.GetOrigin())), LogLevel.NORMAL);
+				Print(string.Format("CBM_DECK event=cargo_release ship=%1 cargo=%2 reason=%3 steps=%4 local=%5", GetOwner().GetName(), Describe(body), reason, cargo.Steps, GetOwner().CoordToLocal(body.GetOrigin())), LogLevel.DEBUG);
 		}
 
 		cargo.Steps = 0;
@@ -2712,7 +2712,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 				vehicle.GetPhysics().SetActive(ActiveState.ACTIVE);
 
 			if (m_bDebugLogging)
-				Print(string.Format("CBM_DECK event=release ship=%1 vehicle=%2 reason=%3 steps=%4 local=%5", GetOwner().GetName(), Describe(vehicle), reason, carried.CarriedSteps, GetOwner().CoordToLocal(vehicle.GetOrigin())), LogLevel.NORMAL);
+				Print(string.Format("CBM_DECK event=release ship=%1 vehicle=%2 reason=%3 steps=%4 local=%5", GetOwner().GetName(), Describe(vehicle), reason, carried.CarriedSteps, GetOwner().CoordToLocal(vehicle.GetOrigin())), LogLevel.DEBUG);
 		}
 
 		carried.CarriedSteps = 0;

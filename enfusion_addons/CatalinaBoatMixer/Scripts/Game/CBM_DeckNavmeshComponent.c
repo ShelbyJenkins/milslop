@@ -109,7 +109,7 @@ class CBM_DeckNavmeshComponent : ScriptComponent
 		m_bTilesChanged = false;
 		m_aBuiltLoadedTiles = loadedTiles;
 		if (m_bDebugLogging)
-			PrintFormat("CBM_DECK_NAVMESH event=rebuilt reason=%1 ship=%2 areas=%3", reason, owner.GetID(), request.Count());
+			PrintFormat("CBM_DECK_NAVMESH event=rebuilt reason=%1 ship=%2 areas=%3", reason, owner.GetID(), request.Count(), level: LogLevel.DEBUG);
 	}
 
 	// A world without a soldier navmesh cannot use the component; a ship without navmesh colliders is a broken prefab.
@@ -153,7 +153,7 @@ class CBM_DeckNavmeshComponent : ScriptComponent
 		m_bTilesChanged = false;
 		m_aBuiltLoadedTiles.Clear();
 		if (m_bDebugLogging)
-			PrintFormat("CBM_DECK_NAVMESH event=cleared reason=left ship=%1", owner.GetID());
+			PrintFormat("CBM_DECK_NAVMESH event=cleared reason=left ship=%1", owner.GetID(), level: LogLevel.DEBUG);
 	}
 
 	protected static void ClearAreas(array<ref Tuple2<vector, vector>> areas, array<bool> roads, bool debugLogging)
@@ -162,7 +162,7 @@ class CBM_DeckNavmeshComponent : ScriptComponent
 		if (SCR_Global.IsEditMode() || !aiWorld) return;
 		aiWorld.RequestNavmeshRebuildAreas(areas, roads);
 		if (debugLogging)
-			Print("CBM_DECK_NAVMESH event=cleared reason=deleted");
+			Print("CBM_DECK_NAVMESH event=cleared reason=deleted", LogLevel.DEBUG);
 	}
 
 	// Counts the soldier tile samples already streamed around nearby AI.

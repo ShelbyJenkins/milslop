@@ -110,7 +110,8 @@ class TW_ColorSelectableSmokeGrenadeComponent : TW_ColorSelectableWeaponComponen
 			"TW_SMOKE_GRENADE event=smoke_started rgb30=%1,%2,%3",
 			m_iRedQuantized,
 			m_iGreenQuantized,
-			m_iBlueQuantized
+			m_iBlueQuantized,
+			level: LogLevel.DEBUG
 		);
 	}
 

@@ -188,7 +188,7 @@ class RV_VehicleDamageFeedbackComponent : ScriptComponent
 		if (!m_bLocallyActive)
 		{
 			PrintFormat("RV_VEHICLE_FEEDBACK event=local_activated anchor=%1 server=%2 strength=%3 stages=%4",
-				m_Owner.GetID(), Replication.IsServer(), m_fStrength, m_iStaticStageCount);
+				m_Owner.GetID(), Replication.IsServer(), m_fStrength, m_iStaticStageCount, level: LogLevel.DEBUG);
 		}
 		m_bLocallyActive = true;
 
@@ -261,7 +261,7 @@ class RV_VehicleDamageFeedbackComponent : ScriptComponent
 			{
 				m_bAudioFailureLogged = true;
 				string reason = "native_start_rejected";
-				LogLevel severity = LogLevel.WARNING;
+				LogLevel severity = LogLevel.DEBUG;
 				if (m_SoundComponent.GetEventIndex(eventName) < 0)
 				{
 					reason = "event_not_in_project";
@@ -287,7 +287,7 @@ class RV_VehicleDamageFeedbackComponent : ScriptComponent
 		{
 			m_bAudioStartedLogged = true;
 			PrintFormat("RV_VEHICLE_FEEDBACK event=audio_started anchor=%1 soundEvent=%2 stage=%3 of=%4 volumeScale=%5",
-				m_Owner.GetID(), eventName, stage, m_iStaticStageCount, m_fStaticVolumeScale);
+				m_Owner.GetID(), eventName, stage, m_iStaticStageCount, m_fStaticVolumeScale, level: LogLevel.DEBUG);
 		}
 	}
 
@@ -465,7 +465,7 @@ class RV_VehicleDamageFeedbackComponent : ScriptComponent
 
 			PrintFormat("RV_VEHICLE_FEEDBACK event=particle_started role=corona anchor=%1 resource=%2 emitters=%3 localOffset=%4 footprint=%5 shapeReadback=%6 ridesStrength=%7",
 				m_Owner.GetID(), m_rCoronaEffect, emitters, m_vAppliedCoronaOffset, m_vFittedFootprint, fittedReadback,
-				m_bCoronaRidesStrength);
+				m_bCoronaRidesStrength, level: LogLevel.DEBUG);
 		}
 
 		return true;
@@ -554,7 +554,7 @@ class RV_VehicleDamageFeedbackComponent : ScriptComponent
 				emitters = particles.GetNumEmitters();
 
 			PrintFormat("RV_VEHICLE_FEEDBACK event=particle_started role=engine anchor=%1 resource=%2 emitters=%3 ridesStrength=%4",
-				m_Owner.GetID(), m_rEngineEffect, emitters, m_bCoronaRidesStrength);
+				m_Owner.GetID(), m_rEngineEffect, emitters, m_bCoronaRidesStrength, level: LogLevel.DEBUG);
 		}
 
 		return true;

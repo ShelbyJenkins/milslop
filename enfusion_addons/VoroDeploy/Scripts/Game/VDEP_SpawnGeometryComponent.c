@@ -194,7 +194,8 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 			{
 				PrintFormat(
 					"VDEP_SPAWN event=deferred reason=play_area_not_ready area=%1",
-					m_PlayArea.GetDebugName()
+					m_PlayArea.GetDebugName(),
+					level: LogLevel.DEBUG
 				);
 				return;
 			}
@@ -210,7 +211,7 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 			m_PlayArea.GetDebugName(),
 			m_fPreferredThreatDistance,
 			m_fRelaxationFactor,
-			m_iRelaxationSteps);
+			m_iRelaxationSteps, level: LogLevel.DEBUG);
 	}
 
 	// Structured, already-latched entry point used exclusively by the spawn
@@ -2449,7 +2450,7 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 			result.m_vPosition,
 			result.m_sDetail
 		);
-		Print(checkpoint);
+		Print(checkpoint, LogLevel.DEBUG);
 	}
 
 	VDEP_ESoundMapCoverage CheckSoundMapCoverage(BaseWorld world, VDEP_PlayArea area,

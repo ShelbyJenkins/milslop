@@ -687,7 +687,7 @@ class RV_CurtainSmokeAnchorLayout
 			hueStepDegrees = 360.0 / outAnchors.Count();
 		PrintFormat("RV_CURTAIN_SMOKE event=rainbow_layout boundaryLength=%1 configuredSpacing=%2 actualSpacing=%3 requested=%4 selected=%5 hueStepDegrees=%6 cycleDistance=%7 snapshot=%8",
 			shape.GetBoundaryLength(), configuredSpacing, actualSpacing, requestedCount, outAnchors.Count(), hueStepDegrees,
-			cycleDistance, snapshotSerial);
+			cycleDistance, snapshotSerial, level: LogLevel.DEBUG);
 		if (cycleDistance > 0 && actualSpacing > cycleDistance / 3)
 			PrintFormat("RV_CURTAIN_SMOKE event=rainbow_cycle_undersampled actualSpacing=%1 rgbCycleDistance=%2 action=reduce_spacing_or_raise_occurrence_limit",
 				actualSpacing, cycleDistance, level: LogLevel.WARNING);
@@ -699,7 +699,7 @@ class RV_CurtainSmokeAnchorLayout
 				minimumLimit = 2;
 			PrintFormat("RV_CURTAIN_SMOKE event=rainbow_occurrence_limit requested=%1 limit=%2 configuredSpacing=%3 actualSpacing=%4 snapshot=%5",
 				requestedCount, Math.Max(configuredMaximum, minimumLimit), configuredSpacing, actualSpacing, snapshotSerial,
-				level: LogLevel.WARNING);
+				level: LogLevel.DEBUG);
 		}
 	}
 
@@ -736,10 +736,10 @@ class RV_CurtainSmokeAnchorLayout
 
 		PrintFormat("RV_CURTAIN_SMOKE event=rainbow_matched_layout boundaryLength=%1 walkingLength=%2 cellSize=%3 configuredSpacing=%4 levelSpacing=%5 cycleDistance=%6 selected=%7 elapsedMs=%8 snapshot=%9",
 			shape.GetBoundaryLength(), layout.WalkingLength, layout.CellSize, configuredSpacing, layout.LevelSpacing,
-			cycleDistance, outAnchors.Count(), System.GetTickCount() - startedAt, snapshotSerial);
+			cycleDistance, outAnchors.Count(), System.GetTickCount() - startedAt, snapshotSerial, level: LogLevel.DEBUG);
 		if (configuredSpacing > 0 && layout.LevelSpacing > configuredSpacing)
 			PrintFormat("RV_CURTAIN_SMOKE event=rainbow_occurrence_limit limit=%1 configuredSpacing=%2 levelSpacing=%3 snapshot=%4",
-				configuredMaximum, configuredSpacing, layout.LevelSpacing, snapshotSerial, level: LogLevel.WARNING);
+				configuredMaximum, configuredSpacing, layout.LevelSpacing, snapshotSerial, level: LogLevel.DEBUG);
 		if (layout.LevelSpacing > cycleDistance / 3)
 			PrintFormat("RV_CURTAIN_SMOKE event=rainbow_cycle_undersampled actualSpacing=%1 rgbCycleDistance=%2 action=reduce_spacing_or_raise_occurrence_limit",
 				layout.LevelSpacing, cycleDistance, level: LogLevel.WARNING);
@@ -798,7 +798,7 @@ class RV_CurtainSmokeAnchorLayout
 
 		if (edgeCount > 0)
 			PrintFormat("RV_CURTAIN_SMOKE event=corner_occurrences qualifyingCorners=%1 occurrences=%2 occurrencesPerCorner=1 minimumTurnDegrees=%3 snapshot=%4",
-				cornerAnchorCount, cornerAnchorCount, cornerMinimumTurnDegrees, snapshotSerial);
+				cornerAnchorCount, cornerAnchorCount, cornerMinimumTurnDegrees, snapshotSerial, level: LogLevel.DEBUG);
 
 		int requestedCount = requestedRegularCount + cornerAnchorCount;
 		int remaining = maximum - outAnchors.Count();
@@ -820,7 +820,7 @@ class RV_CurtainSmokeAnchorLayout
 		if (!rawPositions.IsEmpty())
 			fittedSpacing = boundaryLength / rawPositions.Count();
 		PrintFormat("RV_CURTAIN_SMOKE event=regular_layout boundaryLength=%1 configuredSpacing=%2 fittedSpacing=%3 requested=%4 selected=%5 cornerFillers=%6 snapshot=%7",
-			boundaryLength, spacing, fittedSpacing, requestedCount, outAnchors.Count(), cornerAnchorCount, snapshotSerial);
+			boundaryLength, spacing, fittedSpacing, requestedCount, outAnchors.Count(), cornerAnchorCount, snapshotSerial, level: LogLevel.DEBUG);
 
 		if (requestedCount > maximum)
 			PrintFormat("RV_CURTAIN_SMOKE event=occurrence_limit requested=%1 limit=%2 spacing=%3 wallIncomplete=1 reason=limit_cannot_preserve_maximum_gap snapshot=%4",

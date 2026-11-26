@@ -168,7 +168,7 @@ modded class SCR_AIProcessFailedMovementResult
 		if (now >= s_fMPRetryLogAt)
 		{
 			PrintFormat("MOTORPOOL_AI event=move_retry vehicle=%1 result=%2 retries=%3 position=%4", groupVehicle.GetEntity(),
-				SCR_Enum.GetEnumName(EMoveError, moveResult), s_iMPRetries, groupVehicle.GetEntity().GetOrigin());
+				SCR_Enum.GetEnumName(EMoveError, moveResult), s_iMPRetries, groupVehicle.GetEntity().GetOrigin(), level: LogLevel.DEBUG);
 			s_iMPRetries = 0;
 			s_fMPRetryLogAt = now + 10000;
 		}

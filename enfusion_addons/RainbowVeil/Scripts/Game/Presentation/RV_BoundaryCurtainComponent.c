@@ -217,7 +217,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		CancelCurtainRebuildRetry();
 		UnbindPlayZoneProvider();
 		if (m_bDebugLogging)
-			Print("RV_CURTAIN event=spawning_stopped");
+			Print("RV_CURTAIN event=spawning_stopped", LogLevel.DEBUG);
 	}
 
 	override protected string GetPresentationLogTag() { return "RV_CURTAIN"; }
@@ -317,14 +317,14 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 			PrintFormat("RV_CURTAIN event=layout_resolved snapshot=%1 innerPoints=%2 outerPoints=%3 pairedPoints=%4 paired=%5 resolveMs=%6",
 				nextGeneration.SnapshotSerial, curtainLayout.InnerLoop.Count(), curtainLayout.OuterLoop.Count(),
 				curtainLayout.PairedInnerLoop.Count(), curtainLayout.HasPairedLoops,
-				System.GetTickCount() - curtainLayoutStartedAt);
+				System.GetTickCount() - curtainLayoutStartedAt, level: LogLevel.DEBUG);
 		// Corner-only maxima beside the true maxima: the difference is how much
 		// terrain between two corners raised the shared top.
 		if (m_bDebugLogging)
 			PrintFormat("RV_CURTAIN event=terrain_search snapshot=%1 samples=%2 cellSizeX=%3 cellSizeZ=%4 innerCornerMaxY=%5 innerPathMaxY=%6 outerCornerMaxY=%7 outerPathMaxY=%8",
 				nextGeneration.SnapshotSerial, curtainLayout.TerrainSampleCount, curtainLayout.TerrainCellSizeX,
 				curtainLayout.TerrainCellSizeZ, curtainLayout.InnerPathCornerMaximumY, curtainLayout.InnerPathTerrainMaximumY,
-				curtainLayout.OuterPathCornerMaximumY, curtainLayout.OuterPathTerrainMaximumY);
+				curtainLayout.OuterPathCornerMaximumY, curtainLayout.OuterPathTerrainMaximumY, level: LogLevel.DEBUG);
 		if (!RV_CurtainLayoutResolver.ValidatePresentationLayout(shape, configuration, curtainLayout, curtainLayoutFailureReason,
 			movingWall))
 		{
@@ -895,7 +895,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 
 		if (m_bDebugLogging)
 			PrintFormat("RV_CURTAIN event=shadow_caster_tiles spans=%1 rows=%2 tiles=%3 tileSize=%4 casterY=%5 material=%6",
-				spanCount, rowCount, generation.ActiveShadowCasterTiles, RV_SHADOW_CASTER_TILE_SIZE, topY, material);
+				spanCount, rowCount, generation.ActiveShadowCasterTiles, RV_SHADOW_CASTER_TILE_SIZE, topY, material, level: LogLevel.DEBUG);
 		failureReason = "";
 		return true;
 	}
@@ -985,35 +985,35 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		PrintFormat("RV_CURTAIN event=build_complete passThroughWalls=%1 innerMeshes=%2 outerMeshes=%3 innerOccluders=%4 outerOccluders=%5 outerCollisionMeshes=%6 innerCollisionMeshes=%7",
 			generation.ActivePassThroughWalls, generation.ActiveInnerMeshes, generation.ActiveOuterMeshes,
 			generation.ActiveInnerOccluders, generation.ActiveOuterOccluders, generation.ActiveOuterCollisionMeshes,
-			generation.ActiveInnerCollisionMeshes);
+			generation.ActiveInnerCollisionMeshes, level: LogLevel.DEBUG);
 		if (!m_bDebugLogging)
 			return;
 
 		PrintFormat("RV_CURTAIN event=build_auxiliary shadowCasterTiles=%1 probeVolumes=%2 roofCollisionMeshes=%3",
-			generation.ActiveShadowCasterTiles, generation.ActiveProbeVolumes, generation.ActiveRoofCollisionMeshes);
+			generation.ActiveShadowCasterTiles, generation.ActiveProbeVolumes, generation.ActiveRoofCollisionMeshes, level: LogLevel.DEBUG);
 		foreach (RV_PassThroughWall loggedWall : m_aPassThroughWalls)
 		{
 			PrintFormat("RV_CURTAIN event=pass_through_wall label=%1 reference=%2 horizontalOffset=%3 resource=%4 particleContainment=%5 backing=%6 castShadow=%7",
 				loggedWall.Label, typename.EnumToString(RV_ECurtainSmokeWallReference, loggedWall.WallReference),
 				loggedWall.HorizontalOffset, loggedWall.MaterialResource, loggedWall.ParticleContainmentEnabled,
-				loggedWall.BackingEnabled, loggedWall.CastShadowEnabled);
+				loggedWall.BackingEnabled, loggedWall.CastShadowEnabled, level: LogLevel.DEBUG);
 		}
 		PrintFormat("RV_CURTAIN event=outer_material resource=%1 blockingCollision=%2", m_rOuterCurtainMaterial,
-			m_bOuterCurtainCollisionEnabled);
+			m_bOuterCurtainCollisionEnabled, level: LogLevel.DEBUG);
 		RV_CurtainLayoutResult layout = generation.Layout;
 		if (!layout)
 			return;
 
 		PrintFormat("RV_CURTAIN event=height_settings minimumClearanceAboveHighestTerrain=%1",
-			layout.MinimumClearanceAboveHighestTerrain);
+			layout.MinimumClearanceAboveHighestTerrain, level: LogLevel.DEBUG);
 		if (generation.HasInnerGeometry)
 			PrintFormat("RV_CURTAIN event=appearance wall=inner pathMaxTerrainY=%1 pathHasWater=%2 pathMaxWaterY=%3 topDatumY=%4 occlusionTopY=%5",
 				layout.InnerPathTerrainMaximumY, layout.InnerPathHasWaterSurface, layout.InnerPathWaterSurfaceMaximumY,
-				layout.InnerPathTopDatumY, layout.WallTopY);
+				layout.InnerPathTopDatumY, layout.WallTopY, level: LogLevel.DEBUG);
 		if (generation.HasOuterGeometry)
 			PrintFormat("RV_CURTAIN event=appearance wall=outer pathMaxTerrainY=%1 pathHasWater=%2 pathMaxWaterY=%3 topDatumY=%4 occlusionTopY=%5",
 				layout.OuterPathTerrainMaximumY, layout.OuterPathHasWaterSurface, layout.OuterPathWaterSurfaceMaximumY,
-				layout.OuterPathTopDatumY, layout.WallTopY);
+				layout.OuterPathTopDatumY, layout.WallTopY, level: LogLevel.DEBUG);
 	}
 
 	protected IEntity SpawnSurface(BaseWorld world, string label, vector origin)
@@ -1246,7 +1246,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 			return false;
 		if (m_bDebugLogging)
 			PrintFormat("RV_CURTAIN event=wall_chunks wall=%1 chunks=%2 spans=%3 rows=%4 vertices=%5 triangles=%6",
-				label, chunkCount, lastSpan, lastRow, totalVertices, totalIndices / 3);
+				label, chunkCount, lastSpan, lastRow, totalVertices, totalIndices / 3, level: LogLevel.DEBUG);
 		return chunkCount > 0;
 	}
 
@@ -1435,7 +1435,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 			&& Math.AbsFloat(lowestTopY - topY) <= RV_WALL_TOP_FLATNESS_TOLERANCE;
 		if (m_bDebugLogging)
 			PrintFormat("RV_CURTAIN event=wall_top wall=%1 points=%2 topY=%3 lowestTopY=%4 highestTopY=%5 spread=%6 bottomY=%7 flat=%8",
-				label, surfaceLoop.Count(), topY, lowestTopY, highestTopY, spread, bottomY, flat);
+				label, surfaceLoop.Count(), topY, lowestTopY, highestTopY, spread, bottomY, flat, level: LogLevel.DEBUG);
 		if (!flat)
 		{
 			failureReason = "top_not_flat";
@@ -1461,7 +1461,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		if (m_bDebugLogging)
 			PrintFormat("RV_CURTAIN event=wall_clearance wall=%1 minimumClearance=%2 highestGroundY=%3 measuredClearance=%4 step=%5 reads=%6 elapsedMs=%7 met=%8",
 				label, minimumClearance, highestGroundY, measuredClearance, RV_WALL_CLEARANCE_CHECK_STEP, reads,
-				System.GetTickCount() - startedAt, met);
+				System.GetTickCount() - startedAt, met, level: LogLevel.DEBUG);
 		if (!met)
 		{
 			failureReason = "below_minimum_clearance";
@@ -1587,7 +1587,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		if (visible)
 			ApplyCurtainColor(surface, label, curtainColor);
 		if (m_bDebugLogging)
-			PrintFormat("RV_CURTAIN event=wall_chunk wall=%1 vertices=%2 triangles=%3", label, vertexCount, indexCount / 3);
+			PrintFormat("RV_CURTAIN event=wall_chunk wall=%1 vertices=%2 triangles=%3", label, vertexCount, indexCount / 3, level: LogLevel.DEBUG);
 		return meshResource;
 	}
 
@@ -1717,7 +1717,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		surface.GetWorldBounds(worldMinimum, worldMaximum);
 		if (m_bDebugLogging)
 			PrintFormat("RV_CURTAIN event=world_bounds wall=%1 phase=relinked minimum=%2 maximum=%3 size=%4", label,
-				worldMinimum, worldMaximum, worldMaximum - worldMinimum);
+				worldMinimum, worldMaximum, worldMaximum - worldMinimum, level: LogLevel.DEBUG);
 	}
 
 	protected bool AttachWallCollision(IEntity surface, string label, int vertexCount, int indexCount, int layers)
@@ -1764,7 +1764,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		bool layersMatch = geometryCount == 1 && actualLayers == layers;
 		if (m_bDebugLogging)
 			PrintFormat("RV_CURTAIN event=wall_collision wall=%1 geometries=%2 vertices=%3 triangles=%4 requestedLayers=%5 actualLayers=%6 layersMatch=%7",
-				label, geometryCount, vertexCount, indexCount / 3, layers, actualLayers, layersMatch);
+				label, geometryCount, vertexCount, indexCount / 3, layers, actualLayers, layersMatch, level: LogLevel.DEBUG);
 		return true;
 	}
 
@@ -2132,7 +2132,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		if (m_bPresentationInitialized)
 			CancelPresentationInitializationRetry();
 		if (m_bDebugLogging)
-			Print("RV_CURTAIN event=provider_cleared action=cleared");
+			Print("RV_CURTAIN event=provider_cleared action=cleared", LogLevel.DEBUG);
 	}
 
 	override protected void OnConfigurationUnavailable(int snapshotSerial)

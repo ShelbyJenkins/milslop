@@ -97,7 +97,7 @@ class BB_NavmeshBakeComponent : ScriptComponent
 		bool held = IsHeld(owner);
 		if (held && !m_bHeld)
 		{
-			Print("BB_NavmeshBakeComponent: a hinge or bolt holds " + owner.GetName() + " again, so the navmesh around it is baked again", LogLevel.NORMAL);
+			Print("BB_NavmeshBakeComponent: a hinge or bolt holds " + owner.GetName() + " again, so the navmesh around it is baked again", LogLevel.DEBUG);
 			Bake(owner);
 		}
 		m_bHeld = held;

@@ -642,7 +642,7 @@ class RV_CurtainLayoutResolver
 			s_aTravelHeights.Insert(heights);
 			PrintFormat("RV_CURTAIN event=travel_height_resolved samples=%1 terrainMaximumY=%2 waterMaximumY=%3 terrainBoundsFallback=%4 elapsedMs=%5 terrainMinimumY=%6 bottomY=%7",
 				next.TerrainSampleCount, heights.TerrainMaximumY, heights.WaterMaximumY, usedTerrainBounds, System.GetTickCount() - started,
-				heights.TerrainMinimumY, heights.BottomY);
+				heights.TerrainMinimumY, heights.BottomY, level: LogLevel.DEBUG);
 		}
 		bool hasWater = heights.HasWater;
 		float waterMaximumY = heights.WaterMaximumY;

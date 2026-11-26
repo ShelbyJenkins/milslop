@@ -346,7 +346,8 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 			zoneId,
 			descriptor.GetDebugName(),
 			m_iStepIntervalMs,
-			m_bIsProxy
+			m_bIsProxy,
+			level: LogLevel.DEBUG
 		);
 	}
 
@@ -600,7 +601,8 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 			PrintFormat(
 				"RV_VEIL_MOTION event=stopped zoneId=%1 restored=%2",
 				m_sRunningZoneId,
-				restoreAuthoredVeil
+				restoreAuthoredVeil,
+				level: LogLevel.DEBUG
 			);
 		}
 		m_Descriptor = null;

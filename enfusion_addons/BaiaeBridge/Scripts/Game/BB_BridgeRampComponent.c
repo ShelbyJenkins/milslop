@@ -287,7 +287,7 @@ class BB_BridgeRampComponent : ScriptComponent
 			for (int component = 0; component < 3; component++)
 				m_aRamps[at + 6 + axis * 3 + component] = row[component];
 		}
-		Print(string.Format("BB_BridgeRampComponent: %1 fitted its %2 end on %3:%4", owner.GetName(), EndName(config), surface, summary), LogLevel.NORMAL);
+		Print(string.Format("BB_BridgeRampComponent: %1 fitted its %2 end on %3:%4", owner.GetName(), EndName(config), surface, summary), LogLevel.DEBUG);
 	}
 
 	//! A straight run from the end's edge down to the first surface beyond it. It continues the slope from
@@ -701,7 +701,7 @@ class BB_BridgeRampComponent : ScriptComponent
 			if (travel < 0)
 				continue;
 
-			LogLevel level = LogLevel.NORMAL;
+			LogLevel level = LogLevel.DEBUG;
 			string verdict = "within";
 			if (travel > MAXIMUM_TRAVEL)
 			{

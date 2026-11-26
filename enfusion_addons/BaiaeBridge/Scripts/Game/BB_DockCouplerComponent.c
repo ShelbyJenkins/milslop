@@ -257,7 +257,7 @@ class BB_DockCouplerComponent : ScriptComponent
 		m_ConnectedDock = target;
 		m_LastConnectedDock = target;
 		BindClevises(source, target);
-		Print(string.Format("BB_DockCouplerComponent: joined %1 to %2 with %3 clevis joints; pinError=%4 m; pitch/yaw/roll=%5 degrees; hullPitchStop=%6 (bottoms %7, tops %8 degrees)", source.GetName(), target.GetName(), m_aClevises.Count(), fitError, limits * Math.RAD2DEG, hullPitchStop, m_Solver.GetBottomPitchLimitRadians() * Math.RAD2DEG, m_Solver.GetTopPitchLimitRadians() * Math.RAD2DEG), LogLevel.NORMAL);
+		PrintFormat("BB_DockCouplerComponent: joined %1 to %2, pin error %3 m", source.GetName(), target.GetName(), fitError, level: LogLevel.DEBUG);
 	}
 
 	protected void BindClevises(IEntity source, IEntity target)
@@ -318,7 +318,7 @@ class BB_DockCouplerComponent : ScriptComponent
 		string dockName;
 		if (GetOwner().GetParent())
 			dockName = GetOwner().GetParent().GetName();
-		Print(string.Format("BB_DockCouplerComponent: %1 lost the dock its hinge joined; its clevis joints are hidden", dockName), LogLevel.NORMAL);
+		Print(string.Format("BB_DockCouplerComponent: %1 lost the dock its hinge joined; its clevis joints are hidden", dockName), LogLevel.DEBUG);
 	}
 
 	// Returns metres, or -1 when the retained neighbour is unavailable.
@@ -403,7 +403,7 @@ class BB_DockCouplerComponent : ScriptComponent
 
 		m_ResetPull = CreateSeatPull(source, target, clevis.GetPullTime());
 		m_ResettingClevis = clevis;
-		Print(string.Format("BB_DockCouplerComponent: reset pulling %1 back to %2", target.GetName(), source.GetName()), LogLevel.NORMAL);
+		Print(string.Format("BB_DockCouplerComponent: reset pulling %1 back to %2", target.GetName(), source.GetName()), LogLevel.DEBUG);
 		return true;
 	}
 
@@ -439,7 +439,7 @@ class BB_DockCouplerComponent : ScriptComponent
 		m_CapturePull = CreateSeatPull(source, target, m_Solver.GetCaptureTime());
 		m_CaptureSource = source;
 		m_CaptureTarget = target;
-		Print(string.Format("BB_DockCouplerComponent: pulling %1 into place on %2; its pin was %3 m and %4 degrees off", target.GetName(), source.GetName(), fitError, angle), LogLevel.WARNING);
+		Print(string.Format("BB_DockCouplerComponent: pulling %1 into place on %2; its pin was %3 m and %4 degrees off", target.GetName(), source.GetName(), fitError, angle), LogLevel.DEBUG);
 	}
 
 	static const float CAPTURE_RETRY_SECONDS = 30;
@@ -488,7 +488,7 @@ class BB_DockCouplerComponent : ScriptComponent
 		float gap = m_ResetPull.Step(timeSlice);
 		if (gap < 0 || m_ResetPull.HasTimedOut())
 		{
-			Print(string.Format("BB_DockCouplerComponent: reset gave up with the pins %1 m apart", gap), LogLevel.NORMAL);
+			Print(string.Format("BB_DockCouplerComponent: reset gave up with the pins %1 m apart", gap), LogLevel.WARNING);
 			EndReset(false);
 			return;
 		}
@@ -582,7 +582,7 @@ class BB_DockCouplerComponent : ScriptComponent
 		m_bPinUnbreakable = false;
 		m_iBreakMonitorSteps = 0;
 		m_fSeparatedTime = 0;
-		Print(string.Format("BB_DockCouplerComponent: the hinge between %1 and %2 can break from now on", m_SourceDock.GetName(), m_ConnectedDock.GetName()), LogLevel.NORMAL);
+		Print(string.Format("BB_DockCouplerComponent: the hinge between %1 and %2 can break from now on", m_SourceDock.GetName(), m_ConnectedDock.GetName()), LogLevel.DEBUG);
 	}
 
 	// Call only while both bodies exist.
@@ -665,7 +665,7 @@ class BB_DockCouplerComponent : ScriptComponent
 			GetOwner().GetLocalTransform(local);
 			Math3D.MatrixMultiply4(model, local, pin);
 			DestroyJoints();
-			Print(string.Format("BB_DockCouplerComponent: hinge broke between %1 and %2 (%3); all hinge constraints released", m_SourceDock.GetName(), m_ConnectedDock.GetName(), m_sBreakReason), LogLevel.NORMAL);
+			Print(string.Format("BB_DockCouplerComponent: hinge broke between %1 and %2 (%3); all hinge constraints released", m_SourceDock.GetName(), m_ConnectedDock.GetName(), m_sBreakReason), LogLevel.DEBUG);
 			if (m_Solver)
 				m_Solver.PlayBreakEffects(pin[3], model[0]);
 		}

@@ -128,7 +128,7 @@ class CBM_FloodingComponent : ScriptComponent
 		PM_BoatAnchorComponent.GetOnBoat(owner, anchors);
 		foreach (PM_BoatAnchorComponent anchor : anchors) anchor.SetGrounded(grounded);
 		Replication.BumpMe();
-		PrintFormat("CBM_ANCHORS boat=%1 grounded=%2", owner.GetName(), grounded);
+		PrintFormat("CBM_ANCHORS boat=%1 grounded=%2", owner.GetName(), grounded, level: LogLevel.DEBUG);
 	}
 
 	//! A wreck is settled once the hull's motion has put it to sleep: its flooding is over and its deck lets go.
@@ -138,7 +138,7 @@ class CBM_FloodingComponent : ScriptComponent
 		m_bWreckSettled = true;
 		OnWreckSettled();
 		Replication.BumpMe();
-		PrintFormat("CBM_WRECK event=settled boat=%1 position=%2", owner.GetName(), owner.GetOrigin());
+		PrintFormat("CBM_WRECK event=settled boat=%1 position=%2", owner.GetName(), owner.GetOrigin(), level: LogLevel.DEBUG);
 	}
 
 	protected void OnWreckSettled()
@@ -703,7 +703,7 @@ class CBM_FloodingComponent : ScriptComponent
 		if (hasPosition)
 			compartment = FindCompartment(context.hitPosition);
 		if (m_bDebug)
-			Print(string.Format("CBM flooding hit: type=%1 raw=%2 previous=%3 current=%4 compartment=%5 localized=%6", context.damageType, context.damageValue, m_fLastHullHealth, m_Hull.GetHealth(), compartment, hasPosition), LogLevel.NORMAL);
+			Print(string.Format("CBM flooding hit: type=%1 raw=%2 previous=%3 current=%4 compartment=%5 localized=%6", context.damageType, context.damageValue, m_fLastHullHealth, m_Hull.GetHealth(), compartment, hasPosition), LogLevel.DEBUG);
 		ReconcileNativeEngineHealth(hasPosition, context.hitPosition);
 	}
 

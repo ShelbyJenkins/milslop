@@ -101,7 +101,8 @@ class RV_PlayZoneSelectionComponent : SCR_BaseGameModeComponent
 			"RV_PLAY_ZONE event=selected zoneId=%1 snapshot=%2 replicated=%3",
 			zoneId,
 			playZone.GetSnapshotSerial(),
-			replicatedIdentityChanged
+			replicatedIdentityChanged,
+			level: LogLevel.DEBUG
 		);
 		return true;
 	}
@@ -182,7 +183,7 @@ class RV_PlayZoneSelectionComponent : SCR_BaseGameModeComponent
 		{
 			m_iProxyApplyAttempts = 0;
 			PrintFormat("RV_PLAY_ZONE event=selection_replica_applied zoneId=%1 overrideKey=%2 snapshot=%3",
-				m_sReplicatedActiveZoneId, m_sReplicatedActiveOverrideKey, playZone.GetSnapshotSerial());
+				m_sReplicatedActiveZoneId, m_sReplicatedActiveOverrideKey, playZone.GetSnapshotSerial(), level: LogLevel.DEBUG);
 			return;
 		}
 

@@ -352,7 +352,7 @@ class CBM_ShipPlaybackComponent : ScriptComponent
 			m_bClockRecovering = true;
 			m_fRecoveryAlignedSeconds = 0;
 			m_fRecoverySeconds = 0;
-			Print(string.Format("CBM_PLAYBACK event=frame_hitch ship=%1 elapsed_ms=%2", owner.GetName(), elapsed.ToString(-1, 1)), LogLevel.NORMAL);
+			Print(string.Format("CBM_PLAYBACK event=frame_hitch ship=%1 elapsed_ms=%2", owner.GetName(), elapsed.ToString(-1, 1)), LogLevel.DEBUG);
 		}
 		if (m_bPlaying && m_bClockRecovering)
 			step = elapsed;
@@ -459,7 +459,7 @@ class CBM_ShipPlaybackComponent : ScriptComponent
 			ship.m_bAwaitingPose = false;
 			changed = true;
 			if (ship.m_bClockRecovering)
-				Print("CBM_PLAYBACK event=pose_recovered", LogLevel.NORMAL);
+				Print("CBM_PLAYBACK event=pose_recovered", LogLevel.DEBUG);
 		}
 		return changed;
 	}
@@ -535,13 +535,13 @@ class CBM_ShipPlaybackComponent : ScriptComponent
 					return;
 
 				m_fLag = lag;
-				Print(string.Format("CBM_PLAYBACK event=recovery_timeout ship=%1 difference_ms=%2", GetOwner().GetName(), (moment - m_fNextMoment).ToString(-1, 1)), LogLevel.NORMAL);
+				Print(string.Format("CBM_PLAYBACK event=recovery_timeout ship=%1 difference_ms=%2", GetOwner().GetName(), (moment - m_fNextMoment).ToString(-1, 1)), LogLevel.DEBUG);
 			}
 
 			m_bClockRecovering = false;
 			if (m_fPlayedSeconds < WARMUP_SECONDS)
 				m_fLag = lag;
-			Print(string.Format("CBM_PLAYBACK event=clock_recovered ship=%1 difference_ms=%2", GetOwner().GetName(), (moment - m_fNextMoment).ToString(-1, 1)), LogLevel.NORMAL);
+			Print(string.Format("CBM_PLAYBACK event=clock_recovered ship=%1 difference_ms=%2", GetOwner().GetName(), (moment - m_fNextMoment).ToString(-1, 1)), LogLevel.DEBUG);
 		}
 
 		m_bLagKnown = true;
