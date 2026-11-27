@@ -2,7 +2,7 @@
 .SYNOPSIS
 Generates smoke palettes using the native Tasty Wax Workbench plugin.
 .EXAMPLE
-./milslop/enfusion_addons/TastyWax/tools/Invoke-TastyWaxPaletteGeneration.ps1 -Master ./milslop/enfusion_addons/TastyWax/Particles/Smoke/Grenades/M18/TW_Smoke_M18_Near.ptc
+./tools/Invoke-TastyWaxPaletteGeneration.ps1 -Master ./Particles/Smoke/Grenades/M18/TW_Smoke_M18_Near.ptc
 #>
 [CmdletBinding(DefaultParameterSetName = 'Master')]
 param(
@@ -26,7 +26,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$launcherDirectory = Join-Path $PSScriptRoot '../../../../EnfusionMods/tools'
+$launcherDirectory = Join-Path $PSScriptRoot '../../tools'
 . (Join-Path $launcherDirectory 'Enfusion-Projects.ps1')
 
 function Get-ResourceName {
@@ -61,7 +61,9 @@ function Read-SharedText {
 }
 
 $engineArgs = @('-wbModule=ResourceManager', '-plugin=TW_StaticSmokePaletteGeneratorPlugin')
-Restore-WorktreeResources (Get-EnfusionWorkspaceRoot)
+if (Get-Command Restore-WorktreeResources -CommandType Function -ErrorAction SilentlyContinue) {
+    Restore-WorktreeResources (Get-EnfusionWorkspaceRoot)
+}
 $target = $null
 switch ($PSCmdlet.ParameterSetName) {
     'Master' {

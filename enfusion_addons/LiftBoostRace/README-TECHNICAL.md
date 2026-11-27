@@ -3,9 +3,8 @@
 Reusable wheel lift and boost components for wheeled vehicles. Includes the
 S105 Sirocco and depends only on Arma Reforger.
 
-In a standalone checkout, add the appropriate project in Workbench and open
-its test world in the World Editor. The launchers mentioned below live in
-Mil Slop under `EnfusionMods/tools/LiftBoostRace`.
+Launch the project and its test worlds from [tools](tools). The rally benchmark
+launchers live in [TestContent/tools](TestContent/tools).
 
 ## Wheel lift
 

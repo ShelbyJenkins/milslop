@@ -9,7 +9,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $failurePattern = "$Tag event=failed|Virtual Machine Exception|Can.t compile"
-$runner = Join-Path $PSScriptRoot '../../../../EnfusionMods/tools/Run-EnfusionListenSession.ps1'
+$runner = Join-Path $PSScriptRoot '../../tools/Run-EnfusionListenSession.ps1'
 $lines = & $runner `
     -Project $Project -World $World -Port $Port `
     -ReadyPattern 'Starting RPL server' -HostOnly -NoSound -ShowClient:$false -LowestGraphics `

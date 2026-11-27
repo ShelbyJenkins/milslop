@@ -8,8 +8,7 @@ used by Mil Slop.
 
 ## Open the project
 
-Add `TastyWax.gproj` in Workbench. In the private repository, use the launchers
-in `EnfusionMods/tools/TastyWax` for the project and its example worlds.
+Use the launchers in [tools](tools) for the project and its example worlds.
 
 ## Prefab layout
 
