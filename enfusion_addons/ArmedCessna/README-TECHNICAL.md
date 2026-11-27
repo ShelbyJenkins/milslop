@@ -40,7 +40,7 @@ airspeed correction. It measures rollout from first main-wheel contact to a
 sustained stop. [Robertson R/STOL supplement](https://www.lsvr.de/de/wp-content/uploads/2019/10/POH-Cessna-172-P-D-EKRM.pdf)
 
 The separate [ArmedCessnaTrials](Trials/ArmedCessnaTrials.gproj) project contains `ACS_CessnaHandling`.
-Play it in Workbench and filter the log on `ACS_FLIGHT` for dive recovery,
+Open it from [Trials/tools](Trials/tools), play it in Workbench and filter the log on `ACS_FLIGHT` for dive recovery,
 loops, lift and glide, turns, climb, hands-off cruise and rated level speed. A 114-knot
 aileron test compares roll rate with the measured 18.3°/s. The landing runs
 check full and half braking, excess approach speed and full-power brake holds

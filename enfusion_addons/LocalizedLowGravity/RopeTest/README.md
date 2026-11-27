@@ -39,8 +39,7 @@ registrations.
 
 ## Test worlds and procedures
 
-The existing Workbench and diagnostic launchers are in the private repository under
-`EnfusionMods/LocalizedLowGravity/RopeTest/tools`.
+The Workbench and diagnostic launchers live in [tools](tools).
 
 Open [the impact/contact world](Worlds/Testing/LLG_MooringImpactTest/LLG_MooringImpactTest.ent) for
 the current boat, four moorings, separate mid-rope contact experiment and

@@ -84,7 +84,7 @@ experiments or projectile launchers; both vehicle gravity handlers are
 disabled. The tether retains the attended fixture's original attachment and
 3 m slack, giving a 13 m rest length. Load breaking is disabled.
 
-Use `Run-LLG_RopeDriveTest.ps1` from the private repository and the
+Use `Run-LLG_RopeDriveTest.ps1` from the rope test project's tools and the
 [documented sequence](authoring.md#scripted-native-driving-reproduction).
 The initial diagnostic character is placed in the driver seat using the
 native seat-teleport option. Forward pedal input starts the engine/selects

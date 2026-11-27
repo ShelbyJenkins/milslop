@@ -3,16 +3,15 @@
 import argparse
 import os
 from pathlib import Path, PureWindowsPath
-import re
 import stat
 import sys
 
 
 MIL_SLOP = Path(__file__).resolve().parents[2]
 HANDWRITTEN = {
-    "EnfusionMods/CatalinaBoatMixer/Montique/tools/Open-Project-Montique-NetAPI.cmd",
     "EnfusionMods/MilSlopEveron/tools/Open-Build-MS_Everon.cmd",
     "EnfusionMods/MilSlopEveron/TestContent/tools/Open-Build-MS_TestContent.cmd",
+    "enfusion_addons/Montique/tools/Open-Project-Montique-NetAPI.cmd",
 }
 KINDS = {".gproj": "Project", ".ent": "World"}
 
@@ -46,7 +45,7 @@ def walk(root):
         yield directory, names
 
 
-def sync(root, launcher, migrated, check):
+def sync(root, launcher, check):
     if not launcher.is_file():
         raise ValueError(f"Generic Enfusion launcher is missing: {launcher}")
     targets, existing = {}, []
@@ -74,22 +73,8 @@ def sync(root, launcher, migrated, check):
                 windows_paths.add(str(command).casefold())
                 targets[command] = target
 
-    issues = []
-    for command in sorted(existing):
-        if command in targets or command.relative_to(root).as_posix() in HANDWRITTEN:
-            continue
-        match = migrated and re.search(r'"%~dp0((?:\.\.\\)+milslop\\enfusion_addons\\[^"]+)"',
-                                       command.read_text(encoding="utf-8-sig"))
-        if not match:
-            issues.append(f"Unrecognized launcher: {command}")
-            continue
-        target = command.parent.joinpath(*PureWindowsPath(match[1]).parts).resolve()
-        if (not target.is_file() or not target.is_relative_to(migrated)
-                or command.stem != f"Open-{KINDS.get(target.suffix.lower())}-{target.stem}"):
-            issues.append(f"Invalid launcher target: {command} -> {target}")
-            continue
-        targets[command] = target
-
+    issues = [f"Unrecognized launcher: {command}" for command in sorted(existing)
+              if command not in targets and command.relative_to(root).as_posix() not in HANDWRITTEN]
     if issues:
         print("\n".join(issues), file=sys.stderr)
         return 1
@@ -122,10 +107,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     addons = MIL_SLOP / "enfusion_addons"
     try:
-        status = sync(MIL_SLOP, addons / "tools/Open-EnfusionWorld.ps1", None, args.check)
+        status = sync(MIL_SLOP, addons / "tools/Open-EnfusionWorld.ps1", args.check)
         if args.workspace is not None:
             arcade = args.workspace.resolve()
-            status |= sync(arcade, arcade / "EnfusionMods/tools/Open-EnfusionWorld.ps1", addons, args.check)
+            status |= sync(arcade, arcade / "EnfusionMods/tools/Open-EnfusionWorld.ps1", args.check)
         sys.exit(status)
     except (ValueError, OSError) as error:
         sys.exit(str(error))

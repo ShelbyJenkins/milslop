@@ -16,7 +16,7 @@ the refuted alternative and every unattended run, is the
 ## Open it
 
 ```
-EnfusionMods\RainbowVeil\tools\Open-World-RV_VehicleEffectsTest.cmd
+enfusion_addons\RainbowVeil\tools\Open-World-RV_VehicleEffectsTest.cmd
 ```
 
 The launcher builds the quoted `-addonsDir` closure RainbowVeil needs.
@@ -203,9 +203,9 @@ Workbench Play writes to the Workbench logs root; a server run writes under its
 The world has no mission header; the dedicated server selects it by path:
 
 ```text
-ArmaReforgerServerDiag.exe -gproj <repo>\EnfusionMods\RainbowVeil\RainbowVeil.gproj
+ArmaReforgerServerDiag.exe -gproj <repo>\enfusion_addons\RainbowVeil\RainbowVeil.gproj
   -server "$RainbowVeil:Worlds/Testing/RV_VehicleEffectsTest/RV_VehicleEffectsTest.ent"
-  -addonsDir "<server addons>,<repo>\EnfusionMods"
+  -addonsDir "<server addons>,<repo>\enfusion_addons"
   -profile <scratch> -logsDir <name> -maxFPS 30 -noBackend -noThrow -disableCrashReporter
 ```
 

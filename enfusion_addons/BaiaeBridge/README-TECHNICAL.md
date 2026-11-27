@@ -11,8 +11,7 @@ swimming ladders and a toolbox stocked with a wrench.
 GUID `2F9D7B2082E0CD14`. It depends on Arma Reforger and
 [Physics Moorings](../PhysicsMoorings/README.md), which brings the
 [PhysicsRope Workshop add-on](https://reforger.armaplatform.com/workshop/69156B5B321244C9-PhysicsRope).
-Use the Baiae Bridge launchers in the private repository
-(`EnfusionMods/BaiaeBridge/tools`). Opening the project builds its local,
+Use the Baiae Bridge launchers in [tools](tools). Opening the project builds its local,
 unversioned `resourceDatabase.rdb`.
 
 Follow the repository's setup (`docs/development/setup.md`) and

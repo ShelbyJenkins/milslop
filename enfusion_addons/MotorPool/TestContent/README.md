@@ -13,6 +13,5 @@
   and shared pad harness, including host, remote pilot and late observer cases.
 
 This project depends on MotorPool and the base game. MotorPool supplies
-VoroDeploy and PFC. The private repository provides the launchers under
-`EnfusionMods/MotorPool/TestContent/tools`. Settings are authored in Workbench.
+VoroDeploy and PFC. The launchers live in [tools](tools). Settings are authored in Workbench.
 Production projects do not depend on this test project.

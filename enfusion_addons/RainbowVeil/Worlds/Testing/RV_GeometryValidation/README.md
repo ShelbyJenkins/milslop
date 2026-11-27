@@ -48,5 +48,5 @@ reason=authoring_compile detail=duplicate_zone_id:registry_duplicate` from the
 two duplicate zones, and `event=zone_select_failed` when the registry check selects
 `missing` or `registry_duplicate`.
 
-`EnfusionMods/RainbowVeil/tools/Open-World-RV_GeometryValidation.cmd` opens the
+`enfusion_addons/RainbowVeil/tools/Open-World-RV_GeometryValidation.cmd` opens the
 world in World Editor.

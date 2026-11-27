@@ -307,7 +307,7 @@ The straight-wall [ball](Worlds/Testing/RV_StraightWallLiftExperiment/README.md)
 [player](Worlds/Testing/RV_StraightWallPlayerLiftExperiment/README.md),
 [water](Worlds/Testing/RV_StraightWallWaterLiftExperiment/README.md) and
 [vehicle](Worlds/Testing/RV_StraightWallVehicleLiftExperiment/README.md) trials
-provide hands-on force and control checks. In the private repository,
+provide hands-on force and control checks.
 `Run-Validation.cmd` runs the seven regular worlds. The add-on's
 `tools/Invoke-RVValidation.ps1` accepts `-World` to select worlds by name.
 The runner checks each fixture's completion and failure markers.
@@ -438,7 +438,7 @@ work, see the [RainbowVeil follow-up ledger](docs/OUTSTANDING_AND_DEFERRED.md).
 ## Release gate
 
 Run `Run-Validation.cmd` and `Run-CurtainSmokeValidation.cmd` from
-the private repository's `EnfusionMods/RainbowVeil/tools`. See [validation](docs/validation.md)
+[tools](tools). See [validation](docs/validation.md)
 for the other checks and [asset credits](NOTICE.md) for the bundled audio.
 
 # Chromatic palette ownership

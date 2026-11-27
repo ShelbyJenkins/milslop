@@ -6,9 +6,8 @@ sequence regression worlds, and Adelaide's recorded flight-deck and sinking worl
 and test prefabs. It depends on CBM Core and Montique.
 `CBM_DEVELOPMENT` enables the instrumented checks while this project is loaded.
 
-The private repository provides the Workbench launchers in
-`EnfusionMods/CatalinaBoatMixer/Trials/tools` and the check and tuning runners in
-`EnfusionMods/CatalinaBoatMixer/tools`. The launchers use the
+The Workbench launchers live in [tools](tools). The check and tuning runners
+live in the private repository under `EnfusionMods/CatalinaBoatMixer/tools`. The launchers use the
 [world manifest](../../tools/world-addons/CatalinaBoatMixerPublicTrials.json) to load
 Adelaide for its worlds. When opening a world directly in Workbench, load
 Adelaide for the worlds listed in the manifest.

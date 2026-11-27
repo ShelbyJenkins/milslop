@@ -56,8 +56,7 @@ pilots for occupied boats. Ship the declared dependencies.
 
 ## Release gate
 
-Open the project or test world with the Physics Moorings launchers in the
-private repository (`EnfusionMods/PhysicsMoorings/tools`).
+Open the project or test world with the Physics Moorings launchers in [tools](tools).
 
 `Run-MultiplayerValidation.cmd` runs the Physics Moorings integration suite.
 Its success marker is `PM result=PASS`. See the

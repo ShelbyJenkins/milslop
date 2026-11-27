@@ -158,9 +158,9 @@ see [vehicle reconciliation checks](docs/validation.md#ns-vehicle-reconciliation
 
 [NS_BeachBall](Prefabs/Props/NS_BeachBall.et) and
 [NS_HeavyFloatSphere](Prefabs/Props/NS_HeavyFloatSphere.et) are 0.8 m server-simulated
-floats listed in Game Master. `EnfusionMods/NobodysSea/tools/source-assets/floating-props/build_floating_props.py`
+floats listed in Game Master. In the private repository, `EnfusionMods/NobodysSea/tools/source-assets/floating-props/build_floating_props.py`
 regenerates `NS_FloatingSpheres.blend` in background Blender and exports both through
-Enfusion Blender Tools to the Workbench started by `tools/Open-NS-AssetWorkbench.ps1`;
+Enfusion Blender Tools to the Workbench started by `EnfusionMods/NobodysSea/tools/Open-NS-AssetWorkbench.ps1`;
 keep their resource GUIDs.
 
 A beach ball at rest on land sleeps until it is hit, a character comes within 6 m or water
@@ -182,8 +182,7 @@ component added.
 
 ## Development
 
-Use the project and world launchers in Mil Slop's
-`EnfusionMods/NobodysSea/tools`. Workbench refreshes the resource database
+Use the project and world launchers in [tools](tools). Workbench refreshes the resource database
 after checkout or resource GUID changes. See [test worlds and suites](docs/testing.md),
 [validation](docs/validation.md), and the [Everon trials](Trials/README.md).
 

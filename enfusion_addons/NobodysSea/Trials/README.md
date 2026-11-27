@@ -16,6 +16,5 @@ Play.
 The world includes the [wave HUD](../docs/testing.md#wave-hud) and the [height
 ruler](../docs/testing.md#height-ruler).
 
-The private repository provides the dedicated ocean runners and analyzer
-under `EnfusionMods/NobodysSea/Trials/tools`. Machine paths and host details
-stay in ignored local configuration.
+The [dedicated ocean runners and analyzer](docs/dedicated-ocean.md) live in
+[tools](tools).

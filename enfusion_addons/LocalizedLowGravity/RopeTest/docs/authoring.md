@@ -139,10 +139,10 @@ handoff scene's anchor. It is inert unless the process has the explicit
 `-llgRopeDriveTest` flag. Ordinary Workbench Play does not enable it. Keep the
 older empty-vehicle force probes OFF; they are not this test.
 
-From the repository root, run:
+From the Mil Slop repository root, run:
 
 ```powershell
-.\EnfusionMods\LocalizedLowGravity\RopeTest\tools\Run-LLG_RopeDriveTest.ps1 -ServerFPS 60 -ClientFPS 60
+.\enfusion_addons\LocalizedLowGravity\RopeTest\tools\Run-LLG_RopeDriveTest.ps1 -ServerFPS 60 -ClientFPS 60
 ```
 
 The launcher accepts `GameDirectory`, `ServerDirectory` and
@@ -162,8 +162,8 @@ the launcher still stops only the processes it created.
 For the force-off control and detailed impulse comparison, run separately:
 
 ```powershell
-.\EnfusionMods\LocalizedLowGravity\RopeTest\tools\Run-LLG_RopeDriveTest.ps1 -NoRopeForce -StepTrace
-.\EnfusionMods\LocalizedLowGravity\RopeTest\tools\Run-LLG_RopeDriveTest.ps1 -StepTrace
+.\enfusion_addons\LocalizedLowGravity\RopeTest\tools\Run-LLG_RopeDriveTest.ps1 -NoRopeForce -StepTrace
+.\enfusion_addons\LocalizedLowGravity\RopeTest\tools\Run-LLG_RopeDriveTest.ps1 -StepTrace
 ```
 
 `-NoRopeForce` suppresses this diagnostic anchor's calls to `ApplyImpulseAt`
@@ -197,7 +197,7 @@ without comparing their accumulated dt. `RplGiven` is recorded separately.
 Summarize a retained same-host paired run with:
 
 ```powershell
-.\EnfusionMods\LocalizedLowGravity\RopeTest\tools\Measure-LLG_RopeDriveTest.ps1 -SessionDirectory '<temporary session directory printed by the launcher>'
+.\enfusion_addons\LocalizedLowGravity\RopeTest\tools\Measure-LLG_RopeDriveTest.ps1 -SessionDirectory '<temporary session directory printed by the launcher>'
 ```
 
 The reader aligns drive phases by same-machine log timestamps, reports

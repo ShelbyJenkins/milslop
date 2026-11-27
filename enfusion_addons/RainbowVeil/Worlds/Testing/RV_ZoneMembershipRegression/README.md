@@ -14,7 +14,7 @@ The test service disables automatic callqueue scheduling; these assertions do
 not establish native timer behavior or multiplayer/effect parity.
 
 Run the world with the RainbowVeil project,
-`EnfusionMods\RainbowVeil\RainbowVeil.gproj`, using a separate local server
+`enfusion_addons\RainbowVeil\RainbowVeil.gproj`, using a separate local server
 profile and `-noBackend`. **Run with the validation runner** below does this and
 assembles the add-on directories.
 

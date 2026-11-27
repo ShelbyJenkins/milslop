@@ -12,8 +12,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../../../..'))
-. (Join-Path $repo 'EnfusionMods/tools/Enfusion-Projects.ps1')
+. (Join-Path $PSScriptRoot '../../../tools/Enfusion-Projects.ps1')
+$repo = Get-EnfusionWorkspaceRoot
 if (!$Case) {
     $project = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
     $Case = @{
@@ -235,7 +235,7 @@ try {
     }
     if ($case.Fixtures) {
         foreach ($fixtures in @($case.Fixtures)) { Stage-Fixtures $fixtures }
-        $workbench = & (Join-Path $repo 'EnfusionMods/tools/Open-EnfusionWorld.ps1') -ProjectPath $case.Project -AdditionalAddonsDir $WorkshopDirectory -Hidden -PassThru `
+        $workbench = & (Join-Path $PSScriptRoot '../../../tools/Open-EnfusionWorld.ps1') -ProjectPath $case.Project -AdditionalAddonsDir $WorkshopDirectory -Hidden -PassThru `
             -EngineArgs @('-wbsilent', '-wbModule=ScriptEditor', '-validate', '-gprojConfig', 'HEADLESS')
         if (!$workbench.WaitForExit(60000)) {
             Stop-OwnedProcess $workbench
