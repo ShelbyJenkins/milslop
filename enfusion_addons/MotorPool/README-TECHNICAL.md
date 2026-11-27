@@ -63,11 +63,11 @@ MotorPool with it.
 - [Vehicle gunfire](docs/systems/vehicle-gunfire/README.md): fixed-weapon bursts.
 - [Platform helpers](docs/systems/vehicle-platforms/README.md): contact and
   relative-motion checks for vehicles and characters.
-- Test content (`EnfusionMods/MotorPool/TestContent/README.md`): vehicle pads and spawn areas.
+- [Test content](TestContent/README.md): vehicle pads and spawn areas.
 
 ## Release gate
 
-The respawning-pad scene (`EnfusionMods/MotorPool/TestContent/Worlds/Testing/MP_RespawningVehiclePad/README.md`)
+The [respawning-pad scene](TestContent/Worlds/Testing/MP_RespawningVehiclePad/README.md)
 has a hosted runner. The remaining checks in [pad spawning validation](docs/systems/pad-spawning/validation.md)
 are manual.
 

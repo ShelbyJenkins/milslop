@@ -1,0 +1,7 @@
+Vehicle : "{86D830868F026D54}Prefabs/Vehicles/Wheeled/M151A2/M151A2_MERDC.et" {
+ ID "A271E5AC27B44366"
+ components {
+  MP_VehicleColorComponent "{E4C7D688EAD649C1}" {
+  }
+ }
+}

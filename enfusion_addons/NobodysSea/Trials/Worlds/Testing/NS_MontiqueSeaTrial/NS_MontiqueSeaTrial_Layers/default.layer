@@ -1,0 +1,48 @@
+NS_OceanHeightRulerEntity NS_OceanHeightRuler : "{D2A947F95E594B32}Prefabs/Testing/NS_OceanHeightRuler.et" {
+ coords 1470 0 6500
+}
+RadioManagerEntity NS_RadioManager {
+ coords 1470 2 6320
+}
+SCR_BaseGameMode NS_GameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ coords 1470 2 6320
+ {
+  GenericEntity NS_WaveMeasurementHUD : "{56FB5544DCC3421B}Prefabs/Testing/NS_WaveMeasurementHUD.et" {
+  }
+ }
+}
+SCR_FactionManager NS_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 1470 2 6320
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+SCR_SpawnPoint NS_BeachSpawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 1470 1.8 6320
+ m_bForcedPosition 1
+}
+GenericEntity NS_SeaStateController : "{7D35669D2C6A421C}Prefabs/NS_EveronSeaPlayground.et" {
+ components {
+  NS_CurrentComponent "{C8477C33375A7C1C}" {
+   m_bEnabled 0
+  }
+  RplComponent "{E3795859C2F04655}" {
+   Streamable Disabled
+  }
+ }
+ coords 1470 2 6320
+}
+Vehicle NS_Montique : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et" {
+ coords 1485 2 6420
+ {
+  SCR_SpawnPoint NS_MontiqueDeckSpawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+   coords 0 0.655 -3.4
+   m_bForcedPosition 1
+   m_bSpawnPointEnabled 0
+  }
+ }
+}
+SCR_LoadoutManager NS_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 1470 2 6320
+}

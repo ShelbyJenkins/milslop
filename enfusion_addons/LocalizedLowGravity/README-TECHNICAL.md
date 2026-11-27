@@ -50,10 +50,9 @@ hangs at its last position until cleanup.
 ## Workbench
 
 Add `LocalizedLowGravity.gproj` in Workbench or use the Mil Slop project launcher.
-The diagnostic worlds (`EnfusionMods/LocalizedLowGravity/TestContent/README.md`),
-rope sandbox (`EnfusionMods/LocalizedLowGravity/RopeTest/README.md`), and
-validation procedures (`EnfusionMods/LocalizedLowGravity/docs/validation.md`)
-are in Mil Slop.
+The [diagnostic worlds](TestContent/README.md) live in a separate project.
+The rope sandbox and validation procedures are in the private repository under
+`EnfusionMods/LocalizedLowGravity`.
 
 ## Workshop listing
 

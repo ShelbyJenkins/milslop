@@ -1,0 +1,53 @@
+RadioManagerEntity LLG_TuningRadioManager {
+ coords 125 1 132
+}
+SCR_BaseGameMode LLG_TuningGameMode : "{0F307326459A1395}Prefabs/MP/Modes/GameMode_Base.et" {
+ components {
+  SCR_RespawnSystemComponent "{56B2B4793051E7C9}" {
+   m_SpawnLogic SCR_SpawnLogic "{478850DAA219FDB3}" {
+   }
+   m_bEnableRespawn 0
+   m_bEnablePauseMenuRespawn 0
+  }
+ }
+ coords 125 1 126
+ m_bAutoPlayerRespawn 0
+ m_bUseSpawnPreload 0
+}
+SCR_PlayerController LLG_TuningPlayerController : "{6E2BB64764E3BE9B}Prefabs/Characters/Core/DefaultPlayerController.et" {
+ components {
+  SCR_RespawnComponent "{998227246E6A49E0}" {
+  }
+  SCR_SpawnLockComponent "{5CD48466FB3E3D26}" {
+  }
+ }
+ coords 125 1 128
+ PlayerEntityName "PlayerCharacter"
+ SelfRegister 1
+ DefaultControlledEntity ""
+}
+SCR_FactionManager LLG_TuningFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 125 1 130
+ Factions {
+  SCR_Faction "{56B2B46E999BF3BF}" : "{5EB46557DF2AA24F}Configs/Factions/US.conf" {
+  }
+ }
+}
+SCR_LoadoutManager LLG_TuningLoadoutManager {
+ coords 125 1 134
+}
+SCR_ChimeraCharacter PlayerCharacter : "{B3C7382A80F65D19}Prefabs/Testing/LLG_TuningPlayer.et" {
+ components {
+  SCR_CharacterAnimationComponent "{520EA1D2F659C994}" {
+   components {
+    SCR_CharacterCommandHandlerComponent "{520EA1D2F659C99A}" {
+     MoveSettings ScriptCharacterCommandMoveSettings "{520EA1D2F659C99B}" {
+      AirTimeBeforeFall 6.7
+     }
+    }
+   }
+  }
+ }
+ coords 128 1 128
+ angles 0 90 0
+}

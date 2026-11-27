@@ -1,0 +1,11 @@
+MetaFileClass {
+ Name "{9EBB917F8A7B45F0}Worlds/Testing/LLG_GravityDistributionTest/LLG_GravityDistributionTest.ent"
+ Configurations {
+  ENTResourceClass PC {}
+  ENTResourceClass XBOX_ONE : PC {}
+  ENTResourceClass XBOX_SERIES : PC {}
+  ENTResourceClass PS4 : PC {}
+  ENTResourceClass PS5 : PC {}
+  ENTResourceClass HEADLESS : PC {}
+ }
+}

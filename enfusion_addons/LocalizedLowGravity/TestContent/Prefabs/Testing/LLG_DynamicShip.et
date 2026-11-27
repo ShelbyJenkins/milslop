@@ -1,0 +1,10 @@
+GenericEntity : "{8F2945BE755E7694}Prefabs/Props/Wrecks/ShipWreckWooden_01/ShipWreckWooden_01_base.et" {
+ ID "9949E0117ABB4FA1"
+ components {
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   Mass 6000
+   Static 0
+   Active AlwaysActive
+  }
+ }
+}

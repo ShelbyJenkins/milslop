@@ -1,0 +1,15 @@
+Vehicle : "{AB120CC126AAB2D5}Prefabs/Vehicles/Cessna172/ACS_Cessna172.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  ACS_CessnaFlightModel "{69C2FC0448DF39FF}" {
+   m_fWindScale 0
+   m_fDensityFalloff 0
+  }
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaHandlingTrial "{69DAE4197B8A375C}" {
+    }
+   }
+  }
+ }
+}

@@ -404,7 +404,7 @@ clearance checks and departure tracking follow the ship; CBM supplies deck
 support and motion handover. See ship motorpool points (`EnfusionMods/CatalinaBoatMixer/docs/flight-deck.md`)
 for solid-deck and wet-dock authoring.
 
-The test project's MP_PadVehicleSpawn (`EnfusionMods/MotorPool/TestContent/Worlds/Testing/MP_PadVehicleSpawn/README.md`)
+The test project's [MP_PadVehicleSpawn](../../../TestContent/Worlds/Testing/MP_PadVehicleSpawn/README.md)
 is the reference world.
 
 1. Set up a VoroDeploy arena as its [README](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_addons/VoroDeploy/README.md)

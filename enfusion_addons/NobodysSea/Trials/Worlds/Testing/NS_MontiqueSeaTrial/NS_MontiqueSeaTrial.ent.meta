@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{C8C1C36054854DB2}Worlds/Testing/NS_MontiqueSeaTrial/NS_MontiqueSeaTrial.ent"
+ Configurations {
+  ENTResourceClass PC {}
+  ENTResourceClass HEADLESS : PC {}
+ }
+}

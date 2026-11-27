@@ -185,7 +185,7 @@ component added.
 Use the project and world launchers in Mil Slop's
 `EnfusionMods/NobodysSea/tools`. Workbench refreshes the resource database
 after checkout or resource GUID changes. See [test worlds and suites](docs/testing.md),
-[validation](docs/validation.md), and the Everon trials (`EnfusionMods/NobodysSea/Trials/README.md`).
+[validation](docs/validation.md), and the [Everon trials](Trials/README.md).
 
 ## Workshop listing
 

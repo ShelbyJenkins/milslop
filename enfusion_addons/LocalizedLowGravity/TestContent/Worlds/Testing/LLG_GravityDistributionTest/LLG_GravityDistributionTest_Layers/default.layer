@@ -1,0 +1,43 @@
+SCR_BaseGameMode LLG_TestGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" { coords 128 2 128 }
+SCR_FactionManager LLG_TestFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 128
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+SCR_LoadoutManager LLG_TestLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" { coords 128 2 128 }
+SCR_SpawnPoint LLG_TestSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" { coords 94 1 128 angles 0 90 0 }
+GenericEntity LLG_Probe_GravityOnly : "{CF4C1E64A2464FE2}Prefabs/Testing/LLG_DynamicShip.et" {
+ coords 80 80 128
+ angles 0 0 12
+ components {
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" { Enabled 0 }
+  LLG_GravityProbeComponent "{B57E4DA9DC4444B0}" { m_iMode 0 }
+ }
+}
+GenericEntity LLG_Probe_COMLift : "{CF4C1E64A2464FE2}Prefabs/Testing/LLG_DynamicShip.et" {
+ coords 135 80 128
+ angles 0 0 12
+ components {
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" { Enabled 0 }
+  LLG_GravityProbeComponent "{B57E4DA9DC4444B0}" { m_iMode 1 }
+ }
+}
+GenericEntity LLG_Probe_BalancedLift : "{CF4C1E64A2464FE2}Prefabs/Testing/LLG_DynamicShip.et" {
+ coords 190 80 128
+ angles 0 0 12
+ components {
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" { Enabled 0 }
+  LLG_GravityProbeComponent "{B57E4DA9DC4444B0}" { m_iMode 2 }
+ }
+}
+GenericEntity LLG_Probe_DifferentialLift : "{CF4C1E64A2464FE2}Prefabs/Testing/LLG_DynamicShip.et" {
+ coords 245 80 128
+ angles 0 0 12
+ components {
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" { Enabled 0 }
+  LLG_GravityProbeComponent "{B57E4DA9DC4444B0}" { m_iMode 3 }
+ }
+}

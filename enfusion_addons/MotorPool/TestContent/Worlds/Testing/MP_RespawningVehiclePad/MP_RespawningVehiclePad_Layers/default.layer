@@ -1,0 +1,137 @@
+SCR_AIWorld MP_RespawnAIWorld : "{70CCCF16487C927F}Prefabs/AI/SCR_AIWorld_Eden.et" {
+ coords 0 0 0
+}
+SCR_BaseGameMode MP_RespawnGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  MP_RaceCameraComponent "{7382469670270376}" {
+   m_sVehicle "MP_Respawn_Fixed"
+   m_fDistance 35
+  }
+  MP_RespawnPadTestHarnessComponent "{2694EFD386EE54A7}" {
+  }
+  MP_PadVehicleSpawnComponent "{D7F653CC02766A0D}" {
+   m_bEnabled 1
+   m_sArenaKey "motorpool-respawn"
+   m_sPadRootEntityName "MP_RespawnRoot"
+   m_iCrewSize 2
+  }
+  VDEP_SpawnGeometryComponent "{DB04F954644B5949}" {
+   m_PlayArea VDEP_PlayAreaCircle "{D219E9056120AE8C}" {
+    m_vCentre 5050 0 11550
+    m_fRadius 800
+   }
+   m_GroundValidator VDEP_GroundValidator "{1554B7CFE205BB52}" {
+    m_bRequireNavmesh 0
+   }
+  }
+  VDEP_SpawnServiceComponent "{FA620FF1BF11AC48}" {
+  }
+ }
+ coords 0 0 0
+}
+SCR_FactionManager MP_RespawnFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 0 0 0
+ Factions {
+  SCR_FreeForAllFaction "{1E8B65A84E85E576}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+  SCR_Faction "{5235282C96C37BB2}" : "{5EB46557DF2AA24F}Configs/Factions/US.conf" {
+  }
+ }
+}
+GenericEntity MP_RespawnRoot {
+ components {
+  VDEP_SpawnArenaConfigurationComponent "{EB1BBE520F575810}" {
+   m_sArenaKey "motorpool-respawn"
+   m_bUseOwnerPolylineAsOverallArea 0
+  }
+  Hierarchy "{99E017B82943464D}" {
+  }
+ }
+ coords 0 0 0
+ {
+  MP_VehiclePadEntity MP_Respawn_Fixed : "{AD8EE048F586C317}Prefabs/Authoring/MotorPool/MP_RespawningVehiclePad_Ground.et" {
+   components {
+    MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+     m_fEmptySeconds 5
+     m_fWreckSeconds 5
+     m_fAbandonedSeconds 15
+    }
+   }
+   coords 4772 28 11060
+   m_bEnabled 1
+   m_sPadKey "respawn-fixed"
+   m_bAllowAllNamedTeams 1
+   m_rVehiclePrefab "{86D830868F026D54}Prefabs/Vehicles/Wheeled/M151A2/M151A2_MERDC.et"
+  }
+  MP_VehiclePadEntity MP_Respawn_Random : "{AD8EE048F586C317}Prefabs/Authoring/MotorPool/MP_RespawningVehiclePad_Ground.et" {
+   components {
+    MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+     m_fEmptySeconds 5
+     m_fWreckSeconds 5
+     m_fAbandonedSeconds 15
+     m_aVehiclePrefabs {
+      "{86D830868F026D54}Prefabs/Vehicles/Wheeled/M151A2/M151A2_MERDC.et"
+      "{AF0578D66D51946B}Prefabs/Vehicles/Wheeled/M998/M998_covered_MERDC.et"
+     }
+    }
+   }
+   coords 4792 28 11060
+   m_bEnabled 1
+   m_sPadKey "respawn-random"
+   m_bAllowAllNamedTeams 1
+  }
+  MP_WaterPadEntity MP_Respawn_Water : "{F831096074BD2A5E}Prefabs/Authoring/MotorPool/MP_RespawningVehiclePad_Water.et" {
+   components {
+    MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+     m_fEmptySeconds 5
+     m_fWreckSeconds 5
+     m_fAbandonedSeconds 15
+    }
+   }
+   coords 5420 0 12010
+   angles 0 90 0
+   m_bEnabled 1
+   m_sPadKey "respawn-water"
+   m_bAllowAllNamedTeams 1
+   m_rSlotPrefab "{604E7BB9A76B7ED9}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Large.et"
+   m_rVehiclePrefab "{C012BB3488BEA0C2}Prefabs/Vehicles/Wheeled/BTR70/BTR70.et"
+  }
+ }
+}
+GenericEntity MP_RespawnSecondRoot {
+ components {
+  VDEP_SpawnArenaConfigurationComponent "{6292CC1AEADCC3E3}" {
+   m_sArenaKey "motorpool-respawn-second"
+   m_bUseOwnerPolylineAsOverallArea 0
+  }
+  Hierarchy "{D68C546994D0FB08}" {
+  }
+ }
+ coords 0 0 0
+ {
+  MP_VehiclePadEntity MP_Respawn_Second : "{AD8EE048F586C317}Prefabs/Authoring/MotorPool/MP_RespawningVehiclePad_Ground.et" {
+   components {
+    MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+     m_fEmptySeconds 5
+     m_fWreckSeconds 5
+     m_fAbandonedSeconds 15
+    }
+   }
+   coords 4752 28 11040
+   m_bEnabled 1
+   m_sPadKey "respawn-second"
+   m_bAllowAllNamedTeams 1
+   m_rVehiclePrefab "{86D830868F026D54}Prefabs/Vehicles/Wheeled/M151A2/M151A2_MERDC.et"
+  }
+ }
+}
+SCR_SpawnPoint MP_RespawnPlayerSpawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 4772 28 11030
+}
+SCR_LoadoutManager MP_RespawnLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 0 0 0
+}
+Vehicle MP_Respawn_Blocker : "{86D830868F026D54}Prefabs/Vehicles/Wheeled/M151A2/M151A2_MERDC.et" {
+ coords 4772 28 11060
+}

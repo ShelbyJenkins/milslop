@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{EF1B3967930547D0}Prefabs/Testing/MP_M151A2_Color.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

@@ -1,0 +1,14 @@
+GameProject {
+ ID "NobodysSeaTrials"
+ GUID "899502F6417540BF"
+ TITLE "Nobody's Sea: Everon trials"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "B2FC35E0102E446D"
+  "ADE1A1DE00000005"
+ }
+ Configurations {
+  GameProjectConfig PC {}
+  GameProjectConfig HEADLESS {}
+ }
+}

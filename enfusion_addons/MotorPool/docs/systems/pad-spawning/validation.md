@@ -1,7 +1,7 @@
 # Pad spawning validation
 
 Follow the shared validation rule (`docs/development/validation.md`).
-Open the test project's MP_PadVehicleSpawn (`EnfusionMods/MotorPool/TestContent/Worlds/Testing/MP_PadVehicleSpawn/README.md`)
+Open the test project's [MP_PadVehicleSpawn](../../../TestContent/Worlds/Testing/MP_PadVehicleSpawn/README.md)
 with its launcher and play it as a server.
 Its `MP_PadSpawnTestHarnessComponent` asks for every pad when a round starts,
 sends each AI crew to the drive destination and, when `Auto Kill Delay Ms` is
@@ -11,7 +11,7 @@ startup; ordinary pad requests and automatic restocking leave engines off.
 
 ## MP-PAD-RESPAWN
 
-Run the hosted respawning-pad exercise (`EnfusionMods/MotorPool/TestContent/Worlds/Testing/MP_RespawningVehiclePad/README.md`)
+Run the [hosted respawning-pad exercise](../../../TestContent/Worlds/Testing/MP_RespawningVehiclePad/README.md)
 for continuous vacancy, return, wrecks, abandonment, living occupants, random
 choices, a second pad group and ground/water peer assertions. The launcher requires passing completion
 records from both the host and observer; visual placement remains a manual check.

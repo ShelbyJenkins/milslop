@@ -89,7 +89,7 @@ when an area needs a closed outline and independent height.
 
 ## Check the result
 
-Use the authoring comparison world (`EnfusionMods/LocalizedLowGravity/TestContent/tools/Open-World-LLG_GravityAreaAuthoringTest.cmd`)
+Use the [authoring comparison world](../TestContent/Worlds/Testing/LLG_GravityAreaAuthoringTest/LLG_GravityAreaAuthoringTest.ent)
 for the two placement presets beside an outside control. Its crate-only motion
 probes give each body an initial velocity and report motion; no player input
 driver is installed. Stop/restart Play to reset the fixtures. Drag additional

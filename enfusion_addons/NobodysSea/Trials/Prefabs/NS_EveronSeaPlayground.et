@@ -1,0 +1,31 @@
+GenericEntity : "{E9D1ED3C7B654901}Prefabs/NS_SeaState_IndependentWeatherDirection.et" {
+ ID "4511AF9A99A24CD1"
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_bAutoCycle 0
+   m_bWindDrivesCurrent 0
+   m_fIndependentCurrentX 0
+   m_fIndependentCurrentZ 0
+  }
+  NS_CurrentComponent "{C8477C33375A7C1C}" {
+   m_bEnabled 0
+  }
+  NS_DedicatedOceanTrialComponent "{9642387BC0E142A5}" {
+   m_bRunDedicatedTrial 0
+   m_aSeaCodes { 7 }
+   m_fHoldSeconds 330
+   m_fTransitionSeconds 60
+   m_iClients 2
+   m_iMaxFps 300
+   m_iSpherePairs 1
+   m_bDetailedCapture 1
+   m_bSmoothFloats 1
+   m_bExactShips 1
+   m_iPlayerStart 0
+   m_vDeckStart 0 23 0
+   m_fThrottle 0
+   m_fRudder 0
+   m_vProbeOrigin 0 0 6100
+  }
+ }
+}

@@ -1,0 +1,13 @@
+GameProject {
+ ID "LocalizedLowGravityTestContent"
+ GUID "516387B9076B40FE"
+ TITLE "Localized Low Gravity - Test Content"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "922E53352F3F4A35"
+ }
+ Configurations {
+  GameProjectConfig PC {}
+  GameProjectConfig HEADLESS {}
+ }
+}
