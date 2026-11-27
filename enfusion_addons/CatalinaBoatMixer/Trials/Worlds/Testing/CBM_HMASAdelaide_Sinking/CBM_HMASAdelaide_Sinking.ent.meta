@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{A6E37B4D803FC201}Worlds/Testing/CBM_HMASAdelaide_Sinking/CBM_HMASAdelaide_Sinking.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

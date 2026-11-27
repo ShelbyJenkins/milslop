@@ -1,0 +1,178 @@
+GenericEntity CBM_SequenceSea : "{AD4A0FB939D24211}Prefabs/NS_SeaState_Independent.et" {
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_iInitialCode 0
+  }
+ }
+ coords 1300 1 7500
+}
+SCR_BaseGameMode CBM_GameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ coords 1300 1 7500
+}
+SCR_FactionManager CBM_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 1300 1 7500
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {}
+ }
+}
+SCR_LoadoutManager CBM_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 1300 1 7500
+}
+Vehicle CBM_Boat : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et" {
+ coords 1300 -0.244 7500
+ angles 0 0 0
+ {
+  GenericEntity CBM_DeckSpawn : "{C8629B0F1CF34822}Prefabs/Spawning/CBM_SpawnArea.et" {
+   coords 0 0.655 -3.4
+  }
+  MP_VehicleRouteEntity ArrivalSequence : "{2E1F29ACA4964038}Prefabs/Components/Sequence/CBM_BoatSequence.et" {
+   components {
+    CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+     m_fDefaultThrottlePercent 55.05
+     m_fDepartureTime 30
+     m_aRules {
+      MP_ControlRule "{F1983BA8758B4A73}" {
+       m_fStartTime 25
+       m_fStopTime 30
+       m_fThrottle 0.15
+      }
+     }
+     m_aEvents {
+      MP_FireRule "{55E3C417BEE54CA2}" {
+       m_fStartTime 50
+       m_eFireState 0
+      }
+     }
+     m_aArrivalEvents {
+      MP_EngineRule "{D53EA8F6049C721B}" {
+       m_bEngineRunning 1
+      }
+      MP_EngineRule "{D59C059275F540BC}" {
+       m_bEngineRunning 0
+      }
+      CBM_LowerAnchorRule "{46B9CBFC0C14454C}" {
+      }
+     }
+    }
+   }
+   {
+    MP_RouteWaypointEntity ArrivalStart : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+     ID "BE8D054E525143FA"
+     m_iOrder 10
+    }
+    MP_RouteWaypointEntity ArrivalFinish : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+     ID "A35498403EE84AA1"
+     coords 70 0 65
+     m_iOrder 30
+    }
+    MP_RouteWaypointEntity Turn : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+     ID "27DB038FA654E19C"
+     coords 0 0 65
+     m_iOrder 20
+     m_fThrottlePercent 45.87
+    }
+    MP_RouteEventEntity SmokeAtPosition : "{E4B271A0658C3D9F}Prefabs/Authoring/MotorPool/MP_RouteEvent.et" {
+     ID "25FCE8A713D649B0"
+     coords 0 0 30
+     m_fDistance 30
+     m_aEvents {
+      MP_FireRule "{274C27BFC7B746D6}" {
+       m_eFireState 10
+      }
+     }
+    }
+   }
+  }
+ }
+}
+Vehicle CBM_TimedOut : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et" {
+ coords 1340 -0.244 7500
+ angles 0 0 0
+ {
+  MP_VehicleRouteEntity TimedSequence : "{2E1F29ACA4964038}Prefabs/Components/Sequence/CBM_BoatSequence.et" {
+   components {
+    CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+     m_fDefaultThrottlePercent 55.05
+     m_fDepartureTime 30
+     m_fStopTime 40
+     m_aEvents {
+      MP_EngineRule "{94BDE102F7A84C37}" {
+       m_fStartTime 39.5
+       m_bEngineRunning 0
+      }
+     }
+     m_aArrivalEvents {
+      CBM_LowerAnchorRule "{DB8BB81E045342FE}" {
+      }
+     }
+    }
+   }
+   {
+    MP_RouteWaypointEntity TimedStart : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+     ID "F0BDBEFCFF4A4AC4"
+     m_iOrder 10
+    }
+    MP_RouteWaypointEntity TimedFinish : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+     ID "5A43804017B64B9B"
+     coords 0 0 100
+     m_iOrder 20
+    }
+   }
+  }
+ }
+}
+Vehicle CBM_Takeover : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et" {
+ coords 1260 -0.244 7500
+ angles 0 0 0
+ {
+  MP_VehicleRouteEntity TakeoverSequence : "{2E1F29ACA4964038}Prefabs/Components/Sequence/CBM_BoatSequence.et" {
+   components {
+    CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+     m_fDefaultThrottlePercent 27.52
+     m_fDepartureTime 30
+     m_aArrivalEvents {
+      CBM_LowerAnchorRule "{131108E59B934697}" {
+      }
+     }
+    }
+   }
+   {
+    MP_RouteWaypointEntity TakeoverStart : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+     ID "53B762BB2A2F4824"
+     m_iOrder 10
+    }
+    MP_RouteWaypointEntity TakeoverFinish : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+     ID "C1C4881CB72E4341"
+     coords 0 0 100
+     m_iOrder 20
+    }
+   }
+  }
+ }
+}
+Vehicle CBM_TimerOnly : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et" {
+ coords 1380 -0.244 7500
+ {
+  MP_VehicleRouteEntity TimerOnlySequence : "{2E1F29ACA4964038}Prefabs/Components/Sequence/CBM_BoatSequence.et" {
+   components {
+    CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+     m_fDefaultThrottlePercent 91.74
+     m_bNavigate 0
+     m_aEvents {
+      MP_FireRule "{2E05B6DA17C4938F}" {
+       m_fStartTime 35
+       m_eFireState 10
+      }
+      MP_FireRule "{4D0587F0E62A913C}" {
+       m_fStartTime 45
+       m_eFireState 0
+      }
+      CBM_LowerAnchorRule "{743AB25091C6EF8D}" {
+       m_fStartTime 45
+      }
+     }
+    }
+   }
+  }
+ }
+}

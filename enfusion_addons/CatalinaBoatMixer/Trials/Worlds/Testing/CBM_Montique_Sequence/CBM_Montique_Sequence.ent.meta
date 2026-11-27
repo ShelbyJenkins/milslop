@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{B68317B351E047AB}Worlds/Testing/CBM_Montique_Sequence/CBM_Montique_Sequence.ent"
+ Configurations {
+  ENTResourceClass PC {}
+  ENTResourceClass HEADLESS : PC {}
+ }
+}
