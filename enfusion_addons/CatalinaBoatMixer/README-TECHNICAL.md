@@ -4,6 +4,9 @@ Inherit `Prefabs/Vehicles/Boats/CBM_Boat_Base.et` for a new hull. Configure buoy
 
 Use `Prefabs/Components/Mooring/` for anchors, `Prefabs/Components/Helm/` for the depth sounder, and `Prefabs/Components/Sequence/` for timed ship movement. `Worlds/Shared/CBM_TestOcean/CBM_TestOcean.ent` supplies a shared test ocean.
 
+The separate [Development project](Trials/README.md) owns the shared check
+harness and the Montique and Adelaide regression worlds.
+
 See the [asset credits](PROVENANCE.md) for the anchor recordings.
 
 ## Workshop listing

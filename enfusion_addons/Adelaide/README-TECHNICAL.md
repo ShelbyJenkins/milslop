@@ -8,8 +8,8 @@ The [asset credits](PROVENANCE.md) own asset sources and licences.
 
 The add-on includes **Try HMAS Adelaide**, **Adelaide Demo Deck**, and its sea,
 driving, anchoring, flooding and effects worlds. The recorded deck and sinking
-regression worlds, the model build tools and the launchers belong to the Mil Slop
-development project.
+regression worlds belong to the [CBM Development project](../CatalinaBoatMixer/Trials/README.md).
+The private repository provides the model build tools and check launchers.
 
 ## Bridge anchor controls
 

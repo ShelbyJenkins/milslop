@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{F01EBFE86BA845AE}Prefabs/Testing/Helicopters/CBM_HelicopterTestShip.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{CBDF000000000010}Worlds/Testing/CBM_HMASAdelaide_DeckFreeDrive/CBM_HMASAdelaide_DeckFreeDrive.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

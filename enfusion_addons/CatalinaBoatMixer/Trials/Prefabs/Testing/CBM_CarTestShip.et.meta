@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{3C7E5A9D21F04B68}Prefabs/Testing/CBM_CarTestShip.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

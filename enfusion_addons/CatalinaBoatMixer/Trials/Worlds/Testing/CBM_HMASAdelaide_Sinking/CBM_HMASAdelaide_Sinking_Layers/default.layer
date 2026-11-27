@@ -1,0 +1,56 @@
+SCR_BaseGameMode CBM_GameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ coords 2250 23 6900
+}
+SCR_FactionManager CBM_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 2250 23 6900
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+SCR_LoadoutManager CBM_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 2250 23 6900
+}
+GenericEntity CBM_Spawn : "{C8629B0F1CF34822}Prefabs/Spawning/CBM_SpawnArea.et" {
+ coords 2250 23 6900
+}
+GenericEntity CBM_SinkDeep {
+ components {
+  CBM_SinkingTrialComponent "{A6E37B4D803FC202}" {
+   m_rBoatPrefab "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide.et"
+   m_sCase "deep"
+   m_bRecordMotion 1
+   m_bDeckLoad 1
+  }
+ }
+ coords 1150 1.42 7300
+}
+GenericEntity CBM_SinkMid {
+ components {
+  CBM_SinkingTrialComponent "{A6E37B4D803FC203}" {
+   m_rBoatPrefab "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide.et"
+   m_sCase "mid"
+   m_bRecordMotion 1
+   m_fDestroyAfter 90
+   m_bDeckLoad 1
+   m_bLowerAnchors 1
+   m_bTestGrounding 1
+   m_iCameraSlot 1
+  }
+ }
+ coords 1650 1.42 8450
+}
+GenericEntity CBM_SinkShallow {
+ components {
+  CBM_SinkingTrialComponent "{A6E37B4D803FC204}" {
+   m_rBoatPrefab "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide.et"
+   m_sCase "shallow"
+   m_bRecordMotion 1
+   m_bDeckLoad 1
+   m_bLowerAnchors 1
+   m_bTestImpact 1
+   m_iCameraSlot 2
+  }
+ }
+ coords 1700 1.42 6350
+}
