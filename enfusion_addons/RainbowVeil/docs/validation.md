@@ -19,8 +19,8 @@ print by default.
 
 ## RV-BUILD-001 — Standalone project boundary
 
-`RainbowVeil.gproj` depends only on Arma Reforger, TastyWax and
-TornadoAndEarthquake, has the registered RainbowVeil GUID, contains a
+`RainbowVeil.gproj` depends on Arma Reforger, Tasty Wax, Localized Low
+Gravity and TornadoAndEarthquake, has the registered RainbowVeil GUID, contains a
 resource database, and introduces no missing metadata, unresolved resources,
 or unexpected cross-project dependencies.
 

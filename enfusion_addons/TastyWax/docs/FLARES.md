@@ -196,7 +196,7 @@ Arma Reforger 1.8.0.13 assets.
 Run authoring validation against a disposable addon copy:
 
 ```powershell
-python EnfusionMods/tools/TastyWax/Validate-TastyWaxFlares.py --workbench '<Workbench executable>' --game-addons '<Arma Reforger>/addons'
+python milslop/enfusion_addons/TastyWax/tools/Validate-TastyWaxFlares.py --workbench '<Workbench executable>' --game-addons '<Arma Reforger>/addons'
 ```
 
 The authoring and runtime checks cover inherited native profiles, independent light colors, the

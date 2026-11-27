@@ -51,7 +51,7 @@ The Near master and its palette stay generated so the
 layer can return. To re-add it, put Near back as the first entry of both
 grenade prefabs' `m_aReferenceParticleEffects`, point their
 `m_rReferenceParticleEffect` back to Near, and set `m_GrenadeSlots` in
-`EnfusionMods/tools/TastyWax/tests/TW_M18SmokeValidationPlugin.c` in Mil Slop to `{0, 1, 2}`.
+`milslop/enfusion_addons/TastyWax/tools/tests/TW_M18SmokeValidationPlugin.c` in Mil Slop to `{0, 1, 2}`.
 
 ## Runtime lifecycle
 
@@ -89,10 +89,10 @@ before client input, color replication and late joining. `--server` remains a
 standalone diagnostic subset; AI visibility is a separate observation.
 
 ```powershell
-python EnfusionMods/tools/TastyWax/Validate-TastyWaxM18.py --workbench '<Workbench executable>' --game-addons '<Arma Reforger>/addons'
+python milslop/enfusion_addons/TastyWax/tools/Validate-TastyWaxM18.py --workbench '<Workbench executable>' --game-addons '<Arma Reforger>/addons'
 ```
 
-The runner uses a disposable addon under `tmp/`. `--apply` copies its validated
+The runner uses a disposable addon in the system temporary directory. `--apply` copies its validated
 M18 swatches and metadata back into the source addon; `--runtime-only` skips
 generation when checking runtime edits. Test scripts stay outside production
 `Scripts/` and are copied only into the disposable addon.
