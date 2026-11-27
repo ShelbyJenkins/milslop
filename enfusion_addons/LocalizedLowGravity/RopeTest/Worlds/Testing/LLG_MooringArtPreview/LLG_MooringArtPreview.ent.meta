@@ -1,0 +1,11 @@
+MetaFileClass {
+ Name "{7B4E2A0C95D31F68}Worlds/Testing/LLG_MooringArtPreview/LLG_MooringArtPreview.ent"
+ Configurations {
+  ENTResourceClass PC {}
+  ENTResourceClass XBOX_ONE : PC {}
+  ENTResourceClass XBOX_SERIES : PC {}
+  ENTResourceClass PS4 : PC {}
+  ENTResourceClass PS5 : PC {}
+  ENTResourceClass HEADLESS : PC {}
+ }
+}

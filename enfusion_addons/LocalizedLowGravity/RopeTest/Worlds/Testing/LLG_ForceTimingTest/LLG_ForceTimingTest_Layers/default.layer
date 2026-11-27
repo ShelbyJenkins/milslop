@@ -1,0 +1,24 @@
+Vehicle LLG_SimImpulse : "{D32BA568F1049CE7}Prefabs/Testing/LLG_ForceProbeJeep.et" {
+ coords 110 50 110
+ components { LLG_VehicleForceProbeComponent "{FB4695178A02DC3E}" { m_iMode 0 } }
+}
+Vehicle LLG_FixedImpulse : "{D32BA568F1049CE7}Prefabs/Testing/LLG_ForceProbeJeep.et" {
+ coords 110 50 125
+ components { LLG_VehicleForceProbeComponent "{FB4695178A02DC3E}" { m_iMode 1 } }
+}
+Vehicle LLG_FrameImpulse : "{D32BA568F1049CE7}Prefabs/Testing/LLG_ForceProbeJeep.et" {
+ coords 110 50 140
+ components { LLG_VehicleForceProbeComponent "{FB4695178A02DC3E}" { m_iMode 2 } }
+}
+Vehicle LLG_SimForce : "{D32BA568F1049CE7}Prefabs/Testing/LLG_ForceProbeJeep.et" {
+ coords 110 50 155
+ components { LLG_VehicleForceProbeComponent "{FB4695178A02DC3E}" { m_iMode 3 } }
+}
+Vehicle LLG_FixedForce : "{D32BA568F1049CE7}Prefabs/Testing/LLG_ForceProbeJeep.et" {
+ coords 110 50 170
+ components { LLG_VehicleForceProbeComponent "{FB4695178A02DC3E}" { m_iMode 4 } }
+}
+Vehicle LLG_FrameForce : "{D32BA568F1049CE7}Prefabs/Testing/LLG_ForceProbeJeep.et" {
+ coords 110 50 185
+ components { LLG_VehicleForceProbeComponent "{FB4695178A02DC3E}" { m_iMode 5 } }
+}

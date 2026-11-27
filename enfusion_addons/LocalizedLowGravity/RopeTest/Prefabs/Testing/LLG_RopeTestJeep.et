@@ -1,0 +1,9 @@
+Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
+ ID "C6174DA580BE329F"
+ components {
+  LLG_GravityBodyComponent "{9326EF5B08AD741C}" {}
+  LLG_MooringBodyComponent "{BF27D98C3016A45E}" {}
+  LLG_RopeImpulseRelayComponent "{ED75A2C38F4091B6}" {}
+  LLG_ImpactContactProbeComponent "{0D7A164B830C2F95}" {}
+ }
+}

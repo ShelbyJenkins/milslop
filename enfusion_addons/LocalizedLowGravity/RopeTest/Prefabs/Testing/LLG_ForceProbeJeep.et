@@ -1,0 +1,6 @@
+Vehicle : "{8E1F5DCAB6027439}Prefabs/Testing/LLG_RopeTestJeep.et" {
+ ID "E31B79FA2048C56D"
+ components {
+  LLG_VehicleForceProbeComponent "{FB4695178A02DC3E}" {}
+ }
+}

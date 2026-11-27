@@ -1,0 +1,173 @@
+SCR_BaseGameMode LLG_TestGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ coords 128 2 128
+}
+SCR_FactionManager LLG_TestFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 128
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+$grp GenericEntity {
+ LLG_BoatImpactLauncher {
+  components {
+   LLG_ImpactLauncherComponent "{6B8F1E57A903C264}" {
+    m_bEnabled 1
+    m_sTargetName "LLG_FloatingBoat"
+    m_vLaunchOffset -8 1 0
+    m_vVelocity 44.2 0 0
+   }
+  }
+  coords 128 3 128
+ }
+ LLG_ContactImpactLauncher {
+  components {
+   LLG_ImpactLauncherComponent "{6B8F1E57A903C264}" {
+    m_bEnabled 0
+    m_sTargetName ""
+    m_vLaunchOffset -4 0 0
+    m_vVelocity 12 0 0
+   }
+  }
+  coords 190 1.2 128
+ }
+}
+$grp GenericEntity : "{1A697E34DC205BF8}Prefabs/Mooring/LLG_Mooring_NoLoadBreak.et" {
+ LLG_ImpactAnchor_2 {
+  components {
+   LLG_MooringComponent "{8ABD0453436F4D98}" {
+    m_sTargetName "LLG_FloatingBoat"
+    m_sAttachmentName "LLG_BoatPoint_2"
+    m_fSlack 0
+    m_fBreakForce 1
+    m_bLogLoad 1
+    m_bDrawRuntimeChord 1
+   }
+  }
+  coords 114 1 147
+ }
+ LLG_ContactRope {
+  components {
+   LLG_MooringComponent "{8ABD0453436F4D98}" {
+    m_sTargetName "LLG_ContactLoad"
+    m_sAttachmentName "LLG_ContactPoint"
+    m_fSlack 0
+    m_bLogLoad 1
+    m_bDrawRuntimeChord 1
+   }
+   LLG_RopeContactExperimentComponent "{E741B360A8952DCF}" {
+    m_bEnabled 1
+   }
+  }
+  coords 190 1.6 118
+ }
+}
+$grp GenericEntity : "{45E8A2639D1B70CF}Prefabs/GravityAreas/LLG_GravityArea_Sphere.et" {
+ LLG_BoatField {
+  components {
+   LLG_LowGravityVolumeComponent "{42682075BFF34D07}" {
+    m_fRadius 30
+    m_fGravityMultiplier 0
+    m_fGravityVariation 0.05
+    m_fFieldWavelength 120
+   }
+  }
+  coords 128 4 128
+ }
+ LLG_ContactField {
+  components {
+   LLG_LowGravityVolumeComponent "{42682075BFF34D07}" {
+    m_fRadius 28
+    m_fGravityMultiplier 0
+   }
+  }
+  coords 190 5 128
+ }
+}
+SCR_SpawnPoint LLG_TestSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 102 1 128
+ angles 0 90 0
+}
+GenericEntity LLG_FloatingBoat : "{7D159E42C083BF6A}Prefabs/Testing/LLG_NetworkedBoat.et" {
+ components {
+  LLG_ImpactContactProbeComponent "{0D7A164B830C2F95}" {
+   m_bDetailedMotion 1
+  }
+ }
+ coords 128 3 128
+}
+$grp Vehicle : "{8E1F5DCAB6027439}Prefabs/Testing/LLG_RopeTestJeep.et" {
+ LLG_ImpactJeep {
+  coords 90 1 118
+  angles 0 90 0
+ }
+ LLG_ContactJeep {
+  coords 156 1 123
+  angles 0 90 0
+ }
+}
+SCR_LoadoutManager LLG_TestLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}
+GenericEntity LLG_ContactLoad : "{BE0749368A52CD1F}Prefabs/Testing/LLG_ImpactCrate.et" {
+ coords 190 1.2 138
+}
+$grp GenericEntity : "{CA436092D71A5BF8}Prefabs/Mooring/LLG_AttachmentPoint.et" {
+ LLG_BoatPoint_1 {
+  coords 125 3 120
+ }
+ LLG_BoatPoint_2 {
+  coords 125 3 136
+ }
+ LLG_BoatPoint_3 {
+  coords 131 3 120
+ }
+ LLG_BoatPoint_4 {
+  coords 131 3 136
+ }
+ LLG_ContactPoint {
+  coords 190 1.6 138
+ }
+}
+$grp GenericEntity : "{F21B4A7835E690C2}Prefabs/Mooring/LLG_Mooring_Fixed.et" {
+ LLG_ImpactAnchor_1 {
+  components {
+   LLG_MooringComponent "{8ABD0453436F4D98}" {
+    m_sTargetName "LLG_FloatingBoat"
+    m_sAttachmentName "LLG_BoatPoint_1"
+    m_fSlack 0
+    m_fBreakForce 25000
+    m_bLogLoad 1
+    m_bDrawRuntimeChord 1
+   }
+  }
+  coords 114 1 109
+ }
+ LLG_ImpactAnchor_3 {
+  components {
+   LLG_MooringComponent "{8ABD0453436F4D98}" {
+    m_sTargetName "LLG_FloatingBoat"
+    m_sAttachmentName "LLG_BoatPoint_3"
+    m_fSlack 0
+    m_fBreakForce 25000
+    m_bLogLoad 1
+    m_bDrawRuntimeChord 1
+   }
+  }
+  coords 142 1 109
+ }
+ LLG_ImpactAnchor_4 {
+  components {
+   LLG_MooringComponent "{8ABD0453436F4D98}" {
+    m_sTargetName "LLG_FloatingBoat"
+    m_sAttachmentName "LLG_BoatPoint_4"
+    m_fSlack 0
+    m_fBreakForce 25000
+    m_bLogLoad 1
+    m_bDrawRuntimeChord 1
+   }
+  }
+  coords 142 1 147
+ }
+}

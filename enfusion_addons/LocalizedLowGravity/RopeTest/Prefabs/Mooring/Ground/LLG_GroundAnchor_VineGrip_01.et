@@ -1,0 +1,13 @@
+GenericEntity : "{8B2D6F1A47E0C339}Prefabs/Mooring/Ground/LLG_GroundAnchor_Base.et" {
+ ID "EE3F75029997378C"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{C576CA673F7A8C6B}Assets/Mooring/VineGrip_01/VineGrip_01.xob"
+   LODFactors {
+    60 30 12
+   }
+  }
+  SCR_EditableEntityComponent "{5EDFFAF3C79FABE2}" {
+  }
+ }
+}

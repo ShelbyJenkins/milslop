@@ -1,0 +1,8 @@
+GenericEntity : "{F21B4A7835E690C2}Prefabs/Mooring/LLG_Mooring_Fixed.et" {
+ ID "AE27F09465BC381D"
+ components {
+  LLG_MooringComponent "{8ABD0453436F4D98}" {
+   m_bLoadBreakingEnabled 0
+  }
+ }
+}

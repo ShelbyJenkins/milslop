@@ -1,0 +1,11 @@
+GenericEntity : "{C908F74219974695}Prefabs/LLG_MooringAnchor.et" {
+ ID "B396547E82CF10A6"
+ components {
+  LLG_MooringComponent "{8ABD0453436F4D98}" {
+   m_sTargetName ""
+   m_vHullOffset 0 0 0
+   m_bLoadBreakingEnabled 1
+   m_bLogLoad 0
+  }
+ }
+}

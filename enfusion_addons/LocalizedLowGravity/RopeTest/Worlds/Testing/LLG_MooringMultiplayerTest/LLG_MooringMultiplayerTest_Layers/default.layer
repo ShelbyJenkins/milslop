@@ -1,0 +1,76 @@
+SCR_BaseGameMode LLG_MPGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ coords 100 1 110
+}
+SCR_FactionManager LLG_MPFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 100 1 112
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {}
+ }
+}
+SCR_LoadoutManager LLG_MPLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" { coords 100 1 114 }
+RadioManagerEntity LLG_MPRadioManager { coords 100 1 116 }
+SCR_AIWorld LLG_MPAIWorld : "Prefabs/AI/SCR_AIWorld.et" { coords 100 1 118 }
+ScriptedChatEntity LLG_MPChat : "Prefabs/MP/ScriptedChatEntity.et" { coords 100 1 120 }
+SCR_SpawnPoint LLG_MPSpawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" { coords 105 1 125 angles 0 90 0 }
+
+Vehicle LLG_MPContactJeep : "{8E1F5DCAB6027439}Prefabs/Testing/LLG_RopeTestJeep.et" {
+ coords 110 1 128
+ angles 0 90 0
+ components {
+  LLG_RopeImpulseRelayComponent "{ED75A2C38F4091B6}" { m_bLogNetwork 1 }
+ }
+}
+GenericEntity LLG_MPContactLoad : "{BE0749368A52CD1F}Prefabs/Testing/LLG_ImpactCrate.et" {
+ coords 128 1.2 138
+ components {
+  LLG_RopeImpulseRelayComponent "{ED75A2C38F4091B6}" { m_bLogNetwork 1 }
+ }
+}
+GenericEntity LLG_MPContactField : "{45E8A2639D1B70CF}Prefabs/GravityAreas/LLG_GravityArea_Sphere.et" {
+ coords 128 1.7 138
+ components {
+  LLG_LowGravityVolumeComponent "{42682075BFF34D07}" {
+   m_fRadius 3
+   m_fGravityMultiplier 0
+   m_fGravityVariation 0
+   m_bAffectVehicles 0
+  }
+ }
+}
+GenericEntity LLG_MPContactPoint : "{CA436092D71A5BF8}Prefabs/Mooring/LLG_AttachmentPoint.et" { coords 128 1.6 138 }
+GenericEntity LLG_MPContactRope : "{1A697E34DC205BF8}Prefabs/Mooring/LLG_Mooring_NoLoadBreak.et" {
+ coords 128 1.6 118
+ components {
+  PhysicsRopeComponent "{2396796C67C849DF}" { m_fGravityScale 0 }
+  LLG_MooringComponent "{8ABD0453436F4D98}" {
+   m_sTargetName "LLG_MPContactLoad"
+   m_sAttachmentName "LLG_MPContactPoint"
+   m_fSlack 0
+   m_bLogLoad 1
+   m_bDrawRuntimeChord 1
+  }
+  LLG_RopeContactExperimentComponent "{E741B360A8952DCF}" { m_bEnabled 1 }
+ }
+}
+
+Vehicle LLG_MPTetheredJeep : "{8E1F5DCAB6027439}Prefabs/Testing/LLG_RopeTestJeep.et" {
+ coords 110 1 150
+ angles 0 90 0
+ components {
+  LLG_RopeImpulseRelayComponent "{ED75A2C38F4091B6}" { m_bLogNetwork 1 }
+ }
+}
+GenericEntity LLG_MPJeepPoint : "{CA436092D71A5BF8}Prefabs/Mooring/LLG_AttachmentPoint.et" { coords 110 1.8 150 }
+GenericEntity LLG_MPJeepTether : "{1A697E34DC205BF8}Prefabs/Mooring/LLG_Mooring_NoLoadBreak.et" {
+ coords 100 1.8 150
+ components {
+  PhysicsRopeComponent "{2396796C67C849DF}" { m_fGravityScale 0 }
+  LLG_MooringComponent "{8ABD0453436F4D98}" {
+   m_sTargetName "LLG_MPTetheredJeep"
+   m_sAttachmentName "LLG_MPJeepPoint"
+   m_fSlack 3
+   m_bLogLoad 1
+   m_bDrawRuntimeChord 1
+  }
+ }
+}

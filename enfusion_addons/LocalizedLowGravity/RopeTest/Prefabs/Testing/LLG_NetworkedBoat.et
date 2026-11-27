@@ -1,0 +1,8 @@
+GenericEntity : "{CF4C1E64A2464FE2}Prefabs/Testing/LLG_DynamicShip.et" {
+ ID "A539B8176CED204F"
+ components {
+  NwkPhysicsMovementComponent "{D2E77AFB410CE503}" {}
+  LLG_GravityBodyComponent "{9326EF5B08AD741C}" {}
+  LLG_MooringBodyComponent "{BF27D98C3016A45E}" {}
+ }
+}
