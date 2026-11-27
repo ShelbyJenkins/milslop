@@ -1,0 +1,52 @@
+// Test-only bootstrap and line access.
+modded class PM_MooringComponent
+{
+	bool BBSwingIsAnchored() { return m_bAnchored && m_bPointsRead && !m_aStates.IsEmpty(); }
+
+	//! The first intact line's mouth and anchor in world space.
+	bool BBSwingLine(out vector mouth, out vector anchor)
+	{
+		foreach (PM_MooringLineState state : m_aStates)
+		{
+			if (state.m_bSnapped)
+				continue;
+			mouth = PM_GuidedPull.ModelPointInWorld(GetMooringBody(), state.m_vMouth);
+			anchor = state.m_vAnchor;
+			if (state.m_AnchorBody)
+				anchor = PM_GuidedPull.ModelPointInWorld(state.m_AnchorBody, state.m_vAnchorInBody);
+			return true;
+		}
+		return false;
+	}
+
+	override void EOnInit(IEntity owner)
+	{
+		super.EOnInit(owner);
+		if (!SCR_Global.IsEditMode() && !Replication.IsClient() && owner.GetName() == "BB_DemoDock_Shore_Inner")
+			GetGame().GetCallqueue().CallLater(BBSpawnSwingTrial, 100, false);
+	}
+
+	protected void BBSpawnSwingTrial()
+	{
+		Resource controller = Resource.Load("{E8D6A588A2261462}Prefabs/Testing/BBRegression/SwingTrialController.et");
+		if (!controller || !controller.IsValid())
+		{
+			Print("BB_SWING result=FAIL reason=controller_prefab_missing", LogLevel.ERROR);
+			return;
+		}
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		params.Transform[3] = "3012.622 2 7724.275";
+		IEntity entity = GetGame().SpawnEntityPrefab(controller, GetOwner().GetWorld(), params);
+		if (!entity)
+			Print("BB_SWING result=FAIL reason=controller_spawn_failed", LogLevel.ERROR);
+		else
+			entity.SetName("BB_RegressionSwing");
+	}
+
+	override void OnDelete(IEntity owner)
+	{
+		GetGame().GetCallqueue().Remove(BBSpawnSwingTrial);
+		super.OnDelete(owner);
+	}
+}

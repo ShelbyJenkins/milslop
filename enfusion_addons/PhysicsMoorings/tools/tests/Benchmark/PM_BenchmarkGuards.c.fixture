@@ -1,0 +1,9 @@
+// Restores the former benchmark off switch only inside the isolated test project.
+modded class PM_MooringComponent
+{
+	override void EOnInit(IEntity owner)
+	{
+		if (!PM_PhysicsBenchmarkComponent.IsScriptedPhysicsOff())
+			super.EOnInit(owner);
+	}
+}

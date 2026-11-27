@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{E8D6A588A2261462}Prefabs/Testing/BBRegression/SwingTrialController.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

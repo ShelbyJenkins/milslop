@@ -49,8 +49,6 @@ A modest grip surplus above outward thrust is a starting point for holding.
 Wind, water, heading and load sharing still require measurement. To let one
 anchor drag while several hold, place each budget below maximum thrust and
 check the actual distribution. Do not infer capacity from anchor count alone.
-The [Adelaide guide](../../Adelaide/README-TECHNICAL.md#bridge-anchor-controls)
-owns that hull's integration.
 
 ## 3. Size horizontal extension and settling
 
@@ -138,9 +136,8 @@ Check the bounded final impulse and immediate release.
 
 Inspect the shared operated prefab and the consuming boat's effective values
 in Workbench. Large hulls need their own mass, grip, response, strength and
-fitting-health tune. Use Catalina (`ArmaAssets/Catalina79/README.md`)
-and [Adelaide](../../Adelaide/README-TECHNICAL.md) for hull placement
-and controls. A small-boat tune does not validate a ship.
+fitting-health tune. The consuming boat's technical guide owns hull placement
+and controls.
 
 ## A short live validation sequence
 

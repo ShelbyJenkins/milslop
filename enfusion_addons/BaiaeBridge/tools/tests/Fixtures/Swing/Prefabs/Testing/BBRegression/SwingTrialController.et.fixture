@@ -1,0 +1,15 @@
+GenericEntity : "{AD4A0FB939D24211}Prefabs/NS_SeaState_Independent.et" {
+ ID "7A3073C6EF582A9A"
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_iInitialCode 2
+   m_bAutoCycle 0
+   m_bWindDrivesCurrent 0
+   m_fIndependentCurrentX 0.5
+   m_fIndependentCurrentZ 0
+  }
+  BB_SwingTrialComponent "{46D873563B5027D8}" {
+   m_fDockYaw -118
+  }
+ }
+}

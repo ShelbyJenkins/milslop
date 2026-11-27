@@ -8,7 +8,7 @@ The [asset credits](PROVENANCE.md) own asset sources and licences.
 
 The add-on includes **Try HMAS Adelaide**, **Adelaide Demo Deck**, and its sea,
 driving, anchoring, flooding and effects worlds. The recorded deck and sinking
-regression worlds, the model build tools and the launchers belong to the Mil Slop
+regression worlds, the model build tools and their launchers belong to the Mil Slop
 development project.
 
 ## Bridge anchor controls
@@ -34,6 +34,13 @@ hosted checks after helm transfer.
 Edit stored model pose on each DeploymentPoint's presentation component. Bow models show
 while stowed; stern models retain an editor preview even when hidden in game. Animated
 depth compression changes presentation only. Weighing a broken line does not repair its fitting.
+
+The anchor regression runs on the anchored trial world and checks operation
+deadlines, endpoint recapture, group hold timing, damaged fitting guards and assembly
+deletion. The rendering client checks replicated operations and visual cleanup.
+Use the raised-start world for manual group controls, helm permissions and native
+action transport. [Anchor regression](tools/tests/Run-AdelaideAnchorRegression.ps1) ·
+[Manual anchor checks](../PhysicsMoorings/docs/validation.md#pm-p10-operated-anchors-and-helm-permission)
 
 ## The model
 

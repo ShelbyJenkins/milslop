@@ -1,0 +1,154 @@
+[ComponentEditorProps(category: "GameScripted/Physics Moorings Tests", description: "Test-only frame/profile reporting for two runs of the same world.")]
+class PM_PhysicsBenchmarkComponentClass : ScriptComponentClass
+{
+}
+
+class PM_PhysicsBenchmarkComponent : ScriptComponent
+{
+	[Attribute("1", UIWidgets.CheckBox, "Run the scripted physics enabled by this fixture. Off keeps native buoyancy and collision.")]
+	protected bool m_bScriptedPhysics;
+
+	[Attribute("1", UIWidgets.CheckBox, "Hold the rendering camera at this entity's authored transform.")]
+	protected bool m_bFixedCamera;
+
+	[Attribute("30", UIWidgets.EditBox, "Seconds per PM_BENCH report.", params: "1 inf")]
+	protected float m_fReportSeconds;
+
+	protected static bool s_bScriptedPhysicsOff;
+	protected static PM_PhysicsBenchmarkComponent s_Instance;
+	protected string m_sRole;
+	protected PM_RegressionCamera m_Camera;
+	protected ref array<float> m_aFrameMs = {};
+	protected bool m_bClockStarted;
+	protected bool m_bFirstPeriod = true;
+	protected int m_iPreviousTick;
+	protected int m_iPeriodStartTick;
+	protected int m_iPeriod;
+	protected float m_fEngineFrameMs;
+	protected float m_fSimulationMs;
+	protected float m_fRenderMs;
+	protected float m_fGpuMs;
+	protected int m_iProfileSamples;
+
+	static bool IsScriptedPhysicsOff() { return s_bScriptedPhysicsOff; }
+	static void StartCamera()
+	{
+		if (s_Instance && s_Instance.m_bFixedCamera && !System.IsConsoleApp())
+			s_Instance.HoldCamera(s_Instance.GetOwner());
+	}
+
+	override void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+		if (SCR_Global.IsEditMode())
+			return;
+		// All OnPostInit callbacks precede EOnInit, where the test-only guards read this switch.
+		s_Instance = this;
+		s_bScriptedPhysicsOff = !m_bScriptedPhysics;
+		if (Replication.IsClient())
+			m_sRole = "client";
+		else if (System.IsConsoleApp())
+			m_sRole = "server";
+		else
+			m_sRole = "host";
+		Print(string.Format("PM_BENCH start role=%1 scriptedPhysics=%2 reportSeconds=%3", m_sRole, m_bScriptedPhysics, m_fReportSeconds));
+		SetEventMask(owner, EntityEvent.FRAME);
+		owner.SetFlags(EntityFlags.ACTIVE);
+	}
+
+	override void EOnFrame(IEntity owner, float timeSlice)
+	{
+		// Entity timeSlice is capped at 100 ms; wall time records the whole hitch.
+		int now = System.GetTickCount();
+		ChimeraWorld world = owner.GetWorld();
+		WorldTimestamp origin;
+		float reportSeconds = Math.Max(1, m_fReportSeconds);
+		int period = Math.Floor(world.GetServerTimestamp().DiffSeconds(origin) / reportSeconds);
+		if (!m_bClockStarted)
+		{
+			m_bClockStarted = true;
+			m_iPreviousTick = now;
+			m_iPeriodStartTick = now;
+			m_iPeriod = period;
+			return;
+		}
+		m_aFrameMs.Insert(now - m_iPreviousTick);
+		m_iPreviousTick = now;
+		ProfileData profile = System.GetProfileData();
+		if (profile)
+		{
+			m_fEngineFrameMs += profile.FrameTimeMs;
+			m_fSimulationMs += profile.SimulationTimeMs;
+			m_fRenderMs += profile.RenderTimeMs;
+			m_fGpuMs += profile.GPUTimeMs;
+			m_iProfileSamples++;
+		}
+		// Corrected client clocks can step backwards: never report a period twice.
+		if (period <= m_iPeriod)
+			return;
+		Report(period * reportSeconds, now);
+		m_iPeriod = period;
+	}
+
+	protected void HoldCamera(IEntity owner)
+	{
+		if (m_Camera)
+			return;
+		vector transform[4];
+		owner.GetWorldTransform(transform);
+		m_Camera = PM_RegressionCamera.Spawn(owner.GetWorld(), transform, 55);
+		if (!m_Camera)
+			Print("PM_BENCH camera_spawn_failed", LogLevel.ERROR);
+	}
+
+	protected static int Rank(int count, float fraction)
+	{
+		return Math.ClampInt(Math.Ceil(count * fraction) - 1, 0, count - 1);
+	}
+
+	protected void Report(float serverSeconds, int now)
+	{
+		int count = m_aFrameMs.Count();
+		if (count == 0)
+			return;
+		float periodMs = Math.Max(1, now - m_iPeriodStartTick);
+		// Joining mid-period produces a partial bucket; reset it without reporting it.
+		if (!m_bFirstPeriod)
+		{
+			m_aFrameMs.Sort();
+			int samples = Math.Max(1, m_iProfileSamples);
+			string frames = string.Format("PM_BENCH t=%1 role=%2 scriptedPhysics=%3 frames=%4 fps=%5 meanMs=%6", serverSeconds, m_sRole, m_bScriptedPhysics, count, count * 1000 / periodMs, periodMs / count);
+			string percentiles = string.Format(" p50Ms=%1 p95Ms=%2 p99Ms=%3 maxMs=%4", m_aFrameMs[Rank(count, 0.5)], m_aFrameMs[Rank(count, 0.95)], m_aFrameMs[Rank(count, 0.99)], m_aFrameMs[count - 1]);
+			string engine = string.Format(" engineFrameMs=%1 simMs=%2 renderMs=%3 gpuMs=%4 profileSamples=%5", m_fEngineFrameMs / samples, m_fSimulationMs / samples, m_fRenderMs / samples, m_fGpuMs / samples, m_iProfileSamples);
+			Print(frames + percentiles + engine);
+		}
+		m_bFirstPeriod = false;
+		m_aFrameMs.Clear();
+		m_iPeriodStartTick = now;
+		m_fEngineFrameMs = 0;
+		m_fSimulationMs = 0;
+		m_fRenderMs = 0;
+		m_fGpuMs = 0;
+		m_iProfileSamples = 0;
+	}
+
+	override void OnDelete(IEntity owner)
+	{
+		s_bScriptedPhysicsOff = false;
+		if (s_Instance == this)
+			s_Instance = null;
+		if (m_Camera)
+			m_Camera.Close();
+		super.OnDelete(owner);
+	}
+}
+
+modded class SCR_BaseGameMode
+{
+	override void EOnInit(IEntity owner)
+	{
+		super.EOnInit(owner);
+		if (!SCR_Global.IsEditMode() && !System.IsConsoleApp())
+			PM_PhysicsBenchmarkComponent.StartCamera();
+	}
+}

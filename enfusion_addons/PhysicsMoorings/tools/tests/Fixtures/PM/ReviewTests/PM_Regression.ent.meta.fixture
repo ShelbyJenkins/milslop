@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{F21864091E514A79}ReviewTests/PM_Regression.ent"
+ Configurations {
+  ENTResourceClass PC {}
+  ENTResourceClass HEADLESS : PC {}
+ }
+}

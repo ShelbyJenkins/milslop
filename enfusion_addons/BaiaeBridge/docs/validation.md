@@ -5,7 +5,7 @@ Compilation checks code and resource structure; it does not establish game behav
 Run these checks in fresh `BB_MooringDemo` sessions with a host and connected client.
 Change settings in Workbench before Play. Restart between destructive cases.
 
-Automated regressions (`EnfusionMods/BaiaeBridge/tools/tests/README.md`) cover
+The [automated regressions](../tools/tests/README.md) cover
 damage, reset, teardown, sea-state breaking, flooding, a single-line dock's
 turn in current, AI crossing before and after hinge reset, removal of a deleted
 deck's navigation surface, and physics cost. Player interaction, alternate

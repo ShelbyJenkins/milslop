@@ -1,0 +1,28 @@
+GenericEntity : "{AD4A0FB939D24211}Prefabs/NS_SeaState_Independent.et" {
+ ID "D31E4D7D22DC984A"
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_iInitialCode 0
+   m_bAutoCycle 0
+   m_bWindDrivesCurrent 1
+  }
+  NS_CurrentComponent "{C8477C33375A7C1C}" {
+   m_iPushPeriod 4
+  }
+  BB_SeaStateTrialComponent "{D247E66B74E745AC}" {
+   m_fClientGraceSeconds 20
+   m_fClientWaitSeconds 180
+   m_bAlwaysRun 1
+   m_sStates "0 1 2 3 4 5 6"
+   m_iHoldThrough 3
+   m_iLinesOnlyThrough 4
+   m_iLineBy 5
+   m_iBoltBy 6
+   m_iHingeBy 6
+   m_fTransitionSeconds 20
+   m_fHoldSeconds 90
+   m_fSetupSeconds 30
+   m_sSingleLineDock "{C34128F50A098B21}Prefabs/Testing/BBRegression/SingleLineDock.et"
+  }
+ }
+}

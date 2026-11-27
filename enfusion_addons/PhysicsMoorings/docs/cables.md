@@ -24,8 +24,7 @@ cables with no collision or force. For Lower/Weigh controls, use
 
 Configure in Workbench and preserve inherited component/object IDs.
 `PM_MooringSettingsComponent` holds shared settings but starts no simulation
-alone. The [Baiae Bridge configurator](../../BaiaeBridge/README-TECHNICAL.md#dock-configurator)
-resolves per-property overrides, including explicit zero, false and empty resources.
+alone. Consumer configurators resolve their own per-property overrides.
 
 ## Operated mooring points
 

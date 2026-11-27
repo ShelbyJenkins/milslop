@@ -11,7 +11,9 @@ swimming ladders and a toolbox stocked with a wrench.
 GUID `2F9D7B2082E0CD14`. It depends on Arma Reforger and
 [Physics Moorings](../PhysicsMoorings/README.md), which brings the
 [PhysicsRope Workshop add-on](https://reforger.armaplatform.com/workshop/69156B5B321244C9-PhysicsRope).
-Use the launchers in Mil Slop's Baiae Bridge tools (`EnfusionMods/BaiaeBridge/tools`). Opening the project builds its local, unversioned `resourceDatabase.rdb`.
+Use the Baiae Bridge launchers in the private repository
+(`EnfusionMods/BaiaeBridge/tools`). Opening the project builds its local,
+unversioned `resourceDatabase.rdb`.
 
 Follow the repository's setup (`docs/development/setup.md`) and
 validation rules (`docs/development/validation.md`). Resource paths in
@@ -184,7 +186,7 @@ physics behaviour, interaction reach, seating or multiplayer presentation.
 
 ## Asset sources
 
-Editable models and packed textures live in source assets (`EnfusionMods/BaiaeBridge/tools/source-assets/README.md`).
+Editable models and packed textures live under [`tools/source-assets`](tools/source-assets/README.md).
 Keep imported FBXs beside their `.xob` and `.meta` files.
 Workbench builds the fitting textures from the BCR and NMO TIFFs in `Textures/`.
 
@@ -192,6 +194,7 @@ Workbench builds the fitting textures from the BCR and NMO TIFFs in `Textures/`.
 
 `Run-MultiplayerValidation.cmd` must end with `BB result=PASS`. Then complete the
 [validation procedure](docs/validation.md).
+The [regression suite](tools/tests/README.md) describes the staged fixtures and additional runs.
 
 ## Workshop listing
 

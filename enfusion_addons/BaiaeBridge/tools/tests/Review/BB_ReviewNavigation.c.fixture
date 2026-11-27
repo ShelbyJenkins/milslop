@@ -1,0 +1,190 @@
+// Runs inside BB_ReviewProbe so crossings share its reset and deletion checks.
+class BB_ReviewNavigation
+{
+	protected ref array<IEntity> m_Bodies = {};
+	protected ref array<vector> m_LoadPoints = {};
+	protected SCR_AIGroup m_Group;
+	protected IEntity m_Actor;
+	protected IEntity m_Vehicle;
+	protected AIWaypoint m_Waypoint;
+	protected vector m_Start, m_Goal, m_DeletedPoint;
+	protected bool m_bDriving;
+	protected int m_iVisited;
+	protected float m_fStarted;
+
+	protected IEntity Spawn(ResourceName prefab, vector position)
+	{
+		Resource resource = Resource.Load(prefab);
+		if (!resource || !resource.IsValid()) return null;
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		params.Transform[3] = position;
+		return GetGame().SpawnEntityPrefab(resource, GetGame().GetWorld(), params);
+	}
+
+	protected vector Surface(vector position)
+	{
+		TraceParam trace = new TraceParam();
+		trace.Flags = TraceFlags.ENTS | TraceFlags.WORLD;
+		trace.LayerMask = EPhysicsLayerDefs.Character;
+		trace.Start = position + "0 12 0";
+		trace.End = position - "0 10 0";
+		float hit = GetGame().GetWorld().TraceMove(trace, null);
+		if (hit < 1) return vector.Lerp(trace.Start, trace.End, hit) + "0 0.15 0";
+		return position;
+	}
+
+	protected AIPathfindingComponent Pathfinding()
+	{
+		if (!m_Group) return null;
+		return AIPathfindingComponent.Cast(m_Group.FindComponent(AIPathfindingComponent));
+	}
+
+	bool Prepare()
+	{
+		BaseWorld world = GetGame().GetWorld();
+		foreach (string name : {"BB_DemoBridge_Shore", "BB_DemoDock_Shore_Inner", "BB_DemoDock_Shore_Outer", "BB_DemoDock_Shore_3", "BB_DemoDock_Shore_4"})
+		{
+			IEntity body = world.FindEntityByName(name);
+			if (!body || !body.FindComponent(BB_NavmeshBakeComponent)) return false;
+			m_Bodies.Insert(body);
+		}
+		// These parked manual-driving fixtures obstruct the crossing lane.
+		foreach (string parked : {"BTR1", "Ural4320_tanker_CIV_randomized1"})
+		{
+			IEntity blocker = world.FindEntityByName(parked);
+			if (blocker) SCR_EntityHelper.DeleteEntityAndChildren(blocker);
+		}
+		m_Start = Surface("2360.94 2 7711.964");
+		m_Vehicle = world.FindEntityByName("UAZ452_cargo_CIV_orange1");
+		m_Group = SCR_AIGroup.Cast(Spawn("{000CD338713F2B5A}Prefabs/AI/Groups/Group_Base.et", m_Start));
+		if (!m_Group || !m_Vehicle || !Pathfinding()) return false;
+		m_Group.SetDeleteWhenEmpty(false);
+		NavmeshWorldComponent navmesh = Pathfinding().GetNavmeshComponent();
+		if (!navmesh) return false;
+		// A dock spans several streaming tiles; loading its origin alone leaves gaps.
+		foreach (IEntity dock : m_Bodies)
+		{
+			vector low, high;
+			dock.GetWorldBounds(low, high);
+			for (float x = low[0] - 12; x <= high[0] + 12; x += 6)
+			{
+				for (float z = low[2] - 12; z <= high[2] + 12; z += 6)
+				{
+					vector point = Vector(x, low[1], z);
+					m_LoadPoints.Insert(point);
+					navmesh.LoadTileIn(point);
+					GetGame().GetAIWorld().RequestNavmeshLoad(point);
+				}
+			}
+		}
+		return true;
+	}
+
+	bool NavigationLoaded()
+	{
+		AIPathfindingComponent path = Pathfinding();
+		if (!path || !path.GetNavmeshComponent() || m_LoadPoints.IsEmpty()) return false;
+		foreach (vector point : m_LoadPoints)
+			if (!path.GetNavmeshComponent().IsTileLoaded(point)) return false;
+		return true;
+	}
+
+	void Rebake()
+	{
+		foreach (IEntity body : m_Bodies)
+			BB_NavmeshBakeComponent.Cast(body.FindComponent(BB_NavmeshBakeComponent)).Rebake();
+	}
+
+	bool Begin(bool driving = false)
+	{
+		Stop();
+		m_bDriving = driving;
+		m_iVisited = 0;
+		m_fStarted = GetGame().GetWorld().GetWorldTime() * 0.001;
+		if (driving)
+		{
+			BaseCompartmentSlot seat = MP_VehicleCrew.PilotSeat(m_Vehicle);
+			AIGroup crew;
+			if (seat) m_Actor = seat.SpawnCharacterInCompartment("{7BDBA482E0228C72}Prefabs/Characters/BB_DemoEngineer.et", crew, "{000CD338713F2B5A}Prefabs/AI/Groups/Group_Base.et");
+			m_Group = SCR_AIGroup.Cast(crew);
+			string reason;
+			if (!m_Group || !MP_VehicleAI.PrepareDriver(m_Vehicle, m_Actor, m_Group, reason)) return false;
+			MP_VehicleAI.ResumeVehicle(m_Vehicle);
+			m_Goal = Surface(m_Bodies[4].CoordToParent("0 2 15"));
+		}
+		else
+		{
+			m_Group = SCR_AIGroup.Cast(Spawn("{000CD338713F2B5A}Prefabs/AI/Groups/Group_Base.et", m_Start));
+			m_Actor = Spawn("{7BDBA482E0228C72}Prefabs/Characters/BB_DemoEngineer.et", m_Start);
+			if (!m_Group || !m_Actor || !m_Group.AddAIEntityToGroup(m_Actor)) return false;
+			m_Goal = Surface(m_Bodies[4].CoordToParent("0 2 -10"));
+		}
+		m_Group.SetDeleteWhenEmpty(false);
+		if (!m_Group.InitFactionKey("FFA")) return false;
+		AIControlComponent control = AIControlComponent.Cast(m_Actor.FindComponent(AIControlComponent));
+		if (!control || !control.GetControlAIAgent()) return false;
+		control.GetControlAIAgent().SetPermanentLOD(0);
+		m_Waypoint = MP_VehicleAI.CreateWaypoint(GetGame().GetWorld(), m_Goal, 2);
+		if (!m_Waypoint) return false;
+		MP_VehicleAI.FollowWaypoints(m_Actor, m_Group, {m_Waypoint});
+		return true;
+	}
+
+	bool Finished(out bool passed, out string detail)
+	{
+		IEntity subject = m_Actor;
+		if (m_bDriving) subject = m_Vehicle;
+		bool alive = m_Actor && subject && MP_VehicleCrew.IsAlive(m_Actor);
+		bool swimming;
+		bool arrived;
+		if (alive)
+		{
+			foreach (int i, IEntity body : m_Bodies)
+			{
+				vector local = body.CoordToLocal(subject.GetOrigin());
+				if (Math.AbsFloat(local[0]) < 4 && Math.AbsFloat(local[2]) < 18 && local[1] > -0.5 && local[1] < 6)
+					m_iVisited |= 1 << i;
+			}
+			CharacterCommandHandlerComponent commands = CharacterCommandHandlerComponent.Cast(m_Actor.FindComponent(CharacterCommandHandlerComponent));
+			swimming = commands && commands.GetCommandSwim() != null;
+			arrived = vector.Distance(subject.GetOrigin(), m_Goal) < 4;
+		}
+		float elapsed = GetGame().GetWorld().GetWorldTime() * 0.001 - m_fStarted;
+		if (alive && !swimming && !arrived && elapsed < 180) return false;
+		passed = alive && arrived && !swimming && m_iVisited == 31;
+		detail = string.Format("arrived=%1 visited=%2 swimming=%3 seconds=%4", arrived, m_iVisited, swimming, elapsed);
+		ClearActor();
+		return true;
+	}
+
+	protected bool DeckPointExists()
+	{
+		vector nearest;
+		AIPathfindingComponent path = Pathfinding();
+		return path && path.GetClosestPositionOnNavmesh(m_DeletedPoint, "0.5 1 0.5", nearest);
+	}
+
+	bool PrepareDeletion()
+	{
+		m_DeletedPoint = Surface(m_Bodies[4].CoordToParent("0 2 0"));
+		if (m_Vehicle) SCR_EntityHelper.DeleteEntityAndChildren(m_Vehicle);
+		return DeckPointExists();
+	}
+
+	bool DeletedSurfaceGone() { return Pathfinding() && !DeckPointExists(); }
+
+	protected void ClearActor()
+	{
+		MP_VehicleAI.PauseDriver(m_Actor, m_Group);
+		MP_VehicleAI.ClearWaypoints(m_Group);
+		if (m_Actor) SCR_EntityHelper.DeleteEntityAndChildren(m_Actor);
+		if (m_Waypoint) SCR_EntityHelper.DeleteEntityAndChildren(m_Waypoint);
+	}
+
+	void Stop()
+	{
+		ClearActor();
+		if (m_Group) SCR_EntityHelper.DeleteEntityAndChildren(m_Group);
+	}
+}

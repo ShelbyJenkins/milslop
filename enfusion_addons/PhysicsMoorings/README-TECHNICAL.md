@@ -13,7 +13,6 @@ Make all three projects available through the add-on search directories.
 
 Physics Moorings owns the `PM_` restraint, cable, socket and fitting code.
 Consumers supply physics, buoyancy, movement replication and boat presets.
-It has no dependency on Baiae Bridge, Catalina Boat Mixer or Localized Low Gravity.
 
 ## Author a moored body
 
@@ -37,8 +36,8 @@ It has no dependency on Baiae Bridge, Catalina Boat Mixer or Localized Low Gravi
   collision-only, so it draws the replicated pose. See [cable authoring](docs/cables.md).
 
 Configure settings in Workbench. Preserve inherited nested block IDs when
-overriding prefabs. Asset sources (`EnfusionMods/PhysicsMoorings/tools/source-assets/README.md`)
-contains the Blender masters; [NOTICE](NOTICE.md) records attribution and permissions.
+overriding prefabs. The Blender masters are under [`tools/source-assets`](tools/source-assets/README.md).
+[NOTICE](NOTICE.md) records attribution and permissions.
 Boat-mounted fittings must first be selected in the hierarchy before they can be
 selected in the scene. Their placement and settings remain editable on the placed boat.
 
@@ -57,8 +56,8 @@ pilots for occupied boats. Ship the declared dependencies.
 
 ## Release gate
 
-Open the project or test world with the launchers under
-Mil Slop's Physics Moorings tools (`EnfusionMods/PhysicsMoorings/tools`).
+Open the project or test world with the Physics Moorings launchers in the
+private repository (`EnfusionMods/PhysicsMoorings/tools`).
 
 `Run-MultiplayerValidation.cmd` runs the Physics Moorings integration suite.
 Its success marker is `PM result=PASS`. See the

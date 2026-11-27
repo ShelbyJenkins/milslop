@@ -2,15 +2,15 @@
 
 Follow the repository validation rule (`docs/development/validation.md`).
 Compilation checks loading; live rendered sessions establish behavior.
-Integration suites (`EnfusionMods/PhysicsMoorings/tools/tests/README.md`) cover line
-state, teardown, operated anchors and cost. Use Workbench to change fixture settings.
+The [integration suite](../tools/tests/README.md) covers line state and
+teardown. Use Workbench to change fixture settings.
 
 Fixtures:
 
 - PM light body: `Worlds/Testing/PM_MooringTest/PM_MooringTest.ent`.
-- Dock/fittings: BaiaeBridge's `Worlds/Testing/BB_MooringDemo`.
-- Boat anchors: CatalinaBoatMixer Trials' `Worlds/Testing/CBM_HMASAdelaide_Anchored`.
-  Substitute normal Adelaide for raised-start cases.
+- Dock/fittings: a consumer fixture with cable mounts, sockets and fasteners.
+- Boat anchors: a consumer fixture with independently operated anchors in both
+  raised- and lowered-start configurations.
 
 Host with a connected observer. Controls also need a living seated driver;
 use native held actions to check menu discovery and transport. Test server and
@@ -23,8 +23,7 @@ break cues. Deployment, dragging, damage and breaks remain authoritative.
 PhysicsMoorings must compile and resolve resources with only its declared base
 game and PhysicsRope dependencies. Compile it without consumers, then compile
 consumers against it. Check missing resources, unknown members, duplicate GUIDs
-and inherited component/object IDs. No BaiaeBridge or Localized Low Gravity
-resource may be required.
+and inherited component/object IDs.
 
 ## PM-P02: cable runtime and visual extraction
 
@@ -70,7 +69,7 @@ Record drift, speed, wave conditions and loads; fixture loading alone is not a p
 
 ## PM-P06: configured consumers
 
-Compile BaiaeBridge and load its dock/bolt/clevis/socket settings without unknown
+Compile the consumer and load its fitting and socket settings without unknown
 members. Bolts must be rope-free fasteners, hide on destruction and return on
 successful reset. P/N sockets must follow lift/clearance settings without clipping.
 
@@ -109,7 +108,7 @@ whether the terrain endpoint is submerged or dry.
 
 ## PM-P09: boat anchors use the dock runtime
 
-Use anchored Adelaide with four separate assemblies and normal hull/buoyancy.
+Use a boat fixture with four deployed assemblies and normal hull buoyancy.
 Disturb bow/stern with engines off. Intact lines oppose extension; a single bow
 line permits more stern swing than several separated lines. Compare Auto Terrain
 hit/miss and Manual bindings to a replicated moving dock. Water animation must
@@ -117,8 +116,8 @@ not pay out extra cable. Empty Rope Anchor Prefab removes visuals only.
 
 ## PM-P10: operated anchors and helm permission
 
-Use raised/anchored Adelaide with driver and observer. Individual commands must
-appear in the native pilot menu. Driver Only rejects passengers, on-foot users
+Use raised- and lowered-start boat fixtures with a driver and observer.
+Individual commands must appear in the native pilot menu. Driver Only rejects passengers, on-foot users
 and another boat's pilot. Lose seat/reach before confirmation and confirm rejection.
 
 Weigh one anchor: restraint lasts through Weigh Time, then disappears without
@@ -163,7 +162,7 @@ broken assemblies only in their matching command state.
 
 ## PM-P12: whole-boat anchor commands
 
-Use raised-start Adelaide's native group commands. Seat/reach restrictions and
+Use the boat's native group commands with its anchors raised. Seat/reach restrictions and
 hold cancellation match individual actions. Lower some individually, then Lower
 all; only eligible raised anchors start. Weigh all includes broken deployments
 without healing. Busy/damaged/speed-limited assemblies neither block peers nor
@@ -209,7 +208,7 @@ redeployment clear stale interpolation.
 
 ## PM-P15: grounded rode grip and boat-owner prediction
 
-Use the consuming small boat and Core Large/Adelaide presets with server and
+Use consuming boats with small- and large-anchor presets with server and
 connected-owner pilots. Outward force acts horizontally at outlet X/Z and
 centre-of-mass height. Inward/tangential travel permits pivot/swing; no heading
 lock, outward push or vertical support force is added. Check pitch/heave in waves.

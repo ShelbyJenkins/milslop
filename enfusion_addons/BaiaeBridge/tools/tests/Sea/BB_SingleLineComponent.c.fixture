@@ -1,0 +1,91 @@
+[ComponentEditorProps(category: "GameScripted/Baiae Bridge/Testing", description: "Verifies that dismantling three mounts leaves exactly the authored fourth line attached.")]
+class BB_SingleLineComponentClass : ScriptComponentClass {}
+
+class BB_SingleLineComponent : ScriptComponent
+{
+	[Attribute("8.1 1.85 21.199", UIWidgets.EditBox, "Kept mount in model space, in metres.")]
+	protected vector m_vKeptMount;
+	[Attribute("60", UIWidgets.EditBox, "Maximum seconds to initialize and verify the remaining line.", params: "1 inf")]
+	protected float m_fTimeoutSeconds;
+	protected PM_MooringComponent m_Mooring;
+	protected IEntity m_Kept;
+	protected bool m_bDismantled;
+	protected bool m_bPassed;
+	protected float m_fStarted;
+
+	bool Passed() { return m_bPassed; }
+
+	override void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+		if (SCR_Global.IsEditMode() || Replication.IsClient())
+			return;
+		m_Mooring = PM_MooringComponent.Cast(owner.FindComponent(PM_MooringComponent));
+		m_fStarted = owner.GetWorld().GetWorldTime() * 0.001;
+		GetGame().GetCallqueue().CallLater(CheckLine, 500, true);
+	}
+
+	protected void CheckLine()
+	{
+		if (!m_Mooring || GetOwner().GetWorld().GetWorldTime() * 0.001 - m_fStarted > m_fTimeoutSeconds)
+		{
+			End(false, "missing_mooring_or_timeout");
+			return;
+		}
+		if (!m_Mooring.BBTrialIsAnchored())
+			return;
+		if (!m_bDismantled)
+		{
+			array<PM_MooringPointComponent> others = {};
+			IEntity child = GetOwner().GetChildren();
+			while (child)
+			{
+				PM_MooringPointComponent point = PM_MooringPointComponent.Cast(child.FindComponent(PM_MooringPointComponent));
+				if (point)
+				{
+					if (!m_Kept && vector.Distance(child.GetLocalTransformAxis(3), m_vKeptMount) <= 1)
+						m_Kept = child;
+					else
+						others.Insert(point);
+				}
+				child = child.GetSibling();
+			}
+			if (!m_Kept || others.Count() != 3 || m_Mooring.CountIntactLines() != 4 || m_Mooring.BBTrialAttachedLines() != 4 || !m_Mooring.IsPointAttached(m_Kept))
+			{
+				End(false, "expected_four_attached_mounts");
+				return;
+			}
+			foreach (PM_MooringPointComponent other : others)
+			{
+				if (!other.CanDismantle())
+				{
+					End(false, "mount_not_dismantlable");
+					return;
+				}
+			}
+			foreach (PM_MooringPointComponent other : others)
+				other.Dismantle();
+			m_bDismantled = true;
+			return;
+		}
+		if (m_Mooring.CountIntactLines() != 1)
+			return;
+		End(m_Mooring.BBTrialAttachedLines() == 1 && m_Mooring.IsPointAttached(m_Kept), "one_live_kept_line");
+	}
+
+	protected void End(bool passed, string reason)
+	{
+		m_bPassed = passed;
+		GetGame().GetCallqueue().Remove(CheckLine);
+		string result = "FAIL";
+		if (passed)
+			result = "PASS";
+		Print(string.Format("BB_SINGLE result=%1 body=%2 reason=%3", result, GetOwner().GetName(), reason), LogLevel.NORMAL);
+	}
+
+	override void OnDelete(IEntity owner)
+	{
+		GetGame().GetCallqueue().Remove(CheckLine);
+		super.OnDelete(owner);
+	}
+}

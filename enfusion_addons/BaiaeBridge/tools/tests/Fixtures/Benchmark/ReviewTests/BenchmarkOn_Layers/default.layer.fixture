@@ -1,0 +1,11 @@
+GenericEntity PM_ReviewBenchmark {
+ components {
+  PM_PhysicsBenchmarkComponent "{F4188E2F12CE0FEF}" {
+   m_bScriptedPhysics 1
+   m_bFixedCamera 1
+   m_fReportSeconds 30
+  }
+ }
+ coords 2359.313 35 7733.997
+ angles -12.25 67.104 0
+}
