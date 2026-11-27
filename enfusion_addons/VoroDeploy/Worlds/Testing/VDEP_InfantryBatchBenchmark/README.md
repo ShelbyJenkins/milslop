@@ -22,12 +22,12 @@ reference layout cannot be reported as generated-search success. Use
 `tools/Analyze-NarrowPlacement.py` for geometric gap counts and an optional
 comparison plot.
 
-Run the diagnostic dedicated server from the Mil Slop repository root for
+Run the diagnostic dedicated server from the private repository for
 an unattended benchmark.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File `
-  EnfusionMods/tools/VoroDeploy/Invoke-InfantryBatchBenchmark.ps1 `
+  milslop/enfusion_addons/VoroDeploy/tools/Invoke-InfantryBatchBenchmark.ps1 `
   -BatchSizes "1 4 8 16 32" -Spacing "1.5" -Scenarios open `
   -Budget 24 -Warmups 2 -Samples 20
 ```
