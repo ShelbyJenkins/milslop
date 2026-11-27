@@ -160,7 +160,8 @@ corner faces give it its full bounds.
 
 Tick **Show Ramps** under Debug on the bridge's `BB_BridgeRampComponent`, on
 the prefab or an instance, to draw its ramp in Play. Each bridge with it on also
-logs every 30 s how far the bolts of its ends on terrain moved.
+logs every 30 s how far the bolts of its ends on terrain moved: at
+`-logLevel debug`, or as a warning beyond 2 mm.
 
 `BB_NavmeshBakeComponent` rebuilds after settling, after a released body is
 held again by a hinge or bolt, and after deletion. It needs an AI world.

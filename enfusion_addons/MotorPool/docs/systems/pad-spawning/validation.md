@@ -48,7 +48,8 @@ request: the search must use other space.
 The oversized batch must report `committed=0` with a fit shortfall and create
 nothing. The forced occupant failure must report `batch_materialization_failed`,
 remove all staged vehicles and crew, and leave the borrowed character on foot
-where it was.
+where it was. Both reports are `event=area_batch_finished` lines at
+`-logLevel debug`.
 
 After releasing an earlier vehicle, new requests must find fresh positions.
 The beach batch must avoid rough ground and rocks; water BTRs must float in
@@ -147,7 +148,7 @@ vehicle once the box is clear.
 
 Clear a pad's slot, select a prefab without `SCR_EntitySpawnerSlotComponent`,
 or use a slot with a non-vehicle type or a zero/reversed box dimension. The
-server log has `event=pad_invalid reason=slot_invalid` for that pad, then
+server log has `event=pad_invalid pad <key>: slot_invalid` for that pad, then
 `event=start_failed reason=invalid_pads`, and no pad receives a vehicle.
 An unloadable vehicle gives `vehicle_missing`; a loadable non-vehicle prefab
 gives `not_a_vehicle_prefab`. Restore the valid resources and verify spawning.

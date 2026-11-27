@@ -153,7 +153,6 @@ class NS_SeaStateTrialCameraComponent : ScriptComponent
 				return;
 			}
 			m_bSurfaceWritten = true;
-			Print(string.Format("NS_TRIAL_SURFACE param=%1 value=%2 applied=1", m_sSurfaceParam, m_fSurfaceValue), LogLevel.DEBUG);
 		}
 
 		if (m_sSimParam != "")
@@ -168,7 +167,6 @@ class NS_SeaStateTrialCameraComponent : ScriptComponent
 		}
 
 		m_bEnvironmentSet = true;
-		Print(string.Format("NS_TRIAL_ENV hour=%1 auto_time=0 weather=%2 weather_wind=7.687 direction=140", m_fHour, stateId), LogLevel.DEBUG);
 	}
 
 	protected bool ReadAuthoredFloat(ResourceName materialName, string param, out float value)
@@ -304,7 +302,6 @@ class NS_SeaStateTrialCameraComponent : ScriptComponent
 		if (!player || !ChimeraCharacter.Cast(player.GetControlledEntity()) || !m_Camera.Show(owner.GetWorld(), CAMERA_FAR_PLANE))
 			return;
 		MoveCamera();
-		Print(string.Format("NS_TRIAL_CAMERA ready=1 position=%1 fov=%2", m_Camera.GetOrigin(), CAMERA_FOV_DEGREES), LogLevel.DEBUG);
 	}
 
 	//! Places the camera at one station above the owner, aimed west at the sea.

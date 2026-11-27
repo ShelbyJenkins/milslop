@@ -19,8 +19,8 @@ bridge layouts and appearance still need observation.
   Hulls settle without persistent drift, self-collision or immediate breaks.
 - Reverse the bridge and repeat, then place it dock to dock and ground to ground:
   either bolt pair must hold a dock or terrain end without positional play.
-  The server log reports each end's fitted ramp; none may end above its surface. With the
-  bridge's Show Ramps on, every terrain end's 30 s movement line must be within 2 mm.
+  The server log must hold no warning that an end's ramp ends above its surface. With the
+  bridge's Show Ramps on and `-logLevel debug`, every terrain end's 30 s movement line must be within 2 mm.
 - Spawn the bridge several metres above the beach. It must fall, seat on its
   bolts and pin, rather than pin where a bolt first touches something.
 - Measure both shore bolt positions through wave cycles, including their full
@@ -29,7 +29,7 @@ bridge layouts and appearance still need observation.
   resetting the bolt must restore the hinge.
 - Repeat Skau Point arena spawns with a connected client. Both shore bolts must
   remain attached through dock settling and hinge alignment. Check the server log
-  for immediate fastener stretch breaks; the bridge bolts allow 0.07 m of stretch.
+  at `-logLevel debug` for immediate fastener stretch breaks; the bridge bolts allow 0.07 m of stretch.
 - The support box under the +Z end is off while that end's bolts hold. Check
   rock clearance and micro-jitter at rest and under vehicle crossings, then
   release both of that end's bolts and verify it rests on the box without clipping.
@@ -91,7 +91,7 @@ bridge layouts and appearance still need observation.
 
 - Damage an intact hull in stages. Lost health lowers the dock; each completed hull-repair
   loop at the marked wall restores the next quarter and reduces flooding. No prompt appears at full health.
-- Enable flooding diagnostics. With Flood Seconds and Drain Seconds set to 60, damage a dry
+- Enable flooding diagnostics and run at `-logLevel debug`. With Flood Seconds and Drain Seconds set to 60, damage a dry
   hull to 50% health: logged water should reach 0.5 in 30 seconds and stop rising.
   Repair it fully: water should drain to zero over 30 seconds while the dock rises gradually.
   Repeat with starting damage and with a dock override of the world configurator's timing.

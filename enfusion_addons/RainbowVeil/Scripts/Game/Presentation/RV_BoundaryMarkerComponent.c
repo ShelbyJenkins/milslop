@@ -27,7 +27,6 @@ class RV_BoundaryMarkerComponent : RV_WallParticlePresentationComponent
 	protected ref array<vector> m_aGroundLinePoints = {};
 	protected vector m_vGroundLineTranslation;
 	protected vector m_vEffectFacingCentre;
-	protected int m_iActiveGroundLineSegments;
 	protected bool m_bGroundLineLimitLogged;
 	protected int m_iGlintSpawnFailures;
 
@@ -134,7 +133,6 @@ class RV_BoundaryMarkerComponent : RV_WallParticlePresentationComponent
 		if (!TranslateGroundLine(translation, world))
 		{
 			m_aGroundLineShapes.Clear();
-			m_iActiveGroundLineSegments = 0;
 			BuildGroundLine(snapshot, world);
 		}
 		m_BuiltShape = snapshot;
@@ -280,8 +278,7 @@ class RV_BoundaryMarkerComponent : RV_WallParticlePresentationComponent
 		if (m_GroundLine.m_GroundLineColor)
 			color = m_GroundLine.m_GroundLineColor.PackToInt();
 
-		m_iActiveGroundLineSegments = CreateThickLineShapes(linePoints, color, m_GroundLine.m_fGroundLineWidth,
-			m_aGroundLineShapes);
+		CreateThickLineShapes(linePoints, color, m_GroundLine.m_fGroundLineWidth, m_aGroundLineShapes);
 		if (shape.HasOpenBoundary())
 			m_aGroundLinePoints.Copy(linePoints);
 
@@ -401,12 +398,11 @@ class RV_BoundaryMarkerComponent : RV_WallParticlePresentationComponent
 	// Shape.CreateLines is always one screen pixel wide. Convert each requested
 	// segment into a small horizontal triangle ribbon so its width is stable in
 	// world space and remains legible from the editor free camera.
-	protected int CreateThickLineShapes(notnull array<vector> linePoints, int color, float configuredWidth,
+	protected void CreateThickLineShapes(notnull array<vector> linePoints, int color, float configuredWidth,
 		notnull array<ref Shape> outShapes)
 	{
 		int totalSegments = linePoints.Count() / 2;
 		int sourceSegmentIndex;
-		int activeSegments;
 		float halfWidth = Math.Max(configuredWidth, 0.05) * 0.5;
 		while (sourceSegmentIndex < totalSegments)
 		{
@@ -415,7 +411,6 @@ class RV_BoundaryMarkerComponent : RV_WallParticlePresentationComponent
 			int chunkSegmentCount = Math.Min(42, totalSegments - sourceSegmentIndex);
 			vector shapePoints[252];
 			int shapePointCount;
-			int visibleSegmentCount;
 			for (int segmentOffset = 0; segmentOffset < chunkSegmentCount; segmentOffset++)
 			{
 				int segmentIndex = sourceSegmentIndex + segmentOffset;
@@ -440,7 +435,6 @@ class RV_BoundaryMarkerComponent : RV_WallParticlePresentationComponent
 				shapePoints[shapePointCount++] = startLeft;
 				shapePoints[shapePointCount++] = endRight;
 				shapePoints[shapePointCount++] = endLeft;
-				visibleSegmentCount++;
 			}
 
 			if (shapePointCount > 0)
@@ -449,16 +443,11 @@ class RV_BoundaryMarkerComponent : RV_WallParticlePresentationComponent
 					ShapeFlags.NOZWRITE | ShapeFlags.DOUBLESIDE | ShapeFlags.NOOUTLINE | ShapeFlags.FLAT | ShapeFlags.CULL_FAR,
 					shapePoints, shapePointCount / 3);
 				if (ribbonShape)
-				{
 					outShapes.Insert(ribbonShape);
-					activeSegments += visibleSegmentCount;
-				}
 			}
 
 			sourceSegmentIndex += chunkSegmentCount;
 		}
-
-		return activeSegments;
 	}
 
 	protected RV_CurtainRGBConfiguration GetRGBLineColors()
@@ -776,7 +765,6 @@ class RV_BoundaryMarkerComponent : RV_WallParticlePresentationComponent
 		m_aGlintPositions.Clear();
 		m_iGlintSpawnFailures = 0;
 		m_aGroundLineShapes.Clear();
-		m_iActiveGroundLineSegments = 0;
 		m_GlintResource = null;
 	}
 }

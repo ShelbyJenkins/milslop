@@ -113,7 +113,6 @@ class VDEP_InfantryBatchBenchmarkGeometry : VDEP_SpawnGeometryComponent
 				VDEP_ESpawnPositionSource.GENERATED, "", "0 0 1", probe))
 			{
 				valid++;
-				PrintFormat("VDEP_NARROW_GAP trial=%1 position=%2", trial, probe.m_vPosition);
 			}
 		}
 		PrintFormat("VDEP_NARROW_GAPS trial=%1 checked=128 exactValid=%2", trial, valid);

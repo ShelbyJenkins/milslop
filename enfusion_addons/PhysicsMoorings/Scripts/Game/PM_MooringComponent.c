@@ -968,7 +968,6 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 			return;
 
 		SetUnfastened(state, false);
-		PrintFormat("PM_MooringComponent: %1 fastener %2 regained contact at %3", owner.GetName(), index, state.m_vAnchor, level: LogLevel.DEBUG);
 		state.m_vSeat = mouth;
 		if (state.m_AnchorBody)
 			state.m_vSeat = state.m_AnchorBody.CoordToLocal(mouth);
@@ -1275,7 +1274,6 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 		{
 			ReattachLine(owner, index);
 			EndReset(state, true);
-			Print(string.Format("PM_MooringComponent: %1 fastener %2 reset while unfastened", owner.GetName(), index), LogLevel.DEBUG);
 			return true;
 		}
 		state.m_bResetting = true;

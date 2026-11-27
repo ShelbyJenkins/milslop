@@ -341,14 +341,6 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 		m_bTravelComplete = false;
 		m_iStepIntervalMs = ResolveStepIntervalMs();
 		ScheduleSteps();
-		PrintFormat(
-			"RV_VEIL_MOTION event=started zoneId=%1 veil=%2 stepMs=%3 proxy=%4",
-			zoneId,
-			descriptor.GetDebugName(),
-			m_iStepIntervalMs,
-			m_bIsProxy,
-			level: LogLevel.DEBUG
-		);
 	}
 
 	protected bool ResolveParameters(notnull RV_CompiledVeilDescriptor descriptor, out RV_StraightWallSchedule schedule,

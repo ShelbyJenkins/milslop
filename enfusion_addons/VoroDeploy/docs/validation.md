@@ -211,9 +211,9 @@ dependency split.
 
 ### 7. Wave performance
 
-Run with `-vdepSpawnPerf`. The Pils 126-bot case is the primary worst-case
-fixture because it combines the largest wave with authored team regions and
-exclusions.
+Run with `-vdepSpawnPerf` and `-logLevel debug`. The Pils 126-bot case is the
+primary worst-case fixture because it combines the largest wave with authored
+team regions and exclusions.
 
 Required telemetry per request or window includes:
 

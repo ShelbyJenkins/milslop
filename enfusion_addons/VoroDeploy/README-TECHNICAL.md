@@ -498,7 +498,7 @@ Each individual event records the engine frame, request ID, and elapsed time;
 the job event also records whether the 8 ms cutoff requested a yield. This lets
 tests correlate service work within one frame without summing unrelated window
 maxima. Without the flag, the service does not register its frame telemetry event
-or emit these additional timing events.
+or emit these additional timing events. The telemetry logs at `-logLevel debug`.
 
 ## Dynamic play areas and external adapters
 
@@ -554,8 +554,8 @@ waves:
 When a session opens, each region's spots are tested once against the world as
 built, and later searches draw from the spots that passed instead of sampling
 holes and walls again: see [tested spots](docs/GEOMETRY.md#tested-spots). The
-log lists what each region kept, and warns of a region where no character can
-stand: `VDEP_SPAWN event=region_spots ... spots=0`.
+log warns of a region where no character can stand:
+`VDEP_SPAWN event=region_spots ... spots=0`.
 
 A candidate caches its physical pass/fail state for that request, so fallback
 tiers never issue the same terrain, water, trace, body, or navmesh query twice.
@@ -611,7 +611,7 @@ The handler keeps the exact replacement unpossessed while the provider builds
 policy, VoroDeploy commits it, the authoritative transform settles, and the
 destination preload completes when the game mode can advance it. Spawn data
 that skips preload and paused game modes that cannot advance it take the
-logged preload-skip path. The inherited spawn-point handler still owns final
+preload-skip path. The inherited spawn-point handler still owns final
 possession. Identity, placement, timeout, or cleanup failures never permit
 possession at the bootstrap location as a fallback.
 

@@ -55,8 +55,7 @@ always builds native world-occluder volumes, independently of its material,
 particle containment and ordinary collision. Objects fully behind any wall,
 including a glass or water one, can therefore be culled. This affects only that
 curtain's volumes, not unrelated map occluders or the engine's other culling
-systems. The build log reports each wall's volume count and the active
-inner/outer totals.
+systems.
 
 `RV_BoundaryCurtainComponent` derives the **inner reference path** from the
 frozen, straight-segment snapshot published by `RV_PlayZoneComponent`. Its path
@@ -274,7 +273,9 @@ minimum clearance is 6 metres, which standalone fixtures get from
 `RV_DefaultSettings.et` sets it to 100 metres. The curtain
 component has no separate clearance default or cache. Each resolved layout
 retains the clearance used to calculate its top, and the committed generation
-carries that value into `event=height_settings` diagnostics.
+carries that value into `event=height_settings` diagnostics. Curtain success
+diagnostics print at `-logLevel debug`; the detailed ones also need **Debug
+Logging** on the runtime `RV_BoundaryCurtainComponent`.
 The map-relative floor uses the internal
 `RV_CurtainLayoutResolver.RV_BELOW_MAP_DEPTH` constant for every material and both
 inner and outer walls. It deliberately does not use the live world's aggregate

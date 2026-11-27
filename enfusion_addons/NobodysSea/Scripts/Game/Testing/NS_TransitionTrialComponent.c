@@ -27,8 +27,7 @@ class NS_TransitionTrialComponent : ScriptComponent
 	override void OnPostInit(IEntity owner)
 	{
 		super.OnPostInit(owner);
-		if (NS_TrialUtils.Begin(this, owner, true))
-			Print("NS_TRANSITION event=probe_ready expected_initial=3 expected_cycle=4 timing_scale=0.1", LogLevel.DEBUG);
+		NS_TrialUtils.Begin(this, owner, true);
 	}
 
 	override void EOnFrame(IEntity owner, float timeSlice)
@@ -115,7 +114,6 @@ class NS_TransitionTrialComponent : ScriptComponent
 			}
 			if (now >= m_fNextSample)
 			{
-				LogSample("rise", now - m_fCycleAt, code, state, height);
 				if (state > 3 + 0.00001 && state < 4 - 0.00001)
 					m_iRiseIntermediates++;
 				if (!StateProgresses(state, m_fPreviousState, 3, 4))
@@ -163,7 +161,6 @@ class NS_TransitionTrialComponent : ScriptComponent
 			m_fNextSample = now + SAMPLE_SECONDS;
 			m_fPreviousState = state;
 			m_iStage = 4;
-			Print(string.Format("NS_TRANSITION event=return_requested from=4 to=0 seconds=%1 height_correction=%2", RETURN_SECONDS, height), LogLevel.DEBUG);
 			return;
 		}
 
@@ -174,7 +171,6 @@ class NS_TransitionTrialComponent : ScriptComponent
 		}
 		if (now >= m_fNextSample)
 		{
-			LogSample("return", now - m_fReturnAt, code, state, height);
 			if (state > 0.00001 && state < 4 - 0.00001)
 				m_iReturnIntermediates++;
 			if (!StateProgresses(state, m_fPreviousState, 4, 0))
@@ -217,12 +213,6 @@ class NS_TransitionTrialComponent : ScriptComponent
 	{
 		return state >= Math.Min(from, to) - 0.000001 && state <= Math.Max(from, to) + 0.000001
 			&& Math.AbsFloat(state - to) <= Math.AbsFloat(previous - to) + 0.000001;
-	}
-
-	protected void LogSample(string phase, float elapsed, int code, float state, float height)
-	{
-		// The controller's last write to the simulation material; Material has no GetParam API for runtime readback.
-		Print(string.Format("NS_TRANSITION event=sample phase=%1 code=%2 elapsed_s=%3 shown_state=%4 shown_height_correction=%5", phase, code, elapsed, state, height), LogLevel.DEBUG);
 	}
 
 	protected void Fail(string reason)

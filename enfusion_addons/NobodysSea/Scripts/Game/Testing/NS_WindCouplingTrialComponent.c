@@ -18,8 +18,6 @@ class NS_WindCouplingTrialComponent : ScriptComponent
 
 	[RplProp()]
 	protected int m_iNetworkPhase = -1;
-	[RplProp()]
-	protected int m_iNetworkRevision;
 
 	protected NS_SeaStateComponent m_Sea;
 	protected BaseWeatherManagerEntity m_Weather;
@@ -52,7 +50,6 @@ class NS_WindCouplingTrialComponent : ScriptComponent
 			return;
 		m_bCapture = Replication.IsClient() && NS_TestSettings.Get().m_bCouplingCapture;
 		m_bMeasureWaves = NS_TestSettings.Get().m_bCouplingMeasureWaves;
-		Print(string.Format("NS_COUPLING event=world_ready client=%1", Replication.IsClient()), LogLevel.DEBUG);
 	}
 
 	override void OnDelete(IEntity owner)
@@ -104,9 +101,7 @@ class NS_WindCouplingTrialComponent : ScriptComponent
 				return;
 			}
 			m_WindOverride.Capture(m_Weather);
-			if (!StartPhase(0, 0, 90, now))
-				return;
-			Print(string.Format("NS_COUPLING event=start selected_code=%1 previous_speed=%2 previous_direction=%3", m_Sea.GetTargetSeaState(), m_WindOverride.GetPreviousSpeed(), m_WindOverride.GetPreviousDirection()), LogLevel.DEBUG);
+			StartPhase(0, 0, 90, now);
 			return;
 		}
 
@@ -147,7 +142,6 @@ class NS_WindCouplingTrialComponent : ScriptComponent
 				return;
 			RestoreWeather();
 			m_iNetworkPhase = 4;
-			m_iNetworkRevision++;
 			Replication.BumpMe();
 			Print("NS_COUPLING event=complete", LogLevel.NORMAL);
 			m_bDone = true;
@@ -162,10 +156,8 @@ class NS_WindCouplingTrialComponent : ScriptComponent
 			return false;
 		}
 		m_iNetworkPhase = phase;
-		m_iNetworkRevision++;
 		m_fPhaseStart = now;
 		Replication.BumpMe();
-		Print(string.Format("NS_COUPLING event=phase_start phase=%1 weather_speed=%2 weather_direction=%3", phase, m_Weather.GetWindSpeed(), m_Weather.GetWindDirection()), LogLevel.DEBUG);
 		return true;
 	}
 
@@ -178,7 +170,6 @@ class NS_WindCouplingTrialComponent : ScriptComponent
 		{
 			m_iClientObservedPhase = m_iNetworkPhase;
 			m_fClientPhaseStart = now;
-			Print(string.Format("NS_COUPLING_CLIENT event=phase phase=%1 revision=%2", m_iNetworkPhase, m_iNetworkRevision), LogLevel.DEBUG);
 		}
 		if (m_iNetworkPhase == 0 && !m_bClientFirstPassed && now - m_fClientPhaseStart >= CLIENT_SETTLE_SECONDS)
 			m_bClientFirstPassed = CheckSea("client", 0);
@@ -229,7 +220,6 @@ class NS_WindCouplingTrialComponent : ScriptComponent
 		FileIO.MakeDirectory("$profile:NobodysSea/WindCouplingTrial");
 		m_sShotDirectory = "$profile:NobodysSea/WindCouplingTrial/run-" + System.GetUnixTime().ToString();
 		FileIO.MakeDirectory(m_sShotDirectory);
-		Print(string.Format("NS_COUPLING_CLIENT event=camera position=%1 aim=%2 directory=%3", position, aim, m_sShotDirectory), LogLevel.DEBUG);
 	}
 
 	protected void RequestShot(int phase, float now)
@@ -251,7 +241,6 @@ class NS_WindCouplingTrialComponent : ScriptComponent
 			m_bShot1Requested = true;
 			m_sShot1 = stem + ".bmp";
 		}
-		Print(string.Format("NS_COUPLING_CLIENT event=shot_requested phase=%1 path=%2", phase, stem + ".bmp"), LogLevel.DEBUG);
 	}
 
 	protected void SampleWave(IEntity owner, float now)
@@ -338,7 +327,6 @@ class NS_WindCouplingTrialComponent : ScriptComponent
 			expectedCurrentX = -expectedCurrentSpeed;
 		string sample = string.Format("NS_COUPLING event=sample side=%1 phase=%2 weather_target=%3 ocean_speed=%4 ocean_angle=%5", side, phase, expectedWeather, oceanSpeed.ToString(-1, 4), oceanAngle.ToString(-1, 3));
 		sample += string.Format(" current_x=%1 current_z=%2 current_speed=%3 expected_state=%4 code=%5", current[0].ToString(-1, 4), current[2].ToString(-1, 4), currentSpeed.ToString(-1, 4), expectedState, m_Sea.GetTargetSeaState());
-		Print(sample, LogLevel.DEBUG);
 		bool speedMatches = Math.AbsFloat(oceanSpeed - expectedSpeed) <= 0.25;
 		bool angleMatches = Math.AbsFloat(NS_SeaStateValues.ShortestAngleDelta(oceanAngle, expectedAngle)) <= 3;
 		bool currentSpeedMatches = Math.AbsFloat(currentSpeed - expectedCurrentSpeed) <= 0.02;
@@ -373,8 +361,7 @@ class NS_WindCouplingTrialComponent : ScriptComponent
 
 	protected void RestoreWeather()
 	{
-		if (m_WindOverride.Restore())
-			Print("NS_COUPLING event=weather_restored", LogLevel.DEBUG);
+		m_WindOverride.Restore();
 	}
 
 	protected void Fail(string reason)

@@ -54,7 +54,6 @@ modded class NS_CurrentPerformanceComponent
 		if (!Replication.IsClient() || m_iLocalPhase < 0)
 			return;
 		int state = NS_PerformanceNativeProxy.ExpectedState(true, m_iLocalPhase);
-		int changed;
 		foreach (NS_PerformanceFloaterComponent floater : NS_PerformanceFloaterComponent.s_Floaters)
 		{
 			IEntity entity = floater.GetOwner();
@@ -63,8 +62,6 @@ modded class NS_CurrentPerformanceComponent
 			// A native mode change at the phase boundary, before warmup. Leave
 			// NwkPhysicsMovement interpolation and all authority settings alone.
 			entity.GetPhysics().ChangeSimulationState(state);
-			changed++;
 		}
-		Print(string.Format("NS_SCENE_PERF_CLIENT event=native_proxy_mode phase=%1 state=%2 bodies=%3", m_iLocalPhase, state, changed), LogLevel.DEBUG);
 	}
 }

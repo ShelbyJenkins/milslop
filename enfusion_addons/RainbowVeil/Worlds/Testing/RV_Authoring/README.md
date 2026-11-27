@@ -57,7 +57,8 @@ prefab-array behavior.
 The shared defaults also turn on the static shadow caster, and this world
 authors no Shadow Caster overrides. In Play on a client the closed loop builds
 flat, invisible tiles at the wall top, logged as
-`RV_CURTAIN event=shadow_caster_tiles`; a dedicated host builds none. Look for the band between the walls shaded up to a thin lit gap at the
+`RV_CURTAIN event=shadow_caster_tiles` at `-logLevel debug` with Debug Logging on
+the runtime curtain component; a dedicated host builds none. Look for the band between the walls shaded up to a thin lit gap at the
 inner wall, and no shade inside the play area. The gap comes from the inherited
 +2 m inner edge offset, which keeps shade out of the play area. The shadow is a
 hard cutout and is not drawn beyond about 150 m from the camera, so review it

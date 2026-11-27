@@ -7,9 +7,6 @@ class CBM_DeckNavmeshComponentClass : ScriptComponentClass
 // navmesh under it; once the ship gets under way or is deleted, it rebuilds the spot the ship left.
 class CBM_DeckNavmeshComponent : ScriptComponent
 {
-	[Attribute("0", UIWidgets.CheckBox, "Log detailed runtime events for diagnostics.", category: "Debug")]
-	protected bool m_bDebugLogging;
-
 	[Attribute("1", UIWidgets.EditBox, "Above this horizontal speed the ship is under way: its navmesh is no longer rebuilt, and the spot it left is cleared once the ship is clear of it, in metres per second.", "0.1 5 0.1")]
 	protected float m_fMaximumSpeed;
 
@@ -42,7 +39,7 @@ class CBM_DeckNavmeshComponent : ScriptComponent
 	{
 		GetGame().GetCallqueue().Remove(Check);
 		// As base-game deletions do, rebuild after the ship is gone so the rebuild cannot take it in again.
-		if (m_bBuilt) GetGame().GetCallqueue().CallLater(ClearAreas, 1000, false, m_aBuiltAreas, m_aBuiltRoads, m_bDebugLogging);
+		if (m_bBuilt) GetGame().GetCallqueue().CallLater(ClearAreas, 1000, false, m_aBuiltAreas, m_aBuiltRoads);
 		super.OnDelete(owner);
 	}
 
@@ -92,9 +89,6 @@ class CBM_DeckNavmeshComponent : ScriptComponent
 		// Rebuild streamed tiles only; sea tiles absent from the baked file need no load request.
 		array<vector> loadedTiles = {};
 		if (CountLoadedTiles(areas, loadedTiles) == 0) return;
-		string reason = "first";
-		if (m_bTilesChanged) reason = "tiles_reloaded";
-		else if (m_bBuilt) reason = "moved";
 		// The previous areas clear the deck where it last lay.
 		array<ref Tuple2<vector, vector>> request = {};
 		array<bool> requestRoads = {};
@@ -108,8 +102,6 @@ class CBM_DeckNavmeshComponent : ScriptComponent
 		m_bBuilt = true;
 		m_bTilesChanged = false;
 		m_aBuiltLoadedTiles = loadedTiles;
-		if (m_bDebugLogging)
-			PrintFormat("CBM_DECK_NAVMESH event=rebuilt reason=%1 ship=%2 areas=%3", reason, owner.GetID(), request.Count(), level: LogLevel.DEBUG);
 	}
 
 	// A world without a soldier navmesh cannot use the component; a ship without navmesh colliders is a broken prefab.
@@ -152,17 +144,13 @@ class CBM_DeckNavmeshComponent : ScriptComponent
 		m_bBuilt = false;
 		m_bTilesChanged = false;
 		m_aBuiltLoadedTiles.Clear();
-		if (m_bDebugLogging)
-			PrintFormat("CBM_DECK_NAVMESH event=cleared reason=left ship=%1", owner.GetID(), level: LogLevel.DEBUG);
 	}
 
-	protected static void ClearAreas(array<ref Tuple2<vector, vector>> areas, array<bool> roads, bool debugLogging)
+	protected static void ClearAreas(array<ref Tuple2<vector, vector>> areas, array<bool> roads)
 	{
 		SCR_AIWorld aiWorld = SCR_AIWorld.Cast(GetGame().GetAIWorld());
 		if (SCR_Global.IsEditMode() || !aiWorld) return;
 		aiWorld.RequestNavmeshRebuildAreas(areas, roads);
-		if (debugLogging)
-			Print("CBM_DECK_NAVMESH event=cleared reason=deleted", LogLevel.DEBUG);
 	}
 
 	// Counts the soldier tile samples already streamed around nearby AI.

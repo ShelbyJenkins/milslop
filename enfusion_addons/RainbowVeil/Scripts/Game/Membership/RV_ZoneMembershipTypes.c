@@ -163,21 +163,4 @@ class RV_ZoneMembershipMetrics
 	static int GetVehicleRootsDiscovered() { return s_iVehicleRootsDiscovered; }
 	static int GetCallbacksDispatched() { return s_iCallbacksDispatched; }
 	static int GetNativeEffectWrites() { return s_iNativeEffectWrites; }
-
-	static void PrintSummary(string reason = "snapshot")
-	{
-		PrintFormat(
-			"RV_MEMBERSHIP_METRICS event=summary reason=%1 boundaryQueries=%2 localResolutions=%3 playerEnumerations=%4 playerSamples=%5 vehicleCensuses=%6 vehicleRoots=%7 callbacks=%8 nativeEffectWrites=%9",
-			reason,
-			s_iBoundaryQueryAcquisitions,
-			s_iLocalSubjectResolutions,
-			s_iPlayerEnumerations,
-			s_iPlayerSamples,
-			s_iVehicleWorldCensuses,
-			s_iVehicleRootsDiscovered,
-			s_iCallbacksDispatched,
-			s_iNativeEffectWrites,
-			level: LogLevel.DEBUG
-		);
-	}
 }

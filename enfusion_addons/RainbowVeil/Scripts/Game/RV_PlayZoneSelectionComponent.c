@@ -97,13 +97,6 @@ class RV_PlayZoneSelectionComponent : SCR_BaseGameModeComponent
 			Replication.BumpMe();
 		}
 
-		PrintFormat(
-			"RV_PLAY_ZONE event=selected zoneId=%1 snapshot=%2 replicated=%3",
-			zoneId,
-			playZone.GetSnapshotSerial(),
-			replicatedIdentityChanged,
-			level: LogLevel.DEBUG
-		);
 		return true;
 	}
 

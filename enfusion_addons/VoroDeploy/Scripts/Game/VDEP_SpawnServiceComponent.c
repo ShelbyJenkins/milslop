@@ -484,7 +484,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		}
 		else
 			acquired = router.AcquireForAffiliationAtTiming(arena, request.m_eAffiliation, request.m_sTeamKey,
-				request.m_eTiming, overallArea, request.m_ActorProfile, query.m_Area, failure, request.m_bAIControlled, false);
+				request.m_eTiming, overallArea, request.m_ActorProfile, query.m_Area, failure, request.m_bAIControlled);
 		if (!query.m_Geometry || !acquired)
 		{
 			if (reason.IsEmpty()) reason = "spawn area unavailable: " + typename.EnumToString(VDEP_ESpawnFailure, failure);
@@ -547,7 +547,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		VDEP_ESpawnFailure failure;
 		if (!m_TeamSpawnAreaRouter.AcquireForAffiliationAtTiming(scope.m_ArenaConfig,
 			request.m_eAffiliation, request.m_sTeamKey, request.m_eTiming,
-			overall, request.m_ActorProfile, query, failure, request.m_bAIControlled, false))
+			overall, request.m_ActorProfile, query, failure, request.m_bAIControlled))
 		{
 			if (padFailure == VDEP_ESpawnFailure.PAD_ROUTE_UNAVAILABLE
 				&& (failure == VDEP_ESpawnFailure.NO_PLAYABLE_INTERIOR || failure == VDEP_ESpawnFailure.TEAM_SPAWN_AREA_MISSING))
@@ -576,7 +576,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		if (!m_TeamSpawnAreaRouter.AcquireForAffiliationAtTiming(scope.m_ArenaConfig,
 			request.m_eAffiliation, request.m_sTeamKey, request.m_eTiming,
 			GetSessionOverallArea(scope), request.m_ActorProfile, query, failure,
-			request.m_bAIControlled, false))
+			request.m_bAIControlled))
 		{
 			if (failure == VDEP_ESpawnFailure.NO_PLAYABLE_INTERIOR) return VDEP_ESpawnAreaAvailability.UNUSABLE;
 			return VDEP_ESpawnAreaAvailability.UNKNOWN;

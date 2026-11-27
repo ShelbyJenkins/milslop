@@ -1040,12 +1040,11 @@ class TW_PaletteColorWheelComponent : ScriptComponent
 		vector boundsMaximum;
 		m_aSwatches[0].GetWorldBounds(boundsMinimum, boundsMaximum);
 		bool visibleAboveSurface = boundsMaximum[1] > surfaceY;
-		LogLevel level = LogLevel.NORMAL;
-		if (!visibleAboveSurface)
-			level = LogLevel.ERROR;
+		if (visibleAboveSurface)
+			return;
 		PrintFormat("TW_PALETTE_VIEWS event=visibility_check surfaceY=%1 boundsMin=%2 boundsMax=%3 visibleAboveSurface=%4",
 			surfaceY, boundsMinimum, boundsMaximum, visibleAboveSurface,
-			level: level);
+			level: LogLevel.ERROR);
 	}
 
 	protected Resource CreateRectangleMesh(IEntity swatch, float minimumX,

@@ -298,7 +298,6 @@ class LBR_DriftBenchComponent : ScriptComponent
 		}
 		m_Controller.SetPersistentHandBrake(false);
 		m_Controller.ForceStartEngine();
-		Print(string.Format("LBR_DRIFT_BENCH event=seated car=%1 lock=%2 mass=%3", m_sCar, m_fLock, m_Car.GetPhysics().GetMass()));
 		ClearEventMask(GetOwner(), EntityEvent.FRAME);
 		s_Driver = this;
 		StartTest(0);
@@ -435,7 +434,6 @@ class LBR_DriftBenchComponent : ScriptComponent
 		m_fSwitch = -1;
 		m_CorneringStat = new LBR_DriftBenchStat();
 		m_fGripSlide = 0;
-		Print(string.Format("LBR_DRIFT_BENCH event=test name=%1", spec.m_sName));
 	}
 
 	protected void StartStep(int step)

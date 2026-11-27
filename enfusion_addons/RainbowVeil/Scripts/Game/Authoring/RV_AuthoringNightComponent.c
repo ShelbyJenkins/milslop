@@ -28,6 +28,5 @@ class RV_AuthoringNightComponent : SCR_BaseGameModeComponent
 			return;
 
 		timeManager.SetTimeOfTheDay(NIGHT_START_HOUR, true);
-		PrintFormat("RV_AUTHORING event=night_start hour=%1", timeManager.GetTimeOfTheDay());
 	}
 }

@@ -667,7 +667,6 @@ class LBR_RallyBenchComponent : ScriptComponent
 			player.SetControlledEntity(m_Driver);
 		m_Controller.SetPersistentHandBrake(false);
 		m_Controller.ForceStartEngine();
-		Print(string.Format("LBR_RALLY_BENCH event=seated car=%1 mass=%2", m_sCar, m_Car.GetPhysics().GetMass()));
 		ClearEventMask(GetOwner(), EntityEvent.FRAME);
 		s_Driver = this;
 		m_aTests[0].Start(m_Car);

@@ -15,7 +15,7 @@ class RV_CurtainObjectOccluders
 	protected static const ResourceName PREFAB = "{F829B6ACFD5C3C61}Prefabs/Presentation/RV_RuntimeWorldOccluder.et";
 
 	static bool Build(notnull RV_BoundaryCurtainGeneration generation, BaseWorld world, notnull array<vector> loop,
-		string label, bool innerWall, float topY, float bottomY, float visualThickness)
+		string label, float topY, float bottomY, float visualThickness)
 	{
 		if (!world || loop.Count() < 2)
 		{
@@ -91,12 +91,6 @@ class RV_CurtainObjectOccluders
 			runtimeResources.OccluderEntity = occluder;
 			generation.ObjectOccluderResources.Insert(runtimeResources);
 		}
-
-		int createdCount = generation.ObjectOccluderResources.Count() - firstResourceIndex;
-		if (innerWall)
-			generation.ActiveInnerOccluders += createdCount;
-		else
-			generation.ActiveOuterOccluders = createdCount;
 
 		return true;
 	}

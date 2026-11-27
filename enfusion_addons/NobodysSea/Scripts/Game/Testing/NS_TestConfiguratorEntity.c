@@ -94,7 +94,6 @@ class NS_TestConfiguratorEntity : GenericEntity
 		}
 		if (!settings.IsAutomated())
 			StartPlaygroundSea(playgroundSea, settings);
-		Print(string.Format("NS_TEST event=ready suite=%1 mode=%2 river=%3", suite, settings.m_iMode, m_bRiver), LogLevel.DEBUG);
 	}
 
 	protected void StartPlaygroundSea(NS_SeaStateComponent sea, NS_TestSettings settings)

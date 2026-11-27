@@ -102,7 +102,6 @@ class RV_VehicleDamageFeedbackComponent : ScriptComponent
 	protected ParticleEffectEntity m_EngineEffect;
 	protected ResourceName m_rSpawnedEngineEffect;
 	protected bool m_bEngineSpawnFailureLogged;
-	protected bool m_bEngineStartedLogged;
 	protected SoundComponent m_SoundComponent;
 	protected AudioHandle m_StaticHandle = AudioHandle.Invalid;
 	protected int m_iActiveStaticStage = -1;
@@ -529,18 +528,6 @@ class RV_VehicleDamageFeedbackComponent : ScriptComponent
 
 		m_bEngineSpawnFailureLogged = false;
 		m_rSpawnedEngineEffect = m_rEngineEffect;
-		if (!m_bEngineStartedLogged)
-		{
-			m_bEngineStartedLogged = true;
-			int emitters;
-			Particles particles = m_EngineEffect.GetParticles();
-			if (particles)
-				emitters = particles.GetNumEmitters();
-
-			PrintFormat("RV_VEHICLE_FEEDBACK event=particle_started role=engine anchor=%1 resource=%2 emitters=%3 ridesStrength=%4",
-				m_Owner.GetID(), m_rEngineEffect, emitters, m_bCoronaRidesStrength, level: LogLevel.DEBUG);
-		}
-
 		return true;
 	}
 
@@ -599,7 +586,6 @@ class RV_VehicleDamageFeedbackComponent : ScriptComponent
 		StopAndDeleteEffect(m_EngineEffect);
 		m_EngineEffect = null;
 		m_rSpawnedEngineEffect = "";
-		m_bEngineStartedLogged = false;
 	}
 
 	protected static void StopAndDeleteEffect(notnull ParticleEffectEntity effect)

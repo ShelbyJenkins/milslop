@@ -10,10 +10,7 @@ modded class NS_PerformanceCurrentComponent
 		NS_TestSettings settings = NS_TestSettings.Get();
 		m_bClientScriptAudit = settings.IsPerformance() && (settings.m_bPerfClientScript || settings.m_bPerfBypassClientCurrent);
 		if (!SCR_Global.IsEditMode() && Replication.IsClient() && settings.IsPerformance() && settings.m_bPerfBypassClientCurrent)
-		{
-			Print("NS_SCENE_PERF_CLIENT event=current_script_startup_bypassed", LogLevel.DEBUG);
 			return;
-		}
 		super.OnPostInit(owner);
 	}
 

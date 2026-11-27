@@ -40,10 +40,7 @@ class RV_BoundaryCurtainGeneration
 	int ActiveOuterMeshes;
 	int ActiveShadowCasterTiles;
 	int ActiveProbeVolumes;
-	int ActiveInnerOccluders;
-	int ActiveOuterOccluders;
 	int ActiveOuterCollisionMeshes;
-	int ActiveInnerCollisionMeshes;
 	int ActiveRoofCollisionMeshes;
 	// Whether this generation needed inner or outer wall geometry.
 	bool HasInnerGeometry;

@@ -41,7 +41,6 @@ class NS_CurrentIntegrationTrialComponent : ScriptComponent
 				return;
 			}
 			m_iPhase = 1;
-			Print(string.Format("NS_INTEGRATION event=off_start t=%1 registered=%2 impulses=%3 period=%4", m_fAge.ToString(-1, 2), m_Current.GetRegisteredBodyCount(), m_Current.GetAppliedImpulseCount(), m_Current.GetCurrentPeriod()), LogLevel.DEBUG);
 		}
 		else if (m_iPhase == 1 && m_fAge >= 6)
 		{
@@ -53,7 +52,6 @@ class NS_CurrentIntegrationTrialComponent : ScriptComponent
 				return;
 			}
 			m_iPhase = 2;
-			Print(string.Format("NS_INTEGRATION event=on_start t=%1 mean_x=%2 registered=%3 impulses=%4 period=%5", m_fAge.ToString(-1, 2), m_fMeanXAtOn.ToString(-1, 4), m_Current.GetRegisteredBodyCount(), m_iImpulsesAtOn, m_Current.GetCurrentPeriod()), LogLevel.DEBUG);
 		}
 		else if (m_iPhase == 2 && m_fAge >= 12)
 		{

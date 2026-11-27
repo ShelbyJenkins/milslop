@@ -169,8 +169,9 @@ feedback is driven by the shared strength rather than by health loss.
 
 ## Reading the log
 
-Enable **Debug Logging** on the runtime `RV_RuleVehicleEffectsComponent` for
-detailed event markers. Startup summaries and errors remain enabled by default.
+Run with `-logLevel debug` and enable **Debug Logging** on the runtime
+`RV_RuleVehicleEffectsComponent` for detailed event markers. The `ready` and
+`particle_started` lines need only the log level; errors print by default.
 
 Workbench Play writes to the Workbench logs root; a server run writes under its
 `-profile` directory.

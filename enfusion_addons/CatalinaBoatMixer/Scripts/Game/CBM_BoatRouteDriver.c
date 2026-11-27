@@ -280,7 +280,6 @@ class CBM_BoatRouteDriver : MP_VehicleNavigationDriver
 		m_Path.m_bBraking = false;
 		m_Path.m_iSlowPoint = -1;
 		m_ReturnPath = null;
-		PrintFormat("MP_NAVIGATION boat=%1 event=route_rejoined", GetVehicle().GetName(), level: LogLevel.DEBUG);
 	}
 
 	static float ChooseReturnDistance(MP_VehiclePath path, vector start, float heading, float radius)

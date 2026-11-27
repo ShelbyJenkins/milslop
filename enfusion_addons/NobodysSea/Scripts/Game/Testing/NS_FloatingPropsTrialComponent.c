@@ -25,8 +25,7 @@ class NS_FloatingPropsTrialComponent : ScriptComponent
 	override void OnPostInit(IEntity owner)
 	{
 		super.OnPostInit(owner);
-		if (NS_TrialUtils.Begin(this, owner, false))
-			Print(string.Format("NS_FLOAT event=init client=%1", Replication.IsClient()), LogLevel.DEBUG);
+		NS_TrialUtils.Begin(this, owner, false);
 	}
 
 	override void OnDelete(IEntity owner)
@@ -68,7 +67,6 @@ class NS_FloatingPropsTrialComponent : ScriptComponent
 			m_bPreviousWindOverride = m_Weather.IsWindSpeedOverridden();
 			m_fPreviousWind = m_Weather.GetWindSpeed();
 			m_Weather.SetWindSpeedOverride(true, 20);
-			Print(string.Format("NS_FLOAT event=wind client=%1 speed=%2", Replication.IsClient(), m_Weather.GetWindSpeed()), LogLevel.DEBUG);
 		}
 		EnsureCamera(owner);
 		float elapsed = owner.GetWorld().GetWorldTime() * 0.001 - m_fStarted;
@@ -196,6 +194,5 @@ class NS_FloatingPropsTrialComponent : ScriptComponent
 		if (!controller || !controller.GetControlledEntity() || !m_Camera.Show(owner.GetWorld(), 2000))
 			return;
 		m_Camera.Aim(Vector(1232, 2.2, 6905), Vector(1232, 0.1, 6900), 45);
-		Print("NS_FLOAT event=camera_ready", LogLevel.DEBUG);
 	}
 }

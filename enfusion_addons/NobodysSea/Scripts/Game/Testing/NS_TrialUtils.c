@@ -162,9 +162,6 @@ class NS_TrialWeather
 		m_fPreviousDirection = weather.GetWindDirection();
 	}
 
-	float GetPreviousSpeed() { return m_fPreviousSpeed; }
-	float GetPreviousDirection() { return m_fPreviousDirection; }
-
 	bool Apply(float speed, float direction)
 	{
 		m_bOverridden = true;

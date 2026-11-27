@@ -470,7 +470,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		if (!visible)
 			return true;
 
-		if (!RV_CurtainObjectOccluders.Build(generation, world, passThroughWall.Loop, wall.Label, true, layout.WallTopY,
+		if (!RV_CurtainObjectOccluders.Build(generation, world, passThroughWall.Loop, wall.Label, layout.WallTopY,
 			layout.BottomY, RV_PASS_THROUGH_WALL_THICKNESS))
 		{
 			FailCurtainBuild(generation, "pass_through_object_occluder_generation");
@@ -519,7 +519,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 
 		if (generation.ActiveOuterMeshes > 0)
 		{
-			if (!RV_CurtainObjectOccluders.Build(generation, world, outerLoop, "outer", false, layout.WallTopY,
+			if (!RV_CurtainObjectOccluders.Build(generation, world, outerLoop, "outer", layout.WallTopY,
 				layout.BottomY, m_fOuterThickness))
 			{
 				FailCurtainBuild(generation, "outer_object_occluder_generation");
@@ -1219,8 +1219,6 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 				{
 					if (visible)
 						generation.ActiveInnerMeshes++;
-					if (collisionLayers != 0)
-						generation.ActiveInnerCollisionMeshes++;
 				}
 				else
 				{
@@ -1297,9 +1295,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 				|| !AttachWallCollision(collision.Surface, sectionLabel, vertexCount, indexCount, layers))
 				return false;
 			collision.OuterCollision = !innerWall;
-			if (innerWall)
-				generation.ActiveInnerCollisionMeshes++;
-			else
+			if (!innerWall)
 				generation.ActiveOuterCollisionMeshes++;
 		}
 		return true;
@@ -1936,8 +1932,6 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		generation.ProbeBoundsDebug = null;
 		generation.ObjectOccluderResources.Clear();
 		generation.ActiveProbeVolumes = 0;
-		generation.ActiveInnerOccluders = 0;
-		generation.ActiveOuterOccluders = 0;
 	}
 
 	protected void DestroyCurtainGeneration(RV_BoundaryCurtainGeneration generation)
@@ -1977,7 +1971,6 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		generation.ActiveOuterMeshes = 0;
 		generation.ActiveShadowCasterTiles = 0;
 		generation.ActiveOuterCollisionMeshes = 0;
-		generation.ActiveInnerCollisionMeshes = 0;
 		generation.ActiveRoofCollisionMeshes = 0;
 	}
 

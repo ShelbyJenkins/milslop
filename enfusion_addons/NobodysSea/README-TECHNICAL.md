@@ -33,8 +33,9 @@ followWeatherDirection, oceanWindAngle)` hands control between schedule and weat
 cancelling **Auto Cycle** and any unfinished transition. `SetIndependentCurrent(x, z)`
 is rejected while **Wind Drives Current** or **Live Material Tuning** is on.
 
-Invalid authored values on a sea, current, river, beach-ball or generator component
-stop the game at load: a FATAL log line names them and the game closes.
+Invalid authored values on a sea, current or river component stop the game at load: a
+FATAL log line names them and the game closes. A beach ball or generator with invalid
+values logs an error and stays off.
 
 ## Current
 

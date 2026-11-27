@@ -11,6 +11,12 @@ Engine-facing mesh, physics, audio, UI, damage, and replication paths need a new
 run after a relevant change; static inspection looking reasonable is not a
 substitute.
 
+The `RV_CURTAIN`, `RV_CURTAIN_SMOKE` and `RV_VEHICLE_EFFECTS` diagnostics named
+below print at `-logLevel debug`. The curtain's and the vehicle effects rule's
+detailed lines also need **Debug Logging** on the runtime
+`RV_BoundaryCurtainComponent` or `RV_RuleVehicleEffectsComponent`. Failures
+print by default.
+
 ## RV-BUILD-001 — Standalone project boundary
 
 `RainbowVeil.gproj` depends only on Arma Reforger, TastyWax and
@@ -135,8 +141,8 @@ settings, overrides, and children cannot block a different requested arena. A
 requested ID must still be unambiguous across the loaded world, because
 selection replicates by ID. No RV authoring-enable checkbox is required.
 
-Host the Everon scenario and drive four playlist shapes, reading the registered
-zone count and the reached phase from the server log:
+Host the Everon scenario and drive four playlist shapes, reading the activated
+arenas and the reached phase from the server log:
 
 1. the shipping three-matchup playlist registers three zones and reaches LIVE;
 2. with a matchup disabled and a blank unused arena present, two zones
@@ -411,7 +417,7 @@ RainbowVeil smoke and observe containment from both sides along straight spans
 and corners. Cross both faces on foot and in several vehicle sizes to verify
 particle containment stays passable. Repeat with each wall's particle toggle
 and several material resources. Inspect
-`RV_CURTAIN event=wall_collision` and occluder counts. Exercise outer blocking
+`RV_CURTAIN event=wall_collision`. Exercise outer blocking
 collision with its own enable flag, including collision-only generation, and
 ensure it does not mask an inner containment check. Exercise master disable,
 outer-visual disable, collision disable, mesh-buffer capacity, transient retry,

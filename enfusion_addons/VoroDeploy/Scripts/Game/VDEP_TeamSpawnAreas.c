@@ -1116,8 +1116,7 @@ class VDEP_TeamSpawnAreaRouter
 		VDEP_SpawnActorProfile actorProfile,
 		out VDEP_EffectiveSpawnAreaQuery query,
 		out VDEP_ESpawnFailure failure,
-		bool aiControlled = false,
-		bool logSelection = true)
+		bool aiControlled = false)
 	{
 		query = null;
 		failure = VDEP_ESpawnFailure.NONE;
@@ -1392,27 +1391,6 @@ class VDEP_TeamSpawnAreaRouter
 			return false;
 		}
 
-		if (!logSelection) return true;
-		// string.Format resolves only %1-%9; wider diagnostics concatenate.
-		string checkpoint = string.Format(
-			"VDEP_TEAM_SPAWN_AREA event=selected arena=%1 team=%2 policy=%3 status=%4 regions=%5 exclusions=%6 capacityBehavior=%7 bindingRevision=%8",
-			arena.m_sArenaKey,
-			GetAffiliationDiagnosticKey(affiliation, teamKey),
-			typename.EnumToString(VDEP_ETeamSpawnAreaPolicy, arena.m_ePolicy),
-			typename.EnumToString(VDEP_ETeamSpawnAreaStatus, query.m_eStatus),
-			query.m_aRegions.Count(),
-			query.m_aExcludedAreas.Count(),
-			typename.EnumToString(VDEP_ETeamSpawnCapacityBehavior, query.m_eCapacityBehavior),
-			query.m_iBindingRevision
-		);
-		checkpoint += string.Format(
-			" overallAreaSerial=%1 teamSpawnAreaSerial=%2 timing=%3 aiControlled=%4",
-			query.m_iOverallAreaSerial,
-			query.m_iTeamSpawnAreaSerial,
-			typename.EnumToString(VDEP_ESpawnTiming, query.m_eTiming),
-			aiControlled
-		);
-		Print(checkpoint, LogLevel.DEBUG);
 		return true;
 	}
 

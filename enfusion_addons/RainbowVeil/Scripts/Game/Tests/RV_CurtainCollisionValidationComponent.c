@@ -231,8 +231,6 @@ class RV_CurtainCollisionValidationComponent : ScriptComponent
 		m_TestRandom.SetSeed(m_iSeed);
 		PrintFormat("RV_COLLISION_TEST event=start seed=%1 throws=%2 size=%3 height=%4 thickness=%5 radius=%6 ccd=%7",
 			m_iSeed, m_iThrows, m_fWallSize, m_fWallHeight, m_fWallThickness, m_fBallRadius, m_bProbeCCD);
-		PrintFormat("RV_COLLISION_TEST event=fixture chunks=%1 chunkEnds=%2 heightJoins=%3 origin=%4",
-			m_TestGeneration.WallChunks.Count(), m_aChunkEnds.Count(), m_aHeightJoins.Count(), centre);
 		return true;
 	}
 

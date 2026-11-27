@@ -210,7 +210,6 @@ modded class NS_CurrentPerformanceComponent
 	protected int m_iClientCurrentRadius;
 	protected float m_fRangeAuditAge;
 	protected bool m_bRangeStartCaptured;
-	protected bool m_bClientFloaterAudited;
 	protected float m_fRangeMaxTilt;
 	protected float m_fRangeMaxAngular;
 	protected ref array<vector> m_aRangeStartPosition = {};
@@ -363,11 +362,6 @@ modded class NS_CurrentPerformanceComponent
 		}
 		if (near != 111 || far != 222)
 			Fail("local_current_cohort_mismatch");
-		if (client && !m_bClientFloaterAudited)
-		{
-			AuditFloater(NS_PerformanceFloaterComponent.FindFloater(NS_PerformanceLayout.ProbeIndex()));
-			m_bClientFloaterAudited = true;
-		}
 		// Spin gate only: under current the ballasted sphere leans up to about 27 degrees.
 		if (m_fRangeMaxAngular > 1)
 			Fail("floater_rotation_unstable");

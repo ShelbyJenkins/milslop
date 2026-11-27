@@ -28,8 +28,7 @@ class NS_WeatherModeTrialComponent : ScriptComponent
 	override void OnPostInit(IEntity owner)
 	{
 		super.OnPostInit(owner);
-		if (NS_TrialUtils.Begin(this, owner, false))
-			Print(string.Format("NS_MODE event=world_ready mode=%1 client=%2", m_iExpectedMode, Replication.IsClient()), LogLevel.DEBUG);
+		NS_TrialUtils.Begin(this, owner, false);
 	}
 
 	override void OnDelete(IEntity owner)
@@ -94,7 +93,6 @@ class NS_WeatherModeTrialComponent : ScriptComponent
 				return;
 			}
 			SetStage(0, now);
-			Print(string.Format("NS_MODE event=start mode=%1 previous_speed=%2 previous_direction=%3", m_iExpectedMode, m_WindOverride.GetPreviousSpeed(), m_WindOverride.GetPreviousDirection()), LogLevel.DEBUG);
 			return;
 		}
 
@@ -223,7 +221,6 @@ class NS_WeatherModeTrialComponent : ScriptComponent
 	{
 		m_iNetworkStage = stage;
 		m_fStageStart = now;
-		Print(string.Format("NS_MODE event=stage mode=%1 stage=%2", m_iExpectedMode, stage), LogLevel.DEBUG);
 	}
 
 	protected bool OverrideWeather(float speed, float direction)
@@ -323,29 +320,12 @@ class NS_WeatherModeTrialComponent : ScriptComponent
 			return false;
 		}
 		Print(string.Format("NS_MODE event=stage_pass side=%1 mode=%2 stage=%3", side, m_iExpectedMode, stage), LogLevel.NORMAL);
-		LogNativeSway(side, stage);
 		return true;
-	}
-
-	protected void LogNativeSway(string side, int stage)
-	{
-		ChimeraWorld world = ChimeraWorld.CastFrom(m_Sea.GetOwner().GetWorld());
-		if (!world)
-			return;
-		TimeAndWeatherManagerEntity manager = world.GetTimeAndWeatherManager();
-		if (!manager)
-			return;
-		ref LocalWeatherSituation situation = new LocalWeatherSituation();
-		if (!manager.TryGetCompleteLocalWeather(situation, 1, m_Sea.GetOwner().GetOrigin()))
-			return;
-		vector sway = situation.GetLocalWindSway();
-		Print(string.Format("NS_MODE_WIND side=%1 mode=%2 stage=%3 angle=%4 sway=%5", side, m_iExpectedMode, stage, m_Weather.GetWindDirection(), sway), LogLevel.DEBUG);
 	}
 
 	protected void RestoreWeather()
 	{
-		if (m_WindOverride.Restore())
-			Print(string.Format("NS_MODE event=weather_restored mode=%1", m_iExpectedMode), LogLevel.DEBUG);
+		m_WindOverride.Restore();
 	}
 
 	protected void Fail(string reason)

@@ -73,7 +73,6 @@ class RV_StraightWallLiftExperimentComponent : RV_StraightWallExperimentComponen
 		m_BallModel.EntryFadeDistance = m_FieldSettings.m_fGravityEntryFadeDistance;
 		m_BallModel.MaxDriftAcceleration = m_FieldSettings.m_fDriftAcceleration;
 		m_fClock = 0;
-		m_fLastReport = 0;
 		m_fWallSpeed = 0;
 		m_bReported = false;
 		m_bSettled = false;
@@ -118,7 +117,6 @@ class RV_StraightWallLiftExperimentComponent : RV_StraightWallExperimentComponen
 			}
 		}
 		m_bReady = true;
-		PrintFormat("RV_LIFT event=start cycle=%1 width=%2 start=%3 liftoff=%4 height=%5 gravity=%6", m_iCycle, m_fWidth, m_fGravityStartDistance, m_fLiftoffDistance, m_fFieldHeight, m_fGravity);
 		GetGame().GetCallqueue().CallLater(TriggerWall, 3000, false);
 	}
 
@@ -135,7 +133,6 @@ class RV_StraightWallLiftExperimentComponent : RV_StraightWallExperimentComponen
 			// Park the settled fixture until the field actually reaches it.
 			// Waking every distant, undamped sphere defeats native resting sleep.
 			ball.GetPhysics().SetActive(ActiveState.INACTIVE);
-			PrintFormat("RV_LIFT event=settled cycle=%1 ball=%2 position=%3 velocity=%4", m_iCycle, ball.Index, pose[3], ball.GetPhysics().GetVelocity());
 		}
 		m_bSettled = true;
 		if (!m_Motion.TriggerStraightWallMovement()) Reject("motion trigger failed");
@@ -242,7 +239,6 @@ class RV_StraightWallLiftExperimentComponent : RV_StraightWallExperimentComponen
 	override protected void EOnFrame(IEntity owner, float timeSlice)
 	{
 		if (!UpdateWallFrame(timeSlice)) return;
-		float travel = m_Motion.GetStraightWallTravelDistance();
 		int landed;
 		bool focusFound;
 		RV_WallLiftBall focused;
@@ -292,11 +288,6 @@ class RV_StraightWallLiftExperimentComponent : RV_StraightWallExperimentComponen
 				observation = string.Format("Launch %1 m/s | flight %2 s | predicted %3 s", Math.Round(focused.LaunchSpeed * 100) / 100, Math.Round(focused.FlightTime * 100) / 100, Math.Round(focused.PredictedFlightTime * 100) / 100);
 		}
 		m_Label.SetText(string.Format("%1 | cycle %2 | wall %3 m/s | landed %4 / %5\nRed: wall | yellow: dynamic lift at %6 m | blue: entry at %7 m\nYellow 1 kg, blue 100 kg, pink 10,000 kg | physics-driven gravity\n%8\n%9", mode, m_iCycle, Math.Round(m_fWallSpeed * 100) / 100, landed, m_Balls.Count(), m_fLiftoffDistance, m_fGravityStartDistance, observation, m_sLastLanding));
-		if (m_fClock - m_fLastReport >= 5)
-		{
-			m_fLastReport = m_fClock;
-			PrintFormat("RV_LIFT event=sample cycle=%1 time=%2 travel=%3 wallSpeed=%4 landed=%5", m_iCycle, m_fClock, travel, m_fWallSpeed, landed);
-		}
 		if (!m_bReported && m_Motion.IsStraightWallTravelComplete() && landed == m_Balls.Count())
 		{
 			m_bReported = true;

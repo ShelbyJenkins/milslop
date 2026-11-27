@@ -55,7 +55,6 @@ class NS_CurrentPerformanceComponent : ScriptComponent
 		m_fSettleSeconds = Math.Clamp(settings.m_fPerfSettleSeconds, 20, 180);
 		SetEventMask(owner, EntityEvent.FRAME);
 		owner.SetFlags(EntityFlags.ACTIVE);
-		Print(string.Format("NS_SCENE_PERF event=world_ready client=%1 quick=%2 tune=%3 server_only=%4 bodies=%5", Replication.IsClient(), m_bQuick, m_bTune, m_bServerOnly, BODY_COUNT), LogLevel.DEBUG);
 		if (Replication.IsClient() && m_iNetworkRevision > 0)
 			OnPhaseReplicated();
 	}
@@ -165,8 +164,6 @@ class NS_CurrentPerformanceComponent : ScriptComponent
 				Fail("fixture_requires_deep_water_and_one_collider");
 				return;
 			}
-			if (index == 0)
-				AuditFloater(entity);
 			for (int axis = 0; axis < 4; axis++)
 				m_aInitialTransforms.Insert(transform[axis]);
 			m_aEntities.Insert(entity);
@@ -192,25 +189,6 @@ class NS_CurrentPerformanceComponent : ScriptComponent
 		spawn.SetOrigin(NS_PerformanceLayout.ObserverCenter() + Vector(0, 32, 0));
 		m_bBodiesReady = true;
 		Print(string.Format("NS_SCENE_PERF event=bodies_ready bodies=%1 dynamic=%2", m_aEntities.Count(), PhysicsWorld.GetNumDynamicBodies(owner)), LogLevel.NORMAL);
-	}
-
-	protected void AuditFloater(IEntity entity)
-	{
-		if (!entity)
-			return;
-		Physics body = entity.GetPhysics();
-		NwkPhysicsMovementComponent movement = NwkPhysicsMovementComponent.Cast(entity.FindComponent(NwkPhysicsMovementComponent));
-		RplComponent rpl = RplComponent.Cast(entity.FindComponent(RplComponent));
-		if (!body || !movement || !rpl)
-			return;
-		vector mins;
-		vector maxs;
-		entity.GetBounds(mins, maxs);
-		vector geomMin;
-		vector geomMax;
-		body.GetGeomDirectBounds(0, geomMin, geomMax);
-		Print(string.Format("NS_SCENE_PERF event=collider_audit client=%1 min=%2 max=%3 center_of_mass=%4", Replication.IsClient(), geomMin, geomMax, body.GetCenterOfMass()), LogLevel.DEBUG);
-		Print(string.Format("NS_SCENE_PERF event=floater_audit client=%1 bounds_min=%2 bounds_max=%3 geoms=%4 dynamic=%5 owner=%6 simulation=%7 interpolation=%8", Replication.IsClient(), mins, maxs, body.GetNumGeoms(), body.IsDynamic(), rpl.IsOwner(), movement.IsSimulationEnabled(), movement.IsInterpolationEnabled()), LogLevel.DEBUG);
 	}
 
 	protected void WaitForReady(IEntity owner, float timeSlice)
@@ -242,7 +220,6 @@ class NS_CurrentPerformanceComponent : ScriptComponent
 				if (playerRpl)
 					playerRpl.ForceNodeMovement(previousPosition);
 				m_fPlayerReadyAge = 0;
-				Print("NS_SCENE_PERF event=player_ready", LogLevel.DEBUG);
 				return;
 			}
 			m_fPlayerReadyAge += timeSlice;
@@ -282,7 +259,6 @@ class NS_CurrentPerformanceComponent : ScriptComponent
 		m_iNetworkPhase = phase;
 		m_iNetworkRevision++;
 		Replication.BumpMe();
-		Print(string.Format("NS_SCENE_PERF event=phase_start phase=%1 current=%2 bodies=%3 wet=%4 warmup_s=%5 sample_s=%6", phase, m_Sea.GetCurrentVelocity(), BODY_COUNT, m_Current.GetWetBodyCount(), WarmupSeconds(), SampleSeconds()), LogLevel.DEBUG);
 	}
 
 	protected void CollectFrame(float timeSlice)
@@ -328,7 +304,6 @@ class NS_CurrentPerformanceComponent : ScriptComponent
 		if (m_bQuick)
 			m_bPilotRequested = false;
 		ClearSamples();
-		Print(string.Format("NS_SCENE_PERF_CLIENT event=phase_start phase=%1 current=%2 revision=%3", m_iLocalPhase, PhaseHasCurrent(m_iLocalPhase), m_iNetworkRevision), LogLevel.DEBUG);
 	}
 
 	protected void EnsureCamera(IEntity owner)
@@ -347,10 +322,6 @@ class NS_CurrentPerformanceComponent : ScriptComponent
 		vector position = NS_PerformanceLayout.ObserverCenter() + Vector(0, 80, 0);
 		vector aim = NS_PerformanceLayout.ObserverCenter() + Vector(0, 0, 400);
 		m_Camera.Aim(position, aim, 50);
-		int width;
-		int height;
-		System.GetRenderingResolution(width, height);
-		Print(string.Format("NS_SCENE_PERF_CLIENT event=camera_ready resolution=%1x%2 position=%3 aim=%4", width, height, position, aim), LogLevel.DEBUG);
 	}
 
 	protected void ObserveClientFrame(float timeSlice)

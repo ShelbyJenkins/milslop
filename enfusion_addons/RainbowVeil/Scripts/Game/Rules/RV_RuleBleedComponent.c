@@ -156,7 +156,7 @@ class RV_RuleBleedComponent : RV_RuntimeRuleComponent
 				m_mPlayerStates.Set(playerId, state);
 			}
 
-			ApplyBleed(playerId, character, state, observation, bleedRateFraction);
+			ApplyBleed(playerId, character, state, bleedRateFraction);
 		}
 
 		// A complete pass is also the cleanup backstop for any missing subject,
@@ -172,7 +172,7 @@ class RV_RuleBleedComponent : RV_RuntimeRuleComponent
 	}
 
 	protected void ApplyBleed(int playerId, ChimeraCharacter character, RV_RuleBleedPlayerState state,
-		RV_PlayerBoundaryObservation observation, float bleedRateFraction)
+		float bleedRateFraction)
 	{
 		SCR_CharacterDamageManagerComponent damageManager;
 		SCR_CharacterHitZone torso = ResolveTorso(character, damageManager);

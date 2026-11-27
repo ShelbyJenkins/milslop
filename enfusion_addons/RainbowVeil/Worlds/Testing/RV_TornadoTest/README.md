@@ -56,19 +56,12 @@ so a listen host or a dedicated host both drive it; a pure client only renders.
 3. Each funnel deletes itself between 60 s and 150 s and is NOT automatically
    replaced. The arena stays empty until a later attempt happens to succeed.
 
-Turn **Debug Log** on in the Tornadoes settings to get a line per spawn and
-per declined attempt; without it the director is quiet and only the fixture's
-summary reports the counts:
+At `-logLevel debug` the director logs one line when it starts; otherwise it is
+quiet and only the fixture's summary reports the counts:
 
 ```text
 RV_TORNADO event=ready variant=1 allowIntoPlayArea=0 spawnDistance=5 chance=50 maximum=1 attemptSeconds=1 playerRadius=0
-RV_TORNADO event=spawned position=<x y z> lifetime=<s> speed=<m/s> active=1 maximum=1 total=2
-RV_TORNADO event=attempt_declined chance=50 active=0 attempts=4 declined=2
 ```
-
-`event=attempt_declined` is the chance gate working: an attempt came up, the
-roll failed, and nothing was spawned or queued. An attempt at the cap is skipped
-before the roll, so here `attempt_declined` always reports `active=0`.
 
 `event=ready` is the gate: without it the director never started, and the
 `event=startup_deferred reason=...` line above it says what it is waiting for.

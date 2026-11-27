@@ -574,8 +574,9 @@ the rule restores the baseline immediately.
 
 ## Log markers
 
-Enable **Debug Logging** on the runtime `RV_RuleVehicleEffectsComponent` for
-detailed event markers. Startup summaries and errors remain enabled by default.
+Run with `-logLevel debug` and enable **Debug Logging** on the runtime
+`RV_RuleVehicleEffectsComponent` for detailed event markers. `event=ready` and
+`event=startup_deferred` need only the log level; errors print by default.
 
 All markers share the `RV_VEHICLE_EFFECTS` prefix; the pre-merge
 `RV_VEHICLE_DAMAGE` and `RV_VEHICLE_IMPAIRMENT` prefixes are gone.
@@ -596,7 +597,6 @@ All markers share the `RV_VEHICLE_EFFECTS` prefix; the pre-merge
 - `event=true_dot_write_begin` / `event=true_dot_write_complete` — bracketing
   each effective `SetDamageOverTime()` call.
 - `event=cleared` — a tracked vehicle dropped, with the reason.
-- `event=vehicle_discovery` — polled lane only, when the count changes.
 - `event=startup_deferred` — waiting on the provider, configuration or
   membership service.
 
@@ -684,7 +684,7 @@ or rolls, that it is refitted to each vehicle's footprint, ten-stage intensity
 scaling including the random birth-rate term, movement with the vehicle,
 client/late-join visibility,
 strength-selected static stages, dedicated-server particle/audio suppression,
-no audio audit warnings, and complete anchor cleanup. The
+no audio audit warnings, and complete anchor cleanup. The debug-level
 `RV_VEHICLE_FEEDBACK event=particle_started` line reports the replicated
 footprint and the shape read back from the effect after the fit, which catches
 a half-extent convention change but not an inert write: the readback proves

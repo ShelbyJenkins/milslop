@@ -85,7 +85,6 @@ class CBM_DeckHierarchyBoatDriveComponent : ScriptComponent
 		}
 		KeepDriving();
 		GetGame().GetCallqueue().CallLater(KeepDriving, DRIVE_UPDATE_MILLISECONDS, true);
-		Print(string.Format("CBM_DECK_HIERARCHY event=drive_begin minimum_delay_seconds=%1 position=%2", m_fStartDelaySeconds, GetOwner().GetOrigin()), LogLevel.NORMAL);
 	}
 
 	//------------------------------------------------------------------------------------------------

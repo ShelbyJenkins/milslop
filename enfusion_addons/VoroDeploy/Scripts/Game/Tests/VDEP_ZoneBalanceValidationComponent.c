@@ -190,8 +190,6 @@ class VDEP_ZoneBalanceValidationComponent : SCR_BaseGameModeComponent
 		m_Observer.m_Runner = this;
 		if (!System.IsConsoleApp())
 			SetEventMask(GetOwner(), EntityEvent.FRAME);
-		PrintFormat("VDEP_ZONE_BALANCE_TEST event=started zones=%1 bodies=%2",
-			m_aZones.Count(), m_aZones.Count() * m_iBodiesPerZone);
 		m_iStartedAtTick = System.GetTickCount();
 		// The queue places one body a frame, each seeing those before it.
 		for (int ordinal = 0; ordinal < m_aZones.Count() * m_iBodiesPerZone; ordinal++)

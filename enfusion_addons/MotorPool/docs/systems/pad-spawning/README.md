@@ -415,7 +415,7 @@ is the reference world.
 3. Under `MotorPool/Pad`, pick its vehicle and a slot whose box contains it.
 4. Add `MP_PadVehicleSpawnComponent` to the game mode, enable it, and set the
    arena key and the name of an entity above the pads. In a world without that
-   entity the spawner stays off and logs `event=inactive`. A mode with rounds
+   entity the spawner stays off. A mode with rounds
    calls `StartRound` at each round start. Use the [area API](#spawn-areas) for areas.
    For fixed pads, call `RequestPadVehicle` with the occupants or their prefabs
    and team, and take ownership through `GetOnPadVehicleSpawned`.

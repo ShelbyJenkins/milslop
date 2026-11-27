@@ -44,7 +44,7 @@ class RV_RuntimeComponent : SCR_BaseGameModeComponent
 			if (rule)
 				rule.OnGameModeStart();
 		}
-		PrintFormat("RV_RUNTIME event=started rules=%1 prefab=%2", rules.Count(), m_rRuntimePrefab, level: LogLevel.DEBUG);
+		PrintFormat("RV_RUNTIME event=started rules=%1 prefab=%2", rules.Count(), m_rRuntimePrefab);
 	}
 
 	protected void EnsureRuntime()

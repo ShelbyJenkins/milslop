@@ -42,8 +42,8 @@ A missing line is a failure. When the registry check cannot select a zone it
 prints its result early and never schedules the motion check. Each failed
 assertion logs its case name with `result=failed` at error level.
 
-The fixture provokes some `SCRIPT (E)` lines on purpose, and the runner
-tolerates exactly these: `RV_PLAY_ZONE event=zone_registry_rejected
+The fixture provokes some `SCRIPT (E)` lines on purpose; they do not affect the
+runner's verdict: `RV_PLAY_ZONE event=zone_registry_rejected
 reason=authoring_compile detail=duplicate_zone_id:registry_duplicate` from the
 two duplicate zones, and `event=zone_select_failed` when the registry check selects
 `missing` or `registry_duplicate`.
