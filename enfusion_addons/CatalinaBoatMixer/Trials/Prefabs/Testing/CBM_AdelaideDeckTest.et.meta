@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

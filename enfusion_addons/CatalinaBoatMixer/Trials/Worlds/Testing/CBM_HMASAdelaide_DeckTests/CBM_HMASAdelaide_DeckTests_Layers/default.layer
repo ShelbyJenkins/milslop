@@ -1,0 +1,329 @@
+SCR_FactionManager CBM_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 2250 23 6900
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+SCR_BaseGameMode CBM_GameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ coords 2250 23 6900
+}
+GenericEntity CBM_DeckSea : "{43D3EDF0599D456D}Prefabs/NS_SeaStateController.et" {
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_rSimulationMaterial "{505CF84D1B4E49EE}Materials/SeaStates/NS_SeaState0_Simulation.emat"
+   m_rSurfaceMaterial "{86AB4FF7DF144010}Materials/SeaStates/NS_SeaState0_Surface.emat"
+   m_bLiveMaterialTuning 1
+   m_iInitialCode 0
+  }
+ }
+ coords 600 25 8000
+}
+SCR_LoadoutManager CBM_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 2250 23 6900
+}
+$grp Vehicle : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
+ CBM_Deck_Huey_01 {
+  coords 590.75 17.649 7934
+  angles 0 0.614 0
+ }
+ CBM_Deck_Huey_02 {
+  coords 609.25 17.649 7934
+  angles 0 0.614 0
+ }
+ CBM_Deck_Huey_03 {
+  coords 590.75 18.829 8044
+  angles 0 0.614 0
+ }
+ CBM_Deck_Huey_04 {
+  coords 590.75 19.043 8064
+  angles 0 0.614 0
+ }
+ CBM_Deck_Huey_05 {
+  coords 609.25 19.043 8064
+  angles 0 0.614 0
+ }
+ CBM_Deck_Huey_06 {
+  coords 590.75 19.247 8083
+  angles 0 0.614 0
+ }
+ CBM_Deck_Huey_07 {
+  coords 609.25 19.215 8080
+  angles 0 0.614 0
+ }
+}
+$grp Vehicle : "{7BD282AF716ED639}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_armed.et" {
+ CBM_Deck_Mi8_01 {
+  coords 594 17.845 7960
+  angles 0 0.614 0
+ }
+ CBM_Deck_Mi8_02 {
+  coords 594 18.145 7988
+  angles 0 0.614 0
+ }
+ CBM_Deck_Mi8_03 {
+  coords 594 18.446 8016
+  angles 0 0.614 0
+ }
+}
+Vehicle CBM_HelicopterLoadedShip : "{1B8AAA48919946BC}Prefabs/Testing/Helicopters/CBM_HelicopterLoadedShip.et" {
+ coords 600 1.42 8000
+ {
+  GenericEntity CBM_TestDeckSpawn : "{9F9A36669A7A4EEA}Prefabs/Spawning/CBM_HMASAdelaide_SpawnArea.et" {
+   coords 2 16.959 -4.926
+   angles 0 -90 -0.611
+  }
+  GenericEntity CBM_Tests : "{ADE1A1DE00000440}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Tests.et" {
+  }
+ }
+}
+GenericEntity CBM_Deck_Cargo : "{ADE1A1DE5CA10005}Prefabs/Testing/CBMC_DeckCargoContainer.et" {
+ coords 603 18.27 8051
+}
+Vehicle CBM_Deck_M151 : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
+ coords 604 18.27 8000
+}
+Vehicle CBM_Deck_Truck : "{F1FBD0972FA5FE09}Prefabs/Vehicles/Wheeled/M923A1/M923A1_transport.et" {
+ coords 602 18.27 7948
+ angles 0 90 0
+}
+Vehicle CBM_HelicopterPlayerShip : "{0BE3A87C85024B82}Prefabs/Testing/Helicopters/CBM_HelicopterPlayerShip.et" {
+ coords 1200 1.42 8000
+ {
+  GenericEntity CBM_DeckSpawn : "{9F9A36669A7A4EEA}Prefabs/Spawning/CBM_HMASAdelaide_SpawnArea.et" {
+   coords 2 16.959 -4.926
+   angles 0 -90 -0.611
+  }
+ }
+}
+Vehicle CBM_HelicopterPlayerVehicle : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
+ coords 1190.75 18.829 8044
+ angles 0 0.614 0
+}
+GenericEntity CBM_HelicopterPlayerCargo : "{ADE1A1DE5CA10005}Prefabs/Testing/CBMC_DeckCargoContainer.et" {
+ coords 1203 18.27 8051
+}
+Vehicle CBM_HelicopterBotsShip : "{DB226FAC03934727}Prefabs/Testing/Helicopters/CBM_HelicopterBotsShip.et" {
+ coords 1800 1.42 8000
+}
+Vehicle CBM_ParkedTruck : "{F1FBD0972FA5FE09}Prefabs/Vehicles/Wheeled/M923A1/M923A1_transport.et" {
+ coords 1809 18.27 7948
+ angles 0 90 0
+}
+Vehicle CBM_HelicopterBotParked : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
+ coords 1790.75 17.649 7934
+ angles 0 0.614 0
+}
+Vehicle CBM_HelicopterBotFlight : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
+ coords 1790.75 18.829 8044
+ angles 0 0.614 0
+}
+Vehicle CBM_JeepShip : "{8B0A7B59C74F41D0}Prefabs/Testing/CBM_JeepTestShip.et" {
+ coords 790 1.42 7440
+ {
+  GenericEntity CBM_JeepDeckSpawn : "{9F9A36669A7A4EEA}Prefabs/Spawning/CBM_HMASAdelaide_SpawnArea.et" {
+   coords 2 16.75 -25
+   angles 0 -90 -0.611
+  }
+ }
+}
+Vehicle CBM_Jeep : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
+ coords 790 18.336 7440
+ angles 0 -10 0
+}
+Vehicle CBM_CarShip : "{3C7E5A9D21F04B68}Prefabs/Testing/CBM_CarTestShip.et" {
+ coords 1390 1.42 7440
+ {
+  GenericEntity CBM_CarDeckSpawn : "{9F9A36669A7A4EEA}Prefabs/Spawning/CBM_HMASAdelaide_SpawnArea.et" {
+   coords 2 16.959 -4.926
+   angles 0 -90 -0.611
+  }
+ }
+}
+Vehicle CBM_Car : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
+ coords 1394 18.27 7440
+}
+GenericEntity CBM_Car_Cargo : "{ADE1A1DE5CA10005}Prefabs/Testing/CBMC_DeckCargoContainer.et" {
+ coords 1393 18.27 7491
+}
+GenericEntity CBM_DeckHierarchy : "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et" {
+ components {
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_bDefaultScenario 1
+   m_sShipPrefab "{1B8AAA48919946BC}Prefabs/Testing/Helicopters/CBM_HelicopterLoadedShip.et"
+  }
+ }
+ coords 600 25 8000
+}
+GenericEntity CBM_DeckPeers : "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et" {
+ components {
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_sShipPrefab "{1B8AAA48919946BC}Prefabs/Testing/Helicopters/CBM_HelicopterLoadedShip.et"
+  }
+  CBM_DeckViewRecorderComponent "{ADE1A1DE5EA00060}" {
+   m_iRequiredPlayers 2
+   m_fMinimumSpeed 0
+  }
+ }
+ coords 600 25 8000
+}
+GenericEntity CBM_DeckCaptain : "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et" {
+ components {
+  CBM_DeckManeuverComponent "{ADE1A1DE5EA00086}" {
+   m_eManeuver 1
+   m_fBaselineSeconds 20
+   m_fPlateauSpread 0.2
+  }
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_sShipPrefab "{1B8AAA48919946BC}Prefabs/Testing/Helicopters/CBM_HelicopterLoadedShip.et"
+  }
+  CBM_DeckViewRecorderComponent "{ADE1A1DE5EA00060}" {
+   m_fSettleSeconds 10
+  }
+ }
+ coords 600 25 8000
+}
+GenericEntity CBM_DeckClientFreeze : "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et" {
+ components {
+  CBM_DeckManeuverComponent "{ADE1A1DE5EA00086}" {
+   m_eManeuver 2
+   m_fBaselineSeconds 20
+  }
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_sShipPrefab "{1B8AAA48919946BC}Prefabs/Testing/Helicopters/CBM_HelicopterLoadedShip.et"
+  }
+  CBM_DeckViewRecorderComponent "{ADE1A1DE5EA00060}" {
+   m_bFreezeClient 1
+   m_fFreezeAfterSeconds 25
+   m_fObserveSeconds 80
+  }
+ }
+ coords 600 25 8000
+}
+GenericEntity CBM_DeckLoaded : "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et" {
+ components {
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_eCheck 3
+   m_sShipPrefab "{1B8AAA48919946BC}Prefabs/Testing/Helicopters/CBM_HelicopterLoadedShip.et"
+  }
+  CBM_DeckViewRecorderComponent "{ADE1A1DE5EA00060}" {
+   m_fMinimumSpeed 0
+  }
+ }
+ coords 600 25 8000
+}
+GenericEntity CBM_DeckRoughSea : "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et" {
+ components {
+  CBM_DeckManeuverComponent "{ADE1A1DE5EA00086}" {
+   m_eManeuver 2
+   m_iSeaState 8
+   m_fSeaSeconds 120
+   m_fRecoverySeconds 30
+   m_fTimeoutSeconds 300
+  }
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_sShipPrefab "{1B8AAA48919946BC}Prefabs/Testing/Helicopters/CBM_HelicopterLoadedShip.et"
+  }
+ }
+ coords 600 25 8000
+}
+GenericEntity CBM_DeckMultiplayer : "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et" {
+ components {
+  CBM_DeckManeuverComponent "{ADE1A1DE5EA00086}" {
+   m_eManeuver 2
+   m_fBaselineSeconds 60
+   m_fTurnDegrees 150
+   m_iSeaState 0
+   m_fRecoverySeconds 30
+   m_fTimeoutSeconds 360
+  }
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_sShipPrefab "{1B8AAA48919946BC}Prefabs/Testing/Helicopters/CBM_HelicopterLoadedShip.et"
+  }
+  CBM_DeckViewRecorderComponent "{ADE1A1DE5EA00060}" {
+   m_fSettleSeconds 10
+  }
+ }
+ coords 600 25 8000
+}
+GenericEntity CBM_DeckCar : "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et" {
+ components {
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_eCheck 4
+   m_sShipPrefab "{3C7E5A9D21F04B68}Prefabs/Testing/CBM_CarTestShip.et"
+   m_sCargoName "CBM_Car_Cargo"
+  }
+  CBM_DeckViewRecorderComponent "{ADE1A1DE5EA00060}" {
+   m_iExpectedBodies 2
+   m_fMinimumSpeed 0
+  }
+ }
+ coords 1390 25 7440
+}
+GenericEntity CBM_DeckCarPeers : "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et" {
+ components {
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_eCheck 4
+   m_sShipPrefab "{3C7E5A9D21F04B68}Prefabs/Testing/CBM_CarTestShip.et"
+   m_sCargoName "CBM_Car_Cargo"
+  }
+  CBM_DeckViewRecorderComponent "{ADE1A1DE5EA00060}" {
+   m_iExpectedBodies 2
+   m_iRequiredPlayers 2
+   m_fMinimumSpeed 0
+  }
+ }
+ coords 1390 25 7440
+}
+GenericEntity CBM_Helicopters : "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et" {
+ components {
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_eCheck 6
+   m_sShipPrefab "{0BE3A87C85024B82}Prefabs/Testing/Helicopters/CBM_HelicopterPlayerShip.et"
+   m_aConcurrentScenarios { "CBM_HelicopterPlayer" "CBM_HelicopterBots" "CBM_DeckLoaded" "CBM_JeepDrive" "CBM_DeckCar" }
+  }
+  CBM_DeckViewRecorderComponent "{ADE1A1DE5EA00060}" {
+   m_iExpectedBodies 2
+   m_iRequiredPlayers 2
+   m_fMinimumSpeed 0
+  }
+ }
+ coords 1200 25 8000
+}
+GenericEntity CBM_HelicopterPlayer : "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et" {
+ components {
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_eCheck 5
+   m_sShipPrefab "{0BE3A87C85024B82}Prefabs/Testing/Helicopters/CBM_HelicopterPlayerShip.et"
+   m_sCargoName "CBM_HelicopterPlayerCargo"
+  }
+ }
+ coords 1200 25 8000
+}
+GenericEntity CBM_HelicopterBots : "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et" {
+ components {
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_eCheck 7
+   m_sShipPrefab "{DB226FAC03934727}Prefabs/Testing/Helicopters/CBM_HelicopterBotsShip.et"
+   m_vParkedCarSpot 9 17 -52
+   m_vParkedHelicopterSpot -9.25 16.7 -66
+  }
+ }
+ coords 1800 25 8000
+}
+GenericEntity CBM_JeepDrive : "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et" {
+ components {
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_eCheck 8
+   m_sShipPrefab "{8B0A7B59C74F41D0}Prefabs/Testing/CBM_JeepTestShip.et"
+   m_vCarSpot 0 17.2786 0
+   m_aBodies { "CBM_Jeep" }
+   m_aFlownBodies {}
+  }
+  CBM_DeckViewRecorderComponent "{ADE1A1DE5EA00060}" {
+   m_iExpectedBodies 1
+   m_iRequiredPlayers 1
+  }
+ }
+ coords 790 25 7440
+}

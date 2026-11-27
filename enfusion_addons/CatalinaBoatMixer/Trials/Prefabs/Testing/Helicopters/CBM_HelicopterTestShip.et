@@ -1,0 +1,22 @@
+Vehicle : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide.et" {
+ ID "F01EBFE86BA845AE"
+ components {
+  CBM_DeckHierarchyBoatDriveComponent "{ADE1A1DE5EA00050}" {
+   m_fStartDelaySeconds 3
+   m_fCruiseSpeed 3
+   m_fMultiplayerCheckSpeed 20
+   m_fMultiplayerCheckRudder -1
+   m_fAcceleration 0.2
+   m_vOpenWaterMin 0 0 0
+   m_vOpenWaterMax 16000 0 16000
+  }
+  CBM_EngineAirIntakePointComponent "{ADE1A1DEF4000100}" {
+   m_vOffset 12.403 20.841 -26.52
+  }
+  CBM_HelmComponent "{ADE1A1DE00000110}" {
+   m_bPlayerHelm 0
+   m_bInfiniteFuel 1
+   m_fHandling 3
+  }
+ }
+}

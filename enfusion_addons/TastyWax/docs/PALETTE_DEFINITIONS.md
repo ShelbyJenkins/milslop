@@ -77,7 +77,7 @@ it is not a chosen replacement preset for the grenades.
   discovered pairs. Hooks and commandline runs refresh existing palettes; the
   menu, or a commandline run with `-create=1`, also creates missing swatches
   after increasing the color count. See
-  `EnfusionMods/tools/TastyWax/Invoke-TastyWaxPaletteGeneration.ps1` in the
+  `milslop/enfusion_addons/TastyWax/tools/Invoke-TastyWaxPaletteGeneration.ps1` in the
   [implementation guide](IMPLEMENTATION_GUIDE.md).
 
 The default remains `Generated/<Member>_C####.ptc`. Custom definitions use
@@ -125,16 +125,14 @@ consumer assignments when you want preview edits to stay out of generation.
 
 ## Validation
 
-`EnfusionMods/tools/TastyWax/Validate-TastyWaxSmokeGeneration.py` runs native Workbench checks in a
+`milslop/enfusion_addons/TastyWax/tools/Validate-TastyWaxSmokeGeneration.py` runs native Workbench checks in a
 disposable addon copy. It checks different definitions on one master, catalog
 selection and hue-ring context, stable default identities, custom GUID/path
 separation, discovery deduplication, scoped rebuilds, shrinking/growing, and
-publish/reset. It compares particle-file hashes and timestamps to catch writes
-to unrelated definitions and grenade palettes.
+publish/reset. It repairs one M18 Near swatch and checks the hashes and
+timestamps of unrelated particle files.
 
-Pass `--workshop-addons '<Arma Reforger workshop addons directory>'` to include
-the actual Rainbow Veil scripts and its existing smoke-layout/hue-ring tests.
-That directory must contain Rainbow Veil's installed `TornadoAndEarthquake`
-dependency. The runner invokes the production rebuild callback with native
-metadata explicitly because commandline startup precedes the editor plugin
-lifecycle. Interactive dialogs and rendered particle behavior are not automated.
+For the separate consumer integration, pass `--rainbow-veil` with the
+Rainbow Veil add-on directory and `--workshop-addons` with the installation
+containing TornadoAndEarthquake. Workbench loads Rainbow Veil with its declared
+dependencies and checks its smoke layout and default Tasty Wax palette.

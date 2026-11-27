@@ -1,0 +1,35 @@
+SCR_BaseGameMode CBM_GameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ coords 1300 1 7500
+}
+SCR_FactionManager CBM_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 1300 1 7500
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {}
+ }
+}
+SCR_LoadoutManager CBM_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 1300 1 7500
+}
+Vehicle CBM_Boat : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et" {
+ components {
+  CBM_HelmComponent "{ADE1A1DE00000110}" {
+   m_bHelmHold 1
+   m_fThrottleRate 20
+   m_fThrottleFastRate 60
+   m_fThrottlePreciseRate 2
+   m_fRudderRate 50
+   m_fRudderFastRate 100
+   m_fRudderPreciseRate 5
+  }
+  CBM_ThrottleRegressionComponent "{567A6A6ED67246C9}" {
+   m_bEnabled 1
+   m_bAutoSeat 1
+  }
+ }
+ coords 1300 -0.244 7500
+ {
+  GenericEntity CBM_DeckSpawn : "{C8629B0F1CF34822}Prefabs/Spawning/CBM_SpawnArea.et" {
+   coords 0 0.655 -3.4
+  }
+ }
+}

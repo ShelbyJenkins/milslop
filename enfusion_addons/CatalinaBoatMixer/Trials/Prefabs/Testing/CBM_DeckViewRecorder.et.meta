@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{ADE1A1DE5EA00083}Prefabs/Testing/CBM_DeckViewRecorder.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

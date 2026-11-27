@@ -87,7 +87,7 @@ Keep that clearance when relocating the fixture. Invalid dimensions fail setup.
 The fixture's continuous collision detection (CCD) override is disabled by
 default in script: it leaves the engine-created body's CCD behavior unchanged.
 This world's layer turns it on. In the game client, which is where
-`EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1` runs it, a fast sphere without CCD tunnels
+`milslop/enfusion_addons/RainbowVeil/tools/Invoke-RVValidation.ps1` runs it, a fast sphere without CCD tunnels
 through the 0.5 m wall between 60 Hz physics steps, on every collider this
 fixture has built. With CCD on, a crossing points at a gap in the tiled mesh
 rather than at discrete-step tunneling. Enabling the override calls
@@ -156,7 +156,7 @@ the sphere results from the log.
 From the repository root:
 
 ```powershell
-./EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_CurtainCollisionValidation
+./milslop/enfusion_addons/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_CurtainCollisionValidation
 ```
 
 The runner starts a game client on this world. The world passes only when both

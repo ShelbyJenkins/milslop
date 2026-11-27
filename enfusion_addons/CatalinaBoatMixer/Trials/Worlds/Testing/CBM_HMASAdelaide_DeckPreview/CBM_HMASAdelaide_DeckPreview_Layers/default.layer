@@ -1,0 +1,80 @@
+SCR_FactionManager CBM_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 600 25 8000
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+SCR_BaseGameMode CBM_GameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ coords 600 25 8000
+}
+SCR_EditorSettingsEntity CBM_PreviewEditorSettings {
+ coords 600 25 8000
+ m_bIsUnlimitedEditorLegal 1
+ m_bOverrideBaseModes 1
+ m_BaseModes 9
+}
+SCR_LoadoutManager CBM_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 600 25 8000
+}
+GenericEntity CBM_DeckSea : "{43D3EDF0599D456D}Prefabs/NS_SeaStateController.et" {
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_rSimulationMaterial "{505CF84D1B4E49EE}Materials/SeaStates/NS_SeaState0_Simulation.emat"
+   m_rSurfaceMaterial "{86AB4FF7DF144010}Materials/SeaStates/NS_SeaState0_Surface.emat"
+   m_bLiveMaterialTuning 1
+   m_iInitialCode 0
+  }
+ }
+ coords 600 25 8000
+}
+Vehicle CBM_Boat : "{F01EBFE86BA845AE}Prefabs/Testing/Helicopters/CBM_HelicopterTestShip.et" {
+ components {
+  CBM_DeckHierarchyBoatDriveComponent "{ADE1A1DE5EA00050}" {
+   m_fCruiseSpeed 20
+   m_fAcceleration 0
+  }
+ }
+ coords 600 1.42 8000
+ {
+  GenericEntity CBM_DeckSpawn : "{9F9A36669A7A4EEA}Prefabs/Spawning/CBM_HMASAdelaide_SpawnArea.et" {
+   coords 6 16.959 -4.926
+   angles 0 -90 -0.611
+  }
+ }
+}
+Vehicle CBM_PreviewJeep : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
+ coords 600 18.336 8000
+ angles 0 -10 0
+}
+Vehicle CBM_PreviewHelicopter : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
+ coords 590.75 17.649 7934
+ angles 0 0.614 0
+}
+GenericEntity CBM_DeckPreview : "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et" {
+ components {
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_bDefaultScenario 1
+   m_aBodies { "CBM_PreviewJeep" "CBM_PreviewHelicopter" }
+   m_aFlownBodies { "CBM_PreviewHelicopter" }
+  }
+  CBM_DeckViewRecorderComponent "{ADE1A1DE5EA00060}" {
+   m_bRecord 0
+   m_iExpectedBodies 2
+  }
+ }
+ coords 600 25 8000
+}
+GenericEntity CBM_DeckArrivals : "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et" {
+ components {
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_eCheck 9
+   m_vHelicopterSpot -9.25 16.23 -66
+   m_vArrivalPoint -6.6 17.2 30
+  }
+  CBM_DeckViewRecorderComponent "{ADE1A1DE5EA00060}" {
+   m_bRecord 0
+  }
+ }
+ coords 600 25 8000
+}
