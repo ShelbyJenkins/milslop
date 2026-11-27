@@ -52,6 +52,7 @@ class MP_PadCrewRecord
 	int m_iSerial;
 	int m_iRequestHandle;
 	int m_iDeferrals;
+	VDEP_ESpawnFailure m_eLastDeferral;
 	bool m_bTerminallyInvalid;
 	bool m_bSeatingComplete;
 	bool m_bPreparationFailed;
@@ -102,6 +103,7 @@ class MP_PadSpawnContext : VDEP_SpawnScenarioContext
 	bool m_bStartEngine;
 	bool m_bNotifySpawned;
 	ref MP_VehicleAreaSlot m_Placement;
+	int m_iClearanceSamplesScanned;
 	ref array<IEntity> m_aBorrowed = {};
 	ref array<ResourceName> m_aPrefabs = {};
 	ResourceName m_rCrewPrefab;
@@ -843,8 +845,17 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 	{
 		MP_PadCrewRecord record = FindRecord(spawnKey);
 		if (!record || record.m_eState != MP_EPadCrewState.REQUESTED) return false;
-		return record.m_iDeferrals > 0 || (record.m_bAreaPlacement && m_SpawnService
-			&& m_SpawnService.IsRequestWaitingForCapacity(record.m_iRequestHandle));
+		if (record.m_bAreaPlacement)
+		{
+			if (m_SpawnService && m_SpawnService.IsRequestWaitingForCapacity(record.m_iRequestHandle))
+				return true;
+			// Round-start callers can release a capacity wait. A search that is
+			// still scanning should keep the racer in normal staging.
+			if (record.m_eLastDeferral == VDEP_ESpawnFailure.SEARCH_BUDGET_EXHAUSTED
+				|| record.m_eLastDeferral == VDEP_ESpawnFailure.NO_VALID_POSITION)
+				return false;
+		}
+		return record.m_iDeferrals > 0;
 	}
 
 	bool IsAreaRequestPending(string spawnKey)
@@ -1954,6 +1965,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		if (state == VDEP_ESpawnRequestState.DEFERRED)
 		{
 			record.m_iDeferrals++;
+			record.m_eLastDeferral = failure;
 			if (reportRequest && result && record.m_iDeferrals <= 2)
 			{
 				PrintFormat(
@@ -2228,7 +2240,13 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 	{
 		if (!world)
 			return false;
-		float terrainY = world.GetSurfaceY(position[0], position[2]);
+		position[1] = world.GetSurfaceY(position[0], position[2]);
+		return TryGetStillWaterAboveTerrain(world, position, waterY);
+	}
+
+	static bool TryGetStillWaterAboveTerrain(BaseWorld world, vector terrainPosition, out float waterY)
+	{
+		float terrainY = terrainPosition[1];
 		if (world.IsOcean() && terrainY < world.GetOceanBaseHeight())
 		{
 			waterY = world.GetOceanBaseHeight();
@@ -2238,7 +2256,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		EWaterSurfaceType waterType;
 		vector waterTransform[4];
 		vector waterExtents;
-		if (!ChimeraWorldUtils.TryGetWaterSurface(world, Vector(position[0], terrainY, position[2]), surface, waterType, waterTransform, waterExtents)
+		if (!ChimeraWorldUtils.TryGetWaterSurface(world, terrainPosition, surface, waterType, waterTransform, waterExtents)
 			|| waterType == EWaterSurfaceType.WST_OCEAN || surface[1] <= terrainY)
 			return false;
 		waterY = surface[1];

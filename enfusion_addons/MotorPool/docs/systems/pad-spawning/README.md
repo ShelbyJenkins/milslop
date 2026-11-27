@@ -280,8 +280,10 @@ Seating and requested engine startup finish asynchronously; wait for `IsPadReady
 Handles cannot be requested again and do not appear in the fixed-pad list.
 
 For partial progress, use `QueueAreaVehicle(areaKey, request, spawnKey)`.
-VoroDeploy commits what fits, logs capacity deferrals and retries overflow.
-The race uses this path. Successful requests invoke `GetOnPadVehicleSpawned`;
+VoroDeploy commits what fits. If a search runs out of time without a fit, it
+continues at the next queue interval with fresh samples. A full sample allotment
+at minimum clearance without a fit triggers the area queue's capacity cooldown.
+Successful requests invoke `GetOnPadVehicleSpawned`;
 strict batches return results directly. `IsWaitingForAreaCapacity` reports
 capacity waits, and `ReleasePadSet` cancels pending requests or clears spawned
 vehicles. Existing inactivity and round cleanup apply while MotorPool owns them.

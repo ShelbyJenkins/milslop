@@ -68,13 +68,13 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 
 	protected MP_VehicleSpawnPolygonEntity m_Polygon;
 	protected vector m_vPlanFrame[4];
+	protected vector m_vSlotMins;
+	protected vector m_vSlotMaxs;
 	protected ref VDEP_PlayAreaPolygon m_Outline;
 	protected ref array<vector> m_aOutlinePoints;
 	protected ref array<ref MP_VehicleAreaSlot> m_aPreviewSlots;
 	protected string m_sPreviewFailure;
 	protected int m_iSearchSequence;
-	// Leading gap passes whose margin kept every sampled box out of the outline. Later runtime searches skip them.
-	protected int m_iUnfitGapPasses;
 
 	bool UsesWaterAt(vector position) { return SpawnsOnWater(); }
 	bool OutlineContains(vector position) { return m_Outline && m_Outline.Contains(position.InvMultiply4(m_vPlanFrame)); }
@@ -94,19 +94,27 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 
 	// Runtime plans are local to the caller. Nothing is registered as an exact
 	// pad or reused from the editor preview or an earlier request.
-	void Plan(array<ref VDEP_SpawnPlacementQuery> queries, array<ref MP_PadCrewRecord> records,
-		out array<ref MP_VehicleAreaSlot> placements)
+	VDEP_ESpawnFailure Plan(array<ref VDEP_SpawnPlacementQuery> queries, array<ref MP_PadCrewRecord> records,
+		out array<ref MP_VehicleAreaSlot> placements, out string reason)
 	{
+		VDEP_SpawnRequest leader = queries[0].m_Request;
 		int sequence;
-		if (queries[0].m_Request.m_iRequestId > 0)
+		if (leader.m_iRequestId > 0)
 		{
 			m_iSearchSequence = (m_iSearchSequence + 1) % 1024;
 			sequence = m_iSearchSequence;
 		}
-		string reason;
-		Search(queries.Count(), queries, records, sequence, placements, reason);
+		MP_PadSpawnContext context = MP_PadSpawnContext.Cast(leader.m_Context);
+		int clearanceSamplesScanned;
+		if (context)
+			clearanceSamplesScanned = context.m_iClearanceSamplesScanned;
+		VDEP_ESpawnFailure failure = Search(queries.Count(), queries, records, sequence,
+			clearanceSamplesScanned, placements, reason);
+		if (context)
+			context.m_iClearanceSamplesScanned = clearanceSamplesScanned;
 		foreach (int index, MP_VehicleAreaSlot placement : placements)
 			queries[index].m_Request.m_ActorProfile.m_bWaterborne = placement.m_bWater;
+		return failure;
 	}
 
 	// A fixed work limit makes startup independent of frame time.
@@ -114,7 +122,8 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 	{
 		if (!ValidateAuthoring(reason)) return false;
 		array<ref MP_VehicleAreaSlot> slots;
-		SearchGap(1, {query}, null, 0, 0, m_Polygon.m_iSearchSamples, 0, slots, reason, MAX_VALIDATION_PLACEMENTS);
+		SearchGap(1, {query}, null, ActorClearance(query), 0, 0, m_Polygon.m_iSearchSamples, 0,
+			slots, reason, MAX_VALIDATION_PLACEMENTS);
 		return !slots.IsEmpty();
 	}
 
@@ -123,9 +132,9 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 		failureReason = "";
 		m_Polygon = null;
 		SCR_EEntitySpawnerSlotType slotType;
-		vector mins, maxs;
 		bool invalidLifetime = m_fVehicleLifetimeSeconds < 0 || m_fVehicleLifetimeSeconds > 604800;
-		if (!GetSlot(slotType, mins, maxs) || maxs[0] <= mins[0] || maxs[2] <= mins[2] || invalidLifetime)
+		if (!GetSlot(slotType, m_vSlotMins, m_vSlotMaxs)
+			|| m_vSlotMaxs[0] <= m_vSlotMins[0] || m_vSlotMaxs[2] <= m_vSlotMins[2] || invalidLifetime)
 		{
 			failureReason = "area_settings_invalid";
 			return false;
@@ -175,90 +184,138 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 		return true;
 	}
 
-	protected void Search(int count, array<ref VDEP_SpawnPlacementQuery> queries, array<ref MP_PadCrewRecord> records,
-		int offset, out array<ref MP_VehicleAreaSlot> placements, out string failureReason)
+	protected VDEP_ESpawnFailure Search(int count, array<ref VDEP_SpawnPlacementQuery> queries,
+		array<ref MP_PadCrewRecord> records, int sequence, inout int clearanceSamplesScanned,
+		out array<ref MP_VehicleAreaSlot> placements, out string failureReason)
 	{
 		placements = {};
 		if (!ValidateAuthoring(failureReason))
-			return;
-		offset *= m_Polygon.m_iSearchSamples;
-		if (!queries) count = m_Polygon.m_iMaximumVehicles;
-		int attempts = 4;
+			return VDEP_ESpawnFailure.INVALID_REQUEST;
+		float actorClearance = PREVIEW_ACTOR_CLEARANCE_M;
+		if (queries)
+			actorClearance = ActorClearance(queries[0]);
+		else
+			count = m_Polygon.m_iMaximumVehicles;
+
+		array<ref MP_VehicleAreaSlot> reservations = {};
+		BuildReservations(records, actorClearance, reservations);
+
 		float gap = m_Polygon.m_fVehicleGap;
-		if (gap == 0) attempts = 1;
+		int attempts = 1;
+		int sampleCount = m_Polygon.m_iSearchSamples;
+		int clearanceSamples = sampleCount;
+		if (gap > 0)
+		{
+			attempts = 4;
+			clearanceSamples = sampleCount / 2;
+		}
+		int clearanceOffset = sequence * sampleCount;
+		int preferredOffset = clearanceOffset + clearanceSamples;
+		int preferredSamples = sampleCount - clearanceSamples;
+		int budgetMs = m_Polygon.m_iSearchBudgetMs;
+		int clearanceBudgetMs = Math.Max(1, budgetMs / 2);
 		int started = System.GetTickCount();
 		for (int attempt = 0; attempt < attempts; attempt++)
 		{
-			int remaining = m_Polygon.m_iSearchBudgetMs - (System.GetTickCount() - started);
-			if (remaining <= 0) break;
-			if (attempt == attempts - 1) gap = 0;
-			if (queries && attempt < m_iUnfitGapPasses)
+			int remainingMs = budgetMs - (System.GetTickCount() - started);
+			int passesLeft = attempts - attempt;
+			int offset = clearanceOffset;
+			int samples = clearanceSamples;
+			int passBudgetMs = remainingMs;
+			if (passesLeft == 1)
 			{
-				gap *= 0.5;
-				continue;
+				gap = 0;
+				passBudgetMs = Math.Max(1, remainingMs);
 			}
+			else
+			{
+				int preferredMs = remainingMs - clearanceBudgetMs;
+				if (preferredMs <= 0)
+					continue;
+				passBudgetMs = Math.Max(1, preferredMs / (passesLeft - 1));
+				offset = preferredOffset;
+				samples = preferredSamples / (passesLeft - 1);
+			}
+
 			array<ref MP_VehicleAreaSlot> candidates;
-			bool outlineFits = SearchGap(count, queries, records, offset, gap, m_Polygon.m_iSearchSamples / attempts,
-				Math.Max(1, remaining / (attempts - attempt)), candidates, failureReason);
-			if (queries && !outlineFits && attempt == m_iUnfitGapPasses && attempt < attempts - 1)
-				m_iUnfitGapPasses++;
+			int scanned = SearchGap(count, queries, reservations, actorClearance, offset, gap, samples,
+				passBudgetMs, candidates, failureReason);
+			if (passesLeft == 1)
+				clearanceSamplesScanned += scanned;
+			else
+			{
+				preferredOffset += scanned;
+				preferredSamples -= scanned;
+			}
 			if (candidates.Count() > placements.Count()) placements = candidates;
 			if (placements.Count() == count) break;
 			gap *= 0.5;
 		}
-		if (!placements.IsEmpty()) failureReason = "";
+		if (!placements.IsEmpty())
+		{
+			clearanceSamplesScanned = 0;
+			failureReason = "";
+			return VDEP_ESpawnFailure.NONE;
+		}
+
+		// Finish one full sample allotment at required clearance before backing
+		// off for capacity. Time-limited attempts contribute to that allotment.
+		int clearanceSampleTarget = sampleCount / attempts;
+		failureReason += string.Format(" clearanceSamples=%1/%2", clearanceSamplesScanned, clearanceSampleTarget);
+		if (clearanceSamplesScanned < clearanceSampleTarget)
+			return VDEP_ESpawnFailure.SEARCH_BUDGET_EXHAUSTED;
+		clearanceSamplesScanned = 0;
+		return VDEP_ESpawnFailure.CAPACITY_EXHAUSTED;
 	}
 
-	// Returns false only after every sample was tried and none fit the outline with this gap.
-	protected bool SearchGap(int count, array<ref VDEP_SpawnPlacementQuery> queries, array<ref MP_PadCrewRecord> records,
-		int offset, float gap, int samples, int budgetMs, out array<ref MP_VehicleAreaSlot> placements, out string failureReason,
-		int placementLimit = int.MAX)
+	protected float ActorClearance(VDEP_SpawnPlacementQuery query)
+	{
+		VDEP_SpawnActorProfile profile = query.m_Request.m_ActorProfile;
+		return profile.m_fRadius + profile.m_fSeparationTolerance * 0.5;
+	}
+
+	// Newly spawned bodies may not be indexed by physics until next frame.
+	protected void BuildReservations(array<ref MP_PadCrewRecord> records, float actorClearance,
+		notnull array<ref MP_VehicleAreaSlot> reservations)
+	{
+		if (!records)
+			return;
+		foreach (MP_PadCrewRecord record : records)
+		{
+			if (!record.m_Vehicle || record.m_Vehicle.IsDeleted())
+				continue;
+			MP_VehicleAreaSlot reservation = new MP_VehicleAreaSlot();
+			record.m_Vehicle.GetWorldTransform(reservation.m_vTransform);
+			GetProjectedBounds(reservation.m_vTransform, record.m_vSlotMins, record.m_vSlotMaxs,
+				actorClearance, reservation.m_vMins, reservation.m_vMaxs);
+			reservations.Insert(reservation);
+		}
+	}
+
+	protected int SearchGap(int count, array<ref VDEP_SpawnPlacementQuery> queries,
+		array<ref MP_VehicleAreaSlot> reservations, float actorClearance,
+		int offset, float gap, int samples, int budgetMs, out array<ref MP_VehicleAreaSlot> placements,
+		out string failureReason, int placementLimit = int.MAX)
 	{
 		int started = System.GetTickCount();
 		placements = {};
 		failureReason = "";
-		SCR_EEntitySpawnerSlotType slotType;
-		vector mins, maxs;
-		GetSlot(slotType, mins, maxs);
-		float actorClearance = PREVIEW_ACTOR_CLEARANCE_M;
-		if (queries)
-		{
-			VDEP_SpawnActorProfile profile = queries[0].m_Request.m_ActorProfile;
-			actorClearance = profile.m_fRadius + profile.m_fSeparationTolerance * 0.5;
-		}
-		// Newly spawned bodies may not be indexed by physics until next frame.
-		array<ref MP_VehicleAreaSlot> reservations = {};
-		if (records)
-		{
-			foreach (MP_PadCrewRecord record : records)
-			{
-				if (System.GetTickCount() - started >= budgetMs) break;
-				if (!record.m_Vehicle || record.m_Vehicle.IsDeleted())
-					continue;
-				MP_VehicleAreaSlot reservation = new MP_VehicleAreaSlot();
-				record.m_Vehicle.GetWorldTransform(reservation.m_vTransform);
-				GetProjectedBounds(reservation.m_vTransform, record.m_vSlotMins, record.m_vSlotMaxs, actorClearance, reservation.m_vMins, reservation.m_vMaxs);
-				ExpandBounds(reservation.m_vMins, reservation.m_vMaxs, gap);
-				reservations.Insert(reservation);
-			}
-		}
+		vector mins = m_vSlotMins;
+		vector maxs = m_vSlotMaxs;
 		int sampled, checked, outlineRejected, queryRejected, surfaceRejected, supportRejected, blocked;
-		bool outlineFits;
 		string queryFailure;
 		// Low-discrepancy samples cover concave outlines without fixed rows.
 		// Change the sequence for each runtime request and trace the world afresh.
 		for (int sampleIndex = 1; sampleIndex <= samples; sampleIndex++)
 		{
-			if (budgetMs > 0 && System.GetTickCount() - started >= budgetMs)
+			if (sampleIndex > 1 && budgetMs > 0 && System.GetTickCount() - started >= budgetMs)
 				break;
 			sampled++;
 			vector position = m_Outline.GetSamplePoint(VDEP_SpawnGeometryComponent.StructuredRadicalInverse(offset + sampleIndex, 2), VDEP_SpawnGeometryComponent.StructuredRadicalInverse(offset + sampleIndex, 3));
 			vector flatMins = position + Vector(mins[0], 0, mins[2]);
 			vector flatMaxs = position + Vector(maxs[0], 0, maxs[2]);
-			ExpandBounds(flatMins, flatMaxs, gap);
-			bool fits = FitsOutline(flatMins, flatMaxs);
-			if (fits) outlineFits = true;
-			if (!fits || OverlapsPlan(flatMins, flatMaxs, placements) || OverlapsPlan(flatMins, flatMaxs, reservations))
+			if (!FitsOutline(flatMins, flatMaxs, gap) || OverlapsPlan(flatMins, flatMaxs, placements, gap)
+				|| OverlapsPlan(flatMins, flatMaxs, reservations, gap))
 			{
 				outlineRejected++;
 				continue;
@@ -271,11 +328,12 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 				if (checked++ == placementLimit)
 				{
 					failureReason = string.Format("could not confirm a slot in %1 placement checks. Narrow the polygon to a clear area.", placementLimit);
-					return true;
+					return sampled;
 				}
 				// Each request keeps the selected surface for VoroDeploy's final recheck.
-				queries[placements.Count()].m_Request.m_ActorProfile.m_bWaterborne = candidate.m_bWater;
-				if (!queries[placements.Count()].Resolve(worldPosition, m_vPlanFrame[2], candidate.m_Result))
+				VDEP_SpawnPlacementQuery query = queries[placements.Count()];
+				query.m_Request.m_ActorProfile.m_bWaterborne = candidate.m_bWater;
+				if (!query.m_Geometry.ResolvePlacementCandidate(query, worldPosition, m_vPlanFrame[2], candidate.m_Result))
 				{
 					queryRejected++;
 					if (candidate.m_Result) queryFailure = candidate.m_Result.m_sDetail;
@@ -288,17 +346,17 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 				surfaceRejected++;
 				continue;
 			}
+			GetProjectedBounds(candidate.m_vTransform, mins, maxs, actorClearance, candidate.m_vMins, candidate.m_vMaxs);
+			if (!FitsOutline(candidate.m_vMins, candidate.m_vMaxs, gap)
+				|| OverlapsPlan(candidate.m_vMins, candidate.m_vMaxs, placements, gap)
+				|| OverlapsPlan(candidate.m_vMins, candidate.m_vMaxs, reservations, gap))
+			{
+				outlineRejected++;
+				continue;
+			}
 			if (!HasGroundSupport(candidate.m_vTransform, mins, maxs))
 			{
 				supportRejected++;
-				continue;
-			}
-			GetProjectedBounds(candidate.m_vTransform, mins, maxs, actorClearance, candidate.m_vMins, candidate.m_vMaxs);
-			ExpandBounds(candidate.m_vMins, candidate.m_vMaxs, gap);
-			if (!FitsOutline(candidate.m_vMins, candidate.m_vMaxs) || OverlapsPlan(candidate.m_vMins, candidate.m_vMaxs, placements)
-				|| OverlapsPlan(candidate.m_vMins, candidate.m_vMaxs, reservations))
-			{
-				outlineRejected++;
 				continue;
 			}
 			if (!IsWorldClear(candidate.m_vTransform, mins, maxs, queries != null, gap))
@@ -314,7 +372,7 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 			failureReason = string.Format("searched=%1/%2 elapsedMs=%3/%4 outlineOrSpacing=%5 spawnRules=%6 surface=%7 groundSupport=%8 obstacles=%9",
 				sampled, samples, System.GetTickCount() - started, budgetMs,
 				outlineRejected, queryRejected, surfaceRejected, supportRejected, blocked) + " lastSpawnFailure=" + queryFailure;
-		return outlineFits || sampled < samples;
+		return sampled;
 	}
 
 	// Loaded scenery and current dynamic bodies both block runtime placement.
@@ -393,19 +451,21 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 		projectedMaxs[2] = Math.Max(projectedMaxs[2], origin[2] + actorClearance);
 	}
 
-	protected bool OverlapsPlan(vector mins, vector maxs, array<ref MP_VehicleAreaSlot> slots)
+	protected bool OverlapsPlan(vector mins, vector maxs, array<ref MP_VehicleAreaSlot> slots, float gap)
 	{
+		if (!slots) return false;
 		foreach (MP_VehicleAreaSlot slot : slots)
 		{
-			if (mins[0] < slot.m_vMaxs[0] && maxs[0] > slot.m_vMins[0]
-				&& mins[2] < slot.m_vMaxs[2] && maxs[2] > slot.m_vMins[2])
+			if (mins[0] < slot.m_vMaxs[0] + gap && maxs[0] > slot.m_vMins[0] - gap
+				&& mins[2] < slot.m_vMaxs[2] + gap && maxs[2] > slot.m_vMins[2] - gap)
 				return true;
 		}
 		return false;
 	}
 
-	protected bool FitsOutline(vector mins, vector maxs)
+	protected bool FitsOutline(vector mins, vector maxs, float gap)
 	{
+		ExpandBounds(mins, maxs, gap);
 		for (int corner = 0; corner < 4; corner++)
 		{
 			vector point = GetFootprintPoint(corner, mins, maxs);
@@ -537,7 +597,8 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 		m_fPreviewAge += timeSlice;
 		if (!m_aPreviewSlots || m_fPreviewAge >= 2)
 		{
-			Search(0, null, null, 0, m_aPreviewSlots, m_sPreviewFailure);
+			int clearanceSamplesScanned;
+			Search(0, null, null, 0, clearanceSamplesScanned, m_aPreviewSlots, m_sPreviewFailure);
 			m_fPreviewAge = 0;
 		}
 		SCR_EEntitySpawnerSlotType slotType;
@@ -600,8 +661,12 @@ class MP_GroundSpawnAreaEntity : MP_VehicleSpawnAreaEntity
 			for (int z = 0; z <= along; z++)
 			{
 				vector point = Vector(Math.Lerp(mins[0], maxs[0], x * 1.0 / across), 0, Math.Lerp(mins[2], maxs[2], z * 1.0 / along)).Multiply4(transform);
+				float terrainY = world.GetSurfaceY(point[0], point[2]);
+				if (Math.AbsFloat(terrainY - point[1]) > m_Polygon.GetGroundTolerance())
+					return false;
+				point[1] = terrainY;
 				float waterY;
-				if (MP_PadVehicleSpawnComponent.TryGetStillWaterY(world, point, waterY) || Math.AbsFloat(world.GetSurfaceY(point[0], point[2]) - point[1]) > m_Polygon.GetGroundTolerance())
+				if (MP_PadVehicleSpawnComponent.TryGetStillWaterAboveTerrain(world, point, waterY))
 					return false;
 			}
 		}

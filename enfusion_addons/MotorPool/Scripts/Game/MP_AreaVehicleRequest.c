@@ -26,14 +26,22 @@ class MP_AreaPlacementProvider : VDEP_SpawnPlacementProvider
 
 	override void Plan(array<ref VDEP_SpawnPlacementQuery> queries, out array<ref VDEP_SpawnResult> results)
 	{
+		string detail;
+		PlanWithFailure(queries, results, detail);
+	}
+
+	override VDEP_ESpawnFailure PlanWithFailure(array<ref VDEP_SpawnPlacementQuery> queries,
+		out array<ref VDEP_SpawnResult> results, out string detail)
+	{
 		results = {};
 		array<ref MP_VehicleAreaSlot> placements;
-		m_Area.Plan(queries, m_aRecords, placements);
+		VDEP_ESpawnFailure failure = m_Area.Plan(queries, m_aRecords, placements, detail);
 		foreach (int index, MP_VehicleAreaSlot placement : placements)
 		{
 			MP_PadSpawnContext context = MP_PadSpawnContext.Cast(queries[index].m_Request.m_Context);
 			context.m_Placement = placement;
 			results.Insert(placement.m_Result);
 		}
+		return failure;
 	}
 }

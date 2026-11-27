@@ -399,7 +399,13 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 				found = plan.m_aMembers.Count();
 			reason = string.Format("batch_does_not_fit_found_%1_requested_%2", found, requests.Count());
 			if (planningFailure)
-				reason = planningFailure.m_sDetail;
+			{
+				if (planningFailure.m_eFailure == VDEP_ESpawnFailure.SEARCH_BUDGET_EXHAUSTED
+					|| planningFailure.m_eFailure == VDEP_ESpawnFailure.CAPACITY_EXHAUSTED)
+					reason += " " + planningFailure.m_sDetail;
+				else
+					reason = planningFailure.m_sDetail;
+			}
 			if (found == requests.Count())
 			{
 				MaterializeBatchPlan(plan, GetTimeMs());
@@ -2002,11 +2008,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			VDEP_SpawnBatchPlanningFailure placementFailure;
 			if (TryBuildPlacementPlan(readyRecords, placementPlan, placementFailure))
 				MaterializeBatchPlan(placementPlan, now);
-			else if (placementFailure)
-				HandleBatchPlanningFailure(scope, placementFailure, now);
 			else
-				DeferTeamForCapacity(leader, VDEP_SpawnResult.CreateFailure(leader.m_Request,
-					VDEP_ESpawnFailure.CAPACITY_EXHAUSTED, "placement_area_full"), now);
+				HandleBatchPlanningFailure(scope, placementFailure, now);
 			return;
 		}
 		VDEP_SpawnBatchPolicy policy = GetBatchPolicy(scope, leader.m_Request);
@@ -2640,7 +2643,11 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			VDEP_SpawnRequest request = record.m_Request;
 			if (!scope || !scope.m_bActive || request.m_sArenaKey != leader.m_sArenaKey
 				|| request.m_iSessionId != leader.m_iSessionId || request.m_PlacementProvider != leader.m_PlacementProvider)
+			{
+				failure = VDEP_SpawnBatchPlanningFailure.ForRoute(records[0],
+					VDEP_ESpawnFailure.INVALID_REQUEST, "placement_batch_scope_mismatch");
 				return false;
+			}
 			VDEP_SpawnPlacementQuery query = new VDEP_SpawnPlacementQuery();
 			query.m_Request = request;
 			query.m_Geometry = m_Geometry;
@@ -2664,14 +2671,28 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			queries.Insert(query);
 		}
 		array<ref VDEP_SpawnResult> results;
-		leader.m_PlacementProvider.Plan(queries, results);
-		if (!results || results.IsEmpty() || results.Count() > records.Count())
+		string detail;
+		VDEP_ESpawnFailure providerFailure = leader.m_PlacementProvider.PlanWithFailure(queries, results, detail);
+		if (providerFailure != VDEP_ESpawnFailure.NONE)
+		{
+			failure = VDEP_SpawnBatchPlanningFailure.ForRoute(records[0], providerFailure, detail);
 			return false;
+		}
+		if (!results || results.IsEmpty() || results.Count() > records.Count())
+		{
+			failure = VDEP_SpawnBatchPlanningFailure.ForRoute(records[0],
+				VDEP_ESpawnFailure.INVALID_REQUEST, "placement_provider_returned_invalid_plan");
+			return false;
+		}
 		VDEP_SpawnBatchPlan candidate = new VDEP_SpawnBatchPlan();
 		foreach (int index, VDEP_SpawnResult result : results)
 		{
 			if (!result)
+			{
+				failure = VDEP_SpawnBatchPlanningFailure.ForRoute(records[0],
+					VDEP_ESpawnFailure.INVALID_REQUEST, "placement_provider_returned_invalid_plan");
 				return false;
+			}
 			VDEP_SpawnPlacementQuery query = queries[index];
 			foreach (int otherIndex, VDEP_SpawnResult other : results)
 			{
@@ -2683,7 +2704,13 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			}
 			VDEP_SpawnResult refreshed;
 			if (!query.Resolve(result.m_vPosition, result.m_vFacingDirection, refreshed))
+			{
+				if (!candidate.m_aMembers.IsEmpty())
+					break;
+				failure = VDEP_SpawnBatchPlanningFailure.ForRoute(records[0],
+					VDEP_ESpawnFailure.NO_VALID_POSITION, "placement_candidate_rejected:" + refreshed.m_sDetail);
 				return false;
+			}
 			VDEP_SpawnBatchMemberPlan member = new VDEP_SpawnBatchMemberPlan();
 			member.m_Record = records[index];
 			member.m_AreaQuery = query.m_Area;
@@ -2989,6 +3016,20 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			planningFailure.m_eFailure,
 			planningFailure.m_sDetail
 		);
+		if (record.m_Request.m_PlacementProvider)
+		{
+			if (planningFailure.m_eFailure == VDEP_ESpawnFailure.CAPACITY_EXHAUSTED)
+			{
+				DeferTeamForCapacity(record, result, now);
+				return;
+			}
+			if (planningFailure.m_eFailure == VDEP_ESpawnFailure.SEARCH_BUDGET_EXHAUSTED
+				|| planningFailure.m_eFailure == VDEP_ESpawnFailure.NO_VALID_POSITION)
+			{
+				DeferRequest(record, now + GetMinimumAttemptIntervalMs(), result);
+				return;
+			}
+		}
 		if (planningFailure.m_eFailure == VDEP_ESpawnFailure.SEARCH_BUDGET_EXHAUSTED)
 		{
 			// Not a spatial verdict: the pass ran out of planning work units. A

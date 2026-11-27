@@ -288,6 +288,18 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		return resolved;
 	}
 
+	bool ResolvePlacementCandidate(VDEP_SpawnPlacementQuery query, vector position,
+		vector facing, out VDEP_SpawnResult result)
+	{
+		// The provider still has its own footprint checks to do. The service
+		// reports the selected positions when it revalidates the plan.
+		bool logQueries = m_bLogQueries;
+		m_bLogQueries = false;
+		bool resolved = query.Resolve(position, facing, result);
+		m_bLogQueries = logQueries;
+		return resolved;
+	}
+
 	protected bool ResolveExactSpawnPositionInternal(
 		VDEP_SpawnRequest request,
 		VDEP_SpawnParticipantSnapshot participants,
