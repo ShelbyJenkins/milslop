@@ -219,7 +219,7 @@ extension; above grip, the endpoint slides. Damping alone may creep. Both K/C
 zero remove rode force while destruction/retrieval still work. Shallow/deep drops
 retain the same Surface Slack.
 
-Use the Catalina anchor check (`EnfusionMods/CatalinaBoatMixer/docs/checks.md`) for sustained
+Use the Catalina anchor check (`ArmaAssets/CatalinaBoatMixer/docs/checks.md`) for sustained
 full-throttle holds and native moving catches. Repeat late join, owner transfer
 and rapid redeploy. Incomplete snapshots must not reuse prior deployments.
 Dragging, damage and breaks remain server decisions; Manual, Fastener, dynamic

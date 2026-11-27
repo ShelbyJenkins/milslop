@@ -176,7 +176,7 @@ Use the owning project's launcher and reconnect after source changes.
   particle simulation after a rendered frame. Initial underwater samples do not replay it.
 - Quiet winch: check bank gain, listener distance, normalized falloff and dynamic
   gain input. Avoid applying native attenuation a second time; see
-  CBM audio (`EnfusionMods/CatalinaBoatMixer/docs/sound.md`).
+  CBM audio (`ArmaAssets/CatalinaBoatMixer/docs/sound.md`).
 - Missing immediate snap cue: observe several frames and check resource resolution,
   client receipt, moving mouth position and water clearance. A valid audio handle
   alone does not establish playback; IsAudible returns listener distance.

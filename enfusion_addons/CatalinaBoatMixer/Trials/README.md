@@ -7,7 +7,7 @@ and test prefabs. It depends on CBM Core and Montique.
 `CBM_DEVELOPMENT` enables the instrumented checks while this project is loaded.
 
 The Workbench launchers live in [tools](tools). The check and tuning runners
-live in the private repository under `EnfusionMods/CatalinaBoatMixer/tools`. The launchers use the
+live in the private repository under `ArmaAssets/CatalinaBoatMixer/tools`. The launchers use the
 [world manifest](../../tools/world-addons/CatalinaBoatMixerPublicTrials.json) to load
 Adelaide for its worlds. When opening a world directly in Workbench, load
 Adelaide for the worlds listed in the manifest.

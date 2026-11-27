@@ -401,7 +401,7 @@ Requests containing player bodies still seat those players normally.
 
 Ordinary ground and water pads also work beneath CBM boats. Their points,
 clearance checks and departure tracking follow the ship; CBM supplies deck
-support and motion handover. See ship motorpool points (`EnfusionMods/CatalinaBoatMixer/docs/flight-deck.md`)
+support and motion handover. See ship motorpool points (`ArmaAssets/CatalinaBoatMixer/docs/flight-deck.md`)
 for solid-deck and wet-dock authoring.
 
 The test project's [MP_PadVehicleSpawn](../../../TestContent/Worlds/Testing/MP_PadVehicleSpawn/README.md)

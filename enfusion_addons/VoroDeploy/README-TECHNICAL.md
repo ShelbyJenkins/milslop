@@ -242,7 +242,7 @@ CBM deck linking before possession. Terrain-navmesh requirements reject ship
 placements. A region open to bots permits normal AI, which can leave moving decks;
 deck navigation rebuilds after stopping. See the
 Mil Slop example (`EnfusionMods/MilSlopEveron/TestContent/Worlds/Testing/MS_ShipSpawns/README.md`) and
-standalone CBM prefabs (`EnfusionMods/CatalinaBoatMixer/docs/boat-runtime.md`).
+standalone CBM prefabs (`ArmaAssets/CatalinaBoatMixer/docs/boat-runtime.md`).
 
 ## Integrate the service
 

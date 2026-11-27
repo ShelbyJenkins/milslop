@@ -51,5 +51,4 @@ single-actor lab. Stop and restart Play after death to restore the saved scene
 and the same edited character. This is a local Workbench authoring scene, not
 a multiplayer spawning scenario.
 
-The tuning-world validation record is in the private repository under
-`EnfusionMods/LocalizedLowGravity/docs/validation.md`.
+See the [tuning-world validation record](../../docs/validation.md#llg-09-editable-native-character).

@@ -98,7 +98,7 @@ The fixtures use modest drop heights; they are not a high-speed collision or
 continuous-collision-detection test.
 
 Check preview updates, duplication, save/reload, entry/exit and disabled areas
-in Workbench. Review LLG-10 (`EnfusionMods/LocalizedLowGravity/docs/validation.md`) for
+in Workbench. Review [LLG-10](validation.md#llg-10-sphere-prefab-authoring) for
 the current acceptance limits. Trigger discovery is periodic, not query-free;
 very fast complete crossings can be missed. Hosted multiplayer and streamed
 or runtime-spawned area lifecycle remain unaccepted. See

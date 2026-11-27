@@ -1,3 +1,4 @@
 *.rdb
 __pycache__/
 /enfusion_addons/NobodysSea/Trials/tools/ocean-hosts.local.json
+/enfusion_addons/RainbowVeil/Scripts/WorkbenchGame/EnfusionMCP/
