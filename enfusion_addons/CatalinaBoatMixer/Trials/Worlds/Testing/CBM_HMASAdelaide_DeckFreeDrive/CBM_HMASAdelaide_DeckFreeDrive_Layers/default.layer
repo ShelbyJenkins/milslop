@@ -1,0 +1,27 @@
+GenericEntity CBM_DeckDrive : "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et" {
+ components {
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_bDefaultScenario 1
+   m_eCheck 1
+   m_vAboardMin -20 12.4018 -130
+   m_vAboardMax 20 37.4018 130
+   m_sOceanMaterial "{824449EC2DE478DD}Terrains/Common/Water/Ocean/Simulation/oceanSimIsland.emat"
+  }
+  CBM_DeckViewRecorderComponent "{ADE1A1DE5EA00060}" {
+   m_bRecord 0
+  }
+ }
+ coords 600 25 8000
+}
+GenericEntity CBM_DeckHold : "{CBDF000000000002}Prefabs/Testing/CBM_AdelaideDeckTest.et" {
+ components {
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_eCheck 2
+   m_sOceanMaterial "{824449EC2DE478DD}Terrains/Common/Water/Ocean/Simulation/oceanSimIsland.emat"
+  }
+  CBM_DeckViewRecorderComponent "{ADE1A1DE5EA00060}" {
+   m_bRecord 0
+  }
+ }
+ coords 600 25 8000
+}
