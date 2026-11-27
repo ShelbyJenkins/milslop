@@ -1,0 +1,99 @@
+[
+  {
+    "Name": "RV_GeometryValidation",
+    "OnServer": true,
+    "DeadlineSeconds": 180,
+    "VerdictLines": [
+      "RV_TEST event=geometry_complete passed=\\d+ failed=0\\b",
+      "RV_AUTHORING_TEST event=complete passed=\\d+ failed=0\\b",
+      "RV_VEIL_TEST event=complete passed=\\d+ failed=0\\b",
+      "RV_MEMBERSHIP_TEST event=complete passed=\\d+ failed=0\\b",
+      "RV_TEST event=zone_registry_complete passed=\\d+ failed=0\\b"
+    ],
+    "FailureLines": "RV_(TEST|AUTHORING_TEST|VEIL_TEST|MEMBERSHIP_TEST) event=\\w*complete passed=\\d+ failed=[1-9]|RV_TEST event=zone_registry_skipped",
+    "ReportLines": "event=\\w*complete passed="
+  },
+  {
+    "Name": "RV_ZoneMembershipRegression",
+    "OnServer": true,
+    "DeadlineSeconds": 120,
+    "VerdictLines": [
+      "RV_MEMBERSHIP_REGRESSION event=complete passed=\\d+ failed=0\\b"
+    ],
+    "FailureLines": "RV_MEMBERSHIP_REGRESSION event=complete passed=\\d+ failed=[1-9]",
+    "ReportLines": "RV_MEMBERSHIP_REGRESSION"
+  },
+  {
+    "Name": "RV_CurtainSmokeIntegrationValidation",
+    "OnServer": true,
+    "DeadlineSeconds": 420,
+    "VerdictLines": [
+      "RV_CURTAIN_SMOKE_IT event=started scope=headless_suppression",
+      "RV_CURTAIN_SMOKE_IT event=complete result=pass"
+    ],
+    "FailureLines": "RV_CURTAIN_SMOKE_IT event=(case_fail|complete result=fail)",
+    "ReportLines": "RV_CURTAIN_SMOKE_IT event=(started|complete)",
+    "ConnectedClient": {
+      "ReportLines": "RV_CURTAIN_SMOKE_IT event=(started|complete)",
+      "FailureLines": "RV_CURTAIN_SMOKE_IT event=(case_fail|complete result=fail)",
+      "VerdictLines": [
+        "RV_CURTAIN_SMOKE_IT event=started scope=assembled_runtime",
+        "RV_CURTAIN_SMOKE_IT event=complete result=pass"
+      ]
+    }
+  },
+  {
+    "Name": "RV_CurtainCollisionValidation",
+    "OnServer": false,
+    "AlsoOnServer": true,
+    "DeadlineSeconds": 300,
+    "VerdictLines": [
+      "RV_COLLISION_TEST event=complete status=PASS",
+      "RV_GAMEPLAY_COLLISION event=complete status=PASS"
+    ],
+    "FailureLines": "RV_(COLLISION_TEST|GAMEPLAY_COLLISION) event=complete status=(FAIL|ERROR)",
+    "ReportLines": "RV_(COLLISION_TEST|GAMEPLAY_COLLISION) event=complete"
+  },
+  {
+    "Name": "RV_StraightWallPhysicsExperiment",
+    "OnServer": false,
+    "AlsoOnServer": true,
+    "DeadlineSeconds": 180,
+    "VerdictLines": [
+      "RV_WALL_PHYSICS event=complete"
+    ],
+    "FailureLines": "RV_WALL_PHYSICS event=failed",
+    "ReportLines": "RV_WALL_DEATH|RV_WALL_PHYSICS event=(wreck_|complete)"
+  },
+  {
+    "Name": "RV_StraightWallRainbowValidation",
+    "OnServer": false,
+    "DeadlineSeconds": 240,
+    "VerdictLines": [
+      "RV_WALL_RGB event=complete result=pass"
+    ],
+    "FailureLines": "RV_WALL_RGB event=failed",
+    "ReportLines": "RV_WALL_RGB|RV_CURTAIN_SMOKE event=rainbow_(layout|ring_selected|cycle_undersampled)"
+  },
+  {
+    "Name": "RV_StraightWallTerrainValidation",
+    "OnServer": false,
+    "AlsoOnServer": true,
+    "DeadlineSeconds": 240,
+    "VerdictLines": [
+      "RV_TRAVEL_TEST event=complete result=pass"
+    ],
+    "FailureLines": "RV_TRAVEL_TEST event=failed",
+    "ReportLines": "RV_TRAVEL_TEST"
+  },
+  {
+    "Name": "RV_TornadoTest",
+    "OnServer": true,
+    "DeadlineSeconds": 420,
+    "VerdictLines": [
+      "RV_TORNADO_TEST event=complete status=PASS"
+    ],
+    "FailureLines": "RV_TORNADO_TEST event=(complete status=(FAIL|ERROR)|skipped)",
+    "ReportLines": "RV_TORNADO_TEST event=(started|summary|range|complete)"
+  }
+]

@@ -307,16 +307,12 @@ The straight-wall [ball](Worlds/Testing/RV_StraightWallLiftExperiment/README.md)
 [player](Worlds/Testing/RV_StraightWallPlayerLiftExperiment/README.md),
 [water](Worlds/Testing/RV_StraightWallWaterLiftExperiment/README.md) and
 [vehicle](Worlds/Testing/RV_StraightWallVehicleLiftExperiment/README.md) trials
-provide hands-on force and control checks. The repository's
-`EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1` runs
-the eight pass/fail worlds unattended. With no arguments it runs all eight in
-sequence, and `-World` selects one or more by name. It prints one
-`RV_VALIDATION` line per run, two for `RV_CurtainSmokeIntegrationValidation`,
-and exits nonzero unless every run passed.
-It fails a run on any `SCRIPT (E)` line except those the fixture provokes on
-purpose, which its world table lists. The game client is
-`ArmaReforgerSteamDiag.exe` and the dedicated server is
-`ArmaReforgerServerDiag.exe`.
+provide hands-on force and control checks. In the private repository,
+`Run-Validation.cmd` runs the seven regular worlds. The add-on's
+`tools/Invoke-RVValidation.ps1` accepts `-World` to select worlds by name.
+The runner checks each fixture's completion and failure markers.
+`Run-CurtainSmokeValidation.cmd` runs the Rainbow Veil and Tasty Wax
+integration explicitly and prints a verdict for each peer.
 
 - `RV_Authoring`, hands-on: the default world for editing and reviewing
   settings, rules and presentation, including particle appearance, which no
@@ -324,7 +320,7 @@ purpose, which its world table lists. The game client is
 - `RV_VehicleEffectsTest`, hands-on: drives a stock car and helicopter across
   a straight boundary ramp to review the vehicle effects rule.
 - `RV_GeometryValidation`, pass/fail, dedicated server, run by
-  `EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1`. It passes when five lines each report
+  `tools/Invoke-RVValidation.ps1`. It passes when five lines each report
   `failed=0`: `RV_TEST event=geometry_complete`,
   `RV_AUTHORING_TEST event=complete`, `RV_VEIL_TEST event=complete`,
   `RV_MEMBERSHIP_TEST event=complete` and
@@ -334,12 +330,12 @@ purpose, which its world table lists. The game client is
   `event=zone_select_failed` for `missing` or `registry_duplicate` are
   expected.
 - `RV_ZoneMembershipRegression`, pass/fail, dedicated server, run by
-  `EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1`. It always runs all ten cases and passes on
+  `tools/Invoke-RVValidation.ps1`. It always runs all ten cases and passes on
   `RV_MEMBERSHIP_REGRESSION event=complete` with `failed=0`. Its two
   `SCRIPT (E)` lines reporting
   `RV_PLAY_ZONE event=snapshot_rejected reason=source_invalid` are expected.
-- `RV_CurtainSmokeIntegrationValidation`, pass/fail, run twice by
-  `EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1`: in the game client for the
+- `RV_CurtainSmokeIntegrationValidation`, pass/fail, run by
+  `Run-CurtainSmokeValidation.cmd` with a connected client for the
   `assembled_runtime` scope, which needs a player controller, and on the
   dedicated server for the `headless_suppression` scope. Each run passes on
   `RV_CURTAIN_SMOKE_IT event=complete result=pass`. It does not assert
@@ -348,23 +344,23 @@ purpose, which its world table lists. The game client is
   `reason=missing_particle_effect` and `rainbow_master_unavailable` are
   expected.
 - `RV_CurtainCollisionValidation`, pass/fail, game client, run by
-  `EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1`. It passes only when both
+  `tools/Invoke-RVValidation.ps1`. It passes only when both
   `RV_COLLISION_TEST event=complete status=PASS`, for sphere throws at the
   production tiled mesh, and `RV_GAMEPLAY_COLLISION event=complete status=PASS`,
   for a stock rifleman and M998 Humvee, are logged.
 - `RV_StraightWallPhysicsExperiment`, pass/fail, game client, run by
-  `EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1`; without `-Seat` the fixture also runs on a
+  `tools/Invoke-RVValidation.ps1`; without `-Seat` the fixture also runs on a
   dedicated server. It passes on `RV_WALL_PHYSICS event=complete`. The runner
   passes `-Seat driver|passenger` and `-WreckLifecycle` through.
 - `RV_StraightWallRainbowValidation`, pass/fail, game client, run by
-  `EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1`. It passes on
+  `tools/Invoke-RVValidation.ps1`. It passes on
   `RV_WALL_RGB event=complete result=pass`.
 - `RV_StraightWallTerrainValidation`, pass/fail, game client, run by
-  `EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1`. It passes on
+  `tools/Invoke-RVValidation.ps1`. It passes on
   `RV_TRAVEL_TEST event=complete result=pass`. The runner passes `-Quick`
   through.
 - `RV_TornadoTest`, pass/fail, dedicated server, run by
-  `EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1` with an observe window of about 200 s. It
+  `tools/Invoke-RVValidation.ps1` with an observe window of about 200 s. It
   passes on `RV_TORNADO_TEST event=complete status=PASS`.
 
 Everon performance of the moving straight, static straight and static closed
@@ -441,8 +437,8 @@ work, see the [RainbowVeil follow-up ledger](docs/OUTSTANDING_AND_DEFERRED.md).
 
 ## Release gate
 
-Run `Run-Validation.cmd` from Mil Slop's RainbowVeil tools (`EnfusionMods/RainbowVeil/tools`).
-Every run prints `result=pass` on success. See [validation](docs/validation.md)
+Run `Run-Validation.cmd` and `Run-CurtainSmokeValidation.cmd` from
+the private repository's `EnfusionMods/RainbowVeil/tools`. See [validation](docs/validation.md)
 for the other checks and [asset credits](NOTICE.md) for the bundled audio.
 
 # Chromatic palette ownership

@@ -47,7 +47,7 @@ ones to watch when the membership layer changes:
 From the repository root:
 
 ```powershell
-./EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_ZoneMembershipRegression
+./milslop/enfusion_addons/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_ZoneMembershipRegression
 ```
 
 The runner starts the dedicated server on this world and passes the world on:

@@ -34,7 +34,7 @@ third S105 at Z=165 stays outside the sweep.
 Run from the repository root in PowerShell:
 
 ```powershell
-./EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_StraightWallPhysicsExperiment
+./milslop/enfusion_addons/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_StraightWallPhysicsExperiment
 ```
 
 The runner uses a fresh temporary profile outside the checkout and stops only
