@@ -1935,10 +1935,10 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 					ReleasePadSet(record.m_sPadKey);
 					return;
 				}
+				bool gridStart = m_bVehiclesHeld && !record.m_bWaterPad && request.m_eTiming == VDEP_ESpawnTiming.ROUND_START;
 				if (record.m_bStartEngine && record.m_bSeatingComplete)
-					RequestEngineStart(record.m_Vehicle, m_bVehiclesHeld && !record.m_bWaterPad
-						&& request.m_eTiming == VDEP_ESpawnTiming.ROUND_START);
-				GetGame().GetCallqueue().CallLater(ConfirmSpawn, ENGINE_RETRY_MS, false, record.m_sPadKey, record.m_iSerial, 1);
+					RequestEngineStart(record.m_Vehicle, gridStart);
+				GetGame().GetCallqueue().CallLater(ConfirmSpawn, ENGINE_RETRY_MS, false, record.m_sPadKey, record.m_iSerial, 1, gridStart);
 			}
 			return;
 		}
@@ -2989,7 +2989,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		}
 	}
 
-	protected void ConfirmSpawn(string padKey, int serial, int attempt)
+	protected void ConfirmSpawn(string padKey, int serial, int attempt, bool gridStart = false)
 	{
 		if (!m_bRunning)
 			return;
@@ -3059,14 +3059,15 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		// The engine starts only once every occupant is seated, as in Roadblock
 		// Runners, and a running engine only needs time for its rotors to spin up.
 		if (record.m_bStartEngine && seated && !engineOn && record.m_PadEntity.GetSpawnMode() == MP_EVehicleSpawnMode.GROUND)
-			RequestEngineStart(record.m_Vehicle, attempt >= ENGINE_POLITE_ATTEMPTS);
+			RequestEngineStart(record.m_Vehicle, (gridStart && m_bVehiclesHeld) || attempt >= ENGINE_POLITE_ATTEMPTS);
 		GetGame().GetCallqueue().CallLater(
 			ConfirmSpawn,
 			ENGINE_RETRY_MS,
 			false,
 			padKey,
 			serial,
-			attempt + 1
+			attempt + 1,
+			gridStart
 		);
 	}
 
