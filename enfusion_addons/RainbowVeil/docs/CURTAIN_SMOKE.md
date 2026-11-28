@@ -43,11 +43,14 @@ rate, lifetime and velocity.
 
 ## Placement and fitting
 
-Each effect selects the resolved inner or outer wall path. **Bottom of Wall**
+Each effect selects the resolved inner or outer wall path. Regular entries
+can also select **Moving Wall** in a path zone. **Bottom of Wall**
 uses the higher of terrain and the water surface at the path, with nominal sea
 level for oceans. **Top of Wall** uses the resolved solid wall top. RGB offsets
 are local X along the tangent, Y up and Z inward. Regular entries have vertical
-and inward offsets. Horizontal offsets keep the height sampled at the path.
+and inward offsets. On **Moving Wall**, a positive horizontal offset puts the
+emitter ahead of the wall and **Bottom of Wall** samples terrain or water at
+the emitter position.
 
 Regular entries with the same wall and **Occurrence Distance** share a root.
 Each child uses its own offset and activation distance check. Spacing carries

@@ -10,6 +10,7 @@ class MS_TRexComponentClass : SCR_MeleeComponentClass {}
 class MS_TRexComponent : SCR_MeleeComponent
 {
 	protected static const float BITE_SEARCH_INTERVAL = 0.1;
+	protected static const float GUARD_SEARCH_INTERVAL_MS = 250;
 	// The legs and body a vehicle can meet, in the T-Rex's frame.
 	protected static const vector BODY_MIN = "-1 0 -1.5";
 	protected static const vector BODY_MAX = "1 3.9 2.4";
@@ -70,6 +71,9 @@ class MS_TRexComponent : SCR_MeleeComponent
 	[Attribute("4", UIWidgets.EditBox, "Speed at which a vehicle and the T-Rex's legs or body must meet for the vehicle to be knocked away, in metres per second.", "0 inf", category: "T-Rex")]
 	protected float m_fKnockSpeed;
 
+	[Attribute("0", UIWidgets.EditBox, "Distance in metres from the spawn point that the guard behavior tree can chase enemies and beach party guests. Zero disables guarding.", "0 inf", category: "T-Rex")]
+	protected float m_fGuardRadius;
+
 	protected CharacterControllerComponent m_Controller;
 	protected Faction m_Faction;
 	protected TNodeId m_LeftHip;
@@ -81,6 +85,9 @@ class MS_TRexComponent : SCR_MeleeComponent
 	protected float m_fBiteSearchTimer;
 	protected int m_iMouthStains;
 	protected ChimeraCharacter m_BiteTarget;
+	protected ChimeraCharacter m_GuardTarget;
+	protected vector m_vGuardHome;
+	protected float m_fNextGuardSearch;
 	protected vector m_vLastPosition;
 	protected ref array<ChimeraCharacter> m_aNearby = {};
 	protected ref array<Vehicle> m_aNearbyVehicles = {};
@@ -109,6 +116,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 		m_EffectParams.TransformMode = ETransformMode.WORLD;
 		m_EffectParams.UseFrameEvent = true;
 		m_vLastPosition = owner.GetOrigin();
+		m_vGuardHome = m_vLastPosition;
 		SetEventMask(owner, EntityEvent.FRAME);
 		if (!Replication.IsServer())
 			return;
@@ -116,12 +124,21 @@ class MS_TRexComponent : SCR_MeleeComponent
 		FactionAffiliationComponent affiliation = FactionAffiliationComponent.Cast(owner.FindComponent(FactionAffiliationComponent));
 		m_Faction = affiliation.GetAffiliatedFaction();
 		AIControlComponent control = AIControlComponent.Cast(owner.FindComponent(AIControlComponent));
-		if (control.IsAIActivated())
-			return;
-
-		SCR_EditableCharacterComponent editable = SCR_EditableCharacterComponent.Cast(owner.FindComponent(SCR_EditableCharacterComponent));
-		SCR_EditableEntityComponent group;
-		editable.EOnEditorPlace(group, null, 0, false);
+		if (!control.IsAIActivated())
+		{
+			SCR_EditableCharacterComponent editable = SCR_EditableCharacterComponent.Cast(owner.FindComponent(SCR_EditableCharacterComponent));
+			SCR_EditableEntityComponent group;
+			editable.EOnEditorPlace(group, null, 0, false);
+		}
+		if (m_fGuardRadius > 0)
+		{
+			AIAgent agent = control.GetControlAIAgent();
+			SCR_AIGroup group;
+			if (agent)
+				group = SCR_AIGroup.Cast(agent.GetParentGroup());
+			if (group)
+				MS_BotActor.RequestNavigation(group, m_vGuardHome);
+		}
 	}
 
 	override void EOnFrame(IEntity owner, float timeSlice)
@@ -142,7 +159,8 @@ class MS_TRexComponent : SCR_MeleeComponent
 
 		m_fBiteSearchTimer = BITE_SEARCH_INTERVAL;
 		m_BiteTarget = FindBiteTarget();
-		if (m_BiteTarget && !m_Controller.IsMeleeAttack() && JawGap(m_BiteTarget) <= m_fBiteRadius)
+		if (m_BiteTarget && !m_Controller.IsMeleeAttack()
+			&& (m_fGuardRadius > 0 || JawGap(m_BiteTarget) <= m_fBiteRadius))
 			m_Controller.SetMeleeAttack(true);
 	}
 
@@ -157,6 +175,8 @@ class MS_TRexComponent : SCR_MeleeComponent
 	override protected bool CheckCollisionsSimple(out SCR_MeleeHitDataClass pHitData)
 	{
 		if (!m_BiteTarget || m_BiteTarget.GetCharacterController().IsDead())
+			return false;
+		if (m_fGuardRadius > 0 && !IsInGuardArea(m_BiteTarget.GetOrigin()))
 			return false;
 
 		vector jaw = HeadCentre();
@@ -448,12 +468,76 @@ class MS_TRexComponent : SCR_MeleeComponent
 
 	protected bool IsEnemy(ChimeraCharacter character)
 	{
+		if (m_fGuardRadius > 0)
+		{
+			if (!IsInGuardArea(character.GetOrigin()))
+				return false;
+			MS_PartyBoatGuestComponent guest = MS_PartyBoatGuestComponent.Cast(character.FindComponent(MS_PartyBoatGuestComponent));
+			if (guest && guest.IsBeachGuest())
+				return true;
+		}
 		FactionAffiliationComponent affiliation = FactionAffiliationComponent.Cast(character.FindComponent(FactionAffiliationComponent));
 		if (!m_Faction || !affiliation)
 			return false;
 
 		Faction faction = affiliation.GetAffiliatedFaction();
 		return faction && m_Faction.IsFactionEnemy(faction);
+	}
+
+	protected bool IsInGuardArea(vector position)
+	{
+		return vector.DistanceSqXZ(m_vGuardHome, position) <= m_fGuardRadius * m_fGuardRadius;
+	}
+
+	bool TryGetGuardDestination(out vector destination, out IEntity aimTarget)
+	{
+		if (!m_Controller || m_fGuardRadius <= 0)
+			return false;
+
+		destination = m_vGuardHome;
+		aimTarget = null;
+		IEntity owner = GetOwner();
+		vector origin = owner.GetOrigin();
+		if (!IsInGuardArea(origin))
+			return true;
+
+		World world = owner.GetWorld();
+		float now = world.GetWorldTime();
+		if (now >= m_fNextGuardSearch)
+		{
+			m_fNextGuardSearch = now + GUARD_SEARCH_INTERVAL_MS;
+			QueryNearby(m_vGuardHome, m_fGuardRadius);
+			m_GuardTarget = null;
+			float nearestDistance = float.MAX;
+			foreach (ChimeraCharacter character : m_aNearby)
+			{
+				if (!IsEnemy(character))
+					continue;
+				float distance = vector.DistanceSqXZ(origin, character.GetOrigin());
+				if (distance >= nearestDistance)
+					continue;
+				nearestDistance = distance;
+				m_GuardTarget = character;
+			}
+		}
+		if (!m_GuardTarget || m_GuardTarget.GetCharacterController().IsDead() || !IsInGuardArea(m_GuardTarget.GetOrigin()))
+			return true;
+
+		vector target = m_GuardTarget.GetOrigin();
+		float reach = m_fJawDistance + m_fBiteRadius;
+		if (vector.DistanceSqXZ(origin, target) <= reach * reach)
+		{
+			aimTarget = m_GuardTarget;
+			// Let movement close the gap until the bite search can actually reach the target.
+			if (m_BiteTarget == m_GuardTarget)
+			{
+				destination = origin;
+				return true;
+			}
+		}
+		destination = target;
+		destination[1] = world.GetSurfaceY(destination[0], destination[2]);
+		return true;
 	}
 
 	// The intact vehicle that would stop a bullet from a point to a character's head, if any. Physics hulls
@@ -534,5 +618,35 @@ class MS_TRexComponent : SCR_MeleeComponent
 		hitPosDirNorm[2] = vector.Up;
 		SCR_DamageContext context = new SCR_DamageContext(EDamageType.COLLISION, damage, hitPosDirNorm, vehicle, damageManager.GetDefaultHitZone(), Instigator.CreateInstigator(GetOwner()), null, -1, -1);
 		damageManager.HandleDamage(context);
+	}
+}
+
+class MS_AITaskTRexGuardDestination : AITaskScripted
+{
+	protected static const string DESTINATION = "Destination";
+	protected static const string AIM_TARGET = "AimTarget";
+	protected static ref TStringArray s_aOutputs = {DESTINATION, AIM_TARGET};
+
+	static override bool VisibleInPalette() { return true; }
+	override TStringArray GetVariablesOut() { return s_aOutputs; }
+
+	override ENodeResult EOnTaskSimulate(AIAgent owner, float dt)
+	{
+		IEntity character = owner.GetControlledEntity();
+		if (!character)
+			return ENodeResult.FAIL;
+
+		MS_TRexComponent rex = MS_TRexComponent.Cast(character.FindComponent(MS_TRexComponent));
+		vector destination;
+		IEntity aimTarget;
+		if (!rex || !rex.TryGetGuardDestination(destination, aimTarget))
+			return ENodeResult.FAIL;
+
+		SetVariableOut(DESTINATION, destination);
+		if (aimTarget)
+			SetVariableOut(AIM_TARGET, aimTarget);
+		else
+			ClearVariable(AIM_TARGET);
+		return ENodeResult.RUNNING;
 	}
 }
