@@ -399,7 +399,6 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
      }
     }
     RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
-     m_bCurtainSmokeEnabled 0
      m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
       m_bMatchAcross 1
      }
@@ -411,7 +410,11 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
      }
      m_aRegularSmokes {
       RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" {
-       m_bEnabled 0
+       m_fOccurrenceDistance 20
+       m_rParticleEffect "{C640000000000301}Particles/Smoke/Fog/TW_FogBank.ptc"
+       m_eWallReference MOVING_WALL
+       m_eVerticalReference BOTTOM_OF_WALL
+       m_fHorizontalOffset 350
       }
       RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" {
        m_bEnabled 0
