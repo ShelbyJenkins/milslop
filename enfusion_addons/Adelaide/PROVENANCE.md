@@ -51,19 +51,7 @@ visual sections.
 
 The files listed above stay under APL-SA. Adelaide's original work uses the
 [Community Code License](license.txt). The horn keeps its separate recording licence.
-
-## References and other Adelaide implementations
-
-The following mods supplied configuration or placement references. Their
-assets and scripts are excluded; they are not runtime dependencies:
-
-- [HMAS Adelaide but swimming](https://reforger.armaplatform.com/workshop/68D352370DB6BF33)
-  by kuka, version 0.0.9, under [APL](https://www.bohemia.net/community/licenses/arma-public-license):
-  driveable ship configuration and assisted handling reference.
-- [HMAS Adelaide Vietnam](https://reforger.armaplatform.com/workshop/650F47247AB56FD1),
-  version 1.0.6: aft stair placement.
-- [HMAS Adelaide MUREVLE](https://reforger.armaplatform.com/workshop/69752BCA6130833B),
-  version 1.7.2: fixed forward elevator and stair arrangement.
+ 
 
 Elevator meshes come from the Worst Case Scenario dependency. Buoyancy,
 propulsion and damage tuning are authored for CBM.

@@ -6,11 +6,8 @@ the separate `PM_` restraint is not required for these tethers.
 Stop Play before editing; preserve unsaved changes before reopening a world
 or refreshing resources after external edits.
 
-For 80 possible hardware/anchor designs and proposed tied-off/tangled rope
-visuals, see the asset brief in the private repository at
-`ArmaAssets/LocalizedLowGravity/RopeTest/docs/assets/README.md`.
-It separates ground anchors, body fixtures and cosmetic rope dressing, and
-documents replacing the crate placeholder without its destruction setup.
+See the [asset brief](assets/README.md) for ground anchors, body-mounted
+fittings and cosmetic rope dressing.
 
 ## Place a fixed tether
 

@@ -1,4 +1,6 @@
-The crayons have been officially reclassified as field rations.
+I got nerd snipped into making dynmacially colored smoke. The prefabs for carryable smokes and flares with field settable color are quite nice. So are the workbench authorable mortars. Implementing your own smoke with it's own `ptc` settings is a PITA though. Requires a `ptc` for each color in the palette which can be anywhere from 8 up to thousands if you want. The plugin will update or create them for you, but it's still slow and everytime you change a setting it requires to be re-ran.
+
+Randomized color picking feature is also nice if you need a randomized color for assigning a unique color to a player like `milslop` does.
 
 HANDHELD ITEMS
 - Chromatic M18 and Chromatic RDG-2 smoke grenades. Each keeps its own model, throw, fuse and sound, and both burn for 90 seconds in the color you chose.

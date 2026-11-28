@@ -22,6 +22,19 @@ function Get-EnfusionWorkspaceRoot {
     return $milSlopRoot
 }
 
+function Find-BoatConfig([string]$Boat) {
+    $directories = @(
+        (Join-Path $PSScriptRoot '../CatalinaBoatMixer/tools/boats')
+        (Join-Path (Get-EnfusionWorkspaceRoot) 'ArmaAssets/tools/boats')
+    )
+    $configs = @(foreach ($directory in $directories) {
+        $path = Join-Path $directory "$Boat.json"
+        if (Test-Path -LiteralPath $path -PathType Leaf) { [IO.Path]::GetFullPath($path) }
+    })
+    if ($configs.Count -ne 1) { throw "Expected one tools/boats/$Boat.json; found $($configs.Count)." }
+    return $configs[0]
+}
+
 function Get-EnfusionProjects([string]$Root) {
     $start = [IO.DirectoryInfo][IO.Path]::GetFullPath($Root)
     $pending = New-Object 'System.Collections.Generic.Stack[IO.DirectoryInfo]'

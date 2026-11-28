@@ -1,4 +1,4 @@
-<!-- Author opening pending. -->
+Beep beep! You get a car and you get a car and you get a car!
 
 VEHICLE PADS
 - A pad spawns one vehicle when the game mode asks, facing along its arrow, with its crew seated and its engine running. A blocked pad waits without holding up the others.
@@ -22,7 +22,7 @@ FOR MODDERS
 REQUIREMENTS
 Arma Reforger, VoroDeploy, Physics Moorings, and Propeller Flight Core (https://reforger.armaplatform.com/workshop/69A8A34027DA65C5).
 
-The source link is omitted because the GitHub repository is private.
+
 
 LICENSE
 Community Code License

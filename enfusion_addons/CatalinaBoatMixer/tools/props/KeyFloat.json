@@ -1,0 +1,40 @@
+{
+  "prop": "Green foam boat-key float",
+  "addon": "Core",
+  "prefab": "{ADE1A1DE00000373}Prefabs/Vehicles/Boats/Core/CBM_KeyFloat.et",
+  "visual": {
+    "note": "Settings for blender_import_model.py. The float was modelled in Blender from two photos of a foam boat-key float. It uses metres with the top of its single circular gold ring at the origin and Blender Z up. The 37 mm outer-diameter ring is a closed mesh threaded through a 10.4 mm bore with at least 0.804 mm foam clearance. The green foam body is 98.425 mm long by 38.1 mm wide by 22.225 mm thick, with its centre about 59.3 mm below the pivot. Front and back read 'I miss Roscoe' and 'still the best cat', each with an italic lead-in and bold focal line, without a cat graphic. It exports at scale 1. The base colour, roughness, metalness and DirectX normal maps are packed at 512 pixels for this small prop. Float alone glows green; gold Fittings and dark Lettering are non-emissive. The prefab's light starts lit at spawn, while CBM_KeyFloatPendulumComponent swings the prop about the ring's top without a separate collision body. Its configurable swing limit defaults to the 180-degree side opposite the attachment parent's +Z, as used on Catalina.",
+    "model": "CBM_KeyFloat",
+    "folder": "Assets/Vehicles/Boats/Core/KeyFloat",
+    "guid": "ADE1A1DE00000371",
+    "common_id": "ADE1A1DE00000372",
+    "materials": {
+      "Float": {
+        "size": 512,
+        "base_color": "KeyFloat_Float_BaseColor.png",
+        "normal": "KeyFloat_Float_Normal.png",
+        "roughness": "KeyFloat_Float_Roughness.png",
+        "metallic": "KeyFloat_Float_Metallic.png",
+        "values": {
+          "Color": "0.7 1 0.342 1",
+          "Emissive": "0.571 1 0.156 1",
+          "EmissiveLV": "-4"
+        }
+      },
+      "Fittings": {
+        "size": 512,
+        "base_color": "KeyFloat_Fittings_BaseColor.png",
+        "normal": "KeyFloat_Fittings_Normal.png",
+        "roughness": "KeyFloat_Fittings_Roughness.png",
+        "metallic": "KeyFloat_Fittings_Metallic.png"
+      },
+      "Lettering": {
+        "size": 512,
+        "base_color": "KeyFloat_Lettering_BaseColor.png",
+        "normal": "KeyFloat_Lettering_Normal.png",
+        "roughness": "KeyFloat_Lettering_Roughness.png",
+        "metallic": "KeyFloat_Lettering_Metallic.png"
+      }
+    }
+  }
+}

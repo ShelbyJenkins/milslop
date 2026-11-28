@@ -1,4 +1,4 @@
-<!-- Author opening pending. -->
+I needed this for a very specific reason: making enclosed player areas. However, you should be able to use it for more creative things. For example, excluding players from a certain area of the map. One thing we might want for things like MOB protection is a faction based identification which would be trivial to add if you're interested in adding it.
 
 THE WALL
 - Draw a polygon or a circle in Workbench and give it a Zone ID. Polygon corners can be rounded.
@@ -29,7 +29,7 @@ FOR SCENARIO MAKERS (WORKBENCH)
 REQUIREMENTS
 Arma Reforger, Tasty Wax, Localized Low Gravity and TornadoAndEarthquake (https://reforger.armaplatform.com/workshop/69E70AC1B8CCA0CB-TornadoAndEarthquake).
 
-The source link is omitted because the GitHub repository is private.
+
 
 CREDITS
 Vehicle static uses NASA's Stardust: Passing Comet Tempel 1 recording, edited into a loop.

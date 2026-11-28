@@ -1,3 +1,9 @@
+Implementing this was a mistake on my part. I had no idea how much work it would be. The game has very simple frameworks for vehicles floating in water, and it was an insane amount of work to make it feel almost kinda authentic.
+
+Anyways, see the Montique implementation for a small boat implementation or the Adelaide for a large boat. The tuning scripts aren't a waste of time, but they're also more of a starting point. If you're going to do it yourself, I wouldn't use them. They're useful an agent to get started for you.
+
+Also, the navigation scripting tools are slow in the workbench. Sorry, but estimating routes and timing is just expensive and slow. It's still quicker than doing it by testing manually!
+
 # Catalina Boat Mixer
 
 Catalina Boat Mixer gives boat add-ons helm controls, propulsion, buoyancy, flooding, anchors and water effects.

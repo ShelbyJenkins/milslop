@@ -1,4 +1,8 @@
 *.rdb
 __pycache__/
+/.codex-build/ns-floating-props/
+/enfusion_addons/CatalinaBoatMixer/docs/evidence/
+/enfusion_addons/CatalinaBoatMixer/tools/source/KeyFloat/*_Preview.png
+/enfusion_addons/CatalinaBoatMixer/tools/source/KeyFloat/CBM_KeyFloat_Attachment_Detail.png
 /enfusion_addons/NobodysSea/Trials/tools/ocean-hosts.local.json
 /enfusion_addons/RainbowVeil/Scripts/WorkbenchGame/EnfusionMCP/
