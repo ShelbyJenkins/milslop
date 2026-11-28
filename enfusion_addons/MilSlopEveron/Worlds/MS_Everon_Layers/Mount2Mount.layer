@@ -3708,7 +3708,8 @@ MS_ArenaEntityClosed Mount2Mount {
           coords 508.093 -294.286 -2538.129
           angles -0.292 42.856 0.036
           m_eNavigation DIRECT
-          m_fDirectThrottlePercent 1
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 12
          }
          {
           coords -105.285 -255.393 -1919.447
@@ -3720,8 +3721,8 @@ MS_ArenaEntityClosed Mount2Mount {
           coords 336.274 -296.26 -2242.557
           angles 0 23.236 0
           m_eNavigation DIRECT
-          m_fOverlap 13.7
-          m_fDirectThrottlePercent 74.7
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 21
          }
          {
           coords 160.267 -281.801 -2184.571
