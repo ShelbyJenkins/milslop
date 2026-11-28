@@ -159,7 +159,8 @@ class MS_TRexComponent : SCR_MeleeComponent
 
 		m_fBiteSearchTimer = BITE_SEARCH_INTERVAL;
 		m_BiteTarget = FindBiteTarget();
-		if (m_BiteTarget && !m_Controller.IsMeleeAttack() && JawGap(m_BiteTarget) <= m_fBiteRadius)
+		if (m_BiteTarget && !m_Controller.IsMeleeAttack()
+			&& (m_fGuardRadius > 0 || JawGap(m_BiteTarget) <= m_fBiteRadius))
 			m_Controller.SetMeleeAttack(true);
 	}
 
@@ -295,11 +296,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 			if (!IsEnemy(character))
 				continue;
 
-			float gap;
-			if (m_fGuardRadius > 0)
-				gap = JawGap(character);
-			else
-				gap = NeckGap(character);
+			float gap = NeckGap(character);
 			if (gap <= nearestGap)
 			{
 				nearest = character;
@@ -526,21 +523,20 @@ class MS_TRexComponent : SCR_MeleeComponent
 		if (!m_GuardTarget || m_GuardTarget.GetCharacterController().IsDead() || !IsInGuardArea(m_GuardTarget.GetOrigin()))
 			return true;
 
-		// Stop at jaw reach so a stationary guest stays in front of the bite.
 		vector target = m_GuardTarget.GetOrigin();
-		vector approach = target - origin;
-		approach[1] = 0;
-		destination = target - approach.Normalized() * m_fJawDistance;
-		if (!IsInGuardArea(destination))
-		{
-			vector approachFromHome = target - m_vGuardHome;
-			approachFromHome[1] = 0;
-			destination = target - approachFromHome.Normalized() * Math.Min(approachFromHome.Length(), m_fJawDistance);
-		}
-		destination[1] = world.GetSurfaceY(destination[0], destination[2]);
 		float reach = m_fJawDistance + m_fBiteRadius;
-		if (approach.LengthSq() <= reach * reach)
+		if (vector.DistanceSqXZ(origin, target) <= reach * reach)
+		{
 			aimTarget = m_GuardTarget;
+			// Let movement close the gap until the bite search can actually reach the target.
+			if (m_BiteTarget == m_GuardTarget)
+			{
+				destination = origin;
+				return true;
+			}
+		}
+		destination = target;
+		destination[1] = world.GetSurfaceY(destination[0], destination[2]);
 		return true;
 	}
 
