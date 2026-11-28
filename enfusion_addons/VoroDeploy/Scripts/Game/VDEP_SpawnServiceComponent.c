@@ -785,6 +785,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 				region.m_iSpawnSpotSamples = 0;
 				region.m_bSpawnSpotsReady = false;
 				region.m_iStagingCellCursor = 0;
+				region.m_aRejectedOpeningCells = null;
+				region.m_iOpeningGroundSample = 0;
 				scope.m_bSpotPassPending = true;
 			}
 		}

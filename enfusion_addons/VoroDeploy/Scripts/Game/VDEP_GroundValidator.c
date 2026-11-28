@@ -71,6 +71,26 @@ class VDEP_GroundValidator
 	protected static ref array<vector> s_aTerrainPositions = {};
 	protected static ref array<vector> s_aTerrainNormals = {};
 
+	// Read the contact from the ground check that just failed.
+	bool IsFixedGroundFailure(VDEP_EGroundValidationFailure failure)
+	{
+		if (failure == VDEP_EGroundValidationFailure.WATER || failure == VDEP_EGroundValidationFailure.SLOPE)
+			return true;
+		IEntity hit;
+		if (failure == VDEP_EGroundValidationFailure.SURFACE && m_TraceParam)
+			hit = m_TraceParam.TraceEnt;
+		if (failure == VDEP_EGroundValidationFailure.BODY_CLEARANCE && m_CylinderTrace && !m_bCapturedCandidateRejectionTestActive)
+			hit = m_CylinderTrace.TraceEnt;
+		if (!hit) return false;
+		for (IEntity entity = hit; entity; entity = entity.GetParent())
+		{
+			if (ChimeraCharacter.Cast(entity) || Vehicle.Cast(entity)) return false;
+			Physics body = entity.GetPhysics();
+			if (body && body.IsDynamic()) return false;
+		}
+		return true;
+	}
+
 	static vector GetTerrainNormal(notnull BaseWorld world, vector position)
 	{
 		if (world.IsEditMode())

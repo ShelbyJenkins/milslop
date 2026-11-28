@@ -56,6 +56,39 @@ class VDEP_TeamSpawnRegionBinding
 	int m_iSpawnSpotSamples;
 	bool m_bSpawnSpotsReady;
 	int m_iStagingCellCursor;
+	int m_iOpeningGroundSample;
+	ref array<vector> m_aRejectedOpeningCells;
+
+	// A cell can straddle the shore or a rock edge. It guides sampling only.
+	protected static const float OPENING_CELL_WIDTH = 4;
+
+	protected static vector OpeningGroundCell(vector point)
+	{
+		return Vector(Math.Floor(point[0] / OPENING_CELL_WIDTH), 0, Math.Floor(point[2] / OPENING_CELL_WIDTH));
+	}
+
+	bool HasRejectedOpeningGround(vector point)
+	{
+		return m_aRejectedOpeningCells && m_aRejectedOpeningCells.Contains(OpeningGroundCell(point));
+	}
+
+	void RecordOpeningGround(vector point, bool clear)
+	{
+		if (!m_aRejectedOpeningCells)
+		{
+			if (clear) return;
+			m_aRejectedOpeningCells = {};
+		}
+		vector cell = OpeningGroundCell(point);
+		if (clear)
+			m_aRejectedOpeningCells.RemoveItem(cell);
+		else if (!m_aRejectedOpeningCells.Contains(cell))
+		{
+			if (m_aRejectedOpeningCells.Count() >= 256)
+				m_aRejectedOpeningCells.RemoveOrdered(0);
+			m_aRejectedOpeningCells.Insert(cell);
+		}
+	}
 
 	void ConfigureForTests(
 		string regionKey,

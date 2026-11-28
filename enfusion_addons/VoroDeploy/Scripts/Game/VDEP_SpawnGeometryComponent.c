@@ -98,6 +98,7 @@ class VDEP_StructuredSpawnSelectionContext
 	bool m_bStripGrid;
 	// Whether this search may draw the spots a session tests at its start.
 	bool m_bSpawnSpots;
+	bool m_bUseOpeningGroundHints;
 	bool m_bSurfaceGeometryOnly;
 	vector m_vGridOrigin;
 	vector m_vGridStepX;
@@ -566,6 +567,9 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		context.m_AreaQuery = areaQuery;
 		context.m_Result = result;
 		context.m_bSurfaceGeometryOnly = surfaceGeometryOnly;
+		context.m_bUseOpeningGroundHints = !surfaceGeometryOnly && request.m_bPlayerSpawnRequest
+			&& request.m_eTiming == VDEP_ESpawnTiming.ROUND_START && !areaQuery.m_bPreferNearAnchor
+			&& !request.m_ActorProfile.m_bAirborne && !request.m_ActorProfile.m_bWaterborne;
 		if (anchors)
 		{
 			foreach (VDEP_SpawnAnchor anchor : anchors)
@@ -1133,6 +1137,19 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 				generated = GenerateStructuredCandidatePoint(
 					sampleArea, sequenceIndex, context.m_AreaQuery.m_bPreferNearAnchor,
 					context.m_AreaQuery.m_vPreferredAnchor);
+				if (context.m_bUseOpeningGroundHints && sampleRegion && sampleRegion.m_Region
+					&& !sampleRegion.m_Surface && retry % 4 != 3)
+				{
+					// Try other parts of the same region first. An unfiltered retry
+					// still reaches clear ground in a mixed land/water cell.
+					VDEP_TeamSpawnRegionBinding binding = sampleRegion.m_Region;
+					for (int redraw = 0; redraw < 4 && binding.HasRejectedOpeningGround(generated); redraw++)
+					{
+						int next = SPAWN_SPOT_SAMPLES + binding.m_iOpeningGroundSample;
+						binding.m_iOpeningGroundSample++;
+						generated = GenerateStructuredCandidatePoint(sampleArea, next, false, vector.Zero);
+					}
+				}
 			}
 			TryAddStructuredCandidate(
 				context,
@@ -1311,8 +1328,11 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 			VDEP_EGroundValidationFailure failure;
 			if (!surface)
 			{
-				if (m_GroundValidator.ValidateForActor(world, spot, actor, null, resolved, failure))
+				bool clear = m_GroundValidator.ValidateForActor(world, spot, actor, null, resolved, failure);
+				if (clear)
 					region.m_aSpawnSpots.Insert(spot);
+				if (clear || m_GroundValidator.IsFixedGroundFailure(failure))
+					region.RecordOpeningGround(spot, clear);
 			}
 			else if (m_GroundValidator.ValidateSurfaceGeometry(world, spot, actor, surface, resolved, failure))
 			{
@@ -2148,6 +2168,9 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 				context.m_Request.m_SubjectEntity, resolved, groundFailure, surface);
 		context.m_Result.m_Diagnostics.m_fPhysicalValidationTimeMs +=
 			System.GetTickCount() - validationStartedAtTick;
+		if (context.m_bUseOpeningGroundHints && !surface && candidate.m_Region && candidate.m_Region.m_Region
+			&& (physicallyValid || m_GroundValidator.IsFixedGroundFailure(groundFailure)))
+			candidate.m_Region.m_Region.RecordOpeningGround(candidate.m_vPosition, physicallyValid);
 		if (!physicallyValid)
 		{
 			candidate.m_ePhysicalState =
