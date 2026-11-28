@@ -12,6 +12,7 @@ Vehicle : "{56AEFA1F5FACBC00}Prefabs/Vehicles/Duckmobile/DKM_JumpingDuckmobile.e
    m_Path MP_VehiclePath "{392561B5B6F3F87F}" {
    }
    m_bFullThrottle 1
+   m_fTurnRadius 18
   }
  }
 }

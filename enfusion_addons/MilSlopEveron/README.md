@@ -239,7 +239,7 @@ See [Jumping Duckmobile](https://github.com/ShelbyJenkins/milslop/blob/main/enfu
 duck's paint and damage.
 The harbor beside the finish has a 10.4-times floating decorative duck.
 Arena-level river overrides give Green Valley's upper and lower rivers a
-0.6 m/s downstream current during Duck Down; their global defaults stay off.
+3 m/s downstream current during Duck Down. Both rivers default to disabled current.
 
 `FavoriteMovie.layer` adds **it's like i'm living in my favorite movie!**
 (`favorite-movie`). Its Cessna matchup participates in normal rotation.

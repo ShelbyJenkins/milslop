@@ -619,4 +619,28 @@ $grp MS_RemovalEntity : "{7A576725538FE020}Prefabs/Authoring/MS_Removal.et" {
   coords 4571 15.406 10429
   m_sTarget "{5688284820911E1A}Prefabs/Structures/BuildingParts/Doors/DoorSet_MetalWall_01_Gate.et"
  }
+ Remove_DuckDownUpperRiverStone {
+  coords 8758.84 107.025 2945.46
+  m_sTarget "{038844285FEE0D7A}Prefabs/Rocks/Granite/GraniteStone_01.et"
+ }
+ Remove_DuckDownUpperRiverForestStone {
+  coords 8762.35 106.36 2943.47
+  m_sTarget "{FF676E917668C455}Prefabs/Rocks/Granite/Granite_ForestStone_01.et"
+ }
+ Remove_DuckDownCheckpoint02Railing {
+  coords 8866.12 95.1621 2749.11
+  m_sTarget "{D7770DA9643FC21C}Prefabs/Structures/Walls/Pipe/PipeRailing_01/PipeRailing_01_3m_Old.et"
+ }
+ Remove_DuckDownCheckpoint02RailingExtension {
+  coords 8872.13 95.1542 2749.2
+  m_sTarget "{C555C1712226D272}Prefabs/Structures/Walls/Pipe/PipeRailing_01/PipeRailing_01_6m_Old.et"
+ }
+ Remove_DuckDownLowerRiverStone {
+  coords 9119.61 63.779 2142.72
+  m_sTarget "{E3972F6F29774671}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteSurfaceStone_04.et"
+ }
+ Remove_DuckDownLowerRiverStone2 {
+  coords 9122.5 63.47 2131.22
+  m_sTarget "{E3972F6F29774671}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteSurfaceStone_04.et"
+ }
 }
