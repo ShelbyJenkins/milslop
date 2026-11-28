@@ -215,7 +215,7 @@ class RV_ZonePolygon : RV_ZoneShape
 		m_fSignedDistance = nearestDistance;
 		if (nearestDistance <= RV_POLYGON_EPSILON)
 			m_fSignedDistance = 0;
-		else if (Math2D.IsPointInPolygonXZ(m_aVertices, position))
+		else if (IsPointInsideXZ(position))
 			m_fSignedDistance = -nearestDistance;
 		return m_fSignedDistance;
 	}
@@ -516,6 +516,11 @@ class RV_ZonePolygon : RV_ZoneShape
 
 		if (vector.DistanceXZ(m_aVertices[0], m_aVertices[m_aVertices.Count() - 1]) <= RV_POLYGON_EPSILON)
 			m_aVertices.Remove(m_aVertices.Count() - 1);
+	}
+
+	protected bool IsPointInsideXZ(vector position)
+	{
+		return Math2D.IsPointInPolygonXZ(m_aVertices, position);
 	}
 
 	protected vector ClosestPointOnSegmentXZ(vector position, vector segmentStart, vector segmentEnd)

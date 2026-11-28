@@ -20,29 +20,6 @@
 // candidate against the terrain height is what separates "standing on the
 // ground" from "standing on top of something".
 
-// Each placement query retains only its last world-terrain sample. Entity and
-// water traces still run for every candidate and again at final validation.
-class VDEP_PlacementTerrain
-{
-	protected BaseWorld m_World;
-	protected int m_iFrame;
-	protected vector m_vPosition;
-	protected vector m_vNormal;
-
-	vector GetNormal(BaseWorld world, vector position)
-	{
-		int frame = world.GetFrameNumber();
-		if (m_World != world || m_iFrame != frame || m_vPosition[0] != position[0] || m_vPosition[2] != position[2])
-		{
-			m_vNormal = SCR_TerrainHelper.GetTerrainNormal(position, world);
-			m_vPosition = position;
-			m_World = world;
-			m_iFrame = frame;
-		}
-		return m_vNormal;
-	}
-}
-
 [BaseContainerProps(category: "VoroDeploy")]
 class VDEP_GroundValidator
 {
@@ -88,6 +65,39 @@ class VDEP_GroundValidator
 	protected int m_iCapturedCandidateRejectionTestLimit;
 	protected ref array<vector> m_aCapturedCandidateRejectionTestPositions = {};
 
+	// Only the WORLD trace is reusable. Entity and water checks stay live.
+	protected static BaseWorld s_TerrainWorld;
+	protected static int s_iTerrainFrame;
+	protected static ref array<vector> s_aTerrainPositions = {};
+	protected static ref array<vector> s_aTerrainNormals = {};
+
+	static vector GetTerrainNormal(notnull BaseWorld world, vector position)
+	{
+		if (world.IsEditMode())
+			return SCR_TerrainHelper.GetTerrainNormal(position, world);
+
+		int frame = world.GetFrameNumber();
+		bool sameFrame = world == s_TerrainWorld && frame == s_iTerrainFrame;
+		position[1] = 0;
+		if (sameFrame)
+		{
+			int index = s_aTerrainPositions.Find(position);
+			if (index >= 0)
+				return s_aTerrainNormals[index];
+		}
+		if (!sameFrame || s_aTerrainPositions.Count() >= 32)
+		{
+			s_aTerrainPositions.Clear();
+			s_aTerrainNormals.Clear();
+			s_TerrainWorld = world;
+			s_iTerrainFrame = frame;
+		}
+		s_aTerrainPositions.Insert(position);
+		vector normal = SCR_TerrainHelper.GetTerrainNormal(position, world);
+		s_aTerrainNormals.Insert(normal);
+		return normal;
+	}
+
 	// Profile-aware reporting path used by coordinated requests. If the native
 	// cylinder reports an obstruction, a conservative enclosing box is retraced
 	// with the relocation subject excluded. This accepts a self-overlap only when
@@ -100,8 +110,7 @@ class VDEP_GroundValidator
 		IEntity relocationSubject,
 		out vector outPosition,
 		out VDEP_EGroundValidationFailure outFailure,
-		VDEP_SpawnSurface surface = null,
-		VDEP_PlacementTerrain terrain = null)
+		VDEP_SpawnSurface surface = null)
 	{
 		if (ShouldRejectCapturedCandidateForTests(candidate))
 		{
@@ -161,8 +170,7 @@ class VDEP_GroundValidator
 			relocationSubject,
 			outPosition,
 			outFailure,
-			actorProfile && actorProfile.m_bCovered,
-			terrain
+			actorProfile && actorProfile.m_bCovered
 		);
 	}
 
@@ -318,8 +326,7 @@ class VDEP_GroundValidator
 		IEntity relocationSubject,
 		out vector outPosition,
 		out VDEP_EGroundValidationFailure outFailure,
-		bool covered = false,
-		VDEP_PlacementTerrain terrain = null)
+		bool covered = false)
 	{
 		outPosition = candidate;
 		outFailure = VDEP_EGroundValidationFailure.NONE;
@@ -375,12 +382,7 @@ class VDEP_GroundValidator
 
 		if (m_fMinTerrainNormalY > 0)
 		{
-			// GetTerrainNormal takes its position as inout, so it is handed a
-			// copy rather than the position being resolved.
-			vector normalProbe = probe;
-			vector normal;
-			if (terrain) normal = terrain.GetNormal(world, normalProbe);
-			else normal = SCR_TerrainHelper.GetTerrainNormal(normalProbe, world);
+			vector normal = GetTerrainNormal(world, probe);
 			if (normal[1] < m_fMinTerrainNormalY)
 			{
 				outFailure = VDEP_EGroundValidationFailure.SLOPE;

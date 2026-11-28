@@ -321,7 +321,6 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 			MP_VehicleAreaSlot candidate = new MP_VehicleAreaSlot();
 			vector worldPosition = position.Multiply4(m_vPlanFrame);
 			candidate.m_bWater = UsesWaterAt(worldPosition);
-			VDEP_SpawnPlacementQuery query;
 			if (queries)
 			{
 				if (checked++ == placementLimit)
@@ -330,7 +329,7 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 					return sampled;
 				}
 				// Each request keeps the selected surface for VoroDeploy's final recheck.
-				query = queries[placements.Count()];
+				VDEP_SpawnPlacementQuery query = queries[placements.Count()];
 				query.m_Request.m_ActorProfile.m_bWaterborne = candidate.m_bWater;
 				if (!query.m_Geometry.ResolvePlacementCandidate(query, worldPosition, m_vPlanFrame[2], candidate.m_Result))
 				{
@@ -340,7 +339,7 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 				}
 				worldPosition = candidate.m_Result.m_vPosition;
 			}
-			if (!TryPlaceSurfaceSlot(worldPosition, m_vPlanFrame[2], mins, maxs, candidate.m_vTransform, query))
+			if (!TryPlaceSurfaceSlot(worldPosition, m_vPlanFrame[2], mins, maxs, candidate.m_vTransform, queries != null))
 			{
 				surfaceRejected++;
 				continue;
@@ -372,6 +371,11 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 				sampled, samples, System.GetTickCount() - started, budgetMs,
 				outlineRejected, queryRejected, surfaceRejected, supportRejected, blocked) + " lastSpawnFailure=" + queryFailure;
 		return sampled;
+	}
+
+	bool IsPlacementClear(MP_VehicleAreaSlot slot)
+	{
+		return IsWorldClear(slot.m_vTransform, m_vSlotMins, m_vSlotMaxs, true, 0);
 	}
 
 	// Loaded scenery and current dynamic bodies both block runtime placement.
@@ -511,7 +515,7 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 		return true;
 	}
 
-	protected bool TryPlaceSurfaceSlot(vector position, vector forward, vector mins, vector maxs, out vector transform[4], VDEP_SpawnPlacementQuery query)
+	protected bool TryPlaceSurfaceSlot(vector position, vector forward, vector mins, vector maxs, out vector transform[4], bool resolved)
 	{
 		BaseWorld world = GetWorld();
 		if (UsesWaterAt(position))
@@ -536,15 +540,12 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 			return centreDepth >= GetWaterDepth();
 		}
 
-		if (!query)
+		if (!resolved)
 			position[1] = world.GetSurfaceY(position[0], position[2]) + 0.01;
-		vector normalProbe = position;
-		vector up;
-		if (query) up = query.m_Terrain.GetNormal(world, normalProbe);
-		else up = SCR_TerrainHelper.GetTerrainNormal(normalProbe, world);
+		vector up = VDEP_GroundValidator.GetTerrainNormal(world, position);
 		Math3D.DirectionAndUpMatrix(forward - up * vector.Dot(forward, up), up, transform);
 		transform[3] = position;
-		return query != null || up[1] >= PREVIEW_MIN_TERRAIN_NORMAL_Y;
+		return resolved || up[1] >= PREVIEW_MIN_TERRAIN_NORMAL_Y;
 	}
 
 	// The four corners of a slot's footprint.

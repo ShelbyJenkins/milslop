@@ -2072,8 +2072,11 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 
 		if (record.m_bAreaPlacement)
 		{
-			if (!context.m_Placement)
+			MP_VehicleSpawnAreaEntity area = MP_VehicleSpawnAreaEntity.Cast(record.m_PadEntity);
+			if (!context.m_Placement || !area)
 				return VDEP_ESpawnMaterializeOutcome.FATAL;
+			if (!area.IsPlacementClear(context.m_Placement))
+				return VDEP_ESpawnMaterializeOutcome.RETRY;
 			record.m_bWaterPad = context.m_Placement.m_bWater;
 		}
 
@@ -2084,8 +2087,6 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		else
 			BuildSpawnTransform(record, result, vehicleParams.Transform);
 
-		// MotorPool's own half of the fit contract, rechecked immediately before
-		// creation as the README requires.
 		IEntity blocker;
 		bool clearanceBlocked;
 		bool respawnReady = true;
