@@ -1,0 +1,106 @@
+BehaviorTree {
+ Name "Prefabs/Characters/MS_TRexGuard.bt"
+ Nodes {
+  RootNode Root {
+   Name "Root"
+   EditorPos 0 0
+   Nodes {
+    Parallel Parallel {
+     Name "Guard the finish"
+     EditorPos 0 160
+     Nodes {
+      MS_AITaskTRexGuardDestination "Choose guard destination" {
+       Name "Choose guard destination"
+       EditorPos -320 320
+       OutPorts {
+        SingleOutputPortContainer SingleOutputPortContainer {
+         Port 0
+         PortName "Destination"
+        }
+        SingleOutputPortContainer SingleOutputPortContainer {
+         Port 2
+         PortName "AimTarget"
+        }
+       }
+      }
+      Sequence Sequence {
+       Name "Run to destination"
+       EditorPos 0 320
+       Nodes {
+        AITaskCharacterSetMovementSpeed "Character Set Movement Speed" {
+         Name "Character Set Movement Speed"
+         EditorPos -160 480
+         "Movement speed" RUN
+        }
+        Repeater Repeater {
+         Name "Repeater"
+         EditorPos 160 480
+         Nodes {
+          AITaskMove Move {
+           Name "Move"
+           EditorPos 160 640
+           InTargetLocation 1
+           PrecisionXZ 0.75
+          }
+         }
+        }
+       }
+      }
+      Repeater Repeater {
+       Name "Repeater"
+       EditorPos 320 320
+       Nodes {
+        AITaskCharacterAim "Face the bite target" {
+         Name "Face the bite target"
+         EditorPos 320 480
+         InEntity 3
+         Timeout 0.25
+         UseADS 0
+        }
+       }
+      }
+      Repeater Repeater {
+       Name "Repeater"
+       EditorPos 640 320
+       Nodes {
+        RunBT RunBT {
+         Name "RunBT speak"
+         EditorPos 640 480
+         BehaviorTree "{AE29BCDE31D42976}622120A5448725E3/AI/BehaviorTrees/Speak.bt"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+ Variables {
+  BtVariableVector destination {
+   Flags 0
+   Desc "vector"
+  }
+  BtVariableEntity aimTarget {
+   Flags 0
+   Desc "IEntity"
+  }
+ }
+ VariablesRefs {
+  VariableReference destination {
+   VariableType 0
+   EditorPos -320 480
+  }
+  VariableReference destination {
+   VariableType 0
+   EditorPos 160 800
+  }
+  VariableReference aimTarget {
+   VariableType 1
+   EditorPos -100 480
+  }
+  VariableReference aimTarget {
+   VariableType 1
+   EditorPos 320 640
+  }
+ }
+}
