@@ -33,7 +33,7 @@ class VDEP_TeamSpawnRegionBinding
 	[Attribute("0", UIWidgets.EditBox, "Maximum infantry batch size in this region. Zero inherits the arena policy; world-authored zones supply their own count.", "0 32 1", category: "VoroDeploy/Team Spawn Areas")]
 	int m_iMaximumBatchSize;
 
-	[Attribute("1.5", UIWidgets.EditBox, "Distance between neighboring infantry centres, in metres. Standard infantry requires at least 1.25 m; larger actor profiles may increase it. Used with a nonzero region batch size.", "1.25 3 0.05", category: "VoroDeploy/Team Spawn Areas", precision: 2)]
+	[Attribute("1.5", UIWidgets.EditBox, "Requested distance between neighboring infantry centres, in metres. Actor clearance may increase it. Used with a nonzero region batch size.", "1.028 3 0.001", category: "VoroDeploy/Team Spawn Areas", precision: 3)]
 	float m_fBatchNeighborDistance;
 
 	// Retain world authoring so each query observes current heading and batch settings.

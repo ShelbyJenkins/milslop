@@ -71,8 +71,7 @@ class VDEP_SpawnBatchMath
 {
 	static bool AreZoneSettingsValid(int maximumSize, float neighborDistance)
 	{
-		// Keep pre-1.25 m authoring values loadable. The infantry sliders now
-		// start at 1.25; runtime actor-profile floors still raise legacy values.
+		// Older zones can store distances below the editor minimum.
 		return maximumSize >= 1 && maximumSize <= 32
 			&& neighborDistance >= 0.5 && neighborDistance <= 3;
 	}

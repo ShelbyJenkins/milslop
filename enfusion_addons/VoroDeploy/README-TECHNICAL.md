@@ -127,10 +127,9 @@ subject to the service's frame-paced transaction cap described below.
 
 Runtime requests supply actor dimensions. Requested spacing below the character
 separation floor is increased. The infantry zone and inline-region controls
-range from **1.25 to 3 m**, with the default remaining **1.5 m**. The stock
-infantry floor is `0.5 + 0.5 + 0.25 = 1.25 m` between centres. Legacy authored
-values below 1.25 m still load and are raised by the same runtime floor; custom
-larger profiles can require more space. Polygon containment, terrain, obstacles,
+accept **1.028 to 3 m** in **0.001 m** steps and default to **1.5 m**. Older zones
+with saved values down to 0.5 m still load. The stock infantry floor is
+`0.5 + 0.5 + 0.25 = 1.25 m` between centres. Polygon containment, terrain, obstacles,
 occupants, exclusions, and the active play area are checked for every member
 during placement and again before creation. Use the
 [infantry batch validation world](Worlds/Testing/VDEP_InfantryBatchValidation/README.md)

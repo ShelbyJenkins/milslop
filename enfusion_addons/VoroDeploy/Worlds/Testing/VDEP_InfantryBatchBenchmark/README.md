@@ -73,7 +73,7 @@ leave the characters and obstacles untouched.
    and settling time. The service component exposes **Batch Planning
    Resolution Budget**. Leave other settings fixed while tuning one variable.
    The default sweep compares batch sizes at one neighbor distance. After that
-   baseline, enter `1.25 1.5 3` to include the infantry slider endpoints.
+   baseline, enter `1.028 1.5 3` to include the infantry slider endpoints.
    Legacy `0.5` values remain available in the benchmark to verify runtime
    clamping to the actor-profile floor.
 3. Play the world. After readiness, the runner sweeps each condition once per
