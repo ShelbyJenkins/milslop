@@ -607,4 +607,16 @@ $grp MS_RemovalEntity : "{7A576725538FE020}Prefabs/Authoring/MS_Removal.et" {
   coords 4926.957 28.598 11868.458
   m_sTarget "{BE70E3BA6C1911A9}Prefabs/Structures/Industrial/Houses/Warehouse_01/Warehouse_01_Workshop.et"
  }
+ Remove_TyrannousCheckpoint01Gate {
+  coords 4672.55 27.8517 11134.5
+  m_sTarget "{07F043DD6AACCD0B}Prefabs/Structures/Infrastructure/Barriers/BarGate_01/BarGate_01.et"
+ }
+ Remove_TyrannousCheckpoint01ExitGate {
+  coords 4592.85 24.3315 11134.1
+  m_sTarget "{07F043DD6AACCD0B}Prefabs/Structures/Infrastructure/Barriers/BarGate_01/BarGate_01.et"
+ }
+ Remove_TyrannousCheckpoint04ExitGate {
+  coords 4571 15.406 10429
+  m_sTarget "{5688284820911E1A}Prefabs/Structures/BuildingParts/Doors/DoorSet_MetalWall_01_Gate.et"
+ }
 }

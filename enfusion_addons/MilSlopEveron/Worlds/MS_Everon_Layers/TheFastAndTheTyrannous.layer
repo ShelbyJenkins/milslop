@@ -21,22 +21,19 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
    Position 4.318 -5.781 676.79
   }
   ShapePoint "{6AD75263604D69E3}" {
-   Position -5.29 -4.71 505.423
+   Position 13.214 -4.831 528.039
   }
   ShapePoint "{6AD8732E246B29E2}" {
-   Position 54.99 -3.936 482.541
+   Position 7.595 -4.623 498.624
   }
   ShapePoint "{6AD7526363A41391}" {
-   Position 77.252 -1.356 452.493
+   Position 74.741 -2.934 483.743
   }
   ShapePoint "{6AE66006AE213823}" {
-   Position 74.702 0.219 383.509
-  }
-  ShapePoint "{6AE66006B0017844}" {
-   Position 131.026 0.591 377.029
+   Position 79.275 -0.754 428.546
   }
   ShapePoint "{6AD75263620221AE}" {
-   Position 131.265 0.594 431.874
+   Position 138.38 0.594 432.268
   }
   ShapePoint "{6AD75263658BE97D}" {
    Position 181.198 0.328 432.563
@@ -597,8 +594,11 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         ShapePoint "{FE4F958E3EF620E9}" {
          Position -174.169 -13.127 -1136.115
         }
+        ShapePoint "{28F2A2CE39E50301}" {
+         Position -198.2 -12.56 -1120.15
+        }
         ShapePoint "{40EA2A7FD4F7CF56}" {
-         Position -198.421 -12.542 -1117.345
+         Position -199.6 -12.53 -1116.5
         }
         ShapePoint "{1651E3F54BF40AD7}" {
          Position -219.133 -12 -1080.624
@@ -875,9 +875,15 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
          TheFastAndTheTyrannous_AI20 {
           coords -333.227 -14.635 -837.677
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 23
          }
          TheFastAndTheTyrannous_AI21 {
           coords -296.965 -13.996 -848.878
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 18
          }
          TheFastAndTheTyrannous_AI22 {
           coords -231.07 -12.93 -1135.791
@@ -896,6 +902,9 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
          TheFastAndTheTyrannous_AI25 {
           coords -180.071 -12.401 -1094.599
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 16
          }
          TheFastAndTheTyrannous_AI26 {
           coords -180.632 -12.23 -1077.988
@@ -1389,8 +1398,8 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
     MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
      m_rTeamPrefab "{AFA1000000000002}Prefabs/Teams/MS_Team_FreeForAll.et"
      m_fPlayerRatio 1
-     m_iReplacementBotCount 3
-     m_iBotBackfillLimit 3
+     m_iReplacementBotCount 1
+     m_iBotBackfillLimit 1
      m_eSpawnMode RANDOM_IN_ARENA
      m_rMenCharacterPrefab "{808656549CF5359F}Prefabs/Characters/MilSlop/MS_MilSlop_Pistol_Men.et"
      m_rWomenCharacterPrefab "{BD51D3468FE2B61C}Prefabs/Characters/MilSlop/MS_MilSlop_Pistol_Women.et"

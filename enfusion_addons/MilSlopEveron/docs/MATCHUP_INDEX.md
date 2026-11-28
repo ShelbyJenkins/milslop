@@ -25,7 +25,7 @@ All listed bot counts and caps fit their faction's seat share at 30.
 | [sine qua non](../Worlds/MS_Everon_Layers/SineQuaNon.layer) | Individual Survivor · `sine-qua-non-survival` | Enabled | 4 | FFA · 100% → 30 | 12/12 | Coordinates |
 | [32 Miles an Hour](../Worlds/MS_Everon_Layers/ThirtyTwoMilesAnHour.layer) | Last Survivor Race · `thirty-two-miles-an-hour-survival` | Enabled | 4 | FFA · 100% → 30 | 3/3 | Arena name |
 | [mount 2 mount](../Worlds/MS_Everon_Layers/Mount2Mount.layer) | Race · `mount-2-mount` | Enabled | 4 | FFA · 100% → 30 | 8/8 | Arena name |
-| [The Fast and the Tyrannous](../Worlds/MS_Everon_Layers/TheFastAndTheTyrannous.layer) | Race · `the-fast-and-the-tyrannous-race` | Enabled | 4 | FFA · 100% → 30 | 3/3 | Arena name |
+| [The Fast and the Tyrannous](../Worlds/MS_Everon_Layers/TheFastAndTheTyrannous.layer) | Race · `the-fast-and-the-tyrannous-race` | Enabled | 4 | FFA · 100% → 30 | 1/1 | Arena name |
 | [it's better than i ever even knew](../Worlds/MS_Everon_Layers/ItsBetterThanIEverEvenKnew.layer) | Race · `its-better-than-i-ever-even-knew-race` | Enabled | 4 | FFA · 100% → 30 | 0/7 | Arena name |
 | [it's like i'm living in my favorite movie!](../Worlds/MS_Everon_Layers/FavoriteMovie.layer) | Race · `favorite-movie-race` | Enabled | 4 | FFA · 100% → 30 | 7/7 | Arena name |
 | [Duck Down](../Worlds/MS_Everon_Layers/DownDuck.layer) | Race · `duck-down` | Disabled | 4 | FFA · 100% → 30 | 8/8 | Arena name |
