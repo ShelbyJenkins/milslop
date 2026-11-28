@@ -1936,7 +1936,8 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 					return;
 				}
 				if (record.m_bStartEngine && record.m_bSeatingComplete)
-					RequestEngineStart(record.m_Vehicle, false);
+					RequestEngineStart(record.m_Vehicle, m_bVehiclesHeld && !record.m_bWaterPad
+						&& request.m_eTiming == VDEP_ESpawnTiming.ROUND_START);
 				GetGame().GetCallqueue().CallLater(ConfirmSpawn, ENGINE_RETRY_MS, false, record.m_sPadKey, record.m_iSerial, 1);
 			}
 			return;

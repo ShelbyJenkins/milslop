@@ -902,13 +902,20 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		VDEP_StructuredSpawnSelectionContext context)
 	{
 		VDEP_PlayArea area = context.m_AreaQuery.m_Area;
+		if (!area || (context.m_Participants.m_aEnemies.IsEmpty()
+			&& context.m_Participants.m_aFriendlies.IsEmpty()
+			&& context.m_Participants.m_aOccupants.IsEmpty() && context.m_aAnchors.IsEmpty()))
+			return;
+		// Composite areas may traverse their boundary to calculate these bounds.
+		vector centre = area.GetCentre();
+		float radius = area.GetBoundingRadius();
 		float threatInfluence = GetStructuredThreatInfluence(context);
 		foreach (VDEP_SpawnParticipant enemy :
 			context.m_Participants.m_aEnemies)
 		{
 			if (IsStructuredParticipantRelevant(
 				context,
-				area,
+				centre, radius,
 				enemy,
 				threatInfluence))
 			{
@@ -920,7 +927,7 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		{
 			if (IsStructuredParticipantRelevant(
 				context,
-				area,
+				centre, radius,
 				friendly,
 				context.m_Request.m_AllySeparation.m_fPreferredDistance))
 			{
@@ -932,7 +939,7 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		{
 			if (IsStructuredParticipantRelevant(
 				context,
-				area,
+				centre, radius,
 				occupant,
 				0))
 			{
@@ -962,7 +969,7 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 				);
 			influence = Math.Max(influence, hardFloor);
 			if (IsPositionRelevantToStructuredArea(
-				area,
+				centre, radius,
 				anchor.m_Entity.GetOrigin(),
 				influence))
 			{
@@ -973,7 +980,7 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 
 	protected bool IsStructuredParticipantRelevant(
 		VDEP_StructuredSpawnSelectionContext context,
-		VDEP_PlayArea area,
+		vector centre, float radius,
 		VDEP_SpawnParticipant participant,
 		float softInfluence)
 	{
@@ -989,22 +996,19 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 				participant.m_fSeparationTolerance
 			);
 		return IsPositionRelevantToStructuredArea(
-			area,
+			centre, radius,
 			participant.m_vPosition,
 			Math.Max(softInfluence, hardFloor)
 		);
 	}
 
 	protected bool IsPositionRelevantToStructuredArea(
-		VDEP_PlayArea area,
+		vector centre, float radius,
 		vector position,
 		float influence)
 	{
-		if (!area)
-			return false;
-		float maximumDistance = area.GetBoundingRadius()
-			+ Math.Max(influence, 0);
-		return vector.DistanceSqXZ(position, area.GetCentre())
+		float maximumDistance = radius + Math.Max(influence, 0);
+		return vector.DistanceSqXZ(position, centre)
 			<= maximumDistance * maximumDistance;
 	}
 

@@ -4029,6 +4029,10 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 	{
 		if (HasEarlierPlayerSpawnRecord(record))
 			return false;
+		// This request alone satisfies a zero collection deadline.
+		if (record.m_Request.m_iMaximumEligibleQueueTimeOverrideMs == 0
+			&& record.m_fBatchEligibleAtMs <= now)
+			return true;
 		VDEP_SpawnBatchPolicy policy = GetBatchPolicy(scope, record.m_Request);
 		if (!policy || !policy.m_bEnabled || !record.m_Request.IsBatchCandidate()
 			|| policy.m_iMaximumBatchSize <= 1)
@@ -4234,9 +4238,11 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			record.m_fAttemptAfterMs,
 			record.m_fBatchEligibleAtMs
 		);
+		if (record.m_Request.m_iMaximumEligibleQueueTimeOverrideMs == 0 || due > now)
+			return due;
 		VDEP_SpawnBatchPolicy policy = GetBatchPolicy(scope, record.m_Request);
 		if (!policy || !policy.m_bEnabled || !record.m_Request.IsBatchCandidate()
-			|| policy.m_iMaximumBatchSize <= 1 || due > now)
+			|| policy.m_iMaximumBatchSize <= 1)
 		{
 			return due;
 		}

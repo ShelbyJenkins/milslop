@@ -121,7 +121,7 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 	bool ValidatePlacement(VDEP_SpawnPlacementQuery query, out string reason)
 	{
 		if (!ValidateAuthoring(reason)) return false;
-		array<ref MP_VehicleAreaSlot> slots;
+		array<ref MP_VehicleAreaSlot> slots = {};
 		SearchGap(1, {query}, null, ActorClearance(query), 0, 0, m_Polygon.m_iSearchSamples, 0,
 			slots, reason, MAX_VALIDATION_PLACEMENTS);
 		return !slots.IsEmpty();
@@ -237,9 +237,9 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 				samples = preferredSamples / (passesLeft - 1);
 			}
 
-			array<ref MP_VehicleAreaSlot> candidates;
+			// Slots found with a larger gap still fit when the gap is relaxed.
 			int scanned = SearchGap(count, queries, reservations, actorClearance, offset, gap, samples,
-				passBudgetMs, candidates, failureReason);
+				passBudgetMs, placements, failureReason);
 			if (passesLeft == 1)
 				clearanceSamplesScanned += scanned;
 			else
@@ -247,7 +247,6 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 				preferredOffset += scanned;
 				preferredSamples -= scanned;
 			}
-			if (candidates.Count() > placements.Count()) placements = candidates;
 			if (placements.Count() == count) break;
 			gap *= 0.5;
 		}
@@ -294,11 +293,10 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 
 	protected int SearchGap(int count, array<ref VDEP_SpawnPlacementQuery> queries,
 		array<ref MP_VehicleAreaSlot> reservations, float actorClearance,
-		int offset, float gap, int samples, int budgetMs, out array<ref MP_VehicleAreaSlot> placements,
+		int offset, float gap, int samples, int budgetMs, notnull array<ref MP_VehicleAreaSlot> placements,
 		out string failureReason, int placementLimit = int.MAX)
 	{
 		int started = System.GetTickCount();
-		placements = {};
 		failureReason = "";
 		vector mins = m_vSlotMins;
 		vector maxs = m_vSlotMaxs;
