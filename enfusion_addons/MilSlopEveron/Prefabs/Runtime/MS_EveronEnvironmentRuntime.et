@@ -1,0 +1,16 @@
+MS_RuntimeRootEntity : "{CF4B5782B55C4619}Prefabs/Runtime/MS_ScenarioEnvironmentRuntime.et" {
+ {
+  SCR_AIWorld MS_AIWorld : "{9DB363212516F15E}Prefabs/AI/SCR_AIWorld_MilSlop.et" {
+   components {
+    NavmeshWorldComponent "{5584F30EEFEE1223}" {
+     Enabled 1
+     NavmeshSettings ChimeraNavmeshWorld "{50FC63BEBE3973C5}" {
+      NavmeshFilesConfig BaseNavmeshFilesConfig "{60B8A297F3B4EE8A}" {
+       NavmeshFile "{C35ECF3276824654}worlds/GameMaster/Navmeshes/GM_Eden_vehicles.nmn"
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,20 @@
+SCR_ChimeraCharacter : "{38E7162B47A0398D}Prefabs/Characters/MilSlop/MS_MilSlop_Combat_Men.et" {
+ ID "520EC961A090B1EE"
+ components {
+  CharacterWeaponSlotComponent "{520EA1D2F659CFAB}" {
+   WeaponTemplate ""
+  }
+  CharacterWeaponSlotComponent "{520EA1D2F659CFDC}" {
+   WeaponTemplate ""
+  }
+  SCR_InventoryStorageManagerComponent "{520EA1D2DB118DE5}" {
+   InitialInventoryItems {
+    ItemsInitConfigurationItem "{253049FFBDE5A7B5}" {
+     PrefabsToSpawn {
+      "{E8F00BF730225B00}Prefabs/Weapons/Grenades/Grenade_M67.et" "{C643000000000003}Prefabs/Weapons/TW_Smoke_M18_ColorSelectable.et" "{C643000000000003}Prefabs/Weapons/TW_Smoke_M18_ColorSelectable.et"
+     }
+    }
+   }
+  }
+ }
+}

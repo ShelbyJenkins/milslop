@@ -1,0 +1,14 @@
+GenericEntity : "{12D5AD21E383B768}Prefabs/Items/Fuel/Jerrycan_01/Jerrycan_01_item.et" {
+ ID "360D505CE5261076"
+ components {
+  MS_SpecialItemComponent "{A413E97C62BD805F}" {
+  }
+  SCR_FuelManagerComponent "{5DF4E851BB96728E}" {
+   FuelNodes {
+    SCR_FuelNode "{5DF4E851B99B1EA4}" {
+     m_fInitialFuelTankState 20
+    }
+   }
+  }
+ }
+}

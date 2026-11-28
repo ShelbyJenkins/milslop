@@ -1,0 +1,7 @@
+MS_RuntimeRootEntity : "{AAB5000000000007}Prefabs/Runtime/MS_EveronEnvironmentRuntime.et" {
+ {
+  SCR_BaseGameMode MS_GameMode : "{72C1D722D18F4417}Prefabs/GameModes/GameMode_MilSlop_EveronIndividualModes.et" {
+   ID "AAB5000000000001"
+  }
+ }
+}

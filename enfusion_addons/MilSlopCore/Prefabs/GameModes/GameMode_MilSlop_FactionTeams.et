@@ -1,0 +1,34 @@
+SCR_BaseGameMode : "{EF18A4EFB5E667B2}Prefabs/MP/Modes/TeamDeathmatch/GameMode_TeamDeathmatch_Auto.et" {
+ components {
+  OPZO_BodyIdentityComponent "{14335B798AF9452F}" {
+   DefaultMenShare 101
+   DefaultWomenShare 100
+   UseProfileSettingsOverride 1
+   ProfileSettingsPath "$profile:OnePointZeroOne/body-identity-settings.json"
+  }
+  MS_TeamSelectionComponent "{56D68C42741345E68D22E0DBA5700249}" {
+   MaximumTeams 6
+   UseProfileConfigOverride 0
+   RestoreActiveRejoinTeam 1
+   ReserveActiveRejoinSlot 1
+   PreferDifferentTeamFromHistory 0
+   RandomizeAutoAssignmentOrder 1
+   MaximumHistoryEntries 16
+  }
+  MS_FactionIntegrationComponent "{461EDFA6680C4F9AA9EE657541304212}" {
+   m_bEnabled 1
+   m_eUIEntryPolicy 0
+   m_bUseDefaultSelectionScreen 0
+   m_bDisablePlayerGroupManagement 1
+   m_bSelectionWindowOpen 0
+   m_iReconciliationIntervalMs 2000
+  }
+  MS_SpectatorComponent "{4FC5DD0911DD55F9}" {
+  }
+  MS_FriendlyMapComponent "{9230D7FA8748B615}" {
+  }
+  SCR_PerceivedFactionManagerComponent "{61AA7E6E0C6A76F9}" {
+   m_sAIFallbackFaction ""
+  }
+ }
+}

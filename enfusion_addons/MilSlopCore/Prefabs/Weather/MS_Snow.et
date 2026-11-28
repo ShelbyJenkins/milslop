@@ -1,0 +1,5 @@
+GenericWorldPPEffect {
+ Priority 12
+ Profile -1
+ Material "{4152AB276C814420}Materials/Weather/MS_Snow.emat"
+}

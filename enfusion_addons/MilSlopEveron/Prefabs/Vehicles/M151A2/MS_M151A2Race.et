@@ -1,0 +1,14 @@
+Vehicle : "{86D830868F026D54}Prefabs/Vehicles/Wheeled/M151A2/M151A2_MERDC.et" {
+ ID "44EC665ABD2FF04B"
+ components {
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Mil Slop M151A2 (Race)"
+   }
+  }
+  MP_VehicleNavigationComponent "{DD6E2EBA5CE26737}" {
+   m_Path MP_VehiclePath "{4F8DC64D62399EC5}" {
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{AC72860D4D194471}Worlds/Testing/MS_PartyBoat/MS_PartyBoat.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass XBOX_ONE : PC {
+  }
+  ENTResourceClass XBOX_SERIES : PC {
+  }
+  ENTResourceClass PS4 : PC {
+  }
+  ENTResourceClass PS5 : PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

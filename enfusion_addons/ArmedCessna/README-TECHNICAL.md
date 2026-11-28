@@ -7,7 +7,7 @@ version with its available stripe colors.
 
 MotorPool supplies the Reforger
 1.9 compatibility fixes for Propeller Flight Core. Tasty Wax supplies the smoke
-effects and AutoTurretCore identifies all five variants as aircraft.
+effects.
 
 ## Flight model
 

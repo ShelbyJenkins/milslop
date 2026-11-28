@@ -1,0 +1,12 @@
+// Native AI membership plus logical organization beneath a match layer.
+SCR_AIGroup : "{000CD338713F2B5A}Prefabs/AI/Groups/Group_Base.et" {
+ ID "6A4B409C72711F05"
+ components {
+  Hierarchy "{4D8F21C7B3A95E11}" {
+  }
+  SCR_EditableGroupComponent "{50D291F6C83FA532}" {
+   m_EntityInteraction MS_LogicalGroupInteraction "{BD89A163075F4E2C}" {
+   }
+  }
+ }
+}

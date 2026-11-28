@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{094D7614FC5D4DC4}Prefabs/Vehicles/Boats/HMAS_Adelaide/Moorings/MS_Pils_PortOuter_01.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

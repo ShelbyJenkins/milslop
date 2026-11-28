@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

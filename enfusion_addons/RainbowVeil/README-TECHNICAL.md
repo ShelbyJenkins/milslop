@@ -196,7 +196,7 @@ may also carry settings components directly as patches over its Settings
 child. Overrides carry no geometry or runtime adapters.
 
 Mil Slop uses each matchup entity as its own override host; see
-arena and matchup authoring (`EnfusionMods/MilSlopCore/docs/product/AUTHORING.md`).
+arena and matchup authoring (`milslop/enfusion_addons/MilSlopCore/docs/product/AUTHORING.md`).
 
 See [Shared defaults](docs/SHARED_DEFAULTS.md) for the authoring/promotion
 workflow, native array behavior and consumer migration.
@@ -365,7 +365,7 @@ integration explicitly and prints a verdict for each peer.
 
 Everon performance of the moving straight, static straight and static closed
 walls is RV-PERF-001 in [RainbowVeil validation](docs/validation.md); the
-Everon benchmark runbook (`EnfusionMods/MilSlopEveron/TestContent/docs/RV_EVERON_BENCHMARK.md`)
+Everon benchmark runbook (`milslop/enfusion_addons/MilSlopEveron/TestContent/docs/RV_EVERON_BENCHMARK.md`)
 runs it.
 
 ## Repository layout

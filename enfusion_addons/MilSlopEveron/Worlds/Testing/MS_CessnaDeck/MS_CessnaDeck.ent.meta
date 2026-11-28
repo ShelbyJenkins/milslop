@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{ADE1A1DE5EA00093}Worlds/Testing/MS_CessnaDeck/MS_CessnaDeck.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

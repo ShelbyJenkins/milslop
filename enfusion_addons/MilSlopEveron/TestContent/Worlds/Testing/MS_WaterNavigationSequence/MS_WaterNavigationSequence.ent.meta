@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{C70E3B51D2FA4B66}Worlds/Testing/MS_WaterNavigationSequence/MS_WaterNavigationSequence.ent"
+ Configurations {
+  ENTResourceClass PC {}
+  ENTResourceClass HEADLESS : PC {}
+ }
+}

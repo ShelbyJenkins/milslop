@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{F56A0D9374BC821E}Prefabs/ALT_Wall.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

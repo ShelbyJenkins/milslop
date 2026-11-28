@@ -83,13 +83,7 @@ joint.
 Reimporting can change the fades. In Workbench Play, check that lighting blends
 at the well dock, aft hangar and forward elevator openings and stays inside the hull.
 
-Both probes request a 1,000 m **Visible Distance**. The PC project's
-**Clustered Tiling User Settings** also set **Probe Max Distance** and
-**Cluster Far Plane** to 1,000 m; increasing the individual probe distance alone
-does not extend the renderer's coverage. Together these settings preserve the
-far interior walls' probe lighting from 500 m behind the stern in Workbench Play
-and the standalone PC game. These project-wide renderer settings apply when the
-add-on is loaded; they currently configure PC only.
+Both probes request a 1,000 m **Visible Distance**.
 Edit lighting on the probes in `Parts/CBM_VehicleDeckVolumes.et` and
 `Parts/CBM_HangarVolumes.et`; their placement lives in the boat's Slot Manager.
 Restart Play after changing model volumes.
@@ -149,11 +143,6 @@ The eight red flight-deck floodlights run at **LV** 9 with a 170° cone and loca
 overrides: 17 m for the high Flood_06 and 15 m for the others. The lamps cast shadows,
 but any range more than 0.3 m past the flight-deck underside leaks some red onto the
 hangar's ceiling beams; these ranges accept that leak to light the deck.
-The PC project's **Shadows Quality Profiles** retain the stock quality settings
-and extend **Max Shadow Caster Distance** to 1,000 m for Low through Ultra.
-Keep the full profile definitions: a partial module override resets omitted
-profile fields rather than inheriting them. When updating the base game, carry
-its profile changes forward while retaining these four caster-distance overrides.
 
 Doors, fences, fittings, netting, both elevators and aft stairs merge their
 collision into the ship's rigid body through their slots' `MergePhysics`.

@@ -1,0 +1,25 @@
+// Shared scenario services. Each concrete runtime supplies its own game mode.
+MS_RuntimeRootEntity : "{F74B9ED3C82043F8}Prefabs/Runtime/MS_BaseGameRuntime.et" {
+ {
+  GenericEntity MS_Weather {
+   components {
+    RplComponent "{445A4C9B9AFA49DE}" {
+     Streamable Disabled
+    }
+    MS_ScenarioWeatherComponent "{918C59F5D4F24100}" {
+    }
+   }
+  }
+  GenericEntity MS_Sea : "{322031B6E9564EF2}Prefabs/NS_SeaState_WeatherDrivesSea.et" {
+   components {
+    NS_SeaStateComponent "{BEC5F7E68B454518}" {
+     m_iWeatherCouplingMode 0
+    }
+    MS_ScenarioSeaComponent "{69299B9B655D4720}" {
+    }
+   }
+  }
+  SCR_LoadoutManager MS_LoadoutManager : "{85EC74D18D984BD0}Prefabs/MP/Managers/Loadouts/MS_ScenarioLoadoutManager.et" {
+  }
+ }
+}

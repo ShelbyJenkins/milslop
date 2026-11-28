@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{EA79341D2E5D4F29}Worlds/Testing/MS_WeatherAuthoring/MS_WeatherAuthoring_Weather.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

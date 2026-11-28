@@ -1,0 +1,21 @@
+SCR_BaseGameMode MS_FactionContentPreview : "{1C7DB649573259DB}Prefabs/GameModes/Testing/GameMode_MilSlop_FactionContentPreview.et" {
+ coords 128 1 128
+}
+SCR_FactionManager MS_PreviewFactions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  MS_FactionDefinition "{BF031417A16194D3}" : "{66474B75592EF840}Configs/Factions/MS_MilSlop.conf" {
+  }
+  MS_FactionDefinition "{259CC4694D20AD1E}" : "{F41C313D886C5F86}Configs/Factions/MS_Survivors.conf" {
+  }
+ }
+}
+SCR_LoadoutManager MS_PreviewLoadouts : "{154613E8A6B5D6CA}Prefabs/MP/Managers/Loadouts/MS_LoadoutManager_Survivors.et" {
+}
+SCR_SpawnPoint MS_PreviewObserverSpawn : "{E7F4D5562F48DDE4}Prefabs/MP/Spawning/SpawnPoint_Base.et" {
+ m_sFaction "SURVIVORS"
+ coords 128 1 106
+}
+MS_RuntimeRootEntity MS_PreviewManagers : "{F74B9ED3C82043F8}Prefabs/Runtime/MS_BaseGameRuntime.et" {
+}
+SCR_AIWorld MS_PreviewAIWorld : "{9DB363212516F15E}Prefabs/AI/SCR_AIWorld_MilSlop.et" {
+}

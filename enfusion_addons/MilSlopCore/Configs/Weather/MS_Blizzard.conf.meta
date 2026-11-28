@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{C802CD24EBFD409C}Configs/Weather/MS_Blizzard.conf"
+ Configurations {
+  CONFResourceClass PC {}
+  CONFResourceClass HEADLESS : PC {}
+ }
+}

@@ -226,6 +226,6 @@ This fixture measures unpossessed infantry on a small test map, with AI motion
 disabled. It does not measure AL's complete player/bot adapters, combat threat
 load, real-map terrain, human possession or network arrival timing. Verify the
 chosen settings in an attended AL match using the
-zone batch check (`EnfusionMods/MilSlopCore/docs/AggressiveLoitering/systems/players/endless-respawn/validation.md`).
+zone batch check (`milslop/enfusion_addons/MilSlopCore/docs/AggressiveLoitering/systems/players/endless-respawn/validation.md`).
 For detailed geometric and facing correctness, use the separate
 [infantry batch validation world](../VDEP_InfantryBatchValidation/README.md).

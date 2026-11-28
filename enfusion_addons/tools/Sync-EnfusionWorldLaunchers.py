@@ -9,8 +9,8 @@ import sys
 
 MIL_SLOP = Path(__file__).resolve().parents[2]
 HANDWRITTEN = {
-    "EnfusionMods/MilSlopEveron/tools/Open-Build-MS_Everon.cmd",
-    "EnfusionMods/MilSlopEveron/TestContent/tools/Open-Build-MS_TestContent.cmd",
+    "enfusion_addons/MilSlopEveron/tools/Open-Build-MS_Everon.cmd",
+    "enfusion_addons/MilSlopEveron/TestContent/tools/Open-Build-MS_TestContent.cmd",
     "enfusion_addons/Montique/tools/Open-Project-Montique-NetAPI.cmd",
 }
 KINDS = {".gproj": "Project", ".ent": "World"}

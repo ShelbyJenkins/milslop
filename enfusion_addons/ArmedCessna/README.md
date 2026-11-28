@@ -11,7 +11,6 @@ REQUIREMENTS
 Arma Reforger, Motor Pool, Tasty Wax, and these Workshop add-ons:
 - Cessna 172 https://reforger.armaplatform.com/workshop/69BAEE0D439966FE
 - Propeller Flight Core https://reforger.armaplatform.com/workshop/69A8A34027DA65C5
-- AutoTurretCore https://reforger.armaplatform.com/workshop/621E93B201310954
 
 
 CREDITS

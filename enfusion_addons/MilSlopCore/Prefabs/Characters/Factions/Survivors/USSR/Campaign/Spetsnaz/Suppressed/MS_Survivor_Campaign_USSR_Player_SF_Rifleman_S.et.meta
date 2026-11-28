@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{7928283C1A8C15FE}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Spetsnaz/Suppressed/MS_Survivor_Campaign_USSR_Player_SF_Rifleman_S.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

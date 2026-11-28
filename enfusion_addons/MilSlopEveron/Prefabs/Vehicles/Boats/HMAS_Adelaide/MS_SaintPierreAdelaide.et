@@ -1,0 +1,72 @@
+Vehicle : "{330A768644814E71}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaide.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  CBM_FloodingComponent "{ADE1A1DEF1000001}" {
+   m_Settings CBM_FloodingSettings "{ADE1A1DEF2000010}" {
+    m_fFloodSeconds 33
+    m_fEngineShutdownPercent 0
+   }
+  }
+  CBM_HelmComponent "{ADE1A1DE00000110}" {
+   m_bPlayerHelm 0
+   m_fHandling 2
+   m_fAssistedAhead 7
+  }
+ }
+ {
+  MP_VehicleRouteEntity : "{2E1F29ACA4964038}Prefabs/Components/Sequence/CBM_BoatSequence.et" {
+   ID "6ADE0D8B6440B2AD"
+   components {
+    CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+     m_bStartEngineOnSpawn 1
+     m_aEvents {
+      CBM_LowerAnchorRule "{6AB6AE77500DA934}" {
+       m_fStartTime 150
+       m_aAnchorIds {
+        "stern_starboard" "stern_port" "bow_port" "bow_starboard"
+       }
+      }
+      MP_FireRule "{6AB6AE7074DD5A44}" {
+       m_fStartTime 90
+      }
+      MP_HealthRule "{6AB6AE71FA5801A0}" {
+       m_fStartTime 165
+       m_fHealthPercent 1
+      }
+      CBM_HornRule "{6AE139CE02CC7464}" {
+       m_fStartTime 105
+       m_fDuration 14
+      }
+      CBM_HornRule "{6AB6AE73BC71E6B0}" {
+       m_fStartTime 128
+       m_fDuration 14
+      }
+      CBM_HornRule "{6AB6AE7CE001B01C}" {
+       m_fStartTime 147
+       m_fDuration 14
+      }
+     }
+     m_fDepartureTime 60
+     m_bStopAtEnd 0
+     m_fLookAhead 10
+     m_fVariation 5
+    }
+   }
+   coords 0 0 0
+   {
+    $grp MP_RouteWaypointEntity : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+     {
+      ID "6ADE0D8B6440B292"
+      coords -34.156 0 2343.187
+      m_iOrder 20
+     }
+     {
+      ID "6ADE0D8B6440B293"
+      coords -61.114 0 2508.288
+      m_iOrder 30
+     }
+    }
+   }
+  }
+ }
+}

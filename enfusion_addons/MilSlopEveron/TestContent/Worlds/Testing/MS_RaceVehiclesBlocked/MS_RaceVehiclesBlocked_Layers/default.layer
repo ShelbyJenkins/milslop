@@ -1,0 +1,15 @@
+GenericEntity FixedSlotObstruction : "{64C9C1D1C2C1B38D}Prefabs/Props/Infrastructure/Roadblocks/RoadBlock_01.et" {
+ coords 4769.738 25.75 11957.8
+}
+GenericEntity PolygonObstruction {
+ components {
+  RigidBody "{5A7E00000000008A}" {
+   Static 1
+   ModelGeometry 0
+   Geometries {
+    PhysicsBoxGeometry Solid { Extents 40 5 40 LayerPreset "PropFireView" }
+   }
+  }
+ }
+ coords 4769.738 26 11918.997
+}

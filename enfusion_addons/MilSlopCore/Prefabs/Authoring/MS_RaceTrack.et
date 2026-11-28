@@ -1,0 +1,11 @@
+MS_RaceTrackEntity {
+ components {
+  VDEP_SpawnArenaConfigurationComponent "{1CE4F5A02EC24B21}" {
+   m_bUseOwnerPolylineAsOverallArea 0
+  }
+  Hierarchy "{217F3F202668FA66}" {
+  }
+ }
+ IsClosed 0
+ LineColor 60 200 255 255
+}

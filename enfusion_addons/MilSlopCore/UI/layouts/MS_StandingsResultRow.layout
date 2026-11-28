@@ -1,0 +1,122 @@
+SizeLayoutWidgetClass {
+ Name "MessageRow"
+ Slot LayoutSlot "{B43EE7C892614101}" {
+  HorizontalAlign 3
+ }
+ AllowHeightOverride 1
+ HeightOverride 80
+ Clipping False
+ {
+  ScaleWidgetClass "{B43EE7C892614102}" {
+   Name "MessageScale"
+   components {
+    MS_ScreenTextAnimationComponent "{AB3C27A060774B92}" {
+     m_fDelaySeconds 0
+     m_eEntrance POP
+     m_fEntranceSeconds 2
+     m_fPopScale 2
+    }
+   }
+   Slot AlignableSlot "{B43EE7C892614103}" {
+    HorizontalAlign 1
+    VerticalAlign 1
+   }
+   Clipping False
+   "Scale Mode" "User defined"
+   {
+    SizeLayoutWidgetClass "{B43EE7C892614130}" {
+     Name "ResultCardSize"
+     Slot AlignableSlot "{B43EE7C892614131}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     AllowWidthOverride 1
+     WidthOverride 640
+     AllowHeightOverride 1
+     HeightOverride 64
+     {
+      OverlayWidgetClass "{B43EE7C892614132}" {
+       Name "ResultCard"
+       Slot AlignableSlot "{B43EE7C892614133}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+       }
+       {
+        BlurWidgetClass "{B43EE7C892614134}" {
+         Name "ResultBlur"
+         Slot OverlayWidgetSlot "{B43EE7C892614135}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         Intensity 0.5
+         Mask "{00EDDE6C731F9337}UI/Textures/Editor/Effects/Effect_Rounding_64x64_Blur.edds"
+        }
+        SmartPanelWidgetClass "{B43EE7C892614136}" {
+         Name "ResultBackdrop"
+         Slot OverlayWidgetSlot "{B43EE7C892614137}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         Color 0 0 0 0.38
+         style rounded_6px
+         "no focus" 1
+        }
+        HorizontalLayoutWidgetClass "{B43EE7C892614104}" {
+         Name "ResultColumns"
+         Slot OverlayWidgetSlot "{B43EE7C892614105}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+          Padding 20 8 20 8
+         }
+         {
+          SizeLayoutWidgetClass "{B43EE7C892614106}" {
+           Name "ResultLabelSize"
+           Slot LayoutSlot "{B43EE7C892614107}" {
+            VerticalAlign 3
+            Padding 0 0 24 0
+           }
+           AllowWidthOverride 1
+           WidthOverride 100
+           {
+            TextWidgetClass "{5CC4C68BE0EB4D42}" {
+             Name "MessageLabels"
+             Slot AlignableSlot "{B43EE7C892614108}" {
+              HorizontalAlign 3
+              VerticalAlign 3
+             }
+             Text "1st"
+             "Font Size" 40
+             "Horizontal Alignment" Right
+             "Vertical Alignment" Center
+             Color 1 1 1 1
+             FontProperties FontProperties "{96AF61A704874BB2}" {
+              Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+             }
+            }
+           }
+          }
+          RichTextWidgetClass "{00DDBA18ACFE480D}" {
+           Name "MessageText"
+           Slot LayoutSlot "{6DEABCF91BC14D6B}" {
+            VerticalAlign 3
+            SizeMode Fill
+           }
+           Text "<color rgba='92,205,255,255'>Racer 1</color>"
+           "Font Size" 40
+           "Horizontal Alignment" Left
+           "Vertical Alignment" Center
+           Color 1 1 1 1
+           FontProperties FontProperties "{7DA352B480334C6B}" {
+            Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

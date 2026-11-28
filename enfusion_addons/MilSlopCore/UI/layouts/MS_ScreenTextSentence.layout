@@ -1,0 +1,92 @@
+FrameWidgetClass "{58F72790318469CF}" {
+ Name "MS_ScreenTextSentenceRoot"
+ "Ignore Cursor" 1
+ Clipping False
+ components {
+  MS_ScreenTextComponent "{50CAA03A6D212C9F}" {
+   m_fDurationSeconds 11
+   m_fFadeOutSeconds 1
+  }
+ }
+ {
+  SizeLayoutWidgetClass "{6746AEBF9BF5BC0E}" {
+   Name "MessageSize"
+   Slot FrameWidgetSlot "{DA13EF6B0D5252E8}" {
+    Anchor 0.5 0.5 0.5 0.5
+    Alignment 0.5 0.5
+    SizeToContent 1
+   }
+   AllowWidthOverride 1
+   WidthOverride 640
+   {
+    ScaleWidgetClass "{DFE704A7147B05BA}" {
+     Name "MessageScale"
+     components {
+      MS_ScreenTextAnimationComponent "{38FAE44C729C4F9A}" {
+       m_fDelaySeconds 0
+       m_eEntrance FADE
+       m_fEntranceSeconds 1
+       m_fPopScale 1
+      }
+     }
+     Slot AlignableSlot "{B744A9241184C513}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     Clipping False
+     "Scale Mode" "User defined"
+     {
+      OverlayWidgetClass "{FC7E407B6B9CF133}" {
+       Name "MessageCard"
+       Slot AlignableSlot "{E9532D344FF36E63}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+       }
+       {
+        BlurWidgetClass "{7DC62DF624567EFA}" {
+         Name "MessageBlur"
+         Slot OverlayWidgetSlot "{54D92BB5E57B6136}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         Intensity 0.5
+         Mask "{00EDDE6C731F9337}UI/Textures/Editor/Effects/Effect_Rounding_64x64_Blur.edds"
+        }
+        SmartPanelWidgetClass "{41A7DEE4083A32C5}" {
+         Name "MessageBackdrop"
+         Slot OverlayWidgetSlot "{C041D90B32425ADE}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         Color 0 0 0 0.38
+         style rounded_6px
+         "no focus" 1
+        }
+        TextWidgetClass "{BDCE5168EDCA7815}" {
+         Name "MessageText"
+         Slot OverlayWidgetSlot "{67A0C930E5C92F60}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+          Padding 20 14 20 14
+         }
+         Text "A short sentence or two."
+         "Font Size" 28
+         "Horizontal Alignment" Center
+         "Vertical Alignment" Center
+         Wrap 1
+         Color 1 1 1 1
+         FontProperties FontProperties "{6DDBE857C47B7D95}" {
+          Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+          ShadowSize 1
+          ShadowColor 0 0 0 1
+          ShadowOffset 2 2
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

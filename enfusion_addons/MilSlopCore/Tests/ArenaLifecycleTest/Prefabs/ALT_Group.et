@@ -1,0 +1,8 @@
+SCR_AIGroup : "{000CD338713F2B5A}Prefabs/AI/Groups/Group_Base.et" {
+ ID "4DF0AC93B28671E5"
+ components {
+  SCR_EditableGroupComponent "{50D291F6C83FA532}" {
+   m_EntityInteraction ALT_GroupLayerInteraction "{1785CF43AED0629B}" {}
+  }
+ }
+}

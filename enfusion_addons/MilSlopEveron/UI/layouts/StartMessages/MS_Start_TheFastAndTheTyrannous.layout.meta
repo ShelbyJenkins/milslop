@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{7210157926C649EF}UI/layouts/StartMessages/MS_Start_TheFastAndTheTyrannous.layout"
+ Configurations {
+  LayoutResourceClass PC {
+  }
+  LayoutResourceClass XBOX_ONE : PC {
+  }
+  LayoutResourceClass XBOX_SERIES : PC {
+  }
+  LayoutResourceClass PS4 : PC {
+  }
+  LayoutResourceClass PS5 : PC {
+  }
+  LayoutResourceClass HEADLESS : PC {
+  }
+ }
+}

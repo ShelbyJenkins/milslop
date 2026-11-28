@@ -1,0 +1,112 @@
+FrameWidgetClass "{D09A7D5C3E2F4186}" {
+ Name "MS_StandingsResultsRoot"
+ "Ignore Cursor" 1
+ Clipping False
+ components {
+  MS_ScreenTextComponent "{AF06452B7E994C18}" {
+   m_fDurationSeconds 5
+   m_fFadeOutSeconds 0
+  }
+ }
+ {
+  SizeLayoutWidgetClass "{E149EC3A6A274A84}" {
+   Name "MessageSize"
+   Slot FrameWidgetSlot "{81A97CA6C96B4821}" {
+    Anchor 0.5 0.5 0.5 0.5
+    Alignment 0.5 0.5
+    SizeToContent 1
+   }
+   AllowWidthOverride 1
+   WidthOverride 1000
+   AllowHeightOverride 1
+   HeightOverride 440
+   {
+    VerticalLayoutWidgetClass "{C382FC3AB0584539}" {
+     Name "ResultRows"
+     Slot AlignableSlot "{3445F57B056F4B45}" {
+      HorizontalAlign 3
+      VerticalAlign 1
+     }
+     Clipping False
+     {
+      SizeLayoutWidgetClass "{BD4A31C9666E40B1}" {
+       Name "ResultDetailRow"
+       Slot LayoutSlot "{BD4A31C9666E40B2}" {
+        HorizontalAlign 3
+       }
+       AllowHeightOverride 1
+       HeightOverride 60
+       {
+        TextWidgetClass "{BD4A31C9666E40B3}" {
+         Name "ResultDetail"
+         Slot AlignableSlot "{BD4A31C9666E40B4}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         Text "00:01:23.45"
+         "Font Size" 34
+         "Horizontal Alignment" Center
+         "Vertical Alignment" Center
+         Color 1 1 1 1
+         FontProperties FontProperties "{BD4A31C9666E40B5}" {
+          Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+          ShadowSize 1
+          ShadowColor 0 0 0 1
+          ShadowOffset 2 2
+         }
+        }
+       }
+      }
+      SizeLayoutWidgetClass "{B43EE7C892614100}" : "{E18AC840B51E42D8}UI/layouts/MS_StandingsResultRow.layout" {
+       Name "MessageRow0"
+       {
+       }
+      }
+      SizeLayoutWidgetClass "{B43EE7C892614109}" : "{E18AC840B51E42D8}UI/layouts/MS_StandingsResultRow.layout" {
+       Name "MessageRow1"
+       {
+        ScaleWidgetClass "{B43EE7C892614102}" {
+         Prefab "{B43EE7C892614102}"
+         components {
+          MS_ScreenTextAnimationComponent "{AB3C27A060774B92}" {
+           m_fDelaySeconds 0.35
+          }
+         }
+        }
+       }
+      }
+      SizeLayoutWidgetClass "{B43EE7C892614116}" : "{E18AC840B51E42D8}UI/layouts/MS_StandingsResultRow.layout" {
+       Name "MessageRow2"
+       {
+        ScaleWidgetClass "{B43EE7C892614102}" {
+         Prefab "{B43EE7C892614102}"
+         components {
+          MS_ScreenTextAnimationComponent "{AB3C27A060774B92}" {
+           m_fDelaySeconds 0.7
+          }
+         }
+        }
+       }
+      }
+      SizeLayoutWidgetClass "{B43EE7C892614125}" : "{E18AC840B51E42D8}UI/layouts/MS_StandingsResultRow.layout" {
+       Name "MessageRow3"
+       Slot LayoutSlot "{B43EE7C892614101}" {
+        Padding 0 24 0 0
+       }
+       {
+        ScaleWidgetClass "{B43EE7C892614102}" {
+         Prefab "{B43EE7C892614102}"
+         components {
+          MS_ScreenTextAnimationComponent "{AB3C27A060774B92}" {
+           m_fDelaySeconds 1.05
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

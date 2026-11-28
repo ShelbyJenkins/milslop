@@ -1,0 +1,1267 @@
+MS_ArenaEntityClosed Argent {
+ components {
+  MS_ArenaAutoContentComponent "{E5D85437E0EF4986}" {
+   m_bEnabled 1
+   m_rSnapshot "{A9EDE0F5E45B0C64}Prefabs/Generated/MilSlopEveron/Arenas/Argent/Argent_Content.381D38D6559F70D6.et"
+   m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Argent"
+  }
+  RV_ZoneConfigurationComponent "{A3780EB10789460C}" {
+   m_sZoneId "argent"
+  }
+  Hierarchy "{1A8E141F09B34A76}" {
+  }
+ }
+ coords 10920 0 8720
+ Points {
+  ShapePoint "{838DBA043DB8482D}" {
+   Position 853.307 0 0
+  }
+  ShapePoint "{6BF37D1ACEF0483D}" {
+   Position 828.092 0 218.883
+  }
+  ShapePoint "{2C0DBEF48BF54AD7}" {
+   Position 752.334 0 427.906
+  }
+  ShapePoint "{A1618E3CE50F4748}" {
+   Position 626.222 0 615.738
+  }
+  ShapePoint "{BACD6EC8CF5A48D8}" {
+   Position 452.112 0 768.423
+  }
+  ShapePoint "{BEFCA06C3BDE4574}" {
+   Position 237.884 0 869.836
+  }
+  ShapePoint "{DFB66C0BFC2A498E}" {
+   Position 0 0 905.628
+  }
+  ShapePoint "{E70C9B08C2844C72}" {
+   Position -237.884 0 869.836
+  }
+  ShapePoint "{F52F09AA8339444F}" {
+   Position -452.112 0 768.423
+  }
+  ShapePoint "{18E1DC2D1E4D485B}" {
+   Position -626.222 0 615.738
+  }
+  ShapePoint "{DBD0B7D9AA374436}" {
+   Position -752.334 0 427.906
+  }
+  ShapePoint "{6AB266466FE240D7}" {
+   Position -828.092 0 218.883
+  }
+  ShapePoint "{EB704FDF372F4F3A}" {
+   Position -853.307 0 0
+  }
+  ShapePoint "{48892FECF81849E2}" {
+   Position -828.092 0 -218.883
+  }
+  ShapePoint "{4168DD171B7043B2}" {
+   Position -752.334 0 -427.906
+  }
+  ShapePoint "{3B40628B62324998}" {
+   Position -626.222 0 -615.738
+  }
+  ShapePoint "{1F0DB7F2B19246C6}" {
+   Position -452.112 0 -768.423
+  }
+  ShapePoint "{2A582AC59EFE4D6B}" {
+   Position -237.884 0 -869.836
+  }
+  ShapePoint "{B2C9A97862D0410F}" {
+   Position 0 0 -905.628
+  }
+  ShapePoint "{0D01BC1103AF4A92}" {
+   Position 237.884 0 -869.836
+  }
+  ShapePoint "{A35337A478A04D6E}" {
+   Position 452.112 0 -768.423
+  }
+  ShapePoint "{CCB3EC2D779E4B1B}" {
+   Position 626.222 0 -615.738
+  }
+  ShapePoint "{C515E0A7E2E14EF2}" {
+   Position 752.334 0 -427.906
+  }
+  ShapePoint "{235C4D0C30CB404E}" {
+   Position 828.092 0 -218.883
+  }
+ }
+ IsClosed 1
+ LineColor 255 155 70 255
+ m_sDisplayName "Argent Artifact Assault"
+ {
+  MS_ArenaPropsEntity props_argent {
+   coords 0 21.031 0
+   angles 2.561 -0.561 -12.352
+   {
+    GenericEntity Castle_MotorPool {
+     components {
+      MS_ShipResupplyComponent "{1CFC49A7651FA35D}" {
+      }
+      VDEP_SpawnArenaConfigurationComponent "{A21588AE094F7F9D}" {
+       m_sArenaKey "argent-castle"
+       m_bUseOwnerPolylineAsOverallArea 0
+      }
+      Hierarchy "{7EEE93B544B9D8C9}" {
+      }
+     }
+     coords -7.608 1.739 20.101
+     angles -2.622 0 12.339
+     {
+      $grp MP_VehiclePadEntity : "{AD8EE048F586C317}Prefabs/Authoring/MotorPool/MP_RespawningVehiclePad_Ground.et" {
+       Castle_BRDM {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 120
+         }
+        }
+        coords 9.906 0.601 -5.53
+        angles 0.485 -57.205 -0.752
+        m_bEnabled 1
+        m_sPadKey "castle-brdm"
+        m_bAllowAllNamedTeams 0
+        m_aAllowedTeamKeys {
+         "SURVIVORS"
+        }
+        m_rVehiclePrefab "{442939C9617DF228}Prefabs/Vehicles/Wheeled/BRDM2/BRDM2_FIA.et"
+       }
+       Castle_Gunship {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 120
+         }
+        }
+        coords -11.005 -0.188 5.94
+        angles 3.667 109.767 0.368
+        m_bEnabled 1
+        m_sPadKey "castle-gunship"
+        m_bAllowAllNamedTeams 0
+        m_aAllowedTeamKeys {
+         "SURVIVORS"
+        }
+        m_rSlotPrefab "{656E2B75BD314AB2}Prefabs/Authoring/MS_HelicopterSlot.et"
+        m_rVehiclePrefab "{3133602B406D131C}Prefabs/Vehicles/Helicopters/UH1H/UH1H_armed_gunship_HEDP_sharkNose.et"
+       }
+      }
+     }
+    }
+    $grp GameEntity : "{0E94F28FD722B1D8}Prefabs/Props/Military/Generators/GeneratorFloodlight_US_01.et" {
+     {
+      coords -23.801 0.871 62.96
+      angles -4.113 80.418 1.634
+     }
+     {
+      coords 9.094 -7.084 68.286
+      angles 17.312 -94.921 4.628
+     }
+     {
+      coords 42.063 -7.21 -15.17
+      angles 4.751 -62.311 21.26
+     }
+     {
+      coords 26.927 -0.574 -28.725
+      angles 0.021 -36.03 26.929
+     }
+     {
+      coords 25.694 -7.192 25.384
+      angles 13.516 -102.947 1.555
+     }
+     {
+      coords -92.123 5.667 0.493
+      angles -3.898 88.105 -12.132
+     }
+    }
+    SCR_DestructibleBuildingEntity : "{0FC00BDA43145B38}Prefabs/Structures/Ruins/Church_Ruin_02/Church_Ruin_02.et" {
+     coords -12.001 -4.956 128.834
+     angles -2.622 0 12.34
+    }
+    GenericEntity : "{1ED8F6D056701E7E}Prefabs/Compositions/Misc/SubCompositions/Furniture/Table_RadioStation_FIA_01.et" {
+     coords -32.194 24.454 16.973
+     angles 3.147 -177.584 -12.218
+    }
+    GameEntity : "{261D1CF305AA3485}Prefabs/Structures/BuildingParts/Ladders/Ladder_ApartmentBuilding_3I01/Ladder_ApartmentBuilding_3I01_1275_B.et" {
+     coords -33.345 15.636 -7.246
+     angles -12.114 94.578 -3.531
+    }
+    Vehicle TTDM_Adelaide : "{41BD65BE92394987}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaide_TTDM.et" {
+     components {
+      CBM_HelmComponent "{ADE1A1DE00000110}" {
+       m_fHandling 1.3
+       m_fAssistedAhead 0
+       m_fAssistedAstern 0
+       m_fAssistedQuadraticDrag 0
+       m_fAssistedLinearDrag 0
+      }
+     }
+     coords 231.373 -76.886 101.982
+     angles 1.829 -20.016 12.479
+     {
+      MP_VehiclePadEntity {
+       ID "09A030FD0DBF40C7"
+       m_rVehiclePrefab "{3C6B3ED0C3AC30D5}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_armed_gunship_HE.et"
+      }
+      MS_MacGuffinCaptureZoneEntity TTDM_MacGuffinCapture : "{071C86C1C673CC96}Prefabs/Authoring/MS_MacGuffinCaptureZone.et" {
+       coords -0.001 6.67 0
+       m_vHalfExtents 16 8 50
+      }
+      MP_VehicleRouteEntity TTDM_BoatNavigation : "{2E1F29ACA4964038}Prefabs/Components/Sequence/CBM_BoatSequence.et" {
+       components {
+        CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+         m_bStopAtEnd 0
+         m_bLoopRoute 1
+        }
+       }
+       {
+        $grp MP_RouteWaypointEntity : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+         {
+          coords 0 0 200.54
+          m_iOrder 1
+         }
+         {
+          coords -93.571 0 344.627
+          m_iOrder 2
+         }
+         {
+          coords -250.522 0 414.505
+          m_iOrder 3
+         }
+         {
+          coords -420.21 0 387.629
+          m_iOrder 4
+         }
+         {
+          coords -547.885 0 272.67
+          m_iOrder 5
+         }
+         {
+          coords -652.155 0 -116.466
+          m_iOrder 6
+         }
+         {
+          coords -601.083 0 -278.443
+          m_iOrder 7
+         }
+         {
+          coords -471.58 0 -387.109
+          m_iOrder 8
+         }
+         {
+          coords -256.069 0 -415.482
+          m_iOrder 9
+         }
+         {
+          coords -93.279 0 -339.571
+          m_iOrder 10
+         }
+         {
+          coords 0 0 -193.154
+          m_iOrder 11
+         }
+         {
+          coords 0 0 -30
+          m_iOrder 12
+         }
+        }
+       }
+      }
+      MP_VehiclePadEntity TTDM_ArmedCessna : "{AD8EE048F586C317}Prefabs/Authoring/MotorPool/MP_RespawningVehiclePad_Ground.et" {
+       components {
+        MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+         m_aVehiclePrefabs {
+          "{6013F0E97D20FA09}Prefabs/Vehicles/Cessna172/MS_Cessna172Armed.et"
+          "{45D4E8295D45D21B}Prefabs/Vehicles/Cessna172/MS_Cessna172ArmedKPVT.et"
+          "{D809B189417D3D7E}Prefabs/Vehicles/Cessna172/MS_Cessna172ArmedRocketsHE.et"
+         }
+        }
+       }
+       coords -6.847 16.844 -21.651
+       angles 0 1.212 0
+       m_bEnabled 1
+       m_sPadKey "ttdm-armed-cessna"
+       m_bAllowAllNamedTeams 0
+       m_aAllowedTeamKeys {
+        "US"
+       }
+       m_rSlotPrefab "{656E2B75BD314AB2}Prefabs/Authoring/MS_HelicopterSlot.et"
+       m_rVehiclePrefab "{6013F0E97D20FA09}Prefabs/Vehicles/Cessna172/MS_Cessna172Armed.et"
+      }
+      SplineShapeEntity : "{C67E000000000006}Prefabs/Mortars/TW_AttachedMortarSmokeLine.et" {
+       components {
+        TW_AttachedMortarSmokeLineComponent "{C67E000000000003}" {
+         m_fStartDelay 30
+         m_iRepeatCount 999
+        }
+       }
+       coords -188.37 0 93.091
+       angles 0 -89.985 0
+       Points {
+        ShapePoint "{C67E000000000004}" {
+         Position -45.938 -3.352 0
+        }
+       }
+      }
+     }
+    }
+    Tree : "{4B176F8E58FA9D53}Prefabs/Vegetation/Tree/t_carpinus_betulus/t_carpinus_betulus_2f.et" {
+     coords -50.755 2.782 63.671
+     angles -7.037 -0.474 6.137
+    }
+    $grp GameEntity : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+     {
+      coords -23.018 12.996 1.595
+      angles -2.622 0 12.34
+     }
+     {
+      coords -10.421 8.455 45.331
+      angles -2.622 0 12.34
+     }
+     {
+      coords -34.769 35.592 18.084
+      angles -2.622 0 12.34
+     }
+     {
+      coords -27.612 34.395 10.127
+      angles -2.622 0 12.34
+     }
+     {
+      coords -42.237 -3.06 -17.623
+      angles -8.966 -0.459 -3.148
+     }
+     {
+      coords -38.903 -0.615 -56.655
+      angles -5.915 -1.285 21.316
+     }
+     {
+      coords -39.781 -0.247 -49.334
+      angles 3.26 1.977 18.592
+     }
+     {
+      coords -38.648 1.128 -66.721
+      angles -12.202 -1.817 10.785
+     }
+     {
+      coords -58.428 -1.216 -3.341
+      angles -0.009 0.614 13.221
+     }
+     {
+      coords -30.182 -1.636 -14.07
+      angles -2.622 0 12.34
+     }
+    }
+    SCR_DestructibleBuildingEntity : "{69939183928BDF04}Prefabs/Structures/Ruins/House_Ruin_2I01/House_Ruin_2I01_V2.et" {
+     coords 21.092 4.418 -123.848
+     angles -8.097 128.706 -9.701
+    }
+    GenericEntity : "{8712C0B78ED46273}Prefabs/Compositions/Misc/SubCompositions/Decorations/Workbench_Radio_US_01.et" {
+     coords -37.236 20.724 13.344
+     angles -12.324 90.628 -2.695
+    }
+    Tree : "{87BE91E8E84DA493}Prefabs/Vegetation/Tree/t_alnus_glutinosa/t_alnus_glutinosa_2s.et" {
+     coords -21.462 1.298 55.14
+     angles -4.416 -0.005 6.981
+    }
+    $grp GenericEntity : "{898B81D2B9E9B2DC}Prefabs/Compositions/Misc/FreeRoamBuilding/SandbagWallSolidBurlap_S_USSR_01.et" {
+     {
+      coords -8.793 -0.982 53.524
+      angles 16.378 -84.497 5.868
+      {
+       GenericEntity {
+        ID "5D70BA356CD2E641"
+        coords 1.383 -0.058 0.001
+       }
+      }
+     }
+     {
+      coords 0.774 -3.171 52.871
+      angles 7.366 -85.749 7.616
+      {
+       GenericEntity {
+        ID "5D70BA356CD2E641"
+        coords 1.47 0.017 0.009
+        angles 0 0 -2.226
+       }
+      }
+     }
+     {
+      coords -8.595 -1.276 56.507
+      angles 16.378 -84.497 5.868
+      {
+       GenericEntity {
+        ID "5D70BA356CD2E641"
+        coords 1.241 -0.137 -0.01
+        angles -1.096 -0.05 2.597
+       }
+      }
+     }
+     {
+      coords 0.648 -4.026 55.892
+      angles 16.378 -84.497 5.868
+      {
+       GenericEntity {
+        ID "5D70BA356CD2E641"
+        coords 1.219 0.374 0.03
+        angles -4.768 -0.343 4.126
+       }
+      }
+     }
+     {
+      coords 6.469 -0.141 -2.988
+      angles -12.386 67.195 2.387
+     }
+     {
+      coords 15.938 -1.269 -9.159
+      angles -15.42 67.207 -0.221
+      {
+       GenericEntity {
+        ID "5D70BA356CD2E641"
+        coords 0 0 -0.261
+       }
+      }
+     }
+     {
+      coords 19.046 -2.255 -7.851
+      angles -16.585 67.221 -0.7
+      {
+       GenericEntity {
+        ID "5D70BA356CD2E641"
+        coords -0.001 0 0.131
+       }
+      }
+     }
+    }
+    GenericEntity : "{89D2C8FCFC8D6488}Prefabs/Compositions/Misc/SubCompositions/Tents/Tent_Barracks_US_05.et" {
+     coords -29.992 4.625 38.942
+     angles -7.372 132.857 -10.26
+    }
+    GenericEntity : "{8B4B8BF44162B24E}Prefabs/Compositions/Slotted/SlotFlatSmall/Antenna_S_US_01.et" {
+     coords 18.664 3.3 -41.401
+     angles -4.943 2.48 11.236
+    }
+    $grp GenericEntity : "{9C9C4BED9E19C374}Prefabs/Props/Military/Sandbags/Sandbag_01_wall_solid_burlap.et" {
+     {
+      components {
+       Hierarchy "{5D70BA354E208E2C}" {
+        Enabled 1
+       }
+      }
+      coords 1.206 -1.292 54.262
+      angles -12.225 92.618 -3.118
+     }
+     {
+      components {
+       Hierarchy "{5D70BA354E208E2C}" {
+        Enabled 1
+       }
+      }
+      coords -7.95 0.431 57.682
+      angles -12.225 92.618 -3.118
+     }
+     {
+      components {
+       Hierarchy "{5D70BA354E208E2C}" {
+        Enabled 1
+       }
+      }
+      coords -8.122 0.81 54.86
+      angles -12.225 92.618 -3.118
+     }
+     {
+      components {
+       Hierarchy "{5D70BA354E208E2C}" {
+        Enabled 1
+       }
+      }
+      coords 1.271 -1.616 57.063
+      angles 12.385 -89.988 6.14
+     }
+    }
+    $grp GenericEntity : "{A2B1484849E745A7}Prefabs/Props/Arsenal/MS_CustomWeaponsCrate.et" {
+     {
+      coords -30.779 4.985 36.502
+      angles 13.989 -146.9 -5.823
+     }
+     {
+      coords -35.225 15.291 9.792
+      angles -2.821 0.916 12.296
+     }
+     {
+      coords -35.346 30.369 10.946
+      angles -9.534 36.841 8.293
+     }
+    }
+    GenericEntity : "{ACA8E717A7226E72}Prefabs/Compositions/Misc/FreeRoamBuilding/Emplacement_AA_MG_USSR_NSV_SPP.et" {
+     coords -15 1.815 38.737
+     angles 4.668 172.029 -11.635
+    }
+    SCR_DestructibleBuildingEntity : "{ADDA5472F867C249}Prefabs/Structures/Cultural/Castles/Castle_01_Bridge.et" {
+     components {
+      SCR_DestructibleBuildingComponent "{444B6B3489E4A62C}" : "{8C6D275FB795A453}Prefabs/Structures/Core/Destruction/DestructibleBuildingComponent_Wood_Tiny.ct" {
+      }
+     }
+     coords -2.113 6.168 47.864
+     angles -12.689 93.305 -3.264
+     scale 0.9
+    }
+    Tree : "{B5D57F1F1C796A66}Prefabs/Vegetation/Tree/t_carpinus_betulus/t_carpinus_betulus_3d.et" {
+     coords 32.589 -7.656 4.237
+     angles 11.343 -153.023 -7.756
+    }
+    GenericEntity : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+     components {
+      ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+       m_iSurfaceMode "Projected Paint"
+       m_fProjectionDepth 1
+       m_sText "GO AWAY"
+       m_Color 0.118 0.071 0.071 1
+       m_fEmissionStrength 0.1
+       m_fPaintGrain 0.88
+       m_fOverspray 0.67
+       m_fWidth 22
+       m_fHeight 7
+      }
+     }
+     coords 15.279 0.81 25.187
+     angles 12.421 -111.917 -2.196
+    }
+    $grp GenericEntity : "{C258AD45887AA8CA}Prefabs/Vegetation/Cuttings/Picea_abies_medium_01.et" {
+     {
+      coords -4.2 7.139 49.541
+      angles 14.271 -89.296 93.755
+     }
+     {
+      coords -2.677 6.947 49.533
+      angles 79.256 -70.642 109.904
+     }
+     {
+      coords -1.322 6.605 49.518
+      angles -18.189 90.975 -93.831
+     }
+     {
+      coords 0.178 6.22 49.498
+      angles -62.996 96.947 -98.036
+     }
+     {
+      coords -4.91 5.859 49.349
+      angles 61.487 -83.498 97.643
+     }
+     {
+      coords -3.405 5.513 49.334
+      angles 16.668 -89.132 93.8
+     }
+     {
+      coords -2.042 5.207 49.319
+      angles -77.811 106.909 -107.503
+     }
+     {
+      coords -0.52 5.054 49.316
+      angles -12.75 90.602 -93.732
+     }
+     {
+      coords 1.528 5.915 49.484
+      angles -28.427 91.75 -94.139
+     }
+     {
+      coords 0.83 4.749 49.303
+      angles -38.359 92.663 -94.644
+     }
+    }
+    GenericEntity : "{C37EE17D9486876E}Prefabs/Compositions/Slotted/SlotFlatSmall/SupplyCache_S_FIA_03_Empty.et" {
+     coords 1.638 -1.732 39.088
+     angles 14.757 -108.257 2.571
+    }
+    Tree : "{C547FFD0C63A6F3E}Prefabs/Vegetation/Tree/t_betula_pendula/t_betula_pendula_1s.et" {
+     coords -44.721 6.299 39.353
+     angles -0.921 0.729 9.572
+    }
+    PolylineShapeEntity : "{C643000000000039}Prefabs/Flares/TW_FlareDropZone.et" {
+     components {
+      TW_FlareDropZoneComponent "{C64D000000000491}" {
+       m_iMaxFlaresAtOnce 5
+       m_fSpacingRadius 50
+      }
+     }
+     coords 28.574 -19.098 57.253
+     angles -2.622 0 12.34
+     Points {
+      ShapePoint "{6AD744B78769927F}" {
+       Position -20.521 9.153 -198.639
+      }
+      ShapePoint "{6AD744B74A9B7412}" {
+       Position 9.192 10.955 -180.671
+      }
+      ShapePoint "{6AD744B67AEF37FD}" {
+       Position 0.765 11.086 -68.96
+      }
+      ShapePoint "{6AD744B74BAC92AD}" {
+       Position -26.748 6.354 90.706
+      }
+      ShapePoint "{6AD744B74B37A484}" {
+       Position -53.119 9.382 92.468
+      }
+      ShapePoint "{6AD744B7488DD7A7}" {
+       Position -101.139 -1.549 -131.43
+      }
+     }
+    }
+    GenericEntity : "{C7DA8607C3B3057E}Prefabs/Compositions/Misc/FreeRoamBuilding/SandbagWallBurlap_S_USSR_01.et" {
+     coords 14.538 -1.672 -1.59
+     angles 1.82 -24.104 14.688
+    }
+    $grp Tree : "{C98A6C1C2372354E}Prefabs/Vegetation/Bush/b_corylus_avellana_1.et" {
+     {
+      coords -14.091 0.298 55.717
+      angles -6.908 -1.23 16.018
+     }
+     {
+      coords 3.187 -4.938 61.075
+      angles -7.787 -1.397 15.15
+     }
+    }
+    Tree : "{CD36E67527A13CAE}Prefabs/Vegetation/Tree/t_malus_domestica/t_malus_domestica_2s_aut.et" {
+     coords -2.761 9.474 -123.087
+     angles -1.661 -0.619 6.115
+    }
+    GenericEntity : "{DC82213D62A2F621}Prefabs/Compositions/Misc/SubCompositions/Tents/Tent_Supply_Large_USSR_01.et" {
+     coords -96.194 -2.107 174.605
+     angles -6.538 -4.476 7.494
+     {
+      GenericEntity {
+       ID "5DB6D4045311E2CD"
+       scale 1.25
+      }
+     }
+    }
+    GenericEntity : "{E08CD985DF63F56B}Prefabs/Structures/Military/CamoNets/CamoNet_Large_01_base.et" {
+     coords 3.199 0.212 15.579
+     angles 9.752 -58.849 7.783
+     scale 0.8
+    }
+   }
+  }
+  AL_MatchupEntity : "{23D37EDD49E3259C}Prefabs/Authoring/AL_Matchup_TimedTeamDeathmatch.et" {
+   m_sMatchupId "argent-ttdm"
+   m_eActivation ENABLED
+   m_iRotationOrder 4
+   m_iWarmupAreaId 1
+   {
+    MS_BotConveneMarkerEntity {
+     ID "A1B7C3D9E5F60217"
+     coords -42.2 9.178 -17.15
+     m_bAuthoringEnabled 0
+    }
+    $grp MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
+     Survivors {
+      m_rTeamPrefab "{2E4D7AFA0281EA98}Prefabs/Teams/MS_Team_Survivors.et"
+      m_iWarmupAreaTeamGeoId 1
+      m_fPlayerRatio 0.5
+      m_eSpawnMode AUTHORED_ZONES
+      m_eCapacityBehavior FALLBACK_TO_OVERALL_RANDOM
+      {
+       MS_MacGuffinConfiguratorEntity Argent_MacGuffin : "{4C7E2A9B6D1F3058}Prefabs/Authoring/AL_MacGuffinModifier.et" {
+        coords -36.884 39.063 15.709
+        m_eWinRule CAPTURE_OR_DESTROY
+       }
+       $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
+        Survivors_Cave {
+         coords -54 6.3 -8
+         Points {
+          ShapePoint "{D8AEB553C2114BE4}" {
+           Position -6 0 -6
+          }
+          ShapePoint "{DED414456FF04F7B}" {
+           Position 6 0 -6
+          }
+          ShapePoint "{9E90599C28204E53}" {
+           Position 6 0 6
+          }
+          ShapePoint "{C86030A1840A4DE3}" {
+           Position -6 0 6
+          }
+         }
+         m_bUsePolygonHeightRange 1
+         m_fFloorSearchAboveAndBelow 1
+         m_bExclusive 1
+        }
+        Survivors_HouseRuin_Ground {
+         coords 19.536 24.51 -123.486
+         Points {
+          ShapePoint "{95FBA5A7AC4BEC75}" {
+           Position -8.708 0 -5.115
+          }
+          ShapePoint "{F64568229F125C7F}" {
+           Position -1.59 0 -9.86
+          }
+          ShapePoint "{526ED24028B46F94}" {
+           Position 4.588 0 -3.184
+          }
+          ShapePoint "{26190A0E67EC5E6E}" {
+           Position 9.402 0 3.861
+          }
+          ShapePoint "{0809AD5B110E142D}" {
+           Position 3.226 0 9.052
+          }
+          ShapePoint "{2074C1F757AC2E21}" {
+           Position 2.109 0 9.424
+          }
+          ShapePoint "{3C77A32C6D3652F7}" {
+           Position -9.026 0 -4.179
+          }
+         }
+         m_bUsePolygonHeightRange 1
+         m_fFloorSearchAboveAndBelow 1
+         m_bExclusive 1
+        }
+        Survivors_HouseRuin_Upper {
+         coords 18.299 27.83 -124.667
+         Points {
+          ShapePoint "{5D15C071B2BAFDD4}" {
+           Position -3.461 0 -6.444
+          }
+          ShapePoint "{C827F7811949B972}" {
+           Position -0.353 0 -8.68
+          }
+          ShapePoint "{CEF3C9E200FC7B1D}" {
+           Position 10.38 0 5.301
+          }
+          ShapePoint "{C40E766D5384DD53}" {
+           Position 3.082 0 10.341
+          }
+          ShapePoint "{76CCC83931FD9706}" {
+           Position -3.86 0 1.912
+          }
+          ShapePoint "{5102BE70DEDAF6AF}" {
+           Position -5.789 0 -2.429
+          }
+         }
+         m_bUsePolygonHeightRange 1
+         m_fFloorSearchAboveAndBelow 1
+         m_bExclusive 1
+        }
+        Survivors_HouseRuin_Attic {
+         coords 18.724 31.11 -124.619
+         Points {
+          ShapePoint "{3D5D454B5A136DB2}" {
+           Position -5.214 0 -6.164
+          }
+          ShapePoint "{357A9BF01434C4C9}" {
+           Position -0.457 0 -9.871
+          }
+          ShapePoint "{F548ADE87CD9F060}" {
+           Position 10.727 0 5.129
+          }
+          ShapePoint "{2F5425D3F04B8A18}" {
+           Position 2.919 0 11.44
+          }
+          ShapePoint "{AD5301FB6AD1F3CA}" {
+           Position -2.76 0 2.919
+          }
+          ShapePoint "{BD452BAAFFE6429B}" {
+           Position -5.214 0 -3.452
+          }
+         }
+         m_bUsePolygonHeightRange 1
+         m_fFloorSearchAboveAndBelow 1
+         m_bExclusive 1
+        }
+        Survivors_Church_Ground {
+         coords -13.398 19.64 126.333
+         Points {
+          ShapePoint "{3532224A2DFB7587}" {
+           Position -11.592 0 -5.762
+          }
+          ShapePoint "{E31D0BB4486B27CD}" {
+           Position -9.655 0 -13.053
+          }
+          ShapePoint "{9F036E4B6B1F31AF}" {
+           Position -7.985 0 -14.318
+          }
+          ShapePoint "{2DA265520CEE2F12}" {
+           Position 2.279 0 -13.829
+          }
+          ShapePoint "{FAE442F64EFCFB69}" {
+           Position 6.511 0 -11.013
+          }
+          ShapePoint "{B5A6E45F322BB20B}" {
+           Position 9.451 0 -6.113
+          }
+          ShapePoint "{12A26A97A96B9895}" {
+           Position 12.908 0 6.132
+          }
+          ShapePoint "{6429FCE49F717FB0}" {
+           Position 10.929 0 17.017
+          }
+          ShapePoint "{081CD9359F0E30A7}" {
+           Position 9.201 0 19.677
+          }
+          ShapePoint "{EE83E89C393C556F}" {
+           Position -4.793 0 12.769
+          }
+          ShapePoint "{B53D68254C143E60}" {
+           Position -5.664 0 11.897
+          }
+          ShapePoint "{B4A14F596ACA6672}" {
+           Position -11.592 0 -3.404
+          }
+         }
+         m_bUsePolygonHeightRange 1
+         m_fFloorSearchAboveAndBelow 1.2
+         m_bExclusive 1
+        }
+        Survivors_Church_Gallery {
+         coords -12.123 24.25 133.63
+         Points {
+          ShapePoint "{E490A328862D8A7C}" {
+           Position -5.867 0 -11.62
+          }
+          ShapePoint "{D960EE739C0B85FD}" {
+           Position 4.824 0 -11.62
+          }
+          ShapePoint "{736715C3633EEEE3}" {
+           Position 4.637 0 3.244
+          }
+          ShapePoint "{2BD495C88894CA17}" {
+           Position 1.836 0 8.38
+          }
+          ShapePoint "{19D7B2E3A47DE6C1}" {
+           Position -1.545 0 8.38
+          }
+          ShapePoint "{DA607140F7AB7A18}" {
+           Position -3.884 0 3.236
+          }
+         }
+         m_bUsePolygonHeightRange 1
+         m_fFloorSearchAboveAndBelow 1
+         m_bExclusive 1
+        }
+        Survivors_BarracksTent {
+         coords -31.403 21 39.633
+         angles 0 41.977 0
+         scale 1.2
+         Points {
+          ShapePoint "{314568E4E9A56070}" {
+           Position -4.4 0 -2
+          }
+          ShapePoint "{AD7D7372B9AFF8A8}" {
+           Position 4.4 0 -2
+          }
+          ShapePoint "{7FC325AA8D22BE2F}" {
+           Position 4.4 0 2
+          }
+          ShapePoint "{E45B723D78B27BAE}" {
+           Position -4.4 0 2
+          }
+         }
+         m_bUsePolygonHeightRange 1
+         m_fFloorSearchAboveAndBelow 1
+         m_bExclusive 1
+        }
+        Survivors_CavePassage {
+         coords -36.444 8 -17.111
+         Points {
+          ShapePoint "{55A31A7EE4625720}" {
+           Position -10.556 0 0.111
+          }
+          ShapePoint "{90C7A065FC502565}" {
+           Position -3.556 0 -7.889
+          }
+          ShapePoint "{235268F138A03443}" {
+           Position 3.444 0 -7.889
+          }
+          ShapePoint "{C3F4FAA919B9219C}" {
+           Position 3.444 0 -2.889
+          }
+          ShapePoint "{9CE8EC5726EF938D}" {
+           Position 11.444 0 0.611
+          }
+          ShapePoint "{6F350B3FCD3ED1D9}" {
+           Position 11.444 0 3.111
+          }
+          ShapePoint "{D4E99A9B335D719E}" {
+           Position 0.444 0 3.611
+          }
+          ShapePoint "{C2D6A9986F766D50}" {
+           Position -4.556 0 5.611
+          }
+          ShapePoint "{DC55D1AB91E493A1}" {
+           Position -11.556 0 5.611
+          }
+         }
+         m_bUsePolygonHeightRange 1
+         m_fFloorSearchAboveAndBelow 2.2
+         m_bExclusive 1
+        }
+        Survivors_Castle_Tower_Terrace {
+         coords -34 28.88 9.5
+         Points {
+          ShapePoint "{E28BECDCB820372C}" {
+           Position -8.3 0 -9.8
+          }
+          ShapePoint "{310F04040699F0C6}" {
+           Position 8.3 0 -9.8
+          }
+          ShapePoint "{0D9DF89AF707B1DE}" {
+           Position 8.3 0 9.8
+          }
+          ShapePoint "{74F1F7144A6262A9}" {
+           Position -8.3 0 9.8
+          }
+         }
+         m_bUsePolygonHeightRange 1
+         m_fFloorSearchAboveAndBelow 0.6
+         m_bExclusive 1
+         m_eAllowedSpawns PLAYERS_ONLY
+        }
+        Survivors_Castle_Tower_Second {
+         coords -37 33.91 12.5
+         Points {
+          ShapePoint "{97702652F2B23A01}" {
+           Position -3.3 0 -3.8
+          }
+          ShapePoint "{5DA2219027C30D5C}" {
+           Position 3.3 0 -3.8
+          }
+          ShapePoint "{984B859A94E7BBE9}" {
+           Position 3.3 0 3.8
+          }
+          ShapePoint "{6CC3E2ECFF461544}" {
+           Position -3.3 0 3.8
+          }
+         }
+         m_bUsePolygonHeightRange 1
+         m_fFloorSearchAboveAndBelow 0.6
+         m_bExclusive 1
+         m_eAllowedSpawns PLAYERS_ONLY
+        }
+        Survivors_Castle_Tower_Third {
+         coords -38 38.77 12.5
+         Points {
+          ShapePoint "{1050C5BF87362DF0}" {
+           Position -4.3 0 -3.8
+          }
+          ShapePoint "{9A5D7347A5A675C1}" {
+           Position 4.3 0 -3.8
+          }
+          ShapePoint "{7BAB6A01898F97AC}" {
+           Position 4.3 0 3.8
+          }
+          ShapePoint "{27A8EBFFF1C03BB4}" {
+           Position -4.3 0 3.8
+          }
+         }
+         m_bUsePolygonHeightRange 1
+         m_fFloorSearchAboveAndBelow 0.6
+         m_bExclusive 1
+         m_eAllowedSpawns PLAYERS_ONLY
+        }
+        Survivors_Castle_Tower_Fourth {
+         coords -38 43.66 12.5
+         Points {
+          ShapePoint "{8EA359A4445038D1}" {
+           Position -4.3 0 -3.8
+          }
+          ShapePoint "{8288AE22CE7CACB0}" {
+           Position 4.3 0 -3.8
+          }
+          ShapePoint "{13B22D5F6388268A}" {
+           Position 4.3 0 3.8
+          }
+          ShapePoint "{CB850C813FD521DD}" {
+           Position -4.3 0 3.8
+          }
+         }
+         m_bUsePolygonHeightRange 1
+         m_fFloorSearchAboveAndBelow 0.6
+         m_bExclusive 1
+         m_eAllowedSpawns PLAYERS_ONLY
+        }
+       }
+      }
+     }
+     US {
+      m_rTeamPrefab "{F0732E15BABF4F6D}Prefabs/Teams/MS_Team_US.et"
+      m_iWarmupAreaTeamGeoId 2
+      m_fPlayerRatio 0.5
+      m_eSpawnMode AUTHORED_ZONES
+      m_eCapacityBehavior WAIT_FOR_CAPACITY
+      {
+       GenericEntity : "{980DE3D082614EEC}Prefabs/Authoring/AL_ShipSpawnLossModifier.et" {
+       }
+       $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
+        US_VehicleDeck {
+         coords 244.425 0.656 113.354
+         angles 0 160.984 0
+         Points {
+          ShapePoint "{33BE7CBE111F4F03}" {
+           Position -5 0 -8
+          }
+          ShapePoint "{A86E7A2FCADD441F}" {
+           Position 5 0 -8
+          }
+          ShapePoint "{15A2C5225DB24FEA}" {
+           Position 5 0 8
+          }
+          ShapePoint "{6955390BAC8D4D1B}" {
+           Position -5 0 8
+          }
+         }
+         m_sSpawnVehicleName "TTDM_Adelaide"
+         m_bExclusive 1
+         m_eAllowedSpawns PLAYERS_ONLY
+        }
+        US_HangarDeck {
+         coords 226.181 10.352 177.418
+         angles 0 159.603 0
+         Points {
+          ShapePoint "{3BBF5A8DABAF4579}" {
+           Position -5 0 -8
+          }
+          ShapePoint "{F548F63A7E2C4E89}" {
+           Position 5 0 -8
+          }
+          ShapePoint "{D39364800BDB40AB}" {
+           Position 5 0 8
+          }
+          ShapePoint "{C42B60DF34AF457C}" {
+           Position -5 0 8
+          }
+         }
+         m_sSpawnVehicleName "TTDM_Adelaide"
+         m_bExclusive 1
+         m_eAllowedSpawns PLAYERS_ONLY
+        }
+        US_TopDeck {
+         coords 270.872 15.802 62.066
+         angles 0 -110.5 0
+         Points {
+          ShapePoint "{026B8797DA924566}" {
+           Position -2.65 0 -1.55
+          }
+          ShapePoint "{FF61EF2A3CC542FE}" {
+           Position 2.65 0 -1.55
+          }
+          ShapePoint "{A2ACD14A75274AB9}" {
+           Position 2.65 0 1.55
+          }
+          ShapePoint "{877E27681BC4476A}" {
+           Position -2.65 0 1.55
+          }
+         }
+         m_sSpawnVehicleName "TTDM_Adelaide"
+         m_bExclusive 1
+         m_eAllowedSpawns PLAYERS_ONLY
+        }
+        US_Stern {
+         coords 275.747 9.034 5.04
+         angles 0 -20.501 0
+         Points {
+          ShapePoint "{66C737DB5F67FDD0}" {
+           Position -9 0 -5
+          }
+          ShapePoint "{9273A03A6DC911D8}" {
+           Position 9 0 -5
+          }
+          ShapePoint "{5D262AD87974037F}" {
+           Position 9 0 5
+          }
+          ShapePoint "{EF1D4832D4F47F54}" {
+           Position -9 0 5
+          }
+         }
+         m_sSpawnVehicleName "TTDM_Adelaide"
+         m_fFloorSearchAboveAndBelow 0.5
+         m_bExclusive 1
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  RV_ZoneSettingsEntity Settings : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_fCornerRoundness 0
+     m_bCurtainEnabled 0
+     m_bRoofEnabled 0
+     m_bOuterCurtainCollisionEnabled 0
+    }
+    RV_DebugSettingsComponent "{D41EAD815C1B9B69}" {
+     m_bGroundLineEnabled 0
+    }
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_bEnvironmentEnabled 0
+    }
+    RV_ZoneRulesSettingsComponent "{FE5D8AC6E6FF2A39}" {
+     m_bRulesEnabled 0
+     m_bVehicleEffectsEnabled 0
+     m_bRadioRangeEnabled 0
+    }
+   }
+  }
+ }
+}
+GenericEntity Argent_Static {
+ coords 10911 21.875 8733
+ {
+  $grp SCR_DestructibleBuildingEntity : "{034A45B0D41025B9}Prefabs/Structures/Cultural/Castles/Castle_01_OuterWall_01_Corner.et" {
+   {
+    coords -30.143 1.071 -34.222
+    angles 0 92.653 0
+   }
+   {
+    coords 15.701 1.071 33.833
+    angles 0 -88.025 0
+   }
+   {
+    coords 31.435 1.084 -16.978
+    angles 0 -22.897 0
+   }
+   {
+    coords -29.459 1.21 35.906
+    angles 0 -179.734 0
+   }
+  }
+  SCR_DestructibleBuildingEntity : "{07B7B618E3DEFBBF}Prefabs/Structures/Cultural/Castles/Castle_01_InnerWall_02.et" {
+   coords 16.608 0.065 -20.77
+   angles 0 -111.996 0
+  }
+  SCR_DestructibleBuildingEntity : "{2C97FDC04C9E39C0}Prefabs/Structures/Cultural/Castles/Castle_01_InnerWall_Small_01.et" {
+   coords 19.342 -1.405 -9.792
+   angles 0 -24.063 0
+   scale 1.7
+  }
+  $grp SCR_DestructibleBuildingEntity : "{31CAD6AEE7E7E4CF}Prefabs/Structures/Cultural/Castles/Castle_01_Stairs_01.et" {
+   {
+    coords -15.926 1.078 -12.207
+    angles 0 -87.552 0
+   }
+   {
+    coords -3.22 0.982 34.657
+    angles 0 178.904 0
+    scale 1.05
+   }
+   {
+    coords 15.006 1.691 -18.984
+    angles 0 156.268 0
+    scale 0.9
+   }
+  }
+  $grp SCR_DestructibleBuildingEntity : "{47DA19EDF2754DE0}Prefabs/Structures/Cultural/Castles/Castle_01_Pillar.et" {
+   {
+    coords -0.331 5.12 36.44
+    angles 0 -177.638 0
+   }
+   {
+    coords -1.32 5.12 36.478
+    angles 0 -177.638 0
+   }
+   {
+    coords 11.707 5.015 35.942
+    angles 0 -177.638 0
+   }
+   {
+    coords 13.022 5.015 35.89
+    angles 0 -177.638 0
+   }
+   {
+    coords -3.237 1.514 33.564
+    angles 0 2.579 0
+   }
+   {
+    coords -2.349 1.514 33.522
+    angles 0 2.579 0
+   }
+   {
+    coords 11.255 1.514 32.911
+    angles 0 2.579 0
+   }
+   {
+    coords 12.719 1.514 32.845
+    angles 0 2.579 0
+   }
+   {
+    coords -0.909 1.514 33.458
+    angles 0 2.579 0
+   }
+   {
+    coords 0.475 1.514 33.397
+    angles 0 2.579 0
+   }
+   {
+    coords 10.266 1.514 32.956
+    angles 0 2.579 0
+   }
+   {
+    coords 8.984 1.514 33.014
+    angles 0 2.579 0
+   }
+   {
+    coords 11.185 5.015 35.965
+    angles 0 -177.638 0
+   }
+   {
+    coords 1.11 5.12 36.38
+    angles 0 -177.638 0
+   }
+   {
+    coords 2.448 5.12 36.324
+    angles 0 -177.638 0
+   }
+  }
+  SCR_DestructibleBuildingEntity : "{6E10F2B9F8C8BB2C}Prefabs/Structures/Cultural/Castles/Castle_01_OuterWall_01_Round.et" {
+   coords -27.661 1.11 -37.093
+   angles 0 4.707 0
+  }
+  SCR_DestructibleBuildingEntity : "{85D22B7ED8C8024C}Prefabs/Structures/Cultural/Castles/Castle_01_InnerWall_Small_02.et" {
+   coords 12.57 0.644 -12.667
+   angles 0 -23.524 0
+   scale 1.7
+  }
+  SCR_DestructibleBuildingEntity : "{8D5BD6AF6FBD7A62}Prefabs/Structures/Cultural/Castles/Castle_01_OuterWall_01_Hole.et" {
+   coords 12.147 1.107 -25.213
+   angles 0 -23.062 0
+  }
+  $grp SCR_DestructibleBuildingEntity : "{92F8DAE5E56CA22E}Prefabs/Structures/Cultural/Castles/Castle_01_OuterWall_01.et" {
+   {
+    coords -29.779 1.061 -13.209
+    angles 0 91.27 0
+   }
+   {
+    coords -7.064 1.107 -33.379
+    angles 0 -22.998 0
+   }
+   {
+    coords 33.037 1.088 -13.504
+    angles 0 -110.657 0
+   }
+   {
+    coords 28.73 1.047 -2.083
+    angles 0 -110.696 0
+   }
+   {
+    coords 22.247 1.069 14.912
+    angles 0 -108.482 0
+   }
+   {
+    coords -32.565 1.117 24.984
+    angles 0 91.651 0
+   }
+   {
+    coords -3.186 1.273 36.704
+    angles 0 178.234 0
+   }
+   {
+    coords -9.278 1.224 36.516
+    angles 0 178.234 0
+   }
+   {
+    coords -32.309 1.193 34.061
+    angles 0 91.651 0
+   }
+  }
+  SCR_DestructibleBuildingEntity : "{DECF116069DCCC2B}Prefabs/Structures/Cultural/Castles/Castle_01_Tower.et" {
+   coords -29.056 -5.777 -0.565
+   angles 0 2.279 0
+  }
+ }
+}

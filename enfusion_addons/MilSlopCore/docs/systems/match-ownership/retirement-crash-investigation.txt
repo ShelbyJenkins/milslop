@@ -1,0 +1,15 @@
+An Arma Reforger 1.8.0.13 client crashed during match retirement. The server
+continued running. The available crash capture identifies a failure in client
+replication cleanup, but does not establish what caused it or whether Mil Slop
+is responsible. No production fix was made.
+
+Short dedicated-server and connected-client tests completed multiple match
+retirements without reproducing the crash. They did not replay the original
+session's longer buildup, so they do not establish that the issue is fixed.
+
+For a further investigation, record the source revision, game version,
+loaded add-ons and scenario settings, then attempt a bounded replay of the
+original sequence: Favorite Movie, SkauPoint, Vanilla TTDM, then Islanded.
+Capture full client memory and correlate server/client lifecycle logs if the
+same failure recurs. Compare any proposed lifecycle change against a baseline;
+the evidence does not yet justify one.

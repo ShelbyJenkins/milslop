@@ -1,0 +1,16 @@
+GenericEntity : "{220CB156C081CA87}Prefabs/Items/Fuel/Jerrycan_01_IslandedInAStreamOfStars.et" {
+ ID "F1B480BBDFD806C5"
+ components {
+  SCR_EditableEntityComponent "{629ADF3D0205F403}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_EntityType ITEM
+   m_UIInfo SCR_EditableEntityUIInfo "{F8CCCD2FF454FBF2}" {
+    Name "#AR-Item_FuelCanister_Name"
+    Description "#AR-Item_FuelCanister_Description"
+    m_Image "{1FECBA111F4966E3}UI/Textures/EditorPreviews/Auto/Props/Civilian/E_Jerrycan_01.edds"
+    m_aAuthoredLabels {
+     ENTITYTYPE_ITEM ITEMTYPE_ITEM TRAIT_REFUELING
+    }
+   }
+  }
+ }
+}

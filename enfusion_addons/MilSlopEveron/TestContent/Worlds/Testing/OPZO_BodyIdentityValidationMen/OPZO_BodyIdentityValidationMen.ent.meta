@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{7C3AE84D12B64F90}Worlds/Testing/OPZO_BodyIdentityValidationMen/OPZO_BodyIdentityValidationMen.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass XBOX_ONE : PC {
+  }
+  ENTResourceClass XBOX_SERIES : PC {
+  }
+  ENTResourceClass PS4 : PC {
+  }
+  ENTResourceClass PS5 : PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

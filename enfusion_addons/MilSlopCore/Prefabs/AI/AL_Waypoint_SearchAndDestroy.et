@@ -1,0 +1,10 @@
+// Native search-and-destroy waypoint retained by match ownership. It stays
+// at its world-space destination; attaching it to a moving group would move
+// the destination with the bot. Hierarchy remains available to other users
+// of this prefab, but AL does not attach the waypoint to a physical parent.
+SCR_SearchAndDestroyWaypoint : "{B3E7B8DC2BAB8ACC}Prefabs/AI/Waypoints/AIWaypoint_SearchAndDestroy.et" {
+ components {
+  Hierarchy "{4D8F21C7B3A95E13}" {
+  }
+ }
+}

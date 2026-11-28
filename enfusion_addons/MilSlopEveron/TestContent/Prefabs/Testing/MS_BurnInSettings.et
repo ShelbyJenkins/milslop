@@ -1,0 +1,9 @@
+MS_BurnInSettingsEntity {
+ m_iWarmupSeconds 10
+ m_iTimeLimitSeconds 1
+ m_iMatchStartDelayAfterSpawnSeconds 0
+ m_iCompleteDurationMs 0
+ m_iFinishWaitSeconds 0
+ m_bFinishWithWall 0
+ m_iTransitionSeconds 0
+}

@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{259C73EA80B61D4F}Prefabs/Testing/MS_ContentBarrel.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

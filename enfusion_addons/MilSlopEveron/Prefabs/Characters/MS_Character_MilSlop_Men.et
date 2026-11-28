@@ -1,0 +1,32 @@
+SCR_ChimeraCharacter : "{C5C8EF4EB0335AE0}Prefabs/Characters/MS_Character_MilSlop.et" {
+ ID "520EC961A090B1EE"
+ components {
+  BaseLoadoutManagerComponent "{520EA1D2DB11821E}" {
+   Slots {
+    LoadoutSlotInfo Jacket {
+     Offset 0 0.005 0
+     AutoTransform 1
+     Enabled 1
+     Prefab "{968FEAF734D4419D}Prefabs/Characters/Uniforms/MS_WarmupIdentityShirt.et"
+    }
+    LoadoutSlotInfo Pants {
+     AutoTransform 1
+     Enabled 1
+     Prefab "{F94CF081355152AA}Prefabs/Characters/Uniforms/MS_StreetwearShorts.et"
+    }
+    LoadoutSlotInfo Neck {
+    }
+   }
+  }
+  SCR_InventoryStorageManagerComponent "{520EA1D2DB118DE5}" {
+   InitialInventoryItems {
+    ItemsInitConfigurationItem "{4376FAC5E8596A1F}" {
+     TargetStorage "Pants/MS_StreetwearShorts.et"
+     PrefabsToSpawn {
+      "{3A421547BC29F679}Prefabs/Items/Equipment/Flashlights/Flashlight_MX991/Flashlight_MX991.et" "{922F95F91943F69A}Prefabs/Items/Equipment/Maps/Map_Paper_01/PaperMap_01_folded_US.et" "{61D4F80E49BF9B12}Prefabs/Items/Equipment/Compass/Compass_SY183.et" "{C643000000000003}Prefabs/Weapons/TW_Smoke_M18_ColorSelectable.et" "{C643000000000037}Prefabs/Weapons/TW_Flare_M127A1_ColorSelectable.et"
+     }
+    }
+   }
+  }
+ }
+}

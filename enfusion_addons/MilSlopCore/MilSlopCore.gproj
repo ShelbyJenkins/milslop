@@ -1,0 +1,20 @@
+GameProject {
+ ID "MilSlopCore"
+ GUID "8B5098845F376FFD"
+ TITLE "Mil Slop Core"
+ Dependencies {
+  "922E53352F3F4A35"
+  "62E1FACFF5F0914C"
+  "7A3E1C9B24D5F806"
+  "58D0FB3206B6F859"
+  "C640000000000001"
+  "B2FC35E0102E446D"
+  "4EB83A64B83E0A74"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

@@ -1,0 +1,99 @@
+RagdollDef {
+ Object "{573DEFD84DA30889}Assets/Characters/TRex/MS_TRex.xob"
+ {
+  RagdollBone Hips {
+   Mass 0.25
+   Offset 0 0.074 0.004
+   Orientation -2.791 0 0
+   Geometries {
+    PhysicsModelGeometry "{EC97E085818FDB6C}" {
+     Collider "UCX_Tail_1"
+    }
+    PhysicsModelGeometry "{DF62FB19C15F4F26}" {
+     Collider "UCX_Tail_2"
+    }
+    PhysicsModelGeometry "{885EB7C3093BD753}" {
+     Collider "UCX_Tail_3"
+    }
+    PhysicsModelGeometry "{0F077D9E1BFCE811}" {
+     Collider "UCS_Tail_4"
+    }
+   }
+   Blocks {
+    "LeftLeg"
+    "RightLeg"
+   }
+   {
+    RagdollBone Spine3 {
+     Mass 0.45
+     Offset 0 0.267 0.016
+     Orientation -3.467 0 0
+     Geometries {
+      PhysicsModelGeometry "{FDB15A88640290F4}" {
+       Collider "UCX_Belly"
+      }
+      PhysicsModelGeometry "{315EE1C59DA987A7}" {
+       Collider "UCX_Chest"
+      }
+      PhysicsModelGeometry "{9CED9BEF33012CB7}" {
+       Collider "UCS_Neck"
+      }
+      PhysicsModelGeometry "{2AB4D5951FD4178F}" {
+       Collider "UCX_Head"
+      }
+     }
+     Blocks {
+      "LeftLeg"
+      "RightLeg"
+     }
+     JointMinLimits -5 -5 -5
+     JointMaxLimits 5 5 5
+     JointDamper 0.5
+    }
+    RagdollBone LeftLeg {
+     Mass 0.15
+     Offset 0 0.208 0
+     Orientation 0 0.231 0
+     Geometries {
+      PhysicsModelGeometry "{2665FA95B8322B8F}" {
+       Collider "UCS_Thigh_L"
+      }
+      PhysicsModelGeometry "{5BA2CE2034F05728}" {
+       Collider "UCS_Calf_L"
+      }
+      PhysicsModelGeometry "{787EFD513D785583}" {
+       Collider "UCX_Foot_L"
+      }
+     }
+     Blocks {
+      "RightLeg"
+     }
+     JointMinLimits -5 0 -35
+     JointMaxLimits 3 0 5
+     JointStiffness 5
+     JointDamper 0.75
+    }
+    RagdollBone RightLeg {
+     Mass 0.15
+     Offset 0 -0.208 0
+     Orientation 0 -179.769 180
+     Geometries {
+      PhysicsModelGeometry "{1CC7D0929975F4D6}" {
+       Collider "UCS_Thigh_R"
+      }
+      PhysicsModelGeometry "{A3C1E5B0927D4F61}" {
+       Collider "UCS_Calf_R"
+      }
+      PhysicsModelGeometry "{6D2F84E1B05C93A7}" {
+       Collider "UCX_Foot_R"
+      }
+     }
+     JointMinLimits -5 0 -5
+     JointMaxLimits 3 0 35
+     JointStiffness 5
+     JointDamper 0.75
+    }
+   }
+  }
+ }
+}

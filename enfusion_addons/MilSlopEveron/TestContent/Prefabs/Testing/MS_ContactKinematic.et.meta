@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{D12444DDC58A4A31}Prefabs/Testing/MS_ContactKinematic.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

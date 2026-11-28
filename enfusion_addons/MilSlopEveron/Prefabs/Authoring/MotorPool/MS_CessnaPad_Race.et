@@ -1,0 +1,12 @@
+MP_AirborneAirplanePadEntity : "{39A0449768E94B2C}Prefabs/Authoring/MotorPool/MS_CessnaPad_Air.et" {
+ components {
+  MP_AircraftLegComponent "{9E3A5D8071B24FC6}" {
+   m_bFollowTerrain 1
+   m_fLookAheadSeconds 120
+   m_fPlanningClimbRate 1
+  }
+ }
+ m_fAirSpeed 63.25
+ m_fAirThrottle 0.8
+ m_fVehicleLifetimeSeconds 30
+}

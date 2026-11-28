@@ -1,0 +1,25 @@
+GenericEntity : "{73950FBA2D7DB5C5}Prefabs/Items/Equipment/Radios/Radio_ANPRC68.et" {
+ ID "D728C35EF6D1A940"
+ components {
+  BaseRadioComponent "{5A30BAE7673C63CA}" {
+   "Encryption key" "milSlopPersonal"
+   "Turned on" 0
+   Transceivers {
+    RadioTransceiver "{5A6C8885A4D45664}" {
+     "Frequency resolution" 100
+    }
+    RadioTransceiver "{5A8E721FD75D0F5F}" {
+     "Frequency resolution" 100
+    }
+   }
+  }
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    m_bDraggable 0
+    m_bRefundable 0
+   }
+  }
+  MS_PersonalRadioItemComponent "{284893DC71C0C164}" {
+  }
+ }
+}

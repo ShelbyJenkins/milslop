@@ -1,0 +1,22 @@
+// Existing USSR character, equipment and role; only faction identity and
+// random-variant routing and shared uniform tint belong to Survivors.
+SCR_ChimeraCharacter : "{0E4D9E3249328533}Prefabs/Characters/Factions/OPFOR/USSR_Army/Naval_Infantry/Character_USSR_NI_RTO.et" {
+ ID "B1139C02C7210430"
+ components {
+  MS_UniformTintComponent "{E7D14880B0A72002}" {
+   m_Tint MS_UniformTintSettings "{E7D14880B0A72003}" : "{E7D14880B0A72001}Configs/Factions/MS_Survivors_UniformTint.conf" {
+   }
+  }
+  SCR_CharacterFactionAffiliationComponent "{520EC9618276DF23}" {
+   "faction affiliation" "SURVIVORS"
+  }
+  SCR_EditableCharacterComponent "{520EA1D2F659C85C}" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    m_sFaction "SURVIVORS"
+    m_aAuthoredLabels {
+     ENTITYTYPE_CHARACTER TRAIT_RADIO
+    }
+   }
+  }
+ }
+}

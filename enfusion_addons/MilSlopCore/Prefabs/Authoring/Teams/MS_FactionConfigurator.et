@@ -1,0 +1,9 @@
+// This is both the Core Teams hierarchy and the engine's one faction manager.
+// Parent reusable MS_TeamEntity prefab instances directly beneath it.
+MS_FactionConfiguratorEntity : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ components {
+  Hierarchy "{6D9F5BBBF4594582}" {
+  }
+ }
+ m_bRequireAtLeastOneTeam 1
+}

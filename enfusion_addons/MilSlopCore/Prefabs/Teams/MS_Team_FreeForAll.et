@@ -1,0 +1,4 @@
+MS_TeamEntity : "{F0732E15BABF4F6D}Prefabs/Teams/MS_Team_US.et" {
+ m_rNativeFactionConfig "{AFA1000000000001}Configs/Factions/MS_FreeForAll.conf"
+ m_sDisplayName "Free for all"
+}

@@ -1,0 +1,79 @@
+SCR_BaseGameMode PartyBoatGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  OPZO_BodyIdentityComponent "{F8235C42976C4D4B}" {
+   DefaultMenShare 1
+   DefaultWomenShare 1
+   UseProfileSettingsOverride 0
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{63279C11D5E24346}" {
+     Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+    }
+   }
+  }
+  SCR_RespawnSystemComponent "{56B2B4793051E7C9}" {
+   m_SpawnLogic SCR_AutoSpawnLogic "{5D36888CC966608A}" {
+    m_sForcedFaction "MILSLOP"
+   }
+  }
+ }
+ coords 1300 1 7500
+}
+SCR_FactionManager PartyBoatFactions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 1300 1 7500
+ Factions {
+  SCR_Faction "{447D71C809014B7E}" : "{66474B75592EF840}Configs/Factions/MS_MilSlop.conf" {
+  }
+ }
+}
+GenericEntity PartyBoatObserverDock {
+ components {
+  MeshObject "{D24E0B66AE3B4335}" {
+   Object "{9319355DEE42A340}Assets/Structures/Infrastructure/Naval/Piers/FloatingDock_01/FloatingDock_01.xob"
+  }
+  RigidBody "{247C66F031254EE1}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{C811A4C27AAD4A7C}" {
+  }
+ }
+ coords 1290 0.2 7500
+ {
+  $grp SCR_SpawnPoint : "{E7F4D5562F48DDE4}Prefabs/MP/Spawning/SpawnPoint_Base.et" {
+   PartyBoatObserverSpawn {
+    coords 0 0.211 0
+    angles 90 0 0
+    m_sFaction "MILSLOP"
+   }
+   PartyBoatSecondObserverSpawn {
+    coords 0 0.211 3
+    angles 90 0 0
+    m_sFaction "MILSLOP"
+   }
+  }
+ }
+}
+SCR_LoadoutManager PartyBoatLoadouts : "{AA4E7419A1FF65B0}Prefabs/MP/Managers/Loadouts/LoadoutManager_Base.et" {
+ coords 1300 1 7500
+ m_aPlayerLoadouts {
+  SCR_FactionPlayerLoadout "{91A9BFCAD7064A3D}" {
+   m_sLoadoutName "Observer"
+   m_sLoadoutResource "{C5C8EF4EB0335AE0}Prefabs/Characters/MS_Character_MilSlop.et"
+   m_sAffiliatedFaction "MILSLOP"
+  }
+ }
+}
+GenericEntity : "{AD4A0FB939D24211}Prefabs/NS_SeaState_Independent.et" {
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_rSimulationMaterial "{95C4E4F08E9D4472}Materials/SeaStates/NS_SeaState2_Simulation.emat"
+   m_rSurfaceMaterial "{40157D1F126E4781}Materials/SeaStates/NS_SeaState2_Surface.emat"
+   m_bLiveMaterialTuning 1
+   m_iInitialCode 2
+  }
+ }
+ coords 1300 1 7500
+}
+Vehicle PartyBoat : "{F6054DFD8EF54CA2}Prefabs/Vehicles/Boats/Catalina_79/MS_PartyBoat.et" {
+ coords 1300 0.2 7500
+}

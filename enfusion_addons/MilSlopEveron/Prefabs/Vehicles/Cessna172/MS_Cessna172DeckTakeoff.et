@@ -1,0 +1,12 @@
+Vehicle : "{A82826AF4E9B7093}Prefabs/Vehicles/Cessna172/MS_Cessna172.et" {
+ ID "44DE646FB8532371"
+ components {
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Mil Slop Cessna 172 (Deck Takeoff)"
+   }
+  }
+  MS_CessnaDeckTakeoffComponent "{90E3B33E5CF6B458}" {
+  }
+ }
+}

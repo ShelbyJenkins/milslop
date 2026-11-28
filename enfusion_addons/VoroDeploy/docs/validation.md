@@ -9,7 +9,7 @@ solver test agreeing with the solver.
 VoroDeploy's player-facing presentation checks belong to the consuming mode.
 Aggressive Loitering's initial spawn facing, first-frame presentation and zone
 batch authoring and placement checks are covered in the development checkout's
-`EnfusionMods/MilSlopCore/docs/AggressiveLoitering/systems/players/endless-respawn/validation.md`,
+`milslop/enfusion_addons/MilSlopCore/docs/AggressiveLoitering/systems/players/endless-respawn/validation.md`,
 including the standalone VoroDeploy cases.
 
 For a focused playable check of actual infantry bodies, use the

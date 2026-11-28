@@ -1,0 +1,8 @@
+GenericEntity : "{73950FBA2D7DB5C5}Prefabs/Items/Equipment/Radios/Radio_ANPRC68.et" {
+ ID "6B91E4A19DA74AA3"
+ components {
+  BaseRadioComponent "{5A30BAE7673C63CA}" {
+   "Encryption key" "milSlopSurvivors"
+  }
+ }
+}

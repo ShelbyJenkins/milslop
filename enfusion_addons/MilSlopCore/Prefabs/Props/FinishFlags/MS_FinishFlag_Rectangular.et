@@ -1,0 +1,45 @@
+GenericEntity {
+ ID "6A51987D3C29E435"
+ components {
+  Hierarchy "{6A51987D3C29E432}" {
+  }
+  MeshObject "{6A51987D3C29E431}" {
+   Object "{6A51987D3C29E410}Assets/Props/FinishFlags/MS_FinishFlag_Rectangular.xob"
+  }
+  RigidBody "{6A51987D3C29E433}" {
+   Static 0
+   Mass 15
+   CenterOfMass 0 0.3 0
+   SimState Simulation
+   ResponseIndex "Normal"
+   ModelGeometry 0
+   Geometries {
+    PhysicsBoxGeometry Base {
+     Offset 0 0.0375 0
+     Extents 1.09 0.075 1.09
+     LayerPreset "PropFireView"
+     SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+    }
+    PhysicsBoxGeometry Pole {
+     Offset 0 2.28 0
+     Extents 0.095 4.41 0.095
+     LayerPreset "PropFireView"
+     SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+    }
+   }
+  }
+  NwkPhysicsMovementComponent "{6A51987D3C29E434}" {
+  }
+  RplComponent "{6ACA0CD44D4DE8C2}" {
+   Enabled 1
+  }
+ }
+ Flags 0x403 0
+ {
+  GenericEntity : "{6A51987D3C29E450}Prefabs/Props/FinishFlags/MS_FinishFlag_Cloth.et" {
+   ID "6ACA0CD699C668F2"
+   coords 0 3.85 0
+   angles 0 -90 0
+  }
+ }
+}

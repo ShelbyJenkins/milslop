@@ -1,0 +1,104 @@
+Vehicle : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  MS_ShipWeaponsComponent "{823426212F512A01}" {
+   m_aTurretArcs {
+    MS_ShipTurretArc "{77A95DEF79A72063}" {
+     m_sSlot "CIWS_Bow"
+     m_vLimitHorizontal -70 80 0
+     m_fMinElevation -0.48
+    }
+    MS_ShipTurretArc "{79100266504E1EA1}" {
+     m_sSlot "CIWS_Bridge"
+     m_vLimitHorizontal -140 140 0
+     m_fMinElevation -2.13
+    }
+    MS_ShipTurretArc "{26BD044ABAADD970}" {
+     m_sSlot "CIWS_Stern"
+     m_vLimitHorizontal -120 120 0
+     m_fMinElevation 0
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Mil Slop HMAS Adelaide"
+   }
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    EntitySlotInfo CIWS_Bow {
+     MergePhysics 0
+     Prefab "{FDF44E38BC817CB4}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaide_CIWS.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CIWS_Bridge {
+     MergePhysics 0
+     Prefab "{FDF44E38BC817CB4}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaide_CIWS.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo CIWS_Stern {
+     MergePhysics 0
+     Prefab "{FDF44E38BC817CB4}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaide_CIWS.et"
+     DisablePhysicsInteraction 1
+    }
+   }
+  }
+ }
+ {
+  $grp GenericEntity : "{A2B1484849E745A7}Prefabs/Props/Arsenal/MS_CustomWeaponsCrate.et" {
+   MS_AdelaideArsenal_HangarForward {
+    ID "0AE6B81FC92DD7B4"
+    components {
+     RigidBody "{56F2C6D1431AD9DF}" {
+      Static 0
+     }
+     Hierarchy "{56F2C6D1431AD826}" {
+      MergePhysics 1
+     }
+    }
+    coords 15.229 10.173 31.628
+    angles 0.614 -57.762 -0.27
+   }
+   MS_AdelaideArsenal {
+    ID "39738ED8320E480E"
+    components {
+     RigidBody "{56F2C6D1431AD9DF}" {
+      Static 0
+     }
+     Hierarchy "{56F2C6D1431AD826}" {
+      MergePhysics 1
+     }
+    }
+    coords 13.764 16.348 -46.707
+    angles -0.509 -145.73 -0.348
+   }
+   MS_AdelaideArsenal_HangarAft {
+    ID "66FF9B8A796DF83D"
+    components {
+     RigidBody "{56F2C6D1431AD9DF}" {
+      Static 0
+     }
+     Hierarchy "{56F2C6D1431AD826}" {
+      MergePhysics 1
+     }
+    }
+    coords 8.567 9.05 -76.5
+    angles 0.001 -90 -0.615
+   }
+   MS_AdelaideArsenal_WetDock {
+    ID "C645762F7073B2BA"
+    components {
+     RigidBody "{56F2C6D1431AD9DF}" {
+      Static 0
+     }
+     Hierarchy "{56F2C6D1431AD826}" {
+      MergePhysics 1
+     }
+    }
+    coords -10.769 1.131 -33.387
+    angles 0 90 0.618
+   }
+  }
+ }
+}

@@ -6,3 +6,17 @@ __pycache__/
 /enfusion_addons/CatalinaBoatMixer/tools/source/KeyFloat/CBM_KeyFloat_Attachment_Detail.png
 /enfusion_addons/NobodysSea/Trials/tools/ocean-hosts.local.json
 /enfusion_addons/RainbowVeil/Scripts/WorkbenchGame/EnfusionMCP/
+
+# Mil Slop runtime caches and local authoring intermediates
+/enfusion_addons/MilSlopCore/Prefabs/Generated/
+/enfusion_addons/MilSlopEveron/Prefabs/Generated/
+/enfusion_addons/MilSlopEveron/TestContent/Prefabs/Generated/
+/enfusion_addons/MilSlopCore/docs/product/operations/perf-ledger/perf-runs.jsonl
+/enfusion_addons/MilSlopCore/docs/product/operations/perf-ledger/LEDGER.md
+/enfusion_addons/MilSlop*/**/*.log
+/enfusion_addons/MilSlop*/**/*.txo
+/enfusion_addons/MilSlop*/**/*_BCR.tif
+/enfusion_addons/MilSlop*/**/*_NMO.tif
+/enfusion_addons/MilSlop*/**/*_EM.tif
+/enfusion_addons/MilSlop*/**/*_MASK.tif
+/enfusion_addons/MilSlop*/**/*_Graphics_A.tif

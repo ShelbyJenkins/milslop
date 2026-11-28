@@ -1,0 +1,8 @@
+MS_RaceFinishSmokeEntity {
+ ID "5280132764FC2B01"
+ components {
+  RplComponent "{4C5A08F126FD3C85}" {
+  }
+ }
+ EffectPath "{06EE0D6DDF632DDA}Particles/Teams/MS_TeamSelectionSmoke_Base.ptc"
+}

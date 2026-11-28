@@ -1,0 +1,7 @@
+MS_VehicleSpectatorCamera {
+ m_fVerticalFov 60
+ m_vOffset 0 3 -8
+ m_fFollowDistance 0
+ m_vAngleOffset 0 0 0
+ m_vLookAtOffset 0 1 0
+}

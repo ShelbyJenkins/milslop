@@ -1,0 +1,7 @@
+MS_BotBoardVehicleMarkerEntity {
+ components {
+  Hierarchy "{9DB05B7F68A945E3}" {
+  }
+ }
+ m_bAuthoringEnabled 1
+}

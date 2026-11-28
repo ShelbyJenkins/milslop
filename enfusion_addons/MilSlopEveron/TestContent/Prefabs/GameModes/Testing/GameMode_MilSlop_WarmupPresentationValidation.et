@@ -1,0 +1,68 @@
+// Visual fixture composition. Synthetic SaltLine connectors are the only
+// mock; OPZO selection/application, TastyWax color issuance, Everon prefab
+// selection, and warm-up garment presentation are production components.
+SCR_BaseGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  SL_TeamSelectionComponent "{B9628FF0C6F548BD}" {
+   MaximumTeams 2
+   UseProfileConfigOverride 0
+   Teams {
+    SL_TeamDefinition "{220EDCED254F41C6}" {
+     teamKey "US"
+     name "Validation Red"
+     displayName "Validation Red"
+     ratio 1
+     softLimit 16
+     hardLimit 32
+     enabled 1
+    }
+    SL_TeamDefinition "{468608C1E5424605}" {
+     teamKey "USSR"
+     name "Validation Blue"
+     displayName "Validation Blue"
+     ratio 1
+     softLimit 16
+     hardLimit 32
+     enabled 1
+    }
+   }
+  }
+  MS_WarmupPresentationIdentityComponent "{027F82DD907F4EFA}" {
+   DefaultMenShare 1
+   DefaultWomenShare 1
+   UseProfileSettingsOverride 0
+   SelectionPolicies {
+    OPZO_BodyIdentitySelectionPolicy "{1A2DC8DE5B004CC9}" {
+     PolicyKey "visual.men"
+     MenShare 1
+     WomenShare 0
+    }
+    OPZO_BodyIdentitySelectionPolicy "{F162283FE1A04C06}" {
+     PolicyKey "visual.women"
+     MenShare 0
+     WomenShare 1
+    }
+   }
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{9FBBB13BAAD94644}" {
+     Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+    }
+   }
+  }
+  MS_OPZOIdentityAdapterComponent "{B234A63D14A540C4}" {
+   m_rMenWarmupCharacterPrefab "{B448D64887931DC6}Prefabs/Characters/MS_Character_MilSlop_Men.et"
+   m_rWomenWarmupCharacterPrefab "{D1BC8B23F0EE3FA1}Prefabs/Characters/MS_Character_MilSlop_Women.et"
+  }
+  MS_WarmupLoadoutComponent "{CD827EE488044F07}" {
+   m_bEnabled 1
+   m_rWarmupCharacterPrefab "{B448D64887931DC6}Prefabs/Characters/MS_Character_MilSlop_Men.et"
+   m_bRequirePlayerCharacterPrefab 1
+  }
+  MS_WarmupPresentationValidationComponent "{22C2944F74354FA8}" {
+   m_rMenCharacterPrefab "{B448D64887931DC6}Prefabs/Characters/MS_Character_MilSlop_Men.et"
+   m_rWomenCharacterPrefab "{D1BC8B23F0EE3FA1}Prefabs/Characters/MS_Character_MilSlop_Women.et"
+   m_fColumnSpacing 2.5
+   m_fRowSpacing 4
+  }
+ }
+}

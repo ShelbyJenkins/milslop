@@ -1,0 +1,18 @@
+// Mil Slop warm-up shirt. The inherited civilian turtleneck supplies the
+// wearable item; the added components apply and replicate the player's opaque
+// OPZO-retained TastyWax color for shared warm-up bodies.
+GenericEntity : "{50F8B1F928F93ABD}Prefabs/Characters/Uniforms/Shirt_Turtleneck_01/Shirt_Turtleneck_01_beige.et" {
+ ID "18FA0A024AA64547"
+ components {
+  SCR_UniversalInventoryStorageComponent "{5222CB01D5B9A306}" {
+   StoragePurpose 0x1
+   UseCapacityCoefficient 0
+   CapacityCoefficient 1
+   MaxCumulativeVolume 400
+   MaxItemSize 10 10 10
+   m_fMaxWeight 5
+  }
+  TW_WarmupGarmentColorComponent "{022F4693E1344B3E}" {
+  }
+ }
+}

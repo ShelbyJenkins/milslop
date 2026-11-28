@@ -1,0 +1,16 @@
+// Logical organization only. The match registry owns entity lifetimes.
+GenericEntity {
+ ID "6A4B3E9073D1DCF7"
+ components {
+  Hierarchy "{6E2B48D1A97C3503}" {
+  }
+  RplComponent "{6E2B48D1A97C3504}" {
+   "Rpl State Override" Runtime
+   Streamable Disabled
+  }
+  SCR_EditableEntityComponent "{AF93E2B46D0578C1}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_bAutoRegister ALWAYS
+   m_Flags 8464
+  }
+ }
+}

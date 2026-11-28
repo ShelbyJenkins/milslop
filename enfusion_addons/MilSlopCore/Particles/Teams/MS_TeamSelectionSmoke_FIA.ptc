@@ -1,0 +1,59 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef team_selection {
+   ShapeType Sphere
+   ShapeSize 0.4 0.2 0.4
+   ConeAngle 360 20 0
+   MaxNum 1000
+   BirthRate 10
+   BirthRateRND 0.2
+   Offset 0 0.4 0
+   LodMin 0
+   LodMax 2
+   Material "{B6B47613FF3B9485}Particles/_Materials/Gas/Smoke_heavy_white_sheet.emat"
+   SizeMultiplier 4
+   SizeRND 1.2
+   RandomRotDir 1
+   AngularFadeOutStart 0.25
+   AngularFadeOutEnd 0.88
+   RandomAngle 1
+   FlipU Random
+   FlipV Random
+   Velocity 0.8
+   VelocityRND 0.25
+   WindInfluence 0.35
+   ParentVelRelToAir 0
+   GravityMultiplyRND -0.01
+   AnimOnce 1
+   AnimFPS 25
+   LifetimeByAnim 0
+   RandomFrame 1
+   Lifetime 60
+   LifetimeRND 8
+   Color {
+    0 0.149 0.3608 0.1686
+    1 0.149 0.3608 0.1686
+   }
+   Alpha {
+    0 0
+    0.04 0.3
+    0.18 0.82
+    0.72 0.9
+    1 0
+   }
+   RotationSpeed {
+    0 0
+    1 0
+   }
+   Size {
+    0 0
+    0.05 0.55
+    0.35 1
+    1 1.3
+   }
+   EmittingTime 7200
+  }
+ }
+ CastShadow 0
+}

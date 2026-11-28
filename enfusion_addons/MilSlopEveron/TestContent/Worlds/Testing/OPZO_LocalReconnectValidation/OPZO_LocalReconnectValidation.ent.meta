@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{83BD0E526F1D4E65}Worlds/Testing/OPZO_LocalReconnectValidation/OPZO_LocalReconnectValidation.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass XBOX_ONE : PC {
+  }
+  ENTResourceClass XBOX_SERIES : PC {
+  }
+  ENTResourceClass PS4 : PC {
+  }
+  ENTResourceClass PS5 : PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

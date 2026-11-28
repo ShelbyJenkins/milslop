@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{4152AB276C814420}Materials/Weather/MS_Snow.emat"
+ Configurations {
+  EMATResourceClass PC {}
+  EMATResourceClass HEADLESS : PC {}
+ }
+}

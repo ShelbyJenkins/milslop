@@ -1,0 +1,9 @@
+PolylineShapeEntity : "{C643000000000050}Prefabs/Smoke/TW_FogBank.et" {
+ ID "6530AD13A4C2F9E4"
+ components {
+  RplComponent "{AA580BDDCE0FFD39}" {
+  }
+  MS_MatchTimedEffectComponent "{774F923E036C3EFE}" {
+  }
+ }
+}

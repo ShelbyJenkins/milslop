@@ -1,0 +1,140 @@
+PolylineShapeEntity MS_DurrasPondShape {
+ components {
+  Hierarchy "{6AB7B00000000021}" {
+  }
+ }
+ coords 0 -0.1 0
+ Points {
+  ShapePoint "{6AB7B30000000001}" {
+   Position 8862.02 95.1 2836.95
+  }
+  ShapePoint "{6AB7B30000000002}" {
+   Position 8854.66 95.1 2841.05
+  }
+  ShapePoint "{6AB7B30000000003}" {
+   Position 8847 95.1 2841.98
+  }
+  ShapePoint "{6AB7B30000000004}" {
+   Position 8838.68 95.1 2842.04
+  }
+  ShapePoint "{6AB7B30000000005}" {
+   Position 8829.46 95.1 2839.45
+  }
+  ShapePoint "{6AB7B30000000006}" {
+   Position 8832.53 95.1 2819.4
+  }
+  ShapePoint "{6AB7B30000000007}" {
+   Position 8833.85 95.1 2815.76
+  }
+  ShapePoint "{6AB7B30000000008}" {
+   Position 8834.32 95.1 2811.03
+  }
+  ShapePoint "{6AB7B30000000009}" {
+   Position 8834.67 95.1 2805.87
+  }
+  ShapePoint "{6AB7B3000000000A}" {
+   Position 8834.22 95.1 2800.66
+  }
+  ShapePoint "{6AB7B3000000000B}" {
+   Position 8834.57 95.1 2795.98
+  }
+  ShapePoint "{6AB7B3000000000C}" {
+   Position 8831.976 94.437 2788.097
+  }
+  ShapePoint "{6ABC04679A824392}" {
+   Position 8831.901 94.741 2784.77
+  }
+  ShapePoint "{6ABC04679D14F813}" {
+   Position 8830.866 94.669 2782.231
+  }
+  ShapePoint "{6ABC04679FE0F05B}" {
+   Position 8833.203 94.7 2775.28
+  }
+  ShapePoint "{6AB7B3000000000F}" {
+   Position 8833.97 93.718 2771.354
+  }
+  ShapePoint "{6AB7B30000000010}" {
+   Position 8836.765 94.487 2759.979
+  }
+  ShapePoint "{6AB7B30000000013}" {
+   Position 8842.499 94.932 2756.233
+  }
+  ShapePoint "{6AB7B30000000014}" {
+   Position 8849.193 95.1 2756.327
+  }
+  ShapePoint "{6AB7B30000000015}" {
+   Position 8859.637 94.523 2759.245
+  }
+  ShapePoint "{6AB7B30000000016}" {
+   Position 8870.771 95.1 2757.369
+  }
+  ShapePoint "{6AB7B30000000017}" {
+   Position 8871.998 95.1 2757.857
+  }
+  ShapePoint "{6AB7B30000000018}" {
+   Position 8880.899 95.156 2756.594
+  }
+  ShapePoint "{6AB7B30000000019}" {
+   Position 8906.416 95.056 2760.705
+  }
+  ShapePoint "{6AB7B3000000001A}" {
+   Position 8908.6 95.1 2769.46
+  }
+  ShapePoint "{6AB7B3000000001B}" {
+   Position 8897 95.1 2787.5
+  }
+  ShapePoint "{6AB7B3000000001C}" {
+   Position 8894.51 95.1 2791.82
+  }
+  ShapePoint "{6AB7B3000000001D}" {
+   Position 8892.89 95.1 2794.38
+  }
+  ShapePoint "{6AB7B3000000001E}" {
+   Position 8890.52 95.1 2798.48
+  }
+  ShapePoint "{6AB7B3000000001F}" {
+   Position 8888.51 95.1 2802.12
+  }
+  ShapePoint "{6AB7B30000000020}" {
+   Position 8890.95 95.1 2804.59
+  }
+  ShapePoint "{6AB7B30000000021}" {
+   Position 8893.92 95.1 2806.77
+  }
+  ShapePoint "{6AB7B30000000022}" {
+   Position 8890.9 95.1 2809.93
+  }
+  ShapePoint "{6AB7B30000000024}" {
+   Position 8886.53 95.1 2815.97
+  }
+  ShapePoint "{6AB7B30000000025}" {
+   Position 8879.26 95.1 2814.97
+  }
+  ShapePoint "{6AB7B30000000026}" {
+   Position 8875.17 95.1 2820.39
+  }
+  ShapePoint "{6AB7B30000000027}" {
+   Position 8871.68 95.1 2825.9
+  }
+  ShapePoint "{6AB7B30000000028}" {
+   Position 8867.03 95.1 2828.77
+  }
+ }
+ IsClosed 1
+ {
+  LakeGeneratorEntity MS_DurrasPond {
+   Flags 0x403 0
+   GeneratorType GeneratorTypeLake "{6AB7B00000000022}" {
+   }
+   m_MaterialName "{202B614D7E81B3C5}Terrains/Common/Water/Pond/PondSurface_01.emat"
+   PhysicsLayer "Water"
+   m_bReversePointOrder 1
+   m_bGeometryAsOBB 0
+   m_fMinDepth 1
+  }
+ }
+}
+NS_RiverMaskEntity MS_DurrasPondMask : "{C681E38FB82946B0}Prefabs/NS_RiverMask.et" {
+ coords 8853.5 92.97 2791.9
+ m_sLakeName "Lake_DurrasVillage"
+}

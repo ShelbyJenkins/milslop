@@ -1,0 +1,25 @@
+SCR_BaseGameMode OPZO_StartupFailure_NoCatalogs : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  OPZO_StartupFailureFixtureComponent "{B220000000000006B220000000000006}" {
+   m_eFailureCase NO_CATALOGS
+  }
+  OPZO_StartupFailureValidationComponent "{C330000000000006C330000000000006}" {
+   m_eFailureCase NO_CATALOGS
+  }
+ }
+ coords 128 2 128
+}
+SCR_FactionManager OPZO_StartupFailureFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{E550000000000006E550000000000006}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+ coords 128 2 128
+}
+SCR_LoadoutManager OPZO_StartupFailureLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}
+SCR_SpawnPoint OPZO_StartupFailureSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1 132
+}

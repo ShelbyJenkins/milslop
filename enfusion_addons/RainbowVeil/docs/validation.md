@@ -901,10 +901,10 @@ its correctness gate holds: the match stays live in the scenario's arena with
 no script or configuration error, and the moving straight wall moves without
 wall or smoke rebuilds. A faster capture that fails its gate is not a result.
 
-Run `EnfusionMods/MilSlopEveron/TestContent/tools/Invoke-MSEveronWallBenchmark.ps1` from the repository root.
+Run `milslop/enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSEveronWallBenchmark.ps1` from the repository root.
 `-Scenario` selects `straight-moving`, `straight-stationary` or
 `closed-stationary`, and the default runs all three. The
-Everon benchmark runbook (`EnfusionMods/MilSlopEveron/TestContent/docs/RV_EVERON_BENCHMARK.md`)
+Everon benchmark runbook (`milslop/enfusion_addons/MilSlopEveron/TestContent/docs/RV_EVERON_BENCHMARK.md`)
 owns the arenas, cameras, capture timing, repeat count, baseline promotion and
 comparison. Results and baselines stay in the ledger outside the checkout and
 are never committed.

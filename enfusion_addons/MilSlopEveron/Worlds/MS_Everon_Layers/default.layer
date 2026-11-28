@@ -1,0 +1,591 @@
+MS_FactionConfiguratorEntity Teams : "{22AF48F19B874E48}Prefabs/Authoring/Teams/MS_ScenarioTeams.et" {
+ coords 0 0 0
+}
+MS_ScenarioWorldRootEntity MilSlop {
+ components {
+  Hierarchy "{AAB1000000000010}" {
+  }
+ }
+ coords 0 0 0
+ m_sWorldId "everon"
+ m_iMaximumPlayers 30
+ m_iWarmupSeconds 90
+ m_aWarmupReturnImages {
+  "{F0FB36778B4E4B3E}UI/Textures/LoadingScreens/MS_EveronHerald_UI.edds"
+ }
+ m_fCorpseLifetimeSeconds 60
+ m_fLooseItemLifetimeSeconds 111
+ m_fVehicleLifetimeSeconds 333
+ m_eGlobalTimeBehavior "Fixed time"
+ m_iGlobalMonth 8
+ m_eGlobalWeatherBehavior "Random state"
+ m_aGlobalWeatherCandidates {
+  MS_MatchWeatherCandidate "{21918D05B74B4FDB}" {
+   m_rConfig "{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf"
+   m_iWeight 3
+  }
+  MS_MatchWeatherCandidate "{2A64C36B5E5048FD}" {
+   m_rConfig "{B4F45051A2424601}Configs/Weather/MS_VanillaCloudy.conf"
+  }
+  MS_MatchWeatherCandidate "{11556CECC44C40F1}" {
+   m_rConfig "{216F4BEB17304212}Configs/Weather/MS_VanillaOvercast.conf"
+  }
+  MS_MatchWeatherCandidate "{410A834393F343DB}" {
+   m_rConfig "{FD587AF8D15B4636}Configs/Weather/MS_VanillaRainy.conf"
+  }
+  MS_MatchWeatherCandidate "{10D17B3AD276497A}" {
+   m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+   m_iWeight 3
+  }
+  MS_MatchWeatherCandidate "{DA369016D5DC4F06}" {
+   m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+  }
+  MS_MatchWeatherCandidate "{A4AB678D7C9424DF}" {
+   m_rConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+  }
+  MS_MatchWeatherCandidate "{97B03E66F3624715}" {
+   m_rConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+  }
+  MS_MatchWeatherCandidate "{60E07DE5DCBE44B0}" {
+   m_rConfig "{5CB5FE49BDFE1C49}Configs/Weather/MS_OvercastWithLightRainAndFog.conf"
+  }
+  MS_MatchWeatherCandidate "{6204E1BC4A834011}" {
+   m_rConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+  }
+  MS_MatchWeatherCandidate "{C825058E5FE74D11}" {
+   m_rConfig "{B381AEDBB19D4658}Configs/Weather/MS_ClearDayFlurries.conf"
+  }
+  MS_MatchWeatherCandidate "{9BB28D66FA7146A7}" {
+   m_rConfig "{6A1E9596236C4C38}Configs/Weather/MS_OvercastSnow.conf"
+  }
+  MS_MatchWeatherCandidate "{C0E622E367FA469D}" {
+   m_rConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
+  }
+  MS_MatchWeatherCandidate "{4BA72C516B674038}" {
+   m_rConfig "{244C47675482BC6E}Configs/Weather/MS_Thunderstorm.conf"
+  }
+  MS_MatchWeatherCandidate "{17C7E1CC4DDF4745}" {
+   m_rConfig "{8EB4B25522A0E0E5}Configs/Weather/MS_Gale.conf"
+  }
+  MS_MatchWeatherCandidate "{28808356A6B94B56}" {
+   m_rConfig "{C802CD24EBFD409C}Configs/Weather/MS_Blizzard.conf"
+  }
+ }
+ m_aAllowedAutomaticPresets {
+  "{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf"
+  "{B4F45051A2424601}Configs/Weather/MS_VanillaCloudy.conf"
+  "{216F4BEB17304212}Configs/Weather/MS_VanillaOvercast.conf"
+  "{FD587AF8D15B4636}Configs/Weather/MS_VanillaRainy.conf"
+  "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+  "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+  "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+  "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+  "{5CB5FE49BDFE1C49}Configs/Weather/MS_OvercastWithLightRainAndFog.conf"
+  "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+  "{B381AEDBB19D4658}Configs/Weather/MS_ClearDayFlurries.conf"
+  "{6A1E9596236C4C38}Configs/Weather/MS_OvercastSnow.conf"
+  "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
+  "{244C47675482BC6E}Configs/Weather/MS_Thunderstorm.conf"
+  "{8EB4B25522A0E0E5}Configs/Weather/MS_Gale.conf"
+  "{C802CD24EBFD409C}Configs/Weather/MS_Blizzard.conf"
+ }
+ m_Sea MS_GlobalSeaSpec "{62EC744834604F94}" {
+  m_bSeaStates 0
+  m_eGlobalBehavior "Weather / wind driven"
+ }
+ {
+  MS_WarmUpAreasGroupEntity WarmUpAreas {
+   components {
+    Hierarchy "{AAB1000000000040}" {
+    }
+   }
+   coords 0 0 0
+   {
+    $grp MS_WarmUpAreaDefEntity {
+     WarmUpArea_1 {
+      components {
+       MS_ArenaAutoContentComponent "{AAB4000000000006}" {
+        m_bEnabled 1
+        m_rSnapshot "{01E539426C2A1453}Prefabs/Generated/MilSlopEveron/Warmup/WarmUpArea_1_Content.B519B4E36067ECE3.et"
+        m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Warmup"
+       }
+       Hierarchy "{AAB1000000000041}" {
+       }
+      }
+      coords 9832.257 1.122 5326.289
+      angles 0 85.492 0
+      scale 0.2
+      Points {
+       ShapePoint "{7A11D00000000004}" {
+        Position 248.345 -0.948 57.338
+       }
+       ShapePoint "{7A11D00000000005}" {
+        Position -285.049 2.541 -64.763
+       }
+       ShapePoint "{7A11D0000000000A}" {
+        Position -95.169 38.008 -348.342
+       }
+       ShapePoint "{7A11D0000000000B}" {
+        Position 231.953 28.808 -274.46
+       }
+      }
+      IsClosed 1
+      LineColor 235 235 235 255
+      m_iWarmupAreaId 1
+      m_vFallbackSampleOffset 0 0 -20
+      {
+       $grp MS_WarmUpAreaTeamGeoMarkerEntity {
+        WarmUp_1_Geo_1 {
+         components {
+          Hierarchy "{AAB1000000000042}" {
+          }
+         }
+         coords 626.472 5.335 519.974
+         m_iWarmupAreaTeamGeoId 1
+        }
+        WarmUp_1_Geo_2 {
+         components {
+          Hierarchy "{AAB1000000000043}" {
+          }
+         }
+         coords -749.082 4.66 4.967
+         m_iWarmupAreaTeamGeoId 2
+        }
+        WarmUp_1_Geo_3 {
+         components {
+          Hierarchy "{AAB1000000000044}" {
+          }
+         }
+         coords 292.659 122.27 -850.739
+         m_iWarmupAreaTeamGeoId 3
+        }
+       }
+       GenericEntity props_warmup_1 {
+        components {
+         Hierarchy "{A2FEDAD1F1EA47B8}" {
+         }
+        }
+        coords 0 0 0
+        {
+         GenericEntity : "{3AFC5D02A6F56F5E}Prefabs/Compositions/Misc/SubCompositions/Furniture/Chair_NightStand_USSR_04.et" {
+          coords 48.656 26.94 -260.051
+          angles 0 77.22 0
+          scale 5
+         }
+         $grp GameEntity : "{635BA10C871CEBD7}Prefabs/Props/NS_BeachBall.et" {
+          {
+           coords 289.953 0.337 -34.801
+           angles 0 -85.492 0
+           scale 5
+          }
+          {
+           coords -420.551 9.033 -216.266
+           angles 0 -85.492 0
+           scale 5
+          }
+          {
+           coords -161.361 165.216 166.625
+           angles 0 -85.492 0
+           scale 5
+          }
+          {
+           coords 108.254 289.94 -480.32
+           angles 0 -85.492 0
+           scale 5
+          }
+         }
+         $grp Vehicle : "{6445C1739978C10A}Prefabs/Vehicles/Flying/Piggy.et" {
+          Piggy1 {
+           coords 442.146 2.59 -28.957
+           angles 0 95.485 0
+           scale 5
+          }
+          Piggy2 {
+           coords -541.123 0.454 -213.676
+           angles 0 19.008 0
+           scale 5
+          }
+         }
+         GenericEntity : "{6645BAF208F04426}Prefabs/Props/Furniture/PhoneTable_02.et" {
+          coords -168.055 8.005 -53.504
+          angles 0 -85.492 0
+          scale 5
+         }
+         GenericEntity : "{6A346A8D0372FD3A}Prefabs/Props/Recreation/Camp/TentBig_02/TentBig_02_orange.et" {
+          coords 27.135 28.085 -286.117
+          angles 0 16.004 0
+          scale 5
+         }
+         GenericEntity : "{83210B58D6252290}Prefabs/Props/Warmup/MS_MarketUmbrella.et" {
+          coords -137.701 3.995 -62.332
+          angles 0 -85.492 0
+          scale 5
+         }
+         $grp GenericEntity : "{8D01E253FD83E46F}Prefabs/Props/Furniture/ChairRecreation_01/ChairRecreation_01_white.et" {
+          {
+           coords -133.996 3.795 -56.84
+           angles 0 -25.671 0
+           scale 5
+          }
+          {
+           coords -146.389 3.81 -58.523
+           angles 0 14.622 0
+           scale 5
+          }
+         }
+         GenericEntity : "{9DF2A64F37565BC5}Prefabs/Props/Warmup/MS_Sunshade.et" {
+          coords 46.676 26.845 -259.684
+          angles 0 -85.492 0
+          scale 5
+         }
+         GenericEntity : "{9E026C6D62171AF3}Prefabs/Props/Recreation/Camp/TentBig_01/TentBig_01_blue.et" {
+          coords 63.543 29.775 -280.148
+          angles 0 -45.195 0
+          scale 5
+         }
+         GenericEntity : "{A5001F32836D0359}Prefabs/Props/Recreation/Beach/SunshadeClosed_01/SunshadeClosed_01_weight_base.et" {
+          coords 46.68 26.85 -259.676
+          angles 0 -85.492 0
+          scale 5
+         }
+         GenericEntity : "{B80655BD24D2C162}PrefabLibrary/DefaultLibrary/Props/Civilian/Recreation/ChairRecreation_01/ChairRecreation_01_white.et" {
+          coords 45.742 27.225 -265.023
+          angles -2.949 -5.315 -1.303
+          scale 5
+         }
+         GenericEntity : "{D0E01CBC080D4F84}Prefabs/Props/Furniture/ChairRecreation_01/ChairRecreation_01_red.et" {
+          coords 53.42 27.175 -263.414
+          angles 0 -32.026 0
+          scale 5
+         }
+         GameEntity : "{D9842C11742C00CF}Prefabs/Props/Civilian/Fireplace_01.et" {
+          coords -141.426 3.38 -47.996
+          angles 0 -85.492 0
+          scale 5
+         }
+         GenericEntity : "{DC92A6B0F3003055}Prefabs/Props/Warmup/MS_PicnicTable.et" {
+          coords -167.768 3.525 -54.699
+          angles 0 -10.174 0
+          scale 5
+         }
+        }
+       }
+      }
+     }
+     WarmUpArea_2 {
+      components {
+       MS_ArenaAutoContentComponent "{AAB4000000000006}" {
+        m_bEnabled 1
+        m_rSnapshot "{2B24F6AE5DF7BC15}Prefabs/Generated/MilSlopEveron/Warmup/WarmUpArea_2_Content.DC14207E06C4987E.et"
+        m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Warmup"
+       }
+       Hierarchy "{AAB1000000000041}" {
+       }
+      }
+      coords 4983.122 174.687 7038.903
+      angles -0.908 85.32 10.725
+      scale 0.2
+      Points {
+       ShapePoint "{7A11D00000000004}" {
+        Position 6.373 4.79 222
+       }
+       ShapePoint "{7A11D00000000005}" {
+        Position -225.84 -42.882 -6.799
+       }
+       ShapePoint "{7A11D0000000000A}" {
+        Position -50.229 -12.602 -191.613
+       }
+       ShapePoint "{7A11D0000000000B}" {
+        Position 177.725 34.445 48.529
+       }
+      }
+      IsClosed 1
+      m_iWarmupAreaId 2
+      m_vFallbackSampleOffset 0 0 -20
+      {
+       $grp MS_WarmUpAreaTeamGeoMarkerEntity {
+        WarmUp_2_Geo_1 {
+         components {
+          Hierarchy "{AAB1000000000042}" {
+          }
+         }
+         coords 54.471 521.417 162.393
+         m_iWarmupAreaTeamGeoId 1
+        }
+        WarmUp_2_Geo_2 {
+         components {
+          Hierarchy "{AAB1000000000043}" {
+          }
+         }
+         coords -186.941 -38.173 -172.172
+         angles 0.892 -0.169 -10.726
+         m_iWarmupAreaTeamGeoId 2
+        }
+       }
+       GenericEntity props_warmup_2 {
+        components {
+         Hierarchy "{4DEBEDDD6A264797}" {
+         }
+        }
+        coords 0 0 0
+        {
+         GenericEntity : "{1BA6D3129F9E68C4}Prefabs/Props/NS_BeachBallGenerator.et" {
+          components {
+           NS_BeachBallGeneratorComponent "{1BCB90312AB44B8E}" {
+            m_fVelocity 0
+            m_fVelocityRnd 0
+            m_fDirectionPitch 0
+            m_fDirectionRnd 0
+            m_fBirthRate 0.1
+            m_fBirthRateRnd 0.09
+            m_fFinishTime 999
+           }
+          }
+          coords -92.777 393.575 -24.127
+          angles -10.615 -85.239 -1.79
+          scale 5
+         }
+         $grp Vehicle : "{6445C1739978C10A}Prefabs/Vehicles/Flying/Piggy.et" {
+          Piggy4 {
+           coords -39.17 -7.442 -1.543
+           angles 4.271 18.264 -9.888
+           scale 5
+          }
+          Piggy5 {
+           coords -268.168 -49.489 273.326
+           angles -8.156 -137.026 5.942
+           scale 25
+          }
+         }
+        }
+       }
+      }
+     }
+     WarmUpArea_4_FFA {
+      components {
+       MS_ArenaAutoContentComponent "{AAB4000000000006}" {
+        m_bEnabled 1
+        m_rSnapshot "{BF9277AC51A3D2FD}Prefabs/Generated/MilSlopEveron/Warmup/WarmUpArea_4_FFA_Content.6353CF9810C64798.et"
+        m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Warmup"
+       }
+       Hierarchy "{AAB4400000000001}" {
+       }
+      }
+      coords 9459.591 326.933 3887.149
+      Points {
+       ShapePoint "{AAB4400000000002}" {
+        Position -17.768 -12.403 -50.101
+       }
+       ShapePoint "{AAB4400000000003}" {
+        Position 14.768 -10.329 -48.701
+       }
+       ShapePoint "{AAB4400000000004}" {
+        Position -9.266 -0.162 28.137
+       }
+       ShapePoint "{AAB4400000000005}" {
+        Position -34.393 -3.714 21.108
+       }
+      }
+      IsClosed 1
+      LineColor 235 235 235 255
+      m_bAuthoringEnabled 1
+      m_iWarmupAreaId 4
+      {
+       GenericEntity props_warmup_ffa {
+        components {
+         Hierarchy "{CA0ED70AA8EA4234}" {
+         }
+        }
+        coords -27.994 -21.759 -82.172
+        {
+         GenericEntity : "{1BA6D3129F9E68C4}Prefabs/Props/NS_BeachBallGenerator.et" {
+          components {
+           NS_BeachBallGeneratorComponent "{1BCB90312AB44B8E}" {
+            m_fVelocity 0.002
+            m_fVelocityRnd 0.001
+            m_fDirectionPitch 0
+            m_fDirectionRnd 0
+            m_fBirthRate 0.251
+            m_fBirthRateRnd 0.25
+            m_fFinishTime 333
+           }
+          }
+          coords 34.544 59.501 68.929
+          angles 0 -22.538 0
+         }
+         $grp GenericEntity : "{44B0452B22B51743}Prefabs/Props/Furniture/ChairRecreation_01/ChairRecreation_01_base.et" {
+          {
+           coords 59.008 14.356 47.771
+           angles -11.981 46.095 6.557
+          }
+          {
+           coords 58.472 14.42 48.759
+           angles -13.486 66.437 2.027
+          }
+         }
+         GameEntity : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+          coords 59.887 15.101 49.122
+          angles 1.755 0.247 8.009
+         }
+         $grp Vehicle : "{6013F0E97D20FA09}Prefabs/Vehicles/Cessna172/MS_Cessna172Armed.et" {
+          MS_Cessna172Armed1 {
+           coords -10.34 -1.14 -2.722
+           angles -19.548 -162.065 4.427
+          }
+          MS_Cessna172Armed2 {
+           coords 48.785 9.349 21.659
+           angles -15.983 -161.985 1.204
+          }
+          MS_Cessna172Armed3 {
+           coords 22.992 5.732 17.707
+           angles -13.977 -162.284 -8.016
+          }
+          MS_Cessna172Armed4 {
+           coords 66.844 -1.467 -12.986
+           angles -13.95 -156.949 -3.042
+          }
+         }
+         $grp GenericEntity : "{ACA8E717A7226E72}Prefabs/Compositions/Misc/FreeRoamBuilding/Emplacement_AA_MG_USSR_NSV_SPP.et" {
+          {
+           coords -8.589 10.414 24.285
+           angles -8.369 -171.102 -3.989
+          }
+          {
+           coords 51.836 13.324 38.733
+           angles -15.557 -158.069 -3.394
+          }
+          {
+           coords -68.739 0.803 36.919
+           angles -5.63 -176.968 5.042
+          }
+         }
+         $grp GameEntity : "{D9842C11742C00CF}Prefabs/Props/Civilian/Fireplace_01.et" {
+          {
+           coords 62.188 14.045 51.957
+           angles 5.862 4.607 9.62
+          }
+          {
+           coords 29.241 21.186 112.107
+           angles -1.013 0 0
+           scale 0.8
+          }
+          {
+           coords -3.485 16.471 82.474
+           angles 10.88 -2.622 -16.083
+          }
+          {
+           coords 3.678 7.31 19.392
+           angles 15.438 0 1.131
+          }
+         }
+         GenericEntity : "{E1EBAB390EB6BEF7}Prefabs/Props/Civilian/RadioSmall_USSR_01_black.et" {
+          components {
+           MOD_RadioGenreComponent "{66E4DCA18D8FE33C}" {
+            m_iDefaultGenre -2
+           }
+          }
+          coords 60.222 15.069 48.516
+          angles 0 -128.474 -6.304
+         }
+         GenericEntity : "{F5BFC5E30035C5D1}Prefabs/Props/Furniture/TableRecreation_01/TableRecreation_01_red.et" {
+          coords 59.849 14.208 48.749
+          angles -5.46 54.096 6.124
+         }
+        }
+       }
+      }
+     }
+     WarmUpArea_3 {
+      components {
+       MS_ArenaAutoContentComponent "{AAB4000000000006}" {
+        m_bEnabled 1
+        m_rSnapshot "{89F7BD63620465BB}Prefabs/Generated/MilSlopEveron/Warmup/WarmUpArea_3_Content.A976B3D358FA6BD3.et"
+        m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Warmup"
+       }
+       Hierarchy "{AAB4000000000001}" {
+       }
+      }
+      coords 9943.527 7.565 228.069
+      angles 0.891 -60.155 -1.553
+      Points {
+       ShapePoint "{AAB4D00000000001}" {
+        Position 50 0 0
+       }
+       ShapePoint "{AAB4D00000000002}" {
+        Position 0 0 50
+       }
+       ShapePoint "{AAB4D00000000003}" {
+        Position -50 0 0
+       }
+       ShapePoint "{AAB4D00000000004}" {
+        Position 0 0 -50
+       }
+      }
+      IsClosed 1
+      LineColor 235 235 235 255
+      m_bAuthoringEnabled 1
+      m_iWarmupAreaId 3
+      {
+       $grp MS_WarmUpAreaTeamGeoMarkerEntity {
+        {
+         components {
+          Hierarchy "{AAB4000000000002}" {
+          }
+         }
+         coords 28.969 0.644 -94.136
+         m_iWarmupAreaTeamGeoId 1
+        }
+        {
+         components {
+          Hierarchy "{AAB4000000000003}" {
+          }
+         }
+         coords -34.585 -8.096 92.557
+         m_iWarmupAreaTeamGeoId 2
+        }
+        {
+         components {
+          Hierarchy "{AAB4000000000004}" {
+          }
+         }
+         coords 57.25 3.299 56.628
+         m_iWarmupAreaTeamGeoId 3
+        }
+        {
+         components {
+          Hierarchy "{AAB4000000000004}" {
+          }
+         }
+         coords -53.808 -4.791 -52.591
+         angles 0 -36.465 0
+         m_iWarmupAreaTeamGeoId 4
+        }
+       }
+       $grp GameEntity : "{635BA10C871CEBD7}Prefabs/Props/NS_BeachBall.et" {
+        {
+         coords 2.726 -5.591 -50.025
+         angles -1.79 60.143 0
+        }
+        {
+         coords -29.944 -4.624 -25.521
+         angles -1.79 60.143 0
+        }
+        {
+         coords 138.095 36.153 125.078
+         angles -1.79 60.143 0
+        }
+        {
+         coords 25.056 40.712 12.977
+         angles -1.79 60.143 0
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
+MS_RuntimeRootEntity MS_Runtime : "{ECC277866A21461D}Prefabs/Runtime/MS_EveronRuntime.et" {
+ coords 0 0 0
+}

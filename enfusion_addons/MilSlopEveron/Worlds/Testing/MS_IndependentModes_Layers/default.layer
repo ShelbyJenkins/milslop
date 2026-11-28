@@ -1,0 +1,275 @@
+MS_ScenarioWorldRootEntity MilSlop : "{A64BEF3CE4DA4139}Prefabs/Authoring/MS_EveronAuthoringRoot.et" {
+ m_iWarmupSeconds 15
+ m_iCompleteDurationMs 1000
+ {
+  MS_WarmUpAreasGroupEntity WarmUpAreas {
+   components {
+    Hierarchy "{AAB5000000000004}" {
+    }
+   }
+   {
+    MS_WarmUpAreaDefEntity WarmUpArea_4_FFA {
+     components {
+      Hierarchy "{AAB4400000000001}" {
+      }
+     }
+     coords 6400 0 6400
+     Points {
+      ShapePoint "{AAB4400000000002}" {
+       Position -25 0 -25
+      }
+      ShapePoint "{AAB4400000000003}" {
+       Position 25 0 -25
+      }
+      ShapePoint "{AAB4400000000004}" {
+       Position 25 0 25
+      }
+      ShapePoint "{AAB4400000000005}" {
+       Position -25 0 25
+      }
+     }
+     IsClosed 1
+     LineColor 235 235 235 255
+     m_bAuthoringEnabled 1
+     m_iWarmupAreaId 4
+    }
+   }
+  }
+ }
+}
+MS_FactionConfiguratorEntity Teams : "{22AF48F19B874E48}Prefabs/Authoring/Teams/MS_ScenarioTeams.et" {
+}
+MS_RuntimeRootEntity MS_Runtime : "{C1C0DE0B27894831}Prefabs/Runtime/MS_EveronIndividualRuntime.et" {
+}
+MS_ArenaEntityClosed AirfieldRace {
+ components {
+  RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
+   m_sZoneId "airfield-race"
+  }
+  Hierarchy "{B21A09191C306D38}" {
+  }
+ }
+ coords 4772 28 11550
+ Points {
+  ShapePoint "{BC426E75BFA05101}" {
+   Position -272 0 -650
+  }
+  ShapePoint "{BC426E75BFA05102}" {
+   Position 428 0 -650
+  }
+  ShapePoint "{BC426E75BFA05103}" {
+   Position 428 0 650
+  }
+  ShapePoint "{BC426E75BFA05104}" {
+   Position -272 0 650
+  }
+ }
+ IsClosed 1
+ LineColor 255 155 70 255
+ m_sDisplayName "Airfield test arena"
+ m_iMinimumPlayers 1
+ {
+  MS_FreeForAllMatchupEntity AirfieldFFA {
+   ID "D643CE90657649F2"
+   components {
+    Hierarchy "{D643CE90657649F4}" {
+    }
+   }
+   m_sMatchupId "airfield-ffa"
+   m_eActivation ENABLED
+   m_iRotationOrder 0
+   m_iTimeLimitSeconds 30
+   m_iWarmupSeconds 90
+   m_iWarmupAreaId 4
+   m_eTimeOverride FIXED_TIME
+   m_eWeatherOverride FIXED_STATE
+   m_rWeatherConfig "{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf"
+   {
+    MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
+     m_rTeamPrefab "{AFA1000000000002}Prefabs/Teams/MS_Team_FreeForAll.et"
+     m_fPlayerRatio 1
+     m_iReplacementBotCount 12
+     m_iBotBackfillLimit 12
+     m_eSpawnMode RANDOM_IN_ARENA
+    }
+   }
+  }
+  MS_RaceMatchupEntity AirfieldSprint {
+   ID "D643CE90657649F3"
+   components {
+    Hierarchy "{D643CE90657649F5}" {
+    }
+   }
+   m_sMatchupId "airfield-race-test"
+   m_eActivation ENABLED
+   m_iRotationOrder 1
+   m_iCooldownMatches 1
+   m_iWarmupAreaId 4
+   m_iTimeLimitSeconds 180
+   m_eTimeOverride FIXED_TIME
+   m_bOverrideTimeScale 1
+   m_fTimeScale 1
+   m_eWeatherOverride FIXED_STATE
+   m_rWeatherConfig "{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf"
+   {
+    MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
+     m_rTeamPrefab "{AFA1000000000002}Prefabs/Teams/MS_Team_FreeForAll.et"
+     m_fPlayerRatio 1
+     m_iReplacementBotCount 8
+     m_iBotBackfillLimit 8
+     m_eSpawnMode RANDOM_IN_ARENA
+     m_rMenCharacterPrefab "{38E7162B47A0398D}Prefabs/Characters/MilSlop/MS_MilSlop_Combat_Men.et"
+     m_rWomenCharacterPrefab "{93EC3CCD53B857E6}Prefabs/Characters/MilSlop/MS_MilSlop_Combat_Women.et"
+    }
+    MS_RaceTrackEntity IndependentRace_Track : "{7CA515E1E66190DF}Prefabs/Authoring/MS_RaceTrack.et" {
+     components {
+      VDEP_SpawnArenaConfigurationComponent "{1CE4F5A02EC24B21}" {
+       m_sArenaKey "ms_pads:airfield-race-test"
+       m_bUseOwnerPolylineAsOverallArea 0
+      }
+     }
+     ID "573B753937ABBC76"
+     Points {
+      ShapePoint "{8C9CE4B57F992CB8}" {
+       Position 0 0 -490
+      }
+      ShapePoint "{7657F83B3EDB3313}" {
+       Position 30 -2 0
+      }
+      ShapePoint "{9C03FD31DAC33F43}" {
+       Position 0 -4 475
+      }
+     }
+
+     {
+      MS_RaceCheckpointEntity IndependentRace_Checkpoint01 : "{EDCE945655CF46F3}Prefabs/Authoring/MS_RaceCheckpoint.et" {
+       coords 30 -2 0
+       angles 0 0.000000 0
+       m_iCheckpoint 1
+       m_eType REQUIRED
+       {
+        MP_VehiclePadEntity Checkpoint1Pad01 : "{107E1ED284C74C98}Prefabs/Authoring/MotorPool/MP_MotorPoolPad.et" {
+         angles 0 0 0
+         ID "648542B91C0F43DB"
+         coords -12 0 12
+         m_bEnabled 1
+         m_sPadKey "race-checkpoint-1-01"
+         m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+         m_rVehiclePrefab "{088B7C116C2E9DCE}Prefabs/Vehicles/M151A2/MS_M151A2Race.et"
+        }
+        MP_VehiclePadEntity Checkpoint1Pad02 : "{107E1ED284C74C98}Prefabs/Authoring/MotorPool/MP_MotorPoolPad.et" {
+         angles 0 0 0
+         ID "2D6016B4334B4BF4"
+         coords -4 0 12
+         m_bEnabled 1
+         m_sPadKey "race-checkpoint-1-02"
+         m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+         m_rVehiclePrefab "{088B7C116C2E9DCE}Prefabs/Vehicles/M151A2/MS_M151A2Race.et"
+        }
+        MP_VehiclePadEntity Checkpoint1Pad03 : "{107E1ED284C74C98}Prefabs/Authoring/MotorPool/MP_MotorPoolPad.et" {
+         angles 0 0 0
+         ID "83AFB394A38E4038"
+         coords 4 0 12
+         m_bEnabled 1
+         m_sPadKey "race-checkpoint-1-03"
+         m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+         m_rVehiclePrefab "{088B7C116C2E9DCE}Prefabs/Vehicles/M151A2/MS_M151A2Race.et"
+        }
+        MP_VehiclePadEntity Checkpoint1Pad04 : "{107E1ED284C74C98}Prefabs/Authoring/MotorPool/MP_MotorPoolPad.et" {
+         angles 0 0 0
+         ID "5BCD71868CF64D9A"
+         coords 12 0 12
+         m_bEnabled 1
+         m_sPadKey "race-checkpoint-1-04"
+         m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+         m_rVehiclePrefab "{088B7C116C2E9DCE}Prefabs/Vehicles/M151A2/MS_M151A2Race.et"
+        }
+       }
+      }
+      MS_RaceCheckpointEntity IndependentRace_Finish : "{EDCE945655CF46F3}Prefabs/Authoring/MS_RaceCheckpoint.et" {
+       coords 0 -4 475
+       angles 0 174.668639 0
+       m_eType FINISH
+      }
+      MS_RaceRespawnPadsEntity MS_AirfieldRacePads {
+       ID "1CF6382730175DF8"
+       components {
+        Hierarchy "{3D8CC71432F581F8}" {
+        }
+       }
+       coords 0 0 -490
+       {
+        MP_GroundSpawnAreaEntity StartingArea : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
+         ID "EA9BEE7373FFA765"
+         coords 0 0 -8
+         m_bEnabled 1
+         m_sPadKey "race-start"
+         m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+         m_rVehiclePrefab "{088B7C116C2E9DCE}Prefabs/Vehicles/M151A2/MS_M151A2Race.et"
+         {
+          MS_RaceSpawnConnectorEntity {
+           components {
+            Hierarchy "{DE4BEAA33BAC4CFD}" {
+            }
+           }
+          }
+          MP_GroundSpawnPolygonEntity {
+           m_iPreviewTarget 10
+           components {
+            Hierarchy "{FBCA71AA424F439D}" {
+            }
+           }
+           IsClosed 1
+           LineColor 255 140 0 255
+           Points {
+            ShapePoint "{C184473D15164607}" {
+             Position 14 0 -5
+            }
+            ShapePoint "{EBB6CC4AC78C462F}" {
+             Position 14 0 5
+            }
+            ShapePoint "{5FEC1BFA046F4C9C}" {
+             Position 11 0 8
+            }
+            ShapePoint "{3494C91C868547E4}" {
+             Position -11 0 8
+            }
+            ShapePoint "{A7CC96C700A84870}" {
+             Position -14 0 5
+            }
+            ShapePoint "{C193A4C7D9BA43B6}" {
+             Position -14 0 -5
+            }
+            ShapePoint "{EA5A6D9F0C29416B}" {
+             Position -11 0 -8
+            }
+            ShapePoint "{B9E4AF7B12A642FE}" {
+             Position 11 0 -8
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+
+
+   }
+  }
+  RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
+      m_fSaturation 0.555
+     }
+     m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{6B753DDB85084702}" {
+      m_vOffset 0 5 0
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+    }
+   }
+  }
+ }
+}

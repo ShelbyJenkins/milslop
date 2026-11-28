@@ -1,0 +1,17 @@
+GenericEntity : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+ ID "C133403CF72E406D"
+ components {
+  ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+   m_iSurfaceMode 1
+   m_fProjectionDepth 1
+   m_iDetail 1
+   m_sText "↑"
+   m_sHexColor "#FFF0B8"
+   m_fPaintGrain 0.38
+   m_fOverspray 0.18
+   m_fWidth 2.5
+   m_fHeight 5.5
+  }
+ }
+ angles -90 0 0
+}

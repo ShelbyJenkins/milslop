@@ -150,9 +150,6 @@ Vehicle : "{951C7732B5124D98}Prefabs/Vehicles/Cessna172/ACS_Cessna172_Base.et" {
     Name "Cessna 172 (Unarmed)"
    }
   }
-  BON_AutoTurretTargetComponent "{62BE947980BCDA5F}" {
-   m_TargetFlags AIRCRAFTS
-  }
   SCR_WheeledDamageManagerComponent "{141326E9FD94FE40}" {
    "Additional hit zones" {
     SCR_FlammableHitZone Hull {

@@ -1,0 +1,56 @@
+// Existing USSR character, equipment and role; only faction identity and
+// random-variant routing and shared uniform tint belong to Survivors.
+SCR_ChimeraCharacter : "{9E9B8952B8EEC771}Prefabs/Characters/Factions/OPFOR/USSR_Army/KLMK/Character_USSR_Randomized_KLMK.et" {
+ ID "7E507DABBDC48E7F"
+ components {
+  MS_UniformTintComponent "{E7D14880B0A72002}" {
+   m_Tint MS_UniformTintSettings "{E7D14880B0A72003}" : "{E7D14880B0A72001}Configs/Factions/MS_Survivors_UniformTint.conf" {
+   }
+  }
+  SCR_CharacterFactionAffiliationComponent "{520EC9618276DF23}" {
+   "faction affiliation" "SURVIVORS"
+  }
+  SCR_EditableCharacterComponent "{520EA1D2F659C85C}" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    m_sFaction "SURVIVORS"
+    m_aAuthoredLabels {
+     ENTITYTYPE_CHARACTER TRAIT_RANDOMIZED
+    }
+   }
+   m_VariantData SCR_EditableEntityVariantData "{61067EB28EEE70F3}" {
+    m_aVariants {
+     SCR_EditableEntityVariant "{61067EB28EEE70FD}" {
+      m_sVariantPrefab "{0B4A1E67EA8FB584}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_Rifleman_KLMK.et"
+     }
+     SCR_EditableEntityVariant "{61067EB28EEE7085}" {
+      m_sVariantPrefab "{4619208129C89D81}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_GL_KLMK.et"
+     }
+     SCR_EditableEntityVariant "{61067EB28EEE7088}" {
+      m_sVariantPrefab "{120CF0776056D0AA}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_AAT_KLMK.et"
+     }
+     SCR_EditableEntityVariant "{61067EB28EEE708C}" {
+      m_sVariantPrefab "{07C69EBF857CB873}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_AMG_KLMK.et"
+     }
+     SCR_EditableEntityVariant "{61067EB28EEE708D}" {
+      m_sVariantPrefab "{BA61E62B2443D75D}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_AR_KLMK.et"
+     }
+     SCR_EditableEntityVariant "{61067EB28EEE7093}" {
+      m_sVariantPrefab "{B6A301129A231587}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_AT_KLMK.et"
+     }
+     SCR_EditableEntityVariant "{61067EB28EEE7091}" {
+      m_sVariantPrefab "{17C2D812EB79FB96}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_Medic_KLMK.et"
+     }
+     SCR_EditableEntityVariant "{61067EB28EEE7097}" {
+      m_sVariantPrefab "{7149273DAA47B81E}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_MG_KLMK.et"
+     }
+     SCR_EditableEntityVariant "{61067EB28EEE7095}" {
+      m_sVariantPrefab "{6D4C551A930144DF}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_RTO_KLMK.et"
+     }
+     SCR_EditableEntityVariant "{61067EB28EEE709A}" {
+      m_sVariantPrefab "{7073D250E81BC4D2}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_Sharpshooter_KLMK.et"
+     }
+    }
+   }
+  }
+ }
+}

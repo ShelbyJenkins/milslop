@@ -1,0 +1,9 @@
+// The neutral Mil Slop team. Teamless game modes parent this beneath the
+// world's Teams configurator as the sole roster entry so every participant
+// shares the Mil Slop faction identity. Team-based worlds do not place it: the
+// configurator registers the Mil Slop faction itself for warm-up staging.
+MS_TeamEntity : "{EF67A4DC32D04F97}Prefabs/Teams/MS_Team_Template.et" {
+ m_bEnabled 1
+ m_rNativeFactionConfig "{66474B75592EF840}Configs/Factions/MS_MilSlop.conf"
+ m_sDisplayName "Mil Slop"
+}

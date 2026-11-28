@@ -1,0 +1,9 @@
+MS_TeamEntity : "{EF67A4DC32D04F97}Prefabs/Teams/MS_Team_Template.et" {
+ m_bEnabled 1
+ m_rNativeFactionConfig "{8053DB656DD18B14}Configs/Factions/FIA.conf"
+ m_rPlayerRadio "{540C08AD5F21A5FA}Prefabs/Items/Equipment/Radios/Radio_R148_FIA.et"
+ m_sDisplayName "FIA"
+ m_DisplayColorOverride 0.15 0.36 0.17 1
+ m_sDisplayColorName "forest green"
+ m_rSelectionSmokeEffect "{C5B847C61C8A4AF7}Particles/Teams/MS_TeamSelectionSmoke_FIA.ptc"
+}

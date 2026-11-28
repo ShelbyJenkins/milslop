@@ -1,0 +1,244 @@
+MS_FactionConfiguratorEntity Teams : "{22AF48F19B874E48}Prefabs/Authoring/Teams/MS_ScenarioTeams.et" {
+}
+MS_ArenaEntityClosed ShipArena {
+ components {
+  MS_ArenaAutoContentComponent "{6E44E1A0C3B4D602}" {
+   m_bEnabled 1
+   m_rSnapshot "{7194AB1EDA9FCF83}Prefabs/Generated/MilSlopTestContent/ShipSpawns/ShipArena_Content.74F9572F8A550F2F.et"
+   m_sOutputDirectory "$MilSlopTestContent:Prefabs/Generated/MilSlopTestContent/ShipSpawns"
+  }
+  RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
+   m_sZoneId "ship-spawns"
+  }
+  Hierarchy "{B21A09191C306D38}" {
+  }
+ }
+ coords 1250 0 9000
+ Points {
+  ShapePoint "{4737AF56DB544EC7}" {
+   Position -750 0 -1500
+  }
+  ShapePoint "{700B42EC53C34F73}" {
+   Position 750 0 -1500
+  }
+  ShapePoint "{2210B0986FB449C0}" {
+   Position 750 0 3500
+  }
+  ShapePoint "{EE368C530DB5479C}" {
+   Position -750 0 3500
+  }
+ }
+ IsClosed 1
+ LineColor 255 155 70 255
+ m_sDisplayName "Ship spawn validation"
+ m_iMinimumPlayers 1
+ {
+  AL_MatchupEntity ShipTeams : "{23D37EDD49E3259C}Prefabs/Authoring/AL_Matchup_TimedTeamDeathmatch.et" {
+   m_sMatchupId "ship-spawns-ttdm"
+   m_eActivation ENABLED
+   m_iCooldownMatches 0
+   m_iWarmupAreaId 1
+   m_iTimeLimitSeconds 180
+   m_Sea MS_MatchSeaSpec "{0F0E9E344867429D}" {
+    m_eBehavior "Authored static condition"
+    m_iInitialState 0
+   }
+   m_iMatchStartDelayAfterSpawnSeconds 1
+   m_iRespawnDelaySeconds 0
+   m_iRefillDelayMs 3000
+   {
+    $grp MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
+     US {
+      m_rTeamPrefab "{F0732E15BABF4F6D}Prefabs/Teams/MS_Team_US.et"
+      m_iWarmupAreaTeamGeoId 1
+      m_fPlayerRatio 0.5
+      m_iReplacementBotCount 2
+      m_iBotBackfillLimit 2
+      m_eSpawnMode AUTHORED_ZONES
+      {
+       MS_TeamSpawnZoneEntity US_Deck : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
+        coords -255 17.87 -1045
+        angles 0 0 -0.611
+        Points {
+         ShapePoint "{CEC23BC64AE54237}" {
+          Position -6 0 -8
+         }
+         ShapePoint "{10D57963063D4267}" {
+          Position 6 0 -8
+         }
+         ShapePoint "{277326930BE14CF4}" {
+          Position 6 0 8
+         }
+         ShapePoint "{90F0B784CF6D4B4E}" {
+          Position -6 0 8
+         }
+        }
+        m_sSpawnVehicleName "US_Adelaide"
+        m_bExclusive 1
+       }
+      }
+     }
+     USSR {
+      m_rTeamPrefab "{CA9E25F03C314F84}Prefabs/Teams/MS_Team_USSR.et"
+      m_iWarmupAreaTeamGeoId 2
+      m_fPlayerRatio 0.5
+      m_iReplacementBotCount 2
+      m_iBotBackfillLimit 2
+      m_eSpawnMode AUTHORED_ZONES
+      {
+       MS_TeamSpawnZoneEntity USSR_Deck : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
+        coords 245 17.87 -1045
+        angles 0 0 -0.611
+        Points {
+         ShapePoint "{C5AB15AFF09A414A}" {
+          Position -6 0 -8
+         }
+         ShapePoint "{7B01D91F13B34EF8}" {
+          Position 6 0 -8
+         }
+         ShapePoint "{96452AD9C7964BD3}" {
+          Position 6 0 8
+         }
+         ShapePoint "{CABA0C68254D471E}" {
+          Position -6 0 8
+         }
+        }
+        m_sSpawnVehicleName "USSR_Adelaide"
+        m_bExclusive 1
+       }
+      }
+     }
+    }
+   }
+  }
+  RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
+      m_fSaturation 0.555
+     }
+     m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{6B753DDB85084702}" {
+      m_vOffset 0 5 0
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+    }
+   }
+  }
+  $grp Vehicle : "{9E182F058D67D587}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaide_Cargo.et" {
+   US_Adelaide {
+    components {
+     CBM_DeckHierarchyBoatDriveComponent "{A0872DDD94A64567}" {
+      m_fStartDelaySeconds 5
+      m_fCruiseSpeed 6
+      m_fAcceleration 0.4
+     }
+     CBM_HelmComponent "{ADE1A1DE00000110}" {
+      m_bInfiniteFuel 1
+     }
+    }
+    coords -250 1.42 -1000
+   }
+   USSR_Adelaide {
+    components {
+     CBM_DeckHierarchyBoatDriveComponent "{07083AAB701E4464}" {
+      m_fStartDelaySeconds 5
+      m_fCruiseSpeed 6
+      m_fAcceleration 0.4
+     }
+     CBM_HelmComponent "{ADE1A1DE00000110}" {
+      m_bInfiniteFuel 1
+     }
+    }
+    coords 250 1.42 -1000
+   }
+  }
+ }
+}
+MS_ScenarioWorldRootEntity MilSlop {
+ components {
+  Hierarchy "{2FDD8053042F441F}" {
+  }
+ }
+ m_sWorldId "ship-spawns"
+ m_iMaximumPlayers 8
+ m_iWarmupSeconds 10
+ m_eGlobalTimeBehavior "Fixed time"
+ m_eGlobalWeatherBehavior "Fixed state"
+ {
+  MS_WarmUpAreasGroupEntity WarmUpAreas {
+   components {
+    Hierarchy "{D70188ADF0FD4610}" {
+    }
+   }
+   {
+    MS_WarmUpAreaDefEntity WarmUpArea_1 {
+     components {
+      Hierarchy "{CBDA34779DA949DB}" {
+      }
+     }
+     coords 9832.257 1.122 5326.289
+     angles 0 85.492 0
+     scale 0.2
+     Points {
+      ShapePoint "{3C60FB11F7E541B4}" {
+       Position 50.746 -1.105 10.605
+      }
+      ShapePoint "{3086434D043E4DF4}" {
+       Position -49.293 1.366 -16.035
+      }
+      ShapePoint "{15EAA6D27273424F}" {
+       Position -20.715 13.637 -122.688
+      }
+      ShapePoint "{2141FFE6B7A64E63}" {
+       Position 79.287 5.971 -95.898
+      }
+     }
+     IsClosed 1
+     m_iWarmupAreaId 1
+     m_vFallbackSampleOffset 0 0 -20
+     {
+      $grp MS_WarmUpAreaTeamGeoMarkerEntity {
+       WarmUp_1 {
+        components {
+         Hierarchy "{A99325D54B924F77}" {
+         }
+        }
+        coords 600 0 0
+        m_iWarmupAreaTeamGeoId 1
+       }
+       WarmUp_2 {
+        components {
+         Hierarchy "{A1E68B587C434E12}" {
+         }
+        }
+        coords -600 0 0
+        m_iWarmupAreaTeamGeoId 2
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
+MS_RuntimeRootEntity MS_Runtime : "{AAB5000000000007}Prefabs/Runtime/MS_EveronEnvironmentRuntime.et" {
+ {
+  SCR_BaseGameMode MS_GameMode : "{9B1F29B28D808E81}Prefabs/GameModes/GameMode_MilSlop_EveronModes.et" {
+   components {
+    MS_DeploymentValidationComponent "{B9A22D61C6014389}" {
+     m_bExerciseRespawn 1
+    }
+    AL_BotPopulationComponent "{30D7F78E33B9F384}" {
+     m_rWaypointPrefab "{750A8D1695BD6998}Prefabs/AI/Waypoints/AIWaypoint_Move.et"
+    }
+    AL_RuntimeConfigComponent "{A1C0F19D4B7E2358}" {
+     m_bLoadProfileConfig 0
+     m_bWriteDefaultConfig 0
+    }
+    OPZO_BodyIdentityComponent "{14335B798AF9452F}" {
+     UseProfileSettingsOverride 0
+    }
+   }
+  }
+ }
+}

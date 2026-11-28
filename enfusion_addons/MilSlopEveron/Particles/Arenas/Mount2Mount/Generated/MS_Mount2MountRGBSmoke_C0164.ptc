@@ -1,0 +1,64 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef rainbow_lod0 {
+   ShapeType Box
+   ShapeSize 10 1 1
+   MaxNum 12
+   BirthRate 0
+   LodMin 0
+   LodMax 0
+   Material "{959B2BA2112FB9C5}Particles/_Materials/Smoke_loop_dense_01.emat"
+   FlipU Random
+   FlipV Random
+   NormalRestitution 0.001
+   Friction 0.001
+   AnimFPS 24
+   Color {
+    0 1 0 0.5333
+    1 1 0 0.5333
+   }
+   Alpha {
+    0 0
+    0.3218 0.8553
+    0.6758 0.1357
+    1 0
+   }
+   Size {
+    0 0.2578
+    0.6046 0.443
+    1 1
+   }
+  }
+  EmitterDef rainbow_lod1 {
+   ShapeType Box
+   ShapeSize 10 0 1
+   MaxNum 24
+   BirthRate 0
+   LodMin 0
+   LodMax 1
+   Material "{959B2BA2112FB9C5}Particles/_Materials/Smoke_loop_dense_01.emat"
+   FlipU Random
+   FlipV Random
+   NormalRestitution 0.001
+   Friction 0.001
+   AnimFPS 24
+   Color {
+    0 1 0 0.5333
+    1 1 0 0.5333
+   }
+   Alpha {
+    0 0
+    0.3218 0.8553
+    0.6758 0.1357
+    1 0
+   }
+   Size {
+    0 0.2475
+    0.3015 0.4636
+    0.5979 0.7805
+    1 1
+   }
+  }
+ }
+}

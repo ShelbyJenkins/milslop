@@ -1,0 +1,8 @@
+MS_LastSurvivorRaceMatchupEntity {
+ ID "B4A8A232971E8113"
+ components {
+  Hierarchy "{51B86B0B0A297F12}" {
+  }
+ }
+ m_iTimeLimitSeconds 300
+}

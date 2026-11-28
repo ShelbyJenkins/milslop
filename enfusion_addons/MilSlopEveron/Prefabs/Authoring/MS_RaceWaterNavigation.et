@@ -1,0 +1,25 @@
+MS_RaceWaterNavigationEntity {
+ components {
+  Hierarchy "{1DC068278C184FF0}" {
+  }
+ }
+ {
+  MP_VehicleRouteEntity Sequence : "{2E1F29ACA4964038}Prefabs/Components/Sequence/CBM_BoatSequence.et" {
+   ID "A7DB955117664813"
+   components {
+    CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+     m_bAutoStart 0
+     m_eNavigation DIRECT
+     m_bStopAtEnd 0
+    }
+   }
+   coords 0 0 -50
+   {
+    MP_RouteWaypointEntity Destination : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+     ID "67A45B9318CF402E"
+     coords 0 0 50
+    }
+   }
+  }
+ }
+}

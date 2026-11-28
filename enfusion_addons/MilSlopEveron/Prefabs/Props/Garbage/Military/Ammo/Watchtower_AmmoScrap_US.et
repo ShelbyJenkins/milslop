@@ -1,0 +1,7 @@
+GenericEntity : "{37DA28FE40409097}PrefabsEditable/Auto/Props/Garbage/Military/Ammo/E_GarbageAmmunition_US_02.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  Hierarchy "{53F1BA94D1379457}" {
+  }
+ }
+}

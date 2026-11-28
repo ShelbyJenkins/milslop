@@ -1,0 +1,885 @@
+MS_ArenaEntityClosed Pils {
+ components {
+  MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
+   m_bEnabled 1
+   m_rSnapshot "{83CCCE13CDD659B2}Prefabs/Generated/MilSlopEveron/Arenas/Pils/Pils_Content.B7BF115A4BE9295A.et"
+   m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Pils"
+  }
+  RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
+   m_sZoneId "pils"
+  }
+  Hierarchy "{B21A09191C306D38}" {
+  }
+ }
+ coords 1296.037 22.301 11599.288
+ scale 0.6
+ Points {
+  ShapePoint "{C22B926383EF5501}" {
+   Position 1002.093 -56.206 5.355
+  }
+  ShapePoint "{C22B926383EF5502}" {
+   Position 397.225 -90.994 441.01
+  }
+  ShapePoint "{C22B926383EF5503}" {
+   Position -68.34 -38.652 504.154
+  }
+  ShapePoint "{E4A57C01D9B34015}" {
+   Position -251.938 30.302 140.903
+  }
+  ShapePoint "{E4A57C01D9B34016}" {
+   Position -358.639 34.902 42.17
+  }
+  ShapePoint "{E4A57C01D9B34017}" {
+   Position -332.101 28.965 -143.489
+  }
+  ShapePoint "{E4A57C01D9B34018}" {
+   Position -178.054 35.696 -191.586
+  }
+  ShapePoint "{E4A57C01D9B3401A}" {
+   Position 357.998 15.86 -382.189
+  }
+  ShapePoint "{E4A57C01D9B3401B}" {
+   Position 613.808 -52.251 -358.582
+  }
+  ShapePoint "{6A5D41463C6AB144}" {
+   Position 962.311 -52.145 -201.94
+  }
+ }
+ IsClosed 1
+ LineColor 255 155 70 255
+ m_sDisplayName "Pils"
+ m_iMinimumPlayers 1
+ {
+  MS_ArenaPropsEntity props_pils {
+   coords 254.687 50.498 110.328
+   scale 1.667
+   {
+    SplineShapeEntity : "{02961B891CDA4121}Prefabs/Mortars/TW_MortarCreepingBarrage.et" {
+     components {
+      TW_MortarCreepingBarrageComponent "{590FAFE42BDE424A}" {
+       m_bStartOnPlay 0
+       m_fStartDelay 10
+       m_iRepeatCount 4
+       m_fRepeatDelay 222
+       m_fHueSweep 30
+       m_fSaturation 0.88
+       m_fBrightness 0.88
+       m_fDamageScale 0.05
+       m_fRowWidth 29.2
+       m_iShellsPerRow 2
+       m_fAdvancePerRow 50
+       m_fRowInterval 0.277
+       m_fRowSweepTime 0.077
+       m_fHueShiftPerRow 30
+      }
+     }
+     coords -99.841 -52.589 293.111
+     angles -1.229 152.77 -2.386
+     Points {
+      ShapePoint "{07545FE645044407}" {
+       Position -512.696 -8.623 258.068
+       Data {
+        SplinePointData SplinePointData {
+         InTangent 0 0 0
+         OutTangent 0 0 0
+        }
+       }
+      }
+      ShapePoint "{7846D27626A14726}" {
+       Position 133.655 6.865 342.31
+      }
+     }
+    }
+    $grp Vehicle : "{0FBF8F010F81A4E5}Prefabs/Vehicles/Wheeled/LAV25/LAV25.et" {
+     LAV2 {
+      coords 285.542 -49.853 -74.117
+      angles 0 -90.741 0
+     }
+     LAV4 {
+      coords 295.975 -49.644 -74.139
+      angles 0 -90.741 0
+     }
+     LAV5 {
+      coords 304.472 -49.6 -74.271
+      angles 0 -90.741 0
+     }
+    }
+    SCR_DestructibleBuildingEntity : "{12A8F2ECF2C00B1F}Prefabs/Structures/Infrastructure/Naval/Houses/CottagePier_01/CottagePier_01.et" {
+     coords -102.039 -11.661 -148.027
+     angles 0 50.067 0
+    }
+    $grp Vehicle : "{18A231D690DC2745}Prefabs/Vehicles/Mozzie/MS_Mozzie.et" {
+     Mozzie_base4 {
+      coords -297.419 -9.264 -126.498
+      angles -4.415 135.668 -0.683
+     }
+     Mozzie_base6 {
+      coords -289.739 -8.721 -133.848
+      angles 1.289 135.519 -2.518
+     }
+    }
+    $grp Vehicle : "{3133602B406D131C}Prefabs/Vehicles/Helicopters/UH1H/UH1H_armed_gunship_HEDP_sharkNose.et" {
+     UH1H_armed_gunship_HEDP_sharkNose2 {
+      coords 312.202 -33.838 -57.037
+      angles 0 90 0
+     }
+     UH1H_armed_gunship_HEDP_sharkNose3 {
+      coords 339.966 -33.878 -57.366
+      angles 0 90 0
+     }
+    }
+    $grp GenericEntity : "{4872D8CF4AD0BC6C}Prefabs/Props/BB_FloatingDock.et" {
+     {
+      components {
+       BB_SpawnDamageComponent "{66B61518DD8944AA}" {
+        m_fStartingHealthPercent 55
+       }
+      }
+      coords 75.464 -51.787 -72.517
+      angles 0 89.708 0
+     }
+     {
+      components {
+       BB_SpawnDamageComponent "{66B61518DD8944AA}" {
+        m_fStartingHealthPercent 50
+       }
+      }
+      coords 125.848 -51.787 -72.259
+      angles 0 89.708 0
+     }
+     {
+      components {
+       BB_SpawnDamageComponent "{66B61518DD8944AA}" {
+        m_fStartingHealthPercent 60
+       }
+      }
+      coords 25.378 -51.787 -72.771
+      angles 0 89.708 0
+     }
+    }
+    Vehicle Onyx_01_4x4_Pickup_Transport1 : "{65BF0582C4424688}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Transport.et" {
+     coords -36.453 -50.722 -81.148
+     angles -4.435 46.255 0.534
+    }
+    SCR_DestructibleBuildingEntity : "{6A8FF322CBD99236}Prefabs/Structures/Military/Bunkers/AircraftShelter_E_01/AircraftShelter_E_01_green.et" {
+     coords -285.922 -9.163 -138.802
+     angles 0.622 137.981 0.098
+    }
+    Vehicle CBM_HMASAdelaide1 : "{9E182F058D67D587}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaide_Cargo.et" {
+     components {
+      CBM_EngineAirIntakePointComponent "{ADE1A1DEF4000100}" {
+       m_vOffset 12.403 20.841 -26.521
+      }
+      CBM_HelmComponent "{ADE1A1DE00000110}" {
+       m_bPlayerHelm 0
+      }
+     }
+     coords 289.286 -51.494 -66.932
+     angles 0 89.749 0
+     {
+      GenericEntity {
+       ID "301D670FD158423A"
+       coords -11.607 6.107 85.183
+       {
+        GenericEntity {
+         ID "2D72457261194C6F"
+         coords -0.001 0 0
+        }
+        GenericEntity {
+         ID "407D2DC31B0F4523"
+         coords 22.706 21.032 -59.857
+        }
+       }
+      }
+      GenericEntity {
+       ID "7FCB2C7FB77049E4"
+       coords 11.061 6.045 85.018
+       {
+        GenericEntity {
+         ID "2D72457261194C6F"
+         coords -0.001 0 0
+        }
+        GenericEntity {
+         ID "407D2DC31B0F4523"
+         coords 0.338 21.092 -59.691
+        }
+       }
+      }
+      GenericEntity {
+       ID "7BE49EA6AD0A4209"
+       coords -16.2 2.941 -108.806
+       {
+        GenericEntity {
+         ID "2D72457261194C6F"
+         coords -0.001 0 -0.001
+        }
+        GenericEntity {
+         ID "407D2DC31B0F4523"
+         coords 27.898 22.128 134.155
+        }
+       }
+      }
+      GenericEntity {
+       ID "DFFBFBEC9FCA449E"
+       coords 15.454 2.526 -108.591
+       {
+        GenericEntity {
+         ID "2D72457261194C6F"
+         coords -0.002 0 -0.001
+        }
+        GenericEntity {
+         ID "407D2DC31B0F4523"
+         coords -3.456 22.545 133.944
+        }
+       }
+      }
+      Vehicle "6ABAB1A16CDD3576" {
+       ID "CCDF0B237364400B"
+       coords 10.424 16.042 -79.594
+      }
+      Vehicle "6ABAB1A16CDD356B" {
+       ID "33019AF102874B61"
+       coords -6.735 16.682 -64.298
+      }
+      Vehicle "6ABAB1A16CDD3515" {
+       ID "302D47E510FA4C6E"
+       coords -11.001 17.291 -5
+      }
+      Vehicle "6ABAAED26E69ED4A" {
+       ID "BFA7B027C904400E"
+       coords -9.788 18.5 73.917
+      }
+      Vehicle "6ABAAED26E69ED7F" {
+       ID "4E42F6B2CD2F4F6A"
+       coords -10 17.363 -35
+      }
+     }
+    }
+    GenericEntity : "{A2B1484849E745A7}Prefabs/Props/Arsenal/MS_CustomWeaponsCrate.et" {
+     coords -57.709 -50.229 -58.784
+     angles 0.272 -102.92 -2.816
+    }
+    SCR_DestructibleBuildingEntity : "{A9EC0262006FCCD7}PrefabsEditable/Auto/Compositions/Slotted/SlotFlatSmall/E_WatchTower_S_US_01.et" {
+     coords -277.288 -12.201 23.121
+     angles 0 -68.921 0
+    }
+    Vehicle CBM_Catalina79_New1 : "{ADE1A1DE00000801}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_New.et" {
+     coords 222.656 -52.872 -59.222
+     angles 0 -89.741 0
+     {
+      GenericEntity {
+       ID "FFABEBB68A0B474D"
+       components {
+        PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+         m_bStartTied 1
+         m_fMooredLength 2
+         m_sSpawnPair "MS_Pils_PortOuter_03"
+        }
+       }
+      }
+     }
+    }
+    Vehicle CBM_Catalina79_New_White1 : "{ADE1A1DE00000805}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_New_White.et" {
+     coords 211.217 -52.786 -59.312
+     angles 0 -93.705 0
+     {
+      GenericEntity {
+       ID "FFABEBB68A0B474D"
+       components {
+        PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+         m_bStartTied 1
+         m_fMooredLength 1.7
+         m_sSpawnPair "MS_Pils_PortOuter_05"
+        }
+       }
+      }
+     }
+    }
+    Vehicle CBM_Catalina2 : "{ADE1A1DE00000806}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_Worn_Gold.et" {
+     coords -156.774 -52.589 159.174
+     angles 4.807 -113.704 -0.16
+    }
+    Vehicle CBM_Catalina79_New_Gold1 : "{ADE1A1DE00000807}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_New_Gold.et" {
+     coords 221.028 -52.925 -63.389
+     angles 0 -88.941 0
+     {
+      GenericEntity {
+       ID "FC0894D3E74D4D14"
+       components {
+        PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+         m_bStartTied 1
+         m_fMooredLength 1.4
+         m_sSpawnPair "MS_Pils_PortInner_03"
+        }
+       }
+      }
+     }
+    }
+    Vehicle CBM_Catalina79_Worn_Blue1 : "{ADE1A1DE00000808}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_Worn_Blue.et" {
+     coords 232.106 -52.642 -58.87
+     angles 0 -90.732 0
+     {
+      GenericEntity {
+       ID "FFABEBB68A0B474D"
+       components {
+        PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+         m_bStartTied 1
+         m_fMooredLength 1.7
+         m_sSpawnPair "MS_Pils_PortOuter_01"
+        }
+       }
+      }
+     }
+    }
+    Vehicle CBM_Catalina79_New_Green1 : "{ADE1A1DE0000080B}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_New_Green.et" {
+     coords 211.363 -52.755 -63.494
+     angles 0 -90.363 0
+     {
+      GenericEntity {
+       ID "FC0894D3E74D4D14"
+       components {
+        PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+         m_bStartTied 1
+         m_sSpawnPair "MS_Pils_PortInner_05"
+        }
+       }
+      }
+     }
+    }
+    Vehicle CBM_Catalina79_Worn_Black1 : "{ADE1A1DE0000080C}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_Worn_Black.et" {
+     coords 231.448 -52.473 -63.274
+     angles 0 -88.975 0
+     {
+      GenericEntity {
+       ID "FC0894D3E74D4D14"
+       components {
+        PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+         m_bStartTied 1
+         m_fMooredLength 1.8
+         m_sSpawnPair "MS_Pils_PortInner_01"
+        }
+       }
+      }
+     }
+    }
+    Vehicle Montique3 : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et" {
+     coords 186.982 -53.181 -260.901
+     angles 0 40.547 0
+     {
+      GenericEntity {
+       ID "766AA22830B681B0"
+       components {
+        PM_BoatAnchorComponent "{1D16AFDB1D7142DB}" {
+         m_bStartLowered 1
+        }
+       }
+      }
+     }
+    }
+    $grp Vehicle : "{B7A8BAA37CB0AC2B}Prefabs/Vehicles/Wheeled/LAV25/LAV25_MERDC.et" {
+     LAV25_MERDC2 {
+      coords 285.742 -49.912 -70.687
+      angles 0 -89.832 0
+     }
+     LAV25_MERDC7 {
+      coords 296.065 -49.708 -70.279
+      angles 0 -89.832 0
+     }
+     LAV25_MERDC8 {
+      coords 303.781 -49.625 -70.304
+      angles 0 -89.832 0
+     }
+    }
+    $grp GenericEntity : "{E2AD60EF18699709}Prefabs/Props/BB_FloatingDockBridge.et" {
+     {
+      coords -13.616 -50.667 -73.022
+      angles 0 90 0
+     }
+     {
+      coords 166.18 -50.88 -72.135
+      angles -1.85 90.438 -0.014
+      {
+       GenericEntity {
+        ID "37DBE59DE33539AB"
+        coords -3.5 -0.121 16.387
+       }
+       GenericEntity {
+        ID "2BE753234284007D"
+        coords 3.5 -0.158 16.608
+       }
+      }
+     }
+    }
+    SCR_DestructibleBuildingEntity : "{FF6F5211131F41C8}Prefabs/Structures/Infrastructure/Naval/Houses/CottagePier_01/CottagePier_01_green.et" {
+     coords -163.199 -24.228 37.556
+     angles 0 113.141 0
+    }
+   }
+  }
+  $grp AL_MatchupEntity : "{23D37EDD49E3259C}Prefabs/Authoring/AL_Matchup_TimedTeamDeathmatch.et" {
+   {
+    m_sMatchupId "pils-ttdm"
+    m_eActivation ENABLED
+    m_iRotationOrder 2
+    m_iCooldownMatches 1
+    m_iWarmupAreaId 1
+    m_iTimeLimitSeconds 777
+    m_eTimeOverride FIXED_TIME
+    m_sFixedTime "05:47"
+    m_bOverrideTimeScale 1
+    m_fTimeScale 6
+    m_eWeatherOverride TRANSITIONS
+    m_iWeatherWindDirection 90
+    m_aWeatherPeriods {
+     MS_MatchWeatherPeriod "{6AB174843B805817}" {
+      m_rConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
+      m_iTransitionSeconds 777
+     }
+    }
+    m_Sea MS_MatchSeaSpec "{0F0E9E344867429D}" {
+     m_eBehavior "Authored transitions"
+     m_aPeriods {
+      MS_MatchSeaPeriod "{6AAA70BA15B72EA8}" {
+       m_iSeaState 7
+       m_iTransitionSeconds 666
+      }
+     }
+    }
+    {
+     MS_BotConveneMarkerEntity {
+      ID "A1B7C3D9E5F60217"
+      coords 172.148 -24.514 2.467
+      m_bAuthoringEnabled 0
+     }
+     MS_BotWalkAboardMarkerEntity WalkAboardPilsAdelaide : "{2324502F79AA520B}Prefabs/Authoring/MS_BotWalkAboard.et" {
+      coords 736.927 -18.922 -1.249
+      m_rVehiclePrefab "{9E182F058D67D587}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaide_Cargo.et"
+     }
+     $grp MS_NoSpawnZoneEntity : "{69C6BDC33F2089C0}Prefabs/Authoring/MS_NoSpawnZone.et" {
+      {
+       Points {
+        ShapePoint "{47232D4994F82B01}" {
+         Position 122.397 -14.106 5.846
+        }
+        ShapePoint "{47232D4994F82B02}" {
+         Position 129.375 -15.502 75.047
+        }
+        ShapePoint "{47232D4994F82B03}" {
+         Position -57.97 3.767 91.85
+        }
+        ShapePoint "{47232D4994F82B04}" {
+         Position -55.78 1.915 32.455
+        }
+       }
+       IsClosed 1
+       LineColor 255 215 40 255
+       m_eMode BLOCK_ALL_SPAWNS
+      }
+      {
+       coords 188.661 24.943 146.998
+       scale 1.667
+       Points {
+        ShapePoint "{47232D4994F82B01}" {
+         Position -124.88 -0.143 -281.433
+        }
+        ShapePoint "{47232D4994F82B02}" {
+         Position 52.798 -3.517 -348.713
+        }
+        ShapePoint "{47232D4994F82B03}" {
+         Position 291.353 -44.658 -334.682
+        }
+        ShapePoint "{47232D4994F82B04}" {
+         Position 544.667 -0.247 -201.445
+        }
+        ShapePoint "{6A5D4146334039E2}" {
+         Position 510.853 -46.348 -42.222
+        }
+        ShapePoint "{6A0E06F1A3AFB5F4}" {
+         Position 126.728 -70.036 250.515
+        }
+        ShapePoint "{E4A57C01D9B35052}" {
+         Position -160.571 -38.164 222.98
+        }
+        ShapePoint "{E4A57C01D9B35053}" {
+         Position -218.268 -7.589 67.538
+        }
+        ShapePoint "{6A0E25276EA9B8F9}" {
+         Position -70.015 -17.345 -88.104
+        }
+        ShapePoint "{6A0E252769C644C2}" {
+         Position -69.273 -10.344 -104.712
+        }
+       }
+       IsClosed 1
+       LineColor 255 215 40 255
+       m_eMode BLOCK_GENERAL_RANDOM
+      }
+     }
+     $grp MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
+      {
+       m_rTeamPrefab "{F0732E15BABF4F6D}Prefabs/Teams/MS_Team_US.et"
+       m_iWarmupAreaTeamGeoId 1
+       m_fPlayerRatio 0.34
+       m_iBotBackfillLimit 7
+       m_eSpawnMode AUTHORED_ZONES
+       {
+        $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
+         {
+          coords 121.29 -21.794 285.17
+          Points {
+           ShapePoint "{961456090450AE01}" {
+            Position 18.932 2.664 -49.861
+           }
+           ShapePoint "{961456090450AE02}" {
+            Position -67.6 5.785 -23.375
+           }
+           ShapePoint "{961456090450AE03}" {
+            Position -148.857 -0.247 31.072
+           }
+           ShapePoint "{961456090450AE04}" {
+            Position -201.52 23.946 -60.271
+           }
+           ShapePoint "{E4A57C01D9B34117}" {
+            Position -98.215 33.066 -79.559
+           }
+           ShapePoint "{E4A57C01D9B34118}" {
+            Position -30.047 9.215 -69.592
+           }
+           ShapePoint "{E4A57C01D9B34119}" {
+            Position 1.672 6.167 -77.035
+           }
+          }
+          IsClosed 1
+          LineColor 80 160 255 255
+          m_bExclusive 1
+          m_bEnabled 1
+         }
+         {
+          coords 177.144 -75.582 85.453
+          Points {
+           ShapePoint "{961456090450AE01}" {
+            Position -19.395 64.44 71.26
+           }
+           ShapePoint "{961456090450AE02}" {
+            Position -41.668 62.036 104.229
+           }
+           ShapePoint "{961456090450AE03}" {
+            Position -60.065 67.385 94.502
+           }
+           ShapePoint "{961456090450AE04}" {
+            Position -51.415 75.102 57.955
+           }
+           ShapePoint "{E4A57C01D9B3412A}" {
+            Position -25.721 68.314 32.221
+           }
+          }
+          IsClosed 1
+          LineColor 80 160 255 255
+          m_iPriority 10
+          m_bEnabled 1
+         }
+        }
+       }
+      }
+      {
+       m_rTeamPrefab "{CA9E25F03C314F84}Prefabs/Teams/MS_Team_USSR.et"
+       m_iWarmupAreaTeamGeoId 2
+       m_fPlayerRatio 0.33
+       m_iBotBackfillLimit 7
+       m_eSpawnMode AUTHORED_ZONES
+       {
+        $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
+         {
+          coords 272.647 35.823 -291.853
+          Points {
+           ShapePoint "{961456090450AE01}" {
+            Position 57.914 -2.869 -29.094
+           }
+           ShapePoint "{961456090450AE02}" {
+            Position 128.388 -13.295 -0.465
+           }
+           ShapePoint "{961456090450AE03}" {
+            Position -18.923 -7.501 90.436
+           }
+           ShapePoint "{961456090450AE04}" {
+            Position -39.374 -4.385 68.99
+           }
+          }
+          IsClosed 1
+          LineColor 220 80 80 255
+          m_iPriority 10
+          m_bEnabled 1
+         }
+         {
+          coords 105.96 27.711 -155.502
+          scale 1.667
+          Points {
+           ShapePoint "{961456090450AE01}" {
+            Position 37.661 3.696 -37.226
+           }
+           ShapePoint "{961456090450AE02}" {
+            Position 57.089 1.061 -11.154
+           }
+           ShapePoint "{961456090450AE03}" {
+            Position 49.385 -4.751 12.979
+           }
+           ShapePoint "{961456090450AE04}" {
+            Position 36.329 -3.518 15.545
+           }
+           ShapePoint "{6A0D5E9C722DB249}" {
+            Position 37.508 0.704 -6.657
+           }
+           ShapePoint "{E4A57C01D9B34142}" {
+            Position -0.669 5.952 10.643
+           }
+           ShapePoint "{E4A57C01D9B34143}" {
+            Position 0.014 8.717 -24.187
+           }
+          }
+          IsClosed 1
+          LineColor 220 80 80 255
+          m_bExclusive 1
+          m_bEnabled 1
+         }
+        }
+       }
+      }
+      {
+       m_rTeamPrefab "{B1ABD9C1AE3D4294}Prefabs/Teams/MS_Team_FIA.et"
+       m_iWarmupAreaTeamGeoId 3
+       m_fPlayerRatio 0.33
+       m_iBotBackfillLimit 7
+       m_eSpawnMode RANDOM_IN_ARENA
+      }
+     }
+    }
+   }
+   Pils_Dock_KOTH {
+    scale 1.667
+    m_sMatchupId "pils-dock-koth"
+    m_eActivation ENABLED
+    m_iRotationOrder 3
+    m_iWarmupAreaId 1
+    m_iTimeLimitSeconds 660
+    m_eTimeOverride FIXED_TIME
+    m_sFixedTime "07:11"
+    m_iTimeMonth 7
+    m_iTimeDay 14
+    m_eWeatherOverride FIXED_STATE
+    m_rWeatherConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+    m_iWeatherWindDirection 90
+    m_Sea MS_MatchSeaSpec "{0F0E9E344867429D}" {
+    }
+    {
+     MS_BotConveneMarkerEntity {
+      ID "A1B7C3D9E5F60217"
+      coords 114.963 -19.95 1.712
+     }
+     PolylineShapeEntity Pils_Dock_Objective : "{40D04BF492B84626}Prefabs/Authoring/AL_ScoreZone.et" {
+      components {
+       AL_ScoreZoneModifierComponent "{3FD65F8CC7D34D43}" {
+        m_eScoringMode PER_TEAM
+        m_eContestPolicy UNCONTESTED_ONLY
+       }
+      }
+      coords 106.463 -19.95 3.212
+      Points {
+       ShapePoint "{2F1D246AB8E04C30}" {
+        Position -15 0 -14
+       }
+       ShapePoint "{1E09E5B3C8F94D74}" {
+        Position 15 0 -14
+       }
+       ShapePoint "{4962EE7814D447D5}" {
+        Position 15 0 14
+       }
+       ShapePoint "{3D4A4EBFB5B74916}" {
+        Position -15 0 14
+       }
+      }
+     }
+     $grp MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
+      {
+       m_rTeamPrefab "{F0732E15BABF4F6D}Prefabs/Teams/MS_Team_US.et"
+       m_iWarmupAreaTeamGeoId 1
+       m_fPlayerRatio 0.5
+       m_eSpawnMode AUTHORED_ZONES
+       {
+        $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
+         Pils_KOTH_US_VehicleDeck {
+          coords 448.504 -20.547 -6.298
+          angles -0 -88.767 -0
+          Points {
+           ShapePoint "{6AF775AA4BDF76F1}" {
+            Position -5 0 -8
+           }
+           ShapePoint "{6AF775AA4BDF0832}" {
+            Position 5 0 -8
+           }
+           ShapePoint "{6AF775AA4BD07187}" {
+            Position 5 0 8
+           }
+           ShapePoint "{6AF775AA4BD1FF39}" {
+            Position -5 0 8
+           }
+          }
+          m_sSpawnVehicleName "CBM_HMASAdelaide1"
+          m_bExclusive 1
+         }
+         Pils_KOTH_US_HangarDeck {
+          coords 514.924 -10.851 -11.354
+          angles -0 -90.148 -0
+          Points {
+           ShapePoint "{6AF775AA4BD1A975}" {
+            Position -5 0 -8
+           }
+           ShapePoint "{6AF775AA4BD1456D}" {
+            Position 5 0 -8
+           }
+           ShapePoint "{6AF775AA4BD2FC7C}" {
+            Position 5 0 8
+           }
+           ShapePoint "{6AF775AA4BD2B3C8}" {
+            Position -5 0 8
+           }
+          }
+          m_sSpawnVehicleName "CBM_HMASAdelaide1"
+         }
+         Pils_KOTH_US_TopDeck {
+          coords 391.234 -5.401 -13.362
+          angles 0 -0.251 -0
+          Points {
+           ShapePoint "{6AF775AA4BD2614B}" {
+            Position -2.65 0 -1.55
+           }
+           ShapePoint "{6AF775AA4BD23AA7}" {
+            Position 2.65 0 -1.55
+           }
+           ShapePoint "{6AF775AA4BD3F6BA}" {
+            Position 2.65 0 1.55
+           }
+           ShapePoint "{6AF775AA4BD3C0C1}" {
+            Position -2.65 0 1.55
+           }
+          }
+          m_sSpawnVehicleName "CBM_HMASAdelaide1"
+         }
+         Pils_KOTH_US_Stern {
+          coords 336.044 -12.169 1.802
+          angles 0 89.748 0
+          Points {
+           ShapePoint "{6AF775AA4BD39EA2}" {
+            Position -9 0 -5
+           }
+           ShapePoint "{6AF775AA4BD330AF}" {
+            Position 9 0 -5
+           }
+           ShapePoint "{6AF775AA4BD4CAC4}" {
+            Position 9 0 5
+           }
+           ShapePoint "{6AF775AA4BD4776A}" {
+            Position -9 0 5
+           }
+          }
+          m_sSpawnVehicleName "CBM_HMASAdelaide1"
+          m_fFloorSearchAboveAndBelow 0.5
+         }
+        }
+       }
+      }
+      {
+       m_rTeamPrefab "{CA9E25F03C314F84}Prefabs/Teams/MS_Team_USSR.et"
+       m_iWarmupAreaTeamGeoId 2
+       m_fPlayerRatio 0.5
+       m_eSpawnMode AUTHORED_ZONES
+       {
+        MS_TeamSpawnZoneEntity Pils_KOTH_USSR_Hill : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
+         coords -16.037 22.731 -111.288
+         angles -5.344 -0.251 2.695
+         Points {
+          ShapePoint "{72C43A8EEBA2441B}" {
+           Position -172.333 -9.858 30.054
+          }
+          ShapePoint "{5D842B79304B4B90}" {
+           Position -23.332 -3.145 -19.41
+          }
+          ShapePoint "{96946339FC8E41B3}" {
+           Position -75.127 -1.594 169.826
+          }
+          ShapePoint "{7BDF3DA7CD9C4DB9}" {
+           Position -147.465 5.371 156.139
+          }
+         }
+         m_bExclusive 1
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_fOuterBounds 80
+     m_bRoofEnabled 0
+     m_bInnerCurtainEnabled 0
+     m_bInnerCurtainBackingEnabled 0
+     m_bOuterCurtainEnabled 0
+     m_aExtraWalls {
+      RV_CurtainExtraWallConfiguration "{6A7562F2E17DDDDB}" {
+       m_bEnabled 0
+      }
+      RV_CurtainExtraWallConfiguration "{6A73744962500732}" {
+       m_bParticleContainmentEnabled 0
+       m_bEnabled 0
+      }
+      RV_CurtainExtraWallConfiguration "{6A7648469352257E}" {
+       m_bParticleContainmentEnabled 0
+       m_bEnabled 0
+      }
+     }
+    }
+    RV_DebugSettingsComponent "{D41EAD815C1B9B69}" {
+     m_bGroundLineEnabled 0
+     m_fGroundLineWidth 1
+    }
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
+      m_fSaturation 0.555
+     }
+     m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" {
+      m_bEnabled 0
+     }
+     m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{6B753DDB85084702}" {
+      m_bEnabled 0
+      m_fSpacing 20
+      m_vOffset 0 0 0
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     m_aRegularSmokes {
+      RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" {
+       m_bEnabled 0
+      }
+      RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" {
+       m_bEnabled 0
+      }
+     }
+     m_bCurtainEnvironmentProbeEnabled 0
+     m_iCurtainEnvironmentProbePriority 1
+     m_fCurtainEnvironmentProbeDiffuseEV -5
+     m_fCurtainEnvironmentProbeReflectionEV -5
+     m_bRoofShadowCasterEnabled 0
+     m_bTornadoesEnabled 0
+    }
+    RV_ZoneRulesSettingsComponent "{FE5D8AC6E6FF2A39}" {
+     m_bRulesEnabled 1
+     m_bVehicleDamageEnabled 0
+     m_bVisionDarkeningEnabled 1
+     m_bChromaticAberrationEnabled 1
+    }
+   }
+   coords -38.172 14.319 -40.934
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C4DB43B30E5E45D7}Prefabs/Props/Military/Arsenal/AmmoBoxes/US/Watchtower_AmmoBox_US.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

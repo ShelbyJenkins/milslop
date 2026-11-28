@@ -1,0 +1,14 @@
+GenericEntity : "{03E7120BE3C47C5A}PrefabsEditable/Auto/Props/Industrial/E_BarrelMetal_01_blue.et" {
+ ID "8D547A6CE09F213B"
+ components {
+  NwkPhysicsMovementComponent "{7C530A19D48BE602}" {}
+  SCR_EditableEntityComponent "{58AAE805BC523865}" {
+   m_Flags 1
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   Static 0
+   Mass 25
+   ResponseIndex "SmallDestructible"
+  }
+ }
+}
