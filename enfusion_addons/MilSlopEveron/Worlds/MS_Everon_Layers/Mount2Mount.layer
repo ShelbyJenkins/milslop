@@ -3474,7 +3474,7 @@ MS_ArenaEntityClosed Mount2Mount {
          Position -1396.56 74.534 -1033.248
         }
         ShapePoint "{6ACA348D477F1729}" {
-         Position -1423.34 65.845 -1008.438
+         Position -1438.011 61.085 -994.846
         }
        }
        IsClosed 0
@@ -3487,6 +3487,8 @@ MS_ArenaEntityClosed Mount2Mount {
          Mount2Mount_CliffExit {
           coords 477.131 -8.219 -1571.13
           m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 45
          }
          Mount2Mount_BridgeExit {
           coords 566.908 -297.044 -2474.512
@@ -3557,9 +3559,9 @@ MS_ArenaEntityClosed Mount2Mount {
          {
           coords 300.529 -293.558 -2323.84
           angles 0 -21.334 0
-          m_eNavigation NATIVE
-          m_fOverlap 3.6
-          m_fDirectThrottlePercent 50
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 20
          }
          {
           coords -12.882 -263.461 -1977.006
@@ -3594,7 +3596,8 @@ MS_ArenaEntityClosed Mount2Mount {
           coords 685.893 -297.537 -2328.121
           angles 0 -44.807 0
           m_eNavigation DIRECT
-          m_fDirectThrottlePercent 33
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 35
          }
          {
           coords 627.895 -297.694 -2287.757
@@ -3619,7 +3622,9 @@ MS_ArenaEntityClosed Mount2Mount {
          }
          Mount2Mount_CliffApproach {
           coords 478.208 14.529 -1496.45
-          m_fOverlap 16.2
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 35
          }
          Mount2Mount_RockBendEntry {
           coords -189.325 -111.553 -2653.782
@@ -3632,12 +3637,22 @@ MS_ArenaEntityClosed Mount2Mount {
          Mount2Mount_FinishApproach {
           coords -980.964 11.628 -1513.422
           angles 0 -36.179 0
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 30
+         }
+         Mount2Mount_DirectFinish {
+          coords -1438.011 61.085 -994.846
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 25
          }
          {
           coords 42.228 -39.161 -390.335
           angles 0 45.976 0
           m_eNavigation DIRECT
-          m_fDirectThrottlePercent 100
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 35
          }
         }
        }

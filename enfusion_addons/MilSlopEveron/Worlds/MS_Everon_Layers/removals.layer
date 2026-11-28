@@ -643,4 +643,8 @@ $grp MS_RemovalEntity : "{7A576725538FE020}Prefabs/Authoring/MS_Removal.et" {
   coords 9122.5 63.47 2131.22
   m_sTarget "{E3972F6F29774671}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteSurfaceStone_04.et"
  }
+ Remove_Mount2MountCliffFence {
+  coords 9958.37 315.434 2272.37
+  m_sTarget "{A67C1F685AA18F67}Prefabs/Structures/Walls/Net/NetFence_04/NetFence_04_4m.et"
+ }
 }
