@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6079E2B9567BD7FD}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Sergeant.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,400 @@
+GenericEntity {
+ ID "6ACE217268918FD1"
+ components {
+  MS_BeachPartyComponent "{AABB0A6700000001}" {
+  }
+  Hierarchy "{AABB0A6700000002}" {
+  }
+ }
+ {
+  GenericEntity RadioAndDrinksTable : "{15B364C10D53C789}Prefabs/Props/Furniture/TableRecreation_01/TableRecreation_01_redyellow.et" {
+   ID "AABB0A6700000020"
+   components {
+    RigidBody "{5872F0EB7DFB5A9D}" {
+     Static 0
+     Mass 50
+     Gravity 1
+     SimState Simulation
+     ResponseIndex "Normal"
+    }
+    SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+     Enabled 1
+     m_fRelativeContactForceThresholdMinimum 0.001
+     m_fMomentumToDamageScale 1
+    }
+    RplComponent "{5624A88DC2D9928D}" {
+     Enabled 1
+    }
+    NwkPhysicsMovementComponent "{AABB0A67D0000020}" {
+    }
+    Hierarchy "{AABB0A6700000021}" {
+    }
+   }
+   coords 0 0 3
+   {
+    GenericEntity Soda : "{84BC93D7A303F53B}Prefabs/Props/Civilian/SodaBottle_01.et" {
+     ID "AABB0A6700000026"
+     components {
+      RigidBody "{5872F0EB7DFB5A9D}" {
+       Static 0
+       Mass 1
+       Gravity 1
+       SimState Simulation
+       ResponseIndex "Normal"
+      }
+      SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+       Enabled 1
+       m_fRelativeContactForceThresholdMinimum 0.001
+       m_fMomentumToDamageScale 1
+      }
+      RplComponent "{5624A88DC2D9928D}" {
+       Enabled 1
+      }
+      NwkPhysicsMovementComponent "{AABB0A67D0000026}" {
+      }
+      Hierarchy "{AABB0A6700000028}" {
+      }
+     }
+     coords 0.3 0.898 0.15
+    }
+    GenericEntity GreenBeer : "{88FAE04EF7115814}Prefabs/Props/Civilian/BeerBottle_01_green.et" {
+     ID "AABB0A6700000024"
+     components {
+      RigidBody "{5872F0EB7DFB5A9D}" {
+       Static 0
+       Mass 0.5
+       Gravity 1
+       SimState Simulation
+       ResponseIndex "Normal"
+      }
+      SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+       Enabled 1
+       m_fRelativeContactForceThresholdMinimum 0.001
+       m_fMomentumToDamageScale 1
+      }
+      RplComponent "{5624A88DC2D9928D}" {
+       Enabled 1
+      }
+      NwkPhysicsMovementComponent "{AABB0A67D0000024}" {
+      }
+     }
+     coords 0.3 0.897 -0.2
+    }
+    GenericEntity BrownBeer : "{8963CD1DC1CDB614}Prefabs/Props/Civilian/BeerBottle_01_brown.et" {
+     ID "AABB0A6700000023"
+     components {
+      RigidBody "{5872F0EB7DFB5A9D}" {
+       Static 0
+       Mass 0.5
+       Gravity 1
+       SimState Simulation
+       ResponseIndex "Normal"
+      }
+      SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+       Enabled 1
+       m_fRelativeContactForceThresholdMinimum 0.001
+       m_fMomentumToDamageScale 1
+      }
+      RplComponent "{5624A88DC2D9928D}" {
+       Enabled 1
+      }
+      NwkPhysicsMovementComponent "{AABB0A67D0000023}" {
+      }
+     }
+     coords 0.1 0.895 -0.2
+    }
+    GenericEntity BroadcastRadio : "{E1EBAB390EB6BEF7}Prefabs/Props/Civilian/RadioSmall_USSR_01_black.et" {
+     ID "AABB0A6700000022"
+     components {
+      RigidBody "{5872F0EB7DFB5A9D}" {
+       Static 0
+       Mass 3
+       Gravity 1
+       SimState Simulation
+       ResponseIndex "Normal"
+      }
+      SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+       Enabled 1
+       m_fRelativeContactForceThresholdMinimum 0.001
+       m_fMomentumToDamageScale 1
+      }
+      RplComponent "{5624A88DC2D9928D}" {
+       Enabled 1
+      }
+      NwkPhysicsMovementComponent "{AABB0A67D0000022}" {
+      }
+      MOD_RadioGenreComponent "{66E4DCA18D8FE33C}" {
+       m_iDefaultGenre -2
+       m_fDefaultVolumePercent 100
+      }
+      Hierarchy "{AABB0A6700000027}" {
+      }
+     }
+     coords -0.35 0.895 0
+     angles 0 180 0
+    }
+    GenericEntity SlavaBeer : "{F401D58CD490C872}Prefabs/Props/Civilian/BeerBottle_01_slava.et" {
+     ID "AABB0A6700000025"
+     components {
+      RigidBody "{5872F0EB7DFB5A9D}" {
+       Static 0
+       Mass 0.5
+       Gravity 1
+       SimState Simulation
+       ResponseIndex "Normal"
+      }
+      SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+       Enabled 1
+       m_fRelativeContactForceThresholdMinimum 0.001
+       m_fMomentumToDamageScale 1
+      }
+      RplComponent "{5624A88DC2D9928D}" {
+       Enabled 1
+      }
+      NwkPhysicsMovementComponent "{AABB0A67D0000025}" {
+      }
+     }
+     coords 0.1 0.898 0.15
+    }
+   }
+  }
+  GenericEntity GreenTowel : "{4637B9AAAB2AAA5F}Prefabs/Props/Recreation/Beach/BlanketBeach_01/BlanketBeach_01_green.et" {
+   ID "AABB0A6700000090"
+   components {
+    Hierarchy "{AABB0A6700000092}" {
+    }
+   }
+   coords 4 0 2
+   angles 0 15 0
+  }
+  GenericEntity BrownTowel : "{47AE94F99DF6445F}Prefabs/Props/Recreation/Beach/BlanketBeach_01/BlanketBeach_01_brown.et" {
+   ID "AABB0A6700000091"
+   components {
+    Hierarchy "{AABB0A6700000093}" {
+    }
+   }
+   coords 4 0 4
+   angles 0 -15 0
+  }
+  GameEntity BeachBall : "{635BA10C871CEBD7}Prefabs/Props/NS_BeachBall.et" {
+   ID "AABB0A67000000A0"
+   coords 2.5 0.4 3
+  }
+  $grp SCR_ChimeraCharacter : "{6CB59E787B514A44}Prefabs/Characters/MS_PartyBoatGuest.et" {
+   StandingWoman {
+    ID "AABB0A6700000070"
+    coords -1 0 2
+    angles 0 90 0
+   }
+   StandingMan {
+    ID "AABB0A6700000071"
+    components {
+     MS_PartyBoatGuestComponent "{0ED9593BB1D9489A}" {
+      m_eGender MEN
+     }
+    }
+    coords 1 0 2
+    angles 0 -90 0
+   }
+  }
+  GenericEntity SunbathingTowel : "{6EB3EE4FE50E0319}Prefabs/Props/Recreation/Beach/BlanketBeach_01/BlanketBeach_01_red.et" {
+   ID "AABB0A6700000080"
+   components {
+    Hierarchy "{AABB0A6700000081}" {
+    }
+   }
+   coords 4 0 0
+   {
+    SCR_ChimeraCharacter LyingWoman : "{6CB59E787B514A44}Prefabs/Characters/MS_PartyBoatGuest.et" {
+     ID "AABB0A6700000082"
+     components {
+      MS_PartyBoatGuestComponent "{0ED9593BB1D9489A}" {
+       m_eBeachPose LYING
+      }
+     }
+     coords 0.05 0.02 0
+     angles 0 90 0
+    }
+   }
+  }
+  $grp GenericEntity : "{8D01E253FD83E46F}Prefabs/Props/Furniture/ChairRecreation_01/ChairRecreation_01_white.et" {
+   ChairWoman1 {
+    ID "AABB0A6700000030"
+    components {
+     RigidBody "{5872F0EB7DFB5A9D}" {
+      Static 0
+      Mass 10
+      Gravity 1
+      SimState Simulation
+      ResponseIndex "Normal"
+     }
+     SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+      Enabled 1
+      m_fRelativeContactForceThresholdMinimum 0.001
+      m_fMomentumToDamageScale 1
+     }
+     RplComponent "{5624A88DC2D9928D}" {
+      Enabled 1
+     }
+     NwkPhysicsMovementComponent "{AABB0A67D0000030}" {
+     }
+     Hierarchy "{AABB0A6700000031}" {
+     }
+    }
+    coords -2 0 -1
+    angles 0 60 0
+    {
+     SCR_ChimeraCharacter SeatedWoman1 : "{6CB59E787B514A44}Prefabs/Characters/MS_PartyBoatGuest.et" {
+      ID "AABB0A6700000032"
+      components {
+       MS_PartyBoatGuestComponent "{0ED9593BB1D9489A}" {
+        m_eBeachPose SITTING
+       }
+      }
+      coords 0 0 0.03
+     }
+    }
+   }
+   ChairMan1 {
+    ID "AABB0A6700000050"
+    components {
+     RigidBody "{5872F0EB7DFB5A9D}" {
+      Static 0
+      Mass 10
+      Gravity 1
+      SimState Simulation
+      ResponseIndex "Normal"
+     }
+     SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+      Enabled 1
+      m_fRelativeContactForceThresholdMinimum 0.001
+      m_fMomentumToDamageScale 1
+     }
+     RplComponent "{5624A88DC2D9928D}" {
+      Enabled 1
+     }
+     NwkPhysicsMovementComponent "{AABB0A67D0000050}" {
+     }
+     Hierarchy "{AABB0A6700000051}" {
+     }
+    }
+    coords 1 0 -2
+    angles 0 -30 0
+    {
+     SCR_ChimeraCharacter SeatedMan1 : "{6CB59E787B514A44}Prefabs/Characters/MS_PartyBoatGuest.et" {
+      ID "AABB0A6700000052"
+      components {
+       MS_PartyBoatGuestComponent "{0ED9593BB1D9489A}" {
+        m_eGender MEN
+        m_eBeachPose SITTING
+       }
+      }
+      coords 0 0 0.03
+     }
+    }
+   }
+  }
+  $grp GenericEntity : "{D0E01CBC080D4F84}Prefabs/Props/Furniture/ChairRecreation_01/ChairRecreation_01_red.et" {
+   ChairWoman2 {
+    ID "AABB0A6700000040"
+    components {
+     RigidBody "{5872F0EB7DFB5A9D}" {
+      Static 0
+      Mass 10
+      Gravity 1
+      SimState Simulation
+      ResponseIndex "Normal"
+     }
+     SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+      Enabled 1
+      m_fRelativeContactForceThresholdMinimum 0.001
+      m_fMomentumToDamageScale 1
+     }
+     RplComponent "{5624A88DC2D9928D}" {
+      Enabled 1
+     }
+     NwkPhysicsMovementComponent "{AABB0A67D0000040}" {
+     }
+     Hierarchy "{AABB0A6700000041}" {
+     }
+    }
+    coords -1 0 -2
+    angles 0 30 0
+    {
+     SCR_ChimeraCharacter SeatedWoman2 : "{6CB59E787B514A44}Prefabs/Characters/MS_PartyBoatGuest.et" {
+      ID "AABB0A6700000042"
+      components {
+       MS_PartyBoatGuestComponent "{0ED9593BB1D9489A}" {
+        m_eBeachPose SITTING
+       }
+      }
+      coords 0 0 0.03
+     }
+    }
+   }
+   ChairMan2 {
+    ID "AABB0A6700000060"
+    components {
+     RigidBody "{5872F0EB7DFB5A9D}" {
+      Static 0
+      Mass 10
+      Gravity 1
+      SimState Simulation
+      ResponseIndex "Normal"
+     }
+     SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+      Enabled 1
+      m_fRelativeContactForceThresholdMinimum 0.001
+      m_fMomentumToDamageScale 1
+     }
+     RplComponent "{5624A88DC2D9928D}" {
+      Enabled 1
+     }
+     NwkPhysicsMovementComponent "{AABB0A67D0000060}" {
+     }
+     Hierarchy "{AABB0A6700000061}" {
+     }
+    }
+    coords 2 0 -1
+    angles 0 -60 0
+    {
+     SCR_ChimeraCharacter SeatedMan2 : "{6CB59E787B514A44}Prefabs/Characters/MS_PartyBoatGuest.et" {
+      ID "AABB0A6700000062"
+      components {
+       MS_PartyBoatGuestComponent "{0ED9593BB1D9489A}" {
+        m_eGender MEN
+        m_eBeachPose SITTING
+       }
+      }
+      coords 0 0 0.03
+     }
+    }
+   }
+  }
+  GameEntity Firepit : "{D9842C11742C00CF}Prefabs/Props/Civilian/Fireplace_01.et" {
+   ID "AABB0A6700000010"
+   components {
+    RigidBody "{5872F0EB7DFB5A9D}" {
+     Static 0
+     Mass 35
+     Gravity 1
+     SimState Simulation
+     ResponseIndex "Normal"
+    }
+    SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+     Enabled 1
+     m_fRelativeContactForceThresholdMinimum 0.001
+     m_fMomentumToDamageScale 1
+    }
+    RplComponent "{5624A88DC2D9928D}" {
+     Enabled 1
+    }
+    NwkPhysicsMovementComponent "{AABB0A67D0000010}" {
+    }
+    Hierarchy "{AABB0A6700000011}" {
+    }
+   }
+   coords 0 0 0
+  }
+ }
+}

@@ -1,0 +1,34 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "6222A6AEFE8ACA5F"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{8970F65CD5329115}Assets/Props/Civilian/TablePicnic_01/PicnicTable_01.xob"
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ResponseIndex "SmallDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" : "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {
+   Enabled 1
+   m_fBaseHealth 4000
+   m_DestroySpawnObjects {
+    SCR_DebrisSpawnable "{59607901CA04348C}" {
+     m_ModelPrefabs {
+      "{496CD91F2F11CCC2}Assets/Props/Civilian/TablePicnic_01/Dst/PicnicTable_01_DST_01.xob" "{A778080EC6541222}Assets/Props/Civilian/TablePicnic_01/Dst/PicnicTable_01_DST_03.xob" "{362EBF647038ECF7}Assets/Props/Civilian/TablePicnic_01/Dst/PicnicTable_01_DST_09.xob" "{39A14BC6BD359971}Assets/Props/Civilian/TablePicnic_01/Dst/PicnicTable_01_DST_07.xob" "{2B3EDF8DB0ED518A}Assets/Props/Civilian/TablePicnic_01/Dst/PicnicTable_01_DST_10.xob" "{5C34B705444FBEFA}Assets/Props/Civilian/TablePicnic_01/Dst/PicnicTable_01_DST_11.xob"
+     }
+     m_eMaterialSoundType WOOD_PLANK_SMALL
+    }
+    SCR_ParticleSpawnable "{59607901C85F24A2}" {
+     m_vOffsetPosition 0 1 0
+     m_Particle "{63D673751320F318}Particles/Props/Dest_Prop_Wood_Medium.ptc"
+    }
+   }
+   m_eMaterialSoundType BREAK_WOOD_SOLID
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+ coords 0 0 0
+}

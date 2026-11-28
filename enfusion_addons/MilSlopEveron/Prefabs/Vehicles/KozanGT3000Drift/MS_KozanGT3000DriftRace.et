@@ -1,0 +1,46 @@
+Vehicle : "{539C79844418490B}Prefabs/Vehicles/KozanGT3000Drift/DRC_KozanGT3000DriftBoost.et" {
+ ID "FB661C8E1576511F"
+ components {
+  SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
+   CompartmentSlots {
+    CargoCompartmentSlot Passenger_r01 {
+     m_bCBMAlwaysShooting 1
+     CompartmentAction MS_S105GetInShootingSeatAction "{5086CC2FCCAA457D}" {
+     }
+    }
+   }
+  }
+  MS_SportsCoupeColorComponent "{F31C88F0FB5C3D8D}" {
+  }
+  MP_SpawnLightsComponent "{8B1A467E74E9ABBB}" {
+   m_aLightTypes {
+    Presence HiBeam
+   }
+  }
+  MP_VehicleNavigationComponent "{9F78BA2C9DC156EE}" {
+   m_Path MP_VehiclePath "{37B2F0429038C0B0}" {
+   }
+   m_bFullThrottle 1
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Kozan GT 3000 Drift (Race)"
+   }
+  }
+  SCR_WheeledDamageManagerComponent "{141326E9FD94FE40}" {
+   "Additional hit zones" {
+    SCR_FlammableHitZone Hull {
+     MaxHealth 3000
+    }
+   }
+   m_fFrontMultiplier 0.5
+   m_fBottomMultiplier 0.5
+   m_fRearMultiplier 0.6
+   m_fLeftMultiplier 1
+   m_fRightMultiplier 1
+   m_fVehicleDestroyDamage 9008
+   m_fVehicleDamageSpeedThreshold 30
+   m_fVehicleSpeedDestroy 100
+  }
+ }
+}

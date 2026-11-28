@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{F8EBBF6193DC47F8}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Transport_FIA_Dshk.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

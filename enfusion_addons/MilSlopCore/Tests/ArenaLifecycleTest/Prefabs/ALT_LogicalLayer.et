@@ -1,0 +1,14 @@
+GenericEntity {
+ ID "675A318DAC9E402F"
+ components {
+  Hierarchy "{C75412BFB6844920}" {}
+  RplComponent "{EA85DC3F9B047D62}" {
+   "Rpl State Override" Runtime
+   Streamable Disabled
+  }
+  SCR_EditableEntityComponent "{D861AAE32B9C4057}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_bAutoRegister ALWAYS
+   m_Flags 272
+  }
+ }
+}

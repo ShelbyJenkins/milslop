@@ -1,0 +1,69 @@
+GenericEntity {
+ ID "B26014FB3B27FD63"
+ components {
+  MS_MacGuffinComponent "{20941ADE92341711}" {
+  }
+  BuoyancyComponent "{6C1F0B7E93D24A51}" {
+   Buoyancy 1
+  }
+  InventoryItemComponent "{2A6CE9E56A99C0BE}" {
+   Attributes SCR_ItemAttributeCollection "{37CDBE77FE830A11}" {
+    ItemDisplayName UIInfo "{B17A6AD4A01992CF}" {
+     Name "MacGuffin"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     Weight 5
+     SizeSetupStrategy Manual
+     ItemDimensions 100 100 100
+     ItemVolume 100000
+    }
+    CommonItemType "HAND_SLOT_ITEM"
+   }
+  }
+  MeshObject "{60BEE9D7CDEF3528}" {
+   Object "{8C8D2EF181A72B14}Assets/Props/Civilian/Suitcase_01/Suitcase_01.xob"
+   InheritVisibility 1
+  }
+  RigidBody "{98D94242D969AE03}" {
+   Mass 5
+   ModelGeometry 1
+  }
+  SCR_DestructionMultiPhaseComponent "{D68D3654BDA1EDD2}" : "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {
+   Enabled 1
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     "Kinetic multiplier" 0
+     "Explosive multiplier" 1
+    }
+   }
+   m_fBaseHealth 1500
+  }
+  BaseLoadoutClothComponent "{FC96C001EDC95C74}" {
+   AreaType MS_LoadoutMacGuffinArea "{BDC32161BD938E4F}" {
+   }
+  }
+  ActionsManagerComponent "{5F373027DD04CABA}" {
+   ActionContexts {
+    UserActionContext "{BAF7BB5E00BF6EBB}" {
+     ContextName "default"
+     Position PointInfo "{4014044ECD319FB8}" {
+      Offset 0 0.3 0
+     }
+     Radius 0.6
+    }
+   }
+   additionalActions {
+    SCR_EquipClothAction "{618D4244D8F82AE2}" : "{83B98F1A96591AC6}Prefabs/Characters/Core/Actions/EquipClothAction.conf" {
+    }
+   }
+  }
+  NwkPhysicsMovementComponent "{8ADDD8577D222411}" {
+  }
+  RplComponent "{F7548C4E50805ADA}" {
+   "Rpl State Override" Runtime
+   "Parent Node From Parent Entity" 0
+  }
+  Hierarchy "{55850DC190B0CEE7}" {
+  }
+ }
+}

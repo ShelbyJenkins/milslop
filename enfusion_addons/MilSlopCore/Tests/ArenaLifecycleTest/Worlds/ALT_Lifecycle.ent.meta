@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{D43E09B18A6725CF}Worlds/ALT_Lifecycle.ent"
+ Configurations {
+  ENTResourceClass PC {}
+  ENTResourceClass HEADLESS : PC {}
+ }
+}

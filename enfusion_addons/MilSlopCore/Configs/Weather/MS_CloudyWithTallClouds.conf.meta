@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

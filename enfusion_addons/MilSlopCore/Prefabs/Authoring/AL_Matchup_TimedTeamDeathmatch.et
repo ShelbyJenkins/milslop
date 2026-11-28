@@ -1,0 +1,31 @@
+// One Timed Team Deathmatch matchup: warm-up area 1, its own bot
+// convene marker, and no teams. Drop it beneath an arena, move the marker to
+// where this matchup's fight should centre, then drag one MS_MatchupTeam.et
+// beneath it per faction (two to six) and set Activation to Enabled. Matchup
+// ID is derived from the arena and mode while it is blank. Settings reuses
+// the arena's RainbowVeil settings prefab; edit only the values this matchup
+// overrides. Untouched values inherit from the enclosing arena.
+AL_MatchupEntity {
+ components {
+  Hierarchy "{5F86CD03690F6665}" {
+  }
+ }
+ m_Sea MS_MatchSeaSpec "{0F0E9E344867429D}" {
+  m_eBehavior 0
+  m_iInitialState 1
+ }
+ m_iRespawnDelaySeconds 1
+ {
+  RV_ZoneSettingsEntity Settings : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   ID "C67B399DA8ABF840"
+  }
+  MS_BotConveneMarkerEntity {
+   ID "A1B7C3D9E5F60217"
+   components {
+    Hierarchy "{2511306E2B276EC3}" {
+    }
+   }
+   m_bAuthoringEnabled 1
+  }
+ }
+}

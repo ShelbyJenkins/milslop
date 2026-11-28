@@ -1,0 +1,91 @@
+SCR_BaseGameMode OPZO_LocalReconnectValidationGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  OPZO_LocalReconnectBodyIdentityComponent "{421DB5D4641244ABB7FE70054EA74D86}" {
+   DefaultMenShare 101
+   DefaultWomenShare 100
+   UseProfileSettingsOverride 0
+   ProfileSettingsPath "$profile:OnePointZeroOne/testing/body-identity-settings-local-reconnect.json"
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{8497ED4B452C4E8A9974652692AAD1DA}" {
+     Catalog "{D392F3506E3742BC}Configs/OPZO_BodyIdentityTestCatalog.conf"
+    }
+   }
+  }
+  OPZO_AuthenticatedReconnectValidationComponent "{C2F4387B3485424A8299A51CA541F920}" {
+   m_bRequireBackendIdentity 0
+  }
+ }
+ coords 128 2 128
+}
+SCR_FactionManager OPZO_LocalReconnectFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{797EEF146A4A490BB58A87D15CD4CBEE}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+ coords 128 2 128
+}
+SCR_LoadoutManager OPZO_LocalReconnectLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}
+SCR_SpawnPoint OPZO_LocalReconnectSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1 132
+}
+$grp SCR_ChimeraCharacter : "{37578B1666981FCE}Prefabs/Characters/Core/Character_Base.et" {
+ OPZO_Reference_Men_White_09 {
+  components {
+   SCR_CharacterIdentityComponent "{5584CBC63E092DBC}" {
+    Identity Identity "{5584CBC6363C648B}" {
+     VisualIdentity VisualIdentity "{56E6D9456009D1C4}" {
+      Head "{24644218743CDFBD}Prefabs/Characters/Heads/Head_White_09.et"
+      Body "{0023F898C0FF18AA}Prefabs/Characters/Basebody/CharacterBasebody.et"
+     }
+    }
+   }
+  }
+  coords 123 1 130
+  angles 0 180 0
+ }
+ OPZO_Reference_Men_Black_02 {
+  components {
+   SCR_CharacterIdentityComponent "{5584CBC63E092DBC}" {
+    Identity Identity "{5584CBC6363C648B}" {
+     VisualIdentity VisualIdentity "{56E6D9456009D1C4}" {
+      Head "{04F4D8CBA36A534B}Prefabs/Characters/Heads/Head_Black_02.et"
+      Body "{6253161EEAB88EAB}Prefabs/Characters/Basebody/CharacterBasebody_Black_02.et"
+     }
+    }
+   }
+  }
+  coords 124.5 1 130
+  angles 0 180 0
+ }
+ OPZO_Reference_Women_Natasha {
+  components {
+   SCR_CharacterIdentityComponent "{5584CBC63E092DBC}" {
+    Identity Identity "{5584CBC6363C648B}" {
+     VisualIdentity VisualIdentity "{56E6D9456009D1C4}" {
+      Head "{96A45241F33F5918}Prefabs/Characters/Heads/OPZO_Head_Natasha.et"
+      Body "{2C6A624FB6425F25}Prefabs/Characters/Basebody/OPZO_Basebody_Natasha.et"
+     }
+    }
+   }
+  }
+  coords 126 1 130
+  angles 0 180 0
+ }
+ OPZO_Reference_Women_Mara {
+  components {
+   SCR_CharacterIdentityComponent "{5584CBC63E092DBC}" {
+    Identity Identity "{5584CBC6363C648B}" {
+     VisualIdentity VisualIdentity "{56E6D9456009D1C4}" {
+      Head "{1974736D290D5879}Prefabs/Characters/Heads/OPZO_Head_Mara.et"
+      Body "{D5129E711E7057B8}Prefabs/Characters/Basebody/OPZO_Basebody_Mara.et"
+     }
+    }
+   }
+  }
+  coords 127.5 1 130
+  angles 0 180 0
+ }
+}

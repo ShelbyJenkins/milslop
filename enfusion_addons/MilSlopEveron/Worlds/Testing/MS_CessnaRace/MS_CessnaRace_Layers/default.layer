@@ -1,0 +1,198 @@
+SCR_AIWorld MS_CessnaRaceAIWorld : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" {
+}
+RadioManagerEntity MS_CessnaRaceRadioManager {
+}
+SCR_BaseGameMode MS_CessnaRaceGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  OPZO_BodyIdentityComponent "{8FC4B78D51E2A6C9}" {
+   DefaultMenShare 101
+   DefaultWomenShare 100
+   UseProfileSettingsOverride 0
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{A96E2B047F3C581D}" {
+     Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+    }
+   }
+  }
+  MS_DeploymentStateComponent "{B2451A973F068DEC}" {}
+  MS_CessnaRaceStandingsComponent "{3C7A85E49016B2DF}" {}
+  MP_PadVehicleSpawnComponent "{CE7E0F3A5FD34EB9}" {
+   m_bEnabled 1
+   m_sArenaKey "cessna-race"
+   m_sPadRootEntityName "MS_CessnaRacePads"
+   m_sFactionKey "FFA"
+   m_iCrewSize 1
+  }
+  SCR_TimeAndWeatherHandlerComponent "{D51517CC7BDEAEA9}" {
+   m_iStartingHours 12
+   m_bUsePredefineStartingTimeAndWeather 1
+   m_aStartingWeatherAndTime {
+    SCR_TimeAndWeatherState "{8DEFA5F56B07F840}" {
+     m_sWeatherPresetName "Clear"
+     m_iStartingHour 12
+    }
+   }
+   m_bWindOverride 1
+   m_fWindSpeed 0
+  }
+  VDEP_SpawnGeometryComponent "{A56E019812774511}" {
+   m_PlayArea VDEP_PlayAreaCircle "{BA1D8987FE964D4E}" {
+    m_vCentre 128 0 5128
+    m_fRadius 16000
+   }
+   m_GroundValidator VDEP_GroundValidator "{47675170F7E341EF}" {
+    m_bRequireNavmesh 0
+   }
+  }
+  VDEP_SpawnServiceComponent "{142B1DA2D23D4285}" {
+  }
+ }
+}
+SCR_FactionManager MS_CessnaRaceFactions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{4B8617D4A315B1A1}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+ScriptedChatEntity MS_CessnaRaceChat : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" {
+}
+SCR_SpawnPoint MS_CessnaRacePlayerSpawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1.2 9.712
+ m_bForcedPosition 1
+}
+SCR_LoadoutManager MS_CessnaRaceLoadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+}
+GenericEntity MS_CessnaRaceTest : "{92F55147AB934946}Prefabs/Authoring/MotorPool/MP_AircraftRoute.et" {
+ components {
+  MP_AircraftRouteComponent "{CA12C4C403954360}" {
+   m_fOffCourseDistance 1000
+  }
+  MS_CessnaRaceTestComponent "{8D3BA74C1F1258A2}" {
+   m_aStartPads { "race-start-left" "race-start-centre" "race-start-right" }
+   m_aGatePads { "race-turn-1" "race-turn-2" "race-turn-3" "race-turn-4" "race-descent" "race-approach" }
+   m_sDeckFinish "MS_AdelaideFinish"
+   m_fLandingTimeout 180
+  }
+ }
+}
+GenericEntity MS_CessnaRacePads {
+ components {
+  VDEP_SpawnArenaConfigurationComponent "{927F412736AB4AF8}" {
+   m_sArenaKey "cessna-race"
+   m_bUseOwnerPolylineAsOverallArea 0
+  }
+  Hierarchy "{3A8E2C0415794BDE}" {}
+ }
+ {
+  MP_AirborneAirplanePadEntity Start_Left : "{39A0449768E94B2C}Prefabs/Authoring/MotorPool/MS_CessnaPad_Air.et" {
+   coords 68 200 128
+   angles 3 0.982118 0
+   m_bEnabled 1
+   m_sPadKey "race-start-left"
+   m_fAirSpeed 55
+   m_fAirThrottle 0.8
+  }
+  MP_AirborneAirplanePadEntity Start_Centre : "{39A0449768E94B2C}Prefabs/Authoring/MotorPool/MS_CessnaPad_Air.et" {
+   coords 128 200 -22
+   angles 3 0 0
+   m_bEnabled 1
+   m_sPadKey "race-start-centre"
+   m_fAirSpeed 55
+   m_fAirThrottle 0.8
+  }
+  MP_AirborneAirplanePadEntity Start_Right : "{39A0449768E94B2C}Prefabs/Authoring/MotorPool/MS_CessnaPad_Air.et" {
+   coords 188 200 -172
+   angles 3 -0.9046 0
+   m_bEnabled 1
+   m_sPadKey "race-start-right"
+   m_fAirSpeed 55
+   m_fAirThrottle 0.8
+  }
+  MP_AirborneAirplanePadEntity Turn_1_Right90 : "{39A0449768E94B2C}Prefabs/Authoring/MotorPool/MS_CessnaPad_Air.et" {
+   coords 128 320 3628
+   angles 3 90 0
+   m_bEnabled 1
+   m_sPadKey "race-turn-1"
+   m_fAirSpeed 55
+   m_fAirThrottle 0.8
+  }
+  MP_AirborneAirplanePadEntity Turn_2_Left90 : "{39A0449768E94B2C}Prefabs/Authoring/MotorPool/MS_CessnaPad_Air.et" {
+   coords 3628 350 3628
+   angles 3 0 0
+   m_bEnabled 1
+   m_sPadKey "race-turn-2"
+   m_fAirSpeed 55
+   m_fAirThrottle 0.8
+  }
+  MP_AirborneAirplanePadEntity Turn_3_Hairpin180 : "{39A0449768E94B2C}Prefabs/Authoring/MotorPool/MS_CessnaPad_Air.et" {
+   coords 3628 200 10628
+   angles 3 180 0
+   m_bEnabled 1
+   m_sPadKey "race-turn-3"
+   m_fAirSpeed 55
+   m_fAirThrottle 0.8
+  }
+  MP_AirborneAirplanePadEntity Turn_4_Right90 : "{39A0449768E94B2C}Prefabs/Authoring/MotorPool/MS_CessnaPad_Air.et" {
+   coords 3628 300 7128
+   angles 3 -90 0
+   m_bEnabled 1
+   m_sPadKey "race-turn-4"
+   m_fAirSpeed 55
+   m_fAirThrottle 0.8
+  }
+  MP_AirborneAirplanePadEntity Descent : "{39A0449768E94B2C}Prefabs/Authoring/MotorPool/MS_CessnaPad_Air.et" {
+   coords -1672 200 7128
+   angles 3 -90 0
+   m_bEnabled 1
+   m_sPadKey "race-descent"
+   m_fAirSpeed 55
+   m_fAirThrottle 0.8
+  }
+  MP_AirborneAirplanePadEntity Carrier_Approach : "{39A0449768E94B2C}Prefabs/Authoring/MotorPool/MS_CessnaPad_Air.et" {
+   coords -3272 125 7128
+   angles 3 -90 0
+   m_bEnabled 1
+   m_sPadKey "race-approach"
+   m_fAirSpeed 55
+   m_fAirThrottle 0.8
+  }
+ }
+}
+Vehicle MS_Adelaide : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide.et" {
+ components {
+  CBM_HelmComponent "{ADE1A1DE00000110}" {
+   m_bPlayerHelm 0
+   m_bInfiniteFuel 1
+  }
+ }
+ coords -3872 1.42 7134
+ angles 0 -90 0
+ {
+  MP_VehicleRouteEntity MS_AdelaideSequence : "{2E1F29ACA4964038}Prefabs/Components/Sequence/CBM_BoatSequence.et" {
+   components {
+    CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+     m_fDefaultThrottlePercent 56.39
+     m_bNavigate 0
+     m_aRules {
+      MP_ControlRule "{B52DA7E194830FC6}" {
+       m_fStartTime 3
+       m_fStopTime 3600
+       m_bEngineRunning 1
+       m_fThrottle 0.7
+       m_fSteering 0
+      }
+     }
+    }
+   }
+  }
+  MS_RaceDeckFinishEntity MS_AdelaideFinish : "{F6176D03A8B549CE}Prefabs/Authoring/MS_RaceDeckFinish.et" {
+   coords -6 16.4519 -5
+   m_vHalfExtents 8 8 120
+  }
+ }
+}
+GenericEntity MS_CessnaRaceSea : "{43D3EDF0599D456D}Prefabs/NS_SeaStateController.et" {
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" { m_iInitialCode 0 }
+ }
+}

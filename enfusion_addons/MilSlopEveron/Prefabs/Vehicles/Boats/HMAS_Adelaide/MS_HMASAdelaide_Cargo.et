@@ -1,0 +1,345 @@
+Vehicle : "{330A768644814E71}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaide.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    EntitySlotInfo CBM_WetDock_PortOuter_03 {
+     Prefab "{9C8C524D6DC94974}Prefabs/Vehicles/Boats/HMAS_Adelaide/Moorings/MS_Pils_PortOuter_03.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortOuter_05 {
+     Prefab "{A50B2F0662954B48}Prefabs/Vehicles/Boats/HMAS_Adelaide/Moorings/MS_Pils_PortOuter_05.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortInner_03 {
+     Prefab "{3BD98E9AEA5D40AD}Prefabs/Vehicles/Boats/HMAS_Adelaide/Moorings/MS_Pils_PortInner_03.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortOuter_01 {
+     Prefab "{094D7614FC5D4DC4}Prefabs/Vehicles/Boats/HMAS_Adelaide/Moorings/MS_Pils_PortOuter_01.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortInner_05 {
+     Prefab "{9C52C4E479E94BB5}Prefabs/Vehicles/Boats/HMAS_Adelaide/Moorings/MS_Pils_PortInner_05.et"
+    }
+    EntitySlotInfo CBM_WetDock_PortInner_01 {
+     Prefab "{BCBEE8CA0342439A}Prefabs/Vehicles/Boats/HMAS_Adelaide/Moorings/MS_Pils_PortInner_01.et"
+    }
+   }
+  }
+  MS_AdelaideLoadoutComponent "{0CEC1AF51C66063D}" {
+  }
+ }
+ {
+  Vehicle MS_Adelaide_BRDM : "{254289B9C09904AB}Prefabs/Vehicles/Wheeled/BRDM2/BRDM2.et" {
+   ID "CCDF0B237364400B"
+   coords 11.408 16.757 -79.840
+   angles 0.000 -165.871 0.000
+  }
+  Vehicle MS_Adelaide_Tanker1 : "{26013123314183EA}Prefabs/Vehicles/Wheeled/M923A1/M923A1_tanker_MERDC.et" {
+   ID "CABD7DB9E65C40D0"
+   coords 6.250 2.696 69.241
+   angles 0.000 178.256 0.000
+  }
+  Vehicle MS_Adelaide_Tanker2 : "{26013123314183EA}Prefabs/Vehicles/Wheeled/M923A1/M923A1_tanker_MERDC.et" {
+   ID "F6B8ADB3A45E4EC6"
+   coords 4.613 2.079 41.800
+   angles 0.000 177.347 0.000
+  }
+  Vehicle MS_Adelaide_ArsenalTruck : "{32E77EC32ED2B6D1}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_Arsenal.et" {
+   ID "C649ACD76E99442D"
+   coords 5.779 1.894 55.807
+   angles 0.000 -175.892 0.000
+  }
+  Vehicle MS_Adelaide_Mi8 : "{3C6B3ED0C3AC30D5}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_armed_gunship_HE.et" {
+   ID "BFA7B027C904400E"
+   coords -12.188 17.822 53.321
+   angles 0.000 -0.929 0.000
+  }
+  Vehicle MS_Adelaide_MarineOne : "{5076D30F8E0673AA}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_unarmed_civ_blue_m1.et" {
+   ID "302D47E510FA4C6E"
+   coords -11 17.822 -5
+   angles 0 0 0
+  }
+  Vehicle MS_Adelaide_TransportTruck : "{48A6D4372444B85A}Prefabs/Vehicles/Wheeled/M923A1/M923A1_transport_covered_closed.et" {
+   ID "ACC6232E7BCF44B8"
+   coords -4.179 2.572 55.715
+   angles 0.000 -177.893 0.000
+  }
+  Vehicle MS_Adelaide_UralTransport : "{66241E0CEDFCEDFF}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_covered_CIV_orange.et" {
+   ID "0CC8A92F8BB242FD"
+   coords -5.148 2.352 43.753
+   angles 0.000 -172.602 0.000
+  }
+  Vehicle MS_Adelaide_EngineerTruck : "{B36056D3A35C1DED}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_engineer_filled.et" {
+   ID "DABA133E40A7402F"
+   coords -3.934 2.727 70.109
+   angles 0.000 178.732 0.000
+  }
+  Vehicle MS_Adelaide_LAV : "{B7A8BAA37CB0AC2B}Prefabs/Vehicles/Wheeled/LAV25/LAV25_MERDC.et" {
+   ID "33019AF102874B61"
+   coords -6.735 17.787 -64.298
+   angles 0.000 -171.684 0.000
+  }
+  Vehicle MS_Adelaide_LowerLAV : "{B7A8BAA37CB0AC2B}Prefabs/Vehicles/Wheeled/LAV25/LAV25_MERDC.et" {
+   ID "0597ECA12A974CCE"
+   coords 4.921 2.667 32.132
+   angles 0.000 -176.684 0.000
+  }
+  Vehicle MS_Adelaide_UH1H : "{DDDD9B51F1234DF3}Prefabs/Vehicles/Helicopters/UH1H/UH1H_armed.et" {
+   ID "4E42F6B2CD2F4F6A"
+   coords -12.870 19.092 21.805
+   angles 0.000 0.183 0.000
+  }
+  Vehicle MS_Adelaide_Jeep : "{F6B23D17D5067C11}Prefabs/Vehicles/Wheeled/M151A2/M151A2_M2HB.et" {
+   ID "602504B2DC6C488E"
+   coords 2.712 2.419 -38.191
+   angles 0.000 -177.141 0.000
+  }
+  SCR_ChimeraCharacter MS_Adelaide_US_Command : "{C3D897C0CB99116E}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Officer.et" {
+   ID "554176B06F024237"
+   components {
+    SCR_CharacterFactionAffiliationComponent "{520EC961FB0A2E90}" {
+     "faction affiliation" "MILSLOP"
+    }
+    SCR_EditableCharacterComponent "{520EA1D2F659C85C}" {
+     m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+      m_sFaction "MILSLOP"
+     }
+    }
+   }
+   coords -3 9.05 -110
+   angles 0 180 0
+  }
+  SCR_ChimeraCharacter MS_Adelaide_USSR_Command : "{B9BDAA803B44F984}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Officer.et" {
+   ID "F82CFAD0FBCA49B6"
+   components {
+    SCR_CharacterFactionAffiliationComponent "{520EC9618276DF23}" {
+     "faction affiliation" "MILSLOP"
+    }
+    SCR_EditableCharacterComponent "{520EA1D2F659C85C}" {
+     m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+      m_sFaction "MILSLOP"
+     }
+    }
+   }
+   coords 0 9.05 -110
+   angles 0 180 0
+  }
+  SCR_ChimeraCharacter MS_Adelaide_FIA_Command : "{208B8F73B4F77410}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_PL.et" {
+   ID "DFA94A8BB989469D"
+   components {
+    SCR_CharacterFactionAffiliationComponent "{555C98D1CD949F3E}" {
+     "faction affiliation" "MILSLOP"
+    }
+    SCR_EditableCharacterComponent "{520EA1D2F659C85C}" {
+     m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+      m_sFaction "MILSLOP"
+     }
+    }
+   }
+   coords 3 9.05 -110
+   angles 0 180 0
+  }
+  SCR_ChimeraCharacter MS_Adelaide_US_Scout : "{670AD7FAEC5A6C4A}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Scout.et" {
+   ID "11A8A78210E54D5F"
+   components {
+    SCR_CharacterFactionAffiliationComponent "{520EC961FB0A2E90}" {
+     "faction affiliation" "MILSLOP"
+    }
+    SCR_EditableCharacterComponent "{520EA1D2F659C85C}" {
+     m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+      m_sFaction "MILSLOP"
+     }
+    }
+   }
+   coords 10 13.17 93
+   angles 0 90 0
+  }
+  SCR_ChimeraCharacter MS_Adelaide_USSR_Scout : "{D97927E9D3A02AE0}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Scout.et" {
+   ID "EE89016E73BE4655"
+   components {
+    SCR_CharacterFactionAffiliationComponent "{520EC9618276DF23}" {
+     "faction affiliation" "MILSLOP"
+    }
+    SCR_EditableCharacterComponent "{520EA1D2F659C85C}" {
+     m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+      m_sFaction "MILSLOP"
+     }
+    }
+   }
+   coords 10 13.2 96
+   angles 0 90 0
+  }
+  $grp RL_RopeLadderEntity : "{29902D8BE9C3E3C9}Prefabs/RL_RopeLadder.et" {
+   MS_Adelaide_Ladder_RhibPort {
+    ID "02DBB4518C70D1B1"
+    components {
+     LadderComponent "{6ADCAA63741D17D7}" {
+      BottomFrontPositionInfo PointInfo "{6ADCAA63741D1937}" {
+       Offset 0 -7.66062 -0.48524
+       Angles 0 180 0
+      }
+      TopFrontPositionInfo PointInfo "{6ADCAA63741D1280}" {
+       Offset 0 0 0.06
+       Angles 0 180 0
+      }
+     }
+     LadderComponent "{6ADCAA63741D29B9}" {
+      BottomFrontPositionInfo PointInfo "{6ADCAA63741D0F43}" {
+       Offset 0 -12.4359 -0.97899
+       Angles 0 180 0
+      }
+      TopFrontPositionInfo PointInfo "{6ADCAA63741D001F}" {
+       Offset 0 -1.15956 0.07817
+       Angles 0 180 0
+      }
+     }
+     LadderComponent "{FD7617E8591A28D1}" {
+      BottomFrontPositionInfo PointInfo "{F9473CE4F54CD4ED}" {
+       Offset 0 -12.42853 -1.04563
+      }
+      TopFrontPositionInfo PointInfo "{E53F75BF8A094620}" {
+       Offset 0 -5.97585 -0.22438
+      }
+     }
+     ActionsManagerComponent "{5E267B1BBC18B70B}" {
+      ActionContexts {
+       UserActionContext "{5916A63C9CED0D8A}" {
+        Position PointInfo "{5916A63CE468E545}" {
+         Offset 0 -10.44454 -0.55312
+        }
+       }
+      }
+      additionalActions {
+       SCR_LadderUserAction "{6B0E3A51C2D94F17}" {
+        m_iLadderComponentIndex 2
+       }
+      }
+     }
+    }
+    coords -17.1 10.62 0.2
+    angles 0 -90 0
+    Points {
+     ShapePoint "{ABF07DE43B7F5F6C}" {
+      Position 0 -5.62 -0.4
+     }
+     ShapePoint "{387A1BBD8B5C2761}" {
+      Position 0 -10.42 -0.85
+     }
+     ShapePoint "{274CCC4C01AE9733}" {
+      Position 0 -12.62 -1.13
+     }
+    }
+   }
+   MS_Adelaide_Ladder_RhibStarboard {
+    ID "67595CA4B2CED98D"
+    components {
+     LadderComponent "{6ADCAA63741EE018}" {
+      BottomFrontPositionInfo PointInfo "{6ADCAA63741EEAED}" {
+       Offset 0 -7.34004 -0.4817
+       Angles 0 180 0
+      }
+      TopFrontPositionInfo PointInfo "{6ADCAA63741EE3A4}" {
+       Offset 0 0 0.06
+       Angles 0 180 0
+      }
+     }
+     LadderComponent "{6ADCAA63741EE465}" {
+      BottomFrontPositionInfo PointInfo "{6ADCAA63741ED83B}" {
+       Offset 0 -12.44806 -0.83196
+       Angles 0 180 0
+      }
+      TopFrontPositionInfo PointInfo "{6ADCAA63741ED2F0}" {
+       Offset 0 -0.95094 -0.02717
+       Angles 0 180 0
+      }
+     }
+     LadderComponent "{FD7617E8591A28D1}" {
+      BottomFrontPositionInfo PointInfo "{F9473CE4F54CD4ED}" {
+       Offset 0 -12.12535 -0.85201
+      }
+      TopFrontPositionInfo PointInfo "{E53F75BF8A094620}" {
+       Offset 0 -5.96008 -0.26631
+      }
+     }
+     ActionsManagerComponent "{5E267B1BBC18B70B}" {
+      ActionContexts {
+       UserActionContext "{5916A63C9CED0D8A}" {
+        Position PointInfo "{5916A63CE468E545}" {
+         Offset 0 -10.13373 -0.42996
+        }
+       }
+      }
+      additionalActions {
+       SCR_LadderUserAction "{6B0E3A51C2D94F17}" {
+        m_iLadderComponentIndex 2
+       }
+      }
+     }
+    }
+    coords 16.46 10.42 -62.3
+    angles 0 90 0
+    Points {
+     ShapePoint "{ABF07DE43B7F5F6C}" {
+      Position 0 -5.42 -0.4
+     }
+     ShapePoint "{A53BA8647B08B380}" {
+      Position 0 -10.42 -0.75
+     }
+     ShapePoint "{99989FC3F253F9AF}" {
+      Position 0 -12.42 -0.94
+     }
+    }
+   }
+   MS_Adelaide_Ladder_BowPort {
+    ID "B9E991B1D8B24D53"
+    components {
+     LadderComponent "{FD7617E8591A28D1}" {
+      BottomFrontPositionInfo PointInfo "{F9473CE4F54CD4ED}" {
+       Offset 0 -19.84 0.06
+      }
+     }
+     ActionsManagerComponent "{5E267B1BBC18B70B}" {
+      ActionContexts {
+       UserActionContext "{5916A63C9CED0D8A}" {
+        Position PointInfo "{5916A63CE468E545}" {
+         Offset 0 -17.84 0.3
+        }
+       }
+      }
+     }
+    }
+    coords -19.21 18.1 80
+    angles 0 -90 0
+    Points {
+     ShapePoint "{ABF07DE43B7F5F6C}" {
+      Position 0 -20.1 0
+     }
+    }
+   }
+   MS_Adelaide_Ladder_BowStarboard {
+    ID "2A5E7EBEAD29848A"
+    components {
+     LadderComponent "{FD7617E8591A28D1}" {
+      BottomFrontPositionInfo PointInfo "{F9473CE4F54CD4ED}" {
+       Offset 0 -15.68 0.06
+      }
+     }
+     ActionsManagerComponent "{5E267B1BBC18B70B}" {
+      ActionContexts {
+       UserActionContext "{5916A63C9CED0D8A}" {
+        Position PointInfo "{5916A63CE468E545}" {
+         Offset 0 -13.68 0.3
+        }
+       }
+      }
+     }
+    }
+    coords 16.04 13.88 90.03
+    angles 0 66 0
+    Points {
+     ShapePoint "{ABF07DE43B7F5F6C}" {
+      Position 0 -15.88 0
+     }
+    }
+   }
+  }
+ }
+}

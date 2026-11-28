@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5B023D1C21167AF8}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_HeliCrew.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

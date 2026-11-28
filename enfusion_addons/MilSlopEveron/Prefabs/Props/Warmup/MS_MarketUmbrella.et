@@ -1,0 +1,44 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "51A2C15BA0D99220"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{1F30E792C1637B27}Assets/Props/Commercial/MarketStand_01/MarketStand_Umbrella_01.xob"
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   Mass 20
+   ResponseIndex "TinyDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" : "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {
+   Enabled 1
+   m_fBaseHealth 300
+   m_fForceToDamageScale 350
+   m_fDamageThresholdMaximum 20000
+   m_DestroySpawnObjects {
+    SCR_DebrisSpawnable "{547489BCAD13C63A}" {
+     m_ModelPrefabs {
+      "{5D12CFE342681AA1}Assets/Props/Commercial/MarketStand_01/Dst/MarketStand_Umbrella_01_Dst_01.xob"
+     }
+     m_fRandomVelocityLinear 2
+     m_eMaterialSoundType MATRESS
+    }
+    SCR_DebrisSpawnable "{5632E429AA1A1295}" {
+     m_ModelPrefabs {
+      "{C40C767A5F8F2B31}Assets/Props/Commercial/MarketStand_01/Dst/MarketStand_Umbrella_01_Dst_02.xob"
+     }
+     m_eMaterialSoundType ROCK_SMALL
+    }
+    SCR_ParticleSpawnable "{5960790008C5C9A2}" {
+     m_vOffsetPosition 0 2 0
+     m_Particle "{66DAEB775AA8CA4C}Particles/Props/Dest_Prop_Metal_Medium.ptc"
+    }
+   }
+   m_eMaterialSoundType BREAK_METAL_POLE
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+ coords 0 0 0
+}

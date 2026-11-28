@@ -1,0 +1,21 @@
+// Draw this closed polygon beneath an AL matchup. Points are authored on the
+// instance so changing its outline never restores inherited prefab vertices.
+PolylineShapeEntity {
+ components {
+  Hierarchy "{29DAECC3A5ED4628}" {
+  }
+  AL_ScoreZoneModifierComponent "{3FD65F8CC7D34D43}" {
+   m_bEnabled 1
+   m_eScoringMode PER_MEMBER
+   m_iPointsPerSecond 1
+   m_bCountHumans 1
+   m_bCountBots 1
+   m_eContestPolicy EACH_TEAM_SCORES
+  }
+  AL_ScoreZoneSmokeComponent "{A50B6C643006123F}" {
+   m_bSmokeEnabled 1
+  }
+ }
+ IsClosed 1
+ LineColor 255 200 40 255
+}

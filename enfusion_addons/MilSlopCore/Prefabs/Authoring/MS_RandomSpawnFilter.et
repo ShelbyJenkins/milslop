@@ -1,0 +1,8 @@
+// Sound-map spawn filter for one Random In Arena team, including a Free for
+// All team. Drop it beneath the team; at most one per team.
+MS_RandomSpawnFilterEntity {
+ components {
+  Hierarchy "{864A6DA89655070D}" {
+  }
+ }
+}

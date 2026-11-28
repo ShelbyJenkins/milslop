@@ -24,7 +24,7 @@ river. NS_RiverTest's playground and river suites exercise the controller; see [
 worlds](testing.md) and [validation](validation.md).
 
 Mil Slop arenas and matchups can override individual controllers with
-`MS_RiverCurrentOverride.et`; see Core authoring (`EnfusionMods/MilSlopCore/README.md`).
+`MS_RiverCurrentOverride.et`; see Core authoring (`milslop/enfusion_addons/MilSlopCore/README.md`).
 The controller remains the river's default, including **Enabled**. Disabled river
 controllers still prepare their geometry so a match can enable them. On the authority,
 `SetRiverCurrent(enabled, speed, reverse)` changes all three replicated values, and

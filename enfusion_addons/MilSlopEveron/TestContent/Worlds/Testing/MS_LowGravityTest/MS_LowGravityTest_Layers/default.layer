@@ -1,0 +1,90 @@
+SCR_BaseGameMode MS_TestGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  OPZO_BodyIdentityComponent "{D572DC71BF53410F}" {
+   DefaultMenShare 1
+   DefaultWomenShare 1
+   UseProfileSettingsOverride 0
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{EC2323053C3E0B13}" {
+     Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+    }
+   }
+  }
+ }
+ coords 128 2 128
+}
+SCR_FactionManager MS_TestFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 128
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+GenericEntity LLG_LowGravitySphere : "{1CC1714048E1EBC0}Prefabs/Gravity/LLG_LowGravitySphere.et" {
+ components {
+  LLG_LowGravitySphereComponent "{08A3C6D3AF2D005A}" {
+   m_fRadius 26.8
+  }
+ }
+ coords 128 1.5 128
+}
+$grp GenericEntity : "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et" {
+ MS_LowGravityDrop {
+  components {
+   RigidBody "{5872F0EB7DFB5A9D}" {
+    Mass 12
+    Static 0
+   }
+  }
+  coords 143.554 9 128
+ }
+ MS_NormalGravityControlDrop {
+  components {
+   RigidBody "{5872F0EB7DFB5A9D}" {
+    Mass 12
+    Static 0
+   }
+  }
+  coords 142 9 128
+ }
+}
+SCR_SpawnPoint MS_TestSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 116 1 128
+ angles 0 90 0
+}
+GenericEntity : "{8F2945BE755E7694}Prefabs/Props/Wrecks/ShipWreckWooden_01/ShipWreckWooden_01_base.et" {
+ components {
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   Active AlwaysActive
+   Static 0
+  }
+ }
+ coords 125.34 36.453 124.517
+}
+SCR_LoadoutManager MS_TestLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}
+PolylineShapeEntity : "{D15D723F7AA8CCD8}Prefabs/Gravity/LLG_LowGravityPolygon_Radial.et" {
+ components {
+  LLG_LowGravityPolygonComponent "{B914C5AD3C78E79B}" {
+   m_fBlendDistance 0.9
+   m_fHeight 29.1
+  }
+  LLG_LowGravityRadialComponent "{24D1BEAB71D3FD43}" {
+   m_fAcceleration 0
+  }
+ }
+ coords 177.201 1 76.292
+ Points {
+  ShapePoint "{6AC422A3C582D777}" {
+   Position -1.0954463 -4.443 -7.0504934
+  }
+  ShapePoint "{6AC422A3C5590FFD}" {
+   Position -6.1738752 1.662 8.4524104
+  }
+  ShapePoint "{6AC422A3C519F471}" {
+   Position -9.5379801 10.79 -13.8794532
+  }
+ }
+}

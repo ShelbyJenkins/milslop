@@ -1,0 +1,20 @@
+SCR_BaseGameMode ALT_GameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" { coords 100 1 110 }
+SCR_FactionManager ALT_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{718C4BAED29305F6}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {}
+  SCR_Faction "{C16AE907432DB850}" : "{5EB46557DF2AA24F}Configs/Factions/US.conf" {}
+ }
+ coords 100 1 112
+}
+SCR_LoadoutManager ALT_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" { coords 100 1 114 }
+RadioManagerEntity ALT_RadioManager { coords 100 1 116 }
+SCR_AIWorld ALT_AIWorld : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" { coords 100 1 118 }
+ScriptedChatEntity ALT_Chat : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" { coords 100 1 120 }
+SCR_SpawnPoint ALT_Spawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" { coords 125 1 115 }
+GenericEntity ALT_Probe {
+ coords 128 1 128
+ components {
+  RplComponent "{B7D1A8C43F5062E9}" { Streamable Disabled }
+  ALT_LifecycleProbeComponent "{E9642A1C70BF583D}" {}
+ }
+}

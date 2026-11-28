@@ -1,0 +1,1116 @@
+// Native loadout-manager entries, not a new selection system. This standalone
+// manager contains Survivors only; a mixed world adds its other factions' entries.
+SCR_LoadoutManager : "{AA4E7419A1FF65B0}Prefabs/MP/Managers/Loadouts/LoadoutManager_Base.et" {
+ m_aPlayerLoadouts {
+  SCR_FactionPlayerLoadout "{23AD04AE6D585164}" {
+   m_sLoadoutName "#AR-Role_AutomaticRifleman"
+   m_sLoadoutResource "{4E504CCC8AB7CA9C}Prefabs/Characters/Factions/Survivors/FIA/CaptureAndHold/MS_Survivor_Character_FIA_AR.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{60C6ED90ADB72D48}" {
+   m_sLoadoutName "#AR-Role_Grenadier"
+   m_sLoadoutResource "{3442BAAD1E56BEC4}Prefabs/Characters/Factions/Survivors/FIA/CaptureAndHold/MS_Survivor_Character_FIA_GL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{08E19345A3ED0F4E}" {
+   m_sLoadoutName "#AR-Random_US_Soldier_Name"
+   m_sLoadoutResource "{1E51E8EAEBEA24BD}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Randomized.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{DB16CBB3608B43AD}" {
+   m_sLoadoutName "#AR-Role_Rifleman"
+   m_sLoadoutResource "{D14EA6357E35F474}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Rifleman.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{3CD7F9C3F625BC51}" {
+   m_sLoadoutName "#AR-Role_Officer"
+   m_sLoadoutResource "{C3D897C0CB99116E}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Officer.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{9D57D57DE1D206DF}" {
+   m_sLoadoutName "#AR-Role_PlatoonLeader"
+   m_sLoadoutResource "{4170AB67CDDFEC6E}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_PL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{30DCEAE46EF0E1AD}" {
+   m_sLoadoutName "#AR-Role_PlatoonSergeant"
+   m_sLoadoutResource "{28B702A3E2F669EF}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Sergeant.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{1EBA63A95DB0FDD4}" {
+   m_sLoadoutName "#AR-Role_SquadLeader"
+   m_sLoadoutResource "{F52A79649043B20B}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_SL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{8A2D655F77EB214D}" {
+   m_sLoadoutName "#AR-Role_TeamLeader"
+   m_sLoadoutResource "{C704A2A61AA8FEE2}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_TL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{1D91FA58F66FEA0D}" {
+   m_sLoadoutName "#AR-Role_Grenadier"
+   m_sLoadoutResource "{1A6D04543E8D1F7F}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_GL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{E0E0253E2927EC24}" {
+   m_sLoadoutName "#AR-Role_AutomaticRifleman"
+   m_sLoadoutResource "{1812CB3A20962C9B}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_AR.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{C0A97E4DF550854B}" {
+   m_sLoadoutName "#AR-Role_MachineGunner"
+   m_sLoadoutResource "{91A3FF6F2F30342E}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_MG.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{5AFD34525E38BCCF}" {
+   m_sLoadoutName "#AR-Role_AssistantMachineGunner"
+   m_sLoadoutResource "{2F1B7CEC76DA8951}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_AMG.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{CCEEA676B276C8E2}" {
+   m_sLoadoutName "#AR-Role_LightAT"
+   m_sLoadoutResource "{78109E594DDF8DE7}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_LAT.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{8B79FAB4AAF743C2}" {
+   m_sLoadoutName "#AR-Role_Medic"
+   m_sLoadoutResource "{8C93B55B9C543F66}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Medic.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{54B2745CF3A809FF}" {
+   m_sLoadoutName "#AR-Role_RadioOperator"
+   m_sLoadoutResource "{2637C1C125C6FEFD}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_RTO.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{8A738FB7C1A80BC7}" {
+   m_sLoadoutName "#AR-Role_CombatEngineer"
+   m_sLoadoutResource "{1DD699F6351C8D2F}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Sapper.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{834E5501287490AA}" {
+   m_sLoadoutName "#AR-Role_AmmoBearer"
+   m_sLoadoutResource "{84C04B7C3AD56780}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Ammo.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{2AD78D23DFD59D70}" {
+   m_sLoadoutName "#AR-Role_Unarmed"
+   m_sLoadoutResource "{CAD47217B4EF21C6}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Unarmed.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{A9D4D732317E1BF4}" {
+   m_sLoadoutName "#AR-Role_Scout"
+   m_sLoadoutResource "{670AD7FAEC5A6C4A}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Scout.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{2B74BB98814CC570}" {
+   m_sLoadoutName "#AR-Role_Scout_RTO"
+   m_sLoadoutResource "{1DA77F221943DF06}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Scout_RTO.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{32FEFEE237B17108}" {
+   m_sLoadoutName "#AR-Role_HelicopterPilot"
+   m_sLoadoutResource "{CFB020F726585C8E}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_HeliPilot.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{C78DB2C45878E9F1}" {
+   m_sLoadoutName "#AR-Role_HelicopterCrew"
+   m_sLoadoutResource "{CE1335A1CEA24239}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_HeliCrew.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{CE565873160946DA}" {
+   m_sLoadoutName "#AR-Role_Crew"
+   m_sLoadoutResource "{900E2B74C7F2B101}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Crew.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{307544DA505AB4C1}" {
+   m_sLoadoutName "#AR-Role_CC"
+   m_sLoadoutResource "{4E2BAC88FB2996A0}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_CC.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{25DF6E61944B8AC8}" {
+   m_sLoadoutName "#AR-Role_Sniper"
+   m_sLoadoutResource "{13DE62DD865D45F7}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Sniper.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{4EC2B5C4B262EBFD}" {
+   m_sLoadoutName "#AR-Role_Spotter"
+   m_sLoadoutResource "{B9F93440D719B9DD}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Spotter.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{0DD1BE43AE196596}" {
+   m_sLoadoutName "#AR-Role_GreenBeret"
+   m_sLoadoutResource "{E6EA2C50A37E7A02}Prefabs/Characters/Factions/Survivors/US/GreenBerets/MS_Survivor_Character_US_SF.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{6097087FED07FDB8}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_Officer"
+   m_sLoadoutResource "{97DEA1A313E6F889}Prefabs/Characters/Factions/Survivors/US/GreenBerets/MS_Survivor_Character_US_SF_Officer.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{1B762E6A1D5D5763}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_SL"
+   m_sLoadoutResource "{9E163142BDF0B982}Prefabs/Characters/Factions/Survivors/US/GreenBerets/MS_Survivor_Character_US_SF_SL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{37A6E355C416A317}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_GL"
+   m_sLoadoutResource "{DF1250D75F8917DE}Prefabs/Characters/Factions/Survivors/US/GreenBerets/MS_Survivor_Character_US_SF_GL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{F4A87A8413AA0278}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_LMG"
+   m_sLoadoutResource "{DE43E83BF1E744DF}Prefabs/Characters/Factions/Survivors/US/GreenBerets/MS_Survivor_Character_US_SF_LMG.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{C5D086A17C25FE33}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_Medic"
+   m_sLoadoutResource "{406D580ED68ACF7D}Prefabs/Characters/Factions/Survivors/US/GreenBerets/MS_Survivor_Character_US_SF_Medic.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{6BE1779FFD6B63A5}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_RTO"
+   m_sLoadoutResource "{79E0B5738631013E}Prefabs/Characters/Factions/Survivors/US/GreenBerets/MS_Survivor_Character_US_SF_RTO.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{EF4509FEA128D20F}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_Sharpshooter"
+   m_sLoadoutResource "{FE665F9DF0D16D3B}Prefabs/Characters/Factions/Survivors/US/GreenBerets/MS_Survivor_Character_US_SF_Sharpshooter.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{5B65A7BB464D03CD}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_Sapper"
+   m_sLoadoutResource "{D0EF59EE6BA393F2}Prefabs/Characters/Factions/Survivors/US/GreenBerets/MS_Survivor_Character_US_SF_Sapper.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{D86C87ACCC2E8543}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_S"
+   m_sLoadoutResource "{6887CB81AC69CFA1}Prefabs/Characters/Factions/Survivors/US/GreenBerets/Suppressed/MS_Survivor_Character_US_SF_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{5E6EC20310466539}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_SL_S"
+   m_sLoadoutResource "{76E8BDD5721042D3}Prefabs/Characters/Factions/Survivors/US/GreenBerets/Suppressed/MS_Survivor_Character_US_SF_SL_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{80EC1329B7113FFE}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_GL_S"
+   m_sLoadoutResource "{7F7D60B39916D787}Prefabs/Characters/Factions/Survivors/US/GreenBerets/Suppressed/MS_Survivor_Character_US_SF_GL_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{02495A6D80BD47A2}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_Medic_S"
+   m_sLoadoutResource "{3572BD4A6CFEE0C2}Prefabs/Characters/Factions/Survivors/US/GreenBerets/Suppressed/MS_Survivor_Character_US_SF_Medic_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{472C2BEF483623CA}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_RTO_S"
+   m_sLoadoutResource "{430B73ED7608B28D}Prefabs/Characters/Factions/Survivors/US/GreenBerets/Suppressed/MS_Survivor_Character_US_SF_RTO_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{8ED68CFE6A37DF11}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_Sharpshooter_S"
+   m_sLoadoutResource "{82468C194B1F1716}Prefabs/Characters/Factions/Survivors/US/GreenBerets/Suppressed/MS_Survivor_Character_US_SF_Sharpshooter_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{CD9A2990CD20D15F}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_Sapper_S"
+   m_sLoadoutResource "{42371422CEDA68C3}Prefabs/Characters/Factions/Survivors/US/GreenBerets/Suppressed/MS_Survivor_Character_US_SF_Sapper_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{5F9C98034703EF82}" {
+   m_sLoadoutName "#AR-Role_Rifleman"
+   m_sLoadoutResource "{0DD2E904D5D10DCF}Prefabs/Characters/Factions/Survivors/US/Campaign/MS_Survivor_Campaign_US_Player.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{A900EB8D01880CFF}" {
+   m_sLoadoutName "#AR-Role_AssistantMachineGunner"
+   m_sLoadoutResource "{994225EA2D634828}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_AMG.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{B037AB9F247DB9FE}" {
+   m_sLoadoutName "#AR-Role_AutomaticRifleman"
+   m_sLoadoutResource "{2081A536C6F00DD0}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_AR.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{8B7CFDF64725031A}" {
+   m_sLoadoutName "#AR-Role_Medic"
+   m_sLoadoutResource "{02688702BB402AD7}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_CombatMedic.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{59EFE9EE9734B64B}" {
+   m_sLoadoutName "#AR-Role_Crew"
+   m_sLoadoutResource "{D866132E319A283E}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_Crew.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{62E3B75C8FFE67B2}" {
+   m_sLoadoutName "#AR-Role_Driver"
+   m_sLoadoutResource "{19940D98CA3669FB}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_Driver.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{9146539200C5FDC3}" {
+   m_sLoadoutName "#AR-Role_Grenadier"
+   m_sLoadoutResource "{C67F5EB7D88A94B8}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_GL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{C49BDD84C2A09819}" {
+   m_sLoadoutName "#AR-Role_HelicopterCrew"
+   m_sLoadoutResource "{8B20964B0B93FE06}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_HeliCrew.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{BD35717C85D209D3}" {
+   m_sLoadoutName "#AR-Role_HelicopterPilot"
+   m_sLoadoutResource "{ED84155E39EE249F}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_HeliPilot.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{BD1A3F0982CA4FA1}" {
+   m_sLoadoutName "#AR-Role_LightAT"
+   m_sLoadoutResource "{885B2FA6D59C5946}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_LAT.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{6768A55B3B0D306A}" {
+   m_sLoadoutName "#AR-Role_Medic"
+   m_sLoadoutResource "{21C0A2057E682913}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_Medic.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{AE7BFD4FE6187046}" {
+   m_sLoadoutName "#AR-Role_MachineGunner"
+   m_sLoadoutResource "{B4D9F3D89AC2399D}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_MG.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{77C5AD2E01B4BA53}" {
+   m_sLoadoutName "#AR-Role_MortarGunner"
+   m_sLoadoutResource "{11CF9135CB82E2A9}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_MortarCrew.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{F03C12CE9F33B98A}" {
+   m_sLoadoutName "#AR-Role_Officer"
+   m_sLoadoutResource "{8F680E38C8AC8F5F}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_Officer.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{5617B51882C4C5B1}" {
+   m_sLoadoutName "#AR-Role_Rifleman"
+   m_sLoadoutResource "{83A33BC09D674C77}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_Rifleman.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{18E780B459103044}" {
+   m_sLoadoutName "#AR-Role_RadioOperator"
+   m_sLoadoutResource "{1663326F57CD5FB0}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_RTO.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{E7D19325BBB271C3}" {
+   m_sLoadoutName "#AR-Role_CombatEngineer"
+   m_sLoadoutResource "{252B42EDC9908B88}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_Sapper.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{5BFC596236A9F3E2}" {
+   m_sLoadoutName "#AR-Role_Scout"
+   m_sLoadoutResource "{FF3BAF686C0BA6FB}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_Scout.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{F4BD5D4A2D17E9D7}" {
+   m_sLoadoutName "#AR-Role_Scout_RTO"
+   m_sLoadoutResource "{D6E5FE6C1FEBCB77}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_Scout_RTO.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{FB4A6124EF65330F}" {
+   m_sLoadoutName "#AR-Role_Sniper"
+   m_sLoadoutResource "{A9F7ACDE64805228}Prefabs/Characters/Factions/Survivors/US/Campaign/Regular/MS_Survivor_Campaign_US_Player_Sniper.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{EC2CB5A494E6ECDE}" {
+   m_sLoadoutName "#AR-Role_GreenBeret"
+   m_sLoadoutResource "{8591DB1F39B39FCB}Prefabs/Characters/Factions/Survivors/US/Campaign/GreenBerets/MS_Survivor_Campaign_US_Player_SF_Rifleman.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{9622E5FD8F9A64BF}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_LMG"
+   m_sLoadoutResource "{5CBCAE6097D70B81}Prefabs/Characters/Factions/Survivors/US/Campaign/GreenBerets/MS_Survivor_Campaign_US_Player_SF_LMG.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{56D4815B87F973F8}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_GL"
+   m_sLoadoutResource "{E17078D7D09E7794}Prefabs/Characters/Factions/Survivors/US/Campaign/GreenBerets/MS_Survivor_Campaign_US_Player_SF_GL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{11E91E59AF350716}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_Medic"
+   m_sLoadoutResource "{AF746F864ABBAABF}Prefabs/Characters/Factions/Survivors/US/Campaign/GreenBerets/MS_Survivor_Campaign_US_Player_SF_Medic.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{C1C0C92E57842303}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_RTO"
+   m_sLoadoutResource "{679FEC9DC23D2654}Prefabs/Characters/Factions/Survivors/US/Campaign/GreenBerets/MS_Survivor_Campaign_US_Player_SF_RTO.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{908A8548D053DAF6}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_Sapper"
+   m_sLoadoutResource "{8734059E77C8DF5C}Prefabs/Characters/Factions/Survivors/US/Campaign/GreenBerets/MS_Survivor_Campaign_US_Player_SF_Sapper.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{A49D2F1A44CA8B37}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_Sharpshooter"
+   m_sLoadoutResource "{79AB207735288805}Prefabs/Characters/Factions/Survivors/US/Campaign/GreenBerets/MS_Survivor_Campaign_US_Player_SF_Sharpshooter.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{DBF3C3AABCC1CF1D}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_SL"
+   m_sLoadoutResource "{32EA8E92D60FEB08}Prefabs/Characters/Factions/Survivors/US/Campaign/GreenBerets/MS_Survivor_Campaign_US_Player_SF_SL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{AE7F5A92C7B308F5}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_S"
+   m_sLoadoutResource "{B0CAB3DD14E4EAAC}Prefabs/Characters/Factions/Survivors/US/Campaign/GreenBerets/Suppressed/MS_Survivor_Campaign_US_Player_SF_Rifleman_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{823C64161925670F}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_GL_S"
+   m_sLoadoutResource "{1F182405EBA5E697}Prefabs/Characters/Factions/Survivors/US/Campaign/GreenBerets/Suppressed/MS_Survivor_Campaign_US_Player_SF_GL_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{39758CBD9BF4929D}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_Medic_S"
+   m_sLoadoutResource "{720CACA317C2E872}Prefabs/Characters/Factions/Survivors/US/Campaign/GreenBerets/Suppressed/MS_Survivor_Campaign_US_Player_SF_Medic_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{4DA65088CBDF3270}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_RTO_S"
+   m_sLoadoutResource "{D5E520DA984BF6BD}Prefabs/Characters/Factions/Survivors/US/Campaign/GreenBerets/Suppressed/MS_Survivor_Campaign_US_Player_SF_RTO_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{DC86EC6407457FDC}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_Sapper_S"
+   m_sLoadoutResource "{2BEF050C20214953}Prefabs/Characters/Factions/Survivors/US/Campaign/GreenBerets/Suppressed/MS_Survivor_Campaign_US_Player_SF_Sapper_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{C3A89352381AAAC8}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_Sharpshooter_S"
+   m_sLoadoutResource "{22F98C4DA5B11DA6}Prefabs/Characters/Factions/Survivors/US/Campaign/GreenBerets/Suppressed/MS_Survivor_Campaign_US_Player_SF_Sharpshooter_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{D4C4724F847A3F28}" {
+   m_sLoadoutName "#AR-Role_GreenBeret_SL_S"
+   m_sLoadoutResource "{49348E24E1F6D403}Prefabs/Characters/Factions/Survivors/US/Campaign/GreenBerets/Suppressed/MS_Survivor_Campaign_US_Player_SF_SL_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{FC364C8F07D213E6}" {
+   m_sLoadoutName "#AR-Role_Rifleman"
+   m_sLoadoutResource "{B3D2991C92F6E58A}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Rifleman_Variant_1.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{98D73FCC1AE36000}" {
+   m_sLoadoutName "#AR-Role_Rifleman"
+   m_sLoadoutResource "{77980907FE96F615}Prefabs/Characters/Factions/Survivors/US/Campaign/MS_Survivor_Campaign_US_Player_Variant_1.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{759DE127ACC0F3C0}" {
+   m_sLoadoutName "#AR-Random_USSR_Soldier_Name"
+   m_sLoadoutResource "{C40F4257229344CB}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Randomized.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{4DF4669BE34E3B82}" {
+   m_sLoadoutName "#AR-Role_Rifleman"
+   m_sLoadoutResource "{98EC4F5C83C601DE}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Rifleman.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{639E04853315BEEA}" {
+   m_sLoadoutName "#AR-Role_Officer"
+   m_sLoadoutResource "{B9BDAA803B44F984}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Officer.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{713F6C2A624D50DC}" {
+   m_sLoadoutName "#AR-Role_PlatoonLeader"
+   m_sLoadoutResource "{3A58E00CE0659B04}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_PL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{814144DA364D171B}" {
+   m_sLoadoutName "#AR-Role_PlatoonSergeant"
+   m_sLoadoutResource "{6079E2B9567BD7FD}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Sergeant.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{840DDA3FC1B0640C}" {
+   m_sLoadoutName "#AR-Role_SquadLeader"
+   m_sLoadoutResource "{4FCB82F5D3256185}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_SL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{453A4FC95F3EB5DE}" {
+   m_sLoadoutName "#AR-Role_SeniorRifleman"
+   m_sLoadoutResource "{FD069E7FA6B2A863}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_SR.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{8938BAEBE6A31786}" {
+   m_sLoadoutName "#AR-Role_Grenadier"
+   m_sLoadoutResource "{E2BC335FF6195299}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_GL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{464F1EE4C2266755}" {
+   m_sLoadoutName "#AR-Role_AutomaticRifleman"
+   m_sLoadoutResource "{2B0A52B06C2E1B05}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_AR.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{A8D7955B5B21C6BE}" {
+   m_sLoadoutName "#AR-Role_MachineGunner"
+   m_sLoadoutResource "{67F1B42A6EFF4B18}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_MG.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{AD8E83AA0D510D79}" {
+   m_sLoadoutName "#AR-Role_AssistantMachineGunner"
+   m_sLoadoutResource "{86668B357F878B4F}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_AMG.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{AEF4C2C6A342F23B}" {
+   m_sLoadoutName "#AR-Role_LightAT"
+   m_sLoadoutResource "{2570F41887E825E9}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_LAT.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{22B11AB7CF35F2A5}" {
+   m_sLoadoutName "#AR-Role_AntiTank"
+   m_sLoadoutResource "{8F9DFE7E7C13A75B}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_AT.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{95D55FE51F5D624C}" {
+   m_sLoadoutName "#AR-Role_AntiTankAssistant"
+   m_sLoadoutResource "{49CA92067DCFA184}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_AAT.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{E6DDAC27AA935B3E}" {
+   m_sLoadoutName "#AR-Role_Sharpshooter"
+   m_sLoadoutResource "{DFFDF7F1DC223AE0}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Sharpshooter.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{A529EABFB044CE15}" {
+   m_sLoadoutName "#AR-Role_Medic"
+   m_sLoadoutResource "{1B5E0C438EFCF634}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Medic.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{8509F00CA5B32969}" {
+   m_sLoadoutName "#AR-Role_RadioOperator"
+   m_sLoadoutResource "{30678BA3B2507D87}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_RTO.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{F3CA87CB0210903E}" {
+   m_sLoadoutName "#AR-Role_CombatEngineer"
+   m_sLoadoutResource "{2D4D40F55CB0C905}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Sapper.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{2706EB0D5D4E1D01}" {
+   m_sLoadoutName "#AR-Role_AmmoBearer"
+   m_sLoadoutResource "{EC11AB2B1B62CC3A}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Ammo.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{66F7A846507B6A5C}" {
+   m_sLoadoutName "#AR-Role_Unarmed"
+   m_sLoadoutResource "{756E56D2B5C06F08}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Unarmed.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{E51764203809AE86}" {
+   m_sLoadoutName "#AR-Role_HelicopterPilot"
+   m_sLoadoutResource "{32AEA5BD6BFF782C}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_HeliPilot.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{2364758472C28155}" {
+   m_sLoadoutName "#AR-Role_HelicopterCrew"
+   m_sLoadoutResource "{FEDC72EA8791701B}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_HeliCrew.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{64BFFA02E180B286}" {
+   m_sLoadoutName "#AR-Role_Crew"
+   m_sLoadoutResource "{7F4707A0652698AB}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Crew.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{A38620208E6C55E7}" {
+   m_sLoadoutName "#AR-Role_CC"
+   m_sLoadoutResource "{DA2EF066B24A68CE}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_CC.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{C1BB459C628801A2}" {
+   m_sLoadoutName "#AR-Random_USSR_Soldier_Name"
+   m_sLoadoutResource "{7E507DABBDC48E7F}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_Randomized_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{97C01137AA9BA74E}" {
+   m_sLoadoutName "#AR-Role_Rifleman"
+   m_sLoadoutResource "{0B4A1E67EA8FB584}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_Rifleman_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{05A05E78805D1588}" {
+   m_sLoadoutName "#AR-Role_PlatoonLeader"
+   m_sLoadoutResource "{A9A0335436DFC4BE}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_PL_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{E6CB4B168E2D9820}" {
+   m_sLoadoutName "#AR-Role_PlatoonSergeant"
+   m_sLoadoutResource "{5AF99D5BBFB71B11}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_Sergeant_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{59E664D83426FB12}" {
+   m_sLoadoutName "#AR-Role_SquadLeader"
+   m_sLoadoutResource "{95FE043A4E0AEE4D}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_SL_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{C08A23ABBE277972}" {
+   m_sLoadoutName "#AR-Role_SeniorRifleman"
+   m_sLoadoutResource "{70B29F7DFF99447F}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_SR_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{746D8414B40A97F9}" {
+   m_sLoadoutName "#AR-Role_Grenadier"
+   m_sLoadoutResource "{4619208129C89D81}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_GL_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{42C9FD4921889CAA}" {
+   m_sLoadoutName "#AR-Role_AutomaticRifleman"
+   m_sLoadoutResource "{BA61E62B2443D75D}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_AR_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{725C42AE04A7E34A}" {
+   m_sLoadoutName "#AR-Role_MachineGunner"
+   m_sLoadoutResource "{7149273DAA47B81E}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_MG_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{FE8CD9D2FBFB87C7}" {
+   m_sLoadoutName "#AR-Role_AssistantMachineGunner"
+   m_sLoadoutResource "{07C69EBF857CB873}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_AMG_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{21AC2DD8EB9C7F83}" {
+   m_sLoadoutName "#AR-Role_LightAT"
+   m_sLoadoutResource "{9BBC9BD0EE407AE9}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_LAT_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{6318EB685F9AF6D0}" {
+   m_sLoadoutName "#AR-Role_AntiTank"
+   m_sLoadoutResource "{B6A301129A231587}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_AT_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{FBDC6FE110D2658F}" {
+   m_sLoadoutName "#AR-Role_AntiTankAssistant"
+   m_sLoadoutResource "{120CF0776056D0AA}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_AAT_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{E8978182D6BD5996}" {
+   m_sLoadoutName "#AR-Role_Sharpshooter"
+   m_sLoadoutResource "{7073D250E81BC4D2}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_Sharpshooter_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{DE947E41F886B32F}" {
+   m_sLoadoutName "#AR-Role_Medic"
+   m_sLoadoutResource "{17C2D812EB79FB96}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_Medic_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{83FC3C1C388F7ECE}" {
+   m_sLoadoutName "#AR-Role_RadioOperator"
+   m_sLoadoutResource "{6D4C551A930144DF}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_RTO_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{BE690A23148CA350}" {
+   m_sLoadoutName "#AR-Role_CombatEngineer"
+   m_sLoadoutResource "{DFEE93490FA143F1}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_Sapper_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{680B96BDE3E813AE}" {
+   m_sLoadoutName "#AR-Role_AmmoBearer"
+   m_sLoadoutResource "{17D5717F5F7C73D0}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_Ammo_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{AA56C7B431B165F3}" {
+   m_sLoadoutName "#AR-Role_Unarmed"
+   m_sLoadoutResource "{0B847D654E890836}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_Unarmed_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{155B0F9F4AABD847}" {
+   m_sLoadoutName "#AR-Role_NI_Rifleman"
+   m_sLoadoutResource "{3104CAFF905CE9F7}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_Rifleman.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{D6BB2DADB19CD64C}" {
+   m_sLoadoutName "#AR-Role_NI_PlatoonLeader"
+   m_sLoadoutResource "{63AC25FD9CF389E5}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_PL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{A442FAED718C00FE}" {
+   m_sLoadoutName "#AR-Role_NI_PlatoonSergeant"
+   m_sLoadoutResource "{31D116A1B95A5510}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_Sergeant.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{0F8DFB60F4860EC0}" {
+   m_sLoadoutName "#AR-Role_NI_SquadLeader"
+   m_sLoadoutResource "{A04D074239116164}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_SL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{D86895A81CEF4353}" {
+   m_sLoadoutName "#AR-Role_NI_SeniorRifleman"
+   m_sLoadoutResource "{EDA9DB950DE2A0C2}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_SR.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{DFBD9DDACC6C3611}" {
+   m_sLoadoutName "#AR-Role_NI_Grenadier"
+   m_sLoadoutResource "{5F50F7AD97791E38}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_GL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{82A2E12AD56E9326}" {
+   m_sLoadoutName "#AR-Role_NI_AutomaticRifleman"
+   m_sLoadoutResource "{B9533E2C85DE9750}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_AR.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{A726D66174D09B6C}" {
+   m_sLoadoutName "#AR-Role_NI_MachineGunner"
+   m_sLoadoutResource "{4DAB8CCE59B0C31D}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_MG.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{57013255A46D5991}" {
+   m_sLoadoutName "#AR-Role_NI_AssistantMachineGunner"
+   m_sLoadoutResource "{33F28F7D9CB6ECA8}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_AMG.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{DAF34BC71EE8A393}" {
+   m_sLoadoutName "#AR-Role_NI_LightAT"
+   m_sLoadoutResource "{230B993A44EFFDC6}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_LAT.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{628FCA380C10F8B0}" {
+   m_sLoadoutName "#AR-Role_NI_AntiTank"
+   m_sLoadoutResource "{465C31FBCE23DE8E}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_AT.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{8B12FDD2A0C47232}" {
+   m_sLoadoutName "#AR-Role_NI_AntiTankAssistant"
+   m_sLoadoutResource "{5C66149BC609C94B}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_AAT.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{E8FD0FD2F0BC76CD}" {
+   m_sLoadoutName "#AR-Role_NI_Sharpshooter"
+   m_sLoadoutResource "{505718A740C889C9}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_Sharpshooter.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{0EB8AA70244B2053}" {
+   m_sLoadoutName "#AR-Role_NI_Medic"
+   m_sLoadoutResource "{69D12500C6AB0193}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_Medic.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{C6FDCFC97159A79F}" {
+   m_sLoadoutName "#AR-Role_NI_RadioOperator"
+   m_sLoadoutResource "{B1139C02C7210430}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_RTO.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{B74677AC94802C65}" {
+   m_sLoadoutName "#AR-Role_NI_CombatEngineer"
+   m_sLoadoutResource "{DC1253E993266D08}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_Sapper.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{8ED9D140532FE280}" {
+   m_sLoadoutName "#AR-Role_NI_AmmoBearer"
+   m_sLoadoutResource "{7B9E95E0C1BDE443}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_Ammo.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{C59927D01240DC61}" {
+   m_sLoadoutName "#AR-Role_Unarmed"
+   m_sLoadoutResource "{05537DCB70E5707F}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_Unarmed.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{47735BDF86952B86}" {
+   m_sLoadoutName "#AR-Role_NI_Crew"
+   m_sLoadoutResource "{05CDF8B45CBAADBE}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_Crew.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{908C68CB8B0D83B1}" {
+   m_sLoadoutName "#AR-Role_NI_CC"
+   m_sLoadoutResource "{A92BC03478C477E7}Prefabs/Characters/Factions/Survivors/USSR/Naval_Infantry/MS_Survivor_Character_USSR_NI_CC.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{9CDF352F6612C450}" {
+   m_sLoadoutName "#AR-Role_Scout"
+   m_sLoadoutResource "{D97927E9D3A02AE0}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Scout.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{E7DF34FF69321AE0}" {
+   m_sLoadoutName "#AR-Role_Scout_RTO"
+   m_sLoadoutResource "{10BF6B2252B674D8}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Scout_RTO.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{EF730B7D00A9C090}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz"
+   m_sLoadoutResource "{3441531EE5B6816C}Prefabs/Characters/Factions/Survivors/USSR/Spetsnaz/MS_Survivor_Character_USSR_SF.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{A7907D6BC6E119F5}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_Officer"
+   m_sLoadoutResource "{048E3EF793E7A3AB}Prefabs/Characters/Factions/Survivors/USSR/Spetsnaz/MS_Survivor_Character_USSR_SF_Officer.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{E78FEADE21828F23}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_SL"
+   m_sLoadoutResource "{65D0FB072EE543A0}Prefabs/Characters/Factions/Survivors/USSR/Spetsnaz/MS_Survivor_Character_USSR_SF_SL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{D9D742133A85066F}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_GL"
+   m_sLoadoutResource "{7FA6098FD1F1EEEC}Prefabs/Characters/Factions/Survivors/USSR/Spetsnaz/MS_Survivor_Character_USSR_SF_GL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{054677857F31C6FD}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_LMG"
+   m_sLoadoutResource "{FD20C9014A208E99}Prefabs/Characters/Factions/Survivors/USSR/Spetsnaz/MS_Survivor_Character_USSR_SF_LMG.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{BA1AE33515858685}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_Medic"
+   m_sLoadoutResource "{B22E5226F32D8377}Prefabs/Characters/Factions/Survivors/USSR/Spetsnaz/MS_Survivor_Character_USSR_SF_Medic.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{D013D659C3712BE5}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_RTO"
+   m_sLoadoutResource "{0EEF523ECDA3E31C}Prefabs/Characters/Factions/Survivors/USSR/Spetsnaz/MS_Survivor_Character_USSR_SF_RTO.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{05E9A756BEA7505B}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_Sharpshooter"
+   m_sLoadoutResource "{24FDFE76FACC286D}Prefabs/Characters/Factions/Survivors/USSR/Spetsnaz/MS_Survivor_Character_USSR_SF_Sharpshooter.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{7CEFC6D4FEF1D024}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_Sapper"
+   m_sLoadoutResource "{A0BFEF626689FEC4}Prefabs/Characters/Factions/Survivors/USSR/Spetsnaz/MS_Survivor_Character_USSR_SF_Sapper.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{552F7C42AC093206}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_S"
+   m_sLoadoutResource "{8778F49A4EB83139}Prefabs/Characters/Factions/Survivors/USSR/Spetsnaz/Suppressed/MS_Survivor_Character_USSR_SF_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{B9BACEFBA32F4644}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_SL_S"
+   m_sLoadoutResource "{4080A2B49ADB69FB}Prefabs/Characters/Factions/Survivors/USSR/Spetsnaz/Suppressed/MS_Survivor_Character_USSR_SF_SL_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{DADABAFFDC0E0F94}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_GL_S"
+   m_sLoadoutResource "{46A59360FF216E4F}Prefabs/Characters/Factions/Survivors/USSR/Spetsnaz/Suppressed/MS_Survivor_Character_USSR_SF_GL_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{5FD6B349E51011AE}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_Medic_S"
+   m_sLoadoutResource "{093F73DCAC3D000A}Prefabs/Characters/Factions/Survivors/USSR/Spetsnaz/Suppressed/MS_Survivor_Character_USSR_SF_Medic_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{C7207186B3407606}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_RTO_S"
+   m_sLoadoutResource "{14850029587426C5}Prefabs/Characters/Factions/Survivors/USSR/Spetsnaz/Suppressed/MS_Survivor_Character_USSR_SF_RTO_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{903A975E58A32BE1}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_Sharpshooter_S"
+   m_sLoadoutResource "{47ACD547771EB4EE}Prefabs/Characters/Factions/Survivors/USSR/Spetsnaz/Suppressed/MS_Survivor_Character_USSR_SF_Sharpshooter_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{D628BA234618DC63}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_Sapper_S"
+   m_sLoadoutResource "{17CB9AC2CC1F515B}Prefabs/Characters/Factions/Survivors/USSR/Spetsnaz/Suppressed/MS_Survivor_Character_USSR_SF_Sapper_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{64985A0FE6AB272B}" {
+   m_sLoadoutName "#AR-Role_Rifleman"
+   m_sLoadoutResource "{89FDA26E90ABD939}Prefabs/Characters/Factions/Survivors/USSR/Campaign/MS_Survivor_Campaign_USSR_Player.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{58254477C44BF02D}" {
+   m_sLoadoutName "#AR-Role_AssistantMachineGunner"
+   m_sLoadoutResource "{4ACD6C1CC58F0D0E}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_AMG.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{6341EABEA60806D6}" {
+   m_sLoadoutName "#AR-Role_AutomaticRifleman"
+   m_sLoadoutResource "{A285E146E398A652}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_AR.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{B3BDE581165739AF}" {
+   m_sLoadoutName "#AR-Role_AntiTank"
+   m_sLoadoutResource "{A1BADD353967142C}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_AT.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{D9D8186E17F87B19}" {
+   m_sLoadoutName "#AR-Role_Medic"
+   m_sLoadoutResource "{61B7E49F2C28FE01}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_CombatMedic.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{699EFB06E1780583}" {
+   m_sLoadoutName "#AR-Role_Crew"
+   m_sLoadoutResource "{B2759B46B6906140}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_Crew.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{9657217542A39898}" {
+   m_sLoadoutName "#AR-Role_Driver"
+   m_sLoadoutResource "{C7FA0C6A6508B7D5}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_Driver.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{1C454FFB5FD0C670}" {
+   m_sLoadoutName "#AR-Role_Grenadier"
+   m_sLoadoutResource "{D4F00FC1362E1F5A}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_GL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{3DE6FCBB315EF01A}" {
+   m_sLoadoutName "#AR-Role_HelicopterCrew"
+   m_sLoadoutResource "{5B023D1C21167AF8}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_HeliCrew.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{2084D92AD5FA42D3}" {
+   m_sLoadoutName "#AR-Role_HelicopterPilot"
+   m_sLoadoutResource "{51527FFF42F3D0C5}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_HeliPilot.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{6F8616EA48857D62}" {
+   m_sLoadoutName "#AR-Role_LightAT"
+   m_sLoadoutResource "{D9132EF658FD5C18}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_LAT.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{F8AF8263F1B5CE75}" {
+   m_sLoadoutName "#AR-Role_Medic"
+   m_sLoadoutResource "{7E2415143857CB29}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_Medic.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{E2765F30995122C9}" {
+   m_sLoadoutName "#AR-Role_MachineGunner"
+   m_sLoadoutResource "{E4CAA3BB288D2687}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_MG.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{FA5684C74224430F}" {
+   m_sLoadoutName "#AR-Role_MortarGunner"
+   m_sLoadoutResource "{CBE6EF253DB23E6F}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_MortarCrew.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{1DE1E70E903F841C}" {
+   m_sLoadoutName "#AR-Role_Officer"
+   m_sLoadoutResource "{442822AD1EC0D3ED}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_Officer.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{A2282546DAD551F0}" {
+   m_sLoadoutName "#AR-Role_Rifleman"
+   m_sLoadoutResource "{CD782797FF3825A1}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_Rifleman.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{B4FBF5C2A6C86506}" {
+   m_sLoadoutName "#AR-Role_RadioOperator"
+   m_sLoadoutResource "{BDC5082AF281A1F2}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_RTO.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{1F2EE6C1E495674B}" {
+   m_sLoadoutName "#AR-Role_CombatEngineer"
+   m_sLoadoutResource "{578383C35BEEBC96}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_Sapper.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{2C7389F5EAB04C9A}" {
+   m_sLoadoutName "#AR-Role_Sharpshooter"
+   m_sLoadoutResource "{790F17F1D17B8827}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_Sharpshooter.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{0ABB492A382A39DE}" {
+   m_sLoadoutName "#AR-Role_Scout"
+   m_sLoadoutResource "{39218F9D5008355E}Prefabs/Characters/Factions/Survivors/USSR/Campaign/KLMK/MS_Survivor_Campaign_USSR_Player_Scout.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{8282958EEE92337F}" {
+   m_sLoadoutName "#AR-Role_Scout_RTO"
+   m_sLoadoutResource "{890DBD88F73A6ED2}Prefabs/Characters/Factions/Survivors/USSR/Campaign/KLMK/MS_Survivor_Campaign_USSR_Player_Scout_RTO.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{6BA55DF9C1E7FB9D}" {
+   m_sLoadoutName "#AR-Role_Sharpshooter"
+   m_sLoadoutResource "{FB7B0852175A1916}Prefabs/Characters/Factions/Survivors/USSR/Campaign/KLMK/MS_Survivor_Campaign_USSR_Player_Sharpshooter_KLMK.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{CA6912F21E470E7C}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz"
+   m_sLoadoutResource "{4A10CCB9E34B40D7}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Spetsnaz/MS_Survivor_Campaign_USSR_Player_SF_Rifleman.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{D6AEBB23194BA278}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_LMG"
+   m_sLoadoutResource "{63BC764C8465C5E5}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Spetsnaz/MS_Survivor_Campaign_USSR_Player_SF_LMG.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{201144021DA6A306}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_GL"
+   m_sLoadoutResource "{769EA69895F6F158}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Spetsnaz/MS_Survivor_Campaign_USSR_Player_SF_GL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{E163E73C2D41CE06}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_Medic"
+   m_sLoadoutResource "{EE4501D8176EBDF3}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Spetsnaz/MS_Survivor_Campaign_USSR_Player_SF_Medic.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{6E8A9B5AD68E93A2}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_RTO"
+   m_sLoadoutResource "{C59B3B91E0AE3190}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Spetsnaz/MS_Survivor_Campaign_USSR_Player_SF_RTO.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{105A5E2EE2C66326}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_Sapper"
+   m_sLoadoutResource "{AE6D40172F937668}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Spetsnaz/MS_Survivor_Campaign_USSR_Player_SF_Sapper.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{8B9F18D4C73205F4}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_Sharpshooter"
+   m_sLoadoutResource "{FBAE8B76865799A9}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Spetsnaz/MS_Survivor_Campaign_USSR_Player_SF_Sharpshooter.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{29F5AD0E6413ACF0}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_SL"
+   m_sLoadoutResource "{B79BB62D3790E784}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Spetsnaz/MS_Survivor_Campaign_USSR_Player_SF_SL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{DC34F8066766EAF7}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_S"
+   m_sLoadoutResource "{7928283C1A8C15FE}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Spetsnaz/Suppressed/MS_Survivor_Campaign_USSR_Player_SF_Rifleman_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{E6886BFC903D7A8A}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_GL_S"
+   m_sLoadoutResource "{A78F23760DB0CC19}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Spetsnaz/Suppressed/MS_Survivor_Campaign_USSR_Player_SF_GL_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{F6E54C9DD8939864}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_Medic_S"
+   m_sLoadoutResource "{386E6016A5D63B68}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Spetsnaz/Suppressed/MS_Survivor_Campaign_USSR_Player_SF_Medic_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{CD442FA303D3F316}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_RTO_S"
+   m_sLoadoutResource "{2B6CCB0D39CB77DF}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Spetsnaz/Suppressed/MS_Survivor_Campaign_USSR_Player_SF_RTO_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{48192874E505F9DA}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_Sapper_S"
+   m_sLoadoutResource "{6203945BA43EEEC9}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Spetsnaz/Suppressed/MS_Survivor_Campaign_USSR_Player_SF_Sapper_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{5647CCF8670A635B}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_Sharpshooter_S"
+   m_sLoadoutResource "{9942B9A718CDF92C}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Spetsnaz/Suppressed/MS_Survivor_Campaign_USSR_Player_SF_Sharpshooter_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{1629776FADAE6900}" {
+   m_sLoadoutName "#AR-Role_Spetsnaz_SL_S"
+   m_sLoadoutResource "{C3839F0EECC62D0D}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Spetsnaz/Suppressed/MS_Survivor_Campaign_USSR_Player_SF_SL_S.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{BAA47518E8C64DD0}" {
+   m_sLoadoutName "#AR-Role_Rifleman"
+   m_sLoadoutResource "{9696CE25DA597E98}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Rifleman_Variant_1.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{7D76547A278A439A}" {
+   m_sLoadoutName "#AR-Role_Rifleman"
+   m_sLoadoutResource "{588E75FA9FEDF873}Prefabs/Characters/Factions/Survivors/USSR/Campaign/MS_Survivor_Campaign_USSR_Player_Variant_1.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{1FA7F08A8E43433A}" {
+   m_sLoadoutName "#AR-Random_FIA_Soldier_Name"
+   m_sLoadoutResource "{9118B45EF3FD90AF}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_Randomized.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{F8678330D62DD902}" {
+   m_sLoadoutName "#AR-Role_Rifleman"
+   m_sLoadoutResource "{3DF81313E5B89ADA}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_Rifleman.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{CB87158F98E871D0}" {
+   m_sLoadoutName "#AR-Role_PlatoonLeader"
+   m_sLoadoutResource "{208B8F73B4F77410}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_PL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{1F7F400755DC804E}" {
+   m_sLoadoutName "#AR-Role_SquadLeader"
+   m_sLoadoutResource "{35FE525CA7B770F1}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_SL.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{090982FCD0B6C59E}" {
+   m_sLoadoutName "#AR-Role_MachineGunner"
+   m_sLoadoutResource "{31CEF3344390884C}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_MG.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{285E673F6953D1E8}" {
+   m_sLoadoutName "#AR-Role_AssistantMachineGunner"
+   m_sLoadoutResource "{147DBF9FF8D83C5B}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_AMG.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{6FEF7E35C09B8F6B}" {
+   m_sLoadoutName "#AR-Role_LightAT"
+   m_sLoadoutResource "{26545AC2FB9185A5}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_LAT.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{4FDFE96873BA249A}" {
+   m_sLoadoutName "#AR-Role_AntiTank"
+   m_sLoadoutResource "{7234BDE54D94E327}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_AT.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{6BF47EB53D1CCDCC}" {
+   m_sLoadoutName "#AR-Role_AntiTankAssistant"
+   m_sLoadoutResource "{ECD1754BEBC3E018}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_AAT.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{9690279CF0CC01B1}" {
+   m_sLoadoutName "#AR-Role_Sharpshooter"
+   m_sLoadoutResource "{848B8C0715D505F4}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_Sharpshooter.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{3A25F84E0F6B0A05}" {
+   m_sLoadoutName "#AR-Role_Medic"
+   m_sLoadoutResource "{8B015EA6D040FEA8}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_Medic.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{3720774BAE11E1DC}" {
+   m_sLoadoutName "#AR-Role_RadioOperator"
+   m_sLoadoutResource "{BD5000938E442D63}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_RTO.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{F4FCB0609AB35740}" {
+   m_sLoadoutName "#AR-Role_Sapper"
+   m_sLoadoutResource "{E83637C86D700B91}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_Sapper.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{E6E9645AFAB786DE}" {
+   m_sLoadoutName "#AR-Role_AmmoBearer"
+   m_sLoadoutResource "{F3740B6353EA2B16}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_Ammo.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{CF9D463D64712094}" {
+   m_sLoadoutName "#AR-Role_Scout"
+   m_sLoadoutResource "{3F76252C416BE094}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_Scout.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{B5125EBC21C3950E}" {
+   m_sLoadoutName "#AR-Role_Unarmed"
+   m_sLoadoutResource "{FE33E66D8034D66C}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_Unarmed.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{C9E024B595500850}" {
+   m_sLoadoutName "#AR-Role_Crew"
+   m_sLoadoutResource "{29E605955A816F8F}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_Crew.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{323E666652855499}" {
+   m_sLoadoutName "#AR-Role_CC"
+   m_sLoadoutResource "{1F123F89E83D23F2}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_CC.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{CCC486D5DD967618}" {
+   m_sLoadoutName "#AR-Role_AC"
+   m_sLoadoutResource "{F001FD5683680A2C}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_AC.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{93B96FB0C7EA162B}" {
+   m_sLoadoutName "#AR-Role_AC_Grenadier"
+   m_sLoadoutResource "{E2EDC89AD3EF533E}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_AC_Grenadier.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{4EB55BB0F788165C}" {
+   m_sLoadoutName "#AR-Role_AC_Medic"
+   m_sLoadoutResource "{F0DEBEEC5155E837}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_AC_Medic.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+  SCR_FactionPlayerLoadout "{B66D75DBAACD7BEE}" {
+   m_sLoadoutName "#AR-Role_AC_Scout"
+   m_sLoadoutResource "{88F268E535DB4CFF}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_AC_Scout.et"
+   m_sAffiliatedFaction "SURVIVORS"
+  }
+ }
+}

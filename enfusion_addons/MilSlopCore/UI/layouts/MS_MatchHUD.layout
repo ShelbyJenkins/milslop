@@ -1,0 +1,594 @@
+// Compact, passive match HUD. The script keeps the root transparent until an
+// authoritative replicated match snapshot is ready.
+// Optional score widgets start hidden; MS_TeamScoreHUD owns their visibility.
+FrameWidgetClass "{EDBFEB11A90DB2A3}" {
+ Name "MS_MatchHUDRoot"
+ "Ignore Cursor" 1
+ Opacity 0
+ {
+  SizeLayoutWidgetClass "{9CDD64C74C89B876}" {
+   Name "MatchCardSize"
+   Slot FrameWidgetSlot "{261D74088E952F4E}" {
+    Anchor 0.5 0 0.5 0
+    Alignment 0.5 0
+    OffsetTop 14
+    SizeToContent 1
+   }
+   AllowWidthOverride 1
+   WidthOverride 242
+   AllowHeightOverride 1
+   HeightOverride 51
+   {
+    OverlayWidgetClass "{1FA43F27E0C34732}" {
+     Name "MatchCard"
+     Slot AlignableSlot "{6F37A8C84270D39C}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     {
+      // Add one transparent-centre inner outline beneath the content. Using a
+      // filled leader-coloured panel here visually extends whichever score
+      // card matches the leader color and makes the cards look misaligned.
+      SmartPanelWidgetClass "{E17C9F0B2D4E7300}" {
+       Name "LeaderBorderUnderlay"
+       "Is Visible" 0
+       Slot OverlayWidgetSlot "{E17C9F0B2D4E7301}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+       }
+       Color 1 1 1 1
+       style outline_rounded_6px
+       "no focus" 1
+      }
+      OverlayWidgetClass "{A17C9F0B2D4E6F90}" {
+       Name "MatchCardContent"
+       Slot OverlayWidgetSlot "{A17C9F0B2D4E6F91}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+        Padding 1 1 1 1
+       }
+       {
+        // Match-only translucent backdrop. Its lower six units sit beneath
+        // the later-drawn opaque score row, leaving only the top radii visible.
+        SizeLayoutWidgetClass "{C17C9F0B2D4E7120}" {
+         Name "TimerBackdropSize"
+         Slot OverlayWidgetSlot "{C17C9F0B2D4E7121}" {
+          HorizontalAlign 3
+          VerticalAlign 0
+         }
+         AllowHeightOverride 1
+         HeightOverride 31
+         {
+          SmartPanelWidgetClass "{A17C9F0B2D4E6F9A}" {
+           Name "TimerBackdrop"
+           Slot AlignableSlot "{A17C9F0B2D4E6F9B}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           Color 0 0 0 0.38
+           style rounded_6px
+           "no focus" 1
+          }
+         }
+        }
+        VerticalLayoutWidgetClass "{A17C9F0B2D4E6F94}" {
+         Name "MatchRows"
+         Slot OverlayWidgetSlot "{A17C9F0B2D4E6F95}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         {
+          SizeLayoutWidgetClass "{A17C9F0B2D4E6F96}" {
+           Name "TimerRowSize"
+           Slot LayoutSlot "{A17C9F0B2D4E6F97}" {
+            HorizontalAlign 3
+           }
+           AllowHeightOverride 1
+           HeightOverride 25
+           {
+            OverlayWidgetClass "{A17C9F0B2D4E6F98}" {
+             Name "TimerRow"
+             Slot AlignableSlot "{A17C9F0B2D4E6F99}" {
+              HorizontalAlign 3
+              VerticalAlign 3
+             }
+             {
+              TextWidgetClass "{A17C9F0B2D4E6F9C}" {
+               Name "MatchTime"
+               Slot OverlayWidgetSlot "{A17C9F0B2D4E6F9D}" {
+                HorizontalAlign 3
+                VerticalAlign 3
+               }
+               Text "00:00:00:00"
+               "Font Size" 22
+               "Horizontal Alignment" Center
+               "Vertical Alignment" Center
+               Color 1 1 1 1
+               FontProperties FontProperties "{A17C9F0B2D4E6F9E}" {
+                Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+                ShadowSize 1
+                ShadowColor 0 0 0 1
+                ShadowOffset 2 2
+               }
+              }
+             }
+            }
+           }
+          }
+          HorizontalLayoutWidgetClass "{A17C9F0B2D4E6F9F}" {
+           Name "ScoreRow"
+           "Is Visible" 0
+           Slot LayoutSlot "{A17C9F0B2D4E6FA0}" {
+            HorizontalAlign 3
+            SizeMode Fill
+           }
+           {
+            OverlayWidgetClass "{A17C9F0B2D4E6FA1}" {
+             Name "TeamScoreCell0"
+             Slot LayoutSlot "{A17C9F0B2D4E6FA2}" {
+              VerticalAlign 3
+              SizeMode Fill
+             }
+             {
+              ImageWidgetClass "{A17C9F0B2D4E6FA3}" {
+               Name "TeamScoreBackground0"
+               Slot OverlayWidgetSlot "{A17C9F0B2D4E6FA4}" {
+                HorizontalAlign 3
+                VerticalAlign 3
+                // The presenter applies the active outer-edge insets.
+                Padding 0 0 0 1
+               }
+               Color 1 1 1 1
+              }
+              TextWidgetClass "{9D10FC2410F84978}" {
+               Name "TeamScore0"
+               Slot OverlayWidgetSlot "{D7D069637CDD4EAA}" {
+                HorizontalAlign 3
+                VerticalAlign 3
+               }
+               Text "0"
+               "Font Size" 18
+               "Horizontal Alignment" Center
+               "Vertical Alignment" Center
+               Color 1 1 1 1
+               FontProperties FontProperties "{7BD43C406C724E8F}" {
+                Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+               }
+              }
+             }
+            }
+            OverlayWidgetClass "{A17C9F0B2D4E6FA5}" {
+             Name "TeamScoreCell1"
+             Slot LayoutSlot "{A17C9F0B2D4E6FA6}" {
+              VerticalAlign 3
+              SizeMode Fill
+             }
+             {
+              ImageWidgetClass "{A17C9F0B2D4E6FA7}" {
+               Name "TeamScoreBackground1"
+               Slot OverlayWidgetSlot "{A17C9F0B2D4E6FA8}" {
+                HorizontalAlign 3
+                VerticalAlign 3
+                Padding 0 0 0 1
+               }
+               Color 1 1 1 1
+              }
+              TextWidgetClass "{C0136D6F34B26D34}" {
+               Name "TeamScore1"
+               Slot OverlayWidgetSlot "{D1247E7045C37E45}" {
+                HorizontalAlign 3
+                VerticalAlign 3
+               }
+               Text "0"
+               "Font Size" 18
+               "Horizontal Alignment" Center
+               "Vertical Alignment" Center
+               Color 1 1 1 1
+               FontProperties FontProperties "{2393DB76EBD74D90}" {
+                Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+               }
+              }
+             }
+            }
+            OverlayWidgetClass "{A17C9F0B2D4E6FA9}" {
+             Name "TeamScoreCell2"
+             Slot LayoutSlot "{A17C9F0B2D4E6FAA}" {
+              VerticalAlign 3
+              SizeMode Fill
+             }
+             {
+              ImageWidgetClass "{A17C9F0B2D4E6FAB}" {
+               Name "TeamScoreBackground2"
+               Slot OverlayWidgetSlot "{A17C9F0B2D4E6FAC}" {
+                HorizontalAlign 3
+                VerticalAlign 3
+                Padding 0 0 0 1
+               }
+               Color 1 1 1 1
+              }
+              TextWidgetClass "{6ABD07F9DE5C07DE}" {
+               Name "TeamScore2"
+               Slot OverlayWidgetSlot "{7BCE080AEF6D08EF}" {
+                HorizontalAlign 3
+                VerticalAlign 3
+               }
+               Text "0"
+               "Font Size" 18
+               "Horizontal Alignment" Center
+               "Vertical Alignment" Center
+               Color 1 1 1 1
+               FontProperties FontProperties "{9F81976E1FEA4BF7}" {
+                Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+               }
+              }
+             }
+            }
+            OverlayWidgetClass "{B17C9F0B2D4E6FB2}" {
+             Name "TeamScoreCell3"
+             Slot LayoutSlot "{B17C9F0B2D4E6FB3}" {
+              VerticalAlign 3
+              SizeMode Fill
+             }
+             "Is Visible" 0
+             {
+              ImageWidgetClass "{B17C9F0B2D4E6FB4}" {
+               Name "TeamScoreBackground3"
+               Slot OverlayWidgetSlot "{B17C9F0B2D4E6FB5}" {
+                HorizontalAlign 3
+                VerticalAlign 3
+                Padding 0 0 0 1
+               }
+               Color 1 1 1 1
+              }
+              TextWidgetClass "{B17C9F0B2D4E6FB6}" {
+               Name "TeamScore3"
+               Slot OverlayWidgetSlot "{B17C9F0B2D4E6FB7}" {
+                HorizontalAlign 3
+                VerticalAlign 3
+               }
+               Text "0"
+               "Font Size" 18
+               "Horizontal Alignment" Center
+               "Vertical Alignment" Center
+               Color 1 1 1 1
+               FontProperties FontProperties "{B17C9F0B2D4E6FB8}" {
+                Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+               }
+              }
+             }
+            }
+            OverlayWidgetClass "{B17C9F0B2D4E6FC0}" {
+             Name "TeamScoreCell4"
+             Slot LayoutSlot "{B17C9F0B2D4E6FC1}" {
+              VerticalAlign 3
+              SizeMode Fill
+             }
+             "Is Visible" 0
+             {
+              ImageWidgetClass "{B17C9F0B2D4E6FC2}" {
+               Name "TeamScoreBackground4"
+               Slot OverlayWidgetSlot "{B17C9F0B2D4E6FC3}" {
+                HorizontalAlign 3
+                VerticalAlign 3
+                Padding 0 0 0 1
+               }
+               Color 1 1 1 1
+              }
+              TextWidgetClass "{B17C9F0B2D4E6FC4}" {
+               Name "TeamScore4"
+               Slot OverlayWidgetSlot "{B17C9F0B2D4E6FC5}" {
+                HorizontalAlign 3
+                VerticalAlign 3
+               }
+               Text "0"
+               "Font Size" 18
+               "Horizontal Alignment" Center
+               "Vertical Alignment" Center
+               Color 1 1 1 1
+               FontProperties FontProperties "{B17C9F0B2D4E6FC6}" {
+                Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+               }
+              }
+             }
+            }
+            OverlayWidgetClass "{B17C9F0B2D4E6FD0}" {
+             Name "TeamScoreCell5"
+             Slot LayoutSlot "{B17C9F0B2D4E6FD1}" {
+              VerticalAlign 3
+              SizeMode Fill
+             }
+             "Is Visible" 0
+             {
+              ImageWidgetClass "{B17C9F0B2D4E6FD2}" {
+               Name "TeamScoreBackground5"
+               Slot OverlayWidgetSlot "{B17C9F0B2D4E6FD3}" {
+                HorizontalAlign 3
+                VerticalAlign 3
+                Padding 0 0 0 1
+               }
+               Color 1 1 1 1
+              }
+              TextWidgetClass "{B17C9F0B2D4E6FD4}" {
+               Name "TeamScore5"
+               Slot OverlayWidgetSlot "{B17C9F0B2D4E6FD5}" {
+                HorizontalAlign 3
+                VerticalAlign 3
+               }
+               Text "0"
+               "Font Size" 18
+               "Horizontal Alignment" Center
+               "Vertical Alignment" Center
+               Color 1 1 1 1
+               FontProperties FontProperties "{B17C9F0B2D4E6FD6}" {
+                Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+        // PREPARING has an independent timer widget so its transparency and
+        // four rounded corners do not depend on live-score-row geometry.
+        OverlayWidgetClass "{F17C9F0B2D4E7400}" {
+         Name "WarmupTimer"
+         Slot OverlayWidgetSlot "{F17C9F0B2D4E7401}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         {
+          SmartPanelWidgetClass "{F17C9F0B2D4E7402}" {
+           Name "WarmupTimerBackdrop"
+           Slot OverlayWidgetSlot "{F17C9F0B2D4E7403}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           Color 0 0 0 0.38
+           style rounded_6px
+           "no focus" 1
+          }
+          TextWidgetClass "{F17C9F0B2D4E7404}" {
+           Name "WarmupMatchTime"
+           Slot OverlayWidgetSlot "{F17C9F0B2D4E7405}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           Text "00:00:20:00"
+           "Font Size" 22
+           "Horizontal Alignment" Center
+           "Vertical Alignment" Center
+           Color 1 1 1 1
+           FontProperties FontProperties "{F17C9F0B2D4E7406}" {
+            Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+            ShadowSize 1
+            ShadowColor 0 0 0 1
+            ShadowOffset 2 2
+           }
+          }
+         }
+        }
+       }
+      }
+      // Render the transparent-centre leader outline after the content so its
+      // stroke covers the square outer score-card corners. The wrapper is two
+      // design units larger on every side than MatchCardContent.
+      SizeLayoutWidgetClass "{D17C9F0B2D4E7200}" {
+       Name "LeaderBorderSize"
+       Slot OverlayWidgetSlot "{D17C9F0B2D4E7201}" {
+        HorizontalAlign 1
+        VerticalAlign 1
+       }
+       AllowWidthOverride 1
+       WidthOverride 246
+       AllowHeightOverride 1
+       HeightOverride 55
+       {
+        SmartPanelWidgetClass "{8A5C19F862E2C917}" {
+         Name "LeaderBorder"
+         "Is Visible" 0
+         Slot AlignableSlot "{F347FC8067B7E57F}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         Color 1 1 1 1
+         style outline_rounded_6px
+         "no focus" 1
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+
+  SizeLayoutWidgetClass "{6AE60F614D784D97}" {
+   Name "StandingsPlaceSize"
+   Slot FrameWidgetSlot "{26B6C7A512944797}" {
+    Anchor 0.5 0 0.5 0
+    Alignment 1 0
+    OffsetLeft -100
+    OffsetTop 15
+    SizeToContent 1
+   }
+   AllowWidthOverride 1
+   WidthOverride 72
+   AllowHeightOverride 1
+   HeightOverride 25
+   {
+    TextWidgetClass "{B7E93A1160FAE63F}" {
+     Name "StandingsPlace"
+     Slot AlignableSlot "{3CE04B6E4FAD44EB}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     "Is Visible" 0
+     Text "3/13"
+     "Font Size" 18
+     "Horizontal Alignment" Right
+     "Vertical Alignment" Center
+     Color 1 1 1 1
+     FontProperties FontProperties "{797C41F455A24B75}" {
+      Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+      ShadowSize 1
+      ShadowColor 0 0 0 1
+      ShadowOffset 2 2
+     }
+    }
+   }
+  }
+  SizeLayoutWidgetClass "{78DFC875B122AB86}" {
+   Name "StandingsRow"
+   Slot FrameWidgetSlot "{AB84BC6CF1D44328}" {
+    Anchor 0.5 0 0.5 0
+    Alignment 0.5 0
+    OffsetTop 56
+    SizeToContent 1
+   }
+   "Is Visible" 0
+   Clipping False
+   AllowWidthOverride 1
+   WidthOverride 280
+   AllowHeightOverride 1
+   HeightOverride 24
+   {
+    FrameWidgetClass "{56966A98831E41C9}" {
+     Name "StandingsTrack"
+     Slot AlignableSlot "{58ADCD92DA61445D}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     Clipping False
+     {
+      FrameWidgetClass "{09BCD134F798860F}" {
+       Name "StandingsMarks"
+       Slot FrameWidgetSlot "{D8DE313DE1CC4801}" {
+        Anchor 0 0 1 1
+        OffsetLeft 0
+        OffsetTop 0
+        OffsetRight 0
+        OffsetBottom 0
+       }
+       Clipping False
+      }
+      SizeLayoutWidgetClass "{3C714E21F30B4FC5}" {
+       Name "StandingsRail"
+       Slot FrameWidgetSlot "{F2C929E9110749E5}" {
+        Anchor 0 0.5 0 0.5
+        Alignment 0 0.5
+        OffsetLeft -8
+        SizeToContent 1
+       }
+       AllowWidthOverride 1
+       WidthOverride 288
+       AllowHeightOverride 1
+       HeightOverride 16
+       {
+        CanvasWidgetClass "{035B8F6C579842A4}" {
+         Name "StandingsRailShape"
+         Slot AlignableSlot "{C9327A9309F747BA}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         SizeInUnits 288 16
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  SizeLayoutWidgetClass "{D29556BF8F124392}" {
+   Name "ScoreLineRow"
+   Slot FrameWidgetSlot "{B31E731CF4024285}" {
+    Anchor 0.5 0 0.5 0
+    Alignment 0.5 0
+    OffsetTop 56
+    SizeToContent 1
+   }
+   "Is Visible" 0
+   AllowWidthOverride 1
+   WidthOverride 280
+   AllowHeightOverride 1
+   HeightOverride 24
+   {
+    FrameWidgetClass "{B26E9B16296A40C4}" {
+     Name "ScoreLineTrack"
+     Slot AlignableSlot "{2DE206FBEB5A4268}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     {
+      SizeLayoutWidgetClass "{8DCA14CCD3E3402E}" {
+       Name "ScoreLineRailSize"
+       Slot FrameWidgetSlot "{B3AB03E0681340D7}" {
+        Anchor 0 0.5 0 0.5
+        Alignment 0 0.5
+        SizeToContent 1
+       }
+       AllowWidthOverride 1
+       WidthOverride 280
+       AllowHeightOverride 1
+       HeightOverride 16
+       {
+        CanvasWidgetClass "{04E7B5A10B284B63}" {
+         Name "ScoreLineRail"
+         Slot AlignableSlot "{18C7CC460C124FAD}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         SizeInUnits 280 16
+        }
+       }
+      }
+      SizeLayoutWidgetClass "{88429055C41B4720}" {
+       Name "ScoreLineFillSize"
+       Slot FrameWidgetSlot "{E2135DAE1F1E4E06}" {
+        Anchor 0 0.5 0 0.5
+        Alignment 0 0.5
+        SizeToContent 1
+       }
+       Opacity 0.7
+       AllowWidthOverride 1
+       WidthOverride 280
+       AllowHeightOverride 1
+       HeightOverride 16
+       {
+        CanvasWidgetClass "{0BED2F26CBEA4610}" {
+         Name "ScoreLineFill"
+         Slot AlignableSlot "{F45327704F724C66}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         SizeInUnits 280 16
+        }
+       }
+      }
+      SizeLayoutWidgetClass "{7CC0BC6F07A84D9C}" {
+       Name "ScoreLineMarkerSize"
+       Slot FrameWidgetSlot "{793214BB58404719}" {
+        Anchor 0.5 0.5 0.5 0.5
+        Alignment 0.5 0.5
+        SizeToContent 1
+       }
+       AllowWidthOverride 1
+       WidthOverride 16
+       AllowHeightOverride 1
+       HeightOverride 16
+       {
+        CanvasWidgetClass "{CA35851D5BDC4862}" {
+         Name "ScoreLineMarker"
+         Slot AlignableSlot "{D0CFB68405124F63}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         SizeInUnits 16 16
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

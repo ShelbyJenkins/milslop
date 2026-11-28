@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{BB26E2A9A4134CAA}Worlds/Testing/MS_MontiqueLiftExperiment/MS_MontiqueLiftExperiment.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass XBOX_ONE : PC {
+  }
+  ENTResourceClass XBOX_SERIES : PC {
+  }
+  ENTResourceClass PS4 : PC {
+  }
+  ENTResourceClass PS5 : PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

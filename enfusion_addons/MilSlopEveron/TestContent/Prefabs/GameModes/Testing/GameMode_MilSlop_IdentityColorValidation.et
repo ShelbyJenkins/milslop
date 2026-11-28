@@ -1,0 +1,45 @@
+// Minimal real-consumer fixture: the production SaltLine component, production
+// OPZO component and production Mil Slop adapter run together. Only the
+// validation driver is test-specific.
+SCR_BaseGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  SL_TeamSelectionComponent "{C648000000000010}" {
+   MaximumTeams 2
+   UseProfileConfigOverride 0
+   Teams {
+    SL_TeamDefinition "{C648000000000011}" {
+     teamKey "US"
+     name "Validation Red"
+     displayName "Validation Red"
+     ratio 1
+     softLimit 16
+     hardLimit 32
+     enabled 1
+    }
+    SL_TeamDefinition "{C648000000000012}" {
+     teamKey "USSR"
+     name "Validation Blue"
+     displayName "Validation Blue"
+     ratio 1
+     softLimit 16
+     hardLimit 32
+     enabled 1
+    }
+   }
+  }
+  OPZO_BodyIdentityComponent "{C648000000000013}" {
+   DefaultMenShare 1
+   DefaultWomenShare 1
+   UseProfileSettingsOverride 0
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{C648000000000014}" {
+     Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+    }
+   }
+  }
+  MS_OPZOIdentityAdapterComponent "{C648000000000015}" {
+  }
+  MS_IdentityColorValidationComponent "{C648000000000016}" {
+  }
+ }
+}

@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{A861F72C504DE39B}Missions/ALT_Lifecycle.conf"
+ Configurations {
+  CONFResourceClass PC {}
+  CONFResourceClass HEADLESS : PC {}
+ }
+}

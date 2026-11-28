@@ -1,0 +1,304 @@
+AudioClass {
+ sounds {
+  SoundClass {
+   id 6153
+   name "SOUND_MS_RACE_TICK"
+   version 5
+   tl 128 -160
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 8210
+       port 65
+      }
+     }
+    }
+   }
+   outState 5131
+   outStatePort 79879
+  }
+  SoundClass {
+   id 1033
+   name "SOUND_MS_RACE_COUNTDOWN"
+   version 5
+   tl 128 0
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 9234
+       port 65
+      }
+     }
+    }
+   }
+   outState 5131
+   outStatePort 79879
+  }
+  SoundClass {
+   id 2057
+   name "SOUND_MS_RACE_GO"
+   version 5
+   tl 128 160
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 10258
+       port 65
+      }
+     }
+    }
+   }
+   outState 5131
+   outStatePort 79879
+  }
+ }
+ generators {
+  GeneratorClass {
+   id 3077
+   name "Countdown Tone"
+   version 6
+   tl -384 0
+   function Sine
+   volume 0.251189
+   volume_dB -12
+   time 200
+   frequency 660
+   "Attack Time " 6
+   Sustain 170
+   "Release Time" 24
+  }
+  GeneratorClass {
+   id 4101
+   name "Go Tone"
+   version 6
+   tl -384 160
+   function Sine
+   volume 0.316228
+   volume_dB -10
+   time 800
+   frequency 990
+   "Attack Time " 6
+   Sustain 762
+   "Release Time" 32
+  }
+ }
+ mixers {
+  MixerClass {
+   id 5131
+   name "OutputState"
+   version 4
+   tl 384 0
+   res "{B764D803219C775E}Sounds/FinalMix.afm"
+   ins {
+    ConnectionsClass connections {
+     id 79879
+     links {
+      ConnectionClass connection {
+       id 6153
+       port 65
+      }
+      ConnectionClass connection {
+       id 1033
+       port 65
+      }
+      ConnectionClass connection {
+       id 2057
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    8192 0
+   }
+   path "{B764D803219C775E}Sounds/FinalMix.afm"
+   inputs {
+    "WPN_Handling" "WPN_Shots" "WPN_Explosions" "WNP_BulletHits" "CHAR" "ENV_AMB_2D" "VEH_Animations" "Impacts" "Dialog" "ENV_Doors" "VEH_Engine" "VEH_Tires" "VON" "SFX" "SFX_Reverb_OBSOLETE" "VON_Reverb_Small" "Dialog_Reverb" "Impacts_EXT" "ENV_AMB_3D" "WPN_SonicCracks" "CHAR_Gear" "PA" "SFX_Reverb_Exterior" "ENV_AMB_3D_Reverb_Exterior" "SFX_Direct" "SFX_Reverb_Small" "SFX_Reverb_Medium" "SFX_Reverb_Large" "WPN_Shots_Player" "Dialog_Reverb_Small" "Dialog_Reverb_Medium" "Dialog_Reverb_Large" "WPN_TravelingProjectile" "Dialog_Delay_Exterior" "SFX_Reverb_InCabin" "VON_Reverb_Medium" "VON_Reverb_Large"
+   }
+  }
+ }
+ shaders {
+  ShaderClass {
+   id 8210
+   name "Tick Shader"
+   version 5
+   tl -128 -160
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 12316
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 11283
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 7172
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+  }
+  ShaderClass {
+   id 9234
+   name "Countdown Shader"
+   version 5
+   tl -128 0
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 12316
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 11283
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 3077
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+  }
+  ShaderClass {
+   id 10258
+   name "Go Shader"
+   version 5
+   tl -128 160
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 12316
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 11283
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 4101
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+  }
+ }
+ amplitudes {
+  AmplitudeClass {
+   id 11283
+   name "Start Line Amplitude"
+   version 5
+   tl -384 -320
+   curve Custom
+   innerRange 0
+   outerRange 600
+   AttenuationCurve {
+    CurvePoint "1" {
+     X 0
+     Y 1
+     Shape Linear
+    }
+    CurvePoint "2" {
+     X 40
+     Y 1
+     Shape Linear
+    }
+    CurvePoint "3" {
+     X 160
+     Y 0.5
+     Shape Linear
+    }
+    CurvePoint "4" {
+     X 400
+     Y 0.2
+     Shape Linear
+    }
+    CurvePoint "5" {
+     X 600
+     Y 0
+     Shape Linear
+    }
+   }
+  }
+ }
+ banks_local {
+  BankLocalClass {
+   id 7172
+   name "Tick"
+   version 7
+   tl -384 -160
+   Volume -9
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{C2D00440CF05BC5D}Sounds/UI/Samples/Menu/UI_Menu_Respawn_Countdown.wav"
+    }
+   }
+  }
+ }
+ spatialities {
+  SpatialityClass {
+   id 12316
+   name "Start Line Spatiality"
+   version 5
+   tl -384 -400
+   spatialFactor 1
+  }
+ }
+ version 1
+}

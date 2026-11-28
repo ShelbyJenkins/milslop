@@ -1,0 +1,426 @@
+MS_ArenaEntityPath ThirtyTwoMilesAnHour {
+ components {
+  RV_PathZoneConfigurationComponent "{2E3775B379A1D206}" {
+   m_fHalfWidth 25
+   m_fMinimumOuterWallOffset 2.5
+  }
+  RV_ZoneConfigurationComponent "{AEFC996752611C89}" {
+   m_sZoneId "thirty-two-miles-an-hour"
+  }
+  Hierarchy "{FE248B1119C0DE97}" {
+  }
+ }
+ coords 4814.9 169.715 6969.77
+ Points {
+  ShapePoint "{F37BB8F440C94925}" {
+   Position 0 0 0
+  }
+  ShapePoint "{A921C39F665B4BFC}" {
+   Position 30.29 -2.248 -50.75
+  }
+  ShapePoint "{B5341C3B00964A18}" {
+   Position 61.49 -7.867 -91.4
+  }
+  ShapePoint "{A469CF0684684346}" {
+   Position 128.53 -11.991 -120.91
+  }
+  ShapePoint "{225DB25979AF437B}" {
+   Position 184.97 -19.781 -168.75
+  }
+  ShapePoint "{B868451DFB7347F8}" {
+   Position 225.65 -34.257 -247.37
+  }
+  ShapePoint "{F15693C73F8F4578}" {
+   Position 263.47 -47.583 -313.3
+  }
+  ShapePoint "{83C3CC9E4BD34483}" {
+   Position 319.74 -61.611 -385.41
+  }
+  ShapePoint "{BACD73FAAD454510}" {
+   Position 372.18 -71.401 -445.19
+  }
+  ShapePoint "{33C8CE4DDE024D34}" {
+   Position 427.31 -82.244 -507.58
+  }
+  ShapePoint "{5C213FA93FBF4DCA}" {
+   Position 464.94 -88.239 -550.77
+  }
+  ShapePoint "{5F93AA15437649AB}" {
+   Position 536.12 -89.011 -637.18
+  }
+  ShapePoint "{E1FDA53B85B14424}" {
+   Position 577.16 -84.343 -726.19
+  }
+  ShapePoint "{EB892EBC66D346D2}" {
+   Position 605.75 -78.857 -787.56
+  }
+  ShapePoint "{CF4A5208E5A3440A}" {
+   Position 634.25 -74.318 -842.32
+  }
+  ShapePoint "{FA4A80CD3634404D}" {
+   Position 676.52 -73.791 -878.71
+  }
+  ShapePoint "{7D1D66D8C1804C3B}" {
+   Position 755.14 -73.603 -919.52
+  }
+  ShapePoint "{CB67BEE8AEF54F32}" {
+   Position 887.24 -63.952 -943.7
+  }
+  ShapePoint "{BA459E89AEB14ACC}" {
+   Position 999.7 -66.842 -1032.96
+  }
+  ShapePoint "{D988DDCDDE1B497B}" {
+   Position 1151.2 -74.674 -1089.52
+  }
+  ShapePoint "{80034ED271434100}" {
+   Position 1302.5 -84.042 -1143.35
+  }
+  ShapePoint "{9A7020ADCDCA479F}" {
+   Position 1414.58 -84.564 -1211.11
+  }
+  ShapePoint "{F2C1F320D3E54F12}" {
+   Position 1546.95 -83.541 -1288.89
+  }
+  ShapePoint "{0F5CF0CBEFC5495A}" {
+   Position 1613.27 -87.006 -1331.27
+  }
+  ShapePoint "{2BF9B8ABD60244F2}" {
+   Position 1653.77 -89.816 -1359.54
+  }
+  ShapePoint "{D312B8A876BE4FE4}" {
+   Position 1714.11 -90.763 -1435.12
+  }
+  ShapePoint "{B3C361FC1E9E45F7}" {
+   Position 1741.27 -86.646 -1514.36
+  }
+  ShapePoint "{6DE8370B48044B1F}" {
+   Position 1754.99 -82.654 -1632.74
+  }
+  ShapePoint "{5309BE6318954CDB}" {
+   Position 1782.16 -82.296 -1685.38
+  }
+  ShapePoint "{8808941F942E4BD5}" {
+   Position 1798.35 -85.107 -1766.85
+  }
+  ShapePoint "{FC1ABDDA890E4774}" {
+   Position 1818.55 -92.083 -1889.72
+  }
+  ShapePoint "{0833A56449A14681}" {
+   Position 1850.69 -97.665 -1973.44
+  }
+  ShapePoint "{79FCB75C79DC42F2}" {
+   Position 1915.48 -101.412 -2054.91
+  }
+  ShapePoint "{32DFF5D09647479D}" {
+   Position 1957.66 -100.818 -2088.02
+  }
+ }
+ IsClosed 0
+ m_sDisplayName "32 Miles an Hour"
+ {
+  RV_StraightWallPathEntity ThirtyTwoMilesAnHour_Path : "{41A4C7B53BF14401}Prefabs/Authoring/RV_StraightWallPath.et" {
+   angles 0 136.846 0
+   {
+    RV_StraightWallPointEntity ThirtyTwoMilesAnHour_Path_Finish {
+     ID "CB70E891D4A62F35"
+     components {
+      RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
+       m_fSpeedMetresPerSecond 9.457
+      }
+     }
+     coords 0 0 2837.2
+    }
+    RV_StraightWallStartPointEntity ThirtyTwoMilesAnHour_Path_Start {
+     ID "B4F16C8D709E2A53"
+     components {
+      RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
+       m_fSpeedMetresPerSecond 9.457
+      }
+     }
+    }
+   }
+  }
+  MS_LastSurvivorRaceMatchupEntity ThirtyTwoMilesAnHour_Survival : "{3E5A0D2F85EAF101}Prefabs/Authoring/MS_Matchup_LastSurvivorRace.et" {
+   m_sMatchupId "thirty-two-miles-an-hour-survival"
+   m_sLoadingScreenLocation "32 Miles an Hour"
+   m_rStartMessageLayout "{D299B144EEC940D0}UI/layouts/StartMessages/MS_Start_ThirtyTwoMilesAnHour.layout"
+   m_eActivation ENABLED
+   m_iWarmupAreaId 4
+   m_iTimeLimitSeconds 300
+   {
+    GenericEntity ThirtyTwoMilesAnHour_Pursuer : "{7D31C9A45E0B4826}Prefabs/Authoring/MS_RacePursuer.et" {
+     components {
+      MS_RacePursuerModifierComponent "{3F7B1D9E5A2C4086}" {
+       m_rPrefab "{8DA5741ABA8DA678}Prefabs/Characters/MS_TRex.et"
+       m_fLookAhead 25
+      }
+     }
+    }
+    MS_RaceTrackEntity ThirtyTwoMilesAnHour_Track : "{7CA515E1E66190DF}Prefabs/Authoring/MS_RaceTrack.et" {
+     components {
+      VDEP_SpawnArenaConfigurationComponent "{1CE4F5A02EC24B21}" {
+       m_sArenaKey "ms_pads:thirty-two-miles-an-hour-survival"
+      }
+     }
+     m_fPreviewSpeed 36.528
+     {
+      PolylineShapeEntity ThirtyTwoMilesAnHour_Course {
+       components {
+        Hierarchy "{0215FFEB7DC85B38}" {
+        }
+       }
+       Points {
+        ShapePoint "{6CC7D3FF17F04ABC}" {
+         Position 0 0 0
+        }
+        ShapePoint "{049808BB4DC346A3}" {
+         Position 30.29 -2.248 -50.75
+        }
+        ShapePoint "{87ED20671E4A48C4}" {
+         Position 61.49 -7.867 -91.4
+        }
+        ShapePoint "{4FDC25E1E4E545F3}" {
+         Position 128.53 -11.991 -120.91
+        }
+        ShapePoint "{361DD3BDF3CC4E92}" {
+         Position 184.97 -19.781 -168.75
+        }
+        ShapePoint "{E7615709CC57416B}" {
+         Position 225.65 -34.257 -247.37
+        }
+        ShapePoint "{3DD509D67C6F4BFA}" {
+         Position 263.47 -47.583 -313.3
+        }
+        ShapePoint "{02DDE985EDB94626}" {
+         Position 319.74 -61.611 -385.41
+        }
+        ShapePoint "{BC961F8FD561424E}" {
+         Position 372.18 -71.401 -445.19
+        }
+        ShapePoint "{E13BEFE946D54901}" {
+         Position 427.31 -82.244 -507.58
+        }
+        ShapePoint "{8F35CFE6BA06458C}" {
+         Position 464.94 -88.239 -550.77
+        }
+        ShapePoint "{764D719233CE4156}" {
+         Position 536.12 -89.011 -637.18
+        }
+        ShapePoint "{EFE0DBB292CE4338}" {
+         Position 577.16 -84.343 -726.19
+        }
+        ShapePoint "{061CF27F7A8D4B0A}" {
+         Position 605.75 -78.857 -787.56
+        }
+        ShapePoint "{D935506532AB4B14}" {
+         Position 634.25 -74.318 -842.32
+        }
+        ShapePoint "{9D106D7830A74180}" {
+         Position 676.52 -73.791 -878.71
+        }
+        ShapePoint "{513F3011B63D4A8E}" {
+         Position 755.14 -73.603 -919.52
+        }
+        ShapePoint "{C7CC753AD35648EF}" {
+         Position 887.24 -63.952 -943.7
+        }
+        ShapePoint "{54376A7673124622}" {
+         Position 999.7 -66.842 -1032.96
+        }
+        ShapePoint "{42A499ABCF824993}" {
+         Position 1151.2 -74.674 -1089.52
+        }
+        ShapePoint "{61F316C162914818}" {
+         Position 1302.5 -84.042 -1143.35
+        }
+        ShapePoint "{75D8A65C6386407C}" {
+         Position 1414.58 -84.564 -1211.11
+        }
+        ShapePoint "{DFD3222F5DAC4EFD}" {
+         Position 1546.95 -83.541 -1288.89
+        }
+        ShapePoint "{A9BF0757760C4AEA}" {
+         Position 1613.27 -87.006 -1331.27
+        }
+        ShapePoint "{89F4D1C7B4524676}" {
+         Position 1653.77 -89.816 -1359.54
+        }
+        ShapePoint "{5C01BB8A1DB34DE4}" {
+         Position 1714.11 -90.763 -1435.12
+        }
+        ShapePoint "{870DDFC40A804CE4}" {
+         Position 1741.27 -86.646 -1514.36
+        }
+        ShapePoint "{99E4885FF6654AB4}" {
+         Position 1754.99 -82.654 -1632.74
+        }
+        ShapePoint "{14AB85DE45484CD6}" {
+         Position 1782.16 -82.296 -1685.38
+        }
+        ShapePoint "{4403A62D2EB5415D}" {
+         Position 1798.35 -85.107 -1766.85
+        }
+        ShapePoint "{83CB7EA105744183}" {
+         Position 1818.55 -92.083 -1889.72
+        }
+        ShapePoint "{D699AF055C924579}" {
+         Position 1850.69 -97.665 -1973.44
+        }
+        ShapePoint "{B575A61C76354BEB}" {
+         Position 1915.48 -101.412 -2054.91
+        }
+        ShapePoint "{49CC2F95EF814EBA}" {
+         Position 1957.66 -100.818 -2088.02
+        }
+       }
+      }
+      MS_RaceNavigationGroupEntity ThirtyTwoMilesAnHour_AINavigation : "{4E0D9763A5F74099}Prefabs/Authoring/MS_RaceNavigationGroup.et" {
+       {
+        $grp MS_RaceNavigationEntity : "{40E88F3ED7D54CB8}Prefabs/Authoring/MS_RaceNavigation.et" {
+         ThirtyTwoMilesAnHour_AI01 {
+          coords 409.859 -78.812 -487.831
+         }
+         ThirtyTwoMilesAnHour_AI02 {
+          coords 537.967 -88.801 -641.185
+         }
+         ThirtyTwoMilesAnHour_AI03 {
+          coords 623.613 -76.012 -821.882
+         }
+         ThirtyTwoMilesAnHour_AI04 {
+          coords 787.21 -71.26 -925.39
+         }
+         ThirtyTwoMilesAnHour_AI05 {
+          coords 964.241 -65.931 -1004.816
+         }
+         ThirtyTwoMilesAnHour_AI06 {
+          coords 1144.657 -74.336 -1087.077
+         }
+         ThirtyTwoMilesAnHour_AI07 {
+          coords 1330.249 -84.171 -1160.126
+         }
+         ThirtyTwoMilesAnHour_AI08 {
+          coords 1502.052 -83.888 -1262.508
+         }
+         ThirtyTwoMilesAnHour_AI09 {
+          coords 1666.142 -90.01 -1375.037
+         }
+         ThirtyTwoMilesAnHour_AI10 {
+          coords 1745.8 -85.328 -1553.45
+         }
+         ThirtyTwoMilesAnHour_AI11 {
+          coords 1794.038 -84.358 -1745.152
+         }
+         ThirtyTwoMilesAnHour_AI12 {
+          coords 1837.674 -95.404 -1939.534
+         }
+         ThirtyTwoMilesAnHour_AI13 {
+          coords 1945.861 -100.984 -2078.758
+          m_fOverlap 5
+         }
+        }
+       }
+      }
+      MS_RaceRespawnPadsEntity ThirtyTwoMilesAnHour_StartGroup : "{7379513A68104D50}Prefabs/Authoring/MS_RaceRespawnPads.et" {
+       {
+        MP_GroundSpawnAreaEntity ThirtyTwoMilesAnHour_Start : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
+         coords 311.389 -59.529 -374.708
+         angles 0 142.034 0
+         m_bEnabled 1
+         m_sPadKey "thirty-two-miles-an-hour-start"
+         m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+         m_rVehiclePrefab "{C53638B5526C988F}Prefabs/Vehicles/M151A2/MS_M151KartRace.et"
+         m_bSpawnInThirdPerson 1
+         {
+          MS_RaceSpawnConnectorEntity ThirtyTwoMilesAnHour_RoadEntry {
+           components {
+            Hierarchy "{AE1CF20DD9A34C6D}" {
+            }
+           }
+           coords -6.208 -15.376 119.819
+          }
+          MP_GroundSpawnPolygonEntity ThirtyTwoMilesAnHour_StartOutline {
+           components {
+            Hierarchy "{0F31E862E43855A7}" {
+            }
+           }
+           Points {
+            ShapePoint "{450F447E05CA41E7}" {
+             Position 10 0 -90
+            }
+            ShapePoint "{EC4995995C4449D0}" {
+             Position 10 0 90
+            }
+            ShapePoint "{D411EFF5A8B54886}" {
+             Position -10 0 90
+            }
+            ShapePoint "{0A501AC2373F43D3}" {
+             Position -10 0 -90
+            }
+           }
+           IsClosed 1
+           LineColor 255 140 0 255
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+    MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
+     m_rTeamPrefab "{AFA1000000000002}Prefabs/Teams/MS_Team_FreeForAll.et"
+     m_fPlayerRatio 1
+     m_iReplacementBotCount 3
+     m_iBotBackfillLimit 3
+     m_eSpawnMode RANDOM_IN_ARENA
+     m_rMenCharacterPrefab "{2CBB4850C2EF1745}Prefabs/Characters/MilSlop/MS_MilSlop_NoGun_Men.et"
+     m_rWomenCharacterPrefab "{662ADF33CE86EA53}Prefabs/Characters/MilSlop/MS_MilSlop_NoGun_Women.et"
+    }
+   }
+  }
+  RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_fCornerRoundness 0
+     m_bInnerCurtainEnabled 0
+     m_bInnerCurtainBackingEnabled 0
+     m_bOuterCurtainEnabled 1
+     m_aExtraWalls {
+      RV_CurtainExtraWallConfiguration "{6A7562F2E17DDDDB}" {
+       m_bEnabled 0
+      }
+      RV_CurtainExtraWallConfiguration "{6A73744962500732}" {
+       m_bParticleContainmentEnabled 0
+       m_bEnabled 0
+      }
+      RV_CurtainExtraWallConfiguration "{6A7648469352257E}" {
+       m_bParticleContainmentEnabled 0
+       m_bEnabled 0
+      }
+     }
+    }
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_bCurtainSmokeEnabled 0
+     m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
+      m_bMatchAcross 1
+     }
+     m_RGBGroundLine RV_RGBGroundLineSettings "{A92363D828A34F22}" {
+      m_eWallReference OUTER_WALL
+     }
+     m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{6B753DDB85084702}" {
+      m_bEnabled 0
+     }
+     m_aRegularSmokes {
+      RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" {
+       m_bEnabled 0
+      }
+      RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" {
+       m_bEnabled 0
+      }
+     }
+     m_bCurtainEnvironmentProbeEnabled 0
+     m_bRoofShadowCasterEnabled 0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,7 @@
+MS_ArenaPrefabEntity {
+ ID "9AC641E82FD03705"
+ components {
+  Hierarchy "{C1A97608D235460B}" {
+  }
+ }
+}

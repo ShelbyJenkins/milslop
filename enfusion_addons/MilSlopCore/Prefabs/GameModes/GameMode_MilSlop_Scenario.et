@@ -1,0 +1,26 @@
+SCR_BaseGameMode : "{A54C7D92C3204B10}Prefabs/GameModes/GameMode_MilSlop_Session.et" {
+ components {
+  MS_SurvivalPresentationComponent "{CFAB90D183BF33E1}" {
+  }
+  SCR_NotificationSenderComponent "{56FA84B04BE7D4C0}" {
+   m_iKillFeedType FULL
+   m_iReceiveKillFeedType ALL
+  }
+  SCR_ScoringSystemComponent "{56B6E8B6EF9762E8}" {
+   m_aActions {
+   }
+  }
+
+  MS_OPZOIdentityAdapterComponent "{A10425B798AF9452}" {
+  }
+  MS_WarmupLoadoutComponent "{E1A6D3705C8B4F92}" {
+   m_bRequirePlayerCharacterPrefab 1
+  }
+  RV_PlayZoneSelectionComponent "{3CC3A9A6DF234BE1}" {
+  }
+  MS_ScenarioHostComponent "{BD25243225964CD4}" {
+  }
+  VDEP_SpawnServiceComponent "{D51E760A8B3C4F20}" {
+  }
+ }
+}

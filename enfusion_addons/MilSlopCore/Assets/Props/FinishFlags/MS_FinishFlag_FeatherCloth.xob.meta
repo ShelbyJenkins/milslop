@@ -1,0 +1,33 @@
+MetaFileClass {
+ Name "{6A51987D3C29E460}Assets/Props/FinishFlags/MS_FinishFlag_FeatherCloth.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSkinning 1
+   MaterialAssigns {
+    MaterialAssignClass "{6A51987D3C29E461}" {
+     SourceMaterial "Flag_1_2"
+     AssignedMaterial "{B2C11601E2A74AC7}Assets/Props/FinishFlags/Data/MS_FinishFlag_Checkers.emat"
+    }
+   }
+   MeshParams {
+    MeshParam MS_FinishFlag_FeatherCloth {
+    }
+   }
+   Common TXOCommonClass "{6A51987D3C29E462}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

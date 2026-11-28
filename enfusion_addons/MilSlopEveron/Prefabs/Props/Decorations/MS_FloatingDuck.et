@@ -1,0 +1,34 @@
+GenericEntity : "{100A6293942272BF}Meshes/Duck.et" {
+ ID "65DAF0FBEA1DCEA8"
+ components {
+  RigidBody "{65E6B1DF6FC91E2A}" {
+   Static 0
+   Gravity 1
+   SimState Simulation
+   Mass 100
+   LinearDamping 0.2
+   AngularDamping 0.5
+  }
+  BuoyancyComponent "{6A6F2BE5707E316B}" {
+   Buoyancy 0.9
+   HydrodynamicScaleLinear 2 2 2
+   HydrodynamicScaleAngular 4 4 4
+  }
+  NwkPhysicsMovementComponent "{6A6F2BE5707E3BDA}" {
+  }
+  RplComponent "{6A6F2BE5707E17E5}" {
+  }
+  MS_FloatingDuckComponent "{B4AF5C4B9B461BA5}" {
+  }
+ }
+ coords 0 0 0
+ {
+  GenericEntity : "{100A6293942272BF}Meshes/Duck.et" {
+   ID "DE43E7621D0C4E5E"
+   components {
+    Hierarchy "{350E7A6BB24363AA}" {
+    }
+   }
+  }
+ }
+}

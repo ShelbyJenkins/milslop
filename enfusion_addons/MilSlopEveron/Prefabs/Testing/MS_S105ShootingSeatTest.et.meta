@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{C2514DB73D8A96E5}Prefabs/Testing/MS_S105ShootingSeatTest.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

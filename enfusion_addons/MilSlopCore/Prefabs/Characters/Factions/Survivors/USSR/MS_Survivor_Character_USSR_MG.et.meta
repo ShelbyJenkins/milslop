@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{67F1B42A6EFF4B18}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_MG.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

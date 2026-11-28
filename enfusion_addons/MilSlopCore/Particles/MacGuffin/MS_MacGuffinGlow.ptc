@@ -1,0 +1,39 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef core {
+   ShapeType Point
+   MaxNum 1
+   BirthRate 10
+   Offset 0 0.24 0.02
+   LocalTransform 1
+   LodMin 0
+   LodMax 2
+   Material "{91B425EA62ED7DF2}Particles/_Materials/Glow_Flare.emat"
+   SizeMultiplier 0.1
+   SizeRND 0
+   RotMultiplier 0
+   BillboardingType Full
+   RandomAngle 1
+   Velocity 0
+   VelocityRND 0
+   WindInfluence 0
+   ParentVelRelToAir 0
+   GravityMultiply 0
+   GravityMultiplyRND 0
+   Lifetime 7200
+   LifetimeRND 0
+   Color {
+    0 1 0.86 0.45 1 1 0.86 0.45
+   }
+   Alpha {
+    0 1 1 1
+   }
+   Size {
+    0 1 1 1
+   }
+   EmittingTime 7200
+  }
+ }
+ CastShadow 0
+}

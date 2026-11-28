@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{EB1934A70D526CF8}Prefabs/ALT_Group.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

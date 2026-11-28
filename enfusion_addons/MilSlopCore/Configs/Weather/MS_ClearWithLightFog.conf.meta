@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

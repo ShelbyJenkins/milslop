@@ -1,0 +1,33 @@
+Vehicle : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et" {
+ ID "1A4F16AEB2CC9409"
+ components {
+  SCR_FuelManagerComponent "{5622A70CD78A9E2C}" {
+   FuelNodes {
+    SCR_FuelNode "{5622A70CD4036C5A}" {
+     m_fInitialFuelTankState 0
+    }
+   }
+  }
+ }
+ {
+  GenericEntity Montique_Mooring_AftPort {
+   ID "05181419BBD54E10"
+   components {
+    PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+     m_bStartTied 1
+     m_sSpawnPair "IslandedInAStreamOfStarsPierFront"
+    }
+   }
+  }
+  GenericEntity Montique_Mooring_SternPort {
+   ID "EE828E8238CB7D30"
+   components {
+    PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+     m_bStartTied 1
+     m_sSpawnPair "IslandedInAStreamOfStarsPierBack"
+     m_fMooredLength 1.25
+    }
+   }
+  }
+ }
+}

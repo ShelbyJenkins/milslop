@@ -1,0 +1,20 @@
+Vehicle : "{CFBAD3EDBC96D182}Prefabs/Vehicles/Helicopters/Mozzie/Mozzie_base.et" {
+ ID "57DA6675519A417B"
+ components {
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Mil Slop Mozzie"
+   }
+  }
+  SCR_UniversalInventoryStorageComponent "{698EB896A0C96E3C}" {
+   MultiSlots {
+    MultiSlotConfiguration "{698EB896A0C96E02}" {
+     SlotTemplate InventoryStorageSlot Bandages {
+      Prefab "{5CF3A5D12D554D7B}Prefabs/Weapons/Grenades/Mozzie_Grenade.et"
+     }
+     NumSlots 20
+    }
+   }
+  }
+ }
+}

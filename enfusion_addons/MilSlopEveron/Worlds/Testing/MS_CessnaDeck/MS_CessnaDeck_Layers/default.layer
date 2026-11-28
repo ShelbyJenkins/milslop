@@ -1,0 +1,81 @@
+SCR_BaseGameMode MS_CessnaDeckGameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ components {
+  OPZO_BodyIdentityComponent "{8FC4B78D51E2A6C9}" {
+   DefaultMenShare 101
+   DefaultWomenShare 100
+   UseProfileSettingsOverride 0
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{A96E2B047F3C581D}" {
+     Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+    }
+   }
+  }
+  SCR_TimeAndWeatherHandlerComponent "{ADE1A1DE5EA000A0}" {
+   m_iStartingHours 12
+   m_bUsePredefineStartingTimeAndWeather 1
+   m_aStartingWeatherAndTime {
+    SCR_TimeAndWeatherState "{ADE1A1DE5EA000A1}" {
+     m_sWeatherPresetName "Clear"
+     m_iStartingHour 12
+     m_iStartingMinutes 0
+    }
+   }
+   m_bRandomWeatherChanges 0
+  }
+ }
+ coords 2250 23 6900
+}
+SCR_FactionManager MS_CessnaDeckFactions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 2250 23 6900
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+Vehicle MS_Adelaide : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide.et" {
+ components {
+  CBM_DeckHierarchyBoatDriveComponent "{ADE1A1DE5EA00050}" {
+   m_fCruiseSpeed 9
+   m_fStartDelaySeconds 3
+   m_fAcceleration 0.4
+  }
+  CBM_HelmComponent "{ADE1A1DE00000110}" {
+   m_bPlayerHelm 0
+   m_bInfiniteFuel 1
+   m_fHandling 3
+  }
+  CBM_HullWaterEffectsComponent "{ADE1A1DE00000064}" {
+   m_bWakeEnabled 1
+   m_bFoamEnabled 1
+  }
+  CBM_EngineAirIntakePointComponent "{ADE1A1DEF4000100}" {
+   m_vOffset 12.403 20.841 -26.5197
+  }
+ }
+ coords 600 1.42 8000
+ {
+  GenericEntity MS_AdelaideTests : "{ADE1A1DE00000440}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide_Tests.et" {
+  }
+  GenericEntity MS_CessnaDeckSpawn : "{9F9A36669A7A4EEA}Prefabs/Spawning/CBM_HMASAdelaide_SpawnArea.et" {
+   coords 2 16.9591 -4.9261
+   angles 0 -90 -0.6113
+  }
+ }
+}
+SCR_LoadoutManager MS_CessnaDeckLoadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 2250 23 6900
+}
+Vehicle MS_CessnaDeckPlane : "{A82826AF4E9B7093}Prefabs/Vehicles/Cessna172/MS_Cessna172.et" {
+ coords 594 19.5 7934
+}
+GenericEntity MS_CessnaDeckSea : "{43D3EDF0599D456D}Prefabs/NS_SeaStateController.et" {
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_iInitialCode 0
+  }
+ }
+ coords 1026.058 919.445 9204.138
+}
+GenericEntity MS_CessnaDeckTest : "{ADE1A1DE5EA00091}Prefabs/Testing/MS_CessnaDeckTest.et" {
+ coords 600 25 8000
+}

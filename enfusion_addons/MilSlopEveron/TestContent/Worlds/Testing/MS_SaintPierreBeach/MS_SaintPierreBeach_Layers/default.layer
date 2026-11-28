@@ -1,0 +1,131 @@
+SCR_AIWorld MS_BeachAIWorld : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" {
+ coords 9800 20 1500
+}
+RadioManagerEntity MS_BeachRadioManager {
+ coords 9800 20 1500
+}
+SCR_BaseGameMode MS_BeachGameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ components {
+  OPZO_BodyIdentityComponent "{8FC4B78D51E2A6C9}" {
+   DefaultMenShare 101
+   DefaultWomenShare 100
+   UseProfileSettingsOverride 0
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{A96E2B047F3C581D}" {
+     Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+    }
+   }
+  }
+  SCR_TimeAndWeatherHandlerComponent "{ADE1A1DE5EA000A0}" {
+   m_iStartingHours 12
+   m_bUsePredefineStartingTimeAndWeather 1
+   m_aStartingWeatherAndTime {
+    SCR_TimeAndWeatherState "{ADE1A1DE5EA000A1}" {
+     m_sWeatherPresetName "Clear"
+     m_iStartingHour 12
+     m_iStartingMinutes 0
+    }
+   }
+   m_bRandomWeatherChanges 0
+  }
+ }
+ coords 9800 20 1500
+}
+SCR_FactionManager MS_BeachFactions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 9800 20 1500
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+SCR_LoadoutManager MS_BeachLoadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 9800 20 1500
+}
+GenericEntity MS_BeachSea : "{AD4A0FB939D24211}Prefabs/NS_SeaState_Independent.et" {
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_iInitialCode 3
+  }
+ }
+ coords 9800 20 1500
+}
+Vehicle MS_SaintPierreShip : "{93A67233B0154390}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_SaintPierreAdelaide.et" {
+ coords 11602.39 4.67 -346.509
+ angles 0 -42.418 0
+ {
+  MP_VehicleRouteEntity {
+   ID "6ADE0D8B6440B2AD"
+   components {
+    CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+     m_aEvents {
+      CBM_LowerAnchorRule "{6AB6AE77500DA934}" {
+       m_fStartTime 7.8
+      }
+      MP_FireRule "{6AB6AE7074DD5A44}" {
+       m_fStartTime 100000
+      }
+      MP_HealthRule "{6AB6AE71FA5801A0}" {
+       m_fStartTime 100000
+      }
+      CBM_HornRule "{6AB6AE73BC71E6B0}" {
+       m_fStartTime 100000
+      }
+      CBM_HornRule "{6AB6AE7CE001B01C}" {
+       m_fStartTime 100000
+      }
+      CBM_HornRule "{6AE139CE02CC7464}" {
+       m_fStartTime 100000
+      }
+     }
+     m_fDepartureTime 0
+    }
+   }
+  }
+ }
+}
+GenericEntity MS_BeachSpawn : "{9F9A36669A7A4EEA}Prefabs/Spawning/CBM_HMASAdelaide_SpawnArea.et" {
+ coords 9854.7 4.52 1554.9
+ angles 0 -126 0
+}
+MS_SaintPierreBeachTestEntity MS_SaintPierreBeachTest {
+ coords 9800 20 1500
+ m_iLanding 3
+ m_aLandings {
+  MS_SaintPierreLanding "{5CDD8A18911036BB}" {
+   m_sName "Arrival: first ground contact at 30 m/s"
+   m_vPosition 9928.03 0.82 1386.99
+   m_vYawPitchRoll -47.916 -0.031 0.13
+   m_fSpeed 30.1
+   m_fHullWater 0.09
+   m_fEngineWater 0.18
+  }
+  MS_SaintPierreLanding "{EAE884F8015819B8}" {
+   m_sName "8 m, never quite at rest"
+   m_vPosition 9854.79 3.21 1465.44
+   m_vYawPitchRoll -51.361 3.859 -3.07
+   m_fHullWater 0.27
+   m_fEngineWater 0.37
+  }
+  MS_SaintPierreLanding "{BCA019BDA88BE781}" {
+   m_sName "61 m, the most common"
+   m_vPosition 9812.06 8.04 1499.59
+   m_vYawPitchRoll -52.441 4.688 -5.041
+   m_fHullWater 0.18
+   m_fEngineWater 0.29
+  }
+  MS_SaintPierreLanding "{993DDA5E1BD1DE54}" {
+   m_sName "81 m"
+   m_vPosition 9799 10.4 1513.64
+   m_vYawPitchRoll -48.839 5.479 -4.454
+   m_fHullWater 0.18
+   m_fEngineWater 0.29
+  }
+  MS_SaintPierreLanding "{5C874972299A6B54}" {
+   m_sName "100 m, the farthest"
+   m_vPosition 9784.74 12.63 1525.86
+   m_vYawPitchRoll -48.8 6.19 -5.6
+   m_fHullWater 0.18
+   m_fEngineWater 0.29
+  }
+ }
+}

@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{BF0A4862D37E915C}Prefabs/Testing/MS_ContentWall.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

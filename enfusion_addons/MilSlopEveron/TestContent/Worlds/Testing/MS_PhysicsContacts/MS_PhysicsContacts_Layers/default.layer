@@ -1,0 +1,10 @@
+BaseGameMode ContactGameMode {
+ coords 128 1 128
+}
+MS_PhysicsContacts ContactTest {
+ coords 128 100 128
+ m_iContactBodies 1024
+ m_iRebuilds 50
+ m_iMeasureSeconds 10
+ m_rKinematic "{D12444DDC58A4A31}Prefabs/Testing/MS_ContactKinematic.et"
+}

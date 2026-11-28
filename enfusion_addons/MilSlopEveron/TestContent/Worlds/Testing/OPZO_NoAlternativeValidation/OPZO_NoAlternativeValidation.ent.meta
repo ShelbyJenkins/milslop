@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0B3A26F0855B42A7}Worlds/Testing/OPZO_NoAlternativeValidation/OPZO_NoAlternativeValidation.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass XBOX_ONE : PC {
+  }
+  ENTResourceClass XBOX_SERIES : PC {
+  }
+  ENTResourceClass PS4 : PC {
+  }
+  ENTResourceClass PS5 : PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

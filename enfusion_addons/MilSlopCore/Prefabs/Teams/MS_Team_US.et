@@ -1,0 +1,9 @@
+MS_TeamEntity : "{EF67A4DC32D04F97}Prefabs/Teams/MS_Team_Template.et" {
+ m_bEnabled 1
+ m_rNativeFactionConfig "{5EB46557DF2AA24F}Configs/Factions/US.conf"
+ m_rPlayerRadio "{73950FBA2D7DB5C5}Prefabs/Items/Equipment/Radios/Radio_ANPRC68.et"
+ m_sDisplayName "US"
+ m_DisplayColorOverride 0.11 0.25 0.42 1
+ m_sDisplayColorName "navy blue"
+ m_rSelectionSmokeEffect "{FA4380845F294C37}Particles/Teams/MS_TeamSelectionSmoke_US.ptc"
+}

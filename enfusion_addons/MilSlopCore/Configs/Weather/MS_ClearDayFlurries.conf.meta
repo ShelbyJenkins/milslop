@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{B381AEDBB19D4658}Configs/Weather/MS_ClearDayFlurries.conf"
+ Configurations {
+  CONFResourceClass PC {}
+  CONFResourceClass HEADLESS : PC {}
+ }
+}

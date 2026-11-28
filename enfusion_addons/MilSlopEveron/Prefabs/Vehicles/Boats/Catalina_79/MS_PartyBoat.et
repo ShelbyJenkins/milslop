@@ -1,0 +1,102 @@
+Vehicle : "{ADE1A1DE0000080E}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_Randomized.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  MS_PartyBoatComponent "{883DFE2B9900447B}" {
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    RegisteringComponentSlotInfo AIRadio {
+     Prefab "{5CF7B5FDD8064745}Prefabs/Vehicles/ModestAssets/ModestPartyRadio.et"
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Party Boat"
+   }
+  }
+  SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
+   CompartmentSlots {
+    CargoCompartmentSlot BowPort {
+     m_bCBMAlwaysShooting 0
+     m_bCBMAllowShooting 0
+    }
+    CargoCompartmentSlot BowStarboard {
+     m_bCBMAlwaysShooting 0
+     m_bCBMAllowShooting 0
+    }
+    CargoCompartmentSlot BowFront {
+     m_bCBMAlwaysShooting 0
+     m_bCBMAllowShooting 0
+    }
+   }
+  }
+ }
+ {
+  SCR_ChimeraCharacter BowPortWoman : "{6CB59E787B514A44}Prefabs/Characters/MS_PartyBoatGuest.et" {
+   ID "DFA2438858454740"
+   components {
+    MS_PartyBoatGuestComponent "{0ED9593BB1D9489A}" {
+     m_sSeat "BowPort"
+    }
+   }
+   coords -0.595 0.13 2.282
+   angles 11 0 0
+  }
+  SCR_ChimeraCharacter SternSunbathWoman : "{6CB59E787B514A44}Prefabs/Characters/MS_PartyBoatGuest.et" {
+   ID "4DA75629E657479E"
+   components {
+    MS_PartyBoatGuestComponent "{0ED9593BB1D9489A}" {
+     m_sSeat "SternSunbath"
+    }
+   }
+   coords 0 1.07 -3.15
+  }
+  SCR_ChimeraCharacter BowFrontWoman : "{6CB59E787B514A44}Prefabs/Characters/MS_PartyBoatGuest.et" {
+   ID "BE2B3DAE02644C60"
+   components {
+    MS_PartyBoatGuestComponent "{0ED9593BB1D9489A}" {
+     m_sSeat "BowFront"
+    }
+   }
+   coords -0.3631 0.13 3.0604
+   angles 180 0 0
+  }
+  SCR_ChimeraCharacter MiddlePortMan : "{6CB59E787B514A44}Prefabs/Characters/MS_PartyBoatGuest.et" {
+   ID "71D523E8118C46C1"
+   components {
+    MS_PartyBoatGuestComponent "{0ED9593BB1D9489A}" {
+     m_eGender MEN
+     m_sSeat "PortPassenger"
+    }
+   }
+   coords -0.728 0.13 0.175
+  }
+  SCR_ChimeraCharacter BowStarboardMan : "{6CB59E787B514A44}Prefabs/Characters/MS_PartyBoatGuest.et" {
+   ID "AB50C634C04F4F83"
+   components {
+    MS_PartyBoatGuestComponent "{0ED9593BB1D9489A}" {
+     m_eGender MEN
+     m_sSeat "BowStarboard"
+    }
+   }
+   coords 0.615 0.13 2.127
+   angles -18 0 0
+  }
+  SCR_ChimeraCharacter SternWoman : "{6CB59E787B514A44}Prefabs/Characters/MS_PartyBoatGuest.et" {
+   ID "98383A2A64DE4D1D"
+   coords -0.4 0.146 -1.15
+   angles 160 0 0
+  }
+  SCR_ChimeraCharacter SternMan : "{6CB59E787B514A44}Prefabs/Characters/MS_PartyBoatGuest.et" {
+   ID "216485A326A14047"
+   components {
+    MS_PartyBoatGuestComponent "{0ED9593BB1D9489A}" {
+     m_eGender MEN
+    }
+   }
+   coords 0.4 0.146 -1.15
+   angles -160 0 0
+  }
+ }
+}

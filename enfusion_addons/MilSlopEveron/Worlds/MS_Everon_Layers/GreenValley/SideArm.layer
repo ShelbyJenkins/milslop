@@ -1,0 +1,258 @@
+PolylineShapeEntity MS_GreenValleySideArmWater {
+ components {
+  Hierarchy "{6AB7E20000000002}" {
+  }
+ }
+ coords 0 0 0
+ Points {
+  ShapePoint "{6AB7E20000000101}" {
+   Position 8456.77 133.706 3448.82
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 2.05
+    }
+   }
+  }
+  ShapePoint "{6AB7E20000000102}" {
+   Position 8454.97 133.706 3445.22
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 3
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C40759}" {
+   Position 8453.63 133.706 3441.5
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 3
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C5DD3A}" {
+   Position 8452.73 133.706 3437.64
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 3.5
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C5A593}" {
+   Position 8451.35 133.706 3433.81
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 3
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C59982}" {
+   Position 8451.01 133.685 3429.8
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 3.5
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C57DD7}" {
+   Position 8450.38 133.685 3425.84
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 4
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C55698}" {
+   Position 8450.26 133.521 3421.81
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 4.5
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C54FBB}" {
+   Position 8450.57 133.229 3417.8
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 4.5
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C50D00}" {
+   Position 8450.89 132.948 3413.77
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 4.5
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C6CF37}" {
+   Position 8452.48 132.929 3410.1
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 5
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C6987D}" {
+   Position 8454.7 132.697 3406.74
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 5
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C678E1}" {
+   Position 8456.48 132.697 3403.12
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 4
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C65173}" {
+   Position 8458.68 132.697 3399.78
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 4
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C649AC}" {
+   Position 8461.09 132.697 3396.58
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 4.5
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C6205E}" {
+   Position 8463.5 132.648 3393.38
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 4
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C61A46}" {
+   Position 8465.73 132.648 3390.01
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 5
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C7E6E8}" {
+   Position 8468.59 132.648 3387.16
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 5.5
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C7DF79}" {
+   Position 8471.27 132.142 3384.18
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 5.5
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C7B526}" {
+   Position 8474.03 131.617 3381.28
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 5.5
+    }
+   }
+  }
+  ShapePoint "{6AB961F260C7ACE8}" {
+   Position 8476.903 131.093 3378.341
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 5.5
+    }
+   }
+  }
+ }
+ IsClosed 0
+ {
+  NS_RiverBankFitEntity MS_GreenValleySideArmFit {
+   coords 0 0 0
+   m_fSearchDistance 12
+   m_fTargetDepth 0.3
+   m_fMinWidth 2
+   m_bFitHeights 1
+  }
+  PolylineShapeEntity MS_GreenValleySideArmShape {
+   components {
+    Hierarchy "{6AB7E20000000001}" {
+    }
+   }
+   coords 0 0 0
+   Points {
+    ShapePoint "{6AB7E20000000011}" {
+     Position 8455.85 134.65 3449.15
+    }
+    ShapePoint "{6AB7E20000000012}" {
+     Position 8453.1 134.31 3441.5
+    }
+    ShapePoint "{6AB7E20000000013}" {
+     Position 8451.35 133.8 3430.7
+    }
+    ShapePoint "{6AB7E20000000014}" {
+     Position 8450.5 133.34 3421.95
+    }
+    ShapePoint "{6AB7E20000000015}" {
+     Position 8451.2 132.58 3412.95
+    }
+    ShapePoint "{6AB7E20000000017}" {
+     Position 8466.2 132.02 3390.2
+    }
+    ShapePoint "{6AB7E20000000018}" {
+     Position 8472.3 131.56 3383.4
+    }
+    ShapePoint "{6AB7E20000000019}" {
+     Position 8476.85 131.03 3378.75
+    }
+   }
+   IsClosed 0
+  }
+  RiverEntity MS_GreenValleySideArm {
+   Flags 0x403 0
+   GeneratorType GeneratorTypeRiver "{6AB7E20000000003}" {
+   }
+   Width 4
+   ReverseFlow 1
+   Material "{53A33317B1C9B8E0}Terrains/Common/Water/River/RiverSurface_01.emat"
+   GUID "6AB7E20000000004"
+   PhysicsLayer "Water"
+   MinDepth 1
+  }
+ }
+}
+NS_RiverMaskEntity MS_GreenValleySideArmMask : "{C681E38FB82946B0}Prefabs/NS_RiverMask.et" {
+ coords 8482.113 130.276 3374.04
+ m_sRiverGUID "572B18098435788F"
+ m_vOnTheRiver 8482.113 130.276 3374.04
+}

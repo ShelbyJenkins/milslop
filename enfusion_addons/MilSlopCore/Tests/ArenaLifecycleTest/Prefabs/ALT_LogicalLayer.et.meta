@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{AB4720C156D39E80}Prefabs/ALT_LogicalLayer.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

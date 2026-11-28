@@ -1,0 +1,7 @@
+MS_BotWalkAboardMarkerEntity {
+ components {
+  Hierarchy "{7F7EB7B33A4FF7C7}" {
+  }
+ }
+ m_bAuthoringEnabled 1
+}

@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{85C4691BA0F72E36}Prefabs/Authoring/MS_ArenaContent.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{82468C194B1F1716}Prefabs/Characters/Factions/Survivors/US/GreenBerets/Suppressed/MS_Survivor_Character_US_SF_Sharpshooter_S.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

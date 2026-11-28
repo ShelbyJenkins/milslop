@@ -1,0 +1,16 @@
+MS_RuntimeRootEntity : "{AAB5000000000007}Prefabs/Runtime/MS_EveronEnvironmentRuntime.et" {
+ {
+  SCR_BaseGameMode MS_GameMode : "{A4C8E2D71F6B9035}Prefabs/GameModes/GameMode_MilSlop_Scenario.et" {
+   ID "AAB5000000000001"
+   components {
+    OPZO_BodyIdentityComponent "{14335B798AF9452F}" {
+     Catalogs {
+      OPZO_BodyIdentityCatalogRegistration "{864D36D14DBE451F}" {
+       Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -197,7 +197,7 @@ vehicles streaming in; `SetColor(0)` clears an assignment.
 The base component stores color without changing materials. A vehicle's add-on
 can derive from it and override `ApplyColor(int packedColor)` to apply its
 own material bindings locally, restoring the original appearance at zero, as
-Everon's Cessna (`EnfusionMods/MilSlopEveron/docs/DEPENDENCY_COMPATIBILITY.md`)
+Everon's Cessna (`milslop/enfusion_addons/MilSlopEveron/docs/DEPENDENCY_COMPATIBILITY.md`)
 does. MotorPool pads need no vehicle-specific rules.
 
 ## Clearance box

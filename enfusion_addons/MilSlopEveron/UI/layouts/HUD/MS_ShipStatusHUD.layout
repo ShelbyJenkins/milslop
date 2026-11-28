@@ -1,0 +1,62 @@
+// A ship graphic either side of the race HUD's standings line. MS_ShipStatusComponent draws a ship
+// into each slot, scaled to the slot's height.
+FrameWidgetClass "{009077ECCF6F7B89}" {
+ Name "MS_ShipStatusHUD"
+ "Ignore Cursor" 1
+ {
+  SizeLayoutWidgetClass "{45DD82CCFC124716}" {
+   Name "Ship0"
+   Slot FrameWidgetSlot "{2E4AE48B36286089}" {
+    Anchor 0.5 0 0.5 0
+    PositionX -280
+    OffsetLeft -280
+    PositionY 23
+    OffsetTop 23
+    Alignment 1 0
+    SizeToContent 1
+   }
+   "Is Visible" 0
+   AllowWidthOverride 1
+   WidthOverride 168
+   AllowHeightOverride 1
+   HeightOverride 48
+   {
+    CanvasWidgetClass "{516487BC1D82B91F}" {
+     Name "ShipShape0"
+     Slot AlignableSlot "{539009D6CA55A2F7}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     SizeInUnits 168 48
+    }
+   }
+  }
+  SizeLayoutWidgetClass "{70F12600034E8E80}" {
+   Name "Ship1"
+   Slot FrameWidgetSlot "{9C63B5C61A7954D3}" {
+    Anchor 0.5 0 0.5 0
+    PositionX 280
+    OffsetLeft 280
+    PositionY 23
+    OffsetTop 23
+    Alignment 0 0
+    SizeToContent 1
+   }
+   "Is Visible" 0
+   AllowWidthOverride 1
+   WidthOverride 168
+   AllowHeightOverride 1
+   HeightOverride 48
+   {
+    CanvasWidgetClass "{D63E723F4318193A}" {
+     Name "ShipShape1"
+     Slot AlignableSlot "{F9FFBE42AC52B854}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     SizeInUnits 168 48
+    }
+   }
+  }
+ }
+}

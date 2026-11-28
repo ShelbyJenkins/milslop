@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6B91E4A19DA74AA3}Prefabs/Items/Equipment/Radios/MS_Radio_ANPRC68_Survivors.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

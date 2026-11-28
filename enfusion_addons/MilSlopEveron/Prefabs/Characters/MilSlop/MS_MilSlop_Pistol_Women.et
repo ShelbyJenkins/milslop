@@ -1,0 +1,17 @@
+SCR_ChimeraCharacter : "{93EC3CCD53B857E6}Prefabs/Characters/MilSlop/MS_MilSlop_Combat_Women.et" {
+ ID "520EC961A090B1EE"
+ components {
+  CharacterWeaponSlotComponent "{520EA1D2F659CFAB}" {
+   WeaponTemplate ""
+  }
+  SCR_InventoryStorageManagerComponent "{520EA1D2DB118DE5}" {
+   InitialInventoryItems {
+    ItemsInitConfigurationItem "{0390A03FA98AD60A}" {
+     PrefabsToSpawn {
+      "{E8F00BF730225B00}Prefabs/Weapons/Grenades/Grenade_M67.et" "{C643000000000003}Prefabs/Weapons/TW_Smoke_M18_ColorSelectable.et" "{C643000000000003}Prefabs/Weapons/TW_Smoke_M18_ColorSelectable.et" "{9C05543A503DB810}Prefabs/Weapons/Magazines/Magazine_44_Deagle44_8rnd_Ball.et" "{9C05543A503DB810}Prefabs/Weapons/Magazines/Magazine_44_Deagle44_8rnd_Ball.et"
+     }
+    }
+   }
+  }
+ }
+}

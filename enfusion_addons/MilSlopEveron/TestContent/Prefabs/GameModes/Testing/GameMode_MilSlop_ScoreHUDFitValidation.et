@@ -1,0 +1,21 @@
+// Visual-only game mode for the score-card fit fixture. The component creates
+// the production AL layout locally and feeds it deterministic synthetic rows.
+SCR_BaseGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  // OnePointZeroOne is an active dependency and requires exactly one ready
+  // identity service in every authoritative scenario, including UI fixtures.
+  OPZO_BodyIdentityComponent "{4A3D8418596A4B91}" {
+   DefaultMenShare 1
+   DefaultWomenShare 1
+   UseProfileSettingsOverride 0
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{E8C89B7A9A154FF3}" {
+     Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+    }
+   }
+  }
+  MS_ScoreHUDFitValidationComponent "{E445071D5BEF4771}" {
+   m_rScoreHUDLayout "{A17C9F0B2D4E6F81}UI/layouts/MS_MatchHUD.layout"
+  }
+ }
+}

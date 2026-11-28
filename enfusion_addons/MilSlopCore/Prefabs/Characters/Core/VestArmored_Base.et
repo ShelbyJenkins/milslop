@@ -1,0 +1,34 @@
+// Native armored-vest base override: add neutral per-instance tint support.
+// No color is authored here; ordinary factions retain their original appearance.
+// Survivors' character component colors only its equipped armor.
+GameEntity : "{93690AE7A4BAD926}Prefabs/Characters/Core/Vest_Base.et" {
+ ID "50D8C49B3558F152"
+ components {
+  ParametricMaterialInstanceComponent "{E7D14880B0A72900}" {
+   ApplyPropertiesWhenMeshChanged 1
+  }
+  ColliderHistoryComponent "{6132A72F89FE322A}" {
+  }
+  RigidBody "{5312D798AF7A9E28}" {
+   SimState None
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_ArmorDamageManagerComponent "{62D6849E44DF20AC}" {
+   "Additional hit zones" {
+    SCR_HitZone Armor {
+     HZDefault 1
+     MaxHealth 10000
+     DamageReduction 0
+     DamageThreshold 0
+     "Kinetic multiplier" 2
+    }
+   }
+   m_fPassedDamageScale 0.6
+  }
+  BaseLoadoutClothComponent "{5312D798A71DFBB1}" {
+   AreaType LoadoutArmoredVestSlotArea "{5A6ACB3232E440C7}" {
+   }
+  }
+ }
+}

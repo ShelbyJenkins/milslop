@@ -1,0 +1,18 @@
+// Every character gets the worn slot that carries a MacGuffin. Nothing else
+// fits it. The MacGuffin is hidden while worn; this position is where its
+// carried effect plays.
+SCR_ChimeraCharacter {
+ ID "520EC961A090B1EE"
+ components {
+  BaseLoadoutManagerComponent "{520EA1D2DB11821E}" {
+   Slots {
+    LoadoutSlotInfo MacGuffin {
+     PivotID "Spine5"
+     Offset 0 0.1 -0.32
+     AreaType MS_LoadoutMacGuffinArea "{2F8C584DFBF9EE16}" {
+     }
+    }
+   }
+  }
+ }
+}

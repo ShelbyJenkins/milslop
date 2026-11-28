@@ -1,0 +1,46 @@
+// Reusable Mil Slop scenario root. Add arenas and their concrete matchups.
+MS_ScenarioWorldRootEntity : "{359CCC46FC9444C1}Prefabs/Authoring/MS_WorldRoot.et" {
+ m_eScenarioReloadPolicy 1
+ m_iScenarioReloadMatches 10
+ m_bHealthLoggingEnabled 1
+ m_iHealthLogIntervalSeconds 10
+ m_eGlobalWeatherBehavior "Automatic weather"
+ m_aGlobalWeatherCandidates {
+  MS_MatchWeatherCandidate "{FBAE3DC1EEE54E2B}" {
+   m_rConfig "{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf"
+  }
+  MS_MatchWeatherCandidate "{B8F3E199C235407E}" {
+   m_rConfig "{B4F45051A2424601}Configs/Weather/MS_VanillaCloudy.conf"
+  }
+  MS_MatchWeatherCandidate "{87A5F48CDABA483B}" {
+   m_rConfig "{216F4BEB17304212}Configs/Weather/MS_VanillaOvercast.conf"
+  }
+  MS_MatchWeatherCandidate "{0CB967A213064F6E}" {
+   m_rConfig "{FD587AF8D15B4636}Configs/Weather/MS_VanillaRainy.conf"
+  }
+ }
+ m_aAllowedAutomaticPresets {
+  "{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf"
+  "{B4F45051A2424601}Configs/Weather/MS_VanillaCloudy.conf"
+  "{216F4BEB17304212}Configs/Weather/MS_VanillaOvercast.conf"
+  "{FD587AF8D15B4636}Configs/Weather/MS_VanillaRainy.conf"
+  "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+  "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+  "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+  "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+  "{5CB5FE49BDFE1C49}Configs/Weather/MS_OvercastWithLightRainAndFog.conf"
+  "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+  "{B381AEDBB19D4658}Configs/Weather/MS_ClearDayFlurries.conf"
+  "{6A1E9596236C4C38}Configs/Weather/MS_OvercastSnow.conf"
+  "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
+  "{244C47675482BC6E}Configs/Weather/MS_Thunderstorm.conf"
+  "{8EB4B25522A0E0E5}Configs/Weather/MS_Gale.conf"
+  "{C802CD24EBFD409C}Configs/Weather/MS_Blizzard.conf"
+ }
+ m_iMaximumPlayers 30
+ m_Sea MS_GlobalSeaSpec "{96DD7F844EB74984}" {
+  m_bSeaStates 0
+  m_eGlobalBehavior 1
+  m_iInitialState 1
+ }
+}

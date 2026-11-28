@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{058D4322019D42C9}Worlds/Testing/MS_WeatherAuthoring/MS_WeatherAuthoring.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

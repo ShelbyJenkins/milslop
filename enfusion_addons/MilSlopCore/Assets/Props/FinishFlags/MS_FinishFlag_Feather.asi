@@ -1,0 +1,8 @@
+AnimSetInstanceSource "{6A51987D3C29E481}" {
+ Template "{16F811888C68BE74}Assets/Props/Fabric/Workspace/flag.ast"
+ Lines {
+  AnimSetInstanceSource_Line "basic.state1.wawe" {
+   Resource "{6A51987D3C29E470}Assets/Props/FinishFlags/MS_FinishFlag_FeatherWave.anm"
+  }
+ }
+}

@@ -1,0 +1,30 @@
+// Existing US character, equipment and role; only faction identity and
+// random-variant routing and shared uniform tint belong to Survivors.
+SCR_ChimeraCharacter : "{27BF1FF235DD6036}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_LAT.et" {
+ ID "78109E594DDF8DE7"
+ components {
+  MS_UniformTintComponent "{E7D14880B0A72002}" {
+   m_Tint MS_UniformTintSettings "{E7D14880B0A72003}" : "{E7D14880B0A72001}Configs/Factions/MS_Survivors_UniformTint.conf" {
+   }
+  }
+  SCR_CharacterFactionAffiliationComponent "{520EC961FB0A2E90}" {
+   "faction affiliation" "SURVIVORS"
+  }
+  SCR_EditableCharacterComponent "{520EA1D2F659C85C}" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    m_sFaction "SURVIVORS"
+    m_aAuthoredLabels {
+     ENTITYTYPE_CHARACTER TRAIT_ARMORPIERCING
+    }
+   }
+   m_VariantData SCR_EditableEntityVariantData "{60F6B2B4BAE04806}" {
+    m_aVariants {
+     SCR_EditableEntityVariant "{60F6B2B4B9D3CC9B}" {
+      m_sVariantPrefab "{B3D2991C92F6E58A}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Rifleman_Variant_1.et"
+      m_bEnabled 0
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,6 @@
+MS_MacGuffinConfiguratorEntity : "{B879A009309A96FD}Prefabs/Authoring/MS_MacGuffinConfigurator.et" {
+ components {
+  AL_MacGuffinModifierComponent "{7B3D5E1A9C4F2086}" {
+  }
+ }
+}

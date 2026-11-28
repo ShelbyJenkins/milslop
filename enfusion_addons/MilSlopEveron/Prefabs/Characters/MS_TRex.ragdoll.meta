@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{178068A50019EF14}Prefabs/Characters/MS_TRex.ragdoll"
+ Configurations {
+  PhysicsRagdollResourceClass PC {
+  }
+  PhysicsRagdollResourceClass XBOX_ONE : PC {
+  }
+  PhysicsRagdollResourceClass XBOX_SERIES : PC {
+  }
+  PhysicsRagdollResourceClass PS4 : PC {
+  }
+  PhysicsRagdollResourceClass PS5 : PC {
+  }
+  PhysicsRagdollResourceClass HEADLESS : PC {
+  }
+ }
+}

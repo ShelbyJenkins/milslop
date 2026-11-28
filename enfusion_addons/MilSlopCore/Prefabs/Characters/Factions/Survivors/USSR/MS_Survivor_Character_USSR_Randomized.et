@@ -1,0 +1,59 @@
+// Existing USSR character, equipment and role; only faction identity and
+// random-variant routing and shared uniform tint belong to Survivors.
+SCR_ChimeraCharacter : "{7DE1CBA32A0225EB}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_Randomized.et" {
+ ID "C40F4257229344CB"
+ components {
+  MS_UniformTintComponent "{E7D14880B0A72002}" {
+   m_Tint MS_UniformTintSettings "{E7D14880B0A72003}" : "{E7D14880B0A72001}Configs/Factions/MS_Survivors_UniformTint.conf" {
+   }
+  }
+  SCR_CharacterFactionAffiliationComponent "{520EC9618276DF23}" {
+   "faction affiliation" "SURVIVORS"
+  }
+  SCR_EditableCharacterComponent "{520EA1D2F659C85C}" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    m_sFaction "SURVIVORS"
+    m_aAuthoredLabels {
+     TRAIT_RANDOMIZED GROUPSIZE_SMALL ENTITYTYPE_CHARACTER
+    }
+   }
+   m_VariantData SCR_EditableEntityVariantData "{60F6DBAB8E75956A}" {
+    m_aVariants {
+     SCR_EditableEntityVariant "{60F6DBAB8EE5B0FE}" {
+      m_sVariantPrefab "{98EC4F5C83C601DE}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Rifleman.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBAB8EC517D2}" {
+      m_sVariantPrefab "{9696CE25DA597E98}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Rifleman_Variant_1.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBAB8EB8BA8D}" {
+      m_sVariantPrefab "{E2BC335FF6195299}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_GL.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBAB8EAB0186}" {
+      m_sVariantPrefab "{49CA92067DCFA184}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_AAT.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBAB8E8066D0}" {
+      m_sVariantPrefab "{86668B357F878B4F}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_AMG.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBAB8D717406}" {
+      m_sVariantPrefab "{2B0A52B06C2E1B05}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_AR.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBAB8D65048B}" {
+      m_sVariantPrefab "{8F9DFE7E7C13A75B}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_AT.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBABD1BA5EEA}" {
+      m_sVariantPrefab "{1B5E0C438EFCF634}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Medic.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBABD194D625}" {
+      m_sVariantPrefab "{67F1B42A6EFF4B18}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_MG.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBABD18AED51}" {
+      m_sVariantPrefab "{30678BA3B2507D87}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_RTO.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBABD0571D82}" {
+      m_sVariantPrefab "{DFFDF7F1DC223AE0}Prefabs/Characters/Factions/Survivors/USSR/MS_Survivor_Character_USSR_Sharpshooter.et"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,15 @@
+GameProject {
+ ID "MilSlopTestContent"
+ GUID "64F1C87A11DAC001"
+ TITLE "Mil Slop Test Content"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "2B1C8E0B26D77770"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

@@ -1,0 +1,38 @@
+SCR_BaseGameMode OPZO_NoAlternativeGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  OPZO_TestBodyIdentityComponent "{4B880EAF182C47409A91975BBC30B773}" {
+   DefaultMenShare 0
+   DefaultWomenShare 1
+   UseProfileSettingsOverride 0
+   ProfileSettingsPath "$profile:OnePointZeroOne/testing/body-identity-settings-no-alternative.json"
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{F1BE45E25BD24DE5}" {
+     Catalog "{8D5D8F6BE04A4A93}Configs/OPZO_BodyIdentityNoAlternativeCatalog.conf"
+    }
+   }
+  }
+  OPZO_NoAlternativeValidationComponent "{D394EB120730419F80788938571EB298}" {
+  }
+ }
+ coords 128 2 128
+}
+SCR_FactionManager OPZO_NoAlternativeFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{9E5671776E1A4C6A83C6A3E42418529D}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+ coords 128 2 128
+}
+SCR_LoadoutManager OPZO_NoAlternativeLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}
+SCR_SpawnPoint OPZO_NoAlternativeSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1 132
+}
+$grp SCR_ChimeraCharacter : "{37578B1666981FCE}Prefabs/Characters/Core/Character_Base.et" {
+ OPZO_NoAlternativeCharacter_Primary {
+  coords 127 1 128
+  angles 0 180 0
+ }
+}

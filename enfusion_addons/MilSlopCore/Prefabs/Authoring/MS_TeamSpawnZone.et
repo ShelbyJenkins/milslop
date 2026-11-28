@@ -1,0 +1,13 @@
+// Spawn polygon for one team. Drop it beneath a team whose Spawn Mode is
+// Authored Zones and draw it with the Vector Tool (V); the prefab ships no
+// points, so the instance owns every point. It belongs to the nearest
+// team above it; nothing else associates it.
+MS_TeamSpawnZoneEntity {
+ components {
+  Hierarchy "{7DFFFD595209EE10}" {
+  }
+ }
+ m_bEnabled 1
+ IsClosed 1
+ LineColor 255 190 80 255
+}

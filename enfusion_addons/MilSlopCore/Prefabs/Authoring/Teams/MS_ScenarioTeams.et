@@ -1,0 +1,31 @@
+// scenario registers team factions and one hostile FFA affiliation pool.
+// Factions is generated from the linked team definitions; edit the team
+// children and let the Workbench configurator synchronize this array.
+MS_FactionConfiguratorEntity : "{524A1DBDA3DB4BCD}Prefabs/Authoring/Teams/MS_FactionConfigurator.et" {
+ Factions {
+  MS_FactionDefinition "{11B06AFE1BB941D4}" : "{66474B75592EF840}Configs/Factions/MS_MilSlop.conf" {
+  }
+  MS_FactionDefinition "{AFA1000000000004}" : "{AFA1000000000001}Configs/Factions/MS_FreeForAll.conf" {
+  }
+  MS_FactionDefinition "{08516661C6C24020}" : "{5EB46557DF2AA24F}Configs/Factions/US.conf" {
+  }
+  MS_FactionDefinition "{C859FE9755854E45}" : "{09727032415AC39B}Configs/Factions/USSR.conf" {
+  }
+  MS_FactionDefinition "{D308698D01914265}" : "{8053DB656DD18B14}Configs/Factions/FIA.conf" {
+  }
+  MS_FactionDefinition "{7FC340B9001646D0}" : "{F41C313D886C5F86}Configs/Factions/MS_Survivors.conf" {
+  }
+ }
+ {
+  MS_TeamEntity FreeForAll : "{AFA1000000000002}Prefabs/Teams/MS_Team_FreeForAll.et" {
+  }
+  MS_TeamEntity US : "{F0732E15BABF4F6D}Prefabs/Teams/MS_Team_US.et" {
+  }
+  MS_TeamEntity USSR : "{CA9E25F03C314F84}Prefabs/Teams/MS_Team_USSR.et" {
+  }
+  MS_TeamEntity FIA : "{B1ABD9C1AE3D4294}Prefabs/Teams/MS_Team_FIA.et" {
+  }
+  MS_TeamEntity Survivors : "{2E4D7AFA0281EA98}Prefabs/Teams/MS_Team_Survivors.et" {
+  }
+ }
+}

@@ -1,0 +1,61 @@
+FrameWidgetClass "{6CEE1CC87B404C7F}" {
+ Name "MS_SurvivorResultsRoot"
+ "Ignore Cursor" 1
+ Clipping False
+ components {
+  MS_ScreenTextComponent "{43CCF534215A44B6}" {
+   m_fDurationSeconds 5
+   m_fFadeOutSeconds 0
+  }
+ }
+ {
+  SizeLayoutWidgetClass "{5B868420AB4747A8}" {
+   Name "MessageSize"
+   Slot FrameWidgetSlot "{953FB7A851924224}" {
+    Anchor 0.5 0.5 0.5 0.5
+    Alignment 0.5 0.5
+    SizeToContent 1
+   }
+   AllowWidthOverride 1
+   WidthOverride 1000
+   AllowHeightOverride 1
+   HeightOverride 540
+   {
+    ScaleWidgetClass "{59E0472455D245ED}" {
+     Name "MessageScale"
+     components {
+      MS_ScreenTextAnimationComponent "{D89DD7EA3EA14EAB}" {
+       m_fDelaySeconds 0
+       m_eEntrance POP
+       m_fEntranceSeconds 2
+       m_fPopScale 2
+      }
+     }
+     Slot AlignableSlot "{6AA2A24DED3049F8}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     Clipping False
+     "Scale Mode" "User defined"
+     {
+      TextWidgetClass "{28A223D61B0244B9}" {
+       Name "MessageText"
+       Slot AlignableSlot "{637125F1D453468E}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+       }
+       Text "WINNING TEAMS\nUS\nUSSR\nFIA"
+       "Font Size" 40
+       "Horizontal Alignment" Center
+       "Vertical Alignment" Center
+       Color 1 1 1 1
+       FontProperties FontProperties "{DC4FD8B3186540A5}" {
+        Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

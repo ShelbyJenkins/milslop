@@ -1,0 +1,9 @@
+// Optional roster team. Native orange contrasts with the navy uniform tint.
+MS_TeamEntity : "{EF67A4DC32D04F97}Prefabs/Teams/MS_Team_Template.et" {
+ m_bEnabled 1
+ m_rNativeFactionConfig "{F41C313D886C5F86}Configs/Factions/MS_Survivors.conf"
+ m_rPlayerRadio "{6B91E4A19DA74AA3}Prefabs/Items/Equipment/Radios/MS_Radio_ANPRC68_Survivors.et"
+ m_sDisplayName "Survivors"
+ m_sDisplayColorName "orange"
+ m_rSelectionSmokeEffect "{3A4B362F8C69406C}Particles/Teams/MS_TeamSelectionSmoke_Survivors.ptc"
+}

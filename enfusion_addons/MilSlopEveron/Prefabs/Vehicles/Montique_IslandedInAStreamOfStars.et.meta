@@ -1,0 +1,4 @@
+MetaFileClass {
+ Name "{C47A90F9AB8D67E1}Prefabs/Vehicles/Montique_IslandedInAStreamOfStars.et"
+ Configurations { EntityTemplateResourceClass PC {} EntityTemplateResourceClass HEADLESS : PC {} }
+}

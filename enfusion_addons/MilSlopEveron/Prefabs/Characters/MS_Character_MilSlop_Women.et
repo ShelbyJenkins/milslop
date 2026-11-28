@@ -1,0 +1,46 @@
+SCR_ChimeraCharacter : "{C5C8EF4EB0335AE0}Prefabs/Characters/MS_Character_MilSlop.et" {
+ ID "520EC961A090B1EE"
+ components {
+  SCR_CharacterIdentityComponent "{5584CBC63E092DBC}" {
+   Identity Identity "{5584CBC6363C648B}" {
+    VisualIdentity VisualIdentity "{56E6D9456009D1C4}" {
+     Head "{96A45241F33F5918}Prefabs/Characters/Heads/OPZO_Head_Natasha.et"
+     Body "{E816AED461F45835}Prefabs/Characters/Basebody/OPZO_Basebody_Natasha_SwimsuitBlack.et"
+    }
+   }
+  }
+  BaseLoadoutManagerComponent "{520EA1D2DB11821E}" {
+   Slots {
+    LoadoutSlotInfo Hat {
+     AutoTransform 0
+     Enabled 0
+    }
+    LoadoutSlotInfo Jacket {
+     AutoTransform 1
+     Enabled 1
+     Prefab "{2C602FAA820D5C7B}Prefabs/Characters/Uniforms/MS_BomberJacket_Natasha.et"
+    }
+    LoadoutSlotInfo Pants {
+     AutoTransform 1
+     Enabled 1
+     Prefab "{A2163001B5CE587F}Prefabs/Characters/Uniforms/MS_CargoSkirt_Natasha.et"
+    }
+    SCR_FeetLoadoutSlotInfo Boots {
+     AutoTransform 0
+     Enabled 0
+     Prefab ""
+    }
+   }
+  }
+  SCR_InventoryStorageManagerComponent "{520EA1D2DB118DE5}" {
+   InitialInventoryItems {
+    ItemsInitConfigurationItem "{4376FAC5E8596A1F}" {
+     TargetStorage "Pants/MS_CargoSkirt_Natasha.et"
+     PrefabsToSpawn {
+      "{C643000000000003}Prefabs/Weapons/TW_Smoke_M18_ColorSelectable.et" "{C643000000000037}Prefabs/Weapons/TW_Flare_M127A1_ColorSelectable.et"
+     }
+    }
+   }
+  }
+ }
+}

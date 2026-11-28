@@ -1,0 +1,9 @@
+GenericEntity {
+ components {
+  Hierarchy "{D9F2CD19C4B3427A}" {
+  }
+  AL_ShipSpawnLossModifierComponent "{84756F58B6A4499A}" {
+   m_bEnabled 1
+  }
+ }
+}

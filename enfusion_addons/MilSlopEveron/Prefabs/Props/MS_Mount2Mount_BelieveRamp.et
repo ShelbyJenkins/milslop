@@ -1,0 +1,57 @@
+SCR_DestructibleBuildingEntity : "{2D0A93C80A6A5C5D}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_02/PierWooden_02_bridge.et" {
+ ID "F0DBA538AC2A0552"
+ {
+  GenericEntity Text_DO : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+   ID "CB1ABE150000BE21"
+   components {
+    ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+     m_sText "DO"
+     m_Color 1 1 1 1
+     m_fWidth 3.2
+     m_fHeight 2.4
+    }
+   }
+   coords -0.015 3.006 -17
+   angles -90 0 0
+  }
+  GenericEntity Text_YOU : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+   ID "CB1ABE150000BE22"
+   components {
+    ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+     m_sText "YOU"
+     m_Color 1 1 1 1
+     m_fWidth 4.5
+     m_fHeight 2.4
+    }
+   }
+   coords -0.015 3.006 -6.5
+   angles -90 0 0
+  }
+  GenericEntity Text_BELIEVE : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+   ID "CB1ABE150000BE23"
+   components {
+    ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+     m_sText "E\nV\nE\nI\nL\nE\nB"
+     m_Color 1 1 1 1
+     m_fWidth 2
+     m_fHeight 21
+    }
+   }
+   coords -0.015 3.006 8.5
+   angles -90 0 0
+  }
+  GenericEntity Text_QuestionMark : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+   ID "CB1ABE150000BE24"
+   components {
+    ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+     m_sText "?"
+     m_Color 1 1 1 1
+     m_fWidth 1.6
+     m_fHeight 2.4
+    }
+   }
+   coords -0.015 3.006 23.3
+   angles -90 0 0
+  }
+ }
+}

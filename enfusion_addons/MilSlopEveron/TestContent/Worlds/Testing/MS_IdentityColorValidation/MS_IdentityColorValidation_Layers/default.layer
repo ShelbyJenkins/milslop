@@ -1,0 +1,22 @@
+SCR_BaseGameMode MS_IdentityColorValidationGameMode : "{C648000000000001}Prefabs/GameModes/Testing/GameMode_MilSlop_IdentityColorValidation.et" {
+ coords 128 2 128
+}
+SCR_FactionManager MS_IdentityColorValidationFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{C648000000000020}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+ coords 128 2 128
+}
+SCR_LoadoutManager MS_IdentityColorValidationLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}
+SCR_SpawnPoint MS_IdentityColorValidationSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1 132
+}
+MS_ScenarioWorldRootEntity MS_IdentityColorValidationWorldRoot {
+ coords 128 2 124
+ m_sWorldId "identity-color-validation"
+ m_iMaximumPlayers 1
+}

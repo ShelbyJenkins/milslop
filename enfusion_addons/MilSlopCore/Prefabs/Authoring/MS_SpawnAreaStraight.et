@@ -1,0 +1,8 @@
+// Spawn bounds only. Author a closed polygon beneath MS_ArenaEntityStraight.
+MS_SpawnAreaStraightEntity {
+ components {
+  Hierarchy "{B8589CA1F02C4FE9}" { }
+ }
+ IsClosed 1
+ LineColor 120 220 110 255
+}

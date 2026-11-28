@@ -1,0 +1,11 @@
+SCR_BaseGameMode : "{0F307326459A1395}Prefabs/MP/Modes/GameMode_Base.et" {
+ ID "16A033EA519A45E08FEBA7DFA56E8913"
+ components {
+  OPZO_BodyIdentityComponent "{1D688CEE67F44865B25D4FDC6DB1D61A}" {
+   DefaultMenShare 101
+   DefaultWomenShare 100
+   UseProfileSettingsOverride 1
+   ProfileSettingsPath "$profile:OnePointZeroOne/body-identity-settings.json"
+  }
+ }
+}

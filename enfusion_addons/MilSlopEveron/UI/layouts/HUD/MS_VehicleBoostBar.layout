@@ -1,0 +1,86 @@
+FrameWidgetClass {
+ Name "rootFrame"
+ Slot FrameWidgetSlot "{A37BB23DDB221D36}" {
+  Anchor 1 1 1 1
+  PositionX -8
+  OffsetLeft -8
+  PositionY -10
+  OffsetTop -10
+  SizeX 1920
+  OffsetRight -1912
+  SizeY 1080
+  OffsetBottom -1070
+  Alignment 1 1
+ }
+ {
+  VerticalLayoutWidgetClass "{2E9493D06FB31EFE}" {
+   Name "BoostPanel"
+   Slot FrameWidgetSlot "{8FA5560CD4BE2F19}" {
+    Anchor 1 1 1 1
+    OffsetLeft 0
+    OffsetTop 0
+    OffsetRight -100
+    OffsetBottom -30
+    Alignment 1 1
+    SizeToContent 1
+   }
+   {
+    SizeLayoutWidgetClass "{8C5365F5F2209CC3}" {
+     Name "VehicleBoostBar"
+     Slot LayoutSlot "{3E7454632D005253}" {
+      HorizontalAlign 1
+      Padding 0 10 10 0
+     }
+     "Ignore Cursor" 1
+     AllowWidthOverride 1
+     WidthOverride 220
+     AllowHeightOverride 1
+     HeightOverride 12
+     {
+      OverlayWidgetClass "{A8CBC79716ABA3A6}" {
+       Name "BoostBarOutline"
+       Slot AlignableSlot "{22E12AB7F1E60B60}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+       }
+       {
+        PanelWidgetClass "{A765F91A5ACA1DDC}" {
+         Name "Outline"
+         Slot OverlayWidgetSlot "{F7CD11078EDCD089}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         Color 1 1 1 0.7
+         style full
+        }
+        PanelWidgetClass "{258A9C182ACCAB25}" {
+         Name "Background"
+         Slot OverlayWidgetSlot "{513FE953D1AB8D65}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+          Padding 1 1 1 1
+         }
+         Color 0 0 0 0.7
+         style full
+        }
+        ProgressBarWidgetClass "{AF01B0C1D170D5A1}" {
+         Name "BoostCharge"
+         Slot OverlayWidgetSlot "{C3A1E6F2D09B4475}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+          Padding 3 3 3 3
+         }
+         Color 1 1 1 0.7
+         style Simple
+         "no focus" 1
+         Maximum 1
+         Current 1
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

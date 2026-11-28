@@ -1,0 +1,61 @@
+FrameWidgetClass "{14CE3AA25E0B47F9}" {
+ Name "MS_ScreenTextRoot"
+ "Ignore Cursor" 1
+ Clipping False
+ components {
+  MS_ScreenTextComponent "{9DE05922438745BB}" {
+   m_fDurationSeconds 5
+   m_fFadeOutSeconds 0
+  }
+ }
+ {
+  SizeLayoutWidgetClass "{A17C9F0B2D4E6FAD}" {
+   Name "MessageSize"
+   Slot FrameWidgetSlot "{A17C9F0B2D4E6FAE}" {
+    Anchor 0.5 0.25 0.5 0.25
+    Alignment 0.5 0.5
+    SizeToContent 1
+   }
+   AllowWidthOverride 1
+   WidthOverride 720
+   AllowHeightOverride 1
+   HeightOverride 180
+   {
+    ScaleWidgetClass "{6A4CC86FE0044179}" {
+     Name "MessageScale"
+     components {
+      MS_ScreenTextAnimationComponent "{5F722A0F226949BD}" {
+       m_fDelaySeconds 0
+       m_eEntrance POP
+       m_fEntranceSeconds 2
+       m_fPopScale 2
+      }
+     }
+     Slot AlignableSlot "{0AA621B22AE5417B}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     Clipping False
+     "Scale Mode" "User defined"
+     {
+      TextWidgetClass "{A17C9F0B2D4E6FAF}" {
+       Name "MessageText"
+       Slot AlignableSlot "{A17C9F0B2D4E6FB0}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+       }
+       Text "YOUR TEXT"
+       "Font Size" 60
+       "Horizontal Alignment" Center
+       "Vertical Alignment" Center
+       Color 1 1 1 1
+       FontProperties FontProperties "{A17C9F0B2D4E6FB1}" {
+        Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

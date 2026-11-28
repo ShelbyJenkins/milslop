@@ -1,0 +1,8 @@
+GenericEntity {
+ components {
+  Hierarchy "{9E4A2B6C8D1F4735}" {
+  }
+  MS_RacePursuerModifierComponent "{3F7B1D9E5A2C4086}" {
+  }
+ }
+}

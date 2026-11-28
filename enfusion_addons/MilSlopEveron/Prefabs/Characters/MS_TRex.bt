@@ -1,0 +1,79 @@
+BehaviorTree {
+ Name "Prefabs/Characters/MS_TRex.bt"
+ Nodes {
+  RootNode Root {
+   Name "Root"
+   EditorPos 0 0
+   Nodes {
+    Selector Selector {
+     Name "Selector"
+     EditorPos 0 160
+     Nodes {
+      Sequence Sequence {
+       Name "Follow waypoint"
+       EditorPos -320 320
+       Nodes {
+        Bacon_622120A5448725E3_AITryGetWaypoint "Bacon_622120 A5448725 E3_AI Try Get Waypoint" {
+         Name "Bacon_622120 A5448725 E3_AI Try Get Waypoint"
+         EditorPos -640 480
+         OutPorts {
+          SingleOutputPortContainer SingleOutputPortContainer {
+           Port 0
+           PortName "OutWaypointEntity"
+          }
+          SingleOutputPortContainer SingleOutputPortContainer {
+           Port -1
+           PortName "OutWaypointPos"
+          }
+         }
+        }
+        AITaskCharacterSetMovementSpeed "Character Set Movement Speed" {
+         Name "Character Set Movement Speed"
+         EditorPos -320 480
+         "Movement speed" RUN
+        }
+        Parallel Parallel {
+         Name "Parallel"
+         EditorPos 0 480
+         Nodes {
+          AITaskMoveToEntity "Move To Entity" {
+           Name "Move To Entity"
+           EditorPos -160 640
+           InEntity 1
+          }
+          RunBT RunBT {
+           Name "RunBT speak"
+           EditorPos 160 640
+           BehaviorTree "{AE29BCDE31D42976}622120A5448725E3/AI/BehaviorTrees/Speak.bt"
+          }
+         }
+        }
+       }
+      }
+      RunBT RunBT {
+       Name "RunBT Bacon Zombies"
+       EditorPos 320 320
+       BehaviorTree "{480A01B2DFD2B5E2}622120A5448725E3/AI/BehaviorTrees/InfectedCharacterRoot.bt"
+      }
+     }
+    }
+   }
+  }
+ }
+ Variables {
+  BtVariableEntity waypoint {
+   Flags 0
+   Desc "AIWaypoint"
+  }
+ }
+ VariablesRefs {
+  VariableReference waypoint {
+   VariableType 0
+   EditorPos -640 640
+  }
+  VariableReference waypoint {
+   VariableType 0
+   EditorPos -160 800
+  }
+ }
+}

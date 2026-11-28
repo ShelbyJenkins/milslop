@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{E2EDC89AD3EF533E}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_AC_Grenadier.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

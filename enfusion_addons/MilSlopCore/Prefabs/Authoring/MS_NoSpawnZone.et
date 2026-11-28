@@ -1,0 +1,12 @@
+// Exclusion polygon for one matchup. Drop it beneath the matchup and draw it
+// with the Vector Tool (V). It blocks every spawn route until its Mode says
+// otherwise, and it belongs to the nearest matchup above it.
+MS_NoSpawnZoneEntity {
+ components {
+  Hierarchy "{C350D4F5E5801F25}" {
+  }
+ }
+ IsClosed 1
+ LineColor 255 215 40 255
+ m_eMode BLOCK_ALL_SPAWNS
+}

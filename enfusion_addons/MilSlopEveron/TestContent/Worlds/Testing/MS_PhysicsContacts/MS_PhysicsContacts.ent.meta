@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{583FB69E39654A43}Worlds/Testing/MS_PhysicsContacts/MS_PhysicsContacts.ent"
+ Configurations {
+  ENTResourceClass PC {}
+  ENTResourceClass HEADLESS : PC {}
+ }
+}

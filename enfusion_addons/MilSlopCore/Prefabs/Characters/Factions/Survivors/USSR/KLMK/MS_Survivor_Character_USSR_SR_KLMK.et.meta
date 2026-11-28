@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{70B29F7DFF99447F}Prefabs/Characters/Factions/Survivors/USSR/KLMK/MS_Survivor_Character_USSR_SR_KLMK.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

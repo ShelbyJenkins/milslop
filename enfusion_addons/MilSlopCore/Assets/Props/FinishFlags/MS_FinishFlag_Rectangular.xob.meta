@@ -1,0 +1,32 @@
+MetaFileClass {
+ Name "{6A51987D3C29E410}Assets/Props/FinishFlags/MS_FinishFlag_Rectangular.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6A51987D3C29E411}" {
+     SourceMaterial "MS_FinishFlag_Metal"
+     AssignedMaterial "{E33455E0FB93DC40}Assets/Props/FinishFlags/Data/MS_FinishFlag_Metal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam MS_FinishFlag_Rectangular {
+    }
+   }
+   Common TXOCommonClass "{6A51987D3C29E413}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

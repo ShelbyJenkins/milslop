@@ -1,0 +1,7 @@
+GenericEntity : "{0CF54B9A85D8E0D4}Prefabs/Items/Equipment/Binoculars/Binoculars_M22/Binoculars_M22.et" {
+ ID "508AB2013EEE1E00"
+ components {
+  MS_BinocularsComponent "{5D0CB09DD1352E43}" {
+  }
+ }
+}

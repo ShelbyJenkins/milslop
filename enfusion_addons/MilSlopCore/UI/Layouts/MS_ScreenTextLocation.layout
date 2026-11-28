@@ -1,0 +1,80 @@
+FrameWidgetClass "{6A836C08D6E44033}" {
+ Name "MS_ScreenTextLocationRoot"
+ "Ignore Cursor" 1
+ components {
+  MS_ScreenTextComponent "{FBE6736B519341F7}" {
+   m_fDurationSeconds 7
+   m_fFadeOutSeconds 1.5
+  }
+ }
+ {
+  SizeLayoutWidgetClass "{E76822E3808D47D8}" {
+   Name "LocationSize"
+   Slot FrameWidgetSlot "{CD2FF911D9354F89}" {
+    Anchor 1 0.825 1 0.825
+    PositionX -8
+    OffsetLeft -8
+    Alignment 1 1
+    SizeToContent 1
+   }
+   AllowWidthOverride 1
+   WidthOverride 460
+   {
+    VerticalLayoutWidgetClass "{E4E9DFE13C554F57}" {
+     Name "LocationText"
+     Slot AlignableSlot "{46014EDB80C8473C}" {
+      HorizontalAlign 3
+     }
+     components {
+      MS_ScreenTextAnimationComponent "{F7F834F0892B437A}" {
+       m_fDelaySeconds 2
+       m_eEntrance FADE
+       m_fEntranceSeconds 1.5
+      }
+     }
+     {
+      TextWidgetClass "{80C1E307539949B2}" {
+       Name "LocationName"
+       Slot LayoutSlot "{3CD006DE0BCC4277}" {
+        HorizontalAlign 3
+        Padding 0 0 0 4
+       }
+       Text "Saint-Pierre"
+       "Font Size" 30
+       "Horizontal Alignment" Right
+       "Vertical Alignment" Center
+       Wrap 1
+       Color 1 1 1 1
+       FontProperties FontProperties "{C4186583D48B4061}" {
+        Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+        ShadowSize 5
+        ShadowColor 0 0 0 1
+        ShadowOffset 0 2
+        ShadowOpacity 0.9
+       }
+      }
+      TextWidgetClass "{28F40C8E7EF44264}" {
+       Name "LocationDetails"
+       Slot LayoutSlot "{734BC930B62C43BF}" {
+        HorizontalAlign 3
+       }
+       Text "047 062\n15:30  1989-06-12"
+       "Font Size" 22
+       "Horizontal Alignment" Right
+       "Vertical Alignment" Center
+       Color 1 1 1 1
+       FontProperties FontProperties "{8D08C0B2739C4E2B}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+        ShadowSize 5
+        ShadowColor 0 0 0 1
+        ShadowOffset 0 2
+        ShadowOpacity 0.9
+       }
+       "Line Spacing" 26
+      }
+     }
+    }
+   }
+  }
+ }
+}

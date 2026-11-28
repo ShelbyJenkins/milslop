@@ -1,0 +1,104 @@
+GenericEntity : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+ ID "62AAC4C2CA4DE2C6"
+ components {
+  ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+   m_iSurfaceMode 1
+   m_fProjectionDepth 0.6
+   m_iDetail 1
+   m_sText ""
+   m_sHexColor "#F7F7F2"
+   m_fPaintGrain 0.22
+   m_fOverspray 0.14
+   m_fWidth 1.6
+   m_fHeight 2.07
+  }
+  Hierarchy "{33ACDB8C11764D16}" {
+   AutoTransform 1
+  }
+ }
+ angles -90 0 0
+ {
+  GenericEntity Prefix : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+   ID "0B0160C4496D8277"
+   components {
+    ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+     m_iSurfaceMode 1
+     m_fProjectionDepth 0.6
+     m_iDetail 0
+     m_sText "█▀▀ █▀█\n█   █▀▀\n▀▀▀ ▀  "
+     m_sHexColor "#F7F7F2"
+     m_fPaintGrain 0.24
+     m_fOverspray 0.14
+     m_fWidth 1.873
+     m_fHeight 1.56
+    }
+    Hierarchy "{33ACDB8C11764D16}" {
+     AutoTransform 1
+    }
+   }
+   coords -2.86 -0.1 0
+  }
+  GenericEntity RedFrame : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+   ID "A5B4BE36FA5C0DFE"
+   components {
+    ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+     m_iSurfaceMode 1
+     m_fProjectionDepth 0.6
+     m_iDetail 0
+     m_sText "▀▄"
+     m_sHexColor "#D71920"
+     m_fPaintGrain 0.38
+     m_fOverspray 0.18
+     m_fWidth 5.91
+     m_fHeight 0.885
+     m_bRepeat 1
+    }
+    Hierarchy "{33ACDB8C11764D16}" {
+     AutoTransform 1
+    }
+   }
+   coords -1.26 2.68 0
+  }
+  GenericEntity WhiteFrame : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+   ID "88C943ADE91887B0"
+   components {
+    ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+     m_iSurfaceMode 1
+     m_fProjectionDepth 0.6
+     m_iDetail 0
+     m_sText "▄▀"
+     m_sHexColor "#F7F7F2"
+     m_fPaintGrain 0.38
+     m_fOverspray 0.18
+     m_fWidth 5.91
+     m_fHeight 0.885
+     m_bRepeat 1
+    }
+    Hierarchy "{33ACDB8C11764D16}" {
+     AutoTransform 1
+    }
+   }
+   coords -1.26 2.68 0
+  }
+  GenericEntity NumberBadge : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+   ID "D21067716D454259"
+   components {
+    ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+     m_iSurfaceMode 1
+     m_fProjectionDepth 0.6
+     m_iDetail 0
+     m_sText "○"
+     m_sHexColor "#D71920"
+     m_fPaintGrain 0.30
+     m_fOverspray 0.16
+     m_fWidth 2.62
+     m_fHeight 5.12
+    }
+    Hierarchy "{33ACDB8C11764D16}" {
+     AutoTransform 1
+    }
+   }
+   coords 0 0.42 0
+  }
+ }
+}

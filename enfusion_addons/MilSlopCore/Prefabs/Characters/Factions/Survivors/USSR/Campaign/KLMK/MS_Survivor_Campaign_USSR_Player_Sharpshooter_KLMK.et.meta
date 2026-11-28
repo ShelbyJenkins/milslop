@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{FB7B0852175A1916}Prefabs/Characters/Factions/Survivors/USSR/Campaign/KLMK/MS_Survivor_Campaign_USSR_Player_Sharpshooter_KLMK.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

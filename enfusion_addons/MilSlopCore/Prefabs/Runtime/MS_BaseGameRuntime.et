@@ -1,0 +1,23 @@
+// Reusable base-game managers required by a Mil Slop world assembly.
+// Concrete assemblies inherit this prefab and add their game mode plus any
+// mode-owned AI or loadout managers.
+MS_RuntimeRootEntity {
+ components {
+  Hierarchy "{DE43B9E1FE8B484B}" {
+  }
+ }
+ {
+  PerceptionManager MS_PerceptionManager : "{028DAEAD63E056BE}Prefabs/World/Game/PerceptionManager.et" {
+  }
+  RadioManagerEntity MS_RadioManager : "{B8E09FAB91C4ECCD}Prefabs/Systems/Radio/RadioManager.et" {
+  }
+  ScriptedChatEntity MS_ChatEntity : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" {
+  }
+  BasePreloadManager MS_PreloadManager : "{104F8505FD1871EF}Prefabs/World/Game/PreloadManager.et" {
+  }
+  MusicManager MS_MusicManager : "{359452CCDBDD03F6}Prefabs/Sounds/Music/MusicManager_Base.et" {
+  }
+  ItemPreviewManagerEntity MS_ItemPreviewManager : "{9F18C476AB860F3B}Prefabs/World/Game/ItemPreviewManager.et" {
+  }
+ }
+}
