@@ -784,6 +784,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 				region.m_aSpawnSpots = null;
 				region.m_iSpawnSpotSamples = 0;
 				region.m_bSpawnSpotsReady = false;
+				region.m_iStagingCellCursor = 0;
 				scope.m_bSpotPassPending = true;
 			}
 		}
@@ -1350,27 +1351,52 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		}
 		m_iWorkerDeferredThroughFrame = -1;
 
+		m_bProcessing = true;
+		int startedAt = System.GetTickCount();
+		VDEP_ESpawnPacing pacing = ProcessEligibleRequest();
+		while (pacing == VDEP_ESpawnPacing.FRAME_BUDGETED)
+		{
+			m_iWorkerDeferredThroughFrame = currentFrame;
+			if (System.GetTickCount() - startedAt >= FRAME_PACED_YIELD_AFTER_MS
+				|| !HasOnlyBudgetedRequests())
+				break;
+			pacing = ProcessEligibleRequest();
+		}
+		m_bProcessing = false;
+		if (!m_PendingFramePacedMaterialization && !m_aRequests.IsEmpty())
+		{
+			ScheduleWorker(GetNextEligibilityDelayMs(GetTimeMs()),
+				pacing != VDEP_ESpawnPacing.STANDARD || HasPendingFramePacedRequest());
+		}
+	}
+
+	protected bool HasOnlyBudgetedRequests()
+	{
+		foreach (VDEP_SpawnRequestRecord record : m_aRequests)
+		{
+			if (!record || !record.m_Request || record.m_Request.m_ePacing != VDEP_ESpawnPacing.FRAME_BUDGETED)
+				return false;
+		}
+		return !m_aRequests.IsEmpty();
+	}
+
+	protected VDEP_ESpawnPacing ProcessEligibleRequest()
+	{
 		float workerStartedAtMs;
 		if (m_bPerformanceTelemetry)
 			workerStartedAtMs = GetProfileTimeMs();
-		m_bProcessing = true;
 		float now = GetTimeMs();
 		VDEP_SpawnRequestRecord record = SelectNextEligible(now);
+		VDEP_ESpawnPacing pacing = VDEP_ESpawnPacing.STANDARD;
+		if (record && record.m_Request)
+			pacing = record.m_Request.m_ePacing;
 		// Frame-paced waves normally run inside a protected scenario phase, so
 		// anchors committed earlier in the same wave remain current. Avoid an
 		// O(n^2) series of component/life-state calls as that wave grows.
-		if (!record || !record.m_Request
-			|| record.m_Request.m_ePacing
-				!= VDEP_ESpawnPacing.FRAME_PACED)
-		{
+		if (pacing == VDEP_ESpawnPacing.STANDARD)
 			PruneAnchors();
-		}
-		bool processedFramePaced;
 		if (record)
 		{
-			processedFramePaced = record.m_Request
-				&& record.m_Request.m_ePacing
-					== VDEP_ESpawnPacing.FRAME_PACED;
 			if (record.m_Request && m_bPerformanceTelemetry)
 			{
 				m_sPerformanceArena = record.m_Request.m_sArenaKey;
@@ -1385,10 +1411,9 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 				ProcessBatch(batchRecords, now);
 			else
 				ProcessRecord(record, now);
-			if (processedFramePaced)
+			if (pacing != VDEP_ESpawnPacing.STANDARD)
 				m_fNextFramePacedAttemptAtMs = GetTimeMs() + 1;
 		}
-		m_bProcessing = false;
 		if (m_bPerformanceTelemetry)
 		{
 			float workerTimeMs = GetProfileTimeMs() - workerStartedAtMs;
@@ -1407,16 +1432,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 				level: LogLevel.DEBUG
 			);
 		}
-		if (m_PendingFramePacedMaterialization)
-			return;
-
-		if (!m_aRequests.IsEmpty())
-		{
-			ScheduleWorker(
-				GetNextEligibilityDelayMs(GetTimeMs()),
-				processedFramePaced || HasPendingFramePacedRequest()
-			);
-		}
+		return pacing;
 	}
 
 	// Test-only. Runs one synchronous worker tick without going through the
@@ -3953,7 +3969,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		VDEP_SpawnSession scope, VDEP_SpawnRequest request)
 	{
 		VDEP_SpawnBatchPolicy policy = GetConfiguredBatchPolicy(scope, request);
-		if (!policy || !request || request.m_ePacing != VDEP_ESpawnPacing.FRAME_PACED)
+		if (!policy || !request || request.m_ePacing == VDEP_ESpawnPacing.STANDARD)
 			return policy;
 		int limit = Math.Clamp(m_iMaximumFramePacedBatchSize, 1, 32);
 		if (policy.m_iMaximumBatchSize <= limit)
@@ -4278,7 +4294,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		if (capacity)
 			maximum = GetCapacityCooldownMs();
 		int initial = maximum;
-		if (record.m_Request.m_ePacing == VDEP_ESpawnPacing.FRAME_PACED)
+		if (record.m_Request.m_ePacing != VDEP_ESpawnPacing.STANDARD)
 			initial = 1;
 		int delay = VDEP_SpawnRetryPolicy.DelayMs(record.m_iPlacementFailureStreak, initial, maximum);
 		DeferRequest(record, now + delay, result);
@@ -4301,7 +4317,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		}
 		int baseCooldownMs;
 		int maximumCooldownMs;
-		if (request.m_ePacing == VDEP_ESpawnPacing.FRAME_PACED)
+		if (request.m_ePacing != VDEP_ESpawnPacing.STANDARD)
 		{
 			// Frame-paced retries advance to a fresh deterministic candidate block.
 			// Retry an isolated miss on the next frame so a protected placement wave
@@ -4391,7 +4407,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			PrintFormat("VDEP_SPAWN event=team_deferred arena=%1 session=%2 team=%3 reason=CAPACITY_EXHAUSTED", request.m_sArenaKey, request.m_iSessionId, request.m_sFairnessKey, level: LogLevel.DEBUG);
 		}
 		int cooldownMs = GetCapacityCooldownMs();
-		if (request.m_ePacing == VDEP_ESpawnPacing.FRAME_PACED)
+		if (request.m_ePacing != VDEP_ESpawnPacing.STANDARD)
 		{
 			cooldown.m_iFailureStreak = Math.Min(
 				cooldown.m_iFailureStreak + 1,
@@ -4770,7 +4786,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		{
 			if (record && record.m_Request
 				&& record.m_Request.m_ePacing
-					== VDEP_ESpawnPacing.FRAME_PACED)
+					!= VDEP_ESpawnPacing.STANDARD)
 			{
 				return true;
 			}
@@ -4785,7 +4801,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		{
 			if (record && record.m_Request
 				&& record.m_Request.m_ePacing
-					== VDEP_ESpawnPacing.FRAME_PACED)
+					!= VDEP_ESpawnPacing.STANDARD)
 			{
 				count++;
 			}

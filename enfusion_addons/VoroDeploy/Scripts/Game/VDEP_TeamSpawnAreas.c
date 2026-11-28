@@ -55,6 +55,7 @@ class VDEP_TeamSpawnRegionBinding
 	ref array<vector> m_aSpawnSpots;
 	int m_iSpawnSpotSamples;
 	bool m_bSpawnSpotsReady;
+	int m_iStagingCellCursor;
 
 	void ConfigureForTests(
 		string regionKey,

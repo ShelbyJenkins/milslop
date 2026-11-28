@@ -466,6 +466,13 @@ performance logging disabled; it cannot shorten an individual native spawn or
 guarantee a whole-engine frame budget. The frame-number guard also covers new
 submissions and repeated worker callbacks during the yielded frame.
 
+`FRAME_BUDGETED` selects and materializes each actor in the same frame. When
+only budgeted requests remain, it starts the next request after the previous
+commit and yields once the worker has spent 8 ms in that frame. Teamless
+infantry in a single ground region with zero preferred threat distance try
+staggered rows at the actor's clearance. They visit each cell before repeating
+one and use the ordinary sampler when the grid cannot supply a clear position.
+
 ## Results
 
 `VDEP_SpawnResult` separates four concepts that callers commonly need:

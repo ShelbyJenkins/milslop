@@ -99,7 +99,9 @@ enum VDEP_ETeamSpawnSelectionRoute
 enum VDEP_ESpawnPacing
 {
 	STANDARD = 0,
-	FRAME_PACED = 1
+	FRAME_PACED = 1,
+	// Select and commit together. Additional requests may use the remaining frame budget.
+	FRAME_BUDGETED = 2
 }
 
 enum VDEP_ESpawnFailure
