@@ -51,7 +51,8 @@ remove all staged vehicles and crew, and leave the borrowed character on foot
 where it was. Both reports are `event=area_batch_finished` lines at
 `-logLevel debug`.
 
-After releasing an earlier vehicle, new requests must find fresh positions.
+The recovery stage clears one parked vehicle after submitting 32 requests.
+At least one queued request must then find space.
 The beach batch must avoid rough ground and rocks; water BTRs must float in
 sufficient depth. The runner rejects fixture assertion and readiness failures.
 Individual-pad worlds must retain their behavior.

@@ -110,8 +110,6 @@ class MP_AreaSpawnTestHarnessComponent : MP_PeerValidationComponent
 		}
 		else if (m_iStage == 2)
 		{
-			if (!m_aSpawned.IsEmpty())
-				Release(m_aSpawned[0].m_sSpawnKey);
 			SpawnBatch("obstacles", 3);
 			SpawnBatch("beach", 4);
 			SpawnBatch("shore", 2);
@@ -137,13 +135,14 @@ class MP_AreaSpawnTestHarnessComponent : MP_PeerValidationComponent
 			}
 			m_iBeforeRelease = m_iQueuedCommitted;
 			PrintFormat("MOTORPOOL_AREA_HARNESS before_release committed=%1 waiting=%2", m_iBeforeRelease, waiting);
-			array<string> releaseKeys = {};
 			foreach (MP_AreaVehicleResult result : m_aSpawned)
 			{
-				if (result.m_sSpawnKey.StartsWith("obstacles:"))
-					releaseKeys.Insert(result.m_sSpawnKey);
+				if (!result.m_sSpawnKey.StartsWith("obstacles:") || !result.m_Vehicle || result.m_Vehicle.IsDeleted())
+					continue;
+				Release(result.m_sSpawnKey);
+				break;
 			}
-			foreach (string key : releaseKeys) Release(key);
+			RecordHost("queue_releases_one_blocker", m_aReleased.Count() == 1);
 		}
 		else
 		{
