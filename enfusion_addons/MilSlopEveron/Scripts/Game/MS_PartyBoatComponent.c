@@ -67,6 +67,8 @@ class MS_PartyBoatGuestComponent : ScriptComponent
 	protected vector m_vSeat;
 	protected vector m_aSpawnTransform[4];
 
+	bool IsBeachGuest() { return m_bBeachGuest; }
+
 	override void OnPostInit(IEntity owner)
 	{
 		// Preserve the authored pose before character physics runs while parented.

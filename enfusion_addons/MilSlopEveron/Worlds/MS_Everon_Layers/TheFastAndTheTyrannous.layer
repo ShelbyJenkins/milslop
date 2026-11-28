@@ -2,7 +2,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
  components {
   MS_ArenaAutoContentComponent "{6ADED1227D3EED49}" {
    m_bEnabled 1
-   m_rSnapshot "{852DA0970A7D6E57}Prefabs/Generated/MilSlopEveron/Arenas/TheFastAndTheTyrannous/TheFastAndTheTyrannous_Content.C3EEE0022E9F5802.et"
+   m_rSnapshot "{01BF300BFE92A1B3}Prefabs/Generated/MilSlopEveron/Arenas/TheFastAndTheTyrannous/TheFastAndTheTyrannous_Content.228AD013503D2813.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/TheFastAndTheTyrannous"
   }
   RV_PathZoneConfigurationComponent "{2E3775B379A1D206}" {
@@ -12343,6 +12343,18 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles 0 -99.497 0
       scale 0.888
      }
+    }
+    Bacon_622120A5448725E3_InfectedCharacterHeavy Tyrannous_FinishGuard : "{8DA5741ABA8DA678}Prefabs/Characters/MS_TRex.et" {
+     components {
+      ChimeraAIControlComponent "{520EA1D2DB109F34}" {
+       OverrideAIBehaviorData "{3A9B1BA8B2CA3B74}Prefabs/Characters/MS_TRexGuard.bt"
+      }
+      MS_TRexComponent "{520EA1D2F659C85E}" {
+       m_fGuardRadius 75
+      }
+     }
+     coords 4.28 -6.1 586
+     angles 0 180 0
     }
     $grp GenericEntity : "{AABB0A6700000000}Prefabs/Compositions/MS_BeachParty.et" {
      {
