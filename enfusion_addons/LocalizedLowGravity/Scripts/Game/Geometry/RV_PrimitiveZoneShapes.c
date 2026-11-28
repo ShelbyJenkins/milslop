@@ -114,6 +114,9 @@ class RV_ZonePolygon : RV_ZoneShape
 
 	// Structural validation and the derived values are cached per Configure.
 	protected bool m_bCacheReady;
+	protected bool m_bHasDistance;
+	protected vector m_vDistancePosition;
+	protected float m_fSignedDistance;
 	protected bool m_bCachedValid;
 	protected vector m_vCachedCentre;
 	protected float m_fCachedBoundingRadius;
@@ -133,6 +136,7 @@ class RV_ZonePolygon : RV_ZoneShape
 		m_aVertices.Copy(vertices);
 		RemoveSyntheticClosingVertex();
 		m_bCacheReady = false;
+		m_bHasDistance = false;
 		EnsureCache();
 		m_iSnapshotSerial++;
 	}
@@ -195,6 +199,10 @@ class RV_ZonePolygon : RV_ZoneShape
 		if (!IsValid())
 			return float.MAX;
 
+		// Containment and edge clearance often query the same horizontal point.
+		if (m_bHasDistance && position[0] == m_vDistancePosition[0] && position[2] == m_vDistancePosition[2])
+			return m_fSignedDistance;
+
 		float nearestDistance = float.MAX;
 		for (int i = 0; i < m_aVertices.Count(); i++)
 		{
@@ -202,13 +210,14 @@ class RV_ZonePolygon : RV_ZoneShape
 			nearestDistance = Math.Min(nearestDistance, distance);
 		}
 
+		m_vDistancePosition = position;
+		m_bHasDistance = true;
+		m_fSignedDistance = nearestDistance;
 		if (nearestDistance <= RV_POLYGON_EPSILON)
-			return 0;
-
-		if (IsPointInsideXZ(position))
-			return -nearestDistance;
-
-		return nearestDistance;
+			m_fSignedDistance = 0;
+		else if (Math2D.IsPointInPolygonXZ(m_aVertices, position))
+			m_fSignedDistance = -nearestDistance;
+		return m_fSignedDistance;
 	}
 
 	override vector GetCentre()
@@ -507,29 +516,6 @@ class RV_ZonePolygon : RV_ZoneShape
 
 		if (vector.DistanceXZ(m_aVertices[0], m_aVertices[m_aVertices.Count() - 1]) <= RV_POLYGON_EPSILON)
 			m_aVertices.Remove(m_aVertices.Count() - 1);
-	}
-
-	protected bool IsPointInsideXZ(vector position)
-	{
-		bool inside;
-		int previous = m_aVertices.Count() - 1;
-		for (int current = 0; current < m_aVertices.Count(); current++)
-		{
-			vector currentVertex = m_aVertices[current];
-			vector previousVertex = m_aVertices[previous];
-			bool crosses = (currentVertex[2] > position[2]) != (previousVertex[2] > position[2]);
-			if (crosses)
-			{
-				float crossingX = ((previousVertex[0] - currentVertex[0]) * (position[2] - currentVertex[2])
-					/ (previousVertex[2] - currentVertex[2])) + currentVertex[0];
-				if (position[0] < crossingX)
-					inside = !inside;
-			}
-
-			previous = current;
-		}
-
-		return inside;
 	}
 
 	protected vector ClosestPointOnSegmentXZ(vector position, vector segmentStart, vector segmentEnd)

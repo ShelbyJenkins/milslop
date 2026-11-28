@@ -20,6 +20,29 @@
 // candidate against the terrain height is what separates "standing on the
 // ground" from "standing on top of something".
 
+// Each placement query retains only its last world-terrain sample. Entity and
+// water traces still run for every candidate and again at final validation.
+class VDEP_PlacementTerrain
+{
+	protected BaseWorld m_World;
+	protected int m_iFrame;
+	protected vector m_vPosition;
+	protected vector m_vNormal;
+
+	vector GetNormal(BaseWorld world, vector position)
+	{
+		int frame = world.GetFrameNumber();
+		if (m_World != world || m_iFrame != frame || m_vPosition[0] != position[0] || m_vPosition[2] != position[2])
+		{
+			m_vNormal = SCR_TerrainHelper.GetTerrainNormal(position, world);
+			m_vPosition = position;
+			m_World = world;
+			m_iFrame = frame;
+		}
+		return m_vNormal;
+	}
+}
+
 [BaseContainerProps(category: "VoroDeploy")]
 class VDEP_GroundValidator
 {
@@ -77,7 +100,8 @@ class VDEP_GroundValidator
 		IEntity relocationSubject,
 		out vector outPosition,
 		out VDEP_EGroundValidationFailure outFailure,
-		VDEP_SpawnSurface surface = null)
+		VDEP_SpawnSurface surface = null,
+		VDEP_PlacementTerrain terrain = null)
 	{
 		if (ShouldRejectCapturedCandidateForTests(candidate))
 		{
@@ -137,7 +161,8 @@ class VDEP_GroundValidator
 			relocationSubject,
 			outPosition,
 			outFailure,
-			actorProfile && actorProfile.m_bCovered
+			actorProfile && actorProfile.m_bCovered,
+			terrain
 		);
 	}
 
@@ -293,7 +318,8 @@ class VDEP_GroundValidator
 		IEntity relocationSubject,
 		out vector outPosition,
 		out VDEP_EGroundValidationFailure outFailure,
-		bool covered = false)
+		bool covered = false,
+		VDEP_PlacementTerrain terrain = null)
 	{
 		outPosition = candidate;
 		outFailure = VDEP_EGroundValidationFailure.NONE;
@@ -352,7 +378,9 @@ class VDEP_GroundValidator
 			// GetTerrainNormal takes its position as inout, so it is handed a
 			// copy rather than the position being resolved.
 			vector normalProbe = probe;
-			vector normal = SCR_TerrainHelper.GetTerrainNormal(normalProbe, world);
+			vector normal;
+			if (terrain) normal = terrain.GetNormal(world, normalProbe);
+			else normal = SCR_TerrainHelper.GetTerrainNormal(normalProbe, world);
 			if (normal[1] < m_fMinTerrainNormalY)
 			{
 				outFailure = VDEP_EGroundValidationFailure.SLOPE;

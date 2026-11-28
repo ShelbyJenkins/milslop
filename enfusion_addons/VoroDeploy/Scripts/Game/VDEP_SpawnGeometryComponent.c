@@ -69,6 +69,7 @@ class VDEP_SurfaceAvailabilityProbe
 class VDEP_StructuredSpawnSelectionContext
 {
 	ref VDEP_SpawnSurface m_ExactSurface;
+	VDEP_PlacementTerrain m_Terrain;
 	BaseWorld m_World;
 	ref VDEP_SpawnRequest m_Request;
 	ref VDEP_SpawnParticipantSnapshot m_Participants;
@@ -278,11 +279,12 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		vector facingDirection,
 		out VDEP_SpawnResult result,
 		VDEP_SpawnAttemptBudget attemptBudget = null,
-		VDEP_SpawnSurface surface = null)
+		VDEP_SpawnSurface surface = null,
+		VDEP_PlacementTerrain terrain = null)
 	{
 		bool resolved = ResolveExactSpawnPositionInternal(request, participants,
 			areaQuery, anchors, exactPosition, positionSource, padKey,
-			facingDirection, result, attemptBudget, surface);
+			facingDirection, result, attemptBudget, surface, terrain);
 		if (attemptBudget)
 			attemptBudget.Record(result);
 		return resolved;
@@ -311,7 +313,8 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		vector facingDirection,
 		out VDEP_SpawnResult result,
 		VDEP_SpawnAttemptBudget attemptBudget,
-		VDEP_SpawnSurface surface)
+		VDEP_SpawnSurface surface,
+		VDEP_PlacementTerrain terrain)
 	{
 		result = VDEP_SpawnResult.CreateFailure(
 			request,
@@ -356,6 +359,7 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 			new VDEP_StructuredSpawnSelectionContext();
 		context.m_World = world;
 		context.m_ExactSurface = surface;
+		context.m_Terrain = terrain;
 		context.m_Request = request;
 		context.m_Participants = participants;
 		context.m_AreaQuery = areaQuery;
@@ -2147,7 +2151,7 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		else
 			physicallyValid = m_GroundValidator.ValidateForActor(context.m_World,
 				candidate.m_vPosition, context.m_Request.m_ActorProfile,
-				context.m_Request.m_SubjectEntity, resolved, groundFailure, surface);
+				context.m_Request.m_SubjectEntity, resolved, groundFailure, surface, context.m_Terrain);
 		context.m_Result.m_Diagnostics.m_fPhysicalValidationTimeMs +=
 			System.GetTickCount() - validationStartedAtTick;
 		if (!physicallyValid)

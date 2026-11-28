@@ -158,11 +158,12 @@ class VDEP_InfantryBatchBenchmarkGeometry : VDEP_SpawnGeometryComponent
 		VDEP_SpawnParticipantSnapshot participants, VDEP_EffectiveSpawnAreaQuery areaQuery,
 		array<ref VDEP_SpawnAnchor> anchors, vector exactPosition,
 		VDEP_ESpawnPositionSource positionSource, string padKey, vector facingDirection,
-		out VDEP_SpawnResult result, VDEP_SpawnAttemptBudget attemptBudget = null, VDEP_SpawnSurface surface = null)
+		out VDEP_SpawnResult result, VDEP_SpawnAttemptBudget attemptBudget = null, VDEP_SpawnSurface surface = null,
+		VDEP_PlacementTerrain terrain = null)
 	{
 		int started = System.GetTickCount();
 		bool resolved = super.ResolveExactSpawnPositionNow(request, participants, areaQuery,
-			anchors, exactPosition, positionSource, padKey, facingDirection, result, attemptBudget, surface);
+			anchors, exactPosition, positionSource, padKey, facingDirection, result, attemptBudget, surface, terrain);
 		if (m_Metrics)
 		{
 			m_Metrics.m_iExactChecks++;

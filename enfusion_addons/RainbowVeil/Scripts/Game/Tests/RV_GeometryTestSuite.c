@@ -476,7 +476,10 @@ class RV_GeometryTestSuite
 			Vector(110, 0, 110),
 			Vector(100, 0, 110)
 		};
+		bool previouslyInside = sourcePolygon.Contains(Vector(5, 0, 5));
 		sourcePolygon.Configure(movedVertices);
+		state.Check(previouslyInside && !sourcePolygon.Contains(Vector(5, 0, 5)),
+			"polygon rechecks the same position after its outline moves");
 		state.Check(
 			polygonSnapshot.Contains(Vector(5, 0, 5)),
 			"polygon snapshot owns a deep vertex copy"

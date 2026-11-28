@@ -416,6 +416,7 @@ class VDEP_SpawnPlacementProvider
 
 class VDEP_SpawnPlacementQuery
 {
+	ref VDEP_PlacementTerrain m_Terrain = new VDEP_PlacementTerrain();
 	ref VDEP_SpawnRequest m_Request;
 	ref VDEP_EffectiveSpawnAreaQuery m_Area;
 	ref VDEP_SpawnParticipantSnapshot m_Participants;
@@ -425,7 +426,7 @@ class VDEP_SpawnPlacementQuery
 	bool Resolve(vector position, vector facing, out VDEP_SpawnResult result)
 	{
 		return m_Geometry.ResolveExactSpawnPositionNow(m_Request, m_Participants,
-			m_Area, m_Anchors, position, VDEP_ESpawnPositionSource.GENERATED, "", facing, result);
+			m_Area, m_Anchors, position, VDEP_ESpawnPositionSource.GENERATED, "", facing, result, null, null, m_Terrain);
 	}
 }
 
