@@ -1,0 +1,33 @@
+{
+  "prop": "All-round light pole",
+  "addon": "Core",
+  "prefab": "{ADE1A1DE00000287}Prefabs/Vehicles/Boats/Core/CBM_PoleLight.et",
+  "visual": {
+    "note": "Settings of blender_import_model.py. The source model is in metres, standing up the Blender z axis with the bottom of its deck plug at the origin, so it exports at scale 1. Its images are the GLB's base colour, roughness, metalness and normal maps, the normal map turned to DirectX. Lens is the dome lens and Pole the plug, pole and collar, with the same images. Lens glows white when a vehicle light surface raises its multiplier: its Emissive is white at EmissiveLV 0, as the dash material's, and not its base colour. Pole has no emissive values and does not glow.",
+    "model": "CBM_PoleLight",
+    "folder": "Assets/Vehicles/Boats/Core/PoleLight",
+    "guid": "ADE1A1DE00000285",
+    "common_id": "ADE1A1DE00000286",
+    "materials": {
+      "Lens": {
+        "size": 1024,
+        "base_color": "PoleLight_BaseColor.png",
+        "normal": "PoleLight_Normal.png",
+        "roughness": "PoleLight_Roughness.png",
+        "metallic": "PoleLight_Metallic.png",
+        "values": {
+          "Emissive": "1 1 1 1",
+          "EmissiveLV": "0",
+          "ApplyAlbedoToEmissive": "0"
+        }
+      },
+      "Pole": {
+        "size": 1024,
+        "base_color": "PoleLight_BaseColor.png",
+        "normal": "PoleLight_Normal.png",
+        "roughness": "PoleLight_Roughness.png",
+        "metallic": "PoleLight_Metallic.png"
+      }
+    }
+  }
+}

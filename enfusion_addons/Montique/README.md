@@ -1,3 +1,9 @@
+I have a vauge memory of my friends and I driving this out to the island back in the original Dayz mod. 
+
+Kinda neat to see it again. This was a test to see how far codex/claude could go in blender. It made the entire cabin area with me giving it feedback via what felt like hundreds of screenshots. Probably would of been quicker just to learn blender better and do it myself lol. But it came out pretty neat.
+
+Also, did I mention it has a working depth meter? And a working anchor? And a working weather vane? wow!
+
 # Montique
 
 Montique is Arma 2's Chernarussian fishing boat, rebuilt for Arma Reforger with a furnished wheelhouse and lower cabin.

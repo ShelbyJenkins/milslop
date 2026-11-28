@@ -1,4 +1,12 @@
-<!-- Author opening pending. -->
+Currently only usable for ocean and river currents, and private usage or if you are hosting on a windows server. A BI ticket was opening reporting the problem: windows and linux ocean waves are generated differently so if you go beyond sea state 3 on a linux server you'd have a really bad time. It should be an easy fix so I hope they'll fix it soon. 
+
+The other issue is that it's impossible to smoothly transition the sea states visually. Each change in their physical geometry results in a visual jump of the surface. It might not be a huge issue, but it definetly breaks immersion. This mod covers it up by using a quick lighting and thunder effect that hides the player's vision. 
+
+Oh, and big waves look bad on the shore. The game is setup for small waves to break on the beach. Large waves have a problem.
+
+Ocean currents are also unidirectional. There is nothing I could easily do to implement a current map to account for in game underwater terrain - at least not generically. It would be possible of course if you wanted to do it for your terrain specifically. 
+
+I mean, you also might just want to use this for the beachball and the beachball generator so you have something to kick around when you get bored waiting for your friends to get dressed at the armory.
 
 SEA STATES
 - Ten sea states, WMO codes 0 (calm) to 9 (phenomenal), each a pair of tuned ocean materials with a measured wave height.
@@ -29,7 +37,7 @@ Nobody's Sea replaces the base game's island ocean simulation material with a 25
 REQUIREMENTS
 Arma Reforger only. No other mods are needed.
 
-The source link is omitted because the GitHub repository is private.
+
 
 LICENSE
 Community Code License

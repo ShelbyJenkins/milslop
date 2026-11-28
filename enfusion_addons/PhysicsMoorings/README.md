@@ -1,4 +1,4 @@
-<!-- Author opening pending. -->
+Boat to shore and boat to boat, and when ever you want to attach two things together with semi-realistic physics. Put it on your helicopter and bait the FIA to try and steal it, IDK, go crazy.
 
 MOORING LINES
 - Elastic, tension-only cables hold a boat, floating dock or any other physics body to the terrain, a pier or another moving body. Moving ends pull both bodies.
@@ -29,7 +29,7 @@ Cables are elastic restraints, not chains. They do not collide and can pass thro
 REQUIREMENTS
 Arma Reforger and PhysicsRope (https://reforger.armaplatform.com/workshop/69156B5B321244C9).
 
-The source link is omitted because the GitHub repository is private.
+
 
 PadEye_01's galvanized texture uses swatches from Feuerverzinkte Oberfläche by
 TMg (public domain) and Light grey galvanized slightly scuffed dirty seamless

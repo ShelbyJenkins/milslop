@@ -106,13 +106,13 @@ class CBM_HelmComponent : ScriptComponent
 	[Attribute("1", UIWidgets.EditBox, "Assisted handling where Assisted Turn is 0: how many times tighter than the native turning circle the boat turns ahead at setting 3. Its yaw is brought up to its speed over a turning radius of Measured Turn Radius divided by this, in proportion to the rudder. Needs Measured Turn Radius. 1 keeps the native turn.", params: "1 10 0.1")]
 	protected float m_fAssistedTurnScale;
 
-	[Attribute("0", UIWidgets.EditBox, "Native drag along the hull per metre, measured by measure_handling.py in the boat's calm driving trials; the deceleration in m/s2 is this times the speed squared. 0 uses the estimate from HydrodynamicScaleLinear z, which fits the HMAS Adelaide.", params: "0 inf 0.0001", precision: 5)]
+	[Attribute("0", UIWidgets.EditBox, "Native drag along the hull per metre, measured in the boat's calm driving trials. Deceleration in m/s2 is this times the speed squared. 0 uses the estimate from HydrodynamicScaleLinear z, which fits the HMAS Adelaide.", params: "0 inf 0.0001", precision: 5)]
 	protected float m_fMeasuredQuadraticDrag;
 
-	[Attribute("0", UIWidgets.EditBox, "Native drag along the hull per second, measured by measure_handling.py; the deceleration in m/s2 is this times the speed.", params: "0 inf 0.0001", precision: 5)]
+	[Attribute("0", UIWidgets.EditBox, "Native drag along the hull per second, measured in the boat's calm driving trials. Deceleration in m/s2 is this times the speed.", params: "0 inf 0.0001", precision: 5)]
 	protected float m_fMeasuredLinearDrag;
 
-	[Attribute("0", UIWidgets.EditBox, "Native turning radius at full ahead and full rudder, in metres, measured by measure_handling.py in the driving trials' turn.", params: "0 inf 0.01")]
+	[Attribute("0", UIWidgets.EditBox, "Native turning radius at full ahead and full rudder, in metres, measured in the driving trials' turn.", params: "0 inf 0.01")]
 	protected float m_fMeasuredTurnRadius;
 
 	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Boat-supplied native full-steering turning radius. X is speed in km/h; Y is radius in metres. Assisted handling adjusts this response. Instances inherit their vessel's curve; pivoting is separate.", params: "type=Linear, ends=OpenFlat, paramRange=0 100, valueRange=0 10000", category: "Navigation")]
@@ -676,7 +676,7 @@ class CBM_HelmComponent : ScriptComponent
 		if (m_fAssistedSecondsToSpeed > 0 && m_fMeasuredQuadraticDrag > 0 && nativeSeconds > 0)
 			factor = nativeSeconds / m_fAssistedSecondsToSpeed;
 		else if (warn && m_fAssistedSecondsToSpeed > 0)
-			Print(string.Format("CBM_HelmComponent: %1 has Assisted Seconds To Speed but no Measured Quadratic Drag or native thrust ahead, so setting 3 keeps its native thrust and drag; measure_handling.py measures the drag", OwnerLabel()), LogLevel.WARNING);
+			Print(string.Format("CBM_HelmComponent: %1 has Assisted Seconds To Speed but no Measured Quadratic Drag or native thrust ahead, so setting 3 keeps its native thrust and drag", OwnerLabel()), LogLevel.WARNING);
 
 		m_fAddedAhead = AssistedValue(m_fAssistedAhead, m_fNativeAhead, factor) - m_fNativeAhead;
 		m_fAddedAstern = AssistedValue(m_fAssistedAstern, m_fNativeAstern, factor) - m_fNativeAstern;
@@ -684,7 +684,7 @@ class CBM_HelmComponent : ScriptComponent
 		m_fAddedLinearDrag = AssistedValue(m_fAssistedLinearDrag, m_fMeasuredLinearDrag, factor) - m_fMeasuredLinearDrag;
 		m_bScaledTurn = m_fAssistedTurn == 0 && m_fAssistedTurnScale != 1 && m_fMeasuredTurnRadius > 0;
 		if (warn && m_fAssistedTurn == 0 && m_fAssistedTurnScale != 1 && m_fMeasuredTurnRadius <= 0)
-			Print(string.Format("CBM_HelmComponent: %1 has Assisted Turn Scale but no Measured Turn Radius, so setting 3 keeps its native turn; measure_handling.py measures it", OwnerLabel()), LogLevel.WARNING);
+			Print(string.Format("CBM_HelmComponent: %1 has Assisted Turn Scale but no Measured Turn Radius, so setting 3 keeps its native turn", OwnerLabel()), LogLevel.WARNING);
 
 		if (warn) WarnIfNoAssisted();
 	}

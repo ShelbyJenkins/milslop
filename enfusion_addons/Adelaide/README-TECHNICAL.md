@@ -9,7 +9,7 @@ The [asset credits](PROVENANCE.md) own asset sources and licences.
 The add-on includes **Try HMAS Adelaide**, **Adelaide Demo Deck**, and its sea,
 driving, anchoring, flooding and effects worlds. The recorded deck and sinking
 regression worlds belong to the [CBM Development project](../CatalinaBoatMixer/Trials/README.md).
-The private repository provides the model build tools and check launchers.
+The [Workbench and check launchers](tools) live with Adelaide.
 
 ## Bridge anchor controls
 
@@ -58,6 +58,9 @@ Deck nets need a separate walkable collision part because the Workshop fence's F
 geometry does not support characters. Its slot supplies the hull-trim transform;
 keeping it separate preserves root buoyancy bounds. `SternRailCollision` closes the stern
 rail gaps with a solid box on the Building layer.
+The [netting builder](tools/build_netting_collision.py) takes collision geometry in
+the fence's model frame. Keep the existing resource GUID and BuildingFireView preset
+when reimporting the result.
 
 Two native vehicle probes light the interior: one for the vehicle deck, well
 dock, port passage and ramp, one for the hangars and launch bays. The ship's
@@ -239,6 +242,12 @@ or `CBM_Hangar_M151` in its world to locate them.
 
 ## How it floats and drives
 
+The [Adelaide boat config](../CatalinaBoatMixer/tools/boats/HMAS_Adelaide.json)
+holds collision trim, the source armor mapping, trial fixtures and tuning limits.
+Its `native_buoyancy` settings describe the lift envelope and recovery conditions.
+See [trials and tuning](../CatalinaBoatMixer/docs/trials.md) and the
+[real-ship reference scope](docs/real-world-motion.md).
+
 The reduced rigid-body mass allows grounding and wreck terrain support but increases
 response to deck loads relative to the real ship. Recheck both floating and terrain behavior
 when changing mass.
@@ -386,9 +395,30 @@ This add-on provides sea, driving, free-drive, anchor, effects, flooding and dem
 Choose the scene for the behavior being changed. FreeDrive's child deck spawn requires
 Play from camera position disabled on initial spawn.
 
+In CBM Development, `Prefabs/Testing/CBM_AdelaideDeckTest.et` owns ship selection,
+deck bounds and fixture defaults. Each derived scenario selects its check in Workbench.
+The CarPeers scenario waits for both players. `CBM_HMASAdelaide_DeckTests` holds the
+recorded deck scenarios. **CBM_Helicopters** runs the helicopter, bot, loaded-deck,
+jeep and car groups on five ships. A run loads the ships for its selected scenario.
+
+`CBM_HMASAdelaide_DeckFreeDrive` holds Drive and Hold. Select **Default Scenario**
+on the entity Workbench Play should run. `CBM_HMASAdelaide_DeckPreview` is manual
+multiplayer free play with a cruising ship, one M151 and one UH-1H. Its Adelaide
+launcher starts a client with audio and Game Master access and keeps the session
+open until the client closes.
+
+Use the [deck checks](../CatalinaBoatMixer/docs/checks.md#demo-deck-cargo-and-helicopters)
+for interactions, playback, hold strength and performance. Use the
+[sinking checks](../CatalinaBoatMixer/docs/checks.md#cbm-sink-depths---destruction-grounding-and-wreck-rest)
+for seabed contact, anchor release, refloating and impact wakes with a connected client.
+See the [known deck limitations](../CatalinaBoatMixer/docs/handling-outstanding-issues.md#accepted-deck-limitations)
+and the [deck-load measurement experiment](../CatalinaBoatMixer/docs/deck-velocity-matching.md).
+
 ## Workshop listing
 
 - **Name** CBM: HMAS Adelaide
 - **Summary** Makes Worst Case Scenario's HMAS Adelaide driveable. Crew walk its decks under way, vehicles and helicopters ride the moving flight deck, and the captain works four anchors from the bridge. Its compartments flood and the wreck sinks to the seabed. Requires Catalina Boat Mixer, Surface Text, AutoTurretCore and HMAS Adelaide.
 - **Description** [Workshop draft](README.md)
 - **Tags** boat boats ship vehicle water naval navy carrier helicopter
+
+See the publishing checklist.

@@ -1,4 +1,4 @@
-<!-- Add the author-written opening before publishing. -->
+This exists because it was suprisingly difficult to make a ramp cars could use for a jump and tire barricades with realistic simulation was surprisingly hard. So I thought it should be it's own thing for others to enjoy. Most of the work went into making sure the tire barricades don't destroy performance. Happy crashing! 
 
 Track Props adds physics-driven tire barricades and ramps for building
 race courses in Arma Reforger Workbench. Line a corner with plain, striped, or
