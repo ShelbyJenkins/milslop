@@ -24,9 +24,6 @@ PLAY
 - Adelaide Demo Deck: walk the moving flight deck and try its vehicles and helicopters.
 - Game Master: place "HMAS Adelaide" from the vehicles. Vehicles placed on its decks settle onto them.
 
-NOTE
-Loading this add-on raises the shadow caster and light probe distances to 1,000 m in every world, so the ship's interior stays lit from a distance.
-
 REQUIREMENTS
 Arma Reforger, Catalina Boat Mixer, Surface Text, AutoTurretCore and HMAS Adelaide by Worst Case Scenario. Catalina Boat Mixer brings Nobody's Sea, Physics Moorings and Motor Pool.
 
