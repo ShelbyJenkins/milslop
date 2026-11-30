@@ -13,5 +13,4 @@ GenericEntity : "{100A6293942272BF}Meshes/Duck.et" {
   DKM_DuckmobilePaintComponent "{27B827C5AD4EDFBA}" {
   }
  }
- scale 0.955
 }

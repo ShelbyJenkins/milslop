@@ -10,6 +10,8 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
    Mass 2700
    AngularDamping 0.55
   }
+  LBR_WheelLiftComponent "{7E42864476A1D0C3}" {
+  }
   SCR_VehicleBuoyancyComponent "{5ECC936F0C77E390}" {
    Buoyancy 2.6
    BuoyancyDepthOffset 0.52
@@ -29,28 +31,32 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
     }
     Differentials {
      Differential Diff_C {
-      Ratio 1.6
+      Ratio 0.8
      }
     }
     Axles {
      Axle "{4D8B26DF957A8E1C}" {
       Suspension Suspension "{4D8B26DFF8859A7B}" {
-       CompressionDamper 3300
-       RelaxationDamper 4700
+       SpringRate 64
+       CompressionDamper 4000
+       RelaxationDamper 5600
+       MaxTravelDown 0.553
       }
       Wheel Wheel "{4D8B26DFFE211745}" {
-       Radius 0.64
-       BrakeTorque 3520
+       Radius 0.32
+       BrakeTorque 1760
       }
      }
      Axle "{4D8B26DF8CF2F3D8}" {
       Suspension Suspension "{4D8B26DF2B10AE05}" {
-       CompressionDamper 3300
-       RelaxationDamper 4700
+       SpringRate 64
+       CompressionDamper 4000
+       RelaxationDamper 5600
+       MaxTravelDown 0.553
       }
       Wheel Wheel "{4D8B26DF30A4E4D7}" {
-       Radius 0.64
-       BrakeTorque 2880
+       Radius 0.32
+       BrakeTorque 1440
       }
       Tyre Tyre "{4D8B26DF33F76974}" {
        LongitudinalFriction 1.595
@@ -75,8 +81,7 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
    }
   }
   BaseSlotComponent "{65DAF0F861063DB0}" {
-   AttachType DKM_DuckShellSlotInfo duckTurret {
-    Offset 0 2.555 0.79
+   AttachType RegisteringComponentSlotInfo duckTurret {
     MergePhysics 1
    }
    EntityPrefab "{4E685B691A2BF3A4}Prefabs/Vehicles/Duckmobile/Parts/DKM_DuckShell.et"
@@ -96,16 +101,16 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
     SPR_WheelSlotInfo Wheel_L01 {
-     m_fWheelScale 1.6
+     m_fWheelScale 0.8
     }
     SPR_WheelSlotInfo Wheel_R01 {
-     m_fWheelScale 1.6
+     m_fWheelScale 0.8
     }
     SPR_WheelSlotInfo Wheel_L02 {
-     m_fWheelScale 1.6
+     m_fWheelScale 0.8
     }
     SPR_WheelSlotInfo Wheel_R02 {
-     m_fWheelScale 1.6
+     m_fWheelScale 0.8
     }
     RegisteringComponentSlotInfo Door_R02 {
      Prefab "{D6847E5A5449381F}Prefabs/Vehicles/Duckmobile/Parts/DKM_Door_R02.et"

@@ -29,7 +29,7 @@ class DKM_JumpBoostComponent : ScriptComponent
 	[Attribute("3.5", UIWidgets.EditBox, "Upward launch speed before the jump height limit. The first jump needs ground or water; the second may be airborne.\n[m/s]", "0 100 0.1")]
 	protected float m_fJumpSpeed;
 
-	[Attribute("0", UIWidgets.EditBox, "Maximum rise of each ground or air jump, or launch apex above water. Zero leaves the impulse uncapped.\n[m]", "0 10 0.1")]
+	[Attribute("0", UIWidgets.EditBox, "Height added by each jump. A water launch starts from the surface. Zero leaves the impulse uncapped.\n[m]", "0 10 0.1")]
 	protected float m_fJumpHeight;
 
 	[Attribute("3", UIWidgets.EditBox, "Each of the two jumps recharges independently this many seconds after use. Landing does not bypass the wait.\n[s]", "0.1 30 0.1")]
@@ -46,6 +46,9 @@ class DKM_JumpBoostComponent : ScriptComponent
 	protected bool m_bSeedJumps;
 	protected float m_fSnapshotTime;
 	protected int m_iPendingJumps;
+	protected bool m_bHasSupportPoint;
+	protected vector m_vSupportPointLS;
+	protected IEntity m_SupportEntity;
 	protected WorldTimestamp m_JumpReadyAt;
 	protected WorldTimestamp m_SecondJumpReadyAt;
 	protected bool m_bJumpInFlight;
@@ -84,7 +87,7 @@ class DKM_JumpBoostComponent : ScriptComponent
 		m_RplComponent = RplComponent.Cast(owner.FindComponent(RplComponent));
 		m_Controller = CarControllerComponent.Cast(owner.FindComponent(CarControllerComponent));
 		m_Buoyancy = BuoyancyComponent.Cast(owner.FindComponent(BuoyancyComponent));
-		SetEventMask(owner, EntityEvent.FRAME | EntityEvent.SIMULATE);
+		SetEventMask(owner, EntityEvent.FRAME | EntityEvent.SIMULATE | EntityEvent.CONTACT);
 		PublishBoostState();
 	}
 
@@ -121,6 +124,19 @@ class DKM_JumpBoostComponent : ScriptComponent
 		m_iPendingJumps++;
 		if (!body.IsActive()) body.SetActive(ActiveState.ACTIVE);
 		PublishBoostState();
+	}
+
+	override void EOnContact(IEntity owner, IEntity other, Contact contact)
+	{
+		RecordSupportContact(other, contact);
+	}
+
+	void RecordSupportContact(IEntity support, Contact contact)
+	{
+		if (contact.Normal[1] <= 0.25) return;
+		m_vSupportPointLS = GetOwner().CoordToLocal(contact.Position);
+		m_SupportEntity = support;
+		m_bHasSupportPoint = true;
 	}
 
 	float GetSupplyFraction()
@@ -280,10 +296,13 @@ class DKM_JumpBoostComponent : ScriptComponent
 			push[1] = push[1] + m_fJumpSpeed;
 			if (m_fJumpHeight > 0)
 			{
-				m_fJumpApexY = owner.GetOrigin()[1] + m_fJumpHeight;
+				float launchY = owner.GetOrigin()[1];
 				float waterY;
-				if (m_Buoyancy && m_Buoyancy.IsInWater() && TryGetWaterSurfaceY(owner.GetWorld(), owner.GetOrigin(), waterY))
-					m_fJumpApexY = waterY + m_fJumpHeight;
+				if (m_bJumpInFlight)
+					launchY = Math.Max(launchY, m_fJumpApexY);
+				else if (m_Buoyancy && m_Buoyancy.IsInWater() && TryGetWaterSurfaceY(owner.GetWorld(), owner.GetOrigin(), waterY))
+					launchY = waterY;
+				m_fJumpApexY = launchY + m_fJumpHeight;
 				push[1] = Math.Min(push[1], GetJumpSpeedLimit(owner) - physics.GetVelocity()[1]);
 				m_bJumpInFlight = true;
 			}
@@ -332,17 +351,24 @@ class DKM_JumpBoostComponent : ScriptComponent
 
 	protected bool TouchesGroundOrWater()
 	{
-		if (m_Buoyancy && m_Buoyancy.IsInWater())
+		if ((m_Buoyancy && m_Buoyancy.IsInWater()) || (m_Controller && m_Controller.GetSimulation().HasAnyGroundContact()))
 			return true;
-		if (!m_Controller)
-			return false;
-		VehicleWheeledSimulation simulation = m_Controller.GetSimulation();
-		for (int i = simulation.WheelCount() - 1; i >= 0; i--)
+		if (!m_bHasSupportPoint) return false;
+
+		// Sleeping bodies stop reporting contacts. Recheck the support point when a jump is requested.
+		IEntity owner = GetOwner();
+		vector point = owner.CoordToParent(m_vSupportPointLS);
+		TraceSphere trace = new TraceSphere();
+		trace.Radius = 0.08;
+		trace.Start = point + vector.Up * 0.12;
+		trace.End = point - vector.Up * 0.12;
+		trace.Flags = TraceFlags.WORLD;
+		if (m_SupportEntity)
 		{
-			if (simulation.WheelHasContact(i))
-				return true;
+			trace.Flags |= TraceFlags.ENTS;
+			trace.Include = m_SupportEntity;
 		}
-		return false;
+		return owner.GetWorld().TraceMove(trace, null) < 1 && trace.TraceNorm[1] > 0;
 	}
 
 	protected static bool TryGetWaterSurfaceY(BaseWorld world, vector position, out float surfaceY)
@@ -359,5 +385,29 @@ class DKM_JumpBoostComponent : ScriptComponent
 		if (waterType == EWaterSurfaceType.WST_OCEAN)
 			surfaceY = world.GetOceanHeight(position[0], position[2]);
 		return surfaceY > terrainY;
+	}
+}
+
+[ComponentEditorProps(category: "GameScripted/Jumping Duckmobile")]
+class DKM_JumpShellContactComponentClass : ScriptComponentClass {}
+
+class DKM_JumpShellContactComponent : ScriptComponent
+{
+	protected DKM_JumpBoostComponent m_Jump;
+
+	override void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+		if (!SCR_Global.IsEditMode())
+			SetEventMask(owner, EntityEvent.CONTACT);
+	}
+
+	override void EOnContact(IEntity owner, IEntity other, Contact contact)
+	{
+		IEntity vehicle = owner.GetParent();
+		if (!vehicle) return;
+		if (!m_Jump || m_Jump.GetOwner() != vehicle)
+			m_Jump = DKM_JumpBoostComponent.Cast(vehicle.FindComponent(DKM_JumpBoostComponent));
+		if (m_Jump) m_Jump.RecordSupportContact(other, contact);
 	}
 }

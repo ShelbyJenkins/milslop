@@ -3,7 +3,6 @@ modded class SCR_PlayerController
 	protected bool m_bDKMBoostDown;
 	protected int m_iDKMBoostDirection;
 	protected bool m_bDKMManualGears;
-	protected bool m_bDKMJumpDown;
 	protected DKM_JumpBoostComponent m_DKMBoost;
 	protected IEntity m_DKMBoostDriver;
 
@@ -25,7 +24,6 @@ modded class SCR_PlayerController
 			m_DKMBoost = boost;
 			m_DKMBoostDriver = driver;
 			m_bDKMBoostDown = false;
-			m_bDKMJumpDown = false;
 		}
 		if (!boost)
 			return;
@@ -33,14 +31,12 @@ modded class SCR_PlayerController
 		InputManager input = GetGame().GetInputManager();
 
 		// The server runs the RPCs itself; only a client also acts locally.
-		bool jump = active && input.GetActionValue("DKM_Jump") > 0;
-		if (jump && !m_bDKMJumpDown)
+		if (active && input.GetActionTriggered("DKM_Jump"))
 		{
 			if (Replication.IsClient())
 				boost.Jump(driver);
 			Rpc(DKM_RpcJump, Replication.FindItemId(boost));
 		}
-		m_bDKMJumpDown = jump;
 
 		bool down = active && input.GetActionValue("DKM_Boost") > 0;
 		if (down && !m_bDKMBoostDown)

@@ -12,14 +12,14 @@ The shallow buoyancy depth offset steadies the duck at the waterline, and
 stronger lift helps it surface after a steep river entry. The offset also
 affects water resistance, so tune forward and sideways drag with it.
 
-The wheel radius, visual scale, centre differential ratio and brake torque
-share a multiplier to preserve road gearing and braking at the tread.
+Suspension droop gives the stock-size shell UAZ ground clearance. Wheel
+radius, visual scale, centre differential ratio and brake torque share a
+multiplier to preserve road gearing and braking at the tread.
 The Duckmobile has more engine torque and rear tyre grip than the UAZ. Its
 sound list leaves out the Workshop dampers sound, whose signals and samples no
 longer exist; the wheels and suspension sound like the base UAZ. The `Parts`
 prefabs are the Workshop decorations with the Hierarchy component an attached
-part needs. The shell slot uses the duck prefab's scale to fit the mesh and
-collider around the UAZ. The bread and the rear right door drop Workshop material
+part needs. The bread and the rear right door drop Workshop material
 assignments their meshes do not use, and the flowerpot is a base-game multiphase
 prop with destruction and replication on, so it can break and replicate.
 
@@ -40,7 +40,8 @@ In the Jumping Duckmobile, hold the left mouse button to boost and press Left Ct
 to jump. W/S chooses boost direction, then travel direction, defaulting forward
 at rest. With driving assistance set to None, the selected gear chooses direction
 instead and neutral prevents boost. Boost supplies missing throttle; the bar at
-the bottom right shows the charge. It has two jumps; the second works in the air.
+the bottom right shows the charge. Jump from ground or water, including when
+overturned. Press again during ascent to add a second metre to the apex.
 Holding through an empty supply waits for a full refill, while releasing and
 pressing again spends what has recharged. The jump boost component holds the
 boost and jump settings.
