@@ -29,9 +29,7 @@ Duckmobile's damage manager makes it take damage like a UAZ: bullets pass the
 shell to reach the occupants, engine and wheels, an RPG sets it alight, and soon
 after it is destroyed it disappears with its attachments, leaving the ejected
 occupants. Crashes harm neither the duck nor its occupants, because the
-Workshop's collision damage thresholds are out of reach. Its camera data
-component keeps a level horizon and a fixed follow distance and field of view, so
-bouncing neither tilts nor zooms the view. Paint Color on its paint component
+Workshop's collision damage thresholds are out of reach. Paint Color on its paint component
 colors the duck, the dashboard ducks, the body and the roof frame; the door window
 frames keep the Workshop yellow.
 

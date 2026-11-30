@@ -47,14 +47,6 @@ Vehicle : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
   }
   DKM_DuckmobilePaintComponent "{4AEE7187A4AFFB7A}" {
   }
-  SCR_VehicleCameraDataComponent "{216DA82C75CDD94B}" {
-   m_fDist_Max 9
-   m_fDist_Min 7.2
-   m_fDist_Desired 9
-   m_fFOV_SpeedAdjustMax 0
-   m_3rdPersonRollFactor 0
-   m_3rdPersonPitchFactor 0
-  }
   DKM_JumpBoostComponent "{6C698504C3E994A6}" {
    m_fJumpSpeed 64
    m_fJumpHeight 1
