@@ -53,6 +53,8 @@ Vehicle : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
    m_fDist_Desired 9
   }
   DKM_JumpBoostComponent "{6C698504C3E994A6}" {
+   m_fCapacity 3.75
+   m_fReverseAcceleration 4
    m_fWaterForwardPitch 6
    m_fJumpSpeed 64
    m_fJumpHeight 1
