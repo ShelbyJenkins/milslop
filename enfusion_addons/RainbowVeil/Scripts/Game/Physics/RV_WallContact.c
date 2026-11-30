@@ -488,8 +488,13 @@ class RV_WallContact : RV_WallWake
 			}
 			if (character)
 			{
-				ApplyVelocityDelta(physics, character, acceleration * dt, bones);
 				state.Lifting = correction > m_Field.Gravity;
+				// The ground already supports the character's weight. Carry only
+				// the net lift into the first airborne step of a moving-wall pass.
+				if (useMovingShove && state.Lifting && !character.GetAnimationComponent().PhysicsIsFalling()
+					&& !character.GetCharacterController().IsSwimming())
+					acceleration[1] = acceleration[1] - m_Field.Gravity;
+				ApplyVelocityDelta(physics, character, acceleration * dt, bones);
 				if (state.Lifting && !bones) QueueCharacterRelease(character, state);
 			}
 			else physics.ApplyImpulseAt(forcePosition, acceleration * (physics.GetMass() * forcePoint.Weight * dt));
