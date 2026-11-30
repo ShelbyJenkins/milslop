@@ -10,6 +10,8 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
    Buoyancy 2.6
    BuoyancyDepthOffset 0.52
    HydrodynamicScaleLinear 32 4 8
+   ThurstForward 5.8
+   ThurstSteering 40
   }
   VehicleWheeledSimulation "{731B26FCA2F19855}" {
    Simulation Wheeled "{4D8B26DEA5F25978}" {
