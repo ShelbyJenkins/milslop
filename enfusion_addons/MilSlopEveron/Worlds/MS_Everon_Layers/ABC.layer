@@ -222,9 +222,6 @@ MS_ArenaEntityClosed ABC {
      }
      ABC_USSRShip {
       components {
-       MS_ScriptedVehicleFactionAffiliationComponent "{5882CBD9AC741CEC}" {
-        "faction affiliation" "USSR"
-       }
        CBM_HelmComponent "{ADE1A1DE00000110}" {
         m_bPlayerHelm 0
         m_fHandling 1.3
@@ -232,6 +229,9 @@ MS_ArenaEntityClosed ABC {
         m_fAssistedAstern 0
         m_fAssistedQuadraticDrag 0
         m_fAssistedLinearDrag 0
+       }
+       MS_ScriptedVehicleFactionAffiliationComponent "{5882CBD9AC741CEC}" {
+        "faction affiliation" "USSR"
        }
        VDEP_SpawnArenaConfigurationComponent "{A018FE1F44C14540}" {
         m_sArenaKey "abc-ussr"
@@ -729,7 +729,7 @@ MS_ArenaEntityClosed ABC {
    }
    m_sMatchupId "abc"
    m_sLoadingScreenLocation "Adelaide, Bismarck, Chase"
-   m_eActivation DISABLED
+   m_eActivation ENABLED
    m_iWarmupAreaId 1
    m_iTimeLimitSeconds 1200
    m_iRespawnSeconds 1
