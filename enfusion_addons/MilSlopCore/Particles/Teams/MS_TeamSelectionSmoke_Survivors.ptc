@@ -20,7 +20,7 @@ EffectDef {
    RandomAngle 1
    FlipU Random
    FlipV Random
-   Velocity 0.8
+   Velocity 0.25
    VelocityRND 0.25
    WindInfluence 0.35
    ParentVelRelToAir 0
