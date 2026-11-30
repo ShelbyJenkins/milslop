@@ -8,15 +8,19 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
   }
   DKM_TreeImpactComponent "{8F4347C1B1C03FAB}" {
   }
+  RigidBody "{51DAA09FECF52BBF}" {
+   AngularDamping 0.55
+  }
   SCR_VehicleBuoyancyComponent "{5ECC936F0C77E390}" {
    Buoyancy 2.6
    BuoyancyDepthOffset 0.52
    HydrodynamicScaleLinear 32 4 8
    ThurstForward 5.8
-   ThurstSteering 40
+   ThurstSteering 56
   }
   VehicleWheeledSimulation "{731B26FCA2F19855}" {
    Simulation Wheeled "{4D8B26DEA5F25978}" {
+    InertiaOverride 5200 3270 2400
     Engine Engine Engine {
      MaxTorque 189.2
     }
