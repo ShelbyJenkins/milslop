@@ -1,3 +1,16 @@
+modded class NS_SeaStateComponent
+{
+	override void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+		// A Mil Slop host or preview selects the first sea after reading the world settings.
+		if (!Replication.IsClient() && owner.FindComponent(MS_ScenarioSeaComponent))
+			ClearEventMask(owner, EntityEvent.FRAME);
+	}
+
+	bool MS_StartPrefabSea() { return SetSeaState(m_iInitialCode, 0); }
+}
+
 [ComponentEditorProps(category: "GameScripted/Mil Slop/Scenario", description: "Applies the resolved Mil Slop sea policy through Nobody's Sea. Periods run only during the live match.")]
 class MS_ScenarioSeaComponentClass : ScriptComponentClass
 {
@@ -8,6 +21,7 @@ class MS_ScenarioSeaComponent : ScriptComponent
 	protected static ref array<MS_ScenarioSeaComponent> s_Controllers = {};
 	protected NS_SeaStateComponent m_Sea;
 	protected ref MS_MatchSeaSpec m_Spec;
+	protected bool m_bWorldSeaHeld;
 	protected int m_iGeneration = -1;
 	protected int m_iNextPeriod;
 	protected float m_fStartedAt;
@@ -50,7 +64,7 @@ class MS_ScenarioSeaComponent : ScriptComponent
 		return selected;
 	}
 
-	bool ValidateTemplates(out string reason)
+	bool Initialize(MS_MatchSeaSpec worldSea, out string reason)
 	{
 		if (!NS_OceanRebuild.ValidateInputs(NS_OceanRebuild.GetWorldSettings(GetOwner().GetWorld()), reason))
 			return false;
@@ -62,24 +76,23 @@ class MS_ScenarioSeaComponent : ScriptComponent
 				return false;
 			}
 		}
-		return true;
+		m_bWorldSeaHeld = worldSea && worldSea.m_eBehavior == MS_EMatchSeaBehavior.SEA_STATES_OFF;
+		if (m_bWorldSeaHeld)
+		{
+			if (m_Sea.SetWeatherDriven(false) && m_Sea.SetSeaState(worldSea.m_iInitialState, 0))
+				return true;
+		}
+		else if (m_Sea.MS_StartPrefabSea())
+			return true;
+		reason = "Nobody's Sea rejected the initial sea state";
+		return false;
 	}
 
-	// Called after mode configuration resolves each matchup time limit. Sea states off holds the sea from here, so it
-	// stays put before the first match too.
 	static bool Configure(MS_ScenarioCompiledAuthoring compiled, out string reason)
 	{
 		MS_ScenarioSeaComponent controller = Resolve(reason);
-		if (!controller || !controller.ValidateTemplates(reason)
-			|| !ValidateSchedules(compiled, reason) || !controller.ValidateWeatherDriving(compiled, reason))
-			return false;
-		MS_MatchSeaSpec sea = compiled.m_Policy.m_DefaultEnvironment.m_Sea;
-		if (!sea || sea.m_eBehavior != MS_EMatchSeaBehavior.SEA_STATES_OFF
-			|| controller.m_Sea.IsHoldingSeaState(sea.m_iInitialState)
-			|| (controller.m_Sea.SetWeatherDriven(false) && controller.m_Sea.SetSeaState(sea.m_iInitialState, 0)))
-			return true;
-		reason = "Nobody's Sea rejected the held sea state";
-		return false;
+		return controller && ValidateSchedules(compiled, reason) && controller.ValidateWeatherDriving(compiled, reason)
+			&& controller.Initialize(compiled.m_Policy.m_DefaultEnvironment.m_Sea, reason);
 	}
 
 	// Nobody's Sea refuses to follow the weather unless its storm wind exceeds
@@ -137,7 +150,7 @@ class MS_ScenarioSeaComponent : ScriptComponent
 		}
 		m_iGeneration = context.m_iGeneration;
 		m_iNextPeriod = 0;
-		if (m_Spec.m_eBehavior == MS_EMatchSeaBehavior.SEA_STATES_OFF)
+		if (m_bWorldSeaHeld)
 			return true;
 
 		bool weatherDriven = m_Spec.m_eBehavior == MS_EMatchSeaBehavior.WEATHER_DRIVEN;
@@ -153,6 +166,8 @@ class MS_ScenarioSeaComponent : ScriptComponent
 
 	protected bool ConfigureWind(bool weatherDriven)
 	{
+		if (m_Spec.m_eBehavior == MS_EMatchSeaBehavior.SEA_STATES_OFF)
+			return m_Sea.SetWeatherDriven(false);
 		bool followWeather = weatherDriven || m_Spec.m_fOceanWindDirection == -1;
 		float angle = -1;
 		if (!followWeather) angle = m_Spec.m_fOceanWindDirection;
