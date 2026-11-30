@@ -16,9 +16,9 @@ The Duckmobile has more engine torque and rear tyre grip than the UAZ. Its
 sound list leaves out the Workshop dampers sound, whose signals and samples no
 longer exist; the wheels and suspension sound like the base UAZ. The `Parts`
 prefabs are the Workshop decorations with the Hierarchy component an attached
-part needs. The duck shell and its collider sit higher to cover the roof corners
-and add ground clearance, and its slot scale component keeps the shell's own scale
-once attached. The bread and the rear right door drop Workshop material
+part needs. The duck shell and its collider share a scale and mount position that
+just clear the UAZ bodywork and canvas roof. The slot scale component preserves
+that fit after attachment. The bread and the rear right door drop Workshop material
 assignments their meshes do not use, and the flowerpot is a base-game multiphase
 prop with destruction and replication on, so it can break and replicate.
 

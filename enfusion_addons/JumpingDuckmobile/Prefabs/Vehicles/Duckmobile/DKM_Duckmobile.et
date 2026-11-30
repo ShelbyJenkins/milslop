@@ -50,7 +50,7 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
   }
   BaseSlotComponent "{65DAF0F861063DB0}" {
    AttachType RegisteringComponentSlotInfo duckTurret {
-    Offset 0 2.69 1
+    Offset 0 2.555 0.79
    }
    EntityPrefab "{4E685B691A2BF3A4}Prefabs/Vehicles/Duckmobile/Parts/DKM_DuckShell.et"
   }
