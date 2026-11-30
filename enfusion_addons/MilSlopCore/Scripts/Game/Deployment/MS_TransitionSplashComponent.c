@@ -2,7 +2,6 @@
 class MS_TransitionLoadingAnim : ArmaReforgerLoadingAnim
 {
 	static const int Z_ORDER = 10000;
-	protected static const int MINIMUM_VISIBLE_MS = 1000;
 	protected int m_iShownAtMs = -1;
 	protected ImageWidget m_Image;
 	protected ResourceName m_rImage;
@@ -20,11 +19,11 @@ class MS_TransitionLoadingAnim : ArmaReforgerLoadingAnim
 	// The native progress updater requires the vanilla loading layout's handler.
 	override void Update(float timeSlice, float progress, float minDurationRatio) {}
 
-	void SetBackdrop(bool matchArt, ResourceName image, float opacity = 1)
+	void SetBackdrop(bool matchArt, ResourceName image, float minimumSeconds, float opacity = 1)
 	{
 		if (!m_wRoot || !m_Image) return;
 		// A very short warmup can end while the previous results are still displayed.
-		if (matchArt && !m_bMatchArt && m_iShownAtMs != -1 && !MinimumElapsed()) return;
+		if (matchArt && !m_bMatchArt && m_iShownAtMs != -1 && !MinimumElapsed(minimumSeconds)) return;
 		if (m_bMatchArt != matchArt) m_iShownAtMs = -1;
 		if (m_bMatchArt != matchArt || m_rImage != image) SetImage(matchArt, image);
 		if (m_iShownAtMs == -1)
@@ -60,7 +59,7 @@ class MS_TransitionLoadingAnim : ArmaReforgerLoadingAnim
 	}
 
 	bool IsShowingMatchArt() { return m_bMatchArt; }
-	bool MinimumElapsed() { return !m_Image || (m_iShownAtMs != -1 && System.GetTickCount(m_iShownAtMs) >= MINIMUM_VISIBLE_MS); }
+	bool MinimumElapsed(float seconds) { return !m_Image || (m_iShownAtMs != -1 && System.GetTickCount(m_iShownAtMs) * 0.001 >= seconds); }
 }
 
 [ComponentEditorProps(category: "GameScripted/Mil Slop", description: "Loading splash for joining and match handoffs")]
@@ -119,7 +118,7 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 		if (!m_DeploymentState)
 		{
 			if (m_bLoading) ShowLoading();
-			if (m_Loading) m_Loading.SetBackdrop(false, "");
+			if (m_Loading) m_Loading.SetBackdrop(false, "", 0);
 			return;
 		}
 
@@ -201,7 +200,7 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 		string waiting = "match";
 		if (sequence >= m_iMinimumSequence && now >= 0)
 			waiting = GetWaitingReason(controller, body);
-		if (waiting.IsEmpty() && (!m_bNativeLoading || !m_Loading.MinimumElapsed()))
+		if (waiting.IsEmpty() && (!m_bNativeLoading || !m_Loading.MinimumElapsed(m_DeploymentState.GetLoadingScreenMinimumSeconds())))
 			waiting = "loading_screen";
 		if (waiting.IsEmpty())
 		{
@@ -229,7 +228,7 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 		ResourceName image;
 		if (matchArt) image = m_DeploymentState.GetLoadingScreenImage(sequence);
 		else image = m_DeploymentState.GetWarmupReturnImage(m_iLastCombatSequence);
-		m_Loading.SetBackdrop(matchArt, image, opacity);
+		m_Loading.SetBackdrop(matchArt, image, m_DeploymentState.GetLoadingScreenMinimumSeconds(), opacity);
 	}
 
 	protected void UpdateReveal(float fadeSeconds)

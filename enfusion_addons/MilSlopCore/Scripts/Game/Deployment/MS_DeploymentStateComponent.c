@@ -15,6 +15,7 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 	[RplProp()] protected int m_iLoadingScreenSequence;
 	[RplProp()] protected ResourceName m_rLoadingScreenImage;
 	[RplProp()] protected float m_fLoadingScreenFadeSeconds;
+	[RplProp()] protected float m_fLoadingScreenMinimumSeconds;
 	[RplProp()] protected int m_iCompletedSequence = -1;
 	[RplProp()] protected ResourceName m_rWarmupReturnImage;
 	protected int m_iRespawnDelay;
@@ -211,15 +212,17 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 		return !m_bRetiring && IsReady() && (ShouldUseRoundStartDeployment() || m_iPhase == MS_EMatchPhase.MS_MATCH_PHASE_LIVE);
 	}
 
-	void SetLoadingScreenImage(int sequence, ResourceName image, float fadeSeconds = -1)
+	void SetLoadingScreenImage(int sequence, ResourceName image, float fadeSeconds = -1, float minimumSeconds = -1)
 	{
 		m_iLoadingScreenSequence = sequence;
 		m_rLoadingScreenImage = image;
 		if (fadeSeconds >= 0) m_fLoadingScreenFadeSeconds = fadeSeconds;
+		if (minimumSeconds >= 0) m_fLoadingScreenMinimumSeconds = minimumSeconds;
 		Replication.BumpMe();
 	}
 
 	float GetLoadingScreenFadeSeconds() { return m_fLoadingScreenFadeSeconds; }
+	float GetLoadingScreenMinimumSeconds() { return m_fLoadingScreenMinimumSeconds; }
 
 	ResourceName GetLoadingScreenImage(int sequence)
 	{

@@ -40,7 +40,8 @@ then close the manual camera and check control of the new character.
 
 Check both handoffs with a fade longer than one second. It must start one fade
 duration before the warmup or results deadline and reach full opacity at the
-deadline. Measure the one-second minimum from full opacity. With a destination
+deadline. Measure the default three-second minimum from full opacity, then repeat
+with a different minimum and with zero. With a destination
 ready early, reveal starts at that minimum. With a later destination, it starts
 at readiness. Zero fade seconds restores cuts at the same points. Check a disabled
 curtain, a missing body, and a wait long enough to log the prerequisite. Exit while the
