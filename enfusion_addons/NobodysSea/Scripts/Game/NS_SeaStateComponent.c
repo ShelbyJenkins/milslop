@@ -322,6 +322,12 @@ class NS_SeaStateComponent : ScriptComponent
 	protected static ref array<NS_SeaStateComponent> s_aControllers = {};
 
 	int GetTargetSeaState() { return m_iTargetCode; }
+	bool IsHoldingSeaState(int code)
+	{
+		return m_bSeaSelected && m_iTargetCode == code && m_iWeatherCouplingMode == 0
+			&& !m_bAutoCycle && !m_bTransitioning && !m_FlashValues && m_Shown.SameLook(FindTemplate(code));
+	}
+
 	int GetWeatherCouplingMode() { return m_iWeatherCouplingMode; }
 	float GetCurrentOceanWindSpeed() { return m_Current.m_fWindSpeed; }
 	float GetCurrentOceanWindAngle() { return m_Current.m_fWindAngleDegrees; }

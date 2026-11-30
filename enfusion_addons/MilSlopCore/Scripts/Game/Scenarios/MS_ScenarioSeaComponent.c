@@ -75,6 +75,7 @@ class MS_ScenarioSeaComponent : ScriptComponent
 			return false;
 		MS_MatchSeaSpec sea = compiled.m_Policy.m_DefaultEnvironment.m_Sea;
 		if (!sea || sea.m_eBehavior != MS_EMatchSeaBehavior.SEA_STATES_OFF
+			|| controller.m_Sea.IsHoldingSeaState(sea.m_iInitialState)
 			|| (controller.m_Sea.SetWeatherDriven(false) && controller.m_Sea.SetSeaState(sea.m_iInitialState, 0)))
 			return true;
 		reason = "Nobody's Sea rejected the held sea state";
@@ -136,6 +137,9 @@ class MS_ScenarioSeaComponent : ScriptComponent
 		}
 		m_iGeneration = context.m_iGeneration;
 		m_iNextPeriod = 0;
+		if (m_Spec.m_eBehavior == MS_EMatchSeaBehavior.SEA_STATES_OFF)
+			return true;
+
 		bool weatherDriven = m_Spec.m_eBehavior == MS_EMatchSeaBehavior.WEATHER_DRIVEN;
 		if (!ConfigureWind(weatherDriven)
 			|| (!weatherDriven && !m_Sea.SetSeaState(m_Spec.m_iInitialState, 0)))
@@ -149,10 +153,6 @@ class MS_ScenarioSeaComponent : ScriptComponent
 
 	protected bool ConfigureWind(bool weatherDriven)
 	{
-		// A held sea keeps its state's own wave direction: following the wind would rebuild the ocean under a flash at
-		// every turn.
-		if (m_Spec.m_eBehavior == MS_EMatchSeaBehavior.SEA_STATES_OFF)
-			return m_Sea.SetWeatherDriven(false);
 		bool followWeather = weatherDriven || m_Spec.m_fOceanWindDirection == -1;
 		float angle = -1;
 		if (!followWeather) angle = m_Spec.m_fOceanWindDirection;
