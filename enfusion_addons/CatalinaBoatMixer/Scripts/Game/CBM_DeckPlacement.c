@@ -248,12 +248,18 @@ class CBM_DeckPlacement
 		vector pose[4], mins, maxs;
 		body.GetWorldTransform(pose);
 		Bounds(body, mins, maxs);
-		CBM_DeckColliderComponent deck = Resolve(body.GetWorld(), pose, mins, maxs, ChimeraCharacter.Cast(body) != null, distance, body);
+		ChimeraCharacter character = ChimeraCharacter.Cast(body);
+		CBM_DeckColliderComponent deck = Resolve(body.GetWorld(), pose, mins, maxs, character != null, distance, body);
 		if (!deck || (expectedDeck && deck != expectedDeck))
 			return null;
-		BaseGameEntity gameEntity = BaseGameEntity.Cast(body);
-		if (gameEntity) gameEntity.Teleport(pose);
-		else body.SetWorldTransform(pose);
+		if (character)
+			character.Teleport(pose);
+		else
+		{
+			// Teleport can rotate a helicopter's rigid body away from the requested deck pose.
+			body.SetWorldTransform(pose);
+			body.Update();
+		}
 		Handoff(body, deck, pose[3]);
 		return deck;
 	}
