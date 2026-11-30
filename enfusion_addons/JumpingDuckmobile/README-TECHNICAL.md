@@ -26,6 +26,7 @@ The duck mesh asks for four collision materials its add-on does not ship. The
 `bodymat`, `eyemat`, `irisesmat` and `mouthmat` game materials at this add-on's
 root supply those exact paths and GUIDs as base-game rubber stand-ins, not the
 author's materials; review them if the Workshop add-on ships its own.
+The body and bill use low-friction rubber to slide past obstacles.
 
 The Duckmobile cannot be damaged and its shell stops bullets. The Jumping
 Duckmobile's damage manager makes it take damage like a UAZ: bullets pass the

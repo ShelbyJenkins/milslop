@@ -1,2 +1,3 @@
 GameMaterial : "{63B8E1D41F2C6F98}Common/Materials/Game/rubber.gamemat" {
+ "Physics material" "{C12EDB4E85AB6937}Assets/Vehicles/Duckmobile/Data/DKM_DuckShell.physmat"
 }

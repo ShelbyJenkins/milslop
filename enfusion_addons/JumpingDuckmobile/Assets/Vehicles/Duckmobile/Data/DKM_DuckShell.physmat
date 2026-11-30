@@ -1,0 +1,3 @@
+PhysicsMaterial : "{8388D722B9FFECC7}Common/Materials/Physics/rubber.physmat" {
+ Friction 0.05
+}
