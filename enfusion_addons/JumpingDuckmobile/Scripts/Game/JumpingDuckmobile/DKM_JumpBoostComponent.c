@@ -284,8 +284,7 @@ class DKM_JumpBoostComponent : ScriptComponent
 				float waterY;
 				if (m_Buoyancy && m_Buoyancy.IsInWater() && TryGetWaterSurfaceY(owner.GetWorld(), owner.GetOrigin(), waterY))
 					m_fJumpApexY = waterY + m_fJumpHeight;
-				else
-					push[1] = Math.Min(push[1], Math.Sqrt(-2 * Physics.VGravity[1] * m_fJumpHeight) - physics.GetVelocity()[1]);
+				push[1] = Math.Min(push[1], GetJumpSpeedLimit(owner) - physics.GetVelocity()[1]);
 				m_bJumpInFlight = true;
 			}
 		}
@@ -319,13 +318,16 @@ class DKM_JumpBoostComponent : ScriptComponent
 			m_bJumpInFlight = false;
 			return;
 		}
-		// Let the launch clear water drag before limiting its airborne apex.
-		if (m_Buoyancy && m_Buoyancy.IsInWater()) return;
-		float remaining = Math.Max(0, m_fJumpApexY - owner.GetOrigin()[1]);
-		float maximumSpeed = Math.Sqrt(-2 * Physics.VGravity[1] * remaining);
+		float maximumSpeed = GetJumpSpeedLimit(owner);
 		if (velocity[1] <= maximumSpeed) return;
 		velocity[1] = maximumSpeed;
 		physics.SetVelocity(velocity);
+	}
+
+	protected float GetJumpSpeedLimit(IEntity owner)
+	{
+		float remaining = Math.Max(0, m_fJumpApexY - owner.GetOrigin()[1]);
+		return Math.Sqrt(-2 * Physics.VGravity[1] * remaining);
 	}
 
 	protected bool TouchesGroundOrWater()
@@ -343,7 +345,6 @@ class DKM_JumpBoostComponent : ScriptComponent
 		return false;
 	}
 
-	// Probes from the terrain so a vehicle riding a wave still finds its water body.
 	protected static bool TryGetWaterSurfaceY(BaseWorld world, vector position, out float surfaceY)
 	{
 		float terrainY = world.GetSurfaceY(position[0], position[2]);
@@ -351,7 +352,8 @@ class DKM_JumpBoostComponent : ScriptComponent
 		EWaterSurfaceType waterType;
 		vector waterTransform[4];
 		vector waterExtents;
-		if (!ChimeraWorldUtils.TryGetWaterSurface(world, Vector(position[0], terrainY, position[2]), surface, waterType, waterTransform, waterExtents))
+		if (!ChimeraWorldUtils.TryGetWaterSurface(world, position, surface, waterType, waterTransform, waterExtents)
+			&& !ChimeraWorldUtils.TryGetWaterSurface(world, Vector(position[0], terrainY, position[2]), surface, waterType, waterTransform, waterExtents))
 			return false;
 		surfaceY = surface[1];
 		if (waterType == EWaterSurfaceType.WST_OCEAN)
