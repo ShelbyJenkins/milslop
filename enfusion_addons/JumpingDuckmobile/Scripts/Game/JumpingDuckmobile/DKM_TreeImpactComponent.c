@@ -66,14 +66,12 @@ modded class Tree
 	override protected void OnFilteredContact(IEntity owner, IEntity other, Contact contact)
 	{
 		DKM_TreeImpactComponent duck;
-		if (!Replication.IsClient() && GetCurrentHealth() > 0)
-		{
-			// The shell has its own collider, so look up the vehicle from either part.
+		if (!Replication.IsClient())
 			duck = DKM_TreeImpactComponent.Cast(other.GetRootParent().FindComponent(DKM_TreeImpactComponent));
-		}
 
+		bool hitStandingTree = duck && GetCurrentHealth() > 0;
 		super.OnFilteredContact(owner, other, contact);
-		if (duck)
+		if (hitStandingTree)
 			duck.OnTreeImpact(this, contact);
 	}
 }

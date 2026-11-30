@@ -16,17 +16,14 @@ The Duckmobile has more engine torque and rear tyre grip than the UAZ. Its
 sound list leaves out the Workshop dampers sound, whose signals and samples no
 longer exist; the wheels and suspension sound like the base UAZ. The `Parts`
 prefabs are the Workshop decorations with the Hierarchy component an attached
-part needs. The duck shell and its collider share a scale and mount position that
-just clear the UAZ bodywork and canvas roof. The slot scale component preserves
-that fit after attachment. The bread and the rear right door drop Workshop material
+part needs. The shell slot uses the duck prefab's scale to fit the mesh and
+collider around the UAZ. The bread and the rear right door drop Workshop material
 assignments their meshes do not use, and the flowerpot is a base-game multiphase
 prop with destruction and replication on, so it can break and replicate.
 
 The duck mesh asks for four collision materials its add-on does not ship. The
 `bodymat`, `eyemat`, `irisesmat` and `mouthmat` game materials at this add-on's
-root supply those exact paths and GUIDs as base-game rubber stand-ins, not the
-author's materials; review them if the Workshop add-on ships its own.
-The body and bill use low-friction rubber to slide past obstacles.
+root supply those paths and GUIDs. The body and bill use low-friction rubber.
 
 The Duckmobile cannot be damaged and its shell stops bullets. The Jumping
 Duckmobile's damage manager makes it take damage like a UAZ: bullets pass the
@@ -59,7 +56,6 @@ CypherStalker under the Arma Public License, reusing its meshes and prefabs with
 the changes above; the paint material starts from its yellow and the game
 materials reproduce paths its duck mesh embeds. This add-on is therefore published
 under the Arma Public License.
-No open licensing questions were recorded for the adapted Duckmobile paint material and parts.
 
 ## Release checks
 

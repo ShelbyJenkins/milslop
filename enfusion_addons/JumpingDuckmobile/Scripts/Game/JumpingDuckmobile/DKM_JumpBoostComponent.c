@@ -135,9 +135,6 @@ class DKM_JumpBoostComponent : ScriptComponent
 
 	override void EOnFrame(IEntity owner, float timeSlice)
 	{
-		SCR_PlayerController player = SCR_PlayerController.Cast(GetGame().GetPlayerController());
-		bool localDriver = player && FindForDriver(player.GetControlledEntity()) == this;
-		if (localDriver) player.DKM_UpdateBoostInput();
 		if (!CanSimulateBoost()) return;
 		if (m_bHeld && FindForDriver(m_Driver) != this)
 			SetHeld(m_Driver, false);
@@ -147,7 +144,8 @@ class DKM_JumpBoostComponent : ScriptComponent
 		if (HasBoostRequest())
 		{
 			Physics body = owner.GetPhysics();
-			if (localDriver && m_iDriveDirection == 0 && m_Controller && body && !GetGame().GetMenuManager().IsAnyMenuOpen())
+			PlayerController player = GetGame().GetPlayerController();
+			if (player && player.GetControlledEntity() == m_Driver && m_iDriveDirection == 0 && body && !GetGame().GetMenuManager().IsAnyMenuOpen())
 			{
 				int direction = GetDriveDirection(body);
 				if (direction != 0)
@@ -237,6 +235,8 @@ class DKM_JumpBoostComponent : ScriptComponent
 		if (!CanSimulateBoost()) return;
 		LimitJumpHeight(owner);
 		bool jump = m_iPendingJumps > 0;
+		bool boostRequested = HasBoostRequest();
+		if (!jump && !boostRequested && !m_bRunning) return;
 		Physics physics = owner.GetPhysics();
 		if (!physics || !physics.IsDynamic())
 		{
@@ -249,7 +249,7 @@ class DKM_JumpBoostComponent : ScriptComponent
 		vector forward = owner.GetTransformAxis(2);
 		forward[1] = 0;
 		int direction;
-		if (HasBoostRequest()) direction = GetDriveDirection(physics);
+		if (boostRequested) direction = GetDriveDirection(physics);
 		bool reverse = direction < 0;
 		float acceleration = m_fAcceleration;
 		if (reverse) acceleration = m_fReverseAcceleration;

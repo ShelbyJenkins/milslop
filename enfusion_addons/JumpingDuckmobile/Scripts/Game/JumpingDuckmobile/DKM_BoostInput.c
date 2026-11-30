@@ -10,8 +10,7 @@ modded class SCR_PlayerController
 	override void OnUpdate(float timeSlice)
 	{
 		super.OnUpdate(timeSlice);
-		if (m_bIsLocalPlayerController && m_DKMBoost && !DKM_JumpBoostComponent.FindForDriver(GetControlledEntity()))
-			DKM_UpdateBoostInput();
+		DKM_UpdateBoostInput();
 	}
 
 	void DKM_UpdateBoostInput()
@@ -28,7 +27,9 @@ modded class SCR_PlayerController
 			m_bDKMBoostDown = false;
 			m_bDKMJumpDown = false;
 		}
-		bool active = boost && !GetGame().GetMenuManager().IsAnyMenuOpen();
+		if (!boost)
+			return;
+		bool active = !GetGame().GetMenuManager().IsAnyMenuOpen();
 		InputManager input = GetGame().GetInputManager();
 
 		// The server runs the RPCs itself; only a client also acts locally.
@@ -37,7 +38,7 @@ modded class SCR_PlayerController
 		{
 			if (Replication.IsClient())
 				boost.Jump(driver);
-			Rpc(DKM_RpcJump);
+			Rpc(DKM_RpcJump, Replication.FindItemId(boost));
 		}
 		m_bDKMJumpDown = jump;
 
@@ -58,26 +59,26 @@ modded class SCR_PlayerController
 			return;
 		m_bDKMBoostDown = down;
 		m_iDKMBoostDirection = direction;
-		if (boost && Replication.IsClient())
+		if (Replication.IsClient())
 			boost.SetHeld(driver, down, direction, m_bDKMManualGears);
-		Rpc(DKM_RpcSetBoost, down, direction, m_bDKMManualGears);
+		Rpc(DKM_RpcSetBoost, Replication.FindItemId(boost), down, direction, m_bDKMManualGears);
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
-	protected void DKM_RpcSetBoost(bool down, int direction, bool manualGears)
+	protected void DKM_RpcSetBoost(RplId target, bool down, int direction, bool manualGears)
 	{
 		IEntity driver = GetControlledEntity();
 		DKM_JumpBoostComponent boost = DKM_JumpBoostComponent.FindForDriver(driver);
-		if (boost)
+		if (boost && Replication.FindItemId(boost) == target)
 			boost.SetHeld(driver, down, direction, manualGears);
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
-	protected void DKM_RpcJump()
+	protected void DKM_RpcJump(RplId target)
 	{
 		IEntity driver = GetControlledEntity();
 		DKM_JumpBoostComponent boost = DKM_JumpBoostComponent.FindForDriver(driver);
-		if (boost)
+		if (boost && Replication.FindItemId(boost) == target)
 			boost.Jump(driver);
 	}
 }
