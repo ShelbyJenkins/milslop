@@ -6,5 +6,16 @@ Vehicle : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
     Name "Mil Slop Duckmobile"
    }
   }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    ST_SurfaceTextSlotInfo Credit {
+     Offset 0.3473 1.2597 0.7201
+     Angles -21.3423 -1.93 0
+     Prefab "{9DCF801E3C9B0121}Prefabs/Props/Credits/MS_CreditPlaque.et"
+     m_sText "CypherStalker"
+     m_fScale 0.7
+    }
+   }
+  }
  }
 }

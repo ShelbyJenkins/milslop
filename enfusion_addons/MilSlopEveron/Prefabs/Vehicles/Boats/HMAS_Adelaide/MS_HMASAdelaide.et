@@ -42,6 +42,13 @@ Vehicle : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelai
      Prefab "{FDF44E38BC817CB4}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaide_CIWS.et"
      DisablePhysicsInteraction 1
     }
+    ST_SurfaceTextSlotInfo Credit {
+     Offset 8.9549 18.4 1.9393
+     Angles 0 90 0
+     Prefab "{9DCF801E3C9B0121}Prefabs/Props/Credits/MS_CreditPlaque.et"
+     m_sText "HMAS Adelaide\nby Worst Case Scenario"
+     m_fScale 3
+    }
    }
   }
  }

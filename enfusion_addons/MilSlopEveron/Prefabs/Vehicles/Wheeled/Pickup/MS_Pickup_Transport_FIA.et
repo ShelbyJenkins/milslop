@@ -697,6 +697,12 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      RegisterDamage 1
      RegisterCompartments 1
     }
+    ST_SurfaceTextSlotInfo Credit {
+     Offset 0.368 1.2351 0.4894
+     Angles -0.78 1.88 0
+     Prefab "{9DCF801E3C9B0121}Prefabs/Props/Credits/MS_CreditPlaque.et"
+     m_sText "ONYX56"
+    }
    }
   }
   ActionsManagerComponent "{C97BE5489221AE18}" {

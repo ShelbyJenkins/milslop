@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Emissive 0 0 0 1
+ AlphaMul 1
+ BCRMap "{60C80BEF2C319277}Assets/Props/Credits/Data/MS_Credit_Swatches_BCR.edds"
+ NMOMap "{5810B07DF546C0E9}Assets/Props/Credits/Data/MS_Credit_Swatches_NMO.edds"
+}
