@@ -148,9 +148,9 @@ horizontal distance to the nearest active flare. Nearby points keep a small
 chance of being chosen, so narrow zones can still fill. Pending flares use
 their drop location; deployed flares use their current position. Spent
 drops are released as their flares burn out; deleting the zone deletes its
-live flares. Enable **Log Drop Details** on the zone to log
-`TW_FLARE_DROP_ZONE event=drop` with the terrain position, `terrainY`,
-`heightOffset`, their sum `deployY`, hue, RGB and live count. An unclosed
+live flares. Enable **Log Drop Details** on the zone to log, at
+`-logLevel debug`, `TW_FLARE_DROP_ZONE event=drop` with the terrain position,
+`terrainY`, `heightOffset`, their sum `deployY`, hue, RGB and live count. An unclosed
 outline, fewer than three points, an inverted range, a negative spacing radius
 or a zero cap logs `event=rejected` and drops nothing.
 
@@ -196,7 +196,7 @@ Arma Reforger 1.8.0.13 assets.
 Run authoring validation against a disposable addon copy:
 
 ```powershell
-python EnfusionMods/tools/TastyWax/Validate-TastyWaxFlares.py --workbench '<Workbench executable>' --game-addons '<Arma Reforger>/addons'
+python milslop/enfusion_addons/TastyWax/tools/Validate-TastyWaxFlares.py --workbench '<Workbench executable>' --game-addons '<Arma Reforger>/addons'
 ```
 
 The authoring and runtime checks cover inherited native profiles, independent light colors, the

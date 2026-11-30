@@ -1,0 +1,50 @@
+// Existing US character, equipment and role; only faction identity and
+// random-variant routing and shared uniform tint belong to Survivors.
+SCR_ChimeraCharacter : "{5EFC243926EE6808}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Randomized.et" {
+ ID "1E51E8EAEBEA24BD"
+ components {
+  MS_UniformTintComponent "{E7D14880B0A72002}" {
+   m_Tint MS_UniformTintSettings "{E7D14880B0A72003}" : "{E7D14880B0A72001}Configs/Factions/MS_Survivors_UniformTint.conf" {
+   }
+  }
+  SCR_CharacterFactionAffiliationComponent "{520EC961FB0A2E90}" {
+   "faction affiliation" "SURVIVORS"
+  }
+  SCR_EditableCharacterComponent "{520EA1D2F659C85C}" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    m_sFaction "SURVIVORS"
+    m_aAuthoredLabels {
+     TRAIT_RANDOMIZED GROUPSIZE_SMALL ENTITYTYPE_CHARACTER
+    }
+   }
+   m_VariantData SCR_EditableEntityVariantData "{60F6DBA9E190F322}" {
+    m_aVariants {
+     SCR_EditableEntityVariant "{60F6DBA9EFE1C286}" {
+      m_sVariantPrefab "{D14EA6357E35F474}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Rifleman.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBA9EFDA535B}" {
+      m_sVariantPrefab "{B3D2991C92F6E58A}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Rifleman_Variant_1.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBA9EFB01213}" {
+      m_sVariantPrefab "{1A6D04543E8D1F7F}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_GL.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBA9EF938BAB}" {
+      m_sVariantPrefab "{8C93B55B9C543F66}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Medic.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBA9005289B4}" {
+      m_sVariantPrefab "{2637C1C125C6FEFD}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_RTO.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBA9004A2537}" {
+      m_sVariantPrefab "{91A3FF6F2F30342E}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_MG.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBA9003EB8D8}" {
+      m_sVariantPrefab "{78109E594DDF8DE7}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_LAT.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBA90010F49E}" {
+      m_sVariantPrefab "{13DE62DD865D45F7}Prefabs/Characters/Factions/Survivors/US/MS_Survivor_Character_US_Sniper.et"
+     }
+    }
+   }
+  }
+ }
+}

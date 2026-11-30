@@ -1,0 +1,12 @@
+GenericEntity : "{AE09DA7896F9DB37}Prefabs/Props/Fabric/Flags/Flag_1_2.et" {
+ components {
+  MeshObject "{52AE82368499B365}" {
+   Materials {
+    MaterialAssignClass "{6A51987D3C29E452}" {
+     SourceMaterial "Flag_1_2"
+     AssignedMaterial "{B2C11601E2A74AC7}Assets/Props/FinishFlags/Data/MS_FinishFlag_Checkers.emat"
+    }
+   }
+  }
+ }
+}

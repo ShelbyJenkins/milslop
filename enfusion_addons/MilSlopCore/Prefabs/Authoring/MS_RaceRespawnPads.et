@@ -1,0 +1,6 @@
+MS_RaceRespawnPadsEntity {
+ components {
+  Hierarchy "{CB21775D231F4A41}" {
+  }
+ }
+}

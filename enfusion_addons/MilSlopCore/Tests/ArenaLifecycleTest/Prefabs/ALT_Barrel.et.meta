@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{C807A312D4F69E5B}Prefabs/ALT_Barrel.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

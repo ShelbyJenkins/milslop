@@ -1,0 +1,4 @@
+MetaFileClass {
+ Name "{220CB156C081CA87}Prefabs/Items/Fuel/Jerrycan_01_IslandedInAStreamOfStars.et"
+ Configurations { EntityTemplateResourceClass PC {} EntityTemplateResourceClass HEADLESS : PC {} }
+}

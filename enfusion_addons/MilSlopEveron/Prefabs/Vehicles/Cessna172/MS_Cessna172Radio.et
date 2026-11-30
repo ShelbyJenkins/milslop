@@ -1,0 +1,8 @@
+GenericEntity : "{0B7FD3E1E481137A}Prefabs/Vehicles/ModestAssets/ModestCarRadio.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MOD_RadioGenreComponent "{66E94103AC5A58D6}" {
+   m_fDefaultVolumePercent 100
+  }
+ }
+}

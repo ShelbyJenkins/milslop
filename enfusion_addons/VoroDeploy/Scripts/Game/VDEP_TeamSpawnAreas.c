@@ -33,7 +33,7 @@ class VDEP_TeamSpawnRegionBinding
 	[Attribute("0", UIWidgets.EditBox, "Maximum infantry batch size in this region. Zero inherits the arena policy; world-authored zones supply their own count.", "0 32 1", category: "VoroDeploy/Team Spawn Areas")]
 	int m_iMaximumBatchSize;
 
-	[Attribute("1.5", UIWidgets.EditBox, "Distance between neighboring infantry centres, in metres. Standard infantry requires at least 1.25 m; larger actor profiles may increase it. Used with a nonzero region batch size.", "1.25 3 0.05", category: "VoroDeploy/Team Spawn Areas", precision: 2)]
+	[Attribute("1.5", UIWidgets.EditBox, "Requested distance between neighboring infantry centres, in metres. Actor clearance may increase it. Used with a nonzero region batch size.", "1.028 3 0.001", category: "VoroDeploy/Team Spawn Areas", precision: 3)]
 	float m_fBatchNeighborDistance;
 
 	// Retain world authoring so each query observes current heading and batch settings.
@@ -55,6 +55,40 @@ class VDEP_TeamSpawnRegionBinding
 	ref array<vector> m_aSpawnSpots;
 	int m_iSpawnSpotSamples;
 	bool m_bSpawnSpotsReady;
+	int m_iStagingCellCursor;
+	int m_iOpeningGroundSample;
+	ref array<vector> m_aRejectedOpeningCells;
+
+	// A cell can straddle the shore or a rock edge. It guides sampling only.
+	protected static const float OPENING_CELL_WIDTH = 4;
+
+	protected static vector OpeningGroundCell(vector point)
+	{
+		return Vector(Math.Floor(point[0] / OPENING_CELL_WIDTH), 0, Math.Floor(point[2] / OPENING_CELL_WIDTH));
+	}
+
+	bool HasRejectedOpeningGround(vector point)
+	{
+		return m_aRejectedOpeningCells && m_aRejectedOpeningCells.Contains(OpeningGroundCell(point));
+	}
+
+	void RecordOpeningGround(vector point, bool clear)
+	{
+		if (!m_aRejectedOpeningCells)
+		{
+			if (clear) return;
+			m_aRejectedOpeningCells = {};
+		}
+		vector cell = OpeningGroundCell(point);
+		if (clear)
+			m_aRejectedOpeningCells.RemoveItem(cell);
+		else if (!m_aRejectedOpeningCells.Contains(cell))
+		{
+			if (m_aRejectedOpeningCells.Count() >= 256)
+				m_aRejectedOpeningCells.RemoveOrdered(0);
+			m_aRejectedOpeningCells.Insert(cell);
+		}
+	}
 
 	void ConfigureForTests(
 		string regionKey,
@@ -1116,8 +1150,7 @@ class VDEP_TeamSpawnAreaRouter
 		VDEP_SpawnActorProfile actorProfile,
 		out VDEP_EffectiveSpawnAreaQuery query,
 		out VDEP_ESpawnFailure failure,
-		bool aiControlled = false,
-		bool logSelection = true)
+		bool aiControlled = false)
 	{
 		query = null;
 		failure = VDEP_ESpawnFailure.NONE;
@@ -1392,27 +1425,6 @@ class VDEP_TeamSpawnAreaRouter
 			return false;
 		}
 
-		if (!logSelection) return true;
-		// string.Format resolves only %1-%9; wider diagnostics concatenate.
-		string checkpoint = string.Format(
-			"VDEP_TEAM_SPAWN_AREA event=selected arena=%1 team=%2 policy=%3 status=%4 regions=%5 exclusions=%6 capacityBehavior=%7 bindingRevision=%8",
-			arena.m_sArenaKey,
-			GetAffiliationDiagnosticKey(affiliation, teamKey),
-			typename.EnumToString(VDEP_ETeamSpawnAreaPolicy, arena.m_ePolicy),
-			typename.EnumToString(VDEP_ETeamSpawnAreaStatus, query.m_eStatus),
-			query.m_aRegions.Count(),
-			query.m_aExcludedAreas.Count(),
-			typename.EnumToString(VDEP_ETeamSpawnCapacityBehavior, query.m_eCapacityBehavior),
-			query.m_iBindingRevision
-		);
-		checkpoint += string.Format(
-			" overallAreaSerial=%1 teamSpawnAreaSerial=%2 timing=%3 aiControlled=%4",
-			query.m_iOverallAreaSerial,
-			query.m_iTeamSpawnAreaSerial,
-			typename.EnumToString(VDEP_ESpawnTiming, query.m_eTiming),
-			aiControlled
-		);
-		Print(checkpoint, LogLevel.DEBUG);
 		return true;
 	}
 

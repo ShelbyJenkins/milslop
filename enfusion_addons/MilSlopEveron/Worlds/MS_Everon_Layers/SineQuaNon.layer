@@ -1,0 +1,3479 @@
+MS_ArenaEntityStraight SineQuaNon {
+ components {
+  MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
+   m_bEnabled 1
+   m_rSnapshot "{CB3210B9BEE8BA26}Prefabs/Generated/MilSlopEveron/Arenas/SineQuaNon/SineQuaNon_Content.FF10D5F30B284DF3.et"
+   m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/SineQuaNon"
+  }
+  RV_StraightWallConfigurationComponent "{A8A920017A514D42}" {
+   m_eInsideSide RIGHT
+  }
+  RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
+   m_sZoneId "sine-qua-non"
+  }
+  Hierarchy "{B21A09191C306D38}" {
+  }
+ }
+ coords 5085.74 37.564 10439.527
+ angles 0 -69.926 0
+ Points {
+  ShapePoint "{F4165C8E7A9D2301}" {
+   Position -258.965 -24.232 153.579
+  }
+  ShapePoint "{F4165C8E7A9D2302}" {
+   Position 362.892 -8.487 39.389
+  }
+ }
+ IsClosed 0
+ LineColor 255 155 70 255
+ m_sDisplayName "sine qua non"
+ m_iMinimumPlayers 1
+ {
+  MS_ArenaPropsEntity props_sine_qua_non {
+   {
+    GenericEntity : "{15B364C10D53C789}Prefabs/Props/Furniture/TableRecreation_01/TableRecreation_01_redyellow.et" {
+     coords -128.408 -36.747 -1557.823
+     angles -0.965 68.428 -2.659
+    }
+    Vehicle Mozzie_SineQuaNon_4min : "{18A231D690DC2745}Prefabs/Vehicles/Mozzie/MS_Mozzie.et" {
+     components {
+      SCR_FuelManagerComponent "{5622A70CD78A9E2C}" {
+       FuelNodes {
+        SCR_FuelNode "{5622A70CD4036C5A}" {
+         m_fInitialFuelTankState 10.667
+        }
+        SCR_FuelNode "{698EB896A0C9E357}" {
+         m_fInitialFuelTankState 0
+        }
+        SCR_FuelNode "{698EB896A0C9E359}" {
+         m_fInitialFuelTankState 0
+        }
+        SCR_FuelNode "{698EB896A0C96E2D}" {
+         m_fInitialFuelTankState 0
+        }
+        SCR_FuelNode "{698EB896A0C96E2E}" {
+         m_fInitialFuelTankState 0
+        }
+       }
+      }
+     }
+     coords -361.579 -17.787 -911.906
+     angles 0 69.926 0
+    }
+    $grp Vehicle : "{1B0D46B41C50873D}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered_CIV_Randomized.et" {
+     UAZ469_uncovered_CIV_Randomized2 {
+      coords -313.744 -19.407 -416.212
+      angles 3.796 -28.332 1.255
+     }
+     UAZ469_uncovered_CIV_Randomized3 {
+      coords -320.101 -31.876 -1461.802
+      angles 0.895 69.912 -0.895
+     }
+    }
+    Vehicle Ural4320_command1 : "{1BABF6B33DA0AEB6}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_command.et" {
+     coords -316.545 -30.73 -1351.333
+     angles 0 69.926 1.79
+    }
+    Vehicle UAZ469_PKM_FIA3 : "{22B327C6752EC4D4}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_PKM_FIA.et" {
+     coords 173.323 5.871 -203.543
+     angles 2.683 69.884 -0.896
+    }
+    Vehicle BRDM7 : "{254289B9C09904AB}Prefabs/Vehicles/Wheeled/BRDM2/BRDM2.et" {
+     coords 152.197 7.65 -308.952
+     angles 0.001 114.973 -1.266
+    }
+    Vehicle Onyx_01_4x4_Pickup_Cargo_US1 : "{3188AE9E93FF45BF}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Cargo_US.et" {
+     coords 22.807 -8.263 -697.573
+     angles -0.531 -146.483 -0.72
+    }
+    $grp Vehicle : "{395B8156438246BC}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Cargo.et" {
+     Onyx_01_4x4_Pickup_Cargo6 {
+      coords 33.632 -0.575 58.516
+      angles 1.527 -123.778 -1.293
+     }
+     Onyx_01_4x4_Pickup_Cargo7 {
+      coords -187.915 -14.838 -584.232
+      angles 0.712 170.726 1.047
+     }
+    }
+    $grp GenericEntity : "{4872D8CF4AD0BC6C}Prefabs/Props/BB_FloatingDock.et" {
+     {
+      coords -59.311 -35.02 -1595.943
+      angles 0 140.072 0
+      {
+       GenericEntity {
+        ID "2C446F721AF629A1"
+        coords 8.1 1.85 21.198
+        {
+         GenericEntity {
+          ID "8C10DE8DB621E5A9"
+          coords 0 0 0.002
+         }
+        }
+       }
+       GenericEntity {
+        ID "D5C301ADBD74477F"
+        coords -8.1 1.85 -21.271
+        {
+         GenericEntity {
+          ID "8C10DE8DB621E5A9"
+          coords 0 0 -0.001
+         }
+        }
+       }
+       GenericEntity {
+        ID "4A870F987F37C6FD"
+        coords -8.1 1.85 21.198
+        {
+         GenericEntity {
+          ID "8C10DE8DB621E5A9"
+          coords 0 0 -0.002
+         }
+        }
+       }
+       GenericEntity {
+        ID "7FF073D7CF51B0E7"
+        coords 8.101 1.85 -21.271
+        {
+         GenericEntity {
+          ID "8C10DE8DB621E5A9"
+          coords 0 0 0.002
+         }
+        }
+       }
+       GenericEntity {
+        ID "D50D41A982E7BC64"
+        coords 0 0.335 25.074
+       }
+       GenericEntity {
+        ID "5D2607D2424A429D"
+        coords -2.75 0.335 -25.076
+       }
+       GenericEntity {
+        ID "F51F7DCD9BEF4E2A"
+        coords 2.75 0.335 -25.075
+       }
+       GenericEntity {
+        ID "86A9AD0630E54989"
+        coords -2.75 0.335 25.074
+       }
+       GenericEntity {
+        ID "F81635B3C17F4765"
+        coords 2.75 0.335 25.074
+       }
+       GenericEntity {
+        ID "EF894221E92736A8"
+        coords -6.83 0.211 -1.256
+       }
+       GenericEntity {
+        ID "474CF7B99DC268DC"
+        coords 6.831 0.211 -1.256
+       }
+      }
+     }
+     {
+      coords 5.168 -34.799 -1672.688
+      angles 0 140.072 0
+      {
+       GenericEntity {
+        ID "2C446F721AF629A1"
+        coords 8.099 1.85 21.2
+        {
+         GenericEntity {
+          ID "8C10DE8DB621E5A9"
+          coords 0 0 -0.001
+         }
+        }
+       }
+       GenericEntity {
+        ID "D5C301ADBD74477F"
+        coords -8.101 1.85 -21.27
+        {
+         GenericEntity {
+          ID "8C10DE8DB621E5A9"
+          coords 0 0 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "4A870F987F37C6FD"
+        coords -8.101 1.85 21.2
+        {
+         GenericEntity {
+          ID "8C10DE8DB621E5A9"
+          coords 0 0 0.001
+         }
+        }
+       }
+       GenericEntity {
+        ID "7FF073D7CF51B0E7"
+        coords 8.099 1.85 -21.27
+        {
+         GenericEntity {
+          ID "8C10DE8DB621E5A9"
+          coords 0 0 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "D50D41A982E7BC64"
+        coords -0.001 0.335 25.076
+       }
+       GenericEntity {
+        ID "5D2607D2424A429D"
+        coords -2.751 0.335 -25.074
+       }
+       GenericEntity {
+        ID "F51F7DCD9BEF4E2A"
+        coords 2.749 0.335 -25.074
+       }
+       GenericEntity {
+        ID "86A9AD0630E54989"
+        coords -2.751 0.335 25.076
+        {
+         GenericEntity {
+          ID "D63FA0CC94DDC864"
+          coords 0 0 -0.002
+         }
+        }
+       }
+       GenericEntity {
+        ID "F81635B3C17F4765"
+        coords 2.749 0.335 25.076
+       }
+       GenericEntity {
+        ID "EF894221E92736A8"
+        coords -6.831 0.211 -1.254
+       }
+       GenericEntity {
+        ID "474CF7B99DC268DC"
+        coords 6.83 0.211 -1.254
+       }
+      }
+     }
+     {
+      coords -27.038 -34.794 -1634.316
+      angles 0 139.887 0
+      {
+       GenericEntity {
+        ID "2C446F721AF629A1"
+        coords 8.1 1.85 21.199
+        {
+         GenericEntity {
+          ID "8C10DE8DB621E5A9"
+          coords -0.001 0 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "D5C301ADBD74477F"
+        coords -8.101 1.85 -21.27
+        {
+         GenericEntity {
+          ID "8C10DE8DB621E5A9"
+          coords 0.001 0 -0.001
+         }
+        }
+       }
+       GenericEntity {
+        ID "4A870F987F37C6FD"
+        coords -8.101 1.85 21.199
+        {
+         GenericEntity {
+          ID "8C10DE8DB621E5A9"
+          coords 0 0 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "7FF073D7CF51B0E7"
+        coords 8.1 1.85 -21.27
+        {
+         GenericEntity {
+          ID "8C10DE8DB621E5A9"
+          coords 0 0 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "D50D41A982E7BC64"
+        coords -0.001 0.335 25.075
+       }
+       GenericEntity {
+        ID "5D2607D2424A429D"
+        coords -2.751 0.335 -25.075
+       }
+       GenericEntity {
+        ID "F51F7DCD9BEF4E2A"
+        coords 2.75 0.335 -25.074
+       }
+       GenericEntity {
+        ID "86A9AD0630E54989"
+        coords -2.751 0.335 25.075
+       }
+       GenericEntity {
+        ID "F81635B3C17F4765"
+        coords 2.75 0.335 25.075
+       }
+       GenericEntity {
+        ID "EF894221E92736A8"
+        coords -6.831 0.211 -1.256
+       }
+       GenericEntity {
+        ID "474CF7B99DC268DC"
+        coords 6.828 0.211 -1.255
+       }
+      }
+     }
+    }
+    Vehicle Ural4320_tanker_CIV_orange1 : "{4A59DAEFE645E8A0}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_tanker_CIV_orange.et" {
+     coords -312.693 -32.908 -913.705
+     angles 0 96.669 0
+    }
+    GameEntity : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
+     coords -128.195 -35.839 -1558.026
+     angles -0.9 69.823 -2.682
+    }
+    $grp GenericEntity : "{59904882C7D84E03}Prefabs/Mooring/PM_MooringAnchor_Cleat.et" {
+     {
+      components {
+       PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+        m_fSlack 0.5
+        m_bStartTied 1
+        m_fMooredLength 1
+        m_sSpawnPair "sinequanoncleat1"
+       }
+      }
+      coords 129.952 -36.773 -983.932
+      angles -0.747 59.776 90.039
+     }
+     {
+      components {
+       PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+        m_bStartTied 1
+        m_sSpawnPair "sinequanoncleat2"
+       }
+      }
+      coords -388.058 -36.616 -1455.224
+      angles 0 -7.528 0
+     }
+     {
+      components {
+       PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+        m_fSlack 0.5
+        m_bStartTied 1
+        m_fMooredLength 1
+        m_sSpawnPair "sinequanoncleat3"
+       }
+      }
+      coords -539.696 -34.586 -1146.466
+      angles 86.159 -146.361 180
+     }
+     {
+      components {
+       PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+        m_bStartTied 1
+        m_sSpawnPair "sinequanoncleat4"
+       }
+      }
+      coords -409.438 -36.853 -1473.569
+      angles 2.801 173.098 89.196
+     }
+    }
+    Vehicle Cessna_SineQuaNon_4min : "{6013F0E97D20FA09}Prefabs/Vehicles/Cessna172/MS_Cessna172Armed.et" {
+     components {
+      SCR_FuelManagerComponent "{5622A70CD78A9E2C}" {
+       FuelNodes {
+        SCR_FuelNode "{5622A70CD4036C5A}" {
+         m_fInitialFuelTankState 0.28
+        }
+        SCR_FuelNode "{69DAE410CA184235}" {
+         m_fInitialFuelTankState 0
+        }
+       }
+      }
+     }
+     coords -297.614 -15.305 -545.001
+     angles 2.875 166.677 -1.46
+    }
+    Vehicle Ural4320_transport_covered_CIV_orange1 : "{66241E0CEDFCEDFF}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_covered_CIV_orange.et" {
+     coords 58.742 2.602 -91.912
+     angles 1.245 -54.638 0.229
+    }
+    $grp Vehicle : "{83C6E39531F90A14}Prefabs/Vehicles/Wheeled/Suburban1989/Suburban1989.et" {
+     Suburban7 {
+      coords 30.471 -0.537 64.141
+      angles 1.373 -130.178 -1.455
+     }
+     Suburban8 {
+      coords -372.73 -10.859 -686.32
+      angles 2.527 -152.006 0.135
+     }
+    }
+    Vehicle UAZ469_covered_CIV_teal2 : "{870EB660433857D3}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_teal.et" {
+     coords -326.479 -12.615 -33.848
+     angles 5.149 -147.122 -9.383
+    }
+    GenericEntity : "{8D01E253FD83E46F}Prefabs/Props/Furniture/ChairRecreation_01/ChairRecreation_01_white.et" {
+     coords -129.794 -36.822 -1557.054
+     angles -1.993 101.6 -0.178
+    }
+    Vehicle Adelaide_SineQuaNon : "{9E182F058D67D587}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaide_Cargo.et" {
+     components {
+      CBM_HelmComponent "{ADE1A1DE00000110}" {
+       m_bPlayerHelm 0
+       m_fHandling 1.1
+       m_fAssistedAhead 3
+      }
+     }
+     coords 115.814 -36.402 -1794.733
+     angles 0 138.546 0
+     {
+      Vehicle "6ABF6CD0753DA894" {
+       ID "C649ACD76E99442D"
+       {
+        GameEnvironmentProbeEntity {
+         ID "654C8CD3B0316F22"
+         coords -0.001 1.956 1.358
+        }
+       }
+      }
+      Vehicle "6ABF6CD0753DA8B2" {
+       ID "CCDF0B237364400B"
+       {
+        GameEnvironmentProbeEntity {
+         ID "654E62C3B5F7E16E"
+         coords 0 1.255 0.931
+        }
+       }
+      }
+      Vehicle "6ABF6CD0753DA8A4" {
+       ID "DABA133E40A7402F"
+       {
+        GameEnvironmentProbeEntity {
+         ID "654C8CD3B0316F22"
+         coords 0.001 1.956 1.357
+        }
+       }
+      }
+      Vehicle "6ABF6CD0753DA847" {
+       ID "602504B2DC6C488E"
+      }
+      Vehicle "6ABF6CD0753DA84C" {
+       ID "33019AF102874B61"
+       {
+        GameEnvironmentProbeEntity {
+         ID "654E62C205528ACB"
+         coords -0.12 1.4 -0.611
+        }
+       }
+      }
+      Vehicle "6ABF6CD0753DA862" {
+       ID "0597ECA12A974CCE"
+       {
+        GameEnvironmentProbeEntity {
+         ID "654E62C205528ACB"
+         coords -0.117 1.4 -0.611
+        }
+       }
+      }
+      Vehicle "6ABF6CD0753DA814" {
+       ID "302D47E510FA4C6E"
+       {
+        GameEnvironmentProbeEntity {
+         ID "654C8CCFAEE61143"
+         coords 0 3.543 0.722
+        }
+       }
+      }
+      Vehicle "6ABF6CD0753DA803" {
+       ID "BFA7B027C904400E"
+       {
+        GameEnvironmentProbeEntity {
+         ID "654C8CCFAEE61143"
+         coords 0 2.918 0.72
+        }
+       }
+      }
+      Vehicle "6ABF6CD0753DA80E" {
+       ID "CABD7DB9E65C40D0"
+       {
+        GameEnvironmentProbeEntity {
+         ID "654C8CD16491CCBB"
+         coords 0 2.08 1
+        }
+       }
+      }
+      Vehicle "6ABF6CD0753DA83C" {
+       ID "F6B8ADB3A45E4EC6"
+       {
+        GameEnvironmentProbeEntity {
+         ID "654C8CD16491CCBB"
+         coords -0.002 2.569 0.974
+        }
+       }
+      }
+      Vehicle "6ABF6CD0753DA828" {
+       ID "ACC6232E7BCF44B8"
+       {
+        GameEnvironmentProbeEntity {
+         ID "654C8CD16491CCBB"
+         coords 0 2.08 1
+        }
+       }
+      }
+      Vehicle "6ABF6CD0753DA9D4" {
+       ID "4E42F6B2CD2F4F6A"
+       {
+        GameEnvironmentProbeEntity {
+         ID "654C8CC81C957F97"
+         coords 0 1.813 1.073
+        }
+       }
+      }
+      Vehicle "6ABF6CD0753DA9F8" {
+       ID "0CC8A92F8BB242FD"
+       {
+        GameEnvironmentProbeEntity {
+         ID "654C8CD3B0316F22"
+         coords 0.002 2.681 1.333
+        }
+       }
+      }
+      MP_VehicleRouteEntity SineQuaNon_BoatNavigation : "{2E1F29ACA4964038}Prefabs/Components/Sequence/CBM_BoatSequence.et" {
+       components {
+        CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+         m_bStartEngineOnSpawn 1
+         m_aEvents {
+          CBM_HornRule "{6AC37E4CC945875D}" {
+           m_fStartTime 480
+           m_fDuration 15
+          }
+          CBM_HornRule "{6AC37E4CBCFF0312}" {
+           m_fStartTime 540
+           m_fDuration 15
+          }
+          CBM_HornRule "{6AC37E4CB4CE50C5}" {
+           m_fStartTime 570
+           m_fDuration 15
+          }
+         }
+         m_fDepartureTime 600
+         m_fDefaultThrottlePercent 100
+         m_bStopAtEnd 0
+         m_fTurnRadius 1
+        }
+       }
+       coords 0.493 0.862 29.773
+       {
+        $grp MP_RouteWaypointEntity : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+         SineQuaNon_Finish {
+          coords 1354.484 -0.862 1221.408
+          angles 0 -31.776 0
+          m_iOrder 90
+          m_fThrottlePercent 100
+         }
+         {
+          coords 431.544 -0.862 628.687
+          angles 0 48.9 0
+          m_iOrder 10
+          m_fThrottlePercent 100
+         }
+        }
+       }
+      }
+     }
+    }
+    SCR_DestructibleEntity : "{A0449C0B3458324C}PrefabsEditable/Auto/Props/Commercial/E_MarketStand_01_Umbrella.et" {
+     coords -128.385 -36.748 -1557.784
+     angles -0.893 69.968 -2.684
+    }
+    GenericEntity : "{A2B1484849E745A7}Prefabs/Props/Arsenal/MS_CustomWeaponsCrate.et" {
+     coords -127.68 -36.685 -1558.82
+     angles -6.228 -23.973 0.424
+    }
+    Vehicle Catalina_SineQuaNon_5min_2 : "{ADE1A1DE00000801}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_New.et" {
+     components {
+      SCR_VehicleSoundComponent "{55C2E66AD4EF2CA6}" {
+       Filenames +{
+       }
+       SoundPoints {
+        SoundPointInfo Exhaust {
+         Offset 0 0.4777 -4.4464
+         Angles 0 180 0
+        }
+        SoundPointInfo Engine {
+         Offset 0 -0.0748 -3.0572
+        }
+        SoundPointInfo Rain_Window_Front {
+         Offset 0.8037 1.4 1.255
+        }
+        SoundPointInfo Horn {
+         Offset -0.0026 1.0794 4.2452
+        }
+       }
+      }
+      BaseLightManagerComponent "{51E210F17D2534F7}" {
+       LightSlots {
+        SCR_LightSlot "{ADE1A1DE00000254}" : "{063B2D24469B8951}Prefabs/Vehicles/Helicopters/Mi8MT/Lights/SCR_LightSlot_Navigation_Red.conf" {
+         LightPositionInfo EntitySlotInfo s {
+          Offset -0.0345 1.176 4.12
+         }
+        }
+        SCR_LightSlot "{ADE1A1DE00000255}" : "{A5096C9EA95B7DB8}Prefabs/Vehicles/Helicopters/Mi8MT/Lights/SCR_LightSlot_Navigation_Green.conf" {
+         LightPositionInfo EntitySlotInfo s {
+          Offset 0.0345 1.176 4.12
+         }
+        }
+        SCR_LightSlot "{ADE1A1DE00000269}" : "{50D459CD2CEC9DAD}Prefabs/Vehicles/Core/Lights/Light_Dashboard.conf" {
+         LightPositionInfo EntitySlotInfo "{51E2210D04212E5A}" {
+          Offset 0.8037 0.973 1.255
+          Angles 0 180 0
+         }
+         LightPrefab "{ADE1A1DE00000340}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_DashLight.et"
+         LightRadiusOverride 1.5
+         LightConeAngleOverride 160
+        }
+        SCR_LightSlot "{ADE1A1DE00000288}" : "{063B2D24469B8951}Prefabs/Vehicles/Helicopters/Mi8MT/Lights/SCR_LightSlot_Navigation_Red.conf" {
+         LightPositionInfo EntitySlotInfo s {
+          Offset -1.25 2.178 -3.3
+         }
+         LightPrefab "{ADE1A1DE00000284}Prefabs/Vehicles/Boats/Core/CBM_Light_AllRound_White.et"
+        }
+        SCR_LightSlot "{ADE1A1DE00000298}" : "{063B2D24469B8951}Prefabs/Vehicles/Helicopters/Mi8MT/Lights/SCR_LightSlot_Navigation_Red.conf" {
+         LightType SearchLight
+         LightPositionInfo EntitySlotInfo s {
+          Offset -1.25 2.178 -3.3
+         }
+         LightPrefab "{ADE1A1DE00000284}Prefabs/Vehicles/Boats/Core/CBM_Light_AllRound_White.et"
+        }
+       }
+       EmissiveSurfaceSlots {
+        EmissiveLightSurfaceSlot BowLenses {
+         Prefab "{ADE1A1DE00000306}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_BowLenses.et"
+         LightType 0x10 0
+         ConfigurationsOverride {
+          SurfaceLightConfigItem "{ADE1A1DE00000307}" {
+           ForLightType 16
+           EmissiveMultiplier 2
+           EmissiveColorTint 1 1 1 1
+          }
+         }
+        }
+        EmissiveLightSurfaceSlot NavSwitchPort {
+         Prefab "{ADE1A1DE00000294}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_NavSwitchPort.et"
+         LightType 0x10 0
+         ConfigurationsOverride {
+          SurfaceLightConfigItem "{ADE1A1DE00000266}" {
+           ForLightType 16
+           EmissiveMultiplier 5
+           EmissiveColorTint 1 0.5 0.2 1
+          }
+         }
+        }
+        EmissiveLightSurfaceSlot AccessorySwitch {
+         Prefab "{ADE1A1DE00000265}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_AccessorySwitch.et"
+         LightType 0x80 0
+         ConfigurationsOverride {
+          SurfaceLightConfigItem "{ADE1A1DE00000267}" {
+           ForLightType 128
+           EmissiveMultiplier 5
+           EmissiveColorTint 1 0.5 0.2 1
+          }
+         }
+        }
+        EmissiveLightSurfaceSlot AnchorSwitch {
+         Prefab "{ADE1A1DE00000364}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_AnchorSwitch.et"
+         LightType 0x400 0
+         ConfigurationsOverride {
+          SurfaceLightConfigItem "{ADE1A1DE00000365}" {
+           ForLightType 1024
+           EmissiveMultiplier 5
+           EmissiveColorTint 1 0.5 0.2 1
+          }
+         }
+        }
+        EmissiveLightSurfaceSlot Gauges {
+         Prefab "{ADE1A1DE00000272}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_Gauges.et"
+         LightType 0x80 0
+         ConfigurationsOverride {
+          SurfaceLightConfigItem "{ADE1A1DE00000273}" {
+           ForLightType 128
+           EmissiveMultiplier 2
+           EmissiveColorTint 1 1 1 1
+          }
+         }
+        }
+        EmissiveLightSurfaceSlot PoleLight {
+         Offset -1.25 1.103 -3.3
+         Prefab "{ADE1A1DE00000287}Prefabs/Vehicles/Boats/Core/CBM_PoleLight.et"
+         LightType 0x410 0
+         ConfigurationsOverride {
+          SurfaceLightConfigItem "{ADE1A1DE00000289}" {
+           ForLightType 16
+           EmissiveMultiplier 2
+           EmissiveColorTint 1 1 1 1
+          }
+          SurfaceLightConfigItem "{ADE1A1DE00000303}" {
+           ForLightType 1024
+           EmissiveMultiplier 2
+           EmissiveColorTint 1 1 1 1
+          }
+         }
+        }
+       }
+       LightAction {
+        CBM_ExclusiveLightUserAction "{ADE1A1DE00000256}" {
+         ParentContextList +{
+         }
+         UIInfo SCR_ActionUIInfo "{ADE1A1DE00000300}" {
+          Name "#AR-UserAction_NavigationLights"
+          m_sIconName "veh_beam_light"
+         }
+         CanAggregate 1
+         m_eLightType Rear
+         m_bInteriorOnly 0
+         m_bPilotOnly 0
+         m_bPilotUncapableOverride 0
+         m_sBlockedByPilotText "#AR-UserAction_ControlledByPilot"
+         m_eExclusiveWith SearchLight
+        }
+        CBM_ExclusiveLightUserAction "{ADE1A1DE00000297}" {
+         ParentContextList +{
+         }
+         UIInfo SCR_ActionUIInfo "{ADE1A1DE00000301}" {
+          Name "Anchor Light"
+          m_sIconName "veh_beam_light"
+         }
+         CanAggregate 1
+         "Sort Priority" 1
+         m_eLightType SearchLight
+         m_bInteriorOnly 0
+         m_bPilotOnly 0
+         m_bPilotUncapableOverride 0
+         m_sBlockedByPilotText "#AR-UserAction_ControlledByPilot"
+         m_eExclusiveWith Rear
+        }
+       }
+      }
+      CBM_EngineAirIntakeComponent "{ADE1A1DE0000030A}" {
+       m_fSubmergedGrace 3
+      }
+      CBM_EngineAirIntakePointComponent "{ADE1A1DE0000030D}" {
+       m_vOffset 0.005 1.095 -2.332
+      }
+      CBM_EngineCompartmentComponent "{ADE1A1DE0000030C}" {
+       m_vOffset 0 0.611 -3.168
+       m_iSlot 1
+       m_sName "Engine compartment"
+       m_vHalfExtents 0.24 0.38 1.2
+       m_bOverrideOvertopHeight 1
+       m_fOvertopHeight 0.5
+      }
+      CBM_FloodingComponent "{ADE1A1DE00000308}" {
+       m_Settings CBM_FloodingSettings "{ADE1A1DE00000309}" : "{ADE1A1DEF2000002}Configs/Flooding/CBM_FloodingDefaults.conf" {
+       }
+      }
+      CBM_HelmComponent "{ADE1A1DE00000110}" {
+       m_fAssistedSecondsToSpeed 3.1
+       m_fAssistedTurnScale 2
+       m_fMeasuredQuadraticDrag 0.0163
+       m_fMeasuredLinearDrag 0.00973
+       m_fMeasuredTurnRadius 16.7
+       m_TurnRadiusBySpeed CurveCubicSplineFloat "{4F1E4D9F793545CC}" {
+        Knots +{
+        }
+        Values +{
+        }
+       }
+       m_fAsternDrag 0.0355
+       m_fAsternYawRelief 0.55
+       m_fRestYawRelief 0.9
+       m_fDriftResistance 0.3
+       m_fLockAngle 40
+       m_fCoastingRudder 0.04
+       m_fPropellerSpinUpSeconds 3
+       m_fPropellerSpinDownSeconds 1
+       m_bHelmHold 0
+      }
+      CBM_HullCompartmentComponent "{ADE1A1DE0000030B}" {
+       m_vOffset 0 0.229 -0.579
+       m_iSlot 0
+       m_sName "Hull"
+       m_vHalfExtents 1 0.525 3
+       m_fCapacityOverride 3
+       m_bOverrideOvertopHeight 1
+       m_fOvertopHeight 0.925
+      }
+      CBM_HullWaterEffectsComponent "{ADE1A1DE00000064}" {
+       m_vSternPoint 0 -0.01 -3.55
+       m_fWaterlineBeam 2.61
+       m_fWaterlineLength 7.15
+       m_fFullSpeed 70
+       m_fStartSpeed 25
+       m_aBowPoints {
+        CBM_BowPoint "{ADE1A1DE00000067}" {
+         m_vOffset -0.62 -0.02 3
+         m_vSprayDirection -0.62 0.22 0.55
+        }
+        CBM_BowPoint "{ADE1A1DE00000068}" {
+         m_vOffset 0.62 -0.02 3
+         m_vSprayDirection 0.62 0.22 0.55
+        }
+       }
+       m_aSternPoints {
+        CBM_BowPoint "{ADE1A1DEF7000021}" {
+         m_vOffset -1.26 -0.01 -3.5
+         m_vSprayDirection -0.95 0.3 -0.3
+        }
+        CBM_BowPoint "{ADE1A1DEF7000022}" {
+         m_vOffset 1.26 -0.01 -3.5
+         m_vSprayDirection 0.95 0.3 -0.3
+        }
+       }
+       m_sBowSpray "{ADE1A1DEF7000003}Particles/Boats/Catalina_79/CBM_Catalina79_BowSpray.ptc"
+       m_fMistVelocityWeight 2.35
+       m_fMistSizeWeight 8
+       m_fMistSprayAngle 36
+       m_fMistSprayElevation 10
+       m_bFoamEnabled 1
+       m_sFoamTrail "{ADE1A1DEF7000009}Particles/Boats/Catalina_79/CBM_Catalina79_Foam.ptc"
+       m_fFoamStartSpeed 11
+       m_aInteriorPoints {
+        CBM_InteriorPoint "{4D7EDD560ECFFCEF}" {
+         m_vPoint 0 0.08 -2.97
+        }
+        CBM_InteriorPoint "{148BBECB2274CC65}" {
+         m_vPoint 0 0.05 1.04
+        }
+        CBM_InteriorPoint "{300E780E70269733}" {
+         m_vPoint 0 0.17 2.88
+        }
+       }
+       m_fBirthWeight 4
+       m_sThrustEffect "{ADE1A1DEF7000006}Particles/Boats/Catalina_79/CBM_Catalina79_ThrustEffect.ptc"
+       m_vForwardThrustOffset 0.8 -0.4 0.7
+       m_vReverseThrustOffset 0.6 -0.4 -0.4
+       m_fThrustAngle 132
+       m_fThrustBirthFloor 95
+       m_fThrustSizeWeight 4
+       m_bSwirlEnabled 1
+       m_fSwirlRadiusScale 0.9
+       m_vForwardSwirlOffset 0 0 0.2
+       m_vReverseSwirlOffset 0 0 -0.2
+       m_fSwirlBirthFloor 50
+      }
+      CBM_PaintComponent "{ADE1A1DE00000840}" {
+       m_PaintColor 0.788 0.069 0.013 1
+      }
+      CBM_ReserveBuoyancyComponent "{ADE1A1DE00000113}" {
+       Enabled 1
+       m_aStations {
+        CBM_ReserveStation "{ADE1A1DE00000114}" {
+         m_vWaterline 0 -0.01 4.2
+         m_fLength 0.554
+         m_fRise 0.52
+         m_fFlare 1.005
+         m_fFreeboard 1.058
+        }
+        CBM_ReserveStation "{ADE1A1DE00000115}" {
+         m_vWaterline 0 -0.01 3.6
+         m_fLength 0.6
+         m_fBeam 0.049
+         m_fFlare 1.296
+         m_fFreeboard 1.116
+        }
+        CBM_ReserveStation "{ADE1A1DE00000116}" {
+         m_vWaterline 0 -0.01 3
+         m_fLength 0.6
+         m_fBeam 1.043
+         m_fFlare 0.953
+         m_fFreeboard 1.116
+        }
+        CBM_ReserveStation "{ADE1A1DE00000117}" {
+         m_vWaterline 0 -0.01 2.4
+         m_fLength 0.6
+         m_fBeam 1.664
+         m_fFlare 0.675
+         m_fFreeboard 1.116
+        }
+        CBM_ReserveStation "{ADE1A1DE00000118}" {
+         m_vWaterline 0 -0.01 1.8
+         m_fLength 0.6
+         m_fBeam 2.024
+         m_fFlare 0.611
+         m_fFreeboard 1.116
+        }
+        CBM_ReserveStation "{ADE1A1DE00000119}" {
+         m_vWaterline 0 -0.01 1.2
+         m_fLength 0.6
+         m_fBeam 2.237
+         m_fFlare 0.649
+         m_fFreeboard 1.116
+        }
+        CBM_ReserveStation "{ADE1A1DE0000011A}" {
+         m_vWaterline 0 -0.01 0.6
+         m_fLength 0.6
+         m_fBeam 2.462
+         m_fFlare 0.514
+         m_fFreeboard 1.116
+        }
+        CBM_ReserveStation "{ADE1A1DE0000011B}" {
+         m_vWaterline 0 -0.01 0
+         m_fLength 0.6
+         m_fBeam 2.61
+         m_fFlare 0.461
+         m_fFreeboard 1.1
+        }
+        CBM_ReserveStation "{ADE1A1DE0000011C}" {
+         m_vWaterline 0 -0.01 -0.6
+         m_fLength 0.6
+         m_fBeam 2.595
+         m_fFlare 0.46
+         m_fFreeboard 1.1
+        }
+        CBM_ReserveStation "{ADE1A1DE0000011D}" {
+         m_vWaterline 0 -0.01 -1.2
+         m_fLength 0.6
+         m_fBeam 2.579
+         m_fFlare 0.459
+         m_fFreeboard 1.1
+        }
+        CBM_ReserveStation "{ADE1A1DE0000011E}" {
+         m_vWaterline 0 -0.01 -1.8
+         m_fLength 0.6
+         m_fBeam 2.564
+         m_fFlare 0.457
+         m_fFreeboard 1.1
+        }
+        CBM_ReserveStation "{ADE1A1DE0000011F}" {
+         m_vWaterline 0 -0.01 -2.4
+         m_fLength 0.6
+         m_fBeam 2.549
+         m_fFlare 0.454
+         m_fFreeboard 1.1
+        }
+        CBM_ReserveStation "{ADE1A1DE00000120}" {
+         m_vWaterline 0 -0.01 -3
+         m_fLength 0.894
+         m_fBeam 2.536
+         m_fFlare 0.444
+         m_fFreeboard 1.1
+        }
+       }
+       m_fDisplacement 3.517
+       m_fGain 1
+       m_fWaterMotion 1
+      }
+      LadderComponent "{ADE1A1DE00000240}" {
+       BottomFrontPositionInfo PointInfo "{ADE1A1DE00000241}" {
+        Offset 0.815 -1.2 -4.142
+       }
+       TopFrontPositionInfo LadderExitPointInfo "{ADE1A1DE00000242}" {
+        Offset 0.815 0.4 -4.142
+        FinalTransform PointInfo "{ADE1A1DE0000025B}" {
+         Offset 0.815 1.09 -3.3
+        }
+       }
+       TopVariant WithHandles
+       LadderStepLength 0.3
+      }
+      MeshObject "{51DAA09FEFBFC0E7}" {
+       Materials {
+        MaterialAssignClass "{ADE1A1DE00000832}" {
+         SourceMaterial "CBM_Catalina79_Paint"
+         AssignedMaterial "{ABF8954978AA0830}Assets/Vehicles/Boats/Catalina_79/Data/CBM_Catalina79_New_Paint.emat"
+        }
+        MaterialAssignClass "{ADE1A1DE00000833}" {
+         SourceMaterial "CBM_Catalina79_Graphics"
+         AssignedMaterial "{F51CA987FC1F59EA}Assets/Vehicles/Boats/Catalina_79/Data/CBM_Catalina79_New_Graphics.emat"
+        }
+        MaterialAssignClass "{ADE1A1DE00000830}" {
+         SourceMaterial "CBM_Catalina79_Aluminum"
+         AssignedMaterial "{709A93DE1C665C53}Assets/Vehicles/Boats/Catalina_79/Data/CBM_Catalina79_New_Aluminum.emat"
+        }
+        MaterialAssignClass "{ADE1A1DE00000831}" {
+         SourceMaterial "CBM_Catalina79_BlackRubber"
+         AssignedMaterial "{D77EB09DBD17C973}Assets/Vehicles/Boats/Catalina_79/Data/CBM_Catalina79_New_BlackRubber.emat"
+        }
+       }
+      }
+      RigidBody "{51DAA09FECF52BBF}" {
+       Mass 3542
+       CenterOfMass 0 -0.274 0
+       LinearSleepingThreashold 0.1
+       AngularSleepingThreashold 0.1
+      }
+      SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
+       DoorInfoList {
+        CompartmentDoorInfo "{ADE1A1DE00000101}" {
+         EntryPositionInfo PointInfo "{ADE1A1DE00000102}" {
+          Offset 0.146 0.087 -0.728
+         }
+         ExitPositionInfo PointInfo "{ADE1A1DE00000103}" {
+          Offset 0.146 0.087 -0.728
+         }
+        }
+        CompartmentDoorInfo "{ADE1A1DE00000500}" {
+         ContextName "bow_port"
+         EntryPositionInfo PointInfo "{ADE1A1DE00000501}" {
+          Offset 0 0.13 1.95
+         }
+         ExitPositionInfo PointInfo "{ADE1A1DE00000502}" {
+          Offset 0 0.13 1.95
+         }
+         GetInTeleport 1
+         GetOutTeleport 1
+         AccessibilitySettings CompartmentAccessibilityContext "{ADE1A1DE00000503}" : "{C6C8039240ECE494}Prefabs/Vehicles/Core/Configs/CompartmentAccess_base.conf" {
+          BBHalfExtents 0.5 0.4 0.005
+          TraceOffset 0 0.7 1
+         }
+        }
+        CompartmentDoorInfo "{ADE1A1DE00000504}" {
+         ContextName "bow_starboard"
+         EntryPositionInfo PointInfo "{ADE1A1DE00000505}" {
+          Offset 0 0.14 2.2
+         }
+         ExitPositionInfo PointInfo "{ADE1A1DE00000506}" {
+          Offset 0 0.14 2.2
+         }
+         GetInTeleport 1
+         GetOutTeleport 1
+         AccessibilitySettings CompartmentAccessibilityContext "{ADE1A1DE00000507}" : "{C6C8039240ECE494}Prefabs/Vehicles/Core/Configs/CompartmentAccess_base.conf" {
+          BBHalfExtents 0.5 0.4 0.005
+          TraceOffset 0 0.7 1
+         }
+        }
+        CompartmentDoorInfo "{ADE1A1DE00000508}" {
+         ContextName "port_passenger"
+         EntryPositionInfo PointInfo "{ADE1A1DE00000509}" {
+          Offset -0.146 0.087 -0.728
+         }
+         ExitPositionInfo PointInfo "{ADE1A1DE0000050A}" {
+          Offset -0.146 0.087 -0.728
+         }
+         GetInTeleport 1
+         GetOutTeleport 1
+         AccessibilitySettings CompartmentAccessibilityContext "{ADE1A1DE0000050B}" : "{C6C8039240ECE494}Prefabs/Vehicles/Core/Configs/CompartmentAccess_base.conf" {
+          BBHalfExtents 0.5 0.4 0.005
+          TraceOffset 0 0.7 1
+         }
+        }
+        CompartmentDoorInfo "{A5D31C0E73B84230}" {
+         ContextName "number_one_seat"
+         EntryPositionInfo PointInfo "{A5D31C0E73B84231}" {
+          Offset -1.2661 0.0939 2.4784
+          Angles 0 90 0
+         }
+         ExitPositionInfo PointInfo "{A5D31C0E73B84232}" {
+          Offset -1.2661 0.0939 2.4784
+          Angles 0 90 0
+         }
+         GetInTeleport 1
+         GetOutTeleport 1
+         AccessibilitySettings CompartmentAccessibilityContext "{A5D31C0E73B84233}" : "{C6C8039240ECE494}Prefabs/Vehicles/Core/Configs/CompartmentAccess_base.conf" {
+          BBHalfExtents 0.5 0.4 0.005
+          TraceOffset 0 0.7 1
+         }
+        }
+        CompartmentDoorInfo "{63E14061114C4B5E}" {
+         ContextName "sunbath"
+         EntryPositionInfo PointInfo "{42CB7D3AC116466B}" {
+          Offset 0 0.09 -1.6
+         }
+         ExitPositionInfo PointInfo "{A94E632DCD3642C6}" {
+          Offset 0 0.09 -1.6
+         }
+         ExitTeleportPositionInfo PointInfo "{E166831EAD154C7F}" {
+          Offset 0.05 0.09 -0.28
+         }
+         GetInTeleport 1
+         GetOutTeleport 1
+         AccessibilitySettings CompartmentAccessibilityContext "{C2C98BFE69A44777}" : "{C6C8039240ECE494}Prefabs/Vehicles/Core/Configs/CompartmentAccess_base.conf" {
+          BBHalfExtents 0.5 0.4 0.005
+          TraceOffset 0 0.7 1
+         }
+        }
+       }
+       CompartmentSlots {
+        PilotCompartmentSlot PilotCompartment {
+         AdditionalActions {
+          CBM_RemoveCasualtyUserAction "{5D528254D8CE5491}" {
+           ParentContextList +{
+           }
+          }
+          CBM_RemoveCasualtyUserAction "{61089D5E93B44D65}" {
+           ParentContextList +{
+           }
+          }
+         }
+         PassengerPositionInfo EntitySlotInfo "{A1CB25848A3D93A8}" {
+          PivotID "driver_idle"
+         }
+        }
+        CargoCompartmentSlot BowPort : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+         CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+          ParentContextList {
+           "bow_port"
+          }
+         }
+         GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+          ParentContextList {
+           "bow_port"
+          }
+         }
+         SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+          ParentContextList {
+           "bow_port"
+          }
+         }
+         AdditionalActions {
+          CBM_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+           ParentContextList {
+            "bow_port"
+           }
+          }
+          CBM_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+           ParentContextList {
+            "bow_port"
+           }
+          }
+         }
+         PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+          Offset -0.595 0.665 2.282
+          Angles 0 11 0
+         }
+         SeatType 2
+         DoorInfoList {
+          1
+         }
+         ContextName "bow_port"
+         m_iShootSeatId_SHS 1
+         m_bCBMAlwaysShooting 1
+        }
+        CargoCompartmentSlot BowStarboard : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+         CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+          ParentContextList {
+           "bow_starboard"
+          }
+         }
+         GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+          ParentContextList {
+           "bow_starboard"
+          }
+         }
+         SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+          ParentContextList {
+           "bow_starboard"
+          }
+         }
+         AdditionalActions {
+          CBM_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+           ParentContextList {
+            "bow_starboard"
+           }
+          }
+          CBM_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+           ParentContextList {
+            "bow_starboard"
+           }
+          }
+         }
+         PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+          Offset 0.615 0.665 2.127
+          Angles 0 -18 0
+         }
+         SeatType 3
+         DoorInfoList {
+          2
+         }
+         ContextName "bow_starboard"
+         m_iShootSeatId_SHS 2
+         m_bCBMAlwaysShooting 1
+        }
+        CargoCompartmentSlot PortPassenger : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+         CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+          ParentContextList {
+           "port_passenger"
+          }
+         }
+         GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+          ParentContextList {
+           "port_passenger"
+          }
+         }
+         SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+          ParentContextList {
+           "port_passenger"
+          }
+         }
+         AdditionalActions {
+          CBM_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+           ParentContextList {
+            "port_passenger"
+           }
+          }
+          CBM_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+           ParentContextList {
+            "port_passenger"
+           }
+          }
+         }
+         PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+          Offset -0.728 0.23 0.175
+         }
+         SeatType 4
+         DoorInfoList {
+          3
+         }
+         ContextName "port_passenger"
+         m_bCBMAllowShooting 0
+        }
+        CargoCompartmentSlot BowFront : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+         CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+          ParentContextList {
+           "number_one_seat"
+          }
+         }
+         GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+          ParentContextList {
+           "number_one_seat"
+          }
+         }
+         SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+          ParentContextList {
+           "number_one_seat"
+          }
+         }
+         AdditionalActions {
+          CBM_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+           ParentContextList {
+            "number_one_seat"
+           }
+          }
+          CBM_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+           ParentContextList {
+            "number_one_seat"
+           }
+          }
+         }
+         PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+          Offset -0.3631 0.7269 3.0604
+          Angles 0 90 0
+         }
+         SeatType 1
+         DoorInfoList {
+          4
+         }
+         UIInfo SCR_ActionUIInfo "{50870A10CE897250}" {
+          Name "Number One"
+          m_sIconName "veh_commander"
+         }
+         ContextName "number_one_seat"
+         m_iShootSeatId_SHS 3
+         m_bCBMAlwaysShooting 1
+        }
+        CargoCompartmentSlot SternSunbath : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+         CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+          ParentContextList {
+           "sunbath"
+          }
+         }
+         GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+          ParentContextList {
+           "sunbath"
+          }
+         }
+         SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+          ParentContextList {
+           "sunbath"
+          }
+         }
+         AdditionalActions {
+          CBM_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+           ParentContextList {
+            "sunbath"
+           }
+          }
+          CBM_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+           ParentContextList {
+            "sunbath"
+           }
+          }
+         }
+         PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+          Offset 0 1.07 -3.15
+          Angles 0 -90 0
+         }
+         SeatType 5
+         DoorInfoList {
+          5
+         }
+         UIInfo SCR_ActionUIInfo "{50870A10CE897250}" {
+          Name "Sunbath"
+          m_sIconName "passenger"
+         }
+         ContextName "sunbath"
+         m_bCBMAllowShooting 0
+        }
+       }
+      }
+      SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+       m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+        Name "'79 Catalina (New)"
+        m_Image "{AAA782571F1DAA10}UI/Textures/EditorPreviews/Vehicles/Boats/Catalina_79/CBM_Catalina79_New.edds"
+       }
+      }
+      SCR_FuelConsumptionComponent "{512CC5B0F07DA8F9}" {
+       m_fFuelConsumption 23.5
+      }
+      SCR_FuelManagerComponent "{5622A70CD78A9E2C}" {
+       FuelNodes {
+        SCR_FuelNode "{5622A70CD4036C5A}" {
+         m_fInitialFuelTankState 4
+        }
+       }
+      }
+      SCR_ImpactEffectComponent "{5EFCAAC9739EAE6E}" {
+       m_bCBM_HardStopsOnly 1
+       m_bCBM_LightHitSounds 1
+      }
+      SCR_UniversalInventoryStorageComponent "{ADE1A1DE00000310}" : "{3D4D6B80EF015627}Prefabs/Vehicles/Core/Components/Vehicle_UniInvStorage_base.ct" {
+       MaxCumulativeVolume 50000
+       MaxItemSize 50 200 50
+       MultiSlots {
+        MultiSlotConfiguration "{ADE1A1DE00000311}" {
+         SlotTemplate InventoryStorageSlot Bandages {
+          Prefab "{A81F501D3EF6F38E}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_US_01.et"
+         }
+         NumSlots 2
+        }
+        MultiSlotConfiguration "{ADE1A1DE00000312}" {
+         SlotTemplate InventoryStorageSlot Flares {
+          Prefab "{756231FF84F158A4}Prefabs/Weapons/Flares/FlareStarParachute_M126A1_red.et"
+         }
+         NumSlots 2
+        }
+        MultiSlotConfiguration "{ADE1A1DE00000313}" {
+         SlotTemplate InventoryStorageSlot Wrench {
+          Prefab "{33B2DFDCD0EBA3DB}Prefabs/Items/Equipment/Kits/RepairKit_01/RepairKit_01_wrench.et"
+         }
+         NumSlots 1
+        }
+       }
+       m_fMaxWeight 400
+      }
+      SCR_VehicleBuoyancyComponent "{5ECC936F0C77E390}" {
+       Buoyancy 1
+       BuoyancyApplyDistanceScale 1
+       BuoyancyDepthOffset 1
+       HydrodynamicScaleLinear 4 4 0.404
+       HydrodynamicScaleAngular 2 3.6 4
+       BoundingBoxScale 0.9 0.491 0.9
+       BoundingBoxOffset 0 -0.151 0
+       ThurstForward 6.88
+       ThurstReverse 2.75
+       ThurstSteering 4.05
+      }
+      SCR_VehicleCameraDataComponent "{216DA82C75CDD94B}" {
+       m_fDist_Max 24
+       m_fDist_Min 6
+       m_fDist_Desired 12
+       m_pPivot PointInfo "{6238F969181C2A2A}" {
+        Offset 0 1.746 0
+       }
+      }
+      SCR_WheeledDamageManagerComponent "{141326E9FD94FE40}" {
+       "Additional hit zones" {
+        CBM_HullHitZone Hull {
+         HZDefault 1
+         MaxHealth 4000
+         DamageReduction 0
+         DamageThreshold 0.1
+         "Kinetic multiplier" 1
+         "Fragmentation multiplier" 0
+         "Explosive multiplier" 0.33
+         m_pDestructionHandler SCR_DestructionBaseHandler "{5584C42C773FDFBF}" {
+          m_sWreckModel "{ADE1A1DE00000211}Assets/Vehicles/Boats/Catalina_79/CBM_Catalina79_Collision.xob"
+          m_iWreckDelay 250
+         }
+         m_sDestructionParticle "{3528DFF4EE2BBD7C}Particles/Vehicle/Vehicle_explosion_medium_01.ptc"
+         m_eHitZoneGroup HULL
+         m_fExplosiveReduction 10
+         m_fExplosiveThreshold 2
+        }
+        CBM_CompartmentEngineHitZone Engine_01 : "{ADE1A1DEF5000001}Configs/Damage/CBM_EngineHitZone.conf" {
+         ColliderNames {
+          "UBX_FG_Engine_01"
+         }
+         "Collision multiplier" 0.25
+         m_iCompartmentSlot 1
+        }
+       }
+       m_fVehicleDestroyDamage 3000
+       m_fVehicleDamageSpeedThreshold 20
+      }
+      VehicleWheeledSimulation "{731B26FCA2F19855}" {
+       Simulation Wheeled "{4D8B26DEA5F25978}" {
+        Axles {
+         Axle "{4D8B26DF957A8E1C}" {
+          WheelPositions {
+           WheelPosition Wheel_L01 {
+            Offset 0 -0.25 0
+           }
+           WheelPosition Wheel_R01 {
+            Offset 0 -0.25 0
+           }
+          }
+         }
+         Axle "{4D8B26DF8CF2F3D8}" {
+          WheelPositions {
+           WheelPosition Wheel_L02 {
+            Offset 0 -0.25 0
+           }
+           WheelPosition Wheel_R02 {
+            Offset 0 -0.25 0
+           }
+          }
+         }
+        }
+       }
+      }
+      BaseFlattenGrassComponent "{55FCDD8048D3AE17}" {
+       ParametersCollection {
+        FlattenGrassParametersObject "{55FCDD804A371EA5}" {
+         SizeX 3.8
+         SizeZ 9.5
+        }
+       }
+      }
+      SlotManagerComponent "{55BCE45E438E4CFF}" {
+       Slots {
+        EntitySlotInfo HullVisual {
+         Prefab "{ADE1A1DE00000802}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_HullVisual_New.et"
+        }
+        EntitySlotInfo WaterErase {
+         Prefab "{ADE1A1DE00000203}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_WaterErase.et"
+         DisablePhysicsInteraction 1
+        }
+        EntitySlotInfo Motor {
+         Prefab "{ADE1A1DE00000803}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_Motor_New.et"
+        }
+        EntitySlotInfo Propeller {
+         PivotID "v_propeller"
+         Prefab "{ADE1A1DE00000302}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_Propeller.et"
+        }
+        EntitySlotInfo FuelNeedle {
+         Offset 1.06084 0.96876 1.21435
+         Angles 83.82883 37.16381 0
+         Prefab "{36287CB640BE5ACB}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_FuelNeedle.et"
+         DisablePhysicsInteraction 1
+        }
+        EntitySlotInfo RpmNeedle {
+         Offset 0.73793 0.96892 1.29318
+         Angles 83.82317 -8.9924 0
+         Prefab "{7941DEFFF9585204}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_RpmNeedle.et"
+         DisablePhysicsInteraction 1
+        }
+        EntitySlotInfo CompassCard {
+         Offset 1.13947 1.17865 1.33489
+         Prefab "{ADE1A1DE00000370}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_CompassCard.et"
+         DisablePhysicsInteraction 1
+        }
+        EntitySlotInfo CompassNeedle {
+         Offset 1.13947 1.17865 1.33489
+         Prefab "{ADE1A1DE00000380}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_CompassNeedle.et"
+         DisablePhysicsInteraction 1
+        }
+        EntitySlotInfo Outboard {
+         Offset 0 -0.765 -4.195
+         Prefab "{ADE1A1DEF7000030}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_Outboard.et"
+        }
+        EntitySlotInfo KeyFloat {
+         Offset 0.4708 0.712 1.121
+         Prefab "{ADE1A1DE00000373}Prefabs/Vehicles/Boats/Core/CBM_KeyFloat.et"
+         DisablePhysicsInteraction 1
+        }
+        EntitySlotInfo AnchorWinchSwitch {
+         Offset 0.15086 0 -0.0006
+         Prefab "{C814A49D9F274AC5}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_AnchorWinchSwitch.et"
+         DisablePhysicsInteraction 1
+        }
+        EntitySlotInfo AnchorWinchBox {
+         Offset 0.5428 0.8703 3.6776
+         Angles -21.0947 56 180
+         Prefab "{A4F3B9D0C672E581}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_AnchorWinchBox.et"
+         DisablePhysicsInteraction 1
+        }
+        RegisteringComponentSlotInfo Spotlight {
+         Offset -0.3381 1.1019 3.7324
+         Prefab "{ADE1A1DE00000341}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_Spotlight.et"
+         RegisterActions 1
+         RegisterDamage 1
+         RegisterControllers 1
+         RegisterWeapons 1
+         RegisterCompartments 1
+        }
+        RegisteringComponentSlotInfo AIRadio {
+         Offset -0.72 1 1.35
+         Angles 0 0 0
+         Prefab "{0B7FD3E1E481137A}Prefabs/Vehicles/ModestAssets/ModestCarRadio.et"
+         DisablePhysicsInteraction 1
+         RegisterActions 1
+        }
+       }
+      }
+      ActionsManagerComponent "{C97BE5489221AE18}" {
+       ActionContexts {
+        UserActionContext "{ADE1A1DE00000104}" {
+         Position PointInfo "{ADE1A1DE00000105}" {
+          Offset 0.728 1.31 0.146
+         }
+        }
+        UserActionContext "{ADE1A1DE00000107}" {
+         Position PointInfo "{ADE1A1DE00000108}" {
+          Offset 0.728 1.455 0.218
+         }
+        }
+        UserActionContext "{ADE1A1DE00000314}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000315}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+         }
+         ContextName "storage"
+         Position PointInfo "{ADE1A1DE00000316}" {
+          Offset -0.75 0.75 1.32
+          Angles 0 180 0
+         }
+         Radius 0.3
+         Omnidirectional 0
+         VisibilityAngle 120
+        }
+        UserActionContext "{ADE1A1DE00000320}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000321}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+         }
+         ContextName "fuel_cap"
+         Position PointInfo "{ADE1A1DE00000322}" {
+          Offset 0 0.75 -4.2
+         }
+         Radius 0.3
+        }
+        UserActionContext "{ADE1A1DE00000620}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000626}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+          Name "Hull"
+          m_sIconName "repair"
+         }
+         ContextName "repair_hull"
+         Position PointInfo "{ADE1A1DE00000621}" {
+          Offset 0.0014 0.14 0.0946
+         }
+         Radius 0.35
+         Omnidirectional 1
+        }
+        UserActionContext "{ADE1A1DE00000622}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000627}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+          Name "Engine compartment"
+          m_sIconName "repair"
+         }
+         ContextName "repair_engine_compartment"
+         Position PointInfo "{ADE1A1DE00000623}" {
+          Offset 0 0.9846 -2.0149
+         }
+         Radius 0.35
+         Omnidirectional 1
+        }
+        UserActionContext "{ADE1A1DE00000243}" {
+         ContextName "stern_ladder_bottom"
+         Position PointInfo "{ADE1A1DE00000244}" {
+          Offset 0.815 0.25 -4.25
+         }
+         Radius 0.6
+         VisibilityAngle 85
+        }
+        UserActionContext "{ADE1A1DE00000257}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000258}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+         }
+         ContextName "light_navigation"
+         Position PointInfo "{ADE1A1DE00000259}" {
+          Offset 0.4246 0.781 1.151
+          Angles 0 180 0
+         }
+         Radius 0.12
+         Omnidirectional 0
+         VisibilityAngle 120
+        }
+        UserActionContext "{ADE1A1DE00000359}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE0000035A}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+         }
+         ContextName "light_anchor"
+         Position PointInfo "{ADE1A1DE0000035B}" {
+          Offset 0.527 0.781 1.151
+          Angles 0 180 0
+         }
+         Radius 0.13
+         Omnidirectional 0
+         VisibilityAngle 120
+        }
+        UserActionContext "{ADE1A1DE0000035C}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE0000035D}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+         }
+         ContextName "light_spotlight"
+         Position PointInfo "{ADE1A1DE0000035E}" {
+          Offset 0.5882 0.781 1.151
+          Angles 0 180 0
+         }
+         Radius 0.14
+         Omnidirectional 0
+         VisibilityAngle 120
+        }
+        UserActionContext "{9733BC90F36840B0}" {
+         UIInfo SCR_ActionContextUIInfo "{A11EA79A8D4847CA}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+          Name "Bow anchor"
+         }
+         ContextName "anchor_winch"
+         Position PointInfo "{E6A7554ED51B4B12}" {
+          Offset 0.6775 0.781 1.1504
+          Angles 0 180 0
+         }
+         Radius 0.15
+         Omnidirectional 0
+         VisibilityAngle 120
+        }
+        UserActionContext "{ADE1A1DE0000050C}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE0000050D}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+         }
+         ContextName "bow_port"
+         Position PointInfo "{ADE1A1DE0000050E}" {
+          Offset -0.62 1.15 1.98
+         }
+         Radius 0.45
+        }
+        UserActionContext "{ADE1A1DE0000050F}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000510}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+         }
+         ContextName "bow_starboard"
+         Position PointInfo "{ADE1A1DE00000511}" {
+          Offset 0.6 1.15 2
+         }
+         Radius 0.45
+        }
+        UserActionContext "{ADE1A1DE00000512}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000513}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+         }
+         ContextName "port_passenger"
+         Position PointInfo "{ADE1A1DE00000514}" {
+          Offset -0.728 1.31 0.146
+         }
+         Radius 0.8
+        }
+        UserActionContext "{ADE1A1DE00000352}" {
+         ContextName "number_one_seat"
+         Position PointInfo "{ADE1A1DE00000353}" {
+          Offset -0.3201 1.4619 3.0604
+         }
+         Radius 0.8
+         Height 2
+        }
+        UserActionContext "{D8958EA6E244473A}" {
+         ContextName "sunbath"
+         Position PointInfo "{267DBE8A05A844C5}" {
+          Offset 0 1.2 -3.15
+         }
+         Radius 0.7
+         Omnidirectional 1
+        }
+       }
+       additionalActions {
+        SCR_UnflipVehicleAction "{5C96333D28423C46}" {
+         m_fMassToForce 4
+         m_fForceLimit 15000
+         m_bShowToSwimmers 1
+        }
+        SCR_UnflipVehicleAction "{5D5F64CA576C1D07}" {
+         m_fMassToForce 4
+         m_fForceLimit 15000
+         m_bShowToSwimmers 1
+        }
+        SCR_PushVehicleAction "{60DA85DB5FFC6E4F}" {
+         ParentContextList +{
+         }
+         m_fMassToForce 5
+         m_fForceLimit 18000
+        }
+        SHS_ShootingSeatAction "{A5D31C0E73B84211}" {
+         ParentContextList +{
+         }
+         UIInfo UIInfo "{A5D31C0E73B84212}" {
+          Name "Take shooting seat"
+         }
+         m_EntitySlotInfo CBM_ShootingSeatInfo "{A5D31C0E73B84213}" {
+          Offset -0.3631 0.7269 3.0604
+          Angles 0 90 0
+          m_iShootSeatId 3
+          m_ExitPointInfo PointInfo "{A5D31C0E73B84214}" {
+           Offset -1.2661 0.0939 2.4784
+           Angles 0 90 0
+          }
+          m_iSeatedPose CODRIVER
+          m_sSpotlightSlot "Spotlight"
+          m_bNativeWeaponObstruction 1
+          m_fAimYawLimit 80
+         }
+        }
+        SHS_ShootingSeatAction "{A5D31C0E73B84201}" {
+         ParentContextList +{
+         }
+         UIInfo UIInfo "{A5D31C0E73B84202}" {
+          Name "Take shooting seat"
+         }
+         m_EntitySlotInfo CBM_ShootingSeatInfo "{A5D31C0E73B84203}" {
+          Offset -0.595 0.665 2.282
+          Angles 0 11 0
+          m_iShootSeatId 1
+          m_ExitPointInfo PointInfo "{A5D31C0E73B84206}" {
+           Offset 0 0.13 1.95
+          }
+          m_iSeatedPose GROUND_UNARMED
+          m_fAimYawLimit 80
+         }
+        }
+        SHS_ShootingSeatAction "{A5D31C0E73B84207}" {
+         ParentContextList +{
+         }
+         UIInfo UIInfo "{A5D31C0E73B84208}" {
+          Name "Take shooting seat"
+         }
+         m_EntitySlotInfo CBM_ShootingSeatInfo "{A5D31C0E73B84209}" {
+          Offset 0.615 0.665 2.127
+          Angles 0 -18 0
+          m_iShootSeatId 2
+          m_ExitPointInfo PointInfo "{A5D31C0E73B8420C}" {
+           Offset 0 0.14 2.2
+          }
+          m_iSeatedPose GROUND_RIFLE
+          m_fAimYawLimit 80
+         }
+        }
+        PM_LowerAnchorAction "{51C756C5DC7C49AA}" : "{8BEE744EF5DA425C}Configs/Actions/Mooring/CBM_LowerAnchor.conf" {
+         ParentContextList {
+          "anchor_winch"
+         }
+         m_eShownInVehicleState IGNORE
+         m_sAnchorId "bow"
+        }
+        PM_WeighAnchorAction "{F934D1E5D86F4BDD}" : "{E7F47CE8108E46A1}Configs/Actions/Mooring/CBM_WeighAnchor.conf" {
+         ParentContextList {
+          "anchor_winch"
+         }
+         m_eShownInVehicleState IGNORE
+         m_sAnchorId "bow"
+        }
+        CBM_RepairAtSeaAction "{ADE1A1DE00000624}" : "{E589495887384951}Configs/Actions/SupportStationActions/Repair/Hull/Repair_Hull.conf" {
+         ParentContextList {
+          "repair_hull"
+         }
+         m_fAtSeaHealthCeiling 0.8
+         m_sAtSeaLimitReason "Wrench repair stops at 80% health; use a placed repair station."
+        }
+        CBM_RepairAtSeaAction "{ADE1A1DE00000625}" : "{6D2371E1DD804BA2}Configs/Actions/SupportStationActions/Repair/Engine/Repair_Engine.conf" {
+         ParentContextList {
+          "repair_engine_compartment"
+         }
+         m_fAtSeaHealthCeiling 0.8
+         m_fAtSeaHealPerUse 100
+         m_sAtSeaLimitReason "Wrench repair stops at 80% health; use a placed repair station."
+        }
+        SCR_OpenVehicleStorageAction "{ADE1A1DE00000317}" : "{4758882BA3638A5D}Prefabs/Vehicles/Core/Configs/Actions/OpenVehicleStorageAction.conf" {
+         ParentContextList {
+          "storage"
+         }
+        }
+        SCR_LadderUserAction "{ADE1A1DE00000247}" {
+         ParentContextList +{
+         }
+         UIInfo UIInfo "{ADE1A1DE00000248}" {
+          Name "#AR-UserAction_ClimbLadder"
+         }
+         m_iLadderComponentIndex 0
+        }
+       }
+      }
+      VehicleAnimationComponent "{50B803EAA459B0AF}" {
+       AnimGraph "{9185B1D81B8B7C42}Assets/Vehicles/Wheeled/S105/workspace/S105.agr"
+       AnimInstance "{ADE1A1DE00000251}Assets/Vehicles/Boats/Catalina_79/Anims/CBM_Catalina79_vehicle.asi"
+       StartNode "VehicleMasterControl"
+       AnimInjection AnimationAttachmentInfo "{50B803EA8AD25BC8}" {
+        AnimGraph "{9185B1D81B8B7C42}Assets/Vehicles/Wheeled/S105/workspace/S105.agr"
+        AnimInstance "{ADE1A1DE00000253}Assets/Vehicles/Boats/Catalina_79/Anims/CBM_Catalina79_player.asi"
+       }
+      }
+     }
+     coords -411.254 -37.77 -1476.584
+     angles 2.38 177.453 -0.082
+     {
+      GenericEntity {
+       ID "FC0894D3E74D4D14"
+       components {
+        PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+         m_bStartTied 1
+         m_sSpawnPair "sinequanoncleat4"
+        }
+       }
+      }
+     }
+    }
+    Vehicle Catalina_SineQuaNon_5min_1 : "{ADE1A1DE00000804}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_Worn_White.et" {
+     components {
+      SCR_VehicleSoundComponent "{55C2E66AD4EF2CA6}" {
+       Filenames +{
+       }
+       SoundPoints {
+        SoundPointInfo Exhaust {
+         Offset 0 0.4777 -4.4464
+         Angles 0 180 0
+        }
+        SoundPointInfo Engine {
+         Offset 0 -0.0748 -3.0572
+        }
+        SoundPointInfo Rain_Window_Front {
+         Offset 0.8037 1.4 1.255
+        }
+        SoundPointInfo Horn {
+         Offset -0.0026 1.0794 4.2452
+        }
+       }
+      }
+      BaseLightManagerComponent "{51E210F17D2534F7}" {
+       LightSlots {
+        SCR_LightSlot "{ADE1A1DE00000254}" : "{063B2D24469B8951}Prefabs/Vehicles/Helicopters/Mi8MT/Lights/SCR_LightSlot_Navigation_Red.conf" {
+         LightPositionInfo EntitySlotInfo s {
+          Offset -0.0345 1.176 4.12
+         }
+        }
+        SCR_LightSlot "{ADE1A1DE00000255}" : "{A5096C9EA95B7DB8}Prefabs/Vehicles/Helicopters/Mi8MT/Lights/SCR_LightSlot_Navigation_Green.conf" {
+         LightPositionInfo EntitySlotInfo s {
+          Offset 0.0345 1.176 4.12
+         }
+        }
+        SCR_LightSlot "{ADE1A1DE00000269}" : "{50D459CD2CEC9DAD}Prefabs/Vehicles/Core/Lights/Light_Dashboard.conf" {
+         LightPositionInfo EntitySlotInfo "{51E2210D04212E5A}" {
+          Offset 0.8037 0.973 1.255
+          Angles 0 180 0
+         }
+         LightPrefab "{ADE1A1DE00000340}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_DashLight.et"
+         LightRadiusOverride 1.5
+         LightConeAngleOverride 160
+        }
+        SCR_LightSlot "{ADE1A1DE00000288}" : "{063B2D24469B8951}Prefabs/Vehicles/Helicopters/Mi8MT/Lights/SCR_LightSlot_Navigation_Red.conf" {
+         LightPositionInfo EntitySlotInfo s {
+          Offset -1.25 2.178 -3.3
+         }
+         LightPrefab "{ADE1A1DE00000284}Prefabs/Vehicles/Boats/Core/CBM_Light_AllRound_White.et"
+        }
+        SCR_LightSlot "{ADE1A1DE00000298}" : "{063B2D24469B8951}Prefabs/Vehicles/Helicopters/Mi8MT/Lights/SCR_LightSlot_Navigation_Red.conf" {
+         LightType SearchLight
+         LightPositionInfo EntitySlotInfo s {
+          Offset -1.25 2.178 -3.3
+         }
+         LightPrefab "{ADE1A1DE00000284}Prefabs/Vehicles/Boats/Core/CBM_Light_AllRound_White.et"
+        }
+       }
+       EmissiveSurfaceSlots {
+        EmissiveLightSurfaceSlot BowLenses {
+         Prefab "{ADE1A1DE00000306}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_BowLenses.et"
+         LightType 0x10 0
+         ConfigurationsOverride {
+          SurfaceLightConfigItem "{ADE1A1DE00000307}" {
+           ForLightType 16
+           EmissiveMultiplier 2
+           EmissiveColorTint 1 1 1 1
+          }
+         }
+        }
+        EmissiveLightSurfaceSlot NavSwitchPort {
+         Prefab "{ADE1A1DE00000294}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_NavSwitchPort.et"
+         LightType 0x10 0
+         ConfigurationsOverride {
+          SurfaceLightConfigItem "{ADE1A1DE00000266}" {
+           ForLightType 16
+           EmissiveMultiplier 5
+           EmissiveColorTint 1 0.5 0.2 1
+          }
+         }
+        }
+        EmissiveLightSurfaceSlot AccessorySwitch {
+         Prefab "{ADE1A1DE00000265}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_AccessorySwitch.et"
+         LightType 0x80 0
+         ConfigurationsOverride {
+          SurfaceLightConfigItem "{ADE1A1DE00000267}" {
+           ForLightType 128
+           EmissiveMultiplier 5
+           EmissiveColorTint 1 0.5 0.2 1
+          }
+         }
+        }
+        EmissiveLightSurfaceSlot AnchorSwitch {
+         Prefab "{ADE1A1DE00000364}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_AnchorSwitch.et"
+         LightType 0x400 0
+         ConfigurationsOverride {
+          SurfaceLightConfigItem "{ADE1A1DE00000365}" {
+           ForLightType 1024
+           EmissiveMultiplier 5
+           EmissiveColorTint 1 0.5 0.2 1
+          }
+         }
+        }
+        EmissiveLightSurfaceSlot Gauges {
+         Prefab "{ADE1A1DE00000272}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_Gauges.et"
+         LightType 0x80 0
+         ConfigurationsOverride {
+          SurfaceLightConfigItem "{ADE1A1DE00000273}" {
+           ForLightType 128
+           EmissiveMultiplier 2
+           EmissiveColorTint 1 1 1 1
+          }
+         }
+        }
+        EmissiveLightSurfaceSlot PoleLight {
+         Offset -1.25 1.103 -3.3
+         Prefab "{ADE1A1DE00000287}Prefabs/Vehicles/Boats/Core/CBM_PoleLight.et"
+         LightType 0x410 0
+         ConfigurationsOverride {
+          SurfaceLightConfigItem "{ADE1A1DE00000289}" {
+           ForLightType 16
+           EmissiveMultiplier 2
+           EmissiveColorTint 1 1 1 1
+          }
+          SurfaceLightConfigItem "{ADE1A1DE00000303}" {
+           ForLightType 1024
+           EmissiveMultiplier 2
+           EmissiveColorTint 1 1 1 1
+          }
+         }
+        }
+       }
+       LightAction {
+        CBM_ExclusiveLightUserAction "{ADE1A1DE00000256}" {
+         ParentContextList +{
+         }
+         UIInfo SCR_ActionUIInfo "{ADE1A1DE00000300}" {
+          Name "#AR-UserAction_NavigationLights"
+          m_sIconName "veh_beam_light"
+         }
+         CanAggregate 1
+         m_eLightType Rear
+         m_bInteriorOnly 0
+         m_bPilotOnly 0
+         m_bPilotUncapableOverride 0
+         m_sBlockedByPilotText "#AR-UserAction_ControlledByPilot"
+         m_eExclusiveWith SearchLight
+        }
+        CBM_ExclusiveLightUserAction "{ADE1A1DE00000297}" {
+         ParentContextList +{
+         }
+         UIInfo SCR_ActionUIInfo "{ADE1A1DE00000301}" {
+          Name "Anchor Light"
+          m_sIconName "veh_beam_light"
+         }
+         CanAggregate 1
+         "Sort Priority" 1
+         m_eLightType SearchLight
+         m_bInteriorOnly 0
+         m_bPilotOnly 0
+         m_bPilotUncapableOverride 0
+         m_sBlockedByPilotText "#AR-UserAction_ControlledByPilot"
+         m_eExclusiveWith Rear
+        }
+       }
+      }
+      CBM_EngineAirIntakeComponent "{ADE1A1DE0000030A}" {
+       m_fSubmergedGrace 3
+      }
+      CBM_EngineAirIntakePointComponent "{ADE1A1DE0000030D}" {
+       m_vOffset 0.005 1.095 -2.332
+      }
+      CBM_EngineCompartmentComponent "{ADE1A1DE0000030C}" {
+       m_vOffset 0 0.611 -3.168
+       m_iSlot 1
+       m_sName "Engine compartment"
+       m_vHalfExtents 0.24 0.38 1.2
+       m_bOverrideOvertopHeight 1
+       m_fOvertopHeight 0.5
+      }
+      CBM_FloodingComponent "{ADE1A1DE00000308}" {
+       m_Settings CBM_FloodingSettings "{ADE1A1DE00000309}" : "{ADE1A1DEF2000002}Configs/Flooding/CBM_FloodingDefaults.conf" {
+       }
+      }
+      CBM_HelmComponent "{ADE1A1DE00000110}" {
+       m_fAssistedSecondsToSpeed 3.1
+       m_fAssistedTurnScale 2
+       m_fMeasuredQuadraticDrag 0.0163
+       m_fMeasuredLinearDrag 0.00973
+       m_fMeasuredTurnRadius 16.7
+       m_TurnRadiusBySpeed CurveCubicSplineFloat "{4F1E4D9F793545CC}" {
+        Knots +{
+        }
+        Values +{
+        }
+       }
+       m_fAsternDrag 0.0355
+       m_fAsternYawRelief 0.55
+       m_fRestYawRelief 0.9
+       m_fDriftResistance 0.3
+       m_fLockAngle 40
+       m_fCoastingRudder 0.04
+       m_fPropellerSpinUpSeconds 3
+       m_fPropellerSpinDownSeconds 1
+       m_bHelmHold 0
+      }
+      CBM_HullCompartmentComponent "{ADE1A1DE0000030B}" {
+       m_vOffset 0 0.229 -0.579
+       m_iSlot 0
+       m_sName "Hull"
+       m_vHalfExtents 1 0.525 3
+       m_fCapacityOverride 3
+       m_bOverrideOvertopHeight 1
+       m_fOvertopHeight 0.925
+      }
+      CBM_HullWaterEffectsComponent "{ADE1A1DE00000064}" {
+       m_vSternPoint 0 -0.01 -3.55
+       m_fWaterlineBeam 2.61
+       m_fWaterlineLength 7.15
+       m_fFullSpeed 70
+       m_fStartSpeed 25
+       m_aBowPoints {
+        CBM_BowPoint "{ADE1A1DE00000067}" {
+         m_vOffset -0.62 -0.02 3
+         m_vSprayDirection -0.62 0.22 0.55
+        }
+        CBM_BowPoint "{ADE1A1DE00000068}" {
+         m_vOffset 0.62 -0.02 3
+         m_vSprayDirection 0.62 0.22 0.55
+        }
+       }
+       m_aSternPoints {
+        CBM_BowPoint "{ADE1A1DEF7000021}" {
+         m_vOffset -1.26 -0.01 -3.5
+         m_vSprayDirection -0.95 0.3 -0.3
+        }
+        CBM_BowPoint "{ADE1A1DEF7000022}" {
+         m_vOffset 1.26 -0.01 -3.5
+         m_vSprayDirection 0.95 0.3 -0.3
+        }
+       }
+       m_sBowSpray "{ADE1A1DEF7000003}Particles/Boats/Catalina_79/CBM_Catalina79_BowSpray.ptc"
+       m_fMistVelocityWeight 2.35
+       m_fMistSizeWeight 8
+       m_fMistSprayAngle 36
+       m_fMistSprayElevation 10
+       m_bFoamEnabled 1
+       m_sFoamTrail "{ADE1A1DEF7000009}Particles/Boats/Catalina_79/CBM_Catalina79_Foam.ptc"
+       m_fFoamStartSpeed 11
+       m_aInteriorPoints {
+        CBM_InteriorPoint "{4D7EDD560ECFFCEF}" {
+         m_vPoint 0 0.08 -2.97
+        }
+        CBM_InteriorPoint "{148BBECB2274CC65}" {
+         m_vPoint 0 0.05 1.04
+        }
+        CBM_InteriorPoint "{300E780E70269733}" {
+         m_vPoint 0 0.17 2.88
+        }
+       }
+       m_fBirthWeight 4
+       m_sThrustEffect "{ADE1A1DEF7000006}Particles/Boats/Catalina_79/CBM_Catalina79_ThrustEffect.ptc"
+       m_vForwardThrustOffset 0.8 -0.4 0.7
+       m_vReverseThrustOffset 0.6 -0.4 -0.4
+       m_fThrustAngle 132
+       m_fThrustBirthFloor 95
+       m_fThrustSizeWeight 4
+       m_bSwirlEnabled 1
+       m_fSwirlRadiusScale 0.9
+       m_vForwardSwirlOffset 0 0 0.2
+       m_vReverseSwirlOffset 0 0 -0.2
+       m_fSwirlBirthFloor 50
+      }
+      CBM_PaintComponent "{ADE1A1DE00000840}" {
+       m_PaintColor 0.8 0.8 0.8 1
+      }
+      CBM_ReserveBuoyancyComponent "{ADE1A1DE00000113}" {
+       Enabled 1
+       m_aStations {
+        CBM_ReserveStation "{ADE1A1DE00000114}" {
+         m_vWaterline 0 -0.01 4.2
+         m_fLength 0.554
+         m_fRise 0.52
+         m_fFlare 1.005
+         m_fFreeboard 1.058
+        }
+        CBM_ReserveStation "{ADE1A1DE00000115}" {
+         m_vWaterline 0 -0.01 3.6
+         m_fLength 0.6
+         m_fBeam 0.049
+         m_fFlare 1.296
+         m_fFreeboard 1.116
+        }
+        CBM_ReserveStation "{ADE1A1DE00000116}" {
+         m_vWaterline 0 -0.01 3
+         m_fLength 0.6
+         m_fBeam 1.043
+         m_fFlare 0.953
+         m_fFreeboard 1.116
+        }
+        CBM_ReserveStation "{ADE1A1DE00000117}" {
+         m_vWaterline 0 -0.01 2.4
+         m_fLength 0.6
+         m_fBeam 1.664
+         m_fFlare 0.675
+         m_fFreeboard 1.116
+        }
+        CBM_ReserveStation "{ADE1A1DE00000118}" {
+         m_vWaterline 0 -0.01 1.8
+         m_fLength 0.6
+         m_fBeam 2.024
+         m_fFlare 0.611
+         m_fFreeboard 1.116
+        }
+        CBM_ReserveStation "{ADE1A1DE00000119}" {
+         m_vWaterline 0 -0.01 1.2
+         m_fLength 0.6
+         m_fBeam 2.237
+         m_fFlare 0.649
+         m_fFreeboard 1.116
+        }
+        CBM_ReserveStation "{ADE1A1DE0000011A}" {
+         m_vWaterline 0 -0.01 0.6
+         m_fLength 0.6
+         m_fBeam 2.462
+         m_fFlare 0.514
+         m_fFreeboard 1.116
+        }
+        CBM_ReserveStation "{ADE1A1DE0000011B}" {
+         m_vWaterline 0 -0.01 0
+         m_fLength 0.6
+         m_fBeam 2.61
+         m_fFlare 0.461
+         m_fFreeboard 1.1
+        }
+        CBM_ReserveStation "{ADE1A1DE0000011C}" {
+         m_vWaterline 0 -0.01 -0.6
+         m_fLength 0.6
+         m_fBeam 2.595
+         m_fFlare 0.46
+         m_fFreeboard 1.1
+        }
+        CBM_ReserveStation "{ADE1A1DE0000011D}" {
+         m_vWaterline 0 -0.01 -1.2
+         m_fLength 0.6
+         m_fBeam 2.579
+         m_fFlare 0.459
+         m_fFreeboard 1.1
+        }
+        CBM_ReserveStation "{ADE1A1DE0000011E}" {
+         m_vWaterline 0 -0.01 -1.8
+         m_fLength 0.6
+         m_fBeam 2.564
+         m_fFlare 0.457
+         m_fFreeboard 1.1
+        }
+        CBM_ReserveStation "{ADE1A1DE0000011F}" {
+         m_vWaterline 0 -0.01 -2.4
+         m_fLength 0.6
+         m_fBeam 2.549
+         m_fFlare 0.454
+         m_fFreeboard 1.1
+        }
+        CBM_ReserveStation "{ADE1A1DE00000120}" {
+         m_vWaterline 0 -0.01 -3
+         m_fLength 0.894
+         m_fBeam 2.536
+         m_fFlare 0.444
+         m_fFreeboard 1.1
+        }
+       }
+       m_fDisplacement 3.517
+       m_fGain 1
+       m_fWaterMotion 1
+      }
+      LadderComponent "{ADE1A1DE00000240}" {
+       BottomFrontPositionInfo PointInfo "{ADE1A1DE00000241}" {
+        Offset 0.815 -1.2 -4.142
+       }
+       TopFrontPositionInfo LadderExitPointInfo "{ADE1A1DE00000242}" {
+        Offset 0.815 0.4 -4.142
+        FinalTransform PointInfo "{ADE1A1DE0000025B}" {
+         Offset 0.815 1.09 -3.3
+        }
+       }
+       TopVariant WithHandles
+       LadderStepLength 0.3
+      }
+      MeshObject "{51DAA09FEFBFC0E7}" {
+       Object "{ADE1A1DE00000211}Assets/Vehicles/Boats/Catalina_79/CBM_Catalina79_Collision.xob"
+      }
+      RigidBody "{51DAA09FECF52BBF}" {
+       Mass 3542
+       CenterOfMass 0 -0.274 0
+       LinearSleepingThreashold 0.1
+       AngularSleepingThreashold 0.1
+      }
+      SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
+       DoorInfoList {
+        CompartmentDoorInfo "{ADE1A1DE00000101}" {
+         EntryPositionInfo PointInfo "{ADE1A1DE00000102}" {
+          Offset 0.146 0.087 -0.728
+         }
+         ExitPositionInfo PointInfo "{ADE1A1DE00000103}" {
+          Offset 0.146 0.087 -0.728
+         }
+        }
+        CompartmentDoorInfo "{ADE1A1DE00000500}" {
+         ContextName "bow_port"
+         EntryPositionInfo PointInfo "{ADE1A1DE00000501}" {
+          Offset 0 0.13 1.95
+         }
+         ExitPositionInfo PointInfo "{ADE1A1DE00000502}" {
+          Offset 0 0.13 1.95
+         }
+         GetInTeleport 1
+         GetOutTeleport 1
+         AccessibilitySettings CompartmentAccessibilityContext "{ADE1A1DE00000503}" : "{C6C8039240ECE494}Prefabs/Vehicles/Core/Configs/CompartmentAccess_base.conf" {
+          BBHalfExtents 0.5 0.4 0.005
+          TraceOffset 0 0.7 1
+         }
+        }
+        CompartmentDoorInfo "{ADE1A1DE00000504}" {
+         ContextName "bow_starboard"
+         EntryPositionInfo PointInfo "{ADE1A1DE00000505}" {
+          Offset 0 0.14 2.2
+         }
+         ExitPositionInfo PointInfo "{ADE1A1DE00000506}" {
+          Offset 0 0.14 2.2
+         }
+         GetInTeleport 1
+         GetOutTeleport 1
+         AccessibilitySettings CompartmentAccessibilityContext "{ADE1A1DE00000507}" : "{C6C8039240ECE494}Prefabs/Vehicles/Core/Configs/CompartmentAccess_base.conf" {
+          BBHalfExtents 0.5 0.4 0.005
+          TraceOffset 0 0.7 1
+         }
+        }
+        CompartmentDoorInfo "{ADE1A1DE00000508}" {
+         ContextName "port_passenger"
+         EntryPositionInfo PointInfo "{ADE1A1DE00000509}" {
+          Offset -0.146 0.087 -0.728
+         }
+         ExitPositionInfo PointInfo "{ADE1A1DE0000050A}" {
+          Offset -0.146 0.087 -0.728
+         }
+         GetInTeleport 1
+         GetOutTeleport 1
+         AccessibilitySettings CompartmentAccessibilityContext "{ADE1A1DE0000050B}" : "{C6C8039240ECE494}Prefabs/Vehicles/Core/Configs/CompartmentAccess_base.conf" {
+          BBHalfExtents 0.5 0.4 0.005
+          TraceOffset 0 0.7 1
+         }
+        }
+        CompartmentDoorInfo "{A5D31C0E73B84230}" {
+         ContextName "number_one_seat"
+         EntryPositionInfo PointInfo "{A5D31C0E73B84231}" {
+          Offset -1.2661 0.0939 2.4784
+          Angles 0 90 0
+         }
+         ExitPositionInfo PointInfo "{A5D31C0E73B84232}" {
+          Offset -1.2661 0.0939 2.4784
+          Angles 0 90 0
+         }
+         GetInTeleport 1
+         GetOutTeleport 1
+         AccessibilitySettings CompartmentAccessibilityContext "{A5D31C0E73B84233}" : "{C6C8039240ECE494}Prefabs/Vehicles/Core/Configs/CompartmentAccess_base.conf" {
+          BBHalfExtents 0.5 0.4 0.005
+          TraceOffset 0 0.7 1
+         }
+        }
+        CompartmentDoorInfo "{63E14061114C4B5E}" {
+         ContextName "sunbath"
+         EntryPositionInfo PointInfo "{42CB7D3AC116466B}" {
+          Offset 0 0.09 -1.6
+         }
+         ExitPositionInfo PointInfo "{A94E632DCD3642C6}" {
+          Offset 0 0.09 -1.6
+         }
+         ExitTeleportPositionInfo PointInfo "{E166831EAD154C7F}" {
+          Offset 0.05 0.09 -0.28
+         }
+         GetInTeleport 1
+         GetOutTeleport 1
+         AccessibilitySettings CompartmentAccessibilityContext "{C2C98BFE69A44777}" : "{C6C8039240ECE494}Prefabs/Vehicles/Core/Configs/CompartmentAccess_base.conf" {
+          BBHalfExtents 0.5 0.4 0.005
+          TraceOffset 0 0.7 1
+         }
+        }
+       }
+       CompartmentSlots {
+        PilotCompartmentSlot PilotCompartment {
+         AdditionalActions {
+          CBM_RemoveCasualtyUserAction "{5D528254D8CE5491}" {
+           ParentContextList +{
+           }
+          }
+          CBM_RemoveCasualtyUserAction "{61089D5E93B44D65}" {
+           ParentContextList +{
+           }
+          }
+         }
+         PassengerPositionInfo EntitySlotInfo "{A1CB25848A3D93A8}" {
+          PivotID "driver_idle"
+         }
+        }
+        CargoCompartmentSlot BowPort : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+         CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+          ParentContextList {
+           "bow_port"
+          }
+         }
+         GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+          ParentContextList {
+           "bow_port"
+          }
+         }
+         SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+          ParentContextList {
+           "bow_port"
+          }
+         }
+         AdditionalActions {
+          CBM_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+           ParentContextList {
+            "bow_port"
+           }
+          }
+          CBM_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+           ParentContextList {
+            "bow_port"
+           }
+          }
+         }
+         PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+          Offset -0.595 0.665 2.282
+          Angles 0 11 0
+         }
+         SeatType 2
+         DoorInfoList {
+          1
+         }
+         ContextName "bow_port"
+         m_iShootSeatId_SHS 1
+         m_bCBMAlwaysShooting 1
+        }
+        CargoCompartmentSlot BowStarboard : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+         CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+          ParentContextList {
+           "bow_starboard"
+          }
+         }
+         GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+          ParentContextList {
+           "bow_starboard"
+          }
+         }
+         SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+          ParentContextList {
+           "bow_starboard"
+          }
+         }
+         AdditionalActions {
+          CBM_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+           ParentContextList {
+            "bow_starboard"
+           }
+          }
+          CBM_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+           ParentContextList {
+            "bow_starboard"
+           }
+          }
+         }
+         PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+          Offset 0.615 0.665 2.127
+          Angles 0 -18 0
+         }
+         SeatType 3
+         DoorInfoList {
+          2
+         }
+         ContextName "bow_starboard"
+         m_iShootSeatId_SHS 2
+         m_bCBMAlwaysShooting 1
+        }
+        CargoCompartmentSlot PortPassenger : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+         CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+          ParentContextList {
+           "port_passenger"
+          }
+         }
+         GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+          ParentContextList {
+           "port_passenger"
+          }
+         }
+         SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+          ParentContextList {
+           "port_passenger"
+          }
+         }
+         AdditionalActions {
+          CBM_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+           ParentContextList {
+            "port_passenger"
+           }
+          }
+          CBM_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+           ParentContextList {
+            "port_passenger"
+           }
+          }
+         }
+         PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+          Offset -0.728 0.23 0.175
+         }
+         SeatType 4
+         DoorInfoList {
+          3
+         }
+         ContextName "port_passenger"
+         m_bCBMAllowShooting 0
+        }
+        CargoCompartmentSlot BowFront : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+         CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+          ParentContextList {
+           "number_one_seat"
+          }
+         }
+         GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+          ParentContextList {
+           "number_one_seat"
+          }
+         }
+         SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+          ParentContextList {
+           "number_one_seat"
+          }
+         }
+         AdditionalActions {
+          CBM_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+           ParentContextList {
+            "number_one_seat"
+           }
+          }
+          CBM_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+           ParentContextList {
+            "number_one_seat"
+           }
+          }
+         }
+         PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+          Offset -0.3631 0.7269 3.0604
+          Angles 0 90 0
+         }
+         SeatType 1
+         DoorInfoList {
+          4
+         }
+         UIInfo SCR_ActionUIInfo "{50870A10CE897250}" {
+          Name "Number One"
+          m_sIconName "veh_commander"
+         }
+         ContextName "number_one_seat"
+         m_iShootSeatId_SHS 3
+         m_bCBMAlwaysShooting 1
+        }
+        CargoCompartmentSlot SternSunbath : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+         CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+          ParentContextList {
+           "sunbath"
+          }
+         }
+         GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+          ParentContextList {
+           "sunbath"
+          }
+         }
+         SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+          ParentContextList {
+           "sunbath"
+          }
+         }
+         AdditionalActions {
+          CBM_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+           ParentContextList {
+            "sunbath"
+           }
+          }
+          CBM_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+           ParentContextList {
+            "sunbath"
+           }
+          }
+         }
+         PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+          Offset 0 1.07 -3.15
+          Angles 0 -90 0
+         }
+         SeatType 5
+         DoorInfoList {
+          5
+         }
+         UIInfo SCR_ActionUIInfo "{50870A10CE897250}" {
+          Name "Sunbath"
+          m_sIconName "passenger"
+         }
+         ContextName "sunbath"
+         m_bCBMAllowShooting 0
+        }
+       }
+      }
+      SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+       m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+        Name "'79 Catalina (Worn, White)"
+        m_Image "{0D74EA130E2BA96D}UI/Textures/EditorPreviews/Vehicles/Boats/Catalina_79/CBM_Catalina79_Worn_White.edds"
+       }
+      }
+      SCR_FuelConsumptionComponent "{512CC5B0F07DA8F9}" {
+       m_fFuelConsumption 23.5
+      }
+      SCR_FuelManagerComponent "{5622A70CD78A9E2C}" {
+       FuelNodes {
+        SCR_FuelNode "{5622A70CD4036C5A}" {
+         m_fInitialFuelTankState 5
+        }
+       }
+      }
+      SCR_ImpactEffectComponent "{5EFCAAC9739EAE6E}" {
+       m_bCBM_HardStopsOnly 1
+       m_bCBM_LightHitSounds 1
+      }
+      SCR_UniversalInventoryStorageComponent "{ADE1A1DE00000310}" : "{3D4D6B80EF015627}Prefabs/Vehicles/Core/Components/Vehicle_UniInvStorage_base.ct" {
+       MaxCumulativeVolume 50000
+       MaxItemSize 50 200 50
+       MultiSlots {
+        MultiSlotConfiguration "{ADE1A1DE00000311}" {
+         SlotTemplate InventoryStorageSlot Bandages {
+          Prefab "{A81F501D3EF6F38E}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_US_01.et"
+         }
+         NumSlots 2
+        }
+        MultiSlotConfiguration "{ADE1A1DE00000312}" {
+         SlotTemplate InventoryStorageSlot Flares {
+          Prefab "{756231FF84F158A4}Prefabs/Weapons/Flares/FlareStarParachute_M126A1_red.et"
+         }
+         NumSlots 2
+        }
+        MultiSlotConfiguration "{ADE1A1DE00000313}" {
+         SlotTemplate InventoryStorageSlot Wrench {
+          Prefab "{33B2DFDCD0EBA3DB}Prefabs/Items/Equipment/Kits/RepairKit_01/RepairKit_01_wrench.et"
+         }
+         NumSlots 1
+        }
+       }
+       m_fMaxWeight 400
+      }
+      SCR_VehicleBuoyancyComponent "{5ECC936F0C77E390}" {
+       Buoyancy 1
+       BuoyancyApplyDistanceScale 1
+       BuoyancyDepthOffset 1
+       HydrodynamicScaleLinear 4 4 0.404
+       HydrodynamicScaleAngular 2 3.6 4
+       BoundingBoxScale 0.9 0.491 0.9
+       BoundingBoxOffset 0 -0.151 0
+       ThurstForward 6.88
+       ThurstReverse 2.75
+       ThurstSteering 4.05
+      }
+      SCR_VehicleCameraDataComponent "{216DA82C75CDD94B}" {
+       m_fDist_Max 24
+       m_fDist_Min 6
+       m_fDist_Desired 12
+       m_pPivot PointInfo "{6238F969181C2A2A}" {
+        Offset 0 1.746 0
+       }
+      }
+      SCR_WheeledDamageManagerComponent "{141326E9FD94FE40}" {
+       "Additional hit zones" {
+        CBM_HullHitZone Hull {
+         HZDefault 1
+         MaxHealth 4000
+         DamageReduction 0
+         DamageThreshold 0.1
+         "Kinetic multiplier" 1
+         "Fragmentation multiplier" 0
+         "Explosive multiplier" 0.33
+         m_pDestructionHandler SCR_DestructionBaseHandler "{5584C42C773FDFBF}" {
+          m_sWreckModel "{ADE1A1DE00000211}Assets/Vehicles/Boats/Catalina_79/CBM_Catalina79_Collision.xob"
+          m_iWreckDelay 250
+         }
+         m_sDestructionParticle "{3528DFF4EE2BBD7C}Particles/Vehicle/Vehicle_explosion_medium_01.ptc"
+         m_eHitZoneGroup HULL
+         m_fExplosiveReduction 10
+         m_fExplosiveThreshold 2
+        }
+        CBM_CompartmentEngineHitZone Engine_01 : "{ADE1A1DEF5000001}Configs/Damage/CBM_EngineHitZone.conf" {
+         ColliderNames {
+          "UBX_FG_Engine_01"
+         }
+         "Collision multiplier" 0.25
+         m_iCompartmentSlot 1
+        }
+       }
+       m_fVehicleDestroyDamage 3000
+       m_fVehicleDamageSpeedThreshold 20
+      }
+      VehicleWheeledSimulation "{731B26FCA2F19855}" {
+       Simulation Wheeled "{4D8B26DEA5F25978}" {
+        Axles {
+         Axle "{4D8B26DF957A8E1C}" {
+          WheelPositions {
+           WheelPosition Wheel_L01 {
+            Offset 0 -0.25 0
+           }
+           WheelPosition Wheel_R01 {
+            Offset 0 -0.25 0
+           }
+          }
+         }
+         Axle "{4D8B26DF8CF2F3D8}" {
+          WheelPositions {
+           WheelPosition Wheel_L02 {
+            Offset 0 -0.25 0
+           }
+           WheelPosition Wheel_R02 {
+            Offset 0 -0.25 0
+           }
+          }
+         }
+        }
+       }
+      }
+      BaseFlattenGrassComponent "{55FCDD8048D3AE17}" {
+       ParametersCollection {
+        FlattenGrassParametersObject "{55FCDD804A371EA5}" {
+         SizeX 3.8
+         SizeZ 9.5
+        }
+       }
+      }
+      SlotManagerComponent "{55BCE45E438E4CFF}" {
+       Slots {
+        EntitySlotInfo HullVisual {
+         Prefab "{ADE1A1DE00000202}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_HullVisual.et"
+        }
+        EntitySlotInfo WaterErase {
+         Prefab "{ADE1A1DE00000203}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_WaterErase.et"
+         DisablePhysicsInteraction 1
+        }
+        EntitySlotInfo Motor {
+         PivotID "v_outboard"
+         Prefab "{ADE1A1DE00000204}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_Motor.et"
+        }
+        EntitySlotInfo Propeller {
+         PivotID "v_propeller"
+         Prefab "{ADE1A1DE00000302}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_Propeller.et"
+        }
+        EntitySlotInfo FuelNeedle {
+         Offset 1.06084 0.96876 1.21435
+         Angles 83.82883 37.16381 0
+         Prefab "{36287CB640BE5ACB}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_FuelNeedle.et"
+         DisablePhysicsInteraction 1
+        }
+        EntitySlotInfo RpmNeedle {
+         Offset 0.73793 0.96892 1.29318
+         Angles 83.82317 -8.9924 0
+         Prefab "{7941DEFFF9585204}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_RpmNeedle.et"
+         DisablePhysicsInteraction 1
+        }
+        EntitySlotInfo CompassCard {
+         Offset 1.13947 1.17865 1.33489
+         Prefab "{ADE1A1DE00000370}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_CompassCard.et"
+         DisablePhysicsInteraction 1
+        }
+        EntitySlotInfo CompassNeedle {
+         Offset 1.13947 1.17865 1.33489
+         Prefab "{ADE1A1DE00000380}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_CompassNeedle.et"
+         DisablePhysicsInteraction 1
+        }
+        EntitySlotInfo Outboard {
+         Offset 0 -0.765 -4.195
+         Prefab "{ADE1A1DEF7000030}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_Outboard.et"
+        }
+        EntitySlotInfo KeyFloat {
+         Offset 0.4708 0.712 1.121
+         Prefab "{ADE1A1DE00000373}Prefabs/Vehicles/Boats/Core/CBM_KeyFloat.et"
+         DisablePhysicsInteraction 1
+        }
+        EntitySlotInfo AnchorWinchSwitch {
+         Offset 0.15086 0 -0.0006
+         Prefab "{C814A49D9F274AC5}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_AnchorWinchSwitch.et"
+         DisablePhysicsInteraction 1
+        }
+        EntitySlotInfo AnchorWinchBox {
+         Offset 0.5428 0.8703 3.6776
+         Angles -21.0947 56 180
+         Prefab "{A4F3B9D0C672E581}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_AnchorWinchBox.et"
+         DisablePhysicsInteraction 1
+        }
+        RegisteringComponentSlotInfo Spotlight {
+         Offset -0.3381 1.1019 3.7324
+         Prefab "{ADE1A1DE00000341}Prefabs/Vehicles/Boats/Catalina_79/Parts/CBM_Catalina79_Spotlight.et"
+         RegisterActions 1
+         RegisterDamage 1
+         RegisterControllers 1
+         RegisterWeapons 1
+         RegisterCompartments 1
+        }
+        RegisteringComponentSlotInfo AIRadio {
+         Offset -0.72 1 1.35
+         Angles 0 0 0
+         Prefab "{0B7FD3E1E481137A}Prefabs/Vehicles/ModestAssets/ModestCarRadio.et"
+         DisablePhysicsInteraction 1
+         RegisterActions 1
+        }
+       }
+      }
+      ActionsManagerComponent "{C97BE5489221AE18}" {
+       ActionContexts {
+        UserActionContext "{ADE1A1DE00000104}" {
+         Position PointInfo "{ADE1A1DE00000105}" {
+          Offset 0.728 1.31 0.146
+         }
+        }
+        UserActionContext "{ADE1A1DE00000107}" {
+         Position PointInfo "{ADE1A1DE00000108}" {
+          Offset 0.728 1.455 0.218
+         }
+        }
+        UserActionContext "{ADE1A1DE00000314}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000315}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+         }
+         ContextName "storage"
+         Position PointInfo "{ADE1A1DE00000316}" {
+          Offset -0.75 0.75 1.32
+          Angles 0 180 0
+         }
+         Radius 0.3
+         Omnidirectional 0
+         VisibilityAngle 120
+        }
+        UserActionContext "{ADE1A1DE00000320}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000321}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+         }
+         ContextName "fuel_cap"
+         Position PointInfo "{ADE1A1DE00000322}" {
+          Offset 0 0.75 -4.2
+         }
+         Radius 0.3
+        }
+        UserActionContext "{ADE1A1DE00000620}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000626}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+          Name "Hull"
+          m_sIconName "repair"
+         }
+         ContextName "repair_hull"
+         Position PointInfo "{ADE1A1DE00000621}" {
+          Offset 0.0014 0.14 0.0946
+         }
+         Radius 0.35
+         Omnidirectional 1
+        }
+        UserActionContext "{ADE1A1DE00000622}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000627}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+          Name "Engine compartment"
+          m_sIconName "repair"
+         }
+         ContextName "repair_engine_compartment"
+         Position PointInfo "{ADE1A1DE00000623}" {
+          Offset 0 0.9846 -2.0149
+         }
+         Radius 0.35
+         Omnidirectional 1
+        }
+        UserActionContext "{ADE1A1DE00000243}" {
+         ContextName "stern_ladder_bottom"
+         Position PointInfo "{ADE1A1DE00000244}" {
+          Offset 0.815 0.25 -4.25
+         }
+         Radius 0.6
+         VisibilityAngle 85
+        }
+        UserActionContext "{ADE1A1DE00000257}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000258}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+         }
+         ContextName "light_navigation"
+         Position PointInfo "{ADE1A1DE00000259}" {
+          Offset 0.4246 0.781 1.151
+          Angles 0 180 0
+         }
+         Radius 0.12
+         Omnidirectional 0
+         VisibilityAngle 120
+        }
+        UserActionContext "{ADE1A1DE00000359}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE0000035A}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+         }
+         ContextName "light_anchor"
+         Position PointInfo "{ADE1A1DE0000035B}" {
+          Offset 0.527 0.781 1.151
+          Angles 0 180 0
+         }
+         Radius 0.13
+         Omnidirectional 0
+         VisibilityAngle 120
+        }
+        UserActionContext "{ADE1A1DE0000035C}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE0000035D}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+         }
+         ContextName "light_spotlight"
+         Position PointInfo "{ADE1A1DE0000035E}" {
+          Offset 0.5882 0.781 1.151
+          Angles 0 180 0
+         }
+         Radius 0.14
+         Omnidirectional 0
+         VisibilityAngle 120
+        }
+        UserActionContext "{9733BC90F36840B0}" {
+         UIInfo SCR_ActionContextUIInfo "{A11EA79A8D4847CA}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+          Name "Bow anchor"
+         }
+         ContextName "anchor_winch"
+         Position PointInfo "{E6A7554ED51B4B12}" {
+          Offset 0.6775 0.781 1.1504
+          Angles 0 180 0
+         }
+         Radius 0.15
+         Omnidirectional 0
+         VisibilityAngle 120
+        }
+        UserActionContext "{ADE1A1DE0000050C}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE0000050D}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+         }
+         ContextName "bow_port"
+         Position PointInfo "{ADE1A1DE0000050E}" {
+          Offset -0.62 1.15 1.98
+         }
+         Radius 0.45
+        }
+        UserActionContext "{ADE1A1DE0000050F}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000510}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+         }
+         ContextName "bow_starboard"
+         Position PointInfo "{ADE1A1DE00000511}" {
+          Offset 0.6 1.15 2
+         }
+         Radius 0.45
+        }
+        UserActionContext "{ADE1A1DE00000512}" {
+         UIInfo SCR_ActionContextUIInfo "{ADE1A1DE00000513}" : "{7CD00B230573CAC6}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/SCR_ActionContextUIInfo.conf" {
+         }
+         ContextName "port_passenger"
+         Position PointInfo "{ADE1A1DE00000514}" {
+          Offset -0.728 1.31 0.146
+         }
+         Radius 0.8
+        }
+        UserActionContext "{ADE1A1DE00000352}" {
+         ContextName "number_one_seat"
+         Position PointInfo "{ADE1A1DE00000353}" {
+          Offset -0.3201 1.4619 3.0604
+         }
+         Radius 0.8
+         Height 2
+        }
+        UserActionContext "{D8958EA6E244473A}" {
+         ContextName "sunbath"
+         Position PointInfo "{267DBE8A05A844C5}" {
+          Offset 0 1.2 -3.15
+         }
+         Radius 0.7
+         Omnidirectional 1
+        }
+       }
+       additionalActions {
+        SCR_UnflipVehicleAction "{5C96333D28423C46}" {
+         m_fMassToForce 4
+         m_fForceLimit 15000
+         m_bShowToSwimmers 1
+        }
+        SCR_UnflipVehicleAction "{5D5F64CA576C1D07}" {
+         m_fMassToForce 4
+         m_fForceLimit 15000
+         m_bShowToSwimmers 1
+        }
+        SCR_PushVehicleAction "{60DA85DB5FFC6E4F}" {
+         ParentContextList +{
+         }
+         m_fMassToForce 5
+         m_fForceLimit 18000
+        }
+        SHS_ShootingSeatAction "{A5D31C0E73B84211}" {
+         ParentContextList +{
+         }
+         UIInfo UIInfo "{A5D31C0E73B84212}" {
+          Name "Take shooting seat"
+         }
+         m_EntitySlotInfo CBM_ShootingSeatInfo "{A5D31C0E73B84213}" {
+          Offset -0.3631 0.7269 3.0604
+          Angles 0 90 0
+          m_iShootSeatId 3
+          m_ExitPointInfo PointInfo "{A5D31C0E73B84214}" {
+           Offset -1.2661 0.0939 2.4784
+           Angles 0 90 0
+          }
+          m_iSeatedPose CODRIVER
+          m_sSpotlightSlot "Spotlight"
+          m_bNativeWeaponObstruction 1
+          m_fAimYawLimit 80
+         }
+        }
+        SHS_ShootingSeatAction "{A5D31C0E73B84201}" {
+         ParentContextList +{
+         }
+         UIInfo UIInfo "{A5D31C0E73B84202}" {
+          Name "Take shooting seat"
+         }
+         m_EntitySlotInfo CBM_ShootingSeatInfo "{A5D31C0E73B84203}" {
+          Offset -0.595 0.665 2.282
+          Angles 0 11 0
+          m_iShootSeatId 1
+          m_ExitPointInfo PointInfo "{A5D31C0E73B84206}" {
+           Offset 0 0.13 1.95
+          }
+          m_iSeatedPose GROUND_UNARMED
+          m_fAimYawLimit 80
+         }
+        }
+        SHS_ShootingSeatAction "{A5D31C0E73B84207}" {
+         ParentContextList +{
+         }
+         UIInfo UIInfo "{A5D31C0E73B84208}" {
+          Name "Take shooting seat"
+         }
+         m_EntitySlotInfo CBM_ShootingSeatInfo "{A5D31C0E73B84209}" {
+          Offset 0.615 0.665 2.127
+          Angles 0 -18 0
+          m_iShootSeatId 2
+          m_ExitPointInfo PointInfo "{A5D31C0E73B8420C}" {
+           Offset 0 0.14 2.2
+          }
+          m_iSeatedPose GROUND_RIFLE
+          m_fAimYawLimit 80
+         }
+        }
+        PM_LowerAnchorAction "{51C756C5DC7C49AA}" : "{8BEE744EF5DA425C}Configs/Actions/Mooring/CBM_LowerAnchor.conf" {
+         ParentContextList {
+          "anchor_winch"
+         }
+         m_eShownInVehicleState IGNORE
+         m_sAnchorId "bow"
+        }
+        PM_WeighAnchorAction "{F934D1E5D86F4BDD}" : "{E7F47CE8108E46A1}Configs/Actions/Mooring/CBM_WeighAnchor.conf" {
+         ParentContextList {
+          "anchor_winch"
+         }
+         m_eShownInVehicleState IGNORE
+         m_sAnchorId "bow"
+        }
+        CBM_RepairAtSeaAction "{ADE1A1DE00000624}" : "{E589495887384951}Configs/Actions/SupportStationActions/Repair/Hull/Repair_Hull.conf" {
+         ParentContextList {
+          "repair_hull"
+         }
+         m_fAtSeaHealthCeiling 0.8
+         m_sAtSeaLimitReason "Wrench repair stops at 80% health; use a placed repair station."
+        }
+        CBM_RepairAtSeaAction "{ADE1A1DE00000625}" : "{6D2371E1DD804BA2}Configs/Actions/SupportStationActions/Repair/Engine/Repair_Engine.conf" {
+         ParentContextList {
+          "repair_engine_compartment"
+         }
+         m_fAtSeaHealthCeiling 0.8
+         m_fAtSeaHealPerUse 100
+         m_sAtSeaLimitReason "Wrench repair stops at 80% health; use a placed repair station."
+        }
+        SCR_OpenVehicleStorageAction "{ADE1A1DE00000317}" : "{4758882BA3638A5D}Prefabs/Vehicles/Core/Configs/Actions/OpenVehicleStorageAction.conf" {
+         ParentContextList {
+          "storage"
+         }
+        }
+        SCR_LadderUserAction "{ADE1A1DE00000247}" {
+         ParentContextList +{
+         }
+         UIInfo UIInfo "{ADE1A1DE00000248}" {
+          Name "#AR-UserAction_ClimbLadder"
+         }
+         m_iLadderComponentIndex 0
+        }
+       }
+      }
+      VehicleAnimationComponent "{50B803EAA459B0AF}" {
+       AnimGraph "{9185B1D81B8B7C42}Assets/Vehicles/Wheeled/S105/workspace/S105.agr"
+       AnimInstance "{ADE1A1DE00000251}Assets/Vehicles/Boats/Catalina_79/Anims/CBM_Catalina79_vehicle.asi"
+       StartNode "VehicleMasterControl"
+       AnimInjection AnimationAttachmentInfo "{50B803EA8AD25BC8}" {
+        AnimGraph "{9185B1D81B8B7C42}Assets/Vehicles/Wheeled/S105/workspace/S105.agr"
+        AnimInstance "{ADE1A1DE00000253}Assets/Vehicles/Boats/Catalina_79/Anims/CBM_Catalina79_player.asi"
+       }
+      }
+     }
+     coords 128.033 -37.957 -987.267
+     angles 0 61.811 0
+     {
+      GenericEntity {
+       ID "2DFF65AC37E046AC"
+       components {
+        PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+         m_bStartTied 1
+         m_sSpawnPair "sinequanoncleat1"
+        }
+       }
+      }
+     }
+    }
+    Vehicle Catalina_SineQuaNon : "{ADE1A1DE0000080E}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_Randomized.et" {
+     coords 561.178 -37.177 -712.831
+     angles 11.775 -64.246 5.728
+    }
+    Vehicle Montique_SineQuaNon_10min_1 : "{ADE1A1DE00006901}Prefabs/Vehicles/Boats/Montique/Montique_Black.et" {
+     components {
+      SCR_FuelManagerComponent "{5622A70CD78A9E2C}" {
+       FuelNodes {
+        SCR_FuelNode "{5622A70CD4036C5A}" {
+         m_fInitialFuelTankState 25
+        }
+       }
+      }
+     }
+     coords -391.195 -37.756 -1458.125
+     angles 0 -95.949 0
+     {
+      GenericEntity {
+       ID "CF509615964F4114"
+       components {
+        PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+         m_bStartTied 1
+         m_sSpawnPair "sinequanoncleat2"
+        }
+       }
+      }
+     }
+    }
+    Vehicle Montique_SineQuaNon_10min_2 : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et" {
+     components {
+      SCR_FuelManagerComponent "{5622A70CD78A9E2C}" {
+       FuelNodes {
+        SCR_FuelNode "{5622A70CD4036C5A}" {
+         m_fInitialFuelTankState 25
+        }
+       }
+      }
+     }
+     coords -541.488 -37.885 -1148.701
+     angles 0 125.683 0
+     {
+      GenericEntity {
+       ID "01EB083FC72B497E"
+       components {
+        PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+         m_bStartTied 1
+         m_sSpawnPair "sinequanoncleat3"
+        }
+       }
+      }
+     }
+    }
+    GenericEntity : "{D0E01CBC080D4F84}Prefabs/Props/Furniture/ChairRecreation_01/ChairRecreation_01_red.et" {
+     coords -129.836 -36.725 -1558.489
+     angles 0 69.926 0
+    }
+    Vehicle Suburban1989_ACR_Manual2 : "{D657B92D47F88016}Prefabs/Vehicles/Wheeled/Suburban1989/Suburban1989_ACR_Manual.et" {
+     coords -1.471 -9.002 -751.986
+     angles 0 97.015 0
+    }
+    Vehicle UAZ469_covered_CIV_brown2 : "{D7C51A961BF675B2}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_brown.et" {
+     coords 293.061 -2.994 -69.985
+     angles 0.459 174.794 -1.73
+    }
+    GameEntity : "{D9842C11742C00CF}Prefabs/Props/Civilian/Fireplace_01.et" {
+     coords -120.223 -36.703 -1551.558
+     angles -0.895 69.926 -3.576
+    }
+    GenericEntity : "{E1EBAB390EB6BEF7}Prefabs/Props/Civilian/RadioSmall_USSR_01_black.et" {
+     components {
+      MOD_RadioGenreComponent "{66E4DCA18D8FE33C}" {
+       m_iDefaultGenre -2
+      }
+     }
+     coords -128.432 -35.865 -1557.476
+     angles 0 -134.171 1.401
+    }
+    $grp GenericEntity : "{E2AD60EF18699709}Prefabs/Props/BB_FloatingDockBridge.et" {
+     {
+      coords -85.1 -34.84 -1564.994
+      angles -3.578 -39.798 -0.021
+     }
+     {
+      coords 30.747 -34.53 -1703.039
+      angles -5.024 139.495 0
+     }
+    }
+    $grp Vehicle : "{EC908945A1908D2B}Prefabs/Vehicles/S105/MS_S105SiroccoRace_Randomized.et" {
+     MS_S105SiroccoRace_Randomized6 {
+      coords -348.082 -11.647 -661.791
+      angles -4.274 -51.666 1.578
+     }
+     MS_S105SiroccoRace_Randomized7 {
+      coords -61.761 -16.601 -467.75
+      angles 3.573 69.814 -1.793
+     }
+     MS_S105SiroccoRace_Randomized8 {
+      coords -235.572 -21.627 -393.072
+      angles 0 -37.241 0
+     }
+     MS_S105SiroccoRace_Randomized9 {
+      coords 64.678 3.346 -64.597
+      angles 0.893 69.968 2.684
+     }
+    }
+    Vehicle Ural4320_transport_CIV_randomized1 : "{EEAC3A94929A2B55}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_CIV_randomized.et" {
+     coords 6.929 2.573 -67.912
+     angles 0.468 128.376 0.763
+    }
+   }
+  }
+  RV_StraightWallPathEntity SineQuaNon_Path : "{41A4C7B53BF14401}Prefabs/Authoring/RV_StraightWallPath.et" {
+   coords 51.963 -16.36 96.484
+   angles 0 -170.898 0
+   {
+    RV_StraightWallPointEntity SineQuaNon_Path_Finish {
+     ID "CB70E891D4A62F35"
+     components {
+      RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
+       m_fSpeedMetresPerSecond 26
+      }
+     }
+     coords 0 0 3725.149
+    }
+    RV_StraightWallStartPointEntity SineQuaNon_Path_Start {
+     ID "B4F16C8D709E2A53"
+     components {
+      RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
+       m_fSpeedMetresPerSecond 0.25
+       m_eTransition LINEAR_RAMP
+      }
+     }
+     coords 0 0 0
+    }
+    $grp RV_StraightWallPointEntity : "{AE4C36E7D9814F26}Prefabs/Authoring/RV_StraightWallPoint.et" {
+     SineQuaNon_Path_SpawnEnd {
+      components {
+       RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
+        m_fSpeedMetresPerSecond 4.5
+        m_eTransition LINEAR_RAMP
+       }
+      }
+      coords 0 0 1071.154
+      angles -4.574 0.183 -4.608
+     }
+     SineQuaNon_Path_LandEnd {
+      components {
+       RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
+        m_fSpeedMetresPerSecond 1.5
+        m_eTransition LINEAR_RAMP
+       }
+      }
+      coords 0 0 1630.956
+     }
+    }
+   }
+  }
+  RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_bSoftContactEnabled 1
+     m_fShoveHorizontalRandomness 0.25
+     m_fShoveVerticalRandomness 0.2
+    }
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_RGBGroundLine RV_RGBGroundLineSettings "{A92363D828A34F22}" {
+      m_bEnabled 0
+     }
+     m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" {
+      m_fPuffsPerSecondRandom 0.001
+     }
+     m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{6B753DDB85084702}" {
+      m_bEnabled 0
+     }
+     m_aRegularSmokes {
+      RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" {
+       m_fOccurrenceDistance 27
+       m_fHorizontalOffset 15
+       m_fVerticalOffset -5
+      }
+      RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" {
+       m_bEnabled 0
+      }
+     }
+     m_bCurtainEnvironmentProbeEnabled 0
+     m_bRoofShadowCasterEnabled 0
+    }
+    RV_ZoneRulesSettingsComponent "{FE5D8AC6E6FF2A39}" {
+     m_bRulesEnabled 1
+     m_bVehicleImpairmentEnabled 0
+     m_bVehicleDamageEnabled 0
+     m_fVehicleFeedbackMaximumRandomBirthRate 11
+     m_fVehicleFeedbackSoundVolume 0.15
+     m_bChromaticAberrationEnabled 1
+    }
+   }
+  }
+  MS_SurvivorMatchupEntity SineQuaNonMatchup : "{C79DD2FD0E2A4919}Prefabs/Authoring/MS_Matchup_Survivor.et" {
+   m_rStartMessageLayout "{3613C66797EA4E28}UI/layouts/StartMessages/MS_Start_SineQuaNon.layout"
+   m_eActivation ENABLED
+   m_iRotationOrder 4
+   m_iWarmupAreaId 4
+   m_iTimeLimitSeconds 900
+   m_eTimeOverride FIXED_TIME
+   m_sFixedTime "18:30"
+   m_eDateOverride FIXED_DATE
+   m_iTimeMonth 8
+   m_iTimeDay 14
+   m_bOverrideTimeScale 1
+   m_fTimeScale 9
+   m_rWeatherConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+   m_iWeatherWindDirection 45
+   m_eWinnerScope INDIVIDUALS
+   m_iLastContenders 0
+   m_bAllowRespawns 1
+   m_iRespawnSeconds 3
+   m_bFinishWithWall 0
+   {
+    MS_BotConveneMarkerEntity {
+     ID "80E6CD8FB732461A"
+     coords -112.825 -36.79 -1551.622
+     m_bAuthoringEnabled 0
+    }
+    RV_ZoneSettingsEntity {
+     ID "42CF4E9BABEF4EC6"
+    }
+    MS_BotWalkAboardMarkerEntity WalkAboardAdelaide : "{2324502F79AA520B}Prefabs/Authoring/MS_BotWalkAboard.et" {
+     coords 135.903 -25.69 -1816.712
+     m_rVehiclePrefab "{9E182F058D67D587}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaide_Cargo.et"
+    }
+    MS_MatchupTeamEntity FFA : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
+     m_rTeamPrefab "{AFA1000000000002}Prefabs/Teams/MS_Team_FreeForAll.et"
+     m_fPlayerRatio 1
+     m_iReplacementBotCount 12
+     m_iBotBackfillLimit 12
+     m_eSpawnMode AUTHORED_ZONES
+     {
+      $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
+       SpawnTier1_NearWall {
+        Points {
+         ShapePoint "{7F8B0C9D3A625105}" {
+          Position 261.175 4.563 -132.019
+         }
+         ShapePoint "{7F8B0C9D3A625106}" {
+          Position 235.495 2.764 33.708
+         }
+         ShapePoint "{7F8B0C9D3A625107}" {
+          Position -103.896 4.222 115.697
+         }
+         ShapePoint "{7F8B0C9D3A625108}" {
+          Position -390.919 -11.608 -12.276
+         }
+        }
+        m_vSpawnFacingDirection -0.180608 0 -0.983555
+        m_iPriority 10
+        m_fPreferredThreatDistance 3
+       }
+       SpawnTier2 {
+        Points {
+         ShapePoint "{7F8B0C9D3A625109}" {
+          Position -400.584 -15.286 -163.009
+         }
+         ShapePoint "{7F8B0C9D3A62510A}" {
+          Position 283.121 5.474 -288.556
+         }
+         ShapePoint "{7F8B0C9D3A62510B}" {
+          Position 261.175 4.563 -132.019
+         }
+         ShapePoint "{7F8B0C9D3A62510C}" {
+          Position -390.919 -11.608 -12.276
+         }
+         ShapePoint "{1CA4265BCAA94E32}" {
+          Position -405.715 -12.431 -17.542
+         }
+        }
+        m_vSpawnFacingDirection -0.180608 0 -0.983555
+        m_iPriority 9
+        m_fPreferredThreatDistance 25
+        m_fMinimumForest 0.5
+        m_fMinimumCity 0.5
+        m_bMatchAnySoundMapFilter 1
+       }
+       SpawnTier3 {
+        Points {
+         ShapePoint "{7F8B0C9D3A62510D}" {
+          Position -400.584 -15.286 -163.009
+         }
+         ShapePoint "{7F8B0C9D3A62510E}" {
+          Position -392.463 -19.805 -393.262
+         }
+         ShapePoint "{7F8B0C9D3A62510F}" {
+          Position 224.468 -2.574 -506.548
+         }
+         ShapePoint "{7F8B0C9D3A625110}" {
+          Position 291.972 5.841 -351.693
+         }
+         ShapePoint "{75B905104710421C}" {
+          Position 283.121 5.474 -288.556
+         }
+        }
+        m_vSpawnFacingDirection -0.180608 0 -0.983555
+        m_iPriority 8
+        m_fPreferredThreatDistance 25
+        m_fMinimumForest 0.5
+        m_fMinimumCity 0.5
+        m_bMatchAnySoundMapFilter 1
+       }
+       SpawnTier4 {
+        Points {
+         ShapePoint "{202561ED21C7486A}" {
+          Position -392.463 -19.805 -393.262
+         }
+         ShapePoint "{796971E5E6FB4AE3}" {
+          Position -383.439 -24.826 -649.099
+         }
+         ShapePoint "{8341C7D3E15D431F}" {
+          Position 121.877 -15.363 -741.89
+         }
+         ShapePoint "{95370773FA634ED7}" {
+          Position 224.468 -2.574 -506.548
+         }
+        }
+        m_vSpawnFacingDirection -0.180608 0 -0.983555
+        m_iPriority 7
+        m_fPreferredThreatDistance 25
+        m_fMinimumForest 0.5
+        m_fMinimumCity 0.5
+        m_bMatchAnySoundMapFilter 1
+       }
+       SpawnTier5 {
+        Points {
+         ShapePoint "{6DEEDBDAFD204FB7}" {
+          Position -383.439 -24.826 -649.099
+         }
+         ShapePoint "{2519BBD5656E4E70}" {
+          Position -375.318 -29.345 -879.353
+         }
+         ShapePoint "{4460DD2786264216}" {
+          Position -37.332 -26.951 -941.416
+         }
+         ShapePoint "{6FA5B858D2FD4003}" {
+          Position 110.233 -16.815 -768.602
+         }
+         ShapePoint "{623B1F86A7044CE8}" {
+          Position 121.877 -15.363 -741.89
+         }
+        }
+        m_vSpawnFacingDirection -0.180608 0 -0.983555
+        m_iPriority 6
+        m_fPreferredThreatDistance 25
+        m_fMinimumForest 0.5
+        m_fMinimumCity 0.5
+        m_bMatchAnySoundMapFilter 1
+       }
+       SpawnTier6 {
+        Points {
+         ShapePoint "{D7C87E20658F4778}" {
+          Position -375.318 -29.345 -879.353
+         }
+         ShapePoint "{26A4593DB2B344FA}" {
+          Position -366.295 -34.367 -1135.19
+         }
+         ShapePoint "{CE656F94E9974889}" {
+          Position -139.889 -28.795 -1176.764
+         }
+         ShapePoint "{FC1E51285E7A4BAA}" {
+          Position -97.754 -31.102 -1012.177
+         }
+         ShapePoint "{A258D94AAB834936}" {
+          Position -37.332 -26.951 -941.416
+         }
+        }
+        m_vSpawnFacingDirection -0.180608 0 -0.983555
+        m_iPriority 5
+        m_fPreferredThreatDistance 25
+        m_fMinimumForest 0.5
+        m_fMinimumCity 0.5
+        m_bMatchAnySoundMapFilter 1
+       }
+       SpawnTier7 {
+        Points {
+         ShapePoint "{34D1BF641D324753}" {
+          Position -366.295 -34.367 -1135.19
+         }
+         ShapePoint "{090ED5F931DE44C1}" {
+          Position -362.457 -36.502 -1243.993
+         }
+         ShapePoint "{09B6D7F7F3674A18}" {
+          Position -344.874 -34.365 -1291.631
+         }
+         ShapePoint "{8A65D5FE509541AD}" {
+          Position -177.179 -26.754 -1322.424
+         }
+         ShapePoint "{7C8D03C0CFEA4405}" {
+          Position -139.889 -28.795 -1176.764
+         }
+        }
+        m_vSpawnFacingDirection -0.180608 0 -0.983555
+        m_iPriority 4
+        m_fPreferredThreatDistance 25
+        m_fMinimumForest 0.5
+        m_fMinimumCity 0.5
+        m_bMatchAnySoundMapFilter 1
+       }
+       SpawnTier8_Coast {
+        Points {
+         ShapePoint "{C248C0D81CC94416}" {
+          Position -344.874 -34.365 -1291.631
+         }
+         ShapePoint "{D4966160A3E9439A}" {
+          Position -355.234 0.811 -1390.418
+         }
+         ShapePoint "{E42D3871D6D94113}" {
+          Position -286.631 24.862 -1570.034
+         }
+         ShapePoint "{6AC37E461D315A4F}" {
+          Position -189.911 5.678 -1608.856
+         }
+         ShapePoint "{6AC37E4618E71683}" {
+          Position -156.503 0 -1576.06
+         }
+         ShapePoint "{6AC37E461F236148}" {
+          Position -171.861 -0.948 -1513.031
+         }
+         ShapePoint "{6AC37E462EE4B161}" {
+          Position -146.169 9.916 -1473.406
+         }
+         ShapePoint "{D270139646EC4324}" {
+          Position -156.448 -60.328 -1286.576
+         }
+        }
+        m_vSpawnFacingDirection -0.180608 0 -0.983555
+        m_iPriority 3
+        m_fPreferredThreatDistance 25
+        m_fMinimumForest 0.5
+        m_fMinimumCity 0.5
+        m_bMatchAnySoundMapFilter 1
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

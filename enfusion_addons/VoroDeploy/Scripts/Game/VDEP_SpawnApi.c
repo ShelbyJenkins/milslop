@@ -99,7 +99,9 @@ enum VDEP_ETeamSpawnSelectionRoute
 enum VDEP_ESpawnPacing
 {
 	STANDARD = 0,
-	FRAME_PACED = 1
+	FRAME_PACED = 1,
+	// Select and commit together. Additional requests may use the remaining frame budget.
+	FRAME_BUDGETED = 2
 }
 
 enum VDEP_ESpawnFailure
@@ -399,6 +401,18 @@ class VDEP_SpawnPlacementProvider
 	void Plan(array<ref VDEP_SpawnPlacementQuery> queries, out array<ref VDEP_SpawnResult> results)
 	{
 		results = {};
+	}
+
+	// An empty prefix can carry a reason for retrying. Existing providers
+	// that only implement Plan retain the capacity retry.
+	VDEP_ESpawnFailure PlanWithFailure(array<ref VDEP_SpawnPlacementQuery> queries,
+		out array<ref VDEP_SpawnResult> results, out string detail)
+	{
+		Plan(queries, results);
+		detail = "";
+		if (results && !results.IsEmpty()) return VDEP_ESpawnFailure.NONE;
+		detail = "placement_area_full";
+		return VDEP_ESpawnFailure.CAPACITY_EXHAUSTED;
 	}
 }
 

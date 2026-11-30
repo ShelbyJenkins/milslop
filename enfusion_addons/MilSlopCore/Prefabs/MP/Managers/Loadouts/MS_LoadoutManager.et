@@ -1,0 +1,41 @@
+SCR_LoadoutManager : "{97EF4C1A41F63DDB}Prefabs/MP/Managers/Loadouts/LoadoutManager_USxUSSR.et" {
+ ID "774DD2CD08D44296"
+ m_aPlayerLoadouts {
+  SCR_FactionPlayerLoadout "{050C3D3631C14385}" {
+   m_sLoadoutName "FIA Rifleman"
+   m_sLoadoutResource "{84B40583F4D1B7A3}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_Rifleman.et"
+   m_sLoadoutImage "{6601A3AE17EA976D}UI/Textures/EditorPreviews/Characters/INDFOR/FIA/Character_FIA_Rifleman.edds"
+   m_sAffiliatedFaction "FIA"
+  }
+  SCR_FactionPlayerLoadout "{C79AA3C137D44F00}" {
+   m_sLoadoutName "FIA AR"
+   m_sLoadoutResource "{6A65D6416BC4CEAC}Prefabs/Characters/CaptureAndHold/Factions/INDFOR/FIA/Character_FIA_AR.et"
+   m_sLoadoutImage "{D8533B7EA429F949}UI/Textures/EditorPreviews/Characters/INDFOR/FIA/Character_FIA_AMG.edds"
+   m_sAffiliatedFaction "FIA"
+  }
+  SCR_FactionPlayerLoadout "{6032017013A04CD1}" {
+   m_sLoadoutName "FIA MG"
+   m_sLoadoutResource "{58E47E5A4D599432}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_MG.et"
+   m_sLoadoutImage "{F070A39D537A2555}UI/Textures/EditorPreviews/Characters/INDFOR/FIA/Character_FIA_MG.edds"
+   m_sAffiliatedFaction "FIA"
+  }
+  SCR_FactionPlayerLoadout "{96487074B6C94F55}" {
+   m_sLoadoutName "FIA GL"
+   m_sLoadoutResource "{67B0A8609C73A786}Prefabs/Characters/CaptureAndHold/Factions/INDFOR/FIA/Character_FIA_GL.et"
+   m_sLoadoutImage "{F0EEA278F6C850CE}UI/Textures/EditorPreviews/Characters/INDFOR/FIA/Character_FIA_AAT.edds"
+   m_sAffiliatedFaction "FIA"
+  }
+  SCR_FactionPlayerLoadout "{76939B02B1674AB5}" {
+   m_sLoadoutName "FIA AT"
+   m_sLoadoutResource "{D25BC9815A9F9E8D}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_AT.et"
+   m_sLoadoutImage "{D8CD3A9B019B8CD2}UI/Textures/EditorPreviews/Characters/INDFOR/FIA/Character_FIA_AT.edds"
+   m_sAffiliatedFaction "FIA"
+  }
+  SCR_FactionPlayerLoadout "{596E6501772045B3}" {
+   m_sLoadoutName "FIA Sharpshooter"
+   m_sLoadoutResource "{CE33AB22F61F3365}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_Sharpshooter.et"
+   m_sLoadoutImage "{8EFE184F9A90211B}UI/Textures/EditorPreviews/Characters/INDFOR/FIA/Character_FIA_Sharpshooter.edds"
+   m_sAffiliatedFaction "FIA"
+  }
+ }
+}

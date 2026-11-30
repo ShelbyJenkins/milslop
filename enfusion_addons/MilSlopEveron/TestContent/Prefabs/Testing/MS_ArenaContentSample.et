@@ -1,0 +1,87 @@
+MS_ArenaContentEntity : "{85C4691BA0F72E36}Prefabs/Authoring/MS_ArenaContent.et" {
+ ID "9AC641E82FD03703"
+ {
+  MS_ArenaPrefabEntity : "{D3F92B106748AC5E}Prefabs/Authoring/MS_ArenaPrefab.et" {
+   ID "9AC641E82FD03710"
+   coords 0 3 6
+   m_rPrefab "{259C73EA80B61D4F}Prefabs/Testing/MS_ContentBarrel.et"
+  }
+  MS_ArenaContentEntity : "{85C4691BA0F72E36}Prefabs/Authoring/MS_ArenaContent.et" {
+   ID "9AC641E82FD03711"
+   coords 5 0 0
+   angles 0 30 0
+   scale 1.25
+   {
+    MS_ArenaPrefabEntity : "{D3F92B106748AC5E}Prefabs/Authoring/MS_ArenaPrefab.et" {
+     ID "9AC641E82FD03720"
+     coords 0 0 0
+     m_rPrefab "{BF0A4862D37E915C}Prefabs/Testing/MS_ContentWall.et"
+    }
+    MS_ArenaPrefabEntity : "{D3F92B106748AC5E}Prefabs/Authoring/MS_ArenaPrefab.et" {
+     ID "9AC641E82FD03721"
+     coords 4 0 0
+     m_rPrefab "{BF0A4862D37E915C}Prefabs/Testing/MS_ContentWall.et"
+    }
+    MS_ArenaPrefabEntity : "{D3F92B106748AC5E}Prefabs/Authoring/MS_ArenaPrefab.et" {
+     ID "9AC641E82FD03722"
+     coords 8 0 0
+     m_rPrefab "{BF0A4862D37E915C}Prefabs/Testing/MS_ContentWall.et"
+    }
+    MS_ArenaPrefabEntity : "{D3F92B106748AC5E}Prefabs/Authoring/MS_ArenaPrefab.et" {
+     ID "9AC641E82FD03723"
+     coords 12 0 0
+     m_rPrefab "{BF0A4862D37E915C}Prefabs/Testing/MS_ContentWall.et"
+    }
+    MS_ArenaPrefabEntity : "{D3F92B106748AC5E}Prefabs/Authoring/MS_ArenaPrefab.et" {
+     ID "9AC641E82FD03724"
+     coords 0 0 5
+     m_rPrefab "{BF0A4862D37E915C}Prefabs/Testing/MS_ContentWall.et"
+    }
+    MS_ArenaPrefabEntity : "{D3F92B106748AC5E}Prefabs/Authoring/MS_ArenaPrefab.et" {
+     ID "9AC641E82FD03725"
+     coords 4 0 5
+     m_rPrefab "{BF0A4862D37E915C}Prefabs/Testing/MS_ContentWall.et"
+    }
+    MS_ArenaPrefabEntity : "{D3F92B106748AC5E}Prefabs/Authoring/MS_ArenaPrefab.et" {
+     ID "9AC641E82FD03726"
+     coords 8 0 5
+     m_rPrefab "{BF0A4862D37E915C}Prefabs/Testing/MS_ContentWall.et"
+    }
+    MS_ArenaPrefabEntity : "{D3F92B106748AC5E}Prefabs/Authoring/MS_ArenaPrefab.et" {
+     ID "9AC641E82FD03727"
+     coords 12 0 5
+     m_rPrefab "{BF0A4862D37E915C}Prefabs/Testing/MS_ContentWall.et"
+    }
+    MS_ArenaPrefabEntity : "{D3F92B106748AC5E}Prefabs/Authoring/MS_ArenaPrefab.et" {
+     ID "9AC641E82FD03728"
+     coords 0 0 10
+     m_rPrefab "{BF0A4862D37E915C}Prefabs/Testing/MS_ContentWall.et"
+    }
+    MS_ArenaPrefabEntity : "{D3F92B106748AC5E}Prefabs/Authoring/MS_ArenaPrefab.et" {
+     ID "9AC641E82FD03729"
+     coords 4 0 10
+     m_rPrefab "{BF0A4862D37E915C}Prefabs/Testing/MS_ContentWall.et"
+    }
+    MS_ArenaPrefabEntity : "{D3F92B106748AC5E}Prefabs/Authoring/MS_ArenaPrefab.et" {
+     ID "9AC641E82FD0372A"
+     coords 8 0 10
+     m_rPrefab "{BF0A4862D37E915C}Prefabs/Testing/MS_ContentWall.et"
+    }
+    MS_ArenaPrefabEntity : "{D3F92B106748AC5E}Prefabs/Authoring/MS_ArenaPrefab.et" {
+     ID "9AC641E82FD0372B"
+     coords 12 0 10
+     m_rPrefab "{BF0A4862D37E915C}Prefabs/Testing/MS_ContentWall.et"
+    }
+   }
+  }
+  MS_ArenaContentEntity : "{85C4691BA0F72E36}Prefabs/Authoring/MS_ArenaContent.et" {
+   ID "9AC641E82FD03712"
+   m_bContentEnabled 0
+   {
+    MS_ArenaPrefabEntity MS_IncompleteDisabledPlacement : "{D3F92B106748AC5E}Prefabs/Authoring/MS_ArenaPrefab.et" {
+     ID "9AC641E82FD03713"
+    }
+   }
+  }
+ }
+}

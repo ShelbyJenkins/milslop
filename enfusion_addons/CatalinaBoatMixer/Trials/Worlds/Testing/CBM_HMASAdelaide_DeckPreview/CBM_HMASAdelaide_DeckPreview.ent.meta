@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{0C575B761E17410C}Worlds/Testing/CBM_HMASAdelaide_DeckPreview/CBM_HMASAdelaide_DeckPreview.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

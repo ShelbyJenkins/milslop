@@ -1,0 +1,18 @@
+Vehicle : "{56AEFA1F5FACBC00}Prefabs/Vehicles/Duckmobile/DKM_JumpingDuckmobile.et" {
+ ID "44EC665ABD2FF04B"
+ components {
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Mil Slop Duckmobile (Race)"
+   }
+  }
+  MS_DuckmobileColorComponent "{1532239D68C0D980}" {
+  }
+  MP_VehicleNavigationComponent "{0C127420F375C0BA}" {
+   m_Path MP_VehiclePath "{392561B5B6F3F87F}" {
+   }
+   m_bFullThrottle 1
+   m_fTurnRadius 18
+  }
+ }
+}

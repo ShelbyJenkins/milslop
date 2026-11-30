@@ -1,0 +1,74 @@
+Vehicle : "{C6E40907236297A6}Prefabs/Vehicles/Cessna172/ACS_Cessna172ArmedRocketsHE.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  BON_AutoTurretTargetComponent "{62BE947980BCDA5F}" {
+   m_TargetFlags AIRCRAFTS
+  }
+  ChimeraAIVehicleControlComponent "{61C2E46781A66E82}" {
+   Agenttemplate ""
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   ActionContexts {
+    UserActionContext "{C6AE2C4D5FD3C914}" {
+     UIInfo SCR_ActionContextUIInfo "{C6AE2C4D5FD3C917}" {
+     }
+     ContextName "SCR_TurnOnAction"
+     Position PointInfo "{C6AE2C4D5FD3C915}" {
+      Offset 0.33 1.28 2.105
+     }
+     Radius 0.12
+     Omnidirectional 1
+    }
+   }
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    RegisteringComponentSlotInfo AIRadio {
+     Offset 0.33 1.28 2.17
+     Angles 0 0 0
+     Prefab "{F6C68F2E831D4A70}Prefabs/Vehicles/Cessna172/MS_Cessna172Radio.et"
+     DisablePhysicsInteraction 1
+     RegisterActions 1
+     RegisterActionSignals 1
+    }
+   }
+  }
+  MP_VehiclePilotComponent "{6E427A17D9B240C1}" {
+   m_bStartOnSpawn 0
+   m_rPilotPrefab "{DCB41B3746FDD1BE}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_Rifleman.et"
+   m_fBoardingTimeout 10
+   m_fProgressTimeout 0
+   m_fMinimumProgress 3
+  }
+  MS_CessnaAircraftAdapterComponent "{D458A16A6A854B32}" {
+   m_FlightProfile MP_AircraftFlightProfile "{975F4F0D01F2442C}" : "{10937AE816065987}Prefabs/Vehicles/Cessna172/MS_CessnaFlightProfile.conf" {
+   }
+  }
+  MS_CessnaColorComponent "{B1F2CFB4E424EE4C}" {
+  }
+  MP_SpawnLightsComponent "{4BD9BC245633D373}" {
+   m_aLightTypes {
+    Rear Hazard HiBeam
+   }
+  }
+  MP_VehicleGunfireComponent "{A63F945082BA1E7C}" {
+   m_bEnabled 1
+   m_sWeaponSlot "ACS_WingGuns"
+   m_sTargetComponent "C172_FlightController"
+   m_bRequireTargetPilot 1
+   m_fMinimumSpeed 25
+   m_fMinimumTargetSpeed 25
+   m_fRange 500
+   m_fConeHalfAngle 15
+   m_fBurstSeconds 0.25
+   m_fPauseSeconds 3.75
+  }
+  MS_CessnaBotSmokeComponent "{038C09038BA6395C}" {
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Mil Slop Cessna 172 (Rockets HE)"
+   }
+  }
+ }
+}

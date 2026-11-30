@@ -149,7 +149,6 @@ class NS_SwimmerParityTrialComponent : ScriptComponent
 				m_aSubjects.Insert(subject);
 			}
 			SetPhase(0, now);
-			Print(string.Format("NS_NET event=parity_placed water=%1 subjects=%2", m_sWater, m_aSubjects.Count()), LogLevel.DEBUG);
 		}
 		else if (m_iPhase == 0 && now - m_fPhaseStart >= m_fSettleSeconds)
 		{
@@ -160,9 +159,7 @@ class NS_SwimmerParityTrialComponent : ScriptComponent
 				Fail("current_on_rejected");
 				return;
 			}
-			LogSwimSettings(m_aSubjects[1], "ai");
 			SetPhase(1, now);
-			Print(string.Format("NS_NET event=parity_current_on water=%1 current=%2", m_sWater, CurrentSpeed()), LogLevel.DEBUG);
 		}
 		else if (m_iPhase == 1 && SubjectsApart() && now - m_fPhaseStart >= m_fSpinUpSeconds)
 		{
@@ -216,12 +213,10 @@ class NS_SwimmerParityTrialComponent : ScriptComponent
 			m_bPlacedPlayer = true;
 			m_aSubjects.Insert(player);
 			SetPhase(0, now);
-			Print(string.Format("NS_NET_CLIENT event=parity_player_placed water=%1 position=%2", m_sWater, start), LogLevel.DEBUG);
 			return;
 		}
 		if (m_iPhase == 0 && CurrentSpeed() > 0.001)
 		{
-			LogSwimSettings(player, "player");
 			SetPhase(1, now);
 		}
 		else if (m_iPhase == 1 && now - m_fPhaseStart >= m_fSpinUpSeconds)
@@ -307,8 +302,6 @@ class NS_SwimmerParityTrialComponent : ScriptComponent
 
 	protected void StartMeasurement(float now)
 	{
-		if (!Replication.IsClient())
-			LogNativeDrag();
 		m_aPrevious.Clear();
 		m_aAlongFlow.Clear();
 		foreach (IEntity subject : m_aSubjects)
@@ -445,34 +438,6 @@ class NS_SwimmerParityTrialComponent : ScriptComponent
 	{
 		m_iPhase = phase;
 		m_fPhaseStart = now;
-	}
-
-	// The drag settings the current read for each sphere and the submersion its
-	// push uses, which set how hard native drag holds it back.
-	protected void LogNativeDrag()
-	{
-		for (int slot = 2; slot < m_aSubjects.Count(); slot++)
-		{
-			vector scale;
-			float depthOffset, extent, dampingRate, submersion;
-			bool known = m_Current && m_Current.GetNativeDrag(m_aSubjects[slot], scale, depthOffset, extent, dampingRate, submersion);
-			Print(string.Format("NS_NET event=parity_native_drag subject=%1 known=%2 linear=%3 depth_offset=%4 extent=%5 damping_rate=%6 submersion=%7", m_aSubjectNames[slot], known, scale, depthOffset, extent.ToString(-1, 3), dampingRate.ToString(-1, 4), submersion.ToString(-1, 3)), LogLevel.DEBUG);
-		}
-	}
-
-	// Native swim drag acts on the whole body velocity, drift included.
-	protected void LogSwimSettings(IEntity entity, string label)
-	{
-		CharacterCommandHandlerComponent handler = CharacterCommandHandlerComponent.Cast(entity.FindComponent(CharacterCommandHandlerComponent));
-		CharacterCommandSwimSettings swim;
-		if (handler)
-			swim = handler.GetCommandSwimSettings();
-		if (!swim)
-		{
-			Print(string.Format("NS_NET event=parity_swim_settings subject=%1 client=%2 available=0", label, Replication.IsClient()), LogLevel.DEBUG);
-			return;
-		}
-		Print(string.Format("NS_NET event=parity_swim_settings subject=%1 client=%2 drag=%3 expected_submersion=%4 water_level_swim=%5", label, Replication.IsClient(), swim.m_fDrag, swim.m_fExpectedSubmersion, swim.m_fWaterLevelSwim), LogLevel.DEBUG);
 	}
 
 	// The server records the AI and the owner client its player, from

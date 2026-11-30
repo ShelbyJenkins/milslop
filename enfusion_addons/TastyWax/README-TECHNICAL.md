@@ -8,8 +8,7 @@ used by Mil Slop.
 
 ## Open the project
 
-Add `TastyWax.gproj` in Workbench. In a Mil Slop checkout, use the launchers
-in `EnfusionMods/tools/TastyWax` for the project and its example worlds.
+Use the launchers in [tools](tools) for the project and its example worlds.
 
 ## Prefab layout
 
@@ -302,8 +301,8 @@ production emitter and palette APIs.
 
 ## Release gate
 
-Run the checks from the Mil Slop checkout. The validators in
-`EnfusionMods/tools/TastyWax` copy fixtures into a disposable add-on under `tmp/`.
+The validators under `tools/` copy fixtures into disposable add-ons in the
+system temporary directory. Run the shared headless suite from the private repository.
 
 - [Palette generation](docs/PALETTE_DEFINITIONS.md#validation)
 - [Grenade smoke](docs/M18_SMOKE.md#validation)

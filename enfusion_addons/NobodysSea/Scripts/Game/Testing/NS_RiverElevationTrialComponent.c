@@ -59,8 +59,6 @@ class NS_RiverElevationTrialComponent : ScriptComponent
 	protected float m_fWaitStart = -1;
 	protected float m_fPlayerReadyAt = -1;
 	protected float m_fMeasuredSeconds;
-	protected float m_fCurrentOnAt = -1;
-	protected float m_fNextTraceAt;
 	protected ref array<IEntity> m_aSubjects = {};
 	protected ref array<string> m_aSubjectNames = {};
 	protected ref array<string> m_aSubjectKinds = {};
@@ -332,7 +330,6 @@ class NS_RiverElevationTrialComponent : ScriptComponent
 			if (!PlaceProps(owner, m_vSlowSite, slowAcross, "slow", false) || !PlaceProps(owner, m_vFastSite, fastAcross, "fast", true))
 				return;
 			SetPhase(PHASE_SETTLE, now);
-			Print(string.Format("NS_NET event=elevation_props_placed subjects=%1", m_aSubjects.Count()), LogLevel.NORMAL);
 			return;
 		}
 		if (m_iPhase == PHASE_SETTLE)
@@ -343,7 +340,6 @@ class NS_RiverElevationTrialComponent : ScriptComponent
 			SetPhase(PHASE_SPIN_UP, now);
 			return;
 		}
-		TraceSubjects(now);
 		if (m_iPhase == PHASE_SPIN_UP)
 		{
 			if (now - m_fPhaseStart >= m_fSpinUpSeconds)
@@ -354,34 +350,6 @@ class NS_RiverElevationTrialComponent : ScriptComponent
 			return;
 		if (now - m_fPhaseStart >= m_fMeasureSeconds)
 			JudgeProps();
-	}
-
-	protected void TraceSubjects(float now)
-	{
-		if (m_fCurrentOnAt < 0)
-			m_fCurrentOnAt = now;
-		if (now < m_fNextTraceAt)
-			return;
-		m_fNextTraceAt = now + 2;
-		BaseWorld world = GetOwner().GetWorld();
-		float elapsed = now - m_fCurrentOnAt;
-		string line = string.Format("NS_NET event=elevation_trace client=%1 t=%2 impulses=%3 swimmer_updates=%4", Replication.IsClient(), elapsed.ToString(-1, 1), m_River.GetAppliedImpulseCount(), m_River.GetAppliedSwimmerUpdateCount());
-		foreach (int slot, IEntity subject : m_aSubjects)
-		{
-			if (!subject || !subject.GetPhysics())
-				continue;
-			vector position = subject.GetOrigin();
-			vector velocity = vector.Zero;
-			m_River.SampleRiverVelocity(position, velocity);
-			float current = velocity.Length();
-			float along = 0;
-			if (current > 0.001)
-				along = vector.Dot(subject.GetPhysics().GetVelocity(), velocity.Normalized());
-			vector surface = WaterPoint(position);
-			float depth = surface[1] - world.GetSurfaceY(position[0], position[2]);
-			line += string.Format(" %1=%2/%3/%4", m_aSubjectNames[slot], along.ToString(-1, 3), current.ToString(-1, 3), depth.ToString(-1, 2));
-		}
-		Print(string.Format("%1", line), LogLevel.NORMAL);
 	}
 
 	protected void DriveClient(float now, float timeSlice)
@@ -428,7 +396,6 @@ class NS_RiverElevationTrialComponent : ScriptComponent
 				Fail(string.Format("player_not_swimming position=%1", player.GetOrigin()));
 			return;
 		}
-		TraceSubjects(now);
 		if (m_iPhase == PHASE_SPIN_UP)
 		{
 			if (now - m_fPhaseStart >= m_fSpinUpSeconds)
@@ -545,7 +512,6 @@ class NS_RiverElevationTrialComponent : ScriptComponent
 		m_aSubjectNames.Insert("player");
 		m_aSubjectKinds.Insert("player");
 		m_aSubjectFast.Insert(false);
-		Print(string.Format("NS_NET_CLIENT event=elevation_swimmer_placed position=%1", start), LogLevel.NORMAL);
 		return true;
 	}
 

@@ -1,0 +1,50 @@
+SCR_BaseGameMode LLG_AuthoringGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ coords 128 1 96
+}
+SCR_FactionManager LLG_AuthoringFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 1 98
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {}
+ }
+}
+SCR_LoadoutManager LLG_AuthoringLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 1 100
+}
+RadioManagerEntity LLG_AuthoringRadioManager {
+ coords 128 1 102
+}
+SCR_SpawnPoint LLG_AuthoringSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 124 1 110
+}
+GenericEntity LLG_UniformSphere : "{45E8A2639D1B70CF}Prefabs/GravityAreas/LLG_GravityArea_Sphere.et" {
+ coords 104 12 128
+}
+GenericEntity LLG_ModulatedSphere : "{6B4F9031C8D75AE2}Prefabs/GravityAreas/LLG_GravityArea_Sphere_Modulated.et" {
+ coords 144 12 128
+}
+GenericEntity LLG_UniformCrate : "{7C390ADF827D4CC5}Prefabs/Testing/LLG_DynamicCrate.et" {
+ components {
+  LLG_TriggerGravityProbeComponent "{AE531F7C694820BD}" {}
+ }
+ coords 104 7 128
+}
+GenericEntity LLG_ModulatedCrate : "{7C390ADF827D4CC5}Prefabs/Testing/LLG_DynamicCrate.et" {
+ components {
+  LLG_TriggerGravityProbeComponent "{AC59E03B426D781F}" {}
+ }
+ coords 144 7 128
+}
+GenericEntity LLG_CrossingCrate : "{7C390ADF827D4CC5}Prefabs/Testing/LLG_DynamicCrate.et" {
+ components {
+  LLG_TriggerGravityProbeComponent "{B45F8E21639C70AD}" {
+   m_Velocity 4 0 0
+  }
+ }
+ coords 140 7 130
+}
+GenericEntity LLG_NormalGravityCrate : "{7C390ADF827D4CC5}Prefabs/Testing/LLG_DynamicCrate.et" {
+ components {
+  LLG_TriggerGravityProbeComponent "{D7538ACB462190FE}" {}
+ }
+ coords 176 7 128
+}

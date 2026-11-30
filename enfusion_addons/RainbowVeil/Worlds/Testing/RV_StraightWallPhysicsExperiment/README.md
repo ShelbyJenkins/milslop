@@ -34,7 +34,7 @@ third S105 at Z=165 stays outside the sweep.
 Run from the repository root in PowerShell:
 
 ```powershell
-./EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_StraightWallPhysicsExperiment
+./milslop/enfusion_addons/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_StraightWallPhysicsExperiment
 ```
 
 The runner uses a fresh temporary profile outside the checkout and stops only
@@ -58,7 +58,8 @@ authored anchors. The control car is placed 2000 m up across the extended plane
 outside that endpoint and must also be destroyed. The run fails unless the
 crossing car and the control are destroyed and, on graphical runs, the
 controlled player is dead. Repeat with both seats to verify explicit occupant
-death. The production `RV_WALL_DEATH` record identifies each targeted kill.
+death. The production `RV_WALL_DEATH` record, printed at `-logLevel debug`,
+identifies each targeted kill.
 These probes test the outer-wall death rule independently of the contact
 solver's success at blocking ordinary motion.
 

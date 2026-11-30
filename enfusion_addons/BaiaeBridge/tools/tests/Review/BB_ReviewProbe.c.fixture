@@ -1,0 +1,669 @@
+// Injected only for a regression session.
+modded class SCR_BaseGameMode
+{
+	override void EOnInit(IEntity owner)
+	{
+		super.EOnInit(owner);
+		if (!SCR_Global.IsEditMode() && Replication.IsClient() && !System.IsConsoleApp())
+		{
+			PM_MooringComponent.BBReviewEnsureObserver(owner.GetWorld());
+		}
+	}
+}
+
+modded class PM_MooringComponent
+{
+	protected ref BB_ReviewProbe m_BBReview;
+	protected static BB_ReviewObserver s_BBReviewObserver;
+	[RplProp(onRplName: "BBReviewVisualChanged")]
+	protected int m_iBBReviewVisualPhase;
+	protected IEntity m_BBReviewBridge;
+	protected ref array<vector> m_aBBReviewGroundPoints = {};
+	protected ref array<float> m_aBBReviewGroundMin = {};
+	protected ref array<float> m_aBBReviewGroundMax = {};
+	protected float m_fBBReviewGroundSeconds;
+	protected int m_iBBReviewGroundSamples;
+	static void BBReviewEnsureObserver(BaseWorld world)
+	{
+		if (s_BBReviewObserver)
+			return;
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		params.Transform[3] = "2359.313 35 7733.997";
+		s_BBReviewObserver = BB_ReviewObserver.Cast(GetGame().SpawnEntity(BB_ReviewObserver, world, params));
+		CameraManager manager = GetGame().GetCameraManager();
+		if (manager && s_BBReviewObserver)
+			manager.SetCamera(s_BBReviewObserver);
+		Print(string.Format("BB_REVIEW event=observer-spawn success=%1", s_BBReviewObserver != null), LogLevel.NORMAL);
+	}
+
+	override void EOnInit(IEntity owner)
+	{
+		super.EOnInit(owner);
+		if (!SCR_Global.IsEditMode() && (Replication.IsClient() || owner.GetName() == "BB_DemoDock_Shore_Inner"))
+		{
+			GetGame().GetCallqueue().CallLater(BBReviewStart, 100, false);
+		}
+	}
+
+	protected void BBReviewStart()
+	{
+		IEntity owner = GetOwner();
+		bool deleted = !owner || owner.IsDeleted();
+		Print(string.Format("BB_REVIEW event=observer-start client=%1 ownerDeleted=%2", Replication.IsClient(), deleted), LogLevel.NORMAL);
+		if (deleted)
+			return;
+		if (!System.IsConsoleApp())
+		{
+			BBReviewEnsureObserver(owner.GetWorld());
+			BBReviewVisualChanged();
+		}
+		if (!Replication.IsClient())
+			m_BBReview = new BB_ReviewProbe(owner);
+	}
+
+	void BBReviewVisual(int phase)
+	{
+		m_iBBReviewVisualPhase = phase;
+		Replication.BumpMe();
+		BBReviewVisualChanged();
+	}
+
+	protected void BBReviewVisualChanged()
+	{
+		if (m_iBBReviewVisualPhase == 1 && m_fBBReviewGroundSeconds < 30)
+			SetEventMask(GetOwner(), EntityEvent.POSTFRAME);
+		if (System.IsConsoleApp() || !s_BBReviewObserver || m_iBBReviewVisualPhase == 0)
+			return;
+		GetGame().GetCallqueue().Remove(BBReviewShot);
+		GetGame().GetCallqueue().CallLater(BBReviewShot, 1000, false);
+	}
+
+	//! Measure full wave-cycle travel on both peers before the existing damage/release checks.
+	override void EOnPostFrame(IEntity owner, float timeSlice)
+	{
+		m_fBBReviewGroundSeconds += timeSlice;
+		if (!m_BBReviewBridge)
+		{
+			m_BBReviewBridge = owner.GetWorld().FindEntityByName("BB_DemoBridge_Shore");
+			if (!m_BBReviewBridge)
+				return;
+			IEntity bolt = m_BBReviewBridge.GetChildren();
+			while (bolt)
+			{
+				vector local = m_BBReviewBridge.CoordToLocal(bolt.GetOrigin());
+				// This fixture's shore end is local +Z.
+				if (bolt.FindComponent(PM_MooringPointComponent) && local[2] > 0)
+				{
+					m_aBBReviewGroundPoints.Insert(local);
+					m_aBBReviewGroundMin.Insert(1000);
+					m_aBBReviewGroundMax.Insert(-1000);
+				}
+				bolt = bolt.GetSibling();
+			}
+		}
+		float travel;
+		foreach (int index, vector point : m_aBBReviewGroundPoints)
+		{
+			vector position = m_BBReviewBridge.CoordToParent(point);
+			m_aBBReviewGroundMin[index] = Math.Min(m_aBBReviewGroundMin[index], position[1]);
+			m_aBBReviewGroundMax[index] = Math.Max(m_aBBReviewGroundMax[index], position[1]);
+			travel = Math.Max(travel, m_aBBReviewGroundMax[index] - m_aBBReviewGroundMin[index]);
+		}
+		m_iBBReviewGroundSamples++;
+		if (m_fBBReviewGroundSeconds < 30)
+			return;
+		string result = "FAIL";
+		if (m_aBBReviewGroundPoints.Count() == 2 && m_iBBReviewGroundSamples >= 20 && travel <= 0.002)
+			result = "PASS";
+		Print(string.Format("BB_REVIEW event=ground-motion client=%1 result=%2 samples=%3 max_vertical_mm=%4", Replication.IsClient(), result, m_iBBReviewGroundSamples, travel * 1000), LogLevel.NORMAL);
+		ClearEventMask(owner, EntityEvent.POSTFRAME);
+	}
+
+	protected void BBReviewShot()
+	{
+		string path = "$profile:BB_Review_Baseline";
+		if (m_iBBReviewVisualPhase == 2)
+			path = "$profile:BB_Review_Reset";
+		bool success = System.MakeScreenshot(path);
+		Print(string.Format("BB_REVIEW event=screenshot phase=%1 path=%2 client=%3 success=%4", m_iBBReviewVisualPhase, path, Replication.IsClient(), success), LogLevel.NORMAL);
+	}
+
+	bool BBReviewReady() { return m_bAnchored && m_bSettingsInitialized && m_aStates.Count() == 4; }
+	int BBReviewPins()
+	{
+		int count;
+		foreach (PM_MooringLineState state : m_aStates)
+		{
+			if (state.m_Pin)
+				count++;
+		}
+		return count;
+	}
+	int BBReviewGroundPairs()
+	{
+		int count;
+		foreach (int index, PM_MooringLineState state : m_aStates)
+			if (state.m_Pin && state.m_iPinMate > index)
+				count++;
+		return count;
+	}
+	PM_FittingComponent BBReviewGroundBolt()
+	{
+		foreach (PM_MooringLineState state : m_aStates)
+			if (state.m_Pin && state.m_iPinMate >= 0)
+				return state.m_Point;
+		return null;
+	}
+	int BBReviewAttached()
+	{
+		int count;
+		foreach (IEntity point : m_aPoints)
+		{
+			if (IsPointAttached(point))
+				count++;
+		}
+		return count;
+	}
+	void BBReviewMeasure()
+	{
+		Print(string.Format("BB_REVIEW event=body name=%1 ready=%2 intact=%3 attached=%4 pins=%5 mass=%6 slack=%7 stiffness=%8 damping=%9", GetOwner().GetName(), BBReviewReady(), CountIntactLines(), BBReviewAttached(), BBReviewPins(), GetOwner().GetPhysics().GetMass(), m_fSlack, m_fStiffness, m_fDamping), LogLevel.NORMAL);
+		Print(string.Format("BB_REVIEW event=settings name=%1 strain=%2 waterReference=%3 referenceHeight=%4 ropes=%5", GetOwner().GetName(), m_fBreakStrain, m_bHasWaterReference, m_fReferenceHeightAboveWater, m_aRopes.Count()), LogLevel.NORMAL);
+	}
+	bool BBReviewDockSettings()
+	{
+		return Math.AbsFloat(m_fSlack - 0.3) < 0.0001 && Math.AbsFloat(m_fStiffness - 2000000) < 1 && Math.AbsFloat(m_fDamping - 750000) < 1 && Math.AbsFloat(m_fBreakStrain - 0.035) < 0.0001 && m_bHasWaterReference && Math.AbsFloat(m_fReferenceHeightAboveWater - 2.69) < 0.0001;
+	}
+
+	override void OnDelete(IEntity owner)
+	{
+		GetGame().GetCallqueue().Remove(BBReviewStart);
+		GetGame().GetCallqueue().Remove(BBReviewShot);
+		if (m_BBReview)
+			m_BBReview.Stop();
+		if (m_BBReview && s_BBReviewObserver)
+		{
+			CameraManager cameraManager = GetGame().GetCameraManager();
+			if (cameraManager && cameraManager.CurrentCamera() == s_BBReviewObserver)
+				cameraManager.SetCamera(null);
+			delete s_BBReviewObserver;
+		}
+		bool measured = owner.GetName().StartsWith("BB_Demo");
+		string name = owner.GetName();
+		super.OnDelete(owner);
+		if (measured && !Replication.IsClient())
+			Print(string.Format("BB_REVIEW event=mooring_deleted name=%1 pins=%2", name, BBReviewPins()), LogLevel.NORMAL);
+	}
+}
+
+class BB_ReviewObserverClass : SCR_CameraBaseClass {}
+class BB_ReviewObserver : SCR_CameraBase
+{
+	protected bool m_bReportedFrame;
+	void BB_ReviewObserver(IEntitySource src, IEntity parent)
+	{
+		SetFlags(EntityFlags.ACTIVE, false);
+		SetEventMask(EntityEvent.POSTFRAME);
+		SetCameraIndex(0);
+		SetFOVDegree(55);
+		SetNearPlane(0.1);
+		SetFarPlane(1000);
+	}
+	override protected void EOnPostFrame(IEntity owner, float timeSlice)
+	{
+		if (!m_bReportedFrame)
+		{
+			m_bReportedFrame = true;
+			Print("BB_REVIEW event=observer-first-frame", LogLevel.NORMAL);
+		}
+		vector transform[4];
+		vector eye = "2359.313 35 7733.997";
+		vector aim = "2494 2 7845";
+		Math3D.DirectionAndUpMatrix((aim - eye).Normalized(), vector.Up, transform);
+		transform[3] = eye;
+		SetWorldTransform(transform);
+		CameraManager manager = GetGame().GetCameraManager();
+		if (manager && manager.CurrentCamera() != this)
+			manager.SetCamera(this);
+		ApplyTransform(timeSlice);
+	}
+}
+
+modded class BB_DockCouplerComponent
+{
+	static IEntity s_BBReviewDeletingMarker;
+	static int s_BBReviewDeletedMarkerJoints = -1;
+	int BBReviewClevises() { return m_aClevises.Count(); }
+	int BBReviewNativeJoints()
+	{
+		int count;
+		if (m_Joint) count++;
+		if (m_TransverseStop) count++;
+		if (m_PitchStop) count++;
+		if (m_CaptureFilter) count++;
+		return count;
+	}
+	override void OnDelete(IEntity owner)
+	{
+		bool expectedMarker = owner == s_BBReviewDeletingMarker;
+		string parentName;
+		if (owner.GetParent())
+			parentName = owner.GetParent().GetName();
+		super.OnDelete(owner);
+		if (!Replication.IsClient())
+		{
+			int nativeJoints = BBReviewNativeJoints();
+			if (expectedMarker)
+				s_BBReviewDeletedMarkerJoints = nativeJoints;
+			Print(string.Format("BB_REVIEW event=hinge_deleted dock=%1 nativeJoints=%2", parentName, nativeJoints), LogLevel.NORMAL);
+		}
+	}
+}
+
+modded class BB_NavmeshBakeComponent
+{
+	protected int m_iBBReviewBakes;
+	static ref map<string, int> s_BBReviewDeletes = new map<string, int>();
+	int BBReviewBakes() { return m_iBBReviewBakes; }
+
+	override protected void Bake(IEntity owner, bool deleting = false)
+	{
+		bool canRequest = SCR_AIWorld.Cast(GetGame().GetAIWorld()) && owner && m_aBakedAreas && !m_aBakedAreas.IsEmpty();
+		super.Bake(owner, deleting);
+		if (!deleting)
+			canRequest = m_aBakedAreas && !m_aBakedAreas.IsEmpty();
+		if (!canRequest)
+			return;
+		if (deleting)
+			s_BBReviewDeletes.Set(owner.GetName(), s_BBReviewDeletes.Get(owner.GetName()) + 1);
+		else
+			m_iBBReviewBakes++;
+		Print(string.Format("BB_REVIEW event=navmesh_request name=%1 deleting=%2 total=%3", owner.GetName(), deleting, m_iBBReviewBakes), LogLevel.NORMAL);
+	}
+}
+
+class BB_ReviewProbe
+{
+	protected ref BB_ReviewNavigation m_Navigation;
+	protected IEntity m_Driver;
+	protected IEntity m_Offshore;
+	protected IEntity m_Bridge;
+	protected IEntity m_Source;
+	protected IEntity m_Target;
+	protected PM_MooringComponent m_DriverMooring;
+	protected PM_MooringComponent m_OffshoreMooring;
+	protected PM_MooringComponent m_BridgeMooring;
+	protected PM_FittingComponent m_Mount;
+	protected PM_FittingComponent m_Bolt;
+	protected BB_DockCouplerComponent m_Hinge;
+	protected BB_DockClevisComponent m_First;
+	protected BB_DockClevisComponent m_Second;
+	protected BB_DockClevisHalfComponent m_Half;
+	protected BB_NavmeshBakeComponent m_SourceBake;
+	protected BB_NavmeshBakeComponent m_TargetBake;
+	protected int m_iSourceBakes;
+	protected int m_iTargetBakes;
+	protected int m_iStage;
+	protected int m_iPassed;
+	protected int m_iFailed;
+	protected float m_fStageStarted;
+	protected float m_fStableSince = -1;
+	protected float m_fClientConnectedSince = -1;
+	protected bool m_bStopped;
+
+	void BB_ReviewProbe(IEntity driver)
+	{
+		m_Driver = driver;
+		m_DriverMooring = PM_MooringComponent.Cast(driver.FindComponent(PM_MooringComponent));
+		BB_NavmeshBakeComponent.s_BBReviewDeletes.Clear();
+		BB_DockCouplerComponent.s_BBReviewDeletingMarker = null;
+		BB_DockCouplerComponent.s_BBReviewDeletedMarkerJoints = -1;
+		m_fStageStarted = Now();
+		GetGame().GetCallqueue().CallLater(Tick, 250, true);
+		Print("BB_REVIEW event=start fixture=BB_MooringDemo authority=1", LogLevel.NORMAL);
+	}
+
+	protected float Now() { return GetGame().GetWorld().GetWorldTime() * 0.001; }
+	void Stop()
+	{
+		m_bStopped = true;
+		GetGame().GetCallqueue().Remove(Tick);
+		if (m_Navigation) m_Navigation.Stop();
+	}
+	protected void Check(bool passed, string id, string details = "")
+	{
+		if (passed)
+		{
+			m_iPassed++;
+			Print(string.Format("BB_REVIEW result=PASS id=%1 %2", id, details), LogLevel.NORMAL);
+		}
+		else
+		{
+			m_iFailed++;
+			Print(string.Format("BB_REVIEW result=FAIL id=%1 %2", id, details), LogLevel.ERROR);
+		}
+	}
+	protected void Advance(int stage)
+	{
+		m_iStage = stage;
+		m_fStageStarted = Now();
+		Print(string.Format("BB_REVIEW event=phase stage=%1", stage), LogLevel.NORMAL);
+	}
+	protected void Abort(string reason)
+	{
+		Check(false, "probe-aborted", reason);
+		Stop();
+		Print(string.Format("BB_REVIEW event=aborted passed=%1 failed=%2 stage=%3", m_iPassed, m_iFailed, m_iStage), LogLevel.ERROR);
+	}
+	protected bool Close(float actual, float expected) { return Math.AbsFloat(actual - expected) < 0.001; }
+	protected PM_FittingComponent FirstMount(IEntity body)
+	{
+		IEntity child = body.GetChildren();
+		while (child)
+		{
+			if (child.FindComponent(BB_MooringMountDamageComponent))
+				return PM_FittingComponent.Cast(child.FindComponent(PM_FittingComponent));
+			child = child.GetSibling();
+		}
+		return null;
+	}
+	protected bool Prepare()
+	{
+		BaseWorld world = m_Driver.GetWorld();
+		m_Offshore = world.FindEntityByName("BB_DemoDock_Offshore");
+		m_Bridge = world.FindEntityByName("BB_DemoBridge_Shore");
+		m_Source = world.FindEntityByName("BB_DemoDock_Shore_3");
+		m_Target = world.FindEntityByName("BB_DemoDock_Shore_4");
+		if (!m_Offshore || !m_Bridge || !m_Source || !m_Target)
+			return false;
+		m_OffshoreMooring = PM_MooringComponent.Cast(m_Offshore.FindComponent(PM_MooringComponent));
+		m_BridgeMooring = PM_MooringComponent.Cast(m_Bridge.FindComponent(PM_MooringComponent));
+		m_Mount = FirstMount(m_Offshore);
+		if (m_BridgeMooring)
+			m_Bolt = m_BridgeMooring.BBReviewGroundBolt();
+		m_Hinge = BB_DockCouplerComponent.FindOnDock(m_Source);
+		m_SourceBake = BB_NavmeshBakeComponent.Cast(m_Source.FindComponent(BB_NavmeshBakeComponent));
+		m_TargetBake = BB_NavmeshBakeComponent.Cast(m_Target.FindComponent(BB_NavmeshBakeComponent));
+		IEntity child = m_Source.GetChildren();
+		while (child)
+		{
+			BB_DockClevisComponent clevis = BB_DockClevisComponent.Cast(child.FindComponent(BB_DockClevisComponent));
+			if (clevis && clevis.IsBound())
+			{
+				if (!m_First) m_First = clevis;
+				else if (!m_Second) m_Second = clevis;
+			}
+			child = child.GetSibling();
+		}
+		child = m_Target.GetChildren();
+		while (child)
+		{
+			BB_DockClevisHalfComponent half = BB_DockClevisHalfComponent.Cast(child.FindComponent(BB_DockClevisHalfComponent));
+			if (half && half.GetJoint() == m_First)
+				m_Half = half;
+			child = child.GetSibling();
+		}
+		return m_OffshoreMooring && m_BridgeMooring && m_Mount && m_Bolt && m_Hinge && m_First && m_Second && m_Half && m_SourceBake && m_TargetBake;
+	}
+	protected bool Settled()
+	{
+		if (System.IsConsoleApp())
+		{
+			PlayerManager players = GetGame().GetPlayerManager();
+			if (!players || players.GetPlayerCount() == 0)
+			{
+				m_fClientConnectedSince = -1;
+				return false;
+			}
+			if (m_fClientConnectedSince < 0)
+			{
+				m_fClientConnectedSince = Now();
+				Print("BB_REVIEW event=client-connected graceSeconds=20", LogLevel.NORMAL);
+			}
+			if (Now() - m_fClientConnectedSince < 20)
+				return false;
+		}
+		array<string> names = {"BB_DemoDock_Shore_Inner", "BB_DemoDock_Shore_Outer", "BB_DemoDock_Shore_3", "BB_DemoDock_Shore_4", "BB_DemoDock_Offshore", "BB_DemoBridge_Shore"};
+		int joins;
+		foreach (string name : names)
+		{
+			IEntity body = m_Driver.GetWorld().FindEntityByName(name);
+			if (!body || !body.GetPhysics())
+				return false;
+			PM_MooringComponent mooring = PM_MooringComponent.Cast(body.FindComponent(PM_MooringComponent));
+			if (!mooring || !mooring.BBReviewReady() || mooring.BBReviewAttached() != 4)
+				return false;
+			if (body.GetPhysics().GetVelocity().Length() > 0.4 || body.GetPhysics().GetAngularVelocity().Length() > 0.03)
+				return false;
+			BB_DockCouplerComponent hinge = BB_DockCouplerComponent.FindOnDock(body);
+			if (hinge && hinge.IsJoined())
+				joins++;
+		}
+		return joins == 3;
+	}
+	protected void Damage(DamageManagerComponent manager, IEntity entity, HitZone zone, float amount, IEntity source = null)
+	{
+		vector hit[3];
+		hit[0] = entity.GetOrigin();
+		hit[1] = Vector(0, -1, 0);
+		hit[2] = vector.Up;
+		SCR_DamageContext context = new SCR_DamageContext(EDamageType.TRUE, amount, hit, entity, zone, Instigator.CreateInstigator(null), null, -1, -1);
+		context.damageSource = source;
+		manager.HandleDamage(context);
+	}
+	protected void DamageFitting(PM_FittingComponent fitting, float fraction)
+	{
+		DamageManagerComponent manager = fitting.GetDamage();
+		Damage(manager, fitting.GetOwner(), manager.GetDefaultHitZone(), fraction * fitting.GetHealthZone().GetMaxHealth());
+	}
+	protected void Baseline()
+	{
+		array<string> names = {"BB_DemoDock_Shore_Inner", "BB_DemoDock_Shore_Outer", "BB_DemoDock_Shore_3", "BB_DemoDock_Shore_4", "BB_DemoDock_Offshore", "BB_DemoBridge_Shore"};
+		foreach (string name : names)
+		{
+			IEntity body = m_Driver.GetWorld().FindEntityByName(name);
+			PM_MooringComponent mooring = PM_MooringComponent.Cast(body.FindComponent(PM_MooringComponent));
+			mooring.BBReviewMeasure();
+			Check(mooring.CountIntactLines() == 4 && mooring.BBReviewAttached() == 4, "baseline-lines", name);
+			if (name != "BB_DemoBridge_Shore")
+				Check(mooring.BBReviewDockSettings(), "resolved-dock-settings", name);
+		}
+		Check(m_BridgeMooring.BBReviewPins() == 4, "bridge-fastener-pins");
+		Check(m_BridgeMooring.BBReviewGroundPairs() == 1, "shore-bolts-share-hinge");
+		Check(m_Hinge.IsJoined() && m_Hinge.BBReviewClevises() == 2 && m_Hinge.BBReviewNativeJoints() >= 2, "hinge-native-baseline");
+		Check(m_SourceBake.BBReviewBakes() >= 1 && m_TargetBake.BBReviewBakes() >= 1, "initial-navmesh-requests");
+		BB_DockJointSolverComponent solver = BB_DockJointSolverComponent.Cast(m_Source.FindComponent(BB_DockJointSolverComponent));
+		Check(solver && Close(solver.HingeBreakImpulse(), 150000) && Close(solver.GetTargetEndZ(), -25.075), "resolved-hinge-settings");
+		m_DriverMooring.BBReviewVisual(1);
+	}
+
+	protected void Tick()
+	{
+		if (m_bStopped)
+			return;
+		float elapsed = Now() - m_fStageStarted;
+		float timeout = 60;
+		if (m_iStage == 0)
+			timeout = 180;
+		if (m_iStage == 15 || m_iStage == 17 || m_iStage == 18)
+			timeout = 185;
+		if (elapsed > timeout)
+		{
+			Abort("phase timed out");
+			return;
+		}
+		bool crossingPassed;
+		string crossingDetails;
+		switch (m_iStage)
+		{
+			case 0:
+				if (!Prepare() || !Settled() || !m_SourceBake.BBReviewBakes() || !m_TargetBake.BBReviewBakes())
+				{
+					m_fStableSince = -1;
+					return;
+				}
+				if (m_fStableSince < 0) m_fStableSince = Now();
+				if (Now() - m_fStableSince < 5) return;
+				Baseline();
+				if (m_iFailed) { Abort("baseline failed; mutations skipped"); return; }
+				Advance(1);
+				break;
+			case 1:
+				if (elapsed < 35) return;
+				m_Navigation = new BB_ReviewNavigation();
+				if (!m_Navigation.Prepare()) { Abort("navigation fixture unavailable"); return; }
+				Advance(13);
+				break;
+			case 13:
+				if (!m_Navigation.NavigationLoaded()) return;
+				Check(true, "navigation-footprint-loaded");
+				m_Navigation.Rebake();
+				Advance(14);
+				break;
+			case 14:
+				if (elapsed < 15) return;
+				if (!m_Navigation.Begin()) { Abort("initial infantry setup failed"); return; }
+				Advance(15);
+				break;
+			case 15:
+				if (!m_Navigation.Finished(crossingPassed, crossingDetails)) return;
+				Check(crossingPassed, "infantry-crossing-before-reset", crossingDetails);
+				Advance(16);
+				break;
+			case 16:
+				DamageFitting(m_Mount, 0.375);
+				Check(Close(m_Mount.GetHealth01(), 0.625) && m_Mount.CanRepair(), "mount-native-damage");
+				Check(Close(m_Mount.GetDamage().GetDefaultHitZone().GetHealthScaled(), 1), "mount-default-zone-intact");
+				m_Mount.Repair(0.25);
+				Check(Close(m_Mount.GetHealth01(), 0.75), "mount-quarter-repair");
+				m_Mount.Repair(0.25);
+				Check(Close(m_Mount.GetHealth01(), 1), "mount-full-repair");
+				m_Mount.Dismantle();
+				Advance(2);
+				break;
+			case 2:
+				if (elapsed < 2) return;
+				Check(m_Mount.IsDestroyed() && !m_Mount.CanRepair() && m_OffshoreMooring.CountIntactLines() == 3 && !m_OffshoreMooring.IsPointAttached(m_Mount.GetOwner()), "mount-dismantle-release");
+				if (!m_Mount.CanReset()) { Abort("mount reset outside range"); return; }
+				m_Mount.ResetDestroyed();
+				Check(m_Mount.IsResetting(), "mount-reset-started");
+				Advance(3);
+				break;
+			case 3:
+				if (m_Mount.IsResetting()) return;
+				Check(!m_Mount.IsDestroyed() && Close(m_Mount.GetHealth01(), 1) && m_OffshoreMooring.CountIntactLines() == 4 && m_OffshoreMooring.IsPointAttached(m_Mount.GetOwner()), "mount-reset-restores-line");
+				DamageFitting(m_Bolt, 0.375);
+				Check(Close(m_Bolt.GetHealth01(), 0.625), "bolt-native-damage");
+				m_Bolt.Repair(0.25);
+				Check(Close(m_Bolt.GetHealth01(), 0.75), "bolt-quarter-repair");
+				m_Bolt.Repair(0.25);
+				m_Bolt.Dismantle();
+				Advance(4);
+				break;
+			case 4:
+				if (elapsed < 2) return;
+				Check(m_Bolt.IsDestroyed() && m_BridgeMooring.CountIntactLines() == 3 && m_BridgeMooring.BBReviewPins() == 3 && !(m_Bolt.GetOwner().GetFlags() & EntityFlags.VISIBLE), "bolt-dismantle-release-hidden");
+				Check(m_BridgeMooring.BBReviewGroundPairs() == 0, "single-shore-bolt-releases-hinge");
+				if (!m_Bolt.CanReset()) { Abort("bolt reset outside range"); return; }
+				m_Bolt.ResetDestroyed();
+				Check(m_Bolt.IsResetting(), "bolt-reset-started");
+				Advance(5);
+				break;
+			case 5:
+				if (m_Bolt.IsResetting()) return;
+				Check(!m_Bolt.IsDestroyed() && m_BridgeMooring.CountIntactLines() == 4 && m_BridgeMooring.BBReviewPins() == 4 && (m_Bolt.GetOwner().GetFlags() & EntityFlags.VISIBLE), "bolt-reset-restores-pin");
+				Check(m_BridgeMooring.BBReviewGroundPairs() == 1, "shore-bolt-reset-restores-hinge");
+				DamageManagerComponent damage = m_First.GetDamage();
+				float unit = m_First.GetHealthZone().GetMaxHealth() * 0.1;
+				Damage(damage, m_First.GetOwner(), damage.GetDefaultHitZone(), unit, m_Driver);
+				Damage(damage, m_First.GetOwner(), damage.GetDefaultHitZone(), unit * 0.5, m_Target);
+				Damage(damage, m_First.GetOwner(), damage.GetDefaultHitZone(), unit * 2, m_Driver);
+				Check(Close(m_First.GetHealth01(), 0.75), "clevis-interleaved-source-maximum");
+				Damage(damage, m_First.GetOwner(), damage.GetDefaultHitZone(), unit);
+				Damage(damage, m_First.GetOwner(), damage.GetDefaultHitZone(), unit);
+				Check(Close(m_First.GetHealth01(), 0.55), "clevis-null-source-independent");
+				DamageManagerComponent halfDamage = DamageManagerComponent.Cast(m_Half.GetOwner().FindComponent(DamageManagerComponent));
+				Damage(halfDamage, m_Half.GetOwner(), halfDamage.GetDefaultHitZone(), unit);
+				Check(Close(m_First.GetHealth01(), 0.45), "female-forwards-native-damage");
+				m_First.Repair(0.25);
+				Check(Close(m_First.GetHealth01(), 0.5), "clevis-quarter-repair");
+				m_First.Repair(1);
+				m_First.Dismantle();
+				Advance(6);
+				break;
+			case 6:
+				if (elapsed < 2) return;
+				Check(m_First.IsDestroyed() && m_Hinge.IsJoined() && !m_Second.IsDestroyed(), "one-clevis-holds-hinge");
+				if (!m_First.CanReset()) { Abort("held clevis reset unavailable"); return; }
+				m_First.ResetDestroyed();
+				Check(!m_First.IsDestroyed() && !m_First.IsResetting() && m_Hinge.IsJoined(), "held-clevis-reset-in-place");
+				m_iSourceBakes = m_SourceBake.BBReviewBakes();
+				m_iTargetBakes = m_TargetBake.BBReviewBakes();
+				m_First.Dismantle();
+				m_Second.Dismantle();
+				Advance(7);
+				break;
+			case 7:
+				if (elapsed < 3) return;
+				Check(!m_Hinge.IsJoined() && m_Hinge.BBReviewNativeJoints() == 0 && m_First.IsDestroyed() && m_Second.IsDestroyed(), "both-clevises-release-native-hinge");
+				Check(m_SourceBake.BBReviewBakes() == m_iSourceBakes && m_TargetBake.BBReviewBakes() == m_iTargetBakes, "loose-dock-does-not-rebake");
+				if (!m_First.CanReset()) { Abort("loose clevis reset outside range"); return; }
+				m_First.ResetDestroyed();
+				Check(m_First.IsResetting(), "loose-clevis-pull-started");
+				Advance(8);
+				break;
+			case 8:
+				if (m_First.IsResetting()) return;
+				Check(!m_First.IsDestroyed() && m_Hinge.IsJoined(), "loose-clevis-pull-rejoins");
+				if (!m_Second.CanReset()) return;
+				m_Second.ResetDestroyed();
+				Check(!m_Second.IsDestroyed() && !m_Second.IsResetting(), "second-clevis-reset-in-place");
+				Advance(9);
+				break;
+			case 9:
+				if (elapsed < 5) return;
+				Check(m_SourceBake.BBReviewBakes() == m_iSourceBakes && m_TargetBake.BBReviewBakes() == m_iTargetBakes + 1, "reattached-neighbour-rebakes-once", string.Format("source=%1->%2 target=%3->%4", m_iSourceBakes, m_SourceBake.BBReviewBakes(), m_iTargetBakes, m_TargetBake.BBReviewBakes()));
+				m_DriverMooring.BBReviewVisual(2);
+				if (!m_Navigation.Begin()) { Abort("restored infantry setup failed"); return; }
+				Advance(17);
+				break;
+			case 17:
+				if (!m_Navigation.Finished(crossingPassed, crossingDetails)) return;
+				Check(crossingPassed, "infantry-crossing-after-reset", crossingDetails);
+				if (!m_Navigation.Begin(true)) { Abort("vehicle crossing setup failed"); return; }
+				Advance(18);
+				break;
+			case 18:
+				if (!m_Navigation.Finished(crossingPassed, crossingDetails)) return;
+				Check(crossingPassed, "vehicle-crossing-after-reset", crossingDetails);
+				Check(m_Navigation.PrepareDeletion(), "deck-navmesh-before-deletion");
+				Advance(10);
+				break;
+			case 10:
+				if (elapsed < 2) return;
+				IEntity marker = m_Hinge.GetOwner();
+				BB_DockCouplerComponent.s_BBReviewDeletingMarker = marker;
+				delete marker;
+				Advance(11);
+				break;
+			case 11:
+				if (elapsed < 3) return;
+				Check(!BB_DockCouplerComponent.FindOnDock(m_Source), "hinge-marker-deleted");
+				Check(BB_DockCouplerComponent.s_BBReviewDeletedMarkerJoints == 0, "marker-delete-native-joints", string.Format("postTeardown=%1", BB_DockCouplerComponent.s_BBReviewDeletedMarkerJoints));
+				Check(m_Source.GetPhysics() && m_Target.GetPhysics() && m_Source.GetPhysics().GetVelocity().Length() < 10 && m_Target.GetPhysics().GetVelocity().Length() < 10, "marker-delete-surviving-bodies");
+				SCR_EntityHelper.DeleteEntityAndChildren(m_Target);
+				SCR_EntityHelper.DeleteEntityAndChildren(m_Offshore);
+				Advance(12);
+				break;
+			case 12:
+				if (elapsed < 20) return;
+				Check(!m_Driver.GetWorld().FindEntityByName("BB_DemoDock_Shore_4") && !m_Driver.GetWorld().FindEntityByName("BB_DemoDock_Offshore"), "dock-deletion-complete");
+				Check(BB_NavmeshBakeComponent.s_BBReviewDeletes.Get("BB_DemoDock_Shore_4") == 1 && BB_NavmeshBakeComponent.s_BBReviewDeletes.Get("BB_DemoDock_Offshore") == 1, "deleted-bounds-navmesh-request");
+				Check(m_Navigation.DeletedSurfaceGone(), "deleted-deck-navmesh-absent");
+				Check(m_Source.GetPhysics() && m_DriverMooring.BBReviewAttached() == 4 && m_BridgeMooring.BBReviewAttached() == 4, "surviving-assemblies-live");
+				Stop();
+				Print(string.Format("BB_REVIEW event=complete passed=%1 failed=%2", m_iPassed, m_iFailed), LogLevel.NORMAL);
+				break;
+		}
+	}
+}

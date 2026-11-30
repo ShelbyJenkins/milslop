@@ -1,0 +1,38 @@
+SCR_BaseGameMode : "{C307DF493F9C40B7}Prefabs/GameModes/GameMode_MilSlop_FactionTeams.et" {
+ m_bUseSpawnPreload 1
+ components {
+  RV_RuntimeComponent "{C928C5A8410A4A19}" {
+  }
+  MS_TransitionSplashComponent "{A1C0F19D4B7E2359}" {
+  }
+  MS_GeoDeploymentComponent "{C73A18E42F9D605B}" {
+  }
+  MS_WarmupLoadoutComponent "{E1A6D3705C8B4F92}" {
+  }
+  RV_PlayZoneComponent "{7A91F68B8D2C4E10}" {
+  }
+  RV_VeilMotionComponent "{07F6C066B82162AD}" {
+  }
+  VDEP_SpawnGeometryComponent "{4C6E87A1B2D395F0}" {
+   m_PlayArea MS_VoroRainbowVeilPlayArea "{8B2E5C9D1A704F63}" {
+   }
+   m_GroundValidator VDEP_GroundValidator "{6D3F91A8C5B247E0}" {
+   }
+  }
+  VDEP_SpawnServiceComponent "{D51E760A8B3C4F20}" {
+   m_iCapacityCooldownMs 1000
+  }
+  MS_VoroSpawnAdapterComponent "{B73A19C4E5D602F8}" {
+  }
+  SCR_RespawnSystemComponent "{56B2B4793051E7C9}" {
+   m_SpawnLogic MS_SpawnLogic "{5D38D0BF007E0C17}" {
+   }
+  }
+  MS_DeploymentStateComponent "{A54C7D92C3204B11}" {
+  }
+  MS_PersonalRadioComponent "{24F7BC3854DC6701}" {
+  }
+  MS_WarmupHUDComponent "{A54C7D92C3204B12}" {
+  }
+ }
+}

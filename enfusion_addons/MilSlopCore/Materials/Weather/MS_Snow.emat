@@ -1,0 +1,22 @@
+SnowEffect {
+ Enabled 1
+ Density 0
+ Visibility 0
+ Speed 1
+ ParticlesEnabled 1
+ ParticlesMaxCount 65536
+ ParticlesDistance 30
+ ParticlesTex "{A33C94C2CDE0208E}Particles/_Textures/Cloud_02_BCA.edds"
+ ParticlesNumImagesU 2
+ ParticlesNumImagesV 2
+ ParticlesScale 1
+ ParticlesOrientToCamera 1
+ ParticlesSizeX 0.04
+ ParticlesSizeY 0.04
+ ParticlesScaleRandomize 0.5
+ ParticlesWindDirCoef 0.7
+ ParticlesRandomMovementAmount 0.2
+ ParticlesRandomMovementSpeed 0.3
+ ParticlesColor 1 1 1 1
+ DistantEnabled 0
+}

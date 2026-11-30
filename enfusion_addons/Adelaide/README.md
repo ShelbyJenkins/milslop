@@ -1,6 +1,6 @@
-<!-- Author opening pending. -->
+In retrospect, every thing in game dev work gets more difficult the larger something gets, and I should not have tackled this project. Even just something like not tanking server performance when it runs aground took dozens of hours to get right and it still isn't 'right'. 
 
-The Canberra-class landing ship, under way.
+Anyways, here is the boat. Go play top gun.
 
 AT THE HELM
 - Two azimuth pods push and steer the ship and can turn it on the spot. Helm Hold keeps throttle and rudder where you leave them.
@@ -24,13 +24,8 @@ PLAY
 - Adelaide Demo Deck: walk the moving flight deck and try its vehicles and helicopters.
 - Game Master: place "HMAS Adelaide" from the vehicles. Vehicles placed on its decks settle onto them.
 
-NOTE
-Loading this add-on raises the shadow caster and light probe distances to 1,000 m in every world, so the ship's interior stays lit from a distance.
-
 REQUIREMENTS
 Arma Reforger, Catalina Boat Mixer, Surface Text, AutoTurretCore and HMAS Adelaide by Worst Case Scenario. Catalina Boat Mixer brings Nobody's Sea, Physics Moorings and Motor Pool.
-
-The source link is omitted because the GitHub repository is private.
 
 CREDITS
 The collision, fence, netting and water-erase models, the fittings material and the Game Master picture are adapted from HMAS Adelaide by Worst Case Scenario and stay under the Arma Public License Share Alike (APL-SA).

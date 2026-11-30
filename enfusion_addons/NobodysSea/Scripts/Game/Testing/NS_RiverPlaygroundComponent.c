@@ -11,7 +11,6 @@ class NS_RiverPlaygroundComponent : ScriptComponent
 	protected float m_fPlayerReadyAt = -1;
 	protected vector m_FloaterStart;
 	protected int m_iImpulsesAtStart;
-	protected int m_iPlayerWaterState = -1;
 	protected bool m_bHintShown;
 	protected bool m_bPlacedSwimmer;
 	protected bool m_bSawSwimming;
@@ -102,7 +101,6 @@ class NS_RiverPlaygroundComponent : ScriptComponent
 			m_iSwimmerUpdatesAtStart = m_Current.GetAppliedSwimmerUpdateCount();
 			if (!Replication.IsClient())
 				m_Current.SetRiverSpeed(0);
-			Print(string.Format("NS_NET event=playground_player_ready client=%1 position=%2 sphere=%3 speed=%4", Replication.IsClient(), player.GetOrigin(), m_FloaterStart, m_Current.GetRiverSpeed()), LogLevel.DEBUG);
 			return;
 		}
 		if (!m_bPlacedSwimmer && now - m_fPlayerReadyAt >= 2 && SCR_PlayerController.GetLocalControlledEntity() == player)
@@ -112,7 +110,6 @@ class NS_RiverPlaygroundComponent : ScriptComponent
 			player.SetOrigin(Vector(9382, 42.6, 1900));
 			if (player.GetPhysics())
 				player.GetPhysics().SetVelocity(vector.Zero);
-			Print(string.Format("NS_NET event=playground_swim_entry client=%1 position=%2", Replication.IsClient(), player.GetOrigin()), LogLevel.DEBUG);
 		}
 		if (!m_bMotionCurrentOn && !Replication.IsClient() && now - m_fPlayerReadyAt >= 8)
 		{
@@ -182,22 +179,7 @@ class NS_RiverPlaygroundComponent : ScriptComponent
 		CharacterControllerComponent controller = character.GetCharacterController();
 		if (!buoyancy || !controller)
 			return;
-		int state;
-		if (buoyancy.IsInWater())
-			state = 1;
 		if (controller.IsSwimming())
-		{
-			state = 2;
 			m_bSawSwimming = true;
-		}
-		if (state == m_iPlayerWaterState)
-			return;
-		m_iPlayerWaterState = state;
-		string label = "dry";
-		if (state == 1)
-			label = "wading";
-		else if (state == 2)
-			label = "swimming";
-		Print(string.Format("NS_RIVER_PLAY player_state=%1 client=%2 position=%3 character_updates=%4", label, Replication.IsClient(), character.GetOrigin(), m_Current.GetAppliedSwimmerUpdateCount()), LogLevel.DEBUG);
 	}
 }

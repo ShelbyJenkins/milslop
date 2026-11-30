@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{02AA8C1BA7EA4A35}Worlds/Testing/MS_ShipSpawns/MS_ShipSpawns.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass XBOX_ONE : PC {
+  }
+  ENTResourceClass XBOX_SERIES : PC {
+  }
+  ENTResourceClass PS4 : PC {
+  }
+  ENTResourceClass PS5 : PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

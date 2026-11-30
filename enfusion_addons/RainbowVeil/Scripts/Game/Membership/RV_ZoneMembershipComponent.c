@@ -772,7 +772,6 @@ class RV_ZoneMembershipComponent : ScriptComponent
 
 	override void OnDelete(IEntity owner)
 	{
-		RV_ZoneMembershipMetrics.PrintSummary("membership_component_deleted");
 		if (GetGame())
 		{
 			GetGame().GetCallqueue().Remove(TryBindPlayZone);

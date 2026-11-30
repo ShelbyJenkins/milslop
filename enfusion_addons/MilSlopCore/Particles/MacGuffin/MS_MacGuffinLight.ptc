@@ -1,0 +1,26 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef light {
+   ShapeType Point
+   BirthRate 0
+   LocalTransform 1
+   LodMin 0
+   LodMax 2
+   EmittingTime 2
+   Repeat 1
+   EnableLight 1
+   MaxLV 2
+   RelativeLV 1
+   LightColorMast {
+    0 1 0.72 0.2
+   }
+   LightIntensityMast {
+    0 1 1 1
+   }
+  }
+ }
+ LightOffset 0 0.24 0.02
+ LightRadius 3
+ CastShadow 0
+}

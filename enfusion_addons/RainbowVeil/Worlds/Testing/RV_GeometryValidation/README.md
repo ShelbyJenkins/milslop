@@ -24,7 +24,7 @@ polygon.
 From the repository root:
 
 ```powershell
-./EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_GeometryValidation
+./milslop/enfusion_addons/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_GeometryValidation
 ```
 
 The runner uses the dedicated server. The world passes only when all six
@@ -42,11 +42,11 @@ A missing line is a failure. When the registry check cannot select a zone it
 prints its result early and never schedules the motion check. Each failed
 assertion logs its case name with `result=failed` at error level.
 
-The fixture provokes some `SCRIPT (E)` lines on purpose, and the runner
-tolerates exactly these: `RV_PLAY_ZONE event=zone_registry_rejected
+The fixture provokes some `SCRIPT (E)` lines on purpose; they do not affect the
+runner's verdict: `RV_PLAY_ZONE event=zone_registry_rejected
 reason=authoring_compile detail=duplicate_zone_id:registry_duplicate` from the
 two duplicate zones, and `event=zone_select_failed` when the registry check selects
 `missing` or `registry_duplicate`.
 
-`EnfusionMods/RainbowVeil/tools/Open-World-RV_GeometryValidation.cmd` opens the
+`enfusion_addons/RainbowVeil/tools/Open-World-RV_GeometryValidation.cmd` opens the
 world in World Editor.

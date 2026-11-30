@@ -1,4 +1,10 @@
-<!-- Author opening pending. -->
+Amazing floating docks! They float! They drift! They sink! Bots can navigate them and the FIA can sabatoge them! Wow! Be like Nero and get yours today!
+
+Until the bug that makes larger ocean waves non-viable for multiplayer, these are probably less fun then they should be.
+
+Authoring can be a bit tricky to get them to spawn connected or meeting the shore in a visually appealing way. Especially with everon's shallow beaches. You can connect them to ships (like the adelaide's wet dock), but I didn't implement the connection for them since they do a decent job staying connected via gravity and friction.
+
+Also, the reason the chains are still part of the model (despite doing nothing and being visual only) is because the BI EULA would consider removing them a violation. 
 
 FLOATING DOCKS
 - A floating dock with four mooring cables, swimming ladders and a toolbox stocked with a repair wrench.
@@ -23,7 +29,6 @@ FOR SCENARIO MAKERS (WORKBENCH)
 REQUIREMENTS
 Arma Reforger, Physics Moorings and PhysicsRope (https://reforger.armaplatform.com/workshop/69156B5B321244C9).
 
-The source link is omitted because the GitHub repository is private.
 
 LICENSE
 Community Code License

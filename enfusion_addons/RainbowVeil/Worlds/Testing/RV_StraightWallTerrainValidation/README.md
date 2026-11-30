@@ -5,7 +5,7 @@ islanded in a stream of stars arena's diagonal heading and a 724 m movement path
 edits to the playable arena. Normal-height walls expose terrain-driven rebuilds
 that a flat world cannot detect.
 
-Run `./EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_StraightWallTerrainValidation`
+Run `./milslop/enfusion_addons/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_StraightWallTerrainValidation`
 from the repository root.
 The prebuilt wall is sampled for 20 seconds of movement; `-Quick` uses a
 3-second warm-up and a 5-second sample.

@@ -1,0 +1,11 @@
+// Inherit or clone this prefab to create a reusable Mil Slop team. Set its
+// shared prefab definition (native faction config, optional Mil Slop display
+// color, and optional selection effect), save it in the owning addon, then
+// parent an instance beneath a world's MS_FactionConfiguratorEntity. World
+// instances only override enabled and display name. Population is a game-mode
+// concern and is not authored on teams.
+MS_TeamEntity {
+ m_bEnabled 0
+ m_rNativeFactionConfig ""
+ m_sDisplayName ""
+}

@@ -1,0 +1,19 @@
+MS_ContactKinematic {
+ components {
+  RigidBody "{98A4BD981BFE42DF}" {
+   Static 0
+   Kinematic 1
+   Mass 1
+   SimState Collision
+   ResponseIndex "Normal"
+   ModelGeometry 0
+   Geometries {
+    PhysicsBoxGeometry ContactBox {
+     Extents 1 1 1
+     LayerPreset "Vehicle"
+     SurfaceProperties "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
+    }
+   }
+  }
+ }
+}

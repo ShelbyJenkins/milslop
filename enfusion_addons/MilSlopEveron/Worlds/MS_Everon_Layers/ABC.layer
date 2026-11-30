@@ -1,0 +1,983 @@
+MS_ArenaEntityClosed ABC {
+ components {
+  MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
+   m_bEnabled 1
+   m_rSnapshot "{1C342B7C981F2669}Prefabs/Generated/MilSlopEveron/Arenas/ABC/ABC_Content.D45A35706EE3CD70.et"
+   m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/ABC"
+  }
+  RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
+   m_sZoneId "abc"
+  }
+  Hierarchy "{B21A09191C306D38}" {
+  }
+ }
+ coords 10973 0 8514.6
+ Points {
+  ShapePoint "{215D1EC02A55ADA7}" {
+   Position -1810.24 0 4662.296
+  }
+  ShapePoint "{6B874FC51FB943FA}" {
+   Position -1073 0 -214.6
+  }
+  ShapePoint "{6AE47D67F0A89174}" {
+   Position -1278.457 2.559 -3529.324
+  }
+  ShapePoint "{6AE47D6702A4A71C}" {
+   Position -513.901 141.387 -5648.375
+  }
+  ShapePoint "{6C91AE2F32C8EAD5}" {
+   Position 109.648 15.355 -5661.541
+  }
+  ShapePoint "{7DD80F8EC535BFB3}" {
+   Position 1027 0 -6164.6
+  }
+  ShapePoint "{3630F01E64D60129}" {
+   Position 1767 0 -6164.6
+  }
+  ShapePoint "{3FCFCEB421217053}" {
+   Position 1767 0 -5114.6
+  }
+  ShapePoint "{8B779EBCD20C5D5E}" {
+   Position 1235.445 0 5079.225
+  }
+ }
+ IsClosed 1
+ LineColor 255 155 70 255
+ m_sDisplayName "Adelaide, Bismarck, Chase"
+ {
+  MS_ArenaPropsEntity props_abc {
+   {
+    $grp Vehicle : "{254289B9C09904AB}Prefabs/Vehicles/Wheeled/BRDM2/BRDM2.et" {
+     BRDM8 {
+      coords 4.761 24.146 3304.004
+      angles 0.235 -105.227 0.864
+     }
+     BRDM9 {
+      coords -303.748 2.344 3273.205
+      angles 0 49.865 0
+     }
+     BRDM10 {
+      coords -354.599 3.564 3541.665
+      angles 5.429 100.127 0.063
+     }
+     BRDM11 {
+      coords 165.785 5.798 3633.853
+      angles 8.461 170.885 2.234
+     }
+     BRDM12 {
+      coords 485.698 8.87 3289.876
+      angles 3.58 -89.765 -0.879
+     }
+     BRDM13 {
+      coords 514.913 2.275 2392.391
+      angles -6.299 -179.752 13.088
+     }
+     BRDM14 {
+      coords -136.536 23.437 3413.83
+      angles 2.682 110.069 -4.722
+     }
+     BRDM15 {
+      coords -36.25 4.507 -72.539
+      angles -0.64 -173.161 5.318
+     }
+     BRDM16 {
+      coords -1135.739 1.043 -3233.872
+      angles -0.889 96.534 -0.102
+     }
+    }
+    $grp Vehicle : "{41BD65BE92394987}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaide_TTDM.et" {
+     ABC_USShip {
+      components {
+       CBM_HelmComponent "{ADE1A1DE00000110}" {
+        m_bPlayerHelm 0
+        m_fHandling 1.3
+        m_fAssistedAhead 0
+        m_fAssistedAstern 0
+        m_fAssistedQuadraticDrag 0
+        m_fAssistedLinearDrag 0
+       }
+       VDEP_SpawnArenaConfigurationComponent "{A018FE1F44C14540}" {
+        m_sArenaKey "abc-us"
+       }
+      }
+      coords 1093.687 1 4867.425
+      angles 0 194.136 0
+      {
+       MP_VehiclePadEntity {
+        ID "B6580C94A1094415"
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 30
+         }
+        }
+        m_sPadKey "abc-us-armed-helicopter"
+        m_rVehiclePrefab "{3133602B406D131C}Prefabs/Vehicles/Helicopters/UH1H/UH1H_armed_gunship_HEDP_sharkNose.et"
+       }
+       MP_WaterPadEntity {
+        ID "E167751FDC98429B"
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 30
+         }
+        }
+        m_sPadKey "abc-us-black-catalina"
+       }
+       MP_WaterPadEntity {
+        ID "196A447979114970"
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 30
+         }
+        }
+        m_sPadKey "abc-us-green-catalina"
+       }
+       MP_VehiclePadEntity {
+        ID "09A030FD0DBF40C7"
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 30
+         }
+        }
+        m_sPadKey "abc-us-gunship"
+       }
+       MP_VehicleRouteEntity : "{2E1F29ACA4964038}Prefabs/Components/Sequence/CBM_BoatSequence.et" {
+        components {
+         CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+          m_bStopAtEnd 0
+         }
+        }
+        {
+         $grp MP_RouteWaypointEntity : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+          {
+           coords -442.214 0 2096.913
+           m_iOrder 1
+          }
+          {
+           coords -947.583 0 8622.287
+           m_iOrder 2
+          }
+          {
+           coords -1617.814 0 9393.201
+           angles 0 -36.314 0
+           m_iOrder 3
+          }
+          {
+           coords -2695.758 0 10436.01
+           m_iOrder 4
+          }
+          {
+           coords 143.021 0 1251.89
+           m_iOrder 0
+          }
+         }
+        }
+       }
+       MP_VehiclePadEntity : "{AD8EE048F586C317}Prefabs/Authoring/MotorPool/MP_RespawningVehiclePad_Ground.et" {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_aVehiclePrefabs {
+           "{6013F0E97D20FA09}Prefabs/Vehicles/Cessna172/MS_Cessna172Armed.et"
+           "{45D4E8295D45D21B}Prefabs/Vehicles/Cessna172/MS_Cessna172ArmedKPVT.et"
+          }
+         }
+        }
+        coords -6.847 16.844 -21.651
+        angles 0 1.212 0
+        m_bEnabled 1
+        m_sPadKey "abc-us-armed-cessna"
+        m_bAllowAllNamedTeams 0
+        m_aAllowedTeamKeys {
+         "US"
+        }
+        m_rSlotPrefab "{656E2B75BD314AB2}Prefabs/Authoring/MS_HelicopterSlot.et"
+        m_rVehiclePrefab "{6013F0E97D20FA09}Prefabs/Vehicles/Cessna172/MS_Cessna172Armed.et"
+       }
+       PolylineShapeEntity : "{C64300000000003A}Prefabs/Flares/TW_AttachedFlareDropZone.et" {
+        components {
+         TW_AttachedFlareDropZoneComponent "{C64D000000000491}" {
+          m_fSaturation 0.55
+          m_fValue 0.87
+          m_iMaxFlaresAtOnce 5
+          m_fMaxHeight 125
+         }
+        }
+        coords 358.644 -5.247 496.018
+        angles 0 -95.316 0
+        Points {
+         ShapePoint "{C64D000000000492}" {
+          Position -261.088 0 -186.504
+         }
+         ShapePoint "{C64D000000000493}" {
+          Position 274.129 0 -197.656
+         }
+         ShapePoint "{C64D000000000494}" {
+          Position 294.948 0 364.626
+         }
+         ShapePoint "{C64D000000000495}" {
+          Position -235.802 0 392.62
+         }
+        }
+       }
+      }
+     }
+     ABC_USSRShip {
+      components {
+       MS_ScriptedVehicleFactionAffiliationComponent "{5882CBD9AC741CEC}" {
+        "faction affiliation" "USSR"
+       }
+       CBM_HelmComponent "{ADE1A1DE00000110}" {
+        m_bPlayerHelm 0
+        m_fHandling 1.3
+        m_fAssistedAhead 0
+        m_fAssistedAstern 0
+        m_fAssistedQuadraticDrag 0
+        m_fAssistedLinearDrag 0
+       }
+       VDEP_SpawnArenaConfigurationComponent "{A018FE1F44C14540}" {
+        m_sArenaKey "abc-ussr"
+       }
+      }
+      coords -1680.928 1 4532.805
+      angles 0 158.508 0
+      {
+       MP_VehiclePadEntity {
+        ID "B6580C94A1094415"
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 30
+         }
+        }
+        m_sPadKey "abc-ussr-armed-helicopter"
+        m_aAllowedTeamKeys {
+         "USSR"
+        }
+       }
+       MP_WaterPadEntity {
+        ID "E167751FDC98429B"
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 30
+         }
+        }
+        m_sPadKey "abc-ussr-black-catalina"
+        m_aAllowedTeamKeys {
+         "USSR"
+        }
+       }
+       MP_WaterPadEntity {
+        ID "196A447979114970"
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 30
+         }
+        }
+        m_sPadKey "abc-ussr-green-catalina"
+        m_aAllowedTeamKeys {
+         "USSR"
+        }
+       }
+       MP_VehiclePadEntity {
+        ID "09A030FD0DBF40C7"
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 30
+         }
+        }
+        m_sPadKey "abc-ussr-gunship"
+        m_aAllowedTeamKeys {
+         "USSR"
+        }
+       }
+       MP_VehicleRouteEntity : "{2E1F29ACA4964038}Prefabs/Components/Sequence/CBM_BoatSequence.et" {
+        components {
+         CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+          m_bStopAtEnd 0
+         }
+        }
+        {
+         $grp MP_RouteWaypointEntity : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+          {
+           coords 2016.6 0 8082.44
+           angles 0 23.972 0
+           m_iOrder 1
+          }
+          {
+           coords 1330.18 0 10177.8
+           m_iOrder 2
+          }
+          {
+           coords 1181.35 0 10757
+           m_iOrder 3
+          }
+          {
+           coords -351.195 0 2535.6
+           m_iOrder 0
+          }
+         }
+        }
+       }
+       MP_VehiclePadEntity : "{AD8EE048F586C317}Prefabs/Authoring/MotorPool/MP_RespawningVehiclePad_Ground.et" {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_aVehiclePrefabs {
+           "{6013F0E97D20FA09}Prefabs/Vehicles/Cessna172/MS_Cessna172Armed.et"
+           "{45D4E8295D45D21B}Prefabs/Vehicles/Cessna172/MS_Cessna172ArmedKPVT.et"
+          }
+         }
+        }
+        coords -6.859 16.844 -22.227
+        angles 0 1.212 0
+        m_bEnabled 1
+        m_sPadKey "abc-ussr-armed-cessna"
+        m_bAllowAllNamedTeams 0
+        m_aAllowedTeamKeys {
+         "USSR"
+        }
+        m_rSlotPrefab "{656E2B75BD314AB2}Prefabs/Authoring/MS_HelicopterSlot.et"
+        m_rVehiclePrefab "{6013F0E97D20FA09}Prefabs/Vehicles/Cessna172/MS_Cessna172Armed.et"
+       }
+       PolylineShapeEntity : "{C64300000000003A}Prefabs/Flares/TW_AttachedFlareDropZone.et" {
+        components {
+         TW_AttachedFlareDropZoneComponent "{C64D000000000491}" {
+          m_fSaturation 0.55
+          m_fValue 0.87
+          m_iMaxFlaresAtOnce 5
+          m_fMaxHeight 125
+         }
+        }
+        coords -179.179 6.124 473.187
+        angles 0 -87.059 0
+        Points {
+         ShapePoint "{C64D000000000492}" {
+          Position -247.466 0 -182.117
+         }
+         ShapePoint "{C64D000000000493}" {
+          Position 282.266 0 -164.756
+         }
+         ShapePoint "{C64D000000000494}" {
+          Position 273.561 0 383.314
+         }
+         ShapePoint "{C64D000000000495}" {
+          Position -251.031 0 386.086
+         }
+        }
+       }
+      }
+     }
+    }
+    $grp GenericEntity : "{A13F6A7F82DF031C}Prefabs/Compositions/Slotted/SlotFlatLarge/Helipad_L_Conflict_US_01.et" {
+     ABC_Helipad {
+      coords -56.822 19.456 291.996
+      angles 0 -85.974 0
+      {
+       GameEntity {
+        ID "6308889467A8769E"
+        {
+         GenericEntity {
+          ID "61B2A377DDDEF07E"
+          coords 10.365 0 -2.902
+         }
+        }
+       }
+       GenericEntity {
+        ID "6308889467A8769F"
+        components {
+         SCR_ResourceComponent "{5DACF52CF6D4A1C9}" {
+          m_aDisabledResourceTypes {
+           SUPPLIES
+          }
+         }
+         SCR_VehicleWeaponSupportStationComponent "{62E4B164B6B0244C}" {
+          Enabled 1
+          m_fRange 10
+          m_bUseRangeBoundingBox 1
+         }
+        }
+       }
+       GenericEntity {
+        ID "6308889467AAFCAE"
+        components {
+         SCR_CatalogEntitySpawnerComponent "{5D22B968F23A847A}" {
+          m_bSuppliesConsumptionEnabled 0
+          m_MS_SharedCatalog SCR_EntityCatalog "{93A6F203810A3231}" {
+           m_eEntityCatalogType VEHICLE
+           m_aEntityEntryList {
+            SCR_EntityCatalogEntry "{5438FDA694EE04A2}" {
+             m_sEntityPrefab "{3C6B3ED0C3AC30D5}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_armed_gunship_HE.et"
+             m_aEntityDataList {
+              SCR_EntityCatalogSpawnerData "{1D1D9549EB41B759}" {
+               m_eSlotTypes VEHICLE_LARGE
+              }
+             }
+            }
+            SCR_EntityCatalogEntry "{1BAAEB637EE593D7}" {
+             m_sEntityPrefab "{350492BE6F09A847}Prefabs/Vehicles/Helicopters/UH1H/UH1H_armed_gunship_HE_sharkNose.et"
+             m_aEntityDataList {
+              SCR_EntityCatalogSpawnerData "{F4FE83D4F586318D}" {
+               m_eSlotTypes VEHICLE_LARGE
+              }
+             }
+            }
+            SCR_EntityCatalogEntry "{BBE3E84EA47B9717}" {
+             m_sEntityPrefab "{3133602B406D131C}Prefabs/Vehicles/Helicopters/UH1H/UH1H_armed_gunship_HEDP_sharkNose.et"
+             m_aEntityDataList {
+              SCR_EntityCatalogSpawnerData "{B5F9EE556EFF8E09}" {
+               m_eSlotTypes VEHICLE_LARGE
+              }
+             }
+            }
+           }
+          }
+         }
+         SCR_FactionAffiliationComponent "{5D22B92ED0ABBFD4}" {
+          "faction affiliation" ""
+         }
+         ActionsManagerComponent "{5CB6952C9693C41C}" {
+          additionalActions {
+           SCR_CatalogSpawnerUserAction "{3DB0A2377F83F86D}" {
+            ParentContextList {
+             "SCR_CatalogSpawnerUserAction"
+            }
+            VisibilityRange 10
+            Duration 1
+           }
+           SCR_CatalogSpawnerUserAction "{7682EDBEA11ADBFF}" {
+            ParentContextList {
+             "SCR_CatalogSpawnerUserAction"
+            }
+            VisibilityRange 10
+            Duration 1
+           }
+           SCR_CatalogSpawnerUserAction "{263D7FA5572C73A9}" {
+            ParentContextList {
+             "SCR_CatalogSpawnerUserAction"
+            }
+            VisibilityRange 10
+            Duration 1
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+     ABC_Helipad2 {
+      coords 105.436 35.288 3047.115
+      angles -0.893 -85.973 -0.063
+      {
+       GameEntity {
+        ID "6308889467A8769E"
+        {
+         GenericEntity {
+          ID "61B2A377DDDEF07E"
+          coords 10.365 0 -2.902
+         }
+        }
+       }
+       GenericEntity {
+        ID "6308889467A8769F"
+        components {
+         SCR_ResourceComponent "{5DACF52CF6D4A1C9}" {
+          m_aDisabledResourceTypes {
+           SUPPLIES
+          }
+         }
+         SCR_VehicleWeaponSupportStationComponent "{62E4B164B6B0244C}" {
+          Enabled 1
+          m_fRange 10
+          m_bUseRangeBoundingBox 1
+         }
+        }
+       }
+       GenericEntity {
+        ID "6308889467AAFCAE"
+        components {
+         SCR_CatalogEntitySpawnerComponent "{5D22B968F23A847A}" {
+          m_bSuppliesConsumptionEnabled 0
+          m_MS_SharedCatalog SCR_EntityCatalog "{93A6F203810A3231}" {
+           m_eEntityCatalogType VEHICLE
+           m_aEntityEntryList {
+            SCR_EntityCatalogEntry "{5438FDA694EE04A2}" {
+             m_sEntityPrefab "{3C6B3ED0C3AC30D5}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_armed_gunship_HE.et"
+             m_aEntityDataList {
+              SCR_EntityCatalogSpawnerData "{1D1D9549EB41B759}" {
+               m_eSlotTypes VEHICLE_LARGE
+              }
+             }
+            }
+            SCR_EntityCatalogEntry "{1BAAEB637EE593D7}" {
+             m_sEntityPrefab "{350492BE6F09A847}Prefabs/Vehicles/Helicopters/UH1H/UH1H_armed_gunship_HE_sharkNose.et"
+             m_aEntityDataList {
+              SCR_EntityCatalogSpawnerData "{F4FE83D4F586318D}" {
+               m_eSlotTypes VEHICLE_LARGE
+              }
+             }
+            }
+            SCR_EntityCatalogEntry "{BBE3E84EA47B9717}" {
+             m_sEntityPrefab "{3133602B406D131C}Prefabs/Vehicles/Helicopters/UH1H/UH1H_armed_gunship_HEDP_sharkNose.et"
+             m_aEntityDataList {
+              SCR_EntityCatalogSpawnerData "{B5F9EE556EFF8E09}" {
+               m_eSlotTypes VEHICLE_LARGE
+              }
+             }
+            }
+           }
+          }
+         }
+         SCR_FactionAffiliationComponent "{5D22B92ED0ABBFD4}" {
+          "faction affiliation" ""
+         }
+         ActionsManagerComponent "{5CB6952C9693C41C}" {
+          additionalActions {
+           SCR_CatalogSpawnerUserAction "{3DB0A2377F83F86D}" {
+            ParentContextList {
+             "SCR_CatalogSpawnerUserAction"
+            }
+            VisibilityRange 10
+            Duration 1
+           }
+           SCR_CatalogSpawnerUserAction "{7682EDBEA11ADBFF}" {
+            ParentContextList {
+             "SCR_CatalogSpawnerUserAction"
+            }
+            VisibilityRange 10
+            Duration 1
+           }
+           SCR_CatalogSpawnerUserAction "{263D7FA5572C73A9}" {
+            ParentContextList {
+             "SCR_CatalogSpawnerUserAction"
+            }
+            VisibilityRange 10
+            Duration 1
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+     ABC_Helipad3 {
+      coords -1120.47 1.086 -3911.882
+      angles 0.053 -176.577 -0.894
+      {
+       GameEntity {
+        ID "6308889467A8769E"
+        {
+         GenericEntity {
+          ID "61B2A377DDDEF07E"
+          coords 10.365 0 -2.902
+         }
+        }
+       }
+       GenericEntity {
+        ID "6308889467A8769F"
+        components {
+         SCR_ResourceComponent "{5DACF52CF6D4A1C9}" {
+          m_aDisabledResourceTypes {
+           SUPPLIES
+          }
+         }
+         SCR_VehicleWeaponSupportStationComponent "{62E4B164B6B0244C}" {
+          Enabled 1
+          m_fRange 10
+          m_bUseRangeBoundingBox 1
+         }
+        }
+       }
+       GenericEntity {
+        ID "6308889467AAFCAE"
+        components {
+         SCR_CatalogEntitySpawnerComponent "{5D22B968F23A847A}" {
+          m_bSuppliesConsumptionEnabled 0
+          m_MS_SharedCatalog SCR_EntityCatalog "{93A6F203810A3231}" {
+           m_eEntityCatalogType VEHICLE
+           m_aEntityEntryList {
+            SCR_EntityCatalogEntry "{5438FDA694EE04A2}" {
+             m_sEntityPrefab "{3C6B3ED0C3AC30D5}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_armed_gunship_HE.et"
+             m_aEntityDataList {
+              SCR_EntityCatalogSpawnerData "{1D1D9549EB41B759}" {
+               m_eSlotTypes VEHICLE_LARGE
+              }
+             }
+            }
+            SCR_EntityCatalogEntry "{1BAAEB637EE593D7}" {
+             m_sEntityPrefab "{350492BE6F09A847}Prefabs/Vehicles/Helicopters/UH1H/UH1H_armed_gunship_HE_sharkNose.et"
+             m_aEntityDataList {
+              SCR_EntityCatalogSpawnerData "{F4FE83D4F586318D}" {
+               m_eSlotTypes VEHICLE_LARGE
+              }
+             }
+            }
+            SCR_EntityCatalogEntry "{BBE3E84EA47B9717}" {
+             m_sEntityPrefab "{3133602B406D131C}Prefabs/Vehicles/Helicopters/UH1H/UH1H_armed_gunship_HEDP_sharkNose.et"
+             m_aEntityDataList {
+              SCR_EntityCatalogSpawnerData "{B5F9EE556EFF8E09}" {
+               m_eSlotTypes VEHICLE_LARGE
+              }
+             }
+            }
+           }
+          }
+         }
+         SCR_FactionAffiliationComponent "{5D22B92ED0ABBFD4}" {
+          "faction affiliation" ""
+         }
+         ActionsManagerComponent "{5CB6952C9693C41C}" {
+          additionalActions {
+           SCR_CatalogSpawnerUserAction "{3DB0A2377F83F86D}" {
+            ParentContextList {
+             "SCR_CatalogSpawnerUserAction"
+            }
+            VisibilityRange 10
+            Duration 1
+           }
+           SCR_CatalogSpawnerUserAction "{7682EDBEA11ADBFF}" {
+            ParentContextList {
+             "SCR_CatalogSpawnerUserAction"
+            }
+            VisibilityRange 10
+            Duration 1
+           }
+           SCR_CatalogSpawnerUserAction "{263D7FA5572C73A9}" {
+            ParentContextList {
+             "SCR_CatalogSpawnerUserAction"
+            }
+            VisibilityRange 10
+            Duration 1
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+    $grp Vehicle : "{B7A8BAA37CB0AC2B}Prefabs/Vehicles/Wheeled/LAV25/LAV25_MERDC.et" {
+     LAV25_MERDC4 {
+      coords -45.018 22.532 218.472
+      angles 1.621 -64.869 0.76
+     }
+     LAV25_MERDC5 {
+      coords 365.187 62.435 2707.813
+      angles -0.885 81.531 0.132
+     }
+     LAV25_MERDC9 {
+      coords -83.174 24.937 3208.419
+      angles 0 49.243 0
+     }
+     LAV25_MERDC10 {
+      coords -226.521 236.296 -5970.934
+      angles -9.085 47.805 5.795
+     }
+    }
+    $grp PolylineShapeEntity : "{C643000000000039}Prefabs/Flares/TW_FlareDropZone.et" {
+     {
+      components {
+       TW_FlareDropZoneComponent "{C64D000000000491}" {
+        m_fMinHeight 75
+       }
+      }
+      coords -0.35 25.199 3150.625
+      Points {
+       ShapePoint "{6AE47D6A7096F68D}" {
+        Position -140.847 -3.192 44.015
+       }
+       ShapePoint "{6AE47D6A70096AAC}" {
+        Position 87.441 4.735 -167.24
+       }
+       ShapePoint "{6AE47D6A6DA0DAC3}" {
+        Position 206.087 6.978 -113.018
+       }
+       ShapePoint "{6AE47D6A6A957EC5}" {
+        Position -88.602 -0.043 136.585
+       }
+      }
+     }
+     {
+      components {
+       TW_FlareDropZoneComponent "{C64D000000000491}" {
+        m_fMinHeight 75
+       }
+      }
+      coords 0 0 0
+      Points {
+       ShapePoint "{6AE47D6A47F966E3}" {
+        Position -159.286 4.538 368.833
+       }
+       ShapePoint "{6AE47D6A47792D92}" {
+        Position -111.375 13.89 69.36
+       }
+       ShapePoint "{6AE47D6A44A423E9}" {
+        Position 17.58 12.355 77.674
+       }
+       ShapePoint "{6AE47D6A4425D4F1}" {
+        Position 2.77 7.613 361.023
+       }
+      }
+     }
+    }
+    Vehicle Mi8MT_armed_gunship_HEDP1 : "{DBEC63C9DEE4358C}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_armed_gunship_HEDP.et" {
+     coords -807.302 4.401 -3761.78
+     angles 1.589 27.406 0.824
+    }
+   }
+  }
+  MS_RaceMatchupEntity ABC_Race {
+   components {
+    Hierarchy "{3212CB0A05CFFF55}" {
+    }
+   }
+   m_sMatchupId "abc"
+   m_sLoadingScreenLocation "Adelaide, Bismarck, Chase"
+   m_eActivation DISABLED
+   m_iWarmupAreaId 1
+   m_iTimeLimitSeconds 1200
+   m_iRespawnSeconds 1
+   m_iBotRespawnSeconds 60
+   m_iFinishWaitSeconds 30
+   {
+    MS_RaceTrackEntity ABC_Track : "{7CA515E1E66190DF}Prefabs/Authoring/MS_RaceTrack.et" {
+     coords 115.4 0 3478.05
+     Points {
+      ShapePoint "{D5C611060257DC7C}" {
+       Position 0 0 0
+      }
+      ShapePoint "{A2A2909FD0F836DB}" {
+       Position 854.562 -55.075 -9325.449
+      }
+     }
+     m_fPreviewSpeed 35
+     {
+      MS_RaceCheckpointEntity ABC_Finish : "{EDCE945655CF46F3}Prefabs/Authoring/MS_RaceCheckpoint.et" {
+       coords 811.112 -52.275 -8851.311
+       angles 0 160 0
+       m_eType FINISH
+      }
+     }
+    }
+    $grp MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
+     ABC_US {
+      m_rTeamPrefab "{F0732E15BABF4F6D}Prefabs/Teams/MS_Team_US.et"
+      m_iWarmupAreaTeamGeoId 1
+      m_fPlayerRatio 0.5
+      m_eSpawnMode AUTHORED_ZONES
+      m_eCapacityBehavior WAIT_FOR_CAPACITY
+      {
+       $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
+        ABC_US_VehicleDeck {
+         coords 1086.71 1.654 4862.57
+         angles 0 15.62 0
+         Points {
+          ShapePoint "{D994532192B33D35}" {
+           Position -5 0 -8
+          }
+          ShapePoint "{E9B262EDA9EE2184}" {
+           Position 5 0 -8
+          }
+          ShapePoint "{18321A842EB66DC8}" {
+           Position 5 0 8
+          }
+          ShapePoint "{014D0BD9696E0667}" {
+           Position -5 0 8
+          }
+         }
+         m_sSpawnVehicleName "ABC_USShip"
+         m_bExclusive 1
+         m_eAllowedSpawns PLAYERS_ONLY
+        }
+        ABC_US_HangarDeck {
+         coords 1065.31 11.35 4799.49
+         angles 0 14.239 0
+         Points {
+          ShapePoint "{418D30124B9091F8}" {
+           Position -5 0 -8
+          }
+          ShapePoint "{ECF8999489FC3539}" {
+           Position 5 0 -8
+          }
+          ShapePoint "{33DF244382024970}" {
+           Position 5 0 8
+          }
+          ShapePoint "{0D2F7DB6A44F6C5B}" {
+           Position -5 0 8
+          }
+         }
+         m_sSpawnVehicleName "ABC_USShip"
+         m_iPriority 5
+         m_bExclusive 1
+         m_eAllowedSpawns PLAYERS_ONLY
+        }
+        ABC_US_TopDeck {
+         coords 1094.1 16.8 4919.8
+         angles 0 104.136 0
+         Points {
+          ShapePoint "{885E58CA6552462B}" {
+           Position -2.65 0 -1.55
+          }
+          ShapePoint "{B6AA7E21282195CB}" {
+           Position 2.65 0 -1.55
+          }
+          ShapePoint "{221846A1EBB13B32}" {
+           Position 2.65 0 1.55
+          }
+          ShapePoint "{5CAA9B8CD72FAF9F}" {
+           Position -2.65 0 1.55
+          }
+         }
+         m_sSpawnVehicleName "ABC_USShip"
+         m_iPriority 10
+         m_bExclusive 1
+         m_eAllowedSpawns PLAYERS_ONLY
+        }
+        ABC_US_Stern {
+         coords 1122.5 10.032 4969.49
+         angles 0 -165.865 0
+         Points {
+          ShapePoint "{60E0BB4B9F998405}" {
+           Position -9 0 -5
+          }
+          ShapePoint "{4349195E958933EB}" {
+           Position 9 0 -5
+          }
+          ShapePoint "{E180DC4FF273143F}" {
+           Position 9 0 5
+          }
+          ShapePoint "{D05DE0DBFFA4C5FE}" {
+           Position -9 0 5
+          }
+         }
+         m_sSpawnVehicleName "ABC_USShip"
+         m_fFloorSearchAboveAndBelow 0.5
+         m_iPriority 5
+         m_bExclusive 1
+        }
+       }
+      }
+     }
+     ABC_USSR {
+      m_rTeamPrefab "{CA9E25F03C314F84}Prefabs/Teams/MS_Team_USSR.et"
+      m_iWarmupAreaTeamGeoId 2
+      m_fPlayerRatio 0.5
+      m_eSpawnMode AUTHORED_ZONES
+      m_eCapacityBehavior WAIT_FOR_CAPACITY
+      {
+       $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
+        ABC_USSR_VehicleDeck {
+         coords -1685 1.654 4528.87
+         angles 0 -21.461 0
+         Points {
+          ShapePoint "{2E4862CF5C299F74}" {
+           Position -5 0 -8
+          }
+          ShapePoint "{06701C3E6EA7E203}" {
+           Position 5 0 -8
+          }
+          ShapePoint "{9D47256680AE4412}" {
+           Position 5 0 8
+          }
+          ShapePoint "{3967CE3FBA24B55A}" {
+           Position -5 0 8
+          }
+         }
+         m_sSpawnVehicleName "ABC_USSRShip"
+         m_bExclusive 1
+         m_eAllowedSpawns PLAYERS_ONLY
+        }
+        ABC_USSR_HangarDeck {
+         coords -1663.97 11.35 4459.66
+         angles 0 -20.318 0
+         Points {
+          ShapePoint "{4E82F8421D9B47FF}" {
+           Position -5 0 -8
+          }
+          ShapePoint "{E9A5D7073CC05EC9}" {
+           Position 5 0 -8
+          }
+          ShapePoint "{08CE4A8710C47012}" {
+           Position 5 0 8
+          }
+          ShapePoint "{6E67899E4EFB6768}" {
+           Position -5 0 8
+          }
+         }
+         m_sSpawnVehicleName "ABC_USSRShip"
+         m_iPriority 5
+         m_bExclusive 1
+         m_eAllowedSpawns PLAYERS_ONLY
+        }
+        ABC_USSR_TopDeck {
+         coords -1711.1 16.8 4575.61
+         angles 0 68.508 0
+         Points {
+          ShapePoint "{00AE5116D2B33AB3}" {
+           Position -2.65 0 -1.55
+          }
+          ShapePoint "{9E42042A872ACC73}" {
+           Position 2.65 0 -1.55
+          }
+          ShapePoint "{49FF1E736B32D1B0}" {
+           Position 2.65 0 1.55
+          }
+          ShapePoint "{6172FDCAB45BADBB}" {
+           Position -2.65 0 1.55
+          }
+         }
+         m_sSpawnVehicleName "ABC_USSRShip"
+         m_iPriority 10
+         m_bExclusive 1
+         m_eAllowedSpawns PLAYERS_ONLY
+        }
+        ABC_USSR_Stern {
+         coords -1716.96 10.032 4632.53
+         angles 0 158.508 0
+         Points {
+          ShapePoint "{695D5515D605A615}" {
+           Position -9 0 -5
+          }
+          ShapePoint "{70D78FDE345E6F13}" {
+           Position 9 0 -5
+          }
+          ShapePoint "{38D3CA3E9DC13BB1}" {
+           Position 9 0 5
+          }
+          ShapePoint "{63075BB4E627468D}" {
+           Position -9 0 5
+          }
+         }
+         m_sSpawnVehicleName "ABC_USSRShip"
+         m_fFloorSearchAboveAndBelow 0.5
+         m_iPriority 5
+         m_bExclusive 1
+        }
+       }
+      }
+     }
+    }
+    GenericEntity ABC_FinishSmoke : "{D0771532036D8853}Prefabs/Authoring/MS_RaceFinishSmoke.et" {
+    }
+   }
+  }
+  RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_fCornerRoundness 0
+     m_bCurtainEnabled 0
+     m_bRoofEnabled 0
+     m_bOuterCurtainCollisionEnabled 0
+    }
+    RV_DebugSettingsComponent "{D41EAD815C1B9B69}" {
+     m_bGroundLineEnabled 0
+    }
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_bEnvironmentEnabled 0
+     m_bCurtainSmokeEnabled 0
+    }
+    RV_ZoneRulesSettingsComponent "{FE5D8AC6E6FF2A39}" {
+     m_bRulesEnabled 0
+     m_bVehicleEffectsEnabled 0
+     m_bRadioRangeEnabled 0
+    }
+   }
+  }
+ }
+}

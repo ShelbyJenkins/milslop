@@ -295,7 +295,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 			"presentation_runtime_was_not_fully_suppressed"
 		))
 			return;
-		RecordCasePass("headless_presentation_is_suppressed");
 		Finish();
 	}
 
@@ -388,7 +387,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 			"live_timer_overtook_initial_batches"
 		))
 			return;
-		RecordCasePass("initial_construction_and_materialization");
 
 		RV_ZonePolygon current = RV_ZonePolygon.Cast(
 			m_Provider.GetZoneShape()
@@ -426,7 +424,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 			"serial_only_revision_rebuilt_rainbow"
 		))
 			return;
-		RecordCasePass("live_serial_only_revision_is_idempotent");
 
 		m_vLiveTranslation = Vector(4, 0, 3);
 		m_iProviderSerialBefore = m_Provider.GetSnapshotSerial();
@@ -459,7 +456,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 			"translated_geometry_was_not_reused_and_moved_once"
 		))
 			return;
-		RecordCasePass("live_translation_reuses_occurrences");
 
 		CaptureRainbow();
 		m_iProviderSerialBefore = m_Provider.GetSnapshotSerial();
@@ -507,7 +503,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 			"rapid_resize_did_not_coalesce_and_reconcile"
 		))
 			return;
-		RecordCasePass("live_resize_coalesces_adds_and_recolors");
 
 		CaptureRainbow();
 		m_iProviderSerialBefore = m_Provider.GetSnapshotSerial();
@@ -558,7 +553,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 			"shrink_did_not_reuse_prefix_and_delete_removed_occurrences"
 		))
 			return;
-		RecordCasePass("live_shrink_removes_stale_occurrences");
 
 		CaptureRuntimeEntities();
 		RV_ZoneCircle invalidShape = new RV_ZoneCircle();
@@ -581,7 +575,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 			"invalid_snapshot_did_not_fail_closed"
 		))
 			return;
-		RecordCasePass("invalid_geometry_clears_fail_closed");
 
 		m_Provider.SetZoneShape(m_FinalLiveShape);
 		SetState(RV_ECurtainSmokeIntegrationState.WAIT_RESTORED);
@@ -604,7 +597,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 			"restored_snapshot_did_not_rebuild"
 		))
 			return;
-		RecordCasePass("restored_geometry_rebuilds");
 		m_iClearRestoreCycle = 0;
 		BeginRuntimeClearCycle();
 	}
@@ -669,7 +661,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 			BeginRuntimeClearCycle();
 			return;
 		}
-		RecordCasePass("repeated_clear_restore_has_no_leaks");
 
 		CaptureRuntimeEntities();
 		if (!Require(
@@ -706,7 +697,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 			"arena_switch_kept_stale_rainbow_or_configuration"
 		))
 			return;
-		RecordCasePass("arena_switch_reloads_initial_only_configuration");
 
 		RV_ZonePolygon current = RV_ZonePolygon.Cast(
 			m_Provider.GetZoneShape()
@@ -750,7 +740,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 			"initial_only_did_not_preserve_rainbow_and_rebuild_regular_roots"
 		))
 			return;
-		RecordCasePass("initial_only_retains_identity_position_and_color");
 
 		CaptureRuntimeEntities();
 		m_PreviousCamera = GetGame().GetCameraManager().CurrentCamera();
@@ -785,7 +774,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 			"static_rgb_or_regular_smoke_missing_when_plasma_disabled"
 		))
 			return;
-		RecordCasePass("static_rgb_and_regular_smoke_run_without_plasma");
 
 		CaptureRuntimeEntities();
 		m_iBuildsBeforeRangeExit = m_Smoke.GetBuildCount();
@@ -813,7 +801,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 		if (!Require(m_Provider.GetSnapshotSerial() == m_iProviderSerialBefore && m_Smoke.GetBuildCount() == m_iBuildsBeforeRangeExit,
 			"camera_range", "camera_rebuilt_wall"))
 			return;
-		RecordCasePass("camera_range_deletes_and_restores_local_smoke");
 		CaptureRuntimeEntities();
 		if (!Require(
 			SelectValidationZone(PARTIAL_FAILURE_ZONE_ID),
@@ -840,7 +827,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 			"one_invalid_regular_group_suppressed_siblings_or_rainbow"
 		))
 			return;
-		RecordCasePass("regular_group_failure_is_isolated");
 
 		CaptureRuntimeEntities();
 		if (!Require(
@@ -870,7 +856,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 			"smoke_disable_suppressed_plasma_or_left_smoke"
 		))
 			return;
-		RecordCasePass("plasma_runs_with_smoke_disabled");
 
 		if (!Require(
 			SelectValidationZone(FULL_ZONE_ID),
@@ -890,7 +875,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 		}
 		if (!ValidateFullAssembly("final_full", FULL_POINT_COUNT))
 			return;
-		RecordCasePass("reenable_and_config_reload_are_clean");
 
 		CaptureRuntimeEntities();
 		if (!SetMasterParticleEffectForValidation(""))
@@ -925,7 +909,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 			"missing_rainbow_master_suppressed_or_staled_regular_smoke"
 		))
 			return;
-		RecordCasePass("rainbow_master_failure_is_isolated");
 
 		CaptureRuntimeEntities();
 		if (!SetMasterParticleEffectForValidation(MASTER_PTC))
@@ -965,7 +948,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 			FULL_POINT_COUNT
 		))
 			return;
-		RecordCasePass("rainbow_master_restore_rebuilds_cleanly");
 		Finish();
 	}
 
@@ -1644,14 +1626,6 @@ class RV_CurtainSmokeIntegrationValidationComponent :
 		}
 		Fail(scope, failureReason);
 		return false;
-	}
-
-	protected void RecordCasePass(string caseName)
-	{
-		PrintFormat(
-			"RV_CURTAIN_SMOKE_IT event=case_pass case=%1",
-			caseName
-		);
 	}
 
 	protected void Fail(string scope, string failureReason)

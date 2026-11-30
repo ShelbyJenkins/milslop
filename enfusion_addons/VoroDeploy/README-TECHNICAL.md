@@ -127,10 +127,9 @@ subject to the service's frame-paced transaction cap described below.
 
 Runtime requests supply actor dimensions. Requested spacing below the character
 separation floor is increased. The infantry zone and inline-region controls
-range from **1.25 to 3 m**, with the default remaining **1.5 m**. The stock
-infantry floor is `0.5 + 0.5 + 0.25 = 1.25 m` between centres. Legacy authored
-values below 1.25 m still load and are raised by the same runtime floor; custom
-larger profiles can require more space. Polygon containment, terrain, obstacles,
+accept **1.028 to 3 m** in **0.001 m** steps and default to **1.5 m**. Older zones
+with saved values down to 0.5 m still load. The stock infantry floor is
+`0.5 + 0.5 + 0.25 = 1.25 m` between centres. Polygon containment, terrain, obstacles,
 occupants, exclusions, and the active play area are checked for every member
 during placement and again before creation. Use the
 [infantry batch validation world](Worlds/Testing/VDEP_InfantryBatchValidation/README.md)
@@ -241,8 +240,8 @@ Placement keeps normal collision checks, inherits ship velocity and waits for
 CBM deck linking before possession. Terrain-navmesh requirements reject ship
 placements. A region open to bots permits normal AI, which can leave moving decks;
 deck navigation rebuilds after stopping. See the
-Mil Slop example (`EnfusionMods/MilSlopEveron/TestContent/Worlds/Testing/MS_ShipSpawns/README.md`) and
-standalone CBM prefabs (`EnfusionMods/CatalinaBoatMixer/docs/boat-runtime.md`).
+Mil Slop example (`milslop/enfusion_addons/MilSlopEveron/TestContent/Worlds/Testing/MS_ShipSpawns/README.md`) and
+standalone CBM prefabs ([Boat Runtime](../CatalinaBoatMixer/docs/boat-runtime.md)).
 
 ## Integrate the service
 
@@ -466,6 +465,13 @@ performance logging disabled; it cannot shorten an individual native spawn or
 guarantee a whole-engine frame budget. The frame-number guard also covers new
 submissions and repeated worker callbacks during the yielded frame.
 
+`FRAME_BUDGETED` selects and materializes each actor in the same frame. When
+only budgeted requests remain, it starts the next request after the previous
+commit and yields once the worker has spent 8 ms in that frame. Teamless
+infantry in a single ground region with zero preferred threat distance try
+staggered rows at the actor's clearance. They visit each cell before repeating
+one and use the ordinary sampler when the grid cannot supply a clear position.
+
 ## Results
 
 `VDEP_SpawnResult` separates four concepts that callers commonly need:
@@ -498,7 +504,7 @@ Each individual event records the engine frame, request ID, and elapsed time;
 the job event also records whether the 8 ms cutoff requested a yield. This lets
 tests correlate service work within one frame without summing unrelated window
 maxima. Without the flag, the service does not register its frame telemetry event
-or emit these additional timing events.
+or emit these additional timing events. The telemetry logs at `-logLevel debug`.
 
 ## Dynamic play areas and external adapters
 
@@ -554,8 +560,8 @@ waves:
 When a session opens, each region's spots are tested once against the world as
 built, and later searches draw from the spots that passed instead of sampling
 holes and walls again: see [tested spots](docs/GEOMETRY.md#tested-spots). The
-log lists what each region kept, and warns of a region where no character can
-stand: `VDEP_SPAWN event=region_spots ... spots=0`.
+log warns of a region where no character can stand:
+`VDEP_SPAWN event=region_spots ... spots=0`.
 
 A candidate caches its physical pass/fail state for that request, so fallback
 tiers never issue the same terrain, water, trace, body, or navmesh query twice.
@@ -611,7 +617,7 @@ The handler keeps the exact replacement unpossessed while the provider builds
 policy, VoroDeploy commits it, the authoritative transform settles, and the
 destination preload completes when the game mode can advance it. Spawn data
 that skips preload and paused game modes that cannot advance it take the
-logged preload-skip path. The inherited spawn-point handler still owns final
+preload-skip path. The inherited spawn-point handler still owns final
 possession. Identity, placement, timeout, or cleanup failures never permit
 possession at the bootstrap location as a fallback.
 

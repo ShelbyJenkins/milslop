@@ -195,7 +195,7 @@ class BB_DockCouplerComponent : ScriptComponent
 			float angle = Math.Acos(Math.Clamp(axisDot, -1, 1)) * Math.RAD2DEG;
 			if (fitError <= m_Solver.GetCaptureDistance() && angle <= m_Solver.GetCaptureAngle())
 			{
-				StartCapture(source, target, fitError, angle);
+				StartCapture(source, target);
 				m_fNextAttempt = m_fElapsed;
 				return;
 			}
@@ -314,10 +314,6 @@ class BB_DockCouplerComponent : ScriptComponent
 		m_bBreakPending = false;
 		if (m_bBroken)
 			Unlatch();
-		string dockName;
-		if (GetOwner().GetParent())
-			dockName = GetOwner().GetParent().GetName();
-		Print(string.Format("BB_DockCouplerComponent: %1 lost the dock its hinge joined; its clevis joints are hidden", dockName), LogLevel.DEBUG);
 	}
 
 	// Returns metres, or -1 when the retained neighbour is unavailable.
@@ -420,7 +416,7 @@ class BB_DockCouplerComponent : ScriptComponent
 		return pull;
 	}
 
-	protected void StartCapture(IEntity source, IEntity target, float fitError, float angle)
+	protected void StartCapture(IEntity source, IEntity target)
 	{
 		if (m_Solver.DisablesDockCollision())
 		{
@@ -437,7 +433,6 @@ class BB_DockCouplerComponent : ScriptComponent
 		m_CapturePull = CreateSeatPull(source, target, m_Solver.GetCaptureTime());
 		m_CaptureSource = source;
 		m_CaptureTarget = target;
-		Print(string.Format("BB_DockCouplerComponent: pulling %1 into place on %2; its pin was %3 m and %4 degrees off", target.GetName(), source.GetName(), fitError, angle), LogLevel.DEBUG);
 	}
 
 	static const float CAPTURE_RETRY_SECONDS = 30;

@@ -399,7 +399,13 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 				found = plan.m_aMembers.Count();
 			reason = string.Format("batch_does_not_fit_found_%1_requested_%2", found, requests.Count());
 			if (planningFailure)
-				reason = planningFailure.m_sDetail;
+			{
+				if (planningFailure.m_eFailure == VDEP_ESpawnFailure.SEARCH_BUDGET_EXHAUSTED
+					|| planningFailure.m_eFailure == VDEP_ESpawnFailure.CAPACITY_EXHAUSTED)
+					reason += " " + planningFailure.m_sDetail;
+				else
+					reason = planningFailure.m_sDetail;
+			}
 			if (found == requests.Count())
 			{
 				MaterializeBatchPlan(plan, GetTimeMs());
@@ -484,7 +490,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		}
 		else
 			acquired = router.AcquireForAffiliationAtTiming(arena, request.m_eAffiliation, request.m_sTeamKey,
-				request.m_eTiming, overallArea, request.m_ActorProfile, query.m_Area, failure, request.m_bAIControlled, false);
+				request.m_eTiming, overallArea, request.m_ActorProfile, query.m_Area, failure, request.m_bAIControlled);
 		if (!query.m_Geometry || !acquired)
 		{
 			if (reason.IsEmpty()) reason = "spawn area unavailable: " + typename.EnumToString(VDEP_ESpawnFailure, failure);
@@ -547,7 +553,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		VDEP_ESpawnFailure failure;
 		if (!m_TeamSpawnAreaRouter.AcquireForAffiliationAtTiming(scope.m_ArenaConfig,
 			request.m_eAffiliation, request.m_sTeamKey, request.m_eTiming,
-			overall, request.m_ActorProfile, query, failure, request.m_bAIControlled, false))
+			overall, request.m_ActorProfile, query, failure, request.m_bAIControlled))
 		{
 			if (padFailure == VDEP_ESpawnFailure.PAD_ROUTE_UNAVAILABLE
 				&& (failure == VDEP_ESpawnFailure.NO_PLAYABLE_INTERIOR || failure == VDEP_ESpawnFailure.TEAM_SPAWN_AREA_MISSING))
@@ -576,7 +582,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		if (!m_TeamSpawnAreaRouter.AcquireForAffiliationAtTiming(scope.m_ArenaConfig,
 			request.m_eAffiliation, request.m_sTeamKey, request.m_eTiming,
 			GetSessionOverallArea(scope), request.m_ActorProfile, query, failure,
-			request.m_bAIControlled, false))
+			request.m_bAIControlled))
 		{
 			if (failure == VDEP_ESpawnFailure.NO_PLAYABLE_INTERIOR) return VDEP_ESpawnAreaAvailability.UNUSABLE;
 			return VDEP_ESpawnAreaAvailability.UNKNOWN;
@@ -778,6 +784,9 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 				region.m_aSpawnSpots = null;
 				region.m_iSpawnSpotSamples = 0;
 				region.m_bSpawnSpotsReady = false;
+				region.m_iStagingCellCursor = 0;
+				region.m_aRejectedOpeningCells = null;
+				region.m_iOpeningGroundSample = 0;
 				scope.m_bSpotPassPending = true;
 			}
 		}
@@ -1344,27 +1353,52 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		}
 		m_iWorkerDeferredThroughFrame = -1;
 
+		m_bProcessing = true;
+		int startedAt = System.GetTickCount();
+		VDEP_ESpawnPacing pacing = ProcessEligibleRequest();
+		while (pacing == VDEP_ESpawnPacing.FRAME_BUDGETED)
+		{
+			m_iWorkerDeferredThroughFrame = currentFrame;
+			if (System.GetTickCount() - startedAt >= FRAME_PACED_YIELD_AFTER_MS
+				|| !HasOnlyBudgetedRequests())
+				break;
+			pacing = ProcessEligibleRequest();
+		}
+		m_bProcessing = false;
+		if (!m_PendingFramePacedMaterialization && !m_aRequests.IsEmpty())
+		{
+			ScheduleWorker(GetNextEligibilityDelayMs(GetTimeMs()),
+				pacing != VDEP_ESpawnPacing.STANDARD || HasPendingFramePacedRequest());
+		}
+	}
+
+	protected bool HasOnlyBudgetedRequests()
+	{
+		foreach (VDEP_SpawnRequestRecord record : m_aRequests)
+		{
+			if (!record || !record.m_Request || record.m_Request.m_ePacing != VDEP_ESpawnPacing.FRAME_BUDGETED)
+				return false;
+		}
+		return !m_aRequests.IsEmpty();
+	}
+
+	protected VDEP_ESpawnPacing ProcessEligibleRequest()
+	{
 		float workerStartedAtMs;
 		if (m_bPerformanceTelemetry)
 			workerStartedAtMs = GetProfileTimeMs();
-		m_bProcessing = true;
 		float now = GetTimeMs();
 		VDEP_SpawnRequestRecord record = SelectNextEligible(now);
+		VDEP_ESpawnPacing pacing = VDEP_ESpawnPacing.STANDARD;
+		if (record && record.m_Request)
+			pacing = record.m_Request.m_ePacing;
 		// Frame-paced waves normally run inside a protected scenario phase, so
 		// anchors committed earlier in the same wave remain current. Avoid an
 		// O(n^2) series of component/life-state calls as that wave grows.
-		if (!record || !record.m_Request
-			|| record.m_Request.m_ePacing
-				!= VDEP_ESpawnPacing.FRAME_PACED)
-		{
+		if (pacing == VDEP_ESpawnPacing.STANDARD)
 			PruneAnchors();
-		}
-		bool processedFramePaced;
 		if (record)
 		{
-			processedFramePaced = record.m_Request
-				&& record.m_Request.m_ePacing
-					== VDEP_ESpawnPacing.FRAME_PACED;
 			if (record.m_Request && m_bPerformanceTelemetry)
 			{
 				m_sPerformanceArena = record.m_Request.m_sArenaKey;
@@ -1379,10 +1413,9 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 				ProcessBatch(batchRecords, now);
 			else
 				ProcessRecord(record, now);
-			if (processedFramePaced)
+			if (pacing != VDEP_ESpawnPacing.STANDARD)
 				m_fNextFramePacedAttemptAtMs = GetTimeMs() + 1;
 		}
-		m_bProcessing = false;
 		if (m_bPerformanceTelemetry)
 		{
 			float workerTimeMs = GetProfileTimeMs() - workerStartedAtMs;
@@ -1401,16 +1434,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 				level: LogLevel.DEBUG
 			);
 		}
-		if (m_PendingFramePacedMaterialization)
-			return;
-
-		if (!m_aRequests.IsEmpty())
-		{
-			ScheduleWorker(
-				GetNextEligibilityDelayMs(GetTimeMs()),
-				processedFramePaced || HasPendingFramePacedRequest()
-			);
-		}
+		return pacing;
 	}
 
 	// Test-only. Runs one synchronous worker tick without going through the
@@ -2002,11 +2026,8 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			VDEP_SpawnBatchPlanningFailure placementFailure;
 			if (TryBuildPlacementPlan(readyRecords, placementPlan, placementFailure))
 				MaterializeBatchPlan(placementPlan, now);
-			else if (placementFailure)
-				HandleBatchPlanningFailure(scope, placementFailure, now);
 			else
-				DeferTeamForCapacity(leader, VDEP_SpawnResult.CreateFailure(leader.m_Request,
-					VDEP_ESpawnFailure.CAPACITY_EXHAUSTED, "placement_area_full"), now);
+				HandleBatchPlanningFailure(scope, placementFailure, now);
 			return;
 		}
 		VDEP_SpawnBatchPolicy policy = GetBatchPolicy(scope, leader.m_Request);
@@ -2640,7 +2661,11 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			VDEP_SpawnRequest request = record.m_Request;
 			if (!scope || !scope.m_bActive || request.m_sArenaKey != leader.m_sArenaKey
 				|| request.m_iSessionId != leader.m_iSessionId || request.m_PlacementProvider != leader.m_PlacementProvider)
+			{
+				failure = VDEP_SpawnBatchPlanningFailure.ForRoute(records[0],
+					VDEP_ESpawnFailure.INVALID_REQUEST, "placement_batch_scope_mismatch");
 				return false;
+			}
 			VDEP_SpawnPlacementQuery query = new VDEP_SpawnPlacementQuery();
 			query.m_Request = request;
 			query.m_Geometry = m_Geometry;
@@ -2664,14 +2689,28 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			queries.Insert(query);
 		}
 		array<ref VDEP_SpawnResult> results;
-		leader.m_PlacementProvider.Plan(queries, results);
-		if (!results || results.IsEmpty() || results.Count() > records.Count())
+		string detail;
+		VDEP_ESpawnFailure providerFailure = leader.m_PlacementProvider.PlanWithFailure(queries, results, detail);
+		if (providerFailure != VDEP_ESpawnFailure.NONE)
+		{
+			failure = VDEP_SpawnBatchPlanningFailure.ForRoute(records[0], providerFailure, detail);
 			return false;
+		}
+		if (!results || results.IsEmpty() || results.Count() > records.Count())
+		{
+			failure = VDEP_SpawnBatchPlanningFailure.ForRoute(records[0],
+				VDEP_ESpawnFailure.INVALID_REQUEST, "placement_provider_returned_invalid_plan");
+			return false;
+		}
 		VDEP_SpawnBatchPlan candidate = new VDEP_SpawnBatchPlan();
 		foreach (int index, VDEP_SpawnResult result : results)
 		{
 			if (!result)
+			{
+				failure = VDEP_SpawnBatchPlanningFailure.ForRoute(records[0],
+					VDEP_ESpawnFailure.INVALID_REQUEST, "placement_provider_returned_invalid_plan");
 				return false;
+			}
 			VDEP_SpawnPlacementQuery query = queries[index];
 			foreach (int otherIndex, VDEP_SpawnResult other : results)
 			{
@@ -2683,7 +2722,13 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			}
 			VDEP_SpawnResult refreshed;
 			if (!query.Resolve(result.m_vPosition, result.m_vFacingDirection, refreshed))
+			{
+				if (!candidate.m_aMembers.IsEmpty())
+					break;
+				failure = VDEP_SpawnBatchPlanningFailure.ForRoute(records[0],
+					VDEP_ESpawnFailure.NO_VALID_POSITION, "placement_candidate_rejected:" + refreshed.m_sDetail);
 				return false;
+			}
 			VDEP_SpawnBatchMemberPlan member = new VDEP_SpawnBatchMemberPlan();
 			member.m_Record = records[index];
 			member.m_AreaQuery = query.m_Area;
@@ -2989,6 +3034,20 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			planningFailure.m_eFailure,
 			planningFailure.m_sDetail
 		);
+		if (record.m_Request.m_PlacementProvider)
+		{
+			if (planningFailure.m_eFailure == VDEP_ESpawnFailure.CAPACITY_EXHAUSTED)
+			{
+				DeferTeamForCapacity(record, result, now);
+				return;
+			}
+			if (planningFailure.m_eFailure == VDEP_ESpawnFailure.SEARCH_BUDGET_EXHAUSTED
+				|| planningFailure.m_eFailure == VDEP_ESpawnFailure.NO_VALID_POSITION)
+			{
+				DeferRequest(record, now + GetMinimumAttemptIntervalMs(), result);
+				return;
+			}
+		}
 		if (planningFailure.m_eFailure == VDEP_ESpawnFailure.SEARCH_BUDGET_EXHAUSTED)
 		{
 			// Not a spatial verdict: the pass ran out of planning work units. A
@@ -3912,7 +3971,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		VDEP_SpawnSession scope, VDEP_SpawnRequest request)
 	{
 		VDEP_SpawnBatchPolicy policy = GetConfiguredBatchPolicy(scope, request);
-		if (!policy || !request || request.m_ePacing != VDEP_ESpawnPacing.FRAME_PACED)
+		if (!policy || !request || request.m_ePacing == VDEP_ESpawnPacing.STANDARD)
 			return policy;
 		int limit = Math.Clamp(m_iMaximumFramePacedBatchSize, 1, 32);
 		if (policy.m_iMaximumBatchSize <= limit)
@@ -3988,6 +4047,10 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 	{
 		if (HasEarlierPlayerSpawnRecord(record))
 			return false;
+		// This request alone satisfies a zero collection deadline.
+		if (record.m_Request.m_iMaximumEligibleQueueTimeOverrideMs == 0
+			&& record.m_fBatchEligibleAtMs <= now)
+			return true;
 		VDEP_SpawnBatchPolicy policy = GetBatchPolicy(scope, record.m_Request);
 		if (!policy || !policy.m_bEnabled || !record.m_Request.IsBatchCandidate()
 			|| policy.m_iMaximumBatchSize <= 1)
@@ -4193,9 +4256,11 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			record.m_fAttemptAfterMs,
 			record.m_fBatchEligibleAtMs
 		);
+		if (record.m_Request.m_iMaximumEligibleQueueTimeOverrideMs == 0 || due > now)
+			return due;
 		VDEP_SpawnBatchPolicy policy = GetBatchPolicy(scope, record.m_Request);
 		if (!policy || !policy.m_bEnabled || !record.m_Request.IsBatchCandidate()
-			|| policy.m_iMaximumBatchSize <= 1 || due > now)
+			|| policy.m_iMaximumBatchSize <= 1)
 		{
 			return due;
 		}
@@ -4231,7 +4296,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		if (capacity)
 			maximum = GetCapacityCooldownMs();
 		int initial = maximum;
-		if (record.m_Request.m_ePacing == VDEP_ESpawnPacing.FRAME_PACED)
+		if (record.m_Request.m_ePacing != VDEP_ESpawnPacing.STANDARD)
 			initial = 1;
 		int delay = VDEP_SpawnRetryPolicy.DelayMs(record.m_iPlacementFailureStreak, initial, maximum);
 		DeferRequest(record, now + delay, result);
@@ -4254,7 +4319,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		}
 		int baseCooldownMs;
 		int maximumCooldownMs;
-		if (request.m_ePacing == VDEP_ESpawnPacing.FRAME_PACED)
+		if (request.m_ePacing != VDEP_ESpawnPacing.STANDARD)
 		{
 			// Frame-paced retries advance to a fresh deterministic candidate block.
 			// Retry an isolated miss on the next frame so a protected placement wave
@@ -4344,7 +4409,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 			PrintFormat("VDEP_SPAWN event=team_deferred arena=%1 session=%2 team=%3 reason=CAPACITY_EXHAUSTED", request.m_sArenaKey, request.m_iSessionId, request.m_sFairnessKey, level: LogLevel.DEBUG);
 		}
 		int cooldownMs = GetCapacityCooldownMs();
-		if (request.m_ePacing == VDEP_ESpawnPacing.FRAME_PACED)
+		if (request.m_ePacing != VDEP_ESpawnPacing.STANDARD)
 		{
 			cooldown.m_iFailureStreak = Math.Min(
 				cooldown.m_iFailureStreak + 1,
@@ -4723,7 +4788,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		{
 			if (record && record.m_Request
 				&& record.m_Request.m_ePacing
-					== VDEP_ESpawnPacing.FRAME_PACED)
+					!= VDEP_ESpawnPacing.STANDARD)
 			{
 				return true;
 			}
@@ -4738,7 +4803,7 @@ class VDEP_SpawnServiceComponent : SCR_BaseGameModeComponent
 		{
 			if (record && record.m_Request
 				&& record.m_Request.m_ePacing
-					== VDEP_ESpawnPacing.FRAME_PACED)
+					!= VDEP_ESpawnPacing.STANDARD)
 			{
 				count++;
 			}

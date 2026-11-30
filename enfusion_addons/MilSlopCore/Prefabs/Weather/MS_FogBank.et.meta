@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{AA580BDDCE0FFD38}Prefabs/Weather/MS_FogBank.et"
+ Configurations {
+  ETResourceClass PC {}
+  ETResourceClass HEADLESS : PC {}
+ }
+}

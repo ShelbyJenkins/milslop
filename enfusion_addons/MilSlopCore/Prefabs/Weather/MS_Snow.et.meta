@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{DCAF4AB457BB4D6A}Prefabs/Weather/MS_Snow.et"
+ Configurations {
+  ETResourceClass PC {}
+  ETResourceClass HEADLESS : PC {}
+ }
+}

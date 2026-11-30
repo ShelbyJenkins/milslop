@@ -1,0 +1,238 @@
+$grp MS_RemovalEntity : "{7A576725538FE020}Prefabs/Authoring/MS_Removal.et" {
+ Remove_ConcreteBridge_01_Narrow_long {
+  coords 9736.902 10.744 1577.885
+  m_sTarget "{2E15495C7A5C3C33}Assets/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Narrow_long.xob"
+ }
+ Remove_ConcreteBridge_01_Pillar_narrow {
+  coords 9758.94 3.89 1573.255
+  m_sTarget "{93575223CBE0E68D}Prefabs/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Pillar_narrow.et"
+ }
+ Remove_ConcreteBridge_01_Pillar_narrow_2 {
+  coords 9742.049 3.988 1576.791
+  m_sTarget "{93575223CBE0E68D}Prefabs/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Pillar_narrow.et"
+ }
+ Remove_ConcreteBridge_01_Pillar_narrow_3 {
+  coords 9737.349 4.182 1577.839
+  m_sTarget "{93575223CBE0E68D}Prefabs/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Pillar_narrow.et"
+ }
+ Remove_ConcreteBridge_01_Narrow_long_2 {
+  coords 9540.392 28.986 1750.076
+  m_sTarget "{2E15495C7A5C3C33}Assets/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Narrow_long.xob"
+ }
+ Remove_ConcreteBridge_01_Pillar_narrow_4 {
+  coords 9550.837 21.469 1733.947
+  m_sTarget "{93575223CBE0E68D}Prefabs/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Pillar_narrow.et"
+ }
+ Remove_ConcreteBridge_01_Narrow_long_3 {
+  coords 9320.589 50.758 1956.902
+  m_sTarget "{2E15495C7A5C3C33}Assets/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Narrow_long.xob"
+ }
+ Remove_ConcreteBridge_01_Wide {
+  coords 9054.672 80.187 2337.627
+  m_sTarget "{A32F2DBAFC42B4CC}Assets/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Wide.xob"
+ }
+ Remove_ConcreteBridge_01_Pillar {
+  coords 9066.784 72.86 2322.801
+  m_sTarget "{FF4D386515F942C0}Prefabs/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Pillar.et"
+ }
+ Remove_ConcreteBridge_01_Pillar_2 {
+  coords 9059.775 72.86 2331.073
+  m_sTarget "{FF4D386515F942C0}Prefabs/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Pillar.et"
+ }
+ Remove_ConcreteBridge_01_Wide_2 {
+  coords 8692.577 113.646 3011.547
+  m_sTarget "{A32F2DBAFC42B4CC}Assets/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Wide.xob"
+ }
+ Remove_ConcreteBridge_01_Pillar_3 {
+  coords 8695.596 105.274 2992.333
+  m_sTarget "{FF4D386515F942C0}Prefabs/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Pillar.et"
+ }
+ Remove_ConcreteBridge_01_Pillar_4 {
+  coords 8693.608 105.274 3004.971
+  m_sTarget "{FF4D386515F942C0}Prefabs/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Pillar.et"
+ }
+ Remove_ConcreteBridge_01_Narrow_long_4 {
+  coords 8513.521 131.485 3359.186
+  m_sTarget "{2E15495C7A5C3C33}Assets/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Narrow_long.xob"
+ }
+ Remove_ConcreteBridge_01_Pillar_narrow_5 {
+  coords 8497.336 123.122 3348.692
+  m_sTarget "{93575223CBE0E68D}Prefabs/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Pillar_narrow.et"
+ }
+ Remove_ConcreteBridge_01_Pillar_narrow_6 {
+  coords 8510.28 123.122 3357.126
+  m_sTarget "{93575223CBE0E68D}Prefabs/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Pillar_narrow.et"
+ }
+ Remove_StoneRetainingWall_01_End_V2 {
+  coords 9735.3 6.605 1563.074
+  m_sTarget "{717506A4FB79D362}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_End_V2.et"
+ }
+ Remove_StoneRetainingWall_01_End_V2_2 {
+  coords 9741.732 6.834 1566.487
+  m_sTarget "{717506A4FB79D362}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_End_V2.et"
+ }
+ Remove_StoneRetainingWall_01_4m_V2_2 {
+  coords 9741.538 6.828 1570.462
+  m_sTarget "{95AD87181C1D5044}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_4m_V2.et"
+ }
+ Remove_StoneRetainingWall_01_End_V2_3 {
+  coords 9741.901 5.604 1562.516
+  m_sTarget "{717506A4FB79D362}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_End_V2.et"
+ }
+ Remove_StoneRetainingWall_01_8m_V2_2 {
+  coords 9746.594 2.904 1562.511
+  m_sTarget "{DB114F623141F302}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_8m_V2.et"
+ }
+ Remove_StoneRetainingWall_01_8m_V2_3 {
+  coords 9746.731 2.899 1578.011
+  m_sTarget "{DB114F623141F302}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_8m_V2.et"
+ }
+ Remove_StoneRetainingWall_01_8m_V2_4 {
+  coords 9746.658 2.902 1570.511
+  m_sTarget "{DB114F623141F302}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_8m_V2.et"
+ }
+ Remove_StoneRetainingWall_01_4m_90_V2 {
+  coords 9746.322 2.896 1583.808
+  m_sTarget "{C9229E6CDC3F547C}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_4m_90_V2.et"
+ }
+ Remove_StoneRetainingWall_01_4m_90 {
+  coords 9760.095 5.091 1565.476
+  m_sTarget "{9A0FEA0633BA7AF8}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_4m_90.et"
+ }
+ Remove_StoneRetainingWall_01_4m {
+  coords 9757.78 5.094 1568.537
+  m_sTarget "{095FFDBA7FE56C82}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_4m.et"
+ }
+ Remove_StoneRetainingWall_01_4m_2 {
+  coords 9540.178 24.33 1743.023
+  m_sTarget "{095FFDBA7FE56C82}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_4m.et"
+ }
+ Remove_StoneRetainingWall_01_4m_3 {
+  coords 9526.948 24.33 1749.462
+  m_sTarget "{095FFDBA7FE56C82}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_4m.et"
+ }
+ Remove_StoneRetainingWall_01_4m_4 {
+  coords 9529.779 24.33 1746.92
+  m_sTarget "{095FFDBA7FE56C82}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_4m.et"
+ }
+ Remove_StoneRetainingWall_01_4m_5 {
+  coords 9533.068 24.33 1744.74
+  m_sTarget "{095FFDBA7FE56C82}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_4m.et"
+ }
+ Remove_StoneRetainingWall_01_4m_6 {
+  coords 9536.492 24.33 1743.322
+  m_sTarget "{095FFDBA7FE56C82}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_4m.et"
+ }
+ Remove_StoneRetainingWall_01_End {
+  coords 9554.854 24.34 1747.389
+  m_sTarget "{E8B272133CEFE39E}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_End.et"
+ }
+ Remove_StoneRetainingWall_01_4m_7 {
+  coords 9550.131 24.275 1737.912
+  m_sTarget "{095FFDBA7FE56C82}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_4m.et"
+ }
+ Remove_StoneRetainingWall_01_4m_8 {
+  coords 9551.385 24.33 1745.438
+  m_sTarget "{095FFDBA7FE56C82}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_4m.et"
+ }
+ Remove_StoneRetainingWall_01_4m_9 {
+  coords 9547.886 24.33 1743.993
+  m_sTarget "{095FFDBA7FE56C82}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_4m.et"
+ }
+ Remove_StoneRetainingWall_01_4m_10 {
+  coords 9544.124 24.33 1743.32
+  m_sTarget "{095FFDBA7FE56C82}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_4m.et"
+ }
+ Remove_StoneRetainingWall_01_4m_90_2 {
+  coords 9546.534 24.404 1736.802
+  m_sTarget "{9A0FEA0633BA7AF8}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_4m_90.et"
+ }
+ Remove_StoneRetainingWall_01_End_2 {
+  coords 9545.794 24.291 1733.01
+  m_sTarget "{E8B272133CEFE39E}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_End.et"
+ }
+ Remove_StoneRetainingWall_01_4m_11 {
+  coords 9554.066 24.33 1738.631
+  m_sTarget "{095FFDBA7FE56C82}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_4m.et"
+ }
+ Remove_StoneRetainingWall_01_4m_12 {
+  coords 9561.887 24.33 1740.061
+  m_sTarget "{095FFDBA7FE56C82}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_4m.et"
+ }
+ Remove_StoneRetainingWall_01_4m_13 {
+  coords 9557.989 24.33 1739.348
+  m_sTarget "{095FFDBA7FE56C82}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_4m.et"
+ }
+ Remove_StoneRetainingWall_01_End_3 {
+  coords 9565.812 24.335 1740.82
+  m_sTarget "{E8B272133CEFE39E}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_End.et"
+ }
+ Remove_StoneRetainingWall_01_End_4 {
+  coords 9558.314 23.113 1749.383
+  m_sTarget "{E8B272133CEFE39E}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_End.et"
+ }
+ Remove_StoneRetainingWall_01_8m {
+  coords 9313.675 45.423 1961.356
+  m_sTarget "{E8C4D8095BADC7E4}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_8m.et"
+ }
+ Remove_StoneRetainingWall_01_8m_2 {
+  coords 9311.58 45.237 1940.37
+  m_sTarget "{E8C4D8095BADC7E4}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_8m.et"
+ }
+ Remove_StoneRetainingWall_01_8m_3 {
+  coords 9327.972 44.859 1942.052
+  m_sTarget "{E8C4D8095BADC7E4}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_8m.et"
+ }
+ Remove_StoneRetainingWall_01_8m_4 {
+  coords 9306.703 45.423 1946.214
+  m_sTarget "{E8C4D8095BADC7E4}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_8m.et"
+ }
+ Remove_StoneRetainingWall_01_8m_5 {
+  coords 9318.497 45.423 1954.449
+  m_sTarget "{E8C4D8095BADC7E4}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_8m.et"
+ }
+ Remove_StoneRetainingWall_01_8m_6 {
+  coords 9322.962 45.227 1948.054
+  m_sTarget "{E8C4D8095BADC7E4}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_8m.et"
+ }
+ Remove_Castle_01_Bridge {
+  coords 9189.033 62.704 2064.705
+  m_sTarget "{1BEF8D9CB263AD38}Assets/Structures/Cultural/Castles/Castle_01/Castle_01_Bridge.xob"
+ }
+ Remove_Castle_01_Bridge_Pillar {
+  coords 9666.688 18.866 1684.6
+  m_sTarget "{70231867B54741BB}Prefabs/Structures/Cultural/Castles/Castle_01_Bridge_Pillar.et"
+ }
+ Remove_Castle_01_Bridge_2 {
+  coords 9666.943 19.043 1684.96
+  m_sTarget "{1BEF8D9CB263AD38}Assets/Structures/Cultural/Castles/Castle_01/Castle_01_Bridge.xob"
+ }
+ Remove_Granite_Boulder_02 {
+  coords 8865.928 94.193 2744.174
+  m_sTarget "{1F0AA3EA77753B5D}Prefabs/Rocks/Granite/Granite_Boulder_02.et"
+ }
+ Remove_t_salix_fragilis_3s {
+  coords 8865.384 95.09 2757.645
+  m_sTarget "{1B72E3F82B36964B}Prefabs/Vegetation/Tree/t_salix_fragilis/t_salix_fragilis_3s.et"
+ }
+ Remove_PowerLine_01_pole_small_hook {
+  coords 8870.419 95.397 2748.4
+  m_sTarget "{64EDA881A2C6291C}Prefabs/Structures/Infrastructure/Power/Powerlines/PowerLine_01/PowerLine_01_pole_small_hook.et"
+ }
+ Remove_BenchStreet_02 {
+  coords 8869.048 95.153 2756.283
+  m_sTarget "{33C0565C5FE1ED74}Prefabs/Props/Civilian/BenchStreet/BenchStreet_02.et"
+ }
+ Remove_t_salix_fragilis_3s_2 {
+  coords 8872.626 95.113 2757.414
+  m_sTarget "{1B72E3F82B36964B}Prefabs/Vegetation/Tree/t_salix_fragilis/t_salix_fragilis_3s.et"
+ }
+ Remove_Castle_01_Bridge_Pillar_2 {
+  coords 9750.137 10.082 1583.744
+  m_sTarget "{70231867B54741BB}Prefabs/Structures/Cultural/Castles/Castle_01_Bridge_Pillar.et"
+ }
+ Remove_GraniteSurfaceStone_03_3 {
+  coords 9211.749 55.276 2045.116
+  m_sTarget "{7813FBBE77324674}Prefabs/Rocks/Granite/GraniteSurfaceStone_03.et"
+ }
+}

@@ -1,0 +1,503 @@
+// Operated-boat runtime regression; stage in PhysicsMoorings for tests only.
+// Direct APIs do not test native UI/transport.
+class PM_BoatReviewState
+{
+	static int s_iServerDeleteFailures;
+	static int s_iClientSeen;
+	static int s_iClientDeleted;
+	static bool s_bClientDeleteFailed;
+	static bool s_bBowPortData;
+	static bool s_bServerDone;
+	static int s_iServerFailures;
+
+	static int Bit(string anchorId)
+	{
+		if (anchorId == "bow_port") return 1;
+		if (anchorId == "bow_starboard") return 2;
+		if (anchorId == "stern_port") return 4;
+		if (anchorId == "stern_starboard") return 8;
+		return 0;
+	}
+
+	static void CheckDelete(string anchorId, bool client, bool clean, notnull array<IEntity> visuals)
+	{
+		bool deletedFixture = anchorId == "bow_starboard" || anchorId == "stern_starboard";
+		foreach (IEntity visual : visuals)
+			clean = clean && (!visual || visual.IsDeleted());
+		string status = "PASS";
+		if (!clean)
+			status = "FAIL";
+		if (client)
+		{
+			if (clean && deletedFixture)
+				s_iClientDeleted |= Bit(anchorId);
+			if (!clean)
+				s_bClientDeleteFailed = true;
+		}
+		else if (!clean)
+			s_iServerDeleteFailures++;
+		Print(string.Format("PM_REVIEW_BOAT DELETE %1 id=%2 client=%3 localVisuals=%4", status, anchorId, client, visuals.Count()), LogLevel.NORMAL);
+	}
+}
+
+class PM_BoatReviewCameraClass : SCR_CameraBaseClass {}
+class PM_BoatReviewCamera : SCR_CameraBase
+{
+	protected float m_fReviewAge;
+	protected float m_fReviewResultAge;
+	protected bool m_bReviewReported;
+
+	void PM_BoatReviewCamera(IEntitySource src, IEntity parent)
+	{
+		SetFlags(EntityFlags.ACTIVE, false);
+		SetEventMask(EntityEvent.POSTFRAME);
+		SetCameraIndex(0);
+		SetFOVDegree(65);
+		SetNearPlane(0.1);
+		SetFarPlane(1500);
+	}
+
+	override protected void EOnPostFrame(IEntity owner, float timeSlice)
+	{
+		vector transform[4];
+		vector eye = "600 40 7920";
+		vector aim = "600 10 8000";
+		Math3D.DirectionAndUpMatrix((aim - eye).Normalized(), vector.Up, transform);
+		transform[3] = eye;
+		SetWorldTransform(transform);
+		CameraManager manager = GetGame().GetCameraManager();
+		if (manager && manager.CurrentCamera() != this)
+			manager.SetCamera(this);
+		ApplyTransform(timeSlice);
+		if (m_bReviewReported)
+			return;
+		m_fReviewAge += timeSlice;
+		if (PM_BoatReviewState.s_bServerDone)
+			m_fReviewResultAge += timeSlice;
+		bool observed = PM_BoatReviewState.s_iClientSeen == 15 && PM_BoatReviewState.s_bBowPortData && PM_BoatReviewState.s_iClientDeleted == 10 && !PM_BoatReviewState.s_bClientDeleteFailed;
+		if ((!PM_BoatReviewState.s_bServerDone || !observed) && m_fReviewAge < 180 && m_fReviewResultAge < 30)
+			return;
+		string result = "FAIL";
+		if (PM_BoatReviewState.s_bServerDone && PM_BoatReviewState.s_iServerFailures == 0 && observed)
+			result = "PASS";
+		m_bReviewReported = true;
+		Print(string.Format("PM_REVIEW_BOAT CLIENT_COMPLETE result=%1 seenMask=%2 bowPortDeployment=%3 deletedMask=%4 deleteFailed=%5 serverDone=%6 serverFailures=%7", result, PM_BoatReviewState.s_iClientSeen, PM_BoatReviewState.s_bBowPortData, PM_BoatReviewState.s_iClientDeleted, PM_BoatReviewState.s_bClientDeleteFailed, PM_BoatReviewState.s_bServerDone, PM_BoatReviewState.s_iServerFailures), LogLevel.NORMAL);
+	}
+}
+
+modded class SCR_BaseGameMode
+{
+	protected PM_BoatReviewCamera m_PMReviewCamera;
+	protected CameraBase m_PMReviewPreviousCamera;
+
+	override void EOnInit(IEntity owner)
+	{
+		super.EOnInit(owner);
+		if (SCR_Global.IsEditMode())
+			return;
+		PM_BoatReviewState.s_iServerDeleteFailures = 0;
+		PM_BoatReviewState.s_iClientSeen = 0;
+		PM_BoatReviewState.s_iClientDeleted = 0;
+		PM_BoatReviewState.s_bClientDeleteFailed = false;
+		PM_BoatReviewState.s_bBowPortData = false;
+		PM_BoatReviewState.s_bServerDone = false;
+		PM_BoatReviewState.s_iServerFailures = 0;
+		if (Replication.IsClient() && !System.IsConsoleApp())
+			PMReviewStartCamera();
+	}
+
+	protected void PMReviewStartCamera()
+	{
+		if (m_PMReviewCamera || !GetWorld())
+			return;
+		CameraManager manager = GetGame().GetCameraManager();
+		if (manager)
+			m_PMReviewPreviousCamera = manager.CurrentCamera();
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		params.Transform[3] = "600 40 7920";
+		m_PMReviewCamera = PM_BoatReviewCamera.Cast(GetGame().SpawnEntity(PM_BoatReviewCamera, GetWorld(), params));
+		if (!m_PMReviewCamera)
+			Print("PM_REVIEW_BOAT CLIENT_COMPLETE result=FAIL reason=camera_spawn_failed", LogLevel.ERROR);
+		else
+		{
+			if (manager)
+				manager.SetCamera(m_PMReviewCamera);
+		}
+	}
+
+	void ~SCR_BaseGameMode()
+	{
+		CameraManager manager;
+		if (GetGame())
+			manager = GetGame().GetCameraManager();
+		if (manager && manager.CurrentCamera() == m_PMReviewCamera)
+			manager.SetCamera(m_PMReviewPreviousCamera);
+		if (m_PMReviewCamera)
+			delete m_PMReviewCamera;
+	}
+}
+
+modded class PM_AllBoatAnchorsAction
+{
+	float ReviewHoldTime() { return m_fGroupHoldTime; }
+}
+
+modded class PM_AnchorPresentationComponent
+{
+	bool ReviewCollectVisuals(notnull array<IEntity> visuals)
+	{
+		bool model = m_Model && !m_Model.IsDeleted();
+		bool cable = m_CableHead && !m_CableHead.IsDeleted() && m_Cable;
+		if (model && !visuals.Contains(m_Model))
+			visuals.Insert(m_Model);
+		if (cable && !visuals.Contains(m_CableHead))
+			visuals.Insert(m_CableHead);
+		return model && cable;
+	}
+}
+
+modded class PM_BoatAnchorComponent
+{
+	protected bool m_bReviewTarget;
+	protected int m_iReviewLowerings;
+	protected int m_iReviewPhase;
+	protected int m_iReviewFailures;
+	protected float m_fReviewElapsed;
+	protected bool m_bReviewConnectionReady;
+	protected float m_fReviewWaitAge;
+	protected float m_fReviewGrace = -1;
+	protected bool m_bReviewEarlyDeploy;
+	protected bool m_bReviewEarlyCapture;
+	protected ref PM_MooringLineState m_ReviewOldState;
+	protected vector m_vReviewOldAnchor;
+	protected int m_iReviewSeenRevision = -1;
+	protected int m_iReviewSeenOperation = -1;
+	protected float m_fReviewClientElapsed;
+	protected ref array<IEntity> m_aReviewVisuals = {};
+	protected bool m_bReviewSawAnimatedVisuals;
+	[RplProp()]
+	protected int m_iReviewServerFailures;
+	[RplProp(onRplName: "ReviewResultChanged")]
+	protected bool m_bReviewFinished;
+
+	protected void ReviewResultChanged()
+	{
+		if (Replication.IsClient() && m_bReviewFinished)
+		{
+			PM_BoatReviewState.s_bServerDone = true;
+			PM_BoatReviewState.s_iServerFailures = m_iReviewServerFailures;
+		}
+	}
+
+	protected void ReviewFinish()
+	{
+		m_iReviewServerFailures = m_iReviewFailures + PM_BoatReviewState.s_iServerDeleteFailures;
+		m_bReviewFinished = true;
+		m_iReviewPhase = 99;
+		Replication.BumpMe();
+		Print(string.Format("PM_REVIEW_BOAT DONE failures=%1; native UI/transport and hard pins untested", m_iReviewServerFailures), LogLevel.NORMAL);
+	}
+
+	protected bool ReviewOnBoat()
+	{
+		IEntity body = GetMooringBody();
+		if (!body)
+			return false;
+		if (body.GetName() == "CBM_Boat")
+			return true;
+		// Replicated prefab instances may lose their scene name after streaming.
+		EntityPrefabData prefab = body.GetPrefabData();
+		return Replication.IsClient() && prefab && prefab.GetPrefabName().Contains("CBM_HMASAdelaide_Anchored.et");
+	}
+
+	override bool LowerAnchor()
+	{
+		bool result = super.LowerAnchor();
+		if (result && ReviewOnBoat())
+			m_iReviewLowerings++;
+		return result;
+	}
+
+	protected void ReviewCheck(bool passed, string label)
+	{
+		string status = "PASS";
+		if (!passed)
+		{
+			status = "FAIL";
+			m_iReviewFailures++;
+		}
+		Print("PM_REVIEW_BOAT " + status + " " + label, LogLevel.NORMAL);
+	}
+
+	protected void ReviewNext(int phase)
+	{
+		m_iReviewPhase = phase;
+		m_fReviewElapsed = 0;
+	}
+
+	protected PM_MooringPointComponent ReviewPoint()
+	{
+		IEntity child = GetOwner().GetChildren();
+		while (child)
+		{
+			PM_MooringPointComponent point = PM_MooringPointComponent.Cast(child.FindComponent(PM_MooringPointComponent));
+			if (point)
+				return point;
+			child = child.GetSibling();
+		}
+		return null;
+	}
+
+	protected PM_AllBoatAnchorsAction ReviewGroupAction(IEntity body)
+	{
+		ActionsManagerComponent manager = ActionsManagerComponent.Cast(body.FindComponent(ActionsManagerComponent));
+		if (!manager)
+			return null;
+		array<UserActionContext> contexts = {};
+		manager.GetContextList(contexts);
+		foreach (UserActionContext context : contexts)
+		{
+			array<BaseUserAction> actions = {};
+			context.GetActionsList(actions);
+			foreach (BaseUserAction action : actions)
+			{
+				PM_LowerAllAnchorsAction group = PM_LowerAllAnchorsAction.Cast(action);
+				if (group)
+					return group;
+			}
+		}
+		return null;
+	}
+
+	override void EOnFixedFrame(IEntity owner, float timeSlice)
+	{
+		super.EOnFixedFrame(owner, timeSlice);
+		if (Replication.IsClient() || !ReviewOnBoat())
+			return;
+		m_bReviewTarget = true;
+		if (m_sAnchorId != "bow_port" || m_iReviewPhase == 99)
+			return;
+		// The real component sleeps while stowed; this temporary controller must finish its checks.
+		SetEventMask(owner, EntityEvent.FIXEDFRAME);
+		if (System.IsConsoleApp() && !m_bReviewConnectionReady)
+		{
+			if (m_fReviewWaitAge == 0)
+				Print("PM_REVIEW_BOAT WAIT connected player, then 20 s loading grace; startup remains active", LogLevel.NORMAL);
+			m_fReviewWaitAge += timeSlice;
+			PlayerManager players = GetGame().GetPlayerManager();
+			if (!players || players.GetPlayerCount() == 0)
+			{
+				m_fReviewGrace = -1;
+				if (m_fReviewWaitAge > 120)
+				{
+					ReviewCheck(false, "no connected player within 120 s");
+					ReviewFinish();
+				}
+				return;
+			}
+			if (m_fReviewGrace < 0)
+			{
+				m_fReviewGrace = 0;
+				Print("PM_REVIEW_BOAT WAIT player connected, starting 20 s loading grace", LogLevel.NORMAL);
+			}
+			m_fReviewGrace += timeSlice;
+			if (m_fReviewGrace < 20)
+				return;
+			m_bReviewConnectionReady = true;
+			Print("PM_REVIEW_BOAT BEGIN client loading grace complete", LogLevel.NORMAL);
+		}
+		m_fReviewElapsed += timeSlice;
+		if (m_fReviewElapsed > 30)
+		{
+			ReviewCheck(false, string.Format("phase %1 timed out", m_iReviewPhase));
+			ReviewFinish();
+			return;
+		}
+		IEntity body = GetMooringBody();
+		array<PM_BoatAnchorComponent> anchors = {};
+		GetOnBoat(body, anchors);
+		string reason;
+		switch (m_iReviewPhase)
+		{
+			case 0:
+			{
+				if (anchors.Count() != 4)
+					return;
+				foreach (PM_BoatAnchorComponent anchor : anchors)
+				{
+					if (!anchor.IsReady() || !anchor.m_bRopeDataRecorded)
+						return;
+				}
+				foreach (PM_BoatAnchorComponent initial : anchors)
+					ReviewCheck(initial.m_bStartLowered && initial.IsDeployed() && initial.m_iReviewLowerings == 1, "Start Lowered once: " + initial.m_sAnchorId);
+				ReviewCheck(m_aStates.Count() == 1, "one authored deployment point");
+				if (m_aStates.IsEmpty())
+					return;
+				m_ReviewOldState = m_aStates[0];
+				m_vReviewOldAnchor = m_ReviewOldState.m_vAnchor;
+				ReviewNext(1);
+				break;
+			}
+			case 1:
+			{
+				if (m_fReviewElapsed < 1)
+					return;
+				ReviewCheck(m_iReviewLowerings == 1, "startup deployment does not repeat");
+				m_fWeighTime = 1.5;
+				m_fDeployTime = 2;
+				m_fSettleTime = 2;
+				ReviewCheck(BeginOperation(false), "weigh starts");
+				ReviewNext(2);
+				break;
+			}
+			case 2:
+			{
+				if (IsOperating())
+					return;
+				ReviewCheck(m_fReviewElapsed >= 1.35 && !IsDeployed(), "weigh waits for its deadline");
+				ReviewCheck(m_aStates.IsEmpty() && m_aPoints.IsEmpty() && m_aRopeLines.IsEmpty() && m_aRopes.IsEmpty() && !m_bHasWaterReference && m_fSimulatedTime == 0, "weigh clears deployment endpoints, visuals and timing");
+				ReviewNext(3);
+				break;
+			}
+			case 3:
+			{
+				if (m_fReviewElapsed < 1)
+					return;
+				ReviewCheck(!IsDeployed() && m_iReviewLowerings == 1, "Start Lowered does not override a completed weigh");
+				vector local[4];
+				owner.GetLocalTransform(local);
+				local[3] = local[3] + Vector(10, 0, 0);
+				owner.SetLocalTransform(local);
+				ReviewCheck(BeginOperation(true), "redeploy starts after moving assembly");
+				ReviewNext(4);
+				break;
+			}
+			case 4:
+			{
+				if (IsDeployed() && m_fReviewElapsed < 1.8)
+					m_bReviewEarlyDeploy = true;
+				if (m_bRopeDataRecorded && m_fReviewElapsed < 3.8)
+					m_bReviewEarlyCapture = true;
+				if (IsOperating() || !m_bRopeDataRecorded || m_aStates.IsEmpty())
+					return;
+				ReviewCheck(!m_bReviewEarlyDeploy && !m_bReviewEarlyCapture && m_fSimulatedTime >= 2, "redeploy waits for winch then a fresh settle interval");
+				ReviewCheck(m_iReviewLowerings == 2 && m_aStates[0] != m_ReviewOldState && vector.Distance(m_aStates[0].m_vAnchor, m_vReviewOldAnchor) > 1, "redeploy allocates fresh state and world endpoint");
+				ReviewCheck(WeighAnchor(), "direct retrieval before fitting checks");
+				PM_BoatAnchorComponent busy = FindOnBoat(body, "bow_starboard");
+				ReviewCheck(busy != null, "busy assembly fixture exists");
+				if (!busy)
+					return;
+				busy.m_fCommandHoldTime = 5.5;
+				busy.m_fWeighTime = 20;
+				ReviewCheck(busy.BeginOperation(false), "long-hold assembly made unavailable by active weigh");
+				PM_AllBoatAnchorsAction group = ReviewGroupAction(body);
+				ReviewCheck(group != null, "registered whole-boat action exists");
+				if (group)
+				{
+					// A safe non-null stand-in; this only checks script hold calculation, not user eligibility.
+					group.OnActionStart(body);
+					ReviewCheck(Math.AbsFloat(group.ReviewHoldTime() - 5.5) < 0.001 && Math.AbsFloat(group.GetActionProgressScript(0, 5.5) - group.GetActionDuration()) < 0.001, "whole-boat hold includes the unavailable authored assembly");
+				}
+				PM_MooringPointComponent fitting = ReviewPoint();
+				ReviewCheck(fitting != null && fitting.CanDismantle(), "healthy fitting fixture exists");
+				if (!fitting)
+					return;
+				fitting.Dismantle();
+				ReviewCheck(fitting.IsDestroyed() && !CanLower(reason) && !BeginOperation(true), "destroyed fitting blocks lowering");
+				fitting.ResetDestroyed();
+				ReviewCheck(!fitting.IsDestroyed() && !fitting.IsResetting() && CanLower(reason), "stowed fitting reset restores lowering availability");
+				ReviewCheck(BeginOperation(true), "lower starts after fitting reset");
+				ReviewNext(5);
+				break;
+			}
+			case 5:
+			{
+				if (IsOperating() || !m_bRopeDataRecorded)
+					return;
+				PM_BoatAnchorComponent busyDelete = FindOnBoat(body, "bow_starboard");
+				PM_BoatAnchorComponent deployedDelete = FindOnBoat(body, "stern_starboard");
+				ReviewCheck(busyDelete && busyDelete.IsOperating() && busyDelete.IsDeployed(), "delete fixture is busy and deployed");
+				ReviewCheck(deployedDelete && deployedDelete.IsDeployed(), "second delete fixture is deployed");
+				if (busyDelete)
+					SCR_EntityHelper.DeleteEntityAndChildren(busyDelete.GetOwner());
+				if (deployedDelete)
+					SCR_EntityHelper.DeleteEntityAndChildren(deployedDelete.GetOwner());
+				ReviewNext(6);
+				break;
+			}
+			case 6:
+			{
+				ReviewCheck(anchors.Count() == 2 && !FindOnBoat(body, "bow_starboard") && !FindOnBoat(body, "stern_starboard"), "deleted assemblies no longer enumerate on the surviving boat");
+				ReviewCheck(IsDeployed() && !IsOperating() && m_bRopeDataRecorded && m_iReviewLowerings == 3, "surviving assembly remains deployed and ready");
+				ReviewFinish();
+				break;
+			}
+		}
+	}
+
+	override void EOnFrame(IEntity owner, float timeSlice)
+	{
+		super.EOnFrame(owner, timeSlice);
+		if (!Replication.IsClient() || !ReviewOnBoat())
+			return;
+		m_bReviewTarget = true;
+		// Capture while children exist; their OnDelete may precede the assembly's.
+		IEntity child = owner.GetChildren();
+		while (child)
+		{
+			PM_AnchorPresentationComponent presentation = PM_AnchorPresentationComponent.Cast(child.FindComponent(PM_AnchorPresentationComponent));
+			if (presentation && presentation.ReviewCollectVisuals(m_aReviewVisuals) && !m_bReviewSawAnimatedVisuals)
+			{
+				m_bReviewSawAnimatedVisuals = true;
+				Print("PM_REVIEW_BOAT CLIENT_VISUALS id=" + m_sAnchorId + " model=1 cable=1", LogLevel.NORMAL);
+			}
+			child = child.GetSibling();
+		}
+		PM_BoatReviewState.s_iClientSeen = PM_BoatReviewState.s_iClientSeen | PM_BoatReviewState.Bit(m_sAnchorId);
+		if (m_sAnchorId == "bow_port" && IsDeployed() && m_iDeploymentRevision >= 2 && !m_aRopeLines.IsEmpty())
+			PM_BoatReviewState.s_bBowPortData = true;
+		ReviewResultChanged();
+		m_fReviewClientElapsed += timeSlice;
+		if (m_fReviewClientElapsed > 90)
+			return;
+		SetEventMask(owner, EntityEvent.FRAME);
+		if (m_iReviewSeenRevision == m_iDeploymentRevision && m_iReviewSeenOperation == m_eOperation)
+			return;
+		m_iReviewSeenRevision = m_iDeploymentRevision;
+		m_iReviewSeenOperation = m_eOperation;
+		Print(string.Format("PM_REVIEW_BOAT CLIENT id=%1 ready=%2 deployed=%3 operation=%4 revision=%5 rows=%6 ropes=%7", m_sAnchorId, IsReady(), IsDeployed(), m_eOperation, m_iDeploymentRevision, m_aRopeLines.Count() / ROPE_STRIDE, m_aRopes.Count()), LogLevel.NORMAL);
+	}
+
+	override void OnDelete(IEntity owner)
+	{
+		array<IEntity> visuals = m_aReviewVisuals;
+		bool hadLegacyRope;
+		if (m_bReviewTarget)
+		{
+			foreach (PM_MooringRope rope : m_aRopes)
+			{
+				if (rope.m_Anchor)
+				{
+					visuals.Insert(rope.m_Anchor);
+					hadLegacyRope = true;
+				}
+			}
+		}
+		super.OnDelete(owner);
+		if (!m_bReviewTarget)
+			return;
+		bool deletedFixture = m_sAnchorId == "bow_starboard" || m_sAnchorId == "stern_starboard";
+		bool clean = !Replication.IsClient() || !deletedFixture || hadLegacyRope;
+		if (Replication.IsClient() && deletedFixture && UsesAnimatedAnchorVisuals())
+			clean = m_bReviewSawAnimatedVisuals;
+		foreach (PM_MooringRope cleared : m_aRopes)
+			clean = clean && !cleared.m_Anchor && !cleared.m_Rope;
+		foreach (PM_MooringLineState state : m_aStates)
+			clean = clean && !state.m_Pin;
+		if (Replication.IsClient())
+			GetGame().GetCallqueue().CallLater(PM_BoatReviewState.CheckDelete, 1000, false, m_sAnchorId, true, clean, visuals);
+		else
+			PM_BoatReviewState.CheckDelete(m_sAnchorId, false, clean, visuals);
+	}
+}

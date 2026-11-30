@@ -1,0 +1,8 @@
+GenericEntity : "{8E766E8C99D74BA4}Prefabs/Mooring/PM_MooringAnchor_PadEye.et" {
+ ID "CE4B6136B51740FB"
+ components {
+  PM_MooringAnchorComponent "{9FD53478B62ECF0A}" {
+   m_sSpawnPair "MS_Pils_PortOuter_05"
+  }
+ }
+}

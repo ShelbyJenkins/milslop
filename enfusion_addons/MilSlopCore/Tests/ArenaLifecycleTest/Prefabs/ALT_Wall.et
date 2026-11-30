@@ -1,0 +1,8 @@
+GenericEntity : "{A3A7C365E845B1B6}PrefabsEditable/Auto/Props/Military/Sandbags/E_Sandbag_01_long_high_burlap.et" {
+ ID "57B29ED36FC04A18"
+ components {
+  SCR_EditableEntityComponent "{5D6CFDF2BFA5824B}" {
+   m_Flags 1
+  }
+ }
+}

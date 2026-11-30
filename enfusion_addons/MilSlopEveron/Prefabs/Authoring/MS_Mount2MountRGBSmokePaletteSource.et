@@ -1,0 +1,13 @@
+// Generator opt-in for Mount2Mount's RGB smoke palette. This entity is
+// authoring-only and is never spawned.
+TW_ChromaticSmokeEmitterEntity {
+ components {
+  Hierarchy "{6AC0C345170F8E5B}" {
+  }
+  TW_ChromaticSmokeEmitterComponent "{6AC0C345170F8E5C}" {
+   m_bEnabled 0
+   m_bEmitOnStart 0
+   m_rReferenceParticleEffect "{BBE9DCFF35DC0C55}Particles/Arenas/Mount2Mount/MS_Mount2MountRGBSmoke_Master.ptc"
+  }
+ }
+}

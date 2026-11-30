@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{B4F45051A2424601}Configs/Weather/MS_VanillaCloudy.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

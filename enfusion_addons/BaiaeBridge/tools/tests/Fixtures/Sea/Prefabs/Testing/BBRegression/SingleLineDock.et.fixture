@@ -1,0 +1,8 @@
+GenericEntity : "{4872D8CF4AD0BC6C}Prefabs/Props/BB_FloatingDock.et" {
+ ID "D74E0E8147BAC306"
+ components {
+  BB_SingleLineComponent "{38CC42AA9A852525}" {
+   m_vKeptMount 8.1 1.85 21.199
+  }
+ }
+}

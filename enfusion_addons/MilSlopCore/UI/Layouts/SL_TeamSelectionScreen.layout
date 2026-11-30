@@ -1,0 +1,149 @@
+// Optional Salt Line authoritative logical-team assignment overlay.
+FrameWidgetClass "{7A38C36E24A04142}" {
+ Name "SL_TeamSelectionRoot"
+ "Ignore Cursor" 0
+ {
+  ImageWidgetClass "{8CE3E9B3D88E45F8}" {
+   Name "DimBackground"
+   Slot FrameWidgetSlot "{3B1E5CFEDC4B4174}" {
+    Anchor 0 0 1 1
+   }
+   Color 0.004 0.008 0.012 0.86
+  }
+  SizeLayoutWidgetClass "{27D0784EED3C43D4}" {
+   Name "PanelSize"
+   Slot FrameWidgetSlot "{8E6E54F310C54AF1}" {
+    Anchor 0.5 0.5 0.5 0.5
+    Alignment 0.5 0.5
+    SizeToContent 1
+   }
+   AllowWidthOverride 1
+   WidthOverride 900
+   AllowHeightOverride 1
+   HeightOverride 700
+   {
+    OverlayWidgetClass "{8C16B2C559F84CA6}" {
+     Name "Panel"
+     Slot AlignableSlot "{DA81A0AC34BF4EBA}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     {
+      ImageWidgetClass "{40143700491C4976}" {
+       Name "PanelBackground"
+       Slot OverlayWidgetSlot "{E7A73DD4610B4DD2}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+       }
+       Color 0.018 0.027 0.035 0.98
+      }
+      PanelWidgetClass "{49E2C08BDB37450A}" {
+       Name "PanelBorder"
+       Slot OverlayWidgetSlot "{9DAD4E04E55E43C4}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+       }
+       Color 0.74 0.52 0.19 1
+       style outline_2px
+      }
+      VerticalLayoutWidgetClass "{64E5F35CB2054026}" {
+       Name "Content"
+       Slot OverlayWidgetSlot "{E5708418A71447B2}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+        Padding 42 34 42 34
+       }
+       {
+        TextWidgetClass "{B5404763000D40C9}" {
+         Name "Title"
+         Slot LayoutSlot "{1D2A73219C634A34}" {
+          HorizontalAlign 3
+         }
+        Text "Choose a team"
+         "Font Size" 42
+         Color 0.95 0.95 0.92 1
+         FontProperties FontProperties "{96068299353144E8}" {
+          Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+         }
+        }
+        TextWidgetClass "{9F9E568FB4DA4ABC}" {
+         Name "Instructions"
+         Slot LayoutSlot "{E4D21711FF9F4E17}" {
+          HorizontalAlign 3
+          Padding 0 4 0 12
+         }
+         Text "Select an available team or use Auto-assign."
+         "Font Size" 22
+         Color 0.75 0.78 0.8 1
+         FontProperties FontProperties "{9F499D318AA54858}" {
+          Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+         }
+        }
+        VerticalLayoutWidgetClass "{9517DB51B76249C8}" {
+         Name "TeamList"
+         Slot LayoutSlot "{0B93C57351F944CB}" {
+          HorizontalAlign 3
+          SizeMode Fill
+          Padding 0 0 0 12
+         }
+        }
+        ButtonWidgetClass "{0F45174A7FBC46D4}" {
+         Name "AutoAssignButton"
+         Slot LayoutSlot "{1975B0828E744254}" {
+          HorizontalAlign 3
+          Padding 0 0 0 8
+         }
+         Color 0.13 0.18 0.22 1
+         style blank
+         {
+          SizeLayoutWidgetClass "{7FB8758781FA4A16}" {
+           Name "AutoAssignSize"
+           Slot ButtonWidgetSlot "{1169B65DB7D949DA}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           AllowWidthOverride 1
+           WidthOverride 820
+           AllowHeightOverride 1
+           HeightOverride 58
+           {
+            TextWidgetClass "{963A413B7A47420D}" {
+             Name "AutoAssignText"
+             Slot AlignableSlot "{012CDE69AB044637}" {
+              HorizontalAlign 3
+              VerticalAlign 3
+             }
+             Text "AUTO-ASSIGN"
+             "Font Size" 26
+             "Horizontal Alignment" Center
+             "Vertical Alignment" Center
+             Color 0.95 0.95 0.92 1
+             FontProperties FontProperties "{D30792479D1B4FDA}" {
+              Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+             }
+           }
+          }
+         }
+        }
+        }
+        TextWidgetClass "{6FE22038883C493C}" {
+         Name "StatusText"
+         Slot LayoutSlot "{354F8B6205084FF7}" {
+          HorizontalAlign 3
+          Padding 0 2 0 8
+         }
+         Text "Select a team."
+         "Font Size" 18
+         "Horizontal Alignment" Center
+         Color 0.68 0.72 0.74 1
+         FontProperties FontProperties "{A100D53F2C0A409F}" {
+          Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+         }
+        }
+       }
+     }
+    }
+   }
+  }
+ }
+}

@@ -402,8 +402,6 @@ class TW_StaticSmokePaletteCatalog
 		);
 		if (!loadedDefinition)
 		{
-			PrintFormat("TW_STATIC_PALETTE event=load_failed resource=%1 reason=%2",
-				m_rDefinitionResource, reason, level: LogLevel.ERROR);
 			m_bCatalogBuilding = false;
 			m_bCatalogAttempted = true;
 			return false;

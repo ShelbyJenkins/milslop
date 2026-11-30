@@ -1,0 +1,53 @@
+// Existing FIA character, equipment and role; only faction identity and
+// random-variant routing and shared uniform tint belong to Survivors.
+SCR_ChimeraCharacter : "{8515E8BD26A5D5F8}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_Randomized.et" {
+ ID "9118B45EF3FD90AF"
+ components {
+  MS_UniformTintComponent "{E7D14880B0A72002}" {
+   m_Tint MS_UniformTintSettings "{E7D14880B0A72003}" : "{E7D14880B0A72001}Configs/Factions/MS_Survivors_UniformTint.conf" {
+   }
+  }
+  SCR_CharacterFactionAffiliationComponent "{555C98D1CD949F3E}" {
+   "faction affiliation" "SURVIVORS"
+  }
+  SCR_EditableCharacterComponent "{520EA1D2F659C85C}" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    m_sFaction "SURVIVORS"
+    m_aAuthoredLabels {
+     TRAIT_RANDOMIZED GROUPSIZE_SMALL ENTITYTYPE_CHARACTER
+    }
+   }
+   m_VariantData SCR_EditableEntityVariantData "{60F6DBAA196151FD}" {
+    m_aVariants {
+     SCR_EditableEntityVariant "{60F6DBAA18241624}" {
+      m_sVariantPrefab "{3DF81313E5B89ADA}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_Rifleman.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBAA18193D3E}" {
+      m_sVariantPrefab "{8B015EA6D040FEA8}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_Medic.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBAA180B438E}" {
+      m_sVariantPrefab "{3F76252C416BE094}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_Scout.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBAA18FE69E3}" {
+      m_sVariantPrefab "{31CEF3344390884C}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_MG.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBAA18EEDF36}" {
+      m_sVariantPrefab "{848B8C0715D505F4}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_Sharpshooter.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBAA18C30F94}" {
+      m_sVariantPrefab "{BD5000938E442D63}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_RTO.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBAA2FD1F6C0}" {
+      m_sVariantPrefab "{147DBF9FF8D83C5B}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_AMG.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBAA2D63151A}" {
+      m_sVariantPrefab "{ECD1754BEBC3E018}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_AAT.et"
+     }
+     SCR_EditableEntityVariant "{60F6DBAA578EAA17}" {
+      m_sVariantPrefab "{7234BDE54D94E327}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_AT.et"
+     }
+    }
+   }
+  }
+ }
+}

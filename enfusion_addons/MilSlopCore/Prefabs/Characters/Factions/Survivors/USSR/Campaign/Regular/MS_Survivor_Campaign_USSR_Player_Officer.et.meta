@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{442822AD1EC0D3ED}Prefabs/Characters/Factions/Survivors/USSR/Campaign/Regular/MS_Survivor_Campaign_USSR_Player_Officer.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

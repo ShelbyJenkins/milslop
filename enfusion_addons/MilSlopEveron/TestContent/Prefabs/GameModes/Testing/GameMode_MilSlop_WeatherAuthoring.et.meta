@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{E4A57E579A7D4491}Prefabs/GameModes/Testing/GameMode_MilSlop_WeatherAuthoring.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

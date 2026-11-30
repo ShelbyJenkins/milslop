@@ -1,0 +1,8 @@
+GenericEntity {
+ components {
+  Hierarchy "{3D11AFB1CBC1C3E6}" {
+  }
+  MS_RaceFinishSmokeModifierComponent "{C7FE949529B35F14}" {
+  }
+ }
+}

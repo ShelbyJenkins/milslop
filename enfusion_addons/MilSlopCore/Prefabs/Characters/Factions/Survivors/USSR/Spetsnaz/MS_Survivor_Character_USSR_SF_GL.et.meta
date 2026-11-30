@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{7FA6098FD1F1EEEC}Prefabs/Characters/Factions/Survivors/USSR/Spetsnaz/MS_Survivor_Character_USSR_SF_GL.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

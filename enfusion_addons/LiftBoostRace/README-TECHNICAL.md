@@ -3,9 +3,8 @@
 Reusable wheel lift and boost components for wheeled vehicles. Includes the
 S105 Sirocco and depends only on Arma Reforger.
 
-In a standalone checkout, add the appropriate project in Workbench and open
-its test world in the World Editor. The launchers mentioned below live in
-Mil Slop under `EnfusionMods/tools/LiftBoostRace`.
+Launch the project and its test worlds from [tools](tools). The rally benchmark
+launchers live in [TestContent/tools](TestContent/tools).
 
 ## Wheel lift
 
@@ -33,7 +32,7 @@ boost resumes at full charge. A fresh press can use partial charge.
 
 Depend on `LiftBoostRaceTestContent` for benchmark worlds. On the flat MP test
 terrain, add one `LBR_DriftBenchComponent` and set **Car** to the entity name of
-a placed boost car. Workbench Play and the shared `Run-Bench.ps1` runner
+a placed boost car. Workbench Play and the shared [benchmark runner](tools/Run-Bench.ps1)
 drive the same five manoeuvres with a local player. A valid scorecard requires
 at least 50 FPS on average. See the [Kozan drift bench](../KozanGT3000Drift/TestContent/Worlds/Testing/MS_SportsCoupeDriftBench/README.md).
 

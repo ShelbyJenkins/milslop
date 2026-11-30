@@ -1,0 +1,216 @@
+{
+  "note": "Published seakeeping and manoeuvring reference numbers shared by every boat, each group with its source. estimate_real_ship.py reads the sea states and the IMO manoeuvring ceilings.",
+  "sea_states": {
+    "source": "USNA EN400, chapter 8, Table 8.1, NATO sea state numeral table for the open ocean North Atlantic",
+    "url": "https://www.usna.edu/NAOE/_files/documents/Courses/EN400/02.08%20Chapter%208.pdf",
+    "note": "hs_ft, wind_kn, probability_percent and the modal periods are the table's. hs_m and hs_mean_m are hs_ft at 0.3048 m per foot, to two decimals. hs_band_m is the metric rounding of hs_m that the sea_states of boat configs use; it equals the height bands of the WMO sea-state code, an attribution that is not the table's. The table's first row covers sea states 0 and 1, and its last row, above 8, is open-ended with a probability under 0.05 percent. A null bound is open.",
+    "states": [
+      {
+        "state": 1,
+        "label": "0-1",
+        "hs_ft": [0, 0.3],
+        "hs_mean_ft": 0.2,
+        "hs_m": [0, 0.09],
+        "hs_mean_m": 0.06,
+        "hs_band_m": [0, 0.1],
+        "wind_kn": [0, 6],
+        "wind_mean_kn": 3,
+        "probability_percent": 0,
+        "modal_period_s": null,
+        "modal_period_most_probable_s": null
+      },
+      {
+        "state": 2,
+        "label": "2",
+        "hs_ft": [0.3, 1.5],
+        "hs_mean_ft": 1.0,
+        "hs_m": [0.09, 0.46],
+        "hs_mean_m": 0.3,
+        "hs_band_m": [0.1, 0.5],
+        "wind_kn": [7, 10],
+        "wind_mean_kn": 8.5,
+        "probability_percent": 7.2,
+        "modal_period_s": [3.3, 12.8],
+        "modal_period_most_probable_s": 7.5
+      },
+      {
+        "state": 3,
+        "label": "3",
+        "hs_ft": [1.5, 4],
+        "hs_mean_ft": 2.9,
+        "hs_m": [0.46, 1.22],
+        "hs_mean_m": 0.88,
+        "hs_band_m": [0.5, 1.25],
+        "wind_kn": [11, 16],
+        "wind_mean_kn": 13.5,
+        "probability_percent": 22.4,
+        "modal_period_s": [5.0, 14.8],
+        "modal_period_most_probable_s": 7.5
+      },
+      {
+        "state": 4,
+        "label": "4",
+        "hs_ft": [4, 8],
+        "hs_mean_ft": 6.2,
+        "hs_m": [1.22, 2.44],
+        "hs_mean_m": 1.89,
+        "hs_band_m": [1.25, 2.5],
+        "wind_kn": [17, 21],
+        "wind_mean_kn": 19,
+        "probability_percent": 28.7,
+        "modal_period_s": [6.1, 15.2],
+        "modal_period_most_probable_s": 8.8
+      },
+      {
+        "state": 5,
+        "label": "5",
+        "hs_ft": [8, 13],
+        "hs_mean_ft": 10.7,
+        "hs_m": [2.44, 3.96],
+        "hs_mean_m": 3.26,
+        "hs_band_m": [2.5, 4],
+        "wind_kn": [22, 27],
+        "wind_mean_kn": 24.5,
+        "probability_percent": 15.5,
+        "modal_period_s": [8.3, 15.5],
+        "modal_period_most_probable_s": 9.7
+      },
+      {
+        "state": 6,
+        "label": "6",
+        "hs_ft": [13, 20],
+        "hs_mean_ft": 16.4,
+        "hs_m": [3.96, 6.1],
+        "hs_mean_m": 5.0,
+        "hs_band_m": [4, 6],
+        "wind_kn": [28, 47],
+        "wind_mean_kn": 37.5,
+        "probability_percent": 18.7,
+        "modal_period_s": [9.8, 16.2],
+        "modal_period_most_probable_s": 12.4
+      },
+      {
+        "state": 7,
+        "label": "7",
+        "hs_ft": [20, 30],
+        "hs_mean_ft": 24.6,
+        "hs_m": [6.1, 9.14],
+        "hs_mean_m": 7.5,
+        "hs_band_m": [6, 9],
+        "wind_kn": [48, 55],
+        "wind_mean_kn": 51.5,
+        "probability_percent": 6.1,
+        "modal_period_s": [11.8, 18.5],
+        "modal_period_most_probable_s": 15.0
+      },
+      {
+        "state": 8,
+        "label": "8",
+        "hs_ft": [30, 45],
+        "hs_mean_ft": 37.7,
+        "hs_m": [9.14, 13.72],
+        "hs_mean_m": 11.49,
+        "hs_band_m": [9, 14],
+        "wind_kn": [56, 63],
+        "wind_mean_kn": 59.5,
+        "probability_percent": 1.2,
+        "modal_period_s": [14.2, 18.6],
+        "modal_period_most_probable_s": 16.4
+      },
+      {
+        "state": 9,
+        "label": ">8",
+        "hs_ft": [45, null],
+        "hs_mean_ft": null,
+        "hs_m": [13.72, null],
+        "hs_mean_m": null,
+        "hs_band_m": [14, null],
+        "wind_kn": [63, null],
+        "wind_mean_kn": null,
+        "probability_percent": null,
+        "modal_period_s": [15.7, 23.7],
+        "modal_period_most_probable_s": 20.0
+      }
+    ]
+  },
+  "stanag_4154": {
+    "source": "Grigoropoulos, On the Seakeeping Operability of Naval Ships, Nausivios Chora 2010 (Hellenic Naval Academy, paper NCH-2010-C8), Table 1, tabulating NATO STANAG 4154 edition 3 (2000)",
+    "url": "https://nausivios.snd.edu.gr/docs/c8_2010.pdf",
+    "applies_to": "A monohull frigate or corvette in helicopter operations.",
+    "note": "RMS values are of the motion over a sea block. Deck wetness and slamming are counted at the worst station in the bow region, propeller emergence at a quarter of the propeller diameter.",
+    "helicopter_recovery": {
+      "platform_vertical_velocity_rms_m_s": 2.0
+    },
+    "hull": {
+      "bow_deck_wetness_per_hour": 30,
+      "bow_slamming_per_hour": 20,
+      "propeller_emergence_per_hour": 90
+    },
+    "personnel_default": {
+      "pitch_rms_deg": 1.5,
+      "roll_rms_deg": 4.0,
+      "bridge_vertical_acceleration_rms_g": 0.2,
+      "bridge_lateral_acceleration_rms_g": 0.1,
+      "flight_deck_relative_wind_mean_kn": 35
+    },
+    "personnel_recommended": {
+      "motion_sickness_incidence_percent_in_4_h": 20,
+      "motion_induced_interruptions_per_min": 1,
+      "bridge_lateral_acceleration_rms_g": 0.1,
+      "weather_deck_relative_wind_mean_kn": 35
+    }
+  },
+  "helideck_limits": {
+    "source": "Tadros, Langlois and LaRosa, Ship Flight Deck Motion Parameters for Ensuring Safety of Helicopter Operation, Indal Technologies, 7 February 2003",
+    "url": "https://electro-mechanicalsystems.curtisswright.com/sites/default/files/indal/capabilities/modeling-simulation/suggested-downloads/14Ship-Flight-Deck-Motion-Parameters-Safety-Helicopter-white-paper.pdf",
+    "applies_to": "A frigate-sized ship and a moderate weight helicopter with a helicopter securing system.",
+    "note": "Angles are the ship's instantaneous roll and pitch. Launch and recovery wait for a quiescent period under both limits; straightening and traversing are allowed up to sea state 5 under their limits; beyond the lashing angles the helicopter is lashed.",
+    "launch_and_recovery": {
+      "roll_deg": 8,
+      "pitch_deg": 3
+    },
+    "straightening": {
+      "roll_deg": 20,
+      "pitch_deg": 4,
+      "max_sea_state": 5
+    },
+    "traversing": {
+      "roll_deg": 25,
+      "pitch_deg": 6,
+      "max_sea_state": 5
+    },
+    "lashed_beyond": {
+      "roll_deg": 31,
+      "pitch_deg": 9
+    }
+  },
+  "msc_137": {
+    "source": "IMO resolution MSC.137(76), Standards for ship manoeuvrability, adopted 4 December 2002, paragraphs 3 and 5.3",
+    "url": "https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MSCResolutions/MSC.137(76).pdf",
+    "applies_to": "Ships of every rudder and propulsion type of 100 m in length and over, and chemical tankers and gas carriers of any length; not high-speed craft.",
+    "note": "L is the ship's length and V the test speed, at least 90 percent of the speed at 85 percent of the maximum engine output. The zig-zag overshoot limits depend on L/V in seconds: the lower fixed limit below 10 s, base plus per_l_over_v times L/V from 10 s to 30 s, and the upper fixed limit from 30 s. The Administration may accept a track reach of up to 20 lengths where large displacement makes 15 impracticable, and comparative steering angles for non-conventional steering.",
+    "min_length_m": 100,
+    "test_speed_fraction": 0.9,
+    "test_power_fraction": 0.85,
+    "advance_max_lengths": 4.5,
+    "tactical_diameter_max_lengths": 5,
+    "initial_turning_max_lengths": 2.5,
+    "initial_turning_rudder_deg": 10,
+    "initial_turning_heading_change_deg": 10,
+    "zigzag_10_first_overshoot_deg": {
+      "below_10_s": 10,
+      "base": 5,
+      "per_l_over_v": 0.5,
+      "from_30_s": 20
+    },
+    "zigzag_10_second_overshoot_deg": {
+      "below_10_s": 25,
+      "base": 17.5,
+      "per_l_over_v": 0.75,
+      "from_30_s": 40
+    },
+    "zigzag_20_first_overshoot_deg": 25,
+    "stopping_track_reach_max_lengths": 15,
+    "stopping_track_reach_large_ship_max_lengths": 20
+  }
+}

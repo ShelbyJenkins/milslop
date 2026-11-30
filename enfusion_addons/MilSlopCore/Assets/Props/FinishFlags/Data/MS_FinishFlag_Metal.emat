@@ -1,0 +1,19 @@
+MatPBRBasic {
+ SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+ Color 0.075 0.08 0.085 1
+ BCRMap "{884C38B4DD0DD84A}Assets/_SharedData/Metal/ST_Metal_Worn_01_BCR.edds"
+ NMOMap "{B0948326047A8AD4}Assets/_SharedData/Metal/ST_Metal_Worn_01_NMO.edds"
+ MetalnessScale 0.65
+ RoughnessScale 1.35
+ NormalPower 0.65
+ DirtOpacity 0.55
+ DirtLayerSharpness 0.4
+ DirtColor 0.15 0.095 0.055 1
+ DirtRoughness 1.7
+ DirtBCRMap "{D9F47D76A9247FD3}Assets/_SharedData/Metal/ST_Metal_Rust_01_BCR.edds"
+ DirtMaskMap "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
+ DirtUVTransform MatUVTransform "{6A51987D3C29E490}" {
+  TilingU 0.5
+  TilingV 0.5
+ }
+}

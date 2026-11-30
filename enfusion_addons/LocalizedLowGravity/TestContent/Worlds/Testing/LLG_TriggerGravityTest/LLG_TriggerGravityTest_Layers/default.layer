@@ -1,0 +1,140 @@
+SCR_BaseGameMode LLG_TestGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ coords 128 2 128
+}
+SCR_FactionManager LLG_TestFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 128
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+$grp GenericEntity {
+ LLG_TriggerLifecycleDriver {
+  components {
+   LLG_TriggerLifecycleProbeComponent "{EA014E25D50A4D9B}" {
+   }
+  }
+  coords 128 1 128
+ }
+ LLG_TriggerAttachmentHolder {
+  coords 64 20 64
+ }
+}
+SCR_SpawnPoint LLG_TestSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 104 1 128
+ angles 0 90 0
+}
+$grp GenericEntity : "{54F5C45FE872483A}Prefabs/LLG_LowGravityVolume.et" {
+ LLG_PlayerTriggerZone {
+  components {
+   LLG_LowGravityVolumeComponent "{42682075BFF34D07}" {
+    m_fRadius 20
+    m_fGravityMultiplier 0.2
+    m_fGravityVariation 0.05
+    m_fWindCoupling 0
+   }
+  }
+  coords 128 8 128
+ }
+ LLG_TriggerLifecycleZone {
+  components {
+   LLG_LowGravityVolumeComponent "{42682075BFF34D07}" {
+    m_fRadius 12
+    m_fGravityMultiplier 0
+    m_fGravityVariation 0
+    m_fWindCoupling 0
+   }
+  }
+  coords 64 20 64
+ }
+ LLG_TriggerOverlapA {
+  components {
+   LLG_LowGravityVolumeComponent "{42682075BFF34D07}" {
+    m_fRadius 20
+    m_fGravityMultiplier 0.2
+    m_fGravityVariation 0
+    m_fWindCoupling 0
+   }
+  }
+  coords 128 20 192
+ }
+ LLG_TriggerOverlapB {
+  components {
+   LLG_LowGravityVolumeComponent "{42682075BFF34D07}" {
+    m_fRadius 20
+    m_fGravityMultiplier 0.2
+    m_fGravityVariation 0
+    m_fWindCoupling 0
+    m_bDrawDebugSphere 0
+   }
+  }
+  coords 128 20 192
+ }
+}
+Vehicle LLG_PlayerHuey : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
+ coords 94 1 145
+ angles 0 90 0
+}
+$grp GenericEntity : "{7C390ADF827D4CC5}Prefabs/Testing/LLG_DynamicCrate.et" {
+ LLG_TriggerPlayableCrate {
+  coords 128 12 128
+ }
+ LLG_TriggerStationaryBody {
+  components {
+   LLG_TriggerGravityProbeComponent "{973FCDA51C26465B}" {
+   }
+  }
+  coords 64 24 62
+ }
+ LLG_TriggerExitingBody {
+  components {
+   LLG_TriggerGravityProbeComponent "{D0DB29F0DC0A4F12}" {
+    m_Velocity 4 0 0
+   }
+  }
+  coords 64 26 64
+ }
+ LLG_TriggerEnteringBody {
+  components {
+   LLG_TriggerGravityProbeComponent "{D8169A77A2434E74}" {
+    m_Velocity 8 0 0
+   }
+  }
+  coords 46 32 64
+ }
+ LLG_TriggerNativeControl {
+  components {
+   LLG_TriggerGravityProbeComponent "{B1D2E1B6C8074299}" {
+   }
+  }
+  coords 64 26 90
+ }
+ LLG_TriggerOverlapBody {
+  components {
+   LLG_TriggerGravityProbeComponent "{8D4D3BFE9A5A4104}" {
+   }
+  }
+  coords 128 26 192
+ }
+}
+Vehicle S105_darkblue1 : "{9C3269FB43F989A3}Prefabs/Vehicles/Wheeled/S105/S105_darkblue.et" {
+ coords 155.88 1 215.291
+}
+SCR_LoadoutManager LLG_TestLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}
+$grp Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
+ LLG_PlayerJeep {
+  coords 101 1 121
+  angles 0 90 0
+ }
+ LLG_TriggerVehicle {
+  components {
+   LLG_TriggerGravityProbeComponent "{396C642541DB4EF8}" {
+    m_Velocity 3 0 0
+   }
+  }
+  coords 132 24 192
+ }
+}

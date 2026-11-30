@@ -19,14 +19,12 @@ class NS_CurrentNetworkTrialComponent : ScriptComponent
 	protected float m_fPhaseStart;
 	protected float m_fOnStartX;
 	protected float m_fClientOnStartX;
-	protected float m_fNextClientLog;
 	protected float m_fClientOnDX;
 	protected float m_fClientReverseDX;
 	protected int m_iImpulsesAtPhase;
 	protected int m_iRemotePlayerId = -1;
 	protected bool m_bClientSawCurrent;
 	protected bool m_bClientSawOff;
-	protected bool m_bClientReadyLogged;
 	protected bool m_bFinished;
 	protected float m_fNextSyncSample;
 	protected float m_fMaximumSyncError;
@@ -52,7 +50,6 @@ class NS_CurrentNetworkTrialComponent : ScriptComponent
 		if (!NS_TrialUtils.Begin(this, owner, false))
 			return;
 		m_bShots = Replication.IsClient() && NS_TestSettings.Get().m_bNetworkShots;
-		Print(string.Format("NS_NET event=world_ready client=%1", Replication.IsClient()), LogLevel.DEBUG);
 		if (Replication.IsClient() && m_iNetworkRevision > 0)
 			OnPhaseReplicated();
 	}
@@ -137,7 +134,6 @@ class NS_CurrentNetworkTrialComponent : ScriptComponent
 				ChimeraWorld world = ChimeraWorld.CastFrom(owner.GetWorld());
 				if (world && world.GetTimeAndWeatherManager())
 					world.GetTimeAndWeatherManager().SetWindSpeedOverride(true, 0);
-				Print(string.Format("NS_NET event=player_ready owner=%1 proxy=%2 wet=%3", m_TargetRpl.IsOwner(), m_TargetRpl.IsProxy(), m_Buoyancy.IsInWater()), LogLevel.DEBUG);
 				return;
 			}
 			if (now - m_fPlayerReadyAt < 2)
@@ -212,20 +208,15 @@ class NS_CurrentNetworkTrialComponent : ScriptComponent
 		m_iImpulsesAtPhase = m_Current.GetAppliedImpulseCount();
 		m_iNetworkRevision++;
 		Replication.BumpMe();
-		Print(string.Format("NS_NET event=phase phase=%1 x=%2 current=%3 impulses=%4", phase, m_fOnStartX, TrialCurrentSpeed(), m_iImpulsesAtPhase), LogLevel.DEBUG);
 	}
 
 	protected void OnPhaseReplicated()
 	{
 		if (!Replication.IsClient() || m_iNetworkRevision <= 0)
 			return;
-		float current = -1;
-		float x = -1;
-		if (m_Current)
-			current = TrialCurrentSpeed();
 		if (m_Target)
 		{
-			x = m_Target.GetOrigin()[0];
+			float x = m_Target.GetOrigin()[0];
 			if (m_iNetworkPhase == 1 || m_iNetworkPhase == 3)
 				m_fClientOnStartX = x;
 			else if (m_iNetworkPhase == 2)
@@ -233,7 +224,6 @@ class NS_CurrentNetworkTrialComponent : ScriptComponent
 			else if (m_iNetworkPhase == 4)
 				m_fClientReverseDX = x - m_fClientOnStartX;
 		}
-		Print(string.Format("NS_NET_CLIENT event=phase phase=%1 revision=%2 current=%3 x=%4", m_iNetworkPhase, m_iNetworkRevision, current, x), LogLevel.DEBUG);
 		TryFinishClient();
 	}
 
@@ -258,14 +248,12 @@ class NS_CurrentNetworkTrialComponent : ScriptComponent
 		// Compare at the receiving peer's server time; allow native interpolation lag.
 		float error = vector.Distance(m_Target.GetOrigin(), position + velocity * age);
 		m_fMaximumSyncError = Math.Max(m_fMaximumSyncError, error);
-		string sample = string.Format("NS_NET_CLIENT event=sync phase=%1 age=%2 error=%3 server_position=%4 client_position=%5", phase, age.ToString(-1, 3), error.ToString(-1, 4), position, m_Target.GetOrigin());
 		if (Math.AbsFloat(age) > 0.5 || error > 0.35)
 		{
-			Print(sample, LogLevel.ERROR);
+			Print(string.Format("NS_NET_CLIENT event=sync phase=%1 age=%2 error=%3 server_position=%4 client_position=%5", phase, age.ToString(-1, 3), error.ToString(-1, 4), position, m_Target.GetOrigin()), LogLevel.ERROR);
 			Fail("peer_positions_diverged_or_sample_stale");
 			return;
 		}
-		Print(sample, LogLevel.DEBUG);
 		m_aSyncSamples[phase] = m_aSyncSamples[phase] + 1;
 		TryFinishClient();
 	}
@@ -300,20 +288,11 @@ class NS_CurrentNetworkTrialComponent : ScriptComponent
 	{
 		float now = owner.GetWorld().GetWorldTime() * 0.001;
 		UpdateShots(now);
-		if (!m_bClientReadyLogged)
-		{
-			m_bClientReadyLogged = true;
-			Print(string.Format("NS_NET_CLIENT event=target_ready owner=%1 proxy=%2 wet=%3", m_TargetRpl.IsOwner(), m_TargetRpl.IsProxy(), m_Buoyancy.IsInWater()), LogLevel.NORMAL);
-		}
 		float current = TrialCurrentSpeed();
 		if (current > 0.7)
 			m_bClientSawCurrent = true;
 		if (m_iNetworkPhase >= 2 && current < 0.001)
 			m_bClientSawOff = true;
-		if (now < m_fNextClientLog)
-			return;
-		m_fNextClientLog = now + 1;
-		Print(string.Format("NS_NET_CLIENT event=sample phase=%1 current=%2 x=%3 vx=%4 wet=%5 impulses=%6", m_iNetworkPhase, current.ToString(-1, 3), m_Target.GetOrigin()[0].ToString(-1, 4), m_Target.GetPhysics().GetVelocity()[0].ToString(-1, 3), m_Buoyancy.IsInWater(), m_Current.GetAppliedImpulseCount()), LogLevel.DEBUG);
 	}
 
 	// Context for a floater that does not move: where it floats, what it would

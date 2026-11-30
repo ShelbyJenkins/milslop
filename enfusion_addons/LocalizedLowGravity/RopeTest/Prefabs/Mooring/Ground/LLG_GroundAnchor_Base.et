@@ -1,0 +1,23 @@
+GenericEntity : "{10C26F96EF7A8CF5}Prefabs/Props/Core/Props_Base.et" {
+ ID "A1C7F04E2B93D615"
+ components {
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   Static 1
+  }
+  PhysicsRopeComponent "{2396796C67C849DF}" {
+   m_sRopePrefab "{718F9749286CF210}Prefabs/BlackRope.et"
+   m_fRopeLength 30
+   m_fMeshLength 0.61
+   m_fGravityScale 0.2
+   m_fBreakTension -1
+  }
+  LLG_MooringComponent "{8ABD0453436F4D98}" {
+   m_sTargetName ""
+   m_vHullOffset 0 0 0
+   m_bLoadBreakingEnabled 1
+   m_bLogLoad 0
+  }
+  RplComponent "{95EEF3294A35B9EA}" {
+  }
+ }
+}

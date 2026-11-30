@@ -1,0 +1,13 @@
+GameProject {
+ ID "MotorPoolTestContent"
+ GUID "7C2345D1B8E946AF"
+ TITLE "MotorPool: Test Content"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "4EB83A64B83E0A74"
+ }
+ Configurations {
+  GameProjectConfig PC {}
+  GameProjectConfig HEADLESS {}
+ }
+}

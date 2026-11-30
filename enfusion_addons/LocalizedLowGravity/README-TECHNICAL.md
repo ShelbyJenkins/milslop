@@ -39,10 +39,8 @@ An optional body component synchronizes gravity correction to native physics
 steps for authored props; ordinary bodies retain the generic field path.
 
 Players, AI and equipment attached beneath them are excluded from these
-gravity-only spheres. Research into native character gravity is in
-native-gravity research (`EnfusionMods/LocalizedLowGravity/docs/player-gravity-research.md`). Start a fresh Play
-session after recompiling - an old running session can retain the old
-scripts.
+gravity-only spheres. See [native character gravity](docs/player-gravity-research.md).
+Start a fresh Play session after recompiling so it loads the current scripts.
 
 The engine ends a dead character's ragdoll after 25 to 30 seconds. The body
 hangs at its last position until cleanup.
@@ -50,10 +48,8 @@ hangs at its last position until cleanup.
 ## Workbench
 
 Add `LocalizedLowGravity.gproj` in Workbench or use the Mil Slop project launcher.
-The diagnostic worlds (`EnfusionMods/LocalizedLowGravity/TestContent/README.md`),
-rope sandbox (`EnfusionMods/LocalizedLowGravity/RopeTest/README.md`), and
-validation procedures (`EnfusionMods/LocalizedLowGravity/docs/validation.md`)
-are in Mil Slop.
+The [diagnostic worlds](TestContent/README.md) and [rope sandbox](RopeTest/README.md)
+live in separate projects. See [gravity field validation](docs/validation.md).
 
 ## Workshop listing
 

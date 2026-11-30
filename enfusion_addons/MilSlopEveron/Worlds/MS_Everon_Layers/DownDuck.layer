@@ -1,0 +1,1089 @@
+MS_ArenaEntityClosed DuckDown {
+ components {
+  MS_ArenaAutoContentComponent "{C6C637B6F11E4D79}" {
+   m_bEnabled 1
+   m_rSnapshot "{62460526D6E8E517}Prefabs/Generated/MilSlopEveron/Arenas/DuckDown/DuckDown_Content.293ABCDBEE3714DB.et"
+   m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/DuckDown"
+  }
+  RV_ZoneConfigurationComponent "{B9A9037206704BA4}" {
+   m_sZoneId "duck-down"
+  }
+  Hierarchy "{198A5A909CF34A27}" {
+  }
+ }
+ coords 7996.973 271.958 2972.008
+ Points {
+  ShapePoint "{6ACD6ECB57410B91}" {
+   Position 1118.332 -196.382 -698.875
+  }
+  ShapePoint "{6ACD6ECB560CC9CE}" {
+   Position 1138.857 -193.528 -659.02
+  }
+  ShapePoint "{6ACD6ECB3DAF1E80}" {
+   Position 1108.888 -191.81 -599.01
+  }
+  ShapePoint "{6ACD6AB3B1C58157}" {
+   Position 1084.012 -186.938 -493.965
+  }
+  ShapePoint "{6ACD6AB30681C738}" {
+   Position 1004.734 -185.558 -441.558
+  }
+  ShapePoint "{6ACD6AB309B96F95}" {
+   Position 956.036 -183.338 -404.394
+  }
+  ShapePoint "{6ACD6AB308D16FD7}" {
+   Position 930.279 -181.224 -377.011
+  }
+  ShapePoint "{6ACD6AB30F68854C}" {
+   Position 911.823 -177.375 -317.144
+  }
+  ShapePoint "{6ACD6AB316F9C873}" {
+   Position 905.961 -175.719 -283.692
+  }
+  ShapePoint "{6ACD6AB3196488D0}" {
+   Position 956.898 -172.38 -211.314
+  }
+  ShapePoint "{6ACD6AB319E62910}" {
+   Position 930.005 -174.531 -145.381
+  }
+  ShapePoint "{6ACD6AB31B4A2749}" {
+   Position 892.817 -175.104 -134.515
+  }
+  ShapePoint "{6ACD6ECBB763404C}" {
+   Position 826.383 -171.822 -103.484
+  }
+  ShapePoint "{6ACD6AB31A9B636E}" {
+   Position 812.053 -165.868 -45.164
+  }
+  ShapePoint "{6ACD6AB31DD6131F}" {
+   Position 776.44 -163.53 -16.25
+  }
+  ShapePoint "{6ACD6AB31F2CDB69}" {
+   Position 737.337 -161.585 1.089
+  }
+  ShapePoint "{6ACD6ECBAAFAEC5C}" {
+   Position 722.536 -159.807 32.258
+  }
+  ShapePoint "{6ACD6ECB980A92E8}" {
+   Position 694.204 -158.302 43.787
+  }
+  ShapePoint "{6ACD6ECB9F70A3A5}" {
+   Position 692.029 -158.364 59.317
+  }
+  ShapePoint "{6ACD6AB3271243DA}" {
+   Position 697.209 -157.422 93.375
+  }
+  ShapePoint "{6ACD6ECBA1323C4E}" {
+   Position 706.954 -155.459 129.794
+  }
+  ShapePoint "{6ACD6AB3390B17AD}" {
+   Position 706.459 -154.327 158.898
+  }
+  ShapePoint "{6ACD6AB330F913B9}" {
+   Position 700.928 -153.015 201.124
+  }
+  ShapePoint "{6ACD6AB33566D3CB}" {
+   Position 660.039 -151.833 244.715
+  }
+  ShapePoint "{6ACD6AB33AC0E5A8}" {
+   Position 622.896 -149.325 295.054
+  }
+  ShapePoint "{6ACD6AB32C7B3D55}" {
+   Position 549.726 -144.139 351.613
+  }
+  ShapePoint "{6ACD6AB2D1986F87}" {
+   Position 467.056 -134.651 494.225
+  }
+  ShapePoint "{6ACE14927BEDED2C}" {
+   Position 329.494 -109.865 671.65
+  }
+  ShapePoint "{6ACD6AB34E4049EB}" {
+   Position 229.304 -94.191 687.018
+  }
+  ShapePoint "{6ACD6ECAFBF24981}" {
+   Position -44.761 49.858 577.562
+  }
+  ShapePoint "{6ACD6AB2CE64FA51}" {
+   Position -266.351 54.166 293.884
+  }
+  ShapePoint "{6ACD6AB2C1619193}" {
+   Position -317.187 69.059 129.075
+  }
+  ShapePoint "{6ACD6AB301D9D1EA}" {
+   Position -297.113 67.404 25.836
+  }
+  ShapePoint "{6ACD6ECACF50F718}" {
+   Position -137.771 81.911 102.638
+  }
+  ShapePoint "{6ACD6ECACD9105CF}" {
+   Position -147.742 70.901 189.98
+  }
+  ShapePoint "{6ACD6ECA848108B1}" {
+   Position -95.055 61.336 274.095
+  }
+  ShapePoint "{6ACE5C5B0D8E1DD4}" {
+   Position -80.256 59.444 352.104
+  }
+  ShapePoint "{6ACE5C5BF4898D81}" {
+   Position -73.174 59.665 385.4
+  }
+  ShapePoint "{6ACD6EC9773135CF}" {
+   Position 313.167 -112.725 442.095
+  }
+  ShapePoint "{6ACD6ECAE0B85FA7}" {
+   Position 331.727 -115.944 438.601
+  }
+  ShapePoint "{6ACD6ECAE28648B9}" {
+   Position 436.069 -135.586 355.015
+  }
+  ShapePoint "{6ACD6ECAE53CD2B5}" {
+   Position 479.046 -139.197 314.392
+  }
+  ShapePoint "{6ACD6ECAE45B5221}" {
+   Position 581.035 -148.823 286.247
+  }
+  ShapePoint "{6ACD6ECB8CBAF20B}" {
+   Position 593.267 -152.88 172.496
+  }
+  ShapePoint "{6ACD6ECB8EC05907}" {
+   Position 625.403 -155.265 137.389
+  }
+  ShapePoint "{6ACD6ECB91C32C15}" {
+   Position 647.375 -157.332 86.047
+  }
+  ShapePoint "{6ACD6ECB90A5E440}" {
+   Position 671.708 -158.25 30.13
+  }
+  ShapePoint "{6ACD6ECB9293C12B}" {
+   Position 705.591 -158.441 6.152
+  }
+  ShapePoint "{6ACD6AB3E0853F89}" {
+   Position 750.662 -164.368 -39.757
+  }
+  ShapePoint "{6ACD6AB3D702C095}" {
+   Position 801.868 -170.497 -88.86
+  }
+  ShapePoint "{6ACD6AB3CA68BA6D}" {
+   Position 825.181 -176.681 -197.667
+  }
+  ShapePoint "{6ACD6AB3C9E7278E}" {
+   Position 832.311 -177.239 -237.204
+  }
+  ShapePoint "{6ACD6AB3BF80D1EF}" {
+   Position 853.948 -177.169 -288.588
+  }
+  ShapePoint "{6ACD6AB3C2D42CF5}" {
+   Position 891.92 -179.948 -353.236
+  }
+  ShapePoint "{6ACD6AB3BD7172C0}" {
+   Position 902.308 -180.552 -370.017
+  }
+  ShapePoint "{6ACD6AB3B924016F}" {
+   Position 920.718 -180.764 -409.56
+  }
+  ShapePoint "{6ACD6AB3B824C33D}" {
+   Position 958.841 -183.754 -456.346
+  }
+  ShapePoint "{6ACD6ECBD58698E0}" {
+   Position 1004.307 -191.727 -506.165
+  }
+  ShapePoint "{6ACD6ECBCF325D88}" {
+   Position 1018.792 -192.378 -538.525
+  }
+  ShapePoint "{6ACD6ECBD4279F29}" {
+   Position 1022.309 -191.371 -607.21
+  }
+  ShapePoint "{6ACD6ECBD9363B44}" {
+   Position 1059.69 -194.611 -682.804
+  }
+  ShapePoint "{6ACE14937BF069F6}" {
+   Position 1068.339 -194.751 -696.769
+  }
+  ShapePoint "{6ACE149367EF1EA1}" {
+   Position 1070.319 -195.634 -718.865
+  }
+  ShapePoint "{6ACD6ECBDB8D6D49}" {
+   Position 1038.224 -192.576 -758.809
+  }
+  ShapePoint "{6ACE14937FDD1628}" {
+   Position 1097.21 -200.286 -770.804
+  }
+  ShapePoint "{6ACD6ECB353A749C}" {
+   Position 1130.878 -203.563 -877.595
+  }
+  ShapePoint "{6ACD6ECBDE951912}" {
+   Position 1180.139 -208.004 -911.225
+  }
+  ShapePoint "{6ACD6ECBE15166CF}" {
+   Position 1222.158 -213.324 -948.731
+  }
+  ShapePoint "{6ACD6ECBE50E876E}" {
+   Position 1260.064 -218.571 -991.276
+  }
+  ShapePoint "{6ACD6ECB18F00E7A}" {
+   Position 1307.054 -221.782 -1051.67
+  }
+  ShapePoint "{6ACD6ECBE75F319A}" {
+   Position 1376.323 -226.901 -1104.651
+  }
+  ShapePoint "{6ACD6ECBE6F85B0A}" {
+   Position 1398.847 -228.505 -1153.499
+  }
+  ShapePoint "{6ACD6ECBE9E0AAAE}" {
+   Position 1462.083 -234.945 -1186.018
+  }
+  ShapePoint "{6ACD6ECB153504DA}" {
+   Position 1489.751 -236.235 -1233.252
+  }
+  ShapePoint "{6ACD6ECBEC420AFE}" {
+   Position 1573.77 -242.969 -1260.913
+  }
+  ShapePoint "{6ACD6ECBEF8459F0}" {
+   Position 1637.501 -249.834 -1309.545
+  }
+  ShapePoint "{6ACD6ECBF11540B1}" {
+   Position 1657.642 -252.369 -1336.752
+  }
+  ShapePoint "{6ACD6ECBF370DAAB}" {
+   Position 1669.675 -250.737 -1364.223
+  }
+  ShapePoint "{6ACD6ECBF210B994}" {
+   Position 1688.198 -253.645 -1387.682
+  }
+  ShapePoint "{6ACD6ECBF51E787B}" {
+   Position 1719.78 -260.659 -1433.189
+  }
+  ShapePoint "{6ACD6ECBF45726F5}" {
+   Position 1742.894 -261.832 -1476.624
+  }
+  ShapePoint "{6ACD6ECBF671119C}" {
+   Position 1781.079 -264.197 -1496.302
+  }
+  ShapePoint "{6ACD6ECA521E5C93}" {
+   Position 1822.392 -270.934 -1523.631
+  }
+  ShapePoint "{6ACD6ECA50886634}" {
+   Position 1859.1 -271.835 -1583.935
+  }
+  ShapePoint "{6ACD6ECA51603559}" {
+   Position 1879.917 -270.573 -1636.145
+  }
+  ShapePoint "{6ACD6ECBFC269B96}" {
+   Position 2587.41 -303.111 -2462.744
+  }
+  ShapePoint "{6ACD6ECB046C2D76}" {
+   Position 2782.924 -334.843 -2609.717
+  }
+  ShapePoint "{6ACE1496693328B8}" {
+   Position 2134.149 -274.633 -1634.208
+  }
+  ShapePoint "{6ACD6ECA6953562A}" {
+   Position 2168.452 -269.48 -1504.514
+  }
+  ShapePoint "{6ACD6ECA64FEA7D5}" {
+   Position 2067.739 -269.422 -1475.011
+  }
+  ShapePoint "{6ACD6ECA65D4A968}" {
+   Position 1970.811 -269.374 -1448.506
+  }
+  ShapePoint "{6ACD6ECA63C45D95}" {
+   Position 1888.442 -269.461 -1461.842
+  }
+  ShapePoint "{6ACD6ECA5EAEDB8A}" {
+   Position 1840.429 -267.898 -1439.238
+  }
+  ShapePoint "{6ACD6ECB081CCC36}" {
+   Position 1767.031 -257.961 -1327.698
+  }
+  ShapePoint "{6ACD6ECB0B8B7359}" {
+   Position 1691.387 -249.342 -1266.64
+  }
+  ShapePoint "{6ACE149315C3BE12}" {
+   Position 1652.275 -248.564 -1247.912
+  }
+  ShapePoint "{6ACE14930C61A5FE}" {
+   Position 1673.908 -235.575 -1189.72
+  }
+  ShapePoint "{6ACE14931D7A4383}" {
+   Position 1632.594 -233.414 -1160.553
+  }
+  ShapePoint "{6ACE1493DA3706D4}" {
+   Position 1580.298 -244.232 -1207.699
+  }
+  ShapePoint "{6ACD6ECB0C49C3E0}" {
+   Position 1567.815 -243.596 -1205.447
+  }
+  ShapePoint "{6ACD6ECB1137A7CB}" {
+   Position 1505.862 -238.339 -1175.919
+  }
+  ShapePoint "{6ACD6ECB1619FCE6}" {
+   Position 1457.318 -233.481 -1144.07
+  }
+  ShapePoint "{6ACD6ECB169645F5}" {
+   Position 1432.837 -230.256 -1124.463
+  }
+  ShapePoint "{6ACD6ECB19625C0A}" {
+   Position 1416.406 -227.111 -1091.47
+  }
+  ShapePoint "{6ACD6ECB19FE3EBF}" {
+   Position 1395.477 -226.823 -1069.921
+  }
+  ShapePoint "{6ACD6ECB1D205D66}" {
+   Position 1366.309 -223.747 -1046.283
+  }
+  ShapePoint "{6ACD6ECB1C12448D}" {
+   Position 1325.373 -221.328 -1014.605
+  }
+  ShapePoint "{6ACD6ECB1CF09C23}" {
+   Position 1311.292 -220.361 -986.393
+  }
+  ShapePoint "{6ACD6ECB1EC9AE79}" {
+   Position 1295.308 -218.401 -951.357
+  }
+  ShapePoint "{6ACD6ECB21F447A4}" {
+   Position 1261.941 -214.345 -906.701
+  }
+  ShapePoint "{6ACD6ECB239BEB37}" {
+   Position 1219.873 -209.831 -891.553
+  }
+  ShapePoint "{6ACD6ECB22DBA724}" {
+   Position 1185.506 -207.31 -883.279
+  }
+  ShapePoint "{6ACD6ECB2521E971}" {
+   Position 1157.314 -205.502 -868.072
+  }
+  ShapePoint "{6ACD6ECB28678C22}" {
+   Position 1140.931 -204.246 -845.265
+  }
+  ShapePoint "{6ACD6AB3B45F88A0}" {
+   Position 1127.404 -202.186 -792.736
+  }
+ }
+ IsClosed 1
+ m_sDisplayName "Duck Down"
+ {
+  MS_ArenaPropsEntity props_duckdown {
+   {
+    GenericEntity : "{1BA6D3129F9E68C4}Prefabs/Props/NS_BeachBallGenerator.et" {
+     components {
+      NS_BeachBallGeneratorComponent "{1BCB90312AB44B8E}" {
+       m_fVelocity 0
+       m_fVelocityRnd 0
+       m_fDirectionPitch 0
+       m_fDirectionRnd 0
+       m_fBirthRate 0.01
+       m_fBirthRateRnd 0.009
+       m_fFinishTime 999
+      }
+     }
+     coords 481.176 -65.611 419.452
+    }
+    GenericEntity DuckDown_HarborDuck : "{67D0F80BAC1EDF59}Prefabs/Props/Decorations/MS_FloatingDuck.et" {
+     components {
+      Hierarchy "{2585807F5D8348B7}" {
+      }
+     }
+     coords 2278.684 -251.518 -2018.966
+     angles 0 -46.066 0
+     scale 10.4
+    }
+    PolylineShapeEntity : "{9B6BF9A82BA40594}Prefabs/Gravity/LLG_LowGravityPolygon_Current.et" {
+     components {
+      LLG_LowGravityCurrentComponent "{BBD6AFFEC5E120E0}" {
+       m_fAcceleration 0.5
+       m_fSpeed 1
+       m_fHeading 41
+      }
+      LLG_LowGravityPolygonComponent "{B914C5AD3C78E79B}" {
+       m_fBlendDistance 11.6
+       m_fGravityScale 1
+       m_fLiftHeight 0.1
+       m_fVehicleLiftHeight 0.1
+       m_fHeight 1
+      }
+     }
+     coords 0 -24.538 476.623
+     Points {
+      ShapePoint "{6ACE5C5011AE9873}" {
+       Position -11.259 42.324 80.954
+      }
+      ShapePoint "{6ACE5C500E8E9FD8}" {
+       Position 13.342 22.005 -74.28
+      }
+      ShapePoint "{6ACE5C500BACCD5A}" {
+       Position 315.52 -112.844 -28.336
+      }
+      ShapePoint "{6ACE5C5008AE732E}" {
+       Position 205.702 -86.009 182.091
+      }
+     }
+    }
+    $grp GenericEntity : "{A2B1484849E745A7}Prefabs/Props/Arsenal/MS_CustomWeaponsCrate.et" {
+     {
+      coords 467.27 -135.281 415.857
+     }
+     {
+      coords 834.905 -176.885 -214.956
+      angles 0 -25.663 0
+     }
+     {
+      coords 916.548 -175.553 -239.942
+      angles 0 -64.452 0
+     }
+     {
+      coords 1024.413 -192.229 -516.053
+      angles 0 89.69 0
+     }
+     {
+      coords 1234.044 -213.63 -935.08
+      angles 7.365 38.689 9.214
+     }
+     {
+      coords 1683.746 -238.839 -1370.061
+     }
+     {
+      coords 1827.509 -265.817 -1509.89
+      angles 0 61.736 0
+     }
+     {
+      coords 2007.15 -268.26 -1739.759
+      angles 0 65.969 0
+     }
+    }
+    $grp GenericEntity : "{AABB0A6700000000}Prefabs/Compositions/MS_BeachParty.et" {
+     {
+      coords 851.043 -170.323 -86.497
+      angles -3.715 -112.198 -9.023
+     }
+     {
+      coords 2012.267 -270.465 -1870.024
+      angles -2.507 37.262 0.341
+     }
+    }
+    GenericEntity : "{CF3A7D6CC7189E25}Prefabs/Props/Ramps/MS_WoodenJumpRamp.et" {
+     coords 1537.508 -241.852 -1216.079
+     angles 0.168 136.316 0
+    }
+   }
+  }
+  MS_RaceMatchupEntity DuckDown_Race {
+   components {
+    Hierarchy "{1174F843FCB14463}" {
+    }
+   }
+   m_sMatchupId "duck-down"
+   m_rLoadingScreenImage "{55A2098F6A30D546}UI/Textures/LoadingScreens/MS_DuckDown_UI.edds"
+   m_sLoadingScreenLocation "Duck Down"
+   m_eActivation DISABLED
+   m_iWarmupAreaId 4
+   m_iTimeLimitSeconds 900
+   m_eTimeOverride FIXED_TIME
+   m_sFixedTime "07:00"
+   m_iTimeMonth 8
+   m_iTimeDay 14
+   m_bOverrideTimeScale 1
+   m_fTimeScale 4
+   m_eWeatherOverride TRANSITIONS
+   m_rWeatherConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+   m_aWeatherPeriods {
+    MS_MatchWeatherPeriod "{6ACE5C511A71E06A}" {
+     m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+     m_iTransitionSeconds 600
+    }
+   }
+   m_iBotRespawnSeconds 60
+   {
+    MS_RaceTrackEntity DuckDown_Track : "{7CA515E1E66190DF}Prefabs/Authoring/MS_RaceTrack.et" {
+     components {
+      VDEP_SpawnArenaConfigurationComponent "{1CE4F5A02EC24B21}" {
+       m_sArenaKey "ms_pads:duck-down"
+      }
+     }
+     coords -237.984 63.313 142.86
+     {
+      PolylineShapeEntity DuckDown_Course {
+       components {
+        Hierarchy "{91617403760140EA}" {
+        }
+       }
+       coords -256.89 -79.995 511.863
+       Points {
+        ShapePoint "{8968344453F44613}" {
+         Position 279.49 76.074 -354.024
+        }
+        ShapePoint "{6ACE5C5B05604F89}" {
+         Position 310.296 85.422 -278.677
+        }
+        ShapePoint "{6ACE5C5B2A8C9DE3}" {
+         Position 376.837 82.372 -216.949
+        }
+        ShapePoint "{3815D54581AFDE1C}" {
+         Position 416.901 76.924 -188.731
+        }
+        ShapePoint "{DF8EFC3DBC1A4EF0}" {
+         Position 453.699 70.304 -139.229
+        }
+        ShapePoint "{6ACE1493879CC417}" {
+         Position 643.777 -31.549 -51.536
+        }
+        ShapePoint "{6ACE1493816F3F33}" {
+         Position 763.366 -83.52 -5.82
+        }
+        ShapePoint "{46572ED7CA3AAC63}" {
+         Position 868.401 -102.176 -152.031
+        }
+        ShapePoint "{6ACE5C5DDDBDE562}" {
+         Position 946.914 -119.863 -293.206
+        }
+        ShapePoint "{6ACE1494D607F1D2}" {
+         Position 980.347 -123.31 -287.829
+        }
+        ShapePoint "{6ACE1494DF09D6AC}" {
+         Position 1044.847 -133.701 -328.878
+        }
+        ShapePoint "{6ACE1494DE933306}" {
+         Position 1111.432 -134.843 -388.561
+        }
+        ShapePoint "{6ACE1494E0B9498B}" {
+         Position 1154.896 -143.044 -529.872
+        }
+        ShapePoint "{6ACE1494E38423CF}" {
+         Position 1159.164 -143.795 -584.67
+        }
+        ShapePoint "{6ACE1494E20463BE}" {
+         Position 1177.888 -145.302 -621.82
+        }
+        ShapePoint "{6ACE1494E2BA08E9}" {
+         Position 1201.1 -145.9 -630.4
+        }
+        ShapePoint "{6ACE1494E4C4A44D}" {
+         Position 1229.96 -147.881 -667.342
+        }
+        ShapePoint "{6ACE1494EBECBE2F}" {
+         Position 1253.673 -148.899 -671.269
+        }
+        ShapePoint "{E63E76E1C13E7740}" {
+         Position 1264.778 -147.824 -677.028
+        }
+        ShapePoint "{5C9444BD398272CB}" {
+         Position 1276.611 -148.299 -685.041
+        }
+        ShapePoint "{6ACE1494ED28D2B4}" {
+         Position 1295.688 -152.105 -703.163
+        }
+        ShapePoint "{6ACE1494F1126FF5}" {
+         Position 1306.189 -155.399 -735.325
+        }
+        ShapePoint "{49C91812B4915824}" {
+         Position 1319.401 -155.576 -743.231
+        }
+        ShapePoint "{61ED77D4C24F603D}" {
+         Position 1324.401 -154.976 -758.231
+        }
+        ShapePoint "{6ACE1494F0297A22}" {
+         Position 1320.401 -157.6 -772.731
+        }
+        ShapePoint "{6ACE1494F0F24A06}" {
+         Position 1341.106 -162.149 -795.519
+        }
+        ShapePoint "{6ACE1494F2BB9A8A}" {
+         Position 1360.038 -164.948 -830.4
+        }
+        ShapePoint "{B2E58D56A61E48A6}" {
+         Position 1365.755 -162.485 -897.771
+        }
+        ShapePoint "{6ACE1494FC9DBF39}" {
+         Position 1392.269 -163.935 -987.535
+        }
+        ShapePoint "{6ACE1494FA029FE3}" {
+         Position 1407.229 -165.431 -1008.338
+        }
+        ShapePoint "{6ACE1494F68CF461}" {
+         Position 1414.088 -167.183 -1044.248
+        }
+        ShapePoint "{6ACE1494FEDF163A}" {
+         Position 1419.5 -167.274 -1056.963
+        }
+        ShapePoint "{6ACE14940317490F}" {
+         Position 1460.98 -171.223 -1097.893
+        }
+        ShapePoint "{6ACE149407DD30A0}" {
+         Position 1504.299 -175.46 -1137.06
+        }
+        ShapePoint "{6ACE149406F31060}" {
+         Position 1536.107 -177.528 -1187.837
+        }
+        ShapePoint "{6ACE1494085A48DF}" {
+         Position 1565.277 -177.658 -1219.523
+        }
+        ShapePoint "{6ACE14940A0B557D}" {
+         Position 1568.545 -179.522 -1292.205
+        }
+        ShapePoint "{6ACE14940AD58C20}" {
+         Position 1553.383 -180.074 -1312.659
+        }
+        ShapePoint "{6EE5BA1073A840A8}" {
+         Position 1583.398 -182.171 -1368.803
+        }
+        ShapePoint "{6ACE149415B80979}" {
+         Position 1623.915 -189.568 -1510.41
+        }
+        ShapePoint "{6ACE1494142CD145}" {
+         Position 1661.746 -192.318 -1541.415
+        }
+        ShapePoint "{6ACE149414DEA50B}" {
+         Position 1712.5 -197.361 -1584.988
+        }
+        ShapePoint "{6ACE1494162B4B5A}" {
+         Position 1748.992 -203.783 -1628.046
+        }
+        ShapePoint "{6ACE149416DB8FE5}" {
+         Position 1800.148 -206.512 -1657.211
+        }
+        ShapePoint "{6ACE14941B11A387}" {
+         Position 1813.382 -208.898 -1682.406
+        }
+        ShapePoint "{6ACE14941C6913DA}" {
+         Position 1896.603 -214.46 -1742.307
+        }
+        ShapePoint "{6ACE14941F8D9015}" {
+         Position 1913.366 -216.425 -1783.431
+        }
+        ShapePoint "{6ACE14941E82E7BE}" {
+         Position 1940.102 -219.329 -1819.879
+        }
+        ShapePoint "{6ACE149421C5B5AC}" {
+         Position 1977.313 -223.612 -1838.811
+        }
+        ShapePoint "{6ACE1494238F2370}" {
+         Position 2029.322 -228.229 -1887.939
+        }
+        ShapePoint "{6ACE149422704B75}" {
+         Position 2053.936 -227.802 -1877.057
+        }
+        ShapePoint "{6ACE149424048210}" {
+         Position 2098.134 -233.175 -1889.036
+        }
+        ShapePoint "{6ACE1494292C864B}" {
+         Position 2188.541 -241.626 -1956.542
+        }
+        ShapePoint "{6ACE1494288A2D30}" {
+         Position 2243.467 -248.574 -2027.942
+        }
+        ShapePoint "{6ACE14942B7FB611}" {
+         Position 2255.995 -252.527 -2083.855
+        }
+        ShapePoint "{6ACE149433A9DD29}" {
+         Position 2277.787 -258.496 -2124.496
+        }
+        ShapePoint "{6ACE14943032CFF3}" {
+         Position 2364.236 -262.948 -2165.399
+        }
+        ShapePoint "{FD2A78B0730D481F}" {
+         Position 2629.826 -277.205 -2444.035
+        }
+       }
+       IsClosed 0
+       LineColor 60 200 255 255
+      }
+      MS_RaceNavigationGroupEntity DuckDown_AI : "{4E0D9763A5F74099}Prefabs/Authoring/MS_RaceNavigationGroup.et" {
+       {
+        $grp MS_RaceNavigationEntity : "{40E88F3ED7D54CB8}Prefabs/Authoring/MS_RaceNavigation.et" {
+         DuckDown_DirectFinish {
+          coords 2372.937 -357.2 -1932.172
+          m_eNavigation DIRECT
+         }
+         {
+          coords 488.898 -155.877 499.324
+          angles 0 -22.264 0
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 28
+         }
+         DuckDown_Descent {
+          coords 585.873 -179.437 380.188
+          m_eNavigation DIRECT
+          m_fDirectThrottlePercent 70.9
+         }
+         {
+          coords 201.152 -12.219 324.398
+          angles 0 54.508 0
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 28
+         }
+         {
+          coords 116.379 -5.436 222.19
+          m_eNavigation DIRECT
+         }
+         DuckDown_RiverApproach {
+          coords 723.258 -203.285 224.002
+          angles 0 -19.129 0
+          m_eNavigation DIRECT
+          m_fDirectThrottlePercent 70.9
+         }
+         DuckDown_RiverMouth {
+          coords 2020.897 -338.491 -1612.633
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 19
+         }
+        }
+       }
+      }
+      MS_RaceRespawnPadsEntity DuckStart : "{7379513A68104D50}Prefabs/Authoring/MS_RaceRespawnPads.et" {
+       coords -31.229 7.344 -39.609
+       angles -0.161 -36.969 10.1
+       {
+        MP_AmphibiousSpawnAreaEntity DuckDown_StartArea : "{D3C5C96D5A374259}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Amphibious.et" {
+         angles 0 57.916 0
+         m_bEnabled 1
+         m_sPadKey "duck-down-start"
+         m_rVehiclePrefab "{9ED32078480EC0E3}Prefabs/Vehicles/Duckmobile/MS_DuckmobileRace.et"
+         m_bSpawnInThirdPerson 1
+         m_fWaterDepth 0.25
+         {
+          MS_RaceSpawnConnectorEntity {
+           components {
+            Hierarchy "{729C5B00B5CC4B0A}" {
+            }
+           }
+           coords 68.14 34.808 225.519
+           m_bDirectConnection 1
+          }
+          MP_GroundSpawnPolygonEntity {
+           components {
+            Hierarchy "{926D9E32B2324459}" {
+            }
+           }
+           Points {
+            ShapePoint "{CFD6A05DEFBB4BA9}" {
+             Position -22.007 -5.655 -12.907
+            }
+            ShapePoint "{6ACE149570976678}" {
+             Position 7.318 -4.205 -21.056
+            }
+            ShapePoint "{7C44A7A359E24CF6}" {
+             Position 39.145 -4.661 -26.637
+            }
+            ShapePoint "{6ACE149565B60E61}" {
+             Position 107.534 20.374 36.565
+            }
+            ShapePoint "{2E0E64F7396841A0}" {
+             Position 87.699 24.794 76.077
+            }
+            ShapePoint "{6ACE14955B372177}" {
+             Position 60.47 21.921 112.226
+            }
+            ShapePoint "{6ACE1495590D9168}" {
+             Position 41.729 16.59 115.376
+            }
+            ShapePoint "{6ACE14968D5DEEB7}" {
+             Position -20.923 -1.289 12.301
+            }
+           }
+           IsClosed 1
+           LineColor 255 140 0 255
+           m_fVehicleGap 0.5
+           m_iSearchBudgetMs 200
+          }
+         }
+        }
+       }
+      }
+      $grp MS_RaceCheckpointEntity : "{EDCE945655CF46F3}Prefabs/Authoring/MS_RaceCheckpoint.et" {
+       DuckCp1 {
+        coords 437.882 -133.706 479.821
+        angles 0 62.693 0
+        m_iCheckpoint 1
+        {
+         MP_AmphibiousSpawnAreaEntity DuckDown_Respawn1 : "{D3C5C96D5A374259}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Amphibious.et" {
+          coords 163.848 -56.162 42.258
+          angles 2.876 87.83 -11.155
+          m_bEnabled 1
+          m_sPadKey "duck-down-cp-1"
+          m_rVehiclePrefab "{9ED32078480EC0E3}Prefabs/Vehicles/Duckmobile/MS_DuckmobileRace.et"
+          m_bSpawnInThirdPerson 1
+          m_fWaterDepth 0.25
+          {
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{926394274BA74EA0}" {
+             }
+            }
+            coords 14.173 1.484 136.618
+            m_bDirectConnection 1
+           }
+           MP_GroundSpawnPolygonEntity {
+            components {
+             Hierarchy "{F834C8468CBA465E}" {
+             }
+            }
+            coords -17.458 -0.116 13.111
+            angles -2.236 -0.261 6.665
+            Points {
+             ShapePoint "{49436CC9AAAF453D}" {
+              Position -21.317 11.849 -25.298
+             }
+             ShapePoint "{FC65EF9B0EE54311}" {
+              Position 6.725 9.599 -25.223
+             }
+             ShapePoint "{BAE19E20A7C94D3C}" {
+              Position 16.047 13.791 10.626
+             }
+             ShapePoint "{EA0117BA23E74D86}" {
+              Position -21.386 16.244 10.399
+             }
+            }
+            IsClosed 1
+            LineColor 255 140 0 255
+            m_fVehicleGap 0.5
+           }
+          }
+         }
+        }
+       }
+       DuckCp2 {
+        coords 1107.622 -243.015 -371.264
+        angles 0 165.645 0
+        m_iCheckpoint 2
+        {
+         MP_AmphibiousSpawnAreaEntity DuckDown_Respawn2 : "{D3C5C96D5A374259}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Amphibious.et" {
+          coords -33.094 0 16.452
+          angles 0 56.793 0
+          m_bEnabled 1
+          m_sPadKey "duck-down-cp-2"
+          m_rVehiclePrefab "{9ED32078480EC0E3}Prefabs/Vehicles/Duckmobile/MS_DuckmobileRace.et"
+          m_bSpawnInThirdPerson 1
+          m_fWaterDepth 0.25
+          {
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{B0F23E968E384988}" {
+             }
+            }
+            coords -24.299 -0.286 56.036
+            m_bDirectConnection 1
+           }
+           MP_GroundSpawnPolygonEntity {
+            components {
+             Hierarchy "{BC39D9B6854A4E61}" {
+             }
+            }
+            Points {
+             ShapePoint "{B4014D76187C488C}" {
+              Position -20.706 6.343 -33.57
+             }
+             ShapePoint "{727EF1F2E0214F33}" {
+              Position 9.662 2.841 -24.591
+             }
+             ShapePoint "{AC73E5CE3C2B477E}" {
+              Position 15.361 3.329 14.713
+             }
+             ShapePoint "{B1B7BF8A95A34B5D}" {
+              Position -23.687 4.859 13.118
+             }
+            }
+            IsClosed 1
+            LineColor 255 140 0 255
+            m_fVehicleGap 0.5
+           }
+          }
+         }
+        }
+       }
+       DuckCp3 {
+        coords 1321.55 -261.819 -847.665
+        angles 0 177.698 0
+        m_iCheckpoint 3
+        {
+         MP_AmphibiousSpawnAreaEntity DuckDown_Respawn3 : "{D3C5C96D5A374259}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Amphibious.et" {
+          coords 9.939 14.575 13.643
+          angles 0 -70.321 0
+          m_bEnabled 1
+          m_sPadKey "duck-down-cp-3"
+          m_rVehiclePrefab "{9ED32078480EC0E3}Prefabs/Vehicles/Duckmobile/MS_DuckmobileRace.et"
+          m_bSpawnInThirdPerson 1
+          m_fWaterDepth 0.25
+          {
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{3414BAB5424C4CF9}" {
+             }
+            }
+            coords 45.786 -18.205 48.197
+            m_bDirectConnection 1
+           }
+           MP_GroundSpawnPolygonEntity {
+            components {
+             Hierarchy "{BB91C7D0AD034A57}" {
+             }
+            }
+            Points {
+             ShapePoint "{903DF781C9C54994}" {
+              Position 4.63 -11.86 -1.856
+             }
+             ShapePoint "{9B1C359139C64F0D}" {
+              Position 41.858 -9.269 -15.512
+             }
+             ShapePoint "{BB6A72ED7FA3425A}" {
+              Position 37.646 -15.281 30.858
+             }
+             ShapePoint "{0A3D6971C3354DBE}" {
+              Position 7.055 -13.087 6.802
+             }
+            }
+            IsClosed 1
+            LineColor 255 140 0 255
+            m_fVehicleGap 0.5
+           }
+          }
+         }
+        }
+       }
+       DuckCp4 {
+        coords 1812.243 -309.644 -1369.313
+        angles 0 103.42 0
+        m_iCheckpoint 4
+        {
+         MP_AmphibiousSpawnAreaEntity DuckDown_Respawn4 : "{D3C5C96D5A374259}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Amphibious.et" {
+          coords -49.316 27.99 32.848
+          angles 0 54.713 0
+          m_bEnabled 1
+          m_sPadKey "duck-down-cp-4"
+          m_rVehiclePrefab "{9ED32078480EC0E3}Prefabs/Vehicles/Duckmobile/MS_DuckmobileRace.et"
+          m_bSpawnInThirdPerson 1
+          m_fWaterDepth 0.25
+          {
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{709A0CA363614114}" {
+             }
+            }
+            coords -11.287 -35.449 67.75
+            m_bDirectConnection 1
+           }
+           MP_GroundSpawnPolygonEntity {
+            components {
+             Hierarchy "{B48744A3CFDE43A5}" {
+             }
+            }
+            Points {
+             ShapePoint "{2043A4A716304413}" {
+              Position -23.238 -15.628 -16.053
+             }
+             ShapePoint "{7ED02BAF32464FE2}" {
+              Position 26.315 -24.737 2.46
+             }
+             ShapePoint "{91AA1833606B426C}" {
+              Position 10.578 -27.496 31.465
+             }
+             ShapePoint "{3935A48F87AC43CF}" {
+              Position -19.987 -25.319 32.303
+             }
+            }
+            IsClosed 1
+            LineColor 255 140 0 255
+            m_fVehicleGap 0.5
+           }
+          }
+         }
+        }
+       }
+       DuckFinish {
+        coords 2351.151 -356.425 -1891.511
+        angles 0 136.099 0
+        m_eType FINISH
+       }
+      }
+     }
+    }
+    MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
+     m_rTeamPrefab "{AFA1000000000002}Prefabs/Teams/MS_Team_FreeForAll.et"
+     m_fPlayerRatio 1
+     m_iReplacementBotCount 8
+     m_iBotBackfillLimit 8
+     m_eSpawnMode RANDOM_IN_ARENA
+     m_rMenCharacterPrefab "{808656549CF5359F}Prefabs/Characters/MilSlop/MS_MilSlop_Pistol_Men.et"
+     m_rWomenCharacterPrefab "{BD51D3468FE2B61C}Prefabs/Characters/MilSlop/MS_MilSlop_Pistol_Women.et"
+    }
+   }
+  }
+  RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_fCornerRoundness 0.13
+     m_fOuterBounds 5
+     m_fMinimumClearanceAboveHighestTerrain 10
+     m_bInnerCurtainEnabled 0
+     m_bInnerCurtainBackingEnabled 0
+     m_bOuterCurtainEnabled 0
+     m_bSoftContactEnabled 1
+     m_fContactLeadDistance 0.1
+     m_fGravityStartDistance 4.9
+     m_fLiftoffDistance 4
+     m_fApproachGravityScale 0.5
+     m_fGravityEntryFadeDistance 0.1
+     m_fVehicleLiftHeight 3
+     m_fPushMaxFlightSeconds 5
+     m_fContactDamageFraction 0
+     m_aExtraWalls {
+      RV_CurtainExtraWallConfiguration "{6A7562F2E17DDDDB}" {
+       m_bEnabled 0
+      }
+      RV_CurtainExtraWallConfiguration "{6A73744962500732}" {
+       m_bEnabled 0
+      }
+      RV_CurtainExtraWallConfiguration "{6A7648469352257E}" {
+       m_bParticleContainmentEnabled 0
+       m_bEnabled 0
+      }
+     }
+    }
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_bCurtainSmokeEnabled 0
+     m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
+      m_bMatchAcross 1
+     }
+     m_RGBGroundLine RV_RGBGroundLineSettings "{A92363D828A34F22}" {
+      m_eWallReference OUTER_WALL
+      m_fTransparency 0.925
+      m_fFadeRange 0.25
+      m_fThickness 6
+     }
+     m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" {
+     }
+     m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{6B753DDB85084702}" {
+      m_bEnabled 0
+     }
+     m_aRegularSmokes {
+      RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" {
+       m_bEnabled 0
+       m_eVerticalReference BOTTOM_OF_WALL
+      }
+      RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" {
+       m_bEnabled 0
+       m_eVerticalReference BOTTOM_OF_WALL
+      }
+     }
+     m_bCurtainEnvironmentProbeEnabled 0
+     m_bRoofShadowCasterEnabled 0
+    }
+   }
+  }
+  $grp MS_RiverCurrentOverrideEntity : "{CB3D6711A482E90F}Prefabs/Authoring/MS_RiverCurrentOverride.et" {
+   DuckDown_UpperRiverCurrent {
+    m_sRiverEntityName "MS_GreenValleyUpperRiver"
+    m_eCurrent ENABLED
+    m_fRiverSpeed 3
+    m_bReverseFlow 1
+   }
+   DuckDown_LowerRiverCurrent {
+    m_sRiverEntityName "MS_GreenValleyRiver"
+    m_eCurrent ENABLED
+    m_fRiverSpeed 3
+    m_bReverseFlow 1
+   }
+  }
+ }
+}

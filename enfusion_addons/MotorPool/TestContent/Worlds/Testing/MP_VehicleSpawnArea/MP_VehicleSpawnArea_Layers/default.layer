@@ -1,0 +1,230 @@
+SCR_AIWorld MP_VehicleSpawnAreaAIWorld : "{70CCCF16487C927F}Prefabs/AI/SCR_AIWorld_Eden.et" {
+ components {
+  NavmeshWorldComponent "{5584F30E67F617AD}" {
+   NavmeshSettings NavmeshWorld "{50FC63BEBE3973C5}" {
+    NavmeshFilesConfig BaseNavmeshFilesConfig "{60B8A297F9E52831}" {
+     NavmeshFile "{AD5F99CD7C59D5E0}worlds/GameMaster/Navmeshes/GM_Eden.nmn"
+    }
+   }
+  }
+  NavmeshWorldComponent "{5584F30EEFEE1223}" {
+   NavmeshSettings ChimeraNavmeshWorld "{50FC63BEBE3973C5}" {
+    NavmeshFilesConfig BaseNavmeshFilesConfig "{60B8A297F3B4EE8A}" {
+     NavmeshFile "{C35ECF3276824654}worlds/GameMaster/Navmeshes/GM_Eden_vehicles.nmn"
+    }
+   }
+  }
+ }
+ coords 0 0 0
+}
+SCR_BaseGameMode MP_VehicleSpawnAreaGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  MP_RaceCameraComponent "{F8950B7F2AA94CC3}" {
+   m_sVehicle "MP_VehicleSpawnArea_Obstacles"
+   m_fDistance 55
+  }
+  MP_AreaSpawnTestHarnessComponent "{8ECDE01E0C72C9C1}" {
+  }
+  MP_PadVehicleSpawnComponent "{ED46D3DA320CD5B9}" {
+   m_bEnabled 1
+   m_sArenaKey "motorpool-areas"
+   m_sPadRootEntityName "MP_VehicleSpawnAreaRoot"
+   m_sFactionKey "US"
+   m_iCrewSize 1
+  }
+  VDEP_SpawnGeometryComponent "{ED35E0F3E91BB433}" {
+   m_PlayArea VDEP_PlayAreaCircle "{9DFBA715922FD531}" {
+    m_vCentre 5050 0 11550
+    m_fRadius 800
+   }
+   m_GroundValidator VDEP_GroundValidator "{4AC3F5415B401C86}" {
+    m_bRequireNavmesh 0
+   }
+   m_bLogQueries 0
+  }
+  VDEP_SpawnServiceComponent "{8CF587345F98F9CC}" {
+  }
+ }
+ coords 0 0 0
+}
+SCR_FactionManager MP_VehicleSpawnAreaFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 0 0 0
+ Factions {
+  SCR_FreeForAllFaction "{1E8B65A84E85E576}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+  SCR_Faction "{5235282C96C37BB2}" : "{5EB46557DF2AA24F}Configs/Factions/US.conf" {
+  }
+ }
+}
+GenericEntity MP_VehicleSpawnAreaRoot {
+ components {
+  VDEP_SpawnArenaConfigurationComponent "{C26278E7E41B2348}" {
+   m_sArenaKey "motorpool-areas"
+   m_bUseOwnerPolylineAsOverallArea 0
+  }
+  Hierarchy "{ABCA41AF49B9C2CA}" {
+  }
+ }
+ coords 0 0 0
+ {
+  MP_WaterSpawnAreaEntity MP_VehicleSpawnArea_Shore : "{220038D7BE704261}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Water.et" {
+   coords 5420 0 12010
+   angles 0 90 0
+   m_bEnabled 1
+   m_sPadKey "shore"
+   m_rSlotPrefab "{604E7BB9A76B7ED9}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Large.et"
+   m_rVehiclePrefab "{C012BB3488BEA0C2}Prefabs/Vehicles/Wheeled/BTR70/BTR70.et"
+   {
+    MP_VehicleSpawnPolygonEntity {
+     m_iMaximumVehicles 24
+     components {
+      Hierarchy "{3F8A631F198E401A}" {
+      }
+     }
+     IsClosed 1
+     LineColor 255 140 0 255
+     Points {
+      ShapePoint "{C184473D15164607}" {
+       Position 30 0 0
+      }
+      ShapePoint "{EBB6CC4AC78C462F}" {
+       Position 21.213 0 21.213
+      }
+      ShapePoint "{5FEC1BFA046F4C9C}" {
+       Position 0 0 30
+      }
+      ShapePoint "{3494C91C868547E4}" {
+       Position -21.213 0 21.213
+      }
+      ShapePoint "{A7CC96C700A84870}" {
+       Position -30 0 0
+      }
+      ShapePoint "{C193A4C7D9BA43B6}" {
+       Position -21.213 0 -21.213
+      }
+      ShapePoint "{EA5A6D9F0C29416B}" {
+       Position 0 0 -30
+      }
+      ShapePoint "{B9E4AF7B12A642FE}" {
+       Position 21.213 0 -21.213
+      }
+     }
+    }
+   }
+  }
+  $grp MP_GroundSpawnAreaEntity : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
+   MP_VehicleSpawnArea_Obstacles {
+    coords 4772 28 11060
+    m_bEnabled 1
+    m_sPadKey "obstacles"
+    m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+    m_rVehiclePrefab "{EF1B3967930547D0}Prefabs/Testing/MP_M151A2_Color.et"
+    {
+     MP_GroundSpawnPolygonEntity {
+      m_iPreviewTarget 8
+      m_iMaximumVehicles 24
+      components {
+       Hierarchy "{95EB50DC4FA941E9}" {
+       }
+      }
+      IsClosed 1
+      LineColor 255 140 0 255
+      Points {
+       ShapePoint "{C184473D15164607}" {
+        Position -26 0 -30
+       }
+       ShapePoint "{EBB6CC4AC78C462F}" {
+        Position -26 0 12
+       }
+       ShapePoint "{5FEC1BFA046F4C9C}" {
+        Position -8 0 20
+       }
+       ShapePoint "{3494C91C868547E4}" {
+        Position 26 0 12
+       }
+       ShapePoint "{A7CC96C700A84870}" {
+        Position 26 0 -30
+       }
+       ShapePoint "{C193A4C7D9BA43B6}" {
+        Position 8 0 -30
+       }
+       ShapePoint "{EA5A6D9F0C29416B}" {
+        Position 8 0 -10
+       }
+       ShapePoint "{B9E4AF7B12A642FE}" {
+        Position -8 0 -10
+       }
+      }
+     }
+    }
+   }
+   MP_VehicleSpawnArea_Beach {
+    coords 5300 3 11990
+    angles 0 90 0
+    m_bEnabled 1
+    m_sPadKey "beach"
+    m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+    m_rVehiclePrefab "{EF1B3967930547D0}Prefabs/Testing/MP_M151A2_Color.et"
+    {
+     MP_GroundSpawnPolygonEntity {
+      m_iMaximumVehicles 24
+      components {
+       Hierarchy "{69CDD893B2FC4FCF}" {
+       }
+      }
+      IsClosed 1
+      LineColor 255 140 0 255
+      Points {
+       ShapePoint "{C184473D15164607}" {
+        Position 30 0 0
+       }
+       ShapePoint "{EBB6CC4AC78C462F}" {
+        Position 21.213 0 21.213
+       }
+       ShapePoint "{5FEC1BFA046F4C9C}" {
+        Position 0 0 30
+       }
+       ShapePoint "{3494C91C868547E4}" {
+        Position -21.213 0 21.213
+       }
+       ShapePoint "{A7CC96C700A84870}" {
+        Position -30 0 0
+       }
+       ShapePoint "{C193A4C7D9BA43B6}" {
+        Position -21.213 0 -21.213
+       }
+       ShapePoint "{EA5A6D9F0C29416B}" {
+        Position 0 0 -30
+       }
+       ShapePoint "{B9E4AF7B12A642FE}" {
+        Position 21.213 0 -21.213
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
+SCR_IndestructibleEnvironmentalEntity MP_VehicleSpawnArea_GapStone : "{038844285FEE0D7A}Prefabs/Rocks/Granite/GraniteStone_01.et" {
+ coords 4764.3 0 11050
+}
+Tree MP_VehicleSpawnArea_CentreTree : "{03B4D5AAD4B9D8AA}Prefabs/Vegetation/Tree/t_pinus_sylvestris/t_pinus_sylvestris_3s.et" {
+ coords 4760.3 0 11060.4
+}
+StaticModelEntity MP_VehicleSpawnArea_Kerb : "{199181163F247657}Prefabs/Structures/Infrastructure/Pavements/AsphaltPavement_01/AsphaltPavement_01_Narrow_4m_A.et" {
+ coords 4774.4 0 11046.2
+}
+SCR_DestructibleEntity MP_VehicleSpawnArea_EdgeWall : "{20304FC74D23C37F}Prefabs/Structures/Walls/Stone/StoneWall_01/StoneWall_01_4m_A.et" {
+ coords 4782 0 11057.8
+}
+SCR_SpawnPoint MP_VehicleSpawnAreaSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 4772 28 11030
+}
+SCR_IndestructibleEnvironmentalEntity MP_VehicleSpawnArea_CornerStone : "{8A403C31EFCF153F}Prefabs/Rocks/Granite/GraniteStone_03.et" {
+ coords 4769.6 0 11062.9
+}
+SCR_LoadoutManager MP_VehicleSpawnAreaLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 0 0 0
+}

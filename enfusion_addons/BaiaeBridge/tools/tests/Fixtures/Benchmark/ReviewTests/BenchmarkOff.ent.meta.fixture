@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{F21864091E514A78}ReviewTests/BenchmarkOff.ent"
+ Configurations {
+  ENTResourceClass PC {}
+  ENTResourceClass HEADLESS : PC {}
+ }
+}

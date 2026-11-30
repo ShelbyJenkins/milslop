@@ -21,7 +21,6 @@ class NS_PlayOnLoadPlugin : WorldEditorPlugin
 			return;
 		}
 
-		Print("NS_TRIAL event=play_requested", LogLevel.DEBUG);
 		worldEditor.SwitchToGameMode(false, false);
 	}
 

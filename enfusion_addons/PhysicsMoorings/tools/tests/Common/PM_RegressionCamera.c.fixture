@@ -1,0 +1,57 @@
+class PM_RegressionCameraClass : SCR_CameraBaseClass {}
+class PM_RegressionCamera : SCR_CameraBase
+{
+	protected vector m_FixedTransform[4];
+	protected CameraBase m_PreviousCamera;
+
+	void PM_RegressionCamera(IEntitySource src, IEntity parent)
+	{
+		SetFlags(EntityFlags.ACTIVE, false);
+		SetEventMask(EntityEvent.POSTFRAME);
+		SetCameraIndex(0);
+		SetNearPlane(0.1);
+		SetFarPlane(1000);
+	}
+
+	static PM_RegressionCamera Spawn(BaseWorld world, vector transform[4], float fov)
+	{
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		for (int index = 0; index < 4; index++)
+			params.Transform[index] = transform[index];
+		PM_RegressionCamera camera = PM_RegressionCamera.Cast(GetGame().SpawnEntity(PM_RegressionCamera, world, params));
+		if (!camera)
+			return null;
+		for (int row = 0; row < 4; row++)
+			camera.m_FixedTransform[row] = transform[row];
+		camera.SetFOVDegree(fov);
+		CameraManager manager = GetGame().GetCameraManager();
+		if (manager)
+		{
+			camera.m_PreviousCamera = manager.CurrentCamera();
+			manager.SetCamera(camera);
+		}
+		return camera;
+	}
+
+	override protected void EOnPostFrame(IEntity owner, float timeSlice)
+	{
+		SetWorldTransform(m_FixedTransform);
+		CameraManager manager = GetGame().GetCameraManager();
+		if (manager && manager.CurrentCamera() != this)
+			manager.SetCamera(this);
+		ApplyTransform(timeSlice);
+	}
+
+	void Close()
+	{
+		CameraManager manager = GetGame().GetCameraManager();
+		if (manager && manager.CurrentCamera() == this)
+		{
+			if (m_PreviousCamera && m_PreviousCamera.IsDeleted())
+				m_PreviousCamera = null;
+			manager.SetCamera(m_PreviousCamera);
+		}
+		delete this;
+	}
+}

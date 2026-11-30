@@ -1,0 +1,15 @@
+Vehicle : "{4BD072A2B2864610}Worlds/Testing/ACS_CessnaHandling/ACS_HandlingAirframe.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  C172_FlapsController "{69CAEE39036640D6}" {
+   m_iInitialFlapTarget 1
+  }
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaLandingTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 46.06
+    }
+   }
+  }
+ }
+}

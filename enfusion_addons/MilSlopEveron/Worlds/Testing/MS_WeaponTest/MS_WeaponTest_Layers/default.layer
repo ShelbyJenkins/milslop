@@ -1,0 +1,81 @@
+SCR_AIWorld MS_WeaponTestAIWorld : "{9DB363212516F15E}Prefabs/AI/SCR_AIWorld_MilSlop.et" {
+}
+SCR_BaseGameMode MS_WeaponTestGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  OPZO_BodyIdentityComponent "{09CFA008C040A5A3}" {
+   DefaultMenShare 1
+   DefaultWomenShare 1
+   UseProfileSettingsOverride 0
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{A2B36886A9997C4B}" {
+     Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+    }
+   }
+  }
+  SCR_RespawnSystemComponent "{56B2B4793051E7C9}" {
+   m_SpawnLogic SCR_AutoSpawnLogic "{5D36888CC966608A}" {
+    m_sForcedFaction "SURVIVORS"
+    m_sForcedLoadout "#AR-Role_Rifleman"
+   }
+  }
+ }
+ coords 128 0 120
+}
+SCR_FactionManager MS_WeaponTestFactions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  MS_FactionDefinition "{2DFC5250F3B21362}" : "{66474B75592EF840}Configs/Factions/MS_MilSlop.conf" {
+  }
+  MS_FactionDefinition "{F5EA49209CD2A59E}" : "{F41C313D886C5F86}Configs/Factions/MS_Survivors.conf" {
+  }
+ }
+}
+SCR_LoadoutManager MS_WeaponTestLoadouts : "{154613E8A6B5D6CA}Prefabs/MP/Managers/Loadouts/MS_LoadoutManager_Survivors.et" {
+}
+GenericEntity MS_WeaponTestBullpup : "{476E5383E8CF2EA1}Prefabs/Weapons/Rifles/MS_MSBS556B.et" {
+ coords 126.5 0.999 127
+ angles 0 90 0
+}
+GameEntity MS_WeaponTestOptic4x : "{806475E2EB9A1348}Prefabs/Weapons/Attachments/Optics/MS_Optic_MSBS556B_4x.et" {
+ coords 127.8 0.999 128
+ angles 0 90 0
+}
+GenericEntity MS_WeaponTestBullpupSuppressed : "{9EBD248F4EBCC418}Prefabs/Weapons/Rifles/MS_MSBS556B_Suppressed.et" {
+ coords 128 0.999 127
+ angles 0 90 0
+}
+$grp GenericEntity : "{D8F2CA92583B23D3}Prefabs/Weapons/Magazines/Magazine_556x45_STANAG_30rnd_M855_M856_Last_5Tracer.et" {
+ MS_WeaponTestStanag1 {
+  coords 126.3 0.999 128
+  angles 0 90 0
+ }
+ MS_WeaponTestStanag2 {
+  coords 126.7 0.999 128
+  angles 0 90 0
+ }
+}
+SCR_SpawnPoint MS_WeaponTestSpawn : "{E7F4D5562F48DDE4}Prefabs/MP/Spawning/SpawnPoint_Base.et" {
+ coords 128 0 124
+ m_sFaction "SURVIVORS"
+}
+GenericEntity MS_WeaponTestCollimator : "{F41540ACF60D5481}Prefabs/Weapons/Attachments/Optics/MS_Optic_Collimator.et" {
+ coords 128.2 0.999 128
+ angles 0 90 0
+}
+GenericEntity MS_WeaponTestFiveSeven : "{F5F14F682AA5286A}Prefabs/Weapons/Handguns/MS_FiveSeven_Suppressed_RedDot.et" {
+ coords 127 0.999 129
+ angles 0 90 0
+}
+GenericEntity MS_WeaponTestFiveSevenMagazine : "{3653820FAC99CA13}Prefabs/Weapons/Magazines/Magazine_57x28_FiveSeven_20rnd.et" {
+ coords 127.5 0.999 129
+ angles 0 90 0
+}
+SCR_ChimeraCharacter MS_WeaponTestRacerWoman : "{93EC3CCD53B857E6}Prefabs/Characters/MilSlop/MS_MilSlop_Combat_Women.et" {
+ coords 130 0 127.5
+ angles 0 180 0
+}
+SCR_ChimeraCharacter MS_WeaponTestRacerMan : "{38E7162B47A0398D}Prefabs/Characters/MilSlop/MS_MilSlop_Combat_Men.et" {
+ coords 131 0 127.5
+ angles 0 180 0
+}
+MS_RuntimeRootEntity MS_WeaponTestManagers : "{F74B9ED3C82043F8}Prefabs/Runtime/MS_BaseGameRuntime.et" {
+}

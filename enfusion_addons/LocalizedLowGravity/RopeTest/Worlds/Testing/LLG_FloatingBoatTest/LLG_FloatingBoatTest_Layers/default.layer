@@ -1,0 +1,55 @@
+SCR_BaseGameMode LLG_TestGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" { coords 128 2 128 }
+SCR_FactionManager LLG_TestFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 128
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+SCR_LoadoutManager LLG_TestLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" { coords 128 2 128 }
+SCR_SpawnPoint LLG_TestSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" { coords 94 1 128 angles 0 90 0 }
+GenericEntity LLG_SpatialGravityField : "{54F5C45FE872483A}Prefabs/LLG_LowGravityVolume.et" {
+ coords 128 4 128
+ components {
+  LLG_LowGravityVolumeComponent "{42682075BFF34D07}" {
+   m_fRadius 30
+   m_fGravityMultiplier 0
+   m_fGravityVariation 0.05
+   m_fFieldWavelength 120
+   m_fEdgeBlendDistance 3
+   m_vWindVelocity 1.5 0 0
+   m_fWindCoupling 0.1
+  }
+ }
+}
+GenericEntity LLG_FloatingBoat : "{7D159E42C083BF6A}Prefabs/Testing/LLG_NetworkedBoat.et" {
+ coords 128 8 128
+ components {
+  LLG_MooringStressComponent "{7DD65FBBA2D846BC}" { m_bEnabled 0 }
+ }
+}
+GenericEntity LLG_Anchor_1 : "{C908F74219974695}Prefabs/LLG_MooringAnchor.et" {
+ coords 114 1 109
+ components {
+  LLG_MooringComponent "{8ABD0453436F4D98}" { m_vHullOffset -3 0 -8 }
+ }
+}
+GenericEntity LLG_Anchor_2 : "{C908F74219974695}Prefabs/LLG_MooringAnchor.et" {
+ coords 114 1 147
+ components {
+  LLG_MooringComponent "{8ABD0453436F4D98}" { m_vHullOffset -3 0 8 }
+ }
+}
+GenericEntity LLG_Anchor_3 : "{C908F74219974695}Prefabs/LLG_MooringAnchor.et" {
+ coords 142 1 109
+ components {
+  LLG_MooringComponent "{8ABD0453436F4D98}" { m_vHullOffset 3 0 -8 }
+ }
+}
+GenericEntity LLG_Anchor_4 : "{C908F74219974695}Prefabs/LLG_MooringAnchor.et" {
+ coords 142 1 147
+ components {
+  LLG_MooringComponent "{8ABD0453436F4D98}" { m_vHullOffset 3 0 8 }
+ }
+}

@@ -1,0 +1,21 @@
+MS_SurvivorMatchupEntity {
+ components {
+  Hierarchy "{F98E579B90A24317}" {
+  }
+ }
+ m_Evacuation MS_SurvivorEvacuationSettings "{0DBA60C92C27468E}" {
+ }
+ {
+  RV_ZoneSettingsEntity Settings : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   ID "42CF4E9BABEF4EC6"
+  }
+  MS_BotConveneMarkerEntity {
+   ID "80E6CD8FB732461A"
+   components {
+    Hierarchy "{DA1DD34B62894D0E}" {
+    }
+   }
+   m_bAuthoringEnabled 1
+  }
+ }
+}

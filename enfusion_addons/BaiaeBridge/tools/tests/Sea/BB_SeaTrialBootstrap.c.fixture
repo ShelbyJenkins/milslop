@@ -1,0 +1,147 @@
+// Test-only diagnostics and bootstrap.
+modded class SCR_BaseGameMode
+{
+	override void EOnInit(IEntity owner)
+	{
+		super.EOnInit(owner);
+		if (!SCR_Global.IsEditMode() && !System.IsConsoleApp())
+			BB_SeaTrialObserver.Start(owner.GetWorld());
+	}
+}
+
+class BB_SeaTrialObserverClass : SCR_CameraBaseClass {}
+class BB_SeaTrialObserver : SCR_CameraBase
+{
+	protected static BB_SeaTrialObserver s_Instance;
+	protected bool m_bRendered;
+	static bool Rendered() { return s_Instance && s_Instance.m_bRendered; }
+	static void Start(BaseWorld world)
+	{
+		if (s_Instance)
+			return;
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		params.Transform[3] = "2359.313 35 7733.997";
+		s_Instance = BB_SeaTrialObserver.Cast(GetGame().SpawnEntity(BB_SeaTrialObserver, world, params));
+		CameraManager manager = GetGame().GetCameraManager();
+		if (manager && s_Instance)
+			manager.SetCamera(s_Instance);
+		if (!s_Instance)
+			Print("BB_TRIAL_CLIENT event=observer result=FAIL reason=spawn_failed", LogLevel.ERROR);
+	}
+	void BB_SeaTrialObserver(IEntitySource src, IEntity parent)
+	{
+		SetFlags(EntityFlags.ACTIVE, false);
+		SetEventMask(EntityEvent.POSTFRAME);
+		SetCameraIndex(0);
+		SetFOVDegree(55);
+		SetNearPlane(0.1);
+		SetFarPlane(1000);
+	}
+	override protected void EOnPostFrame(IEntity owner, float timeSlice)
+	{
+		if (!m_bRendered)
+		{
+			m_bRendered = true;
+		}
+		vector transform[4];
+		vector eye = "2359.313 35 7733.997";
+		Math3D.DirectionAndUpMatrix((Vector(2494, 2, 7845) - eye).Normalized(), vector.Up, transform);
+		transform[3] = eye;
+		SetWorldTransform(transform);
+		CameraManager manager = GetGame().GetCameraManager();
+		if (manager && manager.CurrentCamera() != this)
+			manager.SetCamera(this);
+		ApplyTransform(timeSlice);
+	}
+}
+
+modded class PM_MooringComponent
+{
+	bool BBTrialIsAnchored() { return m_bAnchored && m_bPointsRead && !m_aStates.IsEmpty(); }
+	bool BBTrialIsPlaced() { return m_bPlaced; }
+	int BBTrialPinnedLines()
+	{
+		int count;
+		foreach (PM_MooringLineState state : m_aStates)
+		{
+			if (state.m_Pin)
+				count++;
+		}
+		return count;
+	}
+	int BBTrialAttachedLines()
+	{
+		int count;
+		foreach (IEntity point : m_aPoints)
+		{
+			if (IsPointAttached(point))
+				count++;
+		}
+		return count;
+	}
+
+	override void EOnInit(IEntity owner)
+	{
+		super.EOnInit(owner);
+		if (!SCR_Global.IsEditMode() && !Replication.IsClient() && owner.GetName() == "BB_DemoDock_Shore_Inner")
+			GetGame().GetCallqueue().CallLater(BBSpawnSeaTrial, 100, false);
+	}
+
+	protected void BBSpawnSeaTrial()
+	{
+		Resource controller = Resource.Load("{BC2E8D1A87296530}Prefabs/Testing/BBRegression/SeaTrialController.et");
+		if (!controller || !controller.IsValid())
+		{
+			Print("BB_TRIAL event=failed reason=controller_prefab_missing", LogLevel.ERROR);
+			return;
+		}
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		params.Transform[3] = "3012.622 2 7724.275";
+		IEntity entity = GetGame().SpawnEntityPrefab(controller, GetOwner().GetWorld(), params);
+		if (!entity)
+			Print("BB_TRIAL event=failed reason=controller_spawn_failed", LogLevel.ERROR);
+		else
+			entity.SetName("BB_RegressionSea");
+	}
+
+	override void OnDelete(IEntity owner)
+	{
+		GetGame().GetCallqueue().Remove(BBSpawnSeaTrial);
+		super.OnDelete(owner);
+	}
+}
+
+modded class BB_NavmeshBakeComponent
+{
+	protected int m_iBBTrialBakes;
+	int BBTrialBakeCount() { return m_iBBTrialBakes; }
+
+	override protected void Bake(IEntity owner, bool deleting = false)
+	{
+		super.Bake(owner, deleting);
+		if (!deleting && owner && SCR_AIWorld.Cast(GetGame().GetAIWorld()) && m_aBakedAreas && !m_aBakedAreas.IsEmpty())
+			m_iBBTrialBakes++;
+	}
+}
+
+modded class NS_SeaStateComponent
+{
+	protected bool m_bBBTrialWriteSucceeded;
+	protected int m_iBBTrialWrittenRevision;
+
+	override protected bool WriteMaterials(NS_SeaStateValues values)
+	{
+		m_bBBTrialWriteSucceeded = super.WriteMaterials(values);
+		m_iBBTrialWrittenRevision = m_iNetworkRevision;
+		return m_bBBTrialWriteSucceeded;
+	}
+
+	bool BBTrialReplicationApplied(int finalState)
+	{
+		NS_SeaStateValues network = new NS_SeaStateValues();
+		return m_bBBTrialWriteSucceeded && m_iNetworkRevision > 0 && m_iBBTrialWrittenRevision == m_iNetworkRevision && m_iNetworkCode == finalState && m_iTargetCode == finalState
+			&& network.NetworkValues(m_aNetworkCore, m_aNetworkSimulation, m_aNetworkSurface, m_aNetworkIntegers, m_aNetworkBooleans, m_sNetworkGridSize) && m_Current.Matches(network);
+	}
+}

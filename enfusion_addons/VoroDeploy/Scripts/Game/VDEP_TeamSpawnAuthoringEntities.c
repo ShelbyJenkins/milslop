@@ -418,7 +418,7 @@ class VDEP_TeamSpawnRegionEntity : PolylineShapeEntity
 	[Attribute("4", UIWidgets.EditBox, "Maximum infantry batch size for this zone. One releases infantry individually. The selected zone's count and spacing replace the arena's formation limits; arena batching enablement and queue timing still apply.", "1 32 1", category: "Spawn Settings")]
 	protected int m_iMaximumBatchSize;
 
-	[Attribute("1.5", UIWidgets.EditBox, "Horizontal distance in metres between neighboring infantry centres on the ring. Standard infantry requires at least 1.25 m; larger actor profiles may increase it.", "1.25 3 0.05", category: "Spawn Settings", precision: 2)]
+	[Attribute("1.5", UIWidgets.EditBox, "Requested horizontal distance in metres between neighboring infantry centres on the ring. Actor clearance may increase it.", "1.028 3 0.001", category: "Spawn Settings", precision: 3)]
 	protected float m_fBatchNeighborDistance;
 
 	[Attribute("0", UIWidgets.EditBox, "Preference from 0 through 10. Higher-priority regions are tried first while they satisfy the full enemy-safety distance.", "0 10 1", category: "Spawn Settings")]

@@ -1,0 +1,15 @@
+GameProject {
+ ID "LocalizedLowGravityRopeTest"
+ GUID "A7F69D58217C41B3"
+ TITLE "Localized Low Gravity - Rope Test"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "69156B5B321244C9"
+  "DFEBE2D19F584025"
+  "516387B9076B40FE"
+ }
+ Configurations {
+  GameProjectConfig PC {}
+  GameProjectConfig HEADLESS {}
+ }
+}

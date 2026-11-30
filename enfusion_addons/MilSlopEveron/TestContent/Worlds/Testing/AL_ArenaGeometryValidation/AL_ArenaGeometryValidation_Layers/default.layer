@@ -1,0 +1,222 @@
+SCR_LoadoutManager AL_Geometry_Loadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}
+RadioManagerEntity AL_Geometry_RadioManager {
+ coords 128 1 128
+}
+SCR_FactionManager AL_Geometry_Factions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 128
+ Factions {
+  SCR_FreeForAllFaction "{C8F5A720A1B2C302}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+SCR_BaseGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  OPZO_BodyIdentityComponent "{14335B798AF9452F}" {
+   DefaultMenShare 101
+   DefaultWomenShare 100
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{864D36D14DBE451F}" {
+     Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+    }
+   }
+  }
+  SCR_RespawnSystemComponent "{56B2B4793051E7C9}" {
+   m_SpawnLogic SCR_SpawnLogic "{5D36888CC966608A}" { }
+   m_bEnableRespawn 0
+   m_bEnablePauseMenuRespawn 0
+   m_sLoadingLayout ""
+  }
+  RV_PlayZoneComponent "{542E607FA6D342BC}" { m_sAuthoredZoneId "outside" }
+  RV_RuntimeComponent "{631CE43126E74BC8}" { }
+  AL_ArenaGeometryValidationComponent "{8BD6094F31C747B1}" { }
+ }
+ m_bAutoPlayerRespawn 0
+}
+MS_ArenaEntityStraight ExplicitOnly {
+ components {
+  RV_StraightWallConfigurationComponent "{A8A920017A514D42}" {
+  }
+  RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
+   m_sZoneId "explicit_only"
+  }
+  Hierarchy "{B21A09191C306D38}" {
+  }
+ }
+ coords 128 1 128
+ Points {
+  ShapePoint "{C8F5A720A1B2C401}" { Position -7 0 -4 }
+  ShapePoint "{C8F5A720A1B2C402}" { Position 13 0 4 }
+ }
+ IsClosed 0
+ LineColor 255 155 70 255
+ m_iMinimumPlayers 1
+ {
+  RV_StraightWallPathEntity TravelPath : "{41A4C7B53BF14401}Prefabs/Authoring/RV_StraightWallPath.et" {
+   coords 3 0 0
+   angles 0 36.8698976 0
+   m_fStartDelaySeconds 3
+   {
+    RV_StraightWallStartPointEntity TravelPath_Start {
+     ID "B4F16C8D709E2A53"
+     components {
+      RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
+       m_fSpeedMetresPerSecond 2
+       m_eTransition HOLD_SPEED
+      }
+     }
+     coords 0 0 0
+    }
+    RV_StraightWallPointEntity TravelPath_Finish {
+     ID "CB70E891D4A62F35"
+     components {
+      RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
+       m_fSpeedMetresPerSecond 2
+       m_eTransition HOLD_SPEED
+      }
+     }
+     coords 0 0 40
+    }
+   }
+  }
+  RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+  }
+ }
+}
+MS_ArenaEntityClosed InvalidRounded {
+ components {
+  RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
+   m_sZoneId "invalid_rounded"
+  }
+  Hierarchy "{B21A09191C306D38}" {
+  }
+ }
+ Points {
+  ShapePoint "{C8F5A720A1B2C411}" { Position 82 0 12 }
+  ShapePoint "{C8F5A720A1B2C412}" { Position 23 0 80 }
+  ShapePoint "{C8F5A720A1B2C413}" { Position 92 0 37 }
+  ShapePoint "{C8F5A720A1B2C414}" { Position 15 0 95 }
+  ShapePoint "{C8F5A720A1B2C415}" { Position 42 0 92 }
+  ShapePoint "{C8F5A720A1B2C416}" { Position 91 0 64 }
+ }
+ IsClosed 1
+ LineColor 255 155 70 255
+ m_iMinimumPlayers 1
+ {
+  RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_fCornerRoundness 0.5
+    }
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
+      m_fSaturation 0.555
+     }
+     m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{6B753DDB85084702}" {
+      m_vOffset 0 5 0
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+    }
+   }
+  }
+ }
+}
+MS_ArenaEntityStraight outside {
+ components {
+  RV_StraightWallConfigurationComponent "{A8A920017A514D42}" {
+   m_bExtendToSkybox 1
+  }
+  RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
+   m_sZoneId "outside"
+  }
+  Hierarchy "{B21A09191C306D38}" {
+  }
+ }
+ coords 128 1 128
+ Points {
+  ShapePoint "{213379A4595E4851}" { Position -20 0 0 }
+  ShapePoint "{AE1FBCB8C9B74927}" { Position 20 0 0 }
+ }
+ IsClosed 0
+ LineColor 255 155 70 255
+ m_iMinimumPlayers 1
+ {
+  RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_bCurtainSmokeEnabled 0
+     m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" { m_bEnabled 0 }
+     m_bTornadoesEnabled 1
+     m_eTornadoVariant LIGHT
+     m_fTornadoSpawnChancePercent 100
+     m_fTornadoMinimumLifetimeSeconds 15
+     m_fTornadoMaximumLifetimeSeconds 20
+     m_fTornadoMinimumSpeed 8
+     m_fTornadoMaximumSpeed 12
+     m_bTornadoAllowWanderingIntoPlayArea 0
+     m_fTornadoWallClearance 5
+     m_fTornadoMinimumSeparation 10
+     m_fTornadoPlayerProximityMetres 0
+     m_fTornadoSpawnAttemptSeconds 1
+    }
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_fOuterBounds 15
+    }
+   }
+  }
+  MS_SpawnAreaStraightEntity : "{1747D3A49E624A01}Prefabs/Authoring/MS_SpawnAreaStraight.et" {
+   Points {
+    ShapePoint "{08319614B2504785}" { Position -50 0 -50 }
+    ShapePoint "{337D09FDEEE949DD}" { Position 50 0 -50 }
+    ShapePoint "{91736EF132FE44D1}" { Position 50 0 50 }
+    ShapePoint "{FBD83D429A6740A5}" { Position -50 0 50 }
+   }
+  }
+ }
+}
+MS_ArenaEntityStraight roam {
+ components {
+  RV_StraightWallConfigurationComponent "{A8A920017A514D42}" {
+  }
+  RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
+   m_sZoneId "roam"
+  }
+  Hierarchy "{B21A09191C306D38}" {
+  }
+ }
+ coords 128 1 128
+ Points {
+  ShapePoint "{213379A4595E4851}" { Position -20 0 0 }
+  ShapePoint "{AE1FBCB8C9B74927}" { Position 20 0 0 }
+ }
+ IsClosed 0
+ LineColor 255 155 70 255
+ m_iMinimumPlayers 1
+ {
+  RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_bCurtainSmokeEnabled 0
+     m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" { m_bEnabled 0 }
+     m_bTornadoesEnabled 1
+     m_eTornadoVariant LIGHT
+     m_fTornadoSpawnChancePercent 100
+     m_fTornadoMinimumLifetimeSeconds 15
+     m_fTornadoMaximumLifetimeSeconds 20
+     m_fTornadoMinimumSpeed 8
+     m_fTornadoMaximumSpeed 12
+     m_bTornadoAllowWanderingIntoPlayArea 1
+     m_fTornadoWallClearance 5
+     m_fTornadoMinimumSeparation 10
+     m_fTornadoPlayerProximityMetres 0
+     m_fTornadoSpawnAttemptSeconds 1
+    }
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_fOuterBounds 15
+    }
+   }
+  }
+ }
+}

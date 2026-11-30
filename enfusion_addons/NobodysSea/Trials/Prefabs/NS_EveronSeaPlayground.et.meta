@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{7D35669D2C6A421C}Prefabs/NS_EveronSeaPlayground.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

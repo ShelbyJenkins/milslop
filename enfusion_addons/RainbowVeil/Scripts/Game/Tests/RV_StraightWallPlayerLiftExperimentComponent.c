@@ -54,7 +54,6 @@ class RV_StraightWallPlayerLiftExperimentComponent : RV_StraightWallExperimentCo
 		m_bRagdolled = false;
 		m_bSettled = false;
 		m_bResetting = false;
-		m_iCycle++;
 		if (!Replication.IsClient()) m_Provider.SetRuntimeAvailable(true);
 		m_WallCentre = m_InitialWallCentre;
 		vector position = m_InitialWallCentre + m_Inward * (m_fGravityStartDistance + 2.3);
@@ -85,7 +84,6 @@ class RV_StraightWallPlayerLiftExperimentComponent : RV_StraightWallExperimentCo
 		}
 		m_bReady = true;
 		m_sPhase = "Stand still for the pass; normal movement and firing are available";
-		PrintFormat("RV_PLAYER_LIFT event=start cycle=%1 player=%2", m_iCycle, m_Player);
 		GetGame().GetCallqueue().CallLater(TriggerWall, 3000, false);
 	}
 

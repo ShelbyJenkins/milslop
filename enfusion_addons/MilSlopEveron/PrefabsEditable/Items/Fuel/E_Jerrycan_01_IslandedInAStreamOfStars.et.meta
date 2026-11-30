@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{ADD943680C326D35}PrefabsEditable/Items/Fuel/E_Jerrycan_01_IslandedInAStreamOfStars.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

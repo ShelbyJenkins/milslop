@@ -24,8 +24,7 @@ cables with no collision or force. For Lower/Weigh controls, use
 
 Configure in Workbench and preserve inherited component/object IDs.
 `PM_MooringSettingsComponent` holds shared settings but starts no simulation
-alone. The [Baiae Bridge configurator](../../BaiaeBridge/README-TECHNICAL.md#dock-configurator)
-resolves per-property overrides, including explicit zero, false and empty resources.
+alone. Consumer configurators resolve their own per-property overrides.
 
 ## Operated mooring points
 
@@ -227,7 +226,7 @@ supplies body/world seating; `PM_WrenchAction` supplies held tool work.
 
 ## Diagnostics and validation
 
-**Log Lines** prints stretch/tension once a second and can miss catch peaks.
+At `-logLevel debug`, **Log Lines** prints stretch/tension once a second and can miss catch peaks.
 Use the [validation checklist](validation.md) on the consuming bodies, including
 moving endpoints, streaming and late join. Occupied boats need server and
 connected-owner pilots; [owner prediction](anchors.md#operation-and-authority)

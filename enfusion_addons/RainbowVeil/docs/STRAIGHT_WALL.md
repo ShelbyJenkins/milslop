@@ -85,8 +85,9 @@ The wall has no collider at any speed. With **Outer Curtain Collision** on it
 pushes with the soft-contact field, using the Outer Curtain - Contact values,
 whatever **Soft Contact** selects for the zone's own walls. Behind it is lethal
 for anything within the zone's outer wall. Settings > Curtain > **Path Moving
-Wall** picks its material. Smoke, the ground line, inner and extra walls,
-shadows, probes and occluders stay on the zone's own walls.
+Wall** picks its material. **Regular Smoke** entries can select **Moving Wall**
+as their wall reference. The ground line, inner and extra walls, shadows,
+probes and occluders stay on the zone's own walls.
 
 ## Movement and presentation cost
 

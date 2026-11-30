@@ -1,0 +1,12 @@
+// Core-owned Mil Slop world root. Concrete assemblies inherit this prefab,
+// specialize the entity type and set world attributes.
+MS_WorldRootEntity {
+ m_bBaseWorldOnly 0
+ m_aWarmupReturnImages {
+  "{F0FB36778B4E4B3E}UI/Textures/LoadingScreens/MS_EveronHerald_UI.edds"
+ }
+ components {
+  Hierarchy "{DD8B34F01D104629}" {
+  }
+ }
+}

@@ -1,0 +1,12 @@
+GenericEntity : "{5FFD91CF507BFFFB}Prefabs/Props/Military/Arsenal/AmmoBoxes/US/AmmoBoxArsenal_Ammunition_US.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_ResourceComponent "{5E5ABDF371AE8B21}" {
+   m_aDisabledResourceTypes {
+    0
+   }
+  }
+  Hierarchy "{6A688180950D9454}" {
+  }
+ }
+}

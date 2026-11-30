@@ -1,0 +1,59 @@
+SCR_BaseGameMode LLG_ArtPreviewGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ coords 128 2 128
+}
+SCR_FactionManager LLG_ArtPreviewFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 128
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+$grp GenericEntity {
+ LLG_ArtPreviewNote {
+  coords 128 2 128
+ }
+}
+$grp GenericEntity : "{2C7A94E1B60D53F8}Prefabs/Mooring/Ground/LLG_GroundAnchor_Plate_01.et" {
+ LLG_Preview_AnchorPlate {
+  components {
+   LLG_MooringComponent "{8ABD0453436F4D98}" {
+    m_sTargetName ""
+    m_bLogLoad 0
+   }
+  }
+  coords 120 1.13 128
+ }
+}
+$grp GenericEntity : "{9D46E0B85C317A2E}Prefabs/Mooring/Ground/LLG_GroundAnchor_PadEye_01.et" {
+ LLG_Preview_PadEye {
+  components {
+   LLG_MooringComponent "{8ABD0453436F4D98}" {
+    m_sTargetName ""
+    m_bLogLoad 0
+   }
+  }
+  coords 122 1.082 128
+ }
+}
+$grp GenericEntity : "{4E9A03C7156BD82F}Prefabs/Mooring/Ground/LLG_GroundAnchor_Cleat_01.et" {
+ LLG_Preview_Cleat {
+  components {
+   LLG_MooringComponent "{8ABD0453436F4D98}" {
+    m_sTargetName ""
+    m_bLogLoad 0
+   }
+  }
+  coords 124 1.048 128
+ }
+}
+$grp GenericEntity : "{6B03D71F248AE95C}Prefabs/Mooring/Fixtures/LLG_MooringFixture_PadEye_01.et" {
+ LLG_Preview_Fixture_PadEye {
+  coords 126 1.082 128
+ }
+}
+$grp GenericEntity : "{71F5B2680AD4E9C3}Prefabs/Mooring/Fixtures/LLG_MooringFixture_Cleat_01.et" {
+ LLG_Preview_Fixture_Cleat {
+  coords 128 1.048 128
+ }
+}

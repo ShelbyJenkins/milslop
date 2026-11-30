@@ -15,8 +15,8 @@ The [test world](Worlds/Testing/MS_SportsCoupeTest/README.md) seats the driver
 in the boost car. The [drift bench](TestContent/Worlds/Testing/MS_SportsCoupeDriftBench/README.md)
 scores its handling.
 
-In a standalone checkout, load the corresponding project and test world in
-Workbench. Mil Slop launchers live in `EnfusionMods/tools/KozanGT3000Drift`.
+The project and test world launchers live in [tools](tools). The drift bench
+launchers live in [TestContent/tools](TestContent/tools).
 
 ## Release checks
 

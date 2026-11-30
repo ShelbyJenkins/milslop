@@ -1,0 +1,14 @@
+GenericEntity : "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et" {
+ ID "2ED39740C2A54DE85E299EA9E017473E"
+ components {
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   Mass 12
+   Static 0
+  }
+  LLG_DropCycleComponent "{8D8B6FBCA5DC44F0}" {
+   m_fCycleSeconds 5
+   m_bLogResets 1
+   m_bLogCheckpoints 1
+  }
+ }
+}

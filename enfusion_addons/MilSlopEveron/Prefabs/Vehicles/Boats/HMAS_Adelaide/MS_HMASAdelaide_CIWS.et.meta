@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{FDF44E38BC817CB4}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaide_CIWS.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

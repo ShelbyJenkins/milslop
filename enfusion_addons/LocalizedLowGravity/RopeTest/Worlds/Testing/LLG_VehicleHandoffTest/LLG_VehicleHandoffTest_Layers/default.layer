@@ -1,0 +1,74 @@
+SCR_BaseGameMode LLG_RopeGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" { coords 100 1 110 }
+SCR_FactionManager LLG_RopeFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 100 1 112
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {}
+ }
+}
+SCR_LoadoutManager LLG_RopeLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" { coords 100 1 114 }
+RadioManagerEntity LLG_RopeRadioManager { coords 100 1 116 }
+SCR_AIWorld LLG_RopeAIWorld : "Prefabs/AI/SCR_AIWorld.et" { coords 100 1 118 }
+ScriptedChatEntity LLG_RopeChat : "Prefabs/MP/ScriptedChatEntity.et" { coords 100 1 120 }
+SCR_SpawnPoint LLG_RopeSpawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" { coords 105 1 125 angles 0 90 0 }
+
+// The inherited small platform ends near x=256. A force-off control needs
+// enough uninterrupted ground for three full native throttle cycles.
+GenericEntity LLG_RopeDriveRunout {
+ coords 650 1 150
+ scale 4
+ components {
+  MeshObject "{A8B63F1D572E9C40}" { Object "{B185028A18B33874}Assets/Editor/Plane_01/Plane_01_100x100.xob" }
+  RigidBody "{C24E195A807BD63F}" { ModelGeometry 1 Static 1 }
+ }
+}
+
+Vehicle LLG_RopeFreeJeep : "{D32BA568F1049CE7}Prefabs/Testing/LLG_ForceProbeJeep.et" {
+ coords 110 1 130
+ angles 0 90 0
+ components {
+  LLG_GravityBodyComponent "{9326EF5B08AD741C}" { m_bEnabled 0 }
+  LLG_RopeImpulseRelayComponent "{ED75A2C38F4091B6}" { m_bLogNetwork 1 }
+  LLG_VehicleForceProbeComponent "{FB4695178A02DC3E}" {
+   m_bEnabled 0
+   m_iMode 0
+   m_bOwnershipTest 1
+   m_bIncludeAuthority 1
+   m_bLoadedMooring 1
+   m_fStageDuration 8
+   m_fLaunchDeltaV 4
+  }
+ }
+}
+Vehicle LLG_RopeTetheredJeep : "{D32BA568F1049CE7}Prefabs/Testing/LLG_ForceProbeJeep.et" {
+ coords 110 1 150
+ angles 0 90 0
+ components {
+  LLG_GravityBodyComponent "{9326EF5B08AD741C}" { m_bEnabled 0 }
+  LLG_RopeImpulseRelayComponent "{ED75A2C38F4091B6}" { m_bLogNetwork 1 }
+  LLG_VehicleForceProbeComponent "{FB4695178A02DC3E}" {
+   m_bEnabled 0
+   m_iMode 0
+   m_bOwnershipTest 1
+   m_bIncludeAuthority 1
+   m_bLoadedMooring 1
+   m_fStageDuration 8
+   m_fLaunchDeltaV 4
+  }
+ }
+}
+GenericEntity LLG_RopeJeepPoint : "{CA436092D71A5BF8}Prefabs/Mooring/LLG_AttachmentPoint.et" { coords 110 1.8 150 }
+GenericEntity LLG_RopeJeepTether : "{1A697E34DC205BF8}Prefabs/Mooring/LLG_Mooring_NoLoadBreak.et" {
+ coords 100 1.8 150
+ components {
+  LLG_RopeDriveTestComponent "{AE514ED28C047395}" {}
+  PhysicsRopeComponent "{2396796C67C849DF}" { m_fGravityScale 0 }
+  LLG_MooringComponent "{8ABD0453436F4D98}" {
+   m_sTargetName "LLG_RopeTetheredJeep"
+   m_sAttachmentName "LLG_RopeJeepPoint"
+   m_fSlack 3
+   m_bLogLoad 1
+   m_bAuditMotion 1
+   m_bDrawRuntimeChord 1
+  }
+ }
+}

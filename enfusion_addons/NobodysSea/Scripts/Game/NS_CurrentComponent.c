@@ -462,21 +462,6 @@ class NS_CurrentComponent : ScriptComponent
 		target.DragKnown = true;
 	}
 
-	bool GetNativeDrag(IEntity entity, out vector scale, out float depthOffset, out float extent, out float dampingRate, out float submersion)
-	{
-		if (!m_World || !entity)
-			return false;
-		NS_CurrentTarget target = m_World.m_TargetByEntity.Get(entity.GetID());
-		if (!target || target.Entity != entity || !target.DragKnown)
-			return false;
-		scale = target.DragScale;
-		depthOffset = target.DepthOffset;
-		extent = target.DragExtent;
-		dampingRate = target.DampingRate;
-		submersion = Math.Sqrt(target.SubmersionSq);
-		return target.CentreDepthKnown;
-	}
-
 	protected static string BodyLabel(IEntity entity)
 	{
 		EntityPrefabData prefab = entity.GetPrefabData();
@@ -485,12 +470,12 @@ class NS_CurrentComponent : ScriptComponent
 		return entity.GetName();
 	}
 
-	protected void ReportOnce(set<string> reported, IEntity entity, string problem, LogLevel level = LogLevel.WARNING)
+	protected void ReportOnce(set<string> reported, IEntity entity, string problem)
 	{
 		string label = BodyLabel(entity);
 		if (!reported.Insert(label))
 			return;
-		Print(string.Format("NS_CURRENT %1: %2", label, problem), level);
+		Print(string.Format("NS_CURRENT %1: %2", label, problem), LogLevel.WARNING);
 	}
 
 	static bool QueryWaterSurface(BaseWorld world, vector position, out vector surface, out EWaterSurfaceType surfaceType)

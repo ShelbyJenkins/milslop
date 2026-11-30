@@ -1,0 +1,91 @@
+GenericEntity {
+ ID "6A51987D3C29E448"
+ components {
+  Hierarchy "{6A51987D3C29E442}" {
+  }
+  MeshObject "{6A51987D3C29E441}" {
+   Object "{6A51987D3C29E420}Assets/Props/FinishFlags/MS_FinishFlag_Feather.xob"
+  }
+  RigidBody "{6A51987D3C29E445}" {
+   Static 0
+   Mass 35
+   CenterOfMass 0 0.18 0
+   SimState Simulation
+   ResponseIndex "Normal"
+   ModelGeometry 0
+   Geometries {
+    PhysicsBoxGeometry Base {
+     Offset 0 0.0325 0
+     Extents 0.84 0.065 0.84
+     LayerPreset "PropFireView"
+     SurfaceProperties "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+    }
+    PhysicsBoxGeometry Pole {
+     Offset 0 1.7825 0
+     Extents 0.095 3.435 0.095
+     LayerPreset "PropFireView"
+     SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+    }
+    PhysicsBoxGeometry Curve1 {
+     Offset 0.04425 3.7043 0
+     Orientation 0 0 -12.222
+     Extents 0.095 0.458 0.095
+     LayerPreset "PropFireView"
+     SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+    }
+    PhysicsBoxGeometry Curve2 {
+     Offset 0.2143 4.0863 0
+     Orientation 0 0 -35.297
+     Extents 0.095 0.475 0.095
+     LayerPreset "PropFireView"
+     SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+    }
+    PhysicsBoxGeometry Curve3 {
+     Offset 0.53715 4.39445 0
+     Orientation 0 0 -56.494
+     Extents 0.095 0.513 0.095
+     LayerPreset "PropFireView"
+     SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+    }
+    PhysicsBoxGeometry Curve4 {
+     Offset 0.9921 4.58745 0
+     Orientation 0 0 -76.367
+     Extents 0.095 0.571 0.095
+     LayerPreset "PropFireView"
+     SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+    }
+   }
+  }
+  NwkPhysicsMovementComponent "{6A51987D3C29E446}" {
+  }
+  RplComponent "{6A51987D3C29E447}" {
+   Enabled 1
+  }
+ }
+ Flags 0x403 0
+ {
+  GenericEntity : "{6A51987D3C29E450}Prefabs/Props/FinishFlags/MS_FinishFlag_Cloth.et" {
+   ID "6A51987D3C29E449"
+   components {
+    MeshObject "{52AE82368499B365}" {
+     Object "{6A51987D3C29E460}Assets/Props/FinishFlags/MS_FinishFlag_FeatherCloth.xob"
+     BoundingBox AABBBoundingVolume "{60ACC9F39F974290}" {
+      Mins -0.05 -0.02 -0.75
+      Maxs 1.35 4.75 0.5
+     }
+    }
+    FlagAnimationComponent "{665AFC2FA3F2A447}" {
+     Enabled 0
+    }
+    BaseItemAnimationComponent "{6A51987D3C29E443}" {
+     AnimGraph "{040A7788BBAD6A87}Assets/Props/Fabric/Workspace/flag.agr"
+     AnimInstance "{6A51987D3C29E480}Assets/Props/FinishFlags/MS_FinishFlag_Feather.asi"
+     StartNode "State Machine 1"
+     AlwaysActive 1
+     SimulateOnHeadless 0
+     SimulationDistance 250
+    }
+   }
+  }
+ }
+}

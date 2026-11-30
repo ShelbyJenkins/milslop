@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{3F76252C416BE094}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_Scout.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -161,13 +161,11 @@ class RV_FlareDirectorComponent : RV_RuntimeRuleComponent
 		array<vector> wallLoop = layout.InnerLoop;
 		if (m_Settings.GetWallReference() == RV_ECurtainSmokeWallReference.OUTER_WALL)
 			wallLoop = layout.OuterLoop;
-		LogLevel level = LogLevel.DEBUG;
 		if (!RV_CurtainSmokeAnchorLayout.BuildRGBAnchors(m_Settings, RV_CurtainSmokeAnchorLayout.CreateWallShape(wallLoop),
 			m_PlayZone, world, m_iMaximumPoints, serial, true, layout.WallTopY, m_aPoints))
-			level = LogLevel.ERROR;
+			PrintFormat("RV_FLARE event=layout points=%1 refreshSeconds=%2 playerRange=%3 snapshot=%4", m_aPoints.Count(),
+				m_Settings.GetRefreshIntervalSeconds(), m_Settings.GetPlayerRange(), serial, level: LogLevel.ERROR);
 		m_aNextDropTicks.Resize(m_aPoints.Count());
-		PrintFormat("RV_FLARE event=layout points=%1 refreshSeconds=%2 playerRange=%3 snapshot=%4", m_aPoints.Count(),
-			m_Settings.GetRefreshIntervalSeconds(), m_Settings.GetPlayerRange(), serial, level: level);
 	}
 
 	protected bool IsPlayerInRange(vector position, float range)

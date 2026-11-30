@@ -1,0 +1,47 @@
+GenericEntity : "{1E60A20CFD66FC46}Prefabs/Weapons/AutoTurrets/CIWS_Phalanx_US.et" {
+ ID "62ACAE2FAC6D2BB1"
+ components {
+  BON_AutoTurretComponent "{62ACAE2F976BB219}" {
+   components {
+    BON_AutoTurretTargetingComponent "{671AAD5D3497D73F}" {
+     m_eTargetFlags AIRCRAFTS
+     m_iSearchRadius 800
+    }
+   }
+   m_fTimeBetweenShots 0.06
+   m_fAttackInaccuracy 1.25
+   m_eFireMode Intercept
+  }
+  FactionAffiliationComponent "{62ACAE2F976BB213}" {
+   "faction affiliation" "FFA"
+  }
+  MeshObject "{62ACAE2F976BB2AB}" {
+   Materials {
+    MaterialAssignClass "{ADE1A1DECE000301}" {
+     SourceMaterial "Body"
+     AssignedMaterial "{ADE1A1DECE000001}Assets/Vehicles/Boats/HMAS_Adelaide/CIWS/CBM_HMASAdelaide_CIWS_Body.emat"
+    }
+    MaterialAssignClass "{ADE1A1DECE000302}" {
+     SourceMaterial "Sensor"
+     AssignedMaterial "{ADE1A1DECE000002}Assets/Vehicles/Boats/HMAS_Adelaide/CIWS/CBM_HMASAdelaide_CIWS_Sensor.emat"
+    }
+    MaterialAssignClass "{ADE1A1DECE000303}" {
+     SourceMaterial "Top"
+     AssignedMaterial "{ADE1A1DECE000003}Assets/Vehicles/Boats/HMAS_Adelaide/CIWS/CBM_HMASAdelaide_CIWS_Top.emat"
+    }
+    MaterialAssignClass "{ADE1A1DECE000304}" {
+     SourceMaterial "Barrel"
+     AssignedMaterial "{ADE1A1DECE000004}Assets/Vehicles/Boats/HMAS_Adelaide/CIWS/CBM_HMASAdelaide_CIWS_Barrel.emat"
+    }
+   }
+  }
+  SCR_DestructionMultiPhaseComponent "{62ACF1D12DE6C3BD}" {
+   "Additional hit zones" {
+    SCR_HitZone default {
+     "Kinetic multiplier" 2
+    }
+   }
+   m_fBaseHealth 500
+  }
+ }
+}

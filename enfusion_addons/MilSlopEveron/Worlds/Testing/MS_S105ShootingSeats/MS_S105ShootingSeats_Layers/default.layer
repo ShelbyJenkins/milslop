@@ -1,0 +1,39 @@
+SCR_AIWorld MS_S105TestAIWorld : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" {
+}
+RadioManagerEntity MS_S105TestRadioManager {
+}
+SCR_BaseGameMode MS_S105TestGameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ components {
+  OPZO_BodyIdentityComponent "{C2514DB73D8A96E3}" {
+   DefaultMenShare 101
+   DefaultWomenShare 100
+   UseProfileSettingsOverride 0
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{C2514DB73D8A96E4}" {
+     Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+    }
+   }
+  }
+ }
+}
+SCR_FactionManager MS_S105TestFactions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{C2514DB73D8A96E1}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+SCR_LoadoutManager MS_S105TestLoadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+}
+ScriptedChatEntity MS_S105TestChat : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" {
+}
+GenericEntity MS_S105TestSpawn : "{C8629B0F1CF34822}Prefabs/Spawning/CBM_SpawnArea.et" {
+ coords 128 1.2 10
+}
+Vehicle MS_S105 : "{C2514DB73D8A96E5}Prefabs/Testing/MS_S105ShootingSeatTest.et" {
+ components {
+  MS_S105ShootingSeatTestComponent "{C2514DB73D8A96E2}" {
+   m_bEnabled 0
+  }
+ }
+ coords 128 1.5 19
+}

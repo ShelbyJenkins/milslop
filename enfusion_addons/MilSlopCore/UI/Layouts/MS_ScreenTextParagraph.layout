@@ -1,0 +1,113 @@
+FrameWidgetClass "{D343242C0AC267DB}" {
+ Name "MS_ScreenTextParagraphRoot"
+ "Ignore Cursor" 1
+ Clipping False
+ components {
+  MS_ScreenTextComponent "{69F7326E2622A19C}" {
+   m_fDurationSeconds 7
+   m_fFadeOutSeconds 1.5
+  }
+ }
+ {
+  SizeLayoutWidgetClass "{4DE5C6AA770E9843}" {
+   Name "MessageSize"
+   Slot FrameWidgetSlot "{C94D16BC6AC40B23}" {
+    Anchor 0 0 1 1
+   }
+   {
+    FrameWidgetClass "{5EDD63B077C8D4CA}" {
+     Name "MessageRows"
+     Slot AlignableSlot "{23736B747B300B9B}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     Clipping False
+     {
+      SizeLayoutWidgetClass "{4B48EEC062E650DB}" {
+       Name "MessageRow1"
+       Slot FrameWidgetSlot "{865AD7001D90B60E}" {
+        Anchor 0.5 0.55 0.5 0.55
+        Alignment 0.5 0
+        SizeToContent 1
+       }
+       AllowWidthOverride 1
+       WidthOverride 1000
+       Clipping False
+       {
+        ScaleWidgetClass "{D26BB881F1A68B99}" {
+         Name "MessageScale"
+         components {
+          MS_ScreenTextAnimationComponent "{0387DFEC2D8D4B10}" {
+           m_fDelaySeconds 2
+           m_eEntrance FADE
+           m_fEntranceSeconds 1.5
+           m_fPopScale 1
+          }
+         }
+         Slot AlignableSlot "{C6B5CD0693C6A19A}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         Clipping False
+         "Scale Mode" "User defined"
+         {
+          OverlayWidgetClass "{1C271E0786FDB64D}" {
+           Name "MessageCard"
+           Slot AlignableSlot "{3815C81EFB759274}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           {
+            BlurWidgetClass "{E9F256AC7DE649BC}" {
+             Name "MessageBlur"
+             Slot OverlayWidgetSlot "{E6E0FD7CF364545A}" {
+              HorizontalAlign 3
+              VerticalAlign 3
+             }
+             Intensity 0.8
+             Mask "{00EDDE6C731F9337}UI/Textures/Editor/Effects/Effect_Rounding_64x64_Blur.edds"
+            }
+            SmartPanelWidgetClass "{ABC731B680AA00D5}" {
+             Name "MessageBackdrop"
+             Slot OverlayWidgetSlot "{B56B49DCDE6C9D50}" {
+              HorizontalAlign 3
+              VerticalAlign 3
+             }
+             Color 0 0 0 0.62
+             style rounded_6px
+             "no focus" 1
+            }
+            TextWidgetClass "{23581CA070F41D35}" {
+             Name "MessageText"
+             Slot OverlayWidgetSlot "{DE6220A5FF395AD3}" {
+              HorizontalAlign 3
+              VerticalAlign 3
+              Padding 32 22 32 24
+             }
+             Text "A paragraph."
+             "Font Size" 30
+             "Horizontal Alignment" Left
+             "Vertical Alignment" Center
+             Wrap 1
+             Color 1 1 1 1
+             FontProperties FontProperties "{C16E733344DBF43F}" {
+              Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+              ShadowSize 6
+              ShadowColor 0 0 0 1
+              ShadowOffset 0 2
+              ShadowOpacity 0.6
+             }
+             "Line Spacing" 40
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

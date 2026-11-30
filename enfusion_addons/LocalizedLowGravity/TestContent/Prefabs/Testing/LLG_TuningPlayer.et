@@ -1,0 +1,15 @@
+SCR_ChimeraCharacter : "{EA158B6EB6A24B4B}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman_Variant_1.et" {
+ ID "8EC381EB4931AA25"
+ components {
+  SCR_CharacterControllerComponent "{520EA1D2F659CEA5}" {
+  }
+  SCR_CharacterAnimationComponent "{520EA1D2F659C994}" {
+   components {
+    SCR_CharacterCommandHandlerComponent "{520EA1D2F659C99A}" {
+     MoveSettings ScriptCharacterCommandMoveSettings "{520EA1D2F659C99B}" {
+     }
+    }
+   }
+  }
+ }
+}

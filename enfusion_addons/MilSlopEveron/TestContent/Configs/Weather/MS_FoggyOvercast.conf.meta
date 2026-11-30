@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{96A2483606AF4522}Configs/Weather/MS_FoggyOvercast.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

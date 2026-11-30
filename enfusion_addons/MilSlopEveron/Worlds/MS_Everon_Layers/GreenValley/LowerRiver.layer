@@ -1,0 +1,976 @@
+PolylineShapeEntity MS_GreenValleyRiverWater {
+ components {
+  Hierarchy "{6AB7D10000000049}" {
+  }
+ }
+ coords 0 0 0
+ Points {
+  ShapePoint "{6AB7D10000000001}" {
+   Position 9770.941 -1.207 1501.132
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 16
+    }
+   }
+  }
+  ShapePoint "{6ACB75D4A620F4E9}" {
+   Position 9770.327 1.1 1518.805
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 19.37
+    }
+   }
+  }
+  ShapePoint "{6AC36C6F2F491DD9}" {
+   Position 9770.235 1.8 1523.86
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 19.55
+    }
+   }
+  }
+  ShapePoint "{6AC36C6C68093E98}" {
+   Position 9769.124 2.1 1526.589
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 25
+    }
+   }
+  }
+  ShapePoint "{6AB7D10000000004}" {
+   Position 9767.673 2.7 1530.151
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 17.42
+    }
+   }
+  }
+  ShapePoint "{6AB7D10000000005}" {
+   Position 9764.789 3 1533.341
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 18.84
+    }
+   }
+  }
+  ShapePoint "{6AB7D10000000006}" {
+   Position 9762.827 3.945 1538.557
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 21.15
+    }
+   }
+  }
+  ShapePoint "{6ACB75D7C2360AB0}" {
+   Position 9754.663 5.4 1552.689
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 16.35
+    }
+   }
+  }
+  ShapePoint "{6ACB75D779D9F70A}" {
+   Position 9753.289 6.362 1559.81
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 14.04
+    }
+   }
+  }
+  ShapePoint "{6AB7D1000000000C}" {
+   Position 9752.802 6.635 1562.7
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 22.8
+    }
+   }
+  }
+  ShapePoint "{6AB7D1000000000E}" {
+   Position 9752.796 7.271 1567.711
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 24.16
+    }
+   }
+  }
+  ShapePoint "{6AB7D10000000015}" {
+   Position 9748.027 9.36 1594.351
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 21.5
+    }
+   }
+  }
+  ShapePoint "{6AB7D1000000001A}" {
+   Position 9738.396 11.662 1612.157
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 36.6
+    }
+   }
+  }
+  ShapePoint "{6AB7D1000000002C}" {
+   Position 9695.062 19.386 1670.606
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 40.15
+    }
+   }
+  }
+  ShapePoint "{6AB95056642A3DDF}" {
+   Position 9581.29 27.1 1743.778
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 43.35
+    }
+   }
+  }
+  ShapePoint "{6AB95056642B4BAD}" {
+   Position 9554.034 29.1 1743.33
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 51.87
+    }
+   }
+  }
+  ShapePoint "{6AB95056642C8396}" {
+   Position 9536.079 29.542 1738.602
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 47.08
+    }
+   }
+  }
+  ShapePoint "{6AB95056642C4B22}" {
+   Position 9526.721 29.55 1742.41
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 30.74
+    }
+   }
+  }
+  ShapePoint "{6AB95056642ECB19}" {
+   Position 9497.085 32.2 1770.59
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 30.74
+    }
+   }
+  }
+  ShapePoint "{6AB95056642E319C}" {
+   Position 9486.954 33.95 1783.014
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 30.74
+    }
+   }
+  }
+  ShapePoint "{6AB95056642F1A73}" {
+   Position 9461.575 36.6 1799.726
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 23.81
+    }
+   }
+  }
+  ShapePoint "{6AB95056642017C1}" {
+   Position 9437.074 38.561 1812.438
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 23.81
+    }
+   }
+  }
+  ShapePoint "{6AB950566422F8B5}" {
+   Position 9417.086 41.487 1841.836
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 25.23
+    }
+   }
+  }
+  ShapePoint "{6AB950566423F713}" {
+   Position 9410.357 43.95 1869.066
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 35.71
+    }
+   }
+  }
+  ShapePoint "{6AB950566424F93F}" {
+   Position 9397.844 44.304 1884.435
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 29.67
+    }
+   }
+  }
+  ShapePoint "{6AB950566426E614}" {
+   Position 9352.957 46.589 1916.451
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 44.23
+    }
+   }
+  }
+  ShapePoint "{6AB9505664275A4A}" {
+   Position 9315.469 49.811 1941.01
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 33.58
+    }
+   }
+  }
+  ShapePoint "{6AB9505664271B88}" {
+   Position 9309.742 50.128 1947.003
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 27.72
+    }
+   }
+  }
+  ShapePoint "{6AB950566438A161}" {
+   Position 9304.455 50.309 1957.604
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 27.54
+    }
+   }
+  }
+  ShapePoint "{6AB9505664382BEC}" {
+   Position 9294.924 51.506 1971.459
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 30.91
+    }
+   }
+  }
+  ShapePoint "{6AB950566439F993}" {
+   Position 9291.595 51.698 1973.779
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 30.91
+    }
+   }
+  }
+  ShapePoint "{6AB950566439C760}" {
+   Position 9288.305 51.89 1976.069
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 30.91
+    }
+   }
+  }
+  ShapePoint "{6AB950566439815D}" {
+   Position 9285.015 52.082 1978.359
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 30.91
+    }
+   }
+  }
+  ShapePoint "{6AB95056643A58F3}" {
+   Position 9257.104 53.261 1994.282
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 34.82
+    }
+   }
+  }
+  ShapePoint "{6AB95056643A3A86}" {
+   Position 9254.424 53.549 1996.662
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 34.82
+    }
+   }
+  }
+  ShapePoint "{6AB95056643A0042}" {
+   Position 9252.016 53.658 1999.234
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 30.2
+    }
+   }
+  }
+  ShapePoint "{6AB95056643B7F8F}" {
+   Position 9240.419 54.758 2009.786
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 16.53
+    }
+   }
+  }
+  ShapePoint "{6AB95056643B2818}" {
+   Position 9232.64 56.058 2019.155
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 17.24
+    }
+   }
+  }
+  ShapePoint "{6AB95056643C67D1}" {
+   Position 9223.725 58.409 2032.693
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 17.59
+    }
+   }
+  }
+  ShapePoint "{6AB95056643C2812}" {
+   Position 9218.238 59.604 2039.152
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 18.5
+    }
+   }
+  }
+  ShapePoint "{6AB95056643C0B5A}" {
+   Position 9215.692 60 2042.288
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 18.5
+    }
+   }
+  }
+  ShapePoint "{6AB95056643EDFB5}" {
+   Position 9191.782 62.55 2063.622
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 42.1
+    }
+   }
+  }
+  ShapePoint "{6AB95056643E6942}" {
+   Position 9186.01 63.7 2069.313
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 26.3
+    }
+   }
+  }
+  ShapePoint "{6AB9505664319A53}" {
+   Position 9126.13 67.5 2118.323
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 31.27
+    }
+   }
+  }
+  ShapePoint "{6AB9505664310EA4}" {
+   Position 9120.111 67.959 2132.55
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 28.43
+    }
+   }
+  }
+  ShapePoint "{6AB950566432B0CA}" {
+   Position 9117.989 68.321 2140.046
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 26.3
+    }
+   }
+  }
+  ShapePoint "{6AB95056643241C4}" {
+   Position 9115.867 68.82 2151.764
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 14.22
+    }
+   }
+  }
+  ShapePoint "{6AB95056643392D5}" {
+   Position 9111.099 69.26 2166.664
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 29.71
+    }
+   }
+  }
+  ShapePoint "{6AB9505664346185}" {
+   Position 9103.024 70.9 2197.259
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 35.3
+    }
+   }
+  }
+  ShapePoint "{6AB9505664358140}" {
+   Position 9098.423 72.1 2217.22
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 33.23
+    }
+   }
+  }
+  ShapePoint "{6AB950566436A625}" {
+   Position 9091.106 73.905 2241.141
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 35
+    }
+   }
+  }
+  ShapePoint "{6AB950566437DE40}" {
+   Position 9086.827 74.598 2249.512
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 25.23
+    }
+   }
+  }
+  ShapePoint "{6AB95056643788F5}" {
+   Position 9084.452 75.171 2256.89
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 27.01
+    }
+   }
+  }
+  ShapePoint "{6AB950566408F840}" {
+   Position 9076.744 76.95 2270.82
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 36.42
+    }
+   }
+  }
+  ShapePoint "{6AB9505664093217}" {
+   Position 9056.518 79.8 2313.303
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 19.19
+    }
+   }
+  }
+  ShapePoint "{6AB95056640AC560}" {
+   Position 9060.237 79.844 2324.498
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 54.18
+    }
+   }
+  }
+  ShapePoint "{6AB95056640AA60D}" {
+   Position 9064.709 80.1 2329.119
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 23.99
+    }
+   }
+  }
+  ShapePoint "{6AB95056640A04E2}" {
+   Position 9074.15 79.881 2341.327
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 37.84
+    }
+   }
+  }
+  ShapePoint "{6AB95056640B7CC9}" {
+   Position 9071.539 79.404 2358.13
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 68.21
+    }
+   }
+  }
+  ShapePoint "{6AB95056640D488C}" {
+   Position 9060.468 80.131 2414.176
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 100
+    }
+   }
+  }
+  ShapePoint "{6AB95056640F2F38}" {
+   Position 9040.304 79.309 2445.208
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 100
+    }
+   }
+  }
+  ShapePoint "{6AB950566400F4CB}" {
+   Position 9034.202 79.708 2464.185
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 100
+    }
+   }
+  }
+  ShapePoint "{6AB95056640020FB}" {
+   Position 9015.902 79.9 2474.791
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 100
+    }
+   }
+  }
+  ShapePoint "{6ACB75DAB4368818}" {
+   Position 8989.215 83.138 2501.14
+  }
+  ShapePoint "{6AB950566403876F}" {
+   Position 8971.977 86.317 2525.579
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 100
+    }
+   }
+  }
+  ShapePoint "{6AB9505664045AD0}" {
+   Position 8946.512 87.744 2548.387
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 100
+    }
+   }
+  }
+  ShapePoint "{6ACB75DA1AF53294}" {
+   Position 8935.528 88.326 2554.618
+  }
+  ShapePoint "{6AB9505664066EE9}" {
+   Position 8917.974 90.679 2585.824
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 50.98
+    }
+   }
+  }
+  ShapePoint "{6AB95056641818A9}" {
+   Position 8908.126 91.274 2611.56
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 44.06
+    }
+   }
+  }
+  ShapePoint "{6AB950566419E6D6}" {
+   Position 8897.472 92.094 2632.607
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 19.83
+    }
+   }
+  }
+  ShapePoint "{6AB950566419398E}" {
+   Position 8892.689 93.286 2652.388
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 100
+    }
+   }
+  }
+  ShapePoint "{6AB95056641AA4DB}" {
+   Position 8891.123 93.729 2664.105
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 100
+    }
+   }
+  }
+  ShapePoint "{6AB95056641B5B1C}" {
+   Position 8884.401 94.191 2682.888
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 59.33
+    }
+   }
+  }
+  ShapePoint "{6AB95056641C84BC}" {
+   Position 8878.354 94.81 2701.974
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 39.44
+    }
+   }
+  }
+  ShapePoint "{6ABA75088817EE89}" {
+   Position 8874.264 94.184 2719.432
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 22.21
+    }
+   }
+  }
+  ShapePoint "{6ACB75DD8B5BEA56}" {
+   Position 8871.879 94.169 2725.673
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 14.75
+    }
+   }
+  }
+  ShapePoint "{6ABF7C2B9250B2CF}" {
+   Position 8870.342 94.904 2737.205
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 18.3
+    }
+   }
+  }
+  ShapePoint "{6ABA750E5259EFD8}" {
+   Position 8870.339 95.335 2745.416
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 23.1
+    }
+   }
+  }
+  ShapePoint "{6ABF7C28733D7B10}" {
+   Position 8870.098 95.16 2749.354
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 14.22
+    }
+   }
+  }
+  ShapePoint "{6ABF7C2BEB7C3A73}" {
+   Position 8870.197 95.135 2758.16
+   Data {
+    RiverPointData "{0000000031BA958C}" {
+     WidthOverride Fixed
+     FixedWidth 14.4
+    }
+   }
+  }
+ }
+ IsClosed 0
+ {
+  NS_RiverBankFitEntity MS_GreenValleyRiverFit {
+   coords 0 0 0
+   m_fSearchDistance 30
+   m_fTargetDepth 2
+   m_fMinWidth 6
+   m_bShowFaults 0
+  }
+  PolylineShapeEntity MS_GreenValleyRiverShape {
+   components {
+    Hierarchy "{6AB7B00000000001}" {
+    }
+   }
+   coords 0 0 0
+   Points {
+    ShapePoint "{6AB7B10000000001}" {
+     Position 9771.692 -0.094 1519.418
+    }
+    ShapePoint "{6AB7B10000000004}" {
+     Position 9755.188 5.989 1552.83
+     Data {
+      RiverPointData "{0000000031BA958C}" {
+       WidthOverride Fixed
+       FixedWidth 19.55
+      }
+     }
+    }
+    ShapePoint "{6AB7B10000000006}" {
+     Position 9749.669 8.614 1589.476
+    }
+    ShapePoint "{6AB7B10000000007}" {
+     Position 9744.997 9.044 1600.94
+    }
+    ShapePoint "{6AB7B10000000009}" {
+     Position 9725.41 10.939 1632.23
+    }
+    ShapePoint "{6AB7B1000000000B}" {
+     Position 9710.369 13.022 1654.43
+    }
+    ShapePoint "{6AB7B1000000000C}" {
+     Position 9696.42 14.86 1665.29
+    }
+    ShapePoint "{6AB7B1000000000D}" {
+     Position 9682.24 16.901 1676.48
+    }
+    ShapePoint "{6AB7B1000000000E}" {
+     Position 9670.59 17.631 1683.38
+    }
+    ShapePoint "{6AB7B10000000013}" {
+     Position 9610.06 22.573 1724.95
+    }
+    ShapePoint "{6AB7B10000000015}" {
+     Position 9584.06 24.611 1741.68
+    }
+    ShapePoint "{6AB7B10000000016}" {
+     Position 9570.42 25.63 1746.51
+    }
+    ShapePoint "{6AB7B10000000017}" {
+     Position 9558.1 27.133 1744.29
+    }
+    ShapePoint "{6AB7B10000000018}" {
+     Position 9546.06 29.149 1739.59
+    }
+    ShapePoint "{6AB7B10000000019}" {
+     Position 9532.93 29.149 1741.75
+    }
+    ShapePoint "{6AB7B1000000001A}" {
+     Position 9518.09 29.879 1752.09
+    }
+    ShapePoint "{6AB7B1000000001C}" {
+     Position 9499.29 31.05 1768.87
+    }
+    ShapePoint "{6AB7B1000000001E}" {
+     Position 9475.02 34.956 1795.82
+    }
+    ShapePoint "{6AB7B1000000001F}" {
+     Position 9464.08 35.8 1801.52
+    }
+    ShapePoint "{6AB7B10000000020}" {
+     Position 9448.8 37.29 1803.53
+    }
+    ShapePoint "{6AB7B10000000021}" {
+     Position 9438.11 38.684 1810.01
+    }
+    ShapePoint "{6AB7B10000000022}" {
+     Position 9427.56 39.4 1822.85
+    }
+    ShapePoint "{6AB7B10000000023}" {
+     Position 9416.54 40.66 1840.86
+    }
+    ShapePoint "{6AB7B10000000025}" {
+     Position 9410.874 42.551 1866.064
+    }
+    ShapePoint "{6AB7B10000000027}" {
+     Position 9393.32 43.144 1891.25
+    }
+    ShapePoint "{6AB7B10000000029}" {
+     Position 9362.26 44.974 1911.56
+    }
+    ShapePoint "{6AB7B1000000002A}" {
+     Position 9351.24 45.564 1917.8
+    }
+    ShapePoint "{6AB7B1000000002B}" {
+     Position 9335.48 46.667 1928.38
+    }
+    ShapePoint "{6AB7B1000000002D}" {
+     Position 9314.35 50.508 1947.83
+    }
+    ShapePoint "{6AB7B1000000002F}" {
+     Position 9294.58 50.699 1971.08
+    }
+    ShapePoint "{6AB7B10000000030}" {
+     Position 9282.24 51.42 1979.67
+    }
+    ShapePoint "{6AB7B10000000031}" {
+     Position 9268.2 51.983 1985.91
+    }
+    ShapePoint "{6AB7B10000000032}" {
+     Position 9253.59 53.187 1995.32
+    }
+    ShapePoint "{6AB7B10000000033}" {
+     Position 9243.82 54.601 2005.62
+    }
+    ShapePoint "{6AB7B10000000036}" {
+     Position 9213.24 60.401 2043.33
+    }
+    ShapePoint "{6AB7B10000000037}" {
+     Position 9202.27 61.43 2054.02
+    }
+    ShapePoint "{6AB7B1000000003A}" {
+     Position 9168.79 64.902 2082.59
+    }
+    ShapePoint "{6AB7B1000000003C}" {
+     Position 9143.74 66.375 2096.47
+    }
+    ShapePoint "{6AB7B1000000003D}" {
+     Position 9134.75 67.409 2104.47
+    }
+    ShapePoint "{6AB7B1000000003E}" {
+     Position 9126.484 67.766 2117.143
+    }
+    ShapePoint "{6AB7B1000000003F}" {
+     Position 9119.425 68.928 2137.813
+    }
+    ShapePoint "{6AB7B10000000046}" {
+     Position 9087.24 74.821 2254.26
+    }
+    ShapePoint "{6AB7B10000000047}" {
+     Position 9077.34 76.398 2270.35
+    }
+    ShapePoint "{6AB7B10000000049}" {
+     Position 9060.3 76.93 2298.31
+    }
+    ShapePoint "{6AB7B1000000004A}" {
+     Position 9056.24 77.401 2311.27
+    }
+    ShapePoint "{6AB7B1000000004B}" {
+     Position 9060.69 79.218 2322.72
+    }
+    ShapePoint "{6AB7B1000000004C}" {
+     Position 9068.71 79.218 2334.17
+    }
+    ShapePoint "{6AB7B1000000004D}" {
+     Position 9071.73 79.218 2346
+    }
+    ShapePoint "{6AB7B1000000004F}" {
+     Position 9064.59 79.218 2385.82
+    }
+    ShapePoint "{6AB7B10000000056}" {
+     Position 9035.701 79.218 2465.92
+    }
+    ShapePoint "{6AB7B10000000057}" {
+     Position 9024.792 77.95 2476.17
+    }
+    ShapePoint "{6AB7B10000000059}" {
+     Position 8997.57 81.71 2487.91
+    }
+    ShapePoint "{6AB7B1000000005A}" {
+     Position 8987.307 82.241 2495.425
+    }
+    ShapePoint "{6AB7B1000000005C}" {
+     Position 8972.6 85.113 2521.75
+    }
+    ShapePoint "{6AB7B1000000005D}" {
+     Position 8961.532 86.13 2533.823
+    }
+    ShapePoint "{6AB7B1000000005E}" {
+     Position 8946.93 87.394 2545
+    }
+    ShapePoint "{6AB7B1000000005F}" {
+     Position 8930.46 89.018 2558.74
+    }
+    ShapePoint "{6AB7B10000000060}" {
+     Position 8921.13 90.014 2570.02
+    }
+    ShapePoint "{6AB7B10000000061}" {
+     Position 8915.4 90.216 2584.28
+    }
+    ShapePoint "{6AB7B10000000063}" {
+     Position 8912.112 91.125 2611.502
+    }
+    ShapePoint "{6AB7B10000000065}" {
+     Position 8898.279 93.09 2634.043
+    }
+    ShapePoint "{6AB7B10000000067}" {
+     Position 8890.94 93.773 2669.5
+    }
+    ShapePoint "{6AB7B10000000068}" {
+     Position 8883.49 93.88 2685.41
+    }
+    ShapePoint "{6AB7B10000000069}" {
+     Position 8878.12 93.998 2701.88
+    }
+    ShapePoint "{6AB7B1000000006B}" {
+     Position 8869.069 95.229 2748.082
+    }
+   }
+   IsClosed 0
+  }
+  RiverEntity MS_GreenValleyRiver {
+   Flags 0x403 0
+   GeneratorType GeneratorTypeRiver "{6AB7B00000000002}" {
+   }
+   Width 20
+   Material "{53A33317B1C9B8E0}Terrains/Common/Water/River/RiverSurface_01.emat"
+   GUID "6AB7B00000000003"
+   PhysicsLayer "Water"
+   MinDepth 4
+   WaterOffset 1
+  }
+ }
+}
+GenericEntity MS_GreenValleyRiverCurrent : "{C681E38FB8294100}Prefabs/NS_RiverCurrentController.et" {
+ components {
+  NS_RiverCurrentComponent "{C681E38FB8294102}" {
+   m_bEnabled 0
+   m_sRiverEntityName "MS_GreenValleyRiver"
+   m_bReverseFlow 1
+  }
+ }
+ coords 9776.77 3 1516.06
+}
+$grp NS_RiverMaskEntity : "{C681E38FB82946B0}Prefabs/NS_RiverMask.et" {
+ MS_GreenValleyMouthMask {
+  coords 9398.935 41.221 1885.295
+  m_sRiverGUID "572B180985D25E97"
+  m_vOnTheRiver 9398.935 41.221 1885.295
+ }
+ MS_GreenValleyLowerMask {
+  coords 8988.239 80.86 2495.961
+  m_sRiverGUID "572B180982224454"
+  m_vOnTheRiver 8988.239 80.86 2495.961
+ }
+ MS_GreenValleySaddleMask {
+  coords 8878.118 92.266 2701.884
+  m_sRiverGUID "572B1809823BC5FC"
+  m_vOnTheRiver 8878.118 92.266 2701.884
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{848B8C0715D505F4}Prefabs/Characters/Factions/Survivors/FIA/MS_Survivor_Character_FIA_Sharpshooter.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

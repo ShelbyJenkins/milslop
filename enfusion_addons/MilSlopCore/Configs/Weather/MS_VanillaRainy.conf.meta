@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{FD587AF8D15B4636}Configs/Weather/MS_VanillaRainy.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

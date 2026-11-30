@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{C879DA04A19B4656}Worlds/Testing/CBM_Montique_HelmIntegration/CBM_Montique_HelmIntegration.ent"
+ Configurations {
+  ENTResourceClass PC {}
+  ENTResourceClass HEADLESS : PC {}
+ }
+}

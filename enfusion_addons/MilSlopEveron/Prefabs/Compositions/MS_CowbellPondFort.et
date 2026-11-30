@@ -1,0 +1,546 @@
+GenericEntity {
+ ID "6A6959585A4FDDE8"
+ coords 5326.959 78.181 6403.58
+ {
+  $grp GenericEntity : "{0B0C600941B2A6A8}Prefabs/Props/Military/Sandbags/Sandbag_01_short_high_plastic.et" {
+   {
+    ID "6A6959585A4CCDA9"
+    coords -5.017 1.403 -6.481
+    angles -2.213 55.521 1.519
+   }
+   {
+    ID "6A6959585A5362FD"
+    coords -7.862 1.998 -2.722
+    angles -2.991 55.643 -1.205
+   }
+   {
+    ID "6A6959585A53ECFC"
+    coords -4.988 2.009 -6.481
+    angles -2.213 55.521 1.519
+   }
+   {
+    ID "6A6959585A570510"
+    coords -7.89 1.106 -2.764
+    angles -2.991 55.643 -1.205
+   }
+  }
+  StaticModelEntity : "{23BB711062057CC5}Prefabs/Props/Military/Sandbags/Sandbag_01_bunker_plastic_foundation_camonet.et" {
+   ID "6A6959585A567F40"
+   coords 17.264 2.399 7.907
+   angles 0 54.565 0
+  }
+  $grp GenericEntity : "{31A455F7FD8DCE84}Prefabs/Props/Military/Sandbags/Sandbag_01_long_high_plastic.et" {
+   {
+    ID "6A6959585A4C2BB1"
+    coords -1.004 3.196 -11.24
+    angles 0 50.07 0
+   }
+   {
+    ID "6A6959585A4C38A6"
+    coords 1.3 3.196 -9.537
+    angles 0 61.839 0
+   }
+   {
+    ID "6A6959585A4C4427"
+    coords -9.471 2.703 4.171
+    angles 0 46.694 0
+   }
+   {
+    ID "6A6959585A4CA2BC"
+    coords -11.804 2.969 2.647
+    angles 0 51.094 0
+   }
+   {
+    ID "6A6959585A52194F"
+    coords -5.87 3.062 -5.02
+    angles 0 51.947 0
+   }
+   {
+    ID "6A6959585A526C68"
+    coords -3.975 3.073 -7.592
+    angles 0 51.947 0
+   }
+   {
+    ID "6A6959585A527DC9"
+    coords -2.591 3.119 -9.245
+    angles 0 51.947 0
+   }
+   {
+    ID "6A6959585A530833"
+    coords -9.821 3.008 -0.012
+    angles 0 51.947 0
+   }
+   {
+    ID "6A6959585A53ECFD"
+    coords -7.864 3.11 -2.454
+    angles 0 51.947 0
+   }
+  }
+  GenericEntity : "{89230C660A90788F}Prefabs/Structures/Military/CamoNets/US/CamoNet_Large_Top_US.et" {
+   ID "6A6959585A56A728"
+   coords 17.992 1.982 12.888
+   angles 0 4.97 0
+  }
+  $grp GenericEntity : "{A53C021F6888CE89}Prefabs/Props/Military/Sandbags/Sandbag_01_foundation_base.et" {
+   {
+    ID "6A6959585A4D53B6"
+    coords -10.456 1.544 3.305
+    angles 0 -37.4 0
+   }
+   {
+    ID "6A6959585A4DF465"
+    coords -10.421 2.934 3.331
+    angles 0 -37.4 0
+   }
+  }
+  $grp GenericEntity : "{A6FBA7EA8DE8CAC6}Prefabs/Compositions/Misc/SubCompositions/Fortifications/SandbagCamo_wall_High_US.et" {
+   {
+    ID "6A6959585A544D07"
+    coords 2.354 1.222 -4.896
+    angles 0 -35.752 0
+    {
+     GenericEntity {
+      ID "5CB0D9917AFD810C"
+      coords 0.002 0 0.143
+      angles 0 3.498 0
+     }
+    }
+   }
+   {
+    ID "6A6959585A54B271"
+    coords 16.14 1.043 5.19
+    angles 0 -34.156 0
+   }
+   {
+    ID "6A6959585A54C20C"
+    coords 11.323 1.043 1.36
+    angles 0 -40.555 0
+    {
+     GenericEntity {
+      ID "5CB0D9917AFD810C"
+      coords 0.002 0 0.143
+      angles 0 3.498 0
+     }
+    }
+   }
+   {
+    ID "6A6959585A553021"
+    coords 0.164 1.043 7.941
+    angles 0 -35.291 0
+    {
+     GenericEntity {
+      ID "5CB0D9917AFD810C"
+      coords 0.002 0 0.143
+      angles 0 3.498 0
+     }
+    }
+   }
+   {
+    ID "6A6959585A5535F6"
+    coords -4.18 1.222 4.554
+    angles 0 -39.316 0
+    {
+     GenericEntity {
+      ID "5CB0D9917AFD810C"
+      coords 0.002 0 0.143
+      angles 0 3.498 0
+     }
+    }
+   }
+   {
+    ID "6A6959585A55A516"
+    coords 6.815 1.185 -1.674
+    angles 0 -35.291 0
+    {
+     GenericEntity {
+      ID "5CB0D9917AFD810C"
+      coords 0.002 0 0.143
+      angles 0 3.498 0
+     }
+    }
+   }
+   {
+    ID "6A6959585A567F4E"
+    coords 11.742 1.043 16.595
+    angles 0 -34.156 0
+    {
+     GenericEntity {
+      ID "5CB0D9917AFD810C"
+      coords -0.006 0 -0.177
+     }
+    }
+   }
+   {
+    ID "6A6959585A567F76"
+    coords 9.448 1.043 14.862
+    angles 0 -34.156 0
+   }
+   {
+    ID "6A6959585A56A717"
+    coords 13.888 1 18.23
+    angles 0.11 -37.786 1.727
+    {
+     GenericEntity {
+      ID "5CB0D9917AFD810C"
+      coords -0.006 0 -0.177
+     }
+    }
+   }
+   {
+    ID "6A6959585A56A72B"
+    coords 4.63 1.043 11.032
+    angles 0 -40.555 0
+    {
+     GenericEntity {
+      ID "5CB0D9917AFD810C"
+      coords 0.002 0 0.143
+      angles 0 3.498 0
+     }
+    }
+   }
+   {
+    ID "6A6959585A56C936"
+    coords 15.773 0.994 15.796
+    angles 0.11 -37.786 1.727
+    {
+     GenericEntity {
+      ID "5CB0D9917AFD810C"
+      coords -0.006 0 -0.177
+     }
+    }
+   }
+   {
+    ID "6A6959585A56C937"
+    coords 14.626 1.06 13.625
+    angles 1.723 -129.702 -0.167
+    {
+     GenericEntity {
+      ID "5CB0D9917AFD810C"
+      coords -0.006 0 -0.177
+     }
+    }
+   }
+  }
+  $grp GenericEntity : "{A7930B258A9B4CA8}Prefabs/Props/Military/Sandbags/Sandbag_01_wall_plastic.et" {
+   {
+    ID "6A6959585A4C2BB2"
+    coords -3.598 1.065 -8.229
+    angles -2.524 48.981 -0.176
+   }
+   {
+    ID "6A6959585A4DF464"
+    coords -9.444 0.844 -0.778
+    angles -1.053 53.968 -1.447
+   }
+   {
+    ID "6A6959585A567F41"
+    coords -6.392 1.12 -4.618
+    angles -3.219 53.055 0.183
+   }
+  }
+  $grp SCR_DestructibleBuildingEntity : "{A964BB3CC1B5FF28}Prefabs/Structures/Military/Fortifications/CoastalBattery_USSR_01/CoastalBattery_USSR_01_tower.et" {
+   {
+    ID "6A6959585A48C1EE"
+    coords 3.306 3.37 -14.652
+    angles 0 143.521 0
+    {
+     GenericEntity : "{A2B1484849E745A7}Prefabs/Props/Arsenal/MS_CustomWeaponsCrate.et" {
+      ID "6A6959585A48C1F7"
+      coords -1.235 18.661 -1.972
+      angles 0 58.035 0
+     }
+    }
+   }
+   {
+    ID "6A6959585A53333F"
+    coords -14.096 2.902 7.94
+    angles 0 -37.905 0
+    {
+     GenericEntity : "{A2B1484849E745A7}Prefabs/Props/Arsenal/MS_CustomWeaponsCrate.et" {
+      ID "6A6959585A53333D"
+      coords -1.235 18.661 -1.972
+      angles 0 58.035 0
+     }
+    }
+   }
+  }
+  $grp GenericEntity : "{BBE13893AEA69C0C}Prefabs/Props/Military/Sandbags/Sandbag_01_foundation_plastic.et" {
+   {
+    ID "6A6959585A481CB0"
+    coords -4.51 1.358 2.433
+    angles -1.426 -37.172 1.081
+   }
+   {
+    ID "6A6959585A481CB1"
+    coords -5.24 1.359 -3.497
+    angles -0.345 -37.175 2.507
+   }
+   {
+    ID "6A6959585A48A8FE"
+    coords -2.703 1.355 -6.661
+    angles 0.725 -125.937 -0.525
+   }
+   {
+    ID "6A6959585A48C1E2"
+    coords -7.848 1.41 -0.063
+    angles -0.712 -37.256 0.542
+   }
+   {
+    ID "6A6959585A490626"
+    coords 4.834 1.326 4.071
+    angles 1.254 -37.183 0.172
+   }
+   {
+    ID "6A6959585A490627"
+    coords 10.785 1.247 3.146
+    angles 0.929 144.219 -1.772
+   }
+   {
+    ID "6A6959585A4948A2"
+    coords 8.229 1.227 6.514
+    angles 0.367 -37.135 1.967
+   }
+   {
+    ID "6A6959585A49527A"
+    coords 5.606 1.232 9.959
+    angles -0.173 -37.139 1.254
+   }
+   {
+    ID "6A6959585A497CB3"
+    coords 2.214 1.298 7.518
+    angles -1.254 -37.212 -0.171
+   }
+   {
+    ID "6A6959585A4980C8"
+    coords 3.98 1.282 -1.691
+    angles -0.523 144.264 -0.727
+   }
+   {
+    ID "6A6959585A4980CB"
+    coords 1.424 1.342 1.677
+    angles 1.254 -37.183 0.172
+   }
+   {
+    ID "6A6959585A49E339"
+    coords 0.577 1.304 -4.273
+    angles -0.725 54.081 0.525
+   }
+   {
+    ID "6A6959585A49E3EE"
+    coords -1.923 1.343 -0.98
+    angles 0.541 -37.169 0.713
+   }
+   {
+    ID "6A6959585A49E92E"
+    coords 7.392 1.264 0.705
+    angles 0 144.264 0
+   }
+   {
+    ID "6A6959585A4A6D70"
+    coords 5.586 -0.089 9.959
+    angles -0.173 -37.139 1.254
+   }
+   {
+    ID "6A6959585A4A6D77"
+    coords 8.208 -0.094 6.514
+    angles 0.367 -37.135 1.967
+   }
+   {
+    ID "6A6959585A4ACEEB"
+    coords -1.193 1.322 5.122
+    angles -2.679 -37.197 0.91
+   }
+   {
+    ID "6A6959585A4AE8B3"
+    coords 10.764 -0.074 3.146
+    angles 0.929 144.219 -1.772
+   }
+   {
+    ID "6A6959585A4AF797"
+    coords 11.313 -0.234 8.872
+    angles -0.419 -128.658 -1.957
+   }
+   {
+    ID "6A6959585A4B6374"
+    coords 4.813 0.005 4.071
+    angles 1.254 -37.183 0.172
+   }
+   {
+    ID "6A6959585A4BEC82"
+    coords 7.371 -0.057 0.705
+    angles 0 144.264 0
+   }
+   {
+    ID "6A6959585A4CCDA8"
+    coords 2.194 -0.023 7.518
+    angles -1.254 -37.212 -0.171
+   }
+   {
+    ID "6A6959585A4D0D8D"
+    coords -5.259 0.076 -3.496
+    angles -0.345 -37.175 2.507
+   }
+   {
+    ID "6A6959585A4D53C9"
+    coords -7.848 0.046 -0.085
+    angles -0.712 -37.256 0.542
+   }
+   {
+    ID "6A6959585A4D9E5A"
+    coords -0.269 1.823 -10.043
+    angles 0.899 146.118 -1.477
+   }
+   {
+    ID "6A6959585A4DF843"
+    coords -0.192 3.206 -9.964
+    angles 0.899 146.118 -1.477
+   }
+   {
+    ID "6A6959585A4E1609"
+    coords 0.556 -0.017 -4.273
+    angles -0.725 54.081 0.525
+   }
+   {
+    ID "6A6959585A4E160A"
+    coords 3.959 -0.039 -1.691
+    angles -0.523 144.264 -0.727
+   }
+   {
+    ID "6A6959585A4E51F8"
+    coords -4.531 0.037 2.433
+    angles -1.426 -37.172 1.081
+   }
+   {
+    ID "6A6959585A4E51F9"
+    coords -1.944 0.022 -0.98
+    angles 0.541 -37.169 0.713
+   }
+   {
+    ID "6A6959585A4EEB8C"
+    coords -2.723 0.034 -6.661
+    angles 0.725 -125.937 -0.525
+   }
+   {
+    ID "6A6959585A4FDDEC"
+    coords 1.404 0.021 1.677
+    angles 1.254 -37.183 0.172
+   }
+   {
+    ID "6A6959585A4FDDED"
+    coords -1.214 0.001 5.122
+    angles -2.679 -37.197 0.91
+   }
+   {
+    ID "6A6959585A5605E3"
+    coords 15.632 1.061 17.538
+    angles -0.173 -37.139 1.254
+   }
+   {
+    ID "6A6959585A5605E4"
+    coords 14.599 1.174 11.345
+    angles -0.173 -37.139 1.254
+   }
+   {
+    ID "6A6959585A562821"
+    coords 17.406 1.081 8.119
+    angles 0.929 144.219 -1.772
+   }
+   {
+    ID "6A6959585A570511"
+    coords 14.32 1.112 5.691
+    angles 0.929 144.219 -1.772
+   }
+   {
+    ID "6A6959585A5708BD"
+    coords 11.333 1.087 8.872
+    angles -0.419 -128.658 -1.957
+   }
+   {
+    ID "6A6959585A57A6AF"
+    coords 12.228 1.154 14.975
+    angles -0.173 -37.139 1.254
+   }
+   {
+    ID "6A6959585A57FA79"
+    coords 8.886 1.246 12.444
+    angles -0.173 -37.139 1.254
+   }
+  }
+  GenericEntity : "{C1E318C4198DFA2A}PrefabLibrary/DefaultLibrary/Props/Military/Duckboard_01.et" {
+   ID "6A6959585A56C932"
+   coords 18.609 0.97 19.767
+   angles -1.055 51.46 0.985
+   scale 0.951
+  }
+  $grp GenericEntity : "{E2255DBD0B5F477A}Prefabs/Compositions/Misc/FreeRoamBuilding/SandbagWallPlastic_S_US_01.et" {
+   {
+    ID "6A6959585A544D06"
+    coords 0.187 1.381 -6.701
+    angles 0 -34.681 0
+   }
+   {
+    ID "6A6959585A54C203"
+    coords 8.895 1.202 -0.09
+    angles 0 -34.681 0
+    {
+     GenericEntity {
+      ID "5D72D01CF8ADF3C5"
+      coords 0 0 -0.234
+     }
+    }
+   }
+   {
+    ID "6A6959585A54E7FD"
+    coords 13.644 1.038 3.351
+    angles 0 -34.681 0
+    {
+     GenericEntity {
+      ID "5D72D01CF8ADF3C5"
+      coords 0 0 -0.256
+     }
+    }
+   }
+   {
+    ID "6A6959585A553020"
+    coords -2.266 1.202 6.491
+    angles 0 -34.681 0
+   }
+   {
+    ID "6A6959585A5535F5"
+    coords -6.504 1.381 2.971
+    angles 0 -34.681 0
+   }
+   {
+    ID "6A6959585A55C0EF"
+    coords 4.427 1.202 -3.181
+    angles 0 -34.681 0
+    {
+     GenericEntity {
+      ID "5D72D01CF8ADF3C5"
+      coords 0 0 -0.22
+     }
+    }
+   }
+   {
+    ID "6A6959585A567F4F"
+    coords 16.163 1.109 11.753
+    angles 0 50.521 0
+   }
+   {
+    ID "6A6959585A567F71"
+    coords 6.951 1.038 13.023
+    angles 0 -34.681 0
+   }
+   {
+    ID "6A6959585A56A72A"
+    coords 2.202 1.202 9.582
+    angles 0 -34.681 0
+   }
+   {
+    ID "6A6959585A56B3DA"
+    coords 11.106 1.109 13.618
+    angles 0 52.376 0
+   }
+  }
+ }
+}

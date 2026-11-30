@@ -1,0 +1,8 @@
+MS_RaceFinishPointEntity {
+ components {
+  Hierarchy "{C094185BDB834F21}" {
+  }
+ }
+ m_bEnterPilotSeat 0
+ m_fRadius 3
+}

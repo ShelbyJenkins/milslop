@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

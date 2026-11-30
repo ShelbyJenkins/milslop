@@ -691,16 +691,6 @@ class RV_CurtainSmokeAnchorLayout
 		if (cycleDistance > 0 && actualSpacing > cycleDistance / 3)
 			PrintFormat("RV_CURTAIN_SMOKE event=rainbow_cycle_undersampled actualSpacing=%1 rgbCycleDistance=%2 action=reduce_spacing_or_raise_occurrence_limit",
 				actualSpacing, cycleDistance, level: LogLevel.WARNING);
-
-		if (requestedCount > outAnchors.Count())
-		{
-			int minimumLimit = 3;
-			if (shape.HasOpenBoundary())
-				minimumLimit = 2;
-			PrintFormat("RV_CURTAIN_SMOKE event=rainbow_occurrence_limit requested=%1 limit=%2 configuredSpacing=%3 actualSpacing=%4 snapshot=%5",
-				requestedCount, Math.Max(configuredMaximum, minimumLimit), configuredSpacing, actualSpacing, snapshotSerial,
-				level: LogLevel.DEBUG);
-		}
 	}
 
 	// False leaves outAnchors empty, so the caller can fit the loop instead.

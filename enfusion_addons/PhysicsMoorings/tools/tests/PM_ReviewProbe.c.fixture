@@ -1,0 +1,411 @@
+// Live integration probe, injected only into the regression project.
+modded class PM_LocalRopeComponent
+{
+	bool PM_ReviewTail(out vector position)
+	{
+		if (!m_Sim || m_Sim.GetNodeCount() < 2)
+			return false;
+		position = m_Sim.GetNodePosition(m_Sim.GetNodeCount() - 1);
+		return true;
+	}
+
+	bool PM_ReviewTailPinned() { return m_pTailTarget != null; }
+}
+
+modded class SCR_PlayerController
+{
+	//! Lets the server delete the body once a late client has checked it.
+	void PM_ReviewLateReport()
+	{
+		Rpc(RpcAsk_PMReviewLateReport);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void RpcAsk_PMReviewLateReport()
+	{
+		PM_ReviewRun run = PM_ReviewRun.s_Run;
+		if (run)
+			GetGame().GetCallqueue().CallLater(run.DeleteOwner, 0, false);
+	}
+}
+
+class PM_ReviewRun
+{
+	static ref PM_ReviewRun s_Run;
+	static PM_RegressionCamera s_Camera;
+	IEntity m_Owner;
+	bool m_Client;
+	bool m_Console;
+	bool m_Failed;
+	bool m_Complete;
+	bool m_Started;
+	bool m_DeleteRequested;
+	bool m_RopeChecked;
+	bool m_BaselineShot;
+	bool m_Finite = true;
+	bool m_FourIntact = true;
+	bool m_ThreeIntact = true;
+	bool m_DeletedStateReleased = true;
+	int m_Samples;
+	int m_Frames;
+	float m_FrameSeconds;
+	float m_BaselineSeconds;
+	float m_BaselineTargetSeconds = 180;
+	float m_ReleaseSeconds;
+	float m_ObservedSnapAt = -1;
+	float m_MaxDrift;
+	float m_MaxSpeed;
+	float m_MaxOmega;
+	float m_MaxVelocityStep;
+	vector m_StartPosition;
+	vector m_PreviousVelocity;
+	vector m_ReleasedTail;
+	protected ref array<float> m_LoadSum = {0, 0, 0, 0};
+	protected ref array<float> m_MassSum = {0, 0, 0, 0};
+	protected ref array<int> m_MassSamples = {0, 0, 0, 0};
+	protected ref array<IEntity> m_Tracked = {};
+
+	static void StartCamera(BaseWorld world)
+	{
+		if (s_Camera || System.IsConsoleApp())
+			return;
+		vector transform[4];
+		vector eye = "1905 3.2 6845";
+		vector aim = "1900 0.7 6850";
+		Math3D.DirectionAndUpMatrix((aim - eye).Normalized(), vector.Up, transform);
+		transform[3] = eye;
+		s_Camera = PM_RegressionCamera.Spawn(world, transform, 65);
+		if (!s_Camera)
+			Print("PM_REVIEW FAIL camera_spawn_failed", LogLevel.ERROR);
+	}
+
+	static void CloseCamera()
+	{
+		if (s_Camera)
+			s_Camera.Close();
+		s_Camera = null;
+	}
+
+	void Begin(IEntity owner, float baselineSeconds)
+	{
+		m_Owner = owner;
+		m_BaselineTargetSeconds = Math.Max(1, baselineSeconds);
+		m_Client = Replication.IsClient();
+		m_Console = System.IsConsoleApp();
+		Print(string.Format("PM_REVIEW start client=%1 dedicated=%2 baselineSeconds=%3", m_Client, m_Console, m_BaselineTargetSeconds));
+		GetGame().GetCallqueue().CallLater(Timeout, 400000, false);
+	}
+
+	static bool Finite(float value) { return value >= -1e20 && value <= 1e20; }
+	static bool FiniteVector(vector value) { return Finite(value[0]) && Finite(value[1]) && Finite(value[2]); }
+
+	void Check(bool condition, string label)
+	{
+		if (condition)
+			Print("PM_REVIEW pass " + label);
+		else
+		{
+			m_Failed = true;
+			Print("PM_REVIEW FAIL " + label, LogLevel.ERROR);
+		}
+	}
+
+	void TrackTree(IEntity entity)
+	{
+		if (!entity || entity.IsDeleted())
+			return;
+		if (!m_Tracked.Contains(entity))
+			m_Tracked.Insert(entity);
+		IEntity child = entity.GetChildren();
+		while (child)
+		{
+			TrackTree(child);
+			child = child.GetSibling();
+		}
+	}
+
+	void TrackRopes(array<ref PM_MooringRope> ropes)
+	{
+		foreach (PM_MooringRope rope : ropes)
+			TrackTree(rope.m_Anchor);
+	}
+
+	void Step(IEntity owner, float dt, bool anchored, int intact, array<ref PM_MooringLineState> states, array<IEntity> points, array<ref PM_MooringRope> ropes)
+	{
+		if (m_Client || m_Complete || dt <= 0)
+			return;
+		if (!m_Started)
+		{
+			if (!anchored || states.Count() != 4 || (!m_Console && ropes.Count() != 4))
+				return;
+			m_Started = true;
+			m_StartPosition = owner.GetOrigin();
+			m_PreviousVelocity = owner.GetPhysics().GetVelocity();
+			TrackRopes(ropes);
+			Print("PM_REVIEW baseline_started actualLines=4");
+		}
+		if (m_DeleteRequested)
+		{
+			m_ReleaseSeconds += dt;
+			if (m_ReleaseSeconds > 0.5)
+			{
+				m_ThreeIntact = m_ThreeIntact && intact == 3;
+				m_DeletedStateReleased = m_DeletedStateReleased && states[0].m_bSnapped && states[0].m_fTension == 0 && !states[0].m_Point && !states[0].m_Socket && !states[0].m_Pin;
+			}
+			if (m_ReleaseSeconds >= 12)
+			{
+				Check(m_ThreeIntact, "deleted_point_count_stayed_3");
+				Check(m_DeletedStateReleased, "deleted_point_has_no_load_or_pin");
+				if (m_Console)
+					Check(ropes.IsEmpty(), "dedicated_created_no_local_ropes");
+				else
+					Check(m_RopeChecked, "rendered_release_observed");
+				m_ReleaseSeconds = -1e20;
+				Print("PM_REVIEW late_join_window");
+			}
+			return;
+		}
+		m_BaselineSeconds += dt;
+		m_Samples++;
+		m_FourIntact = m_FourIntact && intact == 4;
+		Physics physics = owner.GetPhysics();
+		vector velocity = physics.GetVelocity();
+		vector omega = physics.GetAngularVelocity();
+		vector displacement = owner.GetOrigin() - m_StartPosition;
+		displacement[1] = 0;
+		m_Finite = m_Finite && FiniteVector(velocity) && FiniteVector(omega) && FiniteVector(owner.GetOrigin());
+		m_MaxDrift = Math.Max(m_MaxDrift, displacement.Length());
+		m_MaxSpeed = Math.Max(m_MaxSpeed, velocity.Length());
+		m_MaxOmega = Math.Max(m_MaxOmega, omega.Length());
+		m_MaxVelocityStep = Math.Max(m_MaxVelocityStep, vector.Distance(velocity, m_PreviousVelocity));
+		m_PreviousVelocity = velocity;
+		foreach (int index, PM_MooringLineState state : states)
+		{
+			m_Finite = m_Finite && Finite(state.m_fStretch) && Finite(state.m_fTension) && state.m_fTension >= 0 && Finite(state.m_fInverseMassAlongLine);
+			m_LoadSum[index] = m_LoadSum[index] + state.m_fTension;
+			if (state.m_fInverseMassAlongLine > 0)
+			{
+				m_MassSum[index] = m_MassSum[index] + 1 / state.m_fInverseMassAlongLine;
+				m_MassSamples[index] = m_MassSamples[index] + 1;
+			}
+		}
+		if (m_BaselineSeconds < m_BaselineTargetSeconds)
+			return;
+		Check(m_Finite, "baseline_finite_nonnegative_loads");
+		Check(m_FourIntact, "baseline_four_lines_intact");
+		float lowMass = 1e20;
+		float highMass;
+		bool massObserved = true;
+		for (int line = 0; line < 4; line++)
+		{
+			float mass = m_MassSum[line] / Math.Max(1, m_MassSamples[line]);
+			massObserved = massObserved && m_MassSamples[line] > 0 && mass > 0 && Finite(mass);
+			lowMass = Math.Min(lowMass, mass);
+			highMass = Math.Max(highMass, mass);
+			Print(string.Format("PM_REVIEW baseline_line=%1 meanN=%2 meanEffectiveKg=%3 massSamples=%4", line, m_LoadSum[line] / m_Samples, mass, m_MassSamples[line]));
+		}
+		Check(massObserved && highMass <= lowMass * 4, "baseline_corner_masses_comparable_factor4");
+		Print(string.Format("PM_REVIEW baseline_seconds=%1 samples=%2 maxHorizontalDriftM=%3 maxSpeedMps=%4 maxOmegaRadps=%5 maxVelocityStepMps=%6", m_BaselineSeconds, m_Samples, m_MaxDrift, m_MaxSpeed, m_MaxOmega, m_MaxVelocityStep));
+		if (!m_Console)
+			CaptureBaseline();
+		Check(points.Count() == 4 && points[0] && !points[0].IsDeleted(), "deletion_target_available");
+		if (points.Count() != 4 || !points[0] || points[0].IsDeleted())
+		{
+			DeleteOwner();
+			return;
+		}
+		Check(states[0].m_Point && states[0].m_Point.GetOwner() == points[0], "deletion_target_matches_first_line");
+		m_DeleteRequested = true;
+		GetGame().GetCallqueue().CallLater(DeletePoint, 0, false, points[0]);
+	}
+
+	void Frame(IEntity owner, float dt, int snapped, array<ref PM_MooringRope> ropes)
+	{
+		if (m_Console || m_Complete)
+			return;
+		m_Frames++;
+		m_FrameSeconds += dt;
+		if (!m_Started && m_Client && snapped != 0)
+		{
+			LateFrame(snapped, ropes);
+			return;
+		}
+		if (!m_Started && m_Client && ropes.Count() == 4)
+		{
+			m_Started = true;
+			TrackRopes(ropes);
+			Print("PM_REVIEW observer_initial_rope_rows=4");
+		}
+		if (!m_Started || ropes.Count() != 4)
+			return;
+		if (m_Client && !m_BaselineShot && m_FrameSeconds >= 10 && snapped == 0)
+			CaptureBaseline();
+		if (snapped == 0 || m_RopeChecked)
+			return;
+		PM_LocalRopeComponent released = PM_LocalRopeComponent.Cast(ropes[0].m_Rope);
+		vector tail;
+		if (m_ObservedSnapAt < 0)
+		{
+			m_ObservedSnapAt = m_FrameSeconds;
+			Check(snapped == 1, "replicated_only_first_line_snapped");
+			Check(released && released.PM_ReviewTail(m_ReleasedTail), "released_tail_sample_available");
+			return;
+		}
+		if (m_FrameSeconds - m_ObservedSnapAt < 4)
+			return;
+		bool survivors = true;
+		for (int row = 1; row < 4; row++)
+		{
+			PM_LocalRopeComponent surviving = PM_LocalRopeComponent.Cast(ropes[row].m_Rope);
+			survivors = survivors && ropes[row].m_Anchor && !ropes[row].m_Anchor.IsDeleted() && ropes[row].m_fReleasedAt < 0 && surviving && surviving.PM_ReviewTailPinned();
+		}
+		Check(snapped == 1 && survivors, "three_other_ropes_remain_pinned");
+		bool sampled = released && released.PM_ReviewTail(tail);
+		float drop = m_ReleasedTail[1] - tail[1];
+		Check(sampled && FiniteVector(tail) && !released.PM_ReviewTailPinned() && ropes[0].m_fReleasedAt >= 0 && drop > 0.02, "released_rope_falls_more_than_2cm");
+		Print(string.Format("PM_REVIEW release_dropM=%1 elapsedSeconds=%2 meanRenderedFps=%3 ropeRows=%4 snappedMask=%5", drop, m_FrameSeconds - m_ObservedSnapAt, m_Frames / Math.Max(0.001, m_FrameSeconds), ropes.Count(), snapped));
+		Check(System.MakeScreenshot("$profile:PM_Review_Released"), "released_screenshot_requested");
+		TrackRopes(ropes);
+		m_RopeChecked = true;
+	}
+
+	//! A client that joins after the point deletion must draw the three intact lines pinned.
+	void LateFrame(int snapped, array<ref PM_MooringRope> ropes)
+	{
+		if (m_ObservedSnapAt < 0)
+			m_ObservedSnapAt = m_FrameSeconds;
+		SCR_PlayerController controller = SCR_PlayerController.Cast(GetGame().GetPlayerController());
+		if (m_FrameSeconds - m_ObservedSnapAt < 5 || !controller)
+			return;
+		m_Started = true;
+		m_RopeChecked = true;
+		bool survivors = snapped == 1 && ropes.Count() == 4;
+		for (int row = 1; survivors && row < 4; row++)
+		{
+			PM_LocalRopeComponent surviving = PM_LocalRopeComponent.Cast(ropes[row].m_Rope);
+			survivors = survivors && ropes[row].m_Anchor && !ropes[row].m_Anchor.IsDeleted() && ropes[row].m_fReleasedAt < 0 && surviving && surviving.PM_ReviewTailPinned();
+		}
+		Check(survivors, string.Format("late_three_ropes_pinned ropeRows=%1 snappedMask=%2", ropes.Count(), snapped));
+		TrackRopes(ropes);
+		controller.PM_ReviewLateReport();
+	}
+
+	void CaptureBaseline()
+	{
+		if (m_BaselineShot)
+			return;
+		m_BaselineShot = true;
+		Check(System.MakeScreenshot("$profile:PM_Review_Baseline"), "baseline_screenshot_requested");
+	}
+
+	void DeletePoint(IEntity point)
+	{
+		if (!m_Client && point && !point.IsDeleted())
+		{
+			Print(string.Format("PM_REVIEW deleting_first_direct_point entity=%1 name=%2 position=%3 ownRpl=%4", point, point.GetName(), point.GetOrigin(), point.FindComponent(RplComponent) != null));
+			SCR_EntityHelper.DeleteEntityAndChildren(point);
+			Check(!point || point.IsDeleted(), "native_point_delete_immediate");
+			GetGame().GetCallqueue().CallLater(CheckPointDeleted, 100, false, point);
+		}
+	}
+
+	void CheckPointDeleted(IEntity point)
+	{
+		Check(!point || point.IsDeleted(), "native_point_delete_after_100ms");
+	}
+
+	void DeleteOwner()
+	{
+		if (!m_Client && m_Owner && !m_Owner.IsDeleted())
+			SCR_EntityHelper.DeleteEntityAndChildren(m_Owner);
+	}
+
+	// This run is held independently of the deleted component until cleanup completes.
+	void OwnerDeleting(array<ref PM_MooringRope> ropes)
+	{
+		TrackRopes(ropes);
+		Check(m_Started && (m_DeleteRequested || m_Client && m_RopeChecked), "owner_deleted_after_regression");
+		GetGame().GetCallqueue().Remove(Timeout);
+		GetGame().GetCallqueue().CallLater(CheckCleanup, 2000, false);
+	}
+
+	void CheckCleanup()
+	{
+		int alive;
+		foreach (IEntity entity : m_Tracked)
+			if (entity && !entity.IsDeleted())
+				alive++;
+		Check(alive == 0, "owner_teardown_removed_all_tracked_visual_entities");
+		Print(string.Format("PM_REVIEW cleanup_tracked=%1 alive=%2 client=%3", m_Tracked.Count(), alive, m_Client));
+		Finish();
+	}
+
+	void Timeout()
+	{
+		Check(false, "regression_timeout_400s");
+		Finish();
+	}
+
+	void Finish()
+	{
+		if (m_Complete)
+			return;
+		m_Complete = true;
+		GetGame().GetCallqueue().Remove(Timeout);
+		GetGame().GetCallqueue().Remove(DeleteOwner);
+		GetGame().GetCallqueue().Remove(DeletePoint);
+		CloseCamera();
+		if (m_Failed)
+			Print(string.Format("PM_REVIEW complete result=FAIL client=%1 dedicated=%2", m_Client, m_Console), LogLevel.ERROR);
+		else
+			Print(string.Format("PM_REVIEW complete result=PASS client=%1 dedicated=%2", m_Client, m_Console));
+	}
+}
+
+modded class SCR_BaseGameMode
+{
+	override void EOnInit(IEntity owner)
+	{
+		super.EOnInit(owner);
+		if (!SCR_Global.IsEditMode() && !System.IsConsoleApp())
+			PM_ReviewRun.StartCamera(GetWorld());
+	}
+}
+
+modded class PM_MooringComponent
+{
+	protected PM_ReviewRun m_PMReview;
+	[Attribute("180", UIWidgets.EditBox, "Simulation seconds before the regression deletes a point. Keep 180 for the full stability check; reduce only while diagnosing deletion.", params: "1 240")]
+	protected float m_fPMReviewBaselineSeconds;
+
+	override void EOnInit(IEntity owner)
+	{
+		super.EOnInit(owner);
+		if (SCR_Global.IsEditMode() || owner.GetName() != "PM_LightContainer")
+			return;
+		PM_ReviewRun.s_Run = new PM_ReviewRun();
+		m_PMReview = PM_ReviewRun.s_Run;
+		m_PMReview.Begin(owner, m_fPMReviewBaselineSeconds);
+	}
+
+	override void EOnSimulate(IEntity owner, float timeSlice)
+	{
+		super.EOnSimulate(owner, timeSlice);
+		if (m_PMReview)
+			m_PMReview.Step(owner, timeSlice, m_bAnchored, CountIntactLines(), m_aStates, m_aPoints, m_aRopes);
+	}
+
+	override void EOnFrame(IEntity owner, float timeSlice)
+	{
+		super.EOnFrame(owner, timeSlice);
+		if (m_PMReview)
+			m_PMReview.Frame(owner, timeSlice, m_iSnappedLines, m_aRopes);
+	}
+
+	override void OnDelete(IEntity owner)
+	{
+		if (m_PMReview)
+			m_PMReview.OwnerDeleting(m_aRopes);
+		super.OnDelete(owner);
+	}
+}

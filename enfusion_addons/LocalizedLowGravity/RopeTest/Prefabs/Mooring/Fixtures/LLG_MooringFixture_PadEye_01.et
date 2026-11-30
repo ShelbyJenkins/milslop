@@ -1,0 +1,11 @@
+GenericEntity : "{CA436092D71A5BF8}Prefabs/Mooring/LLG_AttachmentPoint.et" {
+ ID "1A7E96C3D520B84F"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{AA9754481D3B2A61}Assets/Mooring/PadEye_01/PadEye_01.xob"
+   LODFactors {
+    60 30 12
+   }
+  }
+ }
+}

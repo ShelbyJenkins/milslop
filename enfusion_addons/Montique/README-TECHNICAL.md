@@ -4,7 +4,7 @@ The production prefab is `Prefabs/Vehicles/Boats/Montique/Montique.et`. It inher
 
 `Missions/Montique_FreeDrive.conf` exposes **Try Montique**. It uses `Worlds/Testing/CBM_Montique_FreeDrive/CBM_Montique_FreeDrive.ent`. The other test worlds cover anchors, handling, flooding, effects and cabin access. The helm integration and sequence regression worlds belong to the Mil Slop development project.
 
-The Blender sources and export tools are maintained in the Mil Slop workspace. See the [asset credits](PROVENANCE.md) before redistributing the boat or its textures.
+Model sources and export tools live in [tools](tools). See [model authoring](docs/model-authoring.md) for build steps and [asset credits](PROVENANCE.md) for source licenses.
 
 ## Workshop listing
 

@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{C34128F50A098B21}Prefabs/Testing/BBRegression/SingleLineDock.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

@@ -1,7 +1,7 @@
 # Pad spawning validation
 
 Follow the shared validation rule (`docs/development/validation.md`).
-Open the test project's MP_PadVehicleSpawn (`EnfusionMods/MotorPool/TestContent/Worlds/Testing/MP_PadVehicleSpawn/README.md`)
+Open the test project's [MP_PadVehicleSpawn](../../../TestContent/Worlds/Testing/MP_PadVehicleSpawn/README.md)
 with its launcher and play it as a server.
 Its `MP_PadSpawnTestHarnessComponent` asks for every pad when a round starts,
 sends each AI crew to the drive destination and, when `Auto Kill Delay Ms` is
@@ -11,7 +11,7 @@ startup; ordinary pad requests and automatic restocking leave engines off.
 
 ## MP-PAD-RESPAWN
 
-Run the hosted respawning-pad exercise (`EnfusionMods/MotorPool/TestContent/Worlds/Testing/MP_RespawningVehiclePad/README.md`)
+Run the [hosted respawning-pad exercise](../../../TestContent/Worlds/Testing/MP_RespawningVehiclePad/README.md)
 for continuous vacancy, return, wrecks, abandonment, living occupants, random
 choices, a second pad group and ground/water peer assertions. The launcher requires passing completion
 records from both the host and observer; visual placement remains a manual check.
@@ -48,9 +48,11 @@ request: the search must use other space.
 The oversized batch must report `committed=0` with a fit shortfall and create
 nothing. The forced occupant failure must report `batch_materialization_failed`,
 remove all staged vehicles and crew, and leave the borrowed character on foot
-where it was.
+where it was. Both reports are `event=area_batch_finished` lines at
+`-logLevel debug`.
 
-After releasing an earlier vehicle, new requests must find fresh positions.
+The recovery stage clears one parked vehicle after submitting 32 requests.
+At least one queued request must then find space.
 The beach batch must avoid rough ground and rocks; water BTRs must float in
 sufficient depth. The runner rejects fixture assertion and readiness failures.
 Individual-pad worlds must retain their behavior.
@@ -147,7 +149,7 @@ vehicle once the box is clear.
 
 Clear a pad's slot, select a prefab without `SCR_EntitySpawnerSlotComponent`,
 or use a slot with a non-vehicle type or a zero/reversed box dimension. The
-server log has `event=pad_invalid reason=slot_invalid` for that pad, then
+server log has `event=pad_invalid pad <key>: slot_invalid` for that pad, then
 `event=start_failed reason=invalid_pads`, and no pad receives a vehicle.
 An unloadable vehicle gives `vehicle_missing`; a loadable non-vehicle prefab
 gives `not_a_vehicle_prefab`. Restore the valid resources and verify spawning.
@@ -224,7 +226,7 @@ teardown still work.
 
 ## MP-PAD-AIRPLANE-GROUND
 
-Open Everon's MS_AirplanePads world (`EnfusionMods/MilSlopEveron/Worlds/Testing/MS_AirplanePads/README.md`).
+Open Everon's MS_AirplanePads world (`milslop/enfusion_addons/MilSlopEveron/Worlds/Testing/MS_AirplanePads/README.md`).
 Its hosted launcher covers ground, air and network cases in one attended
 session. Both the host and connected pilot use the controls beside the spawn
 point to request each start; record each case separately on both peers.

@@ -79,7 +79,6 @@ class NS_WaveProbeComponent : ScriptComponent
 		}
 
 		m_vStation = owner.GetOrigin();
-		Print(string.Format("NS_WAVE event=station position=%1 settle_s=%2 report_s=%3", m_vStation, SettleSeconds(), ReportSeconds()), LogLevel.DEBUG);
 	}
 
 	override void EOnFrame(IEntity owner, float timeSlice)
@@ -148,7 +147,6 @@ class NS_WaveProbeComponent : ScriptComponent
 		m_fNextSample = now + SettleSeconds();
 		m_fNextReport = m_fNextSample + ReportSeconds();
 		ResetSamples();
-		Print(string.Format("NS_WAVE event=code_start code=%1 ocean_wind=%2 station=%3", code, m_Controller.GetCurrentOceanWindSpeed(), m_vStation), LogLevel.DEBUG);
 	}
 
 	protected void ResetSamples()

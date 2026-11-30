@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{8B216AF70DC349E5}Prefabs/Testing/MS_ArenaContentSample.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

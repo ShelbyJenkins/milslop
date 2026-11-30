@@ -12,8 +12,8 @@ waypoints, routes and recovery; native AI owns ground pathfinding and speed.
   vehicle move fails, such as a stuck jeep in a crowded start, the crew stays
   seated and the group sends the move again a second later; native AI would get
   out and walk. A navigating vehicle short of the water takes over the move
-  instead. `MOTORPOOL_AI event=move_retry` reports retries at most every
-  10 seconds.
+  instead. At `-logLevel debug`, `MOTORPOOL_AI event=move_retry` reports retries
+  at most every 10 seconds.
 - `CreateWaypoint(world, position, completionRadius)` creates a terrain-projected
   forced-move waypoint. Radius defaults to 15 metres; the caller owns the entity.
 - `PauseDriver(driver, group)` suspends both without braking or clearing orders.

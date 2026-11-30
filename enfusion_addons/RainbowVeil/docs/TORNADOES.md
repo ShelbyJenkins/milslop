@@ -35,7 +35,6 @@ Allow wandering into play area  permit entry after spawning; off by default
 Wall Clearance            spawn offset outside the inner wall, in metres
 Minimum Separation        metres between two funnels at spawn
 Player Proximity          metres; only spawn this close to a live player
-Debug Log                 one line per spawn and per declined attempt
 ```
 
 `Variant: Random` rolls for every tornado, not once per match, and only among
@@ -137,11 +136,9 @@ the authority. It re-reads its configuration and retires its whole population
 whenever the play zone publishes a new snapshot, because a different arena
 means different geometry and different settings.
 
-Log lines are prefixed `RV_TORNADO`. `event=ready` is the gate that the
-director started; `event=startup_deferred reason=...` says what it is waiting
-for. With Debug Log on, `event=attempt_declined` is a failed chance roll and
-`event=attempt_skipped reason=no_live_players` is the proximity gate refusing
-to roll at all.
+Log lines are prefixed `RV_TORNADO`. At `-logLevel debug`, `event=ready` is the
+gate that the director started and `event=startup_deferred reason=...` says
+what it is waiting for.
 
 ## Audio
 

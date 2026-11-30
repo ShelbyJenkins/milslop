@@ -1,0 +1,866 @@
+MS_ArenaEntityClosed Vanilla {
+ components {
+  MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
+   m_bEnabled 1
+   m_rSnapshot "{0F3DD8E1CBC36D30}Prefabs/Generated/MilSlopEveron/Arenas/Vanilla/Vanilla_Content.4F36E03253AAF832.et"
+   m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Vanilla"
+  }
+  RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
+   m_sZoneId "vanilla"
+  }
+  Hierarchy "{B21A09191C306D38}" {
+  }
+ }
+ coords 5283.186 81.138 6405.003
+ angles 1.774 -0.166 -5.358
+ scale 0.8
+ Points {
+  ShapePoint "{C22B926383EF5502}" {
+   Position -460.889 127.474 863.908
+  }
+  ShapePoint "{6A697DE4DFEA2FD3}" {
+   Position -658.399 140.839 830.443
+  }
+  ShapePoint "{A1704E12B9F2400A}" {
+   Position -820.238 156.097 617.629
+  }
+  ShapePoint "{6A697DE27F0BF105}" {
+   Position -786.071 153.574 549.873
+  }
+  ShapePoint "{6A6B51271694C1FE}" {
+   Position -450.049 81.837 284.385
+  }
+  ShapePoint "{6A688189A10D1FEB}" {
+   Position -521.053 36.961 -19.618
+  }
+  ShapePoint "{6A6881899847114E}" {
+   Position -788.479 53.599 -145.036
+  }
+  ShapePoint "{6A697DE439FDE86B}" {
+   Position -932.229 56.995 -332.083
+  }
+  ShapePoint "{6A688189AA84FB34}" {
+   Position -717.57 26.479 -488.642
+  }
+  ShapePoint "{A1704E12B9F2400D}" {
+   Position -230.209 9.501 -285.045
+  }
+  ShapePoint "{6A697DE5DCA2969B}" {
+   Position 427.413 -8.908 -718.003
+  }
+  ShapePoint "{6A697DE4AF90B6EB}" {
+   Position 560.154 -20.665 -730.385
+  }
+  ShapePoint "{6A688189156D7EA2}" {
+   Position 715.907 11.812 -389.31
+  }
+  ShapePoint "{6A6C8723E22B49A4}" {
+   Position 416.787 22.717 340.222
+  }
+  ShapePoint "{6A688189C77E0534}" {
+   Position -151.511 105.328 737.814
+  }
+ }
+ IsClosed 1
+ LineColor 255 155 70 255
+ m_sDisplayName "Vanilla"
+ m_iMinimumPlayers 1
+ {
+  MS_ArenaPropsEntity props_mont {
+   coords 4.334 -0.55 6.022
+   angles -1.782 0 5.355
+   scale 1.25
+   {
+    $grp Vehicle : "{0B4DEA8078B78A9B}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_PKM.et" {
+     UAZ469_PKM2 {
+      coords 185.039 13.022 -338.44
+      angles 5.99 15.783 -4.775
+     }
+     UAZ469_PKM4 {
+      coords 234.446 14.45 -324.494
+      angles 0.245 -72.859 1.773
+     }
+     UAZ469_PKM3 {
+      coords 350.552 7.694 -562.457
+     }
+    }
+    Vehicle UAZ469_uncovered1 : "{16A674FE31B0921C}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered.et" {
+     coords 342.737 7.777 -559.098
+    }
+    $grp Vehicle : "{18A231D690DC2745}Prefabs/Vehicles/Mozzie/MS_Mozzie.et" {
+     Mozzie_base1 {
+      coords -627.422 -29.996 -244.266
+      angles -1.077 -166.682 0.664
+     }
+     Mozzie_base2 {
+      coords -617.235 -30.204 -251.429
+      angles -3.507 -157.415 1.445
+     }
+     Mozzie_base3 {
+      coords -467.035 -29.998 -263.712
+      angles 0.895 0.027 1.791
+     }
+    }
+    Vehicle LAV25_base1 : "{1B8EB269EECA2DF9}Prefabs/Vehicles/Wheeled/LAV25/LAV25_base.et" {
+     coords -559.756 82.591 531.334
+     angles 3.949 154.777 2.089
+    }
+    Vehicle UH1H_armed_gunship_HE1 : "{21E9A875C0A3C409}Prefabs/Vehicles/Helicopters/UH1H/UH1H_armed_gunship_HE.et" {
+     coords 44.27 -1.545 -3.414
+     angles 0 -125.363 0
+    }
+    Vehicle UAZ469_PKM_FIA1 : "{22B327C6752EC4D4}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_PKM_FIA.et" {
+     coords -495.111 -28.226 -209.019
+     angles 2.649 0.174 11.478
+    }
+    $grp Vehicle : "{254289B9C09904AB}Prefabs/Vehicles/Wheeled/BRDM2/BRDM2.et" {
+     BRDM3 {
+      coords 298.915 9.498 -480.205
+      angles 3.96 71.241 0.543
+     }
+     BRDM4 {
+      coords 389.657 10.45 -522.232
+      angles 0.828 -67.513 0.342
+     }
+     BRDM5 {
+      coords 195.832 12.376 -353.44
+      angles -4.984 -65.179 -6.209
+     }
+    }
+    Vehicle UAZ469_uncovered_CIV_base2 : "{26AF1879FBDA37EB}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered_CIV_base.et" {
+     coords 183.436 10.787 -386.053
+     angles -0.798 -152.995 -0.407
+    }
+    GenericEntity MS_CowbellPondFort : "{2CAE786FF3C38B61}Prefabs/Compositions/MS_CowbellPondFort.et" {
+     coords 40.294 -2.992 -6.251
+     {
+      GenericEntity {
+       ID "6A6959585A4C2BB2"
+       coords -3.587 1.4 -8.218
+      }
+      GenericEntity {
+       ID "6A6959585A4DF464"
+       coords -9.368 1.267 -0.87
+      }
+      GenericEntity {
+       ID "6A6959585A567F41"
+       coords -6.421 1.363 -4.558
+      }
+      GenericEntity {
+       ID "6A6959585A481CB0"
+       coords -4.51 1.407 2.435
+      }
+      GenericEntity {
+       ID "6A6959585A481CB1"
+       coords -5.233 1.595 -3.49
+      }
+      GenericEntity {
+       ID "6A6959585A48A8FE"
+       coords -2.697 1.637 -6.661
+      }
+      GenericEntity {
+       ID "6A6959585A48C1E2"
+       coords -7.848 1.484 -0.062
+      }
+      GenericEntity {
+       ID "6A6959585A49E339"
+       coords 0.581 1.477 -4.273
+      }
+      GenericEntity {
+       ID "6A6959585A49E3EE"
+       coords -1.921 1.448 -0.98
+      }
+      GenericEntity {
+       ID "6A6959585A4DF843"
+       coords -0.192 3.153 -9.965
+      }
+     }
+    }
+    $grp Vehicle : "{395B8156438246BC}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Cargo.et" {
+     Onyx_01_4x4_Pickup_Cargo1 {
+      coords -463.513 -27.968 -210.134
+      angles 12.991 26.709 -2.307
+     }
+     Onyx_01_4x4_Pickup_Cargo2 {
+      coords 233.464 14.456 -387.141
+      angles -1.648 23.015 -0.699
+     }
+     Onyx_01_4x4_Pickup_Cargo3 {
+      coords -190.588 95.962 588.49
+      angles 0 143 0
+     }
+    }
+    $grp Vehicle : "{3EA6F47D95867114}Prefabs/Vehicles/Wheeled/M998/M1025_armed_M2HB.et" {
+     M1025_armed_M2HB1 {
+      coords -592.762 81.247 519.766
+      angles -2.783 -81.836 0.504
+     }
+     M1025_armed_M2HB5 {
+      coords -130.373 90.319 538.45
+      angles 1.85 -135.629 -4.441
+     }
+     M1025_armed_M2HB6 {
+      coords -186.188 95.335 568.157
+      angles -3.575 178.093 0.119
+     }
+    }
+    Vehicle S1203_transport_yellow1 : "{4C79EB5FADB89B7A}Prefabs/Vehicles/Wheeled/S1203/S1203_transport_yellow.et" {
+     coords -464.998 -27.301 -200.718
+     angles 10.61 41.383 -10.522
+    }
+    $grp Vehicle : "{83C6E39531F90A14}Prefabs/Vehicles/Wheeled/Suburban1989/Suburban1989.et" {
+     Suburban1 {
+      coords -201.208 43.253 265.026
+      angles -4.185 -125.028 -19.213
+     }
+     Suburban2 {
+      coords -82.797 -13.926 -257.303
+      angles -7.479 -169.908 1.377
+     }
+     Suburban3 {
+      coords -632.186 -24.879 -186.028
+      angles -0.084 138.805 1.263
+     }
+    }
+    Vehicle Onyx_01_4x4_Pickup_Transport_US_1 : "{95C460CCD46F47E6}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Transport_US_50.et" {
+     coords -593.761 -21.245 -148.469
+     angles 3.172 44.032 0.579
+    }
+    GenericEntity : "{A2B1484849E745A7}Prefabs/Props/Arsenal/MS_CustomWeaponsCrate.et" {
+     coords 1.583 -1.977 -27.587
+     angles 0 -2.971 0
+    }
+    Vehicle BTR70_FIA1 : "{B47110AA1A806556}Prefabs/Vehicles/Wheeled/BTR70/BTR70_FIA.et" {
+     coords -596.277 -22.236 -160.318
+     angles 9.743 -0.307 -1.816
+    }
+    SCR_DestructibleBuildingEntity : "{BE248D0B31D3B097}Prefabs/Structures/Military/Bunkers/AmmoDump_E_02/AmmoDump_E_02.et" {
+     coords 4.708 -2.097 -25.016
+     angles 0 5.057 0
+    }
+    Vehicle BTR2 : "{C012BB3488BEA0C2}Prefabs/Vehicles/Wheeled/BTR70/BTR70.et" {
+     coords 356.495 7.981 -557.498
+     angles 2.424 -34.901 -2.778
+    }
+    Vehicle UAZ469_uncovered_CIV_teal1 : "{D4855501D5B12AF2}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered_CIV_teal.et" {
+     coords 252.275 14.352 -359.47
+    }
+    Vehicle Suburban1989_ACR_Manual1 : "{D657B92D47F88016}Prefabs/Vehicles/Wheeled/Suburban1989/Suburban1989_ACR_Manual.et" {
+     coords 73.096 -0.73 8.227
+     angles -2.665 0.194 -5.359
+    }
+    Vehicle M1025_armed_M2HB_MERDC1 : "{DD774A8FD0989A78}Prefabs/Vehicles/Wheeled/M998/M1025_armed_M2HB_MERDC.et" {
+     coords -329.176 45.939 262.129
+     angles 3.133 -101.431 -11.424
+    }
+    Vehicle Onyx_01_4x4_Pickup_Cargo_FIA1 : "{DDE410A9EF114505}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Cargo_FIA.et" {
+     coords -238.462 -14.491 -217.275
+     angles 7.192 56.124 9.017
+    }
+    $grp Vehicle : "{E28501E93F8EFDC0}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_FIA_uncovered.et" {
+     UAZ469_FIA_uncovered1 {
+      coords -607.328 -21.571 -152.162
+      angles -1.822 64.398 4.878
+     }
+     UAZ469_FIA_uncovered2 {
+      coords -485.052 -29.362 -198.952
+      angles -0.719 -10.385 1.042
+     }
+    }
+    Vehicle UAZ469_ModdedDuckmobile3 : "{E76017CB37AD455E}Prefabs/Vehicles/Duckmobile/MS_Duckmobile.et" {
+     coords -819.324 -17.511 -423.696
+     angles 0.779 105.336 3.921
+    }
+    Vehicle MS_S105SiroccoRace_Randomized10 : "{EC908945A1908D2B}Prefabs/Vehicles/S105/MS_S105SiroccoRace_Randomized.et" {
+     coords 49.483 0.232 -128.918
+     angles 0 60 0
+    }
+    $grp Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
+     M151A1 {
+      coords -321.219 46.414 269.746
+      angles 8.804 0.832 5.42
+     }
+     M151A2 {
+      coords -554.69 82.62 541.694
+      angles 3.051 58.521 -1.866
+     }
+     M151A3 {
+      coords -173.624 95.462 580.421
+      angles 0.1 -150.581 -1.999
+     }
+    }
+    $grp Vehicle : "{F6B23D17D5067C11}Prefabs/Vehicles/Wheeled/M151A2/M151A2_M2HB.et" {
+     M151A2_M2HB1 {
+      coords -585.855 81.137 538.83
+      angles 2.544 -156.053 3.083
+     }
+     M151A2_M2HB2 {
+      coords -343.469 45.966 255.694
+      angles 3.718 -93.966 -10.871
+     }
+    }
+    Vehicle Onyx_01_4x4_Pickup_Transport_FIA_Dshk1 : "{F8EBBF6193DC47F8}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Transport_FIA_Dshk.et" {
+     coords -587.394 -19.52 -118.046
+     angles 0.89 83.965 -0.094
+    }
+   }
+  }
+  $grp AL_MatchupEntity : "{23D37EDD49E3259C}Prefabs/Authoring/AL_Matchup_TimedTeamDeathmatch.et" {
+   {
+    coords 0 0 0
+    m_sMatchupId "vanilla-ttdm"
+    m_eActivation ENABLED
+    m_iRotationOrder 0
+    m_iCooldownMatches 1
+    m_iWarmupAreaId 1
+    m_iTimeLimitSeconds 900
+    m_eTimeOverride FIXED_TIME
+    m_sFixedTime "16:45"
+    {
+     MS_BotConveneMarkerEntity {
+      ID "A1B7C3D9E5F60217"
+      coords 50.873 -8.326 -3.82
+      angles -1.761 -0.193 6.257
+      m_bAuthoringEnabled 1
+     }
+     RV_ZoneSettingsEntity {
+      ID "C67B399DA8ABF840"
+      coords 0 0 0
+     }
+     $grp MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
+      {
+       coords -587.169 139.61 785.081
+       m_rTeamPrefab "{F0732E15BABF4F6D}Prefabs/Teams/MS_Team_US.et"
+       m_iWarmupAreaTeamGeoId 1
+       m_fPlayerRatio 0.34
+       m_iBotBackfillLimit 7
+       m_eSpawnMode AUTHORED_ZONES
+       m_eCapacityBehavior FALLBACK_TO_OVERALL_RANDOM
+       {
+        $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
+         {
+          coords -135.549 6.373 -64.912
+          angles -2.658 -0.25 5.366
+          Points {
+           ShapePoint "{6A697DE59637CEB4}" {
+            Position 63.811 -5.038 46.552
+           }
+           ShapePoint "{6A697DE58F13B03E}" {
+            Position 76.655 -1.473 -21.339
+           }
+           ShapePoint "{6A697DE597A05CD3}" {
+            Position 17.871 1.132 -40.23
+           }
+           ShapePoint "{6A697DE5975BA511}" {
+            Position -7.662 -1.28 31.687
+           }
+          }
+          m_iMaximumBatchSize 32
+          m_fBatchNeighborDistance 0.5
+          m_bExclusive 1
+          m_eRoundStartUsage ROUND_START_AND_STANDARD
+          m_eAllowedSpawns PLAYERS_ONLY
+         }
+         {
+          coords 123.841 -25.582 -405.152
+          angles -1.782 0 5.355
+          scale 1.25
+          Points {
+           ShapePoint "{6A697DE59637CEB4}" {
+            Position 77.271 -20.041 -23.941
+           }
+           ShapePoint "{6A697DE58F13B03E}" {
+            Position 102.001 -30.078 -63.917
+           }
+           ShapePoint "{6A697DE597A05CD3}" {
+            Position 30.725 -35.074 -100.074
+           }
+           ShapePoint "{6A697DE5975BA511}" {
+            Position 20.263 -26.516 -73.289
+           }
+          }
+          m_fBatchNeighborDistance 0.5
+          m_iPriority 10
+          m_bExclusive 1
+         }
+         {
+          coords 399.85 -25.566 -76.205
+          Points {
+           ShapePoint "{6A697DE21A0AA629}" {
+            Position 6.975 -0.882 7.314
+           }
+           ShapePoint "{6A697DE219E948BF}" {
+            Position 18.426 -2.829 22.692
+           }
+           ShapePoint "{6A697DE21918BE4D}" {
+            Position -6.369 0.46 40.792
+           }
+           ShapePoint "{6A697DE216454A80}" {
+            Position -13.676 1.131 4.868
+           }
+          }
+          m_fBatchNeighborDistance 0.5
+          m_iPriority 5
+          m_bExclusive 1
+         }
+        }
+       }
+      }
+      {
+       coords 581.334 -20.376 -650.786
+       m_rTeamPrefab "{CA9E25F03C314F84}Prefabs/Teams/MS_Team_USSR.et"
+       m_iWarmupAreaTeamGeoId 2
+       m_fPlayerRatio 0.33
+       m_iBotBackfillLimit 7
+       m_eSpawnMode AUTHORED_ZONES
+       m_eCapacityBehavior FALLBACK_TO_OVERALL_RANDOM
+       {
+        $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
+         {
+          coords -66.088 6.632 -65.495
+          Points {
+           ShapePoint "{6A697DE5D144CD0B}" {
+            Position -58.063 2.165 1.01
+           }
+           ShapePoint "{6A697DE5CEF9FFD6}" {
+            Position 32.684 -5.851 -8.254
+           }
+           ShapePoint "{6A697DE5B85BACAE}" {
+            Position 31.996 -5.25 13.533
+           }
+           ShapePoint "{6A697DE5CFA81FEF}" {
+            Position -57.767 2.784 34.15
+           }
+          }
+          m_iMaximumBatchSize 32
+          m_fBatchNeighborDistance 0.5
+          m_bExclusive 1
+          m_eRoundStartUsage ROUND_START_AND_STANDARD
+          m_eAllowedSpawns PLAYERS_ONLY
+         }
+         {
+          coords -233.99 21.546 160.99
+          Points {
+           ShapePoint "{6A697DE2E0E3000D}" {
+            Position 7.468 -0.67 -0.931
+           }
+           ShapePoint "{6A697DE2E0450566}" {
+            Position 10.075 -1.675 28.752
+           }
+           ShapePoint "{6A697DE2E136A54B}" {
+            Position -5.766 -0.534 33.484
+           }
+           ShapePoint "{6A697DE2DE338F59}" {
+            Position -12.619 1.009 5.666
+           }
+          }
+          m_fBatchNeighborDistance 0.5
+          m_iPriority 5
+          m_bExclusive 1
+         }
+         {
+          coords -349.347 27.091 168.61
+          Points {
+           ShapePoint "{6A697DE2BB919CB1}" {
+            Position -47.186 0.431 40.686
+           }
+           ShapePoint "{6A697DE2BB0F1F05}" {
+            Position -30.394 -0.24 96.002
+           }
+           ShapePoint "{6A697DE2B85790BE}" {
+            Position -2.211 0.235 67.258
+           }
+           ShapePoint "{6A697DE2B9392CFF}" {
+            Position -14.123 0.363 2.702
+           }
+          }
+          m_iPriority 10
+         }
+        }
+       }
+      }
+      {
+       coords -746.256 49.898 -204.703
+       m_rTeamPrefab "{B1ABD9C1AE3D4294}Prefabs/Teams/MS_Team_FIA.et"
+       m_iWarmupAreaTeamGeoId 3
+       m_fPlayerRatio 0.33
+       m_iBotBackfillLimit 7
+       m_eSpawnMode AUTHORED_ZONES
+       m_eCapacityBehavior FALLBACK_TO_OVERALL_RANDOM
+       {
+        $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
+         {
+          coords 0 0 0
+          Points {
+           ShapePoint "{6A697DE508C9E378}" {
+            Position -0.725 -2.74 -26.721
+           }
+           ShapePoint "{6A697DE5FAE22C19}" {
+            Position -28.031 -1.506 -42.886
+           }
+           ShapePoint "{6A697DE5084AD550}" {
+            Position -65.319 1.352 9.737
+           }
+           ShapePoint "{6A697DE509C90A32}" {
+            Position 2.551 -1.502 28.733
+           }
+          }
+          m_iMaximumBatchSize 32
+          m_fBatchNeighborDistance 0.5
+          m_bExclusive 1
+          m_eRoundStartUsage ROUND_START_AND_STANDARD
+          m_eAllowedSpawns PLAYERS_ONLY
+         }
+         {
+          coords 155.24 -23.463 -69.851
+          Points {
+           ShapePoint "{6A697DE29A53636C}" {
+            Position 38.79 -2.521 -43.751
+           }
+           ShapePoint "{6A697DE29BDDC4AF}" {
+            Position -21.11 3.415 -43.68
+           }
+           ShapePoint "{6A697DE29B41188C}" {
+            Position -22.358 3.055 10.962
+           }
+           ShapePoint "{6A697DE2988DBADD}" {
+            Position 36.436 -2.218 1.571
+           }
+          }
+          m_fBatchNeighborDistance 0.5
+          m_iPriority 5
+          m_bExclusive 1
+         }
+         {
+          coords 380.627 -28.668 -62.323
+          Points {
+           ShapePoint "{6A697DE37D0BC7A5}" {
+            Position 45.034 -20.314 -30.949
+           }
+           ShapePoint "{6A697DE3799C94AB}" {
+            Position -5.726 -12.713 -22.895
+           }
+           ShapePoint "{6A697DE3738B27F2}" {
+            Position -53.042 -8.538 -31.243
+           }
+           ShapePoint "{6A697DE37916CA5A}" {
+            Position -43.293 6.354 10.614
+           }
+           ShapePoint "{6A697DE37747949D}" {
+            Position 13.45 -0.174 6.648
+           }
+          }
+          m_fBatchNeighborDistance 0.5
+          m_iPriority 10
+          m_bExclusive 1
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+   Vanilla_Fort_KOTH {
+    coords 0 0 0
+    m_sMatchupId "vanilla-fort-koth"
+    m_eActivation ENABLED
+    m_iRotationOrder 1
+    m_iCooldownMatches 1
+    m_iWarmupAreaId 1
+    m_iTimeLimitSeconds 900
+    m_eTimeOverride FIXED_TIME
+    m_sFixedTime "16:45"
+    {
+     MS_BotConveneMarkerEntity {
+      ID "A1B7C3D9E5F60217"
+      coords 50.873 -8.326 -3.82
+      angles -1.761 -0.193 6.257
+      m_bAuthoringEnabled 1
+     }
+     RV_ZoneSettingsEntity {
+      ID "C67B399DA8ABF840"
+      coords 0 0 0
+     }
+     PolylineShapeEntity Fort_Hill_Zone : "{40D04BF492B84626}Prefabs/Authoring/AL_ScoreZone.et" {
+      components {
+       AL_ScoreZoneModifierComponent "{3FD65F8CC7D34D43}" {
+        m_eContestPolicy UNCONTESTED_ONLY
+       }
+      }
+      coords 53.557 -8.7 -0.271
+      angles 2.836 -40.756 4.629
+      Points {
+       ShapePoint "{FB48A16746CE4029}" {
+        Position -50 0 -50
+       }
+       ShapePoint "{9A13F60B8A244E7C}" {
+        Position 50 0 -50
+       }
+       ShapePoint "{7CC8B73D50834EF0}" {
+        Position 50 0 50
+       }
+       ShapePoint "{E2413D9A16BE482D}" {
+        Position -50 0 50
+       }
+      }
+     }
+     $grp MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
+      {
+       coords -587.169 139.61 785.081
+       m_rTeamPrefab "{F0732E15BABF4F6D}Prefabs/Teams/MS_Team_US.et"
+       m_iWarmupAreaTeamGeoId 1
+       m_fPlayerRatio 0.34
+       m_iBotBackfillLimit 7
+       m_eSpawnMode AUTHORED_ZONES
+       m_eCapacityBehavior FALLBACK_TO_OVERALL_RANDOM
+       {
+        $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
+         {
+          coords -135.549 6.373 -64.912
+          angles -2.658 -0.25 5.366
+          Points {
+           ShapePoint "{6A697DE59637CEB4}" {
+            Position 63.811 -5.038 46.552
+           }
+           ShapePoint "{6A697DE58F13B03E}" {
+            Position 76.655 -1.473 -21.339
+           }
+           ShapePoint "{6A697DE597A05CD3}" {
+            Position 17.871 1.132 -40.23
+           }
+           ShapePoint "{6A697DE5975BA511}" {
+            Position -7.662 -1.28 31.687
+           }
+          }
+          m_iMaximumBatchSize 32
+          m_fBatchNeighborDistance 0.5
+          m_bExclusive 1
+          m_eRoundStartUsage ROUND_START_AND_STANDARD
+          m_eAllowedSpawns PLAYERS_ONLY
+         }
+         {
+          coords 123.841 -25.582 -405.152
+          angles -1.782 0 5.355
+          scale 1.25
+          Points {
+           ShapePoint "{6A697DE59637CEB4}" {
+            Position 77.271 -20.041 -23.941
+           }
+           ShapePoint "{6A697DE58F13B03E}" {
+            Position 102.001 -30.078 -63.917
+           }
+           ShapePoint "{6A697DE597A05CD3}" {
+            Position 30.725 -35.074 -100.074
+           }
+           ShapePoint "{6A697DE5975BA511}" {
+            Position 20.263 -26.516 -73.289
+           }
+          }
+          m_fBatchNeighborDistance 0.5
+          m_iPriority 10
+          m_bExclusive 1
+         }
+         {
+          coords 399.85 -25.566 -76.205
+          Points {
+           ShapePoint "{6A697DE21A0AA629}" {
+            Position 6.975 -0.882 7.314
+           }
+           ShapePoint "{6A697DE219E948BF}" {
+            Position 18.426 -2.829 22.692
+           }
+           ShapePoint "{6A697DE21918BE4D}" {
+            Position -6.369 0.46 40.792
+           }
+           ShapePoint "{6A697DE216454A80}" {
+            Position -13.676 1.131 4.868
+           }
+          }
+          m_fBatchNeighborDistance 0.5
+          m_iPriority 5
+          m_bExclusive 1
+         }
+        }
+       }
+      }
+      {
+       coords 581.334 -20.376 -650.786
+       m_rTeamPrefab "{CA9E25F03C314F84}Prefabs/Teams/MS_Team_USSR.et"
+       m_iWarmupAreaTeamGeoId 2
+       m_fPlayerRatio 0.33
+       m_iBotBackfillLimit 7
+       m_eSpawnMode AUTHORED_ZONES
+       m_eCapacityBehavior FALLBACK_TO_OVERALL_RANDOM
+       {
+        $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
+         {
+          coords -66.088 6.632 -65.495
+          Points {
+           ShapePoint "{6A697DE5D144CD0B}" {
+            Position -58.063 2.165 1.01
+           }
+           ShapePoint "{6A697DE5CEF9FFD6}" {
+            Position 32.684 -5.851 -8.254
+           }
+           ShapePoint "{6A697DE5B85BACAE}" {
+            Position 31.996 -5.25 13.533
+           }
+           ShapePoint "{6A697DE5CFA81FEF}" {
+            Position -57.767 2.784 34.15
+           }
+          }
+          m_iMaximumBatchSize 32
+          m_fBatchNeighborDistance 0.5
+          m_bExclusive 1
+          m_eRoundStartUsage ROUND_START_AND_STANDARD
+          m_eAllowedSpawns PLAYERS_ONLY
+         }
+         {
+          coords -233.99 21.546 160.99
+          Points {
+           ShapePoint "{6A697DE2E0E3000D}" {
+            Position 7.468 -0.67 -0.931
+           }
+           ShapePoint "{6A697DE2E0450566}" {
+            Position 10.075 -1.675 28.752
+           }
+           ShapePoint "{6A697DE2E136A54B}" {
+            Position -5.766 -0.534 33.484
+           }
+           ShapePoint "{6A697DE2DE338F59}" {
+            Position -12.619 1.009 5.666
+           }
+          }
+          m_fBatchNeighborDistance 0.5
+          m_iPriority 5
+          m_bExclusive 1
+         }
+         {
+          coords -349.347 27.091 168.61
+          Points {
+           ShapePoint "{6A697DE2BB919CB1}" {
+            Position -47.186 0.431 40.686
+           }
+           ShapePoint "{6A697DE2BB0F1F05}" {
+            Position -30.394 -0.24 96.002
+           }
+           ShapePoint "{6A697DE2B85790BE}" {
+            Position -2.211 0.235 67.258
+           }
+           ShapePoint "{6A697DE2B9392CFF}" {
+            Position -14.123 0.363 2.702
+           }
+          }
+          m_iPriority 10
+         }
+        }
+       }
+      }
+      {
+       coords -746.256 49.898 -204.703
+       m_rTeamPrefab "{B1ABD9C1AE3D4294}Prefabs/Teams/MS_Team_FIA.et"
+       m_iWarmupAreaTeamGeoId 3
+       m_fPlayerRatio 0.33
+       m_iBotBackfillLimit 7
+       m_eSpawnMode AUTHORED_ZONES
+       m_eCapacityBehavior FALLBACK_TO_OVERALL_RANDOM
+       {
+        $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
+         {
+          coords 0 0 0
+          Points {
+           ShapePoint "{6A697DE508C9E378}" {
+            Position -0.725 -2.74 -26.721
+           }
+           ShapePoint "{6A697DE5FAE22C19}" {
+            Position -28.031 -1.506 -42.886
+           }
+           ShapePoint "{6A697DE5084AD550}" {
+            Position -65.319 1.352 9.737
+           }
+           ShapePoint "{6A697DE509C90A32}" {
+            Position 2.551 -1.502 28.733
+           }
+          }
+          m_iMaximumBatchSize 32
+          m_fBatchNeighborDistance 0.5
+          m_bExclusive 1
+          m_eRoundStartUsage ROUND_START_AND_STANDARD
+          m_eAllowedSpawns PLAYERS_ONLY
+         }
+         {
+          coords 155.24 -23.463 -69.851
+          Points {
+           ShapePoint "{6A697DE29A53636C}" {
+            Position 38.79 -2.521 -43.751
+           }
+           ShapePoint "{6A697DE29BDDC4AF}" {
+            Position -21.11 3.415 -43.68
+           }
+           ShapePoint "{6A697DE29B41188C}" {
+            Position -22.358 3.055 10.962
+           }
+           ShapePoint "{6A697DE2988DBADD}" {
+            Position 36.436 -2.218 1.571
+           }
+          }
+          m_fBatchNeighborDistance 0.5
+          m_iPriority 5
+          m_bExclusive 1
+         }
+         {
+          coords 380.627 -28.668 -62.323
+          Points {
+           ShapePoint "{6A697DE37D0BC7A5}" {
+            Position 45.034 -20.314 -30.949
+           }
+           ShapePoint "{6A697DE3799C94AB}" {
+            Position -5.726 -12.713 -22.895
+           }
+           ShapePoint "{6A697DE3738B27F2}" {
+            Position -53.042 -8.538 -31.243
+           }
+           ShapePoint "{6A697DE37916CA5A}" {
+            Position -43.293 6.354 10.614
+           }
+           ShapePoint "{6A697DE37747949D}" {
+            Position 13.45 -0.174 6.648
+           }
+          }
+          m_fBatchNeighborDistance 0.5
+          m_iPriority 10
+          m_bExclusive 1
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_fMinimumClearanceAboveHighestTerrain 50
+    }
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
+      m_fSaturation 0.555
+     }
+     m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{6B753DDB85084702}" {
+      m_bEnabled 0
+      m_vOffset 0 5 0
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     m_fCurtainEnvironmentProbeDiffuseEV -3
+     m_fCurtainEnvironmentProbeReflectionEV -3
+     m_bTornadoesEnabled 0
+    }
+    RV_ZoneRulesSettingsComponent "{FE5D8AC6E6FF2A39}" {
+     m_bRulesEnabled 1
+    }
+   }
+   coords 0 0 0
+  }
+ }
+}

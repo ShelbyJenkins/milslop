@@ -78,7 +78,6 @@ class VDEP_StructuredSpawnSelectionContext
 	ref array<ref VDEP_SpawnParticipant> m_aRelevantEnemies = {};
 	ref array<ref VDEP_SpawnParticipant> m_aRelevantFriendlies = {};
 	ref array<ref VDEP_SpawnParticipant> m_aRelevantOccupants = {};
-	ref array<ref VDEP_SpawnAnchor> m_aRelevantAnchors = {};
 	// The request's regions in sampling order: those holding the fewest allies first.
 	ref array<ref VDEP_EffectiveSpawnRegionQuery> m_aSampleRegions = {};
 	ref array<ref VDEP_StructuredSpawnCandidate> m_aCandidates = {};
@@ -99,6 +98,7 @@ class VDEP_StructuredSpawnSelectionContext
 	bool m_bStripGrid;
 	// Whether this search may draw the spots a session tests at its start.
 	bool m_bSpawnSpots;
+	bool m_bUseOpeningGroundHints;
 	bool m_bSurfaceGeometryOnly;
 	vector m_vGridOrigin;
 	vector m_vGridStepX;
@@ -285,6 +285,18 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 			facingDirection, result, attemptBudget, surface);
 		if (attemptBudget)
 			attemptBudget.Record(result);
+		return resolved;
+	}
+
+	bool ResolvePlacementCandidate(VDEP_SpawnPlacementQuery query, vector position,
+		vector facing, out VDEP_SpawnResult result)
+	{
+		// The provider still has its own footprint checks to do. The service
+		// reports the selected positions when it revalidates the plan.
+		bool logQueries = m_bLogQueries;
+		m_bLogQueries = false;
+		bool resolved = query.Resolve(position, facing, result);
+		m_bLogQueries = logQueries;
 		return resolved;
 	}
 
@@ -555,6 +567,9 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		context.m_AreaQuery = areaQuery;
 		context.m_Result = result;
 		context.m_bSurfaceGeometryOnly = surfaceGeometryOnly;
+		context.m_bUseOpeningGroundHints = !surfaceGeometryOnly && request.m_bPlayerSpawnRequest
+			&& request.m_eTiming == VDEP_ESpawnTiming.ROUND_START && !areaQuery.m_bPreferNearAnchor
+			&& !request.m_ActorProfile.m_bAirborne && !request.m_ActorProfile.m_bWaterborne;
 		if (anchors)
 		{
 			foreach (VDEP_SpawnAnchor anchor : anchors)
@@ -890,13 +905,20 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		VDEP_StructuredSpawnSelectionContext context)
 	{
 		VDEP_PlayArea area = context.m_AreaQuery.m_Area;
+		if (!area || (context.m_Participants.m_aEnemies.IsEmpty()
+			&& context.m_Participants.m_aFriendlies.IsEmpty()
+			&& context.m_Participants.m_aOccupants.IsEmpty() && context.m_aAnchors.IsEmpty()))
+			return;
+		// Composite areas may traverse their boundary to calculate these bounds.
+		vector centre = area.GetCentre();
+		float radius = area.GetBoundingRadius();
 		float threatInfluence = GetStructuredThreatInfluence(context);
 		foreach (VDEP_SpawnParticipant enemy :
 			context.m_Participants.m_aEnemies)
 		{
 			if (IsStructuredParticipantRelevant(
 				context,
-				area,
+				centre, radius,
 				enemy,
 				threatInfluence))
 			{
@@ -908,7 +930,7 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		{
 			if (IsStructuredParticipantRelevant(
 				context,
-				area,
+				centre, radius,
 				friendly,
 				context.m_Request.m_AllySeparation.m_fPreferredDistance))
 			{
@@ -920,7 +942,7 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		{
 			if (IsStructuredParticipantRelevant(
 				context,
-				area,
+				centre, radius,
 				occupant,
 				0))
 			{
@@ -934,34 +956,26 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 			{
 				continue;
 			}
-			float influence;
-			if (IsAnchorFriendlyToRequest(anchor, context.m_Request))
-			{
-				influence = context.m_Request.m_AllySeparation
-					.m_fPreferredDistance;
-			}
+			// All candidates in this synchronous search see the same body.
+			VDEP_SpawnParticipant anchorParticipant = new VDEP_SpawnParticipant(
+				anchor.m_Entity, anchor.m_Entity.GetOrigin(), anchor.m_fRadius,
+				anchor.m_fSeparationTolerance, anchor.m_sTeamKey);
+			bool friendlyAnchor = IsAnchorFriendlyToRequest(anchor, context.m_Request);
+			float influence = threatInfluence;
+			if (friendlyAnchor)
+				influence = context.m_Request.m_AllySeparation.m_fPreferredDistance;
+			if (!IsStructuredParticipantRelevant(context, centre, radius, anchorParticipant, influence))
+				continue;
+			if (friendlyAnchor)
+				context.m_aRelevantFriendlies.Insert(anchorParticipant);
 			else
-				influence = threatInfluence;
-			float hardFloor = context.m_Request.m_ActorProfile.m_fRadius
-				+ anchor.m_fRadius
-				+ Math.Max(
-					context.m_Request.m_ActorProfile.m_fSeparationTolerance,
-					anchor.m_fSeparationTolerance
-				);
-			influence = Math.Max(influence, hardFloor);
-			if (IsPositionRelevantToStructuredArea(
-				area,
-				anchor.m_Entity.GetOrigin(),
-				influence))
-			{
-				context.m_aRelevantAnchors.Insert(anchor);
-			}
+				context.m_aRelevantEnemies.Insert(anchorParticipant);
 		}
 	}
 
 	protected bool IsStructuredParticipantRelevant(
 		VDEP_StructuredSpawnSelectionContext context,
-		VDEP_PlayArea area,
+		vector centre, float radius,
 		VDEP_SpawnParticipant participant,
 		float softInfluence)
 	{
@@ -977,28 +991,27 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 				participant.m_fSeparationTolerance
 			);
 		return IsPositionRelevantToStructuredArea(
-			area,
+			centre, radius,
 			participant.m_vPosition,
 			Math.Max(softInfluence, hardFloor)
 		);
 	}
 
 	protected bool IsPositionRelevantToStructuredArea(
-		VDEP_PlayArea area,
+		vector centre, float radius,
 		vector position,
 		float influence)
 	{
-		if (!area)
-			return false;
-		float maximumDistance = area.GetBoundingRadius()
-			+ Math.Max(influence, 0);
-		return vector.DistanceSqXZ(position, area.GetCentre())
+		float maximumDistance = radius + Math.Max(influence, 0);
+		return vector.DistanceSqXZ(position, centre)
 			<= maximumDistance * maximumDistance;
 	}
 
 	protected void BuildStructuredCandidatePool(
 		VDEP_StructuredSpawnSelectionContext context)
 	{
+		if (TryBuildStagingCandidate(context))
+			return;
 		ConfigureStructuredStripGrid(context);
 		context.m_bSpawnSpots = AllowsSpawnSpots(context);
 		// Bound fixed work as well as pool occupancy. On alternate retries use
@@ -1041,6 +1054,7 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		// first layer through every authored region in one frame.
 		int minimumGeneratedAttempts = 1;
 		int spotOffset = Math.RandomInt(0, 4096);
+		bool mixLiveSamples;
 		int generationStartedAtTick = System.GetTickCount();
 		int generationBudgetMs = context.m_iCandidateBuildBudgetMs
 			- (generationStartedAtTick - context.m_iCandidateBuildStartedAtTick);
@@ -1079,15 +1093,18 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 					sampleArea = sampleRegion.m_Area;
 				sequenceLayer = phaseAttempt / regionCount;
 			}
-			// A region whose spots the session tested at its start offers the
-			// next of those in place of a fresh sample.
-			if (OffersSpawnSpots(context, sampleRegion))
+			// Once a tested spot is blocked, alternate with fresh samples in
+			// this search so a crowded region needn't spend a frame retrying.
+			if (OffersSpawnSpots(context, sampleRegion)
+				&& sequenceLayer < sampleRegion.m_Region.m_aSpawnSpots.Count()
+				&& (!mixLiveSamples || sequenceLayer % 2 == 0))
 			{
 				array<vector> spots = sampleRegion.m_Region.m_aSpawnSpots;
 				vector spot = spots[(spotOffset + sequenceLayer) % spots.Count()];
 				if (sampleRegion.m_Surface)
 					spot = sampleRegion.m_Surface.ToWorld(spot);
-				TryAddStructuredCandidate(context, spot, false, true, sampleRegion);
+				if (!TryAddStructuredCandidate(context, spot, false, true, sampleRegion))
+					mixLiveSamples = true;
 				continue;
 			}
 			// The guaranteed first layer stays contiguous across retries so a
@@ -1120,6 +1137,19 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 				generated = GenerateStructuredCandidatePoint(
 					sampleArea, sequenceIndex, context.m_AreaQuery.m_bPreferNearAnchor,
 					context.m_AreaQuery.m_vPreferredAnchor);
+				if (context.m_bUseOpeningGroundHints && sampleRegion && sampleRegion.m_Region
+					&& !sampleRegion.m_Surface && retry % 4 != 3)
+				{
+					// Try other parts of the same region first. An unfiltered retry
+					// still reaches clear ground in a mixed land/water cell.
+					VDEP_TeamSpawnRegionBinding binding = sampleRegion.m_Region;
+					for (int redraw = 0; redraw < 4 && binding.HasRejectedOpeningGround(generated); redraw++)
+					{
+						int next = SPAWN_SPOT_SAMPLES + binding.m_iOpeningGroundSample;
+						binding.m_iOpeningGroundSample++;
+						generated = GenerateStructuredCandidatePoint(sampleArea, next, false, vector.Zero);
+					}
+				}
 			}
 			TryAddStructuredCandidate(
 				context,
@@ -1298,8 +1328,11 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 			VDEP_EGroundValidationFailure failure;
 			if (!surface)
 			{
-				if (m_GroundValidator.ValidateForActor(world, spot, actor, null, resolved, failure))
+				bool clear = m_GroundValidator.ValidateForActor(world, spot, actor, null, resolved, failure);
+				if (clear)
 					region.m_aSpawnSpots.Insert(spot);
+				if (clear || m_GroundValidator.IsFixedGroundFailure(failure))
+					region.RecordOpeningGround(spot, clear);
 			}
 			else if (m_GroundValidator.ValidateSurfaceGeometry(world, spot, actor, surface, resolved, failure))
 			{
@@ -1351,15 +1384,6 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		{
 			if (friendly && (!subject || friendly.m_Entity != subject))
 				positions.Insert(friendly.m_vPosition);
-		}
-		foreach (VDEP_SpawnAnchor anchor : context.m_aRelevantAnchors)
-		{
-			if (IsAnchorFriendlyToRequest(anchor, context.m_Request)
-				&& anchor.m_Entity && !anchor.m_Entity.IsDeleted()
-				&& anchor.m_Entity != subject)
-			{
-				positions.Insert(anchor.m_Entity.GetOrigin());
-			}
 		}
 	}
 
@@ -1473,6 +1497,73 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 			ranked.InsertAt(candidate, insertAt);
 		}
 		context.m_aCandidates = ranked;
+	}
+
+	// A single teamless region with no threat preference can take its first
+	// clear position. Staggered rows leave space for the rest of the wave.
+	protected bool TryBuildStagingCandidate(VDEP_StructuredSpawnSelectionContext context)
+	{
+		VDEP_SpawnRequest request = context.m_Request;
+		if (request.m_ePacing != VDEP_ESpawnPacing.FRAME_BUDGETED
+			|| !request.m_bPlayerSpawnRequest || !request.IsTeamless()
+			|| context.m_iBatchMemberCount > 1 || context.m_AreaQuery.m_bPreferNearAnchor
+			|| context.m_AreaQuery.m_aRegions.Count() != 1 || context.m_aSampleRegions.Count() != 1
+			|| request.m_iSelectionAttempt % 4 == 0)
+			return false;
+		VDEP_EffectiveSpawnRegionQuery region = context.m_aSampleRegions[0];
+		VDEP_SpawnActorProfile profile = request.m_ActorProfile;
+		vector centre, axisX, halfExtents;
+		if (!region.m_Region || region.m_Surface || region.m_fPreferredThreatDistance != 0
+			|| profile.m_bAirborne || profile.m_bWaterborne
+			|| !region.m_Area.GetSamplingBounds(centre, axisX, halfExtents))
+			return false;
+
+		float spacing = 2 * profile.m_fRadius + profile.m_fSeparationTolerance;
+		float rowSpacing = spacing * 0.8660254; // sin(60 degrees)
+		float width = 2 * (halfExtents[0] - context.m_fBoundaryClearance);
+		float depth = 2 * (halfExtents[2] - context.m_fBoundaryClearance);
+		if (width < 0 || depth < 0 || width / spacing > 32766 || depth / rowSpacing > 32766)
+			return false;
+		int columns = Math.Floor(width / spacing) + 1;
+		int rows = Math.Floor(depth / rowSpacing) + 1;
+		int cells = columns * rows;
+		int period = 1;
+		while (period < cells)
+			period *= 2;
+		vector axisZ = Vector(-axisX[2], 0, axisX[0]);
+		for (int attempt = 0; attempt < context.m_iGenerationAttemptLimit; attempt++)
+		{
+			if (attempt > 0 && System.GetTickCount() - context.m_iCandidateBuildStartedAtTick >= context.m_iCandidateBuildBudgetMs)
+				break;
+			// Bit-reversed order spreads early bodies across the region and visits
+			// every cell before repeating. Only the cursor survives the request.
+			int ordinal = region.m_Region.m_iStagingCellCursor;
+			region.m_Region.m_iStagingCellCursor = (ordinal + 1) % period;
+			int cell = 0;
+			for (int bit = period / 2; bit > 0; bit /= 2)
+			{
+				cell += (ordinal % 2) * bit;
+				ordinal /= 2;
+			}
+			if (cell >= cells)
+				continue;
+			int column = cell % columns;
+			int row = cell / columns;
+			int stagger = row % 2;
+			float x = (column - (columns - 1) * 0.5 + stagger * 0.5) * spacing;
+			float z = (row - (rows - 1) * 0.5) * rowSpacing;
+			int index = context.m_aCandidates.Count();
+			if (!TryAddStructuredCandidate(context, centre + axisX * x + axisZ * z, false, true)
+				|| context.m_aCandidates.Count() == index)
+				continue;
+			VDEP_StructuredSpawnCandidate candidate = context.m_aCandidates[index];
+			if (ValidateBoundedStructuredCandidate(context, candidate)
+				&& ResolvedStructuredCandidateIsEligible(context, candidate, 0, 0, region.m_iPriority, region.m_sRegionKey))
+				return true;
+			if (context.m_Result.m_Diagnostics.m_iPhysicalValidationCount >= context.m_iPhysicalValidationLimit)
+				break;
+		}
+		return false;
 	}
 
 	protected void ConfigureStructuredStripGrid(VDEP_StructuredSpawnSelectionContext context)
@@ -1620,10 +1711,8 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		return result;
 	}
 
-	// spotRegion marks a spot its region tested at the start of the session.
-	// Its region and the checks no session changes are settled, so only
-	// exclusions and other actors are tested here; the area checks run again on
-	// whichever candidate is chosen.
+	// A tested spot clears its own region. The current overall boundary and
+	// its inset still apply, including where the two outlines cross.
 	protected bool TryAddStructuredCandidate(
 		VDEP_StructuredSpawnSelectionContext context,
 		vector position,
@@ -1652,9 +1741,9 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 			return false;
 
 		VDEP_PlayArea area = context.m_AreaQuery.m_Area;
-		if (!spotRegion && (!area.Contains(position)
+		if (!area.Contains(position)
 			|| area.DistanceToEdge(position) + 0.001
-				< context.m_fBoundaryClearance))
+				< context.m_fBoundaryClearance)
 		{
 			context.m_Result.m_Diagnostics.m_iContainmentRejected++;
 			return false;
@@ -1831,14 +1920,6 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		{
 			valid = false;
 		}
-		if (!ScanStructuredAnchorFloors(
-			context,
-			position,
-			nearestEnemySq,
-			nearestFriendlySq))
-		{
-			valid = false;
-		}
 
 		nearestEnemy = float.MAX;
 		if (nearestEnemySq < float.MAX)
@@ -1868,8 +1949,6 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 			float distanceSq = vector.DistanceSqXZ(position, other.m_vPosition);
 			if (trackNearest)
 				nearestSq = Math.Min(nearestSq, distanceSq);
-			if (HasVerticalClearance(context, position, other.m_Entity, other.m_fSeparationTolerance))
-				continue;
 			float hardFloor = context.m_Request.m_ActorProfile.m_fRadius
 				+ other.m_fRadius
 				+ Math.Max(
@@ -1877,53 +1956,8 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 					other.m_fSeparationTolerance
 				);
 			float floorWithTolerance = Math.Max(hardFloor - 0.001, 0);
-			if (distanceSq >= floorWithTolerance * floorWithTolerance)
-				continue;
-			valid = false;
-			if (friendly)
-				context.m_Result.m_Diagnostics.m_iFriendlyFloorRejected++;
-			else
-				context.m_Result.m_Diagnostics.m_iOccupancyRejected++;
-		}
-		return valid;
-	}
-
-	protected bool ScanStructuredAnchorFloors(
-		VDEP_StructuredSpawnSelectionContext context,
-		vector position,
-		inout float nearestEnemySq,
-		inout float nearestFriendlySq)
-	{
-		bool valid = true;
-		foreach (VDEP_SpawnAnchor anchor : context.m_aRelevantAnchors)
-		{
-			if (!anchor || !anchor.m_Entity || anchor.m_Entity.IsDeleted()
-				|| anchor.m_Entity == context.m_Request.m_SubjectEntity)
-			{
-				continue;
-			}
-			float distanceSq = vector.DistanceSqXZ(
-				position,
-				anchor.m_Entity.GetOrigin()
-			);
-			bool friendly = IsAnchorFriendlyToRequest(
-				anchor,
-				context.m_Request
-			);
-			if (friendly)
-				nearestFriendlySq = Math.Min(nearestFriendlySq, distanceSq);
-			else
-				nearestEnemySq = Math.Min(nearestEnemySq, distanceSq);
-			if (HasVerticalClearance(context, position, anchor.m_Entity, anchor.m_fSeparationTolerance))
-				continue;
-			float hardFloor = context.m_Request.m_ActorProfile.m_fRadius
-				+ anchor.m_fRadius
-				+ Math.Max(
-					context.m_Request.m_ActorProfile.m_fSeparationTolerance,
-					anchor.m_fSeparationTolerance
-				);
-			float floorWithTolerance = Math.Max(hardFloor - 0.001, 0);
-			if (distanceSq >= floorWithTolerance * floorWithTolerance)
+			if (distanceSq >= floorWithTolerance * floorWithTolerance
+				|| HasVerticalClearance(context, position, other.m_Entity, other.m_fSeparationTolerance))
 				continue;
 			valid = false;
 			if (friendly)
@@ -2134,6 +2168,9 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 				context.m_Request.m_SubjectEntity, resolved, groundFailure, surface);
 		context.m_Result.m_Diagnostics.m_fPhysicalValidationTimeMs +=
 			System.GetTickCount() - validationStartedAtTick;
+		if (context.m_bUseOpeningGroundHints && !surface && candidate.m_Region && candidate.m_Region.m_Region
+			&& (physicallyValid || m_GroundValidator.IsFixedGroundFailure(groundFailure)))
+			candidate.m_Region.m_Region.RecordOpeningGround(candidate.m_vPosition, physicallyValid);
 		if (!physicallyValid)
 		{
 			candidate.m_ePhysicalState =

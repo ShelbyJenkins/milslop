@@ -119,7 +119,7 @@ class NS_FlashStepsTrialComponent : ScriptComponent
 				Fail("transition_rejected");
 				return;
 			}
-			NextStage(now, "transition from=3 to=5");
+			NextStage(now);
 			return;
 		}
 		if (now > m_fStageStart + STAGE_SECONDS)
@@ -143,7 +143,7 @@ class NS_FlashStepsTrialComponent : ScriptComponent
 				Fail("weather_handover_rejected");
 				return;
 			}
-			NextStage(now, "weather wind=" + m_aWinds[0].ToString());
+			NextStage(now);
 			return;
 		}
 		if (m_iStage == 2 || m_iStage == 3)
@@ -163,7 +163,7 @@ class NS_FlashStepsTrialComponent : ScriptComponent
 			}
 			m_fWindAt = now;
 			m_vCurrentAtWind = m_Sea.GetCurrentVelocity();
-			NextStage(now, "weather wind=" + m_aWinds[m_iStage - 1].ToString());
+			NextStage(now);
 			return;
 		}
 		// Below Flash Height Step the current moves at once and the sea waits for the wind to hold still, then its lead.
@@ -184,11 +184,10 @@ class NS_FlashStepsTrialComponent : ScriptComponent
 			Complete();
 	}
 
-	protected void NextStage(float now, string started)
+	protected void NextStage(float now)
 	{
 		m_iStage++;
 		m_fStageStart = now;
-		Print(string.Format("NS_FLASH event=stage stage=%1 started=%2 flashes=%3", m_iStage, started, m_iFlashes), LogLevel.NORMAL);
 	}
 
 	protected bool CheckFlash(float shown)

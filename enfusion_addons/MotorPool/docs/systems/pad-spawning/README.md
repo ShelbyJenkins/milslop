@@ -197,7 +197,7 @@ vehicles streaming in; `SetColor(0)` clears an assignment.
 The base component stores color without changing materials. A vehicle's add-on
 can derive from it and override `ApplyColor(int packedColor)` to apply its
 own material bindings locally, restoring the original appearance at zero, as
-Everon's Cessna (`EnfusionMods/MilSlopEveron/docs/DEPENDENCY_COMPATIBILITY.md`)
+Everon's Cessna (`milslop/enfusion_addons/MilSlopEveron/docs/DEPENDENCY_COMPATIBILITY.md`)
 does. MotorPool pads need no vehicle-specific rules.
 
 ## Clearance box
@@ -280,8 +280,10 @@ Seating and requested engine startup finish asynchronously; wait for `IsPadReady
 Handles cannot be requested again and do not appear in the fixed-pad list.
 
 For partial progress, use `QueueAreaVehicle(areaKey, request, spawnKey)`.
-VoroDeploy commits what fits, logs capacity deferrals and retries overflow.
-The race uses this path. Successful requests invoke `GetOnPadVehicleSpawned`;
+VoroDeploy commits what fits. If a search runs out of time without a fit, it
+continues at the next queue interval with fresh samples. A full sample allotment
+at minimum clearance without a fit triggers the area queue's capacity cooldown.
+Successful requests invoke `GetOnPadVehicleSpawned`;
 strict batches return results directly. `IsWaitingForAreaCapacity` reports
 capacity waits, and `ReleasePadSet` cancels pending requests or clears spawned
 vehicles. Existing inactivity and round cleanup apply while MotorPool owns them.
@@ -401,10 +403,10 @@ Requests containing player bodies still seat those players normally.
 
 Ordinary ground and water pads also work beneath CBM boats. Their points,
 clearance checks and departure tracking follow the ship; CBM supplies deck
-support and motion handover. See ship motorpool points (`EnfusionMods/CatalinaBoatMixer/docs/flight-deck.md`)
+support and motion handover. See [ship motorpool points](../../../../CatalinaBoatMixer/docs/flight-deck.md)
 for solid-deck and wet-dock authoring.
 
-The test project's MP_PadVehicleSpawn (`EnfusionMods/MotorPool/TestContent/Worlds/Testing/MP_PadVehicleSpawn/README.md`)
+The test project's [MP_PadVehicleSpawn](../../../TestContent/Worlds/Testing/MP_PadVehicleSpawn/README.md)
 is the reference world.
 
 1. Set up a VoroDeploy arena as its [README](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_addons/VoroDeploy/README.md)
@@ -415,7 +417,7 @@ is the reference world.
 3. Under `MotorPool/Pad`, pick its vehicle and a slot whose box contains it.
 4. Add `MP_PadVehicleSpawnComponent` to the game mode, enable it, and set the
    arena key and the name of an entity above the pads. In a world without that
-   entity the spawner stays off and logs `event=inactive`. A mode with rounds
+   entity the spawner stays off. A mode with rounds
    calls `StartRound` at each round start. Use the [area API](#spawn-areas) for areas.
    For fixed pads, call `RequestPadVehicle` with the occupants or their prefabs
    and team, and take ownership through `GetOnPadVehicleSpawned`.

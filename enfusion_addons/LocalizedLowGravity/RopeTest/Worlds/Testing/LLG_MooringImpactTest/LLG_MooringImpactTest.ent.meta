@@ -1,0 +1,11 @@
+MetaFileClass {
+ Name "{4D82A167CF305B9E}Worlds/Testing/LLG_MooringImpactTest/LLG_MooringImpactTest.ent"
+ Configurations {
+  ENTResourceClass PC {}
+  ENTResourceClass XBOX_ONE : PC {}
+  ENTResourceClass XBOX_SERIES : PC {}
+  ENTResourceClass PS4 : PC {}
+  ENTResourceClass PS5 : PC {}
+  ENTResourceClass HEADLESS : PC {}
+ }
+}

@@ -178,6 +178,8 @@ class RV_CurtainSmokeComponent : RV_WallParticlePresentationComponent
 	protected ref RV_CurtainSmokeConfiguration m_SmokeConfiguration;
 	protected ref RV_ZoneShape m_InnerSmokeWallShape;
 	protected ref RV_ZoneShape m_OuterSmokeWallShape;
+	protected ref RV_ZoneStraightWall m_MovingSmokeWallShape;
+	protected vector m_vMovingSmokeWallCentre;
 	protected ref RV_CurtainRGBChannel m_Plasma = new RV_CurtainRGBChannel("rainbow", true);
 	protected ref RV_CurtainRGBChannel m_RgbSmoke = new RV_CurtainRGBChannel("static_rgb", false);
 	protected ref array<ref RV_RegularSmokeOccurrence> m_aRegularOccurrences = {};
@@ -475,11 +477,16 @@ class RV_CurtainSmokeComponent : RV_WallParticlePresentationComponent
 				continue;
 
 			RV_ECurtainSmokeWallReference wallReference = group.Configuration.GetWallReference();
+			if (wallReference == RV_ECurtainSmokeWallReference.MOVING_WALL && !m_MovingSmokeWallShape)
+				PrepareMovingSmokeWall();
 			if (!GetSmokeWallShape(wallReference))
 			{
 				group.Valid = false;
 				group.Failures++;
-				group.FailureReason = string.Format("%1_%2", GetWallReferenceKey(wallReference), layoutFailureReason);
+				string reason = layoutFailureReason;
+				if (wallReference == RV_ECurtainSmokeWallReference.MOVING_WALL || reason.IsEmpty())
+					reason = "unavailable";
+				group.FailureReason = string.Format("%1_%2", GetWallReferenceKey(wallReference), reason);
 				continue;
 			}
 
@@ -491,6 +498,21 @@ class RV_CurtainSmokeComponent : RV_WallParticlePresentationComponent
 				group.FailureReason = string.Format("%1_top_unavailable", GetWallReferenceKey(wallReference));
 			}
 		}
+	}
+
+	protected void PrepareMovingSmokeWall()
+	{
+		if (!m_PlayZoneProvider || !m_PlayZoneProvider.GetOwner())
+			return;
+		RV_VeilMotionComponent motion = RV_VeilMotionComponent.Cast(
+			m_PlayZoneProvider.GetOwner().FindComponent(RV_VeilMotionComponent));
+		if (!motion)
+			return;
+		RV_ZoneStraightWall wall = motion.GetZoneMovingWall();
+		if (!wall)
+			return;
+		m_MovingSmokeWallShape = RV_ZoneStraightWall.Cast(wall.CreateSnapshot());
+		m_vMovingSmokeWallCentre = wall.GetCentre();
 	}
 
 	// RGB geometry checks resolve the layout alone: rebuilding the regular groups
@@ -590,13 +612,15 @@ class RV_CurtainSmokeComponent : RV_WallParticlePresentationComponent
 
 	protected RV_ZoneShape GetSmokeWallShape(RV_ECurtainSmokeWallReference wallReference)
 	{
+		if (wallReference == RV_ECurtainSmokeWallReference.MOVING_WALL)
+			return m_MovingSmokeWallShape;
 		if (wallReference == RV_ECurtainSmokeWallReference.OUTER_WALL)
 			return m_OuterSmokeWallShape;
 
 		return m_InnerSmokeWallShape;
 	}
 
-	// Both walls share one resolved top; a top exists only for an existing wall path.
+	// All wall paths share the zone's resolved top.
 	protected bool TryGetSmokeWallTop(RV_ECurtainSmokeWallReference wallReference, out float wallTopY)
 	{
 		wallTopY = 0;
@@ -609,6 +633,8 @@ class RV_CurtainSmokeComponent : RV_WallParticlePresentationComponent
 
 	protected string GetWallReferenceKey(RV_ECurtainSmokeWallReference wallReference)
 	{
+		if (wallReference == RV_ECurtainSmokeWallReference.MOVING_WALL)
+			return "moving_wall";
 		if (wallReference == RV_ECurtainSmokeWallReference.OUTER_WALL)
 			return "outer_wall";
 
@@ -836,8 +862,12 @@ class RV_CurtainSmokeComponent : RV_WallParticlePresentationComponent
 
 	protected bool ResolveRegularPosition(RV_BoundarySmokeAnchor anchor, RV_CurtainSmokeGroupConfiguration group, out vector position)
 	{
-		return RV_CurtainSmokePlacement.ResolveGroupPosition(anchor, group.GetHorizontalOffset(), group.GetVerticalOffset(),
-			group.GetPlaceAtCurtainTop(), m_bHasWallTop, m_fWallTopY, position);
+		if (!RV_CurtainSmokePlacement.ResolveGroupPosition(anchor, group.GetHorizontalOffset(), group.GetVerticalOffset(),
+			group.GetPlaceAtCurtainTop(), m_bHasWallTop, m_fWallTopY, position))
+			return false;
+		if (anchor.WallReference == RV_ECurtainSmokeWallReference.MOVING_WALL && !group.GetPlaceAtCurtainTop())
+			position[1] = RV_CurtainSmokePlacement.ResolveSurfaceY(m_Owner.GetWorld(), position) + group.GetVerticalOffset();
+		return true;
 	}
 
 	protected void BuildRegularLayoutBatch(RV_CurtainSmokeLayoutBatch batch, BaseWorld world, int maximum, int snapshotSerial)
@@ -1357,6 +1387,39 @@ class RV_CurtainSmokeComponent : RV_WallParticlePresentationComponent
 		anchor.SnapshotSerial = serial;
 	}
 
+	void MoveZoneWall(notnull RV_ZoneStraightWall wall)
+	{
+		if (!m_MovingSmokeWallShape || wall.GetTravel() != m_MovingSmokeWallShape.GetTravel())
+			return;
+		vector centre = wall.GetCentre();
+		vector delta = centre - m_vMovingSmokeWallCentre;
+		if (delta == vector.Zero)
+			return;
+		foreach (RV_RegularSmokeOccurrence occurrence : m_aRegularOccurrences)
+		{
+			if (occurrence.Anchor.WallReference == RV_ECurtainSmokeWallReference.MOVING_WALL)
+				TranslateRegularOccurrence(occurrence, delta, m_iLastProviderSnapshotSerial);
+		}
+		m_vMovingSmokeWallCentre = centre;
+		m_iRangeSnapshotSerial = -1;
+	}
+
+	protected void TranslateRegularOccurrence(RV_RegularSmokeOccurrence occurrence, vector delta, int serial)
+	{
+		vector previous = occurrence.Anchor.Position;
+		TranslateAnchor(occurrence.Anchor, delta, serial);
+		vector rootDelta = occurrence.Anchor.Position - previous;
+		RV_StraightWallTranslation.MoveEntity(occurrence.Root, rootDelta);
+		bool movingWall = occurrence.Anchor.WallReference == RV_ECurtainSmokeWallReference.MOVING_WALL;
+		foreach (RV_RegularSmokeChild child : occurrence.Children)
+		{
+			RV_CurtainSmokeGroupConfiguration group = child.Group.Configuration;
+			ResolveRegularPosition(occurrence.Anchor, group, child.Position);
+			if (child.Entity && (movingWall || (rootDelta[1] != 0 && group.GetPlaceAtCurtainTop())))
+				RV_StraightWallTranslation.MoveEntity(child.Entity, child.Position - child.Entity.GetOrigin());
+		}
+	}
+
 	override protected bool TryTranslatePresentation(RV_PlayZoneComponent provider, RV_ZoneShape snapshot, int serial)
 	{
 		bool smokeDisabled = m_bPresentationInitialized && m_SmokeConfiguration
@@ -1374,18 +1437,7 @@ class RV_CurtainSmokeComponent : RV_WallParticlePresentationComponent
 			layout, failure) || Math.AbsFloat(layout.WallTopY - m_fWallTopY) > 0.001)
 			return false;
 		foreach (RV_RegularSmokeOccurrence occurrence : m_aRegularOccurrences)
-		{
-			vector previous = occurrence.Anchor.Position;
-			TranslateAnchor(occurrence.Anchor, delta, serial);
-			vector rootDelta = occurrence.Anchor.Position - previous;
-			RV_StraightWallTranslation.MoveEntity(occurrence.Root, rootDelta);
-			foreach (RV_RegularSmokeChild child : occurrence.Children)
-			{
-				ResolveRegularPosition(occurrence.Anchor, child.Group.Configuration, child.Position);
-				if (child.Entity && rootDelta[1] != 0 && child.Group.Configuration.GetPlaceAtCurtainTop())
-					RV_StraightWallTranslation.MoveEntity(child.Entity, child.Position - child.Entity.GetOrigin());
-			}
-		}
+			TranslateRegularOccurrence(occurrence, delta, serial);
 		TranslateRGB(m_Plasma, delta, serial, layout.WallTopY);
 		TranslateRGB(m_RgbSmoke, delta, serial, layout.WallTopY);
 		m_InnerSmokeWallShape = RV_CurtainSmokeAnchorLayout.CreateWallShape(layout.InnerLoop);
@@ -1441,6 +1493,7 @@ class RV_CurtainSmokeComponent : RV_WallParticlePresentationComponent
 		m_aRuntimeGroups.Clear();
 		m_InnerSmokeWallShape = null;
 		m_OuterSmokeWallShape = null;
+		m_MovingSmokeWallShape = null;
 		m_iPreparedWallLayoutSnapshotSerial = -1;
 		m_iRootSpawnFailures = 0;
 		m_iCompletedSpawnBatches = 0;

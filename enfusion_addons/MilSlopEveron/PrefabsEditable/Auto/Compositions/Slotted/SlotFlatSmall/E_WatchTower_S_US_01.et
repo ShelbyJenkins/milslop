@@ -1,0 +1,23 @@
+SCR_DestructibleBuildingEntity : "{A6CCEBBD4B24A35F}Prefabs/Structures/Agriculture/WaterTowers/WaterTower_01/WaterTower_01.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SlotManagerComponent "{69EF18749D6E4B7D}" {
+   Slots {
+    EntitySlotInfo ammunation_box {
+     Prefab "{C4DB43B30E5E45D7}Prefabs/Props/Military/Arsenal/AmmoBoxes/US/Watchtower_AmmoBox_US.et"
+    }
+    EntitySlotInfo ammo_scrap {
+     Prefab "{DA0BDAAAF3FEBD4D}Prefabs/Props/Garbage/Military/Ammo/Watchtower_AmmoScrap_US.et"
+    }
+    EntitySlotInfo ammunition_box_ussr {
+     Offset 1.515100 11.667000 1.560671
+     Angles 0 -134.886 0
+     AutoTransform 1
+     Prefab "{5331961D4D3BBF0F}Prefabs/Props/Military/Arsenal/AmmoBoxes/USSR/Watchtower_AmmoBox_USSR.et"
+    }
+   }
+  }
+  Hierarchy "{6A688180460B4687}" {
+  }
+ }
+}

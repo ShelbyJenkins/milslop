@@ -87,7 +87,7 @@ requires restarting play.
 ## Validation requirements
 
 Traverse below Start, exactly at Start, at the boundary midpoint, exactly at
-End, and beyond End. Confirm the logged power resolves to `0`, `0.025`, and
+End, and beyond End. Confirm the applied power resolves to `0`, `0.025`, and
 `0.05` at 0%, 50%, and 100% strength with the default maximum. Apply morphine
 inside and outside the window and confirm the visible result follows the
 stronger native/zone power without flicker. Repeat death, camera replacement,

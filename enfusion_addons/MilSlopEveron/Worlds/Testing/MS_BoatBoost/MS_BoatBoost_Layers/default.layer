@@ -1,0 +1,45 @@
+SCR_FactionManager MS_BoatBoostFactions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 1300 1 7500
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+SCR_BaseGameMode MS_BoatBoostGameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ components {
+  OPZO_BodyIdentityComponent "{8FC4B78D51E2A6C9}" {
+   DefaultMenShare 101
+   DefaultWomenShare 100
+   UseProfileSettingsOverride 0
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{A96E2B047F3C581D}" {
+     Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+    }
+   }
+  }
+  SCR_TimeAndWeatherHandlerComponent "{ADE1A1DE5EA000A0}" {
+   m_iStartingHours 12
+   m_bUsePredefineStartingTimeAndWeather 1
+   m_aStartingWeatherAndTime {
+    SCR_TimeAndWeatherState "{ADE1A1DE5EA000A1}" {
+     m_sWeatherPresetName "Clear"
+     m_iStartingHour 12
+     m_iStartingMinutes 0
+    }
+   }
+   m_bRandomWeatherChanges 0
+  }
+ }
+ coords 1300 1 7500
+}
+Vehicle MS_BoatBoostCatalina : "{20ED7698CE53F72C}Prefabs/Vehicles/Boats/Catalina_79/MS_Catalina79Race.et" {
+ coords 1300 0.2 7500
+ {
+  GenericEntity MS_BoatBoostDeckSpawn : "{C8629B0F1CF34822}Prefabs/Spawning/CBM_SpawnArea.et" {
+   coords -0.2 0.146 -0.65
+  }
+ }
+}
+SCR_LoadoutManager MS_BoatBoostLoadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 1300 1 7500
+}

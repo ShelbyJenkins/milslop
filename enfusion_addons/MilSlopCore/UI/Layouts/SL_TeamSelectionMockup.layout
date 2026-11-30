@@ -1,0 +1,426 @@
+// Layout Editor-only visual fixture. The real screen is inherited below, so
+// edits to SL_TeamSelectionScreen.layout appear here automatically. These
+// three rows are static mock SaltLine data and are never loaded by runtime UI.
+FrameWidgetClass : "{A5F8194C6E7D42B1}UI/Layouts/SL_TeamSelectionScreen.layout" {
+ Name "SL_TeamSelectionMockup"
+ {
+  SizeLayoutWidgetClass "{D810000000000001}" {
+   Name "MockRosterGuide"
+   Slot FrameWidgetSlot "{D810000000000002}" {
+    Anchor 0.5 0.5 0.5 0.5
+    Alignment 0.5 0.5
+   }
+   AllowWidthOverride 1
+   WidthOverride 820
+   AllowHeightOverride 1
+   HeightOverride 650
+   {
+    VerticalLayoutWidgetClass "{D810000000000003}" {
+     Name "MockRosterContent"
+     Slot AlignableSlot "{D810000000000004}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     {
+      SizeLayoutWidgetClass "{D810000000000005}" {
+       Name "MockHeaderSpacer"
+       Slot LayoutSlot "{D810000000000006}" {
+        HorizontalAlign 3
+       }
+       AllowHeightOverride 1
+       HeightOverride 126
+      }
+      ButtonWidgetClass "{D811000000000001}" {
+       Name "MockTeam_US"
+       Slot LayoutSlot "{D811000000000002}" {
+        HorizontalAlign 3
+        Padding 0 0 0 8
+       }
+       Color 0.06 0.085 0.105 1
+       style blank
+       {
+        SizeLayoutWidgetClass "{D811000000000003}" {
+         Slot ButtonWidgetSlot "{D811000000000004}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         AllowWidthOverride 1
+         WidthOverride 820
+         AllowHeightOverride 1
+         HeightOverride 84
+         {
+          OverlayWidgetClass "{D811000000000005}" {
+           Slot AlignableSlot "{D811000000000006}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           {
+            PanelWidgetClass "{D811000000000007}" {
+             Slot OverlayWidgetSlot "{D811000000000008}" {
+              HorizontalAlign 3
+              VerticalAlign 3
+             }
+             Color 0.22 0.27 0.3 1
+             style outline_2px
+            }
+            HorizontalLayoutWidgetClass "{D811000000000009}" {
+             Slot OverlayWidgetSlot "{D81100000000000A}" {
+              HorizontalAlign 3
+              VerticalAlign 3
+              Padding 16 10 16 10
+             }
+             {
+              SizeLayoutWidgetClass "{D81100000000000B}" {
+               Slot LayoutSlot "{D81100000000000C}" {
+                VerticalAlign 1
+                Padding 0 0 16 0
+               }
+               AllowWidthOverride 1
+               WidthOverride 18
+               AllowHeightOverride 1
+               HeightOverride 58
+               {
+                ImageWidgetClass "{D81100000000000D}" {
+                 Slot AlignableSlot "{D81100000000000E}" {
+                  HorizontalAlign 3
+                  VerticalAlign 3
+                 }
+                 Color 0.11 0.25 0.42 1
+                }
+               }
+              }
+              SizeLayoutWidgetClass "{D811100000000001}" {
+               Name "MockLogoPlaceholder"
+               Slot LayoutSlot "{D811100000000002}" {
+                VerticalAlign 1
+                Padding 0 0 16 0
+               }
+               AllowWidthOverride 1
+               WidthOverride 58
+               AllowHeightOverride 1
+               HeightOverride 58
+               {
+                PanelWidgetClass "{D811100000000003}" {
+                 Slot AlignableSlot "{D811100000000004}" {
+                  HorizontalAlign 3
+                  VerticalAlign 3
+                 }
+                 Color 0.11 0.25 0.42 1
+                 style outline_2px
+                }
+               }
+              }
+              VerticalLayoutWidgetClass "{D81100000000000F}" {
+               Slot LayoutSlot "{D811000000000010}" {
+                VerticalAlign 1
+                SizeMode Fill
+               }
+               {
+                TextWidgetClass "{D811000000000011}" {
+                 Slot LayoutSlot "{D811000000000012}" {
+                  HorizontalAlign 3
+                 }
+                 Text "United States"
+                 "Font Size" 28
+                 Color 0.96 0.96 0.93 1
+                 FontProperties FontProperties "{D811000000000013}" {
+                  Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+                 }
+                }
+                TextWidgetClass "{D811000000000014}" {
+                 Slot LayoutSlot "{D811000000000015}" {
+                  HorizontalAlign 3
+                 }
+                 Text "Team ID 1 - flexible NATO-equipped force."
+                 "Font Size" 18
+                 Color 0.72 0.75 0.77 1
+                 FontProperties FontProperties "{D811000000000016}" {
+                  Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+                 }
+                }
+               }
+              }
+              TextWidgetClass "{D811000000000017}" {
+               Slot LayoutSlot "{D811000000000018}" {
+                VerticalAlign 1
+               }
+                 Text "HUMANS 3    BOTS 7    TOTAL 10    MAX 32"
+                 "Font Size" 14
+               Color 0.66 0.69 0.71 1
+               FontProperties FontProperties "{D811000000000019}" {
+                Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+      ButtonWidgetClass "{D812000000000001}" {
+       Name "MockTeam_USSR"
+       Slot LayoutSlot "{D812000000000002}" {
+        HorizontalAlign 3
+        Padding 0 0 0 8
+       }
+       Color 0.16 0.17 0.18 0.72
+       style blank
+       {
+        SizeLayoutWidgetClass "{D812000000000003}" {
+         Slot ButtonWidgetSlot "{D812000000000004}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         AllowWidthOverride 1
+         WidthOverride 820
+         AllowHeightOverride 1
+         HeightOverride 84
+         {
+          OverlayWidgetClass "{D812000000000005}" {
+           Slot AlignableSlot "{D812000000000006}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           {
+            PanelWidgetClass "{D812000000000007}" {
+             Slot OverlayWidgetSlot "{D812000000000008}" {
+              HorizontalAlign 3
+              VerticalAlign 3
+             }
+             Color 0.22 0.27 0.3 1
+             style outline_2px
+            }
+            HorizontalLayoutWidgetClass "{D812000000000009}" {
+             Slot OverlayWidgetSlot "{D81200000000000A}" {
+              HorizontalAlign 3
+              VerticalAlign 3
+              Padding 16 10 16 10
+             }
+             {
+              SizeLayoutWidgetClass "{D81200000000000B}" {
+               Slot LayoutSlot "{D81200000000000C}" {
+                VerticalAlign 1
+                Padding 0 0 16 0
+               }
+               AllowWidthOverride 1
+               WidthOverride 18
+               AllowHeightOverride 1
+               HeightOverride 58
+               {
+                ImageWidgetClass "{D81200000000000D}" {
+                 Slot AlignableSlot "{D81200000000000E}" {
+                  HorizontalAlign 3
+                  VerticalAlign 3
+                 }
+                 Color 0.62 0.1 0.08 1
+                }
+               }
+              }
+              SizeLayoutWidgetClass "{D812100000000001}" {
+               Name "MockLogoFavicon"
+               Slot LayoutSlot "{D812100000000002}" {
+                VerticalAlign 1
+                Padding 0 0 16 0
+               }
+               AllowWidthOverride 1
+               WidthOverride 58
+               AllowHeightOverride 1
+               HeightOverride 58
+               {
+                ImageWidgetClass "{D812100000000003}" {
+                 Slot AlignableSlot "{D812100000000004}" {
+                  HorizontalAlign 3
+                  VerticalAlign 3
+                 }
+                 Texture "UI/Textures/Editor/EditableEntities/Factions/EditableEntity_Faction_USSR.edds"
+                 Color 1 1 1 1
+                }
+               }
+              }
+              VerticalLayoutWidgetClass "{D81200000000000F}" {
+               Slot LayoutSlot "{D812000000000010}" {
+                VerticalAlign 1
+                SizeMode Fill
+               }
+               {
+                TextWidgetClass "{D812000000000011}" {
+                 Slot LayoutSlot "{D812000000000012}" {
+                  HorizontalAlign 3
+                 }
+                 Text "Soviet Union"
+                 "Font Size" 28
+                 Color 0.96 0.96 0.93 1
+                 FontProperties FontProperties "{D812000000000013}" {
+                  Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+                 }
+                }
+                TextWidgetClass "{D812000000000014}" {
+                 Slot LayoutSlot "{D812000000000015}" {
+                  HorizontalAlign 3
+                 }
+                 Text "Team ID 2 - durable Warsaw Pact force."
+                 "Font Size" 18
+                 Color 0.72 0.75 0.77 1
+                 FontProperties FontProperties "{D812000000000016}" {
+                  Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+                 }
+                }
+               }
+              }
+              TextWidgetClass "{D812000000000017}" {
+               Slot LayoutSlot "{D812000000000018}" {
+                VerticalAlign 1
+               }
+                 Text "FULL    HUMANS 32    BOTS 0    TOTAL 32    MAX 32"
+                 "Font Size" 14
+                 Color 0.7 0.7 0.68 1
+               FontProperties FontProperties "{D812000000000019}" {
+                Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+      ButtonWidgetClass "{D813000000000001}" {
+       Name "MockTeam_FIA"
+       Slot LayoutSlot "{D813000000000002}" {
+        HorizontalAlign 3
+        Padding 0 0 0 8
+       }
+       Color 0.06 0.085 0.105 1
+       style blank
+       {
+        SizeLayoutWidgetClass "{D813000000000003}" {
+         Slot ButtonWidgetSlot "{D813000000000004}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         AllowWidthOverride 1
+         WidthOverride 820
+         AllowHeightOverride 1
+         HeightOverride 84
+         {
+          OverlayWidgetClass "{D813000000000005}" {
+           Slot AlignableSlot "{D813000000000006}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           {
+            PanelWidgetClass "{D813000000000007}" {
+             Slot OverlayWidgetSlot "{D813000000000008}" {
+              HorizontalAlign 3
+              VerticalAlign 3
+             }
+             Color 0.22 0.27 0.3 1
+             style outline_2px
+            }
+            HorizontalLayoutWidgetClass "{D813000000000009}" {
+             Slot OverlayWidgetSlot "{D81300000000000A}" {
+              HorizontalAlign 3
+              VerticalAlign 3
+              Padding 16 10 16 10
+             }
+             {
+              SizeLayoutWidgetClass "{D81300000000000B}" {
+               Slot LayoutSlot "{D81300000000000C}" {
+                VerticalAlign 1
+                Padding 0 0 16 0
+               }
+               AllowWidthOverride 1
+               WidthOverride 18
+               AllowHeightOverride 1
+               HeightOverride 58
+               {
+                ImageWidgetClass "{D81300000000000D}" {
+                 Slot AlignableSlot "{D81300000000000E}" {
+                  HorizontalAlign 3
+                  VerticalAlign 3
+                 }
+                 Color 0.15 0.36 0.17 1
+                }
+               }
+              }
+              SizeLayoutWidgetClass "{D813100000000001}" {
+               Name "MockLogoImage"
+               Slot LayoutSlot "{D813100000000002}" {
+                VerticalAlign 1
+                Padding 0 0 16 0
+               }
+               AllowWidthOverride 1
+               WidthOverride 58
+               AllowHeightOverride 1
+               HeightOverride 58
+               {
+                ImageWidgetClass "{D813100000000003}" {
+                 Slot AlignableSlot "{D813100000000004}" {
+                  HorizontalAlign 3
+                  VerticalAlign 3
+                  Padding 2 2 2 2
+                 }
+                 Texture "UI/Textures/Editor/EditableEntities/Factions/EditableEntity_Faction_Fia.edds"
+                 Color 1 1 1 1
+                }
+               }
+              }
+              VerticalLayoutWidgetClass "{D81300000000000F}" {
+               Slot LayoutSlot "{D813000000000010}" {
+                VerticalAlign 1
+                SizeMode Fill
+               }
+               {
+                TextWidgetClass "{D813000000000011}" {
+                 Slot LayoutSlot "{D813000000000012}" {
+                  HorizontalAlign 3
+                 }
+                 Text "FIA"
+                 "Font Size" 28
+                 Color 0.96 0.96 0.93 1
+                 FontProperties FontProperties "{D813000000000013}" {
+                  Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+                 }
+                }
+                TextWidgetClass "{D813000000000014}" {
+                 Slot LayoutSlot "{D813000000000015}" {
+                  HorizontalAlign 3
+                 }
+                 Text "Team ID 3 - concealed local resistance force."
+                 "Font Size" 18
+                 Color 0.72 0.75 0.77 1
+                 FontProperties FontProperties "{D813000000000016}" {
+                  Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+                 }
+                }
+               }
+              }
+              TextWidgetClass "{D813000000000017}" {
+               Slot LayoutSlot "{D813000000000018}" {
+                VerticalAlign 1
+               }
+                 Text "HUMANS 2    BOTS 8    TOTAL 10    MAX 32"
+                 "Font Size" 14
+               Color 0.66 0.69 0.71 1
+               FontProperties FontProperties "{D813000000000019}" {
+                Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

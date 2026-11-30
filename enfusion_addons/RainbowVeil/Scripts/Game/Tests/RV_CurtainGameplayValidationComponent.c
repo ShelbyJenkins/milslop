@@ -181,13 +181,9 @@ class RV_CurtainGameplayValidationComponent : ScriptComponent
 		int index = m_Case;
 		if (IsVehicle())
 			index -= 5;
-		string target = "face";
 		float x = m_SeamX + 24;
 		if (index == 2 || index == 4)
-		{
 			x = m_SeamX;
-			target = "chunk_join";
-		}
 		m_Direction = "0 0 1";
 		if (index >= 3)
 			m_Direction = "0 0 -1";
@@ -239,8 +235,6 @@ class RV_CurtainGameplayValidationComponent : ScriptComponent
 		m_Moving = false;
 		m_PhaseStart = m_Clock;
 		m_Markers.Insert(Shape.CreateCross(ARGB(255, 0, 200, 255), ShapeFlags.VISIBLE | ShapeFlags.NOZBUFFER, m_Aim + "0 1 0", 0.5));
-		PrintFormat("RV_GAMEPLAY_COLLISION event=case index=%1 subject=%2 target=%3 control=%4 aim=%5 direction=%6 spawn=%7",
-			m_Case, SubjectName(), target, IsControl(), m_Aim, m_Direction, position);
 		return true;
 	}
 

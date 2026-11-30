@@ -1,0 +1,27 @@
+// Inject only for the benchmark's on/off sessions.
+modded class BB_DockCouplerComponent
+{
+	override void EOnInit(IEntity owner)
+	{
+		if (!PM_PhysicsBenchmarkComponent.IsScriptedPhysicsOff())
+			super.EOnInit(owner);
+	}
+}
+
+modded class BB_DockJointSolverComponent
+{
+	override void EOnInit(IEntity owner)
+	{
+		if (!PM_PhysicsBenchmarkComponent.IsScriptedPhysicsOff())
+			super.EOnInit(owner);
+	}
+}
+
+modded class BB_DockFloodingComponent
+{
+	override void EOnInit(IEntity owner)
+	{
+		if (!PM_PhysicsBenchmarkComponent.IsScriptedPhysicsOff())
+			super.EOnInit(owner);
+	}
+}

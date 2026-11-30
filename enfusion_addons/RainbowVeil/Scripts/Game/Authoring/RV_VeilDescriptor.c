@@ -147,12 +147,6 @@ class RV_CompiledVeilDescriptor
 	{
 		return m_StraightTravel != null;
 	}
-
-	string GetDebugName()
-	{
-		return string.Format("RV_Veil(shape=%1 moves=%2 anchors=%3)",
-			typename.EnumToString(RV_EVeilShapeKind, m_eShapeKind), HasMotion(), m_aBoundControlPoints.Count());
-	}
 }
 
 class RV_VeilShapeEvaluator

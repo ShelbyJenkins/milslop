@@ -1,0 +1,37 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{9D1A4E74DCE75588}Assets/Props/Civilian/Sunshade_01/Sunshade_01.xob"
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ResponseIndex "HugeDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" : "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {
+   Enabled 1
+   m_fBaseHealth 700
+   m_DestroySpawnObjects {
+    SCR_DebrisSpawnable "{5888A3821B4C1E03}" {
+     m_ModelPrefabs {
+      "{07655F37A288B91F}Prefabs/Props/Furniture/Sunshade_01/Dst/Sunshade_01_Dst_base.et"
+     }
+     m_eMaterialSoundType METAL_LIGHT
+    }
+    SCR_DebrisSpawnable "{5888A39D9E3937BA}" {
+     m_ModelPrefabs {
+      "{F0945EA78FE40817}Assets/Props/Civilian/Sunshade_01/Dst/Sunshade_01_dst_01.xob"
+     }
+     m_fMass 1
+     m_eMaterialSoundType METAL_POLE
+    }
+   }
+   m_eMaterialSoundType BREAK_METAL_POLE
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+ coords 0 0 0
+}

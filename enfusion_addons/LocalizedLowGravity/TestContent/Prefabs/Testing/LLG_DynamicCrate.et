@@ -1,0 +1,8 @@
+GenericEntity : "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et" {
+ components {
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   Mass 12
+   Static 0
+  }
+ }
+}

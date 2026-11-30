@@ -14,7 +14,7 @@ The test service disables automatic callqueue scheduling; these assertions do
 not establish native timer behavior or multiplayer/effect parity.
 
 Run the world with the RainbowVeil project,
-`EnfusionMods\RainbowVeil\RainbowVeil.gproj`, using a separate local server
+`enfusion_addons\RainbowVeil\RainbowVeil.gproj`, using a separate local server
 profile and `-noBackend`. **Run with the validation runner** below does this and
 assembles the add-on directories.
 
@@ -47,7 +47,7 @@ ones to watch when the membership layer changes:
 From the repository root:
 
 ```powershell
-./EnfusionMods/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_ZoneMembershipRegression
+./milslop/enfusion_addons/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_ZoneMembershipRegression
 ```
 
 The runner starts the dedicated server on this world and passes the world on:

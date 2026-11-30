@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{2BEF050C20214953}Prefabs/Characters/Factions/Survivors/US/Campaign/GreenBerets/Suppressed/MS_Survivor_Campaign_US_Player_SF_Sapper_S.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

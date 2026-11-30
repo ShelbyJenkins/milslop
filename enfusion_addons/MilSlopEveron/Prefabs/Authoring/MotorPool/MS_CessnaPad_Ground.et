@@ -1,0 +1,3 @@
+MP_VehiclePadEntity : "{D3508728594942CB}Prefabs/Authoring/MotorPool/MP_AirplanePad_Ground.et" {
+ m_rVehiclePrefab "{6013F0E97D20FA09}Prefabs/Vehicles/Cessna172/MS_Cessna172Armed.et"
+}

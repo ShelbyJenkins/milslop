@@ -1,0 +1,27 @@
+SCR_EditorModeEntity : "{E56F54E533ACE527}Prefabs/Editor/Modes/EditorModeBase.et" {
+ ID "54F0A77282A3AA3B"
+ components {
+  SCR_PlacingEditorComponent "{5145484399BAA2E7}" {
+   m_Registries {
+    SCR_PlaceableEntitiesRegistry "{C64D000000000240}" : "{C643000000000007}Configs/Editor/PlaceableEntities/Items/SmokeGrenades_TastyWax.conf" {
+    }
+    SCR_PlaceableEntitiesRegistry "{A7E13496B0314821}" : "{B353FF01A0261556}Configs/Editor/PlaceableEntities/NS_FloatingSpheres.conf" {
+    }
+    SCR_PlaceableEntitiesRegistry "{5D0CA84C9B944CE8}" : "{FD74C82DECF02D01}Configs/Editor/PlaceableEntities/Systems/Systems_SampleWeapon.conf" {
+    }
+    SCR_PlaceableEntitiesRegistry "{1591C6838658556B}" : "{379ED39F3FF00A18}Configs/Editor/PlaceableEntities/MilSlopEveron.conf" {
+    }
+    SCR_PlaceableEntitiesRegistry "{ADE1A1DE00000191}" : "{ADE1A1DE00000190}Configs/Editor/PlaceableEntities/CBM_HMASAdelaide.conf" {
+    }
+    SCR_PlaceableEntitiesRegistry "{ADE1A1DE00000192}" : "{ADE1A1DE00000193}Configs/Editor/PlaceableEntities/CBM_Catalina79.conf" {
+    }
+    SCR_PlaceableEntitiesRegistry "{13C86EBF2CD13F24}" : "{925B39BA365BCA4A}Configs/Editor/PlaceableEntities/Montique.conf" {
+    }
+    SCR_PlaceableEntitiesRegistry "{65E6B1EE3D6D9082}" : "{12072D9C8ED08A04}Configs/Editor/PlaceableEntities/Vehicles/Vehicles_Ducky.conf" {
+    }
+    SCR_PlaceableEntitiesRegistry "{FED662C6C0B6F7A7}" : "{35FF27C997136974}Configs/Editor/PlaceableEntities/Suburban1989_Vehicles.conf" {
+    }
+   }
+  }
+ }
+}

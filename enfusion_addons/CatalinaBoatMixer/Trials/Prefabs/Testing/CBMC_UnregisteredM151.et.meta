@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{ADE1A1DE5CA10004}Prefabs/Testing/CBMC_UnregisteredM151.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

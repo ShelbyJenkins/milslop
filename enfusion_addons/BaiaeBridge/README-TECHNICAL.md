@@ -11,7 +11,8 @@ swimming ladders and a toolbox stocked with a wrench.
 GUID `2F9D7B2082E0CD14`. It depends on Arma Reforger and
 [Physics Moorings](../PhysicsMoorings/README.md), which brings the
 [PhysicsRope Workshop add-on](https://reforger.armaplatform.com/workshop/69156B5B321244C9-PhysicsRope).
-Use the launchers in Mil Slop's Baiae Bridge tools (`EnfusionMods/BaiaeBridge/tools`). Opening the project builds its local, unversioned `resourceDatabase.rdb`.
+Use the Baiae Bridge launchers in [tools](tools). Opening the project builds its local,
+unversioned `resourceDatabase.rdb`.
 
 Follow the repository's setup (`docs/development/setup.md`) and
 validation rules (`docs/development/validation.md`). Resource paths in
@@ -160,7 +161,8 @@ corner faces give it its full bounds.
 
 Tick **Show Ramps** under Debug on the bridge's `BB_BridgeRampComponent`, on
 the prefab or an instance, to draw its ramp in Play. Each bridge with it on also
-logs every 30 s how far the bolts of its ends on terrain moved.
+logs every 30 s how far the bolts of its ends on terrain moved: at
+`-logLevel debug`, or as a warning beyond 2 mm.
 
 `BB_NavmeshBakeComponent` rebuilds after settling, after a released body is
 held again by a hinge or bolt, and after deletion. It needs an AI world.
@@ -183,7 +185,7 @@ physics behaviour, interaction reach, seating or multiplayer presentation.
 
 ## Asset sources
 
-Editable models and packed textures live in source assets (`EnfusionMods/BaiaeBridge/tools/source-assets/README.md`).
+Editable models and packed textures live under [`tools/source-assets`](tools/source-assets/README.md).
 Keep imported FBXs beside their `.xob` and `.meta` files.
 Workbench builds the fitting textures from the BCR and NMO TIFFs in `Textures/`.
 
@@ -191,6 +193,7 @@ Workbench builds the fitting textures from the BCR and NMO TIFFs in `Textures/`.
 
 `Run-MultiplayerValidation.cmd` must end with `BB result=PASS`. Then complete the
 [validation procedure](docs/validation.md).
+The [regression suite](tools/tests/README.md) describes the staged fixtures and additional runs.
 
 ## Workshop listing
 

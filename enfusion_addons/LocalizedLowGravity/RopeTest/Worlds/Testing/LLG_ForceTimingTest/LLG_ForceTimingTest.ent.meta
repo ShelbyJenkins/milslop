@@ -1,0 +1,11 @@
+MetaFileClass {
+ Name "{7309C12EA584FDB6}Worlds/Testing/LLG_ForceTimingTest/LLG_ForceTimingTest.ent"
+ Configurations {
+  ENTResourceClass PC {}
+  ENTResourceClass XBOX_ONE : PC {}
+  ENTResourceClass XBOX_SERIES : PC {}
+  ENTResourceClass PS4 : PC {}
+  ENTResourceClass PS5 : PC {}
+  ENTResourceClass HEADLESS : PC {}
+ }
+}

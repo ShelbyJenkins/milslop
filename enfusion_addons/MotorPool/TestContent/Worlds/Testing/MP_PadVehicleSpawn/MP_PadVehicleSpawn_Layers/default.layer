@@ -1,0 +1,126 @@
+SCR_AIWorld MP_PadVehicleSpawnAIWorld : "{70CCCF16487C927F}Prefabs/AI/SCR_AIWorld_Eden.et" {
+ components {
+  NavmeshWorldComponent "{5584F30E67F617AD}" {
+   NavmeshSettings NavmeshWorld "{50FC63BEBE3973C5}" {
+    NavmeshFilesConfig BaseNavmeshFilesConfig "{60B8A297F9E52831}" {
+     NavmeshFile "{AD5F99CD7C59D5E0}worlds/GameMaster/Navmeshes/GM_Eden.nmn"
+    }
+   }
+  }
+  NavmeshWorldComponent "{5584F30EEFEE1223}" {
+   NavmeshSettings ChimeraNavmeshWorld "{50FC63BEBE3973C5}" {
+    NavmeshFilesConfig BaseNavmeshFilesConfig "{60B8A297F3B4EE8A}" {
+     NavmeshFile "{C35ECF3276824654}worlds/GameMaster/Navmeshes/GM_Eden_vehicles.nmn"
+    }
+   }
+  }
+ }
+ coords 0 0 0
+}
+SCR_BaseGameMode MP_PadVehicleSpawnGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  MP_PadSpawnTestHarnessComponent "{0CEF97DC033522AB}" {
+   m_bEnabled 1
+   m_VehicleColor 0.15 0.55 1 1
+   m_sDriveDestinationEntityName "MP_PadSpawnDriveDestination"
+   m_fWaypointCompletionRadius 25
+   m_iRespawnDelayMs 10000
+   m_iMonitorIntervalMs 1000
+   m_iAutoKillDelayMs 0
+   m_iHeartbeatIntervalMs 0
+  }
+  MP_PadVehicleSpawnComponent "{87253466DE888878}" {
+   m_bEnabled 1
+   m_sArenaKey "motorpool-pads"
+   m_sPadRootEntityName "MP_PadSpawnRoot"
+   m_sFactionKey "US"
+   m_iCrewSize 2
+  }
+  VDEP_SpawnGeometryComponent "{1925AEFBDE947040}" {
+   m_PlayArea VDEP_PlayAreaCircle "{44C9203CEB30F34E}" {
+    m_vCentre 7849.592 0 4572.015
+    m_fRadius 200
+   }
+   m_GroundValidator VDEP_GroundValidator "{E49511E7787C0F39}" {
+    m_bRequireNavmesh 0
+   }
+   m_bLogQueries 0
+  }
+  VDEP_SpawnServiceComponent "{FFA022164BF8F6B1}" {
+  }
+ }
+ coords 0 0 0
+}
+SCR_FactionManager MP_PadVehicleSpawnFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 0 0 0
+ Factions {
+  SCR_FreeForAllFaction "{1E8B65A84E85E576}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+  SCR_Faction "{5235282C96C37BB2}" : "{5EB46557DF2AA24F}Configs/Factions/US.conf" {
+  }
+ }
+}
+$grp GenericEntity {
+ MP_PadSpawnRoot {
+  components {
+   VDEP_SpawnArenaConfigurationComponent "{E7940ADA96576674}" {
+    m_sArenaKey "motorpool-pads"
+    m_bUseOwnerPolylineAsOverallArea 0
+   }
+   Hierarchy "{22F9475800356C98}" {
+   }
+  }
+  coords 7849.538 163.231 4552.878
+  {
+   $grp MP_VehiclePadEntity {
+    MP_VDPad_Alpha {
+     components {
+      Hierarchy "{A6F42A871FBBE24C}" {
+      }
+     }
+     coords -76.671 6.338 -33.271
+     angles 0 -63.4 0
+     m_bEnabled 1
+     m_sPadKey "motorpool-alpha"
+     m_bAllowAllNamedTeams 1
+     m_rVehiclePrefab "{EF1B3967930547D0}Prefabs/Testing/MP_M151A2_Color.et"
+    }
+    MP_VDPad_Bravo {
+     components {
+      Hierarchy "{65C10939CF469126}" {
+      }
+     }
+     coords -26.786 -0.386 2.254
+     angles 0 -63.4 0
+     m_bEnabled 1
+     m_sPadKey "motorpool-bravo"
+     m_bAllowAllNamedTeams 1
+     m_rVehiclePrefab "{AF0578D66D51946B}Prefabs/Vehicles/Wheeled/M998/M998_covered_MERDC.et"
+    }
+    MP_VDPad_Charlie {
+     components {
+      Hierarchy "{90CD893054567558}" {
+      }
+     }
+     coords -112.57 13.712 -74.539
+     angles 0 -63.4 0
+     m_bEnabled 1
+     m_sPadKey "motorpool-charlie"
+     m_bAllowAllNamedTeams 1
+     m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+     m_rVehiclePrefab "{AF0578D66D51946B}Prefabs/Vehicles/Wheeled/M998/M998_covered_MERDC.et"
+    }
+   }
+  }
+ }
+ MP_PadSpawnDriveDestination {
+  coords 7277.9 121.577 4858.689
+ }
+}
+SCR_SpawnPoint MP_PadVehicleSpawnSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 9738.592 102.868 5179.179
+}
+SCR_LoadoutManager MP_PadVehicleSpawnLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 0 0 0
+}

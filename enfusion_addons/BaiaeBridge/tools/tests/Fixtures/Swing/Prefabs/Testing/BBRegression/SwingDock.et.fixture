@@ -1,0 +1,10 @@
+GenericEntity : "{4872D8CF4AD0BC6C}Prefabs/Props/BB_FloatingDock.et" {
+ ID "EBA589C70A45F2A7"
+ components {
+  BB_SpawnDamageComponent "{66B61518DD8944AA}" {
+   m_bBreakLeftFront 1
+   m_bBreakRightRear 1
+   m_bBreakLeftRear 1
+  }
+ }
+}

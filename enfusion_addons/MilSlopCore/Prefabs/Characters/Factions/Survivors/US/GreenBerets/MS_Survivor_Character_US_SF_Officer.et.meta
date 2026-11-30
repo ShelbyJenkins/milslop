@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{97DEA1A313E6F889}Prefabs/Characters/Factions/Survivors/US/GreenBerets/MS_Survivor_Character_US_SF_Officer.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

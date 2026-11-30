@@ -116,7 +116,6 @@ class NS_RapidMotionTrialComponent : ScriptComponent
 				Fail(string.Format("too_few_subjects subjects=%1", m_aSubjects.Count()));
 				return;
 			}
-			Print(string.Format("NS_RAPID event=measuring client=%1 subjects=%2", Replication.IsClient(), m_aSubjects.Count()), LogLevel.NORMAL);
 			SetPhase(1, now);
 			m_ClockStart = ServerClock();
 			return;

@@ -274,9 +274,6 @@ class CBM_DeckPilotedVehicle
 //! The server publishes held poses and cargo release motion for client presentation.
 class CBM_FlightDeckComponent : ScriptComponent
 {
-	[Attribute("0", UIWidgets.CheckBox, "Log detailed runtime events for diagnostics.", category: "Debug")]
-	protected bool m_bDebugLogging;
-
 	static const int SEARCH_STEPS = 10;
 	static const float DECK_TRACE_METRES = 4;
 	static const float CARGO_TRACE_METRES = 2.5;
@@ -589,7 +586,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 
 			if (disabled)
 			{
-				deck.LetGoOfAll(deck.GetOwner(), "deck_disabled");
+				deck.LetGoOfAll("deck_disabled");
 				deck.ClearEventMask(deck.GetOwner(), EntityEvent.SIMULATE | EntityEvent.POSTSIMULATE);
 			}
 			else
@@ -762,12 +759,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 
 			float moved = vector.Distance(ShipLocal(ship, WorldCentreOfMass(body.GetPhysics())), cargo.StepLocal);
 			if (moved > MOVED_METRES)
-			{
-				string details;
-				if (m_bDebugLogging)
-					details = string.Format("moved=%1", moved.ToString(-1, 3));
-				UnlockCargo(owner, cargo, "moved", details);
-			}
+				UnlockCargo(cargo, "moved", "");
 		}
 	}
 
@@ -896,7 +888,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 		TrackRounding(owner, ship, timeSlice);
 		if (m_Flooding && m_Flooding.IsWreckSettled())
 		{
-			LetGoOfAll(owner, "wreck_settled");
+			LetGoOfAll("wreck_settled");
 			m_bWreckReleased = true;
 			m_aCandidates.Clear();
 			if (!Replication.IsClient())
@@ -993,7 +985,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 
 			cargo.DrivenAt = deck.GetOwner().GetWorld().GetWorldTime() / 1000;
 			if (cargo.Locked && VehicleWheeledSimulation.Cast(cargo.Simulation))
-				deck.UnlockCargo(deck.GetOwner(), cargo, "driver_input", "");
+				deck.UnlockCargo(cargo, "driver_input", "");
 		}
 	}
 
@@ -1093,8 +1085,6 @@ class CBM_FlightDeckComponent : ScriptComponent
 			piloted.Deck = this;
 			piloted.ClearSince = GetOwner().GetWorld().GetWorldTime() / 1000;
 		}
-		if (m_bDebugLogging)
-			Print(string.Format("CBM_DECK event=pilot_flight ship=%1 vehicle=%2 flying=%3", GetOwner().GetName(), Describe(piloted.Entity), flying), LogLevel.DEBUG);
 	}
 
 	//! The deck track shows the server's copy a playback delay late. Once it reports the pilot's
@@ -1264,7 +1254,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 			return false;
 		CBM_DeckHeldCargo hold = FindCargo(body);
 		if (hold && hold.Locked)
-			UnlockCargo(owner, hold, "pilot_flight", "");
+			UnlockCargo(hold, "pilot_flight", "");
 		body.SetWorldTransform(target);
 		body.Update();
 		vector velocity = Vector(state[7], state[8], state[9]);
@@ -1397,7 +1387,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 		if (!(vector.DistanceSq(body.GetOrigin(), target[3]) <= DECK_TRACE_METRES * DECK_TRACE_METRES))
 			return;
 		if (carried.Hold && carried.Hold.Locked)
-			UnlockCargo(owner, carried.Hold, "landing_frame", "");
+			UnlockCargo(carried.Hold, "landing_frame", "");
 		piloted.SetUncorrected(true);
 		Physics physics = body.GetPhysics();
 		vector velocity = physics.GetVelocity();
@@ -1407,8 +1397,6 @@ class CBM_FlightDeckComponent : ScriptComponent
 		physics.SetVelocity(velocity);
 		physics.SetAngularVelocity(turn);
 		physics.SetActive(ActiveState.ACTIVE);
-		if (m_bDebugLogging)
-			Print(string.Format("CBM_DECK event=pilot_landing ship=%1 vehicle=%2 local=%3 age_ms=%4", owner.GetName(), Describe(body), local[3], age), LogLevel.DEBUG);
 	}
 
 	//! Remote angular velocity is unavailable; estimate yaw only to reject network tilt noise.
@@ -1557,11 +1545,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 		}
 		bool moving = IsDeckMoving();
 		if (carried.CarriedSteps == 0)
-		{
 			physics.SetActive(ActiveState.ACTIVE);
-			if (m_bDebugLogging)
-				Print(string.Format("CBM_DECK event=carry ship=%1 vehicle=%2 local=%3 ship_speed=%4 damping=%5", GetOwner().GetName(), Describe(vehicle), GetOwner().CoordToLocal(vehicle.GetOrigin()), GetOwner().GetPhysics().GetVelocity().Length().ToString(-1, 2), carried.Damping), LogLevel.DEBUG);
-		}
 
 		// Lead the deck's velocity by its gain over the last step. Remote proxies use
 		// smoothed acceleration because their velocity changes in network updates.
@@ -1606,14 +1590,14 @@ class CBM_FlightDeckComponent : ScriptComponent
 			IEntity body = cargo.Entity;
 			if (!body || body.IsDeleted() || !body.GetPhysics())
 			{
-				RestoreContact(owner, cargo);
+				RestoreContact(cargo);
 				ReleaseCargo(cargo, "gone");
 				m_aCargo.Remove(index);
 				continue;
 			}
 			if (!m_aCandidates.Contains(body))
 			{
-				RestoreContact(owner, cargo);
+				RestoreContact(cargo);
 				ReleaseCargo(cargo, "gone");
 				cargo.Departure += timeSlice;
 				if (!cargo.WasSupported || !IsMovedByNetwork(body) || cargo.Departure >= DEPARTURE_SECONDS)
@@ -1631,14 +1615,14 @@ class CBM_FlightDeckComponent : ScriptComponent
 				cargo.Departure += timeSlice;
 			if (!supported)
 			{
-				RestoreContact(owner, cargo);
+				RestoreContact(cargo);
 				if (cargo.Steps > 0)
 					ReleaseCargo(cargo, "left_deck");
 
 				continue;
 			}
 
-			KeepContact(owner, cargo, physics);
+			KeepContact(cargo, physics);
 			// Never joint a displayed server hold or a networked body to a remote ship.
 			if (IsShown(body) || !IsSimulatedHere(body) || (!m_bShipSimulated && IsMovedByNetwork(body)))
 			{
@@ -1651,11 +1635,6 @@ class CBM_FlightDeckComponent : ScriptComponent
 			vector centre = WorldCentreOfMass(physics);
 			if (cargo.Steps == 0 || moving)
 				physics.SetActive(ActiveState.ACTIVE);
-			if (cargo.Steps == 0)
-			{
-				if (m_bDebugLogging)
-					Print(string.Format("CBM_DECK event=cargo ship=%1 cargo=%2 local=%3 mass=%4 ship_speed=%5", owner.GetName(), Describe(body), owner.CoordToLocal(centre), physics.GetMass().ToString(-1, 0), ship.GetVelocity().Length().ToString(-1, 2)), LogLevel.DEBUG);
-			}
 
 			cargo.Steps++;
 			if (!m_bShipSimulated)
@@ -1663,7 +1642,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 			if (cargo.Locked)
 			{
 				if (s_bLockDisabled)
-					UnlockCargo(owner, cargo, "lock_disabled", "");
+					UnlockCargo(cargo, "lock_disabled", "");
 				else
 					HoldLockedCargo(owner, ship, cargo, physics, centre, timeSlice);
 
@@ -2175,7 +2154,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 	}
 
 	//! Normal response preserves cargo contact despite the ship's high momentum index.
-	protected void KeepContact(IEntity owner, CBM_DeckHeldCargo cargo, Physics physics)
+	protected void KeepContact(CBM_DeckHeldCargo cargo, Physics physics)
 	{
 		int response = physics.GetResponseIndex();
 		if (response < SCR_EPhysicsResponseIndex.TINY_DESTRUCTIBLE || response > SCR_EPhysicsResponseIndex.HUGE_DESTRUCTIBLE)
@@ -2183,12 +2162,10 @@ class CBM_FlightDeckComponent : ScriptComponent
 
 		cargo.OwnResponse = response;
 		physics.SetResponseIndex(SCR_EPhysicsResponseIndex.NORMAL);
-		if (m_bDebugLogging)
-			Print(string.Format("CBM_DECK event=cargo_contact ship=%1 cargo=%2 own_response=%3 local=%4", owner.GetName(), Describe(cargo.Entity), response, owner.CoordToLocal(cargo.Entity.GetOrigin())), LogLevel.DEBUG);
 	}
 
 	//! Restore only our override; preserve changes made by other systems.
-	protected void RestoreContact(IEntity owner, CBM_DeckHeldCargo cargo)
+	protected void RestoreContact(CBM_DeckHeldCargo cargo)
 	{
 		int response = cargo.OwnResponse;
 		if (response < 0)
@@ -2204,8 +2181,6 @@ class CBM_FlightDeckComponent : ScriptComponent
 			return;
 
 		physics.SetResponseIndex(response);
-		if (m_bDebugLogging)
-			Print(string.Format("CBM_DECK event=cargo_contact_restored ship=%1 cargo=%2 own_response=%3 local=%4", owner.GetName(), Describe(body), response, owner.CoordToLocal(body.GetOrigin())), LogLevel.DEBUG);
 	}
 
 	//! Joint frames are centred on body mass. Break impulse = hold force * physics time slice.
@@ -2389,8 +2364,6 @@ class CBM_FlightDeckComponent : ScriptComponent
 
 		cargo.HoldN = hold;
 		cargo.RollingHoldN = rollingHold;
-		if (m_bDebugLogging)
-			Print(string.Format("CBM_DECK event=cargo_lock ship=%1 cargo=%2 local=%3 ship_speed=%4 mass=%5 wheels=%6 hold_g=%7 rolling_g=%8 hold_N=%9", owner.GetName(), Describe(body), cargo.LockedLocal, ship.GetVelocity().Length().ToString(-1, 2), physics.GetMass().ToString(-1, 0), wheels, (hold / weight).ToString(-1, 3), (rollingHold / weight).ToString(-1, 3), hold.ToString(-1, 0)), LogLevel.DEBUG);
 	}
 
 	//! Roll back all rows if any joint creation fails.
@@ -2526,7 +2499,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 				trigger = string.Join(",", exceeded, false);
 			}
 			string details = string.Format("trigger=%1 rise_m=%2 horizontal_m=%3 horizontal_limit_m=%4 heading_deg=%5 heading_limit_deg=%6 tilt_deg=%7 tilt_limit_deg=%8 tilt_locked=%9", trigger, rise.ToString(-1, 4), slip.ToString(-1, 4), SLIP_METRES.ToString(-1, 4), (turn * Math.RAD2DEG).ToString(-1, 4), (TURN_RADIANS * Math.RAD2DEG).ToString(-1, 4), (tilt * Math.RAD2DEG).ToString(-1, 4), (TILT_RADIANS * Math.RAD2DEG).ToString(-1, 4), cargo.TiltLocked);
-			UnlockCargo(owner, cargo, reason, details);
+			UnlockCargo(cargo, reason, details);
 			return;
 		}
 
@@ -2627,7 +2600,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 	}
 
 	//! Drops the joints: the body is an ordinary rigid body again, as the step left it.
-	protected void UnlockCargo(IEntity owner, CBM_DeckHeldCargo cargo, string reason, string details)
+	protected void UnlockCargo(CBM_DeckHeldCargo cargo, string reason, string details)
 	{
 		DestroyCargoJoints(cargo);
 		cargo.TiltLocked = false;
@@ -2639,8 +2612,6 @@ class CBM_FlightDeckComponent : ScriptComponent
 		cargo.StillDisplacement = vector.Zero;
 		cargo.HoldN = 0;
 		cargo.RollingHoldN = 0;
-		if (m_bDebugLogging)
-			Print(string.Format("CBM_DECK event=cargo_unlock ship=%1 cargo=%2 reason=%3 local=%4 ship_speed=%5 %6", owner.GetName(), Describe(cargo.Entity), reason, owner.CoordToLocal(cargo.Entity.GetOrigin()), owner.GetPhysics().GetVelocity().Length().ToString(-1, 2), details), LogLevel.DEBUG);
 	}
 
 	//! Stops tracking the body and frees its hold.
@@ -2649,7 +2620,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 		IEntity body = cargo.Entity;
 		bool alive = body && !body.IsDeleted() && body.GetPhysics();
 		if (cargo.Locked && alive)
-			UnlockCargo(GetOwner(), cargo, reason, "");
+			UnlockCargo(cargo, reason, "");
 		else
 			DestroyCargoJoints(cargo);
 
@@ -2660,11 +2631,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 			return;
 
 		if (alive)
-		{
 			body.GetPhysics().SetActive(ActiveState.ACTIVE);
-			if (m_bDebugLogging)
-				Print(string.Format("CBM_DECK event=cargo_release ship=%1 cargo=%2 reason=%3 steps=%4 local=%5", GetOwner().GetName(), Describe(body), reason, cargo.Steps, GetOwner().CoordToLocal(body.GetOrigin())), LogLevel.DEBUG);
-		}
 
 		cargo.Steps = 0;
 	}
@@ -2710,9 +2677,6 @@ class CBM_FlightDeckComponent : ScriptComponent
 			// A vehicle this machine no longer simulates sleeps or wakes as its owner's copy does.
 			if (reason != "simulated_elsewhere")
 				vehicle.GetPhysics().SetActive(ActiveState.ACTIVE);
-
-			if (m_bDebugLogging)
-				Print(string.Format("CBM_DECK event=release ship=%1 vehicle=%2 reason=%3 steps=%4 local=%5", GetOwner().GetName(), Describe(vehicle), reason, carried.CarriedSteps, GetOwner().CoordToLocal(vehicle.GetOrigin())), LogLevel.DEBUG);
 		}
 
 		carried.CarriedSteps = 0;
@@ -2924,7 +2888,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 		return entity.GetRootParent() != m_TraceVehicle;
 	}
 
-	protected void LetGoOfAll(IEntity owner, string reason)
+	protected void LetGoOfAll(string reason)
 	{
 		foreach (CBM_DeckCarriedVehicle carried : m_aCarried)
 		{
@@ -2933,7 +2897,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 
 		foreach (CBM_DeckHeldCargo cargo : m_aCargo)
 		{
-			RestoreContact(owner, cargo);
+			RestoreContact(cargo);
 			ReleaseCargo(cargo, reason);
 		}
 
@@ -2972,7 +2936,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 			if (cargo.Entity != body)
 				continue;
 
-			RestoreContact(GetOwner(), cargo);
+			RestoreContact(cargo);
 			ReleaseCargo(cargo, "deleted");
 			m_aCargo.Remove(index);
 		}
@@ -2980,7 +2944,7 @@ class CBM_FlightDeckComponent : ScriptComponent
 
 	override void OnDelete(IEntity owner)
 	{
-		LetGoOfAll(owner, "deck_deleted");
+		LetGoOfAll("deck_deleted");
 		if (s_aDecks)
 			s_aDecks.RemoveItem(this);
 

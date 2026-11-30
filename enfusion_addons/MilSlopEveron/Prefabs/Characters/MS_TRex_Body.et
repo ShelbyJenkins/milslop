@@ -1,0 +1,8 @@
+GenericEntity {
+ ID "64CE93463D010282"
+ components {
+  MeshObject "{64CE93463A9E19EE}" {
+   Object "{573DEFD84DA30889}Assets/Characters/TRex/MS_TRex.xob"
+  }
+ }
+}

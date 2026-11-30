@@ -1,0 +1,86 @@
+SCR_BaseGameMode LLG_TestGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ coords 128 2 128
+}
+SCR_FactionManager LLG_TestFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 128
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+SCR_SpawnPoint LLG_TestSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 94 1 128
+ angles 0 90 0
+}
+GenericEntity LLG_SpatialGravityField : "{54F5C45FE872483A}Prefabs/LLG_LowGravityVolume.et" {
+ components {
+  LLG_LowGravityVolumeComponent "{42682075BFF34D07}" {
+   m_fRadius 30
+   m_fGravityMultiplier 0
+   m_fEdgeBlendDistance 3
+   m_fGravityVariation 0.05
+   m_fFieldWavelength 120
+   m_vWindVelocity 1.5 0 0
+   m_fWindCoupling 0.1
+  }
+ }
+ coords 128 4 128
+}
+SCR_LoadoutManager LLG_TestLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}
+$grp GenericEntity : "{C908F74219974695}Prefabs/LLG_MooringAnchor.et" {
+ LLG_Anchor_1 {
+  components {
+   LLG_MooringComponent "{8ABD0453436F4D98}" {
+    m_vHullOffset 0 0 -8
+    m_fSlack 0
+    m_fDamping 6000
+    m_fBreakForce 35000
+   }
+  }
+  coords 114 1 109
+ }
+ LLG_Anchor_2 {
+  components {
+   LLG_MooringComponent "{8ABD0453436F4D98}" {
+    m_vHullOffset 0 0 8
+    m_fSlack 0
+    m_fDamping 6000
+    m_fBreakForce 10000000
+    m_fBreakDelay 0.1
+   }
+  }
+  coords 114 1 147
+ }
+ LLG_Anchor_3 {
+  components {
+   LLG_MooringComponent "{8ABD0453436F4D98}" {
+    m_vHullOffset 0 0 -8
+    m_fSlack 0
+    m_fDamping 6000
+    m_fBreakForce 25000
+   }
+  }
+  coords 142 1 109
+ }
+ LLG_Anchor_4 {
+  components {
+   LLG_MooringComponent "{8ABD0453436F4D98}" {
+    m_vHullOffset 0 0 8
+    m_fSlack 0
+    m_fDamping 6000
+   }
+  }
+  coords 142 1 147
+ }
+}
+GenericEntity LLG_FloatingBoat : "{7D159E42C083BF6A}Prefabs/Testing/LLG_NetworkedBoat.et" {
+ components {
+  LLG_MooringStressComponent "{7DD65FBBA2D846BC}" {
+   m_bEnabled 1
+  }
+ }
+ coords 128 1.106 128
+}

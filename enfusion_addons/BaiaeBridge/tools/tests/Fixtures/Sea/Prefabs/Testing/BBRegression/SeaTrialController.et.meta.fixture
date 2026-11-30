@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{BC2E8D1A87296530}Prefabs/Testing/BBRegression/SeaTrialController.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}

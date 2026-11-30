@@ -1,0 +1,45 @@
+SCR_BaseGameMode : "{A4C8E2D71F6B9035}Prefabs/GameModes/GameMode_MilSlop_Scenario.et" {
+ components {
+  MS_FreeForAllComponent "{AFA1000000000005}" {
+  }
+  MP_PadVehicleSpawnComponent "{C19E0877AC1B588C}" {
+   m_iMaxAbandonedVehicles 20
+   m_fMinimumCleanupSeconds 60
+   m_bEnabled 1
+   m_sArenaKey ""
+   m_sPadRootEntityName ""
+   m_rGroupPrefab "{4D8F21C7B3A95E10}Prefabs/AI/MS_Group_Base.et"
+   m_rCharacterPrefab "{AFA1000000000003}Prefabs/Characters/MS_FFA_Rifleman.et"
+   m_sFactionKey "FFA"
+   m_iCrewSize 1
+  }
+  MS_StandingsLineComponent "{B110C974997A58DE}" {
+  }
+  OPZO_BodyIdentityComponent "{14335B798AF9452F}" {
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{864D36D14DBE451F}" {
+     Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+    }
+   }
+  }
+  MS_OPZOIdentityAdapterComponent "{A10425B798AF9452}" {
+   m_rMenWarmupCharacterPrefab "{B448D64887931DC6}Prefabs/Characters/MS_Character_MilSlop_Men.et"
+   m_rWomenWarmupCharacterPrefab "{D1BC8B23F0EE3FA1}Prefabs/Characters/MS_Character_MilSlop_Women.et"
+  }
+  MS_WarmupLoadoutComponent "{E1A6D3705C8B4F92}" {
+   m_bEnabled 1
+   m_rWarmupCharacterPrefab "{B448D64887931DC6}Prefabs/Characters/MS_Character_MilSlop_Men.et"
+  }
+ }
+ {
+  MS_RaceFinishCamera MS_RaceFinishCamera {
+   ID "1BCEC317AEC2CDC0"
+   components {
+    RplComponent "{4376D5CB04162CA8}" {
+     Streamable Disabled
+    }
+   }
+   m_fHeight 60
+  }
+ }
+}

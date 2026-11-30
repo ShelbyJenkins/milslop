@@ -1,0 +1,11 @@
+// One participating team. Drop it beneath a matchup, pick the reusable
+// Mil Slop team prefab, set its warm-up geo marker when the area has markers,
+// set its player ratio (a matchup's ratios sum to 1), and choose the spawn mode. Authored Zones needs
+// MS_TeamSpawnZone children; Random In Arena needs none.
+MS_MatchupTeamEntity {
+ components {
+  Hierarchy "{298EE21E04845D26}" {
+  }
+ }
+ m_iBotBackfillLimit 7
+}

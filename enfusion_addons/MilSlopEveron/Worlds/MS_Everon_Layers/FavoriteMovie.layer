@@ -1,0 +1,1259 @@
+MS_ArenaEntityClosed FavoriteMovie {
+ components {
+  MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
+   m_bEnabled 1
+   m_rSnapshot "{00EA7B04602A1247}Prefabs/Generated/MilSlopEveron/Arenas/FavoriteMovie/FavoriteMovie_Content.BDA6497225BFE172.et"
+   m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/FavoriteMovie"
+  }
+  RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
+   m_sZoneId "favorite-movie"
+  }
+  Hierarchy "{B21A09191C306D38}" {
+  }
+ }
+ coords 4772 28.5 11550
+ Points {
+  ShapePoint "{6AD284F5B8286AB0}" {
+   Position -3837.222 -50.716 -5068.991
+  }
+  ShapePoint "{6AD335ECC01C6E87}" {
+   Position -3926.177 -27.275 -5462.605
+  }
+  ShapePoint "{6AE5301671404660}" {
+   Position -3644.595 -38.193 -5893.379
+  }
+  ShapePoint "{6AE5301668CD0F69}" {
+   Position -3330.581 -11.277 -6102.158
+  }
+  ShapePoint "{6AD335ECC1265361}" {
+   Position -2903.122 24.617 -6189.365
+  }
+  ShapePoint "{6AD335ED777292F9}" {
+   Position -1178.96 135.281 -5880.82
+  }
+  ShapePoint "{6AB00C6930A5E7A6}" {
+   Position 1065.796 190.157 -4441.338
+  }
+  ShapePoint "{6AE5301C1E84B83C}" {
+   Position 1875.321 65.547 -3353.074
+  }
+  ShapePoint "{6AE5301526F5A251}" {
+   Position 2125.079 55 -3314.795
+  }
+  ShapePoint "{6AE5301C2295D51B}" {
+   Position 2296.034 44.192 -3476.307
+  }
+  ShapePoint "{6AE53015D2919B8D}" {
+   Position 2245.413 94.188 -5426.856
+  }
+  ShapePoint "{6AD335EB32D72F99}" {
+   Position 4310.737 91.219 -6789.305
+  }
+  ShapePoint "{6AB00C69D8498587}" {
+   Position 4644.441 86.215 -6981.096
+  }
+  ShapePoint "{6AD335EB7C410362}" {
+   Position 4638.862 181.216 -7278.914
+  }
+  ShapePoint "{6AD335EB5F3AFD42}" {
+   Position 4689.859 298.725 -7679.149
+  }
+  ShapePoint "{6AE555BA91AB805A}" {
+   Position 4750.668 274.398 -7759.501
+  }
+  ShapePoint "{6AE555BA8F5DA77A}" {
+   Position 4881.341 258.492 -7882.181
+  }
+  ShapePoint "{6AD335EB5D40A183}" {
+   Position 4971.6 238.213 -7891.635
+  }
+  ShapePoint "{6AE555BA86E7F3CD}" {
+   Position 5063.009 207.655 -7989.518
+  }
+  ShapePoint "{6AE555BA84C428EF}" {
+   Position 5094.787 192.357 -8026.559
+  }
+  ShapePoint "{6AD335EB5A7D4E44}" {
+   Position 5033.623 192.362 -8132.704
+  }
+  ShapePoint "{6AB00C69E3579B85}" {
+   Position 4905.411 232.632 -8168.343
+  }
+  ShapePoint "{6AE555BB534A6AB5}" {
+   Position 4457.691 225.879 -8399.586
+  }
+  ShapePoint "{6AE5301654688D41}" {
+   Position 3590.419 201.703 -8937.338
+  }
+  ShapePoint "{6AE02B8C36593E07}" {
+   Position 3396.068 271.786 -9078.392
+  }
+  ShapePoint "{6AE555BBEEA7A406}" {
+   Position 3056.08 100.013 -9732.949
+  }
+  ShapePoint "{6AE555BBE5A6CFFF}" {
+   Position 2722.807 70.198 -9777.225
+  }
+  ShapePoint "{6AE555BBE1EFFCF9}" {
+   Position 2570.173 71.282 -9748.208
+  }
+  ShapePoint "{6AE555BBDADEE4CB}" {
+   Position 2148.269 24.805 -9698.188
+  }
+  ShapePoint "{6AE555BCD15D9114}" {
+   Position 2024.856 14.93 -9706.267
+  }
+  ShapePoint "{6AE555BCD2AD6FC0}" {
+   Position 1968.171 35.142 -9610.342
+  }
+  ShapePoint "{6AE555BBA63D5A78}" {
+   Position 2087.835 73.453 -9492.71
+  }
+  ShapePoint "{6AE555BBCEE09698}" {
+   Position 2251.541 113.163 -9373.814
+  }
+  ShapePoint "{6AE555BBBE56673F}" {
+   Position 2571.471 106.495 -9194.881
+  }
+  ShapePoint "{6AE02B8C4D7C2852}" {
+   Position 3142.159 324.628 -8532.867
+  }
+  ShapePoint "{6AE555BD2342AC22}" {
+   Position 3061.202 305.026 -8050.25
+  }
+  ShapePoint "{6AE02B8DF266FDA8}" {
+   Position 3017.901 215.087 -7428.058
+  }
+  ShapePoint "{6AE555BC18E7D43A}" {
+   Position 2810.7 109.811 -6815.818
+  }
+  ShapePoint "{6AE555BC13AD259B}" {
+   Position 2678.545 101.542 -6718.943
+  }
+  ShapePoint "{6AE555BD0CEA92BB}" {
+   Position 2434.215 91.776 -6729.874
+  }
+  ShapePoint "{6AE555BD04C0B051}" {
+   Position 1636.156 15.505 -6913.108
+  }
+  ShapePoint "{6ADE20B711DAD281}" {
+   Position 837.217 51.868 -7114.774
+  }
+  ShapePoint "{6AE555BDD69AD481}" {
+   Position 226.444 15.088 -7343.588
+  }
+  ShapePoint "{6ADE21064D03ADA6}" {
+   Position -50.054 -9.611 -7681.749
+  }
+  ShapePoint "{6AE555BDE62E5D49}" {
+   Position -309.951 17.955 -7804.37
+  }
+  ShapePoint "{6AE555BCA61BB8CC}" {
+   Position -933.118 -30.796 -8018.984
+  }
+  ShapePoint "{6ADE2118FE00A5D3}" {
+   Position -1832.177 -84.124 -10990.889
+  }
+  ShapePoint "{6ADE20B7D8133230}" {
+   Position -1684.802 -28.5 -17096.58
+  }
+  ShapePoint "{6AE555BD5C5CF229}" {
+   Position -605.116 -28.5 -17070.52
+  }
+  ShapePoint "{6AE555BD63D9CE1A}" {
+   Position -671.901 -113.333 -11058.556
+  }
+  ShapePoint "{6AE555BD7F490080}" {
+   Position -41.55 -27.562 -8259.998
+  }
+  ShapePoint "{6ADE2123C5FB0A3C}" {
+   Position 15.719 -12.314 -8173.242
+  }
+  ShapePoint "{6ADE21F15DD681AC}" {
+   Position 853.847 -26.88 -7923.729
+  }
+  ShapePoint "{6AE555BDFCE5C996}" {
+   Position 1961.216 -20.933 -7214.704
+  }
+  ShapePoint "{6AE555BD3823E122}" {
+   Position 2529.568 108.065 -6983.014
+  }
+  ShapePoint "{6AE555BD3B8E048D}" {
+   Position 2609.372 116.087 -6985.064
+  }
+  ShapePoint "{6AE555BD3F6A8DF8}" {
+   Position 2666.675 128.269 -7114.598
+  }
+  ShapePoint "{6AE555BB85AD8416}" {
+   Position 2694.88 176.253 -7574.577
+  }
+  ShapePoint "{6AE555BC6BC15D89}" {
+   Position 2876.172 305.611 -8402.494
+  }
+  ShapePoint "{6AE555BB88664E3D}" {
+   Position 2893.68 312.258 -8502.09
+  }
+  ShapePoint "{6AE555BBFB09A9BA}" {
+   Position 2301.609 131.438 -8926.416
+  }
+  ShapePoint "{6AE02B8D06C4F2D0}" {
+   Position 1748.287 -42.648 -9073.19
+  }
+  ShapePoint "{6AE555BCF8ACE8FC}" {
+   Position 1456.796 -38.311 -9467.811
+  }
+  ShapePoint "{6AE555BB1478CF17}" {
+   Position 1564.416 -33.934 -9815.232
+  }
+  ShapePoint "{6AE555BB213B5E31}" {
+   Position 2519.109 -42.006 -10394.26
+  }
+  ShapePoint "{6ADE21C54CA29D00}" {
+   Position 3218.911 -41.654 -10320.179
+  }
+  ShapePoint "{6AE555BB470E06DD}" {
+   Position 3720.302 282.406 -9262.186
+  }
+  ShapePoint "{6AD335EB42F3A18C}" {
+   Position 3792.436 257.747 -9206.478
+  }
+  ShapePoint "{6AE555BB5F0A1253}" {
+   Position 4683.402 239.747 -8858.398
+  }
+  ShapePoint "{6AE555BB79F1855E}" {
+   Position 5243.925 248.928 -8586.046
+  }
+  ShapePoint "{6AE555BB62AA9AE5}" {
+   Position 5347.79 184.155 -8547.264
+  }
+  ShapePoint "{6AD335EB509FCC4E}" {
+   Position 5546.869 111.067 -8553.396
+  }
+  ShapePoint "{6AB00C69F3092CDF}" {
+   Position 5788.793 -31.055 -8419.279
+  }
+  ShapePoint "{6AE555BD8A170BCB}" {
+   Position 5958.235 -55.359 -8199.618
+  }
+  ShapePoint "{6AE555BE7F2EA8E9}" {
+   Position 5914.834 -47.026 -7870.501
+  }
+  ShapePoint "{6AD335EB16267263}" {
+   Position 4983.017 -21.511 -6314.204
+  }
+  ShapePoint "{6AB00C693BDB8D73}" {
+   Position 2692.026 -28.611 -5154.844
+  }
+  ShapePoint "{6AE53015BEC66936}" {
+   Position 3220.189 -39.29 -2957.644
+  }
+  ShapePoint "{6AE53014A8BC83E5}" {
+   Position 2650.516 -29.635 -2311.11
+  }
+  ShapePoint "{6AE53015EDD41048}" {
+   Position 1294.684 -21.64 -2968.623
+  }
+  ShapePoint "{6AE53015F992511B}" {
+   Position 1003.569 198.811 -4183.597
+  }
+  ShapePoint "{6AD335ECE7A241BA}" {
+   Position -1247.151 132.671 -5551.32
+  }
+  ShapePoint "{6AD335EC9A9164E4}" {
+   Position -2812.975 34.038 -5585.225
+  }
+  ShapePoint "{6AD335EC805D405A}" {
+   Position -3077.295 -22.817 -5419.064
+  }
+  ShapePoint "{6AD335EC9DD3C814}" {
+   Position -3196.05 -49.104 -5069.671
+  }
+  ShapePoint "{6AE555B232FFE439}" {
+   Position -2866.842 -76.031 -4686.577
+  }
+  ShapePoint "{6AE555B238E61A15}" {
+   Position -2326.659 35.354 -4428.376
+  }
+  ShapePoint "{6AE555B241F15DCD}" {
+   Position -1844.238 -25.833 -4327.44
+  }
+  ShapePoint "{6AE555B24400B6CB}" {
+   Position -1192.135 -20.282 -4247.345
+  }
+  ShapePoint "{6AE555B2C9242AC2}" {
+   Position -800.572 6.343 -4187.789
+  }
+  ShapePoint "{6AD284F5BADBB69C}" {
+   Position -457.715 38.549 -3858.916
+  }
+  ShapePoint "{6AE555B24AD0D732}" {
+   Position -403.553 41.99 -2913.042
+  }
+  ShapePoint "{6AE555B24F91397D}" {
+   Position -206.891 -14.623 -2116.256
+  }
+  ShapePoint "{6AE555B19433FDC0}" {
+   Position -471.897 25.622 -1245.873
+  }
+  ShapePoint "{6AE555B18E698AFF}" {
+   Position -513.913 -18.757 -925.72
+  }
+  ShapePoint "{6AE555B186F1EFF4}" {
+   Position -287.283 -18.342 -583.126
+  }
+  ShapePoint "{6AE530158D837FF7}" {
+   Position -0.461 -1.131 -518.487
+  }
+  ShapePoint "{6AE555B292395FD1}" {
+   Position 56.61 -0.656 -512.655
+  }
+  ShapePoint "{6AE555B290C406E8}" {
+   Position 133.991 -1.316 -459.897
+  }
+  ShapePoint "{6AE555B29CB0F8E8}" {
+   Position 130.404 0.094 196.453
+  }
+  ShapePoint "{6AE555B305B25742}" {
+   Position 181.742 -0.25 375.329
+  }
+  ShapePoint "{6AE555B3A96A266F}" {
+   Position 1227.582 -103.753 883.951
+  }
+  ShapePoint "{6AE555B469DB50B8}" {
+   Position 1459.344 -127.762 958.204
+  }
+  ShapePoint "{6AE555B3AEEBB249}" {
+   Position 3579.793 -130.016 992.336
+  }
+  ShapePoint "{6AE555B382DD1923}" {
+   Position 3837.969 -121.926 930.371
+  }
+  ShapePoint "{6AE555B371D0BC6E}" {
+   Position 5213.456 -68.306 318.432
+  }
+  ShapePoint "{6AE555B375D79B56}" {
+   Position 6304.534 -29.35 -666.428
+  }
+  ShapePoint "{6AE555B3681CB09A}" {
+   Position 6940.387 -42.317 -888.798
+  }
+  ShapePoint "{21ACEB6F94BE5FC8}" {
+   Position 9742.998 -28.5 -1133.012
+  }
+  ShapePoint "{5E680D9477C81654}" {
+   Position 9061.588 -28.5 1172.42
+  }
+  ShapePoint "{6AE555B3F0B6EF32}" {
+   Position 7602.095 -98.01 -42.83
+  }
+  ShapePoint "{6AE555B3E851995A}" {
+   Position 7144.246 -95.433 -171.437
+  }
+  ShapePoint "{6AE555B3E63A9325}" {
+   Position 6734.472 19.936 -204.727
+  }
+  ShapePoint "{6AE555B3C7CE7D99}" {
+   Position 6545.055 10.542 -95.549
+  }
+  ShapePoint "{6AE555B3D27158CB}" {
+   Position 6148.834 -28.956 597.616
+  }
+  ShapePoint "{6AE555B3CDC91FB1}" {
+   Position 5294.916 -117.155 1091.184
+  }
+  ShapePoint "{6AE555B389197A91}" {
+   Position 4006.947 -28.5 1562.621
+  }
+  ShapePoint "{6AE555B3B9270B77}" {
+   Position 3646.444 -28.5 1645.997
+  }
+  ShapePoint "{6AE555B3B5F24F3C}" {
+   Position 1164.39 -28.5 1776.632
+  }
+  ShapePoint "{6AE555B46FF2A51E}" {
+   Position 899.439 -28.5 1673.586
+  }
+  ShapePoint "{6AE555B2AD3480D9}" {
+   Position -79.028 -18.202 846.075
+  }
+  ShapePoint "{6AE555B2AEE43EB5}" {
+   Position -139.127 -4.982 708.899
+  }
+  ShapePoint "{6AD335EFBE43D447}" {
+   Position -113.775 -0.723 503.01
+  }
+  ShapePoint "{73E43BB2DB1E4A89}" {
+   Position -293.173 -16.198 77.164
+  }
+  ShapePoint "{6AE555B311E42DC0}" {
+   Position -459.74 -40.626 -77.569
+  }
+  ShapePoint "{6AE555B27322D28A}" {
+   Position -520.588 -47.234 -180.846
+  }
+  ShapePoint "{6AE555B27501316B}" {
+   Position -722.125 -41.141 -422.018
+  }
+  ShapePoint "{6AE555B2745E8A53}" {
+   Position -785.329 -35.216 -549.455
+  }
+  ShapePoint "{6AD335ECD266ADEE}" {
+   Position -852.27 -22.213 -793.524
+  }
+  ShapePoint "{6AD335ECD0F09E7E}" {
+   Position -718.077 -47.729 -2083.979
+  }
+  ShapePoint "{6AE555B2B48EE00B}" {
+   Position -963.564 -29.136 -2493.347
+  }
+  ShapePoint "{6AE555B21352DDA0}" {
+   Position -1097.339 -32.998 -2991.858
+  }
+  ShapePoint "{6AE555B2F71A28F1}" {
+   Position -961.088 -27.531 -3303.411
+  }
+  ShapePoint "{6AE555B2E14570CE}" {
+   Position -942.434 -20.338 -3570.222
+  }
+  ShapePoint "{6AE555B2F377F042}" {
+   Position -1056.543 -31.641 -3757.256
+  }
+  ShapePoint "{6AD335ECC483F436}" {
+   Position -2503.341 -28.849 -3725.833
+  }
+  ShapePoint "{6AD335ECC2B0D54E}" {
+   Position -3343.25 -91.282 -4488.42
+  }
+ }
+ IsClosed 1
+ LineColor 255 155 70 255
+ m_sDisplayName "it's like i'm living in my favorite movie!"
+ m_iMinimumPlayers 1
+ {
+  MS_ArenaPropsEntity props_favorite_movie {
+   {
+    Vehicle FavoriteMovie_Adelaide : "{330A768644814E71}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaide.et" {
+     components {
+      CBM_HelmComponent "{ADE1A1DE00000110}" {
+       m_fHandling 1
+      }
+      MP_VehiclePilotComponent "{6AB02119075F5BFE}" {
+       m_bStartOnSpawn 1
+       m_bAllowPlayerTakeover 1
+      }
+     }
+     coords -1153.57 -28.5 -10812.318
+     angles 0 -176.361 0
+     {
+      GenericEntity FavoriteMovie_AdelaideLanding {
+       components {
+        Hierarchy "{B73591E20FA84C63}" {
+        }
+       }
+       coords -6 16.452 -5
+      }
+      MS_RaceFinishPointEntity FavoriteMovie_AdelaideFinish : "{07393C896A324CD5}Prefabs/Authoring/MS_RaceFinishPoint.et" {
+       coords 8.437 16.994 3.038
+       m_bEnterPilotSeat 1
+      }
+      Vehicle MS_Adelaide_BRDM : "{254289B9C09904AB}Prefabs/Vehicles/Wheeled/BRDM2/BRDM2.et" {
+       coords 11.408 16.757 -79.84
+       angles 0 -165.871 0
+      }
+      MP_VehicleRouteEntity FavoriteMovie_BoatNavigation : "{2E1F29ACA4964038}Prefabs/Components/Sequence/CBM_BoatSequence.et" {
+       components {
+        CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+         m_fDepartureTime 500
+         m_bStopAtEnd 0
+         m_fTurnRadius 400
+         m_fLookAhead 10
+        }
+       }
+       coords 1.87 0 55.449
+       {
+        MP_RouteWaypointEntity FavoriteMovie_Finish : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+         coords -386.623 0 5953.56
+         m_iOrder 20
+        }
+       }
+      }
+      GenericEntity : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+       components {
+        ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+         m_iSurfaceMode "Projected Paint"
+         m_iDetail High
+         m_sText "IN TO\nWIN →"
+         m_Color 0.389 0.878 0.324 1
+         m_fEmissionStrength 0.16
+         m_fGloss 0.13
+         m_fPaintGrain 0.23
+         m_fOverspray 0.52
+         m_fWidth 11
+         m_fHeight 9.9
+        }
+       }
+       coords 1.54 17.031 5.445
+       angles -90 -140.599 140.456
+      }
+     }
+    }
+    $grp GenericEntity : "{A0346372A404ABA7}Prefabs/Props/Military/MS_CIWS_Phalanx_FFA.et" {
+     FavoriteMovie_ErquyCIWS {
+      components {
+       BON_AutoTurretComponent "{62ACAE2F976BB219}" {
+        m_fAttackInaccuracy 1.5
+       }
+      }
+      coords 6643.168 32.285 -199.277
+      angles -3.678 -59.055 6.107
+     }
+     FavoriteMovie_ErquyCIWS2 {
+      components {
+       BON_AutoTurretComponent "{62ACAE2F976BB219}" {
+        m_fAttackInaccuracy 1.5
+       }
+      }
+      coords 98.858 -0.67 -471.766
+      angles 0.531 -36.396 0.721
+     }
+     FavoriteMovie_ErquyCIWS3 {
+      components {
+       BON_AutoTurretComponent "{62ACAE2F976BB219}" {
+        m_fAttackInaccuracy 1.5
+       }
+      }
+      coords 2304.897 128.267 -9501.824
+      angles -0.286 161.38 -0.848
+     }
+     FavoriteMovie_ErquyCIWS4 {
+      components {
+       BON_AutoTurretComponent "{62ACAE2F976BB219}" {
+        m_fAttackInaccuracy 1.5
+       }
+      }
+      coords 937.54 -21.033 -7848.413
+      angles 7.548 -17.507 3.206
+     }
+    }
+    PolylineShapeEntity : "{C643000000000039}Prefabs/Flares/TW_FlareDropZone.et" {
+     components {
+      TW_FlareDropZoneComponent "{C64D000000000491}" {
+       m_fSaturation 0.8
+       m_iMaxFlaresAtOnce 4
+       m_fMinHeight 100
+       m_fMaxHeight 125
+       m_fMinDropInterval 6
+       m_fMaxDropInterval 24
+      }
+     }
+     coords 6564.299 30.331 -239.123
+     Points {
+      ShapePoint "{6AE60201171A6C3D}" {
+       Position 253.825 -12.628 -90.157
+      }
+      ShapePoint "{6AE60201142D40F2}" {
+       Position 201.64 -23.295 -268.808
+      }
+      ShapePoint "{6AE60201129390EE}" {
+       Position -121.294 161.778 -168.093
+      }
+      ShapePoint "{6AE6020113C1299D}" {
+       Position 8.953 29.369 -20.636
+      }
+     }
+    }
+   }
+  }
+  MS_RaceMatchupEntity CessnaRace {
+   components {
+    Hierarchy "{EA01893F6E634ABC}" {
+    }
+   }
+   m_sMatchupId "favorite-movie-race"
+   m_sLoadingScreenLocation "it's like i'm living in my favorite movie!"
+   m_eActivation ENABLED
+   m_iWarmupAreaId 4
+   m_iTimeLimitSeconds 900
+   m_eTimeOverride FIXED_TIME
+   m_sFixedTime "4:54"
+   m_sRandomEarliestStart "5:05"
+   m_sRandomLatestStart "19:30"
+   m_iTimeMonth 8
+   m_iTimeDay 14
+   m_bOverrideTimeScale 1
+   m_fTimeScale 10
+   m_eWeatherOverride RANDOM_STATE
+   m_aWeatherCandidates {
+    MS_MatchWeatherCandidate "{6AE555B04F408938}" {
+     m_iWeight 6
+    }
+    MS_MatchWeatherCandidate "{6AE555B046153AED}" {
+     m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+     m_iWeight 5
+    }
+    MS_MatchWeatherCandidate "{6AE555B03FF56732}" {
+     m_rConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
+    }
+    MS_MatchWeatherCandidate "{6AE555B036C4F105}" {
+     m_rConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+    }
+    MS_MatchWeatherCandidate "{6AE555B02D8AA3D4}" {
+     m_rConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+    }
+   }
+   m_Sea MS_MatchSeaSpec "{6AB00C6AD37CE43D}" {
+   }
+   m_aRaceVehicles {
+    "{6013F0E97D20FA09}Prefabs/Vehicles/Cessna172/MS_Cessna172Armed.et"
+    "{45D4E8295D45D21B}Prefabs/Vehicles/Cessna172/MS_Cessna172ArmedKPVT.et"
+    "{D809B189417D3D7E}Prefabs/Vehicles/Cessna172/MS_Cessna172ArmedRocketsHE.et"
+   }
+   m_bRearmAtCheckpoints 1
+   m_iRespawnSeconds 7
+   m_iBotRespawnSeconds 60
+   m_sFinishPoint "FavoriteMovie_AdelaideFinish"
+   m_sAircraftRoute "FavoriteMovie_FlightRoute"
+   m_eFinishWaitRule FIXED_TIME
+   m_iFinishWaitSeconds 60
+   {
+    MS_RaceTrackEntity FavoriteMovie_Track : "{7CA515E1E66190DF}Prefabs/Authoring/MS_RaceTrack.et" {
+     components {
+      VDEP_SpawnArenaConfigurationComponent "{1CE4F5A02EC24B21}" {
+       m_sArenaKey "ms_pads:favorite-movie-race"
+       m_bUseOwnerPolylineAsOverallArea 0
+      }
+     }
+     Points {
+      ShapePoint "{9EFA5867379F3D5D}" {
+       Position 8861.625 111 -142.819
+       Data {
+        SplinePointData SplinePointData {
+         InTangent -198.503 0 -12.973
+         OutTangent -198.503 0 -12.973
+        }
+       }
+      }
+      ShapePoint "{6AE555B44F1609A9}" {
+       Position 7430.506 22.033 -532.535
+      }
+      ShapePoint "{6AE555B44D7DD136}" {
+       Position 6700.379 74.341 -458.873
+      }
+      ShapePoint "{6AE555B44A12807D}" {
+       Position 6028.59 55.381 130.013
+       Data {
+        SplinePointData SplinePointData {
+         InTangent -443.298 12.432 287.966
+         OutTangent -443.298 12.432 287.966
+        }
+       }
+      }
+      ShapePoint "{6AE555B43E583E2C}" {
+       Position 5549.884 18.611 551.461
+       Data {
+        SplinePointData SplinePointData {
+         InTangent -637.195 26.947 255.257
+         OutTangent -637.195 26.947 255.257
+        }
+       }
+      }
+      ShapePoint "{6AE555B433C71643}" {
+       Position 4565.589 44.763 1153.395
+       Data {
+        SplinePointData SplinePointData {
+         InTangent -275.414 14.812 22.387
+         OutTangent -275.414 14.812 22.387
+        }
+       }
+      }
+      ShapePoint "{6AE555B42B0BED0A}" {
+       Position 3404.544 30.7 1464.299
+      }
+      ShapePoint "{6AE555B42409E001}" {
+       Position 1416.308 20.44 1360.105
+      }
+      ShapePoint "{6AE555B4223A62CD}" {
+       Position 82.596 66.957 796.369
+       Data {
+        SplinePointData SplinePointData {
+         InTangent -283.158 5.264 -179.494
+         OutTangent -283.158 5.264 -179.494
+        }
+       }
+      }
+      ShapePoint "{6AE555B423833114}" {
+       Position -8.25 46.926 457.075
+      }
+      ShapePoint "{6AE555B421689179}" {
+       Position 11.432 45.321 32.961
+      }
+      ShapePoint "{6AE555B41E96AC5C}" {
+       Position -307.763 12.243 -334.668
+       Data {
+        SplinePointData SplinePointData {
+         InTangent -317.413 -73.656 -349.957
+         OutTangent -317.413 -73.656 -349.957
+        }
+       }
+      }
+      ShapePoint "{6AD335EF9DF5431C}" {
+       Position -625.603 -0.123 -669.367
+      }
+      ShapePoint "{6AE555B4D1C79831}" {
+       Position -622.035 76.758 -1285.207
+      }
+      ShapePoint "{6AD335ED4FC03794}" {
+       Position -568.446 38.775 -2241.513
+       Data {
+        SplinePointData SplinePointData {
+         InTangent 15.245 -1.18 -229.579
+         OutTangent 15.245 -1.18 -229.579
+        }
+       }
+      }
+      ShapePoint "{6AD335ED40B44997}" {
+       Position -600.766 124.685 -3403.364
+       Data {
+        SplinePointData SplinePointData {
+         InTangent 15.322 0.934 38.577
+         OutTangent 15.322 0.934 38.577
+        }
+       }
+      }
+      ShapePoint "{6AE555B408B5333E}" {
+       Position -691.702 81.692 -3948.443
+       Data {
+        SplinePointData SplinePointData {
+         InTangent -159.497 -5.288 -431.3
+         OutTangent -159.497 -5.288 -431.3
+        }
+       }
+      }
+      ShapePoint "{E056ACD3977C46C8}" {
+       Position -2161.073 96.1 -4049.584
+       Data {
+        SplinePointData SplinePointData {
+         InTangent -132.486 0 -46.446
+         OutTangent -132.486 0 -46.446
+        }
+       }
+      }
+      ShapePoint "{6AD335ED2E61608E}" {
+       Position -3444.671 111 -4801.113
+      }
+      ShapePoint "{6AD335ED2B834982}" {
+       Position -3698.804 120.798 -5435.677
+      }
+      ShapePoint "{6AD335ED29312D5E}" {
+       Position -3189.928 190.548 -5882.648
+      }
+      ShapePoint "{6AD335ED228D5EEA}" {
+       Position -1487.467 213.916 -5819.47
+      }
+      ShapePoint "{6AE530102ACF70B8}" {
+       Position -604.803 131.074 -5369.204
+      }
+      ShapePoint "{6AE530101CB79FF6}" {
+       Position 980.649 246.409 -4332.99
+       Data {
+        SplinePointData SplinePointData {
+         InTangent 252.497 16.586 199.503
+         OutTangent 252.497 16.586 199.503
+        }
+       }
+      }
+      ShapePoint "{6AE53010140483AB}" {
+       Position 1136.353 242.983 -4131.98
+       Data {
+        SplinePointData SplinePointData {
+         InTangent 43.185 -0.585 117.084
+         OutTangent 43.185 -0.585 117.084
+        }
+       }
+      }
+      ShapePoint "{6AE53010FA252689}" {
+       Position 1634.856 125.137 -3041.017
+      }
+      ShapePoint "{6AE53010F040CCB3}" {
+       Position 2429.781 102.872 -2952.334
+      }
+      ShapePoint "{6AE53010F14BE457}" {
+       Position 2774.258 93.717 -3795.035
+      }
+      ShapePoint "{6AE53010E2EB054E}" {
+       Position 2384.96 169.832 -5052.088
+      }
+      ShapePoint "{B5AEBCD0F95B4EC6}" {
+       Position 3086.693 222 -5748.138
+       Data {
+        SplinePointData SplinePointData {
+         InTangent 318.523 0 40.26
+         OutTangent 318.523 0 40.26
+        }
+       }
+      }
+      ShapePoint "{B8C626A3B9E34711}" {
+       Position 4481.599 244 -6431.411
+       Data {
+        SplinePointData SplinePointData {
+         InTangent 83.02 0 -72.559
+         OutTangent 83.02 0 -72.559
+        }
+       }
+      }
+      ShapePoint "{E68D6AD058D744DB}" {
+       Position 5193.434 266 -6894.851
+       Data {
+        SplinePointData SplinePointData {
+         InTangent 455.846 0 -617.948
+         OutTangent 455.846 0 -617.948
+        }
+       }
+      }
+      ShapePoint "{C4417B2015E84A3A}" {
+       Position 5544.286 288 -7524.905
+       Data {
+        SplinePointData SplinePointData {
+         InTangent 99.998 0 -383.861
+         OutTangent 99.998 0 -383.861
+        }
+       }
+      }
+      ShapePoint "{6AD335EAB812B1D9}" {
+       Position 5545.213 307.807 -8157.282
+       Data {
+        SplinePointData SplinePointData {
+         InTangent -419.68 22.63 -525.048
+         OutTangent -419.68 22.63 -525.048
+        }
+       }
+      }
+      ShapePoint "{CB4FB80413874166}" {
+       Position 4840.021 308.755 -8424.119
+       Data {
+        SplinePointData SplinePointData {
+         InTangent -88.985 0 -59.216
+         OutTangent -88.985 0 -59.216
+        }
+       }
+      }
+      ShapePoint "{6AD335EBE79947FF}" {
+       Position 4278.895 288.673 -8608.843
+      }
+      ShapePoint "{5DD9ABB06A4B4BCD}" {
+       Position 3740.182 288 -8966.36
+       Data {
+        SplinePointData SplinePointData {
+         InTangent -588.535 0 -191.025
+         OutTangent -265.654 0 -65.214
+        }
+       }
+      }
+      ShapePoint "{3C732792CB07415C}" {
+       Position 3427.287 280 -9284.231
+       Data {
+        SplinePointData SplinePointData {
+         InTangent -272.797 0 20.166
+         OutTangent -269.778 0 19.943
+        }
+       }
+      }
+      ShapePoint "{6AE02B8CE75A039A}" {
+       Position 2898.993 70.818 -10173.094
+      }
+      ShapePoint "{6AE555BE20D89521}" {
+       Position 2006.693 55.302 -9995.433
+       Data {
+        SplinePointData SplinePointData {
+         InTangent -376.039 50.598 276.776
+         OutTangent -376.039 50.598 276.776
+        }
+       }
+      }
+      ShapePoint "{6AE555BEFCBF042D}" {
+       Position 1787.45 95.656 -9509.453
+      }
+      ShapePoint "{6AE555BEC81759B8}" {
+       Position 2269.265 199.815 -9224.121
+      }
+      ShapePoint "{6AE555BEE61EAE94}" {
+       Position 2960.378 361.326 -8565.081
+       Data {
+        SplinePointData SplinePointData {
+         InTangent 165.099 -19.02 267.387
+         OutTangent 165.099 -19.02 267.387
+        }
+       }
+      }
+      ShapePoint "{6AE555BF7BD96A5A}" {
+       Position 2885.853 336.758 -8246.793
+      }
+      ShapePoint "{6AE555BEA9063446}" {
+       Position 2757.044 179.876 -6979.033
+       Data {
+        SplinePointData SplinePointData {
+         InTangent -730.874 -159.309 718.045
+         OutTangent -730.874 -159.309 718.045
+        }
+       }
+      }
+      ShapePoint "{6AE555BE9E19F318}" {
+       Position 2056.486 87.416 -6923.839
+       Data {
+        SplinePointData SplinePointData {
+         InTangent -420.534 -22.455 -297.185
+         OutTangent -420.534 -22.455 -297.185
+        }
+       }
+      }
+      ShapePoint "{6AE5301247407FF2}" {
+       Position 965.604 54.142 -7379.72
+      }
+      ShapePoint "{6ADE2198E546F481}" {
+       Position -75.961 74.147 -7920.472
+       Data {
+        SplinePointData SplinePointData {
+         InTangent -248.408 0 -36.577
+         OutTangent -175.771 0 -25.881
+        }
+       }
+      }
+      ShapePoint "{6ADE21615A7E8EC5}" {
+       Position -470.517 77 -8296.538
+       Data {
+        SplinePointData SplinePointData {
+         InTangent -110 0 -160
+         OutTangent -110 0 -160
+        }
+       }
+      }
+      ShapePoint "{6ADE2172F6A88947}" {
+       Position -1287 99 -11199
+      }
+      ShapePoint "{2F1E549E137F4805}" {
+       Position -1150.992 -28.5 -16833.623
+      }
+     }
+     m_fRecoverySetback 3000
+     m_fPreviewSpeed 292
+     {
+      MS_RaceRespawnPadsEntity MS_FavoriteMovieRacePads : "{7379513A68104D50}Prefabs/Authoring/MS_RaceRespawnPads.et" {
+       coords 0 111 -450
+       {
+        MP_AirborneAirplanePadEntity FavoriteMovie_StartLine : "{5888A16216C849D6}Prefabs/Authoring/MotorPool/MS_CessnaPad_Race.et" {
+         components {
+          MP_AircraftLegComponent "{9E3A5D8071B24FC6}" {
+           m_bFollowTerrain 0
+          }
+         }
+         coords 8868.95 0 314.151
+         angles 0 -107.905 0
+         m_bEnabled 1
+         m_sPadKey "favorite-movie-start"
+         m_bSpawnInThirdPerson 1
+         m_fAirThrottle 0.9
+         m_iAirSpawnCount 128
+         m_vAirSpawnSpacing 40 40 0
+         m_fAirSpawnWidth 777
+        }
+       }
+      }
+      $grp MS_RaceCheckpointEntity : "{EDCE945655CF46F3}Prefabs/Authoring/MS_RaceCheckpoint.et" {
+       FavoriteMovie_Checkpoint01 {
+        coords 5459.021 21.85 599.442
+        angles 0 -55.704 0
+        m_iCheckpoint 1
+        m_eType REQUIRED
+        {
+         MP_AirborneAirplanePadEntity : "{5888A16216C849D6}Prefabs/Authoring/MotorPool/MS_CessnaPad_Race.et" {
+          coords 310.84 -0.105 0.001
+          angles 0 -1.065 0
+          m_bEnabled 1
+          m_sPadKey "FavoriteMovie_Track:checkpoint:1"
+          m_iAirSpawnCount 1
+         }
+        }
+       }
+       FavoriteMovie_Checkpoint02 {
+        coords 246.729 58.523 894.944
+        angles 0 -132.256 0
+        m_iCheckpoint 2
+        m_eType REQUIRED
+        {
+         MP_AirborneAirplanePadEntity : "{5888A16216C849D6}Prefabs/Authoring/MotorPool/MS_CessnaPad_Race.et" {
+          coords 0 -16.912 0
+          angles 0 22.085 0
+          m_bEnabled 1
+          m_sPadKey "FavoriteMovie_Track:checkpoint:2"
+          m_iAirSpawnCount 1
+         }
+        }
+       }
+       FavoriteMovie_Checkpoint03 {
+        coords -585.226 48.292 -1972.555
+        angles 0 -171.854 0
+        m_iCheckpoint 3
+        m_eType REQUIRED
+        {
+         MP_AirborneAirplanePadEntity : "{5888A16216C849D6}Prefabs/Authoring/MotorPool/MS_CessnaPad_Race.et" {
+          coords 0 -4.296 0
+          angles 0 -10.809 0
+          m_bEnabled 1
+          m_sPadKey "FavoriteMovie_Track:checkpoint:3"
+          m_iAirSpawnCount 1
+         }
+        }
+       }
+       FavoriteMovie_Checkpoint04 {
+        coords -2594.257 110.491 -4269.022
+        angles 0 -116.475 0
+        m_iCheckpoint 4
+        m_eType REQUIRED
+        {
+         MP_AirborneAirplanePadEntity : "{5888A16216C849D6}Prefabs/Authoring/MotorPool/MS_CessnaPad_Race.et" {
+          coords 181.699 -0.026 53.698
+          angles 0 -12.125 0
+          m_bEnabled 1
+          m_sPadKey "FavoriteMovie_Track:checkpoint:4"
+          m_iAirSpawnCount 1
+         }
+        }
+       }
+       FavoriteMovie_Checkpoint05 {
+        coords -2639.003 226.21 -6013.211
+        angles 0 87.579 0
+        m_iCheckpoint 5
+        m_eType REQUIRED
+        {
+         MP_AirborneAirplanePadEntity : "{5888A16216C849D6}Prefabs/Authoring/MotorPool/MS_CessnaPad_Race.et" {
+          coords -171.763 1.139 0
+          angles 0 -8.06 0
+          m_bEnabled 1
+          m_sPadKey "FavoriteMovie_Track:checkpoint:5"
+          m_iAirSpawnCount 1
+         }
+        }
+       }
+       FavoriteMovie_Checkpoint06 {
+        coords 1168.839 230.929 -4068.322
+        angles 0 -153.793 0
+        m_iCheckpoint 6
+        m_eType REQUIRED
+        {
+         MP_AirborneAirplanePadEntity : "{5888A16216C849D6}Prefabs/Authoring/MotorPool/MS_CessnaPad_Race.et" {
+          coords 0 -1.62 0
+          angles 0 -176.207 0
+          m_bEnabled 1
+          m_sPadKey "FavoriteMovie_Track:checkpoint:6"
+          m_iAirSpawnCount 1
+         }
+        }
+       }
+       FavoriteMovie_Checkpoint07 {
+        coords 4379.699 242.43 -6373.473
+        angles 0 108.349 0
+        m_iCheckpoint 7
+        m_eType REQUIRED
+        {
+         MP_AirborneAirplanePadEntity : "{5888A16216C849D6}Prefabs/Authoring/MotorPool/MS_CessnaPad_Race.et" {
+          coords -136.627 0.841 -63.17
+          angles 0 18.098 0
+          m_bEnabled 1
+          m_sPadKey "FavoriteMovie_Track:checkpoint:7"
+          m_iAirSpawnCount 1
+         }
+        }
+       }
+       FavoriteMovie_Checkpoint08 {
+        coords 3428.518 280 -9284.297
+        angles 0 28.541 0
+        m_iCheckpoint 8
+        m_eType REQUIRED
+        {
+         MP_AirborneAirplanePadEntity : "{5888A16216C849D6}Prefabs/Authoring/MotorPool/MS_CessnaPad_Race.et" {
+          coords 0 0.001 0
+          angles 0 162.444 0
+          m_bEnabled 1
+          m_sPadKey "FavoriteMovie_Track:checkpoint:8"
+          m_iAirSpawnCount 1
+         }
+        }
+       }
+       FavoriteMovie_Checkpoint09 {
+        coords 1221.288 211.5 -7271.131
+        angles 0 -123.887 0
+        m_iCheckpoint 9
+        m_eType REQUIRED
+        {
+         MP_AirborneAirplanePadEntity : "{5888A16216C849D6}Prefabs/Authoring/MotorPool/MS_CessnaPad_Race.et" {
+          coords 0 0 0
+          angles 0 0.001 0
+          m_bEnabled 1
+          m_sPadKey "FavoriteMovie_Track:checkpoint:9"
+          m_iAirSpawnCount 1
+         }
+        }
+       }
+       FavoriteMovie_Checkpoint10 {
+        coords -726.939 118.523 -10424.696
+        angles 0 -168.69 0
+        m_iCheckpoint 10
+        m_eType RECOVERY
+        {
+         MP_AirborneAirplanePadEntity : "{5888A16216C849D6}Prefabs/Authoring/MotorPool/MS_CessnaPad_Race.et" {
+          coords 0 0 0
+          angles 0 -0.002 0
+          m_bEnabled 1
+          m_sPadKey "FavoriteMovie_Track:checkpoint:10"
+          m_iAirSpawnCount 1
+         }
+        }
+       }
+       FavoriteMovie_Checkpoint11 {
+        coords -1258.218 128.461 -12391.203
+        angles 0 178.617 0
+        m_iCheckpoint 11
+        m_eType RECOVERY
+        {
+         MP_AirborneAirplanePadEntity : "{5888A16216C849D6}Prefabs/Authoring/MotorPool/MS_CessnaPad_Race.et" {
+          coords 0 0 0
+          angles 0 -0.003 0
+          m_bEnabled 1
+          m_sPadKey "FavoriteMovie_Track:checkpoint:11"
+          m_iAirSpawnCount 1
+         }
+        }
+       }
+       FavoriteMovie_Checkpoint12 {
+        coords -1211.896 95.714 -14310.171
+        angles 0 178.617 0
+        m_iCheckpoint 12
+        m_eType RECOVERY
+        {
+         MP_AirborneAirplanePadEntity : "{5888A16216C849D6}Prefabs/Authoring/MotorPool/MS_CessnaPad_Race.et" {
+          coords -389.836 0 -55.475
+          angles 0 -13.08 0
+          m_bEnabled 1
+          m_sPadKey "FavoriteMovie_Track:checkpoint:12"
+          m_iAirSpawnCount 1
+         }
+        }
+       }
+      }
+     }
+    }
+    GenericEntity FavoriteMovie_FlightRoute : "{92F55147AB934946}Prefabs/Authoring/MotorPool/MP_AircraftRoute.et" {
+     components {
+      MP_AircraftRouteComponent "{CA12C4C403954360}" {
+       m_fOffCourseDistance 1000
+       m_fMaximumHeightAboveTerrain 250
+       m_fProgressTimeout 90
+       m_fSpeed 63.25
+       m_fThrottle 0.8
+       m_fVariation 10
+       m_sLandingTarget "FavoriteMovie_AdelaideLanding"
+       m_vTouchdownOffset 0 0.3 -60
+       m_fApproachSpeed 35
+      }
+     }
+    }
+    MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
+     m_rTeamPrefab "{AFA1000000000002}Prefabs/Teams/MS_Team_FreeForAll.et"
+     m_fPlayerRatio 1
+     m_eSpawnMode RANDOM_IN_ARENA
+     m_rMenCharacterPrefab "{808656549CF5359F}Prefabs/Characters/MilSlop/MS_MilSlop_Pistol_Men.et"
+     m_rWomenCharacterPrefab "{BD51D3468FE2B61C}Prefabs/Characters/MilSlop/MS_MilSlop_Pistol_Women.et"
+    }
+   }
+  }
+  RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+   components {
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_fCornerRoundness 0
+     m_fOuterBounds 200
+     m_bCurtainEnabled 1
+     m_bRoofEnabled 0
+     m_fMinimumClearanceAboveHighestTerrain 200
+     m_bInnerCurtainEnabled 0
+     m_bOuterCurtainEnabled 0
+     m_aExtraWalls {
+      RV_CurtainExtraWallConfiguration "{6A7562F2E17DDDDB}" {
+       m_bEnabled 0
+      }
+      RV_CurtainExtraWallConfiguration "{6A73744962500732}" {
+       m_bParticleContainmentEnabled 0
+       m_bEnabled 0
+      }
+      RV_CurtainExtraWallConfiguration "{6A7648469352257E}" {
+       m_bParticleContainmentEnabled 0
+       m_bEnabled 0
+      }
+     }
+    }
+    RV_DebugSettingsComponent "{D41EAD815C1B9B69}" {
+     m_bGroundLineEnabled 0
+    }
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_iMaximumOccurrences 5555
+     m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
+      m_bMatchAcross 1
+      m_fSaturation 0.555
+     }
+     m_RGBGroundLine RV_RGBGroundLineSettings "{A92363D828A34F22}" {
+      m_bEnabled 0
+      m_eWallReference OUTER_WALL
+      m_fTransparency 0
+      m_fFadeRange 10
+      m_fWidth 3
+      m_fThickness 5
+     }
+     m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" {
+      m_bEnabled 0
+     }
+     m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{6B753DDB85084702}" {
+      m_bEnabled 0
+      m_vOffset 0 5 0
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     m_Flares RV_CurtainFlareConfiguration "{6C1E84F2B7A0D935}" {
+      m_bEnabled 1
+      m_fSpacing 333
+      m_vOffset 0 150 0
+      m_eWallReference INNER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+      m_fRefreshIntervalSeconds 50
+      m_fPlayerRangeMetres 1500
+     }
+     m_aRegularSmokes {
+      RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" {
+       m_fOccurrenceDistance 100
+       m_bEnabled 0
+       m_rParticleEffect "{C0AF6ED01BBA2945}Particles/RainbowVeil/RV_CurtainSmoke_Cessna_Floor.ptc"
+       m_eVerticalReference BOTTOM_OF_WALL
+      }
+      RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" {
+       m_fOccurrenceDistance 22
+       m_rParticleEffect "{0F64AD696EB43355}Particles/RainbowVeil/RV_CurtainSmoke_Cessna_Wall.ptc"
+       m_eWallReference INNER_WALL
+       m_eVerticalReference BOTTOM_OF_WALL
+       m_fHorizontalOffset -100
+      }
+     }
+     m_bCurtainEnvironmentProbeEnabled 0
+     m_bRoofShadowCasterEnabled 0
+     m_bTornadoAllowWanderingIntoPlayArea 1
+    }
+    RV_ZoneRulesSettingsComponent "{FE5D8AC6E6FF2A39}" {
+     m_bBleedEnabled 0
+     m_bVehicleEffectsEnabled 1
+     m_bVehicleImpairmentEnabled 1
+     m_bVehicleDamageEnabled 0
+     m_bVehicleFeedbackEnabled 1
+     m_bRadioRangeEnabled 0
+     m_bVisionDarkeningEnabled 0
+     m_bChromaticAberrationEnabled 0
+    }
+   }
+  }
+ }
+}

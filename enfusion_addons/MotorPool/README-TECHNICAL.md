@@ -35,7 +35,7 @@ including individual requests in an area; every entry must fit its slot.
 The consuming mode decides when a pad needs a vehicle and for which team, and
 takes each new vehicle into its own ownership so it can remove it when its
 match ends; Mil Slop does that through Core's
-match ownership (`EnfusionMods/MilSlopCore/docs/systems/match-ownership/README.md`).
+match ownership (`milslop/enfusion_addons/MilSlopCore/docs/systems/match-ownership/README.md`).
 
 MotorPool depends on Arma Reforger, [VoroDeploy](../VoroDeploy/README.md),
 [Propeller Flight Core](https://reforger.armaplatform.com/workshop/69A8A34027DA65C5), and
@@ -63,11 +63,11 @@ MotorPool with it.
 - [Vehicle gunfire](docs/systems/vehicle-gunfire/README.md): fixed-weapon bursts.
 - [Platform helpers](docs/systems/vehicle-platforms/README.md): contact and
   relative-motion checks for vehicles and characters.
-- Test content (`EnfusionMods/MotorPool/TestContent/README.md`): vehicle pads and spawn areas.
+- [Test content](TestContent/README.md): vehicle pads and spawn areas.
 
 ## Release gate
 
-The respawning-pad scene (`EnfusionMods/MotorPool/TestContent/Worlds/Testing/MP_RespawningVehiclePad/README.md`)
+The [respawning-pad scene](TestContent/Worlds/Testing/MP_RespawningVehiclePad/README.md)
 has a hosted runner. The remaining checks in [pad spawning validation](docs/systems/pad-spawning/validation.md)
 are manual.
 

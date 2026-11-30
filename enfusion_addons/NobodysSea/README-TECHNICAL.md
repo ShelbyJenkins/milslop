@@ -33,8 +33,9 @@ followWeatherDirection, oceanWindAngle)` hands control between schedule and weat
 cancelling **Auto Cycle** and any unfinished transition. `SetIndependentCurrent(x, z)`
 is rejected while **Wind Drives Current** or **Live Material Tuning** is on.
 
-Invalid authored values on a sea, current, river, beach-ball or generator component
-stop the game at load: a FATAL log line names them and the game closes.
+Invalid authored values on a sea, current or river component stop the game at load: a
+FATAL log line names them and the game closes. A beach ball or generator with invalid
+values logs an error and stays off.
 
 ## Current
 
@@ -157,10 +158,10 @@ see [vehicle reconciliation checks](docs/validation.md#ns-vehicle-reconciliation
 
 [NS_BeachBall](Prefabs/Props/NS_BeachBall.et) and
 [NS_HeavyFloatSphere](Prefabs/Props/NS_HeavyFloatSphere.et) are 0.8 m server-simulated
-floats listed in Game Master. `EnfusionMods/NobodysSea/tools/source-assets/floating-props/build_floating_props.py`
-regenerates `NS_FloatingSpheres.blend` in background Blender and exports both through
-Enfusion Blender Tools to the Workbench started by `tools/Open-NS-AssetWorkbench.ps1`;
-keep their resource GUIDs.
+floats listed in Game Master. `tools/source-assets/floating-props/build_floating_props.py`
+regenerates `NS_FloatingSpheres.blend` in background Blender and exports both props
+through Enfusion Blender Tools to the Workbench started by
+`tools/Open-NS-AssetWorkbench.ps1`. Keep the existing resource GUIDs.
 
 A beach ball at rest on land sleeps until it is hit, a character comes within 6 m or water
 reaches it; a floating ball stays awake.
@@ -181,10 +182,9 @@ component added.
 
 ## Development
 
-Use the project and world launchers in Mil Slop's
-`EnfusionMods/NobodysSea/tools`. Workbench refreshes the resource database
+Use the project and world launchers in [tools](tools). Workbench refreshes the resource database
 after checkout or resource GUID changes. See [test worlds and suites](docs/testing.md),
-[validation](docs/validation.md), and the Everon trials (`EnfusionMods/NobodysSea/Trials/README.md`).
+[validation](docs/validation.md), and the [Everon trials](Trials/README.md).
 
 ## Workshop listing
 

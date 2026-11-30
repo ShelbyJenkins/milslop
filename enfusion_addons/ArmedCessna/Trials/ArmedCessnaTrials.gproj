@@ -1,0 +1,13 @@
+GameProject {
+ ID "ArmedCessnaTrials"
+ GUID "0F4837B903EC451E"
+ TITLE "Cessna Handling Trials"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "C87DEAA4AA32FF94"
+ }
+ Configurations {
+  GameProjectConfig PC {}
+  GameProjectConfig HEADLESS {}
+ }
+}

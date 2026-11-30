@@ -1,0 +1,142 @@
+SCR_AIWorld MS_AirplanePadsTestAIWorld : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" {
+}
+RadioManagerEntity MS_AirplanePadsTestRadioManager {
+}
+SCR_BaseGameMode MS_AirplanePadsTestGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  MP_AirplanePadValidationComponent "{F39C26BA029F4DD8}" {
+   m_bEnabled 1
+   m_VehicleColor 0.15 0.55 1 1
+   m_bSeatPlayers 0
+  }
+  MP_PadVehicleSpawnComponent "{CE7E0F3A5FD34EB9}" {
+   m_bEnabled 1
+   m_sArenaKey "airplane-pads"
+   m_sPadRootEntityName "MS_AirplanePads"
+   m_sFactionKey "FFA"
+   m_iCrewSize 0
+  }
+  OPZO_BodyIdentityComponent "{8FC4B78D51E2A6C9}" {
+   DefaultMenShare 101
+   DefaultWomenShare 100
+   UseProfileSettingsOverride 0
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{A96E2B047F3C581D}" {
+     Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+    }
+   }
+  }
+  SCR_TimeAndWeatherHandlerComponent "{D51517CC7BDEAEA9}" {
+   m_iStartingHours 12
+   m_bUsePredefineStartingTimeAndWeather 1
+   m_aStartingWeatherAndTime {
+    SCR_TimeAndWeatherState "{8DEFA5F56B07F840}" {
+     m_sWeatherPresetName "Clear"
+     m_iStartingHour 12
+    }
+   }
+   m_bWindOverride 1
+   m_fWindSpeed 0
+  }
+  VDEP_SpawnGeometryComponent "{A56E019812774511}" {
+   m_PlayArea VDEP_PlayAreaCircle "{BA1D8987FE964D4E}" {
+    m_vCentre 128 0 128
+    m_fRadius 120
+   }
+   m_GroundValidator VDEP_GroundValidator "{47675170F7E341EF}" {
+    m_bRequireNavmesh 0
+   }
+  }
+  VDEP_SpawnServiceComponent "{142B1DA2D23D4285}" {
+  }
+ }
+}
+SCR_FactionManager MS_AirplanePadsTestFactions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{4B8617D4A315B1A1}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+ScriptedChatEntity MS_AirplanePadsTestChat : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" {
+}
+GenericEntity MS_AirplanePads {
+ components {
+  VDEP_SpawnArenaConfigurationComponent "{927F412736AB4AF8}" {
+   m_sArenaKey "airplane-pads"
+   m_bUseOwnerPolylineAsOverallArea 0
+  }
+  Hierarchy "{3A8E2C0415794BDE}" {
+  }
+ }
+ {
+  MP_AirborneAirplanePadEntity MS_Pad_air : "{39A0449768E94B2C}Prefabs/Authoring/MotorPool/MS_CessnaPad_Air.et" {
+   coords 152 150 80
+   angles 5 20 0
+   m_bEnabled 1
+   m_sPadKey "air"
+  }
+  MP_VehiclePadEntity MS_Pad_ground : "{4B1B3F7590EE48DE}Prefabs/Authoring/MotorPool/MS_CessnaPad_Ground.et" {
+   coords 104 1 25
+   m_bEnabled 1
+   m_sPadKey "ground"
+  }
+  MP_ParkedAirplanePadEntity MS_Pad_parked : "{D833C74B31D34607}Prefabs/Authoring/MotorPool/MS_CessnaPad_Parked.et" {
+   coords 128 1 25
+   m_bEnabled 1
+   m_sPadKey "parked"
+  }
+ }
+}
+SCR_SpawnPoint MS_AirplanePadsTestSpawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1.2 9.712
+ m_bForcedPosition 1
+}
+SCR_LoadoutManager MS_AirplanePadsTestLoadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+}
+Vehicle MS_CockpitInspectionCessna : "{6013F0E97D20FA09}Prefabs/Vehicles/Cessna172/MS_Cessna172Armed.et" {
+ coords 137 1.5 10
+}
+GenericEntity MS_AirplaneReviewControls {
+ components {
+  RplComponent "{A143053E862F49F1}" {}
+  ActionsManagerComponent "{DF8EB61B25D342AE}" {
+   ActionContexts {
+    UserActionContext "{CAD8B572370E4E35}" {
+     ContextName "AirplaneReview"
+     UIInfo SCR_ActionContextUIInfo "{C75755F69CB04A1B}" {
+      Name "Airplane pad review"
+     }
+     Position PointInfo "{F124A76129DB4824}" {}
+     Radius 3
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    MP_AirplanePadValidationAction "{74B5F0916B8A447B}" {
+     ParentContextList { "AirplaneReview" }
+     UIInfo SCR_ActionUIInfo "{8AE762D805A34396}" { Name "Pilot ground start" }
+     VisibilityRange 3
+     m_sPadKey "ground"
+    }
+    MP_AirplanePadValidationAction "{84FE6D570B5E4E12}" {
+     ParentContextList { "AirplaneReview" }
+     UIInfo SCR_ActionUIInfo "{D1B056C9856D4BAF}" { Name "Pilot parked start" }
+     VisibilityRange 3
+     m_sPadKey "parked"
+    }
+    MP_AirplanePadValidationAction "{B00AF82371064250}" {
+     ParentContextList { "AirplaneReview" }
+     UIInfo SCR_ActionUIInfo "{8A8D9D7D6BF542A6}" { Name "Pilot airborne start" }
+     VisibilityRange 3
+     m_sPadKey "air"
+    }
+    MP_AirplanePadValidationAction "{CE70E5B25B6844EA}" {
+     ParentContextList { "AirplaneReview" }
+     UIInfo SCR_ActionUIInfo "{BB040D678F8B4F28}" { Name "Start next review round" }
+     VisibilityRange 3
+    }
+   }
+  }
+ }
+ coords 128 1.2 10
+}

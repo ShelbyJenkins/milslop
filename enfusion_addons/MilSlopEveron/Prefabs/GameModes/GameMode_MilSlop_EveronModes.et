@@ -1,0 +1,81 @@
+SCR_BaseGameMode : "{3E347D611ABF4B6B}Prefabs/GameModes/GameMode_MilSlop_Survivor.et" {
+ ID "C2C492CB569576DD"
+ m_bUseSpawnPreload 1
+ PlayerControllerPrefab "{A1AE127F16DD352E}Prefabs/Characters/Core/DefaultPlayerControllerMP_Factions.et"
+ components {
+  MS_FreeForAllComponent "{E43F9A90F0CE4B35}" {
+  }
+  MS_ShipStatusComponent "{0634DAE92663D1FF}" {
+  }
+  MP_PadVehicleSpawnComponent "{C19E0877AC1B588C}" {
+   m_iMaxAbandonedVehicles 10
+   m_fMinimumCleanupSeconds 30
+   m_bEnabled 1
+   m_sArenaKey ""
+   m_sPadRootEntityName ""
+   m_rGroupPrefab "{4D8F21C7B3A95E10}Prefabs/AI/MS_Group_Base.et"
+   m_rCharacterPrefab "{AFA1000000000003}Prefabs/Characters/MS_FFA_Rifleman.et"
+   m_sFactionKey "FFA"
+   m_iCrewSize 1
+  }
+  MS_StandingsLineComponent "{C7511563D8418D2A}" {
+  }
+  AL_RuntimeConfigComponent "{A1C0F19D4B7E2358}" {
+   m_bLoadProfileConfig 1
+   m_bWriteDefaultConfig 1
+   m_sProfileConfigPath "$profile:AggressiveLoitering/runtime-config.json"
+  }
+
+  AL_TeamScoreComponent "{A17C9F0B2D4E6F82}" {
+   m_rTestLifecycleConfig "{E0EA337878DE4972}Configs/Testing/AL_MatchLifecycleTest.conf"
+  }
+
+  AL_BotPopulationComponent "{30D7F78E33B9F384}" {
+   m_aTeamCharacters {
+    AL_BotCharacterSettings "{453F7B49C0B64111}" {
+     m_sFactionKey "US"
+     m_rCharacterPrefab "{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et"
+    }
+    AL_BotCharacterSettings "{453F7B49C0B64112}" {
+     m_sFactionKey "USSR"
+     m_rCharacterPrefab "{DCB41B3746FDD1BE}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_Rifleman.et"
+    }
+    AL_BotCharacterSettings "{453F7B49C0B64113}" {
+     m_sFactionKey "FIA"
+     m_rCharacterPrefab "{84B40583F4D1B7A3}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_Rifleman.et"
+    }
+    AL_BotCharacterSettings "{E7D14880B0A72600}" {
+     m_sFactionKey "SURVIVORS"
+     m_rCharacterCatalog "{E7D14880B0A72004}Configs/EntityCatalog/Survivors/MS_Survivors_CombatCharacters.conf"
+    }
+   }
+  }
+
+  OPZO_BodyIdentityComponent "{14335B798AF9452F}" {
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{864D36D14DBE451F}" {
+     Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+    }
+   }
+  }
+  MS_OPZOIdentityAdapterComponent "{A10425B798AF9452}" {
+   m_rMenWarmupCharacterPrefab "{B448D64887931DC6}Prefabs/Characters/MS_Character_MilSlop_Men.et"
+   m_rWomenWarmupCharacterPrefab "{D1BC8B23F0EE3FA1}Prefabs/Characters/MS_Character_MilSlop_Women.et"
+  }
+  MS_WarmupLoadoutComponent "{E1A6D3705C8B4F92}" {
+   m_bEnabled 1
+   m_rWarmupCharacterPrefab "{B448D64887931DC6}Prefabs/Characters/MS_Character_MilSlop_Men.et"
+  }
+ }
+ {
+  MS_RaceFinishCamera MS_RaceFinishCamera {
+   ID "CEE08FC198F3E7CA"
+   components {
+    RplComponent "{862B41C8D0B2113C}" {
+     Streamable Disabled
+    }
+   }
+   m_fHeight 60
+  }
+ }
+}

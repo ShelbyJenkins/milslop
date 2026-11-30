@@ -142,7 +142,6 @@ class NS_CurrentPopulationPerformanceComponent : NS_CurrentPerformanceComponent
 		m_iNetworkPhase = phase;
 		m_iNetworkRevision++;
 		Replication.BumpMe();
-		Print(string.Format("NS_SCENE_PERF event=phase_start phase=%1 offset_m=%2 warmup_s=%3 sample_s=%4", phase, NS_PerformancePopulation.Offset(phase), WarmupSeconds(), SampleSeconds()), LogLevel.DEBUG);
 	}
 	override protected void OnPhaseReplicated()
 	{

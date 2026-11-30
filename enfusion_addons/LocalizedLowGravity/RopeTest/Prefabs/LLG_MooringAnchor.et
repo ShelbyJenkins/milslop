@@ -1,0 +1,13 @@
+GenericEntity : "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et" {
+ ID "B52B8BA915EF4B71"
+ components {
+  PhysicsRopeComponent "{2396796C67C849DF}" {
+   m_sRopePrefab "{718F9749286CF210}Prefabs/BlackRope.et"
+   m_fRopeLength 30
+   m_fMeshLength 0.61
+   m_fGravityScale 0.2
+   m_fBreakTension -1
+  }
+  LLG_MooringComponent "{8ABD0453436F4D98}" { m_bLogLoad 1 }
+ }
+}

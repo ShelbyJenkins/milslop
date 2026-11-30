@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{C2514DB73D8A96E0}Worlds/Testing/MS_S105ShootingSeats/MS_S105ShootingSeats.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

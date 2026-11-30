@@ -1,0 +1,137 @@
+# Mil Slop Test Content
+
+Unpublished worlds and resources for observing production Mil Slop behavior.
+This project depends on Mil Slop Everon and the base game.
+
+## Worlds
+
+- `MS_WaterNavigation` is a playable 5.3 km Catalina race with two bots and no
+  intermediate checkpoints. Nine orders alternate Direct and CBM through long
+  legs, slaloms, a hairpin and the return to the finish. Throttle stays at 50%
+  and the race has a 15-minute limit. Edit each order's child sequence with the
+  production waypoint tools. `Open-World-MS_WaterNavigation.cmd` opens the race; Play starts
+  it with the normal race HUD, water spawns and respawns from the start.
+- `MS_WaterNavigationSequence` retains the isolated sequence regression.
+  `Open-World-MS_WaterNavigationSequence.cmd`, then Play, runs its 26 checks
+  in about 30 seconds and logs `MS_WATER_NAV_TEST event=done`.
+- `MS_PhysicsContacts` isolates dynamic/kinematic contacts, pair exclusions,
+  and repeated body replacement. Tune its `ContactTest` entity in Workbench.
+- `MS_MacGuffinTest` spawns one
+  [MacGuffin](../../MilSlopCore/docs/systems/macguffin/README.md) beside the
+  spawn point, with a capture zone on the ground and another riding a jeep.
+  Select `MS_MacGuffinTestConfigurator` to swap the ground smoke, glow, or
+  carried effect. Its ground smoke uses `MS_MacGuffinGroundSmoke.ptc`, which
+  you can edit independently of the carried trail in Particle Editor. Edit
+  `MS_MacGuffinLight.ptc` there to tune the light. Press Play, then equip
+  and drop the item to compare both states.
+- [Ship spawns](Worlds/Testing/MS_ShipSpawns/README.md) exercises faction
+  deployment and respawn on moving Adelaides replaced each round, with bots enabled.
+- [Saint-Pierre beached ship](Worlds/Testing/MS_SaintPierreBeach/README.md) puts
+  the Saint-Pierre ship where it lands on the beach, alive and without a match,
+  and logs what the grounded hull costs.
+- [Weather authoring](Worlds/Testing/MS_WeatherAuthoring/README.md) previews native
+  weather configs and Mil Slop transitions with fixed lighting, vegetation, and
+  distance references.
+
+- [Survivors tint preview](Worlds/Testing/MS_SurvivorsTintPreview/README.md)
+  keeps all 24 combat presets lined up with original/navy A/B pairs and
+  a normal walk-around player view. No custom test UI or camera controls.
+- [Faction content preview](Worlds/Testing/MS_FactionContentPreview/README.md)
+  cycles Core's real Survivors catalog and Everon's unarmed warm-up characters, with a
+  native-spawned local observer and per-subject affiliation/weapon diagnostics.
+- [Score HUD fit validation](Worlds/Testing/MS_ScoreHUDFitValidation/README.md)
+  cycles the production layout through two through six cells and five-digit
+  scores. Its scores are synthetic; it does not validate the backend.
+- [Everon runtime validation](../docs/RUNTIME_VALIDATION.md#ms-rv-runtime-001---shared-curtain-lookup-and-host-rotation)
+  is Everon plus the loaded-world scenario checks that
+  `milslop/enfusion_addons/MilSlopEveron/tools/Assert-EveronRuntime.ps1` requires.
+
+`tools/Run-MS_MatchCheck.cmd` checks each enabled matchup once, in Rotation
+Order then Matchup ID, with clyde hosting and this PC connected. It waits for
+the client before selecting the first match and stops at the first host failure.
+Edit `Prefabs/Testing/MS_BurnInSettings.et` in Workbench to tune its timings:
+a 10-second warm-up, long enough to stage the client; zero start, splash,
+result and race-finish waits; and one-second live rounds by default. Weather
+and sea transitions are immediate and their periods are shortened to fit;
+multiple periods require at least one second each.
+These changes affect only the temporary test world. Survivor uses the live
+timer instead of wall progress.
+Disabled matchups stay disabled.
+
+`tools/Run-MS_BurnIn.cmd` burns in the production rotation with a dedicated
+server on clyde and the game on this PC. A temporary copy of MS_Everon plays
+every enabled matchup twice in shuffled cycles with 31 bots beside the PC's
+client. The runner copies changed add-ons to clyde's `~/reforger/burnin`, updates
+clyde's server build to match this PC's, waits for the client before selecting
+the first match, and stops both peers when the rotation ends. Burn-in and match
+checks keep the temporary world loaded throughout the rotation. The runner needs
+the `clyde` SSH alias, clyde's `~/reforger/server` and steamcmd install, and a
+current `resourceDatabase.rdb` in each local add-on, which Workbench writes.
+Logs and `summary.txt` go to
+`%LOCALAPPDATA%\Mil Slop\burn-in`.
+A round counts at retirement if this PC stayed connected from live play through
+the result and teardown. Losing this PC ends the run and preserves earlier
+completions. Use `Stop-MS_BurnIn.cmd` for an intentional stop (`STOPPED`, exit
+code 2). An interrupted match has a `Retry-Match.cmd` in its session directory
+that runs that matchup once in a fresh session with the same bot count and
+full-length or quick timing mode. A pass requires logs from both peers
+without host failures or unsupported runtime destructibles. Other runtime
+diagnostics are reported for review and do not change the verdict.
+`tools/Run-MS_BurnIn-FourCycles.cmd` runs the same enabled rotation four times.
+
+`tools/Run-MS_ScenarioReload.cmd` runs two quick rotations and requires the world
+root's production policy to trigger at least one reload. Use
+**After N completed matches** and a small enough **Scenario Reload Matches** on
+the world root to exercise that policy instead. It uses the same authored
+matchups and `MS_BurnInSettings` timings as the match check.
+Each world must reach live play on both peers, the client must regain a character,
+and the next world must have no surviving sampled entities or stale ownership
+and authoring entries. `MS_SCENARIO_RELOAD` logs record production decisions and
+restored state; `MS_RELOAD` records the test observer's worlds and entity samples.
+These checks do not establish that every native subsystem or allocation resets.
+The ordinary runtime-error gate still applies to reload runs.
+
+`tools/Run-MS_ScenarioReloadRecovery.cmd` limits that run to SkauPoint and
+Saint-Pierre, twice each, with three bots. It changes only the temporary copy.
+It ignores the first readiness report in each world, requires a retry within
+ten seconds, and verifies that an older epoch cannot acknowledge the new world.
+The test reports a recovery verdict for every loaded world.
+
+While a burn-in runs, any other PC on the network with Steam and Arma
+Reforger can join it with `tools/Join-MS_BurnIn.cmd`, which the runner's
+output links on clyde's share (`http://<clyde>:2080/`). It downloads the
+server's add-ons and world, then starts the game. Each extra player takes the
+seat of one team bot.
+
+The [match ownership procedure](../../MilSlopCore/docs/systems/match-ownership/validation.md)
+uses the production Everon world with a CLI-only server/client observer. It
+checks registry disposal, logical group membership, unrelated entity survival,
+and delayed spawn rejection across match rotation.
+
+The [arena construction extension](../../MilSlopCore/docs/systems/arena-content/validation.md)
+adds authored prefab placements, repeats the same venue and cancels a partial
+fourth build. Enable it with the ownership runner's `-ArenaContent` switch.
+
+The same procedure describes `Invoke-MSArenaContentAcceptance.ps1`, which runs
+late-join, authoring and runtime rejection, timeout recovery, and a visible
+session for an attended movement and interaction check.
+
+The arena isolation regression runs three native rounds (Vanilla, Pils,
+Vanilla) with unused arenas still authored in the temporary world. It checks
+source-original removal, warm-up/combat exclusivity, and authority and client
+cleanup. It also runs receipt-pairing cases, including ambiguous overrides and
+stale receipts.
+Use an unused session directory outside the repository and leave UDP port 2001
+free; the runner stops only the processes it starts:
+
+```powershell
+& ./milslop/enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSArenaIsolationValidation.ps1 -SessionDirectory C:/Temp/ms-arena-isolation
+```
+
+`-PrepareOnly` creates the temporary world copies without launching either
+peer. Clients open full screen by default; `-ShowClient:$false` hides them. Recheck existing
+logs with `Read-MSArenaIsolationValidation.ps1 -SessionDirectory <directory>`.
+For arena Preview, use the opt-in flag and checks in the
+[Workbench preview guide](../docs/WORKBENCH_PREVIEW.md).
+These checks cover content after startup retirement; they do not assert that
+inactive authored objects were never initially instantiated by the engine.

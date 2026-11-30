@@ -169,20 +169,6 @@ class CBM_FloodCompartmentComponent : CBM_RegionEditorComponent
 	}
 
 #ifdef WORKBENCH
-	protected static CBM_FloodCompartmentComponent s_CaptureMarker;
-	protected static string s_sCapturePath;
-	protected static int s_iCaptureFrames;
-
-	//! The authoring check arms this only after it has framed the camera and restored its edits.
-	//! Waiting for editor updates lets the previous rendered frame contain the visible boxes.
-	static void QueueEditorCapture(CBM_FloodCompartmentComponent marker, string path)
-	{
-		s_Selected = marker;
-		s_CaptureMarker = marker;
-		s_sCapturePath = path;
-		s_iCaptureFrames = 30;
-	}
-
 	protected int GetEditorColor()
 	{
 		if (m_iSlot < 0 || m_vHalfExtents[0] <= 0 || m_vHalfExtents[1] <= 0 || m_vHalfExtents[2] <= 0)
@@ -211,12 +197,6 @@ class CBM_FloodCompartmentComponent : CBM_RegionEditorComponent
 		float openingHeight = GetOvertopHeight();
 		Shape opening = Shape.Create(ShapeType.BBOX, Color.FromRGBA(255, 195, 45, 255).PackToInt(), ShapeFlags.VISIBLE | ShapeFlags.WIREFRAME | ShapeFlags.NOZBUFFER | ShapeFlags.ONCE, Vector(-half[0], openingHeight - 0.015, -half[2]), Vector(half[0], openingHeight + 0.015, half[2]));
 		opening.SetMatrix(transform);
-		if (s_CaptureMarker == this && --s_iCaptureFrames <= 0)
-		{
-			s_CaptureMarker = null;
-			bool captured = System.MakeScreenshot(s_sCapturePath);
-			PrintFormat("CBM_FLOOD_AUTHORING event=capture pass=%1 path_prefix=%2", captured, s_sCapturePath);
-		}
 	}
 #endif
 

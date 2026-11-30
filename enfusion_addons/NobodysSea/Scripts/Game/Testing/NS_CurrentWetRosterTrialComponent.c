@@ -45,7 +45,6 @@ class NS_CurrentWetRosterTrialComponent : ScriptComponent
 				return;
 			}
 			m_iPhase = 1;
-			Print("NS_WET event=dry_spawned", LogLevel.DEBUG);
 		}
 		else if (m_iPhase == 1 && m_fAge >= 2)
 		{
@@ -97,7 +96,6 @@ class NS_CurrentWetRosterTrialComponent : ScriptComponent
 				return;
 			}
 			m_iPhase = 5;
-			Print(string.Format("NS_WET event=late_spawn inventory_passes=%1 wet_roster=%2", m_iCensusesAtLateSpawn, m_Current.GetWetBodyCount()), LogLevel.DEBUG);
 		}
 		else if (m_iPhase == 5 && m_fAge >= 9.5)
 		{
@@ -142,7 +140,6 @@ class NS_CurrentWetRosterTrialComponent : ScriptComponent
 		m_iImpulsesAtWaterSite = m_Current.GetAppliedImpulseCount();
 		m_iWetSiteSamples = 0;
 		NS_TrialUtils.ResetBody(m_MovedBody, surface - Vector(0, 0.2, 0));
-		Print(string.Format("NS_WET event=water_site_start site=%1 type=%2 surface=%3", label, surfaceType, surface), LogLevel.DEBUG);
 	}
 
 	protected void ObserveWaterSite()

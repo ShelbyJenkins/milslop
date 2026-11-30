@@ -1,0 +1,50 @@
+Vehicle : "{F319C2D7B80A462E}Prefabs/Vehicles/S105/MS_S105SiroccoRace.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Mil Slop S105 (Race, Randomized)"
+    Icon "{C431FD61793AA13F}UI/Textures/Editor/EditableEntities/Characters/EditableEntity_Random.edds"
+    m_Image "{44A4AFCD015B61DC}UI/Textures/EditorPreviews/Vehicles/Wheeled/S105/S105_randomized.edds"
+    m_aAuthoredLabels + {
+     TRAIT_RANDOMIZED
+    }
+   }
+   m_VariantData SCR_EditableEntityVariantData "{6CD5333BD9A6C70B}" {
+    m_bRandomizeDefaultVariant 0
+    m_aVariants {
+     SCR_EditableEntityVariant "{A52BA6E26460AA9E}" {
+      m_sVariantPrefab "{F319C2D7B80A462E}Prefabs/Vehicles/S105/MS_S105SiroccoRace.et"
+     }
+     SCR_EditableEntityVariant "{A3B15910CD7A5799}" {
+      m_sVariantPrefab "{4BC2F37676AA892C}Prefabs/Vehicles/S105/MS_S105SiroccoRace_Beige.et"
+     }
+     SCR_EditableEntityVariant "{AA1DA8A0C8BA8D33}" {
+      m_sVariantPrefab "{32FC2D863DB7BF59}Prefabs/Vehicles/S105/MS_S105SiroccoRace_DarkBlue.et"
+     }
+     SCR_EditableEntityVariant "{E55F55B19692F5B0}" {
+      m_sVariantPrefab "{6375BAF7AF580981}Prefabs/Vehicles/S105/MS_S105SiroccoRace_DarkBrown.et"
+     }
+     SCR_EditableEntityVariant "{ECFE704F2E0C54AB}" {
+      m_sVariantPrefab "{EB1C0387EC1099C7}Prefabs/Vehicles/S105/MS_S105SiroccoRace_DarkRed.et"
+     }
+     SCR_EditableEntityVariant "{02A75ABDE06B4136}" {
+      m_sVariantPrefab "{537C3D1752C127CC}Prefabs/Vehicles/S105/MS_S105SiroccoRace_Green.et"
+     }
+     SCR_EditableEntityVariant "{374856851515387C}" {
+      m_sVariantPrefab "{FF586DF7BA371748}Prefabs/Vehicles/S105/MS_S105SiroccoRace_LightBlue.et"
+     }
+     SCR_EditableEntityVariant "{50E75A26C435B836}" {
+      m_sVariantPrefab "{3BA57C9455D0D55C}Prefabs/Vehicles/S105/MS_S105SiroccoRace_LightGreen.et"
+     }
+     SCR_EditableEntityVariant "{6DFCE0E9EF484720}" {
+      m_sVariantPrefab "{103AD21D517DE0DA}Prefabs/Vehicles/S105/MS_S105SiroccoRace_Red.et"
+     }
+     SCR_EditableEntityVariant "{7738E955DBE02E1E}" {
+      m_sVariantPrefab "{A80EAE647EE8F75D}Prefabs/Vehicles/S105/MS_S105SiroccoRace_Yellow.et"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,9 @@
+MS_TeamEntity : "{EF67A4DC32D04F97}Prefabs/Teams/MS_Team_Template.et" {
+ m_bEnabled 1
+ m_rNativeFactionConfig "{09727032415AC39B}Configs/Factions/USSR.conf"
+ m_rPlayerRadio "{E1A5D4B878AA8980}Prefabs/Items/Equipment/Radios/Radio_R148.et"
+ m_sDisplayName "USSR"
+ m_DisplayColorOverride 0.62 0.1 0.08 1
+ m_sDisplayColorName "deep red"
+ m_rSelectionSmokeEffect "{DED3A41A07884866}Particles/Teams/MS_TeamSelectionSmoke_USSR.ptc"
+}

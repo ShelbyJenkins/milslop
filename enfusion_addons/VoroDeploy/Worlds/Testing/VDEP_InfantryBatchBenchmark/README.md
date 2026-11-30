@@ -22,12 +22,12 @@ reference layout cannot be reported as generated-search success. Use
 `tools/Analyze-NarrowPlacement.py` for geometric gap counts and an optional
 comparison plot.
 
-Run the diagnostic dedicated server from the Mil Slop repository root for
+Run the diagnostic dedicated server from the private repository for
 an unattended benchmark.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File `
-  EnfusionMods/tools/VoroDeploy/Invoke-InfantryBatchBenchmark.ps1 `
+  milslop/enfusion_addons/VoroDeploy/tools/Invoke-InfantryBatchBenchmark.ps1 `
   -BatchSizes "1 4 8 16 32" -Spacing "1.5" -Scenarios open `
   -Budget 24 -Warmups 2 -Samples 20
 ```
@@ -73,7 +73,7 @@ leave the characters and obstacles untouched.
    and settling time. The service component exposes **Batch Planning
    Resolution Budget**. Leave other settings fixed while tuning one variable.
    The default sweep compares batch sizes at one neighbor distance. After that
-   baseline, enter `1.25 1.5 3` to include the infantry slider endpoints.
+   baseline, enter `1.028 1.5 3` to include the infantry slider endpoints.
    Legacy `0.5` values remain available in the benchmark to verify runtime
    clamping to the actor-profile floor.
 3. Play the world. After readiness, the runner sweeps each condition once per
@@ -226,6 +226,6 @@ This fixture measures unpossessed infantry on a small test map, with AI motion
 disabled. It does not measure AL's complete player/bot adapters, combat threat
 load, real-map terrain, human possession or network arrival timing. Verify the
 chosen settings in an attended AL match using the
-zone batch check (`EnfusionMods/MilSlopCore/docs/AggressiveLoitering/systems/players/endless-respawn/validation.md`).
+zone batch check (`milslop/enfusion_addons/MilSlopCore/docs/AggressiveLoitering/systems/players/endless-respawn/validation.md`).
 For detailed geometric and facing correctness, use the separate
 [infantry batch validation world](../VDEP_InfantryBatchValidation/README.md).

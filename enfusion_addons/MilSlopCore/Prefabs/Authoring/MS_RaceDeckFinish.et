@@ -1,0 +1,9 @@
+MS_RaceDeckFinishEntity {
+ components {
+  Hierarchy "{4C25F9A082E6D713}" {
+  }
+ }
+ m_vHalfExtents 8 4 80
+ m_fMaximumStopSpeed 1
+ m_fSettleSeconds 1
+}

@@ -1,0 +1,10 @@
+MS_RiverCurrentOverrideEntity {
+ components {
+  Hierarchy "{CB3D6711A482E910}" {
+  }
+ }
+ m_sRiverEntityName ""
+ m_eCurrent 0
+ m_fRiverSpeed 0.6
+ m_bReverseFlow 0
+}

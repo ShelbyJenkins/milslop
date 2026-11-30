@@ -1,0 +1,48 @@
+SCR_FactionManager MS_MacGuffinTestFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords 128 2 128
+ Factions {
+  SCR_FreeForAllFaction "{18F92DFD53FD4DAA}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+}
+SCR_BaseGameMode MS_MacGuffinTestGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  OPZO_BodyIdentityComponent "{D572DC71BF53410F}" {
+   DefaultMenShare 1
+   DefaultWomenShare 1
+   UseProfileSettingsOverride 0
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{EC2323053C3E0B13}" {
+     Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+    }
+   }
+  }
+ }
+ coords 128 2 128
+}
+SCR_SpawnPoint MS_MacGuffinTestSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 116 1 128
+ angles 0 90 0
+}
+SCR_LoadoutManager MS_MacGuffinTestLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}
+MS_MacGuffinConfiguratorEntity MS_MacGuffinTestConfigurator : "{B879A009309A96FD}Prefabs/Authoring/MS_MacGuffinConfigurator.et" {
+ coords 120 1.3 128
+ m_sCarriedEffect "{4491FAD13036DFA8}Particles/MacGuffin/MS_MacGuffinCarriedSmoke.ptc"
+ m_sGroundSmokeEffect "{8C7E46C05E4740BA}Particles/MacGuffin/MS_MacGuffinGroundSmoke.ptc"
+ m_eWinRule CAPTURE_OR_DESTROY
+}
+MS_MacGuffinCaptureZoneEntity MS_MacGuffinTestStaticZone : "{071C86C1C673CC96}Prefabs/Authoring/MS_MacGuffinCaptureZone.et" {
+ coords 126 2 136
+}
+Vehicle MS_MacGuffinTestJeep : "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et" {
+ coords 126 1 120
+ {
+  MS_MacGuffinCaptureZoneEntity MS_MacGuffinTestJeepZone : "{071C86C1C673CC96}Prefabs/Authoring/MS_MacGuffinCaptureZone.et" {
+   coords 0 1 0
+   m_vHalfExtents 2 2 3
+  }
+ }
+}

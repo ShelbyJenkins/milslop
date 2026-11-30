@@ -1,0 +1,338 @@
+$grp SCR_IndestructibleEnvironmentalEntity : "{038844285FEE0D7A}Prefabs/Rocks/Granite/GraniteStone_01.et" {
+ {
+  coords 8892.686 0.061 2621.239
+  angles 2.949 75.852 1.479
+ }
+ {
+  coords 8708.844 -0.185 3003.316
+  angles 4.12 311.461 -2.789
+  scale 1.798
+ }
+ {
+  coords 8706.392 0.429 3004.311
+  angles 1.227 215.328 1.786
+  scale 1.667
+ }
+ {
+  coords 8758.838 0.007 2945.456
+  angles -4.201 -125.732 -13.238
+  scale 1.492
+ }
+ {
+  coords 8894.909 0 2617.719
+  angles -24.872 55.742 0.689
+  scale 0.439
+ }
+ {
+  coords 8715.051 -0.404 2999.568
+  angles 1.306 235.422 3.288
+  scale 0.89
+ }
+ {
+  coords 8710.37 -0.251 3002.18
+  angles -4.697 216.646 5.922
+  scale 1.698
+ }
+ {
+  coords 9772.071 0.151 1538.01
+  angles 17.487 -77.062 1.327
+  scale 2
+ }
+ {
+  coords 9775.007 0.101 1535.612
+  angles -3.063 -108.987 -1.225
+  scale 3
+ }
+ {
+  coords 9123.571 0.306 2152.643
+  angles -62.619 160.417 -95.569
+  scale 1.698
+ }
+ {
+  coords 9122.034 0 2155.071
+  angles -8.094 54.118 -5.09
+  scale 0.439
+ }
+ {
+  coords 9121.945 -0.008 2156.976
+  angles -4.201 -125.732 -13.238
+  scale 1.492
+ }
+ {
+  coords 9123.257 0.37 2150.243
+  angles 4.03 -124.971 -8.209
+  scale 0.89
+ }
+ {
+  coords 9779.102 -0.07 1531.789
+  angles -5.469 -137.902 84.566
+  scale 2
+ }
+ {
+  coords 9743.558 -0.581 1561.097
+  angles -20.072 168.776 99.203
+  scale 1.6
+ }
+}
+$grp Tree : "{09E03E65489EEC39}Prefabs/Vegetation/Bush/b_phragmites_australis_1.et" {
+ {
+  coords 9776.438 0.408 1509.432
+  angles 0 -16.553 0
+  scale 1.9
+ }
+ {
+  coords 9769.462 0.614 1504.101
+  angles 0 102.549 0
+  scale 2
+ }
+ {
+  coords 9772.112 0.9 1502.001
+  angles 0 -10.937 0
+  scale 1.7
+ }
+ {
+  coords 9775.248 0.932 1504.791
+  angles 0 147.939 0
+  scale 2.1
+ }
+ {
+  coords 9777.419 0.672 1511.52
+  angles 0 106.6 0
+  scale 1.7
+ }
+ {
+  coords 9773.424 0.815 1508.455
+  angles 0 -175.934 0
+  scale 1.7
+ }
+ {
+  coords 9779.063 -0.019 1508.114
+  angles 0 -16.553 0
+  scale 1.6
+ }
+ {
+  coords 9776.343 0.401 1502.437
+  angles 0 134.098 0
+  scale 1.6
+ }
+ {
+  coords 9773.424 0.815 1508.455
+  angles 0 -175.934 0
+  scale 1.7
+ }
+ {
+  coords 9776.863 0.944 1514.831
+  angles 0 -104.594 0
+  scale 1.5
+ }
+ {
+  coords 9772.584 0.582 1512.229
+  angles 0 -178.596 0
+  scale 1.5
+ }
+ {
+  coords 9778.057 0.548 1519.085
+  angles 0 103.202 0
+  scale 1.2
+ }
+}
+$grp SCR_IndestructibleEnvironmentalEntity : "{1F0AA3EA77753B5D}Prefabs/Rocks/Granite/Granite_Boulder_02.et" {
+ {
+  coords 8702.299 0.194 3004.028
+  angles 3.788 299.903 -3.587
+  scale 1.35
+ }
+ {
+  coords 8784.533 -0.777 2920.531
+  angles 4.778 -74.854 -0.557
+  scale 0.896
+ }
+ {
+  coords 8783.789 -1.255 2924.665
+  angles -5.913 0.242 -0.777
+  scale 1.336
+ }
+}
+SCR_IndestructibleEnvironmentalEntity : "{2BBA69F7F0BCD76E}Prefabs/Rocks/Granite/GraniteRock_01_Forest.et" {
+ coords 8716.609 106.043 3004.381
+ angles -1.898 225.622 -1.212
+ scale 0.829
+}
+$grp SCR_IndestructibleEnvironmentalEntity : "{6FDC70C8E32A8254}Prefabs/Rocks/Granite/GraniteStone_02.et" {
+ {
+  coords 9508.596 0.033 1750.753
+  angles -3.59 63.162 1.671
+  scale 0.458
+ }
+ {
+  coords 8685.342 0.13 3087.422
+  angles -0.081 308.319 3.962
+  scale 0.438
+ }
+ {
+  coords 8768.86 0.001 2940.324
+  angles 2.805 -125.474 2.392
+  scale 1.793
+ }
+}
+$grp SCR_IndestructibleEnvironmentalEntity : "{735E970ACBB1B473}Prefabs/Rocks/Granite/Granite_Boulder_01.et" {
+ {
+  coords 8937.405 -0.14 2565.656
+  angles -2.11 249.419 0.222
+  scale 0.613
+ }
+ {
+  coords 8704.437 0.252 3003.991
+  angles 3.509 258.231 -1.789
+  scale 1.071
+ }
+ {
+  coords 8699.649 -0.222 3004.265
+  angles 2.575 284.456 2.965
+  scale 1.133
+ }
+ {
+  coords 8788.198 -1.21 2919.457
+  angles 5.614 300.584 -1.468
+  scale 1.395
+ }
+ {
+  coords 8769.926 -0.981 2937.215
+  angles 0.517 -120.183 -2.603
+  scale 1.476
+ }
+ {
+  coords 8749.115 -0.962 2946.276
+  angles 3.44 -119.702 -2.987
+  scale 1.03
+ }
+ {
+  coords 9724.222 -1.75 1652.042
+  angles -0.652 -69.128 -2.826
+  scale 1.376
+ }
+ {
+  coords 8946.353 -1.837 2570.53
+  angles -2.411 -10.273 5.945
+  scale 1.491
+ }
+ {
+  coords 8783.531 -0.955 2947.146
+  angles -19.687 -169.321 -11.214
+  scale 1.045
+ }
+ {
+  coords 8672.362 -1.192 3127.782
+  angles 1.074 129.544 0.208
+  scale 1.327
+ }
+}
+MS_RemovalEntity Remove_AsphaltPavement_01_Wide_4m_90 : "{7A576725538FE020}Prefabs/Authoring/MS_Removal.et" {
+ coords 9738.643 10.597 1571.895
+ m_sTarget "{EF486A9BBF794809}Prefabs/Structures/Infrastructure/Pavements/AsphaltPavement_01/AsphaltPavement_01_Wide_4m_90.et"
+}
+SCR_IndestructibleEnvironmentalEntity : "{8A403C31EFCF153F}Prefabs/Rocks/Granite/GraniteStone_03.et" {
+ coords 8786.155 -0.001 2923.147
+ angles -3.925 105.678 0.754
+ scale 1.77
+}
+$grp SCR_IndestructibleEnvironmentalEntity : "{93335A71CAAC4B7B}Prefabs/Rocks/Granite/Granite_ForestStone_02.et" {
+ {
+  coords 8764.532 0.148 2940.299
+  angles -5.932 131.62 -0.217
+  scale 1.705
+ }
+ {
+  coords 8718.516 -1.079 2998.248
+  angles -3.94 242.981 5.284
+  scale 1.634
+ }
+ {
+  coords 8893.741 -0.913 2618.994
+  angles 3.445 51.956 5.959
+  scale 0.804
+ }
+ {
+  coords 8714.07 -1.29 2999.41
+  angles 5.576 5.625 2.833
+  scale 1.857
+ }
+ {
+  coords 8780.301 0 2926.534
+  angles -2.204 55.953 4.717
+  scale 1.641
+ }
+ {
+  coords 8673.287 -1.085 3124.404
+  angles -2.408 86.465 1.75
+  scale 1.568
+ }
+ {
+  coords 9772.622 -0.172 1545.093
+  angles 21.619 -59.963 -9.809
+  scale 1.857
+ }
+}
+$grp Tree : "{938E2F2C01769971}Prefabs/Vegetation/Bush/b_phragmites_australis_1b.et" {
+ {
+  coords 9779.776 0.271 1509.718
+  angles 0 121.568 0
+  scale 2
+ }
+ {
+  coords 9765.719 0.422 1506.85
+  scale 2
+ }
+ {
+  coords 9776.813 0.067 1509.355
+  angles 0 30.911 0
+  scale 1.5
+ }
+ {
+  coords 9778.254 0.024 1511.369
+  angles 0 -116.936 0
+  scale 1.5
+ }
+}
+SCR_IndestructibleEnvironmentalEntity : "{FA6727A124372434}Prefabs/Rocks/Granite/GraniteRock_02.et" {
+ coords 9730.806 8.523 1644.518
+ angles -1.71 36.465 0.927
+ scale 0.641
+}
+$grp SCR_IndestructibleEnvironmentalEntity : "{FF676E917668C455}Prefabs/Rocks/Granite/Granite_ForestStone_01.et" {
+ {
+  coords 8862.307 0 2740.316
+  angles -6.984 106.244 1.672
+  scale 1.496
+ }
+ {
+  coords 8708.233 -1.076 3005.755
+  angles -3.922 176.171 2.464
+  scale 1.453
+ }
+ {
+  coords 8673.675 -0.001 3121.594
+  angles 2.292 52.002 -26.873
+  scale 0.753
+ }
+ {
+  coords 8860.534 0.554 2745.541
+  angles -4.39 101.846 -0.013
+  scale 1.411
+ }
+ {
+  coords 8762.353 -0.301 2943.467
+  angles -8.259 -163.28 -3.393
+  scale 1.578
+ }
+ {
+  coords 9124.626 -0.36 2148.325
+  angles 18.257 108.9 7.892
+  scale 0.753
+ }
+ {
+  coords 9768.385 -0.349 1547.767
+  angles -8.711 105.704 17.243
+  scale 1.496
+ }
+}

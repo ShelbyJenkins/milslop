@@ -1,0 +1,65 @@
+Bacon_622120A5448725E3_InfectedCharacterHeavy : "{41C8499276EC2A44}trex/trex.et" {
+ ID "520EC961A090B1EE"
+ components {
+  MeshObject "{520EA1D2F659C81F}" {
+   Object "{573DEFD84DA30889}Assets/Characters/TRex/MS_TRex.xob"
+  }
+  RagdollCharacter "{69A4E3027505A42E}" {
+   Definition "{178068A50019EF14}Prefabs/Characters/MS_TRex.ragdoll"
+  }
+  ChimeraAIControlComponent "{520EA1D2DB109F34}" {
+   OverrideAIBehaviorData "{4B5F2783FD74753C}Prefabs/Characters/MS_TRex.bt"
+  }
+  CharacterAnimationComponent "{520EA1D2F659C994}" {
+   components {
+    SCR_CharacterCommandHandlerComponent "{520EA1D2F659C99A}" {
+     MoveSettings ScriptCharacterCommandMoveSettings "{520EA1D2F659C99B}" {
+      SlopeLocomotion 0
+      m_fSpeed_Erect_Normal_Forward 14.3
+      m_fSpeed_Erect_Fast_Forward 14.3
+     }
+    }
+   }
+  }
+  MS_TRexDamageManagerComponent "{55872AD7B4E959F2}" {
+   "Additional hit zones" {
+    SCR_CharacterHealthHitZone Health {
+     MaxHealth 800
+     "Fragmentation multiplier" 1
+    }
+    SCR_CharacterResilienceHitZone Resilience {
+     MaxHealth 3300
+    }
+    SCR_CharacterHeadHitZone Head {
+     ParentHZs {
+      ParentHitZone "{60F48ADCA47D7F72}" {
+       DamageMultiplier 6.8
+      }
+     }
+    }
+    SCR_CharacterHitZone Hips {
+     ColliderNames {
+      "UCX_Tail_1" "UCX_Tail_2" "UCX_Tail_3" "UCS_Tail_4"
+     }
+    }
+   }
+  }
+  SCR_CharacterIdentityComponent "{5584CBC63E092DBC}" {
+   Identity Identity "{5584CBC6363C648B}" {
+    VisualIdentity VisualIdentity "{56E6D9456009D1C4}" {
+     Body "{3F6985DB0EFF957C}Prefabs/Characters/MS_TRex_Body.et"
+    }
+   }
+  }
+  MS_TRexComponent "{520EA1D2F659C85E}" {
+   m_aBiteEffects {
+    "{061D4AD64F326CF8}Particles/Characters/MS_TRexBiteBlood.ptc"
+   }
+   m_aBiteStains {
+    "{537CA1BE871EAF43}Assets/Decals/Blood/Decal_Blood2.emat"
+   }
+  }
+ }
+ scale 1
+ m_bApplyCharacterScale 0
+}

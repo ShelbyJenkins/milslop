@@ -1,0 +1,11 @@
+GenericEntity : "{CA436092D71A5BF8}Prefabs/Mooring/LLG_AttachmentPoint.et" {
+ ID "C049D38615FDA4A7"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{C576CA673F7A8C6B}Assets/Mooring/VineGrip_01/VineGrip_01.xob"
+   LODFactors {
+    60 30 12
+   }
+  }
+ }
+}

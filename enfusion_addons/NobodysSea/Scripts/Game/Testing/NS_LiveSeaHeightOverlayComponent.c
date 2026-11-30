@@ -335,7 +335,6 @@ class NS_LiveSeaHeightOverlayComponent : ScriptComponent
 				summary.WriteLine(string.Format("%1,%2,%3,%4,%5,%6,%7,%8", m_fReadingTime.ToString(-1,9), sample.m_Span, sample.m_Waves, sample.m_Height.ToString(-1,9), sample.m_CheckError, sample.m_ResolutionError, sample.m_MaxGap, sample.m_Stable));
 				summary.Close();
 			}
-			PrintFormat("NS_WAVEHUD event=reading span_s=%1 waves=%2 h13_m=%3 check_error=%4 resolution_error=%5 stable=%6", sample.m_Span, sample.m_Waves, sample.m_Height, sample.m_CheckError, sample.m_ResolutionError, sample.m_Stable);
 		}
 	}
 

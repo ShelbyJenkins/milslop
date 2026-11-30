@@ -91,8 +91,8 @@ the low-gravity work rather than reimplemented. For anything carrying
 `VehicleBaseSimulation` that means authority **or** owner proxy, because native
 vehicle movement keeps a server simulation while the owning client predicts it,
 and an owner-only force is reconciled away by `NwkCarMovement`. That was
-observed live. See the [physics guide](https://github.com/ShelbyJenkins/milslop/blob/9c357a4b7d69d9967b8a9d81fd7f901cb7c64a29/enfusion_addons/LocalizedLowGravity/docs/physics.md) and
-LLG-11 (`EnfusionMods/LocalizedLowGravity/docs/validation.md`). The same rule appears independently in
+observed live. See the [physics guide](../../../LocalizedLowGravity/docs/physics.md) and
+[LLG-11](../../../LocalizedLowGravity/docs/validation.md#llg-11-authored-body-physics-step). The same rule appears independently in
 `SCR_PushVehicleAction.c:107-108`.
 
 ## Runs

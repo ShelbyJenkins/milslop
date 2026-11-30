@@ -1,0 +1,11 @@
+MetaFileClass {
+ Name "{9E64703B82DAF51C}Missions/LLG_MooringMultiplayerTest.conf"
+ Configurations {
+  CONFResourceClass PC {}
+  CONFResourceClass XBOX_ONE : PC {}
+  CONFResourceClass XBOX_SERIES : PC {}
+  CONFResourceClass PS4 : PC {}
+  CONFResourceClass PS5 : PC {}
+  CONFResourceClass HEADLESS : PC {}
+ }
+}

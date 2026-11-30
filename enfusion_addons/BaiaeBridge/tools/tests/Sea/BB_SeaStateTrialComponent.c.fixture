@@ -1,0 +1,961 @@
+[ComponentEditorProps(category: "GameScripted/Baiae Bridge/Testing", description: "Sea-state, flooding, single-line, and navmesh regressions; reports BB_TRIAL verdicts.")]
+class BB_SeaStateTrialComponentClass : ScriptComponentClass
+{
+}
+
+enum BB_SeaStateTrialBreakKind
+{
+	LINE,
+	BOLT,
+	HINGE
+}
+
+class BB_SeaStateTrialBody
+{
+	IEntity m_Entity;
+	PM_MooringComponent m_Mooring;
+	int m_iLines;
+	bool m_bBolted;
+	bool m_bWatchOnly;
+}
+
+class BB_SeaStateTrialHinge
+{
+	IEntity m_Marker;
+	BB_DockCouplerComponent m_Coupler;
+	bool m_bJoined;
+}
+
+enum BB_SeaStateTrialRebakeStep
+{
+	FIRST_BAKE,
+	LOOSE,
+	RESETTING,
+	SEATED
+}
+
+class BB_SeaStateTrialComponent : ScriptComponent
+{
+	[Attribute("{C34128F50A098B21}Prefabs/Testing/BBRegression/SingleLineDock.et", UIWidgets.ResourceNamePicker, "Additional isolated dock left on exactly one named mount. Required by the full suite.", "et", category: "Single-line check")]
+	protected ResourceName m_sSingleLineDock;
+	[Attribute("-292 0 255", UIWidgets.EditBox, "World offset from the controller, in metres. Keep clear of the offshore dock.", category: "Single-line check")]
+	protected vector m_vSingleLineOffset;
+	protected IEntity m_SingleLineDock;
+	[RplProp()]
+	protected bool m_bNetworkPassed;
+	[RplProp()]
+	protected int m_iNetworkFinalState;
+	[RplProp(onRplName: "OnTrialFinished")]
+	protected bool m_bNetworkDone;
+	protected int m_iClientAttempts;
+	protected bool m_bClientReported;
+	[Attribute("20", UIWidgets.EditBox, "Dedicated-server loading grace after a client connects.", params: "0 inf", category: "Multiplayer")]
+	protected float m_fClientGraceSeconds;
+	[Attribute("180", UIWidgets.EditBox, "Maximum dedicated-server wait for connection and loading grace.", params: "1 inf", category: "Multiplayer")]
+	protected float m_fClientWaitSeconds;
+	protected float m_fClientWaitAge;
+	protected float m_fClientGrace;
+
+	protected void SpawnSingleLineDock(IEntity owner)
+	{
+		Resource resource = Resource.Load(m_sSingleLineDock);
+		if (!resource || !resource.IsValid())
+		{
+			Fail("single_line_prefab_missing");
+			return;
+		}
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		Math3D.AnglesToMatrix("43.704 0 0", params.Transform);
+		params.Transform[3] = owner.GetOrigin() + m_vSingleLineOffset;
+		m_SingleLineDock = GetGame().SpawnEntityPrefab(resource, owner.GetWorld(), params);
+		if (!m_SingleLineDock)
+			Fail("single_line_spawn_failed");
+		else
+			m_SingleLineDock.SetName("BB_TrialSingleLineDock");
+	}
+
+	protected bool SingleLinePassed()
+	{
+		BB_SingleLineComponent single;
+		if (m_SingleLineDock)
+			single = BB_SingleLineComponent.Cast(m_SingleLineDock.FindComponent(BB_SingleLineComponent));
+		return single && single.Passed();
+	}
+
+	protected void OnTrialFinished()
+	{
+		if (Replication.IsClient() && m_bNetworkDone && !m_bClientReported)
+		{
+			GetGame().GetCallqueue().Remove(ReportClient);
+			GetGame().GetCallqueue().CallLater(ReportClient, 1000, false);
+		}
+	}
+
+	protected void ReportClient()
+	{
+		if (m_bClientReported)
+			return;
+		NS_SeaStateComponent sea = NS_SeaStateComponent.Cast(GetOwner().FindComponent(NS_SeaStateComponent));
+		bool applied = sea && sea.BBTrialReplicationApplied(m_iNetworkFinalState);
+		bool rendered = BB_SeaTrialObserver.Rendered();
+		if ((!applied || !rendered) && ++m_iClientAttempts < 10)
+		{
+			GetGame().GetCallqueue().CallLater(ReportClient, 1000, false);
+			return;
+		}
+		m_bClientReported = true;
+		bool screenshot = rendered && System.MakeScreenshot("$profile:BB_Sea_Final");
+		string result = "FAIL";
+		if (m_bNetworkPassed && applied && screenshot)
+			result = "PASS";
+		Print(string.Format("BB_TRIAL_CLIENT event=complete result=%1 state=%2 materialsApplied=%3 rendered=%4 screenshot=%5", result, m_iNetworkFinalState, applied, rendered, screenshot), LogLevel.NORMAL);
+	}
+
+	override void OnDelete(IEntity owner)
+	{
+		GetGame().GetCallqueue().Remove(ReportClient);
+		super.OnDelete(owner);
+	}
+
+	static const float WATER_PROBE_DEPTH = 10;
+	static const float FLOOD_HOLD_SECONDS = 10;
+	static const float FLOOD_SETTLE_SECONDS = 10;
+	static const float FLOOD_MIN_DROP = 0.25;
+	static const float FLOOD_SETTLED_SPEED = 0.1;
+	static const string FLOOD_DOCK_NAME = "BB_TrialFloodDock";
+	static const float REBAKE_FIRST_BAKE_SECONDS = 30;
+	static const float REBAKE_LOOSE_SECONDS = 3;
+	static const float REBAKE_SEAT_SECONDS = 15;
+	static const float REBAKE_WAIT_SECONDS = 5;
+
+	[Attribute("1", UIWidgets.CheckBox, "Run when this test controller is spawned.")]
+	protected bool m_bAlwaysRun;
+
+	[Attribute("0 1 2 3 4 5 6", UIWidgets.EditBox, "Controller WMO codes in order. Full coverage requires first state 0 and each configured break deadline.")]
+	protected string m_sStates;
+
+	[Attribute("3", UIWidgets.EditBox, "Highest state in which nothing may break.")]
+	protected int m_iHoldThrough;
+
+	[Attribute("4", UIWidgets.EditBox, "Above Hold Through and through this state, only dock lines may break.")]
+	protected int m_iLinesOnlyThrough;
+
+	[Attribute("5", UIWidgets.EditBox, "A dock line must snap by this state's end. Negative disables this deadline.")]
+	protected int m_iLineBy;
+
+	[Attribute("6", UIWidgets.EditBox, "A bridge bolt must snap by this state's end. Negative disables this deadline.")]
+	protected int m_iBoltBy;
+
+	[Attribute("6", UIWidgets.EditBox, "A hinge must part by this state's end. Negative disables this deadline.")]
+	protected int m_iHingeBy;
+
+	[Attribute("20", UIWidgets.EditBox, "Seconds each transition between states takes.", params: "0 inf")]
+	protected float m_fTransitionSeconds;
+
+	[Attribute("90", UIWidgets.EditBox, "Seconds each state is held after its transition.", params: "1 inf")]
+	protected float m_fHoldSeconds;
+
+	[Attribute("30", UIWidgets.EditBox, "Seconds in the first state before the setup is judged and the first hold starts.", params: "1 inf")]
+	protected float m_fSetupSeconds;
+
+	[Attribute("4", UIWidgets.EditBox, "Lines that must be pinned across the bodies within reach for the setup to pass: the bridge's bolts.", params: "0 inf")]
+	protected int m_iExpectedPins;
+
+	[Attribute("3", UIWidgets.EditBox, "Hinges that must be joined within reach for the setup to pass.", params: "0 inf")]
+	protected int m_iExpectedHinges;
+
+	[Attribute("700", UIWidgets.EditBox, "Metres from this entity within which moored bodies and hinges are watched.", params: "1 inf")]
+	protected float m_fReach;
+
+	[Attribute("{4872D8CF4AD0BC6C}Prefabs/Props/BB_FloatingDock.et", UIWidgets.ResourcePickerThumbnail, "Spawned dock receives staged hull damage, then must sink and enter garbage collection. Required for a full-suite pass.", "et", category: "Flood Check")]
+	protected ResourceName m_sFloodDock;
+
+	[Attribute("-30 0 -120", UIWidgets.EditBox, "Where the flood dock is spawned, relative to this entity, in metres. The water there must be deeper than Flood Depth plus the dock's draught.", category: "Flood Check")]
+	protected vector m_vFloodDockOffset;
+
+	[Attribute("5", UIWidgets.EditBox, "Metres under the water the struck dock's origin must reach.", params: "0 inf", category: "Flood Check")]
+	protected float m_fFloodDepth;
+
+	[Attribute("60", UIWidgets.EditBox, "Seconds after the strike to zero health within which the flood dock must have sunk and stayed down.", params: "1 inf", category: "Flood Check")]
+	protected float m_fFloodSeconds;
+
+	[Attribute("BB_DemoDock_Shore_3", UIWidgets.EditBox, "Dock whose +Z hinge is dismantled and reset. Another hinge must hold this dock throughout; its bake count must stay unchanged.", category: "Rebake Check")]
+	protected string m_sRebakeHingeDock;
+
+	[Attribute("BB_DemoDock_Shore_4", UIWidgets.EditBox, "Name of the dock that hinge alone holds. It must be baked again exactly once, when the reset hinge holds it again.", category: "Rebake Check")]
+	protected string m_sRebakeLooseDock;
+
+	protected NS_SeaStateComponent m_Sea;
+	protected ref array<int> m_aStates = {};
+	protected ref array<ref BB_SeaStateTrialBody> m_aBodies = {};
+	protected ref array<ref BB_SeaStateTrialHinge> m_aHinges = {};
+	protected float m_fTime;
+	protected bool m_bStarted;
+	protected bool m_bSetupJudged;
+	protected bool m_bSetupPassed;
+	protected bool m_bDone;
+	protected int m_iStateIndex;
+	protected float m_fStateStart;
+	protected float m_fStateEnd;
+	protected ref array<int> m_aStateBreaks = {0, 0, 0};
+	protected ref array<int> m_aFirstBreakState = {-1, -1, -1};
+	protected ref array<bool> m_aTooStrong = {false, false, false};
+	protected bool m_bForbiddenBreak;
+	protected float m_fWaterMin;
+	protected float m_fWaterMax;
+	protected IEntity m_FloodDock;
+	protected ref array<float> m_aFloodHealths = {0.6, 0.3, 0.0};
+	protected int m_iFloodStrike = -1;
+	protected float m_fFloodStrikeTime;
+	protected float m_fFloodFreeboard;
+	protected float m_fFloodDeepTime = -1;
+	protected float m_fFloodMaxDepth;
+	protected string m_sFloodResult;
+	protected bool m_bFloodWreckTracked;
+	protected IEntity m_RebakeHingeDock;
+	protected IEntity m_RebakeLooseDock;
+	protected BB_DockCouplerComponent m_RebakeHinge;
+	protected BB_DockClevisComponent m_RebakeJoint;
+	protected BB_SeaStateTrialRebakeStep m_eRebakeStep;
+	protected float m_fRebakeStepTime;
+	protected int m_iRebakeLooseBakes;
+	protected int m_iRebakeHingeBakes;
+	protected float m_fRebakeAfter = -1;
+	protected string m_sRebakeResult;
+
+	override void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+		if (SCR_Global.IsEditMode() || Replication.IsClient())
+		{
+			OnTrialFinished();
+			return;
+		}
+		if (!m_bAlwaysRun)
+			return;
+
+		string statesText = m_sStates;
+		statesText.Replace(",", " ");
+		array<string> parts = {};
+		statesText.Split(" ", parts, true);
+		foreach (string part : parts)
+			m_aStates.Insert(part.ToInt());
+		if (m_aStates.IsEmpty() || m_aStates[0] != 0)
+		{
+			Print("BB_TRIAL event=failed reason=full_suite_requires_first_state_zero", LogLevel.ERROR);
+			return;
+		}
+		array<int> deadlines = {m_iLineBy, m_iBoltBy, m_iHingeBy};
+		foreach (int deadline : deadlines)
+		{
+			if (deadline >= 0 && !m_aStates.Contains(deadline))
+			{
+				Print("BB_TRIAL event=failed reason=break_deadline_state_missing code=" + deadline, LogLevel.ERROR);
+				return;
+			}
+		}
+
+		ResetWater();
+		SetEventMask(owner, EntityEvent.FRAME);
+		owner.SetFlags(EntityFlags.ACTIVE);
+		Print(string.Format("BB_TRIAL start states=%1 holdThrough=%2 linesOnlyThrough=%3 lineBy=%4 boltBy=%5 hingeBy=%6 transition=%7 hold=%8 setup=%9", statesText, m_iHoldThrough, m_iLinesOnlyThrough, m_iLineBy, m_iBoltBy, m_iHingeBy, m_fTransitionSeconds, m_fHoldSeconds, m_fSetupSeconds), LogLevel.NORMAL);
+	}
+
+	override void EOnFrame(IEntity owner, float timeSlice)
+	{
+		if (m_bDone)
+			return;
+		if (!m_bStarted && System.IsConsoleApp())
+		{
+			m_fClientWaitAge += timeSlice;
+			if (m_fClientWaitAge > m_fClientWaitSeconds)
+			{
+				Fail("client_loading_timeout");
+				return;
+			}
+			PlayerManager players = GetGame().GetPlayerManager();
+			if (!players || players.GetPlayerCount() == 0)
+			{
+				m_fClientGrace = 0;
+				return;
+			}
+			m_fClientGrace += timeSlice;
+			if (m_fClientGrace < m_fClientGraceSeconds)
+				return;
+		}
+
+		m_fTime += timeSlice;
+		if (!m_bStarted)
+		{
+			if (!m_Sea)
+				m_Sea = NS_SeaStateComponent.Cast(owner.FindComponent(NS_SeaStateComponent));
+			if (!m_Sea)
+			{
+				Fail("no_sea_state_controller_on_this_entity");
+				return;
+			}
+			if (!m_Sea.SetSeaState(m_aStates[0], 0))
+			{
+				if (m_fTime > 5)
+					Fail("first_state_rejected code=" + m_aStates[0]);
+				return;
+			}
+
+			m_bStarted = true;
+			m_iStateIndex = 0;
+			m_fStateStart = m_fTime;
+			m_fStateEnd = m_fTime + m_fSetupSeconds + m_fHoldSeconds;
+			Print(string.Format("BB_TRIAL event=state_start code=%1 t=%2", m_aStates[0], m_fTime), LogLevel.NORMAL);
+			SpawnFloodDock(owner);
+			SpawnSingleLineDock(owner);
+			if (m_bDone)
+				return;
+			StartRebakeCheck(owner);
+			return;
+		}
+
+		SampleWater(owner);
+		if (!m_bSetupJudged)
+		{
+			StepRebakeCheck();
+			if (m_fTime - m_fStateStart < m_fSetupSeconds || IsRebakeCheckRunning())
+				return;
+			Collect(owner);
+			JudgeSetup();
+			m_bSetupJudged = true;
+			m_fStateEnd = Math.Max(m_fStateEnd, m_fTime + m_fHoldSeconds);
+			StartFloodCheck();
+		}
+
+		Watch();
+		WatchFlood();
+		if (m_fTime < m_fStateEnd)
+			return;
+
+		EndState();
+		if (m_iStateIndex + 1 >= m_aStates.Count())
+		{
+			Complete();
+			return;
+		}
+
+		m_iStateIndex++;
+		int code = m_aStates[m_iStateIndex];
+		if (!m_Sea.SetSeaState(code, m_fTransitionSeconds))
+		{
+			Fail("state_rejected code=" + code);
+			return;
+		}
+
+		for (int kind = 0; kind < m_aStateBreaks.Count(); kind++)
+			m_aStateBreaks[kind] = 0;
+		ResetWater();
+		m_fStateStart = m_fTime;
+		m_fStateEnd = m_fTime + m_fTransitionSeconds + m_fHoldSeconds;
+		Print(string.Format("BB_TRIAL event=state_start code=%1 t=%2", code, m_fTime), LogLevel.NORMAL);
+	}
+
+	protected void Collect(IEntity owner)
+	{
+		m_aBodies.Clear();
+		m_aHinges.Clear();
+		owner.GetWorld().QueryEntitiesBySphere(owner.GetOrigin(), m_fReach, CollectBody, null, EQueryEntitiesFlags.ALL);
+	}
+
+	protected bool CollectBody(IEntity entity)
+	{
+		if (entity == m_FloodDock)
+			return true;
+
+		PM_MooringComponent mooring = PM_MooringComponent.Cast(entity.FindComponent(PM_MooringComponent));
+		if (!mooring)
+			return true;
+
+		BB_SeaStateTrialBody body = new BB_SeaStateTrialBody();
+		body.m_Entity = entity;
+		body.m_Mooring = mooring;
+		body.m_iLines = mooring.CountIntactLines();
+		body.m_bBolted = mooring.BBTrialPinnedLines() > 0;
+		body.m_bWatchOnly = entity.FindComponent(BB_SingleLineComponent) != null;
+		m_aBodies.Insert(body);
+		for (IEntity child = entity.GetChildren(); child; child = child.GetSibling())
+		{
+			BB_DockCouplerComponent coupler = BB_DockCouplerComponent.Cast(child.FindComponent(BB_DockCouplerComponent));
+			if (!coupler)
+				continue;
+			BB_SeaStateTrialHinge hinge = new BB_SeaStateTrialHinge();
+			hinge.m_Marker = child;
+			hinge.m_Coupler = coupler;
+			hinge.m_bJoined = coupler.IsJoined();
+			m_aHinges.Insert(hinge);
+		}
+		return true;
+	}
+
+	protected void JudgeSetup()
+	{
+		int pins;
+		int joined;
+		string reasons;
+		array<string> bodyNames = {};
+		foreach (BB_SeaStateTrialBody body : m_aBodies)
+		{
+			bodyNames.Insert(body.m_Entity.GetName());
+			bool anchored = body.m_Mooring.BBTrialIsAnchored();
+			bool placed = body.m_Mooring.BBTrialIsPlaced();
+			int pinned = body.m_Mooring.BBTrialPinnedLines();
+			pins += pinned;
+			Print(string.Format("BB_TRIAL event=setup body=%1 anchored=%2 lines=%3 pinned=%4 placed=%5", body.m_Entity.GetName(), anchored, body.m_iLines, pinned, placed), LogLevel.NORMAL);
+			if (!anchored)
+				reasons += " " + body.m_Entity.GetName() + "_not_anchored";
+			if ((!body.m_bWatchOnly && body.m_iLines != 4) || body.m_Mooring.BBTrialAttachedLines() != body.m_iLines)
+				reasons += " " + body.m_Entity.GetName() + "_wrong_attached_lines";
+			if (!placed)
+				reasons += " " + body.m_Entity.GetName() + "_settled_where_placed";
+		}
+		foreach (BB_SeaStateTrialHinge hinge : m_aHinges)
+		{
+			if (!hinge.m_bJoined)
+				continue;
+			joined++;
+			Print(string.Format("BB_TRIAL event=setup hinge=%1 joined=1", HingeName(hinge)), LogLevel.NORMAL);
+		}
+		array<string> expected = {"BB_DemoDock_Shore_Inner", "BB_DemoDock_Shore_Outer", "BB_DemoDock_Shore_3", "BB_DemoDock_Shore_4", "BB_DemoDock_Offshore", "BB_DemoBridge_Shore", "BB_TrialSingleLineDock"};
+		foreach (string name : expected)
+		{
+			if (!bodyNames.Contains(name))
+				reasons += " missing_" + name;
+		}
+		if (m_aBodies.Count() != expected.Count())
+			reasons += " wrong_moored_body_count";
+		if (pins < m_iExpectedPins)
+			reasons += " pins";
+		if (joined < m_iExpectedHinges)
+			reasons += " hinges";
+
+		if (!SingleLinePassed())
+			reasons += " single_line_not_verified";
+		m_bSetupPassed = reasons.IsEmpty();
+		string result = "PASS";
+		if (!m_bSetupPassed)
+			result = "FAIL";
+		Print(string.Format("BB_TRIAL event=setup result=%1 bodies=%2 pins=%3/%4 hinges=%5/%6 t=%7 reasons=%8", result, m_aBodies.Count(), pins, m_iExpectedPins, joined, m_iExpectedHinges, m_fTime, reasons.Trim()), LogLevel.NORMAL);
+	}
+
+	protected void Watch()
+	{
+		int code = m_aStates[m_iStateIndex];
+		foreach (BB_SeaStateTrialBody body : m_aBodies)
+		{
+			if (!body.m_Entity)
+				continue;
+			int lines = body.m_Mooring.CountIntactLines();
+			if (lines >= body.m_iLines)
+				continue;
+			BB_SeaStateTrialBreakKind kind = BB_SeaStateTrialBreakKind.LINE;
+			if (body.m_bBolted)
+				kind = BB_SeaStateTrialBreakKind.BOLT;
+			if (!body.m_bWatchOnly)
+				Break(code, kind);
+			Print(string.Format("BB_TRIAL event=break state=%1 t=%2 kind=%3 body=%4 snapped=%5 left=%6 counted=%7", code, m_fTime, KindName(kind), body.m_Entity.GetName(), body.m_iLines - lines, lines, !body.m_bWatchOnly), LogLevel.NORMAL);
+			body.m_iLines = lines;
+		}
+		foreach (BB_SeaStateTrialHinge hinge : m_aHinges)
+		{
+			if (!hinge.m_bJoined || !hinge.m_Marker)
+				continue;
+			if (hinge.m_Coupler.IsJoined())
+				continue;
+			hinge.m_bJoined = false;
+			Break(code, BB_SeaStateTrialBreakKind.HINGE);
+			Print(string.Format("BB_TRIAL event=break state=%1 t=%2 kind=hinge hinge=%3 parted=1", code, m_fTime, HingeName(hinge)), LogLevel.NORMAL);
+		}
+	}
+
+	protected void Break(int code, BB_SeaStateTrialBreakKind kind)
+	{
+		m_aStateBreaks[kind] = m_aStateBreaks[kind] + 1;
+		if (m_aFirstBreakState[kind] < 0)
+			m_aFirstBreakState[kind] = code;
+	}
+
+	protected void EndState()
+	{
+		int code = m_aStates[m_iStateIndex];
+		int lines = m_aStateBreaks[BB_SeaStateTrialBreakKind.LINE];
+		int bolts = m_aStateBreaks[BB_SeaStateTrialBreakKind.BOLT];
+		int hinges = m_aStateBreaks[BB_SeaStateTrialBreakKind.HINGE];
+		int breaks = lines + bolts + hinges;
+		string result = "HELD";
+		if (breaks > 0)
+			result = "BROKE";
+		bool allowed = true;
+		if (code <= m_iHoldThrough)
+			allowed = breaks == 0;
+		else if (code <= m_iLinesOnlyThrough)
+			allowed = bolts + hinges == 0;
+		if (!allowed)
+			m_bForbiddenBreak = true;
+		if (code == m_iLineBy && m_aFirstBreakState[BB_SeaStateTrialBreakKind.LINE] < 0)
+			m_aTooStrong[BB_SeaStateTrialBreakKind.LINE] = true;
+		if (code == m_iBoltBy && m_aFirstBreakState[BB_SeaStateTrialBreakKind.BOLT] < 0)
+			m_aTooStrong[BB_SeaStateTrialBreakKind.BOLT] = true;
+		if (code == m_iHingeBy && m_aFirstBreakState[BB_SeaStateTrialBreakKind.HINGE] < 0)
+			m_aTooStrong[BB_SeaStateTrialBreakKind.HINGE] = true;
+		Print(string.Format("BB_TRIAL event=state code=%1 result=%2 breaks=%3 lines=%4 bolts=%5 hinges=%6 allowed=%7", code, result, breaks, lines, bolts, hinges, allowed)
+			+ string.Format(" water=%1..%2 seconds=%3", m_fWaterMin, m_fWaterMax, m_fTime - m_fStateStart), LogLevel.NORMAL);
+	}
+
+	protected void Complete()
+	{
+		m_bDone = true;
+		ClearEventMask(GetOwner(), EntityEvent.FRAME);
+		string tooStrong;
+		for (int kind = 0; kind < m_aTooStrong.Count(); kind++)
+		{
+			if (m_aTooStrong[kind])
+				tooStrong += " " + KindName(kind);
+		}
+		tooStrong = tooStrong.Trim();
+		if (tooStrong.IsEmpty())
+			tooStrong = "none";
+		string flood = m_sFloodResult;
+		if (flood.IsEmpty())
+			flood = "unfinished";
+		if (!IsFloodCheckOn())
+			flood = "off";
+		string rebake = "off";
+		if (IsRebakeCheckOn())
+			rebake = m_sRebakeResult;
+		string result = "PASS";
+		if (!m_bSetupPassed || m_bForbiddenBreak || tooStrong != "none" || flood != "PASS" || rebake != "PASS" || !SingleLinePassed())
+			result = "FAIL";
+		string setup = "PASS";
+		if (!m_bSetupPassed)
+			setup = "FAIL";
+		m_bNetworkPassed = result == "PASS";
+		m_iNetworkFinalState = m_aStates[m_iStateIndex];
+		m_bNetworkDone = true;
+		Replication.BumpMe();
+
+		Print(string.Format("BB_TRIAL event=complete result=%1 setup=%2 holdThrough=%3 linesOnlyThrough=%4 lineBy=%5 boltBy=%6 hingeBy=%7 firstLine=%8 firstBolt=%9", result, setup, m_iHoldThrough, m_iLinesOnlyThrough, m_iLineBy, m_iBoltBy, m_iHingeBy, FirstBreakName(BB_SeaStateTrialBreakKind.LINE), FirstBreakName(BB_SeaStateTrialBreakKind.BOLT))
+			+ string.Format(" firstHinge=%1 forbidden=%2 tooStrong=%3 flood=%4 rebake=%5 t=%6 singleLine=%7", FirstBreakName(BB_SeaStateTrialBreakKind.HINGE), m_bForbiddenBreak, tooStrong, flood, rebake, m_fTime, SingleLinePassed()), LogLevel.NORMAL);
+	}
+
+	protected void SpawnFloodDock(IEntity owner)
+	{
+		if (!IsFloodCheckOn())
+			return;
+
+		Resource resource = Resource.Load(m_sFloodDock);
+		if (!resource || !resource.IsValid())
+		{
+			EndFlood(false, "reason=prefab_not_loaded");
+			return;
+		}
+
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		params.Transform[3] = owner.GetOrigin() + m_vFloodDockOffset;
+		m_FloodDock = GetGame().SpawnEntityPrefab(resource, owner.GetWorld(), params);
+		if (!m_FloodDock)
+		{
+			EndFlood(false, "reason=not_spawned");
+			return;
+		}
+
+		m_FloodDock.SetName(FLOOD_DOCK_NAME);
+		Print(string.Format("BB_TRIAL event=flood_spawn body=%1 at=%2 t=%3", m_FloodDock.GetName(), m_FloodDock.GetOrigin(), m_fTime), LogLevel.NORMAL);
+	}
+
+	protected void StartFloodCheck()
+	{
+		if (!m_FloodDock || !m_sFloodResult.IsEmpty())
+			return;
+
+		m_fFloodFreeboard = Freeboard(m_FloodDock);
+		Print(string.Format("BB_TRIAL event=flood_float body=%1 health=%2 freeboard=%3 t=%4", FLOOD_DOCK_NAME, FloodDockHealth(), m_fFloodFreeboard, m_fTime), LogLevel.NORMAL);
+		StrikeFloodDock();
+	}
+
+	protected void StrikeFloodDock()
+	{
+		DamageManagerComponent damageManager = DamageManagerComponent.Cast(m_FloodDock.FindComponent(DamageManagerComponent));
+		HitZone hull;
+		if (damageManager)
+			hull = damageManager.GetDefaultHitZone();
+		if (!hull)
+		{
+			EndFlood(false, "reason=no_hull");
+			return;
+		}
+
+		m_iFloodStrike++;
+		m_fFloodStrikeTime = m_fTime;
+		vector hit[3];
+		hit[0] = m_FloodDock.GetOrigin();
+		hit[1] = Vector(0, -1, 0);
+		hit[2] = vector.Up;
+		SCR_DamageContext strike = new SCR_DamageContext(EDamageType.TRUE, hull.GetHealth() - m_aFloodHealths[m_iFloodStrike] * hull.GetMaxHealth(), hit, m_FloodDock, hull, Instigator.CreateInstigator(null), null, -1, -1);
+		damageManager.HandleDamage(strike);
+		Print(string.Format("BB_TRIAL event=flood_strike body=%1 health=%2 t=%3", FLOOD_DOCK_NAME, hull.GetHealthScaled(), m_fTime), LogLevel.NORMAL);
+	}
+
+	protected void WatchFlood()
+	{
+		if (m_iFloodStrike < 0)
+			return;
+
+		if (!m_sFloodResult.IsEmpty())
+		{
+			if (m_bFloodWreckTracked && !m_FloodDock)
+			{
+				m_bFloodWreckTracked = false;
+				Print(string.Format("BB_TRIAL event=flood_wreck_deleted t=%1", m_fTime), LogLevel.NORMAL);
+			}
+			return;
+		}
+
+		if (!m_FloodDock)
+		{
+			EndFlood(false, "reason=deleted_before_it_sank");
+			return;
+		}
+
+		float freeboard = Freeboard(m_FloodDock);
+		if (m_aFloodHealths[m_iFloodStrike] > 0)
+		{
+			if (m_fTime - m_fFloodStrikeTime < FLOOD_SETTLE_SECONDS)
+				return;
+
+			float sinkSpeed;
+			Physics physics = m_FloodDock.GetPhysics();
+			if (physics)
+				sinkSpeed = -physics.GetVelocity()[1];
+			string floating = string.Format("health=%1 freeboard=%2 drop=%3 sinkSpeed=%4", FloodDockHealth(), freeboard, m_fFloodFreeboard - freeboard, sinkSpeed);
+			if (freeboard > m_fFloodFreeboard - FLOOD_MIN_DROP || Math.AbsFloat(sinkSpeed) > FLOOD_SETTLED_SPEED)
+			{
+				EndFlood(false, "reason=did_not_float_lower " + floating);
+				return;
+			}
+
+			Print(string.Format("BB_TRIAL event=flood_float body=%1 %2 t=%3", FLOOD_DOCK_NAME, floating, m_fTime), LogLevel.NORMAL);
+			m_fFloodFreeboard = freeboard;
+			StrikeFloodDock();
+			return;
+		}
+
+		float depth = -freeboard;
+		m_fFloodMaxDepth = Math.Max(m_fFloodMaxDepth, depth);
+
+		bool destroyed;
+		DamageManagerComponent damageManager = DamageManagerComponent.Cast(m_FloodDock.FindComponent(DamageManagerComponent));
+		if (damageManager)
+			destroyed = damageManager.IsDestroyed();
+		bool tracked;
+		SCR_GarbageSystem garbage = SCR_GarbageSystem.GetByEntityWorld(m_FloodDock);
+		if (garbage)
+			tracked = garbage.IsInserted(m_FloodDock);
+
+		if (depth < m_fFloodDepth || !destroyed || !tracked)
+			m_fFloodDeepTime = -1;
+		else if (m_fFloodDeepTime < 0)
+			m_fFloodDeepTime = m_fTime;
+
+		bool passed = m_fFloodDeepTime >= 0 && m_fTime - m_fFloodDeepTime >= FLOOD_HOLD_SECONDS;
+		if (!passed && m_fTime - m_fFloodStrikeTime < m_fFloodSeconds)
+			return;
+
+		m_bFloodWreckTracked = passed;
+		EndFlood(passed, string.Format("depth=%1 maxDepth=%2 destroyed=%3 tracked=%4 seconds=%5", depth, m_fFloodMaxDepth, destroyed, tracked, m_fTime - m_fFloodStrikeTime));
+	}
+
+	protected void EndFlood(bool passed, string details)
+	{
+		m_sFloodResult = "FAIL";
+		if (passed)
+			m_sFloodResult = "PASS";
+		Print(string.Format("BB_TRIAL event=flood result=%1 body=%2 %3 t=%4", m_sFloodResult, FLOOD_DOCK_NAME, details, m_fTime), LogLevel.NORMAL);
+	}
+
+	protected bool IsFloodCheckOn()
+	{
+		return !m_sFloodDock.IsEmpty() && m_aStates[0] == 0;
+	}
+
+	protected float Freeboard(IEntity entity)
+	{
+		vector origin = entity.GetOrigin();
+		float water;
+		if (!SampleWaterHeight(entity.GetWorld(), origin[0], origin[1], origin[2], water))
+			return 0;
+		return origin[1] - water;
+	}
+
+	protected float FloodDockHealth()
+	{
+		DamageManagerComponent damageManager = DamageManagerComponent.Cast(m_FloodDock.FindComponent(DamageManagerComponent));
+		if (!damageManager)
+			return 0;
+		return damageManager.GetHealthScaled();
+	}
+
+	protected void StartRebakeCheck(IEntity owner)
+	{
+		if (!IsRebakeCheckOn())
+			return;
+
+		m_RebakeHingeDock = owner.GetWorld().FindEntityByName(m_sRebakeHingeDock);
+		m_RebakeLooseDock = owner.GetWorld().FindEntityByName(m_sRebakeLooseDock);
+		if (m_RebakeHingeDock)
+			m_RebakeHinge = FindHinge(m_RebakeHingeDock);
+		if (!m_RebakeHinge || !m_RebakeLooseDock || Bakes(m_RebakeHingeDock) < 0 || Bakes(m_RebakeLooseDock) < 0)
+			EndRebake(false, string.Format("reason=not_found hingeDock=%1 looseDock=%2", m_sRebakeHingeDock, m_sRebakeLooseDock));
+	}
+
+	protected void StepRebakeCheck()
+	{
+		if (!IsRebakeCheckRunning())
+			return;
+
+		if (!m_RebakeHingeDock || !m_RebakeLooseDock || !m_RebakeHinge)
+		{
+			EndRebake(false, "reason=dock_deleted");
+			return;
+		}
+
+		if (m_eRebakeStep == BB_SeaStateTrialRebakeStep.FIRST_BAKE)
+			DestroyRebakeHinge();
+		else if (m_eRebakeStep == BB_SeaStateTrialRebakeStep.LOOSE)
+			ResetRebakeHinge();
+		else if (m_eRebakeStep == BB_SeaStateTrialRebakeStep.RESETTING)
+			RestoreRebakeHinge();
+		else
+			JudgeRebake();
+	}
+
+	protected void DestroyRebakeHinge()
+	{
+		int looseBakes = Bakes(m_RebakeLooseDock);
+		int hingeBakes = Bakes(m_RebakeHingeDock);
+		if (looseBakes < 1 || hingeBakes < 1 || !m_RebakeHinge.IsJoined())
+		{
+			if (m_fTime > REBAKE_FIRST_BAKE_SECONDS)
+				EndRebake(false, string.Format("reason=not_ready looseBakes=%1 hingeBakes=%2 joined=%3", looseBakes, hingeBakes, m_RebakeHinge.IsJoined()));
+			return;
+		}
+
+		array<BB_DockClevisComponent> joints = {};
+		BoundJoints(joints);
+		if (joints.IsEmpty())
+		{
+			EndRebake(false, "reason=no_joints");
+			return;
+		}
+
+		m_iRebakeLooseBakes = looseBakes;
+		m_iRebakeHingeBakes = hingeBakes;
+		m_RebakeJoint = joints[0];
+		foreach (BB_DockClevisComponent joint : joints)
+			joint.Dismantle();
+		NextRebakeStep(BB_SeaStateTrialRebakeStep.LOOSE);
+		Print(string.Format("BB_TRIAL event=rebake_destroy hinge=%1 loose=%2 joints=%3 looseBakes=%4 hingeBakes=%5 t=%6", m_RebakeHingeDock.GetName(), m_RebakeLooseDock.GetName(), joints.Count(), looseBakes, hingeBakes, m_fTime), LogLevel.NORMAL);
+	}
+
+	protected void ResetRebakeHinge()
+	{
+		if (m_fTime - m_fRebakeStepTime < REBAKE_LOOSE_SECONDS)
+			return;
+
+		if (m_RebakeHinge.IsJoined())
+		{
+			EndRebake(false, "reason=hinge_did_not_part");
+			return;
+		}
+
+		int looseBakes = Bakes(m_RebakeLooseDock);
+		if (looseBakes != m_iRebakeLooseBakes)
+		{
+			EndRebake(false, string.Format("reason=baked_while_loose looseBakes=%1>%2", m_iRebakeLooseBakes, looseBakes));
+			return;
+		}
+
+		m_RebakeJoint.ResetDestroyed();
+		if (!m_RebakeJoint.IsResetting())
+		{
+			EndRebake(false, "reason=reset_refused");
+			return;
+		}
+
+		NextRebakeStep(BB_SeaStateTrialRebakeStep.RESETTING);
+		Print(string.Format("BB_TRIAL event=rebake_reset hinge=%1 t=%2", m_RebakeHingeDock.GetName(), m_fTime), LogLevel.NORMAL);
+	}
+
+	protected void RestoreRebakeHinge()
+	{
+		float elapsed = m_fTime - m_fRebakeStepTime;
+		if (m_RebakeJoint.IsDestroyed() || !m_RebakeHinge.IsJoined())
+		{
+			if (!m_RebakeJoint.IsResetting() || elapsed > REBAKE_SEAT_SECONDS)
+				EndRebake(false, string.Format("reason=reset_did_not_seat joined=%1 resetting=%2 seconds=%3", m_RebakeHinge.IsJoined(), m_RebakeJoint.IsResetting(), elapsed));
+			return;
+		}
+
+		array<BB_DockClevisComponent> joints = {};
+		BoundJoints(joints);
+		foreach (BB_DockClevisComponent joint : joints)
+		{
+			if (joint.IsDestroyed())
+				joint.ResetDestroyed();
+		}
+		NextRebakeStep(BB_SeaStateTrialRebakeStep.SEATED);
+		Print(string.Format("BB_TRIAL event=rebake_seated hinge=%1 seconds=%2 t=%3", m_RebakeHingeDock.GetName(), elapsed, m_fTime), LogLevel.NORMAL);
+	}
+
+	protected void JudgeRebake()
+	{
+		float elapsed = m_fTime - m_fRebakeStepTime;
+		int looseBakes = Bakes(m_RebakeLooseDock);
+		if (m_fRebakeAfter < 0 && looseBakes > m_iRebakeLooseBakes)
+			m_fRebakeAfter = elapsed;
+		if (elapsed < REBAKE_WAIT_SECONDS)
+			return;
+
+		int hingeBakes = Bakes(m_RebakeHingeDock);
+		bool whole = m_RebakeHinge.IsJoined();
+		array<BB_DockClevisComponent> joints = {};
+		BoundJoints(joints);
+		foreach (BB_DockClevisComponent joint : joints)
+		{
+			if (joint.IsDestroyed())
+				whole = false;
+		}
+
+		bool passed = looseBakes == m_iRebakeLooseBakes + 1 && hingeBakes == m_iRebakeHingeBakes && whole;
+		EndRebake(passed, string.Format("loose=%1 looseBakes=%2>%3 after=%4 hinge=%5 hingeBakes=%6>%7 whole=%8", m_RebakeLooseDock.GetName(), m_iRebakeLooseBakes, looseBakes, m_fRebakeAfter, m_RebakeHingeDock.GetName(), m_iRebakeHingeBakes, hingeBakes, whole));
+	}
+
+	protected void NextRebakeStep(BB_SeaStateTrialRebakeStep step)
+	{
+		m_eRebakeStep = step;
+		m_fRebakeStepTime = m_fTime;
+	}
+
+	protected void EndRebake(bool passed, string details)
+	{
+		m_sRebakeResult = "FAIL";
+		if (passed)
+			m_sRebakeResult = "PASS";
+		Print(string.Format("BB_TRIAL event=rebake result=%1 %2 t=%3", m_sRebakeResult, details, m_fTime), LogLevel.NORMAL);
+	}
+
+	protected bool IsRebakeCheckOn()
+	{
+		return !m_sRebakeHingeDock.IsEmpty() && m_aStates[0] == 0;
+	}
+
+	protected bool IsRebakeCheckRunning()
+	{
+		return IsRebakeCheckOn() && m_sRebakeResult.IsEmpty();
+	}
+
+	protected void BoundJoints(notnull array<BB_DockClevisComponent> joints)
+	{
+		for (IEntity child = m_RebakeHingeDock.GetChildren(); child; child = child.GetSibling())
+		{
+			BB_DockClevisComponent joint = BB_DockClevisComponent.Cast(child.FindComponent(BB_DockClevisComponent));
+			if (joint && joint.IsBound())
+				joints.Insert(joint);
+		}
+	}
+
+	protected static BB_DockCouplerComponent FindHinge(IEntity dock)
+	{
+		for (IEntity child = dock.GetChildren(); child; child = child.GetSibling())
+		{
+			BB_DockCouplerComponent coupler = BB_DockCouplerComponent.Cast(child.FindComponent(BB_DockCouplerComponent));
+			if (coupler)
+				return coupler;
+		}
+		return null;
+	}
+
+	protected static int Bakes(IEntity body)
+	{
+		BB_NavmeshBakeComponent bake = BB_NavmeshBakeComponent.Cast(body.FindComponent(BB_NavmeshBakeComponent));
+		if (!bake)
+			return -1;
+		return bake.BBTrialBakeCount();
+	}
+
+	protected void Fail(string reason)
+	{
+		m_bDone = true;
+		ClearEventMask(GetOwner(), EntityEvent.FRAME);
+		Print("BB_TRIAL event=failed reason=" + reason, LogLevel.ERROR);
+	}
+
+	protected static string KindName(BB_SeaStateTrialBreakKind kind)
+	{
+		if (kind == BB_SeaStateTrialBreakKind.BOLT)
+			return "bolt";
+		if (kind == BB_SeaStateTrialBreakKind.HINGE)
+			return "hinge";
+		return "line";
+	}
+
+	protected string FirstBreakName(BB_SeaStateTrialBreakKind kind)
+	{
+		int state = m_aFirstBreakState[kind];
+		if (state < 0)
+			return "none";
+		return state.ToString();
+	}
+
+	protected string HingeName(BB_SeaStateTrialHinge hinge)
+	{
+		IEntity dock = hinge.m_Marker.GetParent();
+		if (dock)
+			return dock.GetName();
+		return hinge.m_Marker.GetName();
+	}
+
+	protected void SampleWater(IEntity owner)
+	{
+		vector origin = owner.GetOrigin();
+		float water;
+		if (!SampleWaterHeight(owner.GetWorld(), origin[0], origin[1], origin[2], water))
+			return;
+		m_fWaterMin = Math.Min(m_fWaterMin, water);
+		m_fWaterMax = Math.Max(m_fWaterMax, water);
+	}
+
+	protected static bool SampleWaterHeight(BaseWorld world, float x, float referenceY, float z, out float height)
+	{
+		vector probe = Vector(x, Math.Min(world.GetOceanBaseHeight(), referenceY) - WATER_PROBE_DEPTH, z);
+		vector surface;
+		EWaterSurfaceType surfaceType;
+		vector waterTransform[4];
+		vector extents;
+		if (ChimeraWorldUtils.TryGetWaterSurface(world, probe, surface, surfaceType, waterTransform, extents))
+		{
+			height = surface[1];
+			return true;
+		}
+
+		if (world.IsOcean())
+		{
+			height = world.GetOceanHeight(x, z);
+			return true;
+		}
+
+		return false;
+	}
+
+	protected void ResetWater()
+	{
+		m_fWaterMin = float.MAX;
+		m_fWaterMax = -float.MAX;
+	}
+}

@@ -1,0 +1,39 @@
+FrameWidgetClass "{23C207D641BD4ECB}" {
+ Name "MS_TransitionSplash"
+ Slot FrameWidgetSlot "{C1860AEA8161403A}" {
+  Anchor 0 0 1 1
+  OffsetRight 0
+  OffsetBottom 0
+ }
+ "Ignore Cursor" 1
+ Clipping True
+ {
+  ImageWidgetClass "{95B603CA65C09901}" {
+   Name "Black"
+   Slot FrameWidgetSlot "{727E781E0CB1CB06}" {
+    Anchor 0 0 1 1
+    OffsetRight 0
+    OffsetBottom 0
+   }
+   Color 0 0 0 1
+  }
+  ScaleWidgetClass "{BB5AA1E14F356B3F}" {
+   Name "Scale"
+   Slot FrameWidgetSlot "{F79BF47F95030B19}" {
+    Anchor 0 0 1 1
+    OffsetRight 0
+    OffsetBottom 0
+   }
+   "Scale Mode" "Scale to fill"
+   {
+    ImageWidgetClass "{B3B35DB90BBE3E9C}" {
+     Name "LoadingScreenImage"
+     Slot AlignableSlot "{E38917F3FDC15BD8}" {
+     }
+     Texture "{0CB3A614092E324D}UI/Textures/LoadingScreens/MS_RaceDay_UI.edds"
+     Size 1672 940
+    }
+   }
+  }
+ }
+}

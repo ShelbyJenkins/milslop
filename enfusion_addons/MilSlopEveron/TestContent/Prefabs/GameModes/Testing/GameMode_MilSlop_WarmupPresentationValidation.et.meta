@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1F504EFD5F894F66}Prefabs/GameModes/Testing/GameMode_MilSlop_WarmupPresentationValidation.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

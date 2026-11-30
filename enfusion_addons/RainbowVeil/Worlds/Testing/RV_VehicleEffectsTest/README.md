@@ -16,7 +16,7 @@ the refuted alternative and every unattended run, is the
 ## Open it
 
 ```
-EnfusionMods\RainbowVeil\tools\Open-World-RV_VehicleEffectsTest.cmd
+enfusion_addons\RainbowVeil\tools\Open-World-RV_VehicleEffectsTest.cmd
 ```
 
 The launcher builds the quoted `-addonsDir` closure RainbowVeil needs.
@@ -169,8 +169,9 @@ feedback is driven by the shared strength rather than by health loss.
 
 ## Reading the log
 
-Enable **Debug Logging** on the runtime `RV_RuleVehicleEffectsComponent` for
-detailed event markers. Startup summaries and errors remain enabled by default.
+Run with `-logLevel debug` and enable **Debug Logging** on the runtime
+`RV_RuleVehicleEffectsComponent` for detailed event markers. The `ready` and
+`particle_started` lines need only the log level; errors print by default.
 
 Workbench Play writes to the Workbench logs root; a server run writes under its
 `-profile` directory.
@@ -202,9 +203,9 @@ Workbench Play writes to the Workbench logs root; a server run writes under its
 The world has no mission header; the dedicated server selects it by path:
 
 ```text
-ArmaReforgerServerDiag.exe -gproj <repo>\EnfusionMods\RainbowVeil\RainbowVeil.gproj
+ArmaReforgerServerDiag.exe -gproj <repo>\enfusion_addons\RainbowVeil\RainbowVeil.gproj
   -server "$RainbowVeil:Worlds/Testing/RV_VehicleEffectsTest/RV_VehicleEffectsTest.ent"
-  -addonsDir "<server addons>,<repo>\EnfusionMods"
+  -addonsDir "<server addons>,<repo>\enfusion_addons"
   -profile <scratch> -logsDir <name> -maxFPS 30 -noBackend -noThrow -disableCrashReporter
 ```
 

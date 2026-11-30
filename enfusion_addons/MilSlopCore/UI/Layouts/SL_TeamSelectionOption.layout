@@ -1,0 +1,246 @@
+ButtonWidgetClass "{9E42788EAF034591}" {
+ Name "TeamOptionButton"
+ Slot AlignableSlot "{8BC9BCDC738842E6}" {
+  HorizontalAlign 3
+  Padding 0 0 0 2
+ }
+ Color 0.06 0.085 0.105 1
+ style blank
+ {
+  SizeLayoutWidgetClass "{F08A5A43C75D4F43}" {
+   Name "OptionSize"
+   Slot ButtonWidgetSlot "{0DC4AFB57FA5450C}" {
+    HorizontalAlign 3
+    VerticalAlign 3
+   }
+   AllowWidthOverride 1
+   WidthOverride 820
+   AllowHeightOverride 1
+   HeightOverride 60
+   {
+    OverlayWidgetClass "{52CC7571370A42C7}" {
+     Name "OptionOverlay"
+     Slot AlignableSlot "{FB87CBD7376740E7}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     {
+      PanelWidgetClass "{4B5886E89BA14BF3}" {
+       Name "OptionBorder"
+       Slot OverlayWidgetSlot "{A1D0AF8FC35C4B05}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+       }
+       Color 0.22 0.27 0.3 1
+       style outline_2px
+      }
+      HorizontalLayoutWidgetClass "{D35A4B748F3043EC}" {
+       Name "OptionContent"
+       Slot OverlayWidgetSlot "{E52D249D46BE42F0}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+        Padding 12 5 12 5
+       }
+       {
+        SizeLayoutWidgetClass "{8CF747A8B7F54BAE}" {
+         Name "SwatchSize"
+         Slot LayoutSlot "{6E22654FD1FA40F9}" {
+          VerticalAlign 1
+          Padding 0 0 12 0
+         }
+         AllowWidthOverride 1
+         WidthOverride 12
+         AllowHeightOverride 1
+         HeightOverride 44
+         {
+          ImageWidgetClass "{5C0D8D84A8914D14}" {
+           Name "ColorSwatch"
+           Slot AlignableSlot "{DDA566C0151B42AB}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           Color 0.5 0.5 0.5 1
+          }
+         }
+        }
+        SizeLayoutWidgetClass "{6A3B53C71A744B01}" {
+         Name "TeamLogo"
+         Slot LayoutSlot "{6A3B53C71A744B02}" {
+          VerticalAlign 1
+          Padding 0 0 12 0
+         }
+         AllowWidthOverride 1
+         WidthOverride 44
+         AllowHeightOverride 1
+         HeightOverride 44
+         {
+          OverlayWidgetClass "{6A3B53C71A744B03}" {
+           Name "TeamLogoOverlay"
+           Slot AlignableSlot "{6A3B53C71A744B04}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           {
+            PanelWidgetClass "{6A3B53C71A744B05}" {
+             Name "TeamLogoBackground"
+             Slot OverlayWidgetSlot "{6A3B53C71A744B06}" {
+              HorizontalAlign 3
+              VerticalAlign 3
+             }
+             Color 0.035 0.05 0.06 1
+             style outline_2px
+            }
+            ImageWidgetClass "{6A3B53C71A744B07}" {
+             Name "TeamLogoImage"
+             Slot OverlayWidgetSlot "{6A3B53C71A744B08}" {
+              HorizontalAlign 3
+              VerticalAlign 3
+              Padding 3 3 3 3
+             }
+             Color 1 1 1 1
+            }
+           }
+          }
+         }
+        }
+        VerticalLayoutWidgetClass "{BF20F3268E144B82}" {
+         Name "TeamText"
+         Slot LayoutSlot "{2436495203E14DDE}" {
+          VerticalAlign 1
+          SizeMode Fill
+         }
+         {
+          TextWidgetClass "{2EF5715E809F46AE}" {
+           Name "TeamName"
+           Slot LayoutSlot "{70432E15FD134E58}" {
+            HorizontalAlign 3
+           }
+           Text "Team"
+           "Font Size" 22
+           Color 0.96 0.96 0.93 1
+           FontProperties FontProperties "{84E2C9B7D79946A0}" {
+            Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+           }
+          }
+          TextWidgetClass "{458F1C360F6640E9}" {
+           Name "TeamTagline"
+           Slot LayoutSlot "{95B901E401CA49E1}" {
+            HorizontalAlign 3
+           }
+           Text ""
+           "Font Size" 12
+           Color 0.72 0.75 0.77 1
+           FontProperties FontProperties "{4432BFCF881647D2}" {
+            Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+           }
+          }
+         }
+        }
+        SizeLayoutWidgetClass "{A910000000000001}" {
+         Name "PopulationSize"
+         Slot LayoutSlot "{A910000000000002}" {
+          VerticalAlign 1
+         }
+         AllowWidthOverride 1
+         WidthOverride 350
+         AllowHeightOverride 1
+         HeightOverride 46
+         {
+          VerticalLayoutWidgetClass "{A910000000000003}" {
+           Name "PopulationContent"
+           Slot AlignableSlot "{A910000000000004}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           {
+            TextWidgetClass "{A910000000000005}" {
+             Name "AvailabilityText"
+             Slot LayoutSlot "{A910000000000006}" {
+              HorizontalAlign 3
+             }
+             Text "UNAVAILABLE"
+             "Font Size" 15
+             "Horizontal Alignment" Right
+             Color 0.86 0.75 0.55 1
+             FontProperties FontProperties "{A910000000000007}" {
+              Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+             }
+            }
+            HorizontalLayoutWidgetClass "{A910000000000008}" {
+             Name "PopulationCounts"
+             Slot LayoutSlot "{A910000000000009}" {
+              HorizontalAlign 3
+             }
+             {
+              TextWidgetClass "{A91000000000000A}" {
+               Name "HumanCount"
+               Slot LayoutSlot "{A91000000000000B}" {
+                SizeMode Fill
+               }
+               Text "HUMANS 0"
+               "Font Size" 14
+               Color 0.88 0.89 0.87 1
+               FontProperties FontProperties "{A91000000000000C}" {
+                Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+               }
+              }
+              TextWidgetClass "{A91000000000000D}" {
+               Name "BotCount"
+               Slot LayoutSlot "{A91000000000000E}" {
+                SizeMode Fill
+               }
+               Text "BOTS 0"
+               "Font Size" 14
+               Color 0.78 0.8 0.8 1
+               FontProperties FontProperties "{A91000000000000F}" {
+                Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+               }
+              }
+              TextWidgetClass "{A910000000000010}" {
+               Name "TotalCount"
+               Slot LayoutSlot "{A910000000000011}" {
+                SizeMode Fill
+               }
+               Text "TOTAL 0"
+               "Font Size" 14
+               Color 0.88 0.89 0.87 1
+               FontProperties FontProperties "{A910000000000012}" {
+                Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+               }
+              }
+              TextWidgetClass "{A910000000000013}" {
+               Name "MaxCount"
+               Slot LayoutSlot "{A910000000000014}" {
+                SizeMode Fill
+               }
+               Text "MAX 0"
+               "Font Size" 14
+               "Horizontal Alignment" Right
+               Color 0.78 0.8 0.8 1
+               FontProperties FontProperties "{A910000000000015}" {
+                Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+      ImageWidgetClass "{A920000000000001}" {
+       Name "UnavailableOverlay"
+       "Ignore Cursor" 1
+       Slot OverlayWidgetSlot "{A920000000000002}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+       }
+       Color 0.16 0.17 0.18 0.42
+      }
+     }
+    }
+   }
+  }
+ }
+}

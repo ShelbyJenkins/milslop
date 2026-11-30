@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{50BF6AAEB99FC781}tools"
+ Configurations {
+  FolderResourceClass PC {
+   Present 0
+  }
+  FolderResourceClass HEADLESS : PC {}
+ }
+}

@@ -1,0 +1,623 @@
+NS_OceanTestWorld world {
+ boundMins -100 -25 -100
+ boundMaxs 2750 100 9400
+ blockSize 256 512 256
+ SkyPreset "{621C7F2EC2763297}Terrains/Common/Sky/Atmosphere/Atmosphere.emat"
+ PlanetPreset {
+  "{C8DD10DC67D45E10}Terrains/Common/Sky/Planets/Stars_01.emat"
+  "{7037BF6589EEFD5D}Terrains/Common/Sky/Planets/Sun_01.emat"
+  "{63C716F4064F5D43}Terrains/Common/Sky/Planets/Moon_01.emat"
+ }
+ CloudsRenderer SkyVolCloudsRenderer
+ CloudsPreset "{D3683C927920C51D}Terrains/Common/Sky/Clouds/Clouds_Volumetric.emat"
+ OceanMaterial "{40157D1F126E4781}Materials/SeaStates/NS_SeaState2_Surface.emat"
+ OceanSimulation "{95C4E4F08E9D4472}Materials/SeaStates/NS_SeaState2_Simulation.emat"
+ LensFlaresConfig "{92489E4CCCB3D82F}Configs/LensFlares/LensFlares.conf"
+}
+GenericTerrainEntity WarmupGround : "{221ABC927C672E4E}Prefabs/World/DefaultWorld/GenericTerrain_Default.et" {
+ coords 650 3 7200
+}
+GenericWorldPPEffect CBM_OceanPostprocess {
+ Priority 0
+ Profile 4
+ {
+  $grp GenericWorldPPEffect {
+   SSDO {
+    Priority 14
+    Profile 3
+   }
+   UnderWater {
+    Priority 3
+    Profile 5
+   }
+   GodRays {
+    Priority 2
+    Profile 1
+   }
+   HBAO {
+    Priority 15
+    Profile 0
+   }
+   RainEffect {
+    Priority 4
+    Profile 7
+    Material "{FA4DE95A7276143D}Common/Postprocess/rain.emat"
+   }
+   PPAA {
+    Priority 17
+    Profile 6
+   }
+   HeightmapAO {
+    Priority 1
+    Material "{A71F44A2FFA0FEA7}Common/Postprocess/HeightmapAO.emat"
+   }
+   HDR {
+    Priority 16
+    Profile 2
+   }
+   PP_Noise {
+    Priority 19
+    Material "{BA5DE2A5962C178C}Common/Postprocess/NightNoise.emat"
+   }
+  }
+ }
+}
+SCR_AIWorld CBM_OceanAIWorld : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" {
+ coords 1300 1 7500
+}
+ChimeraSunAndMoon CBM_OceanSunMoon : "{433C5D70D3FAC026}Prefabs/Terrain/MainLighting.et" {
+ coords 1300 1 7500
+}
+SCR_CameraManager CBM_OceanCameraManager {
+ coords 1300 1 7500
+ DefaultCamName "PlayerCamera"
+}
+MS_FactionConfiguratorEntity Teams : "{22AF48F19B874E48}Prefabs/Authoring/Teams/MS_ScenarioTeams.et" {
+}
+TimeAndWeatherManagerEntity Weather : "{A3BAF78F6F03315B}Prefabs/World/Game/TimeAndWeatherManager.et" {
+ coords 1300 1 7500
+ WeatherStateMachine "{2E41531CE3CD71D2}Configs/Weather/MS_ScenarioWeatherStates.conf"
+ "Initial Day Time" 12
+ "Internal variant transition" 0
+ "Internal subvariant 0" 0
+ "Internal subvariant 1" 0
+}
+MS_ArenaEntityClosed WaterNavigationArena {
+ components {
+  RV_ZoneConfigurationComponent "{6D553E0FC8394E47}" {
+   m_sZoneId "water-navigation"
+  }
+  Hierarchy "{A5706F1A0D304141}" {
+  }
+ }
+ coords 1300 0 7500
+ Points {
+  ShapePoint "{310E068B4C274F7D}" {
+   Position -480 0 -400
+  }
+  ShapePoint "{80F5CC44934B4A63}" {
+   Position 1280 0 -400
+  }
+  ShapePoint "{6ACE2D1D565DD079}" {
+   Position 1280 0 1600
+  }
+  ShapePoint "{6ACE2D1D52598383}" {
+   Position 1100 0 1760
+  }
+  ShapePoint "{B52B20BE0D974C1A}" {
+   Position -240 0 1760
+  }
+  ShapePoint "{C170F99629124350}" {
+   Position -480 0 1520
+  }
+ }
+ IsClosed 1
+ m_sDisplayName "Water Navigation Test"
+ {
+  MS_RaceMatchupEntity WaterNavigationRace {
+   components {
+    Hierarchy "{9AD59F02BF974BCB}" {
+    }
+   }
+   m_sMatchupId "water-navigation-race"
+   m_eActivation ENABLED
+   m_iTimeLimitSeconds 900
+   m_Sea MS_MatchSeaSpec "{152838B923AE4694}" {
+    m_eBehavior "Authored static condition"
+    m_iInitialState 0
+   }
+   m_iFinishWaitSeconds 10
+   {
+    MS_RaceTrackEntity WaterNavigationTrack : "{7CA515E1E66190DF}Prefabs/Authoring/MS_RaceTrack.et" {
+     components {
+      VDEP_SpawnArenaConfigurationComponent "{1CE4F5A02EC24B21}" {
+       m_sArenaKey "ms_pads:water-navigation-race"
+      }
+     }
+     {
+      PolylineShapeEntity Course {
+       components {
+        Hierarchy "{929B70425992448D}" {
+        }
+       }
+       Points {
+        ShapePoint "{8DF8C92B91144827}" {
+         Position 0 0 0
+        }
+        ShapePoint "{0C9BA159D62A439E}" {
+         Position 33.103 0 217.013
+        }
+        ShapePoint "{6ACE2D1D43D423CB}" {
+         Position 224.316 0 376.341
+        }
+        ShapePoint "{6ACE2D1D40BAEC5A}" {
+         Position 708.427 0 641.785
+        }
+        ShapePoint "{D9C0BC72273C4909}" {
+         Position 900 0 760
+        }
+        ShapePoint "{005D9C3D585043E6}" {
+         Position 1040 0 940
+        }
+        ShapePoint "{FB990302A1FF4319}" {
+         Position 900 0 1110
+        }
+        ShapePoint "{0059AB6E92BA4C13}" {
+         Position 1100 0 1280
+        }
+        ShapePoint "{4B763767DA46483F}" {
+         Position 960 0 1450
+        }
+        ShapePoint "{C8085C732ED141AA}" {
+         Position 700 0 1560
+        }
+        ShapePoint "{F94ABC2EEE144ED5}" {
+         Position 500 0 1570
+        }
+        ShapePoint "{C7473E99DA3F48A1}" {
+         Position 400 0 1510
+        }
+        ShapePoint "{356946BFBB4C4B52}" {
+         Position 380 0 1400
+        }
+        ShapePoint "{2032B12C89E64C5A}" {
+         Position 470 0 1340
+        }
+        ShapePoint "{A543447CED6A40BB}" {
+         Position 680 0 1360
+        }
+        ShapePoint "{A9173BBCFE224536}" {
+         Position 750 0 1210
+        }
+        ShapePoint "{52A5C353DD4249ED}" {
+         Position 610 0 1100
+        }
+        ShapePoint "{F84FA83335AA45B9}" {
+         Position 430 0 1150
+        }
+        ShapePoint "{C9AFE49DB73A4B37}" {
+         Position 240 0 990
+        }
+        ShapePoint "{8F99C1A38B36465A}" {
+         Position 170 0 760
+        }
+        ShapePoint "{A34035B616164877}" {
+         Position -60 0 580
+        }
+        ShapePoint "{68A680E35F2D4C6D}" {
+         Position -220 0 390
+        }
+        ShapePoint "{CF643E49A8724E3B}" {
+         Position -260 0 190
+        }
+        ShapePoint "{A848891E72084A18}" {
+         Position -260 0 -250
+        }
+       }
+       IsClosed 0
+       LineColor 60 200 255 255
+      }
+      MS_RaceNavigationGroupEntity Navigation : "{4E0D9763A5F74099}Prefabs/Authoring/MS_RaceNavigationGroup.et" {
+       {
+        MS_RaceWaterNavigationEntity DirectOrder : "{4E2AB71C9D3F4086}Prefabs/Authoring/MS_RaceWaterNavigation.et" {
+         coords 30.338 0 198.882
+         {
+          MP_VehicleRouteEntity Sequence {
+           ID "A7DB955117664813"
+           components {
+            CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+             m_eNavigation DIRECT
+             m_fDefaultThrottlePercent 50
+            }
+           }
+           coords -30.338 0 -198.882
+           {
+            MP_RouteWaypointEntity Destination {
+             ID "67A45B9318CF402E"
+             coords 30.338 0 198.882
+             m_iOrder 0
+            }
+           }
+          }
+         }
+        }
+        MS_RaceWaterNavigationEntity CBMOrder : "{4E2AB71C9D3F4086}Prefabs/Authoring/MS_RaceWaterNavigation.et" {
+         coords 415.764 0 481.314
+         {
+          MP_VehicleRouteEntity Sequence {
+           ID "A7DB955117664813"
+           components {
+            CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+             m_eNavigation CBM
+             m_fDefaultThrottlePercent 50
+            }
+           }
+           coords -385.426 0 -282.432
+           {
+            MP_RouteWaypointEntity Turn1 : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+             coords 2.765 0 18.131
+             m_iOrder 0
+            }
+            MP_RouteWaypointEntity Turn2 : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+             coords 193.978 0 177.459
+             m_iOrder 1
+            }
+            MP_RouteWaypointEntity Destination {
+             ID "67A45B9318CF402E"
+             coords 385.426 0 282.432
+             m_iOrder 2
+            }
+           }
+          }
+         }
+        }
+        MS_RaceWaterNavigationEntity DirectOutbound : "{4E2AB71C9D3F4086}Prefabs/Authoring/MS_RaceWaterNavigation.et" {
+         coords 900 0 760
+         {
+          MP_VehicleRouteEntity Sequence {
+           ID "A7DB955117664813"
+           components {
+            CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+             m_eNavigation DIRECT
+             m_fDefaultThrottlePercent 50
+            }
+           }
+           coords -484.236 0 -278.686
+           {
+            MP_RouteWaypointEntity Turn1 : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+             coords 292.663 0 160.471
+             m_iOrder 0
+            }
+            MP_RouteWaypointEntity Destination {
+             ID "67A45B9318CF402E"
+             coords 484.236 0 278.686
+             m_iOrder 1
+            }
+           }
+          }
+         }
+        }
+        MS_RaceWaterNavigationEntity CBMSlalom : "{4E2AB71C9D3F4086}Prefabs/Authoring/MS_RaceWaterNavigation.et" {
+         coords 960 0 1450
+         {
+          MP_VehicleRouteEntity Sequence {
+           ID "A7DB955117664813"
+           components {
+            CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+             m_eNavigation CBM
+             m_fDefaultThrottlePercent 50
+            }
+           }
+           coords -60 0 -690
+           {
+            MP_RouteWaypointEntity Turn1 : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+             coords 140 0 180
+             m_iOrder 0
+            }
+            MP_RouteWaypointEntity Turn2 : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+             coords 0 0 350
+             m_iOrder 1
+            }
+            MP_RouteWaypointEntity Turn3 : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+             coords 200 0 520
+             m_iOrder 2
+            }
+            MP_RouteWaypointEntity Destination {
+             ID "67A45B9318CF402E"
+             coords 60 0 690
+             m_iOrder 3
+            }
+           }
+          }
+         }
+        }
+        MS_RaceWaterNavigationEntity DirectSweep : "{4E2AB71C9D3F4086}Prefabs/Authoring/MS_RaceWaterNavigation.et" {
+         coords 500 0 1570
+         {
+          MP_VehicleRouteEntity Sequence {
+           ID "A7DB955117664813"
+           components {
+            CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+             m_eNavigation DIRECT
+             m_fDefaultThrottlePercent 50
+            }
+           }
+           coords 460 0 -120
+           {
+            MP_RouteWaypointEntity Turn1 : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+             coords -260 0 110
+             m_iOrder 0
+            }
+            MP_RouteWaypointEntity Destination {
+             ID "67A45B9318CF402E"
+             coords -460 0 120
+             m_iOrder 1
+            }
+           }
+          }
+         }
+        }
+        MS_RaceWaterNavigationEntity CBMHairpin : "{4E2AB71C9D3F4086}Prefabs/Authoring/MS_RaceWaterNavigation.et" {
+         coords 680 0 1360
+         {
+          MP_VehicleRouteEntity Sequence {
+           ID "A7DB955117664813"
+           components {
+            CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+             m_eNavigation CBM
+             m_fDefaultThrottlePercent 50
+            }
+           }
+           coords -180 0 210
+           {
+            MP_RouteWaypointEntity Turn1 : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+             coords -100 0 -60
+             m_iOrder 0
+            }
+            MP_RouteWaypointEntity Turn2 : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+             coords -120 0 -170
+             m_iOrder 1
+            }
+            MP_RouteWaypointEntity Turn3 : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+             coords -30 0 -230
+             m_iOrder 2
+            }
+            MP_RouteWaypointEntity Destination {
+             ID "67A45B9318CF402E"
+             coords 180 0 -210
+             m_iOrder 3
+            }
+           }
+          }
+         }
+        }
+        MS_RaceWaterNavigationEntity DirectSlalom : "{4E2AB71C9D3F4086}Prefabs/Authoring/MS_RaceWaterNavigation.et" {
+         coords 240 0 990
+         {
+          MP_VehicleRouteEntity Sequence {
+           ID "A7DB955117664813"
+           components {
+            CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+             m_eNavigation DIRECT
+             m_fDefaultThrottlePercent 50
+            }
+           }
+           coords 440 0 370
+           {
+            MP_RouteWaypointEntity Turn1 : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+             coords 70 0 -150
+             m_iOrder 0
+            }
+            MP_RouteWaypointEntity Turn2 : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+             coords -70 0 -260
+             m_iOrder 1
+            }
+            MP_RouteWaypointEntity Turn3 : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+             coords -250 0 -210
+             m_iOrder 2
+            }
+            MP_RouteWaypointEntity Destination {
+             ID "67A45B9318CF402E"
+             coords -440 0 -370
+             m_iOrder 3
+            }
+           }
+          }
+         }
+        }
+        MS_RaceWaterNavigationEntity CBMReturn : "{4E2AB71C9D3F4086}Prefabs/Authoring/MS_RaceWaterNavigation.et" {
+         coords -220 0 390
+         {
+          MP_VehicleRouteEntity Sequence {
+           ID "A7DB955117664813"
+           components {
+            CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+             m_eNavigation CBM
+             m_fDefaultThrottlePercent 50
+            }
+           }
+           coords 460 0 600
+           {
+            MP_RouteWaypointEntity Turn1 : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+             coords -70 0 -230
+             m_iOrder 0
+            }
+            MP_RouteWaypointEntity Turn2 : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+             coords -300 0 -410
+             m_iOrder 1
+            }
+            MP_RouteWaypointEntity Destination {
+             ID "67A45B9318CF402E"
+             coords -460 0 -600
+             m_iOrder 2
+            }
+           }
+          }
+         }
+        }
+        MS_RaceWaterNavigationEntity DirectFinish : "{4E2AB71C9D3F4086}Prefabs/Authoring/MS_RaceWaterNavigation.et" {
+         coords -260 0 -250
+         {
+          MP_VehicleRouteEntity Sequence {
+           ID "A7DB955117664813"
+           components {
+            CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+             m_eNavigation DIRECT
+             m_fDefaultThrottlePercent 50
+            }
+           }
+           coords 40 0 640
+           {
+            MP_RouteWaypointEntity Turn1 : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
+             coords -40 0 -200
+             m_iOrder 0
+            }
+            MP_RouteWaypointEntity Destination {
+             ID "67A45B9318CF402E"
+             coords -40 0 -640
+             m_iOrder 1
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+      MS_RaceRespawnPadsEntity Start : "{7379513A68104D50}Prefabs/Authoring/MS_RaceRespawnPads.et" {
+       {
+        MP_WaterSpawnAreaEntity StartSpawns : "{220038D7BE704261}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Water.et" {
+         coords 0 0 -20
+         m_bEnabled 1
+         m_sPadKey "water-navigation-start"
+         m_rVehiclePrefab "{ADE1A1DE0000080E}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_Randomized.et"
+         {
+          MS_RaceSpawnConnectorEntity StartConnector {
+           components {
+            Hierarchy "{4892592C3F1A43ED}" {
+            }
+           }
+           coords 0 0 20
+          }
+          MP_VehicleSpawnPolygonEntity SpawnArea {
+           components {
+            Hierarchy "{7ED93AF18C02434C}" {
+            }
+           }
+           Points {
+            ShapePoint "{AE75BEB5E2AC40EB}" {
+             Position -30 0 -10
+            }
+            ShapePoint "{1182155C74F942BF}" {
+             Position 30 0 -10
+            }
+            ShapePoint "{681A09AC443B41F3}" {
+             Position 30 0 10
+            }
+            ShapePoint "{BF65E10446E04D41}" {
+             Position -30 0 10
+            }
+           }
+           IsClosed 1
+          }
+         }
+        }
+       }
+      }
+      MS_RaceCheckpointEntity Finish : "{EDCE945655CF46F3}Prefabs/Authoring/MS_RaceCheckpoint.et" {
+       coords -260 0 -150
+       angles 0 180 0
+       m_eType FINISH
+      }
+     }
+    }
+    MS_MatchupTeamEntity Racers : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
+     m_rTeamPrefab "{AFA1000000000002}Prefabs/Teams/MS_Team_FreeForAll.et"
+     m_fPlayerRatio 1
+     m_iReplacementBotCount 2
+     m_iBotBackfillLimit 2
+     m_eSpawnMode RANDOM_IN_ARENA
+     m_rMenCharacterPrefab "{38E7162B47A0398D}Prefabs/Characters/MilSlop/MS_MilSlop_Combat_Men.et"
+     m_rWomenCharacterPrefab "{93EC3CCD53B857E6}Prefabs/Characters/MilSlop/MS_MilSlop_Combat_Women.et"
+    }
+   }
+  }
+  RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
+  }
+ }
+}
+MS_ScenarioWorldRootEntity MilSlop {
+ components {
+  Hierarchy "{E72E471BC66841AB}" {
+  }
+ }
+ m_sWorldId "water-navigation"
+ m_iMaximumPlayers 4
+ m_iWarmupSeconds 0
+ m_iCompleteDurationMs 5000
+ m_eScenarioReloadPolicy Disabled
+ m_eGlobalTimeBehavior "Fixed time"
+ m_eGlobalWeatherBehavior "Fixed state"
+ {
+  MS_WarmUpAreasGroupEntity WarmUpAreas {
+   components {
+    Hierarchy "{0DB48FB8533C476D}" {
+    }
+   }
+   {
+    MS_WarmUpAreaDefEntity WarmUp {
+     components {
+      Hierarchy "{2B48E57782C04896}" {
+      }
+     }
+     coords 750 3 7300
+     Points {
+      ShapePoint "{CC8F139E3AFC4ED1}" {
+       Position -10 0 -10
+      }
+      ShapePoint "{29D23B6DD1354DDA}" {
+       Position 10 0 -10
+      }
+      ShapePoint "{046F5A02A0CD452C}" {
+       Position 10 0 10
+      }
+      ShapePoint "{B6F7169BFDCE4ABA}" {
+       Position -10 0 10
+      }
+     }
+     IsClosed 1
+     m_iWarmupAreaId 1
+    }
+   }
+  }
+ }
+}
+GameEnvironmentProbeEntity CBM_OceanEnvironment {
+ coords 1300 5 7500
+ Type "Global placed"
+ Rendering 0x3f 0
+ ReflectionColor 1 1 1 1
+ DiffuseColor 1 1 1 1
+ TopColorEV 0.5
+ TopAngleMax 8
+ TopAngleMin 0
+ TopAngleLerp 0.25
+ BottomColorEV -0.5
+ BottomColor 1 1 1 1
+ BottomAngleMax -5
+ BottomAngleMin 0
+}
+MS_RuntimeRootEntity MS_Runtime : "{CF4B5782B55C4619}Prefabs/Runtime/MS_ScenarioEnvironmentRuntime.et" {
+ {
+  SCR_BaseGameMode MS_GameMode : "{9B1F29B28D808E81}Prefabs/GameModes/GameMode_MilSlop_EveronModes.et" {
+   components {
+    AL_RuntimeConfigComponent "{A1C0F19D4B7E2358}" {
+     m_bLoadProfileConfig 0
+     m_bWriteDefaultConfig 0
+    }
+    OPZO_BodyIdentityComponent "{14335B798AF9452F}" {
+     UseProfileSettingsOverride 0
+    }
+   }
+  }
+ }
+}

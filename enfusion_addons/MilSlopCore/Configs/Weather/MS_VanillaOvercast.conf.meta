@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{216F4BEB17304212}Configs/Weather/MS_VanillaOvercast.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

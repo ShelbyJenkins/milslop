@@ -1,0 +1,9 @@
+MS_RaceNavigationEntity {
+ components {
+  Hierarchy "{A96D43906E0F4894}" {
+  }
+ }
+ m_eDirectControl THROTTLE
+ m_fDirectSpeedKmh 20
+ m_fDirectThrottlePercent 100
+}

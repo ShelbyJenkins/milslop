@@ -1,0 +1,29 @@
+GenericEntity {
+ components {
+  CBM_DeckTestComponent "{CBDF000000000001}" {
+   m_aConcurrentScenarios {}
+  }
+  CBM_DeckManeuverComponent "{ADE1A1DE5EA00086}" {
+   m_eManeuver 0
+   m_fBaselineSeconds 5
+   m_fCaptainSeconds 10
+   m_fCaptainRudder -1
+   m_fRecoverySeconds 10
+   m_fMinimumFullSpeed 9
+   m_fPlateauSeconds 5
+   m_fPlateauSpread 0.1
+   m_fTurnDegrees 90
+   m_fTimeoutSeconds 180
+   m_iSeaState 0
+   m_fSeaSeconds 120
+   m_fSeaTransitionSeconds 20
+  }
+  CBM_DeckViewRecorderComponent "{ADE1A1DE5EA00060}" {
+   m_iActorPlayerId 1
+   m_iRequiredPlayers 0
+   m_bFreezeClient 0
+   m_fFreezeAfterSeconds 10
+   m_iFreezeMilliseconds 1100
+  }
+ }
+}

@@ -1,0 +1,325 @@
+Vehicle ACS_NeutralCruise : "{AB120CC126AAB2D5}Prefabs/Vehicles/Cessna172/ACS_Cessna172.et" {
+ coords 520 914.4 32
+ components {
+  ACS_CessnaCruiseTrial "{69C2FC0448DF39FF}" {
+   m_fWindScale 0
+  }
+ }
+}
+Vehicle ACS_RollStep : "{AB120CC126AAB2D5}Prefabs/Vehicles/Cessna172/ACS_Cessna172.et" {
+ coords 444 888 32
+ components {
+  ACS_CessnaFlightModel "{69C2FC0448DF39FF}" {
+   m_fWindScale 0
+  }
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaRollStepTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 114
+    }
+   }
+  }
+ }
+}
+GenericEntity ACS_LandingStrip {
+ coords 740 110 410
+ components {
+  RigidBody "{75139CB25AE310A1}" {
+   Static 1
+   ModelGeometry 0
+   Geometries {
+    PhysicsBoxGeometry Runway {
+     Offset 0 -0.15 0
+     Extents 180 0.3 810
+     LayerPreset "Terrain"
+     SurfaceProperties "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+    }
+   }
+  }
+ }
+}
+GenericEntity ACS_TestDeck {
+ coords 880 110 430
+ components {
+  RigidBody "{75139CB25AE310A2}" {
+   Static 1
+   ModelGeometry 0
+   Geometries {
+    PhysicsBoxGeometry Runway {
+     Offset 0 -0.15 0
+     Extents 20.8 0.3 165.874
+     LayerPreset "Terrain"
+     SurfaceProperties "{4D354EFA1F2688D2}Common/Materials/Game/asphalt_roof.gamemat"
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_FasterLanding : "{C82120E97BA9281D}Worlds/Testing/ACS_CessnaHandling/ACS_LandingAirframe.et" {
+ coords 740 132 32
+ components {
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaLandingTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 53.1
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_ShortLanding : "{C82120E97BA9281D}Worlds/Testing/ACS_CessnaHandling/ACS_LandingAirframe.et" {
+ coords 800 132 32
+}
+Vehicle ACS_DeckLanding : "{C82120E97BA9281D}Worlds/Testing/ACS_CessnaHandling/ACS_LandingAirframe.et" {
+ coords 880 132 32
+ components {
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaLandingTrial "{69DAE4197B8A375C}" {
+     m_sSurface "ACS_TestDeck"
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_HalfBrakeLanding : "{C82120E97BA9281D}Worlds/Testing/ACS_CessnaHandling/ACS_LandingAirframe.et" {
+ coords 680 132 32
+ components {
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaLandingTrial "{69DAE4197B8A375C}" {
+     m_fBrakePressure 0.5
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_Dive65 : "{4BD072A2B2864610}Worlds/Testing/ACS_CessnaHandling/ACS_HandlingAirframe.et" {
+ coords 64 300 32
+ components {
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaHandlingTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 65
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_Dive85 : "{4BD072A2B2864610}Worlds/Testing/ACS_CessnaHandling/ACS_HandlingAirframe.et" {
+ coords 100 300 32
+ components {
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaHandlingTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 85
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_Dive100 : "{4BD072A2B2864610}Worlds/Testing/ACS_CessnaHandling/ACS_HandlingAirframe.et" {
+ coords 136 300 32
+}
+Vehicle ACS_Dive125 : "{4BD072A2B2864610}Worlds/Testing/ACS_CessnaHandling/ACS_HandlingAirframe.et" {
+ coords 172 300 32
+ components {
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaHandlingTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 125
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_Powered125 : "{4BD072A2B2864610}Worlds/Testing/ACS_CessnaHandling/ACS_HandlingAirframe.et" {
+ coords 208 300 32
+ components {
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaHandlingTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 125
+     m_bFullPower 1
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_LiftTrial : "{4BD072A2B2864610}Worlds/Testing/ACS_CessnaHandling/ACS_HandlingAirframe.et" {
+ coords 28 35 32
+ components {
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaLiftTrial "{69DAE4197B8A375C}" {
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_LevelSpeed : "{4BD072A2B2864610}Worlds/Testing/ACS_CessnaHandling/ACS_HandlingAirframe.et" {
+ coords 244 300 32
+ components {
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaLevelTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 142
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_TakeoffPowerSpeed : "{4BD072A2B2864610}Worlds/Testing/ACS_CessnaHandling/ACS_HandlingAirframe.et" {
+ coords 232 400 32
+ components {
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaLevelTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 146
+     m_bFullPower 1
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_LevelSpeed8000 : "{AB120CC126AAB2D5}Prefabs/Vehicles/Cessna172/ACS_Cessna172.et" {
+ coords 208 2438 32
+ components {
+  ACS_CessnaFlightModel "{69C2FC0448DF39FF}" {
+   m_fWindScale 0
+  }
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaLevelTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 148
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_DisplayLoop : "{4BD072A2B2864610}Worlds/Testing/ACS_CessnaHandling/ACS_HandlingAirframe.et" {
+ coords 100 500 32
+ components {
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaHandlingTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 130
+     m_bFullPower 1
+     m_fLoopLoadG 3.6
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_LandingFlaps : "{4BD072A2B2864610}Worlds/Testing/ACS_CessnaHandling/ACS_HandlingAirframe.et" {
+ coords 8 35 32
+ components {
+  C172_FlapsController "{69CAEE39036640D6}" {
+   m_iInitialFlapTarget 1
+  }
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaLiftTrial "{69DAE4197B8A375C}" {
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_ClimbSeaLevel : "{4BD072A2B2864610}Worlds/Testing/ACS_CessnaHandling/ACS_HandlingAirframe.et" {
+ coords 280 300 32
+ components {
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaClimbTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 73.2
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_Climb4000 : "{AB120CC126AAB2D5}Prefabs/Vehicles/Cessna172/ACS_Cessna172.et" {
+ coords 424 982 32
+ components {
+  ACS_CessnaFlightModel "{69C2FC0448DF39FF}" {
+   m_fWindScale 0
+  }
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaClimbTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 76.8
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_Climb8000 : "{AB120CC126AAB2D5}Prefabs/Vehicles/Cessna172/ACS_Cessna172.et" {
+ coords 316 2216 32
+ components {
+  ACS_CessnaFlightModel "{69C2FC0448DF39FF}" {
+   m_fWindScale 0
+  }
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaClimbTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 80.8
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_AileronTurns : "{4BD072A2B2864610}Worlds/Testing/ACS_CessnaHandling/ACS_HandlingAirframe.et" {
+ coords 380 500 32
+ components {
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaTurnTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 90
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_CoordinatedTurns : "{4BD072A2B2864610}Worlds/Testing/ACS_CessnaHandling/ACS_HandlingAirframe.et" {
+ coords 380 600 32
+ components {
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaTurnTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 90
+     m_bCoordinate 1
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_TakeoffPower12500 : "{AB120CC126AAB2D5}Prefabs/Vehicles/Cessna172/ACS_Cessna172.et" {
+ coords 168 3810 32
+ components {
+  ACS_CessnaFlightModel "{69C2FC0448DF39FF}" {
+   m_fWindScale 0
+  }
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaLevelTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 155
+     m_bFullPower 1
+    }
+   }
+  }
+ }
+}
+Vehicle ACS_Continuous15000 : "{AB120CC126AAB2D5}Prefabs/Vehicles/Cessna172/ACS_Cessna172.et" {
+ coords 244 4572 32
+ components {
+  ACS_CessnaFlightModel "{69C2FC0448DF39FF}" {
+   m_fWindScale 0
+  }
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    ACS_CessnaLevelTrial "{69DAE4197B8A375C}" {
+     m_fEntryKnots 152.5
+    }
+   }
+  }
+ }
+}

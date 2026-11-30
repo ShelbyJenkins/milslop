@@ -458,8 +458,6 @@ class CBM_ShipPlaybackComponent : ScriptComponent
 			ship.WritePose(ship.GetOwner());
 			ship.m_bAwaitingPose = false;
 			changed = true;
-			if (ship.m_bClockRecovering)
-				Print("CBM_PLAYBACK event=pose_recovered", LogLevel.DEBUG);
 		}
 		return changed;
 	}
@@ -541,7 +539,6 @@ class CBM_ShipPlaybackComponent : ScriptComponent
 			m_bClockRecovering = false;
 			if (m_fPlayedSeconds < WARMUP_SECONDS)
 				m_fLag = lag;
-			Print(string.Format("CBM_PLAYBACK event=clock_recovered ship=%1 difference_ms=%2", GetOwner().GetName(), (moment - m_fNextMoment).ToString(-1, 1)), LogLevel.DEBUG);
 		}
 
 		m_bLagKnown = true;

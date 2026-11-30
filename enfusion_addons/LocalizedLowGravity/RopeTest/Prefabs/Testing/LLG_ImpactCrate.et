@@ -1,0 +1,13 @@
+GenericEntity : "{7C390ADF827D4CC5}Prefabs/Testing/LLG_DynamicCrate.et" {
+ ID "F8017C52D96EA340"
+ components {
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   Mass 3000
+  }
+  NwkPhysicsMovementComponent "{6C9DB325A14078EF}" {}
+  LLG_GravityBodyComponent "{9326EF5B08AD741C}" {}
+  LLG_MooringBodyComponent "{BF27D98C3016A45E}" {}
+  LLG_RopeImpulseRelayComponent "{ED75A2C38F4091B6}" {}
+  LLG_ImpactContactProbeComponent "{0D7A164B830C2F95}" {}
+ }
+}

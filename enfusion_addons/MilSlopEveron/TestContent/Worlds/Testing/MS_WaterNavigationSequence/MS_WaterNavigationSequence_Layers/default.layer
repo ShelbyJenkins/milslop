@@ -1,0 +1,76 @@
+GenericEntity WaterNavigationTest {
+ components {
+  MS_WaterNavigationTestComponent "{CF02D422BE324EE3}" {}
+ }
+ coords 1300 0 7500
+}
+GenericEntity CalmSea : "{AD4A0FB939D24211}Prefabs/NS_SeaState_Independent.et" {
+ components {
+  NS_SeaStateComponent "{BEC5F7E68B454518}" {
+   m_iInitialCode 0
+  }
+ }
+ coords 1300 0 7500
+}
+Vehicle BoatA : "{ADE1A1DE0000080E}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_Randomized.et" {
+ coords 1300 0 7500
+ angles 0 -10 0
+}
+Vehicle BoatB : "{ADE1A1DE0000080E}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_Randomized.et" {
+ coords 1310 0 7500
+ angles 0 -10 0
+}
+MS_RaceWaterNavigationEntity DirectOrder : "{4E2AB71C9D3F4086}Prefabs/Authoring/MS_RaceWaterNavigation.et" {
+ coords 1300 0 7700
+ {
+  MP_VehicleRouteEntity Sequence {
+   ID "A7DB955117664813"
+   components {
+    CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+     m_fDepartureTime 2
+     m_fDefaultThrottlePercent 50
+     m_aEvents {
+      MS_WaterNavigationTestEvent "{F330FB29FA2E4E7B}" {
+       m_fStartTime 3
+      }
+     }
+    }
+   }
+   coords 0 0 -200
+   {
+    MP_RouteWaypointEntity Destination {
+     ID "67A45B9318CF402E"
+     coords 0 0 200
+    }
+   }
+  }
+ }
+}
+MS_RaceWaterNavigationEntity CBMOrder : "{4E2AB71C9D3F4086}Prefabs/Authoring/MS_RaceWaterNavigation.et" {
+ coords 1300 0 7700
+ {
+  MP_VehicleRouteEntity Sequence {
+   ID "A7DB955117664813"
+   components {
+    CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+     m_eNavigation CBM
+     m_fDepartureTime 2
+     m_fDefaultThrottlePercent 50
+     m_fStopTime 8
+     m_aEvents {
+      MS_WaterNavigationTestEvent "{08E3AB18B848442B}" {
+       m_fStartTime 3
+      }
+     }
+    }
+   }
+   coords 0 0 -200
+   {
+    MP_RouteWaypointEntity Destination {
+     ID "67A45B9318CF402E"
+     coords 0 0 200
+    }
+   }
+  }
+ }
+}

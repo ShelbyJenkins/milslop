@@ -1,0 +1,818 @@
+{
+  "boat": "Montique",
+  "addon": "Montique",
+  "prefab": "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et",
+  "collision": {
+    "note": "../Montique/tools/build_collision.py builds the collision model, not build_collision_scene.py. hull_collider is UTM_shell, the FireGeo outer hull skin from keel to bulwark top; it has no deck, so deck heights come from UTM_hull. The keel segments are the z ranges of the three UCX_keel convexes, whose tops are at keel_top_y. The hull is modelled level.",
+    "model": "Montique_Collision",
+    "hull_collider": "UTM_shell",
+    "level_slope": 0.0,
+    "level_pivot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "keel_top_y": 0.45,
+    "keel_segments": [
+      {
+        "name": "keel_aft",
+        "z_min": -6.873,
+        "z_max": -2.113
+      },
+      {
+        "name": "keel_mid",
+        "z_min": -2.113,
+        "z_max": 2.301
+      },
+      {
+        "name": "keel_bow",
+        "z_min": 2.301,
+        "z_max": 5.81
+      }
+    ]
+  },
+  "water_erase": {
+    "note": "Settings of tools/build_water_erase.py for the enclosed engine space, lower cabin and wheelhouse, in the model's metres: levels and lid are Enfusion y, stations Enfusion z. The model is the live hull's LOD0 and the skin is its outer hull, decks and deckhouse exterior, not the lining or fittings inside. from_centreline finds each ring from the centreline outward, so the tyres hung outside the hull are never met, and steps it in under the side decks to the wheelhouse and trunk walls. The first station, the aft cap, is just inside the wheelhouse's aft wall, so the open aft work deck, which takes water, stays outside; the last is the forward end of the companionway well. The lid is 1.56 m above the 20 t waterline and below the side windows (1.76), the hatch leaves (1.819) and the lower cabin ceiling (1.845): it covers a 39-degree roll at the lower cabin's sides and a 12-degree pitch at its forward end. survey_top is below the lowest porthole (1.558). The openings are the aft door, the windshield and the companionway hatch, which the door, the window panes and the hatch close in game.",
+    "guid": "ADE1A1DE00006300",
+    "common_id": "ADE1A1DE00006301",
+    "material": "{ADE1A1DE00000016}Assets/Vehicles/Boats/Core/CBM_WaterErase.emat",
+    "mesh": "Montique_LOD0",
+    "output": "Assets/Vehicles/Boats/Montique/Montique_WaterErase.fbx",
+    "skin_materials": [
+      "Montique_Paint01",
+      "Montique_Paint02",
+      "Montique_Clan",
+      "Montique_DeckWood",
+      "Montique_AftDeck",
+      "Montique_CabinPaint"
+    ],
+    "inset": 0.012,
+    "chine_rise": 0.02,
+    "from_centreline": true,
+    "aft_cap": "station",
+    "levels": [
+      -0.8,
+      -0.7,
+      -0.6,
+      -0.5,
+      -0.4,
+      -0.3,
+      -0.2,
+      -0.1,
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.75
+    ],
+    "lid": 1.8,
+    "stations": [
+      -1.84,
+      -1.6,
+      -1.3,
+      -1.0,
+      -0.7,
+      -0.4,
+      -0.1,
+      0.2,
+      0.5,
+      0.75,
+      0.95,
+      1.1,
+      1.2,
+      1.3,
+      1.4,
+      1.55,
+      1.75,
+      2.0,
+      2.25,
+      2.5,
+      2.75,
+      2.9,
+      3.05,
+      3.2,
+      3.35,
+      3.5,
+      3.65,
+      3.725,
+      3.8,
+      3.875,
+      3.95,
+      4.025,
+      4.1,
+      4.2,
+      4.29
+    ],
+    "survey_top": 1.55,
+    "openings": [
+      {
+        "name": "aft door",
+        "min": [
+          0.15,
+          0.6,
+          -2.1
+        ],
+        "max": [
+          1.16,
+          2.55,
+          -1.8
+        ]
+      },
+      {
+        "name": "windshield",
+        "min": [
+          -1.52,
+          2.1,
+          0.65
+        ],
+        "max": [
+          1.52,
+          2.66,
+          1.25
+        ]
+      },
+      {
+        "name": "companionway hatch",
+        "min": [
+          -0.43,
+          1.8,
+          2.5
+        ],
+        "max": [
+          0.43,
+          1.9,
+          4.31
+        ]
+      }
+    ]
+  },
+  "trials": {
+    "sea_world": "{ADE1A1DE5EA00040}Worlds/Testing/CBM_Montique_SeaTrials/CBM_Montique_SeaTrials.ent",
+    "driving_world": "{ADE1A1DE5EA00041}Worlds/Testing/CBM_Montique_DrivingTrials/CBM_Montique_DrivingTrials.ent",
+    "free_world": "{ADE1A1DE00006420}Worlds/Testing/CBM_Montique_FreeDrive/CBM_Montique_FreeDrive.ent",
+    "flooding_world": "{ADE1A1DE00006422}Worlds/Testing/CBM_Montique_Flooding/CBM_Montique_Flooding.ent",
+    "sequence_world": "{B68317B351E047AB}Worlds/Testing/CBM_Montique_Sequence/CBM_Montique_Sequence.ent"
+  },
+  "checks": {
+    "note": "Values the engine checks in Catalina Boat Mixer read when Run-CBM_Checks.ps1 runs them. Deck points are model-space places 5 cm above the aft work deck, the lower cabin floor and the wheelhouse roof, where the free-drive world's test layout stands its bots. The beach run is the '79 Catalina's and the HMAS Adelaide's, east from deep water at z 7500 on Everon's west coast, at the boat's own top speed and the native handling.",
+    "ocean_material": "{824449EC2DE478DD}Terrains/Common/Water/Ocean/Simulation/oceanSimIsland.emat",
+    "calm_wind_speed": 0.5,
+    "damage": {
+      "shot_starts": [[0, 1.2, -0.5], [0, 0.4, 2.8]],
+      "shot_ends": [[-2.5, 1.0, -0.5], [0, -1.3, 2.8]],
+      "grenade_points": [[0, 0.75, -0.5], [-0.1, 0.05, 2.8], [0, 0.7, -4.5]]
+    },
+    "character": "{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et",
+    "deck_points": [
+      [
+        0.0,
+        0.655,
+        -4.5
+      ],
+      [
+        -0.1,
+        -0.03,
+        2.8
+      ],
+      [
+        -0.3,
+        2.838,
+        -0.9
+      ]
+    ],
+    "beach": {
+      "start": [
+        1300.0,
+        7500.0
+      ],
+      "heading": 90.0,
+      "run_in": 1000.0,
+      "speed_knots": 9.0,
+      "handling": 1.0,
+      "max_speed_drop": 1.5
+    },
+    "hull_flood": {
+      "note": "Bow and Stern Hull regions and an Engine region inside the stern: native hull damage, progressive filling, repair and drainage, then native wreck flooding and loss of flotation in the deep-water flooding world.",
+      "min_loaded_draft_metres": 0.03,
+      "min_sink_metres": 0.5
+    },
+    "penetration": {
+      "note": "Rounds fired from outside through the hull at an unarmoured civilian standing inside, each against a control shot with the same speed, direction and aim height at a civilian on the aft deck. Feet are model-space. A spot's round travels level, at each angle off the inward normal, swung toward turn times the outward normal turned a quarter clockwise seen from above. The wheelhouse lines run at y 1.6 under the windows, the lower cabin's 1 m above its floor. Each glass spot aims straight at one pane, at one range each. The bands bound each class's share of hull cases in which the round hurt the occupant.",
+      "character": "{8C7093AF368F496A}Prefabs/Characters/Factions/CIV/GenericCivilians/Character_CIV_CottonShirt_1.et",
+      "rounds": ["{AC26AB660097633D}Prefabs/Weapons/Ammo/Ammo_556x45_Ball_M855.et", "{9CE4CC890A2A574F}Prefabs/Weapons/Ammo/Ammo_556x45_Ball_M193.et", "{1D9DDE1632F33A9E}Prefabs/Weapons/Ammo/Ammo_545x39_Ball_7N6.et", "{2FBCA0A7CEDDE7B0}Prefabs/Weapons/Ammo/Ammo_762x39_Ball_57N231.et", "{C14C5DE6F97F06F0}Prefabs/Weapons/Ammo/Ammo_762x51_Ball_M80.et", "{AC29AE3D5ECD6390}Prefabs/Weapons/Ammo/Ammo_762x54r_Ball_57N323S.et", "{A871758F07494882}Prefabs/Weapons/Ammo/Ammo_762x54r_Ball_7N1.et", "{A4E070505C87AD42}Prefabs/Weapons/Ammo/Ammo_127x99_Ball_M33.et"],
+      "round_classes": ["intermediate", "intermediate", "intermediate", "intermediate", "full_power", "full_power", "full_power", "heavy"],
+      "class_names": ["intermediate", "full_power", "heavy"],
+      "class_bands": [[0.30, 0.45], [0.55, 0.75], [0.95, 1.0]],
+      "ranges": [25, 100, 300],
+      "angles": [0, 30, 50],
+      "spot_names": ["wheelhouse_starboard", "wheelhouse_port", "wheelhouse_aft", "lower_cabin_port", "cabin_door"],
+      "spot_feet": [[0.9, 0.643, -1.0], [-0.25, 0.643, -1.0], [-0.1, 0.643, -1.45], [-0.6, -0.08, 2.45], [0.7, 0.643, -1.6]],
+      "spot_heights": [0.957, 0.957, 0.957, 1.0, 0.957],
+      "spot_normals": [[1, 0, 0], [-1, 0, 0], [0, 0, -1], [-1, 0, 0], [0, 0, -1]],
+      "spot_turns": [1, -1, -1, -1, -1],
+      "glass_names": ["starboard_aft_window", "port_middle_window", "door_window"],
+      "glass_feet": [[1.0, 0.643, -1.25], [-0.3, 0.643, -0.4], [0.65, 0.643, -1.6]],
+      "glass_heights": [1.457, 1.457, 1.457],
+      "glass_normals": [[1, 0, 0], [-1, 0, 0], [0, 0, -1]],
+      "control_feet": [0, 0.605, -4.5],
+      "target_offset": [25, 0, 0]
+    }
+  },
+  "particulars": {
+    "note": "No published vessel stands behind the model: it is the Arma 2 Chernarussian fishing boat. The bands describe a plausible 1980s 14 m steel coastal fishing boat of this hull, loaded for work at the add-on's 20 t, with one diesel on a shaft. Hull dimensions are measured on the model; power, speed and stability are assumed for the type and say so.",
+    "lpp_m": {
+      "value": 12.48,
+      "source": "Measured on UTM_shell, the outer hull skin of Montique_Collision (../Montique/tools/build_collision.py make_shell), with measure_hull.py and the shell's sections at 0.02 m stations and 5 mm levels: waterplane z -6.95 to 5.53 at the 20 t waterline, y 0.245."
+    },
+    "waterline_beam_m": {
+      "value": 3.55,
+      "source": "Measured on UTM_shell, the outer hull skin of Montique_Collision (../Montique/tools/build_collision.py make_shell), with measure_hull.py and the shell's sections at 0.02 m stations and 5 mm levels: waterplane breadth at y 0.245."
+    },
+    "draught_m": {
+      "value": 1.09,
+      "source": "Measured on UTM_shell, the outer hull skin of Montique_Collision (../Montique/tools/build_collision.py make_shell), with measure_hull.py and the shell's sections at 0.02 m stations and 5 mm levels: the shell displaces 20.0 t below y 0.245 at 1.025 t/m3, 1.09 m above the amidships keel at y -0.846."
+    },
+    "displacement_t": {
+      "value": 20,
+      "source": "The add-on's RigidBody Mass, 20000 kg: the boat loaded for work with fuel, gear and crew."
+    },
+    "max_speed_kn": {
+      "value": [
+        9.0,
+        9.5
+      ],
+      "source": "Assumed: a displacement hull at a speed-length ratio of 1.40 to 1.48 on its 40.9 ft waterline with 110 to 150 kW, Froude number 0.42 to 0.44."
+    },
+    "service_speed_kn": {
+      "value": 8,
+      "source": "Assumed: speed-length ratio 1.25, the economical speed of a displacement fishing boat."
+    },
+    "propulsion_power_kw": {
+      "value": [
+        110,
+        150
+      ],
+      "source": "Assumed: one 150 to 200 hp marine diesel, usual for a 14 m steel coastal fishing boat of the 1980s."
+    },
+    "propulsion": {
+      "value": "shafts",
+      "source": "One shaft with the model's three-blade 0.65 m propeller and a rudder astern of it (Parts/Montique_Propeller.et, Parts/Montique_Rudder.et)."
+    },
+    "stabilisers": {
+      "value": [],
+      "source": "None: the model has a keel bar and skeg, no bilge keels or fins."
+    },
+    "gm_m": {
+      "value": [
+        0.7,
+        1.2
+      ],
+      "source": "Assumed: KM 2.35 m above the keel bottom (KB 0.77 m plus BM 1.58 m of UTM_shell at y 0.245) less a KG of 1.15 to 1.65 m; a weight build-up of hull, engine, wheelhouse, mast, fuel, gear and catch gives about 1.1 m before free surface."
+    },
+    "kg_m": {
+      "value": [
+        1.15,
+        1.65
+      ],
+      "source": "Derived: KM 2.35 m less the GM band, above the keel bottom at y -0.862."
+    },
+    "deck_height_m": {
+      "value": 1.49,
+      "source": "Measured: the cabin sole amidships, y 0.643 on UTM_hull, above the amidships keel at y -0.846."
+    },
+    "deck_half_beam_m": {
+      "value": 1.74,
+      "source": "Measured: the outer edge of the cabin sole amidships on UTM_hull, the probe's m_fDeckEdgeX."
+    }
+  },
+  "native_buoyancy": {
+    "note": "Native-only flotation, as the HMAS Adelaide's: the reserve component stays disabled. The search fits the draught with the centre of mass and box offset, the roll period with the box scale x, the pitch period with ApplyDistanceScale and the angular damping to the real_ship zeta bands, then screens the reserve and recovery requirements. UTM_shell holds about 1.65 weights to the aft deck edge, 0.36 m above the 20 t waterline, 1.75 to the hull's deck at side and, with a weathertight wheelhouse, about 1.85 at +0.5 m and 2.0 to 2.3 at +1 m; the requirements ask a little less of the native law. The native heave period runs short of the real_ship reference; report it, do not trade reserve for it.",
+    "buoyancy_values": [
+      1,
+      1.5,
+      2,
+      2.5,
+      3
+    ],
+    "depth_offsets": [
+      0,
+      0.25,
+      0.5,
+      1
+    ],
+    "box_scales_y": [
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "preserve_angular_damping": false,
+    "heave_drag_values": [
+      0.5,
+      1,
+      2,
+      4
+    ],
+    "target_heave_period_s": 2.15,
+    "recovery_requirements": [
+      {
+        "extra_depth_m": 0.5,
+        "rise_ms": 1,
+        "forward_ms": 5,
+        "min_acceleration_ms2": 0.65
+      }
+    ],
+    "reserve_requirements": [
+      {
+        "extra_depth_m": 0.5,
+        "lift_weights": 1.6
+      },
+      {
+        "extra_depth_m": 1,
+        "lift_weights": 1.9
+      }
+    ]
+  },
+  "tuning": {
+    "note": "Native-only steps after the HMAS Adelaide's. Recheck affected comparisons after lift or damping edits. Each run is shortened to about four minutes by the worlds: a 15 s sea build, 45 s sea blocks and 30 to 80 s manoeuvres.",
+    "steps": [
+      {
+        "name": "float",
+        "trial": "sea",
+        "owns": [
+          "Mass",
+          "CenterOfMass",
+          "Buoyancy",
+          "BuoyancyDepthOffset",
+          "BoundingBoxScale.y",
+          "BoundingBoxScale.z",
+          "BoundingBoxOffset"
+        ],
+        "test": "The calm block of the sea trials at rest: draught and trim inside the real_ship bands."
+      },
+      {
+        "name": "calm_motion",
+        "trial": "sea",
+        "owns": [
+          "BuoyancyApplyDistanceScale",
+          "BoundingBoxScale.x",
+          "HydrodynamicScaleAngular.x",
+          "HydrodynamicScaleAngular.z",
+          "HydrodynamicScaleLinear.y"
+        ],
+        "test": "Calm decay trials: pitch and roll periods in the real_ship bands, the declared angular damping, and the native heave period, which runs short of the real_ship reference; report that as a limitation and do not weaken reserve only to match it."
+      },
+      {
+        "name": "rest_in_waves",
+        "trial": "sea",
+        "owns": [],
+        "sea_states": [
+          3,
+          5,
+          6
+        ],
+        "test": "Native-only sea trials at rest in sea_states, in head and beam seas: compare heave, pitch and roll with the real_ship sea-state bands. The aft work deck sits 0.33 to 0.39 m above the calm water and takes green water in these seas, as the real boat's would; read aft_deck_under_max_m apart from the stem head and observe recovery after crests."
+      },
+      {
+        "name": "ahead_in_waves",
+        "trial": "driving",
+        "manoeuvres": [
+          "AHEAD"
+        ],
+        "owns": [],
+        "sea_states": [
+          5,
+          6
+        ],
+        "ahead_s": 80,
+        "test": "Driving trials ahead at full throttle for ahead_s in sea_states at native handling, starting at the trial speed: compare immersion, recovery and handling with the baseline and the reference bands, the aft work deck apart from the stem head."
+      },
+      {
+        "name": "handling_in_waves",
+        "trial": "driving",
+        "manoeuvres": [
+          "TURN",
+          "ASTERN_TURN"
+        ],
+        "owns": [
+          "ThurstSteering",
+          "HydrodynamicScaleLinear.x",
+          "HydrodynamicScaleAngular.y"
+        ],
+        "sea_states": [
+          5,
+          6
+        ],
+        "test": "The turn and astern-turn manoeuvres in sea_states: tactical diameter, turn rate and heel against the real_ship manoeuvring bands, then the drive. The turn starts at the trials' 20 kn, twice the boat's top speed, and slows into it, so compare the steady-turn fit diameter; the helm's m_fLockAngle and the Montique_Screw pod's m_fRudder tune with these."
+      }
+    ]
+  },
+  "real_ship": {
+    "ship": "Montique, a plausible 1980s 14 m steel coastal fishing boat of the Arma 2 hull, loaded for work at 20 t, one diesel on a shaft",
+    "bands_scale": {
+      "value": 1,
+      "note": "The model is life-size and the boat is built at it, so no band is scaled."
+    },
+    "model": {
+      "keel_y": -0.846,
+      "deck_y": 0.643,
+      "note": "Model-space heights of the keel bar amidships, from UTM_shell, and of the cabin sole amidships, from UTM_hull: UTM_shell has no deck. The aft work deck is lower, y 0.605. Native draught refers to this amidships keel; the keel aft of z -2 is at y -0.862.",
+      "bow_top": {
+        "value": [
+          0.0,
+          2.164,
+          6.759
+        ],
+        "source": "The stem head: the forward end of the bulwark cap on the centre line, on UTM_hull and UTM_shell. This is the probe's m_vBowTop."
+      },
+      "transom_top": {
+        "value": [
+          0.0,
+          1.227,
+          -6.954
+        ],
+        "source": "The transom cap on the centre line, on UTM_hull and UTM_shell. This is the probe's m_vTransomTop. The aft work deck inboard of it is lower; see aft_deck_points."
+      },
+      "transom_keel": {
+        "value": [
+          0.0,
+          -0.035,
+          -6.9
+        ],
+        "source": "The bottom edge of the transom on the centre line, on UTM_shell, where the raked transom face begins above the rudder. This is the probe's m_vTransomKeel."
+      },
+      "aft_deck_points": {
+        "value": [
+          [
+            -1.0,
+            0.605,
+            -6.0
+          ],
+          [
+            1.0,
+            0.605,
+            -6.0
+          ]
+        ],
+        "source": "Port and starboard on the aft work deck, y 0.605 on UTM_hull, ahead of the transom. These are the probe's m_aAftDeckPoints."
+      },
+      "bow_keel": {
+        "value": [
+          [
+            0.0,
+            -0.788,
+            1.5
+          ],
+          [
+            0.0,
+            -0.692,
+            3.0
+          ],
+          [
+            0.0,
+            -0.565,
+            4.0
+          ],
+          [
+            0.0,
+            -0.171,
+            5.0
+          ]
+        ],
+        "source": "The keel bar on the centre line at z 1.5, 3, 4 and 5 on UTM_shell, 0.42 to 1.03 m under the 20 t waterline. These are the probe's m_aBowKeel."
+      }
+    },
+    "displacement_t": {
+      "value": 20,
+      "source": "Particulars."
+    },
+    "draught_m": {
+      "value": [
+        1.06,
+        1.12
+      ],
+      "source": "Derived for the model: UTM_shell displaces 18.9 to 21.1 t between y 0.214 and 0.274, 1.06 to 1.12 m above the amidships keel, about 20 t plus or minus 1.1 t at 0.38 t/cm."
+    },
+    "freeboard_m": {
+      "value": [
+        0.37,
+        0.43
+      ],
+      "source": "Derived: the cabin sole amidships, y 0.643, less the draught band; the aft work deck, y 0.605, has 0.33 to 0.39 m."
+    },
+    "sag_cm_per_t": {
+      "value": [
+        2.55,
+        2.7
+      ],
+      "source": "Measured: 1 / TPC, the UTM_shell waterplane of 36.5 to 37.7 m2 over the draught band at 1.025 t/m3, Cwp 0.84."
+    },
+    "heel_deg_per_t_at_deck_edge": {
+      "value": [
+        4.1,
+        7.1
+      ],
+      "source": "Derived: tan(heel) = w y / (displacement GM) for 1 t at the deck edge, y 1.74 m, displacement 20 t, GM 0.7 to 1.2 m (particulars)."
+    },
+    "heave": {
+      "period_s": [
+        1.9,
+        2.4
+      ],
+      "zeta": [
+        0.0875,
+        0.175
+      ],
+      "source": "Derived: T = 2 pi sqrt((1 + a33/m) Cb d / (Cwp g)) with Cb 0.404, the shell's Cwp 0.84 and a33/m 0.8 to 1.5 gives 1.95 to 2.30 s; estimate_real_ship.py's Schneekluth Cwp of 0.60 to 0.70 gives 2.13 to 2.54 s and is left out, the shell's waterplane being measured. Damping 0.75 to 1.5 times the Jensen, Mansour and Olsen (2004) box value at resonance, 0.117 of critical."
+    },
+    "roll": {
+      "period_s": [
+        2.6,
+        3.9
+      ],
+      "zeta": [
+        0.04,
+        0.1
+      ],
+      "source": "Derived: T = 2 C B / sqrt(GM) with C 0.39 (DNV, kr 0.39 B) to 0.40 (Grin, IMDC 2024) and GM 0.7 to 1.2 m gives 2.53 to 3.39 s on the 3.55 m waterline beam and 2.89 to 3.88 s on the 4.06 m beam at the deck. Damping 0.04 to 0.10 of critical at rest is an estimate for a small round-bilge hull with a deep keel bar and skeg, above the 0.02 to 0.05 of bare-hull ships (Jiang et al. 2020 via JOET). Not measured."
+    },
+    "pitch": {
+      "period_s": [
+        1.7,
+        2.3
+      ],
+      "zeta": [
+        0.0875,
+        0.175
+      ],
+      "source": "Derived: T_heave k_yy / k_wp with k_yy 0.25 L (ITTC), k_wp 0.26 L to L / sqrt(12) and the heave band gives 1.69 to 2.21 s; the DNV rule 1.8 sqrt(L / g) gives 2.03 s. The Sandia SAND2008-1020 fit, 2.83 s, is drawn from large ships and is left out. Damping as heave."
+    },
+    "sea_states": {
+      "note": "estimate_real_ship.py at rest (drifting) for this hull's particulars: a Bretschneider spectrum at each NATO state's mean significant wave height, at its most probable modal period and the top of its period range, the Jensen, Mansour and Olsen (2004) heave and pitch responses, and beam-sea roll as a one-degree-of-freedom oscillator with the script's roll period 2.53 to 3.39 s and damping 0.02 to 0.05. Heave and pitch are significant single amplitudes, twice the RMS; roll is RMS. Head seas are waves within 30 degrees of the bow or stern, beam seas within 30 degrees of abeam. Head pitch is at rest only. A 14 m boat rides most of the wave in states 5 and 6, so the linear bands are nominal there.",
+      "source": "Estimated, not measured; no published motion of a boat of this class was found.",
+      "states": [
+        {
+          "state": 2,
+          "hs_m": [
+            0.1,
+            0.5
+          ],
+          "head": {
+            "heave_sig_m": [
+              0.137,
+              0.196
+            ],
+            "pitch_sig_deg": [
+              0.499,
+              1.07
+            ]
+          },
+          "beam": {
+            "heave_sig_m": [
+              0.151,
+              0.154
+            ],
+            "roll_rms_deg": [
+              1.33,
+              4.25
+            ]
+          }
+        },
+        {
+          "state": 3,
+          "hs_m": [
+            0.5,
+            1.25
+          ],
+          "head": {
+            "heave_sig_m": [
+              0.401,
+              0.575
+            ],
+            "pitch_sig_deg": [
+              1.16,
+              3.15
+            ]
+          },
+          "beam": {
+            "heave_sig_m": [
+              0.441,
+              0.451
+            ],
+            "roll_rms_deg": [
+              3.91,
+              12.5
+            ]
+          }
+        },
+        {
+          "state": 4,
+          "hs_m": [
+            1.25,
+            2.5
+          ],
+          "head": {
+            "heave_sig_m": [
+              0.892,
+              1.16
+            ],
+            "pitch_sig_deg": [
+              2.39,
+              5.47
+            ]
+          },
+          "beam": {
+            "heave_sig_m": [
+              0.948,
+              0.961
+            ],
+            "roll_rms_deg": [
+              6.27,
+              19.6
+            ]
+          }
+        },
+        {
+          "state": 5,
+          "hs_m": [
+            2.5,
+            4
+          ],
+          "head": {
+            "heave_sig_m": [
+              1.56,
+              1.93
+            ],
+            "pitch_sig_deg": [
+              4.0,
+              8.23
+            ]
+          },
+          "beam": {
+            "heave_sig_m": [
+              1.63,
+              1.65
+            ],
+            "roll_rms_deg": [
+              9.03,
+              27.9
+            ]
+          }
+        },
+        {
+          "state": 6,
+          "hs_m": [
+            4,
+            6
+          ],
+          "head": {
+            "heave_sig_m": [
+              2.45,
+              2.74
+            ],
+            "pitch_sig_deg": [
+              5.71,
+              8.74
+            ]
+          },
+          "beam": {
+            "heave_sig_m": [
+              2.51,
+              2.51
+            ],
+            "roll_rms_deg": [
+              8.76,
+              26.4
+            ]
+          }
+        }
+      ]
+    },
+    "manoeuvring": {
+      "note": "Calm water, 20 t. Speeds are through the water in knots. Nothing here is measured: the speeds are assumed for the type, the rest derived and each says how. The tools start the coast, crash stop and turn at a fixed 20 kn, twice this boat's top speed, so the coast and crash stop are converted to that start with the tools' own model, constant thrust against drag quadratic in speed: the time from v0 to half goes as 1 / v0, so t(20 to 10 kn) = t(9.25 to 4.6 kn) x 9.25 / 20. The turn entries are the boat's own from full speed.",
+      "max_speed_kn": {
+        "value": [
+          9.0,
+          9.5
+        ],
+        "source": "Particulars."
+      },
+      "astern_speed_kn": {
+        "value": [
+          4,
+          6
+        ],
+        "source": "Estimated: a fixed-pitch propeller astern gives about half its thrust ahead, and a single-screw hull backs poorly; about half the top speed."
+      },
+      "time_to_90_percent_s": {
+        "value": [
+          10,
+          30
+        ],
+        "source": "Derived: constant thrust against quadratic drag balanced at 9.0 to 9.5 kn, tau = 1.05 m Vmax^2 / (eta P) with eta 0.5 to 0.65 and P 110 to 150 kW, gives 8 to 12 s to 90 percent; widened up for engine spool-up and the wave-making drag that rises faster than quadratic near hull speed."
+      },
+      "distance_to_90_percent_m": {
+        "value": [
+          25,
+          100
+        ],
+        "source": "Derived with the time to 90 percent: tau Vmax ln cosh(atanh 0.9) gives 25 to 40 m; widened up as the time is."
+      },
+      "coast_20_to_10_kn_s": {
+        "value": [
+          2.3,
+          6.9
+        ],
+        "source": "Derived: from full speed, 9.25 kn, to half with the throttle closed in 5 to 15 s, the drag that holds 9.0 to 9.5 kn on 110 to 150 kW at eta 0.5 to 0.65 giving 5.3 to 7.7 s, widened up for the drag falling faster than quadratic off hull speed; times 9.25 / 20 for the tools' 20 kn start."
+      },
+      "crash_stop_distance_m": {
+        "value": [
+          27,
+          69
+        ],
+        "source": "Derived: the tools' model from 20 kn, x = ln(1 + k v0^2 / A) / (2 k), with k = 1 / (t v0) from the coast band and astern deceleration A 0.25 to 0.5 m/s2, half the ahead thrust of 0.5 to 1 m/s2. The same model from 9.25 kn gives 13 to 29 m, about 2 to 3.5 lengths with a 2 to 3 s shift from ahead to astern."
+      },
+      "crash_stop_time_s": {
+        "value": [
+          8.5,
+          20
+        ],
+        "source": "Derived with the crash-stop distance: t = atan(v0 sqrt(k / A)) / sqrt(k A) from 20 kn."
+      },
+      "tactical_diameter_m": {
+        "value": [
+          30,
+          55
+        ],
+        "source": "Estimated: 2.5 to 4.5 lengths of 12.5 m for a single-screw boat with a rudder in the propeller race at full helm and full speed; the IMO MSC.137(76) ceiling is 5 lengths. Not measured."
+      },
+      "astern_tactical_diameter_m": {
+        "value": [
+          40,
+          75
+        ],
+        "source": "Estimated: a single-screw boat steers poorly astern with no race over its rudder, and the propeller walks the stern; 3 to 6 lengths."
+      },
+      "turn_rate_deg_s": {
+        "value": [
+          6,
+          15
+        ],
+        "source": "Derived: r = V_turn / R with 55 to 80 percent of 9.25 kn kept in the turn and half the tactical diameter."
+      },
+      "turn_speed_ratio": {
+        "value": [
+          0.55,
+          0.8
+        ],
+        "source": "Estimated: speed kept in a hard turn at held throttle by a displacement boat."
+      },
+      "turn_heel_steady_deg": {
+        "value": [
+          1,
+          4
+        ],
+        "source": "Derived, outward: IMO IS Code 3.1.2, tan(heel) = 0.2 V0^2 (KG - d/2) / (L g GM) at 9.25 kn with KG 1.15 to 1.65 m, GM 0.7 to 1.2 m and L 12.48 m gives 1.1 to 3.3 deg."
+      },
+      "turn_heel_initial_deg": {
+        "value": [
+          2,
+          10
+        ],
+        "source": "Derived: the first swing reaches 2 to 2.5 times the steady heel (Hinz et al., ISSW 2022)."
+      },
+      "spin_rate_deg_s": {
+        "value": [
+          0,
+          0
+        ],
+        "source": "With the throttle closed a single screw gives no race over the rudder and the pod authors no pivot, so the boat does not turn on the spot."
+      }
+    },
+    "flags": [
+      "particulars: no published vessel; dimensions are the model's, power, speed and stability assumed for the type.",
+      "sag_cm_per_t: estimate_real_ship.py's Schneekluth waterplane coefficient, 0.60 to 0.70, is replaced by the shell's measured 0.84.",
+      "heave.period_s: estimate_real_ship.py's band, 2.13 to 2.96 s, uses the Schneekluth waterplane and the Jensen, Mansour and Olsen box; the measured waterplane gives 1.95 to 2.30 s.",
+      "roll.period_s: the IMO IS Code roll coefficient is left out; its ships have KG/d - 1 between -0.3 and 0.5, this hull's reaches 0.51 (MSIS43 2.3.5).",
+      "roll.zeta: the script's bare-hull ship damping is raised for a small hull with a deep keel bar and skeg.",
+      "sea_states head pitch: the service speed's Froude number, 0.37, is over 0.2, where the Jensen, Mansour and Olsen pitch is too large; the bands are at rest only.",
+      "manoeuvring acceleration and coast: the Froude number at full speed, 0.44, is over the script's 0.4; the entries are derived by hand.",
+      "manoeuvring coast and crash stop: converted to the tools' fixed 20 kn start (cbm_trials_model.BAND_START_KNOTS); the driving trials start them at 20 kn too.",
+      "manoeuvring turn: the trials start the turn at 20 kn, above this boat's top speed, so the measured tactical diameter includes the slowdown; compare the steady-turn fit."
+    ]
+  }
+}

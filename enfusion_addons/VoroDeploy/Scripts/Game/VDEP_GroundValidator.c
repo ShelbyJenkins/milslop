@@ -65,6 +65,59 @@ class VDEP_GroundValidator
 	protected int m_iCapturedCandidateRejectionTestLimit;
 	protected ref array<vector> m_aCapturedCandidateRejectionTestPositions = {};
 
+	// Only the WORLD trace is reusable. Entity and water checks stay live.
+	protected static BaseWorld s_TerrainWorld;
+	protected static int s_iTerrainFrame;
+	protected static ref array<vector> s_aTerrainPositions = {};
+	protected static ref array<vector> s_aTerrainNormals = {};
+
+	// Read the contact from the ground check that just failed.
+	bool IsFixedGroundFailure(VDEP_EGroundValidationFailure failure)
+	{
+		if (failure == VDEP_EGroundValidationFailure.WATER || failure == VDEP_EGroundValidationFailure.SLOPE)
+			return true;
+		IEntity hit;
+		if (failure == VDEP_EGroundValidationFailure.SURFACE && m_TraceParam)
+			hit = m_TraceParam.TraceEnt;
+		if (failure == VDEP_EGroundValidationFailure.BODY_CLEARANCE && m_CylinderTrace && !m_bCapturedCandidateRejectionTestActive)
+			hit = m_CylinderTrace.TraceEnt;
+		if (!hit) return false;
+		for (IEntity entity = hit; entity; entity = entity.GetParent())
+		{
+			if (ChimeraCharacter.Cast(entity) || Vehicle.Cast(entity)) return false;
+			Physics body = entity.GetPhysics();
+			if (body && body.IsDynamic()) return false;
+		}
+		return true;
+	}
+
+	static vector GetTerrainNormal(notnull BaseWorld world, vector position)
+	{
+		if (world.IsEditMode())
+			return SCR_TerrainHelper.GetTerrainNormal(position, world);
+
+		int frame = world.GetFrameNumber();
+		bool sameFrame = world == s_TerrainWorld && frame == s_iTerrainFrame;
+		position[1] = 0;
+		if (sameFrame)
+		{
+			int index = s_aTerrainPositions.Find(position);
+			if (index >= 0)
+				return s_aTerrainNormals[index];
+		}
+		if (!sameFrame || s_aTerrainPositions.Count() >= 32)
+		{
+			s_aTerrainPositions.Clear();
+			s_aTerrainNormals.Clear();
+			s_TerrainWorld = world;
+			s_iTerrainFrame = frame;
+		}
+		s_aTerrainPositions.Insert(position);
+		vector normal = SCR_TerrainHelper.GetTerrainNormal(position, world);
+		s_aTerrainNormals.Insert(normal);
+		return normal;
+	}
+
 	// Profile-aware reporting path used by coordinated requests. If the native
 	// cylinder reports an obstruction, a conservative enclosing box is retraced
 	// with the relocation subject excluded. This accepts a self-overlap only when
@@ -349,10 +402,7 @@ class VDEP_GroundValidator
 
 		if (m_fMinTerrainNormalY > 0)
 		{
-			// GetTerrainNormal takes its position as inout, so it is handed a
-			// copy rather than the position being resolved.
-			vector normalProbe = probe;
-			vector normal = SCR_TerrainHelper.GetTerrainNormal(normalProbe, world);
+			vector normal = GetTerrainNormal(world, probe);
 			if (normal[1] < m_fMinTerrainNormalY)
 			{
 				outFailure = VDEP_EGroundValidationFailure.SLOPE;

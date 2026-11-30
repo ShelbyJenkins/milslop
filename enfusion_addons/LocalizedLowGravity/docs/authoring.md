@@ -89,7 +89,7 @@ when an area needs a closed outline and independent height.
 
 ## Check the result
 
-Use the authoring comparison world (`EnfusionMods/LocalizedLowGravity/TestContent/tools/Open-World-LLG_GravityAreaAuthoringTest.cmd`)
+Use the [authoring comparison world](../TestContent/Worlds/Testing/LLG_GravityAreaAuthoringTest/LLG_GravityAreaAuthoringTest.ent)
 for the two placement presets beside an outside control. Its crate-only motion
 probes give each body an initial velocity and report motion; no player input
 driver is installed. Stop/restart Play to reset the fixtures. Drag additional
@@ -98,7 +98,7 @@ The fixtures use modest drop heights; they are not a high-speed collision or
 continuous-collision-detection test.
 
 Check preview updates, duplication, save/reload, entry/exit and disabled areas
-in Workbench. Review LLG-10 (`EnfusionMods/LocalizedLowGravity/docs/validation.md`) for
+in Workbench. Review [LLG-10](validation.md#llg-10-sphere-prefab-authoring) for
 the current acceptance limits. Trigger discovery is periodic, not query-free;
 very fast complete crossings can be missed. Hosted multiplayer and streamed
 or runtime-spawned area lifecycle remain unaccepted. See

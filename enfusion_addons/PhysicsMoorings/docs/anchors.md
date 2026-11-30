@@ -219,5 +219,5 @@ attachments provide yaw lever arms but still permit motion. For a floating dock,
 use Manual points targeting uniquely named `PM_MooringAnchorComponent` children
 on the dock. Breast lines restrain separation/yaw; fore/aft spring lines restrain
 sliding. Dynamic endpoints receive equal opposite forces. A missing marker
-delays setup. [Adelaide](../../Adelaide/README-TECHNICAL.md) provides
-four-anchor integration; use the [boat checks](validation.md#pm-p09-boat-anchors-use-the-dock-runtime).
+delays setup. Validate the assembly with the
+[boat checks](validation.md#pm-p09-boat-anchors-use-the-dock-runtime).

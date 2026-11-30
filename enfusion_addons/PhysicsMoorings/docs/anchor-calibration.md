@@ -49,8 +49,6 @@ A modest grip surplus above outward thrust is a starting point for holding.
 Wind, water, heading and load sharing still require measurement. To let one
 anchor drag while several hold, place each budget below maximum thrust and
 check the actual distribution. Do not infer capacity from anchor count alone.
-The [Adelaide guide](../../Adelaide/README-TECHNICAL.md#bridge-anchor-controls)
-owns that hull's integration.
 
 ## 3. Size horizontal extension and settling
 
@@ -138,9 +136,8 @@ Check the bounded final impulse and immediate release.
 
 Inspect the shared operated prefab and the consuming boat's effective values
 in Workbench. Large hulls need their own mass, grip, response, strength and
-fitting-health tune. Use Catalina (`ArmaAssets/Catalina79/README.md`)
-and [Adelaide](../../Adelaide/README-TECHNICAL.md) for hull placement
-and controls. A small-boat tune does not validate a ship.
+fitting-health tune. The consuming boat's technical guide owns hull placement
+and controls.
 
 ## A short live validation sequence
 
@@ -179,7 +176,7 @@ Use the owning project's launcher and reconnect after source changes.
   particle simulation after a rendered frame. Initial underwater samples do not replay it.
 - Quiet winch: check bank gain, listener distance, normalized falloff and dynamic
   gain input. Avoid applying native attenuation a second time; see
-  CBM audio (`EnfusionMods/CatalinaBoatMixer/docs/sound.md`).
+  [CBM audio](../../CatalinaBoatMixer/docs/sound.md).
 - Missing immediate snap cue: observe several frames and check resource resolution,
   client receipt, moving mouth position and water clearance. A valid audio handle
   alone does not establish playback; IsAudible returns listener distance.

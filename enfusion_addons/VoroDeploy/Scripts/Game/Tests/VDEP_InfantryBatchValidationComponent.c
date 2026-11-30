@@ -344,7 +344,6 @@ class VDEP_InfantryBatchValidationComponent : SCR_BaseGameModeComponent
 		m_Observer = new VDEP_InfantryBatchValidationObserver();
 		if (!System.IsConsoleApp())
 			SetEventMask(GetOwner(), EntityEvent.FRAME);
-		PrintFormat("VDEP_INFANTRY_BATCH_TEST event=started cases=%1", m_aCases.Count());
 		// Leave the observer time to see the empty areas before the live queue runs.
 		GetGame().GetCallqueue().CallLater(SubmitRequests, 2000, false);
 	}

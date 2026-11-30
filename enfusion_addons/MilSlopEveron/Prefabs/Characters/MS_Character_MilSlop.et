@@ -1,0 +1,63 @@
+// Shared neutral staging character. Product variants inherit the common
+// faction, equipment, and identity behavior and author their own clothing.
+SCR_ChimeraCharacter : "{37578B1666981FCE}Prefabs/Characters/Core/Character_Base.et" {
+ ID "520EC961A090B1EE"
+ components {
+  SCR_CharacterIdentityComponent "{5584CBC63E092DBC}" {
+   Override 1
+   Identity Identity "{5584CBC6363C648B}" {
+    VisualIdentity VisualIdentity "{56E6D9456009D1C4}" {
+     BodyMeshesConfig MeshConfig "{56E6D9455DF31562}" : "{13FB7D231CEE5058}Configs/Identities/MS_IntegratedHairMeshConfig.conf" {
+     }
+    }
+   }
+  }
+  SCR_CharacterInventoryStorageComponent "{520EA1D2DB118DAC}" {
+   components {
+    SCR_EquipmentStorageComponent "{56B49DA9722B635D}" {
+     InitialStorageSlots {
+      SCR_EquipmentStorageSlot BinocularSlot {
+       Prefab ""
+      }
+      SCR_EquipmentStorageSlot WristwatchSlot {
+       Prefab "{78ED4FEF62BBA728}Prefabs/Items/Equipment/Watches/Watch_SandY184A.et"
+      }
+     }
+    }
+   }
+  }
+  SCR_CharacterFactionAffiliationComponent "{805FD011D8F43777}" {
+   "faction affiliation" "MILSLOP"
+  }
+  BaseLoadoutManagerComponent "{520EA1D2DB11821E}" {
+   Slots {
+    LoadoutSlotInfo Hat {
+     MeshesToHide + {
+      "AA_Hair_Outer"
+      "AA_Hair_Outer1"
+      "AA_Hair_Outer2"
+      "AA_Hair_Outer3"
+      "AA_Hair_Outer4"
+      "AA_Hair_Outer5"
+      "AA_Hair_Outer6"
+      "AA_Hair_Outer7"
+      "AA_Hair_Outer8"
+     }
+     Prefab "{C5CA10467AE443FB}Prefabs/Characters/HeadGear/MS_CowboyHat.et"
+    }
+    LoadoutSlotInfo Jacket {
+     AutoTransform 0
+     Enabled 0
+    }
+    LoadoutSlotInfo Pants {
+     AutoTransform 0
+     Enabled 0
+    }
+    SCR_FeetLoadoutSlotInfo Boots {
+     AutoTransform 0
+     Enabled 0
+    }
+   }
+  }
+ }
+}

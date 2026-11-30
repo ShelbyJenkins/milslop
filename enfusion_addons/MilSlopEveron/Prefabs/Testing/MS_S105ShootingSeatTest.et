@@ -1,0 +1,7 @@
+Vehicle : "{F319C2D7B80A462E}Prefabs/Vehicles/S105/MS_S105SiroccoRace.et" {
+ ID "C2514DB73D8A96E6"
+ components {
+  MS_S105ShootingSeatTestComponent "{C2514DB73D8A96E2}" {
+  }
+ }
+}

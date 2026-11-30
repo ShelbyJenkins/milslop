@@ -1,0 +1,63 @@
+Vehicle : "{ADE1A1DE0000080E}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_Randomized.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  MS_BoatBoostComponent "{EB065218389B6D77}" {
+   m_fCapacity 20
+   m_fRechargeTime 20
+   m_fEngineTorqueMultiplier 30
+   m_BoostCurve CurveCubicSplineFloat {
+    SplineType Custom
+    EndCondition Flat
+    Knots {
+     0 0.0002 0.49225
+    }
+    ParamMin 0
+    ParamMax 3
+    ValueMin 0
+    ValueMax 1
+    UnrestrictedFlags 0
+    Values {
+     0 1 0.3193
+    }
+    LeftTangents {
+     0 0 0
+    }
+    RightTangents {
+     0 0 0
+    }
+   }
+   m_fPartialChargeStartTime 3
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Mil Slop '79 Catalina (Race, Randomized)"
+   }
+  }
+  VehicleWheeledSimulation "{731B26FCA2F19855}" {
+   Simulation Wheeled "{4D8B26DEA5F25978}" {
+    Engine Engine Engine {
+     RpmMax 9000
+    }
+   }
+  }
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    SCR_BaseHUDComponent "{37C2676694790BC7}" {
+     InfoDisplays {
+      MS_VehicleBoostInfo "{FB49755EC69DCA2B}" {
+       m_LayoutPath "{1B8E766F34F5EB56}UI/layouts/HUD/MS_VehicleBoostBar.layout"
+       m_aHandlers {
+        SCR_InfoDisplaySlotHandler "{0D0DD8BF16D3B272}" {
+         m_bCanUpdate 1
+         m_sSlotName "Slot_WeaponInfo"
+        }
+       }
+       m_eShow 7
+       m_sInterfaceSettingName "m_bShowVehicleInfo"
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,24 @@
+SCR_BaseGameMode MS_WarmupPresentationValidationGameMode : "{1F504EFD5F894F66}Prefabs/GameModes/Testing/GameMode_MilSlop_WarmupPresentationValidation.et" {
+ coords 128 1 132
+}
+SCR_FactionManager MS_WarmupPresentationValidationFactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{AFD315634AFF4126}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+ }
+ coords 128 2 128
+}
+SCR_LoadoutManager MS_WarmupPresentationValidationLoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords 128 2 128
+}
+SCR_SpawnPoint MS_WarmupPresentationValidationSpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 128 1 145
+ angles 180 0 0
+}
+MS_ScenarioWorldRootEntity MS_WarmupPresentationValidationWorldRoot {
+ coords 128 2 124
+ m_sWorldId "warmup-presentation-validation"
+ m_iMaximumPlayers 1
+ m_iOPZOWomenPercentage 50
+}
