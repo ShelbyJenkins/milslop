@@ -6,6 +6,8 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
     Name "Duckmobile"
    }
   }
+  DKM_TreeImpactComponent "{8F4347C1B1C03FAB}" {
+  }
   SCR_VehicleBuoyancyComponent "{5ECC936F0C77E390}" {
    Buoyancy 2.6
    BuoyancyDepthOffset 0.52
