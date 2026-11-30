@@ -207,5 +207,17 @@ Vehicle : "{951C7732B5124D98}Prefabs/Vehicles/Cessna172/ACS_Cessna172_Base.et" {
     }
    }
   }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    ST_SurfaceTextSlotInfo Credit {
+     PivotID "v_cyclic_control_L"
+     Offset -0.0021 -0.0111 0.1189
+     Angles 15.37 179.88 179.97
+     Prefab "{EC49C669CBB13BFB}Prefabs/Props/Credits/ACS_CreditPlaque.et"
+     m_sText "zboq0"
+     m_fScale 0.5
+    }
+   }
+  }
  }
 }

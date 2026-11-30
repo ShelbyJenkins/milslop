@@ -1,0 +1,36 @@
+GenericEntity {
+ ID "EC49C669CBB13BFB"
+ components {
+  Hierarchy "{C4B81D7BCAAA40CD}" {
+  }
+ }
+ {
+  GenericEntity Label : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+   ID "60487D0BED23940F"
+   components {
+    ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+     m_sHexColor "#1A1712"
+     m_fWidth 0.14
+     m_fHeight 0.044
+    }
+    Hierarchy "{33ACDB8C11764D16}" {
+     AutoTransform 1
+    }
+   }
+   {
+    GenericEntity Plaque {
+     ID "B23BE81B436B4419"
+     components {
+      MeshObject "{68E551085ED59F0D}" {
+       Object "{604AD1FE735FC3F2}Assets/Props/Credits/ACS_CreditPlaque.xob"
+      }
+      Hierarchy "{D0A907E013667428}" {
+       AutoTransform 1
+      }
+     }
+     coords 0 0 0.0037
+    }
+   }
+  }
+ }
+}

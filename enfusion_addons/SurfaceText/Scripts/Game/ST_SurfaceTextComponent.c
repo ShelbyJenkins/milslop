@@ -103,9 +103,10 @@ class ST_SurfaceTextComponent : ScriptComponent
 			return;
 		m_sTextOverride = text;
 #ifdef WORKBENCH
+		// Slot entities get no _WB_AfterWorldUpdate, so the preview paints now.
 		if (SCR_Global.IsEditMode())
 		{
-			m_bPreviewDirty = true;
+			Build();
 			return;
 		}
 #endif

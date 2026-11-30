@@ -1,0 +1,33 @@
+MetaFileClass {
+ Name "{604AD1FE735FC3F2}Assets/Props/Credits/ACS_CreditPlaque.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{4CC9B66DCFDFACB1}" {
+     SourceMaterial "MS_Credit_Swatches"
+     AssignedMaterial "{D26485266CEC7FEF}Assets/Props/Credits/Data/ACS_Credit_Swatches.emat"
+    }
+   }
+   MeshParams {
+    MeshParam MS_CreditPlaque {
+    }
+   }
+   Common TXOCommonClass "{CDC1314030E75B8E}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Enfusion Blender Tools"
+   ApplicationName "Enfusion Blender FBX Exporter - Validaton: Permissive"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+ Tags "EBTPermissiveExport"
+}

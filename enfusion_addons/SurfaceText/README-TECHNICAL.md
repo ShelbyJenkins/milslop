@@ -38,6 +38,9 @@ For a vehicle, author the label inside the vehicle prefab, through a slot
 or as a child with **Hierarchy > Auto Transform**
 enabled. A world-only child is not included when the vehicle replicates.
 `Prefabs/ST_DemoVehicle.et` shows the prefab-child setup.
+An `ST_SurfaceTextSlotInfo` slot sets Text and Scale per vehicle. Its prefab
+holds the label as a child, because the slot resets its own entity's transform
+after attaching it.
 
 `Prefabs/ST_FinishLine.et` is an eight-metre projected checker stripe made from
 alternating Unicode half-blocks. Place it at the road surface and resize with

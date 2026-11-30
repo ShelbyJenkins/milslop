@@ -6,7 +6,7 @@ Game Master lists each variant with randomized stripe colors.
 The ACS_CessnaTest world lines up the stock aircraft and the new variants.
 
 REQUIREMENTS
-Arma Reforger, Motor Pool, Tasty Wax, and these Workshop add-ons:
+Arma Reforger, Motor Pool, Tasty Wax, Surface Text, and these Workshop add-ons:
 - Cessna 172 https://reforger.armaplatform.com/workshop/69BAEE0D439966FE
 - Propeller Flight Core https://reforger.armaplatform.com/workshop/69A8A34027DA65C5
 - AutoTurretCore https://reforger.armaplatform.com/workshop/621E93B201310954
