@@ -27,8 +27,31 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
     Clutch Clutch Clutch {
      MaxClutchTorque 322
     }
+    Differentials {
+     Differential Diff_C {
+      Ratio 1.6
+     }
+    }
     Axles {
+     Axle "{4D8B26DF957A8E1C}" {
+      Suspension Suspension "{4D8B26DFF8859A7B}" {
+       CompressionDamper 3300
+       RelaxationDamper 4700
+      }
+      Wheel Wheel "{4D8B26DFFE211745}" {
+       Radius 0.64
+       BrakeTorque 3520
+      }
+     }
      Axle "{4D8B26DF8CF2F3D8}" {
+      Suspension Suspension "{4D8B26DF2B10AE05}" {
+       CompressionDamper 3300
+       RelaxationDamper 4700
+      }
+      Wheel Wheel "{4D8B26DF30A4E4D7}" {
+       Radius 0.64
+       BrakeTorque 2880
+      }
       Tyre Tyre "{4D8B26DF33F76974}" {
        LongitudinalFriction 1.595
        LateralFriction 1.2375
@@ -72,6 +95,18 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
   }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
+    SPR_WheelSlotInfo Wheel_L01 {
+     m_fWheelScale 1.6
+    }
+    SPR_WheelSlotInfo Wheel_R01 {
+     m_fWheelScale 1.6
+    }
+    SPR_WheelSlotInfo Wheel_L02 {
+     m_fWheelScale 1.6
+    }
+    SPR_WheelSlotInfo Wheel_R02 {
+     m_fWheelScale 1.6
+    }
     RegisteringComponentSlotInfo Door_R02 {
      Prefab "{D6847E5A5449381F}Prefabs/Vehicles/Duckmobile/Parts/DKM_Door_R02.et"
     }

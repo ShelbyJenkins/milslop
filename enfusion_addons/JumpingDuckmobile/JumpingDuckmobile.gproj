@@ -5,6 +5,7 @@ GameProject {
  Dependencies {
   "58D0FB3206B6F859"
   "65DAF0F75569809D"
+  "20A292D50A16BAD4"
  }
  Configurations {
   GameProjectConfig PC {

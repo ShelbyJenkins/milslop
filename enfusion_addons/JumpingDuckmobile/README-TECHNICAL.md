@@ -1,7 +1,7 @@
 # Jumping Duckmobile
 
-Jumping Duckmobile depends on the base game (58D0FB3206B6F859) and The Duckmobile
-MANW_2025 Workshop add-on (65DAF0F75569809D), whose duck-topped UAZ it adapts.
+Jumping Duckmobile adapts the UAZ from The Duckmobile MANW_2025 (65DAF0F75569809D)
+and uses Lift, Boost, Race (20A292D50A16BAD4) to scale its four road wheels.
 `Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et` is that vehicle with fixes;
 `DKM_JumpingDuckmobile.et` adds damage, paint, a boost and jumps. The add-on's
 only Game Master entry, Jumping Duckmobile (Randomized), places the yellow Jumping
@@ -12,6 +12,8 @@ The shallow buoyancy depth offset steadies the duck at the waterline, and
 stronger lift helps it surface after a steep river entry. The offset also
 affects water resistance, so tune forward and sideways drag with it.
 
+The wheel radius, visual scale, centre differential ratio and brake torque
+share a multiplier to preserve road gearing and braking at the tread.
 The Duckmobile has more engine torque and rear tyre grip than the UAZ. Its
 sound list leaves out the Workshop dampers sound, whose signals and samples no
 longer exist; the wheels and suspension sound like the base UAZ. The `Parts`

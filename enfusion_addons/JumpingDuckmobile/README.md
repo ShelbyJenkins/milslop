@@ -7,7 +7,7 @@ to boost and press Left Ctrl to jump. Each jump recharges on its own.
 In Game Master, place Jumping Duckmobile (Randomized). It chooses from
 the standard finish and the color variants.
 
-Requires The Duckmobile MANW_2025.
+Requires The Duckmobile MANW_2025 and Lift, Boost, Race.
 
 
 
