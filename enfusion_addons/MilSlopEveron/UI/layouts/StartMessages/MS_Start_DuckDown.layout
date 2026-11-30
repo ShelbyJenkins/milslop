@@ -1,0 +1,33 @@
+FrameWidgetClass : "{95D334EC0AB48046}UI/Layouts/MS_ScreenTextParagraph.layout" {
+ {
+  SizeLayoutWidgetClass "{4DE5C6AA770E9843}" {
+   Prefab "{4DE5C6AA770E9843}"
+   {
+    FrameWidgetClass "{5EDD63B077C8D4CA}" {
+     Prefab "{5EDD63B077C8D4CA}"
+     {
+      SizeLayoutWidgetClass "{4B48EEC062E650DB}" {
+       Prefab "{4B48EEC062E650DB}"
+       {
+        ScaleWidgetClass "{D26BB881F1A68B99}" {
+         Prefab "{D26BB881F1A68B99}"
+         {
+          OverlayWidgetClass "{1C271E0786FDB64D}" {
+           Prefab "{1C271E0786FDB64D}"
+           {
+            TextWidgetClass "{23581CA070F41D35}" {
+             Prefab "{23581CA070F41D35}"
+             Text "\"'pip pip' she'd say when saw them walking along the beach. A container ship had lost them in a storm, and they washed up for months. Years ago felt like yesterday, but yesterday feels like a dream. 'pip pi...', she started, but then trailed off. I looked in the mirror to see her transfixed face staring out the window and out into the bay. What is the purpose of a rubber duck? What is the purpose of a parent that can't help their kid? They were no longer little ducks, and it was now me lost in the sea.\""
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

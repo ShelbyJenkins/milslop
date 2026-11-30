@@ -472,9 +472,10 @@ MS_ArenaEntityClosed DuckDown {
     }
    }
    m_sMatchupId "duck-down"
+   m_rStartMessageLayout "{117C8F2A5A35C7AE}UI/layouts/StartMessages/MS_Start_DuckDown.layout"
    m_rLoadingScreenImage "{55A2098F6A30D546}UI/Textures/LoadingScreens/MS_DuckDown_UI.edds"
    m_sLoadingScreenLocation "Duck Down"
-   m_eActivation DISABLED
+   m_eActivation ENABLED
    m_iWarmupAreaId 4
    m_iTimeLimitSeconds 900
    m_eTimeOverride FIXED_TIME
@@ -743,14 +744,6 @@ MS_ArenaEntityClosed DuckDown {
          m_bSpawnInThirdPerson 1
          m_fWaterDepth 0.25
          {
-          MS_RaceSpawnConnectorEntity {
-           components {
-            Hierarchy "{729C5B00B5CC4B0A}" {
-            }
-           }
-           coords 68.14 34.808 225.519
-           m_bDirectConnection 1
-          }
           MP_GroundSpawnPolygonEntity {
            components {
             Hierarchy "{926D9E32B2324459}" {
@@ -787,6 +780,14 @@ MS_ArenaEntityClosed DuckDown {
            m_fVehicleGap 0.5
            m_iSearchBudgetMs 200
           }
+          MS_RaceSpawnConnectorEntity {
+           components {
+            Hierarchy "{729C5B00B5CC4B0A}" {
+            }
+           }
+           coords 68.14 34.808 225.519
+           m_bDirectConnection 1
+          }
          }
         }
        }
@@ -806,14 +807,6 @@ MS_ArenaEntityClosed DuckDown {
           m_bSpawnInThirdPerson 1
           m_fWaterDepth 0.25
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{926394274BA74EA0}" {
-             }
-            }
-            coords 14.173 1.484 136.618
-            m_bDirectConnection 1
-           }
            MP_GroundSpawnPolygonEntity {
             components {
              Hierarchy "{F834C8468CBA465E}" {
@@ -839,6 +832,14 @@ MS_ArenaEntityClosed DuckDown {
             LineColor 255 140 0 255
             m_fVehicleGap 0.5
            }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{926394274BA74EA0}" {
+             }
+            }
+            coords 14.173 1.484 136.618
+            m_bDirectConnection 1
+           }
           }
          }
         }
@@ -857,14 +858,6 @@ MS_ArenaEntityClosed DuckDown {
           m_bSpawnInThirdPerson 1
           m_fWaterDepth 0.25
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{B0F23E968E384988}" {
-             }
-            }
-            coords -24.299 -0.286 56.036
-            m_bDirectConnection 1
-           }
            MP_GroundSpawnPolygonEntity {
             components {
              Hierarchy "{BC39D9B6854A4E61}" {
@@ -888,6 +881,14 @@ MS_ArenaEntityClosed DuckDown {
             LineColor 255 140 0 255
             m_fVehicleGap 0.5
            }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{B0F23E968E384988}" {
+             }
+            }
+            coords -24.299 -0.286 56.036
+            m_bDirectConnection 1
+           }
           }
          }
         }
@@ -906,14 +907,6 @@ MS_ArenaEntityClosed DuckDown {
           m_bSpawnInThirdPerson 1
           m_fWaterDepth 0.25
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{3414BAB5424C4CF9}" {
-             }
-            }
-            coords 45.786 -18.205 48.197
-            m_bDirectConnection 1
-           }
            MP_GroundSpawnPolygonEntity {
             components {
              Hierarchy "{BB91C7D0AD034A57}" {
@@ -937,6 +930,14 @@ MS_ArenaEntityClosed DuckDown {
             LineColor 255 140 0 255
             m_fVehicleGap 0.5
            }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{3414BAB5424C4CF9}" {
+             }
+            }
+            coords 45.786 -18.205 48.197
+            m_bDirectConnection 1
+           }
           }
          }
         }
@@ -955,14 +956,6 @@ MS_ArenaEntityClosed DuckDown {
           m_bSpawnInThirdPerson 1
           m_fWaterDepth 0.25
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{709A0CA363614114}" {
-             }
-            }
-            coords -11.287 -35.449 67.75
-            m_bDirectConnection 1
-           }
            MP_GroundSpawnPolygonEntity {
             components {
              Hierarchy "{B48744A3CFDE43A5}" {
@@ -985,6 +978,14 @@ MS_ArenaEntityClosed DuckDown {
             IsClosed 1
             LineColor 255 140 0 255
             m_fVehicleGap 0.5
+           }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{709A0CA363614114}" {
+             }
+            }
+            coords -11.287 -35.449 67.75
+            m_bDirectConnection 1
            }
           }
          }
