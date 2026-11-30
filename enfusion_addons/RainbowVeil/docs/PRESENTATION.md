@@ -661,14 +661,13 @@ centreline. Bounds, rather than body origins, determine the approach:
 - **Lift Height** and **Vehicle Lift Height** set the target clearance of the
   body's bottom at wall contact. They are force-calculation inputs, not height
   clamps.
-- **Drift Acceleration** adds a horizontal force inside liftoff, increasing
+- **Drift Acceleration** adds horizontal force while lift is active, increasing
   linearly from zero at liftoff to its authored strength at the wall. Positive
-  pushes away from the wall and negative pulls toward it; the shove adds the
-  speed a pull takes back before liftoff. Zero disables it.
-- **Contact Lead Distance** starts the rebound ahead of the visible face.
-  Closing speed adds anticipation for the next movement step.
-- **Push Max Flight Seconds** bounds the predicted flight used to size the
-  impulse. It does not limit actual flight time.
+  pushes away from the wall and negative pulls toward it. Zero disables drift.
+- **Contact Lead Distance** is the maximum gap between the body's nearest
+  bound and the visible face at first contact. The default is 0.5 m.
+- **Push Max Flight Seconds** sets the predicted flight time limit for
+  stationary-wall shoves, loose buoyant bodies and ragdolls.
 
 The field must fit inside Outer Bounds minus Inner Curtain Position Offset.
 Liftoff must be ahead of contact and behind field entry; the entry fade must
@@ -684,8 +683,7 @@ need more than gravity reaches free bodies below their target. Retreating lift
 can vary but cannot create net downward acceleration inside liftoff. Zero
 relative speed retains the existing nonnegative lift.
 Outside liftoff the approach strength resumes, fading to ordinary gravity at
-the field edge. Contact, crossing, landing and swimming events do not switch
-the gravity calculation.
+the field edge.
 
 Upward lift receives independent random offsets of up to 10% on each direction
 axis before normalization, preserving its strength and keeping it upward. Each
@@ -716,7 +714,15 @@ field's gravity, lift and shove to the bones of its own copy. The varied lift
 direction and the shove's rolled direction are left out: chance would part the
 copies. Ragdolls remain subject to damage and boundary death.
 
-The shove uses closing speed relative to the wall and calculates its angle from
+For characters and vehicles, **Moving Wall Push Fraction** limits the speed
+the field can add toward safety. At the default of 0.25, drift and lift can
+carry a stationary body at up to one quarter of wall speed before contact.
+At contact the face cancels the closing speed and adds a rebound of 25% of
+that speed, capped at 25% of wall speed. Normal gravity resumes for the
+landing and the lift field rearms when the body clears Liftoff Distance.
+
+For stationary walls, loose buoyant bodies and ragdolls,
+the shove uses closing speed relative to the wall and calculates its angle from
 the bottom's current clearance. It aims between liftoff and field entry under
 an estimate of zero inner gravity and fixed weak outer gravity. Each impact
 rolls a direction using **Shove Horizontal Randomness** and **Shove Vertical

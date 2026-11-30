@@ -101,5 +101,10 @@ RadioManagerEntity RV_PhysicsRadioManager {
 }
 
 SCR_ChimeraCharacter RV_LiftTestPlayer : "{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et" {
+ components {
+  SCR_EditableCharacterComponent "{520EA1D2F659C85C}" {
+   m_bAutoRegister ALWAYS
+  }
+ }
  coords 128 1.1 60.3
 }
