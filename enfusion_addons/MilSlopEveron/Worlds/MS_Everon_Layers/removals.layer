@@ -608,11 +608,11 @@ $grp MS_RemovalEntity : "{7A576725538FE020}Prefabs/Authoring/MS_Removal.et" {
   m_sTarget "{BE70E3BA6C1911A9}Prefabs/Structures/Industrial/Houses/Warehouse_01/Warehouse_01_Workshop.et"
  }
  Remove_TyrannousCheckpoint01Gate {
-  coords 4672.55 27.8517 11134.5
+  coords 4672.55 27.852 11134.5
   m_sTarget "{07F043DD6AACCD0B}Prefabs/Structures/Infrastructure/Barriers/BarGate_01/BarGate_01.et"
  }
  Remove_TyrannousCheckpoint01ExitGate {
-  coords 4592.85 24.3315 11134.1
+  coords 4592.85 24.331 11134.1
   m_sTarget "{07F043DD6AACCD0B}Prefabs/Structures/Infrastructure/Barriers/BarGate_01/BarGate_01.et"
  }
  Remove_TyrannousCheckpoint04ExitGate {
@@ -628,11 +628,11 @@ $grp MS_RemovalEntity : "{7A576725538FE020}Prefabs/Authoring/MS_Removal.et" {
   m_sTarget "{FF676E917668C455}Prefabs/Rocks/Granite/Granite_ForestStone_01.et"
  }
  Remove_DuckDownCheckpoint02Railing {
-  coords 8866.12 95.1621 2749.11
+  coords 8866.12 95.162 2749.11
   m_sTarget "{D7770DA9643FC21C}Prefabs/Structures/Walls/Pipe/PipeRailing_01/PipeRailing_01_3m_Old.et"
  }
  Remove_DuckDownCheckpoint02RailingExtension {
-  coords 8872.13 95.1542 2749.2
+  coords 8872.13 95.154 2749.2
   m_sTarget "{C555C1712226D272}Prefabs/Structures/Walls/Pipe/PipeRailing_01/PipeRailing_01_6m_Old.et"
  }
  Remove_DuckDownLowerRiverStone {
@@ -646,5 +646,13 @@ $grp MS_RemovalEntity : "{7A576725538FE020}Prefabs/Authoring/MS_Removal.et" {
  Remove_Mount2MountCliffFence {
   coords 9958.37 315.434 2272.37
   m_sTarget "{A67C1F685AA18F67}Prefabs/Structures/Walls/Net/NetFence_04/NetFence_04_4m.et"
+ }
+ Remove_WoodenFence_04_4m {
+  coords 8799.415 100.675 2862.103
+  m_sTarget "{A41F3C430B10DA50}Prefabs/Structures/Walls/Wooden/WoodenFence_04/WoodenFence_04_4m.et"
+ }
+ Remove_Castle_01_Bridge_5 {
+  coords 8812.053 99.809 2867.174
+  m_sTarget "{1BEF8D9CB263AD38}Assets/Structures/Cultural/Castles/Castle_01/Castle_01_Bridge.xob"
  }
 }

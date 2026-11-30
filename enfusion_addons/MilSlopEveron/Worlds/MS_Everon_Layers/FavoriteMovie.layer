@@ -581,7 +581,7 @@ MS_ArenaEntityClosed FavoriteMovie {
    m_iTimeMonth 8
    m_iTimeDay 14
    m_bOverrideTimeScale 1
-   m_fTimeScale 10
+   m_fTimeScale 8
    m_eWeatherOverride RANDOM_STATE
    m_aWeatherCandidates {
     MS_MatchWeatherCandidate "{6AE555B04F408938}" {
