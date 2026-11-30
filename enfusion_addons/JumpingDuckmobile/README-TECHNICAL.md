@@ -8,6 +8,10 @@ only Game Master entry, Jumping Duckmobile (Randomized), places the yellow Jumpi
 Duckmobile or one of the color prefabs in `Variants` at random; each color prefab
 sets only Paint Color and its name.
 
+The shallow buoyancy depth offset steadies the duck at the waterline, and
+stronger lift helps it surface after a steep river entry. The offset also
+affects water resistance, so tune forward and sideways drag with it.
+
 The Duckmobile has more engine torque and rear tyre grip than the UAZ. Its
 sound list leaves out the Workshop dampers sound, whose signals and samples no
 longer exist; the wheels and suspension sound like the base UAZ. The `Parts`

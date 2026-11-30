@@ -48,6 +48,7 @@ Vehicle : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
   DKM_DuckmobilePaintComponent "{4AEE7187A4AFFB7A}" {
   }
   DKM_JumpBoostComponent "{6C698504C3E994A6}" {
+   m_fWaterForwardPitch 6
    m_fJumpSpeed 64
    m_fJumpHeight 1
    m_fJumpCooldown 3
