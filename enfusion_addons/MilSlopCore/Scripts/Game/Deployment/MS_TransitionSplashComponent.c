@@ -254,6 +254,7 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 		DismissResultsBefore(m_iRevealSequence);
 	}
 
+	bool IsLoading() { return m_bLoading; }
 	bool IsShowingMatchArt() { return m_Loading && m_Loading.IsShowingMatchArt(); }
 
 	bool GetMatchRevealAge(int sequence, out float seconds)

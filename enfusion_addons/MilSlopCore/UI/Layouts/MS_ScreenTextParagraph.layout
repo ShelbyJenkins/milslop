@@ -5,7 +5,7 @@ FrameWidgetClass "{D343242C0AC267DB}" {
  components {
   MS_ScreenTextComponent "{69F7326E2622A19C}" {
    m_fDurationSeconds 7
-   m_fFadeOutSeconds 1.5
+   m_fFadeOutSeconds 5
   }
  }
  {
@@ -38,9 +38,9 @@ FrameWidgetClass "{D343242C0AC267DB}" {
          Name "MessageScale"
          components {
           MS_ScreenTextAnimationComponent "{0387DFEC2D8D4B10}" {
-           m_fDelaySeconds 2
+           m_fDelaySeconds 0
            m_eEntrance FADE
-           m_fEntranceSeconds 1.5
+           m_fEntranceSeconds 0.75
            m_fPopScale 1
           }
          }

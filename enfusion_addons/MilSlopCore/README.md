@@ -127,8 +127,8 @@ Pop requires a ScaleWidget.
 The bottom-right card shows the arena centre's coordinates and the in-game
 time and date. **Loading Screen Location** adds an optional name. During a
 warmup handoff each card holds over the art and starts its authored fade-out
-when gameplay starts to appear. Players joining live play use the layout's duration
-from local playback start. Arrivals after that duration skip the card.
+when gameplay starts to appear. Players joining a match in progress see only the
+location card. Its duration starts when their loading screen begins revealing gameplay.
 [Loading-screen lifecycle](docs/AggressiveLoitering/systems/ui/lifecycle-splash/README.md)
 
 `MS_StandingsResults.layout` provides **MessageRow0** through **MessageRow3**,

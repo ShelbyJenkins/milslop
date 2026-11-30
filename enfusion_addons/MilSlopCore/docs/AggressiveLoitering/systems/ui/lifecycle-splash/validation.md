@@ -6,9 +6,9 @@ Check client presentation and peer logs. [Match hosting](../../match/VALIDATION.
 ## AL-SPLASH-01 joining
 
 Join during warmup and live play. Check the transition from Reforger's initial
-screen through black to the possessed player's view. With a
-longer story, join after the location card's cutoff and check that only the
-story plays. Join after both cutoffs and check that both stay hidden.
+screen through black to the possessed player's view. Use a matchup with a story.
+Join after the match has been live longer than the location card's duration.
+Check that only the bottom-right card plays for its authored duration at reveal.
 
 ## AL-SPLASH-02 warmup
 
