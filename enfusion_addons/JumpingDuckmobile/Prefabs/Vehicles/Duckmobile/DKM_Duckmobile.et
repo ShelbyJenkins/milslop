@@ -6,9 +6,6 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
     Name "Duckmobile"
    }
   }
-  SCR_VehicleBuoyancyComponent "{5ECC936F0C77E390}" {
-   HydrodynamicScaleLinear 4 64 1
-  }
   VehicleWheeledSimulation "{731B26FCA2F19855}" {
    Simulation Wheeled "{4D8B26DEA5F25978}" {
     Engine Engine Engine {

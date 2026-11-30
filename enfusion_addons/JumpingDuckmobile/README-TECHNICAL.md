@@ -8,8 +8,7 @@ only Game Master entry, Jumping Duckmobile (Randomized), places the yellow Jumpi
 Duckmobile or one of the color prefabs in `Variants` at random; each color prefab
 sets only Paint Color and its name.
 
-The Duckmobile has more engine torque and rear tyre grip than the UAZ, and the
-vertical water drag on its buoyancy component stops it heaving while parked. Its
+The Duckmobile has more engine torque and rear tyre grip than the UAZ. Its
 sound list leaves out the Workshop dampers sound, whose signals and samples no
 longer exist; the wheels and suspension sound like the base UAZ. The `Parts`
 prefabs are the Workshop decorations with the Hierarchy component an attached
