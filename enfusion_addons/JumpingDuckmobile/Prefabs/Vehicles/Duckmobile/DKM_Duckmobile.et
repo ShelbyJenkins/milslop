@@ -40,7 +40,7 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
        SpringRate 64
        CompressionDamper 4000
        RelaxationDamper 5600
-       MaxTravelDown 0.553
+       MaxTravelDown 0.473
       }
       Wheel Wheel "{4D8B26DFFE211745}" {
        Radius 0.32
@@ -52,7 +52,7 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
        SpringRate 64
        CompressionDamper 4000
        RelaxationDamper 5600
-       MaxTravelDown 0.553
+       MaxTravelDown 0.473
       }
       Wheel Wheel "{4D8B26DF30A4E4D7}" {
        Radius 0.32
@@ -82,6 +82,7 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
   }
   BaseSlotComponent "{65DAF0F861063DB0}" {
    AttachType RegisteringComponentSlotInfo duckTurret {
+    Offset 0 2.59 0.97
     MergePhysics 1
    }
    EntityPrefab "{4E685B691A2BF3A4}Prefabs/Vehicles/Duckmobile/Parts/DKM_DuckShell.et"

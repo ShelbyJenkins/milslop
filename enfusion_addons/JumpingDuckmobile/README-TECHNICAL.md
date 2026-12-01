@@ -12,9 +12,10 @@ The shallow buoyancy depth offset steadies the duck at the waterline, and
 stronger lift helps it surface after a steep river entry. The offset also
 affects water resistance, so tune forward and sideways drag with it.
 
-Suspension droop gives the stock-size shell UAZ ground clearance. Wheel
-radius, visual scale, centre differential ratio and brake torque share a
-multiplier to preserve road gearing and braking at the tread.
+The shell sits higher and farther back to clear the canopy's interior
+lighting. Suspension droop sets the shell's ground clearance to match the
+UAZ. Wheel radius, visual scale, centre differential ratio and brake torque
+share a multiplier to preserve road gearing and braking at the tread.
 The Duckmobile has more engine torque and rear tyre grip than the UAZ. Its
 sound list leaves out the Workshop dampers sound, whose signals and samples no
 longer exist; the wheels and suspension sound like the base UAZ. The `Parts`
