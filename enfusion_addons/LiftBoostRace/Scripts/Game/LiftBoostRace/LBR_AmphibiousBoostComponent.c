@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/Lift, Boost, Race", description: "Wheeled boost on land and direct thrust while the vehicle is in water.")]
+[ComponentEditorProps(category: "GameScripted/Lift, Boost, Race", description: "Wheel boost with separate body thrust in water.")]
 class LBR_AmphibiousBoostComponentClass : LBR_BoostComponentClass {}
 
 class LBR_AmphibiousBoostComponent : LBR_BoostComponent

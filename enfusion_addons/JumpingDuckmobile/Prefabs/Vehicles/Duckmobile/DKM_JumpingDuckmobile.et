@@ -60,6 +60,7 @@ Vehicle : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
    m_aBoostWheels {
     "Wheel_L01" "Wheel_R01" "Wheel_L02" "Wheel_R02"
    }
+   m_bRequireWheelContact 0
    m_ForwardBoostCurve CurveCubicSplineFloat {
     SplineType Custom
     EndCondition Flat

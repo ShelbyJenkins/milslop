@@ -18,8 +18,11 @@ class LBR_BoostComponent : ScriptComponent
 	[Attribute("1.5", UIWidgets.EditBox, "Multiplies peak engine torque and power. Boost raises clutch capacity as needed and restores it on release.", "1 30 0.05")]
 	protected float m_fEngineTorqueMultiplier;
 
-	[Attribute("", UIWidgets.Auto, "Simulation wheel names used for direction checks, push and slide damping. Empty checks direction at every wheel and disables push and slide damping. Only wheels in contact receive push.")]
+	[Attribute("", UIWidgets.Auto, "Simulation wheel names used for direction checks, push and slide damping. Empty checks direction at every wheel and disables push and slide damping.")]
 	protected ref array<string> m_aBoostWheels;
+
+	[Attribute("1", UIWidgets.CheckBox, "Require each boost wheel to touch a surface for push and pitch. Clear to apply both in the air.")]
+	protected bool m_bRequireWheelContact;
 
 	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Engine boost and wheel push. X is active boost time and Y is the boost fraction. An empty curve applies full strength immediately.", params: "type=Custom, ends=Flat, default=1, paramRange=0 3 fixed, valueRange=0 1 fixed")]
 	protected ref CurveFloat m_ForwardBoostCurve;
@@ -33,7 +36,7 @@ class LBR_BoostComponent : ScriptComponent
 	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Pitch torque over active boost time. Y scales Forward Pitch. An empty curve applies full strength immediately.", params: "type=Custom, ends=Flat, default=1, paramRange=0 3 fixed, valueRange=0 1 fixed")]
 	protected ref CurveFloat m_TwistBoostCurve;
 
-	[Attribute("0", UIWidgets.EditBox, "Positive tips the nose up and negative tips it down while boost wheels touch the ground. Wheel push tapers from full at 45 degrees to zero at 90.\n[deg]", "-90 90 1")]
+	[Attribute("0", UIWidgets.EditBox, "Positive tips the nose up and negative tips it down. Wheel push tapers from full at 45 degrees to zero at 90.\n[deg]", "-90 90 1")]
 	protected float m_fForwardPitch;
 
 	[Attribute("0", UIWidgets.Slider, "Fraction of boost twist removed at full lock. Scales linearly with steering in either direction.", "0 1 0.01")]
@@ -376,7 +379,8 @@ class LBR_BoostComponent : ScriptComponent
 			acceleration = m_fReverseAcceleration;
 			forward = -forward;
 		}
-		bool assisted = requested && contact && acceleration > 0 && forward.LengthSq() > 0.01;
+		bool canPush = contact || (!m_bRequireWheelContact && m_aBoostWheels && !m_aBoostWheels.IsEmpty());
+		bool assisted = requested && canPush && acceleration > 0 && forward.LengthSq() > 0.01;
 		bool engine = simulation.GetThrottle() > 0 && simulation.GetClutch() > 0 && m_fGuardMultiplier > 1;
 		float activeTime = AdvanceBoost(timeSlice, requested && (assisted || engine));
 		if (activeTime <= 0)
@@ -741,8 +745,13 @@ class LBR_BoostComponent : ScriptComponent
 		float verticalImpulse;
 		foreach (int wheel : m_aDriveWheels)
 		{
-			if (!simulation.WheelHasContact(wheel)) continue;
-			vector point = simulation.WheelGetContactPosition(wheel) + up * simulation.WheelGetRadiusState(wheel);
+			vector point;
+			if (simulation.WheelHasContact(wheel))
+				point = simulation.WheelGetContactPosition(wheel) + up * simulation.WheelGetRadiusState(wheel);
+			else if (m_bRequireWheelContact)
+				continue;
+			else
+				point = GetOwner().CoordToParent(simulation.WheelGetPosition(wheel));
 			float wheelPitch = pitchImpulse;
 			if (pitchImpulse != 0 && simulation.WheelGetPosition(wheel)[2] < 0) wheelPitch = -pitchImpulse;
 			physics.ApplyImpulseAt(point, impulse + vector.Up * wheelPitch);

@@ -21,7 +21,8 @@ graph updates when the vehicle sleeps.
 Add `LBR_BoostComponent` to a car with wheeled simulation. For a charge bar, add
 `Configs/UI/LBR_BoostInfo.conf` to the vehicle HUD's **Info Displays**.
 **Boost Wheels** lists the simulation wheels that receive push and slide
-damping. An empty list gives engine boost only.
+damping. An empty list gives engine boost only. Clear **Require Wheel Contact**
+to apply wheel push and pitch in the air.
 
 Hold left mouse to boost with the engine running. W/S selects direction in
 automatic gears. Without either pedal, boost supplies throttle in the travel
@@ -30,8 +31,8 @@ boost resumes at full charge. A fresh press can use partial charge.
 
 For an amphibious car, use `LBR_AmphibiousBoostComponent`. In water its
 **Water Acceleration** pushes the vehicle body in either direction.
-**Water Forward Pitch** angles the forward push up or down. Both surfaces
-share the same charge and boost curve.
+**Water Forward Pitch** angles the forward push up or down. Water thrust
+uses the same charge and forward boost curve.
 
 ## Jump
 
