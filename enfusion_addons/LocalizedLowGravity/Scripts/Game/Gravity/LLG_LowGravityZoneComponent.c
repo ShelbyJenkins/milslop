@@ -16,6 +16,9 @@ class LLG_LowGravityZoneBody
 	bool Lifting;
 	bool ReleasePending;
 	float ContactBottom;
+	float PreviousClearance;
+	int LastHoverFrame = -1;
+	bool SampledRagdoll;
 	vector ReleaseVelocity;
 	ref array<ref RV_WallLiftPoint> LiftPoints;
 }
@@ -45,6 +48,8 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 	protected AudioHandle m_Hum = AudioHandle.Invalid;
 	protected float m_fHumRetry;
 	protected float m_fGravity;
+	protected int m_iFixedFrame;
+	protected float m_fSampleInterval;
 	protected bool m_bActive;
 
 	// Signed distance inside the zone's edge; negative outside.
@@ -274,6 +279,8 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 	{
 		if (!m_bActive || timeSlice <= 0)
 			return;
+		m_iFixedFrame++;
+		m_fSampleInterval = timeSlice;
 		float step = Math.Min(timeSlice, 0.1);
 		for (int index = m_mBodies.Count() - 1; index >= 0; index--)
 		{
@@ -288,7 +295,7 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 			if (character && LLG_RagdollBones.Find(character, bones))
 			{
 				if (bones)
-					LiftRagdoll(character, bones, step);
+					LiftRagdoll(character, body, bones, step);
 				continue;
 			}
 			if (!Simulates(subject))
@@ -325,14 +332,16 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 		vector change;
 		if (m_Flow)
 			change = m_Flow.VelocityChange(centre, velocity, Math.Clamp(depth / Math.Max(m_fBlendDistance, 0.001), 0, 1), dt);
+		float interval = HoverSampleInterval(body, depth);
 		physics.SetActive(ActiveState.ACTIVE);
 		if (body.LiftPoints)
 		{
-			LiftAtPoints(subject, body, physics, depth, target, dt);
+			LiftAtPoints(subject, body, physics, depth, target, dt, interval);
 			physics.ApplyImpulse(change * physics.GetMass());
 			return;
 		}
-		float net = NetAcceleration(subject, depth, RV_WallLift.Bottom(subject, body.ContactBottom), velocity[1], target, dt);
+		vector bottom = RV_WallLift.Bottom(subject, body.ContactBottom);
+		float net = NetAcceleration(subject, depth, bottom, velocity[1], target, dt, body.PreviousClearance, interval);
 		change += vector.Up * ((m_fGravity + net) * dt);
 		if (!character)
 		{
@@ -356,7 +365,7 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 	// of its own. The engine ends a ragdoll only once its bones are slow in the
 	// world, and nothing slows a floating body: the zone brakes a ragdoll where
 	// it would carry a standing character.
-	protected void LiftRagdoll(ChimeraCharacter character, LLG_RagdollBones bones, float dt)
+	protected void LiftRagdoll(ChimeraCharacter character, LLG_LowGravityZoneBody body, LLG_RagdollBones bones, float dt)
 	{
 		if (CompartmentAccessComponent.GetVehicleIn(character))
 			return;
@@ -366,13 +375,14 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 		if (depth <= 0 || !Wins(character, centre, depth))
 			return;
 		vector change = velocity * (-Math.Min(RAGDOLL_DRAG * dt, 1));
-		change[1] = (m_fGravity + NetAcceleration(character, depth, bottom, velocity[1], m_fLiftHeight, dt)) * dt;
+		float interval = HoverSampleInterval(body, depth, true);
+		float net = NetAcceleration(character, depth, bottom, velocity[1], m_fLiftHeight, dt, body.PreviousClearance, interval);
+		change[1] = (m_fGravity + net) * dt;
 		bones.AddVelocity(change);
 	}
 
-	// Each point holds its own part of the body at the lift height, steering
-	// by that point's vertical speed.
-	protected void LiftAtPoints(IEntity subject, LLG_LowGravityZoneBody body, Physics physics, float depth, float target, float dt)
+	// Each point holds its own part of the body at the lift height.
+	protected void LiftAtPoints(IEntity subject, LLG_LowGravityZoneBody body, Physics physics, float depth, float target, float dt, float interval)
 	{
 		vector transform[4];
 		// The displayed entity pose can lag and make balanced lift act off-centre.
@@ -381,7 +391,7 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 		foreach (RV_WallLiftPoint point : body.LiftPoints)
 		{
 			vector bottom = point.LocalBottom.Multiply4(transform);
-			point.Acceleration = NetAcceleration(subject, depth, bottom, physics.GetVelocityAt(bottom)[1], target, dt);
+			point.Acceleration = NetAcceleration(subject, depth, bottom, physics.GetVelocityAt(bottom)[1], target, dt, point.PreviousClearance, interval);
 		}
 		foreach (RV_WallLiftPoint forcePoint : body.LiftPoints)
 		{
@@ -390,21 +400,40 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 		}
 	}
 
+	// A skipped frame or a switch between stance and ragdoll breaks the pair of samples.
+	protected float HoverSampleInterval(LLG_LowGravityZoneBody body, float depth, bool ragdoll = false)
+	{
+		if (depth < m_fBlendDistance)
+			return 0;
+		float interval;
+		if (body.LastHoverFrame == m_iFixedFrame - 1 && body.SampledRagdoll == ragdoll)
+			interval = m_fSampleInterval;
+		body.LastHoverFrame = m_iFixedFrame;
+		body.SampledRagdoll = ragdoll;
+		return interval;
+	}
+
 	// Net vertical acceleration, positive up.
-	protected float NetAcceleration(IEntity subject, float depth, vector bottom, float verticalSpeed, float target, float dt)
+	protected float NetAcceleration(IEntity subject, float depth, vector bottom, float verticalSpeed,
+		float target, float dt, inout float previousClearance, float interval)
 	{
 		float weak = m_fGravity * m_fGravityScale;
 		if (depth < m_fBlendDistance)
 			return -Math.Lerp(m_fGravity, weak, depth / m_fBlendDistance);
-		float offset = target - (bottom[1] - RV_WallLift.SurfaceHeight(subject, bottom));
-		// Add lift to jumps and other upward motion rather than steering their speed.
-		if (offset > 0 && verticalSpeed >= 0)
+		float clearance = bottom[1] - RV_WallLift.SurfaceHeight(subject, bottom);
+		float clearanceSpeed = verticalSpeed;
+		if (interval > 0)
+			clearanceSpeed = (clearance - previousClearance) / interval;
+		previousClearance = clearance;
+		float offset = target - clearance;
+		// Preserve jump momentum while the gap beneath the body opens.
+		if (offset > 0 && clearanceSpeed >= 0)
 			return Math.Min(m_fGravity, weak * offset / Math.Max(target, 0.1));
 		// Falling bodies settle toward the lift height; downward pull stays weak.
 		float speed = Math.Sqrt(2 * weak * Math.AbsFloat(offset));
 		if (offset < 0)
 			speed = -speed;
-		return Math.Clamp((speed - verticalSpeed) / dt, -weak, m_fGravity);
+		return Math.Clamp((speed - clearanceSpeed) / dt, -weak, m_fGravity);
 	}
 
 	// Called by the call queue after physics releases its entity locks.

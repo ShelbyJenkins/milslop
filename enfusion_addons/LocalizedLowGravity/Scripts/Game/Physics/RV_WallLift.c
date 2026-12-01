@@ -1,10 +1,10 @@
-// Each force point retains only its previous acceleration for inward lift.
 class RV_WallLiftPoint
 {
 	vector LocalPosition;
 	vector LocalBottom;
 	float Weight = 1;
 	float Acceleration;
+	float PreviousClearance;
 }
 
 class RV_WallLift
