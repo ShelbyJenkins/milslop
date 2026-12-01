@@ -771,4 +771,96 @@ $grp MS_RemovalEntity : "{7A576725538FE020}Prefabs/Authoring/MS_Removal.et" {
   coords 7966.949 319.635 3555.251
   m_sTarget "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
  }
+ Remove_DuckDownClimbStone01 {
+  coords 7780.649 331.007 3276.372
+  m_sTarget "{549864A8B1ED43D3}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Boulder_02/Granite_Boulder_02.et"
+ }
+ Remove_DuckDownClimbStone02 {
+  coords 7778.432 330.851 3278.543
+  m_sTarget "{38CC50480D29CCFD}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Boulder_01/Granite_Boulder_01.et"
+ }
+ Remove_DuckDownClimbStone03 {
+  coords 7848.626 335.989 3273.674
+  m_sTarget "{549864A8B1ED43D3}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Boulder_02/Granite_Boulder_02.et"
+ }
+ Remove_DuckDownClimbStone04 {
+  coords 7849.877 335.834 3276.514
+  m_sTarget "{38CC50480D29CCFD}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Boulder_01/Granite_Boulder_01.et"
+ }
+ Remove_DuckDownClimbStone05 {
+  coords 7843.337 337.04 3295.746
+  m_sTarget "{102F94404E45E8D6}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Cluster_Large_01.et"
+ }
+ Remove_DuckDownClimbStone06 {
+  coords 7844.875 338.224 3313.294
+  m_sTarget "{102F94404E45E8D6}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Cluster_Large_01.et"
+ }
+ Remove_DuckDownClimbStone07 {
+  coords 7854.564 336.697 3314.417
+  m_sTarget "{38CC50480D29CCFD}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Boulder_01/Granite_Boulder_01.et"
+ }
+ Remove_DuckDownClimbStone08 {
+  coords 7844.048 338.087 3321.45
+  m_sTarget "{38CC50480D29CCFD}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Boulder_01/Granite_Boulder_01.et"
+ }
+ Remove_DuckDownClimbStone09 {
+  coords 7840.488 338.606 3323.241
+  m_sTarget "{38CC50480D29CCFD}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Boulder_01/Granite_Boulder_01.et"
+ }
+ Remove_DuckDownClimbStone10 {
+  coords 7865.285 338.366 3313.24
+  m_sTarget "{102F94404E45E8D6}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Cluster_Large_01.et"
+ }
+ Remove_DuckDownClimbStone11 {
+  coords 7844.558 338.802 3328.366
+  m_sTarget "{38CC50480D29CCFD}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Boulder_01/Granite_Boulder_01.et"
+ }
+ Remove_DuckDownClimbStone12 {
+  coords 7867.635 337.636 3322.644
+  m_sTarget "{102F94404E45E8D6}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Cluster_Large_01.et"
+ }
+ Remove_DuckDownClimbStone13 {
+  coords 7850.639 338.415 3332.227
+  m_sTarget "{102F94404E45E8D6}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Cluster_Large_01.et"
+ }
+ Remove_DuckDownClimbStone14 {
+  coords 7856.886 337.871 3331.768
+  m_sTarget "{102F94404E45E8D6}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Cluster_Large_01.et"
+ }
+ Remove_DuckDownClimbStone15 {
+  coords 7851.737 338.8 3338.521
+  m_sTarget "{102F94404E45E8D6}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Cluster_Large_01.et"
+ }
+ Remove_DuckDownClimbStone16 {
+  coords 7849.31 339.253 3341.395
+  m_sTarget "{102F94404E45E8D6}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Cluster_Large_01.et"
+ }
+ Remove_DuckDownClimbStone17 {
+  coords 7865.085 338.244 3340.923
+  m_sTarget "{102F94404E45E8D6}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Cluster_Large_01.et"
+ }
+ Remove_DuckDownClimbStone18 {
+  coords 7838.263 340.522 3357.283
+  m_sTarget "{102F94404E45E8D6}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Cluster_Large_01.et"
+ }
+ Remove_DuckDownClimbStone19 {
+  coords 7863.209 338.402 3353.759
+  m_sTarget "{38CC50480D29CCFD}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Boulder_01/Granite_Boulder_01.et"
+ }
+ Remove_DuckDownClimbStone20 {
+  coords 7852.132 340.285 3358.366
+  m_sTarget "{102F94404E45E8D6}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Cluster_Large_01.et"
+ }
+ Remove_DuckDownClimbStone21 {
+  coords 7844.824 340.433 3363.602
+  m_sTarget "{102F94404E45E8D6}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Cluster_Large_01.et"
+ }
+ Remove_DuckDownClimbStone22 {
+  coords 7839.613 340.034 3369.42
+  m_sTarget "{549864A8B1ED43D3}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Boulder_02/Granite_Boulder_02.et"
+ }
+ Remove_DuckDownClimbStone23 {
+  coords 7827.058 340.868 3375.171
+  m_sTarget "{38CC50480D29CCFD}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Boulder_01/Granite_Boulder_01.et"
+ }
 }
