@@ -560,6 +560,12 @@ MS_ArenaEntityClosed DuckDown {
       coords 782.573 -165.635 -47.17
       angles 4.525 102.513 1.327
       scale 1.5
+      {
+       GenericEntity {
+        ID "6AC94D5261924A9E"
+        coords -1.4 -1.282 -3.261
+       }
+      }
      }
      {
       coords 496.355 -140.145 374.216
@@ -1177,7 +1183,7 @@ MS_ArenaEntityClosed DuckDown {
        m_fOccurrenceDistance 10
        m_rParticleEffect "{711DC9E6CB5AF85D}Particles/Arenas/DownDuck/DuckDown_Smoke.ptc"
        m_eVerticalReference BOTTOM_OF_WALL
-       m_fHorizontalOffset 0
+       m_fHorizontalOffset -10
       }
       RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" {
        m_bEnabled 0
