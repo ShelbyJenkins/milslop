@@ -1,5 +1,5 @@
 [ComponentEditorProps(category: "GameScripted/TrackProps", description: "Fits hidden wheel ramps over the duckboard's edges.")]
-class MS_DuckboardRampComponentClass : ScriptComponentClass
+class MS_DuckboardRampComponentClass : MS_RampPreviewComponentClass
 {
 }
 
@@ -16,11 +16,8 @@ class MS_DuckboardRampPiece
 }
 
 //! Raycast wheels stop at a lip of about 10 cm, so a board leaned on a curb still catches them at its ends.
-class MS_DuckboardRampComponent : ScriptComponent
+class MS_DuckboardRampComponent : MS_RampPreviewComponent
 {
-	[Attribute("0", UIWidgets.CheckBox, "Preview this board's hidden collision pieces and their slopes in the Workbench World Editor.", category: "Debug")]
-	protected bool m_bShowRamps;
-
 	static const string MATERIAL = "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat";
 	static const float LIFT = 0.01;
 	static const float THICKNESS = 0.05;
@@ -218,22 +215,9 @@ class MS_DuckboardRampComponent : ScriptComponent
 	protected ref array<ref MS_DuckboardRampPiece> m_aPreviewPieces;
 	protected int m_iLastPreviewTime;
 
-	override int _WB_GetAfterWorldUpdateSpecs(IEntity owner, IEntitySource src)
-	{
-		return EEntityFrameUpdateSpecs.CALL_WHEN_ENTITY_VISIBLE | EEntityFrameUpdateSpecs.CALL_WHEN_ENTITY_SELECTED;
-	}
-
 	override void _WB_AfterWorldUpdate(IEntity owner, float timeSlice)
 	{
-		BaseWorld world = owner.GetWorld();
-		if (!world.IsEditMode())
-			return;
-
-		bool showRamps = m_bShowRamps;
-		BaseContainer source = GetComponentSource(owner);
-		if (source)
-			source.Get("m_bShowRamps", showRamps);
-		if (!showRamps)
+		if (!ShouldShowRamps(owner))
 		{
 			m_aPreviewPieces = null;
 			return;
@@ -247,19 +231,7 @@ class MS_DuckboardRampComponent : ScriptComponent
 		}
 
 		foreach (MS_DuckboardRampPiece piece : m_aPreviewPieces)
-		{
-			vector high = piece.m_vSize * 0.5;
-			vector low = high * -1;
-			Shape fill = Shape.Create(ShapeType.BBOX, ARGB(90, 60, 255, 60), ShapeFlags.TRANSP | ShapeFlags.DOUBLESIDE | ShapeFlags.NOOUTLINE | ShapeFlags.ONCE, low, high);
-			fill.SetMatrix(piece.m_aTransform);
-			Shape outline = Shape.Create(ShapeType.BBOX, ARGB(255, 60, 255, 60), ShapeFlags.WIREFRAME | ShapeFlags.NOZBUFFER | ShapeFlags.ONCE, low, high);
-			outline.SetMatrix(piece.m_aTransform);
-
-			vector up = piece.m_aTransform[1];
-			vector centre = piece.m_aTransform[3];
-			string text = string.Format("%1 deg", Math.Round(Math.Acos(Math.Clamp(up[1], -1, 1)) * Math.RAD2DEG * 10) * 0.1);
-			DebugTextWorldSpace.Create(world, text, DebugTextFlags.FACE_CAMERA | DebugTextFlags.CENTER | DebugTextFlags.ONCE, centre[0], centre[1] + 0.4, centre[2], 12, ARGB(255, 60, 255, 60), ARGB(160, 0, 0, 0));
-		}
+			DrawBox(owner.GetWorld(), piece.m_aTransform, piece.m_vSize * 0.5);
 	}
 #endif
 

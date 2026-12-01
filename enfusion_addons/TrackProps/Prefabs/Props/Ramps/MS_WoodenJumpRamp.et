@@ -3,6 +3,8 @@ GenericEntity {
  components {
   Hierarchy "{6AC94D5261926692}" {
   }
+  MS_RampPreviewComponent "{D4930A54E83310C1}" {
+  }
  }
  coords 0 0 0
  {
