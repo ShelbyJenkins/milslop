@@ -21,7 +21,7 @@ class LBR_BoostComponent : ScriptComponent
 	[Attribute("", UIWidgets.Auto, "Simulation wheel names used for direction checks, push and slide damping. Empty checks direction at every wheel and disables push and slide damping.")]
 	protected ref array<string> m_aBoostWheels;
 
-	[Attribute("1", UIWidgets.CheckBox, "Require each boost wheel to touch a surface for push and pitch. Clear to apply both in the air.")]
+	[Attribute("1", UIWidgets.CheckBox, "Require contact at each boost wheel. Clear to allow airborne thrust. Boost pitch requires at least one grounded wheel.")]
 	protected bool m_bRequireWheelContact;
 
 	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Engine boost and wheel push. X is active boost time and Y is the boost fraction. An empty curve applies full strength immediately.", params: "type=Custom, ends=Flat, default=1, paramRange=0 3 fixed, valueRange=0 1 fixed")]
@@ -734,12 +734,19 @@ class LBR_BoostComponent : ScriptComponent
 
 	protected void ApplyWheelBoost(VehicleWheeledSimulation simulation, Physics physics, vector forward, float deltaSpeed, float fraction)
 	{
-		float magnitude = physics.GetMass() * deltaSpeed / m_aDriveWheels.Count();
+		float magnitude = physics.GetMass() * deltaSpeed;
 		float pushScale = Math.Clamp((90 - Math.AbsFloat(m_fForwardPitch)) / 45, 0, 1);
 		vector impulse = forward * (magnitude * fraction * pushScale);
+		if (!m_bRequireWheelContact && !simulation.HasAnyGroundContact())
+		{
+			physics.ApplyImpulse(impulse);
+			return;
+		}
+		float wheelCount = m_aDriveWheels.Count();
+		impulse = impulse / wheelCount;
 		float twist = GetBoostEnvelope(m_TwistBoostCurve);
 		twist *= 1 - m_fSteeringTwistDamping * Math.AbsFloat(simulation.GetSteering());
-		float pitchImpulse = magnitude * twist * Math.Sin(m_fForwardPitch * Math.DEG2RAD);
+		float pitchImpulse = (magnitude / wheelCount) * twist * Math.Sin(m_fForwardPitch * Math.DEG2RAD);
 		if (impulse.LengthSq() == 0 && pitchImpulse == 0) return;
 		vector up = GetOwner().GetTransformAxis(1);
 		float verticalImpulse;

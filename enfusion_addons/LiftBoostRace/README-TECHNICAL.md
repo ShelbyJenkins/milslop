@@ -22,7 +22,7 @@ Add `LBR_BoostComponent` to a car with wheeled simulation. For a charge bar, add
 `Configs/UI/LBR_BoostInfo.conf` to the vehicle HUD's **Info Displays**.
 **Boost Wheels** lists the simulation wheels that receive push and slide
 damping. An empty list gives engine boost only. Clear **Require Wheel Contact**
-to apply wheel push and pitch in the air.
+to allow thrust in the air. Boost pitch requires at least one grounded wheel.
 
 Hold left mouse to boost with the engine running. W/S selects direction in
 automatic gears. Without either pedal, boost supplies throttle in the travel

@@ -37,10 +37,11 @@ Workshop's collision damage thresholds are out of reach. Paint Color on its pain
 colors the duck, the dashboard ducks, the body and the roof frame; the door window
 frames keep the Workshop yellow.
 
-Hold left mouse with the engine running to boost. The wheels push on the
-ground and in midair. In water, boost pushes the body directly. Left Ctrl jumps
-one metre from ground or water, including when overturned. Press again during
-ascent to add a second metre. Each jump recharges in three seconds. See
+Hold left mouse with the engine running to boost. On the ground, boost pushes
+at the wheels and pitches the nose up. In midair and in water, boost pushes
+through the centre of mass. Left Ctrl jumps one metre from ground or water,
+including when overturned. Press again during ascent to add a second metre.
+Each jump recharges in three seconds. See
 [Lift, Boost, Race](../LiftBoostRace/README-TECHNICAL.md#boost) for boost controls and tuning.
 
 In a standalone checkout, add `JumpingDuckmobile.gproj` in Workbench and
