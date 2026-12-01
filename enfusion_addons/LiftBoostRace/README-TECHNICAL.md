@@ -1,6 +1,6 @@
 # Lift, Boost, Race
 
-Reusable wheel lift and boost components for wheeled vehicles. Includes the
+Reusable wheel lift, boost and jump components for wheeled vehicles. Includes the
 S105 Sirocco and depends only on Arma Reforger.
 
 Launch the project and its test worlds from [tools](tools). The rally benchmark
@@ -21,12 +21,26 @@ graph updates when the vehicle sleeps.
 Add `LBR_BoostComponent` to a car with wheeled simulation. For a charge bar, add
 `Configs/UI/LBR_BoostInfo.conf` to the vehicle HUD's **Info Displays**.
 **Boost Wheels** lists the simulation wheels that receive push and slide
-damping. An empty list gives engine boost only.
+damping. An empty list gives engine boost only. Clear **Require Wheel Contact**
+to allow thrust in the air. Boost pitch requires at least one grounded wheel.
 
 Hold left mouse to boost with the engine running. W/S selects direction in
 automatic gears. Without either pedal, boost supplies throttle in the travel
 direction, or forward at rest. Manual gears select direction directly. Held
 boost resumes at full charge. A fresh press can use partial charge.
+
+For an amphibious car, use `LBR_AmphibiousBoostComponent`. In water its
+**Water Acceleration** pushes the vehicle body in either direction.
+**Water Forward Pitch** angles the forward push up or down. Water thrust
+uses the same charge and forward boost curve.
+
+## Jump
+
+Add `LBR_JumpComponent` to a vehicle using the car input context. Left Ctrl
+launches from ground or water and allows one follow-up before landing. Each
+jump recharges separately. **Jump Height** limits the rise per press, measured from
+the surface for water launches. Add `LBR_JumpContactComponent` to an attached
+collision body to allow takeoff while resting on it.
 
 ## Drift benchmark
 

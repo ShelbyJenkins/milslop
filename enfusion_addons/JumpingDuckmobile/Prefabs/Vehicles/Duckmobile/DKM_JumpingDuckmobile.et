@@ -52,28 +52,56 @@ Vehicle : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
    m_fDist_Min 7.2
    m_fDist_Desired 9
   }
-  DKM_JumpBoostComponent "{6C698504C3E994A6}" {
-   m_fCapacity 3.75
-   m_fReverseAcceleration 4
-   m_fWaterForwardPitch 6
+  LBR_AmphibiousBoostComponent "{6C698504C3E994A6}" {
+   m_fCapacity 10
+   m_fAcceleration 14
+   m_fReverseAcceleration 6
+   m_fEngineTorqueMultiplier 3
+   m_aBoostWheels {
+    "Wheel_L01" "Wheel_R01" "Wheel_L02" "Wheel_R02"
+   }
+   m_bRequireWheelContact 0
+   m_ForwardBoostCurve CurveCubicSplineFloat {
+    SplineType Custom
+    EndCondition Flat
+    Knots { 0 3 }
+    ParamMin 0
+    ParamMax 3
+    ValueMin 0
+    ValueMax 1
+    UnrestrictedFlags 0
+    Values { 1 0.24488 }
+    LeftTangents { 0 0 }
+    RightTangents { 0 0 }
+   }
+   m_TwistBoostCurve CurveCubicSplineFloat {
+    SplineType Custom
+    EndCondition Flat
+    Knots { 0 3 }
+    ParamMin 0
+    ParamMax 3
+    ValueMin 0
+    ValueMax 1
+    UnrestrictedFlags 0
+    Values { 1 0 }
+    LeftTangents { 0 0 }
+    RightTangents { 0 0 }
+   }
+   m_fForwardPitch 40
+   m_fSteeringTwistDamping 0.5
+   m_fSlideDampingThrottle 1
+   m_fWaterAcceleration 16
+   m_fWaterForwardPitch 40
+  }
+  LBR_JumpComponent "{48613C5FD9794598}" {
    m_fJumpSpeed 64
    m_fJumpHeight 1
-   m_fJumpCooldown 3
   }
   BaseVehicleNodeComponent "{20FB66C5B2237133}" {
    components {
     SCR_BaseHUDComponent "{37C2676694790BC7}" {
      InfoDisplays {
-      DKM_BoostInfo "{C950A02200A3BA8A}" {
-       m_LayoutPath "{EBD4C763C45C8467}UI/layouts/HUD/DKM_BoostBar.layout"
-       m_aHandlers {
-        SCR_InfoDisplaySlotHandler "{CE99286345D0E2CF}" {
-         m_bCanUpdate 1
-         m_sSlotName "Slot_WeaponInfo"
-        }
-       }
-       m_eShow 7
-       m_sInterfaceSettingName "m_bShowVehicleInfo"
+      LBR_BoostInfo "{C950A02200A3BA8A}" : "{CB4721CD45D9419B}Configs/UI/LBR_BoostInfo.conf" {
       }
      }
     }

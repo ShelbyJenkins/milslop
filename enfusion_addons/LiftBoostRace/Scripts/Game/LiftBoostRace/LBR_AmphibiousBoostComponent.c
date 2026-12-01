@@ -1,0 +1,46 @@
+[ComponentEditorProps(category: "GameScripted/Lift, Boost, Race", description: "Wheel boost with separate body thrust in water.")]
+class LBR_AmphibiousBoostComponentClass : LBR_BoostComponentClass {}
+
+class LBR_AmphibiousBoostComponent : LBR_BoostComponent
+{
+	[Attribute("4", UIWidgets.EditBox, "Acceleration in water at full boost, forward or reverse.\n[m/s2]", "0 100 0.1")]
+	protected float m_fWaterAcceleration;
+
+	[Attribute("0", UIWidgets.EditBox, "Forward thrust angle above the horizontal in water. Reverse thrust stays horizontal.\n[deg]", "-45 45 1")]
+	protected float m_fWaterForwardPitch;
+
+	protected BuoyancyComponent m_Buoyancy;
+
+	override void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+		m_Buoyancy = BuoyancyComponent.Cast(owner.FindComponent(BuoyancyComponent));
+	}
+
+	override protected void SimulateDriveBoost(VehicleWheeledSimulation simulation, Physics body, float timeSlice, float efficiency, bool requested)
+	{
+		if (!m_Buoyancy || !m_Buoyancy.IsInWater())
+		{
+			super.SimulateDriveBoost(simulation, body, timeSlice, efficiency, requested);
+			return;
+		}
+
+		RestoreEngine();
+		vector forward = GetOwner().GetTransformAxis(2);
+		forward[1] = 0;
+		int gear = simulation.GetGear();
+		bool inGear = !m_bManualGears || (gear >= EVehicleGearboxGear.REVERSE && gear != EVehicleGearboxGear.NEUTRAL);
+		float activeTime = AdvanceBoost(timeSlice, requested && inGear && m_fWaterAcceleration > 0 && forward.LengthSq() > 0.01);
+		if (activeTime <= 0) return;
+
+		forward.Normalize();
+		vector direction = -forward;
+		if (GetDriveDirection(simulation) > 0)
+		{
+			float pitch = m_fWaterForwardPitch * Math.DEG2RAD;
+			direction = forward * Math.Cos(pitch) + vector.Up * Math.Sin(pitch);
+		}
+		float deltaSpeed = m_fWaterAcceleration * efficiency * GetBoostEnvelope(m_ForwardBoostCurve) * activeTime;
+		body.ApplyImpulse(direction * (body.GetMass() * deltaSpeed));
+	}
+}

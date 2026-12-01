@@ -43,6 +43,7 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
        MaxTravelDown 0.22
       }
       Wheel Wheel "{4D8B26DFFE211745}" {
+       Parent "Diff_01"
        Radius 0.5
        BrakeTorque 2750
       }
@@ -55,12 +56,13 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
        MaxTravelDown 0.22
       }
       Wheel Wheel "{4D8B26DF30A4E4D7}" {
+       Parent "Diff_02"
        Radius 0.5
        BrakeTorque 2250
       }
       Tyre Tyre "{4D8B26DF33F76974}" {
        LongitudinalFriction 1.595
-       LateralFriction 1.2375
+       LateralFriction 1.237
       }
      }
     }
@@ -138,6 +140,34 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
   }
   BaseSlotComponent "{65E8A2F6A225B66E}" {
    EntityPrefab "{1B4899B81B3E4209}Prefabs/Vehicles/Duckmobile/Parts/DKM_DuckmobileFlowerpot.et"
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   ActionContexts {
+    UserActionContext "{5AD4F813E67EB6AB}" {
+     Position PointInfo "{5AD4F813E67EB6A8}" {
+      Offset -0.05 0 0.2472
+     }
+     Radius 0.6
+    }
+    UserActionContext "{5AD4F813E67EB6A9}" {
+     Position PointInfo "{5AD4F813E67EB6A6}" {
+      Offset 0.05 0 0.2791
+     }
+     Radius 0.6
+    }
+    UserActionContext "{5AD4F813E67EB6A7}" {
+     Position PointInfo "{5AD4F813E67EB6A4}" {
+      Offset -0.05 0 0.2849
+     }
+     Radius 0.6
+    }
+    UserActionContext "{5AD4F813E67EB6A5}" {
+     Position PointInfo "{5AD4F813E67EB6A2}" {
+      Offset 0.05 0 0.3103
+     }
+     Radius 0.6
+    }
+   }
   }
  }
 }

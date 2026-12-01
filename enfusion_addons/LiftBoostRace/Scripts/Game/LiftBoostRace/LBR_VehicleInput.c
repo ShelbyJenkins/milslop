@@ -7,11 +7,31 @@ modded class SCR_PlayerController
 	protected LBR_BoostComponent m_LBR_Boost;
 	protected IEntity m_LBR_BoostDriver;
 
+	static IEntity LBR_GetDrivenVehicle(IEntity driver)
+	{
+		ChimeraCharacter character = ChimeraCharacter.Cast(driver);
+		if (!character || !character.GetCharacterController() || character.GetCharacterController().IsDead() || !character.GetCompartmentAccessComponent())
+			return null;
+		BaseCompartmentSlot seat = character.GetCompartmentAccessComponent().GetCompartment();
+		if (!seat || seat.GetType() != ECompartmentType.PILOT) return null;
+		return seat.GetVehicle();
+	}
+
 	override void OnUpdate(float timeSlice)
 	{
 		super.OnUpdate(timeSlice);
 		if (!m_bIsLocalPlayerController) return;
 		IEntity driver = GetControlledEntity();
+		if (GetGame().GetInputManager().GetActionTriggered("LBR_Jump") && !GetGame().GetMenuManager().IsAnyMenuOpen())
+		{
+			LBR_JumpComponent jump = LBR_JumpComponent.FindForDriver(driver);
+			if (jump)
+			{
+				RplId target = Replication.FindItemId(jump);
+				if (Replication.IsClient() && target.IsValid()) Rpc(LBR_RpcJump, target);
+				else jump.Jump();
+			}
+		}
 		LBR_BoostComponent boost = LBR_BoostComponent.FindForDriver(driver);
 		if (boost != m_LBR_Boost || driver != m_LBR_BoostDriver)
 		{
@@ -22,8 +42,7 @@ modded class SCR_PlayerController
 			m_iLBR_BoostDirection = 0;
 			if (boost) boost.EnterDriver(this);
 		}
-		if (boost && m_bLBR_BoostDown && !boost.CheckDriverOwnership())
-			LBR_SetBoost(boost, false, 0);
+		if (boost) boost.UpdateProxyDriverInput(timeSlice);
 	}
 
 	void LBR_UpdateBoostInput(LBR_BoostComponent boost, float timeSlice)
@@ -33,7 +52,7 @@ modded class SCR_PlayerController
 			m_bLBR_BoostHintShown = boost.ShowBoostHint();
 
 		InputManager input = GetGame().GetInputManager();
-		bool down = inDrivingView && input.GetActionValue("LBR_Boost") > 0 && boost.CheckDriverOwnership();
+		bool down = inDrivingView && input.GetActionValue("LBR_Boost") > 0;
 		if (down && !m_bLBR_BoostDown)
 			m_bLBR_ManualGears = LBR_BoostComponent.GetConfiguredDrivingAssistance() == EVehicleDrivingAssistanceMode.NONE;
 		int direction;
@@ -55,6 +74,13 @@ modded class SCR_PlayerController
 		boost.SetHeld(m_LBR_BoostDriver, down, direction, m_bLBR_ManualGears);
 		if (Replication.IsClient())
 			Rpc(LBR_RpcSetBoost, Replication.FindItemId(boost), down, direction, m_bLBR_ManualGears);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void LBR_RpcJump(RplId target)
+	{
+		LBR_JumpComponent jump = LBR_JumpComponent.FindForDriver(GetControlledEntity());
+		if (jump && Replication.FindItemId(jump) == target) jump.Jump();
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]

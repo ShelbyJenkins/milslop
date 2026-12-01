@@ -1,7 +1,7 @@
 # Jumping Duckmobile
 
 Jumping Duckmobile adapts the UAZ from The Duckmobile MANW_2025 (65DAF0F75569809D)
-and uses Lift, Boost, Race (20A292D50A16BAD4) to scale its four road wheels.
+and uses Lift, Boost, Race (20A292D50A16BAD4) for wheel lift, amphibious boost and jumps.
 `Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et` is that vehicle with fixes;
 `DKM_JumpingDuckmobile.et` adds damage, paint, a boost and jumps. The add-on's
 only Game Master entry, Jumping Duckmobile (Randomized), places the yellow Jumping
@@ -37,21 +37,21 @@ Workshop's collision damage thresholds are out of reach. Paint Color on its pain
 colors the duck, the dashboard ducks, the body and the roof frame; the door window
 frames keep the Workshop yellow.
 
-In the Jumping Duckmobile, hold the left mouse button to boost and press Left Ctrl
-to jump. W/S chooses boost direction, then travel direction, defaulting forward
-at rest. With driving assistance set to None, the selected gear chooses direction
-instead and neutral prevents boost. Boost supplies missing throttle; the bar at
-the bottom right shows the charge. Jump from ground or water, including when
-overturned. Press again during ascent to add a second metre to the apex.
-Holding through an empty supply waits for a full refill, while releasing and
-pressing again spends what has recharged. The jump boost component holds the
-boost and jump settings.
+Hold left mouse with the engine running to boost. On the ground, boost pushes
+at the wheels and pitches the nose up. In midair and in water, boost pushes
+through the centre of mass. Left Ctrl jumps one metre from ground or water,
+including when overturned. Press again during ascent to add a second metre.
+Each jump recharges in three seconds. See
+[Lift, Boost, Race](../LiftBoostRace/README-TECHNICAL.md#boost) for boost controls and tuning.
 
 In a standalone checkout, add `JumpingDuckmobile.gproj` in Workbench and
 open `Worlds/Testing/DKM_DuckmobileTest/DKM_DuckmobileTest.ent`.
 
-`Open-World-DKM_DuckmobileTest.cmd` opens the test world, which parks one of each
-beside a player spawn; the sea past the pad's edge has no bottom.
+`Open-World-DKM_DuckmobileTest.cmd` opens a test pad with bottomless water
+beyond its edge. In the Hierarchy, select `DKM_BoostAndJumpTuning`, the blue
+duck straight ahead of spawn.
+Its `LBR_AmphibiousBoostComponent` and `LBR_JumpComponent` are editable in Entity
+Properties. Edit `DKM_JumpingDuckmobile.et` to apply a tune to all jumping variants.
 
 ## Asset credits
 

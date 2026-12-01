@@ -18,8 +18,11 @@ class LBR_BoostComponent : ScriptComponent
 	[Attribute("1.5", UIWidgets.EditBox, "Multiplies peak engine torque and power. Boost raises clutch capacity as needed and restores it on release.", "1 30 0.05")]
 	protected float m_fEngineTorqueMultiplier;
 
-	[Attribute("", UIWidgets.Auto, "Simulation wheel names used for direction checks, push and slide damping. Empty checks direction at every wheel and disables push and slide damping. Only wheels in contact receive push.")]
+	[Attribute("", UIWidgets.Auto, "Simulation wheel names used for direction checks, push and slide damping. Empty checks direction at every wheel and disables push and slide damping.")]
 	protected ref array<string> m_aBoostWheels;
+
+	[Attribute("1", UIWidgets.CheckBox, "Require contact at each boost wheel. Clear to allow airborne thrust. Boost pitch requires at least one grounded wheel.")]
+	protected bool m_bRequireWheelContact;
 
 	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Engine boost and wheel push. X is active boost time and Y is the boost fraction. An empty curve applies full strength immediately.", params: "type=Custom, ends=Flat, default=1, paramRange=0 3 fixed, valueRange=0 1 fixed")]
 	protected ref CurveFloat m_ForwardBoostCurve;
@@ -33,7 +36,7 @@ class LBR_BoostComponent : ScriptComponent
 	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Pitch torque over active boost time. Y scales Forward Pitch. An empty curve applies full strength immediately.", params: "type=Custom, ends=Flat, default=1, paramRange=0 3 fixed, valueRange=0 1 fixed")]
 	protected ref CurveFloat m_TwistBoostCurve;
 
-	[Attribute("0", UIWidgets.EditBox, "With rear Boost Wheels, positive tips the nose up and negative tips it down. In either direction, wheel push tapers linearly from full at 45 degrees to zero at 90.\n[deg]", "-90 90 1")]
+	[Attribute("0", UIWidgets.EditBox, "Positive tips the nose up and negative tips it down. Wheel push tapers from full at 45 degrees to zero at 90.\n[deg]", "-90 90 1")]
 	protected float m_fForwardPitch;
 
 	[Attribute("0", UIWidgets.Slider, "Fraction of boost twist removed at full lock. Scales linearly with steering in either direction.", "0 1 0.01")]
@@ -74,6 +77,7 @@ class LBR_BoostComponent : ScriptComponent
 	protected float m_fLastGuardStepMs;
 	protected int m_iGuardGear = -1;
 	[RplProp()] protected float m_fServerSupply;
+	[RplProp()] protected float m_fServerBoostAge;
 	[RplProp()] protected bool m_bServerRunning;
 	[RplProp()] protected bool m_bServerWaitingForRecharge;
 	[RplProp()] protected WorldTimestamp m_SupplyTimestamp;
@@ -98,13 +102,9 @@ class LBR_BoostComponent : ScriptComponent
 
 	static LBR_BoostComponent FindForDriver(IEntity entity)
 	{
-		ChimeraCharacter character = ChimeraCharacter.Cast(entity);
-		if (!character || !character.GetCharacterController() || character.GetCharacterController().IsDead() || !character.GetCompartmentAccessComponent())
-			return null;
-		BaseCompartmentSlot seat = character.GetCompartmentAccessComponent().GetCompartment();
-		if (!seat || seat.GetType() != ECompartmentType.PILOT || !seat.GetVehicle())
-			return null;
-		return LBR_BoostComponent.Cast(seat.GetVehicle().FindComponent(LBR_BoostComponent));
+		IEntity vehicle = SCR_PlayerController.LBR_GetDrivenVehicle(entity);
+		if (!vehicle) return null;
+		return LBR_BoostComponent.Cast(vehicle.FindComponent(LBR_BoostComponent));
 	}
 
 	override void OnPostInit(IEntity owner)
@@ -221,7 +221,8 @@ class LBR_BoostComponent : ScriptComponent
 	override void EOnFrame(IEntity owner, float timeSlice)
 	{
 		// Scripted throttle and shift actions are consumed in the vehicle's frame.
-		if (m_LocalPlayer) m_LocalPlayer.LBR_UpdateBoostInput(this, timeSlice);
+		if (m_LocalPlayer && (!m_RplComponent || m_RplComponent.IsOwner()))
+			m_LocalPlayer.LBR_UpdateBoostInput(this, timeSlice);
 		if (CanSimulateBoost() && (m_bHeld || m_fSupply < m_fCapacity))
 			UpdateSupply(owner, timeSlice);
 		if (m_LocalPlayer)
@@ -273,12 +274,26 @@ class LBR_BoostComponent : ScriptComponent
 		ReleaseDriverControls();
 	}
 
+	// A seated client can send controls while the server still owns the vehicle physics.
+	void UpdateProxyDriverInput(float timeSlice)
+	{
+		if (!m_LocalPlayer || CheckDriverOwnership()) return;
+		m_LocalPlayer.LBR_UpdateBoostInput(this, timeSlice);
+		if (!HasChargedBoostRequest() || m_iDriveDirection != 0) return;
+		VehicleWheeledSimulation simulation = m_Controller.GetSimulation();
+		if (simulation && simulation.IsValid())
+			SupplyThrottle(GetGame().GetInputManager(), GetDriveDirection(simulation) > 0);
+	}
+
 	bool CheckDriverOwnership()
 	{
 		if (!m_RplComponent || m_RplComponent.IsOwner()) return true;
-		if (m_bWasOwner) RestoreEngine();
-		m_bWasOwner = false;
-		ReleaseDriverControls();
+		if (m_bWasOwner)
+		{
+			m_bWasOwner = false;
+			RestoreEngine();
+		}
+		if (m_bAssistanceSuspended || m_bSlideTracked) ReleaseDriverControls();
 		return false;
 	}
 
@@ -289,9 +304,10 @@ class LBR_BoostComponent : ScriptComponent
 		if (!m_bWasOwner)
 		{
 			m_bWasOwner = true;
-			m_bRunning = false;
-			m_fBoostAge = 0;
+			m_bRunning = m_bHeld && m_bServerRunning;
 			OnBoostStateReplicated();
+			m_fBoostAge = m_fServerBoostAge;
+			if (m_bRunning) m_fBoostAge += m_fServerSupply - m_fSupply;
 			m_fGuardMultiplier = Math.Max(1, m_vServerGuard[0]);
 			m_fGuardGap = m_vServerGuard[1];
 			m_fGuardSettle = m_vServerGuard[2];
@@ -308,8 +324,10 @@ class LBR_BoostComponent : ScriptComponent
 		bool guardChanged = m_vServerGuard != guard || m_iServerGuardGear != m_iGuardGear;
 		m_vServerGuard = guard;
 		m_iServerGuardGear = m_iGuardGear;
-		if (m_iBoostStateRevision > 0 && !guardChanged && m_fServerSupply == m_fSupply && m_bServerRunning == m_bRunning && m_bServerWaitingForRecharge == m_bWaitingForRecharge) return;
+		if (m_iBoostStateRevision > 0 && !guardChanged && m_fServerSupply == m_fSupply && m_fServerBoostAge == m_fBoostAge
+			&& m_bServerRunning == m_bRunning && m_bServerWaitingForRecharge == m_bWaitingForRecharge) return;
 		m_fServerSupply = m_fSupply;
+		m_fServerBoostAge = m_fBoostAge;
 		m_bServerRunning = m_bRunning;
 		m_bServerWaitingForRecharge = m_bWaitingForRecharge;
 		ChimeraWorld world = GetOwner().GetWorld();
@@ -344,10 +362,16 @@ class LBR_BoostComponent : ScriptComponent
 		Physics body = owner.GetPhysics();
 		float efficiency = 1;
 		if (m_Damage) efficiency = m_Damage.GetEngineEfficiency();
+		requested = requested && body && body.IsDynamic() && simulation.EngineIsOn() && efficiency > 0;
+		SimulateDriveBoost(simulation, body, timeSlice, efficiency, requested);
+	}
+
+	protected void SimulateDriveBoost(VehicleWheeledSimulation simulation, Physics body, float timeSlice, float efficiency, bool requested)
+	{
 		bool contact;
-		requested = requested && body && body.IsDynamic() && simulation.EngineIsOn() && efficiency > 0 && HasBoostDrive(simulation, contact);
+		requested = requested && HasBoostDrive(simulation, contact);
 		StepGuard(simulation, timeSlice, requested);
-		vector forward = owner.GetTransformAxis(2);
+		vector forward = GetOwner().GetTransformAxis(2);
 		forward[1] = 0;
 		float acceleration = m_fAcceleration;
 		if (simulation.GetGear() == EVehicleGearboxGear.REVERSE)
@@ -355,7 +379,8 @@ class LBR_BoostComponent : ScriptComponent
 			acceleration = m_fReverseAcceleration;
 			forward = -forward;
 		}
-		bool assisted = requested && contact && acceleration > 0 && forward.LengthSq() > 0.01;
+		bool canPush = contact || (!m_bRequireWheelContact && m_aBoostWheels && !m_aBoostWheels.IsEmpty());
+		bool assisted = requested && canPush && acceleration > 0 && forward.LengthSq() > 0.01;
 		bool engine = simulation.GetThrottle() > 0 && simulation.GetClutch() > 0 && m_fGuardMultiplier > 1;
 		float activeTime = AdvanceBoost(timeSlice, requested && (assisted || engine));
 		if (activeTime <= 0)
@@ -525,12 +550,7 @@ class LBR_BoostComponent : ScriptComponent
 
 		InputManager input = GetGame().GetInputManager();
 		if (m_iDriveDirection == 0)
-		{
-			string action = "CarThrust";
-			if (!forward && BaseVehicleControllerComponent.GetDrivingAssistanceMode() == EVehicleDrivingAssistanceMode.FULL)
-				action = "CarBrake";
-			input.SetActionValue(action, 1);
-		}
+			SupplyThrottle(input, forward);
 		bool contact;
 		bool drive = HasBoostDrive(simulation, contact);
 		if (drive) input.SetActionValue("CarTurbo", 1);
@@ -563,6 +583,14 @@ class LBR_BoostComponent : ScriptComponent
 		float thrust = input.GetActionValue("CarThrust");
 		if (trim > 0 && thrust > 0 && contact)
 			input.SetActionValue("CarThrust", Math.Max(thrust - trim, 0));
+	}
+
+	protected void SupplyThrottle(InputManager input, bool forward)
+	{
+		string action = "CarThrust";
+		if (!forward && BaseVehicleControllerComponent.GetDrivingAssistanceMode() == EVehicleDrivingAssistanceMode.FULL)
+			action = "CarBrake";
+		input.SetActionValue(action, 1);
 	}
 
 	static EVehicleDrivingAssistanceMode GetConfiguredDrivingAssistance()
@@ -641,7 +669,21 @@ class LBR_BoostComponent : ScriptComponent
 		input.SetActionValue("CarShift", shift);
 	}
 
-	// Cache redline road speeds for a gearbox driving an axle directly.
+	protected float GetAxleRatioPerRadius(BaseContainerList axles, string output)
+	{
+		for (int index = 0; index < axles.Count(); index++)
+		{
+			BaseContainer axle = axles.Get(index);
+			BaseContainer differential = axle.GetObject("Differential");
+			if (!differential || differential.GetName() != output) continue;
+			BaseContainer wheel = axle.GetObject("Wheel");
+			float ratio, radius;
+			if (wheel && wheel.Get("Radius", radius) && radius > 0 && differential.Get("Ratio", ratio))
+				return ratio / radius;
+		}
+		return 0;
+	}
+
 	protected void ReadGearSpeeds(VehicleWheeledSimulation simulation)
 	{
 		m_aGearSpeeds = {};
@@ -650,27 +692,35 @@ class LBR_BoostComponent : ScriptComponent
 		if (!source) return;
 		BaseContainerList axles = source.GetObjectArray("Axles");
 		if (!axles || axles.Count() == 0) return;
-		BaseContainer engine = source.GetObject("Engine");
 		BaseContainer gearbox = source.GetObject("Gearbox");
 		string output;
-		if (!engine || !gearbox || !gearbox.Get("Output", output) || output.IsEmpty()) return;
+		if (!gearbox || !gearbox.Get("Output", output) || output.IsEmpty()) return;
 
-		float redline, ratio, radius;
-		for (int index = 0; index < axles.Count(); index++)
+		float ratioPerRadius = GetAxleRatioPerRadius(axles, output);
+		if (ratioPerRadius <= 0)
 		{
-			BaseContainer axle = axles.Get(index);
-			BaseContainer differential = axle.GetObject("Differential");
-			BaseContainer wheel = axle.GetObject("Wheel");
-			if (!differential || !wheel || differential.GetName() != output) continue;
-			differential.Get("Ratio", ratio);
-			wheel.Get("Radius", radius);
-			break;
+			BaseContainerList differentials = source.GetObjectArray("Differentials");
+			for (int index = 0; differentials && index < differentials.Count(); index++)
+			{
+				BaseContainer center = differentials.Get(index);
+				if (center.GetName() != output) continue;
+				string output0, output1;
+				float ratio;
+				center.Get("Output0", output0);
+				center.Get("Output1", output1);
+				center.Get("Ratio", ratio);
+				float firstAxle = GetAxleRatioPerRadius(axles, output0);
+				float secondAxle = GetAxleRatioPerRadius(axles, output1);
+				// The center differential carrier turns at the mean of its two output speeds.
+				if (firstAxle > 0 && secondAxle > 0) ratioPerRadius = ratio * (firstAxle + secondAxle) * 0.5;
+				break;
+			}
 		}
-		engine.Get("RpmRedline", redline);
-		if (redline <= 0 || radius <= 0 || ratio <= 0) return;
+		float redline = simulation.EngineGetRPMRedline();
+		if (redline <= 0 || ratioPerRadius <= 0) return;
 		array<float> gears = {};
 		gearbox.Get("Forward", gears);
-		float speed = redline / 60 * Math.PI2 * radius / ratio;
+		float speed = redline / 60 * Math.PI2 / ratioPerRadius;
 		foreach (float gearRatio : gears)
 		{
 			if (gearRatio <= 0)
@@ -684,23 +734,37 @@ class LBR_BoostComponent : ScriptComponent
 
 	protected void ApplyWheelBoost(VehicleWheeledSimulation simulation, Physics physics, vector forward, float deltaSpeed, float fraction)
 	{
-		float magnitude = physics.GetMass() * deltaSpeed / m_aDriveWheels.Count();
+		float magnitude = physics.GetMass() * deltaSpeed;
 		float pushScale = Math.Clamp((90 - Math.AbsFloat(m_fForwardPitch)) / 45, 0, 1);
 		vector impulse = forward * (magnitude * fraction * pushScale);
+		if (!m_bRequireWheelContact && !simulation.HasAnyGroundContact())
+		{
+			physics.ApplyImpulse(impulse);
+			return;
+		}
+		float wheelCount = m_aDriveWheels.Count();
+		impulse = impulse / wheelCount;
 		float twist = GetBoostEnvelope(m_TwistBoostCurve);
 		twist *= 1 - m_fSteeringTwistDamping * Math.AbsFloat(simulation.GetSteering());
-		vector pitchImpulse = vector.Up * (magnitude * twist * Math.Sin(m_fForwardPitch * Math.DEG2RAD));
-		if (impulse.LengthSq() == 0 && pitchImpulse.LengthSq() == 0) return;
+		float pitchImpulse = (magnitude / wheelCount) * twist * Math.Sin(m_fForwardPitch * Math.DEG2RAD);
+		if (impulse.LengthSq() == 0 && pitchImpulse == 0) return;
 		vector up = GetOwner().GetTransformAxis(1);
-		vector counterImpulse;
+		float verticalImpulse;
 		foreach (int wheel : m_aDriveWheels)
 		{
-			if (!simulation.WheelHasContact(wheel)) continue;
-			vector point = simulation.WheelGetContactPosition(wheel) + up * simulation.WheelGetRadiusState(wheel);
-			// Opposing impulses at the wheel and centre of mass add pitch torque without net lift.
-			physics.ApplyImpulseAt(point, impulse - pitchImpulse);
-			counterImpulse += pitchImpulse;
+			vector point;
+			if (simulation.WheelHasContact(wheel))
+				point = simulation.WheelGetContactPosition(wheel) + up * simulation.WheelGetRadiusState(wheel);
+			else if (m_bRequireWheelContact)
+				continue;
+			else
+				point = GetOwner().CoordToParent(simulation.WheelGetPosition(wheel));
+			float wheelPitch = pitchImpulse;
+			if (pitchImpulse != 0 && simulation.WheelGetPosition(wheel)[2] < 0) wheelPitch = -pitchImpulse;
+			physics.ApplyImpulseAt(point, impulse + vector.Up * wheelPitch);
+			verticalImpulse += wheelPitch;
 		}
-		if (counterImpulse.LengthSq() > 0) physics.ApplyImpulse(counterImpulse);
+		// Balance any remaining vertical impulse at the centre of mass.
+		if (verticalImpulse != 0) physics.ApplyImpulse(vector.Up * -verticalImpulse);
 	}
 }
