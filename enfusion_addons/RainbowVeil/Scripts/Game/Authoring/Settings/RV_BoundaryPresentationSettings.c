@@ -75,6 +75,7 @@ class RV_OuterCurtainSettings
 	float m_fLiftHeight;
 	float m_fVehicleLiftHeight;
 	float m_fPushMaxFlightSeconds;
+	float m_fMovingWallPushFraction;
 	float m_fShoveHorizontalRandomness;
 	float m_fShoveVerticalRandomness;
 	float m_fContactDamageFraction;
@@ -108,7 +109,7 @@ class RV_OuterCurtainSettings
 		settings.m_bOuterCurtainEnabled = true;
 		settings.m_bOuterCurtainCollisionEnabled = true;
 		settings.m_bSoftContactEnabled = false;
-		settings.m_fContactLeadDistance = 1;
+		settings.m_fContactLeadDistance = 0.5;
 		settings.m_fGravityStartDistance = 25;
 		settings.m_fLiftoffDistance = 14;
 		settings.m_fApproachGravityScale = 0.01;
@@ -117,6 +118,7 @@ class RV_OuterCurtainSettings
 		settings.m_fLiftHeight = 1.5;
 		settings.m_fVehicleLiftHeight = 2;
 		settings.m_fPushMaxFlightSeconds = 10;
+		settings.m_fMovingWallPushFraction = 0.25;
 		settings.m_fShoveHorizontalRandomness = 0.1;
 		settings.m_fShoveVerticalRandomness = 0.1;
 		settings.m_fContactDamageFraction = 0.1;
@@ -152,6 +154,8 @@ class RV_OuterCurtainSettings
 			failureReason = string.Format("Vehicle Lift Height is %1 m; it must be greater than 0 m", m_fVehicleLiftHeight);
 		else if (!(m_fPushMaxFlightSeconds > 0))
 			failureReason = string.Format("Push Max Flight Seconds is %1 s; it must be greater than 0 s", m_fPushMaxFlightSeconds);
+		else if (!(m_fMovingWallPushFraction >= 0 && m_fMovingWallPushFraction <= 1))
+			failureReason = "Moving Wall Push Fraction must be between 0 and 1";
 		else if (!(m_fShoveHorizontalRandomness >= 0 && m_fShoveHorizontalRandomness <= 1))
 			failureReason = "Shove Horizontal Randomness must be between 0 and 1";
 		else if (!(m_fShoveVerticalRandomness >= 0 && m_fShoveVerticalRandomness <= 1))

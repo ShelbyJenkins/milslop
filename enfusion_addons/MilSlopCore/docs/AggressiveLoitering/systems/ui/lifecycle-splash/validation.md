@@ -6,9 +6,9 @@ Check client presentation and peer logs. [Match hosting](../../match/VALIDATION.
 ## AL-SPLASH-01 joining
 
 Join during warmup and live play. Check the transition from Reforger's initial
-screen through black to the possessed player's view. With a
-longer story, join after the location card's cutoff and check that only the
-story plays. Join after both cutoffs and check that both stay hidden.
+screen through black to the possessed player's view. Use a matchup with a story.
+Join after the match has been live longer than the location card's duration.
+Check that only the bottom-right card plays for its authored duration at reveal.
 
 ## AL-SPLASH-02 warmup
 
@@ -40,7 +40,8 @@ then close the manual camera and check control of the new character.
 
 Check both handoffs with a fade longer than one second. It must start one fade
 duration before the warmup or results deadline and reach full opacity at the
-deadline. Measure the one-second minimum from full opacity. With a destination
+deadline. Measure the default three-second minimum from full opacity, then repeat
+with a different minimum and with zero. With a destination
 ready early, reveal starts at that minimum. With a later destination, it starts
 at readiness. Zero fade seconds restores cuts at the same points. Check a disabled
 curtain, a missing body, and a wait long enough to log the prerequisite. Exit while the

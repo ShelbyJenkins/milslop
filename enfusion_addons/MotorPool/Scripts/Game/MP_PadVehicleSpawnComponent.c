@@ -2228,7 +2228,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		ObserveActivity(record.m_Vehicle, record.m_bWaterPad);
 		if (record.m_bStartEngine && record.m_PadEntity.GetSpawnMode() == MP_EVehicleSpawnMode.GROUND && record.m_bSeatingComplete)
 			RequestEngineStart(record.m_Vehicle, false);
-		GetGame().GetCallqueue().CallLater(ConfirmSpawn, ENGINE_RETRY_MS, false, record.m_sPadKey, record.m_iSerial, 1);
+		GetGame().GetCallqueue().CallLater(ConfirmSpawn, ENGINE_RETRY_MS, false, record.m_sPadKey, record.m_iSerial, 1, false);
 
 		committedEntity = vehicle;
 		return VDEP_ESpawnMaterializeOutcome.COMMITTED;

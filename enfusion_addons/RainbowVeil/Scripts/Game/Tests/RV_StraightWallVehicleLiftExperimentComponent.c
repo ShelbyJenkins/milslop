@@ -89,7 +89,7 @@ class RV_StraightWallVehicleLiftExperimentComponent : RV_StraightWallExperimentC
 				DamageManagerComponent impactDamage = DamageManagerComponent.Cast(m_Vehicle.FindComponent(DamageManagerComponent));
 				if (impactDamage && impactDamage.GetDefaultHitZone()) PrintFormat("RV_VEHICLE_LIFT event=impact_damage health=%1 destroyed=%2", impactDamage.GetDefaultHitZone().GetHealthScaled(), impactDamage.IsDestroyed());
 			}
-			if (!m_bLaunched && gap < contactDistance + 1 && gap > -4 && vector.Dot(velocity, m_Inward) > m_fWallSpeed + 0.1)
+			if (!m_bLaunched && gap < contactDistance + 1 && gap > -4 && vector.Dot(velocity, m_Inward) > m_fWallSpeed)
 			{
 				m_bLaunched = true;
 				PrintFormat("RV_VEHICLE_LIFT event=launch gap=%1 velocity=%2", gap, velocity);

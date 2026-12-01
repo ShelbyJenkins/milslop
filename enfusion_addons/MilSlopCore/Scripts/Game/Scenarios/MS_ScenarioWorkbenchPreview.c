@@ -198,8 +198,8 @@ class MS_ScenarioWorkbenchPreview
 			return false;
 		if (!application.ApplyForMatch(m_Context, reason))
 			return false;
-		m_Sea =MS_ScenarioSeaComponent.Resolve(reason);
-		if (!m_Sea || !m_Sea.ValidateTemplates(reason) || !m_Sea.Apply(m_Context, reason))
+		m_Sea = MS_ScenarioSeaComponent.Resolve(reason);
+		if (!m_Sea || !m_Sea.Initialize(worldEnvironment.m_Sea, reason) || !m_Sea.Apply(m_Context, reason))
 			return false;
 		m_Weather = MS_ScenarioWeatherComponent.Resolve(reason);
 		if (!m_Weather || !m_Weather.Apply(m_Context, reason))

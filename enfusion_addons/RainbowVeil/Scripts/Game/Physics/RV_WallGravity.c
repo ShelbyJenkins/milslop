@@ -42,8 +42,7 @@ class RV_WallGravity
 		float relativeSpeed = Math.AbsFloat(closingSpeed);
 		if (closingSpeed > 0)
 		{
-			// Contact anticipates one physics step ahead of the visible wall.
-			distance = gap - ContactDistance - relativeSpeed * timeSlice;
+			distance = gap - ContactDistance;
 			target = TargetClearance;
 		}
 		else distance = LiftoffDistance - gap;

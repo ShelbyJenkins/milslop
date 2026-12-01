@@ -15,14 +15,12 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 	[RplProp()] protected ResourceName m_rStartMessageLayout;
 	[RplProp()] protected string m_sStartLocation;
 	[RplProp()] protected string m_sStartLocationDetails;
-	[RplProp()] protected float m_fStartMessageLiveAt = -1;
 	[RplProp(onRplName: "ScheduleStartMessage")] protected int m_iStartMessageSequence;
 	[RplProp(onRplName: "ScheduleStartMessage")] protected bool m_bStartMessageActive;
 	protected ref MS_ScreenText m_StartMessage;
 	protected ref MS_ScreenText m_StartLocation;
 	protected int m_iShownStartMessageSequence;
 	protected int m_iStartMessageBeganAtMs;
-	protected float m_fStartMessageEntryAge;
 	protected MS_TransitionSplashComponent m_Splash;
 
 	protected IEntity m_Owner;
@@ -624,47 +622,24 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 		float revealAge = -1;
 		bool handoff = m_Splash && m_Splash.GetMatchRevealAge(m_iStartMessageSequence, revealAge);
 		bool onArt = handoff && m_Splash.IsShowingMatchArt();
-		bool started = m_iShownStartMessageSequence == m_iStartMessageSequence;
-		float elapsed;
-		if (started)
-			elapsed = System.GetTickCount(m_iStartMessageBeganAtMs) * 0.001;
-		else if (!handoff && m_fStartMessageLiveAt >= 0)
-		{
-			float now = MS_DeploymentStateComponent.GetSynchronizedTimeSeconds();
-			if (now < 0) return;
-			elapsed = Math.Max(0, now - m_fStartMessageLiveAt);
-		}
-		else if (!handoff && phase == MS_EMatchPhase.MS_MATCH_PHASE_LIVE)
-			return;
-
-		float messageDuration = m_StartMessage.GetLayoutDuration(m_rStartMessageLayout);
-		float locationDuration;
-		if (!m_sStartLocationDetails.IsEmpty())
-			locationDuration = m_StartLocation.GetLayoutDuration(MS_ScreenText.LOCATION_LAYOUT);
-		if (!handoff && elapsed >= Math.Max(messageDuration, locationDuration))
-		{
-			StopStartMessage();
-			return;
-		}
-
 		bool combat = phase == MS_EMatchPhase.MS_MATCH_PHASE_STARTING || phase == MS_EMatchPhase.MS_MATCH_PHASE_LIVE
 			|| (phase == MS_EMatchPhase.MS_MATCH_PHASE_PREPARING && onArt && state.IsWarmupRetiring());
 		PlayerController player = GetGame().GetPlayerController();
-		if (!combat || (player && state.IsWaitingForNextMatch(player.GetPlayerId())) || (!onArt && ArmaReforgerLoadingAnim.IsOpen()))
+		bool loading = ArmaReforgerLoadingAnim.IsOpen() || (m_Splash && m_Splash.IsLoading());
+		if (!combat || (player && state.IsWaitingForNextMatch(player.GetPlayerId())) || (!onArt && loading))
 		{
 			HideStartMessage();
 			return;
 		}
-		if (!started)
+		if (m_iShownStartMessageSequence != m_iStartMessageSequence)
 		{
 			m_iShownStartMessageSequence = m_iStartMessageSequence;
 			m_iStartMessageBeganAtMs = System.GetTickCount();
-			m_fStartMessageEntryAge = elapsed;
-			elapsed = 0;
 		}
-		bool storyVisible = messageDuration > m_fStartMessageEntryAge
+		float elapsed = System.GetTickCount(m_iStartMessageBeganAtMs) * 0.001;
+		bool storyVisible = (handoff || !m_bIsProxy) && m_StartMessage.GetLayoutDuration(m_rStartMessageLayout) > 0
 			&& m_StartMessage.ShowLayout(m_rStartMessageLayout, elapsed, !onArt, revealAge);
-		bool locationVisible = locationDuration > m_fStartMessageEntryAge
+		bool locationVisible = !m_sStartLocationDetails.IsEmpty() && m_StartLocation.GetLayoutDuration(MS_ScreenText.LOCATION_LAYOUT) > 0
 			&& m_StartLocation.ShowLocation(m_sStartLocation, m_sStartLocationDetails, elapsed, !onArt, revealAge);
 		if (!storyVisible && !locationVisible) StopStartMessage();
 	}
@@ -706,11 +681,8 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 			m_rStartMessageLayout = m_Coordinator.GetCurrentStartMessageLayout();
 			CaptureStartLocation();
 			m_iStartMessageSequence = snapshot.m_iMatchSequence;
-			m_fStartMessageLiveAt = -1;
 			ScheduleStartMessage();
 		}
-		if (snapshot.m_ePhase == MS_EHostPhase.LIVE && m_fStartMessageLiveAt < 0)
-			m_fStartMessageLiveAt = MS_DeploymentStateComponent.GetSynchronizedTimeSeconds();
 		Replication.BumpMe();
 		m_eLastLoggedPhase = snapshot.m_ePhase;
 		m_eLastLoggedFailure = snapshot.m_eLastFailure;

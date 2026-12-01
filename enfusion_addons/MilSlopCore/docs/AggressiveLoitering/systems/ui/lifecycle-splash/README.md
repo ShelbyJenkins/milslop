@@ -14,9 +14,11 @@ Warmup Return Images** on the world root.
 The default pool contains the *Everon Herald* painting. The server picks one image
 per completed match for all players. An empty pool shows black.
 
-Each client starts revealing gameplay once the screen has been fully opaque for
-one second and its destination is ready. The match intro starts its authored
-fade-out at reveal. On return, the scoreboard fades with the image.
+**Loading Screen Minimum Seconds**, also under **Mil Slop / Transitions**, sets
+how long each client holds the fully opaque screen. The default is 3 seconds.
+Gameplay begins to appear once that minimum has elapsed and the destination is ready.
+The match intro starts its authored fade-out at reveal. On return, the scoreboard
+fades with the image.
 The spawn system preloads before possession. A player
 needs the new character, a player or manual camera, and the arena curtain in
 combat or a cleared wall in warmup. Results and active spectator views can

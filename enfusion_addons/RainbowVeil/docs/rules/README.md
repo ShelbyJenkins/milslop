@@ -139,15 +139,16 @@ the wall overtakes its origin.
 
 [Soft contact](../PRESENTATION.md#soft-contact) also damages subjects on the safe
 side. **Contact Damage Fraction** removes a fraction of maximum health from the
-subject and seated occupants before the shove. Trapped subjects receive repeated
-hits at a 50 ms target cadence. Setting the fraction to zero disables these hits
-alone. The authority also handles damageable buoyant props outside the roster.
+subject and seated occupants before the shove. Repeated hits at a 50 ms target
+cadence begin only if the subject reaches and remains against the visible face.
+Setting the fraction to zero disables the fixed hits. The authority also
+handles damageable buoyant props outside the roster.
 
-Each new vehicle impact feeds mass and closing speed to the native crash-damage
-calculation, including its occupant damage. The outward boost does not increase
-that damage. A new crash requires separation from the contact band and another
-impact. Landing damage and knockdown remain native. Neither lift nor shove grants
-immunity or delays death behind the wall.
+Each new vehicle impact feeds its mass and its own speed into the face to the
+native crash calculation, including occupant damage. The wall can catch and
+carry a parked vehicle with just the fixed contact hit. A new crash requires
+separation from the contact band and another impact. Landing damage and
+knockdown remain native. Crossing behind the wall is still lethal.
 
 **Outer Curtain - Sound** selects spatial contact and death sounds. Contact
 audio repeats and overlaps on each damage hit; the death sound plays for

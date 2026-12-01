@@ -8,7 +8,7 @@ RV_ZoneSettingsEntity {
    m_fMinimumClearanceAboveHighestTerrain 100
    m_bInnerCurtainParticleContainmentEnabled 0
    m_bSoftContactEnabled 0
-   m_fContactLeadDistance 1
+   m_fContactLeadDistance 0.5
    m_fGravityStartDistance 25
    m_fLiftoffDistance 14
    m_fApproachGravityScale 0.01
@@ -17,6 +17,7 @@ RV_ZoneSettingsEntity {
    m_fLiftHeight 1.5
    m_fVehicleLiftHeight 2
    m_fPushMaxFlightSeconds 10
+   m_fMovingWallPushFraction 0.25
    m_fShoveHorizontalRandomness 0.1
    m_fShoveVerticalRandomness 0.1
    m_fContactDamageFraction 0.1

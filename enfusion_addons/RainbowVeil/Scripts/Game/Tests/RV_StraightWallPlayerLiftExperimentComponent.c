@@ -161,7 +161,9 @@ class RV_StraightWallPlayerLiftExperimentComponent : RV_StraightWallExperimentCo
 	{
 		if (!m_bReady || m_bResetting || !m_bSettled || m_bFinished || dt <= 0) return;
 		vector position = m_Player.GetOrigin();
-		float gap = vector.Dot(position - m_WallCentre, m_Inward) - 0.3;
+		vector centre;
+		float extent = RV_WallLift.Extent(m_Player, m_Inward, centre);
+		float gap = vector.Dot(centre - m_WallCentre, m_Inward) - extent;
 		float height = position[1] - m_fRestY;
 		m_fPeak = Math.Max(m_fPeak, height);
 		CharacterAnimationComponent animation = m_Player.GetAnimationComponent();
@@ -173,7 +175,7 @@ class RV_StraightWallPlayerLiftExperimentComponent : RV_StraightWallExperimentCo
 	protected void ObserveProductionPlayer(float gap, float height, vector velocity, float dt)
 	{
 		float contactDistance = m_FieldSettings.GetContactDistance(m_Provider.GetZoneShape());
-		if (!m_bLaunched && gap < contactDistance + 1 && vector.Dot(velocity, m_Inward) > m_fWallSpeed + 0.1)
+		if (!m_bLaunched && gap < contactDistance + 1 && vector.Dot(velocity, m_Inward) > m_fWallSpeed)
 		{
 			m_bLaunched = true;
 			m_sPhase = "Shove / free flight";

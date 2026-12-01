@@ -66,6 +66,10 @@ class MS_WorldRootEntity : GenericEntity
 	protected float m_fLoadingScreenFadeSeconds;
 	float GetLoadingScreenFadeSeconds() { return m_fLoadingScreenFadeSeconds; }
 
+	[Attribute("3", UIWidgets.EditBox, "Minimum seconds each loading screen stays fully opaque before revealing a ready destination. Zero reveals it as soon as it is ready.", category: "Mil Slop/Transitions")]
+	protected float m_fLoadingScreenMinimumSeconds;
+	float GetLoadingScreenMinimumSeconds() { return m_fLoadingScreenMinimumSeconds; }
+
 	void MS_WorldRootEntity(IEntitySource src, IEntity parent)
 	{
 		if (s_aRuntimeRoots.Find(this) == -1)
@@ -95,7 +99,8 @@ class MS_WorldRootEntity : GenericEntity
 			rejectionReason = "ms_maximum_players_out_of_range";
 			return false;
 		}
-		if (m_iWarmupSeconds < 0 || m_iWarmupSeconds > 300 || m_fLoadingScreenFadeSeconds < 0 || m_fLoadingScreenFadeSeconds > 10)
+		if (m_iWarmupSeconds < 0 || m_iWarmupSeconds > 300 || m_fLoadingScreenFadeSeconds < 0 || m_fLoadingScreenFadeSeconds > 10
+			|| m_fLoadingScreenMinimumSeconds < 0)
 		{
 			rejectionReason = "ms_transition_timing_out_of_range";
 			return false;

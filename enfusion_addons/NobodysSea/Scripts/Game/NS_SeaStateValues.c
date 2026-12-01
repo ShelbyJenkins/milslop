@@ -360,8 +360,9 @@ class NS_SeaStateValues
 	bool NetworkValues(array<float> core, array<float> simulation, array<float> surface, array<int> integers, array<bool> booleans, string gridSize)
 	{
 		if (core.Count() != 12 + VECTORS.Count() * 4 || simulation.Count() != SIMULATION.Count() - CORE_SIMULATION || surface.Count() != SURFACE.Count()
-			|| integers.Count() != INTEGERS.Count() || booleans.Count() != BOOLEANS.Count() || gridSize.IsEmpty() || m_aFixedValues.Count() != FIXED.Count())
+			|| integers.Count() != INTEGERS.Count() || booleans.Count() != BOOLEANS.Count() || m_aFixedValues.Count() != FIXED.Count())
 			return false;
+		// An empty OceanGridSize selects the material's default grid.
 		m_aFixedValues[0] = gridSize;
 		m_fWindSpeed = core[0];
 		m_fWindAngleDegrees = core[1];
