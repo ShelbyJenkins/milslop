@@ -94,9 +94,9 @@ class MS_DuckboardRampComponent : MS_RampPreviewComponent
 	}
 
 	//! A wedge hinged on a line through hinge across the board, at the gentlest slope that clears the ground and
-	//! lands within MAXIMUM_LENGTH, or at fall where that is steeper. From a start past the hinge (the board's low
+	//! lands within the search distance, or at fall where that is steeper. From a start past the hinge (the board's low
 	//! edge, drop below it), it returns false without a wedge when no slope gentler than the board's lands beyond start.
-	protected bool AddWedge(IEntity owner, array<ref MS_DuckboardRampPiece> pieces, vector hinge, vector outward, vector side, float halfWidth, float fall, float start, float drop)
+	protected bool AddWedge(IEntity owner, array<ref MS_DuckboardRampPiece> pieces, vector hinge, vector outward, vector side, float halfWidth, float fall, float start, float drop, float maximumLength = MAXIMUM_LENGTH)
 	{
 		array<float> distances = {};
 		array<float> drops = {};
@@ -105,10 +105,10 @@ class MS_DuckboardRampComponent : MS_RampPreviewComponent
 			distances.Insert(start);
 			drops.Insert(drop);
 		}
-		for (float distance = start + SAMPLE_STEP; distance <= start + MAXIMUM_LENGTH + 0.001; distance += SAMPLE_STEP)
+		for (float distance = start + SAMPLE_STEP; distance <= start + maximumLength + 0.001; distance += SAMPLE_STEP)
 		{
 			float surface;
-			if (!SampleSurface(owner, hinge + outward * distance, side * (halfWidth - EDGE_INSET), surface))
+			if (!SampleSurface(owner, hinge + outward * distance, side * (halfWidth - EDGE_INSET), surface, maximumLength))
 				continue;
 			// A wedge cannot climb. Ground above the hinge is a wall it stops short of; right past the end it means
 			// the board ends below the ground there, which no wedge from its edge can ramp.
@@ -148,7 +148,7 @@ class MS_DuckboardRampComponent : MS_RampPreviewComponent
 				string problem = "found no surface";
 				if (!distances.IsEmpty())
 					problem = string.Format("needs more than %1 degrees", MAXIMUM_SLOPE);
-				PrintFormat("MS_DuckboardRampComponent: the board at %1 %2 within %3 m of %4; that end keeps its edge", owner.GetOrigin(), problem, MAXIMUM_LENGTH, hinge, level: LogLevel.WARNING);
+				PrintFormat("MS_DuckboardRampComponent: the board at %1 %2 within %3 m of %4; that end keeps its edge", owner.GetOrigin(), problem, maximumLength, hinge, level: LogLevel.WARNING);
 			}
 			return false;
 		}
@@ -168,9 +168,8 @@ class MS_DuckboardRampComponent : MS_RampPreviewComponent
 		return true;
 	}
 
-	//! The highest static ground below a point across the board's width, levelled to the board's cross-slope so it
-	//! compares with heights on the board's centre line.
-	protected bool SampleSurface(IEntity owner, vector point, vector offset, out float surface)
+	//! Level the three ground samples to the board's centre line before comparing them.
+	protected bool SampleSurface(IEntity owner, vector point, vector offset, out float surface, float reach = MAXIMUM_LENGTH)
 	{
 		bool found;
 		TraceParam param = new TraceParam();
@@ -179,18 +178,23 @@ class MS_DuckboardRampComponent : MS_RampPreviewComponent
 		param.Exclude = owner;
 		for (float lane = -1; lane <= 1; lane++)
 		{
-			param.Start = point + offset * lane + vector.Up;
-			param.End = point + offset * lane - vector.Up * 2.0;
+			param.Start = point + offset * lane + vector.Up * (reach * 0.5);
+			param.End = point + offset * lane - vector.Up * reach;
 			float fraction = owner.GetWorld().TraceMove(param, IsGround);
 			if (fraction >= 1)
 				continue;
 
 			float hit = param.Start[1] + (param.End[1] - param.Start[1]) * fraction - offset[1] * lane;
-			if (!found || hit > surface)
+			if (!found || UseGroundSample(hit, surface))
 				surface = hit;
 			found = true;
 		}
 		return found;
+	}
+
+	protected bool UseGroundSample(float hit, float surface)
+	{
+		return hit > surface;
 	}
 
 	//! Cars, characters and loose props that happen to be past an end when the board fits are not ground.
@@ -218,11 +222,13 @@ class MS_DuckboardRampComponent : MS_RampPreviewComponent
 	override void _WB_AfterWorldUpdate(IEntity owner, float timeSlice)
 	{
 		if (!ShouldShowRamps(owner))
-		{
-			m_aPreviewPieces = null;
 			return;
-		}
 
+		DrawFittedRamps(owner);
+	}
+
+	void DrawFittedRamps(IEntity owner)
+	{
 		if (!m_aPreviewPieces || System.GetTickCount(m_iLastPreviewTime) >= 250)
 		{
 			m_aPreviewPieces = {};

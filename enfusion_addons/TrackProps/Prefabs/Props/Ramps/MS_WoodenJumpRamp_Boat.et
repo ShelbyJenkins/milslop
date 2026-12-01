@@ -45,6 +45,9 @@ GenericEntity : "{CF3A7D6CC7189E25}Prefabs/Props/Ramps/MS_WoodenJumpRamp.et" {
   GenericEntity DriveSurface_Entry {
    ID "D4930A54E83310A1"
    components {
+    MS_JumpRampEntryComponent "{D4930A54E83310C2}" {
+     m_fGroundFitDistance 0
+    }
     RigidBody "{D4930A54E83310B1}" {
      Geometries {
       PhysicsBoxGeometry RampDeck {

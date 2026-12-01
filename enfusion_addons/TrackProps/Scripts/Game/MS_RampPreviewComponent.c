@@ -50,6 +50,10 @@ class MS_RampPreviewComponent : ScriptComponent
 			if (!child || !shapes)
 				continue;
 
+			MS_JumpRampEntryComponent entry = MS_JumpRampEntryComponent.Cast(child.FindComponent(MS_JumpRampEntryComponent));
+			if (entry)
+				entry.DrawFittedRamps(child);
+
 			for (int i = 0; i < shapes.Count(); i++)
 			{
 				BaseContainer shape = shapes.Get(i);
