@@ -46,8 +46,11 @@ ascent to add a second metre. Each jump recharges in three seconds. See
 In a standalone checkout, add `JumpingDuckmobile.gproj` in Workbench and
 open `Worlds/Testing/DKM_DuckmobileTest/DKM_DuckmobileTest.ent`.
 
-`Open-World-DKM_DuckmobileTest.cmd` opens the test world, which parks one of each
-beside a player spawn; the sea past the pad's edge has no bottom.
+`Open-World-DKM_DuckmobileTest.cmd` opens a test pad with bottomless water
+beyond its edge. In the Hierarchy, select `DKM_BoostAndJumpTuning`, the blue
+duck straight ahead of spawn.
+Its `LBR_AmphibiousBoostComponent` and `LBR_JumpComponent` are editable in Entity
+Properties. Edit `DKM_JumpingDuckmobile.et` to apply a tune to all jumping variants.
 
 ## Asset credits
 
