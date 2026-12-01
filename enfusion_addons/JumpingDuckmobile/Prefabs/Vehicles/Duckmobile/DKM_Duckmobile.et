@@ -31,7 +31,7 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
     }
     Differentials {
      Differential Diff_C {
-      Ratio 0.8
+      Ratio 1.55
      }
     }
     Axles {
@@ -40,11 +40,10 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
        SpringRate 64
        CompressionDamper 4000
        RelaxationDamper 5600
-       MaxTravelDown 0.473
       }
       Wheel Wheel "{4D8B26DFFE211745}" {
-       Radius 0.32
-       BrakeTorque 1760
+       Radius 0.62
+       BrakeTorque 3410
       }
      }
      Axle "{4D8B26DF8CF2F3D8}" {
@@ -52,11 +51,10 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
        SpringRate 64
        CompressionDamper 4000
        RelaxationDamper 5600
-       MaxTravelDown 0.473
       }
       Wheel Wheel "{4D8B26DF30A4E4D7}" {
-       Radius 0.32
-       BrakeTorque 1440
+       Radius 0.62
+       BrakeTorque 2790
       }
       Tyre Tyre "{4D8B26DF33F76974}" {
        LongitudinalFriction 1.595
@@ -102,16 +100,16 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
     SPR_WheelSlotInfo Wheel_L01 {
-     m_fWheelScale 0.8
+     m_fWheelScale 1.55
     }
     SPR_WheelSlotInfo Wheel_R01 {
-     m_fWheelScale 0.8
+     m_fWheelScale 1.55
     }
     SPR_WheelSlotInfo Wheel_L02 {
-     m_fWheelScale 0.8
+     m_fWheelScale 1.55
     }
     SPR_WheelSlotInfo Wheel_R02 {
-     m_fWheelScale 0.8
+     m_fWheelScale 1.55
     }
     RegisteringComponentSlotInfo Door_R02 {
      Prefab "{D6847E5A5449381F}Prefabs/Vehicles/Duckmobile/Parts/DKM_Door_R02.et"
