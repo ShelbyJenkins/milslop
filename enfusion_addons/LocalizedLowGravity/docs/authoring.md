@@ -14,8 +14,8 @@ extends the liftoff prism above its highest point and below its lowest point.
 Blend Distance grows the transition outside its sides, top and bottom without
 moving the liftoff region. For spheres, Radius is the outer edge and the blend
 lies inside it. Selection shows liftoff in amber, the outer edge in blue and
-flow in green. Lift Height and Vehicle Lift Height set hover clearance above
-ground, water or fixed objects; incoming upward momentum can carry bodies higher.
+flow in green. Lift Height and Vehicle Lift Height set clearance above ground,
+water or fixed objects. Lift follows the slope. Jumps and bumps can carry a body higher.
 
 ## Gravity-only spheres
 
