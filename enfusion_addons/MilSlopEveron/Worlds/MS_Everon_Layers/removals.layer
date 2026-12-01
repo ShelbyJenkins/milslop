@@ -655,4 +655,120 @@ $grp MS_RemovalEntity : "{7A576725538FE020}Prefabs/Authoring/MS_Removal.et" {
   coords 8812.053 99.809 2867.174
   m_sTarget "{1BEF8D9CB263AD38}Assets/Structures/Cultural/Castles/Castle_01/Castle_01_Bridge.xob"
  }
+ Remove_GraniteStone_02_15 {
+  coords 7725.854 341.202 3050.47
+  m_sTarget "{FE383DD7E1E92563}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_02.et"
+ }
+ Remove_GraniteStone_01_9 {
+  coords 7781.761 341.544 3061.785
+  m_sTarget "{926C09375D2DAA4D}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_01.et"
+ }
+ Remove_GraniteStone_01_10 {
+  coords 7777.171 339.579 3079.513
+  m_sTarget "{926C09375D2DAA4D}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_01.et"
+ }
+ Remove_GraniteStone_02_16 {
+  coords 7819.231 343.491 3081.898
+  m_sTarget "{FE383DD7E1E92563}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_02.et"
+ }
+ Remove_GraniteStone_02_17 {
+  coords 7821.08 343.67 3083.787
+  m_sTarget "{FE383DD7E1E92563}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_02.et"
+ }
+ Remove_GraniteStone_02_18 {
+  coords 7819.813 343.636 3084.39
+  m_sTarget "{FE383DD7E1E92563}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_02.et"
+ }
+ Remove_GraniteStone_01_11 {
+  coords 7769.061 338.65 3092.406
+  m_sTarget "{926C09375D2DAA4D}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_01.et"
+ }
+ Remove_GraniteStone_02_19 {
+  coords 7808.057 342.665 3095.042
+  m_sTarget "{FE383DD7E1E92563}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_02.et"
+ }
+ Remove_GraniteStone_01_12 {
+  coords 7804.756 342.271 3096.016
+  m_sTarget "{926C09375D2DAA4D}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_01.et"
+ }
+ Remove_GraniteStone_02_20 {
+  coords 7760.946 330.293 3268.323
+  m_sTarget "{FE383DD7E1E92563}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_02.et"
+ }
+ Remove_GraniteStone_03_5 {
+  coords 7851.779 336.739 3274.189
+  m_sTarget "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+ }
+ Remove_GraniteStone_03_6 {
+  coords 7853.892 336.865 3278.469
+  m_sTarget "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+ }
+ Remove_GraniteStone_02_21 {
+  coords 7856.805 337.513 3278.687
+  m_sTarget "{FE383DD7E1E92563}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_02.et"
+ }
+ Remove_GraniteStone_03_7 {
+  coords 7781.278 331.757 3279.504
+  m_sTarget "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+ }
+ Remove_GraniteStone_03_8 {
+  coords 7852.677 336.789 3279.833
+  m_sTarget "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+ }
+ Remove_GraniteStone_03_9 {
+  coords 7776.313 331.806 3282.333
+  m_sTarget "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+ }
+ Remove_GraniteStone_03_10 {
+  coords 7778.017 331.883 3282.99
+  m_sTarget "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+ }
+ Remove_GraniteStone_02_22 {
+  coords 7778.839 332.531 3285.793
+  m_sTarget "{FE383DD7E1E92563}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_02.et"
+ }
+ Remove_GraniteStone_02_23 {
+  coords 7855.129 338.704 3336.932
+  m_sTarget "{FE383DD7E1E92563}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_02.et"
+ }
+ Remove_GraniteStone_03_11 {
+  coords 7919.273 333.186 3405.764
+  m_sTarget "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+ }
+ Remove_GraniteStone_03_12 {
+  coords 7894.149 336.473 3426.813
+  m_sTarget "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+ }
+ Remove_GraniteStone_03_13 {
+  coords 7920.009 331.081 3438.942
+  m_sTarget "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+ }
+ Remove_GraniteStone_03_14 {
+  coords 7934.827 327.585 3452.07
+  m_sTarget "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+ }
+ Remove_GraniteStone_03_15 {
+  coords 7933.903 328.771 3470.723
+  m_sTarget "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+ }
+ Remove_GraniteStone_03_16 {
+  coords 7953.423 326.125 3472.535
+  m_sTarget "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+ }
+ Remove_GraniteStone_03_17 {
+  coords 7932.699 326.888 3500.258
+  m_sTarget "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+ }
+ Remove_GraniteStone_03_18 {
+  coords 7950.274 324.535 3503.359
+  m_sTarget "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+ }
+ Remove_GraniteStone_03_19 {
+  coords 7945 323.993 3509.748
+  m_sTarget "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+ }
+ Remove_GraniteStone_03_20 {
+  coords 7966.949 319.635 3555.251
+  m_sTarget "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+ }
 }

@@ -1,0 +1,82 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef base_1 {
+   ShapeType Box
+   ShapeSize 10 1 1
+   ConeAngle 360 0 33
+   MaxNum 6
+   BirthRate 0
+   BirthRateRND 0.5
+   LodMin 0
+   LodMax 1
+   Material "{C8AD5B2E8C3F4745}Particles/Arenas/DownDuck/DuckDown_Smoke.emat"
+   StretchMultiplier 1
+   SizeMultiplier 9
+   SizeRND 4
+   RandomAngle 1
+   FlipU Random
+   FlipV Random
+   Velocity 0.2
+   VelocityRND 0.2
+   AirResistanceRND 0.002
+   CollisionDistThresh 10
+   NormalRestitution 1
+   TagentialRestitution 1
+   Friction 0
+   AnimFPS 24
+   Lifetime 30
+   LifetimeRND 1
+   LifetimeShortening 0
+   Alpha {
+    0 0.006 0.2003 0.0651 0.4049 0.4919 0.5776 1 1 0
+   }
+   Emissivity {
+    0 0
+   }
+   EmittingTime 33
+   LightIntensityMast {
+    0 0
+   }
+  }
+  EmitterDef base_2 {
+   ShapeType Box
+   ShapeSize 10 1 1
+   ConeAngle 360 0 33
+   MaxNum 1
+   BirthRate 0
+   BirthRateRND 0.05
+   LodMin 0
+   LodMax 2
+   Material "{C8AD5B2E8C3F4745}Particles/Arenas/DownDuck/DuckDown_Smoke.emat"
+   StretchMultiplier 1
+   SizeMultiplier 11
+   SizeRND 5
+   RandomAngle 1
+   FlipU Random
+   FlipV Random
+   Velocity 0.2
+   VelocityRND 0.2
+   AirResistanceRND 0.002
+   CollisionDistThresh 10
+   NormalRestitution 1
+   TagentialRestitution 1
+   Friction 0
+   AnimFPS 24
+   Lifetime 30
+   LifetimeRND 1
+   LifetimeShortening 0
+   Alpha {
+    0 0.006 0.2003 0.0651 0.4049 0.4919 0.5776 1 1 0
+   }
+   Emissivity {
+    0 0
+   }
+   EmittingTime 33
+   LightIntensityMast {
+    0 0
+   }
+  }
+ }
+ CastShadow 0
+}
