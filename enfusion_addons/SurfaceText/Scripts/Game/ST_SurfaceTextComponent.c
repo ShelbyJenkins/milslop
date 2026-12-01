@@ -103,10 +103,10 @@ class ST_SurfaceTextComponent : ScriptComponent
 			return;
 		m_sTextOverride = text;
 #ifdef WORKBENCH
-		// Slot entities get no _WB_AfterWorldUpdate, so the preview paints now.
 		if (SCR_Global.IsEditMode())
 		{
-			Build();
+			if (GetOwner().GetFlags() & EntityFlags.VISIBLE) Build();
+			else m_bPreviewDirty = true;
 			return;
 		}
 #endif
@@ -535,15 +535,21 @@ class ST_SurfaceTextComponent : ScriptComponent
 	override void _WB_AfterWorldUpdate(IEntity owner, float timeSlice)
 	{
 		if (!SCR_Global.IsEditMode()) return;
-		vector transform[4];
-		owner.GetWorldTransform(transform);
+		if (!(owner.GetFlags() & EntityFlags.VISIBLE))
+		{
+			if (m_Mesh || !m_ProjectionMaterials.IsEmpty()) Clear(owner);
+			m_bPreviewDirty = true;
+			return;
+		}
 		if (m_iSurfaceMode == 1 || (m_iDetail == 1 && m_fOverspray > 0))
 		{
+			vector transform[4];
+			owner.GetWorldTransform(transform);
 			for (int axis = 0; axis < 4; axis++)
 				if (transform[axis] != m_PreviewTransform[axis]) m_bPreviewDirty = true;
+			if (m_bPreviewDirty) Math3D.MatrixCopy(transform, m_PreviewTransform);
 		}
 		if (!m_bPreviewDirty) return;
-		Math3D.MatrixCopy(transform, m_PreviewTransform);
 		m_bPreviewDirty = false;
 		BaseContainer source = GetComponentSource(owner);
 		if (source)
