@@ -106,7 +106,7 @@ MS_ScenarioWorldRootEntity MilSlop {
       components {
        MS_ArenaAutoContentComponent "{AAB4000000000006}" {
         m_bEnabled 1
-        m_rSnapshot "{01E539426C2A1453}Prefabs/Generated/MilSlopEveron/Warmup/WarmUpArea_1_Content.B519B4E36067ECE3.et"
+        m_rSnapshot "{37348323778C3D41}Prefabs/Generated/MilSlopEveron/Warmup/WarmUpArea_1_Content.AC58583A57A6903A.et"
         m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Warmup"
        }
        Hierarchy "{AAB1000000000041}" {
@@ -134,32 +134,6 @@ MS_ScenarioWorldRootEntity MilSlop {
       m_iWarmupAreaId 1
       m_vFallbackSampleOffset 0 0 -20
       {
-       $grp MS_WarmUpAreaTeamGeoMarkerEntity {
-        WarmUp_1_Geo_1 {
-         components {
-          Hierarchy "{AAB1000000000042}" {
-          }
-         }
-         coords 626.472 5.335 519.974
-         m_iWarmupAreaTeamGeoId 1
-        }
-        WarmUp_1_Geo_2 {
-         components {
-          Hierarchy "{AAB1000000000043}" {
-          }
-         }
-         coords -749.082 4.66 4.967
-         m_iWarmupAreaTeamGeoId 2
-        }
-        WarmUp_1_Geo_3 {
-         components {
-          Hierarchy "{AAB1000000000044}" {
-          }
-         }
-         coords 292.659 122.27 -850.739
-         m_iWarmupAreaTeamGeoId 3
-        }
-       }
        GenericEntity props_warmup_1 {
         components {
          Hierarchy "{A2FEDAD1F1EA47B8}" {
@@ -270,6 +244,32 @@ MS_ScenarioWorldRootEntity MilSlop {
          }
         }
        }
+       $grp MS_WarmUpAreaTeamGeoMarkerEntity {
+        WarmUp_1_Geo_1 {
+         components {
+          Hierarchy "{AAB1000000000042}" {
+          }
+         }
+         coords 626.472 5.335 519.974
+         m_iWarmupAreaTeamGeoId 1
+        }
+        WarmUp_1_Geo_2 {
+         components {
+          Hierarchy "{AAB1000000000043}" {
+          }
+         }
+         coords -749.082 4.66 4.967
+         m_iWarmupAreaTeamGeoId 2
+        }
+        WarmUp_1_Geo_3 {
+         components {
+          Hierarchy "{AAB1000000000044}" {
+          }
+         }
+         coords 292.659 122.27 -850.739
+         m_iWarmupAreaTeamGeoId 3
+        }
+       }
       }
      }
      WarmUpArea_2 {
@@ -303,25 +303,6 @@ MS_ScenarioWorldRootEntity MilSlop {
       m_iWarmupAreaId 2
       m_vFallbackSampleOffset 0 0 -20
       {
-       $grp MS_WarmUpAreaTeamGeoMarkerEntity {
-        WarmUp_2_Geo_1 {
-         components {
-          Hierarchy "{AAB1000000000042}" {
-          }
-         }
-         coords 54.471 521.417 162.393
-         m_iWarmupAreaTeamGeoId 1
-        }
-        WarmUp_2_Geo_2 {
-         components {
-          Hierarchy "{AAB1000000000043}" {
-          }
-         }
-         coords -186.941 -38.173 -172.172
-         angles 0.892 -0.169 -10.726
-         m_iWarmupAreaTeamGeoId 2
-        }
-       }
        GenericEntity props_warmup_2 {
         components {
          Hierarchy "{4DEBEDDD6A264797}" {
@@ -359,13 +340,32 @@ MS_ScenarioWorldRootEntity MilSlop {
          }
         }
        }
+       $grp MS_WarmUpAreaTeamGeoMarkerEntity {
+        WarmUp_2_Geo_1 {
+         components {
+          Hierarchy "{AAB1000000000042}" {
+          }
+         }
+         coords 54.471 521.417 162.393
+         m_iWarmupAreaTeamGeoId 1
+        }
+        WarmUp_2_Geo_2 {
+         components {
+          Hierarchy "{AAB1000000000043}" {
+          }
+         }
+         coords -186.941 -38.173 -172.172
+         angles 0.892 -0.169 -10.726
+         m_iWarmupAreaTeamGeoId 2
+        }
+       }
       }
      }
      WarmUpArea_4_FFA {
       components {
        MS_ArenaAutoContentComponent "{AAB4000000000006}" {
         m_bEnabled 1
-        m_rSnapshot "{BF9277AC51A3D2FD}Prefabs/Generated/MilSlopEveron/Warmup/WarmUpArea_4_FFA_Content.6353CF9810C64798.et"
+        m_rSnapshot "{4667D9644CB1BAA9}Prefabs/Generated/MilSlopEveron/Warmup/WarmUpArea_4_FFA_Content.C3C6FCA0713974A0.et"
         m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Warmup"
        }
        Hierarchy "{AAB4400000000001}" {

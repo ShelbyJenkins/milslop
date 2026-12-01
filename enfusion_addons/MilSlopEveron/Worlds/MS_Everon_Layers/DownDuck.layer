@@ -2,7 +2,7 @@ MS_ArenaEntityClosed DuckDown {
  components {
   MS_ArenaAutoContentComponent "{C6C637B6F11E4D79}" {
    m_bEnabled 1
-   m_rSnapshot "{62460526D6E8E517}Prefabs/Generated/MilSlopEveron/Arenas/DuckDown/DuckDown_Content.293ABCDBEE3714DB.et"
+   m_rSnapshot "{4B4A0CFAD0EDE932}Prefabs/Generated/MilSlopEveron/Arenas/DuckDown/DuckDown_Content.41FE23496DB01B49.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/DuckDown"
   }
   RV_ZoneConfigurationComponent "{B9A9037206704BA4}" {
@@ -44,16 +44,19 @@ MS_ArenaEntityClosed DuckDown {
    Position 956.898 -172.38 -211.314
   }
   ShapePoint "{6ACD6AB319E62910}" {
-   Position 930.005 -174.531 -145.381
+   Position 921.514 -175.269 -152.608
   }
   ShapePoint "{6ACD6AB31B4A2749}" {
    Position 892.817 -175.104 -134.515
   }
   ShapePoint "{6ACD6ECBB763404C}" {
-   Position 826.383 -171.822 -103.484
+   Position 868.983 -171.116 -91.101
+  }
+  ShapePoint "{6B020CA19F36FF21}" {
+   Position 823.648 -164.311 -38.217
   }
   ShapePoint "{6ACD6AB31A9B636E}" {
-   Position 812.053 -165.868 -45.164
+   Position 802.561 -167.039 -35.594
   }
   ShapePoint "{6ACD6AB31DD6131F}" {
    Position 776.44 -163.53 -16.25
@@ -65,13 +68,10 @@ MS_ArenaEntityClosed DuckDown {
    Position 722.536 -159.807 32.258
   }
   ShapePoint "{6ACD6ECB980A92E8}" {
-   Position 694.204 -158.302 43.787
-  }
-  ShapePoint "{6ACD6ECB9F70A3A5}" {
-   Position 692.029 -158.364 59.317
+   Position 702.187 -158.429 46.783
   }
   ShapePoint "{6ACD6AB3271243DA}" {
-   Position 697.209 -157.422 93.375
+   Position 689.091 -157.853 84.629
   }
   ShapePoint "{6ACD6ECBA1323C4E}" {
    Position 706.954 -155.459 129.794
@@ -88,8 +88,20 @@ MS_ArenaEntityClosed DuckDown {
   ShapePoint "{6ACD6AB33AC0E5A8}" {
    Position 622.896 -149.325 295.054
   }
-  ShapePoint "{6ACD6AB32C7B3D55}" {
-   Position 549.726 -144.139 351.613
+  ShapePoint "{6B020CA1E9E578EF}" {
+   Position 573.185 -146.323 323.149
+  }
+  ShapePoint "{6B020CA1E3836890}" {
+   Position 543.461 -139.868 404.425
+  }
+  ShapePoint "{6B020CA1F662B0E4}" {
+   Position 529.981 -139.679 406.767
+  }
+  ShapePoint "{6B020CA1FBCC2A36}" {
+   Position 505.371 -138.921 410.736
+  }
+  ShapePoint "{6B020CA1EE573EF8}" {
+   Position 482.313 -137.174 449.585
   }
   ShapePoint "{6ACD6AB2D1986F87}" {
    Position 467.056 -134.651 494.225
@@ -98,10 +110,10 @@ MS_ArenaEntityClosed DuckDown {
    Position 329.494 -109.865 671.65
   }
   ShapePoint "{6ACD6AB34E4049EB}" {
-   Position 229.304 -94.191 687.018
+   Position 221.141 -94.673 707.458
   }
   ShapePoint "{6ACD6ECAFBF24981}" {
-   Position -44.761 49.858 577.562
+   Position -40.552 45.602 599.302
   }
   ShapePoint "{6ACD6AB2CE64FA51}" {
    Position -266.351 54.166 293.884
@@ -127,11 +139,26 @@ MS_ArenaEntityClosed DuckDown {
   ShapePoint "{6ACE5C5BF4898D81}" {
    Position -73.174 59.665 385.4
   }
+  ShapePoint "{6AFC864FEB324D93}" {
+   Position -61.364 58.399 412.341
+  }
+  ShapePoint "{6AFC864FE6DA0B6C}" {
+   Position -20.536 47.32 475.369
+  }
+  ShapePoint "{6AFC864FDBAC9B5D}" {
+   Position 231.623 -87.802 576.447
+  }
   ShapePoint "{6ACD6EC9773135CF}" {
    Position 313.167 -112.725 442.095
   }
   ShapePoint "{6ACD6ECAE0B85FA7}" {
    Position 331.727 -115.944 438.601
+  }
+  ShapePoint "{6B020CA102C43BBF}" {
+   Position 360.242 -119.167 473.499
+  }
+  ShapePoint "{6B020CA100608648}" {
+   Position 381.31 -125.88 409.571
   }
   ShapePoint "{6ACD6ECAE28648B9}" {
    Position 436.069 -135.586 355.015
@@ -139,8 +166,20 @@ MS_ArenaEntityClosed DuckDown {
   ShapePoint "{6ACD6ECAE53CD2B5}" {
    Position 479.046 -139.197 314.392
   }
+  ShapePoint "{6B020CA1D00D24A4}" {
+   Position 494.762 -139.883 300.483
+  }
+  ShapePoint "{6B020CA1CF5C94DB}" {
+   Position 533.331 -145.194 306.516
+  }
+  ShapePoint "{6B020CA1C834CCFC}" {
+   Position 555.071 -146.962 300.634
+  }
   ShapePoint "{6ACD6ECAE45B5221}" {
    Position 581.035 -148.823 286.247
+  }
+  ShapePoint "{6B020CA1C4BB021B}" {
+   Position 597.759 -151.18 245.672
   }
   ShapePoint "{6ACD6ECB8CBAF20B}" {
    Position 593.267 -152.88 172.496
@@ -154,11 +193,20 @@ MS_ArenaEntityClosed DuckDown {
   ShapePoint "{6ACD6ECB90A5E440}" {
    Position 671.708 -158.25 30.13
   }
+  ShapePoint "{6B020CA1B540F79D}" {
+   Position 691.586 -158.985 17.113
+  }
   ShapePoint "{6ACD6ECB9293C12B}" {
-   Position 705.591 -158.441 6.152
+   Position 695.547 -158.803 -1.586
   }
   ShapePoint "{6ACD6AB3E0853F89}" {
-   Position 750.662 -164.368 -39.757
+   Position 726.435 -162.619 -40.875
+  }
+  ShapePoint "{6B020CA1AF043ECA}" {
+   Position 744.734 -163.426 -39.746
+  }
+  ShapePoint "{6B020CA1A8D9F42C}" {
+   Position 786.255 -167.775 -59.539
   }
   ShapePoint "{6ACD6AB3D702C095}" {
    Position 801.868 -170.497 -88.86
@@ -182,13 +230,13 @@ MS_ArenaEntityClosed DuckDown {
    Position 920.718 -180.764 -409.56
   }
   ShapePoint "{6ACD6AB3B824C33D}" {
-   Position 958.841 -183.754 -456.346
+   Position 941.741 -181.905 -435.592
   }
   ShapePoint "{6ACD6ECBD58698E0}" {
-   Position 1004.307 -191.727 -506.165
+   Position 988.862 -188.435 -508.825
   }
   ShapePoint "{6ACD6ECBCF325D88}" {
-   Position 1018.792 -192.378 -538.525
+   Position 1009.025 -191.051 -539.025
   }
   ShapePoint "{6ACD6ECBD4279F29}" {
    Position 1022.309 -191.371 -607.21
@@ -242,31 +290,28 @@ MS_ArenaEntityClosed DuckDown {
    Position 1637.501 -249.834 -1309.545
   }
   ShapePoint "{6ACD6ECBF11540B1}" {
-   Position 1657.642 -252.369 -1336.752
-  }
-  ShapePoint "{6ACD6ECBF370DAAB}" {
-   Position 1669.675 -250.737 -1364.223
-  }
-  ShapePoint "{6ACD6ECBF210B994}" {
-   Position 1688.198 -253.645 -1387.682
+   Position 1643.032 -252.2 -1348.318
   }
   ShapePoint "{6ACD6ECBF51E787B}" {
-   Position 1719.78 -260.659 -1433.189
+   Position 1644.211 -254.817 -1388.173
+  }
+  ShapePoint "{6B020CA7EB95C3E1}" {
+   Position 1685.297 -258.505 -1438.036
   }
   ShapePoint "{6ACD6ECBF45726F5}" {
-   Position 1742.894 -261.832 -1476.624
+   Position 1713.837 -260.346 -1483.172
   }
   ShapePoint "{6ACD6ECBF671119C}" {
-   Position 1781.079 -264.197 -1496.302
+   Position 1775.833 -264.99 -1516.673
   }
   ShapePoint "{6ACD6ECA521E5C93}" {
-   Position 1822.392 -270.934 -1523.631
+   Position 1799.056 -266.835 -1533.859
   }
   ShapePoint "{6ACD6ECA50886634}" {
-   Position 1859.1 -271.835 -1583.935
+   Position 1825.778 -266.958 -1595.134
   }
   ShapePoint "{6ACD6ECA51603559}" {
-   Position 1879.917 -270.573 -1636.145
+   Position 1844.535 -267.138 -1633.071
   }
   ShapePoint "{6ACD6ECBFC269B96}" {
    Position 2587.41 -303.111 -2462.744
@@ -287,19 +332,13 @@ MS_ArenaEntityClosed DuckDown {
    Position 1970.811 -269.374 -1448.506
   }
   ShapePoint "{6ACD6ECA63C45D95}" {
-   Position 1888.442 -269.461 -1461.842
+   Position 1851.128 -264.333 -1404.532
   }
   ShapePoint "{6ACD6ECA5EAEDB8A}" {
-   Position 1840.429 -267.898 -1439.238
-  }
-  ShapePoint "{6ACD6ECB081CCC36}" {
-   Position 1767.031 -257.961 -1327.698
-  }
-  ShapePoint "{6ACD6ECB0B8B7359}" {
-   Position 1691.387 -249.342 -1266.64
+   Position 1869.616 -264.881 -1353.34
   }
   ShapePoint "{6ACE149315C3BE12}" {
-   Position 1652.275 -248.564 -1247.912
+   Position 1715.045 -249.066 -1231.875
   }
   ShapePoint "{6ACE14930C61A5FE}" {
    Position 1673.908 -235.575 -1189.72
@@ -383,8 +422,8 @@ MS_ArenaEntityClosed DuckDown {
       Hierarchy "{2585807F5D8348B7}" {
       }
      }
-     coords 2278.684 -251.518 -2018.966
-     angles 0 -46.066 0
+     coords 2078.324 -251.518 -1714.055
+     angles 0 3.933 0
      scale 10.4
     }
     PolylineShapeEntity : "{9B6BF9A82BA40594}Prefabs/Gravity/LLG_LowGravityPolygon_Current.et" {
@@ -395,26 +434,27 @@ MS_ArenaEntityClosed DuckDown {
        m_fHeading 41
       }
       LLG_LowGravityPolygonComponent "{B914C5AD3C78E79B}" {
-       m_fBlendDistance 11.6
+       m_fBlendDistance 33
        m_fGravityScale 1
        m_fLiftHeight 0.1
        m_fVehicleLiftHeight 0.1
-       m_fHeight 1
+       m_fHeight 37
       }
      }
-     coords 0 -24.538 476.623
+     coords 31.088 -38.449 556.71
+     scale 0.9
      Points {
       ShapePoint "{6ACE5C5011AE9873}" {
-       Position -11.259 42.324 80.954
+       Position -15.595 69.674 65.774
       }
       ShapePoint "{6ACE5C500E8E9FD8}" {
-       Position 13.342 22.005 -74.28
+       Position 43.942 52.285 -48.966
       }
       ShapePoint "{6ACE5C500BACCD5A}" {
-       Position 315.52 -112.844 -28.336
+       Position 206.496 -45.603 16.79
       }
       ShapePoint "{6ACE5C5008AE732E}" {
-       Position 205.702 -86.009 182.091
+       Position 145.547 -41.632 150.15
       }
      }
     }
@@ -449,6 +489,10 @@ MS_ArenaEntityClosed DuckDown {
       coords 2007.15 -268.26 -1739.759
       angles 0 65.969 0
      }
+     {
+      coords 2089.536 -269.458 -1618.263
+      angles 0 65.969 0
+     }
     }
     $grp GenericEntity : "{AABB0A6700000000}Prefabs/Compositions/MS_BeachParty.et" {
      {
@@ -460,9 +504,76 @@ MS_ArenaEntityClosed DuckDown {
       angles -2.507 37.262 0.341
      }
     }
-    GenericEntity : "{CF3A7D6CC7189E25}Prefabs/Props/Ramps/MS_WoodenJumpRamp.et" {
-     coords 1537.508 -241.852 -1216.079
-     angles 0.168 136.316 0
+    $grp PolylineShapeEntity : "{C643000000000050}Prefabs/Smoke/TW_FogBank.et" {
+     {
+      coords -53.995 55.449 501.522
+      angles 0 -54.56 0
+      Points {
+       ShapePoint "{C64D000000000511}" {
+        Position -93.531 4.051 -48.735
+       }
+       ShapePoint "{C64D000000000512}" {
+        Position -109.487 12.667 39.709
+       }
+       ShapePoint "{C64D000000000513}" {
+        Position 112.546 -22.729 50.315
+       }
+       ShapePoint "{C64D000000000514}" {
+        Position 27.382 -20.593 -67.39
+       }
+      }
+     }
+     {
+      coords 1081.821 -185.31 -648.205
+      angles 0 -13.477 0
+      Points {
+       ShapePoint "{C64D000000000511}" {
+        Position -40 -1.761 -40
+       }
+       ShapePoint "{C64D000000000512}" {
+        Position -64.457 -1.314 204.701
+       }
+       ShapePoint "{6B020CA756C288F2}" {
+        Position -26.599 -0.402 217.516
+       }
+       ShapePoint "{C64D000000000513}" {
+        Position 43.188 -0.242 153.649
+       }
+       ShapePoint "{C64D000000000514}" {
+        Position 50.692 -8.117 -24.432
+       }
+      }
+     }
+    }
+    $grp GenericEntity : "{CF3A7D6CC7189E25}Prefabs/Props/Ramps/MS_WoodenJumpRamp.et" {
+     {
+      coords 1539.437 -241.844 -1218.098
+      angles 0.168 132.321 0.347
+      scale 1.5
+     }
+     {
+      coords 695.789 -158.337 38.346
+      angles 2.031 172.823 0.112
+      scale 1.5
+     }
+     {
+      coords 782.573 -165.635 -47.17
+      angles 4.525 102.513 1.327
+      scale 1.5
+     }
+     {
+      coords 496.355 -140.145 374.216
+      angles 0.362 58.579 1.837
+     }
+     {
+      coords 1059.617 -191.795 -636.076
+      angles 1.465 139.962 -0.018
+      scale 1.5
+     }
+     {
+      coords 1708.366 -250.284 -1365.204
+      angles 4.509 147.297 0.486
+     }
     }
    }
   }
@@ -476,7 +587,7 @@ MS_ArenaEntityClosed DuckDown {
    m_sLoadingScreenLocation "Duck Down"
    m_eActivation DISABLED
    m_iWarmupAreaId 4
-   m_iTimeLimitSeconds 900
+   m_iTimeLimitSeconds 800
    m_eTimeOverride FIXED_TIME
    m_sFixedTime "07:00"
    m_iTimeMonth 8
@@ -488,7 +599,7 @@ MS_ArenaEntityClosed DuckDown {
    m_aWeatherPeriods {
     MS_MatchWeatherPeriod "{6ACE5C511A71E06A}" {
      m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
-     m_iTransitionSeconds 600
+     m_iTransitionSeconds 300
     }
    }
    m_iBotRespawnSeconds 60
@@ -575,10 +686,7 @@ MS_ArenaEntityClosed DuckDown {
          Position 1306.189 -155.399 -735.325
         }
         ShapePoint "{49C91812B4915824}" {
-         Position 1319.401 -155.576 -743.231
-        }
-        ShapePoint "{61ED77D4C24F603D}" {
-         Position 1324.401 -154.976 -758.231
+         Position 1310.52 -158.559 -760.604
         }
         ShapePoint "{6ACE1494F0297A22}" {
          Position 1320.401 -157.6 -772.731
@@ -743,14 +851,6 @@ MS_ArenaEntityClosed DuckDown {
          m_bSpawnInThirdPerson 1
          m_fWaterDepth 0.25
          {
-          MS_RaceSpawnConnectorEntity {
-           components {
-            Hierarchy "{729C5B00B5CC4B0A}" {
-            }
-           }
-           coords 68.14 34.808 225.519
-           m_bDirectConnection 1
-          }
           MP_GroundSpawnPolygonEntity {
            components {
             Hierarchy "{926D9E32B2324459}" {
@@ -787,6 +887,14 @@ MS_ArenaEntityClosed DuckDown {
            m_fVehicleGap 0.5
            m_iSearchBudgetMs 200
           }
+          MS_RaceSpawnConnectorEntity {
+           components {
+            Hierarchy "{729C5B00B5CC4B0A}" {
+            }
+           }
+           coords 68.14 34.808 225.519
+           m_bDirectConnection 1
+          }
          }
         }
        }
@@ -806,14 +914,6 @@ MS_ArenaEntityClosed DuckDown {
           m_bSpawnInThirdPerson 1
           m_fWaterDepth 0.25
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{926394274BA74EA0}" {
-             }
-            }
-            coords 14.173 1.484 136.618
-            m_bDirectConnection 1
-           }
            MP_GroundSpawnPolygonEntity {
             components {
              Hierarchy "{F834C8468CBA465E}" {
@@ -839,6 +939,14 @@ MS_ArenaEntityClosed DuckDown {
             LineColor 255 140 0 255
             m_fVehicleGap 0.5
            }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{926394274BA74EA0}" {
+             }
+            }
+            coords 14.173 1.484 136.618
+            m_bDirectConnection 1
+           }
           }
          }
         }
@@ -857,14 +965,6 @@ MS_ArenaEntityClosed DuckDown {
           m_bSpawnInThirdPerson 1
           m_fWaterDepth 0.25
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{B0F23E968E384988}" {
-             }
-            }
-            coords -24.299 -0.286 56.036
-            m_bDirectConnection 1
-           }
            MP_GroundSpawnPolygonEntity {
             components {
              Hierarchy "{BC39D9B6854A4E61}" {
@@ -888,6 +988,14 @@ MS_ArenaEntityClosed DuckDown {
             LineColor 255 140 0 255
             m_fVehicleGap 0.5
            }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{B0F23E968E384988}" {
+             }
+            }
+            coords -24.299 -0.286 56.036
+            m_bDirectConnection 1
+           }
           }
          }
         }
@@ -906,14 +1014,6 @@ MS_ArenaEntityClosed DuckDown {
           m_bSpawnInThirdPerson 1
           m_fWaterDepth 0.25
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{3414BAB5424C4CF9}" {
-             }
-            }
-            coords 45.786 -18.205 48.197
-            m_bDirectConnection 1
-           }
            MP_GroundSpawnPolygonEntity {
             components {
              Hierarchy "{BB91C7D0AD034A57}" {
@@ -937,6 +1037,14 @@ MS_ArenaEntityClosed DuckDown {
             LineColor 255 140 0 255
             m_fVehicleGap 0.5
            }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{3414BAB5424C4CF9}" {
+             }
+            }
+            coords 45.786 -18.205 48.197
+            m_bDirectConnection 1
+           }
           }
          }
         }
@@ -955,14 +1063,6 @@ MS_ArenaEntityClosed DuckDown {
           m_bSpawnInThirdPerson 1
           m_fWaterDepth 0.25
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{709A0CA363614114}" {
-             }
-            }
-            coords -11.287 -35.449 67.75
-            m_bDirectConnection 1
-           }
            MP_GroundSpawnPolygonEntity {
             components {
              Hierarchy "{B48744A3CFDE43A5}" {
@@ -986,13 +1086,21 @@ MS_ArenaEntityClosed DuckDown {
             LineColor 255 140 0 255
             m_fVehicleGap 0.5
            }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{709A0CA363614114}" {
+             }
+            }
+            coords -11.287 -35.449 67.75
+            m_bDirectConnection 1
+           }
           }
          }
         }
        }
        DuckFinish {
-        coords 2351.151 -356.425 -1891.511
-        angles 0 136.099 0
+        coords 2303.315 -353.463 -1859.132
+        angles 0 139.716 0
         m_eType FINISH
        }
       }
@@ -1041,25 +1149,33 @@ MS_ArenaEntityClosed DuckDown {
      }
     }
     RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
-     m_bCurtainSmokeEnabled 0
      m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
       m_bMatchAcross 1
      }
      m_RGBGroundLine RV_RGBGroundLineSettings "{A92363D828A34F22}" {
       m_eWallReference OUTER_WALL
-      m_fTransparency 0.925
-      m_fFadeRange 0.25
+      m_fTransparency 0.8
+      m_fFadeRange 0.5
       m_fThickness 6
      }
      m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" {
      }
      m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{6B753DDB85084702}" {
-      m_bEnabled 0
+      m_rMasterParticleEffect "{BBE9DCFF35DC0C55}Particles/Arenas/Mount2Mount/MS_Mount2MountRGBSmoke_Master.ptc"
+      m_eWallReference INNER_WALL
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
+     m_Flares RV_CurtainFlareConfiguration "{6C1E84F2B7A0D935}" {
+      m_fSpacing 222
+      m_vOffset 0 125 0
+      m_eVerticalReference BOTTOM_OF_WALL
      }
      m_aRegularSmokes {
       RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" {
        m_bEnabled 0
+       m_rParticleEffect "{370D44D2B1164C36}Particles/RainbowVeil/RV_CurtainSmoke_InnerWall.ptc"
        m_eVerticalReference BOTTOM_OF_WALL
+       m_fHorizontalOffset 0
       }
       RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" {
        m_bEnabled 0
