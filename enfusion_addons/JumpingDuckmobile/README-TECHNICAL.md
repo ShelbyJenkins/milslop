@@ -13,9 +13,9 @@ stronger lift helps it surface after a steep river entry. The offset also
 affects water resistance, so tune forward and sideways drag with it.
 
 The shell sits higher and farther back to clear the canopy's interior
-lighting. The duck uses stock UAZ suspension travel. Wheel radius, visual
-scale, centre differential ratio and brake torque share a multiplier to
-preserve road gearing and braking at the tread.
+lighting. Both axles have 10 cm more droop than the UAZ. Wheel radius,
+visual scale, centre differential ratio and brake torque share a multiplier
+to preserve road gearing and braking at the tread.
 The Duckmobile has more engine torque and rear tyre grip than the UAZ. Its
 sound list leaves out the Workshop dampers sound, whose signals and samples no
 longer exist; the wheels and suspension sound like the base UAZ. The `Parts`
