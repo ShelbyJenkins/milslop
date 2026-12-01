@@ -35,11 +35,11 @@ share the same charge and boost curve.
 
 ## Jump
 
-Add `LBR_JumpComponent` to a vehicle using the car input context for a Left Ctrl double jump. The first
-jump needs ground or water contact. Each charge has its own cooldown.
-**Jump Height** limits the rise per press, measured from the surface for water
-launches. Add `LBR_JumpContactComponent` to an attached collision body when
-resting on that part should let the driver jump.
+Add `LBR_JumpComponent` to a vehicle using the car input context. Left Ctrl
+launches from ground or water and allows one follow-up before landing. Each
+jump recharges separately. **Jump Height** limits the rise per press, measured from
+the surface for water launches. Add `LBR_JumpContactComponent` to an attached
+collision body to allow takeoff while resting on it.
 
 ## Drift benchmark
 

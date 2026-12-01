@@ -74,6 +74,7 @@ class LBR_BoostComponent : ScriptComponent
 	protected float m_fLastGuardStepMs;
 	protected int m_iGuardGear = -1;
 	[RplProp()] protected float m_fServerSupply;
+	[RplProp()] protected float m_fServerBoostAge;
 	[RplProp()] protected bool m_bServerRunning;
 	[RplProp()] protected bool m_bServerWaitingForRecharge;
 	[RplProp()] protected WorldTimestamp m_SupplyTimestamp;
@@ -284,9 +285,12 @@ class LBR_BoostComponent : ScriptComponent
 	bool CheckDriverOwnership()
 	{
 		if (!m_RplComponent || m_RplComponent.IsOwner()) return true;
-		if (m_bWasOwner) RestoreEngine();
-		m_bWasOwner = false;
-		ReleaseDriverControls();
+		if (m_bWasOwner)
+		{
+			m_bWasOwner = false;
+			RestoreEngine();
+		}
+		if (m_bAssistanceSuspended || m_bSlideTracked) ReleaseDriverControls();
 		return false;
 	}
 
@@ -297,9 +301,10 @@ class LBR_BoostComponent : ScriptComponent
 		if (!m_bWasOwner)
 		{
 			m_bWasOwner = true;
-			m_bRunning = false;
-			m_fBoostAge = 0;
+			m_bRunning = m_bHeld && m_bServerRunning;
 			OnBoostStateReplicated();
+			m_fBoostAge = m_fServerBoostAge;
+			if (m_bRunning) m_fBoostAge += m_fServerSupply - m_fSupply;
 			m_fGuardMultiplier = Math.Max(1, m_vServerGuard[0]);
 			m_fGuardGap = m_vServerGuard[1];
 			m_fGuardSettle = m_vServerGuard[2];
@@ -316,8 +321,10 @@ class LBR_BoostComponent : ScriptComponent
 		bool guardChanged = m_vServerGuard != guard || m_iServerGuardGear != m_iGuardGear;
 		m_vServerGuard = guard;
 		m_iServerGuardGear = m_iGuardGear;
-		if (m_iBoostStateRevision > 0 && !guardChanged && m_fServerSupply == m_fSupply && m_bServerRunning == m_bRunning && m_bServerWaitingForRecharge == m_bWaitingForRecharge) return;
+		if (m_iBoostStateRevision > 0 && !guardChanged && m_fServerSupply == m_fSupply && m_fServerBoostAge == m_fBoostAge
+			&& m_bServerRunning == m_bRunning && m_bServerWaitingForRecharge == m_bWaitingForRecharge) return;
 		m_fServerSupply = m_fSupply;
+		m_fServerBoostAge = m_fBoostAge;
 		m_bServerRunning = m_bRunning;
 		m_bServerWaitingForRecharge = m_bWaitingForRecharge;
 		ChimeraWorld world = GetOwner().GetWorld();

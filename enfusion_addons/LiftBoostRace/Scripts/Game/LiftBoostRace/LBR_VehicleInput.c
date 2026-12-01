@@ -27,8 +27,9 @@ modded class SCR_PlayerController
 			LBR_JumpComponent jump = LBR_JumpComponent.FindForDriver(driver);
 			if (jump)
 			{
-				jump.Jump();
-				if (Replication.IsClient()) Rpc(LBR_RpcJump, Replication.FindItemId(jump));
+				RplId target = Replication.FindItemId(jump);
+				if (Replication.IsClient() && target.IsValid()) Rpc(LBR_RpcJump, target);
+				else jump.Jump();
 			}
 		}
 		LBR_BoostComponent boost = LBR_BoostComponent.FindForDriver(driver);

@@ -1,19 +1,20 @@
-[ComponentEditorProps(category: "GameScripted/Lift, Boost, Race", description: "Two independently recharging jumps from ground or water.")]
+[ComponentEditorProps(category: "GameScripted/Lift, Boost, Race", description: "Ground or water takeoff with one airborne follow-up.")]
 class LBR_JumpComponentClass : ScriptComponentClass {}
 
 class LBR_JumpComponent : ScriptComponent
 {
-	[Attribute("3.5", UIWidgets.EditBox, "Upward launch speed before the jump height limit. The first jump needs ground or water; the second may be airborne.\n[m/s]", "0 100 0.1")]
+	[Attribute("3.5", UIWidgets.EditBox, "Upward speed added per jump before the height limit.\n[m/s]", "0 100 0.1")]
 	protected float m_fJumpSpeed;
 
 	[Attribute("0", UIWidgets.EditBox, "Height added by each jump. A water launch starts from the surface. Zero leaves the impulse uncapped.\n[m]", "0 10 0.1")]
 	protected float m_fJumpHeight;
 
-	[Attribute("3", UIWidgets.EditBox, "Each of the two jumps recharges independently this many seconds after use. Landing does not bypass the wait.\n[s]", "0.1 30 0.1")]
+	[Attribute("3", UIWidgets.EditBox, "Recharge time per jump.\n[s]", "0.1 30 0.1")]
 	protected float m_fJumpCooldown;
 
 	protected int m_iPendingJumps;
-	protected bool m_bJumpInFlight;
+	protected bool m_bLimitingAscent;
+	protected bool m_bAirJumpAvailable;
 	protected float m_fJumpApexY;
 	protected bool m_bHasSupportPoint;
 	protected vector m_vSupportPointLS;
@@ -22,10 +23,8 @@ class LBR_JumpComponent : ScriptComponent
 	protected VehicleWheeledSimulation m_Wheels;
 	protected BuoyancyComponent m_Buoyancy;
 
-	[RplProp()] protected WorldTimestamp m_ServerJumpReadyAt;
-	[RplProp()] protected WorldTimestamp m_ServerSecondJumpReadyAt;
-	protected WorldTimestamp m_PredictedJumpReadyAt;
-	protected WorldTimestamp m_PredictedSecondJumpReadyAt;
+	protected WorldTimestamp m_TakeoffReadyAt;
+	protected WorldTimestamp m_FollowupReadyAt;
 
 	static LBR_JumpComponent FindForDriver(IEntity driver)
 	{
@@ -42,38 +41,58 @@ class LBR_JumpComponent : ScriptComponent
 		m_RplComponent = RplComponent.Cast(owner.FindComponent(RplComponent));
 		m_Wheels = VehicleWheeledSimulation.Cast(owner.FindComponent(VehicleWheeledSimulation));
 		m_Buoyancy = BuoyancyComponent.Cast(owner.FindComponent(BuoyancyComponent));
-		SetEventMask(owner, EntityEvent.CONTACT);
-	}
-
-	protected bool CanSimulateJump()
-	{
-		return !Replication.IsClient() || !m_RplComponent || m_RplComponent.IsOwner();
+		if (!m_RplComponent || !m_RplComponent.IsProxy())
+			SetEventMask(owner, EntityEvent.CONTACT);
 	}
 
 	void Jump()
 	{
+		if (m_RplComponent && m_RplComponent.IsProxy()) return;
 		IEntity owner = GetOwner();
 		Physics body = owner.GetPhysics();
-		if (!CanSimulateJump() || !body || !body.IsDynamic()) return;
+		BaseVehicleControllerComponent controller = BaseVehicleControllerComponent.Cast(owner.FindComponent(BaseVehicleControllerComponent));
+		if (!body || !body.IsDynamic() || (controller && controller.ArePilotControlsLocked())) return;
 		ChimeraWorld world = owner.GetWorld();
 		WorldTimestamp now = world.GetServerTimestamp();
-		bool firstReady = now.GreaterEqual(m_ServerJumpReadyAt) && now.GreaterEqual(m_PredictedJumpReadyAt);
-		bool secondReady = now.GreaterEqual(m_ServerSecondJumpReadyAt) && now.GreaterEqual(m_PredictedSecondJumpReadyAt);
-		if (!firstReady && !secondReady) return;
-		if (firstReady && secondReady && !TouchesGroundOrWater()) return;
-
+		if (now.Less(m_TakeoffReadyAt) && now.Less(m_FollowupReadyAt)) return;
+		bool supported = TouchesGroundOrWater();
 		WorldTimestamp ready = now.PlusSeconds(m_fJumpCooldown);
-		if (Replication.IsClient())
+		if (supported && now.GreaterEqual(m_TakeoffReadyAt))
 		{
-			if (firstReady) m_PredictedJumpReadyAt = ready;
-			else m_PredictedSecondJumpReadyAt = ready;
+			m_TakeoffReadyAt = ready;
+			m_bAirJumpAvailable = true;
+		}
+		else if ((supported || m_bAirJumpAvailable) && now.GreaterEqual(m_FollowupReadyAt))
+		{
+			m_FollowupReadyAt = ready;
+			m_bAirJumpAvailable = false;
 		}
 		else
+			return;
+
+		float apexY;
+		if (m_fJumpHeight > 0)
 		{
-			if (firstReady) m_ServerJumpReadyAt = ready;
-			else m_ServerSecondJumpReadyAt = ready;
-			Replication.BumpMe();
+			vector position = owner.GetOrigin();
+			float launchY = position[1];
+			float waterY;
+			if (m_iPendingJumps > 0 || (m_bLimitingAscent && body.GetVelocity()[1] > 0))
+				launchY = Math.Max(launchY, m_fJumpApexY);
+			else if (m_Buoyancy && m_Buoyancy.IsInWater() && TryGetWaterSurfaceY(world, position, waterY))
+				launchY = waterY;
+			apexY = launchY + m_fJumpHeight;
 		}
+		QueueJump(apexY);
+		if (m_RplComponent && !m_RplComponent.IsOwner()) Rpc(QueueJump, apexY);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
+	protected void QueueJump(float apexY)
+	{
+		IEntity owner = GetOwner();
+		Physics body = owner.GetPhysics();
+		if (!body || !body.IsDynamic()) return;
+		m_fJumpApexY = apexY;
 		m_iPendingJumps++;
 		SetEventMask(owner, EntityEvent.SIMULATE);
 		if (!body.IsActive()) body.SetActive(ActiveState.ACTIVE);
@@ -87,52 +106,50 @@ class LBR_JumpComponent : ScriptComponent
 	void RecordSupportContact(IEntity support, Contact contact)
 	{
 		if (contact.Normal[1] <= 0.25) return;
-		m_vSupportPointLS = GetOwner().CoordToLocal(contact.Position);
+		IEntity owner = GetOwner();
+		m_vSupportPointLS = owner.CoordToLocal(contact.Position);
 		m_SupportEntity = support;
 		m_bHasSupportPoint = true;
+		if (m_bAirJumpAvailable && m_iPendingJumps == 0 && owner.GetPhysics().GetVelocity()[1] <= 0)
+			m_bAirJumpAvailable = false;
 	}
 
 	override void EOnSimulate(IEntity owner, float timeSlice)
 	{
 		Physics body = owner.GetPhysics();
-		if (CanSimulateJump() && body && body.IsDynamic())
+		if ((!m_RplComponent || !m_RplComponent.IsProxy() || m_RplComponent.IsOwner()) && body && body.IsDynamic())
 		{
-			LimitJumpHeight(owner);
+			LimitJumpHeight(owner, body);
 			if (m_iPendingJumps > 0)
 			{
 				m_iPendingJumps--;
 				float speed = m_fJumpSpeed;
 				if (m_fJumpHeight > 0)
 				{
-					float launchY = owner.GetOrigin()[1];
-					float waterY;
-					if (m_bJumpInFlight)
-						launchY = Math.Max(launchY, m_fJumpApexY);
-					else if (m_Buoyancy && m_Buoyancy.IsInWater() && TryGetWaterSurfaceY(owner.GetWorld(), owner.GetOrigin(), waterY))
-						launchY = waterY;
-					m_fJumpApexY = launchY + m_fJumpHeight;
 					speed = Math.Min(speed, GetJumpSpeedLimit(owner) - body.GetVelocity()[1]);
-					m_bJumpInFlight = true;
+					m_bLimitingAscent = true;
 				}
 				body.ApplyImpulse(vector.Up * (speed * body.GetMass()));
 			}
+			else if (m_bAirJumpAvailable && body.GetVelocity()[1] <= 0 && HasWheelOrWaterContact())
+				m_bAirJumpAvailable = false;
 		}
 		else
 		{
 			m_iPendingJumps = 0;
-			m_bJumpInFlight = false;
+			m_bLimitingAscent = false;
+			m_bAirJumpAvailable = false;
 		}
-		if (!m_bJumpInFlight && m_iPendingJumps == 0) ClearEventMask(owner, EntityEvent.SIMULATE);
+		if (!m_bAirJumpAvailable && !m_bLimitingAscent && m_iPendingJumps == 0) ClearEventMask(owner, EntityEvent.SIMULATE);
 	}
 
-	protected void LimitJumpHeight(IEntity owner)
+	protected void LimitJumpHeight(IEntity owner, Physics physics)
 	{
-		if (!m_bJumpInFlight || !owner.GetPhysics()) return;
-		Physics physics = owner.GetPhysics();
+		if (!m_bLimitingAscent) return;
 		vector velocity = physics.GetVelocity();
 		if (velocity[1] <= 0)
 		{
-			m_bJumpInFlight = false;
+			m_bLimitingAscent = false;
 			return;
 		}
 		float maximumSpeed = GetJumpSpeedLimit(owner);
@@ -147,10 +164,14 @@ class LBR_JumpComponent : ScriptComponent
 		return Math.Sqrt(-2 * Physics.VGravity[1] * remaining);
 	}
 
+	protected bool HasWheelOrWaterContact()
+	{
+		return (m_Buoyancy && m_Buoyancy.IsInWater()) || (m_Wheels && m_Wheels.HasAnyGroundContact());
+	}
+
 	protected bool TouchesGroundOrWater()
 	{
-		if ((m_Buoyancy && m_Buoyancy.IsInWater()) || (m_Wheels && m_Wheels.HasAnyGroundContact()))
-			return true;
+		if (HasWheelOrWaterContact()) return true;
 		if (!m_bHasSupportPoint) return false;
 
 		// Sleeping bodies stop reporting contacts. Recheck the support point when a jump is requested.

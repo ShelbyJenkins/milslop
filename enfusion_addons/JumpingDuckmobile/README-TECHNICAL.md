@@ -37,16 +37,11 @@ Workshop's collision damage thresholds are out of reach. Paint Color on its pain
 colors the duck, the dashboard ducks, the body and the roof frame; the door window
 frames keep the Workshop yellow.
 
-In the Jumping Duckmobile, hold the left mouse button with the engine running
-to boost and press Left Ctrl to jump. W/S chooses boost direction, then travel direction, defaulting forward
-at rest. With driving assistance set to None, the selected gear chooses direction
-instead and neutral prevents boost. Boost supplies missing throttle; the bar at
-the bottom right shows the charge. Jump from ground or water, including when
-overturned. Press again during ascent to add a second metre to the apex.
-Holding through an empty supply waits for a full refill, while releasing and
-pressing again spends what has recharged. Tune engine and wheel boost on land
-and body thrust in water on the amphibious boost component. The jump component
-sets jump speed, height and cooldown.
+Hold left mouse with the engine running to boost. The Duckmobile boosts its
+engine and wheels on land and pushes the body in water. Left Ctrl jumps one
+metre from ground or water, including when overturned. Press again during
+ascent to add a second metre. Each jump recharges in three seconds. See
+[Lift, Boost, Race](../LiftBoostRace/README-TECHNICAL.md#boost) for boost controls and tuning.
 
 In a standalone checkout, add `JumpingDuckmobile.gproj` in Workbench and
 open `Worlds/Testing/DKM_DuckmobileTest/DKM_DuckmobileTest.ent`.
