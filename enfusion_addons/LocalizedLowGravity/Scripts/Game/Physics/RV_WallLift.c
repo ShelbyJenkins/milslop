@@ -4,7 +4,7 @@ class RV_WallLiftPoint
 	vector LocalBottom;
 	float Weight = 1;
 	float Acceleration;
-	float PreviousClearance;
+	float PreviousSupportY;
 }
 
 class RV_WallLift

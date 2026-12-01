@@ -1,11 +1,3 @@
-// Placeable low gravity with a hover. From the edge, gravity fades over Blend
-// Distance to Gravity Scale; past that liftoff surface bodies rise until their
-// lowest point is at their lift height and hover there. Like the RainbowVeil
-// wall it moves only characters, vehicles and buoyant bodies, and relies on
-// each having one machine that simulates it and replicates the result. Each
-// body gets one push through its centre of mass, or at the points of its
-// buoyancy box; a flow component on the same entity also carries them
-// sideways. Native gravity stays on.
 [ComponentEditorProps(insertable: false)]
 class LLG_LowGravityZoneComponentClass : ScriptComponentClass {}
 
@@ -16,7 +8,7 @@ class LLG_LowGravityZoneBody
 	bool Lifting;
 	bool ReleasePending;
 	float ContactBottom;
-	float PreviousClearance;
+	float PreviousSupportY;
 	int LastHoverFrame = -1;
 	bool SampledRagdoll;
 	vector ReleaseVelocity;
@@ -235,12 +227,11 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 		return Depth(centre) > -reach;
 	}
 
-	// Each machine corrects only what it simulates: the authority and an
-	// owning client, and characters only on their owner.
 	protected bool Simulates(IEntity subject)
 	{
+		// An ownership handoff can leave an active rigid body on both authority and owner.
 		RplComponent replication = RplComponent.Cast(subject.FindComponent(RplComponent));
-		if (replication && replication.IsProxy() && !replication.IsOwnerProxy())
+		if (replication && replication.IsRemoteProxy())
 			return false;
 		if (!replication && Replication.IsClient())
 			return false;
@@ -341,7 +332,7 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 			return;
 		}
 		vector bottom = RV_WallLift.Bottom(subject, body.ContactBottom);
-		float net = NetAcceleration(subject, depth, bottom, velocity[1], target, dt, body.PreviousClearance, interval);
+		float net = NetAcceleration(subject, depth, bottom, velocity[1], target, dt, body.PreviousSupportY, interval, centre[1] - bottom[1]);
 		change += vector.Up * ((m_fGravity + net) * dt);
 		if (!character)
 		{
@@ -376,7 +367,7 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 			return;
 		vector change = velocity * (-Math.Min(RAGDOLL_DRAG * dt, 1));
 		float interval = HoverSampleInterval(body, depth, true);
-		float net = NetAcceleration(character, depth, bottom, velocity[1], m_fLiftHeight, dt, body.PreviousClearance, interval);
+		float net = NetAcceleration(character, depth, bottom, velocity[1], m_fLiftHeight, dt, body.PreviousSupportY, interval, centre[1] - bottom[1]);
 		change[1] = (m_fGravity + net) * dt;
 		bones.AddVelocity(change);
 	}
@@ -391,7 +382,7 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 		foreach (RV_WallLiftPoint point : body.LiftPoints)
 		{
 			vector bottom = point.LocalBottom.Multiply4(transform);
-			point.Acceleration = NetAcceleration(subject, depth, bottom, physics.GetVelocityAt(bottom)[1], target, dt, point.PreviousClearance, interval);
+			point.Acceleration = NetAcceleration(subject, depth, bottom, physics.GetVelocityAt(bottom)[1], target, dt, point.PreviousSupportY, interval);
 		}
 		foreach (RV_WallLiftPoint forcePoint : body.LiftPoints)
 		{
@@ -415,17 +406,19 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 
 	// Net vertical acceleration, positive up.
 	protected float NetAcceleration(IEntity subject, float depth, vector bottom, float verticalSpeed,
-		float target, float dt, inout float previousClearance, float interval)
+		float target, float dt, inout float previousSupportY, float interval, float centreAboveBottom = 0)
 	{
 		float weak = m_fGravity * m_fGravityScale;
 		if (depth < m_fBlendDistance)
 			return -Math.Lerp(m_fGravity, weak, depth / m_fBlendDistance);
-		float clearance = bottom[1] - RV_WallLift.SurfaceHeight(subject, bottom);
+		float surfaceY = RV_WallLift.SurfaceHeight(subject, bottom);
+		// Use live velocity for impacts. A centre-speed sample also follows changes in stance or hull tilt.
+		float supportY = surfaceY + centreAboveBottom;
 		float clearanceSpeed = verticalSpeed;
 		if (interval > 0)
-			clearanceSpeed = (clearance - previousClearance) / interval;
-		previousClearance = clearance;
-		float offset = target - clearance;
+			clearanceSpeed -= (supportY - previousSupportY) / interval;
+		previousSupportY = supportY;
+		float offset = target - (bottom[1] - surfaceY);
 		// Preserve jump momentum while the gap beneath the body opens.
 		if (offset > 0 && clearanceSpeed >= 0)
 			return Math.Min(m_fGravity, weak * offset / Math.Max(target, 0.1));
