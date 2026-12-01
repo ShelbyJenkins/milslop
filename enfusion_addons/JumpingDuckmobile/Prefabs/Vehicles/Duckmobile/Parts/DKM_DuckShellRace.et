@@ -4,7 +4,7 @@ GenericEntity : "{4E685B691A2BF3A4}Prefabs/Vehicles/Duckmobile/Parts/DKM_DuckShe
   RigidBody "{65E6B1DF6FC91E2A}" {
    Layers 268959748
   }
-  DKM_JumpShellContactComponent "{7AB50AFEB9D53188}" {
+  LBR_JumpContactComponent "{7AB50AFEB9D53188}" {
   }
  }
 }

@@ -98,13 +98,9 @@ class LBR_BoostComponent : ScriptComponent
 
 	static LBR_BoostComponent FindForDriver(IEntity entity)
 	{
-		ChimeraCharacter character = ChimeraCharacter.Cast(entity);
-		if (!character || !character.GetCharacterController() || character.GetCharacterController().IsDead() || !character.GetCompartmentAccessComponent())
-			return null;
-		BaseCompartmentSlot seat = character.GetCompartmentAccessComponent().GetCompartment();
-		if (!seat || seat.GetType() != ECompartmentType.PILOT || !seat.GetVehicle())
-			return null;
-		return LBR_BoostComponent.Cast(seat.GetVehicle().FindComponent(LBR_BoostComponent));
+		IEntity vehicle = SCR_PlayerController.LBR_GetDrivenVehicle(entity);
+		if (!vehicle) return null;
+		return LBR_BoostComponent.Cast(vehicle.FindComponent(LBR_BoostComponent));
 	}
 
 	override void OnPostInit(IEntity owner)
@@ -221,7 +217,8 @@ class LBR_BoostComponent : ScriptComponent
 	override void EOnFrame(IEntity owner, float timeSlice)
 	{
 		// Scripted throttle and shift actions are consumed in the vehicle's frame.
-		if (m_LocalPlayer) m_LocalPlayer.LBR_UpdateBoostInput(this, timeSlice);
+		if (m_LocalPlayer && (!m_RplComponent || m_RplComponent.IsOwner()))
+			m_LocalPlayer.LBR_UpdateBoostInput(this, timeSlice);
 		if (CanSimulateBoost() && (m_bHeld || m_fSupply < m_fCapacity))
 			UpdateSupply(owner, timeSlice);
 		if (m_LocalPlayer)
@@ -271,6 +268,17 @@ class LBR_BoostComponent : ScriptComponent
 		SetHeld(driver, false);
 		m_bWasOwner = false;
 		ReleaseDriverControls();
+	}
+
+	// A seated client can send controls while the server still owns the vehicle physics.
+	void UpdateProxyDriverInput(float timeSlice)
+	{
+		if (!m_LocalPlayer || CheckDriverOwnership()) return;
+		m_LocalPlayer.LBR_UpdateBoostInput(this, timeSlice);
+		if (!HasChargedBoostRequest() || m_iDriveDirection != 0) return;
+		VehicleWheeledSimulation simulation = m_Controller.GetSimulation();
+		if (simulation && simulation.IsValid())
+			SupplyThrottle(GetGame().GetInputManager(), GetDriveDirection(simulation) > 0);
 	}
 
 	bool CheckDriverOwnership()
@@ -344,10 +352,16 @@ class LBR_BoostComponent : ScriptComponent
 		Physics body = owner.GetPhysics();
 		float efficiency = 1;
 		if (m_Damage) efficiency = m_Damage.GetEngineEfficiency();
+		requested = requested && body && body.IsDynamic() && simulation.EngineIsOn() && efficiency > 0;
+		SimulateDriveBoost(simulation, body, timeSlice, efficiency, requested);
+	}
+
+	protected void SimulateDriveBoost(VehicleWheeledSimulation simulation, Physics body, float timeSlice, float efficiency, bool requested)
+	{
 		bool contact;
-		requested = requested && body && body.IsDynamic() && simulation.EngineIsOn() && efficiency > 0 && HasBoostDrive(simulation, contact);
+		requested = requested && HasBoostDrive(simulation, contact);
 		StepGuard(simulation, timeSlice, requested);
-		vector forward = owner.GetTransformAxis(2);
+		vector forward = GetOwner().GetTransformAxis(2);
 		forward[1] = 0;
 		float acceleration = m_fAcceleration;
 		if (simulation.GetGear() == EVehicleGearboxGear.REVERSE)
@@ -525,12 +539,7 @@ class LBR_BoostComponent : ScriptComponent
 
 		InputManager input = GetGame().GetInputManager();
 		if (m_iDriveDirection == 0)
-		{
-			string action = "CarThrust";
-			if (!forward && BaseVehicleControllerComponent.GetDrivingAssistanceMode() == EVehicleDrivingAssistanceMode.FULL)
-				action = "CarBrake";
-			input.SetActionValue(action, 1);
-		}
+			SupplyThrottle(input, forward);
 		bool contact;
 		bool drive = HasBoostDrive(simulation, contact);
 		if (drive) input.SetActionValue("CarTurbo", 1);
@@ -563,6 +572,14 @@ class LBR_BoostComponent : ScriptComponent
 		float thrust = input.GetActionValue("CarThrust");
 		if (trim > 0 && thrust > 0 && contact)
 			input.SetActionValue("CarThrust", Math.Max(thrust - trim, 0));
+	}
+
+	protected void SupplyThrottle(InputManager input, bool forward)
+	{
+		string action = "CarThrust";
+		if (!forward && BaseVehicleControllerComponent.GetDrivingAssistanceMode() == EVehicleDrivingAssistanceMode.FULL)
+			action = "CarBrake";
+		input.SetActionValue(action, 1);
 	}
 
 	static EVehicleDrivingAssistanceMode GetConfiguredDrivingAssistance()

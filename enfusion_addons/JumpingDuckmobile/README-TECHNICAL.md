@@ -1,7 +1,7 @@
 # Jumping Duckmobile
 
 Jumping Duckmobile adapts the UAZ from The Duckmobile MANW_2025 (65DAF0F75569809D)
-and uses Lift, Boost, Race (20A292D50A16BAD4) to scale its four road wheels.
+and uses Lift, Boost, Race (20A292D50A16BAD4) for wheel lift, amphibious boost and jumps.
 `Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et` is that vehicle with fixes;
 `DKM_JumpingDuckmobile.et` adds damage, paint, a boost and jumps. The add-on's
 only Game Master entry, Jumping Duckmobile (Randomized), places the yellow Jumping
@@ -37,15 +37,16 @@ Workshop's collision damage thresholds are out of reach. Paint Color on its pain
 colors the duck, the dashboard ducks, the body and the roof frame; the door window
 frames keep the Workshop yellow.
 
-In the Jumping Duckmobile, hold the left mouse button to boost and press Left Ctrl
-to jump. W/S chooses boost direction, then travel direction, defaulting forward
+In the Jumping Duckmobile, hold the left mouse button with the engine running
+to boost and press Left Ctrl to jump. W/S chooses boost direction, then travel direction, defaulting forward
 at rest. With driving assistance set to None, the selected gear chooses direction
 instead and neutral prevents boost. Boost supplies missing throttle; the bar at
 the bottom right shows the charge. Jump from ground or water, including when
 overturned. Press again during ascent to add a second metre to the apex.
 Holding through an empty supply waits for a full refill, while releasing and
-pressing again spends what has recharged. The jump boost component holds the
-boost and jump settings.
+pressing again spends what has recharged. Tune engine and wheel boost on land
+and body thrust in water on the amphibious boost component. The jump component
+sets jump speed, height and cooldown.
 
 In a standalone checkout, add `JumpingDuckmobile.gproj` in Workbench and
 open `Worlds/Testing/DKM_DuckmobileTest/DKM_DuckmobileTest.ent`.
