@@ -77,14 +77,14 @@ GenericEntity {
      ResponseIndex "HugeDestructible"
      Geometries {
       PhysicsBoxGeometry RampDeck {
-       Extents 4.3 0.15 8.151288
+       Extents 4.3 0.15 34.74781
        LayerPreset "Terrain"
       }
      }
     }
    }
-   coords 0 0.555041 -6.399678
-   angles 6.430725 0 0
+   coords 0 -0.303453 -19.669377
+   angles 4.3 0 0
   }
   GenericEntity DriveSurface_Exit {
    ID "D4930A54E83310A2"

@@ -48,11 +48,14 @@ GenericEntity : "{CF3A7D6CC7189E25}Prefabs/Props/Ramps/MS_WoodenJumpRamp.et" {
     RigidBody "{D4930A54E83310B1}" {
      Geometries {
       PhysicsBoxGeometry RampDeck {
+       Extents 4.3 0.15 8.151288
        SurfaceProperties "{0B07F5ABD271B2F1}Materials/Ramps/MS_BoatRamp.gamemat"
       }
      }
     }
    }
+   coords 0 0.555041 -6.399678
+   angles 6.430725 0 0
   }
   GenericEntity DriveSurface_Exit {
    ID "D4930A54E83310A2"
