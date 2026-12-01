@@ -33,7 +33,7 @@ class LBR_BoostComponent : ScriptComponent
 	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Pitch torque over active boost time. Y scales Forward Pitch. An empty curve applies full strength immediately.", params: "type=Custom, ends=Flat, default=1, paramRange=0 3 fixed, valueRange=0 1 fixed")]
 	protected ref CurveFloat m_TwistBoostCurve;
 
-	[Attribute("0", UIWidgets.EditBox, "With rear Boost Wheels, positive tips the nose up and negative tips it down. In either direction, wheel push tapers linearly from full at 45 degrees to zero at 90.\n[deg]", "-90 90 1")]
+	[Attribute("0", UIWidgets.EditBox, "Positive tips the nose up and negative tips it down while boost wheels touch the ground. Wheel push tapers from full at 45 degrees to zero at 90.\n[deg]", "-90 90 1")]
 	protected float m_fForwardPitch;
 
 	[Attribute("0", UIWidgets.Slider, "Fraction of boost twist removed at full lock. Scales linearly with steering in either direction.", "0 1 0.01")]
@@ -735,18 +735,20 @@ class LBR_BoostComponent : ScriptComponent
 		vector impulse = forward * (magnitude * fraction * pushScale);
 		float twist = GetBoostEnvelope(m_TwistBoostCurve);
 		twist *= 1 - m_fSteeringTwistDamping * Math.AbsFloat(simulation.GetSteering());
-		vector pitchImpulse = vector.Up * (magnitude * twist * Math.Sin(m_fForwardPitch * Math.DEG2RAD));
-		if (impulse.LengthSq() == 0 && pitchImpulse.LengthSq() == 0) return;
+		float pitchImpulse = magnitude * twist * Math.Sin(m_fForwardPitch * Math.DEG2RAD);
+		if (impulse.LengthSq() == 0 && pitchImpulse == 0) return;
 		vector up = GetOwner().GetTransformAxis(1);
-		vector counterImpulse;
+		float verticalImpulse;
 		foreach (int wheel : m_aDriveWheels)
 		{
 			if (!simulation.WheelHasContact(wheel)) continue;
 			vector point = simulation.WheelGetContactPosition(wheel) + up * simulation.WheelGetRadiusState(wheel);
-			// Opposing impulses at the wheel and centre of mass add pitch torque without net lift.
-			physics.ApplyImpulseAt(point, impulse - pitchImpulse);
-			counterImpulse += pitchImpulse;
+			float wheelPitch = pitchImpulse;
+			if (pitchImpulse != 0 && simulation.WheelGetPosition(wheel)[2] < 0) wheelPitch = -pitchImpulse;
+			physics.ApplyImpulseAt(point, impulse + vector.Up * wheelPitch);
+			verticalImpulse += wheelPitch;
 		}
-		if (counterImpulse.LengthSq() > 0) physics.ApplyImpulse(counterImpulse);
+		// Balance any remaining vertical impulse at the centre of mass.
+		if (verticalImpulse != 0) physics.ApplyImpulse(vector.Up * -verticalImpulse);
 	}
 }
