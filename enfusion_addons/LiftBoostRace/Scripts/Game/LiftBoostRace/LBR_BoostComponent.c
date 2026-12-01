@@ -665,7 +665,21 @@ class LBR_BoostComponent : ScriptComponent
 		input.SetActionValue("CarShift", shift);
 	}
 
-	// Cache redline road speeds for a gearbox driving an axle directly.
+	protected float GetAxleRatioPerRadius(BaseContainerList axles, string output)
+	{
+		for (int index = 0; index < axles.Count(); index++)
+		{
+			BaseContainer axle = axles.Get(index);
+			BaseContainer differential = axle.GetObject("Differential");
+			if (!differential || differential.GetName() != output) continue;
+			BaseContainer wheel = axle.GetObject("Wheel");
+			float ratio, radius;
+			if (wheel && wheel.Get("Radius", radius) && radius > 0 && differential.Get("Ratio", ratio))
+				return ratio / radius;
+		}
+		return 0;
+	}
+
 	protected void ReadGearSpeeds(VehicleWheeledSimulation simulation)
 	{
 		m_aGearSpeeds = {};
@@ -674,27 +688,35 @@ class LBR_BoostComponent : ScriptComponent
 		if (!source) return;
 		BaseContainerList axles = source.GetObjectArray("Axles");
 		if (!axles || axles.Count() == 0) return;
-		BaseContainer engine = source.GetObject("Engine");
 		BaseContainer gearbox = source.GetObject("Gearbox");
 		string output;
-		if (!engine || !gearbox || !gearbox.Get("Output", output) || output.IsEmpty()) return;
+		if (!gearbox || !gearbox.Get("Output", output) || output.IsEmpty()) return;
 
-		float redline, ratio, radius;
-		for (int index = 0; index < axles.Count(); index++)
+		float ratioPerRadius = GetAxleRatioPerRadius(axles, output);
+		if (ratioPerRadius <= 0)
 		{
-			BaseContainer axle = axles.Get(index);
-			BaseContainer differential = axle.GetObject("Differential");
-			BaseContainer wheel = axle.GetObject("Wheel");
-			if (!differential || !wheel || differential.GetName() != output) continue;
-			differential.Get("Ratio", ratio);
-			wheel.Get("Radius", radius);
-			break;
+			BaseContainerList differentials = source.GetObjectArray("Differentials");
+			for (int index = 0; differentials && index < differentials.Count(); index++)
+			{
+				BaseContainer center = differentials.Get(index);
+				if (center.GetName() != output) continue;
+				string output0, output1;
+				float ratio;
+				center.Get("Output0", output0);
+				center.Get("Output1", output1);
+				center.Get("Ratio", ratio);
+				float firstAxle = GetAxleRatioPerRadius(axles, output0);
+				float secondAxle = GetAxleRatioPerRadius(axles, output1);
+				// The center differential carrier turns at the mean of its two output speeds.
+				if (firstAxle > 0 && secondAxle > 0) ratioPerRadius = ratio * (firstAxle + secondAxle) * 0.5;
+				break;
+			}
 		}
-		engine.Get("RpmRedline", redline);
-		if (redline <= 0 || radius <= 0 || ratio <= 0) return;
+		float redline = simulation.EngineGetRPMRedline();
+		if (redline <= 0 || ratioPerRadius <= 0) return;
 		array<float> gears = {};
 		gearbox.Get("Forward", gears);
-		float speed = redline / 60 * Math.PI2 * radius / ratio;
+		float speed = redline / 60 * Math.PI2 / ratioPerRadius;
 		foreach (float gearRatio : gears)
 		{
 			if (gearRatio <= 0)
