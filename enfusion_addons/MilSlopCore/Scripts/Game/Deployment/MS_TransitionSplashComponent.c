@@ -79,6 +79,7 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 	protected int m_iRevealSequence;
 	protected bool m_bNativeLoading;
 	protected int m_iSequence = -1;
+	protected int m_iWarmupSequence = -1;
 	protected int m_iPhase = MS_EMatchPhase.MS_MATCH_PHASE_INVALID;
 	protected int m_iMinimumSequence;
 	protected int m_iLastCombatSequence = -1;
@@ -129,6 +130,9 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 		float fadeSeconds = m_DeploymentState.GetLoadingScreenFadeSeconds();
 		UpdateReveal(fadeSeconds);
 		bool expired = now >= 0 && remaining <= 0;
+		bool warmup = phase == MS_EMatchPhase.MS_MATCH_PHASE_PREPARING;
+		bool warmupEnded = warmup && (expired || m_DeploymentState.IsWarmupRetiring());
+		if (warmup && now >= 0 && !warmupEnded) m_iWarmupSequence = sequence;
 		bool complete = phase == MS_EMatchPhase.MS_MATCH_PHASE_COMPLETE;
 		bool enteringCombat = phase == MS_EMatchPhase.MS_MATCH_PHASE_STARTING || phase == MS_EMatchPhase.MS_MATCH_PHASE_LIVE;
 		if (complete || (enteringCombat && !m_bLoading)) m_iLastCombatSequence = sequence;
@@ -153,10 +157,7 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 			m_iMinimumSequence = sequence + 1;
 			m_bCombatHandoff = false;
 		}
-		else if (!m_bCombatHandoff
-			&& ((phase == MS_EMatchPhase.MS_MATCH_PHASE_PREPARING && expired)
-				|| (sequence == m_iSequence && m_iPhase == MS_EMatchPhase.MS_MATCH_PHASE_PREPARING
-					&& enteringCombat)))
+		else if (!m_bCombatHandoff && m_iWarmupSequence == sequence && (warmupEnded || enteringCombat))
 		{
 			BeginLoading();
 			m_bCombatHandoff = true;
@@ -182,7 +183,6 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 			body = controller.GetControlledEntity();
 		if (!m_bLoading)
 		{
-			bool warmup = phase == MS_EMatchPhase.MS_MATCH_PHASE_PREPARING;
 			if (now >= 0 && (warmup || complete) && remaining > 0 && remaining < fadeSeconds)
 			{
 				ShowLoading(true);
@@ -198,7 +198,7 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 		if (IsShowingMatchArt()) DismissResultsBefore(sequence);
 		m_fWaitSeconds += timeSlice;
 		string waiting = "match";
-		if (sequence >= m_iMinimumSequence && now >= 0)
+		if (sequence >= m_iMinimumSequence && now >= 0 && !warmupEnded)
 			waiting = GetWaitingReason(controller, body);
 		if (waiting.IsEmpty() && (!m_bNativeLoading || !m_Loading.MinimumElapsed(m_DeploymentState.GetLoadingScreenMinimumSeconds())))
 			waiting = "loading_screen";
@@ -360,7 +360,7 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 		bool combat = m_iPhase == MS_EMatchPhase.MS_MATCH_PHASE_STARTING
 			|| m_iPhase == MS_EMatchPhase.MS_MATCH_PHASE_LIVE
 			|| m_iPhase == MS_EMatchPhase.MS_MATCH_PHASE_COMPLETE;
-		if ((!warmup && !combat) || (warmup && m_bCombatHandoff))
+		if (!warmup && !combat)
 			return "phase";
 		if (!body || body.IsDeleted() || body == m_OutgoingBody)
 			return "character";
@@ -408,6 +408,7 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 		m_LastBody = null;
 		m_OutgoingBody = null;
 		m_iSequence = -1;
+		m_iWarmupSequence = -1;
 		m_iPhase = MS_EMatchPhase.MS_MATCH_PHASE_INVALID;
 		m_iMinimumSequence = 0;
 		m_iLastCombatSequence = -1;

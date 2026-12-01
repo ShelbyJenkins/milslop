@@ -1,6 +1,18 @@
 GenericEntity : "{C1E318C4198DFA2A}PrefabLibrary/DefaultLibrary/Props/Military/Duckboard_01.et" {
  ID "49E025FA7F7D8923"
  components {
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ResponseIndex "Normal"
+  }
+  SCR_DestructionMultiPhaseComponent "{5EAEA75B0523F392}" {
+   "Additional hit zones" {
+    SCR_HitZone Default : "{08EE9251C32CBE4C}Configs/Destruction/MultiphaseDestruction/HitZone/HitZone_Wood_Planks.conf" {
+     "Collision multiplier" 0.1
+    }
+   }
+   m_fBaseHealth 15000
+   m_fRelativeContactForceThresholdMinimum 12
+  }
   MS_DuckboardRampComponent "{253AC09DA8318816}" {
   }
  }

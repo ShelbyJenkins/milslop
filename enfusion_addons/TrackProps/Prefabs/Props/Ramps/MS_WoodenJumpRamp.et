@@ -10,10 +10,16 @@ GenericEntity {
    ID "6AC94D5261924A9E"
    components {
     RigidBody "{5872F0EB7DFB5A9D}" {
-     ResponseIndex "HugeDestructible"
+     ResponseIndex "Normal"
     }
     SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+     "Additional hit zones" {
+      SCR_HitZone Default : "{AF71026AA37B4DF3}Configs/Destruction/MultiphaseDestruction/HitZone/HitZone_Metal_Light.conf" {
+       "Collision multiplier" 0.1
+      }
+     }
      m_fBaseHealth 15000
+     m_fRelativeContactForceThresholdMinimum 12
     }
    }
    coords -1.4 -1.282 -3.26
@@ -24,10 +30,16 @@ GenericEntity {
    ID "6AC94D52619245CD"
    components {
     RigidBody "{5872F0EB7DFB5A9D}" {
-     ResponseIndex "HugeDestructible"
+     ResponseIndex "Normal"
     }
     SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+     "Additional hit zones" {
+      SCR_HitZone Default : "{AF71026AA37B4DF3}Configs/Destruction/MultiphaseDestruction/HitZone/HitZone_Metal_Light.conf" {
+       "Collision multiplier" 0.1
+      }
+     }
      m_fBaseHealth 15000
+     m_fRelativeContactForceThresholdMinimum 12
     }
    }
    coords 0 -1.282 -3.26
@@ -38,10 +50,16 @@ GenericEntity {
    ID "6AC94D52619335E1"
    components {
     RigidBody "{5872F0EB7DFB5A9D}" {
-     ResponseIndex "HugeDestructible"
+     ResponseIndex "Normal"
     }
     SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+     "Additional hit zones" {
+      SCR_HitZone Default : "{AF71026AA37B4DF3}Configs/Destruction/MultiphaseDestruction/HitZone/HitZone_Metal_Light.conf" {
+       "Collision multiplier" 0.1
+      }
+     }
      m_fBaseHealth 15000
+     m_fRelativeContactForceThresholdMinimum 12
     }
    }
    coords 1.4 -1.282 -3.26

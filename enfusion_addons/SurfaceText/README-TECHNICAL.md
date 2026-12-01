@@ -48,8 +48,8 @@ Width/Height. Its white squares alternate with unpainted surface; the existing
 color and paint controls still apply. It defaults to Standard detail.
 
 The shared atlas contains DejaVu Sans Mono Bold glyphs; its licence is in
-`Assets/LICENSE_DEJAVU.txt`. Unsupported characters display `?`. Each label
-builds its rendering once, using shared textures and lit decal materials with
+`Assets/LICENSE_DEJAVU.txt`. Unsupported characters display `?`. Labels
+use shared textures and lit decal materials with
 optional emission. Flat mode uses one mesh; Projected Paint creates native
 decals on receiving geometry. Both preserve grain and overspray without child
 entities. Their variations stay fixed when the label moves or reloads.
@@ -68,8 +68,8 @@ baked masks. Grain inside the letters still scales with the lettering.
 Projected fine spray uses native decals along the outline to follow the visible
 geometry. This costs more decals than baked spray, with a limit of 1,024 spray
 decals per label. Flat fine spray uses a mesh capped at 8,192 segments. Labels
-exceeding either budget fall back to baked overspray. Both build only when the
-label is created or edited; there is no per-frame spray work.
+exceeding either budget fall back to baked overspray. Hiding a label or its
+layer in Workbench clears its preview. Showing it rebuilds the current text.
 
 ## Demo
 

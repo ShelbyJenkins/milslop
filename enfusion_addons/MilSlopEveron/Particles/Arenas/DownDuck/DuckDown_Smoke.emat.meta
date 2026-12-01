@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C8AD5B2E8C3F4745}Particles/Arenas/DownDuck/DuckDown_Smoke.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

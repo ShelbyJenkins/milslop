@@ -21,6 +21,7 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 	protected ref MS_ScreenText m_StartLocation;
 	protected int m_iShownStartMessageSequence;
 	protected int m_iStartMessageBeganAtMs;
+	protected bool m_bStoryPlaying;
 	protected MS_TransitionSplashComponent m_Splash;
 
 	protected IEntity m_Owner;
@@ -635,13 +636,14 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 		{
 			m_iShownStartMessageSequence = m_iStartMessageSequence;
 			m_iStartMessageBeganAtMs = System.GetTickCount();
+			m_bStoryPlaying = false;
 		}
 		float elapsed = System.GetTickCount(m_iStartMessageBeganAtMs) * 0.001;
-		bool storyVisible = (handoff || !m_bIsProxy) && m_StartMessage.GetLayoutDuration(m_rStartMessageLayout) > 0
+		m_bStoryPlaying = handoff && (onArt || m_bStoryPlaying) && m_StartMessage.GetLayoutDuration(m_rStartMessageLayout) > 0
 			&& m_StartMessage.ShowLayout(m_rStartMessageLayout, elapsed, !onArt, revealAge);
 		bool locationVisible = !m_sStartLocationDetails.IsEmpty() && m_StartLocation.GetLayoutDuration(MS_ScreenText.LOCATION_LAYOUT) > 0
 			&& m_StartLocation.ShowLocation(m_sStartLocation, m_sStartLocationDetails, elapsed, !onArt, revealAge);
-		if (!storyVisible && !locationVisible) StopStartMessage();
+		if (!m_bStoryPlaying && !locationVisible) StopStartMessage();
 	}
 
 	protected void CaptureStartLocation()

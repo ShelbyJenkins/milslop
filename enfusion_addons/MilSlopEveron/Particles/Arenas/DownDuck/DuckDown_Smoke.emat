@@ -1,0 +1,11 @@
+Particle : "{DBA4D7125E51FA61}Particles/_Materials/Gas/Water_Mist_Big_01.emat" {
+ AlbedoMap "{14BFCA25647E8E20}Particles/_Textures/Smoke_loop_1_BCA.edds"
+ NormalMap "{ECDF6CF529CBA04F}Particles/_Textures/Smoke_loop_NRM.edds"
+ TileV 16
+ AlphaTest 2
+ AlphaMul 0.8
+ Softness 0.3
+ DepthScale 0.3
+ CameraBlendNear 0.5
+ CameraBlendFar 2
+}
