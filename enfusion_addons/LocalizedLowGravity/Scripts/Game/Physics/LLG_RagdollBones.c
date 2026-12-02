@@ -10,7 +10,6 @@
 // its bodies as its character dies or wakes.
 class LLG_RagdollBones
 {
-	static const int BONES = 11;
 	// A whole character's body is heavier than any bone's, kg.
 	protected static const float BONE_MAX_MASS = 60;
 	// A bone's lowest point lies this far below its origin, metres.
@@ -27,6 +26,7 @@ class LLG_RagdollBones
 	protected float m_fNextFeel;
 	protected vector m_vHips;
 	protected float m_fHipsAt;
+	protected ref array<string> m_aColliders = {};
 	protected ref array<string> m_aNames = {};
 	protected ref array<Physics> m_aBones = {};
 
@@ -48,17 +48,19 @@ class LLG_RagdollBones
 			Prune();
 			ragdoll = new LLG_RagdollBones();
 			ragdoll.m_Character = character;
+			ragdoll.ReadColliders();
 			s_mRagdolls.Set(character, ragdoll);
 		}
 		ragdoll.m_fAskedAt = now;
-		if (ragdoll.m_aBones.Count() < BONES)
+		if (ragdoll.m_aBones.Count() < ragdoll.m_aColliders.Count())
 		{
 			ragdoll.Feel(now);
 			// Bones never found keep native gravity once the search gives up.
-			if (ragdoll.m_aBones.IsEmpty() || ragdoll.m_iFeels <= FEEL_TRIES)
+			if (ragdoll.m_iFeels <= FEEL_TRIES)
 				return true;
 		}
-		bones = ragdoll;
+		if (!ragdoll.m_aBones.IsEmpty())
+			bones = ragdoll;
 		return true;
 	}
 
@@ -118,6 +120,36 @@ class LLG_RagdollBones
 		}
 	}
 
+	protected void ReadColliders()
+	{
+		EntityPrefabData prefab = m_Character.GetPrefabData();
+		if (!prefab || !prefab.GetPrefab())
+			return;
+		BaseContainer component = SCR_BaseContainerTools.FindComponentSource(prefab.GetPrefab().ToEntitySource(), "RagdollCharacter");
+		ResourceName definition;
+		if (!component || !component.Get("Definition", definition) || definition.IsEmpty())
+			return;
+		Resource resource = BaseContainerTools.LoadContainer(definition);
+		if (resource && resource.IsValid() && resource.GetResource())
+			CollectColliders(resource.GetResource().ToBaseContainer());
+	}
+
+	// Each ragdoll body reports its first collider's name on contact.
+	protected void CollectColliders(BaseContainer parent)
+	{
+		if (!parent)
+			return;
+		for (int i = 0; i < parent.GetNumChildren(); i++)
+		{
+			BaseContainer bone = parent.GetChild(i);
+			BaseContainerList geoms = bone.GetObjectArray("Geometries");
+			string name;
+			if (geoms && geoms.Count() > 0 && geoms.Get(0).Get("Collider", name) && !name.IsEmpty())
+				m_aColliders.Insert(name);
+			CollectColliders(bone);
+		}
+	}
+
 	protected void Feel(float now)
 	{
 		vector hips[4];
@@ -129,9 +161,9 @@ class LLG_RagdollBones
 		{
 			vector velocity = (hips[3] - m_vHips) * (1000 / (now - m_fHipsAt));
 			if (m_iFeels < FEEL_TRIES)
-				GetGame().GetCallqueue().CallLater(LLG_RagdollFeeler.Spawn, 0, false, m_Character, velocity);
+				QueueFeeler(velocity);
 			else
-				PrintFormat("LLG_RAGDOLL event=bones_missing character=%1 found=%2 of=%3", m_Character, m_aBones.Count(), BONES, level: LogLevel.WARNING);
+				PrintFormat("LLG_RAGDOLL event=bones_missing character=%1 found=%2 of=%3", m_Character, m_aBones.Count(), m_aColliders.Count(), level: LogLevel.WARNING);
 			m_iFeels++;
 			m_fNextFeel = now + FEEL_MS;
 		}
@@ -139,12 +171,31 @@ class LLG_RagdollBones
 		m_fHipsAt = now;
 	}
 
+	protected void QueueFeeler(vector velocity)
+	{
+		Physics body = m_Character.GetPhysics();
+		if (!body)
+			return;
+		array<vector> centres = {};
+		foreach (string collider : m_aColliders)
+		{
+			int geom = body.GetGeom(collider);
+			if (geom < 0)
+				continue;
+			vector minimum, maximum;
+			body.GetGeomWorldBounds(geom, minimum, maximum);
+			centres.Insert((minimum + maximum) * 0.5);
+		}
+		if (!centres.IsEmpty())
+			GetGame().GetCallqueue().CallLater(LLG_RagdollFeeler.Spawn, 0, false, m_Character, centres, velocity);
+	}
+
 	protected void Harvest(Physics bone)
 	{
 		if (!bone || !bone.IsDynamic() || bone.GetMass() >= BONE_MAX_MASS)
 			return;
 		string name = bone.GetGeomName(0);
-		if (!name.StartsWith("UC"))
+		if (m_aColliders.Find(name) < 0)
 			return;
 		int index = m_aNames.Find(name);
 		if (index >= 0)
@@ -178,18 +229,14 @@ class LLG_RagdollFeeler : GenericEntity
 	}
 
 	// Called by the call queue: a body cannot be spawned within a physics step.
-	static void Spawn(ChimeraCharacter character, vector velocity)
+	static void Spawn(ChimeraCharacter character, notnull array<vector> centres, vector velocity)
 	{
-		vector hips[4];
-		if (!character || character.IsDeleted())
-			return;
-		CharacterAnimationComponent animation = character.GetAnimationComponent();
-		if (!animation.IsRagdollActive() || !animation.GetRagdollBone(0, hips))
+		if (!character || character.IsDeleted() || !character.GetAnimationComponent().IsRagdollActive())
 			return;
 		EntitySpawnParams params = new EntitySpawnParams();
 		params.TransformMode = ETransformMode.WORLD;
 		Math3D.MatrixIdentity4(params.Transform);
-		params.Transform[3] = hips[3];
+		params.Transform[3] = centres[0];
 		LLG_RagdollFeeler feeler = LLG_RagdollFeeler.Cast(GetGame().SpawnEntity(LLG_RagdollFeeler, character.GetWorld(), params));
 		if (!feeler)
 			return;
@@ -202,12 +249,9 @@ class LLG_RagdollFeeler : GenericEntity
 		vector place[4];
 		Math3D.MatrixIdentity4(place);
 		physics.AddGeom("d", PhysicsGeom.CreateSphere(RADIUS), place, MATERIAL, EPhysicsLayerDefs.Dynamic);
-		for (int bone = 1; bone < LLG_RagdollBones.BONES; bone++)
+		for (int bone = 1; bone < centres.Count(); bone++)
 		{
-			vector pose[4];
-			if (!animation.GetRagdollBone(bone, pose))
-				continue;
-			place[3] = pose[3] - hips[3];
+			place[3] = centres[bone] - centres[0];
 			physics.AddGeom("r" + bone.ToString(), PhysicsGeom.CreateSphere(RADIUS), place, MATERIAL, EPhysicsLayerDefs.Ragdoll);
 			physics.AddGeom("d" + bone.ToString(), PhysicsGeom.CreateSphere(RADIUS), place, MATERIAL, EPhysicsLayerDefs.Dynamic);
 		}
