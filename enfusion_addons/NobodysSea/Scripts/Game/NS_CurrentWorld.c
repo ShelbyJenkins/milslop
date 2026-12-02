@@ -607,13 +607,13 @@ class NS_CurrentWorld
 		// Other water it reads from the centre itself: from deeper down a sloping river's surface
 		// reads up to 2 cm lower, and from above the surface the query finds none.
 		float depth;
-		if (target.Source.SamplesOceanDepth())
+		bool ocean = target.Source.SamplesOceanDepth();
+		if (ocean)
 			depth = m_World.GetOceanHeight(centre[0], centre[2]) - centre[1];
 		else
 			depth = CentreWaterDepth(centre);
-		// The first sample serves at once, since the push needs it; a known
-		// depth is refined only once the body has settled after wetting.
-		if (!target.CentreDepthKnown)
+		// A surfacing vehicle needs its new depth before the settling interval ends.
+		if (!target.CentreDepthKnown || (target.IsVehicle && !ocean))
 		{
 			target.CentreDepthKnown = true;
 			BlendSubmersion(target, depth, 1);
@@ -622,7 +622,7 @@ class NS_CurrentWorld
 		if (m_fPhysicsSeconds - target.WetSinceSeconds < DEPTH_SETTLE_SECONDS)
 			return;
 		// An ocean body reads its submersion at each push instead.
-		if (!target.Source.SamplesOceanDepth())
+		if (!ocean)
 			BlendSubmersion(target, depth, 0.25);
 	}
 

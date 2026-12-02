@@ -27,7 +27,7 @@ class NS_CurrentTarget : NS_CurrentWaterTarget
 	float DampingRate;
 	float WetSinceSeconds;
 	bool CentreDepthKnown;
-	// Squared native submersion the push gives back: a river body's running mean, an ocean body's latest.
+	// Loose river bodies smooth their squared submersion across samples.
 	float SubmersionSq;
 	// Velocity the last push left, for averaging the native drag over the interval.
 	vector PushedVelocity;
