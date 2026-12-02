@@ -126,6 +126,11 @@ class RV_ZonePolygon : RV_ZoneShape
 	protected float m_fCachedMinimumZ;
 	protected float m_fCachedMaximumZ;
 	protected ref array<float> m_aCachedEdgeLengths = {};
+	protected ref RV_LoopSegmentIndex m_EdgeGrid;
+	protected ref array<int> m_aNearbyEdges = {};
+	protected int m_iNearestEdge;
+	protected vector m_vNearestEdgeCentre;
+	protected float m_fNearestEdgeRadiusSq;
 
 	void Configure(notnull array<vector> vertices)
 	{
@@ -137,6 +142,9 @@ class RV_ZonePolygon : RV_ZoneShape
 		RemoveSyntheticClosingVertex();
 		m_bCacheReady = false;
 		m_bHasDistance = false;
+		m_iNearestEdge = 0;
+		m_fNearestEdgeRadiusSq = 0;
+		m_EdgeGrid = null;
 		EnsureCache();
 		m_iSnapshotSerial++;
 	}
@@ -203,12 +211,10 @@ class RV_ZonePolygon : RV_ZoneShape
 		if (m_bHasDistance && position[0] == m_vDistancePosition[0] && position[2] == m_vDistancePosition[2])
 			return m_fSignedDistance;
 
-		float nearestDistance = float.MAX;
-		for (int i = 0; i < m_aVertices.Count(); i++)
-		{
-			float distance = DistanceToSegmentXZ(position, m_aVertices[i], m_aVertices[(i + 1) % m_aVertices.Count()]);
-			nearestDistance = Math.Min(nearestDistance, distance);
-		}
+		float nearestDistance = DistanceToSegmentXZ(position, m_aVertices[m_iNearestEdge],
+			m_aVertices[(m_iNearestEdge + 1) % m_aVertices.Count()]);
+		if (vector.DistanceSqXZ(position, m_vNearestEdgeCentre) >= m_fNearestEdgeRadiusSq)
+			nearestDistance = FindNearestEdgeDistance(position, nearestDistance);
 
 		m_vDistancePosition = position;
 		m_bHasDistance = true;
@@ -218,6 +224,40 @@ class RV_ZonePolygon : RV_ZoneShape
 		else if (IsPointInsideXZ(position))
 			m_fSignedDistance = -nearestDistance;
 		return m_fSignedDistance;
+	}
+
+	protected float FindNearestEdgeDistance(vector position, float nearestDistance)
+	{
+		int seedEdge = m_iNearestEdge;
+		// Search past the seed distance so the gap can cover subsequent probes.
+		// Edges outside the box are at least radius metres away.
+		float radius = nearestDistance + m_aCachedEdgeLengths[seedEdge];
+		m_EdgeGrid.CollectSegmentsInBox(position[0] - radius, position[0] + radius,
+			position[2] - radius, position[2] + radius, m_aNearbyEdges);
+		float secondDistance = radius;
+		foreach (int edge : m_aNearbyEdges)
+		{
+			if (edge == seedEdge)
+				continue;
+
+			float distance = DistanceToSegmentXZ(position, m_aVertices[edge],
+				m_aVertices[(edge + 1) % m_aVertices.Count()]);
+			if (distance >= nearestDistance)
+			{
+				secondDistance = Math.Min(secondDistance, distance);
+				continue;
+			}
+			secondDistance = nearestDistance;
+			nearestDistance = distance;
+			m_iNearestEdge = edge;
+		}
+
+		// Each distance changes by at most the distance travelled. Less than
+		// half the gap to any other edge leaves this edge strictly nearest.
+		float clearance = (secondDistance - nearestDistance) * 0.5;
+		m_vNearestEdgeCentre = position;
+		m_fNearestEdgeRadiusSq = clearance * clearance;
+		return nearestDistance;
 	}
 
 	override vector GetCentre()
@@ -485,17 +525,16 @@ class RV_ZonePolygon : RV_ZoneShape
 
 		// Edges can only intersect where their bounding boxes overlap within the
 		// tolerance, so the grid finds every pair the test below could fail.
-		RV_LoopSegmentIndex edgeGrid = RV_LoopSegmentIndex.FromLoop(m_aVertices);
-		array<int> nearbyEdges = {};
+		m_EdgeGrid = RV_LoopSegmentIndex.FromLoop(m_aVertices);
 		for (int firstEdge = 0; firstEdge < vertexCount; firstEdge++)
 		{
 			int firstNext = (firstEdge + 1) % vertexCount;
 			vector firstStart = m_aVertices[firstEdge];
 			vector firstEnd = m_aVertices[firstNext];
-			edgeGrid.CollectSegmentsInBox(Math.Min(firstStart[0], firstEnd[0]) - RV_POLYGON_EPSILON,
+			m_EdgeGrid.CollectSegmentsInBox(Math.Min(firstStart[0], firstEnd[0]) - RV_POLYGON_EPSILON,
 				Math.Max(firstStart[0], firstEnd[0]) + RV_POLYGON_EPSILON, Math.Min(firstStart[2], firstEnd[2]) - RV_POLYGON_EPSILON,
-				Math.Max(firstStart[2], firstEnd[2]) + RV_POLYGON_EPSILON, nearbyEdges);
-			foreach (int secondEdge : nearbyEdges)
+				Math.Max(firstStart[2], firstEnd[2]) + RV_POLYGON_EPSILON, m_aNearbyEdges);
+			foreach (int secondEdge : m_aNearbyEdges)
 			{
 				int secondNext = (secondEdge + 1) % vertexCount;
 				if (secondEdge <= firstEdge || firstNext == secondEdge || secondNext == firstEdge)
