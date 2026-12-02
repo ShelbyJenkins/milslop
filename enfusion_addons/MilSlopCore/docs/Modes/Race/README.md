@@ -293,8 +293,9 @@ looks straight down. Its **Height** is editable on
 
 Place `MS_RaceFinishSmoke.et` beneath a race matchup, individual or team, that
 ends at a Finish checkpoint for the warm-up marker smoke and repeating mortar
-flare, in white, where the finish line meets each arena wall. Both last from
-the race start until teardown.
+flare where the finish line meets each arena wall. Both default to white and
+last from race start until teardown. The matchup can override the smoke prefab
+and flare color.
 
 In Workbench, put starting MotorPool pads beneath an `MS_RaceRespawnPads.et`
 group directly under the track. Place checkpoint pads beneath their

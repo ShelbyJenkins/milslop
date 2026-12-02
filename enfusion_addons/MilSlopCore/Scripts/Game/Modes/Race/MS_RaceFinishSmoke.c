@@ -1,10 +1,25 @@
-[ComponentEditorProps(category: "GameScripted/Mil Slop/Race", description: "The warm-up marker smoke and mortar flare, in white, at both ends of the Finish checkpoint line of the race this entity is beneath, from the race start until teardown.")]
+[ComponentEditorProps(category: "GameScripted/Mil Slop/Race", description: "Marker smoke and a mortar flare at both ends of the finish line from race start until teardown.")]
 class MS_RaceFinishSmokeModifierComponentClass : MS_RaceModifierComponentClass {}
 
 class MS_RaceFinishSmokeModifierComponent : MS_RaceModifierComponent
 {
+	[Attribute("{5280132764FC2B01}Prefabs/Runtime/MS_MarkerSmoke_White.et", UIWidgets.ResourceNamePicker, "Smoke marker to place at each end of the finish line.", "et class=MS_RaceFinishSmokeEntity", category: "Finish Smoke")]
+	ResourceName m_rSmokePrefab;
+
+	[Attribute("1 1 1 1", UIWidgets.ColorPicker, "Color of the mortar flare above each smoke marker.", category: "Finish Smoke")]
+	ref Color m_FlareColor;
+
 	[Attribute("100", UIWidgets.EditBox, "Height above each end of the finish line where its flare deploys, in metres.", "1 inf 1", category: "Finish Smoke")]
 	float m_fFlareHeight;
+
+	override bool Validate(MS_RaceCourseMatchupEntity race, out string failureReason)
+	{
+		failureReason = "";
+		Resource smoke = Resource.Load(m_rSmokePrefab);
+		if (!smoke || !smoke.IsValid())
+			failureReason = "Finish Smoke: choose a valid smoke marker prefab";
+		return failureReason.IsEmpty();
+	}
 }
 
 class MS_RaceFinishSmokeEntityClass : ParticleEffectEntityClass {}
@@ -24,11 +39,10 @@ class MS_RaceFinishSmokeEntity : ParticleEffectEntity
 // dropped again as each burns out.
 class MS_RaceFinishSmoke
 {
-	protected static const ResourceName SMOKE_PREFAB = "{5280132764FC2B01}Prefabs/Runtime/MS_MarkerSmoke_White.et";
-
 	protected ref array<vector> m_aEnds = {};
 	protected ref array<ref MS_TeamMarkerFlare> m_aFlares = {};
 	protected float m_fFlareHeight;
+	protected int m_iFlareColor;
 
 	// Succeeds without placing anything when the race has no Finish Smoke or no finish line.
 	bool Start(MS_RaceCourseMatchupEntity race, MS_RaceTrack track, MS_MatchEntityRegistry entities, out string failureReason)
@@ -39,8 +53,9 @@ class MS_RaceFinishSmoke
 			MS_RaceModifierComponent.Find(race, MS_RaceFinishSmokeModifierComponent));
 		if (!finish || !settings) return true;
 		m_fFlareHeight = settings.m_fFlareHeight;
+		m_iFlareColor = settings.m_FlareColor.PackToInt() & 0xFFFFFF;
 		BaseWorld world = GetGame().GetWorld();
-		Resource smoke = Resource.Load(SMOKE_PREFAB);
+		Resource smoke = Resource.Load(settings.m_rSmokePrefab);
 		array<vector> ends = {finish.GetStart(), finish.GetEnd()};
 		foreach (vector end : ends)
 		{
@@ -68,7 +83,7 @@ class MS_RaceFinishSmoke
 	{
 		float now = GetGame().GetWorld().GetWorldTime();
 		foreach (int index, MS_TeamMarkerFlare flare : m_aFlares)
-			flare.Update(m_aEnds[index], 0xFFFFFF, now, m_fFlareHeight);
+			flare.Update(m_aEnds[index], m_iFlareColor, now, m_fFlareHeight);
 	}
 
 	void Clear()

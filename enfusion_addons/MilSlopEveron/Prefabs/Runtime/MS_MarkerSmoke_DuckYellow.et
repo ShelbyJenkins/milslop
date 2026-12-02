@@ -1,0 +1,4 @@
+MS_RaceFinishSmokeEntity : "{5280132764FC2B01}Prefabs/Runtime/MS_MarkerSmoke_White.et" {
+ ID "E5809C275F764652"
+ EffectPath "{D297EC81E8AA4D99}Particles/Arenas/DownDuck/MS_MarkerSmoke_DuckYellow.ptc"
+}
