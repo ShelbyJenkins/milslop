@@ -37,32 +37,36 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
     Axles {
      Axle "{4D8B26DF957A8E1C}" {
       Suspension Suspension "{4D8B26DFF8859A7B}" {
-       SpringRate 64
-       CompressionDamper 4000
-       RelaxationDamper 5600
+       SpringRate 72
+       CompressionDamper 4250
+       RelaxationDamper 5950
        MaxTravelDown 0.22
       }
       Wheel Wheel "{4D8B26DFFE211745}" {
        Parent "Diff_01"
        Radius 0.5
-       BrakeTorque 2750
+       BrakeTorque 3905
+      }
+      Tyre Tyre "{4D8B26DFFD85E58F}" {
+       LongitudinalFriction 1.75
+       LateralFriction 1.4
       }
      }
      Axle "{4D8B26DF8CF2F3D8}" {
       Suspension Suspension "{4D8B26DF2B10AE05}" {
-       SpringRate 64
-       CompressionDamper 4000
-       RelaxationDamper 5600
+       SpringRate 72
+       CompressionDamper 4250
+       RelaxationDamper 5950
        MaxTravelDown 0.22
       }
       Wheel Wheel "{4D8B26DF30A4E4D7}" {
        Parent "Diff_02"
        Radius 0.5
-       BrakeTorque 2250
+       BrakeTorque 3195
       }
       Tyre Tyre "{4D8B26DF33F76974}" {
-       LongitudinalFriction 1.595
-       LateralFriction 1.237
+       LongitudinalFriction 1.75
+       LateralFriction 1.4
       }
      }
     }
