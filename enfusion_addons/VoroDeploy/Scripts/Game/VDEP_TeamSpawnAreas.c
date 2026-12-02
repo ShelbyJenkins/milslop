@@ -636,7 +636,7 @@ class VDEP_EffectiveSpawnRegionQuery
 	int m_iAreaSerial;
 	// Allies standing in the region, counted for the request being solved.
 	int m_iFriendlyCount;
-	// The region's own seeds in the query's interior seeds: [first, end).
+	// The first seed in [first, end) clears both boundaries for this actor.
 	int m_iFirstSeed;
 	int m_iSeedEnd;
 }
@@ -1374,16 +1374,12 @@ class VDEP_TeamSpawnAreaRouter
 				array<vector> regionSeeds = {};
 				region.m_Area.GetInteriorSeeds(regionSeeds);
 				int seedCountBeforeRegion = query.m_aInteriorSeeds.Count();
+				query.m_aInteriorSeeds.Insert(regionWitness);
 				foreach (vector regionSeed : regionSeeds)
 				{
-					if (intersection.Contains(regionSeed))
+					if (regionSeed != regionWitness && intersection.Contains(regionSeed))
 						query.m_aInteriorSeeds.Insert(regionSeed);
 				}
-				if (regionSeeds.IsEmpty())
-					intersection.GetInteriorSeeds(query.m_aInteriorSeeds);
-				// A truncated region whose own seeds are covered still gets one.
-				if (query.m_aInteriorSeeds.Count() == seedCountBeforeRegion)
-					query.m_aInteriorSeeds.Insert(regionWitness);
 				effectiveRegion.m_iFirstSeed = seedCountBeforeRegion;
 				effectiveRegion.m_iSeedEnd = query.m_aInteriorSeeds.Count();
 			}

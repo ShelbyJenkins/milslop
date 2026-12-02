@@ -1653,38 +1653,35 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 	protected void TryAddStructuredProjectionFallbacks(
 		VDEP_StructuredSpawnSelectionContext context)
 	{
+		VDEP_EffectiveSpawnAreaQuery query = context.m_AreaQuery;
 		int attempted;
-		foreach (VDEP_EffectiveSpawnRegionQuery region :
-			context.m_AreaQuery.m_aRegions)
+		foreach (VDEP_EffectiveSpawnRegionQuery region : query.m_aRegions)
 		{
 			if (attempted >= context.m_iProjectionFallbackLimit)
 				return;
 			if (!region || !region.m_Area)
 				continue;
 			attempted++;
-			vector projected;
-			if (!region.m_Area.FindNearestInterior(
-				region.m_Area.GetCentre(),
-				context.m_fBoundaryClearance,
-				projected))
+			if (region.m_iFirstSeed < region.m_iSeedEnd)
 			{
-				continue;
+				AddStructuredWitnessCandidates(context, query.m_aInteriorSeeds[region.m_iFirstSeed]);
 			}
-			TryAddStructuredCandidate(
-				context,
-				projected,
-				false,
-				true
-			);
-			if (!context.m_aCandidates.IsEmpty())
+			else
+			{
+				vector projected;
+				if (region.m_Area.FindNearestInterior(region.m_Area.GetCentre(), context.m_fBoundaryClearance, projected))
+					TryAddStructuredCandidate(context, projected, false, true);
+			}
+			if (!context.m_aCandidates.IsEmpty() || context.m_Result.m_Diagnostics.m_bCandidateBuildBudgetReached)
 				return;
 		}
 
-		if (attempted >= context.m_iProjectionFallbackLimit)
+		// The bound query covers exactly the regions just tried.
+		if (attempted > 0 || context.m_iProjectionFallbackLimit == 0)
 			return;
 		vector projectedOverall;
-		if (context.m_AreaQuery.m_Area.FindNearestInterior(
-			context.m_AreaQuery.m_Area.GetCentre(),
+		if (query.m_Area.FindNearestInterior(
+			query.m_Area.GetCentre(),
 			context.m_fBoundaryClearance,
 			projectedOverall))
 		{
@@ -1694,6 +1691,28 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 				false,
 				true
 			);
+		}
+	}
+
+	// A clipped region's witness may be occupied or on unsuitable ground.
+	// Look one actor spacing around it while the sampling budget remains.
+	protected void AddStructuredWitnessCandidates(VDEP_StructuredSpawnSelectionContext context, vector witness)
+	{
+		TryAddStructuredCandidate(context, witness, false, true);
+		VDEP_SpawnActorProfile profile = context.m_Request.m_ActorProfile;
+		float spacing = 2 * (profile.m_fRadius + profile.m_fSeparationTolerance);
+		float rotation = StructuredRadicalInverse(context.m_Request.m_iSelectionAttempt, 2);
+		for (int direction = 0; direction < 8; direction++)
+		{
+			if (System.GetTickCount() - context.m_iCandidateBuildStartedAtTick >= context.m_iCandidateBuildBudgetMs)
+			{
+				context.m_Result.m_Diagnostics.m_bCandidateBuildBudgetReached = true;
+				return;
+			}
+			float angle = (direction + rotation) * Math.PI2 / 8;
+			vector point = witness + Vector(Math.Cos(angle), 0, Math.Sin(angle)) * spacing;
+			if (TryAddStructuredCandidate(context, point, false, true) && context.m_aCandidates.Count() >= 2)
+				return;
 		}
 	}
 
