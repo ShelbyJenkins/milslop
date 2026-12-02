@@ -841,7 +841,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
           coords -186.351 -3.774 -416.905
           m_eNavigation DIRECT
           m_eDirectControl SPEED
-          m_fDirectSpeedKmh 15
+          m_fDirectSpeedKmh 44
          }
          TheFastAndTheTyrannous_AI13 {
           coords -352.109 -21.601 -590.001
@@ -904,7 +904,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
           coords -180.071 -12.401 -1094.599
           m_eNavigation DIRECT
           m_eDirectControl SPEED
-          m_fDirectSpeedKmh 16
+          m_fDirectSpeedKmh 28
          }
          TheFastAndTheTyrannous_AI26 {
           coords -180.632 -12.23 -1077.988
