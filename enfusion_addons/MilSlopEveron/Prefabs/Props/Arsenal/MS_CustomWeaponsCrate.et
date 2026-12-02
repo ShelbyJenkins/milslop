@@ -1,0 +1,25 @@
+GenericEntity : "{54986385A6AF77B2}Prefabs/Props/Military/Arsenal/ArsenalBoxes/ArsenalBox_Base.et" {
+ ID "6A6A6D137CE1EAF8"
+ components {
+  SCR_ArsenalComponent "{56F2C6D1431AD9AF}" {
+   m_eEditableAttributeGroups 0
+   m_OverwriteArsenalConfig SCR_ArsenalItemListConfig "{37FA83A5C16549AC}" : "{A75752A46C8E49CD}Configs/Arsenal/MS_CustomWeaponsCrate.conf" {
+   }
+   m_bCheckFactionForOverwriteArsenalConfig 0
+   m_bGetDefaultIfNoFaction 0
+  }
+  SCR_ResourceComponent "{5D7D07D2F7A252D2}" {
+   m_aDisabledResourceTypes {
+    0
+   }
+  }
+  UniversalInventoryStorageComponent "{56F2C6D15FE6C4CE}" {
+   Attributes SCR_ItemAttributeCollection "{56F2C6D6A36680FB}" {
+    ItemDisplayName SCR_InventoryUIInfo "{56F2C6D6A229E091}" {
+     Name "Deathmatch Weapons Crate — Skill Issue Solutions"
+     Description "Weapons and equipment."
+    }
+   }
+  }
+ }
+}
