@@ -60,6 +60,7 @@ if ($ReloadRecovery -and !$ReloadScenario) { throw 'ReloadRecovery requires Relo
 . (Join-Path $PSScriptRoot '../../../tools/Enfusion-Projects.ps1')
 
 . (Join-Path $PSScriptRoot 'BurnIn-World.ps1')
+. (Join-Path $PSScriptRoot 'BurnIn-Performance.ps1')
 
 function Get-DirectoryFingerprint([string]$Directory) {
     $prefix = $Directory.TrimEnd('\') + '\'
@@ -313,7 +314,7 @@ if (!$address -or !$port) { throw "$ServerHost reported no address or free port.
 $guids = $graph.LoadedGuids -join ','
 $serverArgs = @('-gproj', "@CACHE@/$(Split-Path -Leaf (Split-Path -Parent $project))/$(Split-Path -Leaf $project)",
     '-addons', $guids, '-addonsDir', '@SERVER@/addons,@CACHE@', '-server', $world, '-addr', "${address}:$port",
-    '-profile', '@RUN@/server', '-logsDir', 'burnin', '-noBackend', '-alSpawnBenchmark', '-alSpawnBenchmarkLocalIdentity', '-logLevel', 'debug', '-logStats', '10000',
+    '-profile', '@RUN@/server', '-logsDir', 'burnin', '-msBurnInPerf', '-noBackend', '-alSpawnBenchmark', '-alSpawnBenchmarkLocalIdentity', '-logLevel', 'debug', '-logStats', '10000',
     '-maxFPS', '60', '-noThrow', '-disableCrashReporter', '-noSound')
 $serverArgs += '-msBurnInWaitForClient'
 if ($QuickCheck -or $ReloadScenario -or $RetrySession) { $serverArgs += @('-msBurnInMatchLimit', "$matchTarget") }
@@ -323,7 +324,7 @@ if ($ReloadRecovery) { $serverArgs += '-msValidateScenarioReloadRecovery' }
 $clientArgs = @('-gproj', (Quote-Argument $project), '-addons', $guids,
     '-addonsDir', (Quote-Argument "$GameDirectory/addons,$($roots -join ','),$workshop"),
     '-client', "${address}:$port", '-profile', (Quote-Argument $clientProfile), '-logsDir', '@LOGS@',
-    '-noBackend', '-alSpawnBenchmark', '-alSpawnBenchmarkLocalIdentity', '-logLevel', 'debug', '-logStats', '10000',
+    '-msBurnInPerf', '-noBackend', '-alSpawnBenchmark', '-alSpawnBenchmarkLocalIdentity', '-logLevel', 'debug', '-logStats', '10000',
     '-noThrow', '-disableCrashReporter', '-forceUpdate', '-noSplash', '-noSound')
 $clientLaunches = 0
 $clientRelaunchAt = $null
@@ -406,7 +407,7 @@ try {
             if ($connectionFailures) { Write-Stamped "Connection to $ServerHost restored after $connectionFailures failed polls." }
             $connectionFailures = 0
             $stamp = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
-            $fresh = @($status | Where-Object { "$_" -match '^(phase|stats|failure|peer|pc|cpu) ' } | ForEach-Object { "$stamp $_" })
+            $fresh = @($status | Where-Object { "$_" -match '^(phase|stats|perf|failure|peer|pc|cpu) ' } | ForEach-Object { "$stamp $_" })
             if ($fresh.Count) { [IO.File]::AppendAllText($feed, ($fresh -join "`r`n") + "`r`n") }
         } catch {
             # Retry transient SSH failures before ending the run.
@@ -665,6 +666,7 @@ try {
     } else { $summary.Add('Client: no log') }
     $summary.Add("Client launches: $clientLaunches")
     foreach ($event in $clientEvents) { $summary.Add("Client lost: $event") }
+    $summary.Add((Write-BurnInPerformanceReport $session $serverLog $clientLogs))
     $summary.Add("Logs: $session")
     [IO.File]::WriteAllLines((Join-Path $session 'summary.txt'), $summary, $utf8)
     $summary | ForEach-Object { Write-Output $_ }

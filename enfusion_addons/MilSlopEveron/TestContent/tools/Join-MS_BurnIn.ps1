@@ -84,7 +84,7 @@ $logs = 'join-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
 $clientArgs = @('-gproj', (Quote-Argument (Join-Path $addonsRoot $index.gproj)), '-addons', $index.addons,
     '-addonsDir', (Quote-Argument "$GameDirectory\addons,$addonsRoot"),
     '-client', $index.address, '-profile', (Quote-Argument $profileDirectory), '-logsDir', $logs,
-    '-noBackend', '-alSpawnBenchmark', '-alSpawnBenchmarkLocalIdentity',
+    '-msBurnInPerf', '-noBackend', '-alSpawnBenchmark', '-alSpawnBenchmarkLocalIdentity',
     '-logLevel', 'debug', '-noThrow', '-disableCrashReporter', '-forceUpdate', '-noSplash')
 Start-Process -FilePath $clientExe -ArgumentList $clientArgs -WorkingDirectory $GameDirectory | Out-Null
 Write-Output "Joining burn-in $($index.run) at $($index.address). Logs: $(Join-Path $profileDirectory "logs\$logs")"
