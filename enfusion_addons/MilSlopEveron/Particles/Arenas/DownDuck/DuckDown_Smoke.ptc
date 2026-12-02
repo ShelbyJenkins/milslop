@@ -3,30 +3,33 @@ EffectDef {
  Emitters {
   EmitterDef base_1 {
    ShapeType Box
-   ShapeSize 10 1 30
+   ShapeSize 10 1 12
    ConeAngle 360 0 33
-   MaxNum 24
-   BirthRateRND 2
-   Offset 0 2 0
+   MaxNum 7
+   BirthRate 1.5
+   BirthRateRND 0.25
+   Offset 0 1 0
    LodMin 0
    LodMax 1
    Material "{C8AD5B2E8C3F4745}Particles/Arenas/DownDuck/DuckDown_Smoke.emat"
    StretchMultiplier 1
-   SizeMultiplier 9
-   SizeRND 4
+   SizeMultiplier 11
+   SizeRND 6
    RandomAngle 1
    FlipU Random
    FlipV Random
-   Velocity 0.05
-   VelocityRND 0.05
+   Velocity 0.025
+   VelocityRND 0.025
    AirResistanceRND 0.002
+   GravityMultiply -0.001
+   GravityMultiplyRND -0.001
    CollisionDistThresh 10
    NormalRestitution 1
    TagentialRestitution 1
    Friction 0
    AnimFPS 24
-   Lifetime 15
-   LifetimeRND 1
+   Lifetime 7
+   LifetimeRND 10
    LifetimeShortening 0
    Alpha {
     0 0.006 0.2003 0.0651 0.4049 0.4919 0.5776 1 1 0
@@ -43,20 +46,20 @@ EffectDef {
    ShapeType Box
    ShapeSize 5 1 1
    ConeAngle 360 0 33
-   MaxNum 1
+   MaxNum 2
    BirthRate 0
    BirthRateRND 0.05
-   Offset 0 2 0
+   Offset 0 1 -10
    LodMin 0
    LodMax 2
    Material "{C8AD5B2E8C3F4745}Particles/Arenas/DownDuck/DuckDown_Smoke.emat"
    StretchMultiplier 1
-   SizeMultiplier 9
-   SizeRND 4
+   SizeMultiplier 22
+   SizeRND 11
    RandomAngle 1
    FlipU Random
    FlipV Random
-   Velocity 0.05
+   Velocity 0
    VelocityRND 0.05
    AirResistanceRND 0.002
    CollisionDistThresh 10

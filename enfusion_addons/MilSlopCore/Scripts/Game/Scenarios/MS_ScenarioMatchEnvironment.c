@@ -61,15 +61,15 @@ class MS_ScenarioMatchEnvironmentAuthoring
 		int latestHour;
 		int latestMinute;
 		if (!MS_MatchEnvironmentResolver.TryParseClockTime(earliestStart, earliestHour, earliestMinute))
-		{
-			rejectionReason = string.Format("%1 random earliest start \"%2\" is not a valid HH:MM time", level, earliestStart);
-			return false;
-		}
+			rejectionReason = string.Format("%1 random earliest start \"%2\" requires HH:MM (for example 07:00)", level, earliestStart);
 		if (!MS_MatchEnvironmentResolver.TryParseClockTime(latestStart, latestHour, latestMinute))
 		{
-			rejectionReason = string.Format("%1 random latest start \"%2\" is not a valid HH:MM time", level, latestStart);
-			return false;
+			if (!rejectionReason.IsEmpty())
+				rejectionReason += ". ";
+			rejectionReason += string.Format("%1 random latest start \"%2\" requires HH:MM (for example 19:00)", level, latestStart);
 		}
+		if (!rejectionReason.IsEmpty())
+			return false;
 		spec = MS_MatchTimeSpec.CreateRandom(earliestHour, earliestMinute, latestHour, latestMinute);
 		return true;
 	}

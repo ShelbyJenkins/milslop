@@ -1,10 +1,73 @@
 Vehicle : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
  ID "44EC665ABD2FF04B"
  components {
-  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
-   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
-    Name "Jumping Duckmobile"
+  BaseSlotComponent "{65DAF0F861063DB0}" {
+   EntityPrefab "{7DD0ABED4B3D65E3}Prefabs/Vehicles/Duckmobile/Parts/DKM_DuckShellRace.et"
+  }
+  DKM_DuckmobilePaintComponent "{4AEE7187A4AFFB7A}" {
+  }
+  LBR_AmphibiousBoostComponent "{6C698504C3E994A6}" {
+   m_fCapacity 3.333
+   m_fRechargeTime 5.555
+   m_fAcceleration 17.3
+   m_fReverseAcceleration 6
+   m_fEngineTorqueMultiplier 4
+   m_aBoostWheels {
+    "Wheel_L01" "Wheel_R01" "Wheel_L02" "Wheel_R02"
    }
+   m_bRequireWheelContact 0
+   m_ForwardBoostCurve CurveCubicSplineFloat {
+    SplineType Custom
+    EndCondition Flat
+    Knots {
+     0 1.19689
+    }
+    ParamMin 0
+    ParamMax 3
+    ValueMin 0
+    ValueMax 1
+    UnrestrictedFlags 0
+    Values {
+     1 0.17653
+    }
+    LeftTangents {
+     0 0
+    }
+    RightTangents {
+     0 0
+    }
+   }
+   m_TwistBoostCurve CurveCubicSplineFloat "{6B0426B479D76C18}" {
+    SplineType Custom
+    EndCondition Flat
+    Knots {
+     0 3
+    }
+    ParamMin 0
+    ParamMax 3
+    ValueMin 0
+    ValueMax 1
+    UnrestrictedFlags 0
+    Values {
+     1 0
+    }
+    LeftTangents {
+     0 0
+    }
+    RightTangents {
+     0 0
+    }
+   }
+   m_fForwardPitch 16
+   m_fSteeringTwistDamping 0.75
+   m_fSlideDampingThrottle 1
+   m_fWaterAcceleration 16
+   m_fWaterForwardPitch 23
+  }
+  LBR_JumpComponent "{48613C5FD9794598}" {
+   m_fJumpSpeed 64
+   m_fJumpHeight 0.777
+   m_fJumpCooldown 3.33
   }
   MeshObject "{51DAA09FEFBFC0E7}" {
    Materials {
@@ -15,6 +78,16 @@ Vehicle : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
      AssignedMaterial "{7B02C404360ED553}Assets/Vehicles/Duckmobile/Data/DKM_DuckmobilePaint.emat"
     }
    }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Jumping Duckmobile"
+   }
+  }
+  SCR_VehicleCameraDataComponent "{216DA82C75CDD94B}" {
+   m_fDist_Max 10.8
+   m_fDist_Min 7.2
+   m_fDist_Desired 9
   }
   SCR_WheeledDamageManagerComponent "{141326E9FD94FE40}" {
    "Additional hit zones" {
@@ -35,68 +108,6 @@ Vehicle : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
    EnableDamage 1
    m_fEngineMalfunctioningThreshold 0.7
   }
-  BaseSlotComponent "{65DAF0F861063DB0}" {
-   EntityPrefab "{7DD0ABED4B3D65E3}Prefabs/Vehicles/Duckmobile/Parts/DKM_DuckShellRace.et"
-  }
-  SlotManagerComponent "{55BCE45E438E4CFF}" {
-   Slots {
-    RegisteringComponentSlotInfo Frame {
-     Prefab "{31AA002DC780CE90}Prefabs/Vehicles/Duckmobile/Parts/DKM_DuckmobileRoofFrame.et"
-    }
-   }
-  }
-  DKM_DuckmobilePaintComponent "{4AEE7187A4AFFB7A}" {
-  }
-  SCR_VehicleCameraDataComponent "{216DA82C75CDD94B}" {
-   m_fDist_Max 10.8
-   m_fDist_Min 7.2
-   m_fDist_Desired 9
-  }
-  LBR_AmphibiousBoostComponent "{6C698504C3E994A6}" {
-   m_fCapacity 10
-   m_fAcceleration 14
-   m_fReverseAcceleration 6
-   m_fEngineTorqueMultiplier 3
-   m_aBoostWheels {
-    "Wheel_L01" "Wheel_R01" "Wheel_L02" "Wheel_R02"
-   }
-   m_bRequireWheelContact 0
-   m_ForwardBoostCurve CurveCubicSplineFloat {
-    SplineType Custom
-    EndCondition Flat
-    Knots { 0 3 }
-    ParamMin 0
-    ParamMax 3
-    ValueMin 0
-    ValueMax 1
-    UnrestrictedFlags 0
-    Values { 1 0.24488 }
-    LeftTangents { 0 0 }
-    RightTangents { 0 0 }
-   }
-   m_TwistBoostCurve CurveCubicSplineFloat {
-    SplineType Custom
-    EndCondition Flat
-    Knots { 0 3 }
-    ParamMin 0
-    ParamMax 3
-    ValueMin 0
-    ValueMax 1
-    UnrestrictedFlags 0
-    Values { 1 0 }
-    LeftTangents { 0 0 }
-    RightTangents { 0 0 }
-   }
-   m_fForwardPitch 40
-   m_fSteeringTwistDamping 0.5
-   m_fSlideDampingThrottle 1
-   m_fWaterAcceleration 16
-   m_fWaterForwardPitch 40
-  }
-  LBR_JumpComponent "{48613C5FD9794598}" {
-   m_fJumpSpeed 64
-   m_fJumpHeight 1
-  }
   BaseVehicleNodeComponent "{20FB66C5B2237133}" {
    components {
     SCR_BaseHUDComponent "{37C2676694790BC7}" {
@@ -104,6 +115,13 @@ Vehicle : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
       LBR_BoostInfo "{C950A02200A3BA8A}" : "{CB4721CD45D9419B}Configs/UI/LBR_BoostInfo.conf" {
       }
      }
+    }
+   }
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    RegisteringComponentSlotInfo Frame {
+     Prefab "{31AA002DC780CE90}Prefabs/Vehicles/Duckmobile/Parts/DKM_DuckmobileRoofFrame.et"
     }
    }
   }

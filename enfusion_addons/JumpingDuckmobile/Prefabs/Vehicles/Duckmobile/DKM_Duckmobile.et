@@ -8,6 +8,7 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
   }
   RigidBody "{51DAA09FECF52BBF}" {
    Mass 2700
+   CenterOfMass 0 0.513 0.153
    AngularDamping 0.55
   }
   LBR_WheelLiftComponent "{7E42864476A1D0C3}" {

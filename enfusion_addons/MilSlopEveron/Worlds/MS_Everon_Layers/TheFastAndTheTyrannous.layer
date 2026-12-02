@@ -2,7 +2,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
  components {
   MS_ArenaAutoContentComponent "{6ADED1227D3EED49}" {
    m_bEnabled 1
-   m_rSnapshot "{01BF300BFE92A1B3}Prefabs/Generated/MilSlopEveron/Arenas/TheFastAndTheTyrannous/TheFastAndTheTyrannous_Content.228AD013503D2813.et"
+   m_rSnapshot "{7616A4D834BE336E}Prefabs/Generated/MilSlopEveron/Arenas/TheFastAndTheTyrannous/TheFastAndTheTyrannous_Content.3EA526A9A64A7EA9.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/TheFastAndTheTyrannous"
   }
   RV_PathZoneConfigurationComponent "{2E3775B379A1D206}" {
@@ -30,7 +30,13 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
    Position 74.741 -2.934 483.743
   }
   ShapePoint "{6AE66006AE213823}" {
-   Position 79.275 -0.754 428.546
+   Position 85.034 -0.507 427.261
+  }
+  ShapePoint "{6B042BD54436EF9E}" {
+   Position 80.815 0.511 381.753
+  }
+  ShapePoint "{6B042BD542AA2C4C}" {
+   Position 130.129 0.593 382.758
   }
   ShapePoint "{6AD75263620221AE}" {
    Position 138.38 0.594 432.268
@@ -278,1137 +284,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
  }
  m_sDisplayName "The Fast and the Tyrannous"
  {
-  MS_RaceMatchupEntity TheFastAndTheTyrannous_Race {
-   components {
-    Hierarchy "{515210926774EDED}" {
-    }
-   }
-   m_sMatchupId "the-fast-and-the-tyrannous-race"
-   m_rStartMessageLayout "{7210157926C649EF}UI/layouts/StartMessages/MS_Start_TheFastAndTheTyrannous.layout"
-   m_sLoadingScreenLocation "The Fast and the Tyrannous"
-   m_eActivation ENABLED
-   m_iWarmupAreaId 4
-   m_iTimeLimitSeconds 900
-   m_eTimeOverride RANDOM_TIME
-   m_sRandomEarliestStart "4:30"
-   m_sRandomLatestStart "20:15"
-   m_iTimeMonth 8
-   m_iTimeDay 12
-   m_bOverrideTimeScale 1
-   m_fTimeScale 6
-   m_eWeatherOverride RANDOM_STATE
-   m_rWeatherConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
-   m_aWeatherCandidates {
-    MS_MatchWeatherCandidate "{6AE2559A0493BEB4}" {
-     m_iWeight 4
-    }
-    MS_MatchWeatherCandidate "{6AE2559AFE512E8A}" {
-     m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
-     m_iWeight 3
-    }
-    MS_MatchWeatherCandidate "{6AE2559AEB0BE6E6}" {
-     m_rConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
-    }
-    MS_MatchWeatherCandidate "{6AE96983C86B7D80}" {
-     m_rConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
-    }
-    MS_MatchWeatherCandidate "{6AE96983BC528378}" {
-     m_rConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
-    }
-   }
-   m_aRaceVehicles {
-    "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
-   }
-   m_eSpawnCamera "Third Person"
-   m_iRespawnSeconds 5
-   m_iBotRespawnSeconds 60
-   m_iFinishWaitSeconds 30
-   {
-    MS_RaceTrackEntity TheFastAndTheTyrannous_Track : "{7CA515E1E66190DF}Prefabs/Authoring/MS_RaceTrack.et" {
-     components {
-      VDEP_SpawnArenaConfigurationComponent "{1CE4F5A02EC24B21}" {
-       m_sArenaKey "ms_pads:the-fast-and-the-tyrannous-race"
-      }
-     }
-     coords 0 0 0
-     m_fPreviewSpeed 33
-     {
-      MS_RaceRespawnPadsEntity TheFastAndTheTyrannous_StartGroup {
-       components {
-        Hierarchy "{1C020B04D9BB879F}" {
-        }
-       }
-       {
-        MP_GroundSpawnAreaEntity TheFastAndTheTyrannous_Start : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
-         coords -2.062 -2.87 403.997
-         angles 0 179.479 0
-         m_bEnabled 1
-         m_sPadKey "the-fast-and-the-tyrannous-start"
-         m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
-         m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
-         {
-          MS_RaceSpawnConnectorEntity {
-           components {
-            Hierarchy "{3D4637C22264A8F5}" {
-            }
-           }
-           coords 0 0 45
-          }
-          MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_StartOutline {
-           components {
-            Hierarchy "{0F31E862E43855A7}" {
-            }
-           }
-           Points {
-            ShapePoint "{9777D8D034D458C6}" {
-             Position 16.943 -0.772 -48.899
-            }
-            ShapePoint "{EC3C68DE91CE65AB}" {
-             Position 18.888 2.589 158.213
-            }
-            ShapePoint "{BAD09CDA619620F2}" {
-             Position -19.603 2.569 158.892
-            }
-            ShapePoint "{44ED1D17B9A9394E}" {
-             Position -20.693 -0.803 -48.885
-            }
-           }
-           IsClosed 1
-           LineColor 255 140 0 255
-          }
-         }
-        }
-       }
-      }
-      PolylineShapeEntity TheFastAndTheTyrannous_Course {
-       components {
-        Hierarchy "{0215FFEB7DC85B38}" {
-        }
-       }
-       coords 0 0 0
-       Points {
-        ShapePoint "{451B9FE6659B6664}" {
-         Position -2.425 -3.5 443.995
-        }
-        ShapePoint "{0A8FA769D9852C67}" {
-         Position -2.286 -3.375 436.039
-        }
-        ShapePoint "{5DB4B940CC65C2A3}" {
-         Position -1.286 0.465 36.039
-        }
-        ShapePoint "{24F8EC9B28987B9C}" {
-         Position -10.656 -0.094 -240.539
-        }
-        ShapePoint "{6ADE6857F9ADF53F}" {
-         Position 6.701 -0.156 -275.623
-        }
-        ShapePoint "{30349C0A2E07D2B7}" {
-         Position 76.845 -0.156 -336.467
-        }
-        ShapePoint "{AD6DAF25DD618E9F}" {
-         Position 76.181 -0.156 -478.533
-        }
-        ShapePoint "{5CD9C4048432DABB}" {
-         Position 37.428 -0.156 -483.581
-        }
-        ShapePoint "{6CE287904AF6DF95}" {
-         Position -3.529 -0.156 -463.105
-        }
-        ShapePoint "{6ADE6857D4AB17C4}" {
-         Position -2.745 -0.156 -289.182
-        }
-        ShapePoint "{6ADE6857D40C2EC8}" {
-         Position -20.076 -0.156 -281.645
-        }
-        ShapePoint "{3D893BD69FECE6F3}" {
-         Position -42.079 -0.156 -308.138
-        }
-        ShapePoint "{6ADE6857D15D1E84}" {
-         Position -67.969 -0.157 -345.565
-        }
-        ShapePoint "{6ADE6857CF8DAC19}" {
-         Position -61.836 -0.156 -399.437
-        }
-        ShapePoint "{6ADE6857CC4913AE}" {
-         Position -79.149 -0.156 -416.576
-        }
-        ShapePoint "{EBBFBC67BE5223FA}" {
-         Position -104.646 -0.245 -414.446
-        }
-        ShapePoint "{6ADE68578FCA4328}" {
-         Position -185.393 -3.743 -414.987
-        }
-        ShapePoint "{BABC9C7B152A07A1}" {
-         Position -190.883 -6.343 -451.316
-        }
-        ShapePoint "{6ADE68578B74FB2B}" {
-         Position -232.847 -12.417 -484.071
-        }
-        ShapePoint "{6ADE68578819671D}" {
-         Position -253.786 -18.609 -524.82
-        }
-        ShapePoint "{C62CFDE18506CA74}" {
-         Position -285.286 -20.388 -547.461
-        }
-        ShapePoint "{926E7202A05CC264}" {
-         Position -355.051 -21.842 -574.935
-        }
-        ShapePoint "{6ADE6856744F6804}" {
-         Position -361.876 -21.801 -580.691
-        }
-        ShapePoint "{6ADE685672B17A55}" {
-         Position -356.853 -20.969 -601.236
-        }
-        ShapePoint "{E7149498DC745E63}" {
-         Position -333.816 -19.34 -678.215
-        }
-        ShapePoint "{5D44ABF45240461D}" {
-         Position -312.804 -16.687 -764.348
-        }
-        ShapePoint "{6ADE68566739D270}" {
-         Position -315.908 -16.433 -772.26
-        }
-        ShapePoint "{928AAA649ED1D703}" {
-         Position -359.756 -18.216 -790.11
-        }
-        ShapePoint "{6ADE68565F104531}" {
-         Position -365.082 -18.134 -795.414
-        }
-        ShapePoint "{0BE0EE0E6CCD4C9F}" {
-         Position -364.509 -17.612 -834.114
-        }
-        ShapePoint "{6ADE685656F4682B}" {
-         Position -370.972 -17.873 -839.676
-        }
-        ShapePoint "{FC80F465CB79187A}" {
-         Position -384.786 -18.913 -842.461
-        }
-        ShapePoint "{6ADE68564C06012E}" {
-         Position -458.493 -22.626 -851.279
-        }
-        ShapePoint "{6ADE6856493561BF}" {
-         Position -474.095 -23.151 -853.377
-        }
-        ShapePoint "{AF90B1F2CC5B5A76}" {
-         Position -480.286 -22.766 -860.461
-        }
-        ShapePoint "{20636FD892382FE1}" {
-         Position -515.8 -21.361 -888
-        }
-        ShapePoint "{6ADE685643569730}" {
-         Position -525.362 -21.974 -899.238
-        }
-        ShapePoint "{FF97071E80E945D9}" {
-         Position -527.8 -20.596 -910
-        }
-        ShapePoint "{8E5F27A40056A62A}" {
-         Position -525.8 -18.018 -932
-        }
-        ShapePoint "{22EAFBE3473578C8}" {
-         Position -518.706 -15.955 -943.204
-        }
-        ShapePoint "{45BBAC4EA99F9F46}" {
-         Position -495.8 -15.649 -947
-        }
-        ShapePoint "{BF653430BF4F84FB}" {
-         Position -387.312 -13.008 -934.432
-        }
-        ShapePoint "{0218DA3D5F15FFDD}" {
-         Position -339.596 -11.4 -926.025
-        }
-        ShapePoint "{3C19848E9653EBC6}" {
-         Position -332.54 -11.238 -917.625
-        }
-        ShapePoint "{A91E4C2D63B807F5}" {
-         Position -332.9 -10.88 -912
-        }
-        ShapePoint "{6ADE6856310DF8E4}" {
-         Position -335.536 -15.5 -896.084
-        }
-        ShapePoint "{6816F28E23A6CD62}" {
-         Position -342.286 -14.223 -848.461
-        }
-        ShapePoint "{6ADE6856292ACCB2}" {
-         Position -346.157 -15.298 -810.55
-        }
-        ShapePoint "{6ADE685621AFA5FC}" {
-         Position -332.428 -15.219 -800.439
-        }
-        ShapePoint "{6ADE6856278F38C3}" {
-         Position -312.257 -15.611 -793.392
-        }
-        ShapePoint "{6ADE6856256D58DF}" {
-         Position -305.87 -15.527 -801.124
-        }
-        ShapePoint "{EF0619E29AB26C0C}" {
-         Position -300.286 -14.451 -828.461
-        }
-        ShapePoint "{6ADE68561AB3F21C}" {
-         Position -280.42 -11.361 -922.877
-        }
-        ShapePoint "{6ADE6856181E8860}" {
-         Position -267.635 -10.032 -1005.839
-        }
-        ShapePoint "{DDCE07A3774420F0}" {
-         Position -265.287 -9.457 -1037.391
-        }
-        ShapePoint "{6ADE685617362BF9}" {
-         Position -265.905 -9.35 -1058.499
-        }
-        ShapePoint "{3C0F7901375B1D45}" {
-         Position -261.286 -9.982 -1069.961
-        }
-        ShapePoint "{6ADE685612A1FA61}" {
-         Position -236.62 -12.47 -1113.438
-        }
-        ShapePoint "{6ADE6856101236CD}" {
-         Position -231.236 -12.661 -1119.747
-        }
-        ShapePoint "{FA993E24BD016D7F}" {
-         Position -233.286 -12.814 -1127.961
-        }
-        ShapePoint "{6ADE68560E2D9830}" {
-         Position -241.662 -12.855 -1138.357
-        }
-        ShapePoint "{6ADE68560C033913}" {
-         Position -243.115 -13.159 -1146.1
-        }
-        ShapePoint "{6ADE68560D9C2927}" {
-         Position -240.077 -13.358 -1151.46
-        }
-        ShapePoint "{13ED5B556A2AA237}" {
-         Position -224.445 -13.453 -1160.319
-        }
-        ShapePoint "{FE4B4FA5F9A74035}" {
-         Position -201.304 -13.366 -1174.61
-        }
-        ShapePoint "{6ADE685602AD3287}" {
-         Position -194.875 -13.251 -1177.285
-        }
-        ShapePoint "{6ADE6856023F936D}" {
-         Position -187.268 -13.25 -1174.683
-        }
-        ShapePoint "{6ADE6856037BAFD1}" {
-         Position -179.05 -13.281 -1164.649
-        }
-        ShapePoint "{FE4F958E3EF620E9}" {
-         Position -174.169 -13.127 -1136.115
-        }
-        ShapePoint "{28F2A2CE39E50301}" {
-         Position -198.2 -12.56 -1120.15
-        }
-        ShapePoint "{40EA2A7FD4F7CF56}" {
-         Position -199.6 -12.53 -1116.5
-        }
-        ShapePoint "{1651E3F54BF40AD7}" {
-         Position -219.133 -12 -1080.624
-        }
-        ShapePoint "{6ADE6856F436B38D}" {
-         Position -226.805 -12.032 -1074.592
-        }
-        ShapePoint "{D2B50B7EABB84E4E}" {
-         Position -230.286 -11.701 -1043.461
-        }
-        ShapePoint "{6ADE6856F1E1CF7E}" {
-         Position -234.407 -11.517 -1032.915
-        }
-        ShapePoint "{6ADE6856EE29286B}" {
-         Position -232.627 -11.404 -1021.609
-        }
-        ShapePoint "{D158F32B771FAA57}" {
-         Position -201.786 -11.242 -1006.961
-        }
-        ShapePoint "{6ADE6856E84DF25A}" {
-         Position -189.479 -11.239 -1005.809
-        }
-        ShapePoint "{8BF76B1AE59C9038}" {
-         Position -179.729 -10.857 -998.303
-        }
-        ShapePoint "{AA8A7808F16E6066}" {
-         Position -166.827 -10.438 -967.67
-        }
-        ShapePoint "{05F694C947703946}" {
-         Position -174.583 -10.219 -926.321
-        }
-        ShapePoint "{6ADE685426B41AFF}" {
-         Position -162.169 -9.583 -904.59
-        }
-        ShapePoint "{7AE98B132B22F5BD}" {
-         Position -162.084 -9.344 -887.369
-        }
-        ShapePoint "{6ADE685425DA0B61}" {
-         Position -168.763 -9.451 -876.57
-        }
-        ShapePoint "{6ADE685420DDC681}" {
-         Position -186.692 -9.594 -864.002
-        }
-        ShapePoint "{5EBD66A5BEE2154E}" {
-         Position -193.508 -9.553 -826.317
-        }
-        ShapePoint "{6ADE6854FD025D31}" {
-         Position -184.754 -9.687 -812.047
-        }
-        ShapePoint "{4112EF6DD57BC1DC}" {
-         Position -152.273 -8.632 -804.175
-        }
-        ShapePoint "{36FFDCC9788DD571}" {
-         Position -100.786 -6.815 -811.461
-        }
-        ShapePoint "{6ADE6854F18E9DFE}" {
-         Position -19.903 -3.644 -873.096
-        }
-        ShapePoint "{E747C95574BED41F}" {
-         Position 30.727 -0.598 -912.87
-        }
-        ShapePoint "{6ADE6854EB4FD870}" {
-         Position 87.57 0.209 -920.613
-        }
-        ShapePoint "{6ADE6854E752E669}" {
-         Position 179.99 0.712 -919.435
-        }
-        ShapePoint "{6ADE6854E3C974BD}" {
-         Position 192.145 0.804 -913.406
-        }
-        ShapePoint "{6ADE6854E17C8C8C}" {
-         Position 177.261 -0.321 -861.441
-        }
-        ShapePoint "{DDA03AB2FD4894BC}" {
-         Position 200.34 1.391 -696.473
-        }
-        ShapePoint "{A26945FBC1F28989}" {
-         Position 224.714 0.813 -700.461
-        }
-        ShapePoint "{2584AA7ADBD20C32}" {
-         Position 267.687 -0.211 -705.886
-        }
-        ShapePoint "{6ADE6854D1F1DF4F}" {
-         Position 271.092 0.073 -677.231
-        }
-        ShapePoint "{6ADE6854CE554E98}" {
-         Position 249.325 0.495 -678.395
-        }
-        ShapePoint "{7272511272A6ACE5}" {
-         Position 246.247 1.974 -659.357
-        }
-        ShapePoint "{6ADE6854C4D23566}" {
-         Position 245.825 3.242 -641.753
-        }
-        ShapePoint "{6ADE6854C27B8B09}" {
-         Position 218.118 3.753 -632.841
-        }
-        ShapePoint "{2421DC9A7D9426EC}" {
-         Position 226.19 5.43 -580.485
-        }
-        ShapePoint "{981006257BF166CC}" {
-         Position 231.69 6.586 -506.465
-        }
-        ShapePoint "{79F279760F47A1B0}" {
-         Position 219.214 6.429 -375.461
-        }
-        ShapePoint "{7F045BD4DBD9324A}" {
-         Position 171.742 2.077 -229.848
-        }
-        ShapePoint "{6ADE6854B83E8330}" {
-         Position 159.601 -0.282 -35.349
-        }
-        ShapePoint "{0A10032FF697C6B1}" {
-         Position 146.85 -0.219 51.396
-        }
-        ShapePoint "{6ADE6854B24088D3}" {
-         Position 152.09 0.142 65.653
-        }
-        ShapePoint "{6ADE6854B57D9738}" {
-         Position 163.496 0.594 79.767
-        }
-        ShapePoint "{6ADE6854B02769D5}" {
-         Position 168.281 0.562 99.882
-        }
-        ShapePoint "{6ADE6854AB700F2E}" {
-         Position 153.116 0.594 110.921
-        }
-        ShapePoint "{6ADE6854A319FB8C}" {
-         Position 160.021 0.691 163.739
-        }
-        ShapePoint "{508FE55314C072E5}" {
-         Position 185.385 0.594 179.407
-        }
-        ShapePoint "{280ACA0EC1832E40}" {
-         Position 183.885 0.594 264.331
-        }
-        ShapePoint "{8966B28218135FD5}" {
-         Position 146.03 0.594 262.19
-        }
-        ShapePoint "{6AE6600F4B6DAB70}" {
-         Position 129.472 0.594 262.184
-        }
-        ShapePoint "{6AE6600F4D184D93}" {
-         Position 110.03 0.594 189.57
-        }
-        ShapePoint "{6AE6600F4E1E285E}" {
-         Position 72.059 0.5 187.472
-        }
-        ShapePoint "{32519C2F6A83B47D}" {
-         Position 81.816 0.594 274.982
-        }
-        ShapePoint "{3B5EA8B972D25411}" {
-         Position 91.796 0.594 322.409
-        }
-        ShapePoint "{A93498E7D5ADAEE5}" {
-         Position 178.299 0.343 321.882
-        }
-        ShapePoint "{93C28162F3D2807D}" {
-         Position 176.271 0.312 410.202
-        }
-        ShapePoint "{6ADE68577ECA61F9}" {
-         Position 180.083 0.345 430.432
-        }
-        ShapePoint "{9B76F13FE12642A7}" {
-         Position 138.38 0.594 432.268
-        }
-        ShapePoint "{DAC4517DFE8FD654}" {
-         Position 79.275 -0.754 428.546
-        }
-        ShapePoint "{6ADE68577BC5DFDE}" {
-         Position 74.741 -2.934 483.743
-        }
-        ShapePoint "{6ADE6857789135DB}" {
-         Position 7.595 -4.623 498.624
-        }
-        ShapePoint "{5AB66D8B5211C0A9}" {
-         Position 13.214 -4.831 528.039
-        }
-        ShapePoint "{5935E525DB972CD4}" {
-         Position 4.214 -5.731 669.039
-        }
-        ShapePoint "{09222877A480871F}" {
-         Position 4.318 -5.781 676.79
-        }
-       }
-      }
-      MS_RaceNavigationGroupEntity TheFastAndTheTyrannous_AINavigation : "{4E0D9763A5F74099}Prefabs/Authoring/MS_RaceNavigationGroup.et" {
-       {
-        $grp MS_RaceNavigationEntity : "{40E88F3ED7D54CB8}Prefabs/Authoring/MS_RaceNavigation.et" {
-         TheFastAndTheTyrannous_AI01 {
-          coords -1.07 -0.128 -259.915
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 77
-         }
-         TheFastAndTheTyrannous_AI02 {
-          coords 73.728 -0.156 -332.936
-          m_eNavigation DIRECT
-          m_fOverlap 15
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 77
-         }
-         TheFastAndTheTyrannous_AI03 {
-          coords 76.235 -0.156 -467.034
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 66
-         }
-         TheFastAndTheTyrannous_AI04 {
-          coords 35.741 -0.156 -482.345
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 44
-         }
-         TheFastAndTheTyrannous_AI05 {
-          coords -3.279 -0.156 -463.23
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 55
-         }
-         TheFastAndTheTyrannous_AI06 {
-          coords -15.121 -0.156 -283.8
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 77
-         }
-         TheFastAndTheTyrannous_AI07 {
-          coords -82.699 -0.168 -416.279
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 25
-         }
-         TheFastAndTheTyrannous_AI09 {
-          coords -127.297 -0.277 -343.883
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 25
-         }
-         TheFastAndTheTyrannous_AI12 {
-          coords -186.351 -3.774 -416.905
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 44
-         }
-         TheFastAndTheTyrannous_AI13 {
-          coords -352.109 -21.601 -590.001
-         }
-         TheFastAndTheTyrannous_AI14 {
-          coords -316.608 -16.94 -766.59
-         }
-         TheFastAndTheTyrannous_AI15 {
-          coords -385.096 -18.926 -842.519
-         }
-         TheFastAndTheTyrannous_AI16 {
-          coords -507.296 -21.697 -881.405
-         }
-         TheFastAndTheTyrannous_AI17 {
-          coords -526.973 -19.53 -919.098
-         }
-         TheFastAndTheTyrannous_AI18 {
-          coords -523.173 -16.9 -939.59
-         }
-         TheFastAndTheTyrannous_AI18_Stairs {
-          coords -332.7 -10.982 -916
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 25
-         }
-         TheFastAndTheTyrannous_AI19 {
-          coords -336.784 -12.65 -884.898
-          m_eNavigation DIRECT
-          m_eDirectControl THROTTLE
-          m_fDirectSpeedKmh 25
-         }
-         TheFastAndTheTyrannous_AI20 {
-          coords -333.227 -14.635 -837.677
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 23
-         }
-         TheFastAndTheTyrannous_AI21 {
-          coords -296.965 -13.996 -848.878
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 18
-         }
-         TheFastAndTheTyrannous_AI22 {
-          coords -231.07 -12.93 -1135.791
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 44
-         }
-         TheFastAndTheTyrannous_AI23 {
-          coords -225.886 -13.2 -1154.109
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 20
-         }
-         TheFastAndTheTyrannous_AI24 {
-          coords -201.013 -13.237 -1170.188
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 25
-         }
-         TheFastAndTheTyrannous_AI25 {
-          coords -180.071 -12.401 -1094.599
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 28
-         }
-         TheFastAndTheTyrannous_AI26 {
-          coords -180.632 -12.23 -1077.988
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 8
-         }
-         TheFastAndTheTyrannous_AI27 {
-          coords -204.101 -12.058 -1073.104
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 18
-         }
-         TheFastAndTheTyrannous_AI28 {
-          coords -224.694 -11.603 -1027.802
-         }
-         TheFastAndTheTyrannous_AI29 {
-          coords -222.875 -11.572 -1022.709
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 28
-         }
-         TheFastAndTheTyrannous_AI30 {
-          coords -185.813 -11.013 -997.477
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 25
-         }
-         TheFastAndTheTyrannous_AI31 {
-          coords -162.09 -9.36 -888.522
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 35
-         }
-         TheFastAndTheTyrannous_AI32 {
-          coords -179.705 -9.726 -831.894
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 22
-         }
-         TheFastAndTheTyrannous_AI33 {
-          coords 94.901 -0.373 -903.092
-         }
-         TheFastAndTheTyrannous_AI34 {
-          coords 155.878 0.447 -903.369
-         }
-         TheFastAndTheTyrannous_AI35 {
-          coords 209.385 0.944 -728.997
-         }
-         TheFastAndTheTyrannous_AI36 {
-          coords 213.795 1.033 -709.394
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 15
-         }
-         TheFastAndTheTyrannous_AI37 {
-          coords 245.825 3.242 -641.753
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 20
-         }
-         TheFastAndTheTyrannous_AI38 {
-          coords 145.061 0.614 21.902
-         }
-         TheFastAndTheTyrannous_AI39 {
-          coords 152.821 0.594 100.495
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 40
-         }
-         TheFastAndTheTyrannous_AI40 {
-          coords 166.206 0.594 163.999
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 25
-         }
-         TheFastAndTheTyrannous_AI41 {
-          coords 181.187 0.594 179.012
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 20
-         }
-         TheFastAndTheTyrannous_AI42 {
-          coords 175.217 0.594 247.002
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 20
-         }
-         TheFastAndTheTyrannous_AI43 {
-          coords 150.725 0.594 268.029
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 20
-         }
-         TheFastAndTheTyrannous_AI44 {
-          coords 102.72 0.594 294.036
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 30
-         }
-         TheFastAndTheTyrannous_AI45 {
-          coords 118.398 0.484 371.368
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 35
-         }
-         TheFastAndTheTyrannous_AI46 {
-          coords 172.189 0.292 386.031
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 25
-         }
-         TheFastAndTheTyrannous_AI47 {
-          coords 175.21 0.31 419.499
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 20
-         }
-         TheFastAndTheTyrannous_AI48 {
-          coords 139.717 -0.163 436.037
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 20
-         }
-         TheFastAndTheTyrannous_AI49 {
-          coords 13.226 -4.83 528.027
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 45
-         }
-         TheFastAndTheTyrannous_End {
-          coords 7.167 -5.621 651.693
-         }
-         TheFastAndTheTyrannous_AI2 {
-          coords -1.558 -0.577 144.632
-          m_eNavigation DIRECT
-          m_fOverlap 30
-         }
-        }
-       }
-      }
-      $grp MS_RaceCheckpointEntity : "{EDCE945655CF46F3}Prefabs/Authoring/MS_RaceCheckpoint.et" {
-       TheFastAndTheTyrannous_Finish {
-        coords 3.816 -5.56 642.12
-        m_eType FINISH
-       }
-       TheFastAndTheTyrannous_Checkpoint01 {
-        coords -99.732 -0.336 -412.785
-        angles 0 90.935 0
-        m_iCheckpoint 1
-        m_eType REQUIRED
-        {
-         MP_GroundSpawnAreaEntity TheFastAndTheTyrannous_Checkpoint01Respawn : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
-          coords 40.305 5.624 38.66
-          angles 0 -127.058 0
-          m_bEnabled 1
-          m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:1"
-          m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
-          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
-          {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{5A1C7E2B9D4F6031}" {
-             }
-            }
-            coords 0 0 46.5
-           }
-           MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint01RespawnOutline {
-            components {
-             Hierarchy "{5A1C7E2B9D4F6032}" {
-             }
-            }
-            Points {
-             ShapePoint "{5A1C7E2B9D4F6033}" {
-              Position 8 0 -12
-             }
-             ShapePoint "{5A1C7E2B9D4F6034}" {
-              Position 8 0 12
-             }
-             ShapePoint "{5A1C7E2B9D4F6035}" {
-              Position -8 0 12
-             }
-             ShapePoint "{5A1C7E2B9D4F6036}" {
-              Position -8 0 -12
-             }
-            }
-            IsClosed 1
-            LineColor 255 140 0 255
-           }
-          }
-         }
-        }
-       }
-       TheFastAndTheTyrannous_Checkpoint02 {
-        coords -444.969 -21.341 -853.805
-        angles 2.647 80.447 -0.445
-        m_iCheckpoint 2
-        {
-         MP_GroundSpawnAreaEntity TheFastAndTheTyrannous_Checkpoint02Respawn : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
-          coords -33.349 -0.316 -12.678
-          angles 3.669 121.837 -2.931
-          m_bEnabled 1
-          m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:2"
-          m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
-          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
-          {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{6ADE68531B8D59FE}" {
-             }
-            }
-            coords -1.256 -1.93 39.237
-            angles 4.425 -121.87 1.57
-           }
-           MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint02RespawnOutline {
-            components {
-             Hierarchy "{6ADE68531B8AB422}" {
-             }
-            }
-            coords 3.383 0.079 -14.453
-            angles 1.779 -121.964 2.01
-            Points {
-             ShapePoint "{6ADE68531B8CE1D3}" {
-              Position 3.523 0 3.496
-             }
-             ShapePoint "{6ADE68531B8C9A57}" {
-              Position -2.19 -0.012 -1.673
-             }
-             ShapePoint "{6ADE68531B8C3F94}" {
-              Position 23.881 -0.382 -16.185
-             }
-             ShapePoint "{6ADE68531B8DC15A}" {
-              Position 27.052 0.101 -6.242
-             }
-            }
-            IsClosed 1
-            LineColor 255 140 0 255
-           }
-          }
-         }
-        }
-       }
-       TheFastAndTheTyrannous_Checkpoint03 {
-        coords -298.083 -14.149 -842.007
-        angles -0.76 171.865 1.013
-        m_iCheckpoint 3
-        {
-         MP_GroundSpawnAreaEntity TheFastAndTheTyrannous_Checkpoint03Respawn : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
-          coords -45.521 0.322 -16.102
-          angles 2.469 69.388 2.728
-          m_bEnabled 1
-          m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:3"
-          m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
-          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
-          {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{6ADE68531B8D59FE}" {
-             }
-            }
-            coords 1.067 -2.353 48.216
-            angles -2.185 -71.226 3.067
-           }
-           MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint03RespawnOutline {
-            components {
-             Hierarchy "{6ADE68531B8AB422}" {
-             }
-            }
-            coords -11.737 -0.971 5.767
-            angles 0.399 -89.198 0.752
-            Points {
-             ShapePoint "{6ADE68531B8CE1D3}" {
-              Position -7.274 0.681 -3.813
-             }
-             ShapePoint "{6ADE68531B8C9A57}" {
-              Position -9.675 1.07 -11.716
-             }
-             ShapePoint "{6ADE68531B8C3F94}" {
-              Position 17.538 -0.143 -21.421
-             }
-             ShapePoint "{6ADE68531B8DC15A}" {
-              Position 19.776 -0.534 -12.995
-             }
-            }
-            IsClosed 1
-            LineColor 255 140 0 255
-           }
-          }
-         }
-        }
-       }
-       TheFastAndTheTyrannous_Checkpoint04 {
-        coords -178.217 -13.268 -1157.315
-        angles -1.128 -147.623 0.575
-        m_iCheckpoint 4
-        {
-         MP_GroundSpawnAreaEntity TheFastAndTheTyrannous_Checkpoint04Respawn : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
-          coords 1.042 0.294 46.097
-          angles -2.408 176.614 6.142
-          m_bEnabled 1
-          m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:4"
-          m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
-          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
-          {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{6ADE68531B8D59FE}" {
-             }
-            }
-            coords -42.833 -9.055 -16.567
-            angles -1.698 165.589 12.005
-           }
-           MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint04RespawnOutline {
-            components {
-             Hierarchy "{6ADE68531B8AB422}" {
-             }
-            }
-            coords 1.685 -1.085 -12.955
-            angles 9.735 73.242 -1.055
-            Points {
-             ShapePoint "{6ADE68531B8CE1D3}" {
-              Position -11.676 1.29 5.346
-             }
-             ShapePoint "{6ADE68531B8C9A57}" {
-              Position -14.642 1.869 -4.107
-             }
-             ShapePoint "{6ADE68531B8C3F94}" {
-              Position 11.941 2.322 -9.256
-             }
-             ShapePoint "{6ADE68531B8DC15A}" {
-              Position 16.022 1.907 -1.923
-             }
-            }
-            IsClosed 1
-            LineColor 255 140 0 255
-           }
-          }
-         }
-        }
-       }
-       TheFastAndTheTyrannous_Checkpoint05 {
-        coords -167.592 -9.253 -821.842
-        angles 0.728 -100.675 13.284
-        m_iCheckpoint 5
-        {
-         MP_GroundSpawnAreaEntity TheFastAndTheTyrannous_Checkpoint05Respawn : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
-          coords 32.054 6.318 26.064
-          angles -12.085 -129.377 12.311
-          m_bEnabled 1
-          m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:5"
-          m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
-          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
-          {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{6ADE68531B8D59FE}" {
-             }
-            }
-            coords -22.846 -4.451 -40.612
-            angles -1.682 126.167 6.267
-           }
-           MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint05RespawnOutline {
-            components {
-             Hierarchy "{6ADE68531B8AB422}" {
-             }
-            }
-            coords 1.177 -0.551 -0.249
-            angles 1.558 113.012 3.78
-            Points {
-             ShapePoint "{6ADE68531B8CE1D3}" {
-              Position -3.648 0.697 3.432
-             }
-             ShapePoint "{6ADE68531B8C9A57}" {
-              Position -6.937 0.574 -6.38
-             }
-             ShapePoint "{6ADE68531B8C3F94}" {
-              Position 25.639 0.424 -13.195
-             }
-             ShapePoint "{6ADE68531B8DC15A}" {
-              Position 28.154 0.529 -5.464
-             }
-            }
-            IsClosed 1
-            LineColor 255 140 0 255
-           }
-          }
-         }
-        }
-       }
-       TheFastAndTheTyrannous_Checkpoint06 {
-        coords 243.271 2.02 -654.008
-        angles 13.271 176.487 0.938
-        m_iCheckpoint 6
-        {
-         MP_GroundSpawnAreaEntity TheFastAndTheTyrannous_Checkpoint06Respawn : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
-          coords 50.351 8.907 -27.658
-          angles 5.382 -113.684 12.114
-          m_bEnabled 1
-          m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:6"
-          m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
-          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
-          {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{6ADE68531B8D59FE}" {
-             }
-            }
-            coords -0.885 -0.261 44.02
-            angles 0.778 109.473 -1.022
-           }
-           MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint06RespawnOutline {
-            components {
-             Hierarchy "{6ADE68531B8AB422}" {
-             }
-            }
-            coords 1.197 -0.561 0.026
-            angles 2.272 96.003 -3.883
-            Points {
-             ShapePoint "{6ADE68531B8CE1D3}" {
-              Position -0.264 0.689 7.419
-             }
-             ShapePoint "{6ADE68531B8C9A57}" {
-              Position -5.072 1.991 -3.34
-             }
-             ShapePoint "{6ADE68531B8C3F94}" {
-              Position 20.362 0.004 -17.662
-             }
-             ShapePoint "{6ADE68531B8DC15A}" {
-              Position 26.495 -1.059 -8.017
-             }
-            }
-            IsClosed 1
-            LineColor 255 140 0 255
-           }
-          }
-         }
-        }
-       }
-       TheFastAndTheTyrannous_Checkpoint07 {
-        coords 153.835 0.594 262.632
-        angles 0 -88.296 0
-        m_iCheckpoint 7
-        {
-         MP_GroundSpawnAreaEntity TheFastAndTheTyrannous_Checkpoint07Respawn : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
-          coords 11.091 0 -19.31
-          angles 0 -91.533 0
-          m_bEnabled 1
-          m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:7"
-          m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
-          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
-          {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{6ADE68531B8D59FE}" {
-             }
-            }
-            coords -51.835 2.378 -14.962
-            angles -23.277 99.361 -0.047
-           }
-           MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint07RespawnOutline {
-            components {
-             Hierarchy "{6ADE68531B8AB422}" {
-             }
-            }
-            coords -28.817 -0.001 -3.346
-            angles 0 -18.003 0
-            Points {
-             ShapePoint "{6ADE68531B8CE1D3}" {
-              Position 12.876 -0.05 -2.82
-             }
-             ShapePoint "{6ADE68531B8C9A57}" {
-              Position 7.411 0.001 -21.929
-             }
-             ShapePoint "{6ADE68531B8C3F94}" {
-              Position 18.597 0.001 -22.116
-             }
-             ShapePoint "{6ADE68531B8DC15A}" {
-              Position 23.705 0.246 -6.124
-             }
-            }
-            IsClosed 1
-            LineColor 255 140 0 255
-           }
-          }
-         }
-        }
-       }
-      }
-     }
-    }
-    MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
-     m_rTeamPrefab "{AFA1000000000002}Prefabs/Teams/MS_Team_FreeForAll.et"
-     m_fPlayerRatio 1
-     m_iReplacementBotCount 1
-     m_iBotBackfillLimit 1
-     m_eSpawnMode RANDOM_IN_ARENA
-     m_rMenCharacterPrefab "{808656549CF5359F}Prefabs/Characters/MilSlop/MS_MilSlop_Pistol_Men.et"
-     m_rWomenCharacterPrefab "{BD51D3468FE2B61C}Prefabs/Characters/MilSlop/MS_MilSlop_Pistol_Women.et"
-    }
-   }
-  }
   GenericEntity props_the_fast_and_the_tyrannous {
    components {
     Hierarchy "{6ADED1217321D00E}" {
@@ -1495,6 +370,22 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       coords -345.906 -13.163 -913.467
       angles 0 81.602 0
       scale 0.888
+     }
+     {
+      coords 75.804 0.556 341.11
+      angles 0.894 86.732 -0.051
+     }
+     {
+      coords 94.082 0.594 342.154
+      angles 0 90.511 0
+     }
+     {
+      coords 113.556 0.593 341.981
+      angles 0 91.61 0
+     }
+     {
+      coords 130.147 0.594 341.516
+      angles 0 86.346 0
      }
     }
     GenericEntity : "{5CE304F31A3458E2}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_10ft_green.et" {
@@ -12263,15 +11154,15 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       }
      }
      {
-      coords 100.542 0.593 291.266
+      coords 100.589 0.593 291.924
       angles 0 -175.916 0
      }
      {
-      coords 100.38 0.593 286.108
+      coords 100.481 0.593 286.975
       angles 0 -173.327 0
      }
      {
-      coords 99.863 0.593 280.436
+      coords 99.903 0.593 280.763
       angles 0 -173.008 0
      }
      {
@@ -12306,6 +11197,139 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       coords 98.309 0.594 229.013
       angles 0 176.674 0
      }
+     {
+      components {
+       MS_TireBarricadeComponent "{6AC8C9138E1FD277}" {
+        m_bFlipArrows 1
+       }
+      }
+      coords 107.383 0.593 173.96
+      angles 0 -91.102 0
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.562 0.545 0.01
+        angles 0 0 90
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.002 0.102 -0.015
+          angles -90 -176.686 86.686
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0.002 0 -0.002
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0.002 0 -0.002
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.562 0.545 0.008
+        angles 0 0 -90
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.002 0.1 -0.011
+          angles -90 -3.313 -86.686
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0.002 0 -0.001
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0.002 0 -0.001
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords 0 0 -1.114
+        angles 0 -57.873 0
+        {
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0.002 1.022 0.001
+          angles 0 -50.627 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0.002 0.34 0.001
+          angles 0 51.777 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0.002 0.682 0.001
+          angles 0 -132.985 0
+         }
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0.002 0 0.001
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords 0 0 0
+        angles 0 -57.873 0
+        {
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.022 0
+          angles 0 -50.627 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.34 0
+          angles 0 51.777 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.682 0
+          angles 0 -132.985 0
+         }
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords 0.001 0 1.115
+        angles 0 -57.873 0
+        {
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords -0.003 1.022 0
+          angles 0 -50.627 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords -0.003 0.34 0
+          angles 0 51.777 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords -0.003 0.682 0
+          angles 0 -132.985 0
+         }
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords -0.003 0.003 0
+         }
+        }
+       }
+      }
+     }
     }
     $grp GenericEntity : "{88A64A32F78CFB77}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_20ft_blue.et" {
      {
@@ -12318,6 +11342,22 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles 1.355 -7.199 -0.112
       scale 0.84
      }
+    }
+    Bacon_622120A5448725E3_InfectedCharacterHeavy Tyrannous_FinishGuard : "{8DA5741ABA8DA678}Prefabs/Characters/MS_TRex.et" {
+     components {
+      ChimeraAIControlComponent "{520EA1D2DB109F34}" {
+       OverrideAIBehaviorData "{3A9B1BA8B2CA3B74}Prefabs/Characters/MS_TRexGuard.bt"
+      }
+      MS_TRexComponent "{520EA1D2F659C85E}" {
+       m_fGuardRadius 75
+      }
+     }
+     coords 4.28 -6.1 586
+     angles 0 180 0
+    }
+    GenericEntity : "{9A3ADECE49EF8993}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_40ft_green.et" {
+     coords 97.184 0.594 169.212
+     angles 0 -98.072 0
     }
     $grp GenericEntity : "{A2B1484849E745A7}Prefabs/Props/Arsenal/MS_CustomWeaponsCrate.et" {
      {
@@ -12355,18 +11395,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles 0 -99.497 0
       scale 0.888
      }
-    }
-    Bacon_622120A5448725E3_InfectedCharacterHeavy Tyrannous_FinishGuard : "{8DA5741ABA8DA678}Prefabs/Characters/MS_TRex.et" {
-     components {
-      ChimeraAIControlComponent "{520EA1D2DB109F34}" {
-       OverrideAIBehaviorData "{3A9B1BA8B2CA3B74}Prefabs/Characters/MS_TRexGuard.bt"
-      }
-      MS_TRexComponent "{520EA1D2F659C85E}" {
-       m_fGuardRadius 75
-      }
-     }
-     coords 4.28 -6.1 586
-     angles 0 180 0
     }
     $grp GenericEntity : "{AABB0A6700000000}Prefabs/Compositions/MS_BeachParty.et" {
      {
@@ -12659,13 +11687,16 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        Position 22.831 -1.616 166.021
       }
       ShapePoint "{C64D000000000514}" {
-       Position 138.765 5.657 -187.336
+       Position 139.872 5.625 -83.102
+      }
+      ShapePoint "{6B042BD525E6C70F}" {
+       Position 134.389 5.656 -164.396
+      }
+      ShapePoint "{6B042BD525576998}" {
+       Position 51.709 5.198 -156.91
       }
       ShapePoint "{6AE677EFD45DEDD8}" {
-       Position 137.63 5.625 -79.379
-      }
-      ShapePoint "{6AE2446B223AE522}" {
-       Position -34.793 3.256 -195.724
+       Position 50.054 3.105 -87.887
       }
      }
     }
@@ -12750,10 +11781,1182 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       coords 19.273 -1.099 456.321
       angles 0.018 -91.138 0.895
      }
+     {
+      coords 143.028 0.594 295.171
+      angles 0 -89.537 0
+     }
+     {
+      coords 107.901 0.593 292.578
+      angles 0 -97.486 0
+     }
+     {
+      coords 125.498 0.594 293.964
+      angles 0 -92.747 0
+     }
+     {
+      coords 82.769 -3.321 504.568
+      angles -1.485 -68.65 1.341
+     }
+    }
+    $grp GenericEntity : "{EF2962FC3EFD9C17}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_40ft_grey.et" {
+     {
+      coords 79.89 0.593 167.01
+      angles 0 -86.375 0
+     }
+     {
+      coords 113.355 0.411 419.704
+      angles 0.307 9.868 -1.763
+     }
     }
     Vehicle MS_PartyBoat2 : "{F6054DFD8EF54CA2}Prefabs/Vehicles/Boats/Catalina_79/MS_PartyBoat.et" {
      coords -513.434 -28 -818.097
      angles 0 79.934 0
+    }
+    GenericEntity : "{FF7C0A161F852119}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_40ft_olive.et" {
+     coords 155.098 0.531 374.406
+    }
+   }
+  }
+  MS_RaceMatchupEntity TheFastAndTheTyrannous_Race {
+   components {
+    Hierarchy "{515210926774EDED}" {
+    }
+   }
+   m_sMatchupId "the-fast-and-the-tyrannous-race"
+   m_rStartMessageLayout "{7210157926C649EF}UI/layouts/StartMessages/MS_Start_TheFastAndTheTyrannous.layout"
+   m_sLoadingScreenLocation "The Fast and the Tyrannous"
+   m_eActivation ENABLED
+   m_iWarmupAreaId 4
+   m_iTimeLimitSeconds 900
+   m_eTimeOverride RANDOM_TIME
+   m_sRandomEarliestStart "4:30"
+   m_sRandomLatestStart "20:15"
+   m_iTimeMonth 8
+   m_iTimeDay 12
+   m_bOverrideTimeScale 1
+   m_fTimeScale 6
+   m_eWeatherOverride RANDOM_STATE
+   m_rWeatherConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+   m_aWeatherCandidates {
+    MS_MatchWeatherCandidate "{6AE2559A0493BEB4}" {
+     m_iWeight 4
+    }
+    MS_MatchWeatherCandidate "{6AE2559AFE512E8A}" {
+     m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+     m_iWeight 3
+    }
+    MS_MatchWeatherCandidate "{6AE2559AEB0BE6E6}" {
+     m_rConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
+    }
+    MS_MatchWeatherCandidate "{6AE96983C86B7D80}" {
+     m_rConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+    }
+    MS_MatchWeatherCandidate "{6AE96983BC528378}" {
+     m_rConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
+    }
+   }
+   m_aRaceVehicles {
+    "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+   }
+   m_eSpawnCamera "Third Person"
+   m_iRespawnSeconds 5
+   m_iBotRespawnSeconds 60
+   m_iFinishWaitSeconds 30
+   {
+    MS_RaceTrackEntity TheFastAndTheTyrannous_Track : "{7CA515E1E66190DF}Prefabs/Authoring/MS_RaceTrack.et" {
+     components {
+      VDEP_SpawnArenaConfigurationComponent "{1CE4F5A02EC24B21}" {
+       m_sArenaKey "ms_pads:the-fast-and-the-tyrannous-race"
+      }
+     }
+     coords 0 0 0
+     m_fPreviewSpeed 33
+     {
+      MS_RaceRespawnPadsEntity TheFastAndTheTyrannous_StartGroup {
+       components {
+        Hierarchy "{1C020B04D9BB879F}" {
+        }
+       }
+       {
+        MP_GroundSpawnAreaEntity TheFastAndTheTyrannous_Start : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
+         coords -2.062 -2.87 403.997
+         angles 0 179.479 0
+         m_bEnabled 1
+         m_sPadKey "the-fast-and-the-tyrannous-start"
+         m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+         m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+         {
+          MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_StartOutline {
+           components {
+            Hierarchy "{0F31E862E43855A7}" {
+            }
+           }
+           Points {
+            ShapePoint "{9777D8D034D458C6}" {
+             Position 16.943 -0.772 -48.899
+            }
+            ShapePoint "{EC3C68DE91CE65AB}" {
+             Position 18.888 2.589 158.213
+            }
+            ShapePoint "{BAD09CDA619620F2}" {
+             Position -19.603 2.569 158.892
+            }
+            ShapePoint "{44ED1D17B9A9394E}" {
+             Position -20.693 -0.803 -48.885
+            }
+           }
+           IsClosed 1
+           LineColor 255 140 0 255
+          }
+          MS_RaceSpawnConnectorEntity {
+           components {
+            Hierarchy "{3D4637C22264A8F5}" {
+            }
+           }
+           coords 0 0 45
+          }
+         }
+        }
+       }
+      }
+      PolylineShapeEntity TheFastAndTheTyrannous_Course {
+       components {
+        Hierarchy "{0215FFEB7DC85B38}" {
+        }
+       }
+       coords 0 0 0
+       Points {
+        ShapePoint "{451B9FE6659B6664}" {
+         Position -2.425 -3.5 443.995
+        }
+        ShapePoint "{0A8FA769D9852C67}" {
+         Position -2.286 -3.375 436.039
+        }
+        ShapePoint "{5DB4B940CC65C2A3}" {
+         Position -1.286 0.465 36.039
+        }
+        ShapePoint "{24F8EC9B28987B9C}" {
+         Position -10.656 -0.094 -240.539
+        }
+        ShapePoint "{6ADE6857F9ADF53F}" {
+         Position 6.701 -0.156 -275.623
+        }
+        ShapePoint "{30349C0A2E07D2B7}" {
+         Position 76.845 -0.156 -336.467
+        }
+        ShapePoint "{AD6DAF25DD618E9F}" {
+         Position 76.181 -0.156 -478.533
+        }
+        ShapePoint "{5CD9C4048432DABB}" {
+         Position 37.428 -0.156 -483.581
+        }
+        ShapePoint "{6CE287904AF6DF95}" {
+         Position -3.529 -0.156 -463.105
+        }
+        ShapePoint "{6ADE6857D4AB17C4}" {
+         Position -2.745 -0.156 -289.182
+        }
+        ShapePoint "{6ADE6857D40C2EC8}" {
+         Position -20.076 -0.156 -281.645
+        }
+        ShapePoint "{3D893BD69FECE6F3}" {
+         Position -42.079 -0.156 -308.138
+        }
+        ShapePoint "{6ADE6857D15D1E84}" {
+         Position -67.969 -0.157 -345.565
+        }
+        ShapePoint "{6ADE6857CF8DAC19}" {
+         Position -61.836 -0.156 -399.437
+        }
+        ShapePoint "{6ADE6857CC4913AE}" {
+         Position -79.149 -0.156 -416.576
+        }
+        ShapePoint "{EBBFBC67BE5223FA}" {
+         Position -104.646 -0.245 -414.446
+        }
+        ShapePoint "{6ADE68578FCA4328}" {
+         Position -185.393 -3.743 -414.987
+        }
+        ShapePoint "{BABC9C7B152A07A1}" {
+         Position -190.883 -6.343 -451.316
+        }
+        ShapePoint "{6ADE68578B74FB2B}" {
+         Position -232.847 -12.417 -484.071
+        }
+        ShapePoint "{6ADE68578819671D}" {
+         Position -253.786 -18.609 -524.82
+        }
+        ShapePoint "{C62CFDE18506CA74}" {
+         Position -285.286 -20.388 -547.461
+        }
+        ShapePoint "{926E7202A05CC264}" {
+         Position -355.051 -21.842 -574.935
+        }
+        ShapePoint "{6ADE6856744F6804}" {
+         Position -361.876 -21.801 -580.691
+        }
+        ShapePoint "{6ADE685672B17A55}" {
+         Position -356.853 -20.969 -601.236
+        }
+        ShapePoint "{E7149498DC745E63}" {
+         Position -333.816 -19.34 -678.215
+        }
+        ShapePoint "{5D44ABF45240461D}" {
+         Position -312.804 -16.687 -764.348
+        }
+        ShapePoint "{6ADE68566739D270}" {
+         Position -315.908 -16.433 -772.26
+        }
+        ShapePoint "{928AAA649ED1D703}" {
+         Position -359.756 -18.216 -790.11
+        }
+        ShapePoint "{6ADE68565F104531}" {
+         Position -365.082 -18.134 -795.414
+        }
+        ShapePoint "{0BE0EE0E6CCD4C9F}" {
+         Position -364.509 -17.612 -834.114
+        }
+        ShapePoint "{6ADE685656F4682B}" {
+         Position -370.972 -17.873 -839.676
+        }
+        ShapePoint "{FC80F465CB79187A}" {
+         Position -384.786 -18.913 -842.461
+        }
+        ShapePoint "{6ADE68564C06012E}" {
+         Position -458.493 -22.626 -851.279
+        }
+        ShapePoint "{6ADE6856493561BF}" {
+         Position -474.095 -23.151 -853.377
+        }
+        ShapePoint "{AF90B1F2CC5B5A76}" {
+         Position -480.286 -22.766 -860.461
+        }
+        ShapePoint "{20636FD892382FE1}" {
+         Position -515.8 -21.361 -888
+        }
+        ShapePoint "{6ADE685643569730}" {
+         Position -525.362 -21.974 -899.238
+        }
+        ShapePoint "{FF97071E80E945D9}" {
+         Position -527.8 -20.596 -910
+        }
+        ShapePoint "{8E5F27A40056A62A}" {
+         Position -525.8 -18.018 -932
+        }
+        ShapePoint "{22EAFBE3473578C8}" {
+         Position -518.706 -15.955 -943.204
+        }
+        ShapePoint "{45BBAC4EA99F9F46}" {
+         Position -495.8 -15.649 -947
+        }
+        ShapePoint "{BF653430BF4F84FB}" {
+         Position -387.312 -13.008 -934.432
+        }
+        ShapePoint "{0218DA3D5F15FFDD}" {
+         Position -339.596 -11.4 -926.025
+        }
+        ShapePoint "{3C19848E9653EBC6}" {
+         Position -332.54 -11.238 -917.625
+        }
+        ShapePoint "{A91E4C2D63B807F5}" {
+         Position -332.9 -10.88 -912
+        }
+        ShapePoint "{6ADE6856310DF8E4}" {
+         Position -335.536 -15.5 -896.084
+        }
+        ShapePoint "{6816F28E23A6CD62}" {
+         Position -342.286 -14.223 -848.461
+        }
+        ShapePoint "{6ADE6856292ACCB2}" {
+         Position -346.157 -15.298 -810.55
+        }
+        ShapePoint "{6ADE685621AFA5FC}" {
+         Position -332.428 -15.219 -800.439
+        }
+        ShapePoint "{6ADE6856278F38C3}" {
+         Position -312.257 -15.611 -793.392
+        }
+        ShapePoint "{6ADE6856256D58DF}" {
+         Position -305.87 -15.527 -801.124
+        }
+        ShapePoint "{EF0619E29AB26C0C}" {
+         Position -300.286 -14.451 -828.461
+        }
+        ShapePoint "{6ADE68561AB3F21C}" {
+         Position -280.42 -11.361 -922.877
+        }
+        ShapePoint "{6ADE6856181E8860}" {
+         Position -267.635 -10.032 -1005.839
+        }
+        ShapePoint "{DDCE07A3774420F0}" {
+         Position -265.287 -9.457 -1037.391
+        }
+        ShapePoint "{6ADE685617362BF9}" {
+         Position -265.905 -9.35 -1058.499
+        }
+        ShapePoint "{3C0F7901375B1D45}" {
+         Position -261.286 -9.982 -1069.961
+        }
+        ShapePoint "{6ADE685612A1FA61}" {
+         Position -236.62 -12.47 -1113.438
+        }
+        ShapePoint "{6ADE6856101236CD}" {
+         Position -231.236 -12.661 -1119.747
+        }
+        ShapePoint "{FA993E24BD016D7F}" {
+         Position -233.286 -12.814 -1127.961
+        }
+        ShapePoint "{6ADE68560E2D9830}" {
+         Position -241.662 -12.855 -1138.357
+        }
+        ShapePoint "{6ADE68560C033913}" {
+         Position -243.115 -13.159 -1146.1
+        }
+        ShapePoint "{6ADE68560D9C2927}" {
+         Position -240.077 -13.358 -1151.46
+        }
+        ShapePoint "{13ED5B556A2AA237}" {
+         Position -224.445 -13.453 -1160.319
+        }
+        ShapePoint "{FE4B4FA5F9A74035}" {
+         Position -201.304 -13.366 -1174.61
+        }
+        ShapePoint "{6ADE685602AD3287}" {
+         Position -194.875 -13.251 -1177.285
+        }
+        ShapePoint "{6ADE6856023F936D}" {
+         Position -187.268 -13.25 -1174.683
+        }
+        ShapePoint "{6ADE6856037BAFD1}" {
+         Position -179.05 -13.281 -1164.649
+        }
+        ShapePoint "{FE4F958E3EF620E9}" {
+         Position -174.169 -13.127 -1136.115
+        }
+        ShapePoint "{28F2A2CE39E50301}" {
+         Position -198.2 -12.56 -1120.15
+        }
+        ShapePoint "{40EA2A7FD4F7CF56}" {
+         Position -199.6 -12.53 -1116.5
+        }
+        ShapePoint "{1651E3F54BF40AD7}" {
+         Position -219.133 -12 -1080.624
+        }
+        ShapePoint "{6ADE6856F436B38D}" {
+         Position -226.805 -12.032 -1074.592
+        }
+        ShapePoint "{D2B50B7EABB84E4E}" {
+         Position -230.286 -11.701 -1043.461
+        }
+        ShapePoint "{6ADE6856F1E1CF7E}" {
+         Position -234.407 -11.517 -1032.915
+        }
+        ShapePoint "{6ADE6856EE29286B}" {
+         Position -232.627 -11.404 -1021.609
+        }
+        ShapePoint "{D158F32B771FAA57}" {
+         Position -201.786 -11.242 -1006.961
+        }
+        ShapePoint "{6ADE6856E84DF25A}" {
+         Position -189.479 -11.239 -1005.809
+        }
+        ShapePoint "{8BF76B1AE59C9038}" {
+         Position -179.729 -10.857 -998.303
+        }
+        ShapePoint "{AA8A7808F16E6066}" {
+         Position -166.827 -10.438 -967.67
+        }
+        ShapePoint "{05F694C947703946}" {
+         Position -174.583 -10.219 -926.321
+        }
+        ShapePoint "{6ADE685426B41AFF}" {
+         Position -162.169 -9.583 -904.59
+        }
+        ShapePoint "{7AE98B132B22F5BD}" {
+         Position -162.084 -9.344 -887.369
+        }
+        ShapePoint "{6ADE685425DA0B61}" {
+         Position -168.763 -9.451 -876.57
+        }
+        ShapePoint "{6ADE685420DDC681}" {
+         Position -186.692 -9.594 -864.002
+        }
+        ShapePoint "{5EBD66A5BEE2154E}" {
+         Position -193.508 -9.553 -826.317
+        }
+        ShapePoint "{6ADE6854FD025D31}" {
+         Position -184.754 -9.687 -812.047
+        }
+        ShapePoint "{4112EF6DD57BC1DC}" {
+         Position -152.273 -8.632 -804.175
+        }
+        ShapePoint "{36FFDCC9788DD571}" {
+         Position -100.786 -6.815 -811.461
+        }
+        ShapePoint "{6ADE6854F18E9DFE}" {
+         Position -19.903 -3.644 -873.096
+        }
+        ShapePoint "{E747C95574BED41F}" {
+         Position 30.727 -0.598 -912.87
+        }
+        ShapePoint "{6ADE6854EB4FD870}" {
+         Position 87.57 0.209 -920.613
+        }
+        ShapePoint "{6ADE6854E752E669}" {
+         Position 179.99 0.712 -919.435
+        }
+        ShapePoint "{6ADE6854E3C974BD}" {
+         Position 192.145 0.804 -913.406
+        }
+        ShapePoint "{6ADE6854E17C8C8C}" {
+         Position 177.261 -0.321 -861.441
+        }
+        ShapePoint "{DDA03AB2FD4894BC}" {
+         Position 200.34 1.391 -696.473
+        }
+        ShapePoint "{A26945FBC1F28989}" {
+         Position 224.714 0.813 -700.461
+        }
+        ShapePoint "{2584AA7ADBD20C32}" {
+         Position 267.687 -0.211 -705.886
+        }
+        ShapePoint "{6ADE6854D1F1DF4F}" {
+         Position 271.092 0.073 -677.231
+        }
+        ShapePoint "{6ADE6854CE554E98}" {
+         Position 249.325 0.495 -678.395
+        }
+        ShapePoint "{7272511272A6ACE5}" {
+         Position 246.247 1.974 -659.357
+        }
+        ShapePoint "{6ADE6854C4D23566}" {
+         Position 245.825 3.242 -641.753
+        }
+        ShapePoint "{6ADE6854C27B8B09}" {
+         Position 218.118 3.753 -632.841
+        }
+        ShapePoint "{2421DC9A7D9426EC}" {
+         Position 226.19 5.43 -580.485
+        }
+        ShapePoint "{981006257BF166CC}" {
+         Position 231.69 6.586 -506.465
+        }
+        ShapePoint "{79F279760F47A1B0}" {
+         Position 219.214 6.429 -375.461
+        }
+        ShapePoint "{7F045BD4DBD9324A}" {
+         Position 171.742 2.077 -229.848
+        }
+        ShapePoint "{6ADE6854B83E8330}" {
+         Position 159.601 -0.282 -35.349
+        }
+        ShapePoint "{0A10032FF697C6B1}" {
+         Position 146.85 -0.219 51.396
+        }
+        ShapePoint "{6ADE6854B24088D3}" {
+         Position 152.09 0.142 65.653
+        }
+        ShapePoint "{6ADE6854B57D9738}" {
+         Position 163.496 0.594 79.767
+        }
+        ShapePoint "{6ADE6854B02769D5}" {
+         Position 168.281 0.562 99.882
+        }
+        ShapePoint "{6ADE6854AB700F2E}" {
+         Position 153.116 0.594 110.921
+        }
+        ShapePoint "{6ADE6854A319FB8C}" {
+         Position 160.021 0.691 163.739
+        }
+        ShapePoint "{508FE55314C072E5}" {
+         Position 185.385 0.594 179.407
+        }
+        ShapePoint "{280ACA0EC1832E40}" {
+         Position 183.885 0.594 264.331
+        }
+        ShapePoint "{8966B28218135FD5}" {
+         Position 146.03 0.594 262.19
+        }
+        ShapePoint "{6AE6600F4B6DAB70}" {
+         Position 129.472 0.594 262.184
+        }
+        ShapePoint "{6AE6600F4D184D93}" {
+         Position 110.03 0.594 189.57
+        }
+        ShapePoint "{6AE6600F4E1E285E}" {
+         Position 72.059 0.5 187.472
+        }
+        ShapePoint "{32519C2F6A83B47D}" {
+         Position 81.816 0.594 274.982
+        }
+        ShapePoint "{3B5EA8B972D25411}" {
+         Position 91.796 0.594 322.409
+        }
+        ShapePoint "{A93498E7D5ADAEE5}" {
+         Position 178.299 0.343 321.882
+        }
+        ShapePoint "{93C28162F3D2807D}" {
+         Position 176.271 0.312 410.202
+        }
+        ShapePoint "{6ADE68577ECA61F9}" {
+         Position 180.083 0.345 430.432
+        }
+        ShapePoint "{9B76F13FE12642A7}" {
+         Position 138.38 0.594 432.268
+        }
+        ShapePoint "{6B042BD5D1718475}" {
+         Position 127.929 0.594 385.571
+        }
+        ShapePoint "{6B042BD5D05C23BF}" {
+         Position 80.241 0.421 385.236
+        }
+        ShapePoint "{DAC4517DFE8FD654}" {
+         Position 79.275 -0.754 428.546
+        }
+        ShapePoint "{6ADE68577BC5DFDE}" {
+         Position 74.741 -2.934 483.743
+        }
+        ShapePoint "{6ADE6857789135DB}" {
+         Position 7.595 -4.623 498.624
+        }
+        ShapePoint "{5AB66D8B5211C0A9}" {
+         Position 13.214 -4.831 528.039
+        }
+        ShapePoint "{5935E525DB972CD4}" {
+         Position 4.214 -5.731 669.039
+        }
+        ShapePoint "{09222877A480871F}" {
+         Position 4.318 -5.781 676.79
+        }
+       }
+      }
+      MS_RaceNavigationGroupEntity TheFastAndTheTyrannous_AINavigation : "{4E0D9763A5F74099}Prefabs/Authoring/MS_RaceNavigationGroup.et" {
+       {
+        $grp MS_RaceNavigationEntity : "{40E88F3ED7D54CB8}Prefabs/Authoring/MS_RaceNavigation.et" {
+         TheFastAndTheTyrannous_AI01 {
+          coords -1.07 -0.128 -259.915
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 77
+         }
+         TheFastAndTheTyrannous_AI02 {
+          coords 73.728 -0.156 -332.936
+          m_eNavigation DIRECT
+          m_fOverlap 15
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 77
+         }
+         TheFastAndTheTyrannous_AI03 {
+          coords 76.235 -0.156 -467.034
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 66
+         }
+         TheFastAndTheTyrannous_AI04 {
+          coords 35.741 -0.156 -482.345
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 44
+         }
+         TheFastAndTheTyrannous_AI05 {
+          coords -3.279 -0.156 -463.23
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 55
+         }
+         TheFastAndTheTyrannous_AI06 {
+          coords -15.121 -0.156 -283.8
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 77
+         }
+         TheFastAndTheTyrannous_AI07 {
+          coords -82.699 -0.168 -416.279
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 25
+         }
+         TheFastAndTheTyrannous_AI09 {
+          coords -127.297 -0.277 -343.883
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 25
+         }
+         TheFastAndTheTyrannous_AI12 {
+          coords -186.351 -3.774 -416.905
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 44
+         }
+         TheFastAndTheTyrannous_AI13 {
+          coords -352.109 -21.601 -590.001
+         }
+         TheFastAndTheTyrannous_AI14 {
+          coords -316.608 -16.94 -766.59
+         }
+         TheFastAndTheTyrannous_AI15 {
+          coords -385.096 -18.926 -842.519
+         }
+         TheFastAndTheTyrannous_AI16 {
+          coords -507.296 -21.697 -881.405
+         }
+         TheFastAndTheTyrannous_AI17 {
+          coords -526.973 -19.53 -919.098
+         }
+         TheFastAndTheTyrannous_AI18 {
+          coords -523.173 -16.9 -939.59
+         }
+         TheFastAndTheTyrannous_AI18_Stairs {
+          coords -332.7 -10.982 -916
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 25
+         }
+         TheFastAndTheTyrannous_AI19 {
+          coords -336.784 -12.65 -884.898
+          m_eNavigation DIRECT
+          m_eDirectControl THROTTLE
+          m_fDirectSpeedKmh 25
+         }
+         TheFastAndTheTyrannous_AI20 {
+          coords -333.227 -14.635 -837.677
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 23
+         }
+         TheFastAndTheTyrannous_AI21 {
+          coords -296.965 -13.996 -848.878
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 18
+         }
+         TheFastAndTheTyrannous_AI22 {
+          coords -231.07 -12.93 -1135.791
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 44
+         }
+         TheFastAndTheTyrannous_AI23 {
+          coords -225.886 -13.2 -1154.109
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 20
+         }
+         TheFastAndTheTyrannous_AI24 {
+          coords -201.013 -13.237 -1170.188
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 25
+         }
+         TheFastAndTheTyrannous_AI25 {
+          coords -180.071 -12.401 -1094.599
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 28
+         }
+         TheFastAndTheTyrannous_AI26 {
+          coords -180.632 -12.23 -1077.988
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 8
+         }
+         TheFastAndTheTyrannous_AI27 {
+          coords -204.101 -12.058 -1073.104
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 18
+         }
+         TheFastAndTheTyrannous_AI28 {
+          coords -224.694 -11.603 -1027.802
+         }
+         TheFastAndTheTyrannous_AI29 {
+          coords -222.875 -11.572 -1022.709
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 28
+         }
+         TheFastAndTheTyrannous_AI30 {
+          coords -185.813 -11.013 -997.477
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 25
+         }
+         TheFastAndTheTyrannous_AI31 {
+          coords -162.09 -9.36 -888.522
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 35
+         }
+         TheFastAndTheTyrannous_AI32 {
+          coords -179.705 -9.726 -831.894
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 22
+         }
+         TheFastAndTheTyrannous_AI33 {
+          coords 94.901 -0.373 -903.092
+         }
+         TheFastAndTheTyrannous_AI34 {
+          coords 155.878 0.447 -903.369
+         }
+         TheFastAndTheTyrannous_AI35 {
+          coords 209.385 0.944 -728.997
+         }
+         TheFastAndTheTyrannous_AI36 {
+          coords 213.795 1.033 -709.394
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 15
+         }
+         TheFastAndTheTyrannous_AI37 {
+          coords 245.825 3.242 -641.753
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 20
+         }
+         TheFastAndTheTyrannous_AI38 {
+          coords 145.061 0.614 21.902
+         }
+         TheFastAndTheTyrannous_AI39 {
+          coords 152.821 0.594 100.495
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 40
+         }
+         TheFastAndTheTyrannous_AI40 {
+          coords 166.206 0.594 163.999
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 25
+         }
+         TheFastAndTheTyrannous_AI41 {
+          coords 181.187 0.594 179.012
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 20
+         }
+         TheFastAndTheTyrannous_AI42 {
+          coords 175.217 0.594 247.002
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 20
+         }
+         TheFastAndTheTyrannous_AI43 {
+          coords 150.725 0.594 268.029
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 20
+         }
+         TheFastAndTheTyrannous_AI44 {
+          coords 102.72 0.594 294.036
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 30
+         }
+         TheFastAndTheTyrannous_AI45 {
+          coords 81.403 0.425 385.244
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 35
+         }
+         TheFastAndTheTyrannous_AI46 {
+          coords 176.826 0.32 386.051
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 25
+         }
+         TheFastAndTheTyrannous_AI47 {
+          coords 178.039 0.327 419.583
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 20
+         }
+         TheFastAndTheTyrannous_AI48 {
+          coords 139.715 0.586 432.209
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 20
+         }
+         TheFastAndTheTyrannous_AI49 {
+          coords 8.519 -4.657 503.459
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 45
+         }
+         TheFastAndTheTyrannous_End {
+          coords 7.167 -5.621 651.693
+         }
+         TheFastAndTheTyrannous_AI2 {
+          coords -1.558 -0.577 144.632
+          m_eNavigation DIRECT
+          m_fOverlap 30
+         }
+         TheFastAndTheTyrannous_AI3 {
+          coords 128.085 0.594 386.267
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 20
+         }
+        }
+       }
+      }
+      $grp MS_RaceCheckpointEntity : "{EDCE945655CF46F3}Prefabs/Authoring/MS_RaceCheckpoint.et" {
+       TheFastAndTheTyrannous_Finish {
+        coords 3.816 -5.56 642.12
+        m_eType FINISH
+       }
+       TheFastAndTheTyrannous_Checkpoint01 {
+        coords -99.732 -0.336 -412.785
+        angles 0 90.935 0
+        m_iCheckpoint 1
+        m_eType REQUIRED
+        {
+         MP_GroundSpawnAreaEntity TheFastAndTheTyrannous_Checkpoint01Respawn : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
+          coords 40.305 5.624 38.66
+          angles 0 -127.058 0
+          m_bEnabled 1
+          m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:1"
+          m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+          {
+           MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint01RespawnOutline {
+            components {
+             Hierarchy "{5A1C7E2B9D4F6032}" {
+             }
+            }
+            Points {
+             ShapePoint "{5A1C7E2B9D4F6033}" {
+              Position 8 0 -12
+             }
+             ShapePoint "{5A1C7E2B9D4F6034}" {
+              Position 8 0 12
+             }
+             ShapePoint "{5A1C7E2B9D4F6035}" {
+              Position -8 0 12
+             }
+             ShapePoint "{5A1C7E2B9D4F6036}" {
+              Position -8 0 -12
+             }
+            }
+            IsClosed 1
+            LineColor 255 140 0 255
+           }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{5A1C7E2B9D4F6031}" {
+             }
+            }
+            coords 0 0 46.5
+           }
+          }
+         }
+        }
+       }
+       TheFastAndTheTyrannous_Checkpoint02 {
+        coords -444.969 -21.341 -853.805
+        angles 2.647 80.447 -0.445
+        m_iCheckpoint 2
+        {
+         MP_GroundSpawnAreaEntity TheFastAndTheTyrannous_Checkpoint02Respawn : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
+          coords -33.349 -0.316 -12.678
+          angles 3.669 121.837 -2.931
+          m_bEnabled 1
+          m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:2"
+          m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+          {
+           MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint02RespawnOutline {
+            components {
+             Hierarchy "{6ADE68531B8AB422}" {
+             }
+            }
+            coords 3.383 0.079 -14.453
+            angles 1.779 -121.964 2.01
+            Points {
+             ShapePoint "{6ADE68531B8CE1D3}" {
+              Position 3.523 0 3.496
+             }
+             ShapePoint "{6ADE68531B8C9A57}" {
+              Position -2.19 -0.012 -1.673
+             }
+             ShapePoint "{6ADE68531B8C3F94}" {
+              Position 23.881 -0.382 -16.185
+             }
+             ShapePoint "{6ADE68531B8DC15A}" {
+              Position 27.052 0.101 -6.242
+             }
+            }
+            IsClosed 1
+            LineColor 255 140 0 255
+           }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{6ADE68531B8D59FE}" {
+             }
+            }
+            coords -1.256 -1.93 39.237
+            angles 4.425 -121.87 1.57
+           }
+          }
+         }
+        }
+       }
+       TheFastAndTheTyrannous_Checkpoint03 {
+        coords -298.083 -14.149 -842.007
+        angles -0.76 171.865 1.013
+        m_iCheckpoint 3
+        {
+         MP_GroundSpawnAreaEntity TheFastAndTheTyrannous_Checkpoint03Respawn : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
+          coords -45.521 0.322 -16.102
+          angles 2.469 69.388 2.728
+          m_bEnabled 1
+          m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:3"
+          m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+          {
+           MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint03RespawnOutline {
+            components {
+             Hierarchy "{6ADE68531B8AB422}" {
+             }
+            }
+            coords -11.737 -0.971 5.767
+            angles 0.399 -89.198 0.752
+            Points {
+             ShapePoint "{6ADE68531B8CE1D3}" {
+              Position -7.274 0.681 -3.813
+             }
+             ShapePoint "{6ADE68531B8C9A57}" {
+              Position -9.675 1.07 -11.716
+             }
+             ShapePoint "{6ADE68531B8C3F94}" {
+              Position 17.538 -0.143 -21.421
+             }
+             ShapePoint "{6ADE68531B8DC15A}" {
+              Position 19.776 -0.534 -12.995
+             }
+            }
+            IsClosed 1
+            LineColor 255 140 0 255
+           }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{6ADE68531B8D59FE}" {
+             }
+            }
+            coords 1.067 -2.353 48.216
+            angles -2.185 -71.226 3.067
+           }
+          }
+         }
+        }
+       }
+       TheFastAndTheTyrannous_Checkpoint04 {
+        coords -178.217 -13.268 -1157.315
+        angles -1.128 -147.623 0.575
+        m_iCheckpoint 4
+        {
+         MP_GroundSpawnAreaEntity TheFastAndTheTyrannous_Checkpoint04Respawn : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
+          coords 1.042 0.294 46.097
+          angles -2.408 176.614 6.142
+          m_bEnabled 1
+          m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:4"
+          m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+          {
+           MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint04RespawnOutline {
+            components {
+             Hierarchy "{6ADE68531B8AB422}" {
+             }
+            }
+            coords 1.685 -1.085 -12.955
+            angles 9.735 73.242 -1.055
+            Points {
+             ShapePoint "{6ADE68531B8CE1D3}" {
+              Position -11.676 1.29 5.346
+             }
+             ShapePoint "{6ADE68531B8C9A57}" {
+              Position -14.642 1.869 -4.107
+             }
+             ShapePoint "{6ADE68531B8C3F94}" {
+              Position 11.941 2.322 -9.256
+             }
+             ShapePoint "{6ADE68531B8DC15A}" {
+              Position 16.022 1.907 -1.923
+             }
+            }
+            IsClosed 1
+            LineColor 255 140 0 255
+           }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{6ADE68531B8D59FE}" {
+             }
+            }
+            coords -42.833 -9.055 -16.567
+            angles -1.698 165.589 12.005
+           }
+          }
+         }
+        }
+       }
+       TheFastAndTheTyrannous_Checkpoint05 {
+        coords -167.592 -9.253 -821.842
+        angles 0.728 -100.675 13.284
+        m_iCheckpoint 5
+        {
+         MP_GroundSpawnAreaEntity TheFastAndTheTyrannous_Checkpoint05Respawn : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
+          coords 32.054 6.318 26.064
+          angles -12.085 -129.377 12.311
+          m_bEnabled 1
+          m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:5"
+          m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+          {
+           MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint05RespawnOutline {
+            components {
+             Hierarchy "{6ADE68531B8AB422}" {
+             }
+            }
+            coords 1.177 -0.551 -0.249
+            angles 1.558 113.012 3.78
+            Points {
+             ShapePoint "{6ADE68531B8CE1D3}" {
+              Position -3.648 0.697 3.432
+             }
+             ShapePoint "{6ADE68531B8C9A57}" {
+              Position -6.937 0.574 -6.38
+             }
+             ShapePoint "{6ADE68531B8C3F94}" {
+              Position 25.639 0.424 -13.195
+             }
+             ShapePoint "{6ADE68531B8DC15A}" {
+              Position 28.154 0.529 -5.464
+             }
+            }
+            IsClosed 1
+            LineColor 255 140 0 255
+           }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{6ADE68531B8D59FE}" {
+             }
+            }
+            coords -22.846 -4.451 -40.612
+            angles -1.682 126.167 6.267
+           }
+          }
+         }
+        }
+       }
+       TheFastAndTheTyrannous_Checkpoint06 {
+        coords 243.271 2.02 -654.008
+        angles 13.271 176.487 0.938
+        m_iCheckpoint 6
+        {
+         MP_GroundSpawnAreaEntity TheFastAndTheTyrannous_Checkpoint06Respawn : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
+          coords 50.351 8.907 -27.658
+          angles 5.382 -113.684 12.114
+          m_bEnabled 1
+          m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:6"
+          m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+          {
+           MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint06RespawnOutline {
+            components {
+             Hierarchy "{6ADE68531B8AB422}" {
+             }
+            }
+            coords 1.197 -0.561 0.026
+            angles 2.272 96.003 -3.883
+            Points {
+             ShapePoint "{6ADE68531B8CE1D3}" {
+              Position -0.264 0.689 7.419
+             }
+             ShapePoint "{6ADE68531B8C9A57}" {
+              Position -5.072 1.991 -3.34
+             }
+             ShapePoint "{6ADE68531B8C3F94}" {
+              Position 20.362 0.004 -17.662
+             }
+             ShapePoint "{6ADE68531B8DC15A}" {
+              Position 26.495 -1.059 -8.017
+             }
+            }
+            IsClosed 1
+            LineColor 255 140 0 255
+           }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{6ADE68531B8D59FE}" {
+             }
+            }
+            coords -0.885 -0.261 44.02
+            angles 0.778 109.473 -1.022
+           }
+          }
+         }
+        }
+       }
+       TheFastAndTheTyrannous_Checkpoint07 {
+        coords 153.835 0.594 262.632
+        angles 0 -88.296 0
+        m_iCheckpoint 7
+        {
+         MP_GroundSpawnAreaEntity TheFastAndTheTyrannous_Checkpoint07Respawn : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
+          coords 11.091 0 -19.31
+          angles 0 -91.533 0
+          m_bEnabled 1
+          m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:7"
+          m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+          {
+           MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint07RespawnOutline {
+            components {
+             Hierarchy "{6ADE68531B8AB422}" {
+             }
+            }
+            coords -28.817 -0.001 -3.346
+            angles 0 -18.003 0
+            Points {
+             ShapePoint "{6ADE68531B8CE1D3}" {
+              Position 12.876 -0.05 -2.82
+             }
+             ShapePoint "{6ADE68531B8C9A57}" {
+              Position 7.411 0.001 -21.929
+             }
+             ShapePoint "{6ADE68531B8C3F94}" {
+              Position 18.597 0.001 -22.116
+             }
+             ShapePoint "{6ADE68531B8DC15A}" {
+              Position 23.705 0.246 -6.124
+             }
+            }
+            IsClosed 1
+            LineColor 255 140 0 255
+           }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{6ADE68531B8D59FE}" {
+             }
+            }
+            coords -51.835 2.378 -14.962
+            angles -23.277 99.361 -0.047
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+    MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
+     m_rTeamPrefab "{AFA1000000000002}Prefabs/Teams/MS_Team_FreeForAll.et"
+     m_fPlayerRatio 1
+     m_iReplacementBotCount 1
+     m_iBotBackfillLimit 1
+     m_eSpawnMode RANDOM_IN_ARENA
+     m_rMenCharacterPrefab "{808656549CF5359F}Prefabs/Characters/MilSlop/MS_MilSlop_Pistol_Men.et"
+     m_rWomenCharacterPrefab "{BD51D3468FE2B61C}Prefabs/Characters/MilSlop/MS_MilSlop_Pistol_Women.et"
     }
    }
   }
