@@ -1252,12 +1252,15 @@ class AL_AuthoringCompilerTestSuite
 		);
 
 		nodes = MakeValidGraph();
-		nodes[ALPHA_MATCHUP].m_bMatchupValuesValid = false;
+		MS_MatchTimeSpec timeSpec;
+		nodes[ALPHA_MATCHUP].m_bMatchupValuesValid = MS_ScenarioMatchEnvironmentAuthoring.CompilePlaylistTimeOverride(
+			MS_EPlaylistTimeOverride.RANDOM_TIME, "", "7", "19", timeSpec, nodes[ALPHA_MATCHUP].m_sMatchupFailure);
 		state.CheckFailure(
 			nodes,
 			MakeWarmupInputs(),
-			"matchup_invalid:alpha",
-			"a matchup with invalid values fails"
+			"matchup_invalid:" + ALPHA_TDM + ": entry random earliest start \"7\" requires HH:MM (for example 07:00). "
+				+ "entry random latest start \"19\" requires HH:MM (for example 19:00)",
+			"a matchup reports its ID and validation failure"
 		);
 
 		nodes = MakeValidGraph();

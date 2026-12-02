@@ -12,16 +12,16 @@ SCR_SpawnPoint DKM_TestSpawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint
  coords 132 1.2 10
  m_bForcedPosition 1
 }
-SCR_LoadoutManager DKM_TestLoadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
-}
 Vehicle DKM_BoostAndJumpTuning : "{56AEFA1F5FACBC00}Prefabs/Vehicles/Duckmobile/DKM_JumpingDuckmobile.et" {
- coords 132 1 18
  components {
   DKM_DuckmobilePaintComponent "{4AEE7187A4AFFB7A}" {
    m_PaintColor 0.1 0.5 0.9 1
   }
  }
+ coords 132 1 18
 }
 Vehicle DKM_StockDuckmobile : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
  coords 124 1 18
+}
+SCR_LoadoutManager DKM_TestLoadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
 }

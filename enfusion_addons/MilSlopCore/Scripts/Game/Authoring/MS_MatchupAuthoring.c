@@ -432,8 +432,9 @@ class MS_MatchupEntity : GenericEntity
 		);
 	}
 
-	bool IsValid()
+	bool IsValid(out string reason)
 	{
+		reason = "";
 		if ((!m_sMatchupId.IsEmpty()
 				&& !MS_AuthoringContractCompiler.IsValidMatchupId(m_sMatchupId))
 			|| GetModeId().IsEmpty() || GetRulesetId().IsEmpty()
@@ -446,40 +447,24 @@ class MS_MatchupEntity : GenericEntity
 		{
 			return false;
 		}
-		return IsTimeOverrideValid() && IsWeatherOverrideValid();
-	}
-
-	protected bool IsTimeOverrideValid()
-	{
-		if (m_bOverrideTimeScale
-			&& !MS_MatchEnvironmentResolver.IsTimeScaleValid(m_fTimeScale))
-			return false;
-		if (!MS_MatchEnvironmentResolver.IsDateSpecValid(
-			m_eDateOverride, m_iTimeMonth, m_iTimeDay))
-			return false;
-		if (m_eTimeOverride < MS_EPlaylistTimeOverride.INHERIT
-			|| m_eTimeOverride > MS_EPlaylistTimeOverride.RANDOM_TIME)
+		if (m_bOverrideTimeScale && !MS_MatchEnvironmentResolver.IsTimeScaleValid(m_fTimeScale))
 		{
+			reason = string.Format("Time scale %1 must be between 0 and 12", m_fTimeScale);
 			return false;
 		}
-		int hour;
-		int minute;
-		if (m_eTimeOverride == MS_EPlaylistTimeOverride.FIXED_TIME)
-			return MS_MatchEnvironmentResolver.TryParseClockTime(m_sFixedTime, hour, minute);
-		if (m_eTimeOverride == MS_EPlaylistTimeOverride.RANDOM_TIME)
+		if (!MS_MatchEnvironmentResolver.IsDateSpecValid(m_eDateOverride, m_iTimeMonth, m_iTimeDay))
 		{
-			return MS_MatchEnvironmentResolver.TryParseClockTime(m_sRandomEarliestStart, hour, minute)
-				&& MS_MatchEnvironmentResolver.TryParseClockTime(m_sRandomLatestStart, hour, minute);
+			reason = string.Format("Invalid date override %1 (month %2, day %3)", m_eDateOverride, m_iTimeMonth, m_iTimeDay);
+			return false;
 		}
-		return true;
-	}
+		MS_MatchTimeSpec time;
+		if (!MS_ScenarioMatchEnvironmentAuthoring.CompilePlaylistTimeOverride(
+			m_eTimeOverride, m_sFixedTime, m_sRandomEarliestStart, m_sRandomLatestStart, time, reason))
+			return false;
 
-	protected bool IsWeatherOverrideValid()
-	{
-		MS_MatchWeatherSpec spec;
-		string reason;
+		MS_MatchWeatherSpec weather;
 		return MS_ScenarioMatchEnvironmentAuthoring.CompilePlaylistWeatherOverride(
-			m_eWeatherOverride, GetWeatherStateId(), spec, reason, m_aWeatherPeriods, m_aWeatherCandidates);
+			m_eWeatherOverride, GetWeatherStateId(), weather, reason, m_aWeatherPeriods, m_aWeatherCandidates);
 	}
 }
 
@@ -1318,7 +1303,7 @@ class MS_MatchupCompiler
 			node.m_sRulesetId = matchup.GetRulesetId();
 			node.m_iRotationOrder = matchup.GetRotationOrder();
 			node.m_iWarmupAreaId = matchup.GetWarmupAreaId();
-			node.m_bMatchupValuesValid = matchup.IsValid();
+			node.m_bMatchupValuesValid = matchup.IsValid(node.m_sMatchupFailure);
 			node.m_iMinimumTeams = matchup.GetMinimumTeams();
 			node.m_iMaximumTeams = matchup.GetMaximumTeams();
 			node.m_bRulesetRequiresBotConvene =

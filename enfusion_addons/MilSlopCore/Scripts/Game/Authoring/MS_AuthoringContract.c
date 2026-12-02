@@ -44,6 +44,7 @@ class MS_AuthoringContractNode
 	string m_sMatchupId;
 	string m_sRulesetId;
 	bool m_bMatchupValuesValid = true;
+	string m_sMatchupFailure;
 	int m_iMinimumTeams = 1;
 	int m_iMaximumTeams = 256;
 	bool m_bRulesetRequiresBotConvene;
@@ -729,6 +730,8 @@ class MS_AuthoringContractCompiler
 		if (node.m_sRulesetId.IsEmpty() || !node.m_bMatchupValuesValid)
 		{
 			failureReason = string.Format("matchup_invalid:%1", arenaId);
+			if (!node.m_sMatchupFailure.IsEmpty())
+				failureReason = string.Format("matchup_invalid:%1: %2", matchupId, node.m_sMatchupFailure);
 			return false;
 		}
 		// The matchup is the right level for the warm-up selection: it is the
