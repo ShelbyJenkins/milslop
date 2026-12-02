@@ -607,18 +607,6 @@ $grp MS_RemovalEntity : "{7A576725538FE020}Prefabs/Authoring/MS_Removal.et" {
   coords 4926.957 28.598 11868.458
   m_sTarget "{BE70E3BA6C1911A9}Prefabs/Structures/Industrial/Houses/Warehouse_01/Warehouse_01_Workshop.et"
  }
- Remove_TyrannousCheckpoint01Gate {
-  coords 4672.55 27.852 11134.5
-  m_sTarget "{07F043DD6AACCD0B}Prefabs/Structures/Infrastructure/Barriers/BarGate_01/BarGate_01.et"
- }
- Remove_TyrannousCheckpoint01ExitGate {
-  coords 4592.85 24.331 11134.1
-  m_sTarget "{07F043DD6AACCD0B}Prefabs/Structures/Infrastructure/Barriers/BarGate_01/BarGate_01.et"
- }
- Remove_TyrannousCheckpoint04ExitGate {
-  coords 4571 15.406 10429
-  m_sTarget "{5688284820911E1A}Prefabs/Structures/BuildingParts/Doors/DoorSet_MetalWall_01_Gate.et"
- }
  Remove_DuckDownUpperRiverStone {
   coords 8758.84 107.025 2945.46
   m_sTarget "{038844285FEE0D7A}Prefabs/Rocks/Granite/GraniteStone_01.et"
@@ -642,10 +630,6 @@ $grp MS_RemovalEntity : "{7A576725538FE020}Prefabs/Authoring/MS_Removal.et" {
  Remove_DuckDownLowerRiverStone2 {
   coords 9122.5 63.47 2131.22
   m_sTarget "{E3972F6F29774671}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteSurfaceStone_04.et"
- }
- Remove_Mount2MountCliffFence {
-  coords 9958.37 315.434 2272.37
-  m_sTarget "{A67C1F685AA18F67}Prefabs/Structures/Walls/Net/NetFence_04/NetFence_04_4m.et"
  }
  Remove_WoodenFence_04_4m {
   coords 8799.415 100.675 2862.103
