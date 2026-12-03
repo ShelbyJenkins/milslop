@@ -10,6 +10,10 @@ Develop and run tests from the enclosing private checkout. Everon and its
 test project resolve Mil Slop Content, CBM: '79 Catalina, and Modest AI Radio
 Opus from `ArmaAssets` there.
 
+Everon owns the [custom weapons crate](docs/custom-weapons-crate/README.md).
+During warm-up, Tasty Wax applies the player's saved color to the men's
+turtleneck or the women's bomber jacket.
+
 On a fresh worktree, `Prepare-MS_EveronSnapshots.cmd` rebuilds and validates
 the generated arena cache. Refresh after authoring changes and before Play or
 packaging; see [snapshot refresh](../MilSlopCore/docs/systems/arena-content/SNAPSHOT-REFRESH.md).

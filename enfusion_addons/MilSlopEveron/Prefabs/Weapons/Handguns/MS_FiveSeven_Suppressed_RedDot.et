@@ -1,0 +1,23 @@
+GenericEntity : "{57E1A95175818E87}Prefabs/Weapons/Handguns/FiveSeven/Handgun_FN_FiveSeven.et" {
+ ID "2F51013B01A588EE"
+ components {
+  WeaponComponent "{CFBAA4B706BA66E8}" {
+   components {
+    AttachmentSlotComponent "{F4E0EA708E44F473}" {
+     AttachmentSlot InventoryStorageSlot optics {
+      Prefab "{B9E1CDC1EC188DF9}Prefabs/Weapons/Attachments/Optics/ZAMini/Optic_ZAMini.et"
+     }
+    }
+    MuzzleComponent "{50F64C45E7271D47}" {
+     components {
+      AttachmentSlotComponent "{070544AAC5FB99B0}" {
+       AttachmentSlot InventoryStorageSlot Muzzle {
+        Prefab "{D58C03FF08A3870E}Prefabs/Weapons/Attachments/Muzzle/Suppressor_FiveSeven/Suppressor_FiveSeven.et"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

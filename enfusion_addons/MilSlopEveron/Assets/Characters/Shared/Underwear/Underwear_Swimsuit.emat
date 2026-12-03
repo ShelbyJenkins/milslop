@@ -1,0 +1,5 @@
+MatPBRBasic {
+ Refs {
+  "Color" "TW_WarmupGarmentColorComponent.m_vFabricColor"
+ }
+}
