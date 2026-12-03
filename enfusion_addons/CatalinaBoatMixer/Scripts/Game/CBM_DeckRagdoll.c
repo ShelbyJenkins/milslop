@@ -5,7 +5,6 @@
 //! owns the character keep a link: a client cannot move a body it does not own.
 class CBM_DeckRagdoll
 {
-	protected static const int BONES = 11;
 	protected static const string HIPS = "UCS_Buttocks";
 	//! A whole character's body is heavier than any bone's, kg.
 	protected static const float BONE_MAX_MASS = 60;
@@ -30,6 +29,7 @@ class CBM_DeckRagdoll
 	protected static ref array<ref CBM_DeckRagdoll> s_aRagdolls = {};
 
 	protected ChimeraCharacter m_Character;
+	protected int m_iBodies;
 	protected RplComponent m_Replication;
 	protected IEntity m_Ship;
 	protected CBM_FlightDeckComponent m_Deck;
@@ -70,6 +70,7 @@ class CBM_DeckRagdoll
 			return null;
 		CBM_DeckRagdoll ragdoll = new CBM_DeckRagdoll();
 		ragdoll.m_Character = character;
+		ragdoll.m_iBodies = CountBodies(character);
 		ragdoll.m_Replication = replication;
 		ragdoll.m_Ship = ship;
 		ragdoll.m_Deck = deck;
@@ -178,6 +179,35 @@ class CBM_DeckRagdoll
 			return false;
 		DropEnded();
 		return !s_aRagdolls.IsEmpty();
+	}
+
+	//! GetRagdollBone() reads past a ragdoll's last body unchecked, so the bodies are counted from its
+	//! definition: one for each bone.
+	protected static int CountBodies(ChimeraCharacter character)
+	{
+		EntityPrefabData prefab = character.GetPrefabData();
+		BaseContainer component;
+		ResourceName definition;
+		if (prefab && prefab.GetPrefab())
+			component = SCR_BaseContainerTools.FindComponentSource(prefab.GetPrefab().ToEntitySource(), "RagdollCharacter");
+		if (component && component.Get("Definition", definition))
+		{
+			Resource resource = BaseContainerTools.LoadContainer(definition);
+			if (resource && resource.IsValid())
+				return CountBones(resource.GetResource().ToBaseContainer());
+		}
+		Print(string.Format("CBM_DECK event=ragdoll_definition_unreadable character=%1: the ragdoll keeps the engine's behavior", character), LogLevel.WARNING);
+		return 0;
+	}
+
+	protected static int CountBones(BaseContainer bone)
+	{
+		int bones = bone.GetNumChildren();
+		for (int child = 0; child < bone.GetNumChildren(); child++)
+		{
+			bones += CountBones(bone.GetChild(child));
+		}
+		return bones;
 	}
 
 	protected bool IsLimp()
@@ -311,7 +341,7 @@ class CBM_DeckRagdoll
 
 	protected void Feel()
 	{
-		if (m_aBones.Count() >= BONES || m_iFeels >= FEEL_TRIES || m_fAge < m_fNextFeel)
+		if (m_aBones.Count() >= m_iBodies || m_iFeels >= FEEL_TRIES || m_fAge < m_fNextFeel)
 			return;
 		vector hips[4];
 		CharacterAnimationComponent animation = m_Character.GetAnimationComponent();
@@ -321,7 +351,7 @@ class CBM_DeckRagdoll
 		m_iFeels++;
 		m_fNextFeel = m_fAge + FEEL_SECONDS;
 		array<vector> offsets = {};
-		for (int bone = 1; bone < BONES; bone++)
+		for (int bone = 1; bone < m_iBodies; bone++)
 		{
 			vector pose[4];
 			if (animation.GetRagdollBone(bone, pose))
@@ -331,7 +361,7 @@ class CBM_DeckRagdoll
 		CBM_DeckRagdollFeeler.Spawn(m_Character.GetWorld(), hips[3], offsets, m_Ship.GetPhysics().GetVelocity());
 		CBM_DeckRagdollFeeler.Spawn(m_Character.GetWorld(), hips[3], offsets, vector.Zero);
 		if (m_iFeels == FEEL_TRIES)
-			Print(string.Format("CBM_DECK event=ragdoll_bones_missing ship=%1 found=%2 of=%3: the ragdoll keeps the engine's behavior", m_Ship.GetName(), m_aBones.Count(), BONES), LogLevel.WARNING);
+			Print(string.Format("CBM_DECK event=ragdoll_bones_missing ship=%1 found=%2 of=%3: the ragdoll keeps the engine's behavior", m_Ship.GetName(), m_aBones.Count(), m_iBodies), LogLevel.WARNING);
 	}
 
 	protected void Harvest(Physics bone)
@@ -357,7 +387,7 @@ class CBM_DeckRagdoll
 	//! Once, the bones get the velocity the deck has in this machine's physics.
 	protected void Seed()
 	{
-		if (m_bSeeded || m_aBones.IsEmpty() || (m_aBones.Count() < BONES && m_iFeels < SEED_TRIES))
+		if (m_bSeeded || m_aBones.IsEmpty() || (m_aBones.Count() < m_iBodies && m_iFeels < SEED_TRIES))
 			return;
 		m_bSeeded = true;
 		vector mean, centre;
