@@ -77,8 +77,11 @@ frame time, or `unattributed`. Compare steps per frame and physics time per step
 with deck-ragdoll updates, hull motion and low-gravity collider lookups.
 `sim_to_post_ms` includes physics integration and the entity simulation callbacks
 between the two deck hooks. Hull contact counts, the busiest hull and the deepest
-observed contact identify the objects involved. The engine's simulation, render
-and GPU timings can identify a lead on a window average. A peak gets a
+observed contact identify the objects involved. Each `after_<point>_ms` is the
+time from that engine update point to the next point the tracer observes, so
+together they sum to `frame_ms`. The span that ends a frame also covers the
+time between frames, such as waiting for `-maxFPS`. The engine's simulation,
+render and GPU timings can identify a lead on a window average. A peak gets a
 `timed_op` when a logged spawn search or smoke layout occupied at least half of
 that same frame on that peer.
 A round counts at retirement if this PC stayed connected from live play through

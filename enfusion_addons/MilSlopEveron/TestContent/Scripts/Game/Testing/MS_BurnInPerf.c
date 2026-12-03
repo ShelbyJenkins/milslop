@@ -5,6 +5,13 @@ class MS_BurnInFrame
 	int DeckRagdolls, DeckBones, HullTerrain, HullRagdoll, HullCharacter, HullVehicle, HullOther;
 	float SimulationMs, RenderMs, GpuMs;
 	int Profiles;
+	// Time from each observed update point to the next, indexed by the earlier point.
+	ref array<int> SpanMs = {};
+
+	void MS_BurnInFrame()
+	{
+		SpanMs.Resize(WorldSystemPoint.AfterPostSimulation + 1);
+	}
 
 	void Clear()
 	{
@@ -27,6 +34,7 @@ class MS_BurnInFrame
 		RenderMs = 0;
 		GpuMs = 0;
 		Profiles = 0;
+		foreach (int point, int ms : SpanMs) SpanMs[point] = 0;
 	}
 
 	void Add(MS_BurnInFrame frame)
@@ -50,6 +58,7 @@ class MS_BurnInFrame
 		RenderMs += frame.RenderMs;
 		GpuMs += frame.GpuMs;
 		Profiles += frame.Profiles;
+		foreach (int point, int ms : frame.SpanMs) SpanMs[point] = SpanMs[point] + ms;
 	}
 
 	protected string EngineMs(float total)
@@ -67,6 +76,12 @@ class MS_BurnInFrame
 		if (ShipMs >= half) return "ship_motion";
 		if (StepMs >= half) return "physics_substep";
 		if (PhysicsMs >= half) return "physics";
+		int longest;
+		foreach (int point, int ms : SpanMs)
+		{
+			if (ms > SpanMs[longest]) longest = point;
+		}
+		if (SpanMs[longest] >= half) return "after_" + typename.EnumToString(WorldSystemPoint, longest);
 		// Render and GPU work is pipelined. Engine profiler readings can describe an earlier frame.
 		if (window && WallMs >= 1000 && Profiles)
 		{
@@ -88,7 +103,12 @@ class MS_BurnInFrame
 			(StepMs * perFrame).ToString(-1, 2), (DeckMs * perFrame).ToString(-1, 2), (ShipMs * perFrame).ToString(-1, 2), (ColliderMs * perFrame).ToString(-1, 2));
 		string counts = string.Format(" collider_reads=%1 deck_ragdolls=%2 deck_bones=%3 hull_terrain=%4 hull_ragdoll=%5 hull_character=%6 hull_vehicle=%7 hull_other=%8",
 			ColliderReads, (DeckRagdolls * perFrame).ToString(-1, 1), (DeckBones * perFrame).ToString(-1, 1), HullTerrain, HullRagdoll, HullCharacter, HullVehicle, HullOther);
-		return timing + counts + string.Format(" sim_ms=%1 render_ms=%2 gpu_ms=%3", EngineMs(SimulationMs), EngineMs(RenderMs), EngineMs(GpuMs));
+		string spans;
+		foreach (int point, int ms : SpanMs)
+		{
+			if (ms > 0) spans += string.Format(" after_%1_ms=%2", typename.EnumToString(WorldSystemPoint, point), (ms * perFrame).ToString(-1, 2));
+		}
+		return timing + counts + string.Format(" sim_ms=%1 render_ms=%2 gpu_ms=%3", EngineMs(SimulationMs), EngineMs(RenderMs), EngineMs(GpuMs)) + spans;
 	}
 }
 
@@ -109,23 +129,35 @@ class MS_BurnInPerf
 	protected string m_sArena, m_sPair, m_sBusiestHull, m_sDeckHull;
 	protected float m_fContactDistance;
 	protected bool m_bTimingDeck;
+	protected int m_iMarkAt = -1;
+	protected WorldSystemPoint m_eMarkPoint;
 
 	void Point(WorldSystemPoint point)
 	{
+		int now = System.GetTickCount();
+		// The span ending at a frame's first point belongs to the frame being finished.
+		Mark(point, now);
 		switch (point)
 		{
-			case WorldSystemPoint.FrameStartBegin: NextFrame(System.GetTickCount()); break;
-			case WorldSystemPoint.BeforePhysics: m_iPhysicsStart = System.GetTickCount(); break;
+			case WorldSystemPoint.FrameStartBegin: NextFrame(now); break;
+			case WorldSystemPoint.BeforePhysics: m_iPhysicsStart = now; break;
 			case WorldSystemPoint.SimulatePhysics: Frame.Steps++; break;
 			case WorldSystemPoint.PostSimulatePhysics:
-				if (StepStart >= 0) Frame.StepMs += System.GetTickCount(StepStart);
+				if (StepStart >= 0) Frame.StepMs += now - StepStart;
 				StepStart = -1;
 				break;
 			case WorldSystemPoint.AfterPhysics:
-				if (m_iPhysicsStart >= 0) Frame.PhysicsMs += System.GetTickCount(m_iPhysicsStart);
+				if (m_iPhysicsStart >= 0) Frame.PhysicsMs += now - m_iPhysicsStart;
 				m_iPhysicsStart = -1;
 				break;
 		}
+	}
+
+	void Mark(WorldSystemPoint point, int now)
+	{
+		if (m_iMarkAt >= 0) Frame.SpanMs[m_eMarkPoint] = Frame.SpanMs[m_eMarkPoint] + now - m_iMarkAt;
+		m_eMarkPoint = point;
+		m_iMarkAt = now;
 	}
 
 	protected void NextFrame(int now)
@@ -264,6 +296,15 @@ modded class FuelConsumptionSystem
 	protected ref MS_BurnInPerf m_BurnInPerf;
 	protected bool m_bBurnInChecked;
 
+	// Fire damage observes FrameStart, BeforeFixedFrame and PostFrame, which Catalina adds there.
+	override static void InitInfo(WorldSystemInfo outInfo)
+	{
+		super.InitInfo(outInfo);
+		if (!System.IsCLIParam("msBurnInPerf")) return;
+		outInfo.AddPoint(WorldSystemPoint.Frame);
+		outInfo.AddPoint(WorldSystemPoint.AfterPostSimulation);
+	}
+
 	override protected void OnUpdatePoint(WorldUpdatePointArgs args)
 	{
 		if (!m_bBurnInChecked && args.GetPoint() == WorldSystemPoint.FrameStartBegin && GetGame() && GetWorld() == GetGame().GetWorld())
@@ -276,6 +317,8 @@ modded class FuelConsumptionSystem
 			}
 		}
 		if (m_BurnInPerf) m_BurnInPerf.Point(args.GetPoint());
+		// Vanilla would update fuel again at the points added above.
+		if (args.GetPoint() == WorldSystemPoint.Frame || args.GetPoint() == WorldSystemPoint.AfterPostSimulation) return;
 		super.OnUpdatePoint(args);
 	}
 
@@ -297,8 +340,12 @@ modded class FireDamageSystem
 {
 	override protected void OnUpdatePoint(WorldUpdatePointArgs args)
 	{
+		WorldSystemPoint point = args.GetPoint();
+		bool traced = MS_BurnInPerf.Active && GetWorld() == GetGame().GetWorld();
+		if (traced && (point == WorldSystemPoint.FrameStart || point == WorldSystemPoint.BeforeFixedFrame || point == WorldSystemPoint.PostFrame))
+			MS_BurnInPerf.Active.Mark(point, System.GetTickCount());
 		super.OnUpdatePoint(args);
-		if (MS_BurnInPerf.Active && args.GetPoint() == WorldSystemPoint.SimulatePhysics && GetWorld() == GetGame().GetWorld())
+		if (traced && point == WorldSystemPoint.SimulatePhysics)
 			MS_BurnInPerf.Active.StepStart = System.GetTickCount();
 	}
 }
@@ -383,13 +430,16 @@ modded class CBM_ShipMotionComponent
 
 modded class LLG_RagdollBones
 {
-	override protected void ReadColliders()
+	override protected static int CountBodies(ChimeraCharacter character)
 	{
 		int start = -1;
 		if (MS_BurnInPerf.Active) start = System.GetTickCount();
-		super.ReadColliders();
-		if (start < 0) return;
-		MS_BurnInPerf.Active.Frame.ColliderMs += System.GetTickCount(start);
-		MS_BurnInPerf.Active.Frame.ColliderReads++;
+		int bodies = super.CountBodies(character);
+		if (start >= 0)
+		{
+			MS_BurnInPerf.Active.Frame.ColliderMs += System.GetTickCount(start);
+			MS_BurnInPerf.Active.Frame.ColliderReads++;
+		}
+		return bodies;
 	}
 }
