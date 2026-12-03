@@ -14,7 +14,9 @@ clyde, updates clyde's server when its build differs from this PC's, starts the
 server, joins it, and stops both once each matchup has completed Rotations
 times. Use Stop-MS_BurnIn.cmd to end early. Logs and summary.txt stay in the session
 directory under %LOCALAPPDATA%\Mil Slop\burn-in, with server-feed.log: clyde's
-status lines stamped with this PC's clock.
+status lines stamped with this PC's clock, and processes.log: this PC's busy CPU
+cores between polls, its busiest programs' cores with how many of their processes
+used CPU, and the cores of processes that ended in between.
 A client that drops or fails to connect is relaunched, up to MaxClientLaunches times.
 #>
 [CmdletBinding()]
@@ -406,6 +408,47 @@ $outcome = 'FAILED'
 $reason = 'The burn-in was interrupted.'
 $pollMs = 10000
 if ($QuickCheck) { $pollMs = 1000 }
+# Performance data also covers the services whose process times need elevation.
+$processCategory = [Diagnostics.PerformanceCounterCategory]::new('Process')
+$processTimes = @{}
+$processStamp = 0L
+function Write-ProcessLog {
+    $data = $processCategory.ReadCategory()
+    $ids = $data['ID Process']
+    $times = @{}
+    $names = @{}
+    foreach ($instance in $data['% Processor Time'].Values) {
+        if ($instance.InstanceName -eq '_Total') { continue }
+        $id = [int]$ids[$instance.InstanceName].RawValue
+        $times[$id] = $instance.RawValue
+        $names[$id] = $instance.InstanceName -replace '#\d+$'
+    }
+    $stamp = $data['% Processor Time']['Idle'].Sample.TimeStamp100nSec
+    if ($processStamp) {
+        $span = [double]($stamp - $processStamp)
+        # Idle, process 0, holds every logical processor's idle time, so busy also counts processes that have ended.
+        $busy =[Environment]::ProcessorCount - ($times[0] - $processTimes[0]) / $span
+        $ended = $busy
+        $cores = @{}
+        $counts = @{}
+        foreach ($id in $times.Keys) {
+            if (!$id) { continue }
+            $used = $times[$id]
+            # A process that started since the last poll counts whole.
+            if ($processTimes.ContainsKey($id) -and $processTimes[$id] -le $used) { $used -= $processTimes[$id] }
+            if (!$used) { continue }
+            $cores[$names[$id]] += $used / $span
+            $counts[$names[$id]]++
+            $ended -= $used / $span
+        }
+        $busiest = @($cores.GetEnumerator() | Where-Object { $_.Value -ge 0.05 } | Sort-Object Value -Descending | Select-Object -First 12 |
+            ForEach-Object { '{0}[{1}]={2:F2}' -f $_.Key, $counts[$_.Key], $_.Value })
+        [IO.File]::AppendAllText((Join-Path $session 'processes.log'), ('{0} busy={1:F2} ended={2:F2} {3}' -f
+            (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'), $busy, [Math]::Max(0, $ended), ($busiest -join ' ')) + "`r`n")
+    }
+    $script:processTimes = $times
+    $script:processStamp = $stamp
+}
 # Keep an unattended run awake without changing the user's power plan.
 Add-Type 'using System.Runtime.InteropServices; public static class MSBurnInPower { [DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint flags); }'
 $created = $false
@@ -420,6 +463,7 @@ try {
     Write-Stamped "Server starting on ${address}:$port."
     while ($true) {
         [void]$stopSignal.WaitOne($pollMs)
+        Write-ProcessLog
         try {
             $status = Invoke-BurnIn "status $runId $lines"
             if ($connectionFailures) { Write-Stamped "Connection to $ServerHost restored after $connectionFailures failed polls." }
