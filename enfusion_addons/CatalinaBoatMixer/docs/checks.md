@@ -290,8 +290,8 @@ ship with the moving ship striking a stopped vehicle at the same closing speed
 and contact orientation. Include a 12 m/s Catalina impact against Adelaide's side
 in both directions: neither may become harmless because the impulse is divided
 among contact points. Also check a fast tangential pass with a gentle normal bump.
-Exercise the outer hull and attached parts with both the Workshop Motorboat and
-CBM Catalina, and deck walls with a wheeled vehicle.
+Exercise the outer hull and attached parts with the Catalina and a second boat.
+Check the deck walls with a wheeled vehicle.
 An ordinary bump must not destroy the vehicle; a hard impact must retain native
 vehicle and occupant damage. Destruction depends on the target's own collision
 thresholds and hit zones, rather than a boat type or forced destruction rule.
