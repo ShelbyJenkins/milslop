@@ -260,6 +260,20 @@ class RV_GeometryTestSuite
 		RV_ZonePolygon touching = new RV_ZonePolygon();
 		touching.Configure(touchingPoints);
 		state.Check(!touching.IsValid(), "polygon rejects a vertex touching a non-adjacent edge");
+
+		array<vector> strip = {
+			"12893.2568 0 14037.7715", "13038.7217 0 14132.8682", "13038.6719 0 14132.9434",
+			"13038.6230 0 14133.0195", "13038.5742 0 14133.0947", "13038.5244 0 14133.1699",
+			"12893.0596 0 14038.0732", "12893.1094 0 14037.9980", "12893.1582 0 14037.9219",
+			"12893.2070 0 14037.8467"
+		};
+		RV_ZonePolygon narrow = new RV_ZonePolygon();
+		narrow.Configure(strip);
+		vector query = "12992.5205 0 14102.8799";
+		float coldDistance = narrow.CreateSnapshot().SignedDistance(query);
+		narrow.SignedDistance("12992.5264 0 14102.8711");
+		state.Check(narrow.IsValid() && narrow.SignedDistance(query) == coldDistance,
+			"polygon distance across a narrow strip is independent of the previous query");
 	}
 
 	protected static void TestPathCorridor(RV_GeometryTestState state)

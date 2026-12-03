@@ -56,7 +56,6 @@ race's team selects its racing characters. **32 Miles an Hour** uses the
 gun-free pair. The other individual races use the gold Desert Eagle pair. Both
 loadouts carry two M67 frag grenades and the same utility gear.
 
-SHS Fly_Drive-by -Dev supplies the S105's shooting seats.
 `MS_S105ShootingSeats` starts in manual mode. Enable the car's
 `MS_S105ShootingSeatTestComponent` for entry, weapon draw, U, exit/re-entry, every passenger/driver
 transfer, scripted placement and body/camera height checks. Its Run launcher tests

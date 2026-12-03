@@ -636,7 +636,7 @@ class VDEP_EffectiveSpawnRegionQuery
 	int m_iAreaSerial;
 	// Allies standing in the region, counted for the request being solved.
 	int m_iFriendlyCount;
-	// The region's own seeds in the query's interior seeds: [first, end).
+	// The first seed in [first, end) clears both boundaries for this actor.
 	int m_iFirstSeed;
 	int m_iSeedEnd;
 }
@@ -1318,11 +1318,12 @@ class VDEP_TeamSpawnAreaRouter
 				// only; a later snapshot that uncovers it routes it again. A moving
 				// overall area makes both routine, so each change is logged once.
 				vector regionWitness;
+				array<vector> regionSeeds;
 				bool regionAvailable = intersection.IsValid()
 					&& AreasMayOverlap(effectiveOverallArea, region.m_Area)
 					&& intersection.FindTeamSpawnWitness(
 						actorProfile.GetBoundaryClearance(),
-						regionWitness
+						regionWitness, regionSeeds
 					);
 				if (!regionAvailable)
 				{
@@ -1371,20 +1372,13 @@ class VDEP_TeamSpawnAreaRouter
 					intersection.GetQuerySnapshotSerial();
 				query.m_aRegions.Insert(effectiveRegion);
 				effectiveRegionAreas.Insert(intersection);
-				array<vector> regionSeeds = {};
-				region.m_Area.GetInteriorSeeds(regionSeeds);
-				int seedCountBeforeRegion = query.m_aInteriorSeeds.Count();
+				effectiveRegion.m_iFirstSeed = query.m_aInteriorSeeds.Count();
+				query.m_aInteriorSeeds.Insert(regionWitness);
 				foreach (vector regionSeed : regionSeeds)
 				{
-					if (intersection.Contains(regionSeed))
+					if (regionSeed != regionWitness && intersection.Contains(regionSeed))
 						query.m_aInteriorSeeds.Insert(regionSeed);
 				}
-				if (regionSeeds.IsEmpty())
-					intersection.GetInteriorSeeds(query.m_aInteriorSeeds);
-				// A truncated region whose own seeds are covered still gets one.
-				if (query.m_aInteriorSeeds.Count() == seedCountBeforeRegion)
-					query.m_aInteriorSeeds.Insert(regionWitness);
-				effectiveRegion.m_iFirstSeed = seedCountBeforeRegion;
 				effectiveRegion.m_iSeedEnd = query.m_aInteriorSeeds.Count();
 			}
 

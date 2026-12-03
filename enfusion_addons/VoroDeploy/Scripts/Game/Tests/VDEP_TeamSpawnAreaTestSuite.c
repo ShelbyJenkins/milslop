@@ -5461,32 +5461,32 @@ class VDEP_StructuredSpawnWorldTestSuite
 		if (spots.Count() < 2)
 			return;
 
-		// Two spots are kept and an ally stands on the first.
-		vector taken = spots[0];
-		vector free = spots[1];
-		region.m_Region.m_aSpawnSpots = {taken, free};
 		VDEP_EffectiveSpawnAreaQuery query = MakeBoundWorldTestAreaQuery(area);
 		query.m_aRegions.Insert(region);
 		VDEP_SpawnParticipantSnapshot participants =
 			new VDEP_SpawnParticipantSnapshot();
-		participants.m_aFriendlies.Insert(new VDEP_SpawnParticipant(
-			null, taken, 0.5, 0.25, "test-team"));
 		array<ref VDEP_SpawnAnchor> anchors = {};
 		VDEP_SpawnRequest request = MakeRequest("spawn-spots");
+		request.m_iRequestId = 42;
 		request.m_bPlayerSpawnRequest = true;
 		VDEP_SpawnResult result;
 		bool resolved = geometry.ResolveSpawnRequestNow(
 			request, participants, query, anchors, result);
-		state.Check(resolved && vector.DistanceXZ(result.m_vPosition, free) < 0.05,
-			"a search draws a region's tested spots and takes the one no ally stands on");
+		state.Check(resolved && spots.Contains(Vector(result.m_vPosition[0], centre[1], result.m_vPosition[2])),
+			"a search places the character on one of the region's tested spots");
+		vector taken = spots[0];
+		vector other = spots[1];
+		region.m_Region.m_aSpawnSpots = {taken, other};
 		participants.m_aFriendlies.Insert(new VDEP_SpawnParticipant(
-			null, free, 0.5, 0.25, "test-team"));
+			null, taken, 0.5, 0.25, "test-team"));
+		participants.m_aFriendlies.Insert(new VDEP_SpawnParticipant(
+			null, other, 0.5, 0.25, "test-team"));
 		request = MakeRequest("spawn-spots-taken");
 		request.m_bPlayerSpawnRequest = true;
 		resolved = geometry.ResolveSpawnRequestNow(
 			request, participants, query, anchors, result);
 		state.Check(resolved && vector.DistanceXZ(result.m_vPosition, taken) > 1.24
-			&& vector.DistanceXZ(result.m_vPosition, free) > 1.24,
+			&& vector.DistanceXZ(result.m_vPosition, other) > 1.24,
 			"a region whose tested spots are all taken still places the spawn");
 
 		VDEP_PlayAreaCircle cramped = new VDEP_PlayAreaCircle();

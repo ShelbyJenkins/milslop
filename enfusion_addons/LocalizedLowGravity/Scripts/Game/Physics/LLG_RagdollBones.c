@@ -10,7 +10,6 @@
 // its bodies as its character dies or wakes.
 class LLG_RagdollBones
 {
-	static const int BONES = 11;
 	// A whole character's body is heavier than any bone's, kg.
 	protected static const float BONE_MAX_MASS = 60;
 	// A bone's lowest point lies this far below its origin, metres.
@@ -22,6 +21,7 @@ class LLG_RagdollBones
 	protected static ref map<IEntity, ref LLG_RagdollBones> s_mRagdolls = new map<IEntity, ref LLG_RagdollBones>();
 
 	protected ChimeraCharacter m_Character;
+	protected int m_iBodies;
 	protected float m_fAskedAt;
 	protected int m_iFeels;
 	protected float m_fNextFeel;
@@ -48,17 +48,19 @@ class LLG_RagdollBones
 			Prune();
 			ragdoll = new LLG_RagdollBones();
 			ragdoll.m_Character = character;
+			ragdoll.m_iBodies = CountBodies(character);
 			s_mRagdolls.Set(character, ragdoll);
 		}
 		ragdoll.m_fAskedAt = now;
-		if (ragdoll.m_aBones.Count() < BONES)
+		if (ragdoll.m_aBones.Count() < ragdoll.m_iBodies)
 		{
 			ragdoll.Feel(now);
-			// Bones never found keep native gravity once the search gives up.
-			if (ragdoll.m_aBones.IsEmpty() || ragdoll.m_iFeels <= FEEL_TRIES)
+			if (ragdoll.m_iFeels <= FEEL_TRIES)
 				return true;
 		}
-		bones = ragdoll;
+		// Bones never found keep native gravity once the search gives up.
+		if (!ragdoll.m_aBones.IsEmpty())
+			bones = ragdoll;
 		return true;
 	}
 
@@ -118,6 +120,35 @@ class LLG_RagdollBones
 		}
 	}
 
+	// GetRagdollBone() reads past a ragdoll's last body unchecked, so the bodies
+	// are counted from its definition: one for each bone.
+	protected static int CountBodies(ChimeraCharacter character)
+	{
+		EntityPrefabData prefab = character.GetPrefabData();
+		BaseContainer component;
+		ResourceName definition;
+		if (prefab && prefab.GetPrefab())
+			component = SCR_BaseContainerTools.FindComponentSource(prefab.GetPrefab().ToEntitySource(), "RagdollCharacter");
+		if (component && component.Get("Definition", definition))
+		{
+			Resource resource = BaseContainerTools.LoadContainer(definition);
+			if (resource && resource.IsValid())
+				return CountBones(resource.GetResource().ToBaseContainer());
+		}
+		PrintFormat("LLG_RAGDOLL event=definition_unreadable character=%1", character, level: LogLevel.WARNING);
+		return 0;
+	}
+
+	protected static int CountBones(BaseContainer bone)
+	{
+		int bones = bone.GetNumChildren();
+		for (int child = 0; child < bone.GetNumChildren(); child++)
+		{
+			bones += CountBones(bone.GetChild(child));
+		}
+		return bones;
+	}
+
 	protected void Feel(float now)
 	{
 		vector hips[4];
@@ -129,9 +160,9 @@ class LLG_RagdollBones
 		{
 			vector velocity = (hips[3] - m_vHips) * (1000 / (now - m_fHipsAt));
 			if (m_iFeels < FEEL_TRIES)
-				GetGame().GetCallqueue().CallLater(LLG_RagdollFeeler.Spawn, 0, false, m_Character, velocity);
+				GetGame().GetCallqueue().CallLater(LLG_RagdollFeeler.Spawn, 0, false, m_Character, m_iBodies, velocity);
 			else
-				PrintFormat("LLG_RAGDOLL event=bones_missing character=%1 found=%2 of=%3", m_Character, m_aBones.Count(), BONES, level: LogLevel.WARNING);
+				PrintFormat("LLG_RAGDOLL event=bones_missing character=%1 found=%2 of=%3", m_Character, m_aBones.Count(), m_iBodies, level: LogLevel.WARNING);
 			m_iFeels++;
 			m_fNextFeel = now + FEEL_MS;
 		}
@@ -178,7 +209,7 @@ class LLG_RagdollFeeler : GenericEntity
 	}
 
 	// Called by the call queue: a body cannot be spawned within a physics step.
-	static void Spawn(ChimeraCharacter character, vector velocity)
+	static void Spawn(ChimeraCharacter character, int bodies, vector velocity)
 	{
 		vector hips[4];
 		if (!character || character.IsDeleted())
@@ -202,7 +233,7 @@ class LLG_RagdollFeeler : GenericEntity
 		vector place[4];
 		Math3D.MatrixIdentity4(place);
 		physics.AddGeom("d", PhysicsGeom.CreateSphere(RADIUS), place, MATERIAL, EPhysicsLayerDefs.Dynamic);
-		for (int bone = 1; bone < LLG_RagdollBones.BONES; bone++)
+		for (int bone = 1; bone < bodies; bone++)
 		{
 			vector pose[4];
 			if (!animation.GetRagdollBone(bone, pose))

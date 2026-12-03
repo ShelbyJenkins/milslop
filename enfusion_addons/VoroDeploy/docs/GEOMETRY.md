@@ -153,13 +153,11 @@ sampling. After a failed fallback, primary searches resume. This policy never
 claims the primary region is full, caches no failed positions, and retains every
 collision and exclusion check. `WAIT_FOR_CAPACITY` and designated round-start
 regions continue waiting inside their authorized area.
-The fixed steps around the loop must stay cheap on their own: an intersection
-tests its smaller child first so a miss costs the few-vertex team region rather
-than the arena outline, and a polygon's nearest-interior recovery tries
-edge-normal offsets only for the eight edges nearest the query point (then
-walks toward the centre). A candidate build that still exceeds eight times the
-budget logs `VDEP_SPAWN event=slow_candidate_build` naming the area, so a
-regression shows up in the host log rather than as a frame-rate complaint.
+A bound region with an empty candidate pool reuses the point that proved it
+open and samples along the surviving team boundary for alternative placements.
+These candidates use the current area snapshot and the remaining build budget.
+Builds over eight times the budget log `VDEP_SPAWN event=slow_candidate_build`
+with the area name.
 
 #### Tested spots
 
@@ -173,12 +171,10 @@ spots that pass are kept in the region's frame, so a region on a ship carries
 them along. The pass takes 4 ms of each frame beside the spawn worker and
 logs a `VDEP_SPAWN event=region_spots` warning for any region where no spot passed.
 
-A search for a lone character no larger than the stock one draws its generated
-candidates for such a region from the kept spots, and tests only what moves:
-exclusions and other actors. The area checks a tested spot skips while
-the pool is built still run on whichever candidate is chosen (step 6), so a
-moved play area rejects a spot it no longer holds. The region contributes no
-seed or centre.
+A search for a lone stock-sized or smaller character starts with the kept
+spots. A blocked spot makes the search alternate with fresh samples. Each
+candidate must clear the current boundary, exclusions and other actors.
+The selected spot goes through final validation (step 6).
 
 A region not yet tested or left without a spot, a batch, a strip lattice,
 round-start overflow from a pad and a deck availability check all sample as

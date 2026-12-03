@@ -221,10 +221,8 @@ server; this machine is shared. `-bindPort` on the command line is ignored.
 
 ## Not covered
 
-Water. The concept addon had a boat lane on the Motorboat workshop mod's hull,
-and it was dropped rather than make RainbowVeil depend on that mod. The water
-results in the measured record stand as measured there; nothing in this world
-floats.
+The water measurements come from the original boat lane. The current world
+covers land and air.
 
 Peer agreement with a real connected client is the open case: the rule is
 server-authoritative while native vehicle movement is owner-predicted, so a
