@@ -745,8 +745,8 @@ MS_ArenaEntityClosed Pils {
           }
           m_sSpawnVehicleName "CBM_HMASAdelaide1"
          }
-         Pils_KOTH_US_TopDeck {
-          coords 391.234 -5.401 -13.362
+         Pils_KOTH_US_HangarMid {
+          coords 442.063 -11.353 0.251
           angles 0 -0.251 -0
           Points {
            ShapePoint "{6AF775AA4BD2614B}" {
@@ -765,24 +765,25 @@ MS_ArenaEntityClosed Pils {
           m_sSpawnVehicleName "CBM_HMASAdelaide1"
          }
          Pils_KOTH_US_Stern {
-          coords 336.044 -12.169 1.802
+          coords 337.839 -12.169 -1.205
           angles 0 89.748 0
           Points {
            ShapePoint "{6AF775AA4BD39EA2}" {
-            Position -9 0 -5
+            Position -7.5 0 -1.75
            }
            ShapePoint "{6AF775AA4BD330AF}" {
-            Position 9 0 -5
+            Position 7.5 0 -1.75
            }
            ShapePoint "{6AF775AA4BD4CAC4}" {
-            Position 9 0 5
+            Position 7.5 0 1.75
            }
            ShapePoint "{6AF775AA4BD4776A}" {
-            Position -9 0 5
+            Position -7.5 0 1.75
            }
           }
           m_sSpawnVehicleName "CBM_HMASAdelaide1"
           m_fFloorSearchAboveAndBelow 0.5
+          m_eAllowedSpawns PLAYERS_ONLY
          }
         }
        }

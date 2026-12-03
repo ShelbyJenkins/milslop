@@ -783,7 +783,6 @@ MS_ArenaEntityClosed ABC {
          }
          m_sSpawnVehicleName "ABC_USShip"
          m_bExclusive 1
-         m_eAllowedSpawns PLAYERS_ONLY
         }
         ABC_US_HangarDeck {
          coords 1065.31 11.35 4799.49
@@ -805,51 +804,50 @@ MS_ArenaEntityClosed ABC {
          m_sSpawnVehicleName "ABC_USShip"
          m_iPriority 5
          m_bExclusive 1
-         m_eAllowedSpawns PLAYERS_ONLY
         }
         ABC_US_TopDeck {
          coords 1094.1 16.8 4919.8
          angles 0 104.136 0
          Points {
           ShapePoint "{885E58CA6552462B}" {
-           Position -2.65 0 -1.55
+           Position -7.2 0 -1.55
           }
           ShapePoint "{B6AA7E21282195CB}" {
            Position 2.65 0 -1.55
           }
           ShapePoint "{221846A1EBB13B32}" {
-           Position 2.65 0 1.55
+           Position 2.65 0 5.4
           }
           ShapePoint "{5CAA9B8CD72FAF9F}" {
-           Position -2.65 0 1.55
+           Position -7.2 0 5.4
           }
          }
          m_sSpawnVehicleName "ABC_USShip"
          m_iPriority 10
          m_bExclusive 1
-         m_eAllowedSpawns PLAYERS_ONLY
         }
         ABC_US_Stern {
-         coords 1122.5 10.032 4969.49
+         coords 1119.147 10.032 4968.518
          angles 0 -165.865 0
          Points {
           ShapePoint "{60E0BB4B9F998405}" {
-           Position -9 0 -5
+           Position -7.5 0 -1.75
           }
           ShapePoint "{4349195E958933EB}" {
-           Position 9 0 -5
+           Position 7.5 0 -1.75
           }
           ShapePoint "{E180DC4FF273143F}" {
-           Position 9 0 5
+           Position 7.5 0 1.75
           }
           ShapePoint "{D05DE0DBFFA4C5FE}" {
-           Position -9 0 5
+           Position -7.5 0 1.75
           }
          }
          m_sSpawnVehicleName "ABC_USShip"
          m_fFloorSearchAboveAndBelow 0.5
          m_iPriority 5
          m_bExclusive 1
+         m_eAllowedSpawns PLAYERS_ONLY
         }
        }
       }
@@ -881,7 +879,6 @@ MS_ArenaEntityClosed ABC {
          }
          m_sSpawnVehicleName "ABC_USSRShip"
          m_bExclusive 1
-         m_eAllowedSpawns PLAYERS_ONLY
         }
         ABC_USSR_HangarDeck {
          coords -1663.97 11.35 4459.66
@@ -903,51 +900,50 @@ MS_ArenaEntityClosed ABC {
          m_sSpawnVehicleName "ABC_USSRShip"
          m_iPriority 5
          m_bExclusive 1
-         m_eAllowedSpawns PLAYERS_ONLY
         }
         ABC_USSR_TopDeck {
          coords -1711.1 16.8 4575.61
          angles 0 68.508 0
          Points {
           ShapePoint "{00AE5116D2B33AB3}" {
-           Position -2.65 0 -1.55
+           Position -7.2 0 -1.55
           }
           ShapePoint "{9E42042A872ACC73}" {
            Position 2.65 0 -1.55
           }
           ShapePoint "{49FF1E736B32D1B0}" {
-           Position 2.65 0 1.55
+           Position 2.65 0 5.4
           }
           ShapePoint "{6172FDCAB45BADBB}" {
-           Position -2.65 0 1.55
+           Position -7.2 0 5.4
           }
          }
          m_sSpawnVehicleName "ABC_USSRShip"
          m_iPriority 10
          m_bExclusive 1
-         m_eAllowedSpawns PLAYERS_ONLY
         }
         ABC_USSR_Stern {
-         coords -1716.96 10.032 4632.53
+         coords -1719.122 10.032 4629.806
          angles 0 158.508 0
          Points {
           ShapePoint "{695D5515D605A615}" {
-           Position -9 0 -5
+           Position -7.5 0 -1.75
           }
           ShapePoint "{70D78FDE345E6F13}" {
-           Position 9 0 -5
+           Position 7.5 0 -1.75
           }
           ShapePoint "{38D3CA3E9DC13BB1}" {
-           Position 9 0 5
+           Position 7.5 0 1.75
           }
           ShapePoint "{63075BB4E627468D}" {
-           Position -9 0 5
+           Position -7.5 0 1.75
           }
          }
          m_sSpawnVehicleName "ABC_USSRShip"
          m_fFloorSearchAboveAndBelow 0.5
          m_iPriority 5
          m_bExclusive 1
+         m_eAllowedSpawns PLAYERS_ONLY
         }
        }
       }

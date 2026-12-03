@@ -1006,7 +1006,6 @@ MS_ArenaEntityClosed Argent {
          }
          m_sSpawnVehicleName "TTDM_Adelaide"
          m_bExclusive 1
-         m_eAllowedSpawns PLAYERS_ONLY
         }
         US_HangarDeck {
          coords 226.181 10.352 177.418
@@ -1027,49 +1026,48 @@ MS_ArenaEntityClosed Argent {
          }
          m_sSpawnVehicleName "TTDM_Adelaide"
          m_bExclusive 1
-         m_eAllowedSpawns PLAYERS_ONLY
         }
         US_TopDeck {
          coords 270.872 15.802 62.066
          angles 0 -110.5 0
          Points {
           ShapePoint "{026B8797DA924566}" {
-           Position -2.65 0 -1.55
+           Position -7.2 0 -1.55
           }
           ShapePoint "{FF61EF2A3CC542FE}" {
            Position 2.65 0 -1.55
           }
           ShapePoint "{A2ACD14A75274AB9}" {
-           Position 2.65 0 1.55
+           Position 2.65 0 5.4
           }
           ShapePoint "{877E27681BC4476A}" {
-           Position -2.65 0 1.55
+           Position -7.2 0 5.4
           }
          }
          m_sSpawnVehicleName "TTDM_Adelaide"
          m_bExclusive 1
-         m_eAllowedSpawns PLAYERS_ONLY
         }
         US_Stern {
-         coords 275.747 9.034 5.04
+         coords 277.953 9.034 7.745
          angles 0 -20.501 0
          Points {
           ShapePoint "{66C737DB5F67FDD0}" {
-           Position -9 0 -5
+           Position -7.5 0 -1.75
           }
           ShapePoint "{9273A03A6DC911D8}" {
-           Position 9 0 -5
+           Position 7.5 0 -1.75
           }
           ShapePoint "{5D262AD87974037F}" {
-           Position 9 0 5
+           Position 7.5 0 1.75
           }
           ShapePoint "{EF1D4832D4F47F54}" {
-           Position -9 0 5
+           Position -7.5 0 1.75
           }
          }
          m_sSpawnVehicleName "TTDM_Adelaide"
          m_fFloorSearchAboveAndBelow 0.5
          m_bExclusive 1
+         m_eAllowedSpawns PLAYERS_ONLY
         }
        }
       }
