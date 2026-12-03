@@ -70,8 +70,27 @@ function Get-DirectoryFingerprint([string]$Directory) {
     return -join ($hash | ForEach-Object { $_.ToString('x2') })
 }
 
+# Ends a call to the server host after two minutes, so a stuck connection cannot keep a run from ending; the
+# slowest call, stop, waits up to 75 s for the server to exit. Sets LASTEXITCODE like a native call.
+function Invoke-Limited([string]$Program, [string[]]$Arguments) {
+    $start = [Diagnostics.ProcessStartInfo]::new($Program, (@($Arguments | ForEach-Object { Quote-Argument $_ }) -join ' '))
+    $start.UseShellExecute = $false
+    $start.RedirectStandardOutput = $true
+    $start.WorkingDirectory = (Get-Location).ProviderPath
+    $process = [Diagnostics.Process]::Start($start)
+    try {
+        $output = $process.StandardOutput.ReadToEndAsync()
+        if (!$process.WaitForExit(120000)) {
+            $process.Kill()
+            throw "'$(Split-Path -Leaf $Program) $($Arguments -join ' ')' did not finish within two minutes."
+        }
+        $global:LASTEXITCODE = $process.ExitCode
+        return @($output.Result -split '\r?\n' | Where-Object { $_ })
+    } finally { $process.Dispose() }
+}
+
 function Invoke-Server([string]$Command) {
-    $output = & $ssh @sshOptions $ServerHost $Command
+    $output = Invoke-Limited $ssh ($sshOptions + $ServerHost + $Command)
     if ($LASTEXITCODE -ne 0) { throw "${ServerHost}: '$Command' failed with exit code $LASTEXITCODE." }
     return @($output)
 }
@@ -410,7 +429,7 @@ try {
             if ($fresh.Count) { [IO.File]::AppendAllText($feed, ($fresh -join "`r`n") + "`r`n") }
         } catch {
             # Retry transient SSH failures before ending the run.
-            if (!$stopSignal.WaitOne(0)) {
+            if (!$stopSignal.WaitOne(0) -and (Get-Date) -le $StopAt) {
                 if (++$connectionFailures -ge 180) { throw }
                 if ($connectionFailures -eq 1) { Write-Stamped "Lost the connection to ${ServerHost}: $($_.Exception.Message)" }
                 continue
@@ -546,7 +565,7 @@ try {
     try { Invoke-BurnIn "stop $runId" | Out-Null } catch { Write-Warning "Stopping the server on $ServerHost failed: $($_.Exception.Message)" }
     try {
         Push-Location -LiteralPath $session
-        try { & $scp @sshOptions -r -q "${ServerHost}:reforger/burnin/runs/$runId" 'server' }
+        try { Invoke-Limited $scp ($sshOptions + @('-r', '-q', "${ServerHost}:reforger/burnin/runs/$runId", 'server')) }
         finally { Pop-Location }
         if ($LASTEXITCODE -ne 0) { throw "scp exited with code $LASTEXITCODE" }
         Invoke-BurnIn "clean $runId" | Out-Null
