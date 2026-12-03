@@ -1490,22 +1490,27 @@ class VDEP_PlayAreaIntersection : VDEP_PlayArea
 	protected static const float TEAM_SPAWN_WITNESS_SPACING = 2.0;
 	protected static const int TEAM_SPAWN_WITNESS_MAX_SAMPLES = 256;
 
-	// Finds a point inside both children with edgeClearance to every edge.
-	// Candidates are the team spawn child's interior seeds, its boundary
-	// samples pulled inside by the clearance, and the overall child's point
-	// nearest the region's centre, which catches an overall area left wholly
-	// inside the region. A boundary sample outside the overall child is
-	// skipped before any projection, so a covered region costs one overall
-	// Contains per sample. Samples are 2 m apart up to 256 of them; a
-	// remainder narrower than the spacing counts as covered.
-	bool FindTeamSpawnWitness(float edgeClearance, out vector witness)
+	void GetTeamSpawnBoundary(notnull array<vector> boundary)
+	{
+		int count = Math.Ceil(Math.PI2 * m_TeamSpawnArea.GetBoundingRadius() / TEAM_SPAWN_WITNESS_SPACING);
+		m_TeamSpawnArea.GetBoundarySamples(Math.Clamp(count, 16, TEAM_SPAWN_WITNESS_MAX_SAMPLES), boundary);
+	}
+
+	bool ProjectTeamBoundarySample(vector sample, float clearance, out vector inside)
+	{
+		return m_OverallArea.Contains(sample)
+			&& m_TeamSpawnArea.FindNearestInterior(sample, clearance, inside)
+			&& Contains(inside) && DistanceToEdge(inside) + 0.001 >= clearance;
+	}
+
+	bool FindTeamSpawnWitness(float edgeClearance, out vector witness, out array<vector> seeds = null)
 	{
 		witness = vector.Zero;
 		if (!IsValid())
 			return false;
 
 		float clearance = Math.Max(edgeClearance, 0);
-		array<vector> seeds = {};
+		seeds = {};
 		m_TeamSpawnArea.GetInteriorSeeds(seeds);
 		foreach (vector seed : seeds)
 		{
@@ -1517,24 +1522,12 @@ class VDEP_PlayAreaIntersection : VDEP_PlayArea
 			}
 		}
 
-		int sampleCount = Math.Ceil(
-			Math.PI2 * m_TeamSpawnArea.GetBoundingRadius()
-				/ TEAM_SPAWN_WITNESS_SPACING
-		);
-		sampleCount = Math.Min(
-			Math.Max(sampleCount, 16),
-			TEAM_SPAWN_WITNESS_MAX_SAMPLES
-		);
 		array<vector> boundary = {};
-		m_TeamSpawnArea.GetBoundarySamples(sampleCount, boundary);
+		GetTeamSpawnBoundary(boundary);
 		foreach (vector sample : boundary)
 		{
-			if (!m_OverallArea.Contains(sample))
-				continue;
 			vector inside;
-			if (m_TeamSpawnArea.FindNearestInterior(sample, clearance, inside)
-				&& Contains(inside)
-				&& DistanceToEdge(inside) + 0.001 >= clearance)
+			if (ProjectTeamBoundarySample(sample, clearance, inside))
 			{
 				witness = inside;
 				return true;

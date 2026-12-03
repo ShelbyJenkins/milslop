@@ -1061,13 +1061,8 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		for (int attempt = 0; attempt < context.m_iGenerationAttemptLimit; attempt++)
 		{
 			int now = System.GetTickCount();
-			if (attempt >= minimumGeneratedAttempts
-				&& now - context.m_iCandidateBuildStartedAtTick
-				>= context.m_iCandidateBuildBudgetMs)
-			{
-				context.m_Result.m_Diagnostics.m_bCandidateBuildBudgetReached = true;
+			if (attempt >= minimumGeneratedAttempts && CandidateBuildBudgetReached(context, now))
 				break;
-			}
 			if (context.m_aCandidates.Count() >= context.m_iCandidateLimit)
 				break;
 			if (topPhase && ((attempt >= minimumGeneratedAttempts
@@ -1159,10 +1154,6 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 			);
 		}
 
-		// Nearest-interior projection is the most expensive recovery path for a
-		// dense outline. A request that already consumed its soft budget retries
-		// from a fresh deterministic sample block on another frame instead of
-		// starting an unbounded projection on this one.
 		if (context.m_aCandidates.IsEmpty()
 			&& !context.m_bStripGrid
 			&& !context.m_Result.m_Diagnostics.m_bCandidateBuildBudgetReached)
@@ -1654,64 +1645,64 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 		VDEP_StructuredSpawnSelectionContext context)
 	{
 		VDEP_EffectiveSpawnAreaQuery query = context.m_AreaQuery;
-		int attempted;
-		foreach (VDEP_EffectiveSpawnRegionQuery region : query.m_aRegions)
+		int regionCount = context.m_aSampleRegions.Count();
+		int limit = Math.Min(regionCount + 1, context.m_iProjectionFallbackLimit);
+		for (int i = 0; i < limit; i++)
 		{
-			if (attempted >= context.m_iProjectionFallbackLimit)
-				return;
-			if (!region || !region.m_Area)
-				continue;
-			attempted++;
-			if (region.m_iFirstSeed < region.m_iSeedEnd)
+			VDEP_PlayArea area = query.m_Area;
+			VDEP_EffectiveSpawnRegionQuery region = null;
+			if (i < regionCount)
 			{
-				AddStructuredWitnessCandidates(context, query.m_aInteriorSeeds[region.m_iFirstSeed]);
+				region = context.m_aSampleRegions[i];
+				area = region.m_Area;
+			}
+			else if (regionCount > 0 && (query.m_Binding || area == context.m_aSampleRegions[0].m_Area))
+			{
+				// The router builds the overall query from these same intersections.
+				return;
+			}
+			if (CandidateBuildBudgetReached(context, System.GetTickCount()))
+				return;
+			VDEP_PlayAreaIntersection intersection = VDEP_PlayAreaIntersection.Cast(area);
+			if (intersection && region && region.m_iFirstSeed < region.m_iSeedEnd)
+			{
+				AddStructuredWitnessCandidates(context, intersection, query.m_aInteriorSeeds[region.m_iFirstSeed]);
 			}
 			else
 			{
 				vector projected;
-				if (region.m_Area.FindNearestInterior(region.m_Area.GetCentre(), context.m_fBoundaryClearance, projected))
+				if (area.FindNearestInterior(area.GetCentre(), context.m_fBoundaryClearance, projected))
 					TryAddStructuredCandidate(context, projected, false, true);
 			}
 			if (!context.m_aCandidates.IsEmpty() || context.m_Result.m_Diagnostics.m_bCandidateBuildBudgetReached)
 				return;
 		}
-
-		// The bound query covers exactly the regions just tried.
-		if (attempted > 0 || context.m_iProjectionFallbackLimit == 0)
-			return;
-		vector projectedOverall;
-		if (query.m_Area.FindNearestInterior(
-			query.m_Area.GetCentre(),
-			context.m_fBoundaryClearance,
-			projectedOverall))
-		{
-			TryAddStructuredCandidate(
-				context,
-				projectedOverall,
-				false,
-				true
-			);
-		}
 	}
 
-	// A clipped region's witness may be occupied or on unsuitable ground.
-	// Look one actor spacing around it while the sampling budget remains.
-	protected void AddStructuredWitnessCandidates(VDEP_StructuredSpawnSelectionContext context, vector witness)
+	protected bool CandidateBuildBudgetReached(VDEP_StructuredSpawnSelectionContext context, int now)
+	{
+		if (now - context.m_iCandidateBuildStartedAtTick < context.m_iCandidateBuildBudgetMs)
+			return false;
+		context.m_Result.m_Diagnostics.m_bCandidateBuildBudgetReached = true;
+		return true;
+	}
+
+	protected void AddStructuredWitnessCandidates(VDEP_StructuredSpawnSelectionContext context,
+		VDEP_PlayAreaIntersection intersection, vector witness)
 	{
 		TryAddStructuredCandidate(context, witness, false, true);
-		VDEP_SpawnActorProfile profile = context.m_Request.m_ActorProfile;
-		float spacing = 2 * (profile.m_fRadius + profile.m_fSeparationTolerance);
-		float rotation = StructuredRadicalInverse(context.m_Request.m_iSelectionAttempt, 2);
-		for (int direction = 0; direction < 8; direction++)
+		array<vector> boundary = {};
+		intersection.GetTeamSpawnBoundary(boundary);
+		int count = boundary.Count();
+		int start = count * StructuredRadicalInverse(context.m_Request.m_iSelectionAttempt, 2);
+		for (int i = 0; i < count; i++)
 		{
-			if (System.GetTickCount() - context.m_iCandidateBuildStartedAtTick >= context.m_iCandidateBuildBudgetMs)
-			{
-				context.m_Result.m_Diagnostics.m_bCandidateBuildBudgetReached = true;
+			if (CandidateBuildBudgetReached(context, System.GetTickCount()))
 				return;
-			}
-			float angle = (direction + rotation) * Math.PI2 / 8;
-			vector point = witness + Vector(Math.Cos(angle), 0, Math.Sin(angle)) * spacing;
-			if (TryAddStructuredCandidate(context, point, false, true) && context.m_aCandidates.Count() >= 2)
+			vector point;
+			if (intersection.ProjectTeamBoundarySample(boundary[(start + i) % count], context.m_fBoundaryClearance, point)
+				&& point != witness && TryAddStructuredCandidate(context, point, false, true)
+				&& context.m_aCandidates.Count() >= 2)
 				return;
 		}
 	}

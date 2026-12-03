@@ -131,10 +131,9 @@ real world:
   try;
 - stacked regions keeping their own floors, with an empty one whose spots all
   fail leaving the fuller one a check;
-- a region's spot pass stopping at its deadline and resuming, a search drawing
-  the tested spots and taking the one no ally stands on, a spawn still placed
-  once every tested spot is taken, and a region no character fits in keeping
-  none;
+- spot sampling resuming after its deadline, placement on a tested spot,
+  live placement when all kept spots are occupied, and an empty spot list
+  for a region too small for the character;
 - a named, transformed polyline overall-area override; and
 - pending replacement preserving its request handle and queue position;
 - generic fairness/FIFO, plus round-robin named-team and shared teamless

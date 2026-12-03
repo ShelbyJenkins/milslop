@@ -230,6 +230,10 @@ class VDEP_PlayAreaPolygon : VDEP_PlayArea
 			}
 		}
 
+		// Edge distance grows by at most the distance moved. At a tied corner
+		// the two normals can reach different points, so keep comparing them.
+		float minimumTravel = clearance - nearestEdgeDistances[0];
+		bool uniqueEdge = nearestEdgeDistances[1] - nearestEdgeDistances[0] > VDEP_POLYGON_EPSILON;
 		float bestDistance = -1;
 		vector bestCandidate;
 		foreach (int edgeIndex : nearestEdges)
@@ -271,6 +275,11 @@ class VDEP_PlayAreaPolygon : VDEP_PlayArea
 				}
 
 				float distance = vector.DistanceXZ(position, candidate);
+				if (uniqueEdge && distance <= minimumTravel + VDEP_POLYGON_EPSILON)
+				{
+					interior = candidate;
+					return true;
+				}
 				if (bestDistance < 0 || distance < bestDistance)
 				{
 					bestDistance = distance;
