@@ -126,6 +126,10 @@ class RV_ZonePolygon : RV_ZoneShape
 	protected float m_fCachedMinimumZ;
 	protected float m_fCachedMaximumZ;
 	protected ref array<float> m_aCachedEdgeLengths = {};
+	protected ref RV_LoopSegmentIndex m_EdgeGrid;
+	protected ref array<int> m_aNearbyEdges;
+	protected vector m_vEdgeSearchCentre;
+	protected float m_fEdgeSearchRadius;
 
 	void Configure(notnull array<vector> vertices)
 	{
@@ -137,6 +141,8 @@ class RV_ZonePolygon : RV_ZoneShape
 		RemoveSyntheticClosingVertex();
 		m_bCacheReady = false;
 		m_bHasDistance = false;
+		m_EdgeGrid = null;
+		m_aNearbyEdges = null;
 		EnsureCache();
 		m_iSnapshotSerial++;
 	}
@@ -203,12 +209,7 @@ class RV_ZonePolygon : RV_ZoneShape
 		if (m_bHasDistance && position[0] == m_vDistancePosition[0] && position[2] == m_vDistancePosition[2])
 			return m_fSignedDistance;
 
-		float nearestDistance = float.MAX;
-		for (int i = 0; i < m_aVertices.Count(); i++)
-		{
-			float distance = DistanceToSegmentXZ(position, m_aVertices[i], m_aVertices[(i + 1) % m_aVertices.Count()]);
-			nearestDistance = Math.Min(nearestDistance, distance);
-		}
+		float nearestDistance = FindNearestEdgeDistance(position);
 
 		m_vDistancePosition = position;
 		m_bHasDistance = true;
@@ -218,6 +219,44 @@ class RV_ZonePolygon : RV_ZoneShape
 		else if (IsPointInsideXZ(position))
 			m_fSignedDistance = -nearestDistance;
 		return m_fSignedDistance;
+	}
+
+	protected float FindNearestEdgeDistance(vector position)
+	{
+		int count = m_aVertices.Count();
+		float nearest = float.MAX;
+		if (m_EdgeGrid)
+		{
+			// Within one radius of the centre, an edge one radius from the query is at most
+			// two radii from the centre. Keep a third radius for world-space rounding.
+			float extent = 3 * m_fEdgeSearchRadius;
+			bool refresh = !m_bHasDistance
+				|| vector.DistanceSqXZ(position, m_vEdgeSearchCentre) > m_fEdgeSearchRadius * m_fEdgeSearchRadius;
+			if (refresh)
+			{
+				m_vEdgeSearchCentre = position;
+				m_EdgeGrid.CollectSegmentsNearSegment(position, position, extent, m_aNearbyEdges);
+			}
+
+			for (int i = m_aNearbyEdges.Count() - 1; i >= 0; i--)
+			{
+				int edge = m_aNearbyEdges[i];
+				float distance = DistanceToSegmentXZ(position, m_aVertices[edge], m_aVertices[(edge + 1) % count]);
+				if (refresh && distance > extent)
+					m_aNearbyEdges.Remove(i);
+				nearest = Math.Min(nearest, distance);
+			}
+			if (nearest <= m_fEdgeSearchRadius)
+				return nearest;
+		}
+
+		vector start = m_aVertices[count - 1];
+		foreach (vector end : m_aVertices)
+		{
+			nearest = Math.Min(nearest, DistanceToSegmentXZ(position, start, end));
+			start = end;
+		}
+		return nearest;
 	}
 
 	override vector GetCentre()
@@ -506,6 +545,13 @@ class RV_ZonePolygon : RV_ZoneShape
 			}
 		}
 
+		// For short loops, walking the vertices costs less than a grid lookup.
+		if (vertexCount > 8)
+		{
+			m_EdgeGrid = edgeGrid;
+			m_fEdgeSearchRadius = Math.Max(2 * GradientEpsilon(), m_fCachedBoundaryLength / (32 * vertexCount));
+			m_aNearbyEdges = nearbyEdges;
+		}
 		m_bCachedValid = true;
 	}
 

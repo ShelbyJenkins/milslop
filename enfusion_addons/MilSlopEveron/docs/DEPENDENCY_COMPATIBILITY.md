@@ -159,28 +159,10 @@ component can close the captain's seat for the arena; it is open as placed.
 
 Orphan metadata in When pigs fly is checked within its Workshop package.
 
-[SHS Fly_Drive-by -Dev 1.0.37 by Shadow Haven Studios](https://reforger.armaplatform.com/workshop/698B2BDEB6268D21)
-is a dependency under the Shadow Haven Studios EULA. Everon references its files.
-Two unresolved references require an update from its publisher.
-
-- The US inventory catalog adds `{E72EFE053420B079}Prefabs/Weapons/Grenades/Grenade_M67 fire.et`
-  even though the package omits that prefab. The stock M67 has its own catalog
-  entry. Workbench reports `Wrong GUID/name` for `m_sEntityPrefab`, followed by
-  `Failed to open` when Everon tries to load the item.
-- In `anims/workspaces/player/player_main.asi`, `DeploymentPne.Default.AimspaceHigh`
-  points to `{C6AF2A5BF28B0AA4}anims/p_fast_switch_out.anm`. The archive contains
-  the clip, but Workbench reports it as unregistered and logs `Wrong GUID` for
-  `Resource` when loading the player animation set.
-
-To reproduce both errors without Mil Slop, load an `MpTest_Basic` subscene with
-`FactionManager_Editor` and a stock US Rifleman in Workbench 1.9.0.37, with SHS
-as the only add-on. The catalog loads through the faction manager and the
-animation set loads when the rifleman is created.
-
-Workbench 1.9.0.37 also logs `resource not registered` with `Setting null GUID`
-for Suburban 1989's two armor test worlds,
-the SHS clip above, an HMAS Adelaide fittings material and three Physics Rope
-resources. These warnings require corrections in the owning Workshop packages.
+Workbench 1.9.0.37 logs `resource not registered` with `Setting null GUID`
+for Suburban 1989's two armor test worlds, an HMAS Adelaide fittings material
+and three Physics Rope resources. These warnings require corrections in the
+owning Workshop packages.
 The twelve repository-owned warnings cleared when launcher, authoring and
 benchmark inputs moved outside the add-on roots.
 

@@ -11,11 +11,8 @@ entity names, the `VDT_Drag*` wrapper prefabs and the
 `VDT_VehicleDragComponent`, `VDT_LinearFactorComponent`, `VDT_KickComponent`,
 `VDT_StrengthSweepComponent` and `VDT_DragTelemetryComponent` scripts they
 mention were deleted with it; Git history up to that commit still holds them.
-The text is kept as written, so it reads as the record of those runs rather
-than as a description of the current world. The boat lane went with the
-addon: RainbowVeil does not depend on the Motorboat workshop mod that supplied
-the hull, so the fixture carries the car and the helicopter, and the water
-results below stand as measured.
+The water measurements come from the original boat lane. The current fixture
+contains the car and helicopter.
 
 ## Mechanism selection
 
@@ -42,9 +39,8 @@ category by construction:
 That leaves the root rigid body. `Physics` is not a vehicle class and branches on
 nothing. Every vehicle root inherits the same authored body from
 `Vehicle_Base.et:30`, `RigidBody "{51DAA09FECF52BBF}"` — the wheeled, tracked and
-helicopter bases declare none of their own, and the Motorboat mod's hull carries
-the identical component GUID. The boat turns out to be a wheeled car floated and
-pushed by `SCR_VehicleBuoyancyComponent`; the helicopter is the odd one out.
+helicopter bases declare none of their own. The test boat has the same rigid
+body and uses `SCR_VehicleBuoyancyComponent` for flotation and propulsion.
 
 ### Why not mass
 
@@ -241,7 +237,7 @@ and reported strength in the same pass, on three distinct entity IDs:
 | --- | --- | --- |
 | stock M151A2 | `0.5` | `50` |
 | stock UH1H | `0.499949` | `49.9949` |
-| stock Motorboat | `0.500012` | `50.0012` |
+| test boat | `0.500012` | `50.0012` |
 
 This is the direct answer to whether the effect needs components on every
 vehicle: it does not. None of these three prefabs was modified.
@@ -471,8 +467,7 @@ everything else, so anything below 1 there changes effective weight.
 ## VDT-07: water
 
 `VDT_Boat_Control` and `VDT_Boat_DragFull` sit off the southern shore at z=-20,
-clear of the runout plane's footprint. The boat is the Motorboat mod's
-`Motorboat_Base` (`{05AFCA5557AA844F}`).
+clear of the runout plane's footprint.
 
 This is the case that decides whether "one code path for every vehicle" is
 actually true. The boat is a wheeled simulation with a hull floated and pushed
