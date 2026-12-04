@@ -231,10 +231,6 @@ MS_RuntimeRootEntity MS_Runtime : "{AAB5000000000007}Prefabs/Runtime/MS_EveronEn
     AL_BotPopulationComponent "{30D7F78E33B9F384}" {
      m_rWaypointPrefab "{750A8D1695BD6998}Prefabs/AI/Waypoints/AIWaypoint_Move.et"
     }
-    AL_RuntimeConfigComponent "{A1C0F19D4B7E2358}" {
-     m_bLoadProfileConfig 0
-     m_bWriteDefaultConfig 0
-    }
     OPZO_BodyIdentityComponent "{14335B798AF9452F}" {
      UseProfileSettingsOverride 0
     }

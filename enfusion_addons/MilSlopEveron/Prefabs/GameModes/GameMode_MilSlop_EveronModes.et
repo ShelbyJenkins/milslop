@@ -21,9 +21,6 @@ SCR_BaseGameMode : "{3E347D611ABF4B6B}Prefabs/GameModes/GameMode_MilSlop_Survivo
   MS_StandingsLineComponent "{C7511563D8418D2A}" {
   }
   AL_RuntimeConfigComponent "{A1C0F19D4B7E2358}" {
-   m_bLoadProfileConfig 1
-   m_bWriteDefaultConfig 1
-   m_sProfileConfigPath "$profile:AggressiveLoitering/runtime-config.json"
   }
 
   AL_TeamScoreComponent "{A17C9F0B2D4E6F82}" {

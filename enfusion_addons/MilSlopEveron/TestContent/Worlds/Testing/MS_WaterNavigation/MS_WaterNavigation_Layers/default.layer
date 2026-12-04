@@ -610,10 +610,6 @@ MS_RuntimeRootEntity MS_Runtime : "{CF4B5782B55C4619}Prefabs/Runtime/MS_Scenario
  {
   SCR_BaseGameMode MS_GameMode : "{9B1F29B28D808E81}Prefabs/GameModes/GameMode_MilSlop_EveronModes.et" {
    components {
-    AL_RuntimeConfigComponent "{A1C0F19D4B7E2358}" {
-     m_bLoadProfileConfig 0
-     m_bWriteDefaultConfig 0
-    }
     OPZO_BodyIdentityComponent "{14335B798AF9452F}" {
      UseProfileSettingsOverride 0
     }

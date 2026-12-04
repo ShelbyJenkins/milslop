@@ -8,32 +8,21 @@ AL configuration failures stop AL preparation with their original reason.
 
 Concrete worlds author the same policy in Workbench: match rules on each AL
 matchup, and server pacing on the world root under **Mil Slop / Team
-Matches**. Those fields are authoritative while the world root's `Allow Profile
-Override` is disabled, the default for Mil Slop: Everon.
+Matches**.
 
 Configuration precedence is:
 
 1. an explicit `-alRuntimeConfig <alias-path>` process argument;
-2. the server-profile JSON when the world allows profile override;
-3. the world root's server pacing with the selected matchup's rules;
-4. the built-in defaults.
+2. the world root's server pacing with the selected matchup's rules;
+3. the built-in defaults.
 
 ## Configuration file
 
-The default path is:
-
-```text
-$profile:AggressiveLoitering/runtime-config.json
-```
-
-Use `-alRuntimeConfig <alias-path>` to select another file for the process.
-When profile loading is enabled and the default file is absent, AL can write
-the compiled world policy to that path. Everon's default disallows profile
-override, so it does not load or create the profile file unless an explicit
-path is requested. A file named by `-alRuntimeConfig` must exist. An empty
-`-alRuntimeConfig`, a malformed or invalid file, or an invalid world-authored
-policy stops the server at startup; `MS_HOST event=configuration_failed` gives
-the reason.
+`-alRuntimeConfig` names an existing file, such as
+`$profile:AggressiveLoitering/runtime-config.json`. An empty
+`-alRuntimeConfig`, a missing, malformed or invalid file, or an invalid
+world-authored policy stops the server at startup;
+`MS_HOST event=configuration_failed` gives the reason.
 
 Schema version `8` contains AL combat and bot settings only. The Mil Slop world
 root sets warm-up duration. The shared SaltLine component sets assignment

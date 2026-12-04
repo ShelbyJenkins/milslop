@@ -67,9 +67,6 @@ class MS_ScenarioWorldRootEntity : MS_WorldRootEntity
 	[Attribute("1200", UIWidgets.EditBox, "Base native-garbage lifetime assigned to eligible vehicles, in seconds. Reforger may extend it through its proximity and supply safeguards.", "1 604800 1", category: "Mil Slop/Garbage")]
 	protected float m_fVehicleLifetimeSeconds;
 
-	[Attribute("0", UIWidgets.CheckBox, "Let the server-profile JSON replace the team match values authored in this world and on its matchups. An explicit -alRuntimeConfig always does.", category: "Mil Slop/Team Matches")]
-	protected bool m_bAllowProfileOverride;
-
 	[Attribute("3000", UIWidgets.EditBox, "Maximum time an ordinary live-match respawn waits to be batched with later compatible respawns, in milliseconds. Zero still batches peers already queued but never waits for future ones.", "0 30000 100", category: "Mil Slop/Team Matches")]
 	protected int m_iRespawnBatchWindowMs;
 
@@ -81,8 +78,6 @@ class MS_ScenarioWorldRootEntity : MS_WorldRootEntity
 
 	[Attribute("30000", UIWidgets.EditBox, "Interval between bot diagnostic snapshots, in milliseconds.", "1000 120000 1000", category: "Mil Slop/Team Matches")]
 	protected int m_iBotDiagnosticIntervalMs;
-
-	bool AllowsProfileOverride() { return m_bAllowProfileOverride; }
 
 	// Server pacing for team matches. Each matchup's own rules are applied when it is selected.
 	AL_ServerConfig CreateTeamMatchConfiguration()

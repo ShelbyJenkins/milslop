@@ -96,29 +96,17 @@ class AL_ServerConfig : JsonApiStruct
 // the connected-player pool; hard limits are apportioned from the host
 // maximum by largest remainder, so their sum always equals it exactly and no
 // divisibility constraint is imposed on the host maximum.
-[ComponentEditorProps(category: "GameScripted/AggressiveLoitering", description: "Loads and applies Aggressive Loitering's authoritative server-profile configuration.")]
+[ComponentEditorProps(category: "GameScripted/AggressiveLoitering", description: "Loads and applies Aggressive Loitering's authoritative server configuration.")]
 class AL_RuntimeConfigComponentClass : SCR_BaseGameModeComponentClass
 {
 }
 
 class AL_RuntimeConfigComponent : SCR_BaseGameModeComponent
 {
-	static const string DEFAULT_PROFILE_DIRECTORY = "$profile:AggressiveLoitering";
-	static const string DEFAULT_PROFILE_CONFIG_PATH =
-		"$profile:AggressiveLoitering/runtime-config.json";
 	protected static const int AL_MAX_PROFILE_CONFIG_BYTES = 65536;
 	protected static const int AL_STARTUP_APPLY_RETRY_MS = 100;
 	protected static const int AL_STARTUP_APPLY_SLOW_RETRY_MS = 1000;
 	protected static const int AL_STARTUP_APPLY_FAST_ATTEMPTS = 120;
-
-	[Attribute("1", UIWidgets.CheckBox, "Load the Aggressive Loitering server-profile JSON when it exists.", category: "Aggressive Loitering Server Configuration")]
-	protected bool m_bLoadProfileConfig;
-
-	[Attribute("1", UIWidgets.CheckBox, "Write a complete default JSON document on first launch when the standard profile path is absent.", category: "Aggressive Loitering Server Configuration")]
-	protected bool m_bWriteDefaultConfig;
-
-	[Attribute("$profile:AggressiveLoitering/runtime-config.json", UIWidgets.EditBox, "Default server-profile JSON path. -alRuntimeConfig can select another path for this process.", category: "Aggressive Loitering Server Configuration")]
-	protected string m_sProfileConfigPath;
 
 	protected IEntity m_Owner;
 	protected bool m_bIsProxy;
@@ -234,11 +222,6 @@ class AL_RuntimeConfigComponent : SCR_BaseGameModeComponent
 		return m_sConfigSource;
 	}
 
-	string GetResolvedConfigPath()
-	{
-		return m_sResolvedConfigPath;
-	}
-
 	int GetRespawnDelaySeconds()
 	{
 		if (!m_bReady || !m_Config || !m_Config.match)
@@ -346,22 +329,12 @@ class AL_RuntimeConfigComponent : SCR_BaseGameModeComponent
 
 		m_bConfigurationLoaded = true;
 		UseBuiltInDefaults("built-in-defaults");
-		m_sResolvedConfigPath = m_sProfileConfigPath;
-		if (m_sResolvedConfigPath.IsEmpty())
-			m_sResolvedConfigPath = DEFAULT_PROFILE_CONFIG_PATH;
 
-		bool cliConfigRequested;
-		string cliPath;
-		if (System.GetCLIParam("alRuntimeConfig", cliPath))
+		if (System.GetCLIParam("alRuntimeConfig", m_sResolvedConfigPath) && m_sResolvedConfigPath.IsEmpty())
 		{
-			if (cliPath.IsEmpty())
-			{
-				Print("AL_CONFIG event=cli_path_rejected reason=empty_value", LogLevel.ERROR);
-				rejectionReason = "-alRuntimeConfig was given without a path";
-				return false;
-			}
-			cliConfigRequested = true;
-			m_sResolvedConfigPath = cliPath;
+			Print("AL_CONFIG event=cli_path_rejected reason=empty_value", LogLevel.ERROR);
+			rejectionReason = "-alRuntimeConfig was given without a path";
+			return false;
 		}
 
 		// The lifecycle validator is a canonical production-default fixture. It
@@ -377,34 +350,22 @@ class AL_RuntimeConfigComponent : SCR_BaseGameModeComponent
 			return true;
 		}
 
-		if (m_WorldRoot)
+		AL_ServerConfig worldConfiguration = m_WorldRoot.CreateTeamMatchConfiguration();
+		string worldRejectionReason;
+		if (!ValidateConfiguration(worldConfiguration, worldRejectionReason))
 		{
-			AL_ServerConfig worldConfiguration = m_WorldRoot.CreateTeamMatchConfiguration();
-			string worldRejectionReason;
-			if (!ValidateConfiguration(worldConfiguration, worldRejectionReason))
-			{
-				PrintFormat(
-					"AL_CONFIG event=world_rejected reason=%1",
-					worldRejectionReason,
-					level: LogLevel.ERROR
-				);
-				rejectionReason = "AL world configuration is invalid: " + worldRejectionReason;
-				return false;
-			}
-			m_Config = worldConfiguration;
-			m_sConfigSource = "world";
-			m_bTeamPolicyApplied = false;
-			if (!m_WorldRoot.AllowsProfileOverride() && !cliConfigRequested)
-			{
-				PrintFormat(
-					"AL_CONFIG event=loaded source=world id=%1 profileLoading=0",
-					m_Config.configId
-				);
-				return true;
-			}
+			PrintFormat(
+				"AL_CONFIG event=world_rejected reason=%1",
+				worldRejectionReason,
+				level: LogLevel.ERROR
+			);
+			rejectionReason = "AL world configuration is invalid: " + worldRejectionReason;
+			return false;
 		}
+		m_Config = worldConfiguration;
+		m_sConfigSource = "world";
 
-		if (!m_bLoadProfileConfig && !cliConfigRequested)
+		if (m_sResolvedConfigPath.IsEmpty())
 		{
 			PrintFormat(
 				"AL_CONFIG event=loaded source=%1 id=%2 profileLoading=0",
@@ -416,19 +377,8 @@ class AL_RuntimeConfigComponent : SCR_BaseGameModeComponent
 
 		if (!FileIO.FileExists(m_sResolvedConfigPath))
 		{
-			if (cliConfigRequested)
-			{
-				rejectionReason = "-alRuntimeConfig names a file that does not exist: " + m_sResolvedConfigPath;
-				return false;
-			}
-			WriteDefaultConfigurationIfRequested();
-			PrintFormat(
-				"AL_CONFIG event=loaded source=%1 id=%2 path=%3 reason=profile_missing",
-				m_sConfigSource,
-				m_Config.configId,
-				m_sResolvedConfigPath
-			);
-			return true;
+			rejectionReason = "-alRuntimeConfig names a file that does not exist: " + m_sResolvedConfigPath;
+			return false;
 		}
 
 		FileHandle file = FileIO.OpenFile(m_sResolvedConfigPath, FileMode.READ);
@@ -462,33 +412,6 @@ class AL_RuntimeConfigComponent : SCR_BaseGameModeComponent
 			length
 		);
 		return true;
-	}
-
-	protected void WriteDefaultConfigurationIfRequested()
-	{
-		if (!m_bWriteDefaultConfig
-			|| m_sResolvedConfigPath != DEFAULT_PROFILE_CONFIG_PATH
-			|| !m_Config)
-		{
-			return;
-		}
-
-		FileIO.MakeDirectory(DEFAULT_PROFILE_DIRECTORY);
-		if (m_Config.PackToFile(DEFAULT_PROFILE_CONFIG_PATH))
-		{
-			PrintFormat(
-				"AL_CONFIG event=default_written path=%1 id=%2 restartRequiredAfterEdit=1",
-				DEFAULT_PROFILE_CONFIG_PATH,
-				m_Config.configId
-			);
-			return;
-		}
-
-		PrintFormat(
-			"AL_CONFIG event=default_write_failed path=%1",
-			DEFAULT_PROFILE_CONFIG_PATH,
-			level: LogLevel.WARNING
-		);
 	}
 
 	protected bool RejectProfileConfiguration(string reason, out string rejectionReason)
