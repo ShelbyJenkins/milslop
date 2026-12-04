@@ -135,7 +135,11 @@ class MS_TRexComponent : SCR_MeleeComponent
 			AIAgent agent = control.GetControlAIAgent();
 			SCR_AIGroup group;
 			if (agent)
+			{
+				// AI far from every player stops, which would freeze the guard among the guests.
+				agent.SetPermanentLOD(0);
 				group = SCR_AIGroup.Cast(agent.GetParentGroup());
+			}
 			if (group)
 				MS_BotActor.RequestNavigation(group, m_vGuardHome);
 		}

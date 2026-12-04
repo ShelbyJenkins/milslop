@@ -50,12 +50,23 @@ BehaviorTree {
        Name "Repeater"
        EditorPos 320 320
        Nodes {
-        AITaskCharacterAim "Face the bite target" {
-         Name "Face the bite target"
+        DecoratorEntity "Has a bite target" {
+         Name "Has a bite target"
          EditorPos 320 480
+         Nodes {
+          AITaskCharacterAim "Face the bite target" {
+           Name "Face the bite target"
+           EditorPos 320 640
+           InEntity 3
+           Timeout 0.25
+           UseADS 0
+          }
+         }
          InEntity 3
-         Timeout 0.25
-         UseADS 0
+         TEST {
+          DecoratorTestNotNull DecoratorTestNotNull {
+          }
+         }
         }
        }
       }
@@ -100,7 +111,7 @@ BehaviorTree {
   }
   VariableReference aimTarget {
    VariableType 1
-   EditorPos 320 640
+   EditorPos 100 640
   }
  }
 }
