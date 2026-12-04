@@ -12,14 +12,10 @@ FrameWidgetClass "{14CE3AA25E0B47F9}" {
   SizeLayoutWidgetClass "{A17C9F0B2D4E6FAD}" {
    Name "MessageSize"
    Slot FrameWidgetSlot "{A17C9F0B2D4E6FAE}" {
-    Anchor 0.5 0.25 0.5 0.25
+    Anchor 0.5 0.5 0.5 0.5
     Alignment 0.5 0.5
     SizeToContent 1
    }
-   AllowWidthOverride 1
-   WidthOverride 720
-   AllowHeightOverride 1
-   HeightOverride 180
    {
     ScaleWidgetClass "{6A4CC86FE0044179}" {
      Name "MessageScale"
@@ -32,25 +28,57 @@ FrameWidgetClass "{14CE3AA25E0B47F9}" {
       }
      }
      Slot AlignableSlot "{0AA621B22AE5417B}" {
-      HorizontalAlign 3
-      VerticalAlign 3
+      HorizontalAlign 1
+      VerticalAlign 1
      }
      Clipping False
      "Scale Mode" "User defined"
      {
-      TextWidgetClass "{A17C9F0B2D4E6FAF}" {
-       Name "MessageText"
-       Slot AlignableSlot "{A17C9F0B2D4E6FB0}" {
+      OverlayWidgetClass "{5EA39BB31AF69381}" {
+       Name "MessageCard"
+       Slot AlignableSlot "{A03839AB651B8F24}" {
         HorizontalAlign 3
         VerticalAlign 3
        }
-       Text "YOUR TEXT"
-       "Font Size" 60
-       "Horizontal Alignment" Center
-       "Vertical Alignment" Center
-       Color 1 1 1 1
-       FontProperties FontProperties "{A17C9F0B2D4E6FB1}" {
-        Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+       {
+        BlurWidgetClass "{5E969C4B6B4D4AF5}" {
+         Name "MessageBlur"
+         Slot OverlayWidgetSlot "{1115E4A21256B0EA}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         Intensity 0.5
+         Mask "{00EDDE6C731F9337}UI/Textures/Editor/Effects/Effect_Rounding_64x64_Blur.edds"
+        }
+        SmartPanelWidgetClass "{7B8124F3BBF44ECC}" {
+         Name "MessageBackdrop"
+         Slot OverlayWidgetSlot "{D590B86BBF398050}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+         Color 0 0 0 0.38
+         style rounded_6px
+         "no focus" 1
+        }
+        TextWidgetClass "{A17C9F0B2D4E6FAF}" {
+         Name "MessageText"
+         Slot OverlayWidgetSlot "{538731527116EC02}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+          Padding 32 12 32 12
+         }
+         Text "YOUR TEXT"
+         "Font Size" 60
+         "Horizontal Alignment" Center
+         "Vertical Alignment" Center
+         Color 1 1 1 1
+         FontProperties FontProperties "{A17C9F0B2D4E6FB1}" {
+          Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+          ShadowSize 1
+          ShadowColor 0 0 0 1
+          ShadowOffset 2 2
+         }
+        }
        }
       }
      }

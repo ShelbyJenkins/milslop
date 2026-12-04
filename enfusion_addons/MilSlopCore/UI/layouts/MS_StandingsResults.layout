@@ -37,22 +37,51 @@ FrameWidgetClass "{D09A7D5C3E2F4186}" {
        AllowHeightOverride 1
        HeightOverride 60
        {
-        TextWidgetClass "{BD4A31C9666E40B3}" {
-         Name "ResultDetail"
-         Slot AlignableSlot "{BD4A31C9666E40B4}" {
-          HorizontalAlign 3
-          VerticalAlign 3
+        OverlayWidgetClass "{55A7262F124238BB}" {
+         Name "ResultDetailCard"
+         Slot AlignableSlot "{954A16666D2219F1}" {
+          HorizontalAlign 1
+          VerticalAlign 1
          }
-         Text "00:01:23.45"
-         "Font Size" 34
-         "Horizontal Alignment" Center
-         "Vertical Alignment" Center
-         Color 1 1 1 1
-         FontProperties FontProperties "{BD4A31C9666E40B5}" {
-          Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
-          ShadowSize 1
-          ShadowColor 0 0 0 1
-          ShadowOffset 2 2
+         {
+          BlurWidgetClass "{27E0A70D1AA0ED28}" {
+           Name "ResultDetailBlur"
+           Slot OverlayWidgetSlot "{0CE185126430245B}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           Intensity 0.5
+           Mask "{00EDDE6C731F9337}UI/Textures/Editor/Effects/Effect_Rounding_64x64_Blur.edds"
+          }
+          SmartPanelWidgetClass "{6F1C2B8E4A9D3075}" {
+           Name "ResultDetailBackdrop"
+           Slot OverlayWidgetSlot "{3E8A51D7C2F46B19}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           Color 0 0 0 0.38
+           style rounded_6px
+           "no focus" 1
+          }
+          TextWidgetClass "{BD4A31C9666E40B3}" {
+           Name "ResultDetail"
+           Slot OverlayWidgetSlot "{8C47E0A3B95D21F6}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+            Padding 20 6 20 6
+           }
+           Text "00:01:23.45"
+           "Font Size" 34
+           "Horizontal Alignment" Center
+           "Vertical Alignment" Center
+           Color 1 1 1 1
+           FontProperties FontProperties "{BD4A31C9666E40B5}" {
+            Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+            ShadowSize 1
+            ShadowColor 0 0 0 1
+            ShadowOffset 2 2
+           }
+          }
          }
         }
        }

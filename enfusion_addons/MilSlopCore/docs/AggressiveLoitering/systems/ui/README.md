@@ -132,9 +132,10 @@ TeamScore0 ... TeamScore5
 
 Score widgets start hidden in the shared layout; attaching the scoreboard
 enables them for gameplay. Warm-up needs none of their bindings or metadata.
-Results use `MS_ScreenText` and its separate `MS_ScreenText.layout`, at horizontal
-center and 25 percent screen height during `COMPLETE`. Its authored pop scales
-the 60-point text from twice its resting size. A missing required card widget
+Results use `MS_ScreenText` and its separate `MS_ScreenText.layout`, centered on a
+dimmed, blurred panel during `COMPLETE`. Its authored pop grows the panel from
+twice its resting size; the 60-point text keeps its size, since text in a
+ScaleWidget never grows past its font size. A missing required card widget
 logs `MS_UI event=hud_failed reason=missing_required_widget` and removes the
 incomplete tree.
 
