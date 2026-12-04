@@ -12,6 +12,10 @@ MS_ScenarioWorldRootEntity MilSlop {
  m_iWarmupSeconds 90
  m_aWarmupReturnImages {
   "{F0FB36778B4E4B3E}UI/Textures/LoadingScreens/MS_EveronHerald_UI.edds"
+  "{E6BC43A4445FCB43}UI/Textures/LoadingScreens/MS_HikeThePeaks_UI.edds"
+  "{09D2146B913C8100}UI/Textures/LoadingScreens/MS_IleAuxPins_UI.edds"
+  "{5893E87E2DC77533}UI/Textures/LoadingScreens/MS_IsleDArgent_UI.edds"
+  "{039D4FDDC278C439}UI/Textures/LoadingScreens/MS_SaintPierre_UI.edds"
  }
  m_fCorpseLifetimeSeconds 60
  m_fLooseItemLifetimeSeconds 111
