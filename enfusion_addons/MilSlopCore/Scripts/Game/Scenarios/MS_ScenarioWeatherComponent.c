@@ -369,21 +369,21 @@ class MS_ScenarioWeatherComponent : ScriptComponent
 
 	override void EOnFrame(IEntity owner, float timeSlice)
 	{
-		if (Replication.IsClient() || !m_Weather || !m_Weather.GetPeriods())
+		if (Replication.IsClient() || !m_Weather)
+			return;
+		array<ref MS_MatchWeatherPeriod> periods = m_Weather.GetPeriods();
+		if (!periods)
 			return;
 		float elapsed = (owner.GetWorld().GetWorldTime() - m_fStartedAt) / 1000;
-		while (m_iNextPeriod < m_Weather.GetPeriods().Count())
+		while (m_iNextPeriod < periods.Count())
 		{
-			MS_MatchWeatherPeriod period = m_Weather.GetPeriods()[m_iNextPeriod];
+			MS_MatchWeatherPeriod period = periods[m_iNextPeriod];
 			if (elapsed < period.m_iStartSeconds)
 				return;
-			// Catch up to the active period without replaying expired blends.
-			if (period.m_iEndSeconds > 0 && elapsed >= period.m_iEndSeconds)
-			{
-				m_iNextPeriod++;
-				continue;
-			}
 			m_iNextPeriod++;
+			// Catch up to the active period without replaying expired blends.
+			if (m_iNextPeriod < periods.Count() && elapsed >= periods[m_iNextPeriod].m_iStartSeconds)
+				continue;
 			if (!m_Manager || !m_Manager.GetTransitionManager())
 			{
 				PrintFormat("MS_WEATHER event=period_skipped generation=%1 period=%2 reason=weather_manager_unavailable", m_iGeneration, m_iNextPeriod, level: LogLevel.WARNING);

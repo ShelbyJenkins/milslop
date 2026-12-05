@@ -323,7 +323,7 @@ class MS_MatchupEntity : GenericEntity
 	[Attribute("0", UIWidgets.ComboBox, "Match weather for this matchup. Inherit uses the host world's global default.", "", ParamEnumArray.FromEnum(MS_EPlaylistWeatherOverride), category: "Mil Slop/Matchup/Weather")]
 	protected MS_EPlaylistWeatherOverride m_eWeatherOverride;
 
-	[Attribute("{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf", UIWidgets.ResourceNamePicker, "Native weather config for Fixed state, or initial condition through warm-up for Transitions. New custom files require Plugins > Mil Slop Weather > Refresh Weather Catalog, then save. Shared Mil Slop presets are included after the first refresh.", "conf", category: "Mil Slop/Matchup/Weather")]
+	[Attribute("{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf", UIWidgets.ResourceNamePicker, "Weather for Fixed state. In Transitions, this weather holds from warm-up until the first period starts. New custom files require Plugins > Mil Slop Weather > Refresh Weather Catalog, then save. Shared Mil Slop presets are included after the first refresh.", "conf", category: "Mil Slop/Matchup/Weather")]
 	protected ResourceName m_rWeatherConfig;
 
 	[Attribute("", UIWidgets.Object, "Weighted presets for Random state. Drawn once when this matchup is selected and held through warm-up and play.", category: "Mil Slop/Matchup/Weather")]
@@ -334,7 +334,7 @@ class MS_MatchupEntity : GenericEntity
 	protected int m_iWeatherWindDirection;
 	int GetWeatherWindDirection() { return m_iWeatherWindDirection; }
 
-	[Attribute("", UIWidgets.Object, "Ordered, contiguous periods from live match start. Final end is zero (match end).", category: "Mil Slop/Matchup/Weather")]
+	[Attribute("", UIWidgets.Object, "List weather changes by increasing Start Seconds. Each target holds until the next change or match end.", category: "Mil Slop/Matchup/Weather")]
 	protected ref array<ref MS_MatchWeatherPeriod> m_aWeatherPeriods;
 
 	ResourceName GetWeatherConfig() { return m_rWeatherConfig; }

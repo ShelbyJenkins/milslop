@@ -111,11 +111,15 @@ function Set-QuickMatchupTiming([string]$Matchup, [string]$Class, $Settings) {
     $duration = [Math]::Max($duration, @($periods | Where-Object Class -eq 'MS_MatchSeaPeriod').Count)
     foreach ($type in @('MS_MatchWeatherPeriod', 'MS_MatchSeaPeriod')) {
         $timeline = @(Get-InstanceBlocks $Matchup $type)
+        $nextStart = 0
         for ($periodIndex = $timeline.Count - 1; $periodIndex -ge 0; $periodIndex--) {
             $period = $timeline[$periodIndex]
             $start = [int][Math]::Floor($duration * $periodIndex / $timeline.Count)
-            $end = [int][Math]::Floor($duration * ($periodIndex + 1) / $timeline.Count)
-            $periodFields = [ordered]@{ m_iStartSeconds = $start; m_iEndSeconds = $(if ($periodIndex -eq $timeline.Count - 1) { 0 } else { $end }); m_iTransitionSeconds = [int]$Settings.m_iTransitionSeconds }
+            $periodFields = [ordered]@{ m_iStartSeconds = $start; m_iTransitionSeconds = [int]$Settings.m_iTransitionSeconds }
+            if ($type -eq 'MS_MatchSeaPeriod') {
+                $periodFields.m_iEndSeconds = $nextStart
+                $nextStart = $start
+            }
             $Matchup = $Matchup.Remove($period.Start, $period.Text.Length).Insert($period.Start, (Set-BlockFields $period.Text $periodFields))
         }
     }

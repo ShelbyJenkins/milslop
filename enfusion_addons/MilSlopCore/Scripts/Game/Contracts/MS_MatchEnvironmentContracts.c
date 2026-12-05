@@ -246,12 +246,12 @@ class MS_MatchWeatherSpec : JsonApiStruct
 	[Attribute("0", UIWidgets.ComboBox, "How this level selects the match weather.", "", ParamEnumArray.FromEnum(MS_EMatchWeatherBehavior), category: "Mil Slop/Match Environment")]
 	MS_EMatchWeatherBehavior m_eBehavior;
 
-	[Attribute("{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf", UIWidgets.ResourceNamePicker, "Condition for Fixed state, or initial condition held during warm-up for Transitions.", "conf", category: "Mil Slop/Match Environment")]
+	[Attribute("{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf", UIWidgets.ResourceNamePicker, "Weather for Fixed state. In Transitions, this weather holds from warm-up until the first period starts.", "conf", category: "Mil Slop/Match Environment")]
 	ResourceName m_rConfig;
 
 	string m_sStateId;
 
-	[Attribute("", UIWidgets.Object, "Contiguous live-match periods, starting at zero. Final End is zero (match end).", category: "Mil Slop/Match Environment")]
+	[Attribute("", UIWidgets.Object, "List weather changes by increasing Start Seconds. Each target holds until the next change or match end.", category: "Mil Slop/Match Environment")]
 	ref array<ref MS_MatchWeatherPeriod> m_aPeriods;
 
 	[Attribute("", UIWidgets.Object, "Weighted presets drawn once per match for Random state.", category: "Mil Slop/Match Environment")]

@@ -25,103 +25,86 @@ SCR_BaseGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" 
     m_aPeriods {
      MS_MatchWeatherPeriod "{D61D9E97ED414A37}" {
       m_iStartSeconds 0
-      m_iEndSeconds 30
       m_rConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
       m_iTransitionSeconds 0
      }
      MS_MatchWeatherPeriod "{D2A58931AA374127}" {
       m_iStartSeconds 30
-      m_iEndSeconds 60
       m_rConfig "{5CB5FE49BDFE1C49}Configs/Weather/MS_OvercastWithLightRainAndFog.conf"
       m_iTransitionSeconds 10
      }
      MS_MatchWeatherPeriod "{B704926D9297410D}" {
       m_iStartSeconds 60
-      m_iEndSeconds 90
       m_rConfig "{FD587AF8D15B4636}Configs/Weather/MS_VanillaRainy.conf"
       m_iTransitionSeconds 10
      }
      MS_MatchWeatherPeriod "{32B43422BB2445C8}" {
       m_iStartSeconds 90
-      m_iEndSeconds 120
       m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
       m_iTransitionSeconds 10
      }
      MS_MatchWeatherPeriod "{CF064D0B4E434DBB}" {
       m_iStartSeconds 120
-      m_iEndSeconds 150
       m_rConfig "{B381AEDBB19D4658}Configs/Weather/MS_ClearDayFlurries.conf"
       m_iTransitionSeconds 10
      }
      MS_MatchWeatherPeriod "{E45F67C597CF4D58}" {
       m_iStartSeconds 150
-      m_iEndSeconds 180
       m_rConfig "{6A1E9596236C4C38}Configs/Weather/MS_OvercastSnow.conf"
       m_iTransitionSeconds 10
      }
      MS_MatchWeatherPeriod "{9351218946A14F81}" {
       m_iStartSeconds 180
-      m_iEndSeconds 210
       m_rConfig "{C802CD24EBFD409C}Configs/Weather/MS_Blizzard.conf"
       m_iTransitionSeconds 10
      }
      MS_MatchWeatherPeriod "{00BDC990D864406D}" {
       m_iStartSeconds 210
-      m_iEndSeconds 240
       m_rConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
       m_iTransitionSeconds 10
      }
      MS_MatchWeatherPeriod "{4B9046E955D440DD}" {
       m_iStartSeconds 240
-      m_iEndSeconds 270
       m_rConfig "{5CB5FE49BDFE1C49}Configs/Weather/MS_OvercastWithLightRainAndFog.conf"
       m_iTransitionSeconds 10
      }
      MS_MatchWeatherPeriod "{0DB499931BDF44B7}" {
       m_iStartSeconds 270
-      m_iEndSeconds 330
       m_rConfig "{244C47675482BC6E}Configs/Weather/MS_Thunderstorm.conf"
       m_iTransitionSeconds 10
      }
      MS_MatchWeatherPeriod "{039301676DDD4300}" {
       m_iStartSeconds 330
-      m_iEndSeconds 390
       m_rConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
       m_iTransitionSeconds 10
      }
      MS_MatchWeatherPeriod "{C0A85D9454DA4781}" {
       m_iStartSeconds 390
-      m_iEndSeconds 420
       m_rConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
       m_iTransitionSeconds 10
      }
      MS_MatchWeatherPeriod "{4690FC420AB3D48A}" {
       m_iStartSeconds 420
-      m_iEndSeconds 450
       m_rConfig "{8EB4B25522A0E0E5}Configs/Weather/MS_Gale.conf"
       m_iTransitionSeconds 10
      }
      MS_MatchWeatherPeriod "{0E478C7E0D0FF491}" {
       m_iStartSeconds 450
-      m_iEndSeconds 480
       m_rConfig "{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf"
       m_iTransitionSeconds 10
      }
      MS_MatchWeatherPeriod "{720E3E3D6CCE4A26}" {
       m_iStartSeconds 480
-      m_iEndSeconds 510
       m_rConfig "{B4F45051A2424601}Configs/Weather/MS_VanillaCloudy.conf"
       m_iTransitionSeconds 10
      }
      MS_MatchWeatherPeriod "{85FDE36259BC4481}" {
       m_iStartSeconds 510
-      m_iEndSeconds 540
       m_rConfig "{216F4BEB17304212}Configs/Weather/MS_VanillaOvercast.conf"
       m_iTransitionSeconds 10
      }
      MS_MatchWeatherPeriod "{4C36505A64E84364}" {
       m_iStartSeconds 540
-      m_iEndSeconds 0
       m_rConfig "{FD587AF8D15B4636}Configs/Weather/MS_VanillaRainy.conf"
       m_iTransitionSeconds 10
      }

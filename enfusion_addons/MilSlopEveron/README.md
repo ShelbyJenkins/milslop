@@ -470,15 +470,12 @@ Fixed conditions and transition periods select native `WeatherVariant`
 `.conf` files with a resource picker. Each level's
 weather choice inherits independently from its clock and sea choices.
 
-For **Transitions**, select an initial config to hold during warm-up, then author
-contiguous periods starting at live-match second zero. Each rule selects its own
-config, start, exclusive end, and transition duration in real seconds. The last
-end is zero, meaning match end. Transitions must finish inside their periods and
-the matchup's effective duration; gaps, overlaps, and out-of-range rules reject
-host configuration. New periods default to an immediate change, valid at any
-clock speed; set a positive duration when a smooth blend is wanted. After reaching a condition, the native weather manager holds
-it until the next rule. The scheduler cancels future rules on completion or
-teardown; a native blend already in progress can finish after an early abort.
+For **Transitions**, **Weather Config** holds from warm-up until the first
+period starts. List periods by increasing **Start Seconds**, measured from the
+start of live play. Each period reaches its **Config** over **Transition Seconds**
+of real time, then holds it until the next start or match end. A duration of
+zero changes the weather immediately. The scheduler cancels future periods on
+completion or teardown. A blend already in progress can finish after an early abort.
 
 The engine clamps smooth blends to at least `0.167` in-game hours. Mil Slop
 rejects shorter positive durations instead of silently stretching the rule:
