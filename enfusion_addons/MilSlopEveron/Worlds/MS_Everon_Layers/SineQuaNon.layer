@@ -3192,9 +3192,8 @@ MS_ArenaEntityStraight SineQuaNon {
   RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
    components {
     RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_fOuterBounds 77
      m_bSoftContactEnabled 1
-     m_fShoveHorizontalRandomness 0.25
-     m_fShoveVerticalRandomness 0.2
     }
     RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
      m_RGBGroundLine RV_RGBGroundLineSettings "{A92363D828A34F22}" {

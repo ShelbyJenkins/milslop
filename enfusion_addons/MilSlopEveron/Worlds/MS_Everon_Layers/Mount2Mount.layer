@@ -4099,12 +4099,9 @@ MS_ArenaEntityClosed Mount2Mount {
      m_bSoftContactEnabled 1
      m_fGravityStartDistance 9.9
      m_fLiftoffDistance 5
-     m_fApproachGravityScale 0.502
-     m_fGravityEntryFadeDistance 4
      m_fDriftAcceleration 0.76
      m_fLiftHeight 1
      m_fVehicleLiftHeight 1
-     m_fPushMaxFlightSeconds 4
      m_fShoveHorizontalRandomness 0.2
      m_fShoveVerticalRandomness 0.2
      m_fContactDamageFraction 0.001
