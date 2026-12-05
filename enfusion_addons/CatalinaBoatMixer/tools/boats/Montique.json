@@ -32,13 +32,15 @@
     ]
   },
   "water_erase": {
-    "note": "Settings of tools/build_water_erase.py for the enclosed engine space, lower cabin and wheelhouse, in the model's metres: levels and lid are Enfusion y, stations Enfusion z. The model is the live hull's LOD0 and the skin is its outer hull, decks and deckhouse exterior, not the lining or fittings inside. from_centreline finds each ring from the centreline outward, so the tyres hung outside the hull are never met, and steps it in under the side decks to the wheelhouse and trunk walls. The first station, the aft cap, is just inside the wheelhouse's aft wall, so the open aft work deck, which takes water, stays outside; the last is the forward end of the companionway well. The lid is 1.56 m above the 20 t waterline and below the side windows (1.76), the hatch leaves (1.819) and the lower cabin ceiling (1.845): it covers a 39-degree roll at the lower cabin's sides and a 12-degree pitch at its forward end. survey_top is below the lowest porthole (1.558). The openings are the aft door, the windshield and the companionway hatch, which the door, the window panes and the hatch close in game.",
+    "note": "The visual hull and the collision root's painted topsides enclose the engine space, lower cabin and wheelhouse. Centreline rays follow the hull under the side decks and clear the exterior tyres. The aft cap leaves the open work deck outside. The forward cap meets the companionway well. The lid sits 1.56 m above the 20 t waterline, below the side windows, hatch leaves and lower cabin ceiling. It covers 39 degrees of roll at the lower cabin sides and 12 degrees of pitch at the forward end. The survey stops below the lowest porthole. The door, windshield panes and companionway hatch close the listed openings in game.",
     "guid": "ADE1A1DE00006300",
     "common_id": "ADE1A1DE00006301",
     "material": "{ADE1A1DE00000016}Assets/Vehicles/Boats/Core/CBM_WaterErase.emat",
     "mesh": "Montique_LOD0",
+    "collision_mesh": "Montique_Collision_LOD0",
     "output": "Assets/Vehicles/Boats/Montique/Montique_WaterErase.fbx",
     "skin_materials": [
+      "Montique_Paint",
       "Montique_Paint01",
       "Montique_Paint02",
       "Montique_Clan",

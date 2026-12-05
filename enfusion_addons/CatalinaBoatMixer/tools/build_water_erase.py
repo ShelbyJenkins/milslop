@@ -10,8 +10,8 @@ An open cockpit's eraser is lofted from the transom and capped by a flat lid. Fo
 spaces, water_erase.from_centreline finds the side points by rays from the centreline outward
 and steps each ring in under the side decks to the deckhouse walls, aft_cap "station" caps it
 at the first station, and the eraser is also surveyed from above; survey rays through the
-listed openings, closed in game by moving parts, are left out. water_erase.mesh names the
-model's mesh when its FBX holds several, and water_erase.output replaces the default output.
+listed openings, closed in game by moving parts, are left out. water_erase.mesh selects the
+visual mesh. collision_mesh adds a skin mesh from the sibling collision FBX. output overrides the destination.
 
 Export requires the owning add-on open in Workbench with Net API enabled. The default
 output is <visual.model>_WaterErase.fbx beside the visual model. FBX export precedes blend
@@ -612,15 +612,28 @@ def main():
 
     for obj in list(bpy.data.objects):
         bpy.data.objects.remove(obj, do_unlink=True)
-    bpy.ops.import_scene.fbx(filepath=args[1])
-    meshes = [obj for obj in bpy.data.objects if obj.type == "MESH" and obj.name == erase.get("mesh", obj.name)]
-    assert len(meshes) == 1, f"{args[1]} holds {len(meshes)} meshes{' named ' + erase['mesh'] if 'mesh' in erase else ''}, not one"
-    hull = meshes[0]
+    model = pathlib.Path(args[1])
+    sources = [(model, erase.get("mesh"))]
+    if "collision_mesh" in erase:
+        sources.append((model.with_name(config["collision"]["model"] + ".fbx"), erase["collision_mesh"]))
+    hulls = []
+    for path, name in sources:
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.fbx(filepath=str(path))
+        matches = [obj for obj in bpy.data.objects if obj not in before and obj.type == "MESH"
+                   and (name is None or obj.name == name)]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one {name or 'mesh'} in {path}, found {len(matches)}")
+        hulls.append(matches[0])
     for obj in list(bpy.data.objects):
-        if obj is not hull:
+        if obj not in hulls:
             bpy.data.objects.remove(obj, do_unlink=True)
-    hull.select_set(True)
+    for obj in hulls:
+        obj.select_set(True)
+    hull = hulls[0]
     bpy.context.view_layer.objects.active = hull
+    if len(hulls) > 1:
+        bpy.ops.object.join()
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     hull.data.transform(Matrix.Scale(visual.get("scale", 1.0), 4))
     if "lower_materials" in visual:
@@ -656,7 +669,8 @@ def main():
             uv.data[loop].uv = ((co[plane[0]] - skin.low[plane[0]]) / size, (co[plane[1]] - skin.low[plane[1]]) / size)
     resource = erase["material"]
     material = bpy.data.materials.new(f"{pathlib.PurePosixPath(resource.split('}')[1]).stem}_{resource[1:17]}")
-    material.use_nodes = True
+    if not material.node_tree:
+        material.use_nodes = True
     if hasattr(material, "ebt_resource_name"):
         material.ebt_resource_name = resource
         material.ebt_enfusion_shader_type = "MatWaterErase"
