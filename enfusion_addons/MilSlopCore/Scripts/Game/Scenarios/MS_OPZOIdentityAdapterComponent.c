@@ -570,7 +570,7 @@ class MS_OPZOIdentityAdapterComponent : MS_BotIdentityConsumerComponent
 			return Resource.Load(prefab);
 		if (teamKey == "FFA" && modeCharacter && modeCharacter.IsValid()
 			&& modeCharacter.GetResource().GetResourceName() == MS_FFARiflemanKits.PREFAB)
-			return Resource.Load(MS_DeploymentStateComponent.GetInstance().m_RiflemanKits.Resolve("bot:" + botKey));
+			return Resource.Load(MS_DeploymentStateComponent.GetInstance().GetBotRiflemanKit(botKey));
 		return modeCharacter;
 	}
 

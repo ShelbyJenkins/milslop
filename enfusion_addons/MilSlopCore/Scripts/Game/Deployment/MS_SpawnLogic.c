@@ -119,7 +119,7 @@ class MS_SpawnLogic : SCR_AutoSpawnLogic
 		{
 			playerLoadout = null;
 		}
-		if (playerLoadout && !playerLoadout.GetLoadoutResource().IsEmpty())
+		if (HasLoadoutResource(playerLoadout))
 			return true;
 
 		Faction faction = GetGame().GetFactionManager().GetFactionByKey(
@@ -128,8 +128,7 @@ class MS_SpawnLogic : SCR_AutoSpawnLogic
 		SCR_BasePlayerLoadout requestedLoadout;
 		if (faction)
 			requestedLoadout = loadoutManager.GetRandomFactionLoadout(faction);
-		if (!requestedLoadout
-			|| requestedLoadout.GetLoadoutResource().IsEmpty()
+		if (!HasLoadoutResource(requestedLoadout)
 			|| !loadoutComponent.RequestLoadout(requestedLoadout))
 		{
 			return false;
@@ -139,6 +138,14 @@ class MS_SpawnLogic : SCR_AutoSpawnLogic
 		// request. Submit the VoroDeploy request only after the authority reports
 		// that exact loadout as assigned on a subsequent attempt.
 		return false;
+	}
+
+	protected bool HasLoadoutResource(SCR_BasePlayerLoadout loadout)
+	{
+		if (!loadout) return false;
+		if (loadout.Type() == SCR_FactionPlayerLoadout)
+			return !SCR_FactionPlayerLoadout.Cast(loadout).GetDefaultLoadoutResource().IsEmpty();
+		return !loadout.GetLoadoutResource().IsEmpty();
 	}
 
 	void EnterBodylessTransition(string reason)

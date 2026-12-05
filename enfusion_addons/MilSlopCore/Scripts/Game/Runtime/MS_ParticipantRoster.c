@@ -57,7 +57,6 @@ class MS_ParticipantRoster
 		participant.m_iPlayerId = 0;
 		participant.m_sBotKey = botKey;
 		FindLife(actor).m_Participant = participant;
-		m_Participants.Remove("bot:" + botKey);
 		return participant;
 	}
 
@@ -68,7 +67,6 @@ class MS_ParticipantRoster
 		if (!m_Participants.Find("bot:" + botKey, bot) || bot.m_Actor != actor) return null;
 		MS_Participant player = BindPlayer(playerId, actor);
 		if (!player) return null;
-		MS_DeploymentStateComponent.GetInstance().m_RiflemanKits.CopyAssignment(bot.m_sId, player.m_sId);
 		MS_ParticipantLife life = FindLife(actor);
 		life.m_Participant = player;
 		bot.m_Actor = null;
@@ -79,12 +77,8 @@ class MS_ParticipantRoster
 
 	protected string GetPlayerParticipantId(int playerId)
 	{
-		SL_TeamSelectionComponent teams = SL_TeamSelectionComponent.GetInstance();
-		int generation, revision;
-		string identity;
-		SL_ConnectorIdentityScope scope;
-		if (!teams || !teams.TryGetConnectorIdentity(playerId, generation, revision, identity, scope))
-			return "";
+		string identity = MS_DisconnectStandIns.GetIdentity(playerId);
+		if (identity.IsEmpty()) return "";
 		return "player:" + identity;
 	}
 

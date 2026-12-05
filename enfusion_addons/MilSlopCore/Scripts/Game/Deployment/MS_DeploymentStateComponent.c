@@ -45,7 +45,7 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 		if (m_iSequence != sequence)
 		{
 			m_aWaitingPlayers.Clear();
-			m_RiflemanKits.Clear();
+			m_RiflemanKits.ResetMatch();
 		}
 		if (phase == MS_EMatchPhase.MS_MATCH_PHASE_COMPLETE && sequence != m_iCompletedSequence)
 		{
@@ -248,6 +248,14 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 	}
 
 	MS_BotSpawnProviderComponent GetBotProvider() { return m_Bots; }
+
+	ResourceName GetBotRiflemanKit(string botKey)
+	{
+		string identity;
+		if (m_Bots && m_Bots.IsPlayerStandIn(botKey, identity))
+			return m_RiflemanKits.Resolve("player:" + identity);
+		return m_RiflemanKits.Resolve("bot:" + botKey);
+	}
 	bool IsInitialized() { return m_iPhase != MS_EMatchPhase.MS_MATCH_PHASE_INVALID; }
 	bool IsReady() { return m_sFailure.IsEmpty(); }
 	bool HasHostFailed() { return !m_sFailure.IsEmpty(); }

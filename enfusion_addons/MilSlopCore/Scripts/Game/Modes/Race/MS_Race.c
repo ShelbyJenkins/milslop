@@ -1017,7 +1017,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 				return false;
 			}
 			if (character.IsEmpty() && m_Pads.GetDefaultCrewCharacter() == MS_FFARiflemanKits.PREFAB)
-				character = m_State.m_RiflemanKits.Resolve("bot:" + racer.m_sBotKey);
+				character = m_State.GetBotRiflemanKit(racer.m_sBotKey);
 			if (!character.IsEmpty())
 				racer.m_rCharacterPrefab = character;
 			racer.m_sCharacterIdentity = "";
@@ -1698,7 +1698,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 		{
 			if (racer.m_sBotKey.IsEmpty() || racer.m_fFinishedAt >= 0 || racer.m_Takeover || racer.m_iJoiningPlayerId > 0 || !IsSeated(racer)
 				|| GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(racer.m_Driver) > 0
-				|| !m_State.m_RiflemanKits.CanTakeOver(identity, racer.m_sBotKey))
+				|| !m_State.m_RiflemanKits.CanTakeOver(identity, racer.m_Driver))
 				continue;
 			if ((!last || racer.m_fTrackDistance < last.m_fTrackDistance)
 				&& (!candidate || racer.m_fTrackDistance > candidate.m_fTrackDistance))
@@ -1727,7 +1727,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 		MS_Racer racer = takeover.m_Racer;
 		return racer && racer.m_Takeover == takeover && m_aRacers.Contains(racer)
 			&& IsPossessionMatchCurrent(takeover)
-			&& (takeover.m_bPadSpawn || racer.m_bStandIn || m_State.m_RiflemanKits.CanTakeOver(takeover.m_sIdentity, racer.m_sBotKey))
+			&& (takeover.m_bPadSpawn || racer.m_bStandIn || m_State.m_RiflemanKits.CanTakeOver(takeover.m_sIdentity, takeover.m_Actor))
 			&& racer.m_Driver == takeover.m_Actor && IsAlive(takeover.m_Actor)
 			&& IsPossessionPlayerCurrent(takeover);
 	}
@@ -1793,6 +1793,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 			PrintFormat("MS_RACE event=takeover_failed playerId=%1 reason=identity_unavailable", playerId, level: LogLevel.WARNING);
 			return;
 		}
+		m_State.m_RiflemanKits.RememberTakeover(takeover.m_sIdentity, racer.m_Driver);
 		// The player races on in the color of the driver they took over.
 		m_Progress.InheritColor(previous, racer.m_Participant);
 		racer.m_sCharacterIdentity = takeover.m_sIdentity;

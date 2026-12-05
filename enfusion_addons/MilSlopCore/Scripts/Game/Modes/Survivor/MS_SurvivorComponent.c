@@ -151,18 +151,10 @@ class MS_SurvivorComponent : MS_BotSpawnProviderComponent
 	{
 		if (!m_bActive) return false;
 		if (!m_bLive) return entry == MS_EPlayerEntry.ROUND_START || entry == MS_EPlayerEntry.LATE_JOIN;
-		string identity = GetPlayerIdentity(playerId);
+		string identity = MS_DisconnectStandIns.GetIdentity(playerId);
 		if (identity.IsEmpty() || !m_Matchup.m_bAllowRespawns || m_EliminatedPlayers.Contains(identity) || RoundClockExpired()) return false;
 		int team = FindTeam(m_Selection.GetAssignedTeam(playerId));
 		return team >= 0 && !m_aTeams[team].m_bClosed;
-	}
-	protected string GetPlayerIdentity(int playerId)
-	{
-		int generation, revision;
-		string identity;
-		SL_ConnectorIdentityScope scope;
-		if (!m_Selection || !m_Selection.TryGetConnectorIdentity(playerId, generation, revision, identity, scope)) return "";
-		return identity;
 	}
 	protected void OnPlayerIdentityChanged(int playerId, int connectionGeneration, int identityRevision,
 		string previousIdentityId, string currentIdentityId, SL_ConnectorIdentityScope previousScope, SL_ConnectorIdentityScope currentScope)
@@ -182,7 +174,7 @@ class MS_SurvivorComponent : MS_BotSpawnProviderComponent
 		if (!m_bActive || !m_bLive || RoundClockExpired() || m_FailedTakeovers.Contains(playerId)) return null;
 		PlayerManager players = GetGame().GetPlayerManager();
 		if (!players.IsPlayerConnected(playerId) || IsAlive(players.GetPlayerControlledEntity(playerId))) return null;
-		string identity = GetPlayerIdentity(playerId);
+		string identity = MS_DisconnectStandIns.GetIdentity(playerId);
 		if (identity.IsEmpty() || m_EnteredPlayers.Contains(identity) || m_EliminatedPlayers.Contains(identity)) return null;
 		int team = FindTeam(m_Selection.GetAssignedTeam(playerId));
 		if (team < 0) return null;
@@ -193,7 +185,7 @@ class MS_SurvivorComponent : MS_BotSpawnProviderComponent
 		{
 			if (bot.m_iTeam != team || bot.m_bRetired || bot.m_iReservedPlayer > 0 || IsPlayerStandIn(bot.m_sKey) || !IsAlive(bot.m_Actor)
 				|| players.GetPlayerIdFromControlledEntity(bot.m_Actor) > 0
-				|| !m_State.m_RiflemanKits.CanTakeOver(identity, bot.m_sKey)) continue;
+				|| !m_State.m_RiflemanKits.CanTakeOver(identity, bot.m_Actor)) continue;
 			// Prefer the replacement slot removed by this human's team assignment.
 			if (!desired.Contains(bot.m_sKey)) return bot;
 			if (!candidate) candidate = bot;
@@ -220,7 +212,7 @@ class MS_SurvivorComponent : MS_BotSpawnProviderComponent
 		takeover.m_Data = SCR_PossessSpawnData.FromEntity(bot.m_Actor);
 		takeover.m_iPlayerId = playerId;
 		takeover.m_iSequence = m_Context.m_iMatchSequence;
-		takeover.m_sIdentity = GetPlayerIdentity(playerId);
+		takeover.m_sIdentity = MS_DisconnectStandIns.GetIdentity(playerId);
 		takeover.m_fStartedAt = m_State.GetSynchronizedTimeSeconds();
 		bot.m_iReservedPlayer = playerId;
 		if (m_Boarding) m_Boarding.Cancel(bot.m_Actor, true);
@@ -241,8 +233,9 @@ class MS_SurvivorComponent : MS_BotSpawnProviderComponent
 		return players.IsPlayerConnected(takeover.m_iPlayerId)
 			&& players.GetPlayerController(takeover.m_iPlayerId) == takeover.m_Controller
 			&& !IsAlive(players.GetPlayerControlledEntity(takeover.m_iPlayerId))
-			&& GetPlayerIdentity(takeover.m_iPlayerId) == takeover.m_sIdentity
-			&& m_State.m_RiflemanKits.CanTakeOver(takeover.m_sIdentity, takeover.m_Bot.m_sKey)
+			&& MS_DisconnectStandIns.GetIdentity(takeover.m_iPlayerId) == takeover.m_sIdentity
+			&& takeover.m_Bot.m_Actor == takeover.m_Actor
+			&& m_State.m_RiflemanKits.CanTakeOver(takeover.m_sIdentity, takeover.m_Actor)
 			&& !m_EliminatedPlayers.Contains(takeover.m_sIdentity)
 			&& m_Selection.GetAssignedTeam(takeover.m_iPlayerId) == m_aTeams[takeover.m_Bot.m_iTeam].m_sKey
 			&& IsAlive(takeover.m_Bot.m_Actor)
@@ -260,6 +253,7 @@ class MS_SurvivorComponent : MS_BotSpawnProviderComponent
 		if (succeeded && GetGame().GetPlayerManager().GetPlayerControlledEntity(playerId) == bot.m_Actor)
 		{
 			IEntity actor = bot.m_Actor;
+			m_State.m_RiflemanKits.RememberTakeover(takeover.m_sIdentity, actor);
 			MS_Participant player = m_Roster.TransferBotToPlayer(bot.m_sKey, playerId, actor);
 			if (player) m_ParticipantTeams.Set(player.m_sId, m_aTeams[bot.m_iTeam].m_sKey);
 			m_ParticipantTeams.Remove("bot:" + bot.m_sKey);
@@ -296,7 +290,7 @@ class MS_SurvivorComponent : MS_BotSpawnProviderComponent
 		if (!m_bLive || !m_Context.m_Entities.Contains(instigatorContextData.GetVictimEntity())) return;
 		int playerId = instigatorContextData.GetVictimPlayerID();
 		if (playerId <= 0) return;
-		string identity = GetPlayerIdentity(playerId);
+		string identity = MS_DisconnectStandIns.GetIdentity(playerId);
 		if (identity.IsEmpty()) return;
 		m_EnteredPlayers.Insert(identity);
 		if (!CanEnter(playerId, MS_EPlayerEntry.RESPAWN))
@@ -419,7 +413,7 @@ class MS_SurvivorComponent : MS_BotSpawnProviderComponent
 			if (!actor || !m_Context.m_Entities.Contains(actor)) continue;
 			MS_Participant participant = m_Roster.BindPlayer(playerId, actor);
 			if (participant) m_ParticipantTeams.Set(participant.m_sId, m_Selection.GetAssignedTeam(playerId));
-			string identity = GetPlayerIdentity(playerId);
+			string identity = MS_DisconnectStandIns.GetIdentity(playerId);
 			if (!identity.IsEmpty()) m_EnteredPlayers.Insert(identity);
 		}
 	}
@@ -608,7 +602,7 @@ class MS_SurvivorComponent : MS_BotSpawnProviderComponent
 		foreach (int playerId : players)
 		{
 			// Identity and faction assignment can arrive after the connection callback.
-			string identity = GetPlayerIdentity(playerId);
+			string identity = MS_DisconnectStandIns.GetIdentity(playerId);
 			if (identity.IsEmpty() || FindTeam(m_Selection.GetAssignedTeam(playerId)) < 0) continue;
 			if (HasPlayerStandIn(playerId) || m_Takeovers.Contains(playerId) || FindTakeoverBot(playerId)) continue;
 			bool eligible = CanEnter(playerId, MS_EPlayerEntry.RESPAWN) && !m_State.IsWaitingForNextMatch(playerId);
@@ -820,8 +814,11 @@ class MS_SurvivorComponent : MS_BotSpawnProviderComponent
 			return VDEP_ESpawnMaterializeOutcome.FATAL;
 		IEntity actor = bot.m_Actor;
 		bot.m_bSpawned = true;
-		MS_Participant participant = m_Roster.BindBot(botKey, actor);
-		m_ParticipantTeams.Set(participant.m_sId, m_aTeams[team].m_sKey);
+		if (!IsPlayerStandIn(botKey))
+		{
+			MS_Participant participant = m_Roster.BindBot(botKey, actor);
+			m_ParticipantTeams.Set(participant.m_sId, m_aTeams[team].m_sKey);
+		}
 		m_Selection.SetBotActorPresent(botKey, true);
 		GetOnBotActorReady().Invoke(botKey, actor);
 		committedEntity = actor;

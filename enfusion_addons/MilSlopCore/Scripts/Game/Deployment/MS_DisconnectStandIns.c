@@ -96,7 +96,6 @@ class MS_DisconnectStandIns
 			return false;
 		}
 		m_Provider.OnPlayerStandInReady(standIn);
-		MS_DeploymentStateComponent.GetInstance().m_RiflemanKits.CopyAssignment("player:" + identity, "bot:" + standIn.m_sBotKey);
 		GetGame().GetCallqueue().CallLater(Activate, 0, false, standIn, body);
 		return true;
 	}
@@ -122,10 +121,12 @@ class MS_DisconnectStandIns
 		standIn.m_Group.ActivateAI();
 	}
 
-	bool IsReserved(string botKey)
+	bool IsReserved(string botKey, out string identity = "")
 	{
 		MS_DisconnectedPlayer standIn = m_Players.Get(botKey);
-		return standIn && !standIn.m_bRetired;
+		if (!standIn || standIn.m_bRetired) return false;
+		identity = standIn.m_sIdentity;
+		return true;
 	}
 
 	MS_DisconnectedPlayer FindPlayer(int playerId)
@@ -175,7 +176,6 @@ class MS_DisconnectStandIns
 				m_Players.Remove(botKey);
 				standIn.m_sBotKey = vacancy.botKey;
 				m_Players.Set(vacancy.botKey, standIn);
-				MS_DeploymentStateComponent.GetInstance().m_RiflemanKits.CopyAssignment("player:" + standIn.m_sIdentity, "bot:" + vacancy.botKey);
 				slot = vacancy;
 				break;
 			}

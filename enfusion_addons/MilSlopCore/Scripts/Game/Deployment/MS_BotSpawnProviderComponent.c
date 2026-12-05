@@ -44,7 +44,7 @@ class MS_BotSpawnProviderComponent : SCR_BaseGameModeComponent
 	bool ReplaceDisconnectedPlayer(int playerId) { return m_StandIns && m_StandIns.Capture(playerId); }
 	bool TryReclaimPlayerStandIn(int playerId) { return m_StandIns && m_StandIns.TryReclaim(playerId); }
 	bool HasPlayerStandIn(int playerId) { return m_StandIns && m_StandIns.FindPlayer(playerId); }
-	bool IsPlayerStandIn(string botKey) { return m_StandIns && m_StandIns.IsReserved(botKey); }
+	bool IsPlayerStandIn(string botKey, out string identity = "") { return m_StandIns && m_StandIns.IsReserved(botKey, identity); }
 	bool CreatePlayerStandIn(MS_DisconnectedPlayer standIn, IEntity body) { return false; }
 	bool CanRespawnPlayerStandIn(MS_DisconnectedPlayer standIn) { return true; }
 	void OnPlayerStandInReady(MS_DisconnectedPlayer standIn) {}

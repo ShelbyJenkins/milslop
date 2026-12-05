@@ -365,7 +365,7 @@ class MS_FreeForAllComponent : MS_BotSpawnProviderComponent
 		if (identity)
 			identity.DressLoadoutBot(botKey, actor);
 		bot.m_bSpawned = true;
-		m_Roster.BindBot(botKey, actor);
+		if (!IsPlayerStandIn(botKey)) m_Roster.BindBot(botKey, actor);
 		m_Teams.SetBotActorPresent(botKey, true);
 		GetOnBotActorReady().Invoke(botKey, actor);
 		committedEntity = actor;

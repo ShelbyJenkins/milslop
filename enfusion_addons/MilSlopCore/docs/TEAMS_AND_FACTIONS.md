@@ -299,10 +299,9 @@ Everon's individual races use men's and women's beach characters from the
 neutral MILSLOP roster. The equipped variants live in Everon's
 `Prefabs/Characters/MilSlop/`. Each inherits its gender's warm-up outfit and
 affiliates with the self-hostile `FFA` faction. Each matchup team selects a
-pair as its [loadout](#team-loadouts). With no matchup outfit, the shared FFA
-rifleman loadout gives US, USSR and FIA kits equal odds. Players and bots keep
-their assigned kit across respawns for the match. A late joiner who takes over
-a bot keeps its kit, and a returning player keeps their earlier assignment.
+pair as its [loadout](#team-loadouts). Without an outfit override, FFA draws
+US, USSR and FIA rifleman kits with equal odds. Each kit lasts through respawns
+and reconnects until the match ends. Taking over a bot carries its kit forward.
 
 The pistol pair carries a gold Desert Eagle and two spare 8-round .44 Magnum
 magazines. The gun-free pair clears both firearm slots. Both carry two M67
