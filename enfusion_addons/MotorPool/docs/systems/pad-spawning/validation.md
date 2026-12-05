@@ -110,7 +110,7 @@ crew survive, and the pad serves a replacement. While part of the hull still
 overlaps a corner or edge, heave, pitch and roll alone must not release the pad.
 Then exercise a round reset.
 An ordinary car or Adelaide on a water pad rejects startup with
-`reason=vehicle_not_water_compatible`. An ordinary pad over water rejects with
+`reason=vehicle_not_water_compatible`. An ordinary pad in water rejects with
 `reason=pad_over_water_needs_water_pad`, and a water pad on land with
 `reason=water_pad_not_over_water`.
 Workbench Edit cannot validate inland-water surfaces; run Play for that check.
@@ -163,6 +163,8 @@ reflected, including the invalid cases in MP-PAD-SLOT. Repeat with a valid
 vehicle prefab absent from all entity catalogs, using a box that contains it.
 On a host with a connected client, verify that vehicle spawns, seats its crew
 and starts its engine. Catalogue membership must not affect either check.
+Then Solo a Vanilla matchup, move one of its ground pads onto a slope too steep
+to stand on and validate again: it fails with `ground_SLOPE`.
 
 ## MP-PAD-TEAM
 

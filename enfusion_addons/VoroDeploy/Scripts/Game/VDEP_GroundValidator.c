@@ -29,13 +29,13 @@ class VDEP_GroundValidator
 	[Attribute("2", UIWidgets.EditBox, "Height of the cylinder used to test whether a standing character fits, in metres.", "1 3 0.1", category: "VoroDeploy/Geometry")]
 	protected float m_fCylinderHeight;
 
-	[Attribute("0.8", UIWidgets.EditBox, "Maximum permitted gap between the first solid surface above the candidate and the terrain height. Anything larger means the candidate rests on top of an object rather than on the ground.", "0.1 5 0.1", category: "VoroDeploy/Geometry")]
+	[Attribute("0.8", UIWidgets.EditBox, "Maximum permitted gap between the first solid surface above the candidate and the terrain height. Anything larger means the candidate rests on top of an object rather than on the ground. Exact ground pads measure from their own height when it is higher.", "0.1 5 0.1", category: "VoroDeploy/Geometry")]
 	protected float m_fMaxSurfaceDelta;
 
 	[Attribute("10", UIWidgets.EditBox, "Half-height of the vertical window traced when locating the ground surface, in metres.", "1 50 1", category: "VoroDeploy/Geometry")]
 	protected float m_fTraceHalfHeight;
 
-	[Attribute("0", UIWidgets.EditBox, "Terrain height at or below which a candidate is treated as submerged.", "-100 100 0.5", category: "VoroDeploy/Water")]
+	[Attribute("0", UIWidgets.EditBox, "Ground height at or below which a candidate is treated as submerged.", "-100 100 0.5", category: "VoroDeploy/Water")]
 	protected float m_fWaterLevelThreshold;
 
 	[Attribute("1", UIWidgets.CheckBox, "Reject candidates standing in inland water. Sea level alone does not catch lakes and rivers.", category: "VoroDeploy/Water")]
@@ -354,13 +354,8 @@ class VDEP_GroundValidator
 		float surfaceY = world.GetSurfaceY(candidate[0], candidate[2]);
 		vector probe = Vector(candidate[0], surfaceY, candidate[2]);
 
-		if (surfaceY <= m_fWaterLevelThreshold)
-		{
-			outFailure = VDEP_EGroundValidationFailure.WATER;
-			return false;
-		}
-
-		if (m_bRejectInlandWater && ChimeraWorldUtils.TryGetWaterSurfaceSimple(world, probe))
+		// A covered pad's water test waits for the surface it stands on.
+		if (!covered && IsSubmerged(world, probe))
 		{
 			outFailure = VDEP_EGroundValidationFailure.WATER;
 			return false;
@@ -387,9 +382,20 @@ class VDEP_GroundValidator
 		float coefficient = world.TraceMove(m_TraceParam, null);
 		float hitY = m_TraceParam.Start[1] - (coefficient * rayLength);
 
+		if (covered && IsSubmerged(world, Vector(candidate[0], hitY - 0.01, candidate[2])))
+		{
+			outFailure = VDEP_EGroundValidationFailure.WATER;
+			return false;
+		}
+
 		// The candidate is standing on top of something: a roof, an upper floor,
-		// a bridge, a container, a vehicle.
-		if (hitY - surfaceY > m_fMaxSurfaceDelta)
+		// a bridge, a container, a vehicle. A covered pad may rest on an object
+		// at its own height, which it keeps over a gap such as between a ramp's
+		// tracks.
+		float groundY = surfaceY;
+		if (covered)
+			groundY = Math.Max(candidate[1] + 0.01, surfaceY);
+		if (hitY - groundY > m_fMaxSurfaceDelta)
 		{
 			outFailure = VDEP_EGroundValidationFailure.SURFACE;
 			return false;
@@ -398,11 +404,14 @@ class VDEP_GroundValidator
 		// Sit on whichever surface is higher, with an epsilon so the character
 		// does not begin the frame intersecting it. Thin ground-level geometry
 		// such as a road or a floor slab resolves through the hit height.
-		probe[1] = Math.Max(hitY + 0.01, surfaceY);
+		probe[1] = Math.Max(hitY + 0.01, groundY);
 
 		if (m_fMinTerrainNormalY > 0)
 		{
-			vector normal = GetTerrainNormal(world, probe);
+			// A raised object the pad rests on sets the slope.
+			vector normal = m_TraceParam.TraceNorm;
+			if (hitY - surfaceY <= m_fMaxSurfaceDelta)
+				normal = GetTerrainNormal(world, probe);
 			if (normal[1] < m_fMinTerrainNormalY)
 			{
 				outFailure = VDEP_EGroundValidationFailure.SLOPE;
@@ -410,12 +419,16 @@ class VDEP_GroundValidator
 			}
 		}
 
-		vector cylinderCentre = probe + Vector(0, cylinderHeight * 0.5, 0);
+		// Bumps up to 0.12 m under a covered pad, such as sandbags, do not block it.
+		float lift = 0;
+		if (covered)
+			lift = 0.12;
+		vector cylinderCentre = probe + Vector(0, (cylinderHeight + lift) * 0.5, 0);
 		if (!IsCylinderClear(
 				world,
 				cylinderCentre,
 				cylinderRadius,
-				cylinderHeight,
+				cylinderHeight - lift,
 				TraceFlags.ENTS | TraceFlags.OCEAN)
 			&& !IsClearWhenExcludingSubject(
 				world,
@@ -437,6 +450,12 @@ class VDEP_GroundValidator
 
 		outPosition = probe;
 		return true;
+	}
+
+	protected bool IsSubmerged(BaseWorld world, vector point)
+	{
+		return point[1] <= m_fWaterLevelThreshold
+			|| (m_bRejectInlandWater && ChimeraWorldUtils.TryGetWaterSurfaceSimple(world, point));
 	}
 
 	protected bool IsClearWhenExcludingSubject(

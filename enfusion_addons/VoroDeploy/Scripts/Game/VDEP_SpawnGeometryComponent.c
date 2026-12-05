@@ -2498,6 +2498,17 @@ class VDEP_SpawnGeometryComponent : SCR_BaseGameModeComponent
 			minimumCity, m_GroundValidator, exclusions, matchAny);
 	}
 
+	// True when the actor's ground check fails on terrain, water or a static
+	// object, which will not clear by itself.
+	bool HasFixedGroundFailure(notnull BaseWorld world, vector position,
+		VDEP_SpawnActorProfile actorProfile, out VDEP_EGroundValidationFailure failure)
+	{
+		vector resolved;
+		return m_GroundValidator
+			&& !m_GroundValidator.ValidateForActor(world, position, actorProfile, null, resolved, failure)
+			&& m_GroundValidator.IsFixedGroundFailure(failure);
+	}
+
 	bool IsPositionStillClearForActor(
 		vector position,
 		VDEP_SpawnActorProfile actorProfile,

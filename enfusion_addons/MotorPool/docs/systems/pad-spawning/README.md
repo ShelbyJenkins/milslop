@@ -22,7 +22,7 @@ Keys are unique across groups, so a prefab with pads can stand in a world once.
 
 A request names one pad and the team the vehicle is for, or takes the
 spawner's faction key as its team. VoroDeploy admits it, checks the pad's
-access, arena containment, no-spawn areas, terrain, water and slope, and then
+access, arena containment, no-spawn areas, ground, water and slope, and then
 calls MotorPool. MotorPool traces the clearance box, creates the vehicle at the pad's
 transform, seats its occupants and starts its engine. A pad never moves its
 vehicle to another spot.
@@ -220,10 +220,17 @@ Immediately before creating a vehicle, MotorPool traces the box with the base
 game's vehicle-slot filter: live vehicles, characters and other dynamic objects
 block it, while map-loaded entities, inert bodies, dropped gear, proxies and
 corpses do not. A wreck blocks until the pad deletes it. Place pads clear of
-map objects; terrain under the vehicle is VoroDeploy's ground check. Objects
+map objects; the ground under the vehicle is VoroDeploy's ground check. Objects
 created during play block the pad too, fixed ones included, unless the
 consuming mode exempts them: Mil Slop exempts the fixed scenery an arena
-rebuilds. A ground pad may sit under a roof or net that clears the vehicle.
+rebuilds. A ground pad may sit under a roof or net that clears the vehicle, or
+on an object at its own height, such as a deck or ramp.
+
+Editor and server startup validation also run VoroDeploy's ground check on
+each ground or parked-airplane pad off a ship: terrain, water or a static
+object that fails it is an error, a character or vehicle is not. Starting a
+round's pads skips it, so a pad that play blocks, such as with a ruin, just
+stays empty.
 
 ## Spawn areas
 
@@ -291,7 +298,7 @@ vehicles. Existing inactivity and round cleanup apply while MotorPool owns them.
 ## Vehicle domains
 
 Wheeled vehicles and aircraft share pad requests and slot clearance. Ground
-pads use terrain validation; airplane air pads retain their authored altitude.
+pads use ground validation; airplane air pads retain their authored altitude.
 Vehicles are ready once their occupants are seated. When startup is requested,
 readiness also requires a running engine and helicopter rotors at speed;
 airplane adapters initialize their flight state.
@@ -300,7 +307,7 @@ Water pads use the water placement described below.
 ### Water placement
 
 Place `MP_WaterPad.et` over still water; it uses ordinary startup. An ordinary
-pad over water, or a water pad on land, rejects startup. A water pad requires the vehicle's native `TRAIT_AMPHIBIOUS` label or a native
+pad in water, or a water pad on land, rejects startup. A water pad requires the vehicle's native `TRAIT_AMPHIBIOUS` label or a native
 vehicle buoyancy component with positive buoyancy and zero `BuoyancyLoss`.
 This also admits mod boats that omit the editor label. Adelaide and its
 derived prefabs are unsupported.

@@ -190,6 +190,7 @@ class MS_StartupValidator
 		ValidateHostTiming(context);
 		ValidateWorldSettings(context);
 		ValidateContent(context);
+		ValidateContentPads(context);
 		bool teamsBuilt = BuildMilSlopTeams(context);
 		foreach (MS_CompiledArenaAuthoring arena : compiled.m_Matchups.m_aArenas)
 		{
@@ -338,6 +339,36 @@ class MS_StartupValidator
 				context.Fail(owner + ": content prefab needs an RplComponent to be a replicated root: " + placement.m_rPrefab);
 			else
 				context.ValidatePrefab(owner, resource);
+		}
+	}
+
+	// A VoroDeploy arena among an arena's props is a MotorPool pad root. Matches
+	// serve a copy built from the snapshot, so the authored original is checked
+	// here, before it is retired.
+	protected static void ValidateContentPads(MS_StartupContext context)
+	{
+		MP_PadVehicleSpawnComponent pads;
+		if (context.m_GameMode)
+			pads = MP_PadVehicleSpawnComponent.Cast(context.m_GameMode.FindComponent(MP_PadVehicleSpawnComponent));
+		if (!pads)
+			return;
+		foreach (string arenaId, MS_ArenaContentDefinition content : context.m_Compiled.m_mArenaContent)
+		{
+			foreach (MS_ArenaPrefabPlacement placement : content.m_aPlacements)
+			{
+				IEntity root = context.m_World.FindEntityByID(placement.m_SourceEntityId);
+				if (!root || !root.FindComponent(VDEP_SpawnArenaConfigurationComponent))
+					continue;
+				array<ref MP_PadCrewRecord> records = {};
+				array<string> errors = {};
+				string reason;
+				if (pads.ValidatePadRoot(root, records, reason, null, errors))
+					continue;
+				if (errors.IsEmpty())
+					errors.Insert(reason);
+				foreach (string problem : errors)
+					context.Fail("arena " + arenaId + ": " + problem);
+			}
 		}
 	}
 

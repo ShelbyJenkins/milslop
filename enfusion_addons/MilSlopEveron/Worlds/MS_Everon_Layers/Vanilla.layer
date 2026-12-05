@@ -2,7 +2,7 @@ MS_ArenaEntityClosed Vanilla {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{0F3DD8E1CBC36D30}Prefabs/Generated/MilSlopEveron/Arenas/Vanilla/Vanilla_Content.4F36E03253AAF832.et"
+   m_rSnapshot "{CE64D71F3E69572F}Prefabs/Generated/MilSlopEveron/Arenas/Vanilla/Vanilla_Content.C704DFED804017ED.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Vanilla"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -71,65 +71,522 @@ MS_ArenaEntityClosed Vanilla {
    angles -1.782 0 5.355
    scale 1.25
    {
-    $grp Vehicle : "{0B4DEA8078B78A9B}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_PKM.et" {
-     UAZ469_PKM2 {
-      coords 185.039 13.022 -338.44
-      angles 5.99 15.783 -4.775
+    GenericEntity Vanilla_MotorPool {
+     components {
+      MS_ShipResupplyComponent "{C23966495D98C6A6}" {
+      }
+      VDEP_SpawnArenaConfigurationComponent "{E535E55A0D29A19D}" {
+       m_sArenaKey "vanilla-motorpool"
+      }
+      Hierarchy "{53273EAFF13B4955}" {
+      }
      }
-     UAZ469_PKM4 {
-      coords 234.446 14.45 -324.494
-      angles 0.245 -72.859 1.773
+     coords 0 0 0
+     {
+      $grp MP_VehiclePadEntity : "{AD8EE048F586C317}Prefabs/Authoring/MotorPool/MP_RespawningVehiclePad_Ground.et" {
+       UAZ469_PKM2 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords 185.039 13.022 -338.44
+        angles 0 15.783 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-uaz469-pkm2"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{0B4DEA8078B78A9B}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_PKM.et"
+       }
+       UAZ469_PKM4 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords 234.446 14.45 -324.494
+        angles 0 -72.859 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-uaz469-pkm4"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{0B4DEA8078B78A9B}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_PKM.et"
+       }
+       UAZ469_PKM3 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords 350.552 7.694 -562.457
+        m_bEnabled 1
+        m_sPadKey "vanilla-uaz469-pkm3"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{0B4DEA8078B78A9B}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_PKM.et"
+       }
+       UAZ469_uncovered1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords 342.737 7.777 -559.098
+        m_bEnabled 1
+        m_sPadKey "vanilla-uaz469-uncovered1"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{16A674FE31B0921C}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered.et"
+       }
+       Mozzie_base1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -627.422 -29.996 -244.266
+        angles 0 -166.682 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-mozzie-base1"
+        m_rSlotPrefab "{E1E2B9F6A6954DBD}Prefabs/Authoring/MotorPool/MP_AirplaneSlot.et"
+        m_rVehiclePrefab "{18A231D690DC2745}Prefabs/Vehicles/Mozzie/MS_Mozzie.et"
+       }
+       Mozzie_base2 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -617.235 -30.204 -251.429
+        angles 0 -157.415 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-mozzie-base2"
+        m_rSlotPrefab "{E1E2B9F6A6954DBD}Prefabs/Authoring/MotorPool/MP_AirplaneSlot.et"
+        m_rVehiclePrefab "{18A231D690DC2745}Prefabs/Vehicles/Mozzie/MS_Mozzie.et"
+       }
+       Mozzie_base3 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -467.035 -29.998 -263.712
+        angles 0 0.027 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-mozzie-base3"
+        m_rSlotPrefab "{E1E2B9F6A6954DBD}Prefabs/Authoring/MotorPool/MP_AirplaneSlot.et"
+        m_rVehiclePrefab "{18A231D690DC2745}Prefabs/Vehicles/Mozzie/MS_Mozzie.et"
+       }
+       LAV25_base1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -559.756 82.591 531.334
+        angles 0 154.777 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-lav25-base1"
+        m_rVehiclePrefab "{1B8EB269EECA2DF9}Prefabs/Vehicles/Wheeled/LAV25/LAV25_base.et"
+       }
+       UAZ469_PKM_FIA1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -495.111 -28.226 -209.019
+        angles 0 0.174 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-uaz469-pkm-fia1"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{22B327C6752EC4D4}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_PKM_FIA.et"
+       }
+       BRDM3 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords 298.915 9.498 -480.205
+        angles 0 71.241 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-brdm3"
+        m_rVehiclePrefab "{254289B9C09904AB}Prefabs/Vehicles/Wheeled/BRDM2/BRDM2.et"
+       }
+       BRDM4 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords 389.657 10.45 -522.232
+        angles 0 -67.513 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-brdm4"
+        m_rVehiclePrefab "{254289B9C09904AB}Prefabs/Vehicles/Wheeled/BRDM2/BRDM2.et"
+       }
+       BRDM5 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords 195.832 12.376 -353.44
+        angles 0 -65.179 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-brdm5"
+        m_rVehiclePrefab "{254289B9C09904AB}Prefabs/Vehicles/Wheeled/BRDM2/BRDM2.et"
+       }
+       UAZ469_uncovered_CIV_base2 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords 183.436 10.787 -386.053
+        angles 0 -152.995 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-uaz469-uncovered-civ-base2"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{26AF1879FBDA37EB}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered_CIV_base.et"
+       }
+       Onyx_01_4x4_Pickup_Cargo1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -463.513 -27.968 -210.134
+        angles 0 26.709 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-onyx-01-4x4-pickup-cargo1"
+        m_rVehiclePrefab "{395B8156438246BC}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Cargo.et"
+       }
+       Onyx_01_4x4_Pickup_Cargo2 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords 233.464 14.456 -387.141
+        angles 0 23.015 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-onyx-01-4x4-pickup-cargo2"
+        m_rVehiclePrefab "{395B8156438246BC}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Cargo.et"
+       }
+       Onyx_01_4x4_Pickup_Cargo3 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -190.588 95.962 588.49
+        angles 0 143 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-onyx-01-4x4-pickup-cargo3"
+        m_rVehiclePrefab "{395B8156438246BC}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Cargo.et"
+       }
+       M1025_armed_M2HB1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -593.455 81.218 519.479
+        angles 0 -81.836 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-m1025-armed-m2hb1"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{3EA6F47D95867114}Prefabs/Vehicles/Wheeled/M998/M1025_armed_M2HB.et"
+       }
+       M1025_armed_M2HB5 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -131.08 90.386 539.157
+        angles 0 -135.629 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-m1025-armed-m2hb5"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{3EA6F47D95867114}Prefabs/Vehicles/Wheeled/M998/M1025_armed_M2HB.et"
+       }
+       M1025_armed_M2HB6 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -186.188 95.335 568.157
+        angles 0 178.093 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-m1025-armed-m2hb6"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{3EA6F47D95867114}Prefabs/Vehicles/Wheeled/M998/M1025_armed_M2HB.et"
+       }
+       S1203_transport_yellow1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -464.998 -27.301 -200.718
+        angles 0 41.383 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-s1203-transport-yellow1"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{4C79EB5FADB89B7A}Prefabs/Vehicles/Wheeled/S1203/S1203_transport_yellow.et"
+       }
+       Suburban1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -201.208 43.253 265.026
+        angles 0 -125.028 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-suburban1"
+        m_rVehiclePrefab "{83C6E39531F90A14}Prefabs/Vehicles/Wheeled/Suburban1989/Suburban1989.et"
+       }
+       Suburban2 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -82.797 -13.926 -257.303
+        angles 0 -169.908 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-suburban2"
+        m_rVehiclePrefab "{83C6E39531F90A14}Prefabs/Vehicles/Wheeled/Suburban1989/Suburban1989.et"
+       }
+       Suburban3 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -632.186 -24.879 -186.028
+        angles 0 138.805 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-suburban3"
+        m_rVehiclePrefab "{83C6E39531F90A14}Prefabs/Vehicles/Wheeled/Suburban1989/Suburban1989.et"
+       }
+       Onyx_01_4x4_Pickup_Transport_US_1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -593.761 -21.245 -148.469
+        angles 0 44.032 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-onyx-01-4x4-pickup-transport-us-1"
+        m_rVehiclePrefab "{95C460CCD46F47E6}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Transport_US_50.et"
+       }
+       BTR70_FIA1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -596.277 -22.236 -160.318
+        angles 0 -0.307 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-btr70-fia1"
+        m_rVehiclePrefab "{B47110AA1A806556}Prefabs/Vehicles/Wheeled/BTR70/BTR70_FIA.et"
+       }
+       BTR2 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords 356.495 7.981 -557.498
+        angles 0 -34.901 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-btr2"
+        m_rVehiclePrefab "{C012BB3488BEA0C2}Prefabs/Vehicles/Wheeled/BTR70/BTR70.et"
+       }
+       UAZ469_uncovered_CIV_teal1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords 252.275 14.352 -359.47
+        m_bEnabled 1
+        m_sPadKey "vanilla-uaz469-uncovered-civ-teal1"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{D4855501D5B12AF2}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered_CIV_teal.et"
+       }
+       Suburban1989_ACR_Manual1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords 73.096 -0.73 8.227
+        angles 0 0.194 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-suburban1989-acr-manual1"
+        m_rVehiclePrefab "{D657B92D47F88016}Prefabs/Vehicles/Wheeled/Suburban1989/Suburban1989_ACR_Manual.et"
+       }
+       M1025_armed_M2HB_MERDC1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -329.176 45.939 262.129
+        angles 0 -101.431 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-m1025-armed-m2hb-merdc1"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{DD774A8FD0989A78}Prefabs/Vehicles/Wheeled/M998/M1025_armed_M2HB_MERDC.et"
+       }
+       Onyx_01_4x4_Pickup_Cargo_FIA1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -238.462 -14.491 -217.275
+        angles 0 56.124 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-onyx-01-4x4-pickup-cargo-fia1"
+        m_rVehiclePrefab "{DDE410A9EF114505}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Cargo_FIA.et"
+       }
+       UAZ469_FIA_uncovered1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -607.328 -21.571 -152.162
+        angles 0 64.398 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-uaz469-fia-uncovered1"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{E28501E93F8EFDC0}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_FIA_uncovered.et"
+       }
+       UAZ469_FIA_uncovered2 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -485.052 -29.362 -198.952
+        angles 0 -10.385 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-uaz469-fia-uncovered2"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{E28501E93F8EFDC0}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_FIA_uncovered.et"
+       }
+       M151A1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -321.219 46.414 269.746
+        angles 0 0.832 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-m151a1"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et"
+       }
+       M151A2 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -554.69 82.62 541.694
+        angles 0 58.521 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-m151a2"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et"
+       }
+       M151A3 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -173.624 95.462 580.421
+        angles 0 -150.581 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-m151a3"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et"
+       }
+       M151A2_M2HB1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -585.855 81.137 538.83
+        angles 0 -156.053 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-m151a2-m2hb1"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{F6B23D17D5067C11}Prefabs/Vehicles/Wheeled/M151A2/M151A2_M2HB.et"
+       }
+       M151A2_M2HB2 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -343.469 45.966 255.694
+        angles 0 -93.966 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-m151a2-m2hb2"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{F6B23D17D5067C11}Prefabs/Vehicles/Wheeled/M151A2/M151A2_M2HB.et"
+       }
+       Onyx_01_4x4_Pickup_Transport_FIA_Dshk1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -587.394 -19.52 -118.046
+        angles 0 83.965 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-onyx-01-4x4-pickup-transport-fia-dshk1"
+        m_rVehiclePrefab "{F8EBBF6193DC47F8}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Transport_FIA_Dshk.et"
+       }
+       UH1H_armed_gunship_HE1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords 44.27 -1.545 -3.414
+        angles 0 -125.363 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-uh1h-armed-gunship-he1"
+        m_rSlotPrefab "{656E2B75BD314AB2}Prefabs/Authoring/MS_HelicopterSlot.et"
+        m_rVehiclePrefab "{21E9A875C0A3C409}Prefabs/Vehicles/Helicopters/UH1H/UH1H_armed_gunship_HE.et"
+       }
+       MS_S105SiroccoRace_Randomized10 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords 49.483 0.232 -128.918
+        angles 0 60 0
+        m_bEnabled 1
+        m_sPadKey "vanilla-ms-s105siroccorace-randomized10"
+        m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
+        m_rVehiclePrefab "{EC908945A1908D2B}Prefabs/Vehicles/S105/MS_S105SiroccoRace_Randomized.et"
+       }
+      }
      }
-     UAZ469_PKM3 {
-      coords 350.552 7.694 -562.457
-     }
-    }
-    Vehicle UAZ469_uncovered1 : "{16A674FE31B0921C}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered.et" {
-     coords 342.737 7.777 -559.098
-    }
-    $grp Vehicle : "{18A231D690DC2745}Prefabs/Vehicles/Mozzie/MS_Mozzie.et" {
-     Mozzie_base1 {
-      coords -627.422 -29.996 -244.266
-      angles -1.077 -166.682 0.664
-     }
-     Mozzie_base2 {
-      coords -617.235 -30.204 -251.429
-      angles -3.507 -157.415 1.445
-     }
-     Mozzie_base3 {
-      coords -467.035 -29.998 -263.712
-      angles 0.895 0.027 1.791
-     }
-    }
-    Vehicle LAV25_base1 : "{1B8EB269EECA2DF9}Prefabs/Vehicles/Wheeled/LAV25/LAV25_base.et" {
-     coords -559.756 82.591 531.334
-     angles 3.949 154.777 2.089
-    }
-    Vehicle UH1H_armed_gunship_HE1 : "{21E9A875C0A3C409}Prefabs/Vehicles/Helicopters/UH1H/UH1H_armed_gunship_HE.et" {
-     coords 44.27 -1.545 -3.414
-     angles 0 -125.363 0
-    }
-    Vehicle UAZ469_PKM_FIA1 : "{22B327C6752EC4D4}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_PKM_FIA.et" {
-     coords -495.111 -28.226 -209.019
-     angles 2.649 0.174 11.478
-    }
-    $grp Vehicle : "{254289B9C09904AB}Prefabs/Vehicles/Wheeled/BRDM2/BRDM2.et" {
-     BRDM3 {
-      coords 298.915 9.498 -480.205
-      angles 3.96 71.241 0.543
-     }
-     BRDM4 {
-      coords 389.657 10.45 -522.232
-      angles 0.828 -67.513 0.342
-     }
-     BRDM5 {
-      coords 195.832 12.376 -353.44
-      angles -4.984 -65.179 -6.209
-     }
-    }
-    Vehicle UAZ469_uncovered_CIV_base2 : "{26AF1879FBDA37EB}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered_CIV_base.et" {
-     coords 183.436 10.787 -386.053
-     angles -0.798 -152.995 -0.407
     }
     GenericEntity MS_CowbellPondFort : "{2CAE786FF3C38B61}Prefabs/Compositions/MS_CowbellPondFort.et" {
      coords 40.294 -2.992 -6.251
@@ -176,132 +633,17 @@ MS_ArenaEntityClosed Vanilla {
       }
      }
     }
-    $grp Vehicle : "{395B8156438246BC}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Cargo.et" {
-     Onyx_01_4x4_Pickup_Cargo1 {
-      coords -463.513 -27.968 -210.134
-      angles 12.991 26.709 -2.307
-     }
-     Onyx_01_4x4_Pickup_Cargo2 {
-      coords 233.464 14.456 -387.141
-      angles -1.648 23.015 -0.699
-     }
-     Onyx_01_4x4_Pickup_Cargo3 {
-      coords -190.588 95.962 588.49
-      angles 0 143 0
-     }
-    }
-    $grp Vehicle : "{3EA6F47D95867114}Prefabs/Vehicles/Wheeled/M998/M1025_armed_M2HB.et" {
-     M1025_armed_M2HB1 {
-      coords -592.762 81.247 519.766
-      angles -2.783 -81.836 0.504
-     }
-     M1025_armed_M2HB5 {
-      coords -130.373 90.319 538.45
-      angles 1.85 -135.629 -4.441
-     }
-     M1025_armed_M2HB6 {
-      coords -186.188 95.335 568.157
-      angles -3.575 178.093 0.119
-     }
-    }
-    Vehicle S1203_transport_yellow1 : "{4C79EB5FADB89B7A}Prefabs/Vehicles/Wheeled/S1203/S1203_transport_yellow.et" {
-     coords -464.998 -27.301 -200.718
-     angles 10.61 41.383 -10.522
-    }
-    $grp Vehicle : "{83C6E39531F90A14}Prefabs/Vehicles/Wheeled/Suburban1989/Suburban1989.et" {
-     Suburban1 {
-      coords -201.208 43.253 265.026
-      angles -4.185 -125.028 -19.213
-     }
-     Suburban2 {
-      coords -82.797 -13.926 -257.303
-      angles -7.479 -169.908 1.377
-     }
-     Suburban3 {
-      coords -632.186 -24.879 -186.028
-      angles -0.084 138.805 1.263
-     }
-    }
-    Vehicle Onyx_01_4x4_Pickup_Transport_US_1 : "{95C460CCD46F47E6}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Transport_US_50.et" {
-     coords -593.761 -21.245 -148.469
-     angles 3.172 44.032 0.579
-    }
     GenericEntity : "{A2B1484849E745A7}Prefabs/Props/Arsenal/MS_CustomWeaponsCrate.et" {
      coords 1.583 -1.977 -27.587
      angles 0 -2.971 0
-    }
-    Vehicle BTR70_FIA1 : "{B47110AA1A806556}Prefabs/Vehicles/Wheeled/BTR70/BTR70_FIA.et" {
-     coords -596.277 -22.236 -160.318
-     angles 9.743 -0.307 -1.816
     }
     SCR_DestructibleBuildingEntity : "{BE248D0B31D3B097}Prefabs/Structures/Military/Bunkers/AmmoDump_E_02/AmmoDump_E_02.et" {
      coords 4.708 -2.097 -25.016
      angles 0 5.057 0
     }
-    Vehicle BTR2 : "{C012BB3488BEA0C2}Prefabs/Vehicles/Wheeled/BTR70/BTR70.et" {
-     coords 356.495 7.981 -557.498
-     angles 2.424 -34.901 -2.778
-    }
-    Vehicle UAZ469_uncovered_CIV_teal1 : "{D4855501D5B12AF2}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered_CIV_teal.et" {
-     coords 252.275 14.352 -359.47
-    }
-    Vehicle Suburban1989_ACR_Manual1 : "{D657B92D47F88016}Prefabs/Vehicles/Wheeled/Suburban1989/Suburban1989_ACR_Manual.et" {
-     coords 73.096 -0.73 8.227
-     angles -2.665 0.194 -5.359
-    }
-    Vehicle M1025_armed_M2HB_MERDC1 : "{DD774A8FD0989A78}Prefabs/Vehicles/Wheeled/M998/M1025_armed_M2HB_MERDC.et" {
-     coords -329.176 45.939 262.129
-     angles 3.133 -101.431 -11.424
-    }
-    Vehicle Onyx_01_4x4_Pickup_Cargo_FIA1 : "{DDE410A9EF114505}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Cargo_FIA.et" {
-     coords -238.462 -14.491 -217.275
-     angles 7.192 56.124 9.017
-    }
-    $grp Vehicle : "{E28501E93F8EFDC0}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_FIA_uncovered.et" {
-     UAZ469_FIA_uncovered1 {
-      coords -607.328 -21.571 -152.162
-      angles -1.822 64.398 4.878
-     }
-     UAZ469_FIA_uncovered2 {
-      coords -485.052 -29.362 -198.952
-      angles -0.719 -10.385 1.042
-     }
-    }
     Vehicle UAZ469_ModdedDuckmobile3 : "{E76017CB37AD455E}Prefabs/Vehicles/Duckmobile/MS_Duckmobile.et" {
      coords -819.324 -17.511 -423.696
      angles 0.779 105.336 3.921
-    }
-    Vehicle MS_S105SiroccoRace_Randomized10 : "{EC908945A1908D2B}Prefabs/Vehicles/S105/MS_S105SiroccoRace_Randomized.et" {
-     coords 49.483 0.232 -128.918
-     angles 0 60 0
-    }
-    $grp Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
-     M151A1 {
-      coords -321.219 46.414 269.746
-      angles 8.804 0.832 5.42
-     }
-     M151A2 {
-      coords -554.69 82.62 541.694
-      angles 3.051 58.521 -1.866
-     }
-     M151A3 {
-      coords -173.624 95.462 580.421
-      angles 0.1 -150.581 -1.999
-     }
-    }
-    $grp Vehicle : "{F6B23D17D5067C11}Prefabs/Vehicles/Wheeled/M151A2/M151A2_M2HB.et" {
-     M151A2_M2HB1 {
-      coords -585.855 81.137 538.83
-      angles 2.544 -156.053 3.083
-     }
-     M151A2_M2HB2 {
-      coords -343.469 45.966 255.694
-      angles 3.718 -93.966 -10.871
-     }
-    }
-    Vehicle Onyx_01_4x4_Pickup_Transport_FIA_Dshk1 : "{F8EBBF6193DC47F8}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Transport_FIA_Dshk.et" {
-     coords -587.394 -19.52 -118.046
-     angles 0.89 83.965 -0.094
     }
    }
   }

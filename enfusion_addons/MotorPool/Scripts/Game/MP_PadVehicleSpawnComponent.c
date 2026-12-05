@@ -211,7 +211,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 	// How often a pad checks on the vehicle it holds, or clears wrecks while it
 	// waits for one.
 	static const int PAD_CHECK_MS = 500;
-	// How far an authored pad may sit from the terrain before it is called out.
+	// How far an authored pad may sit from its ground before it is called out.
 	protected static const float PAD_GROUNDING_TOLERANCE_M = 0.5;
 	// The slot's floor is the spawn height; a parked vehicle settles a few
 	// centimetres below it and still counts as standing in the slot.
@@ -667,6 +667,17 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		array<string> problems = {};
 		BuildPadRecords(padRoot, records, areas, vehicleOverrides, problems);
 		foreach (MP_PadCrewRecord area : areas) records.Insert(area);
+		// Only startup checks the ground, while the world stands as authored. A pad
+		// that play blocks later, such as with a ruin, just stays empty.
+		VDEP_SpawnGeometryComponent geometry = VDEP_SpawnGeometryComponent.Cast(GetOwner().FindComponent(VDEP_SpawnGeometryComponent));
+		foreach (MP_PadCrewRecord record : records)
+		{
+			VDEP_SpawnActorProfile profile = CreatePadVehicleProfile(record);
+			VDEP_EGroundValidationFailure failure;
+			if (geometry && profile.m_bCovered && !record.m_Surface
+				&& geometry.HasFixedGroundFailure(padRoot.GetWorld(), record.m_Binding.m_vPosition, profile, failure))
+				problems.Insert("pad " + record.m_sPadKey + ": ground_" + typename.EnumToString(VDEP_EGroundValidationFailure, failure));
+		}
 		if (errors) errors.InsertAll(problems);
 		if (!problems.IsEmpty())
 			reason = problems[0];
@@ -693,12 +704,12 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		return m_SpawnService.OpenSession(group.m_sArenaKey, group.m_iSessionId, failure);
 	}
 
-	// A pad dragged off the terrain in the editor is rejected by VoroDeploy's
-	// ground validator, and the only symptom is a request that defers forever.
-	// Saying so at startup turns that into an authoring error someone can fix.
+	// A pad dragged off its ground in the editor no longer shows where its
+	// vehicle will stand. Saying so at startup turns that into an authoring
+	// error someone can fix.
 	protected void ReportPadGrounding(VDEP_SpawnPadBinding binding, BaseWorld world)
 	{
-		float surfaceY = world.GetSurfaceY(binding.m_vPosition[0], binding.m_vPosition[2]);
+		float surfaceY = GetPadGroundY(world, binding.m_vPosition);
 		float delta = binding.m_vPosition[1] - surfaceY;
 		if (Math.AbsFloat(delta) <= PAD_GROUNDING_TOLERANCE_M)
 			return;
@@ -711,6 +722,23 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 			delta,
 			level: LogLevel.WARNING
 		);
+	}
+
+	// A pad's ground is the first solid surface beneath its footprint: the
+	// terrain, or an object such as a deck or ramp.
+	protected float GetPadGroundY(BaseWorld world, vector position)
+	{
+		float groundY = world.GetSurfaceY(position[0], position[2]);
+		TraceCylinder trace = new TraceCylinder();
+		Math3D.AnglesToMatrix(vector.Zero, trace.Mat);
+		trace.Radius = m_fVehicleRadius;
+		trace.Height = 0.01;
+		trace.Flags = TraceFlags.ENTS;
+		trace.Start = position + vector.Up * PAD_GROUNDING_TOLERANCE_M;
+		trace.End = Vector(position[0], groundY, position[2]);
+		if (trace.Start[1] > groundY)
+			groundY = Math.Lerp(trace.Start[1], groundY, world.TraceMove(trace, VDEP_GroundValidator.WaterClearanceTraceCallback));
+		return groundY;
 	}
 
 	protected string ResolvePadSlot(MP_PadCrewRecord record)
@@ -741,7 +769,9 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		{
 			if (record.m_bWaterPad)
 				return "water_pad_not_over_water";
-			return "pad_over_water_needs_water_pad";
+			// A ground pad may stand on a deck above the water.
+			if (waterY > GetPadGroundY(pad.GetWorld(), record.m_Binding.m_vPosition))
+				return "pad_over_water_needs_water_pad";
 		}
 		if (pad.CanSpawnOnWater() && pad.GetWaterDepth() <= 0)
 			return "water_depth_invalid";

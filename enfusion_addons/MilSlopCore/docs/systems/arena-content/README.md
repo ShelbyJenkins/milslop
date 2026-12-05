@@ -20,7 +20,8 @@ as does a prop whose placement sets **Enabled** on its destruction component.
 
 A MotorPool pad ignores an arena's fixed scenery in its clearance box, as it
 ignores map-loaded scenery, so a pad can sit under a net or beside a tent.
-Free-moving props still block it.
+Free-moving props still block it. Server startup and **Validate Server
+Startup** check pads placed among the props.
 
 The same component, exporter, and builder also serve [warm-up areas](../../WARM_UP_AREAS.md).
 Their props join the Warmup logical layer and a separate warm-up registry. The

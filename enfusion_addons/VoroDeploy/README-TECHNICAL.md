@@ -186,7 +186,10 @@ materializer owns vehicle compatibility, hull clearance and required depth.
 
 An exact-pad profile may set `m_bCovered` for a ground pad under a roof or net.
 The ground search then starts at the pad's height plus the actor's, so cover
-above the actor is ignored; a pad standing on top of an object still fails.
+above the actor is ignored. The pad may rest on an object at its own height,
+such as a deck or ramp, even above water; water and slope are tested on that
+object. The actor keeps the pad's height unless the ground is higher, and its
+cylinder ignores the lowest 0.12 m.
 
 Named-team requests batch by default when their materializer supports rollback.
 The arena policy configures default size and spacing, respawn delay, and

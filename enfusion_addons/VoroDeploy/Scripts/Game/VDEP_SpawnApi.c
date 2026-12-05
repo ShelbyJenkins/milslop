@@ -231,7 +231,7 @@ class VDEP_SpawnActorProfile
 	// Exact airborne pads retain their authored altitude and validate free space.
 	bool m_bAirborne;
 	bool m_bWaterborne;
-	// Exact ground pads may stand under a roof or net.
+	// Exact ground pads may stand under a roof or net, or on an object such as a deck.
 	bool m_bCovered;
 
 	static VDEP_SpawnActorProfile Create(
