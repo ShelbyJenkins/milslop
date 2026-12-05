@@ -2,7 +2,7 @@ MS_ArenaEntityStraight SineQuaNon {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{79F74FD063FADACA}Prefabs/Generated/MilSlopEveron/Arenas/SineQuaNon/SineQuaNon_Content.DCDC5B6BE8F3D36B.et"
+   m_rSnapshot "{58805EA40F679E9F}Prefabs/Generated/MilSlopEveron/Arenas/SineQuaNon/SineQuaNon_Content.6D9312FC79AA8AFC.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/SineQuaNon"
   }
   RV_StraightWallConfigurationComponent "{A8A920017A514D42}" {
@@ -1514,13 +1514,6 @@ MS_ArenaEntityStraight SineQuaNon {
          RegisterWeapons 1
          RegisterCompartments 1
         }
-        RegisteringComponentSlotInfo AIRadio {
-         Offset -0.72 1 1.35
-         Angles 0 0 0
-         Prefab "{0B7FD3E1E481137A}Prefabs/Vehicles/ModestAssets/ModestCarRadio.et"
-         DisablePhysicsInteraction 1
-         RegisterActions 1
-        }
        }
       }
       ActionsManagerComponent "{C97BE5489221AE18}" {
@@ -2726,13 +2719,6 @@ MS_ArenaEntityStraight SineQuaNon {
          RegisterWeapons 1
          RegisterCompartments 1
         }
-        RegisteringComponentSlotInfo AIRadio {
-         Offset -0.72 1 1.35
-         Angles 0 0 0
-         Prefab "{0B7FD3E1E481137A}Prefabs/Vehicles/ModestAssets/ModestCarRadio.et"
-         DisablePhysicsInteraction 1
-         RegisterActions 1
-        }
        }
       }
       ActionsManagerComponent "{C97BE5489221AE18}" {
@@ -3192,9 +3178,8 @@ MS_ArenaEntityStraight SineQuaNon {
   RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
    components {
     RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_fOuterBounds 77
      m_bSoftContactEnabled 1
-     m_fShoveHorizontalRandomness 0.25
-     m_fShoveVerticalRandomness 0.2
     }
     RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
      m_RGBGroundLine RV_RGBGroundLineSettings "{A92363D828A34F22}" {

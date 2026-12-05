@@ -69,13 +69,10 @@ class RV_OuterCurtainSettings
 	float m_fContactLeadDistance;
 	float m_fGravityStartDistance;
 	float m_fLiftoffDistance;
-	float m_fApproachGravityScale;
-	float m_fGravityEntryFadeDistance;
 	float m_fDriftAcceleration;
 	float m_fLiftHeight;
 	float m_fVehicleLiftHeight;
-	float m_fPushMaxFlightSeconds;
-	float m_fMovingWallPushFraction;
+	float m_fShoveGroundSeconds;
 	float m_fShoveHorizontalRandomness;
 	float m_fShoveVerticalRandomness;
 	float m_fContactDamageFraction;
@@ -112,13 +109,10 @@ class RV_OuterCurtainSettings
 		settings.m_fContactLeadDistance = 0.5;
 		settings.m_fGravityStartDistance = 25;
 		settings.m_fLiftoffDistance = 14;
-		settings.m_fApproachGravityScale = 0.01;
-		settings.m_fGravityEntryFadeDistance = 2;
 		settings.m_fDriftAcceleration = 0.1;
 		settings.m_fLiftHeight = 1.5;
 		settings.m_fVehicleLiftHeight = 2;
-		settings.m_fPushMaxFlightSeconds = 10;
-		settings.m_fMovingWallPushFraction = 0.25;
+		settings.m_fShoveGroundSeconds = 1;
 		settings.m_fShoveHorizontalRandomness = 0.1;
 		settings.m_fShoveVerticalRandomness = 0.1;
 		settings.m_fContactDamageFraction = 0.1;
@@ -142,20 +136,12 @@ class RV_OuterCurtainSettings
 			failureReason = string.Format("Gravity Start Distance is %1 m; it must exceed Liftoff Distance (%2 m)", m_fGravityStartDistance, m_fLiftoffDistance);
 		else if (!(curtainWidth >= m_fGravityStartDistance))
 			failureReason = string.Format("Gravity Start Distance is %1 m; it must fit within curtain width %2 m (Outer Bounds - Inner Curtain Position Offset)", m_fGravityStartDistance, curtainWidth);
-		else if (!(m_fApproachGravityScale > 0 && m_fApproachGravityScale <= 1))
-			failureReason = string.Format("Approach Gravity Scale is %1; it must be greater than 0 and at most 1", m_fApproachGravityScale);
-		else if (!(m_fGravityEntryFadeDistance > 0))
-			failureReason = string.Format("Gravity Entry Fade Distance is %1 m; it must be greater than 0 m", m_fGravityEntryFadeDistance);
-		else if (!(m_fGravityEntryFadeDistance <= m_fGravityStartDistance - m_fLiftoffDistance))
-			failureReason = string.Format("Gravity Entry Fade Distance is %1 m; it must fit between Gravity Start Distance (%2 m) and Liftoff Distance (%3 m), a gap of approximately %4 m. Reduce the fade distance or increase that gap", m_fGravityEntryFadeDistance, m_fGravityStartDistance, m_fLiftoffDistance, m_fGravityStartDistance - m_fLiftoffDistance);
 		else if (!(m_fLiftHeight > 0))
 			failureReason = string.Format("Lift Height is %1 m; it must be greater than 0 m", m_fLiftHeight);
 		else if (!(m_fVehicleLiftHeight > 0))
 			failureReason = string.Format("Vehicle Lift Height is %1 m; it must be greater than 0 m", m_fVehicleLiftHeight);
-		else if (!(m_fPushMaxFlightSeconds > 0))
-			failureReason = string.Format("Push Max Flight Seconds is %1 s; it must be greater than 0 s", m_fPushMaxFlightSeconds);
-		else if (!(m_fMovingWallPushFraction >= 0 && m_fMovingWallPushFraction <= 1))
-			failureReason = "Moving Wall Push Fraction must be between 0 and 1";
+		else if (!(m_fShoveGroundSeconds > 0))
+			failureReason = string.Format("Shove Ground Seconds is %1 s; it must be greater than 0 s", m_fShoveGroundSeconds);
 		else if (!(m_fShoveHorizontalRandomness >= 0 && m_fShoveHorizontalRandomness <= 1))
 			failureReason = "Shove Horizontal Randomness must be between 0 and 1";
 		else if (!(m_fShoveVerticalRandomness >= 0 && m_fShoveVerticalRandomness <= 1))

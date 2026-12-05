@@ -1,20 +1,43 @@
-// The engine picks first names and surnames independently at random, so names
-// repeat. Clients name a character moved to another faction at spawn from the new
-// faction's lists. A frame after DelayedInit, once bios have applied their names,
-// the server re-picks from the current faction until the name is unique;
-// SetIdentity replicates it. Bio names stay: every machine applies them itself.
 modded class SCR_ExtendedCharacterIdentityComponent
 {
+	// Special bios apply names on every peer, including when a client streams the bot in.
+	[RplProp()]
+	protected bool m_bMSModelName;
+
+	protected override void OverwriteCharacterName(string overwriteName, string overwriteAlias, string overwriteSurname)
+	{
+		if (!m_bMSModelName)
+			super.OverwriteCharacterName(overwriteName, overwriteAlias, overwriteSurname);
+	}
+
+	void MS_SetBotName(notnull CharacterIdentityComponent component, string firstName, string surname)
+	{
+		Identity identity = component.GetIdentity();
+		if (!m_bMSModelName)
+		{
+			m_bMSModelName = true;
+			Replication.BumpMe();
+		}
+		if (identity.GetName() == firstName && identity.GetSurname() == surname && identity.GetAlias().IsEmpty())
+			return;
+
+		identity.SetName(firstName);
+		identity.SetAlias("");
+		identity.SetSurname(surname);
+		component.SetIdentity(identity);
+	}
+
 	override void DelayedInit(IEntity owner)
 	{
 		super.DelayedInit(owner);
-		GetGame().GetCallqueue().CallLater(MS_GiveUniqueName, 0, false, owner);
+		if (!Replication.IsClient() && !m_bMSModelName)
+			GetGame().GetCallqueue().CallLater(MS_GiveUniqueName, 0, false, owner);
 	}
 
 	protected void MS_GiveUniqueName(IEntity owner)
 	{
 		SCR_ChimeraCharacter character = SCR_ChimeraCharacter.Cast(owner);
-		if (!character)
+		if (!character || m_bMSModelName)
 			return;
 		CharacterIdentityComponent identities = CharacterIdentityComponent.Cast(character.FindComponent(CharacterIdentityComponent));
 		Faction faction = character.GetFaction();
@@ -27,29 +50,37 @@ modded class SCR_ExtendedCharacterIdentityComponent
 
 		Identity identity = identities.GetIdentity();
 		bool moved = character.m_pFactionComponent.GetDefaultAffiliatedFaction() != faction;
-		if (!moved && !MS_IsNameTaken(character, identity.GetFullName()))
+		set<string> taken = MS_OccupiedNames(character);
+		if (!moved && !taken.Contains(identity.GetFullName()))
 			return;
 		SocialIdentity names = faction.GetFactionIdentity().GetSocialIdentities();
+		if (!names)
+			return;
 		for (int attempt; attempt < 100; attempt++)
 		{
 			identity.SetName(names.GetRandomName());
 			identity.SetSurname(names.GetRandomSurname());
-			if (!MS_IsNameTaken(character, identity.GetFullName()))
+			if (!taken.Contains(identity.GetFullName()))
 				break;
 		}
 		identities.SetIdentity(identity);
 	}
 
-	protected static bool MS_IsNameTaken(SCR_ChimeraCharacter character, string name)
+	// A fixed first name needs only the surnames already paired with it.
+	static set<string> MS_OccupiedNames(IEntity owner, string firstName = "")
 	{
+		set<string> taken = new set<string>();
 		foreach (SCR_ChimeraCharacter other : SCR_CharacterRegistrationComponent.GetChimeraCharacters())
 		{
-			if (!other || other == character)
+			if (!other || other == owner)
 				continue;
 			CharacterIdentityComponent identities = CharacterIdentityComponent.Cast(other.FindComponent(CharacterIdentityComponent));
-			if (identities && identities.GetIdentity() && identities.GetIdentity().GetFullName() == name)
-				return true;
+			if (!identities) continue;
+			Identity identity = identities.GetIdentity();
+			if (!identity) continue;
+			if (firstName.IsEmpty()) taken.Insert(identity.GetFullName());
+			else if (identity.GetName() == firstName) taken.Insert(identity.GetSurname());
 		}
-		return false;
+		return taken;
 	}
 }

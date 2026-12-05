@@ -7,8 +7,6 @@ class RV_WallGravity
 	float ContactDistance;
 	float TargetClearance;
 	float Gravity;
-	float ApproachGravityScale = 0.01;
-	float EntryFadeDistance = 2;
 	float MaxDriftAcceleration = 0.1;
 
 	float DriftAcceleration(float gap)
@@ -16,42 +14,36 @@ class RV_WallGravity
 		return MaxDriftAcceleration * Math.Clamp(1 - gap / LiftoffDistance, 0, 1);
 	}
 
-	float ApproachAcceleration(float gap)
+	// Positive closing speed approaches the wall. Each step plans from the body's
+	// current state alone, so nothing stores a launch.
+	float Acceleration(float gap, float clearance, float verticalSpeed, float closingSpeed, float timeSlice)
 	{
-		float blend = Math.Clamp((StartDistance - gap) / EntryFadeDistance, 0, 1);
-		return -Gravity * Math.Lerp(1, ApproachGravityScale, blend);
-	}
-
-	static float ClosingSpeed(float wallSpeed, vector velocity, vector inward)
-	{
-		return Math.Max(0, wallSpeed - vector.Dot(velocity, inward));
-	}
-
-	// Positive closing speed approaches the wall; negative speed retreats.
-	// Previous acceleration is the only history: no shove or crossing events.
-	float Acceleration(float gap, float clearance, float verticalSpeed,
-		float closingSpeed, float previousAcceleration, float timeSlice)
-	{
-		if (gap >= LiftoffDistance) return ApproachAcceleration(gap);
-		// A body held below its target, as by a mooring line, must not store
-		// a launch: lift stops holding at the target and never exceeds gravity.
-		float previous = Math.Max(0, previousAcceleration);
-		if (clearance >= TargetClearance) previous = 0;
-		if (closingSpeed == 0) return previous;
-		float distance, target;
-		float relativeSpeed = Math.AbsFloat(closingSpeed);
+		float excess = clearance - TargetClearance;
+		// Only a body below its lift height is lightened: gravity fades linearly
+		// from normal at the field's edge to none at liftoff.
+		if (gap >= LiftoffDistance)
+		{
+			if (excess >= 0) return -Gravity;
+			return -Gravity * Math.Clamp((gap - LiftoffDistance) / (StartDistance - LiftoffDistance), 0, 1);
+		}
+		// Inside liftoff normal gravity returns a body to its lift height,
+		// arriving no sooner than the next physics step.
+		if (excess >= 0)
+		{
+			float settle = Math.Min(Math.Sqrt(2 * Gravity * excess), excess / timeSlice);
+			return Math.Clamp((-settle - verticalSpeed) / timeSlice, -Gravity, Gravity);
+		}
+		// Below it a body does not sink, and rises to meet a closing wall at the lift height.
+		float required = -verticalSpeed / timeSlice;
 		if (closingSpeed > 0)
 		{
-			distance = gap - ContactDistance;
-			target = TargetClearance;
+			// Use 1/T so near-zero speed cannot overflow T or T*T. Arrival cannot
+			// resolve more finely than the next physics step.
+			float inverseTime = 1 / timeSlice;
+			float distance = gap - ContactDistance;
+			if (distance > 0) inverseTime = Math.Min(inverseTime, closingSpeed / distance);
+			required = Math.Max(required, 2 * (-excess * inverseTime - verticalSpeed) * inverseTime);
 		}
-		else distance = LiftoffDistance - gap;
-		// Use 1/T so near-zero speed cannot overflow T or T*T. Arrival cannot
-		// resolve more finely than the next physics step.
-		float inverseTime = 1 / timeSlice;
-		if (distance > 0) inverseTime = Math.Min(inverseTime, relativeSpeed / distance);
-		float required = Math.Clamp(2 * ((target - clearance) * inverseTime - verticalSpeed) * inverseTime, 0, Gravity);
-		if (closingSpeed > 0) return Math.Max(previous, required);
-		return required;
+		return Math.Clamp(required, 0, Gravity);
 	}
 }

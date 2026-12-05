@@ -1,0 +1,27 @@
+Vehicle : "{ADE1A1DE00000030}Prefabs/Vehicles/Boats/CBM_Boat_Base.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    RegisteringComponentSlotInfo AIRadio {
+     Offset 0.55 1.49 0.811
+     Prefab "{CE8066F17F08451D}Prefabs/Vehicles/Boats/MS_BoatRadio.et"
+     DisablePhysicsInteraction 1
+     RegisterActions 1
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   ActionContexts {
+    UserActionContext "{C848E4D405F24D92}" {
+     ContextName "SCR_TurnOnAction"
+     Position PointInfo "{8AE2976E716C4CB5}" {
+      Offset 0.44 1.475 0.791
+     }
+     Radius 0.15
+     Omnidirectional 1
+    }
+   }
+  }
+ }
+}

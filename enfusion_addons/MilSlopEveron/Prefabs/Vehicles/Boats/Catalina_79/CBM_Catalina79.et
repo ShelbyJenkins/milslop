@@ -6,9 +6,21 @@ Vehicle : "{ADE1A1DE00000030}Prefabs/Vehicles/Boats/CBM_Boat_Base.et" {
     RegisteringComponentSlotInfo AIRadio {
      Offset -0.72 1 1.35
      Angles 0 0 0
-     Prefab "{0B7FD3E1E481137A}Prefabs/Vehicles/ModestAssets/ModestCarRadio.et"
+     Prefab "{CE8066F17F08451D}Prefabs/Vehicles/Boats/MS_BoatRadio.et"
      DisablePhysicsInteraction 1
      RegisterActions 1
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   ActionContexts {
+    UserActionContext "{D71360DF81BF4C2D}" {
+     ContextName "SCR_TurnOnAction"
+     Position PointInfo "{23D414AF982D409E}" {
+      Offset -0.831 0.982 1.339
+     }
+     Radius 0.15
+     Omnidirectional 1
     }
    }
   }
