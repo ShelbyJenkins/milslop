@@ -69,10 +69,11 @@ conditions only, so an unmanned airplane is not held in level flight.
 
 ## Modest AI Radio Opus
 
-Everon mounts the car radio on the port console of each Catalina. The Party
-Boat mounts `ModestPartyRadio.et` in the same slot and joins the live broadcast
-automatically. Ordinary Catalinas start with the radio off. The radio prefabs,
-audio and replication belong to [Modest AI Radio Opus](../../../../ArmaAssets/ModestAIRadioOpus/README.md).
+Everon mounts the Catalina radio on the port console and the Montique radio on
+the wheelhouse dash. Drivers can reach both from the helm. Both radios use the
+Party Boat's sound mix and start switched off with the volume at 100%. The
+Party Boat joins the live broadcast automatically. The audio and replication
+belong to [Modest AI Radio Opus](../../../../ArmaAssets/ModestAIRadioOpus/README.md).
 
 For multiplayer validation, reconnect during a Survivor round with a nearby radio
 off, playing a genre, and on the live broadcast. Check body ownership, connection,

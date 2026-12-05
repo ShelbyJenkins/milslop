@@ -1,0 +1,23 @@
+GenericEntity : "{5CF7B5FDD8064745}Prefabs/Vehicles/ModestAssets/ModestPartyRadio.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MOD_RadioGenreComponent "{66E94103AC5A58D6}" {
+   m_iDefaultGenre -1
+  }
+  RadioBroadcastComponent "{66E94102BB30C6F0}" {
+   TurnOnAction MOD_TurnOnRadioAction "{66E94102BE4861DA}" {
+    VisibilityRange 3
+   }
+  }
+  ActionsManagerComponent "{651ED4D24ED66734}" {
+   additionalActions {
+    MOD_RadioNowPlayingAction "{66E941031124B49A}" {
+     VisibilityRange 3
+    }
+    MOD_OpenRadioAction "{69A674E43AF6FE81}" {
+     VisibilityRange 3
+    }
+   }
+  }
+ }
+}
