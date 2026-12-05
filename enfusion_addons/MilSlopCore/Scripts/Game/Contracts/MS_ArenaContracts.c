@@ -126,6 +126,9 @@ class MS_PlaylistEntry : JsonApiStruct
 	[Attribute("0", UIWidgets.EditBox, "Number of completed selections before this entry is preferred again.", "0 100 1", category: "Mil Slop/Playlist")]
 	int m_iCooldownMatches;
 
+	// Turns per shuffled cycle.
+	float m_fWeight = 1;
+
 	// Optional entry-level match environment. Each axis it leaves null or
 	// inheriting defers to the world default carried by the host policy.
 	[Attribute("", UIWidgets.Object, "Optional entry-level time of day and weather; inherit defers to the world default.", category: "Mil Slop/Playlist")]
@@ -143,7 +146,14 @@ class MS_PlaylistEntry : JsonApiStruct
 		RegV("m_iMinimumPlayers");
 		RegV("m_iMaximumPlayers");
 		RegV("m_iCooldownMatches");
+		RegV("m_fWeight");
 		RegV("m_Environment");
+	}
+
+	// The minimum bounds the cycles the selector deals before an entry gets a turn.
+	static bool IsWeightValid(float weight)
+	{
+		return weight >= 0.01 && weight <= 100;
 	}
 
 	bool IsValid(out string rejectionReason)
@@ -170,6 +180,12 @@ class MS_PlaylistEntry : JsonApiStruct
 		if (m_iCooldownMatches < 0)
 		{
 			rejectionReason = "playlist cooldown is negative";
+			return false;
+		}
+
+		if (!IsWeightValid(m_fWeight))
+		{
+			rejectionReason = "playlist weight is outside 0.01 to 100";
 			return false;
 		}
 

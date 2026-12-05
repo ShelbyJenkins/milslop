@@ -1,5 +1,6 @@
-// Each compatible entry is selected once per cycle. Shuffled cycles prefer
-// entries outside cooldown; ordered cycles follow the compiled playlist.
+// Each cycle deals every entry turns in line with its weight. Shuffled draws
+// pick among the turns left and prefer entries outside cooldown; ordered
+// cycles deal one turn each and follow the compiled playlist.
 
 class MS_ArenaCatalog
 {
@@ -110,7 +111,10 @@ class MS_SelectionHistory
 {
 	protected int m_iLimit = 16;
 	protected ref array<string> m_aEntryIds = {};
-	protected ref array<string> m_aCycleEntryIds = {};
+	// One entry ID per turn left in the current cycle.
+	protected ref array<string> m_aCycleTurns = {};
+	// The fraction of a turn each entry carries into its next cycle.
+	protected ref map<string, float> m_mCarriedTurns = new map<string, float>();
 
 	void SetLimit(int limit)
 	{
@@ -124,31 +128,68 @@ class MS_SelectionHistory
 			return;
 
 		m_aEntryIds.Insert(entryId);
-		if (!m_aCycleEntryIds.Contains(entryId))
-			m_aCycleEntryIds.Insert(entryId);
+		// RemoveItem would take every turn the entry has left.
+		int turn = m_aCycleTurns.Find(entryId);
+		if (turn >= 0)
+			m_aCycleTurns.Remove(turn);
 		Trim();
 	}
 
-	bool WasSelectedThisCycle(string entryId)
+	int CountTurns(string entryId)
 	{
-		return m_aCycleEntryIds.Contains(entryId);
+		int turns;
+		foreach (string turnEntryId : m_aCycleTurns)
+		{
+			if (turnEntryId == entryId)
+				turns++;
+		}
+		return turns;
 	}
 
-	void BeginNextCycle()
+	// Each entry starts the server with a random fraction, so entries weighted
+	// below one neither wait for the same cycle nor all sit out the first cycle
+	// after a restart.
+	void DealCycle(MS_Playlist playlist, bool weighted)
 	{
-		m_aCycleEntryIds.Clear();
+		m_aCycleTurns.Clear();
+		for (int index = 0; index < playlist.Count(); index++)
+		{
+			MS_PlaylistEntry entry = playlist.Get(index);
+			int turns = 1;
+			if (weighted)
+			{
+				float owed;
+				if (!m_mCarriedTurns.Find(entry.m_sEntryId, owed))
+					owed = Math.RandomFloat(0, 1);
+				owed += entry.m_fWeight;
+				turns = Math.Floor(owed);
+				m_mCarriedTurns.Set(entry.m_sEntryId, owed - turns);
+			}
+			for (int turn = 0; turn < turns; turn++)
+				m_aCycleTurns.Insert(entry.m_sEntryId);
+		}
 	}
 
 	void SaveRotation(MS_RotationState state)
 	{
 		state.m_aRecentEntries.Copy(m_aEntryIds);
-		state.m_aCycleEntries.Copy(m_aCycleEntryIds);
+		state.m_aCycleTurns.Copy(m_aCycleTurns);
+		state.m_aCarriedEntries.Clear();
+		state.m_aCarriedTurns.Clear();
+		foreach (string entryId, float carried : m_mCarriedTurns)
+		{
+			state.m_aCarriedEntries.Insert(entryId);
+			state.m_aCarriedTurns.Insert(carried);
+		}
 	}
 
 	void RestoreRotation(MS_RotationState state)
 	{
 		m_aEntryIds.Copy(state.m_aRecentEntries);
-		m_aCycleEntryIds.Copy(state.m_aCycleEntries);
+		m_aCycleTurns.Copy(state.m_aCycleTurns);
+		m_mCarriedTurns.Clear();
+		foreach (int index, string entryId : state.m_aCarriedEntries)
+			m_mCarriedTurns.Set(entryId, state.m_aCarriedTurns[index]);
 		Trim();
 	}
 
@@ -213,7 +254,6 @@ class MS_PlaylistSelector
 		}
 
 		array<ref MS_SelectionDecision> compatible = {};
-		bool hasUnplayedEntry;
 		for (int index = 0; index < playlist.Count(); index++)
 		{
 			MS_PlaylistEntry entry = playlist.Get(index);
@@ -229,8 +269,6 @@ class MS_PlaylistSelector
 			candidate.m_Entry = entry;
 			candidate.m_Arena = arena;
 			compatible.Insert(candidate);
-			if (!history || !history.WasSelectedThisCycle(entry.m_sEntryId))
-				hasUnplayedEntry = true;
 		}
 		if (compatible.IsEmpty())
 		{
@@ -239,32 +277,39 @@ class MS_PlaylistSelector
 			return false;
 		}
 		// Incompatible entries must not prevent a new cycle when the player
-		// count changes. Keep cooldown history across cycle boundaries.
-		if (!hasUnplayedEntry && history)
-			history.BeginNextCycle();
+		// count changes. Keep cooldown history across cycle boundaries. Weights
+		// below one can deal a cycle with no compatible turn.
+		bool beginsCycle;
+		while (history && !HasTurn(compatible, history))
+		{
+			history.DealCycle(playlist, m_bShuffle);
+			beginsCycle = true;
+		}
 
 		for (int pass = 0; pass < 2; pass++)
 		{
 			bool relaxCooldown = pass == 1;
+			// One candidate per turn left.
 			array<ref MS_SelectionDecision> eligible = {};
 			foreach (MS_SelectionDecision candidate : compatible)
 			{
 				MS_PlaylistEntry entry = candidate.m_Entry;
-				if (history && history.WasSelectedThisCycle(entry.m_sEntryId))
-					continue;
-
 				if (m_bShuffle && !relaxCooldown
 					&& history
 					&& history.IsOnCooldown(entry.m_sEntryId, entry.m_iCooldownMatches))
 				{
 					continue;
 				}
-				eligible.Insert(candidate);
+				int turns = 1;
+				if (history)
+					turns = history.CountTurns(entry.m_sEntryId);
+				for (int turn = 0; turn < turns; turn++)
+					eligible.Insert(candidate);
 			}
 			if (eligible.IsEmpty())
 				continue;
 			decision = eligible[ChooseIndex(eligible.Count())];
-			decision.m_bBeginsCycle = !hasUnplayedEntry;
+			decision.m_bBeginsCycle = beginsCycle;
 			decision.m_bCooldownRelaxed = relaxCooldown;
 			failureReason = "";
 			return true;
@@ -280,6 +325,16 @@ class MS_PlaylistSelector
 		if (!m_bShuffle)
 			return 0;
 		return Math.RandomInt(0, count);
+	}
+
+	protected static bool HasTurn(array<ref MS_SelectionDecision> candidates, MS_SelectionHistory history)
+	{
+		foreach (MS_SelectionDecision candidate : candidates)
+		{
+			if (history.CountTurns(candidate.m_Entry.m_sEntryId) > 0)
+				return true;
+		}
+		return false;
 	}
 
 	protected static bool TryResolveCompatibility(

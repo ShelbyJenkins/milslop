@@ -175,9 +175,11 @@ Drag the arena to move the whole venue.
   Play > Play Matchup** launches the selection once without changing activation.
 - An arena is used when at least one of its matchups is effective. An arena
   without effective matchups is inert and is not validated.
-- Rotation randomly selects among compatible matchups not yet selected in the
-  current cycle, including the first match after startup. A new cycle starts
-  when all currently compatible matchups have been selected.
+- Each cycle deals every matchup its `Weight` in turns: 2 plays twice and 0.5
+  every other cycle. Rotation randomly draws among the turns left to
+  compatible matchups, including the first match after startup.
+  A new cycle starts when no compatible matchup has a turn left. With
+  `Shuffle Playlist` off, every matchup gets one turn.
 - `Rotation Order` sorts the compiled listing, then Matchup ID; it does not
   determine play order. `Cooldown Matches` applies per matchup across cycles
   and is relaxed only when every remaining choice is cooling down.

@@ -275,6 +275,9 @@ class MS_MatchupEntity : GenericEntity
 	[Attribute("0", UIWidgets.EditBox, "Playlist order, ascending, then Matchup ID. Disable Shuffle Playlist on the world root to play in this order.", "0 100000 1", category: "Mil Slop/Matchup")]
 	protected int m_iRotationOrder;
 
+	[Attribute("1", UIWidgets.EditBox, "Turns this matchup gets per shuffled cycle, which sets its odds against the others: 2 plays twice per cycle, 0.5 every other cycle. Ignored when Shuffle Playlist is off.", "0.01 100 0.01", category: "Mil Slop/Matchup")]
+	protected float m_fWeight;
+
 	[Attribute("1", UIWidgets.EditBox, "Completed selections before this matchup is preferred again. Relaxed when every remaining compatible matchup in the cycle is cooling down.", "0 100 1", category: "Mil Slop/Matchup")]
 	protected int m_iCooldownMatches;
 
@@ -382,6 +385,7 @@ class MS_MatchupEntity : GenericEntity
 	bool UsesIndividualSpawns() { return false; }
 	bool ValidateModeAuthoring(out string failureReason) { failureReason = ""; return true; }
 	int GetRotationOrder() { return m_iRotationOrder; }
+	float GetWeight() { return m_fWeight; }
 	int GetCooldownMatches() { return m_iCooldownMatches; }
 	int GetMinimumPlayers() { return m_iMinimumPlayers; }
 	int GetWarmupAreaId() { return m_iWarmupAreaId; }
@@ -445,6 +449,11 @@ class MS_MatchupEntity : GenericEntity
 			|| (m_iTimeLimitSeconds != -1
 				&& (m_iTimeLimitSeconds < 1 || m_iTimeLimitSeconds > 7200)))
 		{
+			return false;
+		}
+		if (!MS_PlaylistEntry.IsWeightValid(m_fWeight))
+		{
+			reason = string.Format("Weight %1 must be between 0.01 and 100", m_fWeight);
 			return false;
 		}
 		if (m_bOverrideTimeScale && !MS_MatchEnvironmentResolver.IsTimeScaleValid(m_fTimeScale))

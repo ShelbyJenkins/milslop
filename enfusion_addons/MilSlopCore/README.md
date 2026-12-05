@@ -49,9 +49,11 @@ The runtime is data-driven and server-authoritative:
   and race, and draws them below the shared clock in `MS_MatchHUD.layout`.
   Core replicates warm-up retirement receipts and waits for
   connected clients to acknowledge cleanup before combat construction.
-  Each compatible matchup is selected once per cycle. **Shuffle Playlist** on
-  the world root defaults to random order with cooldowns; disable it to follow
-  Rotation Order, then Matchup ID, without cooldown reordering.
+  Each cycle deals every matchup its **Weight** in turns: 2 plays twice per
+  cycle and 0.5 every other cycle. **Shuffle Playlist** on the world root
+  defaults to random draws among the turns left, with cooldowns; disable it to
+  follow Rotation Order, then Matchup ID, one turn each, without cooldown
+  reordering.
 - **Scenario Reload Policy** on the world root under **Mil Slop / Rotation**
   defaults to **After each cycle**. **After N completed matches** instead uses
   **Scenario Reload Matches** (default 10); **Disabled** turns automatic reloads

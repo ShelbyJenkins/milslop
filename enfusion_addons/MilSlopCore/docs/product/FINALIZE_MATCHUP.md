@@ -7,9 +7,10 @@ Use this checklist for each matchup, including matchups that share an arena.
   Follow the [arena and matchup authoring guide](AUTHORING.md).
 - [ ] **Review rotation eligibility and weighting.** Set the matchup's
   **Activation** and review **Minimum Players** on both the arena and matchup.
-  Each compatible matchup gets one turn per cycle. With **Shuffle Playlist**
-  enabled, each eligible matchup has equal odds on a draw and **Cooldown
-  Matches** controls spacing. With shuffle disabled, set **Rotation Order**.
+  With **Shuffle Playlist** enabled, **Weight** sets the matchup's turns per
+  cycle, each turn left has equal odds on a draw, and **Cooldown Matches**
+  controls spacing. With shuffle disabled, each matchup gets one turn; set
+  **Rotation Order**.
   Review the arena's share of the cycle if it has several enabled matchups.
   See [activation and rotation](AUTHORING.md#activation-and-rotation).
 - [ ] **Set bot counts.** Use each team's **Replacement Bot Count** and

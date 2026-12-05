@@ -58,6 +58,27 @@ function Set-BlockFields([string]$Block, $Fields) {
     return $Block.Insert($at, $lines)
 }
 
+# Reads a field authored on the block itself, not on a nested object or child entity.
+function Get-BlockField([string]$Block, [string]$Field) {
+    $depth = 0
+    foreach ($line in $Block -split '\r?\n') {
+        if ($depth -eq 1 -and $line -match ('^[ \t]*' + $Field + '[ \t]+(\S+)')) { return $Matches[1] }
+        $bare = $line -replace '"(?:\\.|[^"\\])*"'
+        $depth += $bare.Split('{').Count - $bare.Split('}').Count
+    }
+}
+
+# A shuffled rotation deals each matchup its weight in turns per cycle and carries
+# the leftover fraction. Returns the most matches dealt by the cycles that give
+# every matchup Rotations turns, plus ExtraCycles.
+function Get-RotationMatches([double[]]$Weights, [int]$Rotations, [int]$ExtraCycles = 0) {
+    $cycles = 0
+    foreach ($weight in $Weights) { $cycles = [Math]::Max($cycles, [Math]::Ceiling($Rotations / $weight)) }
+    $total = 0
+    foreach ($weight in $Weights) { $total += [Math]::Ceiling(($cycles + $ExtraCycles) * $weight) }
+    return [int]$total
+}
+
 function Set-MatchupPopulation([string]$Matchup, [int]$Bots) {
     $capacity = $Bots + 1
     $teams = @(Get-InstanceBlocks $Matchup 'MS_MatchupTeamEntity')

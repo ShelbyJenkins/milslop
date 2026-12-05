@@ -457,9 +457,9 @@ class MS_ScenarioHostComponent : MS_HostComponent
 			return false;
 		}
 		m_Coordinator.RestoreRotation(m_ReloadState);
-		PrintFormat("MS_SCENARIO_RELOAD event=restored epoch=%1 sequence=%2 completed=%3 recent=%4 cycle=%5 expectedPeers=%6",
+		PrintFormat("MS_SCENARIO_RELOAD event=restored epoch=%1 sequence=%2 completed=%3 recent=%4 cycleTurns=%5 expectedPeers=%6",
 			m_iScenarioEpoch, m_ReloadState.m_iMatchSequence, m_ReloadState.m_iCompletedMatches,
-			m_ReloadState.m_aRecentEntries.Count(), m_ReloadState.m_aCycleEntries.Count(), m_ReloadState.m_aExpectedPeers.Count());
+			m_ReloadState.m_aRecentEntries.Count(), m_ReloadState.m_aCycleTurns.Count(), m_ReloadState.m_aExpectedPeers.Count());
 		return true;
 	}
 

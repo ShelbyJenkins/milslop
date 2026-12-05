@@ -201,6 +201,7 @@ $sourceLayers = Join-Path $repository 'milslop/enfusion_addons/MilSlopEveron/Wor
 $layers = [ordered]@{}
 $enabled = 0
 $selectedLayers = @()
+$weights = @()
 $worldRoots = 0
 foreach ($file in Get-ChildItem -LiteralPath $sourceLayers -Filter '*.layer' -File -Recurse) {
     $text = [IO.File]::ReadAllText($file.FullName)
@@ -248,6 +249,9 @@ foreach ($file in Get-ChildItem -LiteralPath $sourceLayers -Filter '*.layer' -Fi
         }
         $enabled++
         $selectedLayers += "$($file.BaseName)"
+        # The quick check's authored order deals every matchup one turn per cycle.
+        $weight = Get-BlockField $matchup.Text 'm_fWeight'
+        $weights += $(if ($QuickCheck -or !$weight) { 1 } else { [double]$weight })
         $configured = Set-MatchupPopulation $matchup.Text $Bots
         if ($ReloadRecovery -or $RetrySession -or $OnlyLayers) { $configured = Set-BlockFields $configured @{ m_eActivation = 'ENABLED' } }
         if ($QuickCheck) { $configured = Set-QuickMatchupTiming $configured $matchup.Class $quickSettings }
@@ -278,7 +282,8 @@ foreach ($profileDirectory in @((Join-Path $stage 'server'), $clientProfile)) {
 }
 $world = '$profile:MSBurnIn/MS_EveronBurnIn.ent'
 $matchTarget = $Rotations * $matchupCount
-Write-Output "Burn-in ${runId}: $matchupCount matchups x $Rotations with $Bots bots on $ServerHost. Session: $session"
+$plannedMatches = Get-RotationMatches $weights $Rotations
+Write-Output "Burn-in ${runId}: $matchupCount matchups x $Rotations, up to $plannedMatches matches, with $Bots bots on $ServerHost. Session: $session"
 if ($QuickCheck) { Write-Output "Match check: authored rotation order, $($quickSettings.m_iWarmupSeconds)s warm-up, $($quickSettings.m_iTimeLimitSeconds)s rounds." }
 Write-Output "Layers: $($selectedLayers -join ', ')"
 if ($Preflight) { Write-Output 'Preflight only: nothing was sent to the server.'; return }
@@ -458,8 +463,8 @@ if (!$created) { $stopSignal.Dispose(); throw "A burn-in for $ServerHost is alre
 try {
     if (![MSBurnInPower]::SetThreadExecutionState(2147483649)) { throw 'Could not keep the PC awake for the burn-in.' }
     # Allow 25 minutes per match; the server's own limit covers a PC that never returns.
-    $deadline = (Get-Date).AddMinutes(25 * $matchTarget + 15)
-    $limitSeconds = (25 * $matchTarget + 30) * 60
+    $deadline = (Get-Date).AddMinutes(25 * $plannedMatches + 15)
+    $limitSeconds = (25 * $plannedMatches + 30) * 60
     Invoke-BurnIn "start $runId $limitSeconds" | Out-Null
     Write-Stamped "Server starting on ${address}:$port."
     while ($true) {
@@ -590,7 +595,7 @@ try {
             Write-Warning "The rotation has more matchups than the $matchupCount enabled in MS_Everon's layers; all of them must complete."
             $extraWarned = $true
         }
-        if ($ended.Count -ge ($Rotations + 2) * $matchupCount) { $reason = "$($ended.Count) matches ended without every matchup completing $Rotations times."; break }
+        if ($ended.Count -ge (Get-RotationMatches $weights $Rotations 2)) { $reason = "$($ended.Count) matches ended without every matchup completing $Rotations times."; break }
         if ((Get-Date) -gt $deadline) { $reason = 'The burn-in ran past its time limit.'; break }
         if ($latest -and (Get-Date) -gt $nextReport) {
             $done = 0

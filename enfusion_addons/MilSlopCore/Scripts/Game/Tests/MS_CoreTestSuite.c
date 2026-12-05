@@ -396,7 +396,7 @@ class MS_CoreTestSuite
 		fixture.Tick(++nowMs);
 		MS_RotationState saved = fixture.m_Host.SaveRotation();
 		state.Check(saved && fixture.m_Host.GetReloadReason() == "cycle" && saved.m_iMatchSequence == 2
-			&& saved.m_iCompletedMatches == 2 && saved.m_aCycleEntries.IsEmpty(), "reload: cycle pauses before constructing the next match");
+			&& saved.m_iCompletedMatches == 2 && saved.m_aCycleTurns.Count() == 2, "reload: cycle pauses before constructing the next match");
 		fixture.Tick(++nowMs);
 		state.Check(fixture.m_Host.GetGeneration() == 2, "reload: pending request prevents new match construction");
 		fixture.m_Host.CancelReload();
@@ -415,7 +415,7 @@ class MS_CoreTestSuite
 		}
 		saved = fixture.m_Host.SaveRotation();
 		state.Check(saved && saved.m_iMatchSequence == 3 && saved.m_iCompletedMatches == 3
-			&& saved.m_aRecentEntries.Count() == 3 && saved.m_aCycleEntries.Count() == 1, "reload: mid-cycle snapshot retains history and counters");
+			&& saved.m_aRecentEntries.Count() == 3 && saved.m_aCycleTurns.Count() == 1, "reload: mid-cycle snapshot retains history and counters");
 		if (!saved) return;
 		saved.m_iEpoch = 2;
 		saved.m_aExpectedPeers.Insert("8cba849c-3cdc-4f49-9555-832403fa1930");

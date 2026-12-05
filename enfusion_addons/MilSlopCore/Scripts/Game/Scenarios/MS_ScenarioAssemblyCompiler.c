@@ -333,6 +333,7 @@ class MS_ScenarioAssemblyCompiler
 				entry.m_iMinimumPlayers = matchup.GetMinimumPlayers();
 				entry.m_iMaximumPlayers = compiled.m_iMaximumPlayers;
 				entry.m_iCooldownMatches = matchup.GetCooldownMatches();
+				entry.m_fWeight = matchup.GetWeight();
 				entry.m_rStartMessageLayout = matchup.GetStartMessageLayout();
 				entry.m_sLoadingScreenLocation = matchup.GetLoadingScreenLocation();
 				MS_MatchEnvironmentSpec matchupEnvironment;
