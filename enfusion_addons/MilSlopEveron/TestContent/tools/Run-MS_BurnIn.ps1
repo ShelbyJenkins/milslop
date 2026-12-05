@@ -25,6 +25,8 @@ param(
     [ValidateRange(1, 127)][int]$Bots = 31,
     [ValidateRange(1, 10)][int]$Rotations = 2,
     [switch]$QuickCheck,
+    # Replaces this PC's view with a camera turning above each arena's centre; MS_BurnInSettings sets its turn time.
+    [switch]$Visuals,
     [switch]$ReloadScenario,
     [switch]$ReloadRecovery,
     [string]$GameDirectory = 'D:/SteamLibrary/steamapps/common/Arma Reforger',
@@ -47,6 +49,7 @@ if ($RetrySession) {
     $GameDirectory = $retry.GameDirectory
     $Bots = $retry.Bots
     $QuickCheck = $retry.QuickCheck
+    $Visuals = [bool]$retry.Visuals
     $Rotations = 1
 }
 $stopEventName = "Local\MilSlop.BurnIn.Stop.$($ServerHost.ToLowerInvariant())"
@@ -371,6 +374,7 @@ function Restart-Client([string]$Why) {
     $script:clientRelaunchAt = (Get-Date).AddSeconds(30)
 }
 if ($ReloadScenario) { $clientArgs += '-msValidateScenarioReload' }
+if ($Visuals) { $clientArgs += '-msBurnInCamera' }
 # A second checkout can replace the shared helper while checking whether Clyde is busy.
 Copy-Item -LiteralPath (Join-Path $binDirectory 'burnin-server.sh') -Destination $stage
 Send-Directory $stage 'reforger/burnin/runs/'
@@ -704,7 +708,7 @@ try {
     if (!$perMatchup) { $perMatchup = 'none' }
     $summary.Add("Completed matches ($matchupCount matchups x $Rotations): $perMatchup")
     if ($activeEntry -and $outcome -ne 'PASSED') {
-        $retry = @{ Runner = $PSCommandPath; Matchup = $activeEntry; ServerHost = $ServerHost; GameDirectory = $GameDirectory; Bots = $Bots; QuickCheck = [bool]$QuickCheck }
+        $retry = @{ Runner = $PSCommandPath; Matchup = $activeEntry; ServerHost = $ServerHost; GameDirectory = $GameDirectory; Bots = $Bots; QuickCheck = [bool]$QuickCheck; Visuals = [bool]$Visuals }
         [IO.File]::WriteAllText((Join-Path $session 'retry.json'), ($retry | ConvertTo-Json), $utf8)
         $retryCommand = @(
             '@echo off'

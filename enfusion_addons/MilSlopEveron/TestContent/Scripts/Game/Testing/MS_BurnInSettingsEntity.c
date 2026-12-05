@@ -23,6 +23,9 @@ class MS_BurnInSettingsEntity : GenericEntity
 
 	[Attribute("0", UIWidgets.EditBox, "Weather and sea transition duration in seconds. Zero changes immediately; nonzero weather blends must satisfy the native minimum and fit the live round.", "0 7200 1", category: "Match check")]
 	int m_iTransitionSeconds;
+
+	[Attribute("60", UIWidgets.EditBox, "Seconds Run-MS_BurnIn-Visuals' camera takes to turn a full circle above the arena centre.", "1 3600 1", category: "Visuals check")]
+	int m_iCameraTurnSeconds;
 }
 
 modded class MS_HostComponent

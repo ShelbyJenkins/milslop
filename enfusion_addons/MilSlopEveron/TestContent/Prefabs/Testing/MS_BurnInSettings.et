@@ -6,4 +6,5 @@ MS_BurnInSettingsEntity {
  m_iFinishWaitSeconds 0
  m_bFinishWithWall 0
  m_iTransitionSeconds 0
+ m_iCameraTurnSeconds 60
 }

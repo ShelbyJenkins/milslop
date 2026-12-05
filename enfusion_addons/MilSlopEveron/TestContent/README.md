@@ -93,6 +93,10 @@ full-length or quick timing mode. A pass requires logs from both peers
 without host failures or unsupported runtime destructibles. Other runtime
 diagnostics are reported for review and do not change the verdict.
 `tools/Run-MS_BurnIn-FourCycles.cmd` runs the same enabled rotation four times.
+`tools/Run-MS_BurnIn-Visuals.cmd` runs it with the client's view replaced by a
+camera 25 m above the highest surface at each arena's centre, turning clockwise
+once every **Camera Turn Seconds** of `MS_BurnInSettings`. It faces north when
+`server_s` is a multiple of that time.
 
 `tools/Run-MS_ScenarioReload.cmd` runs two quick rotations and requires the world
 root's production policy to trigger at least one reload. Use
