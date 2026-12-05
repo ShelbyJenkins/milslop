@@ -2282,10 +2282,17 @@ class OPZO_BodyIdentityComponent : SCR_BaseGameModeComponent
 
 		SCR_CharacterIdentityComponent component = SCR_CharacterIdentityComponent.Cast(character.FindComponent(SCR_CharacterIdentityComponent));
 		OPZO_BodyIdentityProfile profile = FindProfile(state.m_eGender, state.m_sProfileId);
-		bool applied = ApplyVisualIdentityToCharacter(state.m_rHead, ResolveBody(profile, state.m_rBody, component), component);
-		if (applied)
-			ScheduleWornIdentity(state.m_rHair, profile, character);
-		return applied;
+		if (!ApplyVisualIdentityToCharacter(state.m_rHead, ResolveBody(profile, state.m_rBody, component), component))
+			return false;
+		if (profile && !profile.m_sBotFirstName.IsEmpty())
+		{
+			SCR_ExtendedCharacterIdentityComponent names = SCR_ExtendedCharacterIdentityComponent.Cast(
+				character.FindComponent(SCR_ExtendedCharacterIdentityComponent));
+			if (names)
+				state.m_sSurname = names.MS_GiveUniqueName(profile.m_sBotFirstName, state.m_sSurname);
+		}
+		ScheduleWornIdentity(state.m_rHair, profile, character);
+		return true;
 	}
 
 	// Identity hair and garments are worn items, so they go through the

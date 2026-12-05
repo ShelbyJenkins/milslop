@@ -38,6 +38,9 @@ class OPZO_BodyIdentityProfile
 	[Attribute(desc: "Optional human-readable profile name used in diagnostics.")]
 	string m_sDisplayName;
 
+	[Attribute(desc: "First name for bots wearing this model. Leave empty to use faction names.")]
+	string m_sBotFirstName;
+
 	[Attribute("", UIWidgets.ResourceNamePicker, "Character head prefab.", "et")]
 	ResourceName m_rHead;
 
@@ -62,6 +65,7 @@ class OPZO_BodyIdentityProfile
 		copy.m_eGender = m_eGender;
 		copy.m_sProfileId = m_sProfileId;
 		copy.m_sDisplayName = m_sDisplayName;
+		copy.m_sBotFirstName = m_sBotFirstName;
 		copy.m_rHead = m_rHead;
 		copy.m_rBody = m_rBody;
 		copy.m_rOutfitBody = m_rOutfitBody;
@@ -251,6 +255,7 @@ modded class SCR_CharacterIdentityComponent
 class OPZO_BotIdentityState
 {
 	string m_sBotKey;
+	string m_sSurname;
 	OPZO_BodyIdentityGender m_eGender;
 	string m_sProfileId;
 	string m_sDisplayName;
@@ -265,6 +270,7 @@ class OPZO_BotIdentityState
 	{
 		OPZO_BotIdentityState copy = new OPZO_BotIdentityState();
 		copy.m_sBotKey = m_sBotKey;
+		copy.m_sSurname = m_sSurname;
 		copy.m_eGender = m_eGender;
 		copy.m_sProfileId = m_sProfileId;
 		copy.m_sDisplayName = m_sDisplayName;
