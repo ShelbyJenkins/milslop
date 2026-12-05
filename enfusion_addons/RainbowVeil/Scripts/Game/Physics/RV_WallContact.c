@@ -4,7 +4,6 @@ class RV_WallContactState
 	bool IsBuoyant;
 	bool WasWithin;
 	bool ImpactApplied;
-	bool RecoveringFromShove;
 	float NextDamageTime;
 	float ContactBottom;
 	bool Lifting;
@@ -33,6 +32,8 @@ class RV_WallSample
 class RV_WallContact : RV_WallWake
 {
 	protected static const int ROSTER_REFRESH_MS = 1000;
+	// Share of its speed against the wall a carried ragdoll loses each second.
+	protected static const float RAGDOLL_DRAG = 2;
 	protected RV_BoundaryCurtainGeneration m_Generation;
 	protected IEntity m_Owner;
 	protected ref RV_OuterCurtainSettings m_Settings;
@@ -84,8 +85,6 @@ class RV_WallContact : RV_WallWake
 		m_Field.ContactDistance = settings.GetContactDistance(generation.SourceShape);
 		m_Field.TargetClearance = settings.m_fLiftHeight;
 		m_Field.Gravity = gravity;
-		m_Field.ApproachGravityScale = settings.m_fApproachGravityScale;
-		m_Field.EntryFadeDistance = settings.m_fGravityEntryFadeDistance;
 		m_Field.MaxDriftAcceleration = settings.m_fDriftAcceleration;
 		m_Roster.GetOnChanged().Insert(OnRosterChanged);
 		RefreshRoster();
@@ -350,12 +349,11 @@ class RV_WallContact : RV_WallWake
 			float contactDistance = m_Field.ContactDistance;
 			bool touching = gap <= contactDistance && minimum[1] <= m_Generation.Layout.WallTopY
 				&& maximum[1] >= m_Generation.Layout.BottomY;
-			bool useMovingShove = speed > 0 && (state.IsVehicle || (character && !ragdollActive));
-			// A slow moving wall's rebound can separate by only a few centimetres.
-			float rearmDistance = contactDistance;
-			if (!useMovingShove) rearmDistance += 0.2;
-			if (gap > rearmDistance) state.ImpactApplied = false;
-			bool impact = touching && !state.ImpactApplied;
+			// Rearm only after separation, rather than treating resting contact
+			// or velocity maintenance as another crash or character launch.
+			if (gap > contactDistance + 0.2) state.ImpactApplied = false;
+			// Nothing can shove a ragdoll before its bones are found, so its touch waits for them.
+			bool impact = touching && !state.ImpactApplied && (bones || !ragdollActive);
 			if (impact) state.ImpactApplied = true;
 			if (m_DeathRule && state.WasWithin)
 			{
@@ -402,36 +400,20 @@ class RV_WallContact : RV_WallWake
 				if (!character && (!physics.IsDynamic() || physics.IsKinematic() || physics.GetMass() <= 0
 					|| physics.GetSimulationState() != SimulationState.SIMULATION)) continue;
 			}
-			ApplyLift(subject, character, physics, gap, speed, step, impact, useMovingShove, bones);
+			ApplyLift(subject, character, physics, gap, speed, step, impact, bones);
 		}
 	}
 
 	protected void ApplyLift(IEntity subject, ChimeraCharacter character, Physics physics,
-		float gap, float speed, float dt, bool impact, bool useMovingShove, LLG_RagdollBones bones)
+		float gap, float speed, float dt, bool impact, LLG_RagdollBones bones)
 	{
 		RV_WallContactState state = m_Contacts.Get(subject);
-		if (!useMovingShove || gap >= m_Field.LiftoffDistance) state.RecoveringFromShove = false;
 		if (gap > m_Settings.m_fGravityStartDistance)
 		{
 			state.LiftPoints = null;
 			return;
 		}
 		if (m_Sample.OriginDistance < 0) return;
-		float normalSpeed = vector.Dot(physics.GetVelocity(), m_Sample.Inward);
-		if (useMovingShove && impact)
-		{
-			// Match the moving face before varying the rebound. Angling the
-			// whole impulse can leave the body in the path of the wall.
-			float closing = Math.Max(0, speed - normalSpeed);
-			vector rebound = m_Sample.Inward * (Math.Min(speed, closing) * m_Settings.m_fMovingWallPushFraction);
-			rebound = RV_WallShove.RandomizeDirection(rebound, m_Settings.m_fShoveHorizontalRandomness, m_Settings.m_fShoveVerticalRandomness);
-			ApplyVelocityDelta(physics, character, m_Sample.Inward * closing + rebound, bones);
-			state.RecoveringFromShove = true;
-			if (character && closing > 0) QueueCharacterRelease(character, state);
-		}
-		// Let the body land. Reapplying lift as soon as it slows can send
-		// it back into the air while it is still beside a slow wall.
-		if (state.RecoveringFromShove) return;
 		if (!state.LiftPoints || impact)
 			state.LiftDirection = RV_WallLift.RandomizeDirection(vector.Up);
 		if (!state.LiftPoints)
@@ -439,17 +421,24 @@ class RV_WallContact : RV_WallWake
 			if (!character) state.ContactBottom = RV_WallLift.ContactBottom(subject);
 			state.LiftPoints = RV_WallLift.CreatePoints(subject, physics, character, state.ContactBottom);
 		}
+		m_Field.TargetClearance = m_Settings.m_fLiftHeight;
+		if (state.IsVehicle) m_Field.TargetClearance = m_Settings.m_fVehicleLiftHeight;
 		// Apply contact velocity before gravity so the field samples that velocity
 		// and its counterforce remains available for this native physics step.
 		if (impact) ApplyShove(subject, character, physics, gap, speed, state.ContactBottom, bones);
 		vector velocity = physics.GetVelocity();
 		vector ragdollBottom;
 		if (bones) bones.Measure(velocity, ragdollBottom);
+		// Nothing slows a floating body, and the engine ends a ragdoll only once its
+		// bones are slow. Inside liftoff a moving wall slows the living against itself
+		// in place of the drift, and their bones are judged against it.
+		vector carrier = m_Sample.Inward * speed;
+		bool carried = bones && speed > 0 && gap < m_Field.LiftoffDistance
+			&& character.GetCharacterController().GetLifeState() == ECharacterLifeState.ALIVE;
+		if (carried) bones.Carry(carrier);
 		vector transform[4];
 		// The displayed entity pose can lag and make balanced lift act off-centre.
 		physics.GetWorldTransform(transform);
-		m_Field.TargetClearance = m_Settings.m_fLiftHeight;
-		if (state.IsVehicle) m_Field.TargetClearance = m_Settings.m_fVehicleLiftHeight;
 		physics.SetActive(ActiveState.ACTIVE);
 		bool multiplePoints = state.LiftPoints.Count() > 1;
 		// Sample all point velocities before any point's impulse changes the body.
@@ -463,11 +452,9 @@ class RV_WallContact : RV_WallWake
 			else if (!multiplePoints) bottom = RV_WallLift.Bottom(subject, state.ContactBottom);
 			vector pointVelocity = velocity;
 			if (!character) pointVelocity = physics.GetVelocityAt(bottom);
-			float clearance;
-			if (pointGap < m_Field.LiftoffDistance)
-				clearance = bottom[1] - RV_WallLift.SurfaceHeight(subject, bottom);
+			float clearance = bottom[1] - RV_WallLift.SurfaceHeight(subject, bottom);
 			float pointClosingSpeed = speed - vector.Dot(pointVelocity, m_Sample.Inward);
-			point.Acceleration = m_Field.Acceleration(pointGap, clearance, pointVelocity[1], pointClosingSpeed, point.Acceleration, dt);
+			point.Acceleration = m_Field.Acceleration(pointGap, clearance, pointVelocity[1], pointClosingSpeed, dt);
 		}
 		foreach (RV_WallLiftPoint forcePoint : state.LiftPoints)
 		{
@@ -475,37 +462,39 @@ class RV_WallContact : RV_WallWake
 			vector forcePosition = forcePoint.LocalPosition.Multiply4(transform);
 			float forceGap = gap;
 			if (multiplePoints) forceGap = PointDistance(forcePosition);
-			vector acceleration = vector.Up * correction + m_Sample.Inward * m_Field.DriftAcceleration(forceGap);
+			vector acceleration = vector.Up * correction;
+			if (carried) acceleration += (carrier - velocity) * Math.Min(RAGDOLL_DRAG, 1 / dt);
+			else acceleration += m_Sample.Inward * m_Field.DriftAcceleration(forceGap);
 			// Vary net upward lift, keeping native-gravity cancellation vertical.
 			if (forcePoint.Acceleration > 0 && !bones)
 				acceleration += (state.LiftDirection - vector.Up) * forcePoint.Acceleration;
-			if (useMovingShove)
-			{
-				// Limit only what the field adds, so walking away keeps its native speed.
-				float available = Math.Max(0, speed * m_Settings.m_fMovingWallPushFraction - normalSpeed);
-				float excess = vector.Dot(acceleration, m_Sample.Inward) - available / dt;
-				if (excess > 0) acceleration -= m_Sample.Inward * excess;
-			}
 			if (character)
 			{
 				state.Lifting = correction > m_Field.Gravity;
-				// The ground already supports the character's weight. Carry only
-				// the net lift into the first airborne step of a moving-wall pass.
-				if (useMovingShove && state.Lifting && !character.GetAnimationComponent().PhysicsIsFalling()
-					&& !character.GetCharacterController().IsSwimming())
-					acceleration[1] = acceleration[1] - m_Field.Gravity;
+				// The ground supports a grounded character's weight, so only net lift
+				// builds toward its release.
+				bool grounded = !bones && !character.GetAnimationComponent().PhysicsIsFalling()
+					&& !character.GetCharacterController().IsSwimming();
+				if (grounded && state.Lifting) acceleration[1] = acceleration[1] - m_Field.Gravity;
+				if (bones)
+				{
+					bones.AddGravity(vector.Up * (correction * dt));
+					acceleration[1] = acceleration[1] - correction;
+				}
 				ApplyVelocityDelta(physics, character, acceleration * dt, bones);
-				if (state.Lifting && !bones) QueueCharacterRelease(character, state);
+				if (state.Lifting && !bones) QueueCharacterRelease(character, state, grounded, dt);
 			}
 			else physics.ApplyImpulseAt(forcePosition, acceleration * (physics.GetMass() * forcePoint.Weight * dt));
 		}
 	}
 
-	protected void QueueCharacterRelease(ChimeraCharacter character, RV_WallContactState state)
+	protected void QueueCharacterRelease(ChimeraCharacter character, RV_WallContactState state, bool grounded, float dt)
 	{
 		if (state.ReleasePending || character.GetAnimationComponent().PhysicsIsFalling()) return;
 		state.ReleasePending = true;
 		state.ReleaseVelocity = character.GetPhysics().GetVelocity();
+		// Native gravity acts on the first airborne step before the field sees the character falling.
+		if (grounded) state.ReleaseVelocity += vector.Up * (m_Field.Gravity * dt);
 		GetGame().GetCallqueue().CallLater(ReleaseCharacter, 0, false, character, state);
 	}
 
@@ -513,8 +502,7 @@ class RV_WallContact : RV_WallWake
 	{
 		if (!state) return;
 		state.ReleasePending = false;
-		if (!Enabled() || !character || character.IsDeleted() || m_Contacts.Get(character) != state
-			|| (!state.Lifting && !state.RecoveringFromShove)) return;
+		if (!Enabled() || !character || character.IsDeleted() || m_Contacts.Get(character) != state || !state.Lifting) return;
 		CharacterControllerComponent controller = character.GetCharacterController();
 		CharacterAnimationComponent animation = character.GetAnimationComponent();
 		if (!controller || !animation || !character.GetPhysics() || controller.IsDead()
@@ -531,10 +519,9 @@ class RV_WallContact : RV_WallWake
 		vector velocity = physics.GetVelocity();
 		if (bones) bones.Measure(velocity, bottom);
 		float clearance = bottom[1] - RV_WallLift.SurfaceHeight(subject, bottom);
-		float closingSpeed = RV_WallGravity.ClosingSpeed(speed, velocity, m_Sample.Inward);
-		float forward, vertical, flight;
-		if (!RV_WallShove.Calculate(m_Field, gap, clearance, speed, closingSpeed,
-			m_Settings.m_fPushMaxFlightSeconds, forward, vertical, flight)) return;
+		float forward, vertical;
+		if (!RV_WallShove.Calculate(m_Field, gap, clearance, speed, m_Settings.m_fLiftHeight,
+			m_Settings.m_fShoveGroundSeconds, forward, vertical)) return;
 		vector delta = m_Sample.Inward * (forward - vector.Dot(velocity, m_Sample.Inward)) + vector.Up * (vertical - velocity[1]);
 		if (!bones) delta = RV_WallShove.RandomizeDirection(delta,
 			m_Settings.m_fShoveHorizontalRandomness, m_Settings.m_fShoveVerticalRandomness);

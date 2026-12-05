@@ -145,8 +145,8 @@ Setting the fraction to zero disables the fixed hits. The authority also
 handles damageable buoyant props outside the roster.
 
 Each new vehicle impact feeds its mass and its own speed into the face to the
-native crash calculation, including occupant damage. The wall can catch and
-carry a parked vehicle with just the fixed contact hit. A new crash requires
+native crash calculation, including occupant damage. A parked vehicle the wall
+catches takes only the fixed contact hit. A new crash requires
 separation from the contact band and another impact. Landing damage and
 knockdown remain native. Crossing behind the wall is still lethal.
 

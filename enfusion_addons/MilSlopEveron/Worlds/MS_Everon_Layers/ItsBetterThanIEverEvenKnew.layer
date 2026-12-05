@@ -881,10 +881,7 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
      m_bSoftContactEnabled 1
      m_fGravityStartDistance 4.9
      m_fLiftoffDistance 4
-     m_fApproachGravityScale 0.5
-     m_fGravityEntryFadeDistance 0.1
      m_fVehicleLiftHeight 3
-     m_fPushMaxFlightSeconds 5
      m_fContactDamageFraction 0.001
      m_aExtraWalls {
       RV_CurtainExtraWallConfiguration "{6A7562F2E17DDDDB}" {

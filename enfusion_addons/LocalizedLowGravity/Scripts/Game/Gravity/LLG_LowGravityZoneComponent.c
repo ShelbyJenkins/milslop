@@ -368,8 +368,9 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 		vector change = velocity * (-Math.Min(RAGDOLL_DRAG * dt, 1));
 		float interval = HoverSampleInterval(body, depth, true);
 		float net = NetAcceleration(character, depth, bottom, velocity[1], m_fLiftHeight, dt, body.PreviousSupportY, interval, centre[1] - bottom[1]);
-		change[1] = (m_fGravity + net) * dt;
+		change[1] = 0;
 		bones.AddVelocity(change);
+		bones.AddGravity(vector.Up * ((m_fGravity + net) * dt));
 	}
 
 	// Each point holds its own part of the body at the lift height.

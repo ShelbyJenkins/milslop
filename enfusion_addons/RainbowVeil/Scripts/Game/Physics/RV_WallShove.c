@@ -1,6 +1,9 @@
-// One impulse through the inner field into the downward-gravity band.
+// One impulse out of the lift band into the downward-gravity band.
 class RV_WallShove
 {
+	// Base-game characters take fall damage from a landing at 8.85 m/s.
+	static const float HARMLESS_LANDING_SPEED = 8.5;
+
 	static vector RandomizeDirection(vector impulse, float horizontalRandomness, float verticalRandomness)
 	{
 		float magnitude = impulse.Length();
@@ -22,37 +25,38 @@ class RV_WallShove
 			Math.Cos(heading) * horizontal);
 	}
 
-	// Estimate zero net gravity inside liftoff and fixed weak gravity beyond it.
-	// The target is halfway from liftoff to the field edge, where gravity is
-	// downward again, at the current terrain/water reference surface. Clearance
-	// is measured from the lowest bound. Native contacts and drag can change flight.
-	static bool Calculate(RV_WallGravity field, float gap,
-		float clearance, float wallSpeed, float closingSpeed, float maxFlightTime,
-		out float forwardSpeed, out float verticalSpeed, out float flightTime)
+	// The body leaves at the fastest speed over the ground that lands unhurt, and
+	// faster only when a moving wall would lift it again within groundSeconds of
+	// landing. Its speed is planned from liftHeight, the same for every body. It
+	// reaches its own lift height by liftoff, where returning gravity brings it
+	// down. Clearance is measured from the lowest bound. Native contacts and
+	// drag can change flight.
+	static bool Calculate(RV_WallGravity field, float gap, float clearance, float wallSpeed,
+		float liftHeight, float groundSeconds, out float forwardSpeed, out float verticalSpeed)
 	{
 		forwardSpeed = 0;
 		verticalSpeed = 0;
-		flightTime = 0;
-		if (gap >= field.LiftoffDistance || wallSpeed < 0 || maxFlightTime <= 0)
+		if (gap >= field.LiftoffDistance || wallSpeed < 0)
 			return false;
-		float landingGap = (field.LiftoffDistance + field.StartDistance) * 0.5;
-		float distance = landingGap - gap;
-		float innerFraction = (field.LiftoffDistance - gap) / distance;
-		float outerFraction = 1 - innerFraction;
-		float landingAcceleration = -field.Gravity * field.ApproachGravityScale;
-		// J = integral((1-u)*a(u)), u = t/T.
-		float j = landingAcceleration * outerFraction * outerFraction * 0.5;
-		// Rebound at 90% of the incoming speed relative to the moving wall.
-		// More distance takes more time; the flight limit accelerates a slower rebound.
-		flightTime = distance / Math.Max(0.9 * closingSpeed, distance / maxFlightTime);
+		float band = field.LiftoffDistance - gap;
+		// Fall damage counts the whole landing speed, so the drop from the lift
+		// height comes off it. A drop that hurts by itself leaves half.
+		float harmless = HARMLESS_LANDING_SPEED * HARMLESS_LANDING_SPEED;
+		float relativeSpeed = Math.Sqrt(Math.Max(harmless - 2 * field.Gravity * liftHeight, harmless * 0.25)) - wallSpeed;
+		// Past liftoff the body falls from the lift height while gravity returns
+		// linearly to normal at the field's edge. It lands this far ahead of the
+		// liftoff line.
+		float lead = wallSpeed * groundSeconds;
+		float fade = field.StartDistance - field.LiftoffDistance;
+		float fall = lead * lead * lead / (6 * fade);
+		if (lead > fade) fall = fade * fade / 6 + (lead - fade) * lead * 0.5;
+		relativeSpeed = Math.Max(relativeSpeed, Math.Sqrt(field.Gravity * fall / liftHeight));
+		verticalSpeed = (field.TargetClearance - clearance) * relativeSpeed / band;
 		// A pull toward the wall slows the rebound until liftoff. Add the speed
 		// its ramp takes, so the body still leaves liftoff at the planned speed.
-		float relativeSpeed = distance / flightTime;
 		float pull = Math.Max(0, -field.MaxDriftAcceleration);
-		float band = field.LiftoffDistance - gap;
 		relativeSpeed = Math.Sqrt(relativeSpeed * relativeSpeed + pull * band * band / field.LiftoffDistance);
 		forwardSpeed = wallSpeed + relativeSpeed;
-		verticalSpeed = -clearance / flightTime - j * flightTime;
 		return true;
 	}
 }
