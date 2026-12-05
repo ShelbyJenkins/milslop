@@ -18,7 +18,6 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 	protected bool m_bDirectEntry;
 	protected BaseWeaponComponent m_TransferWeapon;
 	protected BaseCompartmentSlot m_SourceCompartment;
-	protected int m_iDriverPassenger;
 	protected int m_iTransfer;
 	protected ref array<int> m_Transfers = {0, 1, 0, 2, 1, 2};
 	[RplProp()]
@@ -66,7 +65,6 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 	{
 		BaseCompartmentSlot slot = Seat(name);
 		if (!Check(slot != null, "seat_exists_" + name)) return false;
-		bool entered;
 		m_TransferWeapon = null;
 		m_bDirectEntry = CargoCompartmentSlot.Cast(slot) != null;
 		m_SourceCompartment = m_Access.GetCompartment();
@@ -81,11 +79,16 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 			action.SetCompartmentDoorInfoIndex(slot.PickDoorIndexForPoint(m_Player.GetOrigin()));
 			if (!Check(action.CanBePerformedScript(m_Player), "boarding_prompt_available_" + name)) return false;
 			action.PerformAction(slot.GetOwner(), m_Player);
-			entered = m_Seat.SHS_IsTransitioning() || m_Seat.m_ActiveSeat != null;
+			if (!Check(m_Seat.SHS_IsTransitioning() || m_Seat.m_ActiveSeat != null, "entry_" + name)) return false;
 		}
-		else if (m_Seat.m_ActiveSeat) entered = m_Seat.SHS_SwitchIntoCompartment(slot);
-		else entered = m_Access.GetInVehicle(slot.GetOwner(), slot, !m_Access.IsInCompartment(), slot.PickDoorIndexForPoint(m_Player.GetOrigin()), ECloseDoorAfterActions.RETURN_TO_PREVIOUS_STATE, false);
-		if (!Check(entered, "entry_" + name)) return false;
+		else if (m_Seat.m_ActiveSeat)
+		{
+			CompartmentUserAction action = slot.GetSwitchSeatAction();
+			if (!Check(action && action.CanBeShown(m_Player) && action.CanBePerformed(m_Player), "driver_switch_prompt")) return false;
+			m_Player.DoStartObjectAction(action);
+			m_Player.DoPerformObjectAction(action);
+		}
+		else if (!Check(m_Access.GetInVehicle(slot.GetOwner(), slot, !m_Access.IsInCompartment(), slot.PickDoorIndexForPoint(m_Player.GetOrigin()), ECloseDoorAfterActions.RETURN_TO_PREVIOUS_STATE, false), "entry_" + name)) return false;
 		m_iStage = nextStage;
 		m_fTime = 0;
 		return true;
@@ -97,6 +100,26 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 		string failure = CBM_ShootingSeatPlacement.Check(m_Player, metrics);
 		if (report || failure != "") PrintFormat("MS_S105_PLACEMENT stage=%1 %2", m_iStage, metrics);
 		return Check(failure == "", failure);
+	}
+
+	protected bool DriverPromptInView()
+	{
+		BaseActionsManagerComponent actions = BaseActionsManagerComponent.Cast(GetOwner().FindComponent(BaseActionsManagerComponent));
+		UserActionContext driver = actions.GetContext("driver");
+		IEntity camera = GetGame().GetCameraManager().CurrentCamera();
+		if (!driver || !camera) return false;
+		vector direction = vector.Direction(camera.GetOrigin(), driver.GetOrigin());
+		vector parent[4];
+		m_Player.GetAnimationComponent().PhysicsGetParentTransform(parent);
+		m_Player.GetCharacterController().GetInputContext().SetAimingAngles(direction.InvMultiply3(parent).VectorToAngles() * Math.DEG2RAD);
+
+		SCR_InteractionHandlerComponent handler = SCR_InteractionHandlerComponent.Cast(GetGame().GetPlayerController().FindComponent(SCR_InteractionHandlerComponent));
+		array<BaseUserAction> shown = {};
+		array<bool> allowed = {};
+		handler.GetFilteredActions(shown, allowed);
+		BaseUserAction action = Seat("PilotCompartment").GetSwitchSeatAction();
+		int index = shown.Find(action);
+		return index >= 0 && allowed[index];
 	}
 
 	protected bool CheckPassenger()
@@ -171,9 +194,7 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 				BaseCompartmentSlot slot = Seat(name);
 				if (!Check(slot && slot.GetSwitchSeatAction().CanBeShownScript(m_Player), "unused_seat_selectable_" + name)) return;
 			}
-			if (!Check(m_Access.GetOutVehicle(EGetOutType.TELEPORT, -1, ECloseDoorAfterActions.RETURN_TO_PREVIOUS_STATE, false), "leave_driver")) return;
-			m_iStage = 8;
-			m_fTime = 0;
+			Enter(m_Names[m_iPassenger], 7);
 		}
 		else if (m_iStage == 8 && m_fTime >= 2)
 		{
@@ -205,25 +226,34 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 			PrintFormat("MS_S105_SHOOTING_TEST PASS seat=%1 entry_u_exit_reentry", m_Names[m_iPassenger]);
 			m_iPassenger++;
 			if (m_iPassenger < m_Names.Count()) Enter(m_Names[m_iPassenger], 2);
-			else Enter("PilotCompartment", 6);
-		}
-		else if (m_iStage == 6 && m_fTime >= 8)
-		{
-			if (!CheckPlacement() || !Check(!m_Seat.m_ActiveSeat && m_Access.GetCompartment() == Seat("PilotCompartment"), "return_to_driver")) return;
-			m_iPassenger = m_iDriverPassenger;
-			Enter(m_Names[m_iPassenger], 7);
-		}
-		else if (m_iStage == 7 && m_fTime >= 8)
-		{
-			if (!CheckPassenger()) return;
-			PrintFormat("MS_S105_SHOOTING_TEST PASS driver_to=%1", m_Names[m_iPassenger]);
-			m_iDriverPassenger++;
-			if (m_iDriverPassenger < m_Names.Count()) Enter("PilotCompartment", 6);
 			else
 			{
 				m_iPassenger = m_Transfers[0];
 				Enter(m_Names[m_iPassenger], 9);
 			}
+		}
+		else if (m_iStage == 6 && m_fTime >= 8)
+		{
+			if (!CheckPlacement() || !Check(!m_Seat.m_ActiveSeat && m_Access.GetCompartment() == Seat("PilotCompartment"), "return_to_driver")) return;
+			PrintFormat("MS_S105_SHOOTING_TEST PASS driver_from=%1", m_Names[m_iPassenger]);
+			m_iPassenger++;
+			if (m_iPassenger < m_Names.Count()) Enter(m_Names[m_iPassenger], 7);
+			else
+			{
+				if (!Check(m_Access.GetOutVehicle(EGetOutType.TELEPORT, -1, ECloseDoorAfterActions.RETURN_TO_PREVIOUS_STATE, false), "leave_driver")) return;
+				m_iPassenger = 0;
+				m_iStage = 8;
+				m_fTime = 0;
+			}
+		}
+		else if (m_iStage == 7 && m_fTime >= 5)
+		{
+			bool available = DriverPromptInView();
+			if (m_fTime < 8 || (!available && m_fTime < 14)) return;
+			if (!Check(available, "driver_prompt_in_view_" + m_Names[m_iPassenger])) return;
+			if (!CheckPassenger()) return;
+			PrintFormat("MS_S105_SHOOTING_TEST PASS driver_to=%1", m_Names[m_iPassenger]);
+			Enter("PilotCompartment", 6);
 		}
 		else if (m_iStage == 9 && m_fTime >= 4)
 		{

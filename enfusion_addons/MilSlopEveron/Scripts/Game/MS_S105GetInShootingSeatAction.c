@@ -1,6 +1,33 @@
 // The prefab action marks the S105 and Sports Coupe seats; both boarding and switching use the shared route.
 class MS_S105GetInShootingSeatAction : SCR_GetInUserAction {}
 
+modded class SCR_InteractionHandlerComponent
+{
+	override protected void HandleOverride(notnull ChimeraCharacter character)
+	{
+		super.HandleOverride(character);
+		if (GetManualCollectionOverride()) return;
+		Vehicle car = Vehicle.Cast(character.GetParent());
+		if (!car || car.GetPilot()) return;
+		SHS_ShootingSeatManagerComponent manager = SHS_ShootingSeatManagerComponent.Cast(character.FindComponent(SHS_ShootingSeatManagerComponent));
+		if (!manager || !manager.m_ActiveSeat || !manager.MS_UsesS105ShootingSlot(manager.m_ActiveSeat.m_CompartmentSlot)) return;
+
+		BaseActionsManagerComponent actions = BaseActionsManagerComponent.Cast(car.FindComponent(BaseActionsManagerComponent));
+		if (!actions) return;
+		UserActionContext driver = actions.GetContext("driver");
+		CameraBase camera = GetGame().GetCameraManager().CurrentCamera();
+		if (!driver || !camera) return;
+		vector eye = camera.GetOrigin();
+		vector end = eye + camera.GetWorldTransformAxis(2) * driver.GetVisibilityRange(GetVisibilityRange());
+		float radius = driver.GetRadius();
+		if (Math3D.PointLineSegmentDistanceSqr(driver.GetOrigin(), eye, end) > radius * radius) return;
+
+		// The normal interaction trace can skip the parent car while riding an attached shooting seat.
+		m_aCollectedEntities.Insert(car);
+		SetManualCollectionOverride(true);
+	}
+}
+
 modded class SCR_GetInUserAction
 {
 	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
