@@ -106,7 +106,9 @@ class CBM_SinkingTrialComponent : ScriptComponent
 	protected float m_fDestroyAfter;
 	[Attribute("210", UIWidgets.EditBox, "Seconds to observe after destruction.")]
 	protected float m_fObserveSeconds;
-	[Attribute("0", UIWidgets.EditBox, "Camera slot: 0, 1 or 2. The rendering client cycles through the three cases. -1 follows one case continuously.")]
+	[Attribute("0", UIWidgets.EditBox, "Seconds after destruction until the garbage system decides whether to remove the wreck, logged as event=removal. 0 keeps the native lifetime. Set it beyond Observe Seconds so the rest checks finish first.")]
+	protected float m_fRemovalSeconds;
+	[Attribute("0", UIWidgets.EditBox, "Camera slot: 0 to 3. The rendering client cycles through the four cases. -1 follows one case continuously.")]
 	protected int m_iCameraSlot;
 	[Attribute("0", UIWidgets.CheckBox, "Save a screenshot to the active game profile each camera cycle during the trial.")]
 	protected bool m_bCaptureFrames;
@@ -244,12 +246,17 @@ class CBM_SinkingTrialComponent : ScriptComponent
 		if (m_Impactor) SCR_EntityHelper.DeleteEntityAndChildren(m_Impactor);
 	}
 
+	protected void ReportRemoval()
+	{
+		PrintFormat("CBM_SINK case=%1 event=removal removed=%2", m_sCase, !m_Boat);
+	}
+
 	override void EOnFrame(IEntity owner, float timeSlice)
 	{
 		if (m_bFinished) return;
 		m_fTime += timeSlice;
 		int cameraSlot = Math.Floor(m_fTime / 8);
-		bool viewing = m_iCameraSlot < 0 || cameraSlot % 3 == m_iCameraSlot;
+		bool viewing = m_iCameraSlot < 0 || cameraSlot % 4 == m_iCameraSlot;
 		if (viewing && !System.IsConsoleApp())
 		{
 			if (!m_Camera)
@@ -325,6 +332,14 @@ class CBM_SinkingTrialComponent : ScriptComponent
 			m_bDestroyed = true;
 			SCR_DamageManagerComponent.GetDamageManager(m_Boat).GetDefaultHitZone().SetHealth(0);
 			PrintFormat("CBM_SINK case=%1 event=destroy t=%2", m_sCase, m_fTime);
+			if (m_fRemovalSeconds > 0)
+			{
+				SCR_GarbageSystem garbage = SCR_GarbageSystem.GetByEntityWorld(m_Boat);
+				garbage.Withdraw(m_Boat);
+				garbage.Insert(m_Boat, m_fRemovalSeconds);
+				// The garbage system checks expired entities every few seconds.
+				GetGame().GetCallqueue().CallLater(ReportRemoval, (int)((m_fRemovalSeconds + 10) * 1000), false);
+			}
 		}
 		if (m_Flood.IsSinkingTrialAsleep())
 		{
@@ -412,6 +427,7 @@ class CBM_SinkingTrialComponent : ScriptComponent
 		{
 			GetGame().GetCallqueue().Remove(SpawnBoat);
 			GetGame().GetCallqueue().Remove(RemoveImpactor);
+			GetGame().GetCallqueue().Remove(ReportRemoval);
 			if (m_Camera && GetGame().GetCameraManager().CurrentCamera() == m_Camera) GetGame().GetCameraManager().SetCamera(null);
 		}
 		if (m_Camera) SCR_EntityHelper.DeleteEntityAndChildren(m_Camera);

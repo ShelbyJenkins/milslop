@@ -422,9 +422,9 @@ class CBM_FlightDeckComponent : ScriptComponent
 		if (SCR_Global.IsEditMode())
 			return;
 
+		m_Flooding = CBM_FloodingComponent.Cast(owner.FindComponent(CBM_FloodingComponent));
 		if (!m_bCarryVehicles && !m_bHoldCargo)
 			return;
-		m_Flooding = CBM_FloodingComponent.Cast(owner.FindComponent(CBM_FloodingComponent));
 		m_Motion = CBM_ShipMotionComponent.Cast(owner.FindComponent(CBM_ShipMotionComponent));
 		m_Damage = SCR_DamageManagerComponent.Cast(owner.FindComponent(SCR_DamageManagerComponent));
 
@@ -2815,6 +2815,32 @@ class CBM_FlightDeckComponent : ScriptComponent
 		return m_bHoldCargo && physics.IsDynamic() && physics.GetMass() >= CARGO_MIN_MASS_KG && !ChimeraCharacter.Cast(entity);
 	}
 
+	bool CarriesVehicleAboveWater()
+	{
+		IEntity owner = GetOwner();
+		vector mins, maxs;
+		owner.GetWorldBounds(mins, maxs);
+		set<IEntity> aboard = new set<IEntity>();
+		owner.GetWorld().QueryEntitiesByAABB(mins, maxs, aboard.Insert, IsLooseVehicle);
+		foreach (IEntity vehicle : aboard)
+		{
+			vehicle.GetWorldBounds(mins, maxs);
+			vector top = vehicle.GetOrigin();
+			top[1] = maxs[1];
+			float water;
+			bool submerged = m_Flooding && m_Flooding.SampleWaterHeight(top, water) && water > top[1];
+			if (!submerged && ShipBelow(owner, vehicle, DECK_TRACE_METRES))
+				return true;
+		}
+
+		return false;
+	}
+
+	protected bool IsLooseVehicle(IEntity entity)
+	{
+		return entity != GetOwner() && !entity.GetParent() && Vehicle.Cast(entity);
+	}
+
 	//! Non-networked cargo simulates locally on every peer.
 	protected bool IsSimulatedHere(IEntity entity)
 	{
@@ -2959,5 +2985,25 @@ modded class SCR_EditableEntityComponent
 	{
 		CBM_FlightDeckComponent.LetGoOfDeleted(owner);
 		super.OnDelete(owner);
+	}
+}
+
+modded class SCR_GarbageSystem
+{
+	override protected bool OnBeforeDelete(IEntity entity)
+	{
+		CBM_FlightDeckComponent deck = CBM_FlightDeckComponent.Cast(entity.FindComponent(CBM_FlightDeckComponent));
+		if (!deck || !deck.CarriesVehicleAboveWater())
+			return super.OnBeforeDelete(entity);
+
+		// Refusing ends tracking, so track the ship again once the system has dropped it.
+		GetGame().GetCallqueue().CallLater(CBM_TrackAgain, 0, false, entity);
+		return false;
+	}
+
+	protected void CBM_TrackAgain(IEntity ship)
+	{
+		if (ship && !ship.IsDeleted())
+			Insert(ship);
 	}
 }

@@ -883,7 +883,7 @@ class CBM_FloodingComponent : ScriptComponent
 
 	//! The native query expects a submerged probe. Start below both the entry point and sea level;
 	//! the ocean fallback also includes waves. This runs only on the server, never owner prediction.
-	protected bool SampleWaterHeight(vector point, out float height)
+	bool SampleWaterHeight(vector point, out float height)
 	{
 		BaseWorld world = GetOwner().GetWorld();
 		vector probe = Vector(point[0], Math.Min(world.GetOceanBaseHeight(), point[1]) - WATER_PROBE_DEPTH, point[2]);

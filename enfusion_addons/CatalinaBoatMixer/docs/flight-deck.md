@@ -286,6 +286,11 @@ limp until they wake. The boat does not hurt a ragdoll on its deck, and the ragd
 fall is judged by its hips against the deck. The server links every ragdoll aboard and a
 client only its own player's.
 
+**Removal.** When a destroyed or abandoned ship's garbage lifetime runs out, Core keeps it
+while a vehicle stands on it with any part above the water, which deleting the ship would
+leave in the air, and checks again after another lifetime. A ship with no vehicle aboard,
+or whose vehicles are under water, is deleted.
+
 ## What does not work
 
 Each of these was built and measured.

@@ -54,3 +54,15 @@ GenericEntity CBM_SinkShallow {
  }
  coords 1700 1.42 6350
 }
+GenericEntity CBM_SinkSubmerged {
+ components {
+  CBM_SinkingTrialComponent "{A6E37B4D803FC205}" {
+   m_rBoatPrefab "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelaide.et"
+   m_sCase "submerged"
+   m_fRemovalSeconds 220
+   m_iCameraSlot 3
+   m_bDeckLoad 1
+  }
+ }
+ coords 760 1.42 5530
+}

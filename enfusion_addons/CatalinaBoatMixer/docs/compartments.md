@@ -147,4 +147,5 @@ Check one-sided partial flooding, opposing loads, a fully flooded side, repair/d
 overtopping, engine-only water, mechanical engine failure and intake starvation separately.
 Compare a connected pilot and observer, late join and helm transfer. Check full sinking
 and grounding on real terrain; outside terrain tiles a sinking body can leave world bounds.
-Keep native wreck lifetime and cleanup.
+Keep native wreck lifetime and cleanup, apart from the flight deck's
+[removal rule](flight-deck.md#what-core-does-and-why).

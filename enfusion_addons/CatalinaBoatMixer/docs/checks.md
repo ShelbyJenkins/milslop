@@ -1064,10 +1064,10 @@ Body-contact residuals require excluding native wheel/gear support.
 ### CBM-SINK-DEPTHS - Destruction, grounding and wreck rest
 
 Open `CBM_HMASAdelaide_Sinking` and play with a connected rendering client. Its
-three controllers spawn production Adelaides over deep, mid-depth and shallow
-Eden seabed, with a jeep, truck and cargo container aboard. Edit destruction delay,
-observation duration, deck load, anchor deployment, grounding, impact and optional
-captures on each controller in Workbench. The camera cycles between cases.
+four controllers spawn production Adelaides over deep, mid-depth, shallow and
+submerged-deck Eden seabed, with a jeep, truck and cargo container aboard. Edit destruction
+delay, observation duration, removal delay, deck load, anchor deployment, grounding, impact
+and optional captures on each controller in Workbench. The camera cycles between cases.
 **Record Motion** writes bounded, buffered `CBM_SinkMotion_<case>.csv` captures to
 each profile: physics serial/phase, native controls, poses, velocities, damping,
 contacts and playback placements. `trim_removed` marks
@@ -1096,6 +1096,11 @@ Real seabed supports every final wreck.
 Inspect the final result for every case on server and client; missing boats,
 incomplete settling and unobserved grounding/refloat/impact transitions fail.
 Repeat occupied boats separately to exercise client ownership and prediction.
+
+The submerged case rests on 37 m of seabed with its deck about 12 m under water and the
+jeep and truck still on it. Its **Removal Seconds** shortens the wreck's garbage lifetime;
+the flight deck's [removal rule](flight-deck.md#what-core-does-and-why) must delete it,
+logged as `event=removal removed=1`.
 
 **Deck Load** places a jeep, truck and cargo container aboard. Check motion through
 impact and sinking, release when the wreck settles, and continued deck support.
