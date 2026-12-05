@@ -339,25 +339,25 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
      Offset -0.08 0 0
      Prefab "{68E449E198C631D8}Prefabs/Vehicles/Wheeled/UAZ469/VehParts/Wheels/UAZ469_wheel.et"
      m_fWheelScale 0.745
-     m_vBodyOffset 0 -0.01 -0.015
+     m_vBodyOffset 0 0 -0.015
     }
     SPR_WheelSlotInfo Wheel_L02 {
      Offset -0.08 0 0
      Prefab "{68E449E198C631D8}Prefabs/Vehicles/Wheeled/UAZ469/VehParts/Wheels/UAZ469_wheel.et"
      m_fWheelScale 0.745
-     m_vBodyOffset 0 -0.01 0.01
+     m_vBodyOffset 0 0 0.01
     }
     SPR_WheelSlotInfo Wheel_R01 {
      Offset 0.08 0 0
      Prefab "{68E449E198C631D8}Prefabs/Vehicles/Wheeled/UAZ469/VehParts/Wheels/UAZ469_wheel.et"
      m_fWheelScale 0.745
-     m_vBodyOffset 0 0.01 -0.015
+     m_vBodyOffset 0 0 -0.015
     }
     SPR_WheelSlotInfo Wheel_R02 {
      Offset 0.08 0 0
      Prefab "{68E449E198C631D8}Prefabs/Vehicles/Wheeled/UAZ469/VehParts/Wheels/UAZ469_wheel.et"
      m_fWheelScale 0.745
-     m_vBodyOffset 0 0.01 0.01
+     m_vBodyOffset 0 0 0.01
     }
    }
   }

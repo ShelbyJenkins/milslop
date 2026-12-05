@@ -2,7 +2,7 @@ MS_ArenaEntityClosed Mount2Mount {
  components {
   MS_ArenaAutoContentComponent "{D51F6E8059B74E6E}" {
    m_bEnabled 1
-   m_rSnapshot "{301B621A6D33EB4F}Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount/Mount2Mount_Content.DB0CA715BFEE3F15.et"
+   m_rSnapshot "{74E90DEC471ECE72}Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount/Mount2Mount_Content.7169741D95414C1D.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -239,7 +239,7 @@ MS_ArenaEntityClosed Mount2Mount {
    Position 793.753 -256.526 -2018.2
   }
   ShapePoint "{6AC6696156DAE4BA}" {
-   Position 803.08 -285.43 -2137.313
+   Position 796.62 -284.647 -2132.54
   }
   ShapePoint "{9BFF1244B48541FD}" {
    Position 750.635 -302.139 -2341.352
@@ -436,14 +436,14 @@ MS_ArenaEntityClosed Mount2Mount {
   ShapePoint "{2063CE92041F486E}" {
    Position -926.093 -14.839 -1690.12
   }
-  ShapePoint "{9135531085024521}" {
-   Position -983.454 1.833 -1552.559
+  ShapePoint "{6B0A88A756D48475}" {
+   Position -983.733 2.376 -1551.509
   }
-  ShapePoint "{E97A456A844345D1}" {
-   Position -1016.928 1.916 -1506.831
+  ShapePoint "{6B0A88A749C9BA13}" {
+   Position -1277.359 -77.812 -1518.317
   }
   ShapePoint "{6AC83EF5BD921EEF}" {
-   Position -1353.698 -10.46 -1329.598
+   Position -1436.031 -51.237 -1299.668
   }
   ShapePoint "{6ACA348C0AAC10E0}" {
    Position -1362.168 19.003 -1184.296
@@ -457,32 +457,32 @@ MS_ArenaEntityClosed Mount2Mount {
   ShapePoint "{6AC691DB36F0C875}" {
    Position -1450.904 53.792 -1031.263
   }
+  ShapePoint "{6B0A88A72DD32685}" {
+   Position -1669.358 -11.102 -1074.467
+  }
+  ShapePoint "{6B0A88A72AF44524}" {
+   Position -1601.749 37.666 -888.201
+  }
   ShapePoint "{6ACA348C1D5AC397}" {
    Position -1451.61 57.376 -984.918
   }
-  ShapePoint "{6ACA348CAE08D97A}" {
-   Position -1354.153 53.732 -986.82
+  ShapePoint "{6B0A88A730611347}" {
+   Position -1429.969 56.371 -984.086
   }
-  ShapePoint "{6ACA348CA7AA9BDC}" {
-   Position -1279.508 21.066 -958.176
+  ShapePoint "{6ACA348CAE08D97A}" {
+   Position -1377.339 3.196 -857.649
   }
   ShapePoint "{0738C9F460C74BC6}" {
-   Position -1218.467 -3.497 -936.349
-  }
-  ShapePoint "{6ACA348CC497B9CE}" {
-   Position -1213.285 -0.955 -966.372
-  }
-  ShapePoint "{6ACA348CC53D2583}" {
-   Position -1210.578 -2.846 -1034.323
+   Position -1218.614 -39.48 -869.117
   }
   ShapePoint "{6ACA348CDEBED329}" {
-   Position -1200.596 -12.325 -1136.894
+   Position -1108.848 -74.443 -936.108
   }
-  ShapePoint "{2769ECDBA7354FFC}" {
-   Position -974.937 6.387 -1480.133
+  ShapePoint "{6B0A88A74FC66B53}" {
+   Position -1006.514 -124.64 -1156.979
   }
   ShapePoint "{2D78CEF6645243BB}" {
-   Position -944.811 -0.488 -1520.587
+   Position -951.39 0.919 -1461.3
   }
   ShapePoint "{4EFB41C084C04A49}" {
    Position -880.952 -16.553 -1646.919
@@ -537,7 +537,7 @@ MS_ArenaEntityClosed Mount2Mount {
        m_fFinishTime 999
       }
      }
-     coords 568.204 -232.804 -2471.539
+     coords 550.089 -232.804 -2489.975
      angles 0 -135.503 0
     }
     SCR_DestructibleBuildingEntity : "{2D0A93C80A6A5C5D}Prefabs/Structures/Infrastructure/Naval/Piers/PierWooden_02/PierWooden_02_bridge.et" {
@@ -824,6 +824,8 @@ MS_ArenaEntityClosed Mount2Mount {
           m_fProjectionDepth 1
          }
         }
+        coords -7.551 5.553 5.164
+        angles -0.154 8.837 10.251
        }
        GenericEntity {
         ID "A5B4BE36FA5C0DFE"
@@ -1415,20 +1417,20 @@ MS_ArenaEntityClosed Mount2Mount {
       angles -1.876 -31.201 -8.222
      }
      {
-      coords -103.04 -48.473 -529.093
-      angles 6.272 -14.031 -4.308
+      coords -102.531 -48.595 -530.759
+      angles 6.272 -14.031 -7.934
      }
      {
-      coords -101.905 -49.157 -535.477
-      angles 5.745 -9.309 -8.989
+      coords -101.257 -49.469 -538.065
+      angles 7.611 -9.409 -3.053
      }
      {
       coords -101.163 -49.946 -541.494
       angles 6.991 -3.845 -2.249
      }
      {
-      coords -102.189 -50.583 -547.126
-      angles 6.051 14.26 1.535
+      coords -101.7 -50.372 -545.201
+      angles 5.41 14.255 0.453
      }
      {
       coords -147.78 -55.179 -596.324
@@ -1849,6 +1851,62 @@ MS_ArenaEntityClosed Mount2Mount {
      {
       coords -176.652 -249.705 -1901.956
       angles -6.847 50.222 5.668
+     }
+     {
+      coords -140.698 -65.487 -676.664
+      angles 13.903 10.226 6.866
+     }
+     {
+      coords -139.52 -65.349 -673.535
+      angles 2.498 24.795 3.121
+     }
+     {
+      coords -137.479 -65.162 -670.571
+      angles 9.015 39.575 8.505
+     }
+     {
+      coords -135.209 -65.071 -667.85
+      angles -7.628 30.944 10.828
+     }
+     {
+      coords -140.885 -66.799 -684.127
+      angles 10.559 -3.05 -1.441
+     }
+     {
+      coords -133.299 -65.138 -664.856
+      angles 5.816 25.526 12.443
+     }
+     {
+      coords -131.792 -65.403 -661.826
+      angles 1.77 8.626 0.268
+     }
+     {
+      coords -131.427 -65.379 -657.912
+      angles 1.579 2.674 4.544
+     }
+     {
+      coords -125.506 -65.351 -645.852
+      angles 4.141 6.413 3.157
+     }
+     {
+      coords -147.563 -54.65 -592.772
+      angles 10.652 3.166 -0.295
+     }
+     {
+      coords -146.837 -54.018 -589.429
+      angles 6.883 12.968 9.696
+     }
+     {
+      coords -101.769 -48.954 -534.181
+      angles 8.402 -14.144 -3.02
+     }
+     {
+      coords -103.394 -48.291 -527.393
+      angles 4.731 -19.99 -2.667
+     }
+     {
+      coords -105.056 -48.224 -523.656
+      angles -1.392 -31.22 -2.295
      }
     }
     $grp GenericEntity : "{87C07222450D841E}Prefabs/Props/Military/SupplyBox/SupplyShippingContainers/SupplyShippingContainers_01/SupplyShippingContainers_USSR_01_20ft_Empty.et" {
@@ -2876,12 +2934,6 @@ MS_ArenaEntityClosed Mount2Mount {
          m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
          m_rVehiclePrefab "{F319C2D7B80A462E}Prefabs/Vehicles/S105/MS_S105SiroccoRace.et"
          {
-          MS_RaceSpawnConnectorEntity {
-           components {
-            Hierarchy "{D554479F9D644BD0}" {
-            }
-           }
-          }
           MP_GroundSpawnPolygonEntity Mount2Mount_StartOutline {
            components {
             Hierarchy "{36F40380E6074206}" {
@@ -2919,6 +2971,12 @@ MS_ArenaEntityClosed Mount2Mount {
            IsClosed 1
            LineColor 255 140 0 255
           }
+          MS_RaceSpawnConnectorEntity {
+           components {
+            Hierarchy "{D554479F9D644BD0}" {
+            }
+           }
+          }
          }
         }
        }
@@ -2955,13 +3013,13 @@ MS_ArenaEntityClosed Mount2Mount {
          Position -140.401 -53.202 -583.663
         }
         ShapePoint "{6AB95EA9073E8BAA}" {
-         Position -146.136 -57.586 -609.429
+         Position -146.136 -57.587 -609.429
         }
         ShapePoint "{6AB95EA904A15DDE}" {
          Position -126.725 -65.594 -650.377
         }
         ShapePoint "{6AB95EA9FF611A09}" {
-         Position -128.585 -65.449 -664.741
+         Position -128.585 -65.45 -664.741
         }
         ShapePoint "{6AB95EA9FDCC4649}" {
          Position -136.759 -65.425 -674.794
@@ -2970,7 +3028,7 @@ MS_ArenaEntityClosed Mount2Mount {
          Position -135.994 -71.822 -707.775
         }
         ShapePoint "{6AB951B283FB4BE8}" {
-         Position -129.035 -80.129 -740.896
+         Position -129.035 -80.279 -740.896
         }
         ShapePoint "{6AB95EA9F49C5AFD}" {
          Position -111.97 -86.658 -772.072
@@ -2979,49 +3037,49 @@ MS_ArenaEntityClosed Mount2Mount {
          Position -99.521 -88.592 -791.45
         }
         ShapePoint "{6AB95EA9F37007E9}" {
-         Position -81.665 -89.483 -815.006
+         Position -81.665 -89.482 -815.006
         }
         ShapePoint "{6AB95EA9F092B7F7}" {
-         Position -60.433 -89.144 -843.353
+         Position -60.433 -89.146 -843.353
         }
         ShapePoint "{6AB95EA9EC571295}" {
-         Position -50.947 -88.266 -865.577
+         Position -50.947 -88.268 -865.577
         }
         ShapePoint "{6AB95EA9EDC1950F}" {
-         Position -35.759 -85.981 -887.672
+         Position -35.759 -85.979 -887.672
         }
         ShapePoint "{6AB95EA9ED7D4588}" {
-         Position -13.567 -83.673 -902.625
+         Position -13.567 -83.678 -902.625
         }
         ShapePoint "{6AB95EA9EB9FB76E}" {
-         Position 10.578 -80.414 -918.985
+         Position 10.578 -80.415 -918.985
         }
         ShapePoint "{6AB951B283F5AABB}" {
-         Position 31.34 -75.495 -941.815
+         Position 31.34 -75.645 -941.815
         }
         ShapePoint "{6AB95EA9E0615D57}" {
-         Position 56.727 -72.222 -950.521
+         Position 56.727 -72.221 -950.521
         }
         ShapePoint "{6AB95EA9E1C5720C}" {
          Position 142.988 -63.906 -956.063
         }
         ShapePoint "{6AB95EA9DF6C96FA}" {
-         Position 186.199 -61.169 -974.345
+         Position 186.199 -61.166 -974.345
         }
         ShapePoint "{6AB95EA9DBBCE015}" {
-         Position 194.145 -60.589 -986.837
+         Position 194.145 -60.591 -986.837
         }
         ShapePoint "{6AB95EA9DB2CE11F}" {
-         Position 189.364 -59.19 -1015.653
+         Position 189.364 -59.186 -1015.653
         }
         ShapePoint "{6AB95EA9D8CEAB7C}" {
          Position 191.132 -57.679 -1040.805
         }
         ShapePoint "{6AB951B283D5CBEF}" {
-         Position 232.049 -45.217 -1097.33
+         Position 232.049 -45.368 -1097.33
         }
         ShapePoint "{6AB951B283A81B71}" {
-         Position 291.256 -29.815 -1161.23
+         Position 291.256 -29.965 -1161.23
         }
         ShapePoint "{6AB95EA9CA3077AD}" {
          Position 328.009 -19.609 -1196.827
@@ -3039,7 +3097,7 @@ MS_ArenaEntityClosed Mount2Mount {
          Position 411.003 -6.862 -1198.54
         }
         ShapePoint "{6AB951B283B81853}" {
-         Position 427.317 -5.436 -1209.628
+         Position 427.317 -5.435 -1209.628
         }
         ShapePoint "{6AB951B283BCA686}" {
          Position 435.045 -3.577 -1232.092
@@ -3072,7 +3130,7 @@ MS_ArenaEntityClosed Mount2Mount {
          Position 436.957 5.328 -1403.536
         }
         ShapePoint "{6AB95EA9B6B70472}" {
-         Position 439.154 4.887 -1416.208
+         Position 439.154 4.886 -1416.208
         }
         ShapePoint "{6AB95EA9B444A437}" {
          Position 452.531 3.68 -1433.004
@@ -3081,139 +3139,28 @@ MS_ArenaEntityClosed Mount2Mount {
          Position 460.006 4.056 -1439.735
         }
         ShapePoint "{6AC779F0B646477F}" {
-         Position 468.974 7.863 -1460.475
+         Position 468.974 7.86 -1460.475
         }
         ShapePoint "{6AB95EA9AAE244A8}" {
          Position 474.573 11.467 -1478.458
         }
         ShapePoint "{6AB951B28399AA4E}" {
-         Position 478.348 14.646 -1497.14
+         Position 478.348 14.496 -1497.14
         }
         ShapePoint "{6AB95EA9AF400048}" {
-         Position 475.159 15.112 -1510.38
+         Position 473.709 15.141 -1510.051
         }
         ShapePoint "{6AB95EA9A8E307D5}" {
-         Position 473.913 16.513 -1531.824
+         Position 471.441 16.552 -1532.8
         }
-        ShapePoint "{6AB95EA9A8576D1F}" {
-         Position 476.413 13.452 -1542.846
+        ShapePoint "{6B0A88A6E4DB7FA5}" {
+         Position 468.834 -9.973 -1567.167
         }
-        ShapePoint "{6AB951B28370922A}" {
-         Position 481.186 -75.85 -1657.75
+        ShapePoint "{6B0A88A6D2534CE0}" {
+         Position 713.198 -256.853 -2018.09
         }
-        ShapePoint "{B2AC0892DE4E4827}" {
-         Position 501.113 -76.044 -1664.346
-        }
-        ShapePoint "{5A1CE96C0A954019}" {
-         Position 511.113 -88.444 -1684.346
-        }
-        ShapePoint "{CA4A3F49A86B46B3}" {
-         Position 481.113 -106.544 -1704.346
-        }
-        ShapePoint "{2203CF60AF294139}" {
-         Position 476.113 -127.344 -1744.346
-        }
-        ShapePoint "{FCA8F2CFDD944EC9}" {
-         Position 466.113 -146.944 -1779.346
-        }
-        ShapePoint "{7E5765093918495F}" {
-         Position 436.113 -168.244 -1804.346
-        }
-        ShapePoint "{9A0245051CE84452}" {
-         Position 451.113 -176.744 -1824.346
-        }
-        ShapePoint "{1A444D6EFC294487}" {
-         Position 471.113 -178.944 -1829.346
-        }
-        ShapePoint "{FEDAC4CF2C3D46B9}" {
-         Position 481.113 -199.844 -1869.346
-        }
-        ShapePoint "{9AC8C7AA9BA44976}" {
-         Position 501.113 -223.544 -1909.346
-        }
-        ShapePoint "{26DCB39F07054B0C}" {
-         Position 494.113 -235.544 -1936.346
-        }
-        ShapePoint "{A751FA001021463D}" {
-         Position 494.113 -238.144 -1941.346
-        }
-        ShapePoint "{FC71CA8B66D54A6A}" {
-         Position 498.113 -243.244 -1951.346
-        }
-        ShapePoint "{9855805587DF4473}" {
-         Position 499.113 -245.344 -1956.346
-        }
-        ShapePoint "{37703D35F9B348A3}" {
-         Position 502.113 -251.744 -1976.346
-        }
-        ShapePoint "{6B6EEC5CD3B04D1C}" {
-         Position 504.113 -252.544 -1981.346
-        }
-        ShapePoint "{0E8D52DB000846DE}" {
-         Position 513.113 -251.744 -1992.346
-        }
-        ShapePoint "{B78697B0DDAD403F}" {
-         Position 518.113 -252.744 -1993.346
-        }
-        ShapePoint "{BD08075A120F42C8}" {
-         Position 528.113 -253.244 -1991.346
-        }
-        ShapePoint "{2F55C99000E64CEC}" {
-         Position 533.113 -253.344 -1992.346
-        }
-        ShapePoint "{3BBEF0BB83D94C72}" {
-         Position 537.113 -253.144 -1994.346
-        }
-        ShapePoint "{43C60D6E11084009}" {
-         Position 543.113 -255.744 -2002.346
-        }
-        ShapePoint "{C42EEDDDFB0748D2}" {
-         Position 583.113 -265.044 -2042.346
-        }
-        ShapePoint "{F823B156EFE34865}" {
-         Position 635.113 -272.644 -2094.346
-        }
-        ShapePoint "{A5194265DEC042CA}" {
-         Position 643.113 -273.144 -2100.346
-        }
-        ShapePoint "{8AA9F8CDC1604EF7}" {
-         Position 648.113 -273.144 -2102.346
-        }
-        ShapePoint "{8713C1FC9C8947F7}" {
-         Position 658.113 -271.544 -2104.346
-        }
-        ShapePoint "{2F698475A0304D5D}" {
-         Position 688.113 -271.744 -2104.346
-        }
-        ShapePoint "{26D33110FA3641B5}" {
-         Position 698.113 -272.744 -2107.346
-        }
-        ShapePoint "{D8D80CD98EB24779}" {
-         Position 702.113 -273.344 -2110.346
-        }
-        ShapePoint "{BEFBD31CA0C74860}" {
-         Position 718.113 -275.844 -2126.346
-        }
-        ShapePoint "{E2B9D7BD4CD347DE}" {
-         Position 742.113 -283.644 -2150.346
-        }
-        ShapePoint "{28EDDF3BD8EA4BC6}" {
-         Position 745.113 -284.644 -2154.346
-        }
-        ShapePoint "{A95A37CF649E4A28}" {
-         Position 747.113 -285.944 -2159.346
-        }
-        ShapePoint "{FBE9A8A2C2EB48ED}" {
-         Position 751.113 -289.944 -2179.346
-        }
-        ShapePoint "{275E282C921747EA}" {
-         Position 748.113 -292.944 -2194.346
-        }
-        ShapePoint "{D57DF969FA0A414A}" {
-         Position 746.113 -293.144 -2199.346
-        }
-        ShapePoint "{89708A0D7C684FDD}" {
-         Position 743.113 -293.244 -2203.346
+        ShapePoint "{6B0A88A6EB254D9B}" {
+         Position 763.614 -292.224 -2185.84
         }
         ShapePoint "{6AC6696189E53B06}" {
          Position 740.017 -293.53 -2210.793
@@ -3237,37 +3184,37 @@ MS_ArenaEntityClosed Mount2Mount {
          Position 609.113 -297.544 -2430.346
         }
         ShapePoint "{275CB8CA1F8C4940}" {
-         Position 596.713 -294.444 -2444.346
+         Position 596.713 -298.372 -2444.346
         }
         ShapePoint "{2801FA93EE9C41E2}" {
-         Position 585.113 -297.144 -2457.346
+         Position 585.113 -306.325 -2457.346
         }
         ShapePoint "{6AB951B28313EF86}" {
-         Position 555.887 -296.909 -2484.961
+         Position 555.887 -315.151 -2484.961
         }
         ShapePoint "{6AB951B280EB74B3}" {
-         Position 535.795 -297.204 -2508.324
+         Position 535.795 -313.861 -2508.324
         }
         ShapePoint "{6AB95EA85A76D4E7}" {
-         Position 500.595 -293.496 -2546.196
+         Position 500.595 -296.425 -2546.196
         }
         ShapePoint "{6AB951B280F9A56D}" {
-         Position 470.913 -296.563 -2551.27
+         Position 470.913 -296.713 -2551.27
         }
         ShapePoint "{6AB951B280FA371D}" {
-         Position 462.076 -292.675 -2533.788
+         Position 462.076 -295.988 -2533.788
         }
         ShapePoint "{6AB951B280F3F2C8}" {
-         Position 434.228 -294.204 -2505.994
+         Position 434.228 -295.07 -2505.994
         }
         ShapePoint "{6AB951B280C90517}" {
          Position 409.011 -293.422 -2484.62
         }
         ShapePoint "{6AB951B280CBF6DD}" {
-         Position 371.984 -295.021 -2460.094
+         Position 371.984 -295.066 -2460.094
         }
         ShapePoint "{6AB951B280C1BDC6}" {
-         Position 352.674 -295.027 -2423.786
+         Position 352.674 -295.087 -2423.786
         }
         ShapePoint "{6AB951B280C2CEA3}" {
          Position 311.37 -294.924 -2335.698
@@ -3279,16 +3226,16 @@ MS_ArenaEntityClosed Mount2Mount {
          Position 336.151 -295.153 -2239.862
         }
         ShapePoint "{6AC61E9CB14B04F3}" {
-         Position 363.577 -295.307 -2241.314
+         Position 363.577 -295.308 -2241.314
         }
         ShapePoint "{6AC61E9CAED3414A}" {
-         Position 421.173 -297.499 -2258.446
+         Position 421.173 -297.498 -2258.446
         }
         ShapePoint "{6AC61E9CAE5BCAD5}" {
          Position 481.781 -297.914 -2251.861
         }
         ShapePoint "{6AC61E9CACDD11EE}" {
-         Position 536.722 -297.923 -2258.383
+         Position 536.722 -297.919 -2258.383
         }
         ShapePoint "{6AC61E9CAC3A705F}" {
          Position 632.967 -297.669 -2288.943
@@ -3297,16 +3244,16 @@ MS_ArenaEntityClosed Mount2Mount {
          Position 644.068 -297.461 -2242.034
         }
         ShapePoint "{6AC61E9CAAC387D4}" {
-         Position 549.327 -297.485 -2213.41
+         Position 549.327 -297.482 -2213.41
         }
         ShapePoint "{6AC61E9CABDF9ED0}" {
-         Position 363.469 -292.505 -2171.631
+         Position 363.469 -292.507 -2171.631
         }
         ShapePoint "{6AC61E9CA697B056}" {
-         Position 146.382 -274.483 -2035.892
+         Position 146.382 -274.48 -2035.892
         }
         ShapePoint "{6AC61E9CA0AB2691}" {
-         Position 39.927 -268.513 -2005.801
+         Position 39.927 -268.512 -2005.801
         }
         ShapePoint "{6AC61E9CA53F66CA}" {
          Position -35.958 -261.147 -1962.332
@@ -3315,25 +3262,25 @@ MS_ArenaEntityClosed Mount2Mount {
          Position -111.101 -254.949 -1919.503
         }
         ShapePoint "{6AC6697AF01EBA31}" {
-         Position -135.43 -252.681 -1935.828
+         Position -135.43 -252.68 -1935.828
         }
         ShapePoint "{6AC61E9C8DE1DEDC}" {
-         Position -98.406 -250.109 -2044.4
+         Position -98.406 -250.115 -2044.4
         }
         ShapePoint "{6AC6697A01AE8103}" {
          Position -56.427 -254.514 -2088.929
         }
         ShapePoint "{6AC6697A03493C6E}" {
-         Position -36.096 -256.654 -2131.966
+         Position -36.096 -256.651 -2131.966
         }
         ShapePoint "{6AC61E9C889F2C9C}" {
-         Position 9.754 -264.276 -2193.841
+         Position 9.754 -264.28 -2193.841
         }
         ShapePoint "{6AC61E9346E475C0}" {
          Position 35.511 -268.932 -2215.899
         }
         ShapePoint "{6AC61E935765628B}" {
-         Position 66.377 -273.931 -2217.949
+         Position 66.377 -273.93 -2217.949
         }
         ShapePoint "{6AC61E934EC7502D}" {
          Position 107.207 -276.343 -2214.121
@@ -3360,19 +3307,19 @@ MS_ArenaEntityClosed Mount2Mount {
          Position 281.231 -271.902 -2513.204
         }
         ShapePoint "{6AB95EA842A7297B}" {
-         Position 318.205 -271.344 -2550.32
+         Position 318.205 -271.342 -2550.32
         }
         ShapePoint "{6AB95EA83E89271B}" {
          Position 335.8 -269.706 -2594.67
         }
         ShapePoint "{6AB95EA83D2B4889}" {
-         Position 378.341 -268.878 -2707.066
+         Position 378.341 -268.883 -2707.066
         }
         ShapePoint "{6AB95EA83B28A3E3}" {
-         Position 377.826 -268.808 -2733.775
+         Position 377.826 -268.805 -2733.775
         }
         ShapePoint "{6AB951B280B4ADE1}" {
-         Position 404.347 -264.529 -2785.79
+         Position 404.347 -264.679 -2785.79
         }
         ShapePoint "{6AB951B280B426CC}" {
          Position 430.979 -256.829 -2846.631
@@ -3384,16 +3331,16 @@ MS_ArenaEntityClosed Mount2Mount {
          Position 413.517 -249.122 -2900.991
         }
         ShapePoint "{6AB95EA830279399}" {
-         Position 386.286 -245.784 -2884.27
+         Position 386.286 -245.783 -2884.27
         }
         ShapePoint "{6AB951B280868BF2}" {
-         Position 354.447 -240.984 -2853.36
+         Position 354.447 -241.134 -2853.36
         }
         ShapePoint "{6AB95EA82F466EE0}" {
-         Position 321.234 -236.711 -2820.374
+         Position 321.234 -236.71 -2820.374
         }
         ShapePoint "{6AB95EA82CDA0B7A}" {
-         Position 288.881 -232.223 -2786.679
+         Position 288.881 -232.22 -2786.679
         }
         ShapePoint "{6AB95EA8268F8030}" {
          Position 231.028 -220.661 -2742.201
@@ -3411,7 +3358,7 @@ MS_ArenaEntityClosed Mount2Mount {
          Position 188.315 -199.763 -2763.883
         }
         ShapePoint "{6AB95EA820903369}" {
-         Position 199.612 -191.6 -2811.881
+         Position 199.612 -191.601 -2811.881
         }
         ShapePoint "{6AB95EA81F59F3C9}" {
          Position 214.384 -184.032 -2869.337
@@ -3420,22 +3367,22 @@ MS_ArenaEntityClosed Mount2Mount {
          Position 222.798 -171.352 -2943.76
         }
         ShapePoint "{6AB951B280455DD5}" {
-         Position 219.885 -165.25 -2975.26
+         Position 219.885 -165.399 -2975.26
         }
         ShapePoint "{6AB951B28046B746}" {
-         Position 221.544 -162.993 -2989.54
+         Position 221.544 -163.143 -2989.54
         }
         ShapePoint "{6AB951B280599404}" {
-         Position 222.131 -159.15 -3026.56
+         Position 222.131 -159.3 -3026.56
         }
         ShapePoint "{6AB951B280543E9E}" {
-         Position 207.82 -157.238 -3033.25
+         Position 207.82 -157.388 -3033.25
         }
         ShapePoint "{6AB951B2802C7C26}" {
-         Position 150.212 -145.649 -2969.42
+         Position 150.212 -145.799 -2969.42
         }
         ShapePoint "{6AB95EA818AF1E9A}" {
-         Position 111.703 -145.017 -2942.678
+         Position 111.703 -145.013 -2942.678
         }
         ShapePoint "{6AB95EA819CE6B95}" {
          Position 63.175 -146.55 -2900.944
@@ -3444,25 +3391,25 @@ MS_ArenaEntityClosed Mount2Mount {
          Position 46.122 -144.345 -2849.676
         }
         ShapePoint "{6AB95EA814B65800}" {
-         Position 22.152 -140.034 -2789.18
+         Position 22.152 -140.035 -2789.18
         }
         ShapePoint "{6AB95EA814223E1F}" {
-         Position -28.514 -131.61 -2735.421
+         Position -28.514 -131.606 -2735.421
         }
         ShapePoint "{6AB95EA812A9BAFB}" {
-         Position -65.982 -127.85 -2715.421
+         Position -65.982 -127.851 -2715.421
         }
         ShapePoint "{6AB95EA80D34134A}" {
          Position -108.343 -125.504 -2724.728
         }
         ShapePoint "{6AB95EA80BC47FA7}" {
-         Position -126.378 -124.021 -2731.829
+         Position -126.378 -124.022 -2731.829
         }
         ShapePoint "{6AB95EA80B7FC1D1}" {
-         Position -165.984 -120.236 -2726.084
+         Position -165.984 -120.235 -2726.084
         }
         ShapePoint "{6AB95EA808EC467C}" {
-         Position -185.164 -116.952 -2708.13
+         Position -185.164 -116.953 -2708.13
         }
         ShapePoint "{6AB95EA8099D84D0}" {
          Position -187.599 -115.496 -2686.934
@@ -3483,7 +3430,7 @@ MS_ArenaEntityClosed Mount2Mount {
          Position -324.569 -86.725 -2592.988
         }
         ShapePoint "{6AB95EA8F61C4B70}" {
-         Position -361.21 -76.649 -2559.047
+         Position -361.21 -76.651 -2559.047
         }
         ShapePoint "{6AB951B281CF99C4}" {
          Position -410.171 -76.351 -2527.688
@@ -3492,13 +3439,13 @@ MS_ArenaEntityClosed Mount2Mount {
          Position -451.224 -74.78 -2505.279
         }
         ShapePoint "{6ABB46200A47FB15}" {
-         Position -470.226 -72.878 -2486.585
+         Position -470.226 -72.882 -2486.585
         }
         ShapePoint "{6ABB46200D53FF7A}" {
-         Position -485.939 -70.504 -2466.802
+         Position -485.939 -70.505 -2466.802
         }
         ShapePoint "{6ABB46200C106F07}" {
-         Position -505.999 -66.056 -2448.467
+         Position -505.999 -66.055 -2448.467
         }
         ShapePoint "{6AB951B281D429B8}" {
          Position -518.774 -64.528 -2438.498
@@ -3510,7 +3457,7 @@ MS_ArenaEntityClosed Mount2Mount {
          Position -590.361 -49.794 -2402.524
         }
         ShapePoint "{6AB95EA8E3BDF101}" {
-         Position -608.59 -45.052 -2360.833
+         Position -608.59 -45.054 -2360.833
         }
         ShapePoint "{6AB95EA8DC2A1B58}" {
          Position -632.793 -37.69 -2339.079
@@ -3522,7 +3469,7 @@ MS_ArenaEntityClosed Mount2Mount {
          Position -689.596 -28.008 -2292.698
         }
         ShapePoint "{6ABB46201C747F82}" {
-         Position -714.564 -19.141 -2266.623
+         Position -714.564 -19.14 -2266.623
         }
         ShapePoint "{6ABB46201ADD1F76}" {
          Position -721.258 -14.843 -2255.649
@@ -3531,37 +3478,37 @@ MS_ArenaEntityClosed Mount2Mount {
          Position -723.414 -9.555 -2232.362
         }
         ShapePoint "{6AB951B28183EE58}" {
-         Position -704.943 5.25 -2176.93
+         Position -704.943 5.101 -2176.93
         }
         ShapePoint "{6ABB4620209BCC7D}" {
-         Position -713.817 9.846 -2138.98
+         Position -713.817 9.847 -2138.98
         }
         ShapePoint "{6AB951B2819F54D0}" {
-         Position -761.484 12.862 -2061.55
+         Position -761.484 12.712 -2061.55
         }
         ShapePoint "{6ABB462045D61073}" {
          Position -789.998 11.654 -2009.653
         }
         ShapePoint "{6ABB462044EDF673}" {
-         Position -872.187 -4.782 -1932.33
+         Position -872.187 -4.783 -1932.33
         }
         ShapePoint "{6ABB4620431FC8B2}" {
          Position -888.076 -7.779 -1900.686
         }
         ShapePoint "{6ABB46204086856D}" {
-         Position -883.433 -11.141 -1847.299
+         Position -883.433 -11.139 -1847.299
         }
         ShapePoint "{6ABB462041C69379}" {
-         Position -891.748 -11.432 -1802.137
+         Position -891.748 -11.431 -1802.137
         }
         ShapePoint "{6ABB46203FAFC3EB}" {
-         Position -909.534 -10.751 -1766.014
+         Position -909.534 -10.753 -1766.014
         }
         ShapePoint "{6ABB46203D4C90DF}" {
-         Position -902.296 -10.694 -1685.557
+         Position -902.296 -10.695 -1685.557
         }
         ShapePoint "{6ABB4620387FA2B1}" {
-         Position -906.928 -12.645 -1627.827
+         Position -906.928 -12.644 -1627.827
         }
         ShapePoint "{6AB951B2815A6BCE}" {
          Position -991.303 10.612 -1498.512
@@ -3573,13 +3520,13 @@ MS_ArenaEntityClosed Mount2Mount {
          Position -1303.404 30.674 -1215.583
         }
         ShapePoint "{6ACA348D57FD3C33}" {
-         Position -1312.86 43.48 -1154.361
+         Position -1312.86 43.481 -1154.361
         }
         ShapePoint "{6ACA348D539FE943}" {
          Position -1315.412 52.102 -1126.265
         }
         ShapePoint "{6ACA348D553B8A5C}" {
-         Position -1324.03 61.083 -1095.458
+         Position -1324.03 61.084 -1095.458
         }
         ShapePoint "{6ACA348D51B869DD}" {
          Position -1341.758 59.671 -1057.048
@@ -3591,7 +3538,7 @@ MS_ArenaEntityClosed Mount2Mount {
          Position -1396.56 74.534 -1033.248
         }
         ShapePoint "{6ACA348D477F1729}" {
-         Position -1438.011 61.085 -994.846
+         Position -1438.011 60.681 -994.846
         }
        }
        IsClosed 0
@@ -3601,18 +3548,6 @@ MS_ArenaEntityClosed Mount2Mount {
        coords 0 0 0
        {
         $grp MS_RaceNavigationEntity : "{40E88F3ED7D54CB8}Prefabs/Authoring/MS_RaceNavigation.et" {
-         Mount2Mount_CliffLanding {
-          coords 481.186 -75.85 -1657.75
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 25
-         }
-         Mount2Mount_CliffDescent {
-          coords 471.113 -178.944 -1829.346
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 25
-         }
          Mount2Mount_DescentTurnExit {
           coords 559.113 -258.344 -2018.346
           m_eNavigation DIRECT
@@ -3620,9 +3555,8 @@ MS_ArenaEntityClosed Mount2Mount {
           m_fDirectSpeedKmh 16
          }
          Mount2Mount_CliffExit {
-          coords 477.131 -8.219 -1571.13
+          coords 474.767 9.287 -1546.802
           m_eNavigation DIRECT
-          m_eDirectControl SPEED
           m_fDirectSpeedKmh 30
          }
          Mount2Mount_BridgeExit {
@@ -3759,7 +3693,6 @@ MS_ArenaEntityClosed Mount2Mount {
          Mount2Mount_CliffApproach {
           coords 478.208 14.529 -1496.45
           m_eNavigation DIRECT
-          m_eDirectControl SPEED
           m_fDirectSpeedKmh 35
          }
          Mount2Mount_RockBendEntry {
@@ -3807,14 +3740,6 @@ MS_ArenaEntityClosed Mount2Mount {
           m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
           m_rVehiclePrefab "{F319C2D7B80A462E}Prefabs/Vehicles/S105/MS_S105SiroccoRace.et"
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{B4BE0C7DB2DB47EB}" {
-             }
-            }
-            coords 75.622 72.054 -0.066
-            angles -0.069 -0.015 11.954
-           }
            MP_GroundSpawnPolygonEntity {
             components {
              Hierarchy "{457C8E359DA2443A}" {
@@ -3839,54 +3764,63 @@ MS_ArenaEntityClosed Mount2Mount {
             IsClosed 1
             LineColor 255 140 0 255
            }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{B4BE0C7DB2DB47EB}" {
+             }
+            }
+            coords 75.622 72.054 -0.066
+            angles -0.069 -0.015 11.954
+           }
           }
          }
         }
        }
        Mount2Mount_CP02 {
-        coords 476.647 -0.148 -1560.792
-        angles 0 146.117 0
+        coords 475.347 14.757 -1538.146
+        angles 0 159.653 0
         m_iCheckpoint 2
         {
          MP_GroundSpawnAreaEntity Mount2Mount_Respawn02 : "{8A1D2268C8AF4186}Prefabs/Authoring/MotorPool/MP_VehicleSpawnArea_Ground.et" {
-          coords 99.045 -275.671 602.883
-          angles -5.196 60.405 -7.528
+          coords -60.718 -297.657 673.701
+          angles -4.69 60.15 -9.619
           m_bEnabled 1
           m_sPadKey "mount-2-mount-cp-02"
           m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
           m_rVehiclePrefab "{F319C2D7B80A462E}Prefabs/Vehicles/S105/MS_S105SiroccoRace.et"
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{571486BDCC5741D1}" {
-             }
-            }
-            coords -44.928 -17.74 43.001
-           }
            MP_GroundSpawnPolygonEntity {
             components {
              Hierarchy "{5B20D9F01F2A4915}" {
              }
             }
-            coords 36.445 -3.909 -34.032
-            angles 0 -11.247 0
+            coords 51.867 -0.503 -40.7
+            angles 0.796 -15.289 0.35
             Points {
              ShapePoint "{EBB6CC4AC78C462F}" {
-              Position -11.642 8.711 -28.569
+              Position 25.889 0.205 -29.368
              }
              ShapePoint "{A7CC96C700A84870}" {
-              Position 11.451 8.972 -5.649
+              Position 65.403 0.623 -10.526
              }
              ShapePoint "{6AC66964BF68F75A}" {
-              Position -81.338 -13.054 84.058
+              Position 8.011 0.539 63.587
              }
              ShapePoint "{EA5A6D9F0C29416B}" {
-              Position -93.864 -13.169 75.637
+              Position -52.956 -0.331 53.203
              }
             }
             IsClosed 1
             LineColor 255 140 0 255
             m_fVehicleGap 0.5
+           }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{571486BDCC5741D1}" {
+             }
+            }
+            coords -42.677 -3.559 34.814
+            angles 0.297 0.049 9.44
            }
           }
          }
@@ -3905,12 +3839,6 @@ MS_ArenaEntityClosed Mount2Mount {
           m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
           m_rVehiclePrefab "{F319C2D7B80A462E}Prefabs/Vehicles/S105/MS_S105SiroccoRace.et"
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{E326EE52F59D4836}" {
-             }
-            }
-           }
            MP_GroundSpawnPolygonEntity {
             components {
              Hierarchy "{A4AEF2F6BF8145D1}" {
@@ -3935,6 +3863,12 @@ MS_ArenaEntityClosed Mount2Mount {
             IsClosed 1
             LineColor 255 140 0 255
            }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{E326EE52F59D4836}" {
+             }
+            }
+           }
           }
          }
         }
@@ -3952,12 +3886,6 @@ MS_ArenaEntityClosed Mount2Mount {
           m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
           m_rVehiclePrefab "{F319C2D7B80A462E}Prefabs/Vehicles/S105/MS_S105SiroccoRace.et"
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{4AE4D854ADE54C6A}" {
-             }
-            }
-           }
            MP_GroundSpawnPolygonEntity {
             components {
              Hierarchy "{4865CB44242F4522}" {
@@ -3987,6 +3915,12 @@ MS_ArenaEntityClosed Mount2Mount {
             IsClosed 1
             LineColor 255 140 0 255
            }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{4AE4D854ADE54C6A}" {
+             }
+            }
+           }
           }
          }
         }
@@ -4004,12 +3938,6 @@ MS_ArenaEntityClosed Mount2Mount {
           m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
           m_rVehiclePrefab "{F319C2D7B80A462E}Prefabs/Vehicles/S105/MS_S105SiroccoRace.et"
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{62B4E6D94B8143EF}" {
-             }
-            }
-           }
            MP_GroundSpawnPolygonEntity {
             components {
              Hierarchy "{4147625467DF4436}" {
@@ -4032,6 +3960,12 @@ MS_ArenaEntityClosed Mount2Mount {
             IsClosed 1
             LineColor 255 140 0 255
            }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{62B4E6D94B8143EF}" {
+             }
+            }
+           }
           }
          }
         }
@@ -4048,12 +3982,6 @@ MS_ArenaEntityClosed Mount2Mount {
           m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
           m_rVehiclePrefab "{F319C2D7B80A462E}Prefabs/Vehicles/S105/MS_S105SiroccoRace.et"
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{08DD21417B6A42C8}" {
-             }
-            }
-           }
            MP_GroundSpawnPolygonEntity {
             components {
              Hierarchy "{89C9BA83CDE94588}" {
@@ -4082,13 +4010,19 @@ MS_ArenaEntityClosed Mount2Mount {
             IsClosed 1
             LineColor 255 140 0 255
            }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{08DD21417B6A42C8}" {
+             }
+            }
+           }
           }
          }
         }
        }
        Mount2Mount_Finish {
-        coords -1421.566 66.421 -1010.082
-        angles -4.449 -97.906 6.892
+        coords -1426.697 64.462 -1005.328
+        angles -4.928 -93.83 6.559
         m_eType FINISH
        }
        Mount2Mount_CP03 {
@@ -4104,13 +4038,6 @@ MS_ArenaEntityClosed Mount2Mount {
           m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
           m_rVehiclePrefab "{F319C2D7B80A462E}Prefabs/Vehicles/S105/MS_S105SiroccoRace.et"
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{E326EE52F59D4836}" {
-             }
-            }
-            coords -2.514 -5.197 19.741
-           }
            MP_GroundSpawnPolygonEntity {
             components {
              Hierarchy "{A4AEF2F6BF8145D1}" {
@@ -4134,6 +4061,13 @@ MS_ArenaEntityClosed Mount2Mount {
             }
             IsClosed 1
             LineColor 255 140 0 255
+           }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{E326EE52F59D4836}" {
+             }
+            }
+            coords -2.514 -5.197 19.741
            }
           }
          }
@@ -4208,7 +4142,6 @@ MS_ArenaEntityClosed Mount2Mount {
      }
      m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{6B753DDB85084702}" {
       m_rMasterParticleEffect "{BBE9DCFF35DC0C55}Particles/Arenas/Mount2Mount/MS_Mount2MountRGBSmoke_Master.ptc"
-      m_bEnabled 0
       m_fSpacing 7.5
       m_vOffset 0 0 0
       m_eVerticalReference BOTTOM_OF_WALL

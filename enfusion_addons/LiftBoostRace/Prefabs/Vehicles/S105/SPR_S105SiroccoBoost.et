@@ -3,7 +3,7 @@ Vehicle : "{FED705374DCD4B81}Prefabs/Vehicles/S105/SPR_S105Sirocco.et" {
  components {
   LBR_BoostComponent "{F1F647DCE16643B8}" {
    m_fCapacity 10
-   m_fAcceleration 1
+   m_fAcceleration 9
    m_fReverseAcceleration 2
    m_fEngineTorqueMultiplier 6
    m_aBoostWheels {
@@ -13,7 +13,7 @@ Vehicle : "{FED705374DCD4B81}Prefabs/Vehicles/S105/SPR_S105Sirocco.et" {
     SplineType Custom
     EndCondition Flat
     Knots {
-     0 0.21951 1.10171 1.5414 1.98648
+     0 0.0002 1.07465 1.51434 1.95942
     }
     ParamMin 0
     ParamMax 3
@@ -21,7 +21,7 @@ Vehicle : "{FED705374DCD4B81}Prefabs/Vehicles/S105/SPR_S105Sirocco.et" {
     ValueMax 1
     UnrestrictedFlags 0
     Values {
-     0 0.96875 0.8532 0.52888 0.44262
+     0 1 0.59308 0.26876 0.1825
     }
     LeftTangents {
      0 -0.11615 -0.17587 2.34219 0
@@ -32,11 +32,11 @@ Vehicle : "{FED705374DCD4B81}Prefabs/Vehicles/S105/SPR_S105Sirocco.et" {
    }
    m_fPartialChargeStartTime 1.5
    m_fDrivetrainSlipLimit 0.03
-   m_TwistBoostCurve CurveCubicSplineFloat "{6AE886C57A85D378}" {
+   m_TwistBoostCurve CurveCubicSplineFloat {
     SplineType Custom
     EndCondition Flat
     Knots {
-     0 0.21951 1.24372 1.63271 2.01083
+     0 0.0002 1.50112 1.63271 2.01083
     }
     ParamMin 0
     ParamMax 3
@@ -44,7 +44,7 @@ Vehicle : "{FED705374DCD4B81}Prefabs/Vehicles/S105/SPR_S105Sirocco.et" {
     ValueMax 1
     UnrestrictedFlags 0
     Values {
-     0 0.96875 0.00627 0.48864 0
+     0 1 0.23827 0.48864 0
     }
     LeftTangents {
      0 -0.11615 -0.17587 0.44771 0
@@ -53,8 +53,8 @@ Vehicle : "{FED705374DCD4B81}Prefabs/Vehicles/S105/SPR_S105Sirocco.et" {
      0 -0.06163 -0.01202 0.30591 0
     }
    }
-   m_fForwardPitch 0
-   m_fSteeringTwistDamping 0
+   m_fForwardPitch 90
+   m_fSteeringTwistDamping 1
    m_fSlideDampingThrottle 0.1
    m_fShiftUpSpeed 0.999
    m_fShiftDownSpeed 0.91
