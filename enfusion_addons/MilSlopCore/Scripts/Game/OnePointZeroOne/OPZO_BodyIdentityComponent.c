@@ -2140,6 +2140,7 @@ class OPZO_BodyIdentityComponent : SCR_BaseGameModeComponent
 
 		OPZO_BotIdentityState state = new OPZO_BotIdentityState();
 		state.m_sBotKey = botKey;
+		state.m_sFirstName = profile.m_sBotFirstName;
 		state.m_eGender = profile.m_eGender;
 		state.m_sProfileId = profile.m_sProfileId;
 		state.m_sDisplayName = profile.m_sDisplayName;
@@ -2284,15 +2285,53 @@ class OPZO_BodyIdentityComponent : SCR_BaseGameModeComponent
 		OPZO_BodyIdentityProfile profile = FindProfile(state.m_eGender, state.m_sProfileId);
 		if (!ApplyVisualIdentityToCharacter(state.m_rHead, ResolveBody(profile, state.m_rBody, component), component))
 			return false;
-		if (profile && !profile.m_sBotFirstName.IsEmpty())
+		if (!state.m_sFirstName.IsEmpty())
 		{
 			SCR_ExtendedCharacterIdentityComponent names = SCR_ExtendedCharacterIdentityComponent.Cast(
 				character.FindComponent(SCR_ExtendedCharacterIdentityComponent));
-			if (names)
-				state.m_sSurname = names.MS_GiveUniqueName(profile.m_sBotFirstName, state.m_sSurname);
+			if (!names)
+				return false;
+			if (state.m_sSurname.IsEmpty())
+				state.m_sSurname = PickBotSurname(character, state.m_sFirstName);
+			if (state.m_sSurname.IsEmpty())
+				return false;
+			names.MS_SetBotName(component, state.m_sFirstName, state.m_sSurname);
 		}
 		ScheduleWornIdentity(state.m_rHair, profile, character);
 		return true;
+	}
+
+	protected string PickBotSurname(IEntity owner, string firstName)
+	{
+		SCR_ChimeraCharacter character = SCR_ChimeraCharacter.Cast(owner);
+		if (!character)
+			return "";
+		Faction faction = character.GetFaction();
+		if (!faction || !faction.GetFactionIdentity())
+			return "";
+		SocialIdentity names = faction.GetFactionIdentity().GetSocialIdentities();
+		if (!names)
+			return "";
+
+		set<string> taken = SCR_ExtendedCharacterIdentityComponent.MS_OccupiedNames(owner, firstName);
+		foreach (OPZO_BotIdentityState bot : m_mBotIdentities)
+		{
+			if (bot.m_sFirstName == firstName && !bot.m_sSurname.IsEmpty())
+				taken.Insert(bot.m_sSurname);
+		}
+
+		string draw = names.GetRandomSurname();
+		if (!taken.Contains(draw))
+			return draw;
+		array<string> available = {};
+		for (int i = 0; true; i++)
+		{
+			string surname = names.GetSurname(i);
+			if (surname.IsEmpty()) break;
+			if (!taken.Contains(surname)) available.Insert(surname);
+		}
+		if (available.IsEmpty()) return draw;
+		return available.GetRandomElement();
 	}
 
 	// Identity hair and garments are worn items, so they go through the

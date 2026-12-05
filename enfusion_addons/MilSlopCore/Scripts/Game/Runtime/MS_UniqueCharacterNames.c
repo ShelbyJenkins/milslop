@@ -10,75 +10,77 @@ modded class SCR_ExtendedCharacterIdentityComponent
 			super.OverwriteCharacterName(overwriteName, overwriteAlias, overwriteSurname);
 	}
 
-	override void DelayedInit(IEntity owner)
+	void MS_SetBotName(notnull CharacterIdentityComponent component, string firstName, string surname)
 	{
-		super.DelayedInit(owner);
-		GetGame().GetCallqueue().CallLater(MS_GiveUniqueName, 0, false, "", "");
-	}
-
-	string MS_GiveUniqueName(string firstName, string surname)
-	{
-		SCR_ChimeraCharacter character = SCR_ChimeraCharacter.Cast(GetOwner());
-		if (!character)
-			return surname;
-		CharacterIdentityComponent identities = CharacterIdentityComponent.Cast(character.FindComponent(CharacterIdentityComponent));
-		Faction faction = character.GetFaction();
-		if (!identities || !identities.GetIdentity() || !faction || !faction.GetFactionIdentity())
-			return surname;
-		Identity identity = identities.GetIdentity();
-		SocialIdentity names = faction.GetFactionIdentity().GetSocialIdentities();
-		if (!names)
-			return surname;
-
-		if (firstName.IsEmpty())
+		Identity identity = component.GetIdentity();
+		if (!m_bMSModelName)
 		{
-			if (m_bMSModelName)
-				return surname;
-			SCR_IdentityBioCharacterExtendedOverwrite bio = SCR_IdentityBioCharacterExtendedOverwrite.Cast(m_IdentityBio);
-			string bioName, bioAlias, bioSurname;
-			if (bio && bio.GetOverwriteNames(bioName, bioAlias, bioSurname))
-				return surname;
-			bool moved = character.m_pFactionComponent.GetDefaultAffiliatedFaction() != faction;
-			if (!moved && !MS_IsNameTaken(character, identity.GetFullName()))
-				return surname;
-		}
-		else
-		{
-			if (m_bMSModelName && identity.GetName() == firstName && identity.GetSurname() == surname && identity.GetAlias().IsEmpty())
-				return surname;
-			identity.SetName(firstName);
-			identity.SetAlias("");
 			m_bMSModelName = true;
 			Replication.BumpMe();
 		}
+		if (identity.GetName() == firstName && identity.GetSurname() == surname && identity.GetAlias().IsEmpty())
+			return;
 
-		if (surname.IsEmpty())
-		{
-			for (int attempt; attempt < 100; attempt++)
-			{
-				if (firstName.IsEmpty())
-					identity.SetName(names.GetRandomName());
-				identity.SetSurname(names.GetRandomSurname());
-				if (!MS_IsNameTaken(character, identity.GetFullName()))
-					break;
-			}
-		}
-		else
-			identity.SetSurname(surname);
-		identities.SetIdentity(identity);
-		return identity.GetSurname();
+		identity.SetName(firstName);
+		identity.SetAlias("");
+		identity.SetSurname(surname);
+		component.SetIdentity(identity);
 	}
 
-	protected static bool MS_IsNameTaken(SCR_ChimeraCharacter character, string name)
+	override void DelayedInit(IEntity owner)
 	{
+		super.DelayedInit(owner);
+		if (!Replication.IsClient() && !m_bMSModelName)
+			GetGame().GetCallqueue().CallLater(MS_GiveUniqueName, 0, false, owner);
+	}
+
+	protected void MS_GiveUniqueName(IEntity owner)
+	{
+		SCR_ChimeraCharacter character = SCR_ChimeraCharacter.Cast(owner);
+		if (!character || m_bMSModelName)
+			return;
+		CharacterIdentityComponent identities = CharacterIdentityComponent.Cast(character.FindComponent(CharacterIdentityComponent));
+		Faction faction = character.GetFaction();
+		if (!identities || !identities.GetIdentity() || !faction || !faction.GetFactionIdentity())
+			return;
+		SCR_IdentityBioCharacterExtendedOverwrite bio = SCR_IdentityBioCharacterExtendedOverwrite.Cast(m_IdentityBio);
+		string bioName, bioAlias, bioSurname;
+		if (bio && bio.GetOverwriteNames(bioName, bioAlias, bioSurname))
+			return;
+
+		Identity identity = identities.GetIdentity();
+		bool moved = character.m_pFactionComponent.GetDefaultAffiliatedFaction() != faction;
+		set<string> taken = MS_OccupiedNames(character);
+		if (!moved && !taken.Contains(identity.GetFullName()))
+			return;
+		SocialIdentity names = faction.GetFactionIdentity().GetSocialIdentities();
+		if (!names)
+			return;
+		for (int attempt; attempt < 100; attempt++)
+		{
+			identity.SetName(names.GetRandomName());
+			identity.SetSurname(names.GetRandomSurname());
+			if (!taken.Contains(identity.GetFullName()))
+				break;
+		}
+		identities.SetIdentity(identity);
+	}
+
+	// A fixed first name needs only the surnames already paired with it.
+	static set<string> MS_OccupiedNames(IEntity owner, string firstName = "")
+	{
+		set<string> taken = new set<string>();
 		foreach (SCR_ChimeraCharacter other : SCR_CharacterRegistrationComponent.GetChimeraCharacters())
 		{
-			if (!other || other == character)
+			if (!other || other == owner)
 				continue;
 			CharacterIdentityComponent identities = CharacterIdentityComponent.Cast(other.FindComponent(CharacterIdentityComponent));
-			if (identities && identities.GetIdentity() && identities.GetIdentity().GetFullName() == name)
-				return true;
+			if (!identities) continue;
+			Identity identity = identities.GetIdentity();
+			if (!identity) continue;
+			if (firstName.IsEmpty()) taken.Insert(identity.GetFullName());
+			else if (identity.GetName() == firstName) taken.Insert(identity.GetSurname());
 		}
-		return false;
+		return taken;
 	}
 }

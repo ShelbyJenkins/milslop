@@ -255,6 +255,7 @@ modded class SCR_CharacterIdentityComponent
 class OPZO_BotIdentityState
 {
 	string m_sBotKey;
+	string m_sFirstName;
 	string m_sSurname;
 	OPZO_BodyIdentityGender m_eGender;
 	string m_sProfileId;
@@ -270,6 +271,7 @@ class OPZO_BotIdentityState
 	{
 		OPZO_BotIdentityState copy = new OPZO_BotIdentityState();
 		copy.m_sBotKey = m_sBotKey;
+		copy.m_sFirstName = m_sFirstName;
 		copy.m_sSurname = m_sSurname;
 		copy.m_eGender = m_eGender;
 		copy.m_sProfileId = m_sProfileId;
