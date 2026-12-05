@@ -2,7 +2,7 @@ MS_ArenaEntityStraight SineQuaNon {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{58805EA40F679E9F}Prefabs/Generated/MilSlopEveron/Arenas/SineQuaNon/SineQuaNon_Content.6D9312FC79AA8AFC.et"
+   m_rSnapshot "{C3500040BB89B3E3}Prefabs/Generated/MilSlopEveron/Arenas/SineQuaNon/SineQuaNon_Content.0E85A069D0AC9869.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/SineQuaNon"
   }
   RV_StraightWallConfigurationComponent "{A8A920017A514D42}" {
@@ -69,6 +69,14 @@ MS_ArenaEntityStraight SineQuaNon {
       coords -320.101 -31.876 -1461.802
       angles 0.895 69.912 -0.895
      }
+     UAZ469_uncovered_CIV_Randomized4 {
+      coords -78.641 -36.482 -1124.317
+      angles 4.097 139.594 -4.365
+     }
+     UAZ469_uncovered_CIV_Randomized5 {
+      coords -440.57 -33.828 -1001.358
+      angles -0.099 -150.573 1.262
+     }
     }
     Vehicle Ural4320_command1 : "{1BABF6B33DA0AEB6}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_command.et" {
      coords -316.545 -30.73 -1351.333
@@ -98,7 +106,7 @@ MS_ArenaEntityStraight SineQuaNon {
     }
     $grp GenericEntity : "{4872D8CF4AD0BC6C}Prefabs/Props/BB_FloatingDock.et" {
      {
-      coords -59.311 -35.02 -1595.943
+      coords -59.312 -35.02 -1595.943
       angles 0 140.072 0
       {
        GenericEntity {
@@ -327,8 +335,8 @@ MS_ArenaEntityStraight SineQuaNon {
      }
     }
     Vehicle Ural4320_tanker_CIV_orange1 : "{4A59DAEFE645E8A0}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_tanker_CIV_orange.et" {
-     coords -312.693 -32.908 -913.705
-     angles 0 96.669 0
+     coords -267.689 -29.667 -894.244
+     angles -1.266 -155.932 0.019
     }
     GameEntity : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
      coords -128.195 -35.839 -1558.026
@@ -426,8 +434,8 @@ MS_ArenaEntityStraight SineQuaNon {
        m_fAssistedAhead 3
       }
      }
-     coords 115.814 -36.402 -1794.733
-     angles 0 138.546 0
+     coords 113.018 -36.402 -1797.077
+     angles 0 140.441 0
      {
       Vehicle "6ABF6CD0753DA894" {
        ID "C649ACD76E99442D"
@@ -568,15 +576,21 @@ MS_ArenaEntityStraight SineQuaNon {
        {
         $grp MP_RouteWaypointEntity : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
          SineQuaNon_Finish {
-          coords 1354.484 -0.862 1221.408
-          angles 0 -31.776 0
+          coords 1193.89 -0.862 1410.181
+          angles 0 -47.013 0
           m_iOrder 90
           m_fThrottlePercent 100
          }
          {
-          coords 431.544 -0.862 628.687
+          coords 430.891 -0.862 614.266
           angles 0 48.9 0
           m_iOrder 10
+          m_fThrottlePercent 100
+         }
+         {
+          coords 2053.68 -0.862 2323.7
+          angles 0 -29.305 0
+          m_iOrder 100
           m_fThrottlePercent 100
          }
         }
@@ -3018,9 +3032,15 @@ MS_ArenaEntityStraight SineQuaNon {
       }
      }
     }
-    Vehicle Catalina_SineQuaNon : "{ADE1A1DE0000080E}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_Randomized.et" {
-     coords 561.178 -37.177 -712.831
-     angles 11.775 -64.246 5.728
+    $grp Vehicle : "{ADE1A1DE0000080E}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_Randomized.et" {
+     Catalina_SineQuaNon {
+      coords 561.178 -37.177 -712.831
+      angles 11.775 -64.246 5.728
+     }
+     Catalina_SineQuaNon2 {
+      coords -68.407 -36.774 -1268.598
+      angles 0 5.68 0
+     }
     }
     Vehicle Montique_SineQuaNon_10min_1 : "{ADE1A1DE00006901}Prefabs/Vehicles/Boats/Montique/Montique_Black.et" {
      components {
@@ -3070,6 +3090,49 @@ MS_ArenaEntityStraight SineQuaNon {
       }
      }
     }
+    PolylineShapeEntity : "{C643000000000039}Prefabs/Flares/TW_FlareDropZone.et" {
+     components {
+      TW_FlareDropZoneComponent "{C64D000000000491}" {
+       m_fSaturation 0.75
+       m_iMaxFlaresAtOnce 8
+       m_fMinHeight 75
+       m_fMaxHeight 125
+       m_fSpacingRadius 250
+       m_fMinDropInterval 12
+       m_fMaxDropInterval 24
+      }
+     }
+     coords -147.695 -26.673 -1426.677
+     angles 0 69.926 0
+     Points {
+      ShapePoint "{6B0B578D1FF5BBAF}" {
+       Position 320.417 -24.318 77.18
+      }
+      ShapePoint "{6B0B578D1CE93112}" {
+       Position 101.473 -10.372 -237.043
+      }
+      ShapePoint "{6B0B578D1964D8CC}" {
+       Position -349.136 -5.072 -86.879
+      }
+      ShapePoint "{6B0B578D16BE4C01}" {
+       Position -242.14 -9.637 166.827
+      }
+     }
+    }
+    $grp Vehicle : "{CB439D19EB3DFE31}Prefabs/Vehicles/KozanGT3000Drift/Variants/DRC_KozanGT3000Drift_Randomized.et" {
+     DRC_KozanGT3000Drift_Randomized1 {
+      coords 54.935 3.875 -57.312
+      angles 0 117.985 0
+     }
+     DRC_KozanGT3000Drift_Randomized2 {
+      coords 251.423 5.882 -268.678
+      angles 0 -124.667 0
+     }
+     DRC_KozanGT3000Drift_Randomized3 {
+      coords -339.689 -33.002 -941.395
+      angles 0 -19.328 0
+     }
+    }
     GenericEntity : "{D0E01CBC080D4F84}Prefabs/Props/Furniture/ChairRecreation_01/ChairRecreation_01_red.et" {
      coords -129.836 -36.725 -1558.489
      angles 0 69.926 0
@@ -3097,7 +3160,7 @@ MS_ArenaEntityStraight SineQuaNon {
     }
     $grp GenericEntity : "{E2AD60EF18699709}Prefabs/Props/BB_FloatingDockBridge.et" {
      {
-      coords -85.1 -34.84 -1564.994
+      coords -85.101 -34.84 -1564.994
       angles -3.578 -39.798 -0.021
      }
      {
@@ -3119,13 +3182,17 @@ MS_ArenaEntityStraight SineQuaNon {
       angles 0 -37.241 0
      }
      MS_S105SiroccoRace_Randomized9 {
-      coords 64.678 3.346 -64.597
-      angles 0.893 69.968 2.684
+      coords 71.144 -0.345 61.811
+      angles 3.782 -159.313 -0.28
+     }
+     MS_S105SiroccoRace_Randomized11 {
+      coords -324.525 -32.229 -1445.39
+      angles -2.056 89.757 3.06
      }
     }
     Vehicle Ural4320_transport_CIV_randomized1 : "{EEAC3A94929A2B55}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_CIV_randomized.et" {
-     coords 6.929 2.573 -67.912
-     angles 0.468 128.376 0.763
+     coords 10.413 2.556 -70.672
+     angles -1.752 -144.581 -0.968
     }
    }
   }
@@ -3178,22 +3245,43 @@ MS_ArenaEntityStraight SineQuaNon {
   RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
    components {
     RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
-     m_fOuterBounds 77
      m_bSoftContactEnabled 1
+     m_fGravityStartDistance 50
+     m_fLiftoffDistance 25
+     m_fDriftAcceleration -2.5
+     m_fVehicleLiftHeight 2.5
+     m_fShoveGroundSeconds 5
+     m_aExtraWalls {
+      RV_CurtainExtraWallConfiguration "{6A7648469352257E}" {
+       m_fHorizontalOffset 0
+      }
+     }
     }
     RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
      m_RGBGroundLine RV_RGBGroundLineSettings "{A92363D828A34F22}" {
       m_bEnabled 0
      }
      m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" {
-      m_fPuffsPerSecondRandom 0.001
+      m_bEnabled 1
+      m_vOffset 0 22 33
+      m_eWallReference OUTER_WALL
+      m_fPuffsPerSecondRandom 0.002
+      m_fPuffLaunchSpeed 22
+      m_fPuffGravityScale 0
+      m_fPuffGravityScaleRandom 0
+      m_fPuffLifetimeRandom 90
      }
      m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{6B753DDB85084702}" {
       m_bEnabled 0
      }
+     m_Flares RV_CurtainFlareConfiguration "{6C1E84F2B7A0D935}" {
+      m_bEnabled 0
+      m_eVerticalReference BOTTOM_OF_WALL
+     }
      m_aRegularSmokes {
       RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" {
        m_fOccurrenceDistance 27
+       m_bEnabled 0
        m_fHorizontalOffset 15
        m_fVerticalOffset -5
       }
@@ -3211,6 +3299,8 @@ MS_ArenaEntityStraight SineQuaNon {
      m_fVehicleFeedbackMaximumRandomBirthRate 11
      m_fVehicleFeedbackSoundVolume 0.15
      m_bChromaticAberrationEnabled 1
+     m_fChromaticAberrationStartPercentage 0
+     m_fChromaticAberrationEndPercentage 100
     }
    }
   }
@@ -3219,16 +3309,25 @@ MS_ArenaEntityStraight SineQuaNon {
    m_eActivation ENABLED
    m_iRotationOrder 4
    m_iWarmupAreaId 4
-   m_iTimeLimitSeconds 900
-   m_eTimeOverride FIXED_TIME
+   m_iTimeLimitSeconds 815
+   m_eTimeOverride RANDOM_TIME
    m_sFixedTime "18:30"
+   m_sRandomEarliestStart "17:30"
+   m_sRandomLatestStart "20:00"
    m_eDateOverride FIXED_DATE
    m_iTimeMonth 8
    m_iTimeDay 14
    m_bOverrideTimeScale 1
-   m_fTimeScale 9
-   m_rWeatherConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+   m_fTimeScale 10
+   m_eWeatherOverride TRANSITIONS
+   m_rWeatherConfig "{6A1E9596236C4C38}Configs/Weather/MS_OvercastSnow.conf"
    m_iWeatherWindDirection 45
+   m_aWeatherPeriods {
+    MS_MatchWeatherPeriod "{6B0B5786B27B1E0D}" {
+     m_iStartSeconds 120
+     m_iTransitionSeconds 640
+    }
+   }
    m_eWinnerScope INDIVIDUALS
    m_iLastContenders 0
    m_bAllowRespawns 1
@@ -3376,11 +3475,17 @@ MS_ArenaEntityStraight SineQuaNon {
          ShapePoint "{D7C87E20658F4778}" {
           Position -375.318 -29.345 -879.353
          }
+         ShapePoint "{6B0B5787A5DDED53}" {
+          Position -399.604 -32.97 -946.608
+         }
          ShapePoint "{26A4593DB2B344FA}" {
-          Position -366.295 -34.367 -1135.19
+          Position -354.46 -33.275 -1067.599
+         }
+         ShapePoint "{6B0B5787B7FD4743}" {
+          Position -361.66 -34.942 -1144.851
          }
          ShapePoint "{CE656F94E9974889}" {
-          Position -139.889 -28.795 -1176.764
+          Position -98.371 -34.385 -1176.789
          }
          ShapePoint "{FC1E51285E7A4BAA}" {
           Position -97.754 -31.102 -1012.177
@@ -3399,19 +3504,16 @@ MS_ArenaEntityStraight SineQuaNon {
        SpawnTier7 {
         Points {
          ShapePoint "{34D1BF641D324753}" {
-          Position -366.295 -34.367 -1135.19
+          Position -366.808 -36.059 -1151.528
          }
          ShapePoint "{090ED5F931DE44C1}" {
-          Position -362.457 -36.502 -1243.993
-         }
-         ShapePoint "{09B6D7F7F3674A18}" {
-          Position -344.874 -34.365 -1291.631
+          Position -370.689 -37.204 -1275.667
          }
          ShapePoint "{8A65D5FE509541AD}" {
-          Position -177.179 -26.754 -1322.424
+          Position -115.548 -36.78 -1308.162
          }
          ShapePoint "{7C8D03C0CFEA4405}" {
-          Position -139.889 -28.795 -1176.764
+          Position -97.861 -34.242 -1184.482
          }
         }
         m_vSpawnFacingDirection -0.180608 0 -0.983555
@@ -3423,29 +3525,29 @@ MS_ArenaEntityStraight SineQuaNon {
        }
        SpawnTier8_Coast {
         Points {
-         ShapePoint "{C248C0D81CC94416}" {
-          Position -344.874 -34.365 -1291.631
-         }
          ShapePoint "{D4966160A3E9439A}" {
-          Position -355.234 0.811 -1390.418
+          Position -355.234 -36.128 -1390.418
          }
          ShapePoint "{E42D3871D6D94113}" {
-          Position -286.631 24.862 -1570.034
+          Position -347.955 -36.768 -1558.016
          }
          ShapePoint "{6AC37E461D315A4F}" {
-          Position -189.911 5.678 -1608.856
+          Position -189.911 -35.881 -1608.856
          }
          ShapePoint "{6AC37E4618E71683}" {
-          Position -156.503 0 -1576.06
+          Position -156.503 -36.054 -1576.06
          }
          ShapePoint "{6AC37E461F236148}" {
-          Position -171.861 -0.948 -1513.031
+          Position -171.861 -29.644 -1513.031
          }
          ShapePoint "{6AC37E462EE4B161}" {
-          Position -146.169 9.916 -1473.406
+          Position -76.989 -35.549 -1469.615
          }
          ShapePoint "{D270139646EC4324}" {
-          Position -156.448 -60.328 -1286.576
+          Position -121.468 -35.864 -1326.619
+         }
+         ShapePoint "{6B0B5787CD57E56D}" {
+          Position -254.969 -26.363 -1345.359
          }
         }
         m_vSpawnFacingDirection -0.180608 0 -0.983555

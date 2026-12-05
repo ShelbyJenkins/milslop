@@ -171,9 +171,9 @@ positions in the truck's bench passenger poses. The lower bunk is a cargo
 position in `Parts/Montique_Bunk.et`, whose M997 ambulance graph lays the
 occupant on the cushion in the stretcher patient's pose, head aft.
 
-Player boarding uses interior get-in contexts: each is a small sphere
-with a line-of-sight check that faces into the cabin, between the dash and the
-wheel for the captain, above the cushion for each couch place and the bunk.
+Player boarding uses small interaction spheres that face into the cabin and
+require line of sight. The captain's prompt sits at the top of the chair back.
+The couch and bunk prompts sit above their cushions.
 Each place has its own door, whose point on the floor is where its occupant
 gets in from and out to: behind the chair for the captain, between the couch
 and the chair for the couch places and in the lower cabin's aisle for the
