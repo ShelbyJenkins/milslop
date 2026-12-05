@@ -149,41 +149,17 @@ class RV_WallLift
 	static void ReleaseCharacter(ChimeraCharacter character, vector velocity)
 	{
 		if (character.GetAnimationComponent().PhysicsIsFalling()) return;
-		// Grounded movement discards velocity until contact releases.
-		if (character.GetCharacterController().IsSwimming() || ReleaseGroundContact(character))
+		// Grounded movement discards velocity until a teleport breaks ground
+		// contact on the next physics step. Its own pose does, and moves no camera.
+		if (!character.GetCharacterController().IsSwimming())
 		{
-			CharacterCommandHandlerComponent handler = CharacterCommandHandlerComponent.Cast(character.FindComponent(CharacterCommandHandlerComponent));
-			if (handler && !character.GetCharacterController().IsUnconscious()) handler.StartCommand_Fall(0);
-			character.GetPhysics().SetVelocity(velocity);
+			vector pose[4];
+			character.GetWorldTransform(pose);
+			character.Teleport(pose);
 		}
-	}
-
-	protected static bool ReleaseGroundContact(ChimeraCharacter character)
-	{
-		vector pose[4];
-		character.GetWorldTransform(pose);
-		TraceOBB trace = new TraceOBB();
-		trace.Start = character.GetOrigin();
-		trace.End = trace.Start + vector.Up * 0.1;
-		vector minimum, maximum;
-		character.GetAnimationComponent().GetCollisionMinMax(character.GetCharacterController().GetStance(), minimum, maximum);
-		trace.Mins = minimum + Vector(0.03, 0.1, 0.03);
-		trace.Maxs = maximum - Vector(0.03, 0.1, 0.03);
-		for (int axis = 0; axis < 3; axis++) trace.Mat[axis] = pose[axis];
-		trace.Flags = TraceFlags.ENTS | TraceFlags.WORLD;
-		trace.TargetLayers = EPhysicsLayerDefs.Default | EPhysicsLayerDefs.Static | EPhysicsLayerDefs.Terrain
-			| EPhysicsLayerDefs.Dynamic | EPhysicsLayerDefs.Vehicle | EPhysicsLayerDefs.VehicleComplex
-			| EPhysicsLayerDefs.CharCollide | EPhysicsLayerDefs.Character | EPhysicsLayerDefs.CharacterAI;
-		trace.Exclude = character;
-		float fraction = character.GetWorld().TraceMove(trace);
-		if (fraction <= 0) return false;
-		pose[3] = trace.Start + vector.Up * 0.1 * fraction;
-		vector parent[4];
-		character.GetAnimationComponent().PhysicsGetParentTransform(parent);
-		character.SetOrigin(pose[3].InvMultiply4(parent));
-		character.SetWorldTransform(pose);
-		character.Update();
-		return fraction >= 0.99;
+		CharacterCommandHandlerComponent handler = CharacterCommandHandlerComponent.Cast(character.FindComponent(CharacterCommandHandlerComponent));
+		if (handler && !character.GetCharacterController().IsUnconscious()) handler.StartCommand_Fall(0);
+		character.GetPhysics().SetVelocity(velocity);
 	}
 
 	// Fixed ground and water define the field. A moving body must not raise

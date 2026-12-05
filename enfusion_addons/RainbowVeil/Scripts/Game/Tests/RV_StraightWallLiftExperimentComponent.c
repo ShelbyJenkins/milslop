@@ -16,7 +16,6 @@ class RV_WallLiftBall : GenericEntity
 	vector LiftDirection;
 	bool Pushed;
 	float FlightTime;
-	float PredictedFlightTime;
 	float LaunchSpeed;
 	float LandingGap;
 	float ImpactHeight;
@@ -48,8 +47,6 @@ class RV_StraightWallLiftExperimentComponent : RV_StraightWallExperimentComponen
 	protected bool m_bRepeat;
 	[Attribute("0", UIWidgets.CheckBox, "Apply one impulse at wall contact. Disable to observe the continuous gravity and outward forces alone.", category: "Experiment")]
 	protected bool m_bPushEnabled;
-	[Attribute("10", UIWidgets.EditBox, "Ball fixture: maximum predicted flight time in seconds. Uses the shared closing-speed rebound and calculated angle. Production trials use the zone's Push Max Flight Seconds.", category: "Experiment")]
-	protected float m_fPushMaxFlightSeconds;
 	override protected bool UsesProductionContact() { return false; }
 
 	protected ref array<RV_WallLiftBall> m_Balls = {};
@@ -69,8 +66,6 @@ class RV_StraightWallLiftExperimentComponent : RV_StraightWallExperimentComponen
 		m_BallModel.LiftoffDistance = m_fLiftoffDistance;
 		m_BallModel.TargetClearance = m_fFieldHeight;
 		m_BallModel.Gravity = m_fGravity;
-		m_BallModel.ApproachGravityScale = m_FieldSettings.m_fApproachGravityScale;
-		m_BallModel.EntryFadeDistance = m_FieldSettings.m_fGravityEntryFadeDistance;
 		m_BallModel.MaxDriftAcceleration = m_FieldSettings.m_fDriftAcceleration;
 		m_fClock = 0;
 		m_fWallSpeed = 0;
@@ -175,10 +170,9 @@ class RV_StraightWallLiftExperimentComponent : RV_StraightWallExperimentComponen
 		// behind the plane leaves it; contact must not switch on ordinary gravity.
 		if (band == 0 || gap + 2 * ball.Radius < 0) { ball.Acceleration = -m_fGravity; return; }
 		vector bottom = pose[3] - vector.Up * ball.Radius;
-		float clearance;
-		if (gap < m_fLiftoffDistance) clearance = bottom[1] - RV_WallLift.SurfaceHeight(ball, bottom);
+		float clearance = bottom[1] - RV_WallLift.SurfaceHeight(ball, bottom);
 		float closingSpeed = m_Motion.GetStraightWallSpeed() - vector.Dot(velocity, m_Inward);
-		ball.Acceleration = m_BallModel.Acceleration(gap, clearance, velocity[1], closingSpeed, ball.Acceleration, dt);
+		ball.Acceleration = m_BallModel.Acceleration(gap, clearance, velocity[1], closingSpeed, dt);
 		float correction = m_fGravity + ball.Acceleration;
 		physics.SetActive(ActiveState.ACTIVE);
 		vector acceleration = vector.Up * correction + m_Inward * m_BallModel.DriftAcceleration(gap);
@@ -190,19 +184,17 @@ class RV_StraightWallLiftExperimentComponent : RV_StraightWallExperimentComponen
 	protected void PushBall(RV_WallLiftBall ball, float gap, float height, vector velocity)
 	{
 		float wallSpeed = m_Motion.GetStraightWallSpeed();
-		float target = (m_fLiftoffDistance + m_fGravityStartDistance) * 0.5;
 		float normalSpeed = vector.Dot(velocity, m_Inward);
-		float launchSpeed, verticalSpeed, flightTime;
-		float closingSpeed = RV_WallGravity.ClosingSpeed(wallSpeed, velocity, m_Inward);
+		float launchSpeed, verticalSpeed;
 		vector pose[4];
 		ball.GetPhysics().GetDirectWorldTransform(pose);
 		vector bottom = pose[3] - vector.Up * ball.Radius;
 		float clearance = bottom[1] - RV_WallLift.SurfaceHeight(ball, bottom);
-		if (!RV_WallShove.Calculate(m_BallModel, gap, clearance, wallSpeed,
-			closingSpeed, m_fPushMaxFlightSeconds, launchSpeed, verticalSpeed, flightTime))
+		if (!RV_WallShove.Calculate(m_BallModel, gap, clearance, wallSpeed, m_fFieldHeight,
+			m_FieldSettings.m_fShoveGroundSeconds, launchSpeed, verticalSpeed))
 		{
 			m_sLastLanding = "Push inputs have no return estimate";
-			PrintFormat("RV_PUSH event=no_solution cycle=%1 ball=%2 target=%3 height=%4 vertical=%5", m_iCycle, ball.Index, target, height, velocity[1]);
+			PrintFormat("RV_PUSH event=no_solution cycle=%1 ball=%2 height=%3 vertical=%4", m_iCycle, ball.Index, height, velocity[1]);
 			return;
 		}
 		Physics physics = ball.GetPhysics();
@@ -214,10 +206,9 @@ class RV_StraightWallLiftExperimentComponent : RV_StraightWallExperimentComponen
 		ball.LiftDirection = RV_WallLift.RandomizeDirection(vector.Up);
 		ball.Pushed = true;
 		ball.LaunchSpeed = vector.Dot(physics.GetVelocity(), m_Inward);
-		ball.PredictedFlightTime = flightTime;
 		ball.ImpactHeight = height;
-		PrintFormat("RV_PUSH event=launch cycle=%1 ball=%2 speed=%3 relativeSpeed=%4 target=%5 predictedFlight=%6 horizontalImpulse=%7 angle=%8 velocity=%9", m_iCycle, ball.Index, ball.LaunchSpeed, ball.LaunchSpeed - wallSpeed, target, flightTime, physics.GetMass() * deltaSpeed, Math.Atan2(deltaVertical, deltaSpeed) * Math.RAD2DEG, physics.GetVelocity());
-		PrintFormat("RV_PUSH event=contact_field cycle=%1 ball=%2 gap=%3 acceleration=%4 timeCapped=%5", m_iCycle, ball.Index, gap, ball.Acceleration, flightTime >= m_fPushMaxFlightSeconds);
+		PrintFormat("RV_PUSH event=launch cycle=%1 ball=%2 speed=%3 relativeSpeed=%4 horizontalImpulse=%5 angle=%6 velocity=%7", m_iCycle, ball.Index, ball.LaunchSpeed, ball.LaunchSpeed - wallSpeed, physics.GetMass() * deltaSpeed, Math.Atan2(deltaVertical, deltaSpeed) * Math.RAD2DEG, physics.GetVelocity());
+		PrintFormat("RV_PUSH event=contact_field cycle=%1 ball=%2 gap=%3 acceleration=%4", m_iCycle, ball.Index, gap, ball.Acceleration);
 	}
 
 	void OnBallContact(RV_WallLiftBall ball, IEntity other)
@@ -232,7 +223,7 @@ class RV_StraightWallLiftExperimentComponent : RV_StraightWallExperimentComponen
 			ball.GetPhysics().GetDirectWorldTransform(pose);
 			ball.LandingGap = vector.Dot(pose[3] - m_WallCentre, m_Inward) - ball.Radius;
 			m_sLastLanding = string.Format("Last flight: %1 s | landing %2 m from wall | launch %3 m/s", Math.Round(ball.FlightTime * 100) / 100, Math.Round(ball.LandingGap * 100) / 100, Math.Round(ball.LaunchSpeed * 100) / 100);
-			PrintFormat("RV_PUSH event=landing cycle=%1 ball=%2 flight=%3 predictedFlight=%4 gap=%5 speed=%6 extraRise=%7", m_iCycle, ball.Index, ball.FlightTime, ball.PredictedFlightTime, ball.LandingGap, ball.LaunchSpeed, ball.PeakHeight - ball.ImpactHeight);
+			PrintFormat("RV_PUSH event=landing cycle=%1 ball=%2 flight=%3 gap=%4 speed=%5 extraRise=%6", m_iCycle, ball.Index, ball.FlightTime, ball.LandingGap, ball.LaunchSpeed, ball.PeakHeight - ball.ImpactHeight);
 		}
 	}
 
@@ -283,9 +274,9 @@ class RV_StraightWallLiftExperimentComponent : RV_StraightWallExperimentComponen
 		string mode = "Gravity only";
 		if (m_bPushEnabled)
 		{
-			mode = string.Format("One calculated shove | flight cap %1 s | target %2 m", m_fPushMaxFlightSeconds, (m_fLiftoffDistance + m_fGravityStartDistance) * 0.5);
+			mode = string.Format("One calculated shove | %1 s on the ground", m_FieldSettings.m_fShoveGroundSeconds);
 			if (focused && focused.Pushed)
-				observation = string.Format("Launch %1 m/s | flight %2 s | predicted %3 s", Math.Round(focused.LaunchSpeed * 100) / 100, Math.Round(focused.FlightTime * 100) / 100, Math.Round(focused.PredictedFlightTime * 100) / 100);
+				observation = string.Format("Launch %1 m/s | flight %2 s", Math.Round(focused.LaunchSpeed * 100) / 100, Math.Round(focused.FlightTime * 100) / 100);
 		}
 		m_Label.SetText(string.Format("%1 | cycle %2 | wall %3 m/s | landed %4 / %5\nRed: wall | yellow: dynamic lift at %6 m | blue: entry at %7 m\nYellow 1 kg, blue 100 kg, pink 10,000 kg | physics-driven gravity\n%8\n%9", mode, m_iCycle, Math.Round(m_fWallSpeed * 100) / 100, landed, m_Balls.Count(), m_fLiftoffDistance, m_fGravityStartDistance, observation, m_sLastLanding));
 		if (!m_bReported && m_Motion.IsStraightWallTravelComplete() && landed == m_Balls.Count())

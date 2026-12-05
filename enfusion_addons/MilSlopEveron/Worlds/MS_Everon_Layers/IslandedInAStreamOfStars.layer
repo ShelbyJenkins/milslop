@@ -451,7 +451,6 @@ MS_ArenaEntityStraight IslandedInAStreamOfStars {
      m_fGravityStartDistance 50
      m_fLiftoffDistance 25
      m_fLiftHeight 0.75
-     m_fPushMaxFlightSeconds 10
      m_fShoveHorizontalRandomness 0.5
      m_fShoveVerticalRandomness 0.2
      m_fContactDamageFraction 0.2
