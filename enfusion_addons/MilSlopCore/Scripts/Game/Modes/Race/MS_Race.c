@@ -1003,7 +1003,8 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 			if (identityAdapter && !identityAdapter.ResolveCharacter(racer.m_iPlayerId, "", "FFA", character))
 				return true;
 			if (character.IsEmpty())
-				character = loadout.GetLoadoutResource();
+				character = MS_FFARiflemanKits.PlayerCharacter(racer.m_iPlayerId, loadout);
+			if (character.IsEmpty()) return true;
 			racer.m_rCharacterPrefab = character;
 			racer.m_sCharacterIdentity = MS_DisconnectStandIns.GetIdentity(racer.m_iPlayerId);
 			created.Insert(character);
@@ -1015,6 +1016,8 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 				reason = "race bot has no profile to choose its team loadout by";
 				return false;
 			}
+			if (character.IsEmpty() && m_Pads.GetDefaultCrewCharacter() == MS_FFARiflemanKits.PREFAB)
+				character = m_State.m_RiflemanKits.Resolve("bot:" + racer.m_sBotKey);
 			if (!character.IsEmpty())
 				racer.m_rCharacterPrefab = character;
 			racer.m_sCharacterIdentity = "";
@@ -1557,7 +1560,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 			if (identity && !identity.ResolveCharacter(playerId, "", "FFA", character, reserve: false)) continue;
 			if (racer) participant.m_iPlayerId = 0;
 			if (!racer) racer = FindJoiningRacer(playerId);
-			if (!racer) racer = FindTakeoverBot();
+			if (!racer) racer = FindTakeoverBot(playerId);
 			if (!racer)
 			{
 				JoinAtPads(playerId, participant);
@@ -1685,15 +1688,17 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 
 	// Prefer the closest bot behind the last human, then the closest in either direction.
 	// No humans yet: admit the first arrival into the leading available bot.
-	protected MS_Racer FindTakeoverBot()
+	protected MS_Racer FindTakeoverBot(int playerId)
 	{
+		string identity = MS_DisconnectStandIns.GetIdentity(playerId);
 		MS_Racer last = FindLastHuman();
 		MS_Racer candidate;
 		MS_Racer closest;
 		foreach (MS_Racer racer : m_aRacers)
 		{
 			if (racer.m_sBotKey.IsEmpty() || racer.m_fFinishedAt >= 0 || racer.m_Takeover || racer.m_iJoiningPlayerId > 0 || !IsSeated(racer)
-				|| GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(racer.m_Driver) > 0)
+				|| GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(racer.m_Driver) > 0
+				|| !m_State.m_RiflemanKits.CanTakeOver(identity, racer.m_sBotKey))
 				continue;
 			if ((!last || racer.m_fTrackDistance < last.m_fTrackDistance)
 				&& (!candidate || racer.m_fTrackDistance > candidate.m_fTrackDistance))
@@ -1722,6 +1727,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 		MS_Racer racer = takeover.m_Racer;
 		return racer && racer.m_Takeover == takeover && m_aRacers.Contains(racer)
 			&& IsPossessionMatchCurrent(takeover)
+			&& (takeover.m_bPadSpawn || racer.m_bStandIn || m_State.m_RiflemanKits.CanTakeOver(takeover.m_sIdentity, racer.m_sBotKey))
 			&& racer.m_Driver == takeover.m_Actor && IsAlive(takeover.m_Actor)
 			&& IsPossessionPlayerCurrent(takeover);
 	}

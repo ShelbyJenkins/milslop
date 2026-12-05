@@ -96,6 +96,7 @@ class MS_DisconnectStandIns
 			return false;
 		}
 		m_Provider.OnPlayerStandInReady(standIn);
+		MS_DeploymentStateComponent.GetInstance().m_RiflemanKits.CopyAssignment("player:" + identity, "bot:" + standIn.m_sBotKey);
 		GetGame().GetCallqueue().CallLater(Activate, 0, false, standIn, body);
 		return true;
 	}
@@ -174,11 +175,12 @@ class MS_DisconnectStandIns
 				m_Players.Remove(botKey);
 				standIn.m_sBotKey = vacancy.botKey;
 				m_Players.Set(vacancy.botKey, standIn);
+				MS_DeploymentStateComponent.GetInstance().m_RiflemanKits.CopyAssignment("player:" + standIn.m_sIdentity, "bot:" + vacancy.botKey);
 				slot = vacancy;
 				break;
 			}
 		}
-		standIn.m_bRetired = !slot || !slot.desired || !m_Provider.NeedsBotForTeam(standIn.m_sTeamKey, botKey)
+		standIn.m_bRetired = !slot || !slot.desired || !m_Provider.NeedsBotForTeam(standIn.m_sTeamKey, standIn.m_sBotKey)
 			|| !m_Provider.CanRespawnPlayerStandIn(standIn);
 	}
 

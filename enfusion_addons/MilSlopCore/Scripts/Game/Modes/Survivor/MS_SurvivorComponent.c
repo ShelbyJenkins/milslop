@@ -192,7 +192,8 @@ class MS_SurvivorComponent : MS_BotSpawnProviderComponent
 		foreach (MS_SurvivorBot bot : m_Bots)
 		{
 			if (bot.m_iTeam != team || bot.m_bRetired || bot.m_iReservedPlayer > 0 || IsPlayerStandIn(bot.m_sKey) || !IsAlive(bot.m_Actor)
-				|| players.GetPlayerIdFromControlledEntity(bot.m_Actor) > 0) continue;
+				|| players.GetPlayerIdFromControlledEntity(bot.m_Actor) > 0
+				|| !m_State.m_RiflemanKits.CanTakeOver(identity, bot.m_sKey)) continue;
 			// Prefer the replacement slot removed by this human's team assignment.
 			if (!desired.Contains(bot.m_sKey)) return bot;
 			if (!candidate) candidate = bot;
@@ -241,6 +242,7 @@ class MS_SurvivorComponent : MS_BotSpawnProviderComponent
 			&& players.GetPlayerController(takeover.m_iPlayerId) == takeover.m_Controller
 			&& !IsAlive(players.GetPlayerControlledEntity(takeover.m_iPlayerId))
 			&& GetPlayerIdentity(takeover.m_iPlayerId) == takeover.m_sIdentity
+			&& m_State.m_RiflemanKits.CanTakeOver(takeover.m_sIdentity, takeover.m_Bot.m_sKey)
 			&& !m_EliminatedPlayers.Contains(takeover.m_sIdentity)
 			&& m_Selection.GetAssignedTeam(takeover.m_iPlayerId) == m_aTeams[takeover.m_Bot.m_iTeam].m_sKey
 			&& IsAlive(takeover.m_Bot.m_Actor)

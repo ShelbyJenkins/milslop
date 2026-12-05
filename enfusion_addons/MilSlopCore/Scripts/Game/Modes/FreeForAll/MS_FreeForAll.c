@@ -137,7 +137,7 @@ class MS_FreeForAllBot : MS_BotActor
 class MS_FreeForAllComponentClass : MS_BotSpawnProviderComponentClass {}
 class MS_FreeForAllComponent : MS_BotSpawnProviderComponent
 {
-	static const ResourceName CHARACTER_PREFAB = "{AFA1000000000003}Prefabs/Characters/MS_FFA_Rifleman.et";
+	static const ResourceName CHARACTER_PREFAB = MS_FFARiflemanKits.PREFAB;
 
 	protected ref MS_MatchContext m_Context;
 	protected ref MS_ParticipantRoster m_Roster;

@@ -68,6 +68,7 @@ class MS_ParticipantRoster
 		if (!m_Participants.Find("bot:" + botKey, bot) || bot.m_Actor != actor) return null;
 		MS_Participant player = BindPlayer(playerId, actor);
 		if (!player) return null;
+		MS_DeploymentStateComponent.GetInstance().m_RiflemanKits.CopyAssignment(bot.m_sId, player.m_sId);
 		MS_ParticipantLife life = FindLife(actor);
 		life.m_Participant = player;
 		bot.m_Actor = null;

@@ -597,9 +597,6 @@ class MS_SpawnLogic : SCR_AutoSpawnLogic
 		MS_MatchEntityRegistry entities = m_MatchEntities;
 		if (entities && !entities.IsOpen())
 			return null;
-		ResourceName characterPrefab = playerLoadout.GetLoadoutResource();
-		if (characterPrefab.IsEmpty())
-			return null;
 		// The team's authored loadout replaces its faction kit; the loadout
 		// hook below still puts the body in the team's faction. Until OPZO
 		// has given the player a profile there is no telling which, so wait.
@@ -613,11 +610,14 @@ class MS_SpawnLogic : SCR_AutoSpawnLogic
 			return null;
 		}
 		int outfitPlayerId;
-		if (!teamCharacter.IsEmpty())
+		ResourceName characterPrefab = teamCharacter;
+		if (teamCharacter.IsEmpty())
 		{
-			characterPrefab = teamCharacter;
-			outfitPlayerId = playerId;
+			characterPrefab = MS_FFARiflemanKits.PlayerCharacter(playerId, playerLoadout);
+			if (characterPrefab.IsEmpty()) return null;
 		}
+		else
+			outfitPlayerId = playerId;
 
 		int benchmarkTick;
 		int benchmarkAllocations;
