@@ -81,6 +81,18 @@ class MS_AdelaideLoadoutComponent : ScriptComponent
 	}
 }
 
+modded class SCR_EditableVehicleComponent
+{
+	override void OnPostInit(IEntity owner)
+	{
+		// A client can stream the cargo before the ship. Register it independently before GM replicates a parent.
+		if (m_ParentEntity && m_ParentEntity.GetOwner().FindComponent(MS_AdelaideLoadoutComponent) && MS_AdelaideLoadoutComponent.IsMember(owner))
+			m_ParentEntity = null;
+
+		super.OnPostInit(owner);
+	}
+}
+
 modded class SCR_EditableCharacterComponent
 {
 	// Loadout crew stand where the deck layout puts them. As the ship's children, vanilla would seat
