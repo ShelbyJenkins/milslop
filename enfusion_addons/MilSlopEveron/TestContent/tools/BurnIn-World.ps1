@@ -79,27 +79,12 @@ function Get-RotationMatches([double[]]$Weights, [int]$Rotations, [int]$ExtraCyc
     return [int]$total
 }
 
-function Set-MatchupPopulation([string]$Matchup, [int]$Bots) {
-    $capacity = $Bots + 1
+function Set-MatchupPopulation([string]$Matchup) {
     $teams = @(Get-InstanceBlocks $Matchup 'MS_MatchupTeamEntity')
     if (!$teams.Count) { throw "An enabled matchup authors no teams in its layer: $(($Matchup -split "`n")[0].Trim())" }
-    # Match MS_TeamPopulationPolicy.DeriveHardLimits, including its default team ratio.
-    $ratios = @($teams | ForEach-Object {
-        $ratio = [regex]::Match($_.Text, 'm_fPlayerRatio\s+([\d.]+)')
-        if ($ratio.Success) { [double]$ratio.Groups[1].Value } else { 0.5 }
-    })
-    $ratioSum = ($ratios | Measure-Object -Sum).Sum
-    $seats = @($ratios | ForEach-Object { [int][Math]::Floor($capacity * $_ / $ratioSum) })
-    $remainders = @(for ($index = 0; $index -lt $teams.Count; $index++) { $capacity * $ratios[$index] / $ratioSum - $seats[$index] })
-    for ($left = $capacity - ($seats | Measure-Object -Sum).Sum; $left -gt 0; $left--) {
-        $best = 0
-        for ($index = 1; $index -lt $teams.Count; $index++) { if ($remainders[$index] -gt $remainders[$best]) { $best = $index } }
-        $seats[$best]++
-        $remainders[$best] = -1
-    }
     for ($index = $teams.Count - 1; $index -ge 0; $index--) {
         $team = $teams[$index]
-        $fields = [ordered]@{ m_iReplacementBotCount = $seats[$index]; m_iBotBackfillLimit = 0 }
+        $fields = [ordered]@{ m_fBotRatio = 1 }
         $Matchup = $Matchup.Remove($team.Start, $team.Text.Length).Insert($team.Start, (Set-BlockFields $team.Text $fields))
     }
     return $Matchup

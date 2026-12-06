@@ -192,6 +192,7 @@ class MS_MatchContext
 	int m_iMatchSequence;
 	int m_iGeneration;
 	int m_iSelectedPlayerCount;
+	int m_iMaximumPlayers;
 	WorldTimestamp m_CreatedAt;
 	int m_iCompleteDurationMs;
 	string m_sPlaylistEntryId;

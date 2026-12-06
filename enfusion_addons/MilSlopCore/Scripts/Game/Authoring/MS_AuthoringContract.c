@@ -60,9 +60,7 @@ class MS_AuthoringContractNode
 	bool m_bTeamReferenceValid = true;
 	int m_iWarmupAreaTeamGeoId;
 	float m_fPlayerRatio;
-	int m_iReplacementBotCount;
-	int m_iBotBackfillLimit;
-	bool m_bPopulationValuesValid = true;
+	float m_fBotRatio;
 	bool m_bRandomSpawnInArena;
 	int m_eSpawnCapacityBehavior;
 	// TEAM_SPAWN_ZONE: ordinary respawns must have an eligible region.
@@ -85,9 +83,9 @@ class MS_CompiledMatchupTeam
 	string m_sTeamKey;
 	int m_iWarmupAreaTeamGeoId;
 	float m_fPlayerRatio;
-	int m_iReplacementBotCount;
-	int m_iBotBackfillLimit;
+	float m_fBotRatio;
 	bool m_bRandomSpawnInArena;
+	bool m_bHasBotRespawnZone;
 	int m_eSpawnCapacityBehavior;
 	float m_fRandomSpawnMinimumForest;
 	float m_fRandomSpawnMinimumCity;
@@ -848,7 +846,7 @@ class MS_AuthoringContractCompiler
 				);
 				return false;
 			}
-			if (!teamNode.m_bPopulationValuesValid)
+			if (!(teamNode.m_fPlayerRatio > 0 && teamNode.m_fPlayerRatio <= 1))
 			{
 				failureReason = string.Format(
 					"team_population_invalid:%1:%2",
@@ -863,15 +861,13 @@ class MS_AuthoringContractCompiler
 			team.m_sTeamKey = teamNode.m_sTeamKey;
 			team.m_iWarmupAreaTeamGeoId = teamNode.m_iWarmupAreaTeamGeoId;
 			team.m_fPlayerRatio = teamNode.m_fPlayerRatio;
-			team.m_iReplacementBotCount = teamNode.m_iReplacementBotCount;
-			team.m_iBotBackfillLimit = teamNode.m_iBotBackfillLimit;
+			team.m_fBotRatio = teamNode.m_fBotRatio;
 			team.m_bRandomSpawnInArena = teamNode.m_bRandomSpawnInArena;
 			team.m_eSpawnCapacityBehavior = teamNode.m_eSpawnCapacityBehavior;
 
 			int authoredZoneCount;
 			int enabledZoneCount;
 			int respawnZoneCount;
-			int botRespawnZoneCount;
 			int playerRespawnZoneCount;
 			for (int zoneIndex = 0; zoneIndex < nodes.Count(); zoneIndex++)
 			{
@@ -911,7 +907,7 @@ class MS_AuthoringContractCompiler
 				if (zone.m_bRespawnEligible)
 					respawnZoneCount++;
 				if (zone.m_bRespawnEligible && zone.m_bAllowsBotSpawns)
-					botRespawnZoneCount++;
+					team.m_bHasBotRespawnZone = true;
 				if (zone.m_bRespawnEligible && zone.m_bAllowsPlayerSpawns)
 					playerRespawnZoneCount++;
 				team.m_aSpawnZoneNodeIndices.Insert(zoneIndex);
@@ -946,21 +942,6 @@ class MS_AuthoringContractCompiler
 				);
 				return false;
 			}
-			// Bots take only zones that allow them, and every bot respawns
-			// sooner or later, so a team that fields bots needs an ordinary
-			// zone open to them; otherwise its bots would silently fall back
-			// to random placement anywhere else in the arena.
-			if (!team.m_bRandomSpawnInArena && team.m_iReplacementBotCount > 0
-				&& botRespawnZoneCount == 0)
-			{
-				failureReason = string.Format(
-					"authored_zones_team_has_no_bot_zone:%1:%2",
-					arenaId,
-					teamNode.m_sTeamKey
-				);
-				return false;
-			}
-
 			// Players respawn too, and any team can take one.
 			if (!team.m_bRandomSpawnInArena && playerRespawnZoneCount == 0)
 			{

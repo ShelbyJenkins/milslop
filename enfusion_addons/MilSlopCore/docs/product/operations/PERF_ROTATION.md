@@ -8,14 +8,11 @@ the hosted client observations required by that gate.
 ## Configure the load
 
 `-Bots` is the harness's historical name for the connection-capacity override.
-It does not author bot counts. The shipping playlist caps bot backfill at seven
-per team, so `-Bots 120` alone does not produce 120 actors.
+The override scales each team's seat count and bot population using its authored ratios.
 
 For a maximum-population run, first author a validation composition using the
 [arena guide](../../../../MilSlopEveron/docs/ADD_ARENA.md).
-Each participating team's replacement-bot count must cover its derived hard
-limit, and its backfill limit must permit that fill. Ratios determine the
-per-team split. Keep the shipping population policy in the production world;
+Set **Bot Ratio** to 1 on every participating team to fill all vacant seats. Keep the shipping population policy in the production world;
 use a separate checkout for an attended performance fixture and record its
 source and authoring changes.
 

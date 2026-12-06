@@ -32,10 +32,9 @@ The [example](../../../../../EnfusionMods/tools/MilSlop/runtime-config.example.j
 schema, not the values authored in Everon. Inspect the matchups and the world
 root in Workbench for the world's settings.
 
-Which teams a match seats, their player ratios, and their bot counts are
-authored on the playlist entry in the world; each entry's ratios must sum to
-one and every team's ratio must yield at least one seat at the Mil Slop
-maximum.
+Each matchup sets its teams in Workbench. Player ratios must sum to one and
+give each team at least one seat. Each team's bot ratio ranges from 0 to 1
+independently.
 
 ## Accepted ranges
 

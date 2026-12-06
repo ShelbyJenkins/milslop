@@ -86,19 +86,26 @@ class MS_MatchTeamPolicy
 				return false;
 			}
 
-			MS_CompiledMatchupTeamAuthoring authored =
-				entry.m_aTeams[participantIndex];
+			if (!(participant.m_fBotRatio >= 0 && participant.m_fBotRatio <= 1))
+			{
+				rejectionReason = string.Format("team %1 bot ratio must be between 0 and 1", participant.m_sTeamKey);
+				return false;
+			}
+
 			int hardLimit = hardLimits[participantIndex];
-			int softLimit = hardLimit;
-			if (authored.m_iBotBackfillLimit > 0)
-				softLimit = Math.Min(authored.m_iBotBackfillLimit, hardLimit);
-			activeTeam.ratio = authored.m_fPlayerRatio;
-			activeTeam.softLimit = softLimit;
+			int botSeats = Math.Floor(hardLimit * participant.m_fBotRatio);
+			// Compare in ratio space so an authored half seat (e.g. 0.53 of 50) rounds up.
+			if (participant.m_fBotRatio >= (botSeats + 0.5) / hardLimit)
+				botSeats++;
+			if (botSeats > 0 && !participant.m_bRandomSpawnInArena && !participant.m_bHasBotRespawnZone)
+			{
+				rejectionReason = "authored_zones_team_has_no_bot_zone:" + participant.m_sTeamKey;
+				return false;
+			}
+			activeTeam.ratio = participant.m_fPlayerRatio;
 			activeTeam.hardLimit = hardLimit;
-			activeTeam.replacementBotCount = Math.Min(
-				authored.m_iReplacementBotCount,
-				hardLimit
-			);
+			activeTeam.softLimit = botSeats;
+			activeTeam.replacementBotCount = botSeats;
 			activeTeam.enabled = true;
 			seatedTeamKeys.Insert(activeTeam.teamKey);
 			configuredTeams.Insert(activeTeam);

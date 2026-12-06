@@ -506,7 +506,6 @@ MS_ArenaEntityStraight IslandedInAStreamOfStars {
       m_rTeamPrefab "{F0732E15BABF4F6D}Prefabs/Teams/MS_Team_US.et"
       m_iWarmupAreaTeamGeoId 1
       m_fPlayerRatio 0.34
-      m_iBotBackfillLimit 7
       m_eSpawnMode AUTHORED_ZONES
       {
        $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
@@ -574,7 +573,6 @@ MS_ArenaEntityStraight IslandedInAStreamOfStars {
       m_rTeamPrefab "{CA9E25F03C314F84}Prefabs/Teams/MS_Team_USSR.et"
       m_iWarmupAreaTeamGeoId 2
       m_fPlayerRatio 0.33
-      m_iBotBackfillLimit 7
       m_eSpawnMode AUTHORED_ZONES
       {
        $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
@@ -639,7 +637,6 @@ MS_ArenaEntityStraight IslandedInAStreamOfStars {
       m_rTeamPrefab "{B1ABD9C1AE3D4294}Prefabs/Teams/MS_Team_FIA.et"
       m_iWarmupAreaTeamGeoId 3
       m_fPlayerRatio 0.33
-      m_iBotBackfillLimit 7
       m_eSpawnMode AUTHORED_ZONES
       {
        MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {

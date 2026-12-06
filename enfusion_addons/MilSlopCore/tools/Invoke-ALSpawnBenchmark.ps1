@@ -103,22 +103,14 @@ function Set-MatchupTimeLimit([string]$Layer, [int]$Seconds) {
     return $Layer
 }
 
-function Set-FullPopulation([string]$Layer, [int]$Seats) {
+function Set-FullPopulation([string]$Layer) {
     $instances = @(Get-EntityInstanceBlocks $Layer 'MS_MatchupTeamEntity')
-    # The production compiler clamps replacement slots to each ratio-derived
-    # hard limit. Zero backfill limit permits the full hard limit.
     for ($index = $instances.Count - 1; $index -ge 0; $index--) {
         $instance = $instances[$index]
-        $updated = $instance.Text
-        $settings = [ordered]@{ m_iReplacementBotCount = $Seats; m_iBotBackfillLimit = 0 }
-        foreach ($field in $settings.Keys) {
-            $pattern = '(?m)^[ \t]*' + $field + '[ \t]+[^\r\n]+\r?\n'
-            $updated = [regex]::Replace($updated, $pattern, '')
-        }
+        $updated = [regex]::Replace($instance.Text, '(?m)^[ \t]*m_fBotRatio[ \t]+[^\r\n]+\r?\n', '')
         $closingLine = $updated.LastIndexOf([char]10, $updated.LastIndexOf('}')) + 1
         $indent = $updated.Substring($closingLine, $updated.LastIndexOf('}') - $closingLine) + ' '
-        $lines = ($settings.Keys | ForEach-Object { $indent + $_ + ' ' + $settings[$_] + [char]10 }) -join ''
-        $updated = $updated.Insert($closingLine, $lines)
+        $updated = $updated.Insert($closingLine, $indent + 'm_fBotRatio 1' + [char]10)
         $Layer = $Layer.Remove($instance.Start, $instance.Text.Length).Insert($instance.Start, $updated)
     }
     return $Layer
@@ -238,7 +230,7 @@ if ($FullPopulation) {
     foreach ($key in @($layers.Keys)) {
         $layer = $layers[$key]
         $teamCount += @(Get-EntityInstanceBlocks $layer 'MS_MatchupTeamEntity').Count
-        $layer = Set-FullPopulation $layer $Capacity
+        $layer = Set-FullPopulation $layer
         $arenaBlocks = [regex]::Matches($layer, '(?m)^[ \t]*MS_ArenaEntity(?:Closed|Straight)\b')
         foreach ($arenaMatch in $arenaBlocks) {
             $arenaBlock = Get-AuthoredBlock $layer $arenaMatch.Index

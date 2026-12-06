@@ -146,8 +146,8 @@ while waiting: the competitor leaves the race without an error.
 
 ## RACE-AIR-COURSE
 
-In a separate world copy, enable only FavoriteMovie's matchup. Set its replacement
-bot count to 12 and its backfill limit to 12 plus the expected connected humans.
+In a separate world copy, enable only FavoriteMovie's matchup. For one human and 12 bots
+in the 30-seat race, set its team's **Bot Ratio** to 0.43.
 Provide a starting formation slot for each bot and connected human.
 Use the authored **Aircraft Route** without test flight overrides. Host with
 a real client and verify resolved native player identities before testing

@@ -255,7 +255,7 @@ foreach ($file in Get-ChildItem -LiteralPath $sourceLayers -Filter '*.layer' -Fi
         # The quick check's authored order deals every matchup one turn per cycle.
         $weight = Get-BlockField $matchup.Text 'm_fWeight'
         $weights += $(if ($QuickCheck -or !$weight) { 1 } else { [double]$weight })
-        $configured = Set-MatchupPopulation $matchup.Text $Bots
+        $configured = Set-MatchupPopulation $matchup.Text
         if ($ReloadRecovery -or $RetrySession -or $OnlyLayers) { $configured = Set-BlockFields $configured @{ m_eActivation = 'ENABLED' } }
         if ($QuickCheck) { $configured = Set-QuickMatchupTiming $configured $matchup.Class $quickSettings }
         $text = $text.Remove($matchup.Start, $matchup.Text.Length).Insert($matchup.Start, $configured)

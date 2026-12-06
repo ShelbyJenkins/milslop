@@ -898,6 +898,7 @@ class MS_HostCoordinator
 		context.m_iMatchSequence = m_iMatchSequence;
 		context.m_iGeneration = m_iGeneration;
 		context.m_iSelectedPlayerCount = m_iPlayerCount;
+		context.m_iMaximumPlayers = decision.m_Entry.m_iMaximumPlayers;
 		context.m_CreatedAt = now;
 		context.m_iCompleteDurationMs = m_Policy.m_iCompleteDurationMs;
 		context.m_sPlaylistEntryId = decision.m_Entry.m_sEntryId;

@@ -17,7 +17,7 @@ The gate compares individual diagnostics and verifies that the server exits.
 | `sv-al-leap-day` | Fixed date February 29 in a non-leap world year |
 | `UnreplicatedPlacement` | Arena content prefab without an RplComponent |
 | `sv-al-unknown-team` | Team prefab whose faction the configurator does not enable |
-| `sv-al-replacement-overflow` | More replacement bots than the team's seats |
+| `sv-al-invalid-bot-ratio` | Team bot ratio above 1 |
 | `sv-al-boarding` | Boarding marker has no arena vehicle. The server also checks its position against the active boundary. |
 | `sv-survivor-contenders` | Survivor teams ending at as many contenders as teams |
 | `sv-race-pool-ok` | Roadblock at the checkpoint where a late joiner uses the preceding polygon's slot |

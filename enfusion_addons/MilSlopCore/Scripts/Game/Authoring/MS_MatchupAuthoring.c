@@ -548,11 +548,8 @@ class MS_MatchupTeamEntity : GenericEntity
 	[Attribute("0.5", UIWidgets.EditBox, "Fraction of the connected players this team seats. All team ratios of one matchup must sum to 1.", "0.01 1 0.01", category: "Mil Slop/Team")]
 	protected float m_fPlayerRatio;
 
-	[Attribute("7", UIWidgets.EditBox, "Stable bot slots that backfill vacant human seats.", "0 128 1", category: "Mil Slop/Team")]
-	protected int m_iReplacementBotCount;
-
-	[Attribute("0", UIWidgets.EditBox, "Cap on the human seats replacement bots may backfill. Zero backfills up to the team's derived hard limit.", "0 128 1", category: "Mil Slop/Team")]
-	protected int m_iBotBackfillLimit;
+	[Attribute("0.5", UIWidgets.EditBox, "Fraction of this team's seats filled by bots when empty (0 to 1). Rounded to the nearest seat. Each assigned player replaces one bot.", "0 1 0.01", category: "Mil Slop/Team")]
+	protected float m_fBotRatio;
 
 	[Attribute("1", UIWidgets.ComboBox, "Authored zones spawns this team only in its enabled spawn-zone descendants, which it then requires; random-in-arena spawns it anywhere in the arena and forbids spawn zones. Mismatched authoring fails compilation.", "", ParamEnumArray.FromEnum(MS_ETeamSpawnMode), category: "Mil Slop/Team")]
 	protected MS_ETeamSpawnMode m_eSpawnMode;
@@ -583,8 +580,7 @@ class MS_MatchupTeamEntity : GenericEntity
 
 	int GetWarmupAreaTeamGeoId() { return m_iWarmupAreaTeamGeoId; }
 	float GetPlayerRatio() { return m_fPlayerRatio; }
-	int GetReplacementBotCount() { return m_iReplacementBotCount; }
-	int GetBotBackfillLimit() { return m_iBotBackfillLimit; }
+	float GetBotRatio() { return m_fBotRatio; }
 	MS_ETeamSpawnMode GetSpawnMode() { return m_eSpawnMode; }
 	VDEP_ETeamSpawnCapacityBehavior GetCapacityBehavior()
 	{
@@ -592,14 +588,6 @@ class MS_MatchupTeamEntity : GenericEntity
 	}
 	ResourceName GetMenCharacterPrefab() { return m_rMenCharacterPrefab; }
 	ResourceName GetWomenCharacterPrefab() { return m_rWomenCharacterPrefab; }
-
-	bool IsPopulationValid()
-	{
-		return m_fPlayerRatio > 0
-			&& m_fPlayerRatio <= 1
-			&& m_iReplacementBotCount >= 0
-			&& m_iBotBackfillLimit >= 0;
-	}
 }
 
 [EntityEditorProps(category: "GameScripted/Mil Slop/Authoring", description: "Closed spawn-zone polygon for the enclosing team, which must use Authored Zones. Team association is hierarchy alone.", color: "255 190 80 255")]
@@ -701,9 +689,9 @@ class MS_CompiledMatchupTeamAuthoring
 	string m_sTeamKey;
 	int m_iWarmupAreaTeamGeoId;
 	float m_fPlayerRatio;
-	int m_iReplacementBotCount;
-	int m_iBotBackfillLimit;
+	float m_fBotRatio;
 	bool m_bRandomSpawnInArena;
+	bool m_bHasBotRespawnZone;
 	int m_eSpawnCapacityBehavior;
 	float m_fRandomSpawnMinimumForest;
 	float m_fRandomSpawnMinimumCity;
@@ -1068,10 +1056,8 @@ class MS_MatchupCompiler
 					teamAuthoring.m_iWarmupAreaTeamGeoId =
 						contractTeam.m_iWarmupAreaTeamGeoId;
 					teamAuthoring.m_fPlayerRatio = contractTeam.m_fPlayerRatio;
-					teamAuthoring.m_iReplacementBotCount =
-						contractTeam.m_iReplacementBotCount;
-					teamAuthoring.m_iBotBackfillLimit =
-						contractTeam.m_iBotBackfillLimit;
+					teamAuthoring.m_fBotRatio = contractTeam.m_fBotRatio;
+					teamAuthoring.m_bHasBotRespawnZone = contractTeam.m_bHasBotRespawnZone;
 					teamAuthoring.m_bRandomSpawnInArena =
 						contractTeam.m_bRandomSpawnInArena;
 					teamAuthoring.m_eSpawnCapacityBehavior =
@@ -1325,9 +1311,7 @@ class MS_MatchupCompiler
 			node.m_sTeamKey = resolvedTeamKey;
 			node.m_iWarmupAreaTeamGeoId = team.GetWarmupAreaTeamGeoId();
 			node.m_fPlayerRatio = team.GetPlayerRatio();
-			node.m_iReplacementBotCount = team.GetReplacementBotCount();
-			node.m_iBotBackfillLimit = team.GetBotBackfillLimit();
-			node.m_bPopulationValuesValid = team.IsPopulationValid();
+			node.m_fBotRatio = team.GetBotRatio();
 			node.m_bRandomSpawnInArena =
 				team.GetSpawnMode() == MS_ETeamSpawnMode.RANDOM_IN_ARENA;
 			node.m_eSpawnCapacityBehavior = team.GetCapacityBehavior();

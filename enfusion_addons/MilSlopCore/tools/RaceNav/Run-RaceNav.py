@@ -17,7 +17,7 @@ from enfusion_projects import REPO, owning_project
 from headless import run_world
 
 
-def prepare_world(source, run, matchup, bots, marker):
+def prepare_world(source, run, matchup, marker):
     scenario = run / "world"
     scenario.mkdir()
     world = scenario / source.name
@@ -52,11 +52,6 @@ def prepare_world(source, run, matchup, bots, marker):
                 pad = part[pos][:-len(part[pos].lstrip())]
                 part.insert(pos + 1, pad + " m_bTestStart 1")
                 body = "\n".join(part)
-            body = re.sub(r"(?m)^[ \t]*m_i(?:ReplacementBotCount|BotBackfillLimit)[ \t]+[^\n]*\n", "", body)
-            body, teams = re.subn(r"(?m)^([ \t]*)m_rTeamPrefab[ \t]+.*$",
-                                  rf"\g<0>\n\g<1>m_iReplacementBotCount {bots}\n\g<1>m_iBotBackfillLimit {bots}", body)
-            if not teams:
-                raise ValueError(f"{matchup} has no authored team")
             body, count = re.subn(rf"(?m)^{indent}m_eActivation\s+\S+", indent + "m_eActivation ENABLED", body)
             if not count:
                 body = body.replace(key, key + "\n" + indent + "m_eActivation ENABLED", 1)
@@ -87,7 +82,7 @@ def main():
     result = "error"
     try:
         source = args.world.resolve(strict=True)
-        world = prepare_world(source, run, args.matchup, args.bots, args.test_start)
+        world = prepare_world(source, run, args.matchup, args.test_start)
         owner = owning_project(source.parent)
         guid = re.search(r'\bGUID "([0-9A-F]{16})"', owner.read_text(encoding="utf-8-sig"))[1]
         project = run / "addons/RaceNavProbe/RaceNavProbe.gproj"
@@ -112,7 +107,7 @@ def main():
                 raise ValueError(f"Race did not start; see {profile}")
 
         run_world(project, world, profile=profile, timeout=args.cap_seconds, decide=verdict, additional_guids=additional,
-                  args=["-noPause", "-maxFPS", "60", "-logLevel", "debug"], logs_dir="racenav")
+                  args=["-raceNavBots", str(args.bots), "-noPause", "-maxFPS", "60", "-logLevel", "debug"], logs_dir="racenav")
         result = "done"
     finally:
         console = profile / "logs/racenav/console.log"

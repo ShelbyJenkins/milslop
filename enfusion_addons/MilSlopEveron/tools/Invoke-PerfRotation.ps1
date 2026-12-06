@@ -24,8 +24,7 @@ never compared and never become baselines. Keep these generated records outside
 the checkout. Reviewed observations and limits belong in the owning validation
 page; raw telemetry is not repository documentation.
 
-Bot counts and backfill limits are authored on playlist entries. The capacity
-override cannot scale them. Only runs whose explicit human count plus desired
+Each matchup team's bot ratio scales its bot population with the capacity override. Only runs whose explicit human count plus desired
 bots matches capacity at every round start qualify for comparison.
 
 The dedicated run is playerless by default: Aggressive Loitering allows

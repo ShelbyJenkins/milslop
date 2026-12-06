@@ -13,8 +13,9 @@ Use this checklist for each matchup, including matchups that share an arena.
   **Rotation Order**.
   Review the arena's share of the cycle if it has several enabled matchups.
   See [activation and rotation](AUTHORING.md#activation-and-rotation).
-- [ ] **Set bot counts.** Use each team's **Replacement Bot Count** and
-  **Bot Backfill Limit** to fill vacant human seats.
+- [ ] **Set Bot Ratio** on each matchup team. Multiply its seat count by this
+  fraction and round to the nearest seat (halves round up). Each assigned
+  human replaces one bot until the target reaches zero.
 - [ ] **Author time and weather.** Set the matchup's **Time** and **Weather**
   in Workbench, including the intended start time or range and weather policy.
   Confirm any inherited values are intentional and verify the result in-game.

@@ -52,8 +52,6 @@ MS_ArenaEntityClosed ShipArena {
       m_rTeamPrefab "{F0732E15BABF4F6D}Prefabs/Teams/MS_Team_US.et"
       m_iWarmupAreaTeamGeoId 1
       m_fPlayerRatio 0.5
-      m_iReplacementBotCount 2
-      m_iBotBackfillLimit 2
       m_eSpawnMode AUTHORED_ZONES
       {
        MS_TeamSpawnZoneEntity US_Deck : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
@@ -82,8 +80,6 @@ MS_ArenaEntityClosed ShipArena {
       m_rTeamPrefab "{CA9E25F03C314F84}Prefabs/Teams/MS_Team_USSR.et"
       m_iWarmupAreaTeamGeoId 2
       m_fPlayerRatio 0.5
-      m_iReplacementBotCount 2
-      m_iBotBackfillLimit 2
       m_eSpawnMode AUTHORED_ZONES
       {
        MS_TeamSpawnZoneEntity USSR_Deck : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {

@@ -81,7 +81,7 @@ class MS_WarmupService : MS_WarmupLifecycle
 				reason = "shared warm-up requires exactly one world root";
 				return MS_EOperationStatus.FAILED;
 			}
-			if (!MS_MatchTeamPolicy.Apply(m_Entry, roots[0].GetMaximumPlayers(), reason))
+			if (!MS_MatchTeamPolicy.Apply(m_Entry, m_Context.m_iMaximumPlayers, reason))
 				return MS_EOperationStatus.FAILED;
 			m_State.SetFreeForAllPool(m_Entry.m_aTeams.Count() == 1 && m_Entry.m_aTeams[0].m_sTeamKey == "FFA");
 			m_iDefaultSeconds = roots[0].GetWarmupSeconds();

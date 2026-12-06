@@ -29,7 +29,7 @@ REJECTIONS = {
         "entry sv-al-leap-day: fixed date 2-29 does not exist in the world's year",
         "arena startup-validation: content prefab needs an RplComponent to be a replicated root",
         "entry sv-al-unknown-team: teams: playlist_team_missing_or_duplicate:MILSLOP",
-        "entry sv-al-replacement-overflow: team US authors more replacement or backfill bots than its 15 seats",
+        "entry sv-al-invalid-bot-ratio: teams: team US bot ratio must be between 0 and 1",
         "entry sv-al-boarding: boarding marker SvBoardingMarker needs an arena content vehicle",
         "AL sv-al-boarding: boarding marker SvBoardingMarker is outside the arena boundary",
         "Survivor sv-survivor-contenders: last contenders must be fewer than the team count",

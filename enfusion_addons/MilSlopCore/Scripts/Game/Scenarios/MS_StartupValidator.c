@@ -468,11 +468,6 @@ class MS_StartupValidator
 		{
 			SL_TeamDefinition seated = configured[index];
 			context.m_aSeatedTeams.Insert(seated);
-			// The policy clamps these to the team's seat share, which would
-			// quietly play a different population than the one authored.
-			if (authored.m_iReplacementBotCount > seated.hardLimit || authored.m_iBotBackfillLimit > seated.hardLimit)
-				context.Fail(string.Format("%1: team %2 authors more replacement or backfill bots than its %3 seats",
-					owner, seated.teamKey, seated.hardLimit));
 			if (!authored.m_rMenCharacterPrefab.IsEmpty() || !authored.m_rWomenCharacterPrefab.IsEmpty())
 			{
 				context.RequireResource(authored.m_rMenCharacterPrefab, SCR_ChimeraCharacter, string.Format("%1: team %2 men's character", owner, seated.teamKey));

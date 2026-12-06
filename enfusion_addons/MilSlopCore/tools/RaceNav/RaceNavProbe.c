@@ -1,6 +1,32 @@
 // Race AI navigation probe. Run-RaceNav.ps1 compiles it into a throwaway add-on for one test race; it is never
 // part of a shipped project. It logs every racer each second and ends the run when every racer finishes, the race
 // ends, or a car is stuck: no 5 m of progress for 30 s, its driver on foot, or its vehicle replaced.
+// The probe requests an exact count per team across worlds with different seat allocations.
+modded class MS_CompiledMatchupAuthoring
+{
+	override bool DeriveTeamHardLimits(int maximumPlayers, notnull array<int> hardLimits, out string failureReason)
+	{
+		if (!super.DeriveTeamHardLimits(maximumPlayers, hardLimits, failureReason))
+			return false;
+
+		string requested;
+		if (!System.GetCLIParam("raceNavBots", requested) || !m_Matchup.IsAuthoringEnabled())
+			return true;
+
+		int bots = requested.ToInt();
+		foreach (int index, int seats : hardLimits)
+		{
+			if (bots < 0 || bots > seats)
+			{
+				failureReason = string.Format("race probe requested %1 bots for %2 seats", bots, seats);
+				return false;
+			}
+			m_aTeams[index].m_fBotRatio = (bots * 1.0) / seats;
+		}
+		return true;
+	}
+}
+
 modded class MS_RaceTrack
 {
 	vector RaceNavPoint(float distance) { return MS_RacePathGeometry.PointAt(m_aPoints, m_aDistances, distance); }

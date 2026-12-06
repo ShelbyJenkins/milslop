@@ -204,8 +204,7 @@ or full human batch behavior; use the zone-batch check for those cases.
 
 Use the timing launcher's `-FullPopulation` preset with one attended client.
 It selects capacity 120 and generates identical temporary worlds for server
-and client. Every authored matchup team gets replacement slots and backfill up
-to its derived team hard limit. The authored team ratios determine
+and client. Every authored matchup team gets a bot ratio of 1. The authored team ratios determine
 the split. The human occupies one seat and replacement bots fill the other
 119. The checkout's world and shipping population policy remain unchanged.
 `-Capacity` can select another load, but changing capacity alone retains the

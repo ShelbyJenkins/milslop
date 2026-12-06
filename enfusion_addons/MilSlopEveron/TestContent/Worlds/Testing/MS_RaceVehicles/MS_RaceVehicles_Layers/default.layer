@@ -84,8 +84,6 @@ MS_ArenaEntityClosed RaceVehiclesArena {
      m_rTeamPrefab "{AFA1000000000002}Prefabs/Teams/MS_Team_FreeForAll.et"
      m_iWarmupAreaTeamGeoId 1
      m_fPlayerRatio 1
-     m_iReplacementBotCount 2
-     m_iBotBackfillLimit 2
      m_eSpawnMode RANDOM_IN_ARENA
     }
     MS_RaceTrackEntity ControlTrack : "{7CA515E1E66190DF}Prefabs/Authoring/MS_RaceTrack.et" {

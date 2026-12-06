@@ -1684,8 +1684,6 @@ MS_ArenaEntityClosed SkauPoint {
       m_rTeamPrefab "{F0732E15BABF4F6D}Prefabs/Teams/MS_Team_US.et"
       m_iWarmupAreaTeamGeoId 1
       m_fPlayerRatio 0.5
-      m_iReplacementBotCount 9
-      m_iBotBackfillLimit 9
       m_eSpawnMode AUTHORED_ZONES
       m_eCapacityBehavior FALLBACK_TO_OVERALL_RANDOM
       {
@@ -1800,8 +1798,6 @@ MS_ArenaEntityClosed SkauPoint {
       m_rTeamPrefab "{CA9E25F03C314F84}Prefabs/Teams/MS_Team_USSR.et"
       m_iWarmupAreaTeamGeoId 2
       m_fPlayerRatio 0.5
-      m_iReplacementBotCount 9
-      m_iBotBackfillLimit 9
       m_eSpawnMode AUTHORED_ZONES
       m_eCapacityBehavior FALLBACK_TO_OVERALL_RANDOM
       {

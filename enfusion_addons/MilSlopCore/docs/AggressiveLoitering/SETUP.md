@@ -42,8 +42,8 @@ policy includes bots. Human loadouts still come from the native loadout manager;
 AL does not add loadout profiles or equipment selection. Preflight checks
 native affiliation, including eligible random character variants.
 
-Which of these roster teams a match seats â€” and each team's player ratio,
-soft limit, and bot counts â€” is authored per matchup in the world
+Which of these roster teams a match seats â€” and each team's player ratio
+and bot ratio â€” is authored per matchup in the world
 (see the [arena guide](../../../MilSlopEveron/docs/ADD_ARENA.md)).
 The Mil Slop world root is the single authored player maximum and must
 match the mission header and dedicated server `game.maxPlayers`. Per-team

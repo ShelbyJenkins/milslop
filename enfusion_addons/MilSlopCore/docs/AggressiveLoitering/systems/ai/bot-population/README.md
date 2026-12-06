@@ -1,16 +1,15 @@
 # Bot Population
 
 Aggressive Loitering consumes SaltLine's stable logical bot slots and realizes
-them as vanilla AI actors. US, USSR, and FIA each have at most seven bots.
-Their target is `max(7 - players, 0)`, with three bot-free seats of padding
-before the 10-player hard limit. Logical slots exist for the scenario lifetime;
+them as vanilla AI actors. At Vanilla's 30-player capacity, each 10-seat team
+targets five bots when empty and one fewer for each assigned player.
+Logical slots exist for the scenario lifetime;
 physical bot actors are created during `STARTING`, remain through `LIVE` and
 the bounded `COMPLETE` interval, and are cleared before the next `PREPARING`.
 
 ## Current behavior
 
-SaltLine uses the native faction keys `US`, `USSR`, and `FIA` in Vanilla, with
-seven replacement bot slots per team. `AL_BotPopulationComponent` owns the
+SaltLine uses the native faction keys `US`, `USSR`, and `FIA` in Vanilla. `AL_BotPopulationComponent` owns the
 physical group, character, faction, waypoint, death/refill handling, and
 live-actor cleanup for each desired slot. The host's
 [match registry](../../../../systems/match-ownership/README.md)

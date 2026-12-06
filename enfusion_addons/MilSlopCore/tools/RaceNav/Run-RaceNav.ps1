@@ -12,7 +12,7 @@ param(
     [string]$World = 'milslop/enfusion_addons/MilSlopEveron/Worlds/MS_Everon.ent',
     # Marker name, or its number for a <track>_AI## marker.
     [string]$TestStart,
-    [int]$Bots = 1,
+    [ValidateRange(0,128)][int]$Bots = 1,
     # Also log the obstacles along the course at the start, for racenav.py map and objects.
     [switch]$Grid,
     [string]$Name = 'race',
@@ -68,7 +68,7 @@ if (-not $RunDirectory) {
     exit $code
 }
 
-# Edits the copy of the layer that holds the matchup: enable only it, set its bot count, tick Test Start.
+# Enable the selected matchup and its optional Test Start marker in the world copy.
 function Set-RunMatchup([string]$Text) {
     $lines = [Collections.Generic.List[string]]($Text -split "`n")
     $eol = if ($Text.Contains("`r`n")) { "`r" } else { '' }
@@ -81,19 +81,6 @@ function Set-RunMatchup([string]$Text) {
     $activation = -1
     for ($i = $id; $i -lt $end; $i++) { if ($lines[$i] -match "^$pad\S" -and $lines[$i] -match '^\s*m_eActivation\s') { $activation = $i } }
     if ($activation -ge 0) { $lines[$activation] = "${pad}m_eActivation ENABLED$eol" } else { $lines.Insert($id + 1, "${pad}m_eActivation ENABLED$eol"); $end++ }
-    $teams = 0
-    for ($i = $end - 1; $i -ge $id; $i--) {
-        if ($lines[$i] -match '^[ \t]*m_i(?:ReplacementBotCount|BotBackfillLimit)[ \t]') {
-            $lines.RemoveAt($i)
-            $end--
-        } elseif ($lines[$i] -match '^([ \t]*)m_rTeamPrefab[ \t]') {
-            $lines.Insert($i + 1, "$($Matches[1])m_iBotBackfillLimit $Bots$eol")
-            $lines.Insert($i + 1, "$($Matches[1])m_iReplacementBotCount $Bots$eol")
-            $end += 2
-            $teams++
-        }
-    }
-    if ($teams -eq 0) { throw "matchup '$Matchup' has no authored team" }
     if ($TestStart) {
         $marker = if ($TestStart -match '^\d+$') { "_AI0*$TestStart" } else { [regex]::Escape($TestStart) }
         $header = -1
@@ -147,7 +134,7 @@ try {
     if ($Grid) { Set-Content -LiteralPath (Join-Path $profile 'profile/racenav-grid.txt') -Value 'grid' }
     $serverArgs = @('-gproj', (Quote-Argument $project), '-addons', ($graph.LoadedGuids -join ','),
         '-addonsDir', (Quote-Argument ((@("$ServerDirectory/addons") + $roots) -join ',')),
-        '-noBackend', '-noThrow', '-disableCrashReporter', '-noPause', '-maxFPS', '60', '-logsDir', 'racenav', '-logLevel', 'debug', '-noSound',
+        '-raceNavBots', $Bots, '-noBackend', '-noThrow', '-disableCrashReporter', '-noPause', '-maxFPS', '60', '-logsDir', 'racenav', '-logLevel', 'debug', '-noSound',
         '-server', (Quote-Argument (Join-Path $scenario (Split-Path $worldSource -Leaf))), '-addr', "127.0.0.1:$Port", '-profile', (Quote-Argument $profile))
     $process = Start-Process -FilePath (Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe') -ArgumentList $serverArgs -WorkingDirectory $ServerDirectory -NoNewWindow -PassThru
     $result = 'cap'

@@ -39,8 +39,7 @@ The deck carries a parked UH-1H and
 Edit their settings on the ship's children in Workbench.
 
 All teams use `Authored Zones`, with one round-start/standard zone and one
-additional standard zone per team. They retain the ordinary AL defaults:
-seven replacement bot slots and a seven-seat backfill cap.
+additional standard zone per team. Each empty team fields four bots.
 Player capacity inherits Everon's 30-player maximum; equal ratios do not
 require that maximum to divide evenly by four. Existing matchups keep their
 own team lists and warm-up assignments. Marker `4` is ignored when unassigned.

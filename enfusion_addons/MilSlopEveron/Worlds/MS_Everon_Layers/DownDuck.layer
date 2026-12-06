@@ -1206,8 +1206,6 @@ MS_ArenaEntityClosed DuckDown {
     MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
      m_rTeamPrefab "{AFA1000000000002}Prefabs/Teams/MS_Team_FreeForAll.et"
      m_fPlayerRatio 1
-     m_iReplacementBotCount 8
-     m_iBotBackfillLimit 8
      m_eSpawnMode RANDOM_IN_ARENA
      m_rMenCharacterPrefab "{808656549CF5359F}Prefabs/Characters/MilSlop/MS_MilSlop_Pistol_Men.et"
      m_rWomenCharacterPrefab "{BD51D3468FE2B61C}Prefabs/Characters/MilSlop/MS_MilSlop_Pistol_Women.et"

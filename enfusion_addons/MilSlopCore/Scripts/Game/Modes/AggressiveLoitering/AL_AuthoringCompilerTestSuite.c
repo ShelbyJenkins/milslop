@@ -1057,69 +1057,25 @@ class AL_AuthoringCompilerTestSuite
 			"a zones team without an ordinary-respawn zone fails"
 		);
 
-		// A team that fields bots needs an ordinary zone that allows them;
-		// a humans-only zone alone would send its bots to random placement.
 		nodes = MakeValidGraph();
 		nodes[ALPHA_US].m_bRandomSpawnInArena = false;
-		nodes[ALPHA_US].m_iReplacementBotCount = 3;
-		zoneIndex = AppendSpawnZone(nodes, ALPHA_US, true);
-		nodes[zoneIndex].m_bAllowsBotSpawns = false;
-		state.CheckFailure(
-			nodes,
-			MakeWarmupInputs(),
-			"authored_zones_team_has_no_bot_zone:alpha:US",
-			"a bot-fielding zones team whose only zone is humans-only fails"
-		);
-
-		// A round-start-only zone open to bots does not count: bots respawn.
-		nodes = MakeValidGraph();
-		nodes[ALPHA_US].m_bRandomSpawnInArena = false;
-		nodes[ALPHA_US].m_iReplacementBotCount = 1;
-		zoneIndex = AppendSpawnZone(nodes, ALPHA_US, true);
-		nodes[zoneIndex].m_bAllowsBotSpawns = false;
-		zoneIndex = AppendSpawnZone(nodes, ALPHA_US, true);
-		nodes[zoneIndex].m_bRespawnEligible = false;
-		state.CheckFailure(
-			nodes,
-			MakeWarmupInputs(),
-			"authored_zones_team_has_no_bot_zone:alpha:US",
-			"a round-start-only bot zone does not cover bot respawns"
-		);
-
-		// A humans-only zone compiles beside a zone open to bots and stays a
-		// destination for the team's humans.
-		nodes = MakeValidGraph();
-		nodes[ALPHA_US].m_bRandomSpawnInArena = false;
-		nodes[ALPHA_US].m_iReplacementBotCount = 3;
-		zoneIndex = AppendSpawnZone(nodes, ALPHA_US, true);
-		nodes[zoneIndex].m_bAllowsBotSpawns = false;
-		AppendSpawnZone(nodes, ALPHA_US, true);
+		int humanZone = AppendSpawnZone(nodes, ALPHA_US, true);
+		nodes[humanZone].m_bAllowsBotSpawns = false;
+		int botZone = AppendSpawnZone(nodes, ALPHA_US, true);
+		nodes[botZone].m_bRespawnEligible = false;
 		MS_CompiledAuthoringContract botCompiled;
 		string botFailure;
-		MS_CompiledAuthoringContractArena botAlpha;
-		if (CompileGraph(nodes, botCompiled, botFailure))
-			botAlpha = botCompiled.FindArenaByNodeIndex(ALPHA);
-		state.Check(
-			botAlpha
-				&& botAlpha.m_aMatchups[0].FindTeamByKey("US")
-					.m_aSpawnZoneNodeIndices.Count() == 2,
-			"a humans-only zone compiles beside a zone open to bots"
-		);
-
-		// A team without bots may use humans-only zones alone.
-		nodes = MakeValidGraph();
-		nodes[ALPHA_US].m_bRandomSpawnInArena = false;
-		zoneIndex = AppendSpawnZone(nodes, ALPHA_US, true);
-		nodes[zoneIndex].m_bAllowsBotSpawns = false;
-		state.Check(
-			CompileGraph(nodes, botCompiled, botFailure),
-			"a team without bots may use humans-only zones alone"
-		);
+		state.Check(CompileGraph(nodes, botCompiled, botFailure)
+			&& !botCompiled.FindArenaByNodeIndex(ALPHA).m_aMatchups[0].FindTeamByKey("US").m_bHasBotRespawnZone,
+			"a round-start-only bot zone cannot serve respawns");
+		nodes[botZone].m_bRespawnEligible = true;
+		state.Check(CompileGraph(nodes, botCompiled, botFailure)
+			&& botCompiled.FindArenaByNodeIndex(ALPHA).m_aMatchups[0].FindTeamByKey("US").m_bHasBotRespawnZone,
+			"an ordinary bot zone serves respawns beside a humans-only zone");
 
 		// Any team can take a player, so a bots-only zone alone fails.
 		nodes = MakeValidGraph();
 		nodes[ALPHA_US].m_bRandomSpawnInArena = false;
-		nodes[ALPHA_US].m_iReplacementBotCount = 3;
 		zoneIndex = AppendSpawnZone(nodes, ALPHA_US, true);
 		nodes[zoneIndex].m_bAllowsPlayerSpawns = false;
 		state.CheckFailure(
@@ -1223,7 +1179,7 @@ class AL_AuthoringCompilerTestSuite
 		);
 
 		nodes = MakeValidGraph();
-		nodes[ALPHA_US].m_bPopulationValuesValid = false;
+		nodes[ALPHA_US].m_fPlayerRatio = 0;
 		state.CheckFailure(
 			nodes,
 			MakeWarmupInputs(),
