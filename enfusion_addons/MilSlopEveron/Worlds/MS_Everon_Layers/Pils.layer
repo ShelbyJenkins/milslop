@@ -779,7 +779,7 @@ MS_ArenaEntityClosed Pils {
         m_fGravityMultiply -0.003
         m_fGravityMultiplyRnd -0.003
         m_fVelocity 0.1
-        m_vOffset 0 2 0
+        m_fVerticalOffset 2
        }
       }
       coords 106.463 -19.95 3.212
