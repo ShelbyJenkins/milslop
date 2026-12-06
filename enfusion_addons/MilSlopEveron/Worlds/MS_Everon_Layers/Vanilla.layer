@@ -2,7 +2,7 @@ MS_ArenaEntityClosed Vanilla {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{4ED50FF9CAD8B49B}Prefabs/Generated/MilSlopEveron/Arenas/Vanilla/Vanilla_Content.CDD3229563FDBA95.et"
+   m_rSnapshot "{D7894927F4943D5B}Prefabs/Generated/MilSlopEveron/Arenas/Vanilla/Vanilla_Content.1B8B452B6D8BBD2B.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Vanilla"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -84,6 +84,32 @@ MS_ArenaEntityClosed Vanilla {
      coords 0 0 0
      {
       $grp MP_VehiclePadEntity : "{AD8EE048F586C317}Prefabs/Authoring/MotorPool/MP_RespawningVehiclePad_Ground.et" {
+       UH1H_armed_gunship_HEDP_sharkNose1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords -420.365 87.964 530.978
+        angles -3.977 162.057 2.224
+        m_bEnabled 1
+        m_sPadKey "vanilla-uh1h-armed-gunship-hedp-sharknose1"
+        m_rSlotPrefab "{656E2B75BD314AB2}Prefabs/Authoring/MS_HelicopterSlot.et"
+        m_rVehiclePrefab "{3133602B406D131C}Prefabs/Vehicles/Helicopters/UH1H/UH1H_armed_gunship_HEDP_sharkNose.et"
+       }
+       Mi8MT_armed_gunship_HE1 {
+        components {
+         MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
+          m_fEmptySeconds 60
+         }
+        }
+        coords 267.17 8.02 -504.452
+        angles -0.469 -58.351 0.762
+        m_bEnabled 1
+        m_sPadKey "vanilla-mi8mt-armed-gunship-he1"
+        m_rSlotPrefab "{656E2B75BD314AB2}Prefabs/Authoring/MS_HelicopterSlot.et"
+        m_rVehiclePrefab "{3C6B3ED0C3AC30D5}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_armed_gunship_HE.et"
+       }
        UAZ469_PKM2 {
         components {
          MP_RespawningVehicleComponent "{C320090E7573B1A2}" {
@@ -591,7 +617,7 @@ MS_ArenaEntityClosed Vanilla {
     $grp Tree : "{09E03E65489EEC39}Prefabs/Vegetation/Bush/b_phragmites_australis_1.et" {
      {
       coords 18.569 -1.995 -1.278
-      angles -0 86.845 0
+      angles 0 86.845 0
       scale 1.3
      }
      {
@@ -601,17 +627,17 @@ MS_ArenaEntityClosed Vanilla {
      }
      {
       coords 24.461 -1.918 -8.196
-      angles -0 90.278 0
+      angles 0 90.278 0
       scale 1.5
      }
      {
       coords 26.61 -1.836 -11.683
-      angles -0 36.731 0.001
+      angles 0 36.731 0.001
       scale 1.6
      }
      {
       coords 29.817 -1.673 -15.203
-      angles -0 57.788 0
+      angles 0 57.788 0
       scale 1.7
      }
      {
@@ -621,7 +647,7 @@ MS_ArenaEntityClosed Vanilla {
      }
      {
       coords 35.645 -1.933 -21.64
-      angles -0 85.142 0
+      angles 0 85.142 0
       scale 1.5
      }
      {
@@ -631,7 +657,7 @@ MS_ArenaEntityClosed Vanilla {
      }
      {
       coords 40.764 -1.809 -28.02
-      angles 0 -113.43 -0
+      angles 0 -113.43 0
       scale 1.3
      }
      {
@@ -641,7 +667,7 @@ MS_ArenaEntityClosed Vanilla {
      }
      {
       coords 15.45 -2.155 6.099
-      angles -0 82.849 0
+      angles 0 82.849 0
       scale 1.1
      }
     }
@@ -799,7 +825,7 @@ MS_ArenaEntityClosed Vanilla {
     }
     Tree : "{DD5F12D63F9F1FC1}Prefabs/Vegetation/Tree/t_sorbus_aucuparia/t_sorbus_aucuparia_3s.et" {
      coords 56.237 -2.846 -10.245
-     angles -0 147.68 -0
+     angles 0 147.68 0
      scale 1.4
     }
     $grp Tree : "{DE7FC095F656695C}Prefabs/Vegetation/Tree/t_picea_abies/t_picea_abies_3s.et" {
@@ -845,7 +871,7 @@ MS_ArenaEntityClosed Vanilla {
      }
      {
       coords 42.837 -3.04 -14.328
-      angles -0 41.781 0.001
+      angles 0 41.781 0.001
       scale 4.2
      }
      {
@@ -865,7 +891,7 @@ MS_ArenaEntityClosed Vanilla {
      }
      {
       coords 37.156 -2.752 -18.964
-      angles -0 45.049 2.084
+      angles 0 45.049 2.084
       scale 4.2
      }
      {
@@ -895,12 +921,12 @@ MS_ArenaEntityClosed Vanilla {
      }
      {
       coords 29.96 -2.63 -11.443
-      angles 2.017 -132.865 -0
+      angles 2.017 -132.865 0
       scale 4.5
      }
      {
       coords 29.275 -2.902 -8.392
-      angles -1.197 -91.788 -0
+      angles -1.197 -91.788 0
       scale 4.45
      }
      {
@@ -910,42 +936,42 @@ MS_ArenaEntityClosed Vanilla {
      }
      {
       coords 29.107 -2.903 -9.754
-      angles -3.66 -81.353 -0
+      angles -3.66 -81.353 0
       scale 4.6
      }
      {
       coords 26.872 -3.354 -1.202
-      angles 0 -124.735 -0
+      angles 0 -124.735 0
       scale 4.1
      }
      {
       coords 26.12 -2.95 -3.741
-      angles 0 -124.735 -0
+      angles 0 -124.735 0
       scale 4.2
      }
      {
       coords 24.309 -2.85 -1.756
-      angles -4.991 -106.396 -0
+      angles -4.991 -106.396 0
       scale 4
      }
      {
       coords 23.564 -2.982 0.324
-      angles 0 -130.986 -0
+      angles 0 -130.986 0
       scale 4.4
      }
      {
       coords 17.523 -2.57 6.381
-      angles 0 -130.986 -0
+      angles 0 -130.986 0
       scale 3.6
      }
      {
       coords 27.532 -3.269 6.218
-      angles 0 -130.986 -0
+      angles 0 -130.986 0
       scale 4.4
      }
      {
       coords 33.17 -3.137 -0.765
-      angles -0 139.715 -0
+      angles 0 139.715 0
       scale 5.4
      }
      {
@@ -955,7 +981,7 @@ MS_ArenaEntityClosed Vanilla {
      }
      {
       coords 42.049 -2.641 10.203
-      angles 0 -115.201 -0
+      angles 0 -115.201 0
       scale 4.3
      }
      {
@@ -1248,14 +1274,13 @@ MS_ArenaEntityClosed Vanilla {
         m_eContestPolicy UNCONTESTED_ONLY
        }
        AL_ScoreZoneSmokeComponent "{A50B6C643006123F}" {
-        m_fDistance 4.7
-        m_fSaturation 0.62
-        m_fValue 0.85
+        m_fDistance 10
+        m_fSaturation 0.5
         m_fSizeMultiplier 12
         m_fSizeRnd 6
         m_fGravityMultiply -0.001
         m_fGravityMultiplyRnd -0.001
-        m_fVelocity 0.3
+        m_fVelocity 0.6
         m_fCaptureZoneOffset 10
        }
       }
