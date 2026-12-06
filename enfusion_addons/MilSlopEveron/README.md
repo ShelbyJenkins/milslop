@@ -136,11 +136,10 @@ Each single-team pad routes its own replacement requests. The ship's faction is
 authored as US on its Mil Slop vehicle-affiliation component, including for AI
 perception while empty; CBM remains independent of Mil Slop.
 Every Mil Slop Adelaide carries three CIWS turrets (`MS_HMASAdelaide_CIWS.et`,
-AutoTurretCore's US Phalanx) switched off; the TTDM ship ticks **Weapons Enabled** on
-its `MS_ShipWeaponsComponent`. A switched-off turret runs no search or animation and
-has no faction, so it costs no frames and AI ignores it. A switched-on turret fires at
-enemy aircraft and rockets inside its **Search Radius**, and Everon drops a held target
-that leaves the radius. The turret prefab sets a 500 m radius and a maximum elevation
+AutoTurretCore's US Phalanx). They prioritize visible rockets and missiles headed
+into the ship's bounds, regardless of the shooter's faction. **Weapons Enabled**
+on the TTDM ship also lets the turrets engage its faction's enemies, including aircraft.
+Each mount drops targets that leave its **Search Radius**. The turret prefab sets a 500 m radius and a maximum elevation
 of +85 degrees. The base Mil Slop Adelaide's **Turret Arcs** sets each mount's horizontal
 arc and **Min Elevation**. The bow covers ahead and to starboard, the bridge covers all
 round except behind the masts, and the stern covers astern. Minimum elevations use the
