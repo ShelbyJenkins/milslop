@@ -551,14 +551,11 @@ class MS_ResolvedMatchTime
 		return m_iMinuteOfDay % MS_MatchEnvironmentResolver.MINUTES_PER_HOUR;
 	}
 
-	// The engine takes the time of day as hours in [0, 24). The widening
-	// assignment keeps this a float division rather than a truncating one.
 	float GetHours24()
 	{
 		if (!AppliesTimeOfDay())
 			return -1;
-		float minuteOfDay = m_iMinuteOfDay;
-		return minuteOfDay / MS_MatchEnvironmentResolver.MINUTES_PER_HOUR;
+		return m_iMinuteOfDay / 60.0;
 	}
 
 	string Describe()

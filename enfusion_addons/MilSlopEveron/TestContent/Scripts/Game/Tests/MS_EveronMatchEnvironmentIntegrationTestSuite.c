@@ -10,7 +10,7 @@ class MS_EveronMatchEnvironmentRecord
 	string m_sArenaId;
 	int m_iMinuteOfDay = -1;
 	MS_EMatchEnvironmentSource m_eTimeSource;
-	float m_fAppliedHours24 = -1;
+	int m_iAppliedMinuteOfDay = -1;
 	bool m_bTimeApplied;
 	MS_EMatchEnvironmentSource m_eWeatherSource;
 	bool m_bWeatherLooping;
@@ -23,7 +23,7 @@ class MS_EveronTestMatchEnvironment : MS_ScenarioMatchEnvironment
 	// The states the shipped Everon weather preset publishes.
 	ref array<string> m_aAvailableStates = {};
 	int m_iTimeApplications;
-	float m_fLastHours24 = -1;
+	int m_iLastMinuteOfDay = -1;
 	bool m_bFailTimeApplication;
 
 	int m_iWeatherApplications;
@@ -40,13 +40,13 @@ class MS_EveronTestMatchEnvironment : MS_ScenarioMatchEnvironment
 	}
 
 	override protected bool SetWorldTimeOfDay(
-		float hours24,
+		int minuteOfDay,
 		out string failureReason,
 		int warmupSeconds)
 	{
 		failureReason = "";
 		m_iTimeApplications++;
-		m_fLastHours24 = hours24;
+		m_iLastMinuteOfDay = minuteOfDay;
 		if (m_bFailTimeApplication)
 		{
 			failureReason = "fixture engine rejection";
@@ -97,13 +97,10 @@ class MS_EveronTestMatchEnvironment : MS_ScenarioMatchEnvironment
 		reading.m_bAvailable = true;
 		reading.m_iHour = 6;
 		reading.m_iMinute = 0;
-		if (m_fLastHours24 >= 0)
+		if (m_iLastMinuteOfDay >= 0)
 		{
-			reading.m_iHour = m_fLastHours24;
-			reading.m_iMinute = Math.Round(
-				(m_fLastHours24 - reading.m_iHour)
-				* MS_MatchEnvironmentResolver.MINUTES_PER_HOUR
-			);
+			reading.m_iHour = m_iLastMinuteOfDay / MS_MatchEnvironmentResolver.MINUTES_PER_HOUR;
+			reading.m_iMinute = m_iLastMinuteOfDay % MS_MatchEnvironmentResolver.MINUTES_PER_HOUR;
 		}
 		reading.m_sWeatherStateId = "MS_4FE0EFC864294BD2";
 		if (!m_sLastStateId.IsEmpty())
@@ -151,7 +148,7 @@ class MS_EveronTestArenaBinding : MS_ArenaBinding
 		record.m_bTimeApplied =
 			m_Environment.m_iTimeApplications > timeCallsBefore;
 		if (record.m_bTimeApplied)
-			record.m_fAppliedHours24 = m_Environment.m_fLastHours24;
+			record.m_iAppliedMinuteOfDay = m_Environment.m_iLastMinuteOfDay;
 		record.m_bWeatherCallMade =
 			m_Environment.m_iWeatherApplications > weatherCallsBefore;
 		if (record.m_bWeatherCallMade)
@@ -727,7 +724,7 @@ class MS_EveronMatchEnvironmentIntegrationTestSuite
 				&& vanillaRecord.m_iMinuteOfDay == 1080
 				&& vanillaRecord.m_eTimeSource
 					== MS_EMatchEnvironmentSource.WORLD_DEFAULT
-				&& Math.AbsFloat(vanillaRecord.m_fAppliedHours24 - 18.0) < 0.001
+				&& vanillaRecord.m_iAppliedMinuteOfDay == 1080
 				&& !vanillaRecord.m_bWeatherLooping
 				&& vanillaRecord.m_sAppliedStateId == "MS_216F4BEB17304212",
 			"an inheriting arena runs at the authored 18:00 and Overcast",
@@ -742,8 +739,7 @@ class MS_EveronMatchEnvironmentIntegrationTestSuite
 				&& islandedRecord.m_iMinuteOfDay == 1020
 				&& islandedRecord.m_eTimeSource
 					== MS_EMatchEnvironmentSource.PLAYLIST_ENTRY
-				&& Math.AbsFloat(islandedRecord.m_fAppliedHours24 - 17.0)
-					< 0.001
+				&& islandedRecord.m_iAppliedMinuteOfDay == 1020
 				&& islandedRecord.m_sAppliedStateId == "MS_216F4BEB17304212"
 				&& islandedRecord.m_eWeatherSource
 					== MS_EMatchEnvironmentSource.WORLD_DEFAULT,

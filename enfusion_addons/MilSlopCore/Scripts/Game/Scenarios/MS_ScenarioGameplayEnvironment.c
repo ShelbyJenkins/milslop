@@ -44,11 +44,9 @@ class MS_ScenarioGameplayEnvironment : MS_GameplayEnvironment
 			PrintFormat("MS_SCENARIO event=match_start_time_failed generation=%1 reason=%2", context.m_iGeneration, reason, level: LogLevel.ERROR);
 		if (!MS_ScenarioWallMovement.Trigger(GetGame().GetGameMode(), reason))
 			PrintFormat("MS_SCENARIO event=wall_movement_skipped generation=%1 reason=%2", context.m_iGeneration, reason, level: LogLevel.WARNING);
-		m_Sea = MS_ScenarioSeaComponent.Resolve(reason);
-		if (!m_Sea || !m_Sea.Start(context, reason))
+		if (m_Sea && !m_Sea.Start(context, reason))
 			PrintFormat("MS_SEA event=start_skipped generation=%1 reason=%2", context.m_iGeneration, reason, level: LogLevel.WARNING);
-		m_Weather = MS_ScenarioWeatherComponent.Resolve(reason);
-		if (!m_Weather || !m_Weather.Start(context, reason))
+		if (m_Weather && !m_Weather.Start(context, reason))
 			PrintFormat("MS_WEATHER event=start_skipped generation=%1 reason=%2", context.m_iGeneration, reason, level: LogLevel.WARNING);
 		MS_MatchTimedEffectComponent.StartAll();
 		m_MatchEnvironment.LogMatchStart(context);

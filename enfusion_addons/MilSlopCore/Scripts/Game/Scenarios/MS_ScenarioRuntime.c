@@ -262,13 +262,8 @@ class MS_ScenarioArenaBinding : MS_ArenaBinding
 		RV_BoundaryCurtainComponent curtain;
 		if (featureOwner) curtain = RV_BoundaryCurtainComponent.Cast(featureOwner.FindComponent(RV_BoundaryCurtainComponent));
 		if (curtain) curtain.StopSpawning();
-		string seaFailure;
-		MS_ScenarioSeaComponent sea = MS_ScenarioSeaComponent.Resolve(seaFailure);
-		if (sea)
-			sea.Stop(m_ActivatingContext);
-		MS_ScenarioWeatherComponent weather = MS_ScenarioWeatherComponent.Resolve(seaFailure);
-		if (weather)
-			weather.Stop(m_ActivatingContext);
+		if (m_ActivatingContext && m_ActivatingContext.m_GameplayEnvironment)
+			m_ActivatingContext.m_GameplayEnvironment.Stop(m_ActivatingContext);
 		if (m_ContentBuild)
 			m_ContentBuild.Cancel();
 		m_ContentBuild = null;
