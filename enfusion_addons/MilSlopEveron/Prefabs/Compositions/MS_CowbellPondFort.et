@@ -2,6 +2,52 @@ GenericEntity {
  ID "6A6959585A4FDDE8"
  coords 5326.959 78.181 6403.58
  {
+  GenericEntity : "{C8A9F7FDDF3CE851}Prefabs/Compositions/Misc/SubCompositions/Decorations/Barrel_Radio_01.et" {
+   ID "7659A9F3D1354C88"
+   coords -6.195 1.624 -3.338
+   angles 2.494 -122.485 -0.708
+   {
+    GenericEntity {
+     ID "5CB0D9931EAA47C4"
+     components {
+      MOD_RadioGenreComponent "{66E4DCA18D8FE33C}" {
+       m_iDefaultGenre -2
+      }
+      SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+       Enabled 1
+      }
+     }
+    }
+   }
+  }
+  GenericEntity : "{F6439F1E758377A9}Prefabs/Compositions/Misc/SubCompositions/Furniture/Cabinet_Radio_US_01.et" {
+   ID "7659A9F3D1354C89"
+   components {
+    SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+     Enabled 1
+    }
+   }
+   coords 15.791 1.176 9.982
+   angles 0.001 -77.663 -0
+   {
+    GenericEntity {
+     ID "5CB0F5876CDBA5BB"
+     components {
+      MOD_RadioGenreComponent "{66E4DCA18D8FE33C}" {
+       m_iDefaultGenre -2
+      }
+      SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+       Enabled 1
+      }
+     }
+    }
+   }
+  }
+  GenericEntity : "{A2B1484849E745A7}Prefabs/Props/Arsenal/MS_CustomWeaponsCrate.et" {
+   ID "7659A9F3D1354C8A"
+   coords 10.078 1.211 13.628
+   angles -0 50.002 -1.072
+  }
   $grp GenericEntity : "{0B0C600941B2A6A8}Prefabs/Props/Military/Sandbags/Sandbag_01_short_high_plastic.et" {
    {
     ID "6A6959585A4CCDA9"
@@ -26,8 +72,34 @@ GenericEntity {
   }
   StaticModelEntity : "{D4177594212A056F}Prefabs/Props/Military/Sandbags/Sandbag_01_bunker_plastic_foundation.et" {
    ID "6A6959585A567F40"
+   components {
+    SCR_DestructionMultiPhaseComponent "{5E76C88E922E8914}" {
+     Enabled 1
+    }
+    RplComponent "{5E76C88E937D49B8}" {
+     Enabled 1
+    }
+   }
    coords 17.264 2.399 7.907
    angles 0 54.565 0
+   {
+    GenericEntity {
+     ID "5A532DCF3ECE312F"
+     components {
+      SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+       Enabled 1
+      }
+     }
+    }
+    GenericEntity {
+     ID "5A532DCF3ECE3109"
+     components {
+      SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+       Enabled 1
+      }
+     }
+    }
+   }
   }
   $grp GenericEntity : "{31A455F7FD8DCE84}Prefabs/Props/Military/Sandbags/Sandbag_01_long_high_plastic.et" {
    {
@@ -78,17 +150,35 @@ GenericEntity {
   }
   GenericEntity : "{89230C660A90788F}Prefabs/Structures/Military/CamoNets/US/CamoNet_Large_Top_US.et" {
    ID "6A6959585A56A728"
+   components {
+    SCR_DestructionMultiPhaseComponent "{5D46D21E5FD531BA}" {
+     Enabled 1
+    }
+    RplComponent "{5D46D21E5CE2E86E}" {
+     Enabled 1
+    }
+   }
    coords 17.992 1.982 12.888
    angles 0 4.97 0
   }
   $grp GenericEntity : "{A53C021F6888CE89}Prefabs/Props/Military/Sandbags/Sandbag_01_foundation_base.et" {
    {
     ID "6A6959585A4D53B6"
+    components {
+     SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+      Enabled 1
+     }
+    }
     coords -10.456 1.544 3.305
     angles 0 -37.4 0
    }
    {
     ID "6A6959585A4DF465"
+    components {
+     SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+      Enabled 1
+     }
+    }
     coords -10.421 2.934 3.331
     angles 0 -37.4 0
    }
@@ -198,7 +288,7 @@ GenericEntity {
     }
    }
   }
-  $grp GenericEntity : "{BBE13893AEA69C0C}Prefabs/Props/Military/Sandbags/Sandbag_01_foundation_plastic.et" {
+  $grp GenericEntity : "{54D200259C474BE6}Prefabs/Props/Military/MS_FortSandbagFoundation.et" {
    {
     ID "6A6959585A481CB0"
     coords -4.51 1.358 2.433

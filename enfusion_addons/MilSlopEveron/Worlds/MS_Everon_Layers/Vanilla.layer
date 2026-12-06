@@ -2,7 +2,7 @@ MS_ArenaEntityClosed Vanilla {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{4BAE466BF13AEFE1}Prefabs/Generated/MilSlopEveron/Arenas/Vanilla/Vanilla_Content.AE27C75D8E46BF5D.et"
+   m_rSnapshot "{4ED50FF9CAD8B49B}Prefabs/Generated/MilSlopEveron/Arenas/Vanilla/Vanilla_Content.CDD3229563FDBA95.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Vanilla"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -766,15 +766,9 @@ MS_ArenaEntityClosed Vanilla {
      angles 0.001 -46.058 0
      scale 1.9
     }
-    $grp GenericEntity : "{A2B1484849E745A7}Prefabs/Props/Arsenal/MS_CustomWeaponsCrate.et" {
-     {
-      coords 1.583 -1.977 -27.587
-      angles 0 -2.971 0
-     }
-     {
-      coords 50.372 -1.781 7.377
-      angles -0 50.002 -1.072
-     }
+    GenericEntity : "{A2B1484849E745A7}Prefabs/Props/Arsenal/MS_CustomWeaponsCrate.et" {
+     coords 1.583 -1.977 -27.587
+     angles 0 -2.971 0
     }
     $grp Tree : "{A975A81D02F4862C}Prefabs/Vegetation/Tree/t_picea_abies/t_picea_abies_2s.et" {
      {
@@ -799,10 +793,6 @@ MS_ArenaEntityClosed Vanilla {
     }
     Tree : "{C46F2709EDF643D4}Prefabs/Vegetation/Tree/t_tilia_cordata/t_tilia_cordata_3s.et" {
      coords 29.877 -0.83 -19.706
-    }
-    GenericEntity : "{C8A9F7FDDF3CE851}Prefabs/Compositions/Misc/SubCompositions/Decorations/Barrel_Radio_01.et" {
-     coords 34.099 -1.368 -9.589
-     angles 2.494 -122.485 -0.708
     }
     Tree : "{CCAB9CE2D5FD851E}Prefabs/Vegetation/Tree/t_picea_abies/t_picea_abies_3f_high.et" {
      coords 68.72 -1.57 27.744
@@ -838,10 +828,6 @@ MS_ArenaEntityClosed Vanilla {
      coords 53.792 -2.031 17.868
      angles 2.681 -0.084 -1.791
      scale 3.3
-    }
-    GenericEntity : "{F6439F1E758377A9}Prefabs/Compositions/Misc/SubCompositions/Furniture/Cabinet_Radio_US_01.et" {
-     coords 56.085 -1.816 3.731
-     angles 0.001 -77.663 -0
     }
     Tree : "{F89B942712FD22D6}Prefabs/Vegetation/Tree/t_carpinus_betulus/t_carpinus_betulus_2s.et" {
      coords 19.789 -0.829 -7.656
