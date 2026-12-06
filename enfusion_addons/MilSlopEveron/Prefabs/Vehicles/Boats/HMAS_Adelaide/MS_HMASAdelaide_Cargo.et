@@ -288,32 +288,6 @@ Vehicle : "{330A768644814E71}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaid
      }
     }
    }
-   MS_Adelaide_Ladder_BowPort {
-    ID "B9E991B1D8B24D53"
-    components {
-     LadderComponent "{FD7617E8591A28D1}" {
-      BottomFrontPositionInfo PointInfo "{F9473CE4F54CD4ED}" {
-       Offset 0 -19.84 0.06
-      }
-     }
-     ActionsManagerComponent "{5E267B1BBC18B70B}" {
-      ActionContexts {
-       UserActionContext "{5916A63C9CED0D8A}" {
-        Position PointInfo "{5916A63CE468E545}" {
-         Offset 0 -17.84 0.3
-        }
-       }
-      }
-     }
-    }
-    coords -19.21 18.1 80
-    angles 0 -90 0
-    Points {
-     ShapePoint "{ABF07DE43B7F5F6C}" {
-      Position 0 -20.1 0
-     }
-    }
-   }
    MS_Adelaide_Ladder_BowStarboard {
     ID "2A5E7EBEAD29848A"
     components {
