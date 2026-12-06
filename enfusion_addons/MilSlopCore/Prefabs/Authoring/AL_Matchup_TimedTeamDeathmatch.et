@@ -10,6 +10,9 @@ AL_MatchupEntity {
   Hierarchy "{5F86CD03690F6665}" {
   }
  }
+ m_aWeatherTransitions {
+  MS_MatchWeatherTransition "{7EC04B43EC0B430F}" {}
+ }
  m_Sea MS_MatchSeaSpec "{0F0E9E344867429D}" {
   m_eBehavior 0
   m_iInitialState 1

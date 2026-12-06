@@ -452,19 +452,9 @@ class MS_ScenarioAssemblyCompiler
 			return false;
 
 		MS_MatchWeatherSpec weather;
-		if (!MS_ScenarioMatchEnvironmentAuthoring.CompilePlaylistWeatherOverride(
-			matchup.GetWeatherOverride(),
-			matchup.GetWeatherStateId(),
-			weather,
-			rejectionReason,
-			matchup.GetWeatherPeriods(),
-			matchup.GetWeatherCandidates()))
-		{
+		if (!matchup.CompileWeather(weather, rejectionReason))
 			return false;
-		}
 
-		weather.m_rConfig = matchup.GetWeatherConfig();
-		weather.m_iWindDirection = matchup.GetWeatherWindDirection();
 		spec = MS_MatchEnvironmentSpec.Create(time, weather);
 		spec.m_Sea = matchup.GetSea();
 		array<MS_RiverCurrentOverrideEntity> riverRules = {};

@@ -1,4 +1,30 @@
 [BaseContainerProps()]
+class MS_MatchWeatherTransition : JsonApiStruct
+{
+	[Attribute("{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf", UIWidgets.ResourceNamePicker, "Weather from warm-up until the first period starts.", "conf class=WeatherVariant")]
+	ResourceName m_rStartingWeatherConfig;
+
+	[Attribute("", UIWidgets.Object, "Weather changes in order of Start Seconds from the start of live play.")]
+	ref array<ref MS_MatchWeatherPeriod> m_aPeriods;
+
+	void MS_MatchWeatherTransition()
+	{
+		RegV("m_rStartingWeatherConfig");
+		RegV("m_aPeriods");
+	}
+
+	bool IsValid(int matchSeconds, out string reason)
+	{
+		if (MS_MatchWeatherPresets.StateId(m_rStartingWeatherConfig).IsEmpty())
+		{
+			reason = "starting weather config is required";
+			return false;
+		}
+		return MS_MatchWeatherPeriod.Validate(m_aPeriods, matchSeconds, reason);
+	}
+}
+
+[BaseContainerProps()]
 class MS_MatchWeatherPeriod : JsonApiStruct
 {
 	[Attribute("0", UIWidgets.EditBox, "Seconds after live match start. The initial weather holds until the first period starts. List later starts in increasing order.", "0 7200 1")]

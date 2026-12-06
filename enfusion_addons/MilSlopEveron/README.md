@@ -459,10 +459,10 @@ Consecutive inheriting matchups keep the automatic cycle running through warm-up
 Global weather offers Automatic weather, Fixed state, or Random state. **Default Fixed** selects
 the preset for Fixed state. Weather wind direction can be overridden on matchups
 only, with `-1` using the preset direction and `0` a valid north bearing; it holds for the
-whole round and until the next round applies its own. Matchups offer Inherit,
-Fixed state, Random state, and Authored transitions. **Global Weather Candidates**
-sets the global random pool; **Weather Candidates** sets a matchup's own pool.
-Each candidate has a preset and relative weight: 2 is twice as likely as 1.
+whole round and until the next round applies its own. On a matchup, **Inherit**
+uses the global weather and **Fixed state** holds its **Fixed Weather Config**.
+**Random state** draws from **Weather Candidates** on a matchup or **Global
+Weather Candidates** on the world. A preset with weight 2 is twice as likely as one with weight 1.
 Everon's global pool gives Clear and Cloudy with Tall Clouds weight 3 and
 each other preset weight 1.
 Empty pools, weights outside 1–1000, and unregistered presets reject startup.
@@ -470,9 +470,12 @@ Fixed conditions and transition periods select native `WeatherVariant`
 `.conf` files with a resource picker. Each level's
 weather choice inherits independently from its clock and sea choices.
 
-For **Transitions**, **Weather Config** holds from warm-up until the first
-period starts. List periods by increasing **Start Seconds**, measured from the
-start of live play. Each period reaches its **Config** over **Transition Seconds**
+Under **Weather Transitions**, configure one schedule for **Transitions**.
+For **Random Transitions**, configure one or more schedules in the same list.
+The host draws one with equal odds when it selects the matchup. Each schedule's
+**Starting Weather Config** holds from warm-up until its first period starts.
+List periods by increasing **Start Seconds**, measured from the start of live
+play. Each period reaches its **Config** over **Transition Seconds**
 of real time, then holds it until the next start or match end. A duration of
 zero changes the weather immediately. The scheduler cancels future periods on
 completion or teardown. A blend already in progress can finish after an early abort.
@@ -486,8 +489,8 @@ seconds, permitting its 10-second demonstration blends without moving the sun.
 
 If execution is delayed, the scheduler skips expired periods and catches up to
 the current one. It blends directly from the native weather currently on screen;
-ordinary period boundaries do not force the previous preset again. Startup rejects
-authored blends that overlap the next period or extend beyond match end. The
+ordinary period boundaries do not force the previous preset again. Startup checks
+every candidate schedule for blends that overlap the next period or extend beyond match end. The
 round's starting preset is pinned as a looping native state that blends into
 itself every 0.33 in-game hours; a period boundary that lands in that blend
 settles it first, so the period still blends from the preset as authored.

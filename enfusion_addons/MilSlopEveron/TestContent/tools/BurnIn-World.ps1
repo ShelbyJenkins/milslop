@@ -106,22 +106,29 @@ function Set-MatchupPopulation([string]$Matchup, [int]$Bots) {
 }
 
 function Set-QuickMatchupTiming([string]$Matchup, [string]$Class, $Settings) {
-    $periods = @(Get-InstanceBlocks $Matchup 'MS_Match(?:Weather|Sea)Period')
-    $duration = [Math]::Max([int]$Settings.m_iTimeLimitSeconds, @($periods | Where-Object Class -eq 'MS_MatchWeatherPeriod').Count)
-    $duration = [Math]::Max($duration, @($periods | Where-Object Class -eq 'MS_MatchSeaPeriod').Count)
-    foreach ($type in @('MS_MatchWeatherPeriod', 'MS_MatchSeaPeriod')) {
-        $timeline = @(Get-InstanceBlocks $Matchup $type)
+    $timelines = @(foreach ($schedule in (Get-InstanceBlocks $Matchup 'MS_MatchWeatherTransition')) {
+        $periods = @(Get-InstanceBlocks $schedule.Text 'MS_MatchWeatherPeriod')
+        foreach ($period in $periods) { $period.Start += $schedule.Start }
+        ,$periods
+    })
+    $timelines += ,@(Get-InstanceBlocks $Matchup 'MS_MatchSeaPeriod')
+    $duration = [int]$Settings.m_iTimeLimitSeconds
+    foreach ($timeline in $timelines) { $duration = [Math]::Max($duration, $timeline.Count) }
+    $edits = foreach ($timeline in $timelines) {
         $nextStart = 0
         for ($periodIndex = $timeline.Count - 1; $periodIndex -ge 0; $periodIndex--) {
             $period = $timeline[$periodIndex]
             $start = [int][Math]::Floor($duration * $periodIndex / $timeline.Count)
             $periodFields = [ordered]@{ m_iStartSeconds = $start; m_iTransitionSeconds = [int]$Settings.m_iTransitionSeconds }
-            if ($type -eq 'MS_MatchSeaPeriod') {
+            if ($period.Class -eq 'MS_MatchSeaPeriod') {
                 $periodFields.m_iEndSeconds = $nextStart
                 $nextStart = $start
             }
-            $Matchup = $Matchup.Remove($period.Start, $period.Text.Length).Insert($period.Start, (Set-BlockFields $period.Text $periodFields))
+            [pscustomobject]@{ Start = $period.Start; Length = $period.Text.Length; Text = (Set-BlockFields $period.Text $periodFields) }
         }
+    }
+    foreach ($edit in ($edits | Sort-Object Start -Descending)) {
+        $Matchup = $Matchup.Remove($edit.Start, $edit.Length).Insert($edit.Start, $edit.Text)
     }
     $fields = [ordered]@{ m_iWarmupSeconds = $Settings.m_iWarmupSeconds; m_iTimeLimitSeconds = $duration }
     if ($Class -eq 'MS_RaceMatchupEntity') { $fields.m_iFinishWaitSeconds = $Settings.m_iFinishWaitSeconds }
