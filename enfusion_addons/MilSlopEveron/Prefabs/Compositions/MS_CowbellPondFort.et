@@ -24,7 +24,7 @@ GenericEntity {
     angles -2.991 55.643 -1.205
    }
   }
-  StaticModelEntity : "{23BB711062057CC5}Prefabs/Props/Military/Sandbags/Sandbag_01_bunker_plastic_foundation_camonet.et" {
+  StaticModelEntity : "{D4177594212A056F}Prefabs/Props/Military/Sandbags/Sandbag_01_bunker_plastic_foundation.et" {
    ID "6A6959585A567F40"
    coords 17.264 2.399 7.907
    angles 0 54.565 0
@@ -93,18 +93,11 @@ GenericEntity {
     angles 0 -37.4 0
    }
   }
-  $grp GenericEntity : "{A6FBA7EA8DE8CAC6}Prefabs/Compositions/Misc/SubCompositions/Fortifications/SandbagCamo_wall_High_US.et" {
+  $grp GenericEntity : "{F29A05EBA7063E7C}Prefabs/Props/Military/Sandbags/Sandbag_01_wall_solid_plastic.et" {
    {
     ID "6A6959585A544D07"
     coords 2.354 1.222 -4.896
     angles 0 -35.752 0
-    {
-     GenericEntity {
-      ID "5CB0D9917AFD810C"
-      coords 0.002 0 0.143
-      angles 0 3.498 0
-     }
-    }
    }
    {
     ID "6A6959585A54B271"
@@ -115,60 +108,26 @@ GenericEntity {
     ID "6A6959585A54C20C"
     coords 11.323 1.043 1.36
     angles 0 -40.555 0
-    {
-     GenericEntity {
-      ID "5CB0D9917AFD810C"
-      coords 0.002 0 0.143
-      angles 0 3.498 0
-     }
-    }
    }
    {
     ID "6A6959585A553021"
     coords 0.164 1.043 7.941
     angles 0 -35.291 0
-    {
-     GenericEntity {
-      ID "5CB0D9917AFD810C"
-      coords 0.002 0 0.143
-      angles 0 3.498 0
-     }
-    }
    }
    {
     ID "6A6959585A5535F6"
     coords -4.18 1.222 4.554
     angles 0 -39.316 0
-    {
-     GenericEntity {
-      ID "5CB0D9917AFD810C"
-      coords 0.002 0 0.143
-      angles 0 3.498 0
-     }
-    }
    }
    {
     ID "6A6959585A55A516"
     coords 6.815 1.185 -1.674
     angles 0 -35.291 0
-    {
-     GenericEntity {
-      ID "5CB0D9917AFD810C"
-      coords 0.002 0 0.143
-      angles 0 3.498 0
-     }
-    }
    }
    {
     ID "6A6959585A567F4E"
     coords 11.742 1.043 16.595
     angles 0 -34.156 0
-    {
-     GenericEntity {
-      ID "5CB0D9917AFD810C"
-      coords -0.006 0 -0.177
-     }
-    }
    }
    {
     ID "6A6959585A567F76"
@@ -179,46 +138,21 @@ GenericEntity {
     ID "6A6959585A56A717"
     coords 13.888 1 18.23
     angles 0.11 -37.786 1.727
-    {
-     GenericEntity {
-      ID "5CB0D9917AFD810C"
-      coords -0.006 0 -0.177
-     }
-    }
    }
    {
     ID "6A6959585A56A72B"
     coords 4.63 1.043 11.032
     angles 0 -40.555 0
-    {
-     GenericEntity {
-      ID "5CB0D9917AFD810C"
-      coords 0.002 0 0.143
-      angles 0 3.498 0
-     }
-    }
    }
    {
     ID "6A6959585A56C936"
     coords 15.773 0.994 15.796
     angles 0.11 -37.786 1.727
-    {
-     GenericEntity {
-      ID "5CB0D9917AFD810C"
-      coords -0.006 0 -0.177
-     }
-    }
    }
    {
     ID "6A6959585A56C937"
     coords 14.626 1.06 13.625
     angles 1.723 -129.702 -0.167
-    {
-     GenericEntity {
-      ID "5CB0D9917AFD810C"
-      coords -0.006 0 -0.177
-     }
-    }
    }
   }
   $grp GenericEntity : "{A7930B258A9B4CA8}Prefabs/Props/Military/Sandbags/Sandbag_01_wall_plastic.et" {
