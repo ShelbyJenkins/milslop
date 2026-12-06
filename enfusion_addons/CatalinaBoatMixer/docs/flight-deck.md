@@ -26,7 +26,9 @@ criteria, and the last section is the guide for fitting a deck to a ship.
   player who gets out stays beside its door.
 - Still open: a driver sees their own car on the deck 0.18 s late, so it answers the
   wheel late; a frame of wrong speedometer and two or three steps of tyre slip as a
-  driver sits down; and a jump of 2 to 4 cm and of the airspeed needle at touchdown.
+  driver sits down; a jump of 2 to 4 cm and of the airspeed needle at touchdown; and a
+  bullet lands astern of where a client draws anyone aboard, 0.8 to 1 m at 25 mph and
+  further with ping.
 
 ## How the engine behaves
 
@@ -170,6 +172,27 @@ on Reforger 1.9 unless a line says otherwise. Check a fact again before building
   (1.8).
 - The engine never reports a joint breaking. A joint to a static body crashes the server.
   Rigid joint rows break on one-step spikes; spring rows ride them out (1.8).
+
+### Shots
+
+- The server fires a player's bullet from the place and along the line that player's
+  machine sent, in the world. That machine drew the ship and everything aboard where
+  the server had them a playback delay and a trip to the server earlier: 0.26 s with
+  both on one computer, more with ping.
+- The engine tests the bullet against characters, on foot or seated, vehicle bodies and
+  the ship moved back along their own tracks over the world by the bullet's rewind.
+  `GetRewindDuration` and `SetRewindDuration` both work in seconds. With both machines on
+  one computer the rewind is 0.2 s plus one or two thirtieths of a second, by how long
+  the shot waited on the server.
+- The bodies go back by the rewind rounded to whole thirtieths of a second, nine at most,
+  less 0.055 s with the server at 60 or 20 frames a second and 0.035 s at 30. A part in a
+  vehicle's slot, a spare wheel for one, is not moved back at all.
+- A bullet takes the ship's velocity with it, so it flies straight along the deck.
+- A handler for `OnProjectileShot` registered as not delayed on the shooter's event
+  handler manager runs on the server before the bullet is first tested. Setting the
+  bullet's transform there changes nothing. `Launch` on its move component, called again
+  after the transform is set, does. `Launch` without a parent entity lets the bullet hit
+  its shooter, and the weapon's owner as its last argument crashes the server.
 
 ## What Core does and why
 
@@ -335,6 +358,21 @@ Reconciling a client's vehicle with the server:
   current game. No known-good revision exists.
 - **Smoothing the gauges.** It hides the problem and is excluded by decision.
 
+Landing a bullet where a client draws someone aboard:
+
+- **A longer rewind.** At its limit it falls 0.015 s short of the delay of two machines
+  on one computer and covers nothing of a player's ping.
+- **Drawing the ship sooner on a client.** Drawn 0.07 s sooner, a bullet landed 0.2 m
+  ahead with no ping and 0.7 m astern at 0.12 s of ping. The client then held too few
+  ship poses to ride out the long server frame a joining player causes, and the ship
+  stuttered at nearly every join.
+- **Firing the bullet again on the server,** from the ship pose the engine tests against,
+  by the shooter's machine reporting which moment of the ship it shows. Bullets at
+  standing riders landed within about 0.1 m at 0, 0.12 and 0.3 s of ping. The server has
+  to judge from the bullet's line whether it is meant for something aboard. A line that
+  meets nothing may be a rider who has since moved or an aircraft, and one of the two
+  lands off by the ship's travel the rewind does not cover. Excluded by decision.
+
 ## Open problems
 
 The behaviour was accepted by driving and flying `CBM_HMASAdelaide_DeckPreview` as a
@@ -383,6 +421,15 @@ limits stay as they are: an accepted limitation is not a passing result.
   call, which knocks the character down, is left to a bot whose boarding fails once it
   is inside and to anyone who gets into a vehicle an enemy is still sitting in (read
   from the base game, not run).
+- **Shots.** A bullet lands astern of where a client draws a character or vehicle aboard
+  a ship under way, because that view is older than the engine's rewind reaches
+  ([Shots](#shots)). At 25 mph with both machines on one computer that is 0.8 to 1 m on
+  a character and 0.5 to 0.75 m on a vehicle's body. Ping adds the ship's travel in that
+  time, and a slower ship gives less in proportion. A part in a vehicle's slot, which the
+  rewind passes over on land too, is hit 2.3 m ahead of where it is drawn at 25 mph.
+  Core leaves bullets as the engine fires them: each correction tried traded this for
+  another fault. Not run: rockets and grenades, a shooter off the ship, and weapons
+  mounted on a vehicle or on the ship.
 
 Unexplained:
 
