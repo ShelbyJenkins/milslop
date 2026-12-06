@@ -347,8 +347,6 @@ class MS_ScenarioWeatherComponent : ScriptComponent
 		HoldWindDirection(m_Weather.GetWindDirection());
 		m_iGeneration = context.m_iGeneration;
 		m_iNextPeriod = 0;
-		// Initial weather is applied by the arena's environment adapter before
-		// this controller is armed. No period may run during warm-up.
 		return true;
 	}
 

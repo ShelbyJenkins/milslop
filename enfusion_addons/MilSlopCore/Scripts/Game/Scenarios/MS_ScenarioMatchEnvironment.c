@@ -256,7 +256,8 @@ class MS_ScenarioWorldEnvironmentReading
 
 class MS_ScenarioMatchEnvironment
 {
-	protected static const float REAL_SECONDS_PER_DAY = 86400;
+	protected static const int REAL_SECONDS_PER_DAY = 86400;
+	protected int m_iMatchYear, m_iMatchMonth, m_iMatchDay;
 
 	// The in-game hours vanilla passes when it pins a weather state. A zero
 	// transition makes the change a cut rather than a multi-hour dissolve,
@@ -264,11 +265,7 @@ class MS_ScenarioMatchEnvironment
 	protected static const float PINNED_STATE_DURATION_HOURS = 0.001;
 	protected static const float IMMEDIATE_TRANSITION_HOURS = 0;
 
-	// Called by the arena binding once the selected arena is ready, before the
-	// mode prepares, so the whole heat runs in the configured environment.
-	// Authored values are already validated when the server starts, so a
-	// rejected change is logged alongside the observed conditions.
-	bool ApplyForMatch(MS_MatchContext context, out string failureReason)
+	bool ApplyForMatch(MS_MatchContext context, out string failureReason, int warmupSeconds = 0)
 	{
 		string dateFailure;
 		string timeFailure;
@@ -283,11 +280,12 @@ class MS_ScenarioMatchEnvironment
 			MS_ScenarioWeatherComponent controller = MS_ScenarioWeatherComponent.Resolve(reason);
 			if (controller && ResolveWeatherManager(manager, reason)) controller.SaveAutomaticWeather(manager);
 		}
-		// Apply the date first so the clock is evaluated against the chosen sky.
+		m_iMatchYear = 0;
 		bool dateApplied = ApplyMatchDate(context, dateFailure);
-		bool timeApplied = ApplyMatchTime(context, timeFailure);
 		bool timeScaleApplied = ApplyMatchTimeScale(context, timeScaleFailure);
 		bool weatherApplied = ApplyMatchWeather(context, weatherFailure);
+		// Apply the clock last because forcing native weather can advance it.
+		bool timeApplied = ApplyMatchTime(context, timeFailure, warmupSeconds);
 		LogLevel level = LogLevel.DEBUG;
 		bool applied = dateApplied && timeApplied && timeScaleApplied && weatherApplied;
 		if (!applied)
@@ -320,11 +318,6 @@ class MS_ScenarioMatchEnvironment
 		return applied;
 	}
 
-	// Called by the gameplay environment when a mode finishes starting, so the log
-	// carries the configured environment next to what the world reports at
-	// the instant play begins. Time keeps running and a weather transition
-	// may still be settling between activation and this point, which is why
-	// the activation line alone does not answer "what did the match start in".
 	void LogMatchStart(MS_MatchContext context)
 	{
 		MS_ScenarioWorldEnvironmentReading reading = ReadWorldEnvironment();
@@ -435,7 +428,7 @@ class MS_ScenarioMatchEnvironment
 		return SetWorldDate(matchTime.GetMonth(), matchTime.GetDay(), failureReason);
 	}
 
-	bool ApplyMatchTime(MS_MatchContext context, out string failureReason)
+	bool ApplyMatchTime(MS_MatchContext context, out string failureReason, int warmupSeconds = 0)
 	{
 		failureReason = "";
 		if (!context)
@@ -450,7 +443,7 @@ class MS_ScenarioMatchEnvironment
 		if (!matchTime || !matchTime.AppliesTimeOfDay())
 			return true;
 
-		return SetWorldTimeOfDay(matchTime.GetHours24(), failureReason);
+		return SetWorldTimeOfDay(matchTime.GetMinuteOfDay(), failureReason, warmupSeconds);
 	}
 
 	bool ApplyMatchTimeScale(MS_MatchContext context, out string failureReason)
@@ -538,7 +531,7 @@ class MS_ScenarioMatchEnvironment
 				MS_MatchEnvironmentResolver.FormatMonthDay(month, day));
 			return false;
 		}
-		if (!manager.SetDate(year, month, day, true))
+		if ((month != manager.GetMonth() || day != manager.GetDay()) && !manager.SetDate(year, month, day, true))
 		{
 			failureReason = "engine rejected the requested calendar date";
 			return false;
@@ -546,19 +539,40 @@ class MS_ScenarioMatchEnvironment
 		return true;
 	}
 
-	// Use whole hours/minutes; the engine's float clock may read back a second
-	// short (09:05:00 becomes 09:04:59), visible in the HH:MM:SS reading.
-	protected bool SetWorldTimeOfDay(float hours24, out string failureReason)
+	protected bool SetWorldTimeOfDay(int minuteOfDay, out string failureReason, int warmupSeconds)
 	{
 		TimeAndWeatherManagerEntity manager;
 		if (!ResolveWeatherManager(manager, failureReason))
 			return false;
-		int minuteOfDay = Math.Round(
-			hours24 * MS_MatchEnvironmentResolver.MINUTES_PER_HOUR
-		);
-		int hours = minuteOfDay / MS_MatchEnvironmentResolver.MINUTES_PER_HOUR;
-		int minutes = minuteOfDay % MS_MatchEnvironmentResolver.MINUTES_PER_HOUR;
-		if (!manager.SetHoursMinutesSeconds(hours, minutes, 0, true))
+		// Keep the live date even if warm-up or deployment crosses midnight.
+		if (!m_iMatchYear)
+			manager.GetDate(m_iMatchYear, m_iMatchMonth, m_iMatchDay);
+		int year = m_iMatchYear, month = m_iMatchMonth, day = m_iMatchDay;
+		int seconds = minuteOfDay * 60;
+		float dayDuration = manager.GetDayDuration();
+		if (warmupSeconds > 0 && manager.GetIsDayAutoAdvanced() && dayDuration > 0)
+			seconds -= Math.Round(warmupSeconds * (REAL_SECONDS_PER_DAY / dayDuration));
+		while (seconds < 0)
+		{
+			seconds += REAL_SECONDS_PER_DAY;
+			day--;
+			if (day > 0) continue;
+			month--;
+			if (month == 0)
+			{
+				year--;
+				month = 12;
+			}
+			day = SCR_DateTimeHelper.GetMaxDayFromMonth(month, year);
+		}
+		if ((year != manager.GetYear() || month != manager.GetMonth() || day != manager.GetDay())
+			&& !manager.SetDate(year, month, day, true))
+		{
+			failureReason = "engine rejected the match clock date";
+			return false;
+		}
+		// Native HH:MM:SS truncates float hours. Keep the value inside the intended second.
+		if (!manager.SetTimeOfTheDay((seconds + 0.01) / 3600.0))
 		{
 			failureReason = "engine rejected the requested time of day";
 			return false;

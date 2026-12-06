@@ -294,7 +294,7 @@ class MS_MatchupEntity : GenericEntity
 	[Attribute("-1", UIWidgets.EditBox, "Live match length in seconds. -1 uses the mode's standard length; otherwise use 1 to 7200.", "-1 7200 1", category: "Mil Slop/Matchup/Timing")]
 	protected int m_iTimeLimitSeconds;
 
-	[Attribute("0", UIWidgets.ComboBox, "Match time of day for this matchup. Inherit uses the host world's global default.", "", ParamEnumArray.FromEnum(MS_EPlaylistTimeOverride), category: "Mil Slop/Matchup/Time")]
+	[Attribute("0", UIWidgets.ComboBox, "Time of day when play begins. Warm-up begins earlier for fixed and random starts. Inherit uses the world's default.", "", ParamEnumArray.FromEnum(MS_EPlaylistTimeOverride), category: "Mil Slop/Matchup/Time")]
 	protected MS_EPlaylistTimeOverride m_eTimeOverride;
 
 	[Attribute("12:00", UIWidgets.EditBox, "Clock time, as HH:MM, for Fixed time.", category: "Mil Slop/Matchup/Time")]

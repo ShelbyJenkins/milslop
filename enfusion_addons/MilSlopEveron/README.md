@@ -400,29 +400,18 @@ must be checked in Play; Edit mode is not evidence that precipitation renders.
 If Restore cannot reload the original catalog, it retains recovery files and blocks
 replacement previews. Retry **Restore Weather Preview** after correcting the error.
 
-Each match selects a clock time, calendar date, time scale, and weather state.
-The `MilSlop` world root authors a global default for each
-directly under **Mil Slop / Time / Global Default** and **Mil Slop /
-Weather / Global Default**, and each AL matchup may override them
-under its own **Time** and **Weather** categories. They inherit
-separately: a matchup can change its clock time while keeping the global
-date, time scale, and weather. The world default is the lowest level and may
-not itself inherit.
+Set global clock, date, speed, and weather defaults on the `MilSlop` world root
+under **Mil Slop / Time / Global Default** and **Mil Slop / Weather / Global Default**.
+Each matchup can override them independently under **Time** and **Weather**.
 
-Time offers three behaviors: continue whatever time the world is already at, a
-fixed clock time, or a random time drawn once per match from an inclusive
-window. A window whose latest time is earlier than its earliest time wraps past
-midnight, which is how a night window is authored.
+Choose a fixed live start, draw one time per match from an inclusive window, or
+continue the current clock. Random windows can cross midnight. For fixed and
+random starts, a 30-second warm-up at 6× begins at 05:57 for a 06:00 match.
+Live play starts at the selected time even if deployment takes longer.
 
-`Global Time Scale` sets world-clock progression from `0` to `12` times real
-time. `0` freezes the day/night clock, `0.5` runs at half speed, `1` is real
-time, and `12` advances twelve in-game seconds per real second. On a matchup,
-enable `Override Time Scale` and set `Time Scale` to use a different rate;
-otherwise it inherits the global rate. The rate is applied at arena activation
-independently of the clock/date settings and restored from the global value
-on each inheriting match. Warm-up, start-delay, and live-match countdowns keep
-their normal duration. The native weather manager replicates clock progression
-to clients.
+`Global Time Scale` ranges from `0` (frozen) to `12` times real time. To set a
+matchup-specific rate, enable `Override Time Scale` and set `Time Scale`.
+The rate takes effect at warm-up. Gameplay countdowns use real seconds.
 
 Under **Time**, `Global Date Behavior` on the world root selects `Continue
 current date` or `Fixed date`. Fixed date uses `Global Month` and `Global Day`.
@@ -533,8 +522,8 @@ The [weather authoring world](TestContent/Worlds/Testing/MS_WeatherAuthoring/REA
 provides a small walk-around scene and a repeating preset sequence.
 
 
-The resolved environment is applied when the match's arena activates, before
-the mode prepares. Transition rules keep the initial sky during warm-up and
+The resolved environment is applied when warm-up begins.
+Transition rules keep the initial sky during warm-up and
 begin their timeline at live match start. Selecting
 the next match resolves these values again, so a random time window redraws each
 rotation. Select `Inherit` with global `Automatic weather` to release a weather pin
