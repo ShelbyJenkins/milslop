@@ -57,6 +57,14 @@ class MS_SurvivorModeFactory : MS_AuthoredModeFactory
 {
 	protected ref map<string, int> m_Durations = new map<string, int>();
 
+	static ResourceName GetBotWaypointPrefab(MS_CompiledMatchupAuthoring entry)
+	{
+		if (entry.m_BotBoardVehicleMarker) return MS_BotVehicleBoarding.APPROACH_WAYPOINT;
+		if (MS_BotWalkAboardMarkerEntity.Cast(entry.m_BotConveneMarker))
+			return "{8CF32B4E2F5BD1A3}Prefabs/AI/MS_Waypoint_WalkAboard.et";
+		return MS_BotActor.MOVE_WAYPOINT_PREFAB;
+	}
+
 	override MS_ModeModule CreateMode(MS_MatchContext context) { return new MS_SurvivorModeModule(); }
 	override int ResolveTimeLimitSeconds(MS_MatchupEntity matchup) { return m_Durations.Get(matchup.ResolveEffectiveMatchupId()); }
 
@@ -67,7 +75,6 @@ class MS_SurvivorModeFactory : MS_AuthoredModeFactory
 		context.RequireComponent(RV_VeilMotionComponent, "Survivor");
 		context.RequireNamedEntity(MS_SurvivorWallCamera.CAMERA_NAME, MS_SurvivorWallCamera, "Survivor");
 		context.RequireResource(MS_BotActor.GROUP_PREFAB, SCR_AIGroup, "Survivor");
-		context.RequireResource(MS_BotActor.MOVE_WAYPOINT_PREFAB, AIWaypoint, "Survivor");
 	}
 
 	override void ValidateEntry(MS_StartupContext context, MS_CompiledArenaAuthoring arena, MS_CompiledMatchupAuthoring entry)
@@ -86,6 +93,8 @@ class MS_SurvivorModeFactory : MS_AuthoredModeFactory
 		string reason;
 		if (!entry.m_BotConveneMarker)
 			context.Fail(owner + ": requires a bot convene or boarding marker");
+		else
+			context.RequireResource(GetBotWaypointPrefab(entry), AIWaypoint, owner);
 		if (!gameplay.ValidateBotCharacters(entry, reason))
 			context.Fail(owner + ": " + reason);
 		if (!MS_SurvivorComponent.ValidateEvacuation(matchup, arena.m_RainbowVeilZone.m_Veil, context.m_World, reason))

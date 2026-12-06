@@ -26,6 +26,19 @@ class MS_AdelaideLoadoutComponent : ScriptComponent
 		return data && data.GetPrefab() && data.GetPrefab().GetParent();
 	}
 
+	static ResourceName GetCargoVehiclePrefab(IEntity entity)
+	{
+		if (!Vehicle.Cast(entity)) return ResourceName.Empty;
+		EntityPrefabData data = entity.GetPrefabData();
+		if (!data) return ResourceName.Empty;
+		BaseContainer source = data.GetPrefab();
+		if (!source || !SCR_BaseContainerTools.FindComponentSource(IEntitySource.Cast(source.GetParent()), MS_AdelaideLoadoutComponent))
+			return ResourceName.Empty;
+
+		// The nested instance name is not a placeable resource.
+		return SCR_BaseContainerTools.GetPrefabResourceName(source);
+	}
+
 	protected void Release(IEntity owner)
 	{
 		if (!owner || owner.IsDeleted()) return;
@@ -81,6 +94,18 @@ class MS_AdelaideLoadoutComponent : ScriptComponent
 	}
 }
 
+modded class SCR_EditableVehicleComponent
+{
+	override void OnPostInit(IEntity owner)
+	{
+		// A client can stream the cargo before the ship. Register it independently before GM replicates a parent.
+		if (m_ParentEntity && m_ParentEntity.GetOwner().FindComponent(MS_AdelaideLoadoutComponent) && MS_AdelaideLoadoutComponent.IsMember(owner))
+			m_ParentEntity = null;
+
+		super.OnPostInit(owner);
+	}
+}
+
 modded class SCR_EditableCharacterComponent
 {
 	// Loadout crew stand where the deck layout puts them. As the ship's children, vanilla would seat
@@ -92,6 +117,31 @@ modded class SCR_EditableCharacterComponent
 			return;
 
 		super.OnParentEntityChanged(parentEntity, parentEntityPrev, changedByUser);
+	}
+}
+
+modded class SCR_DuplicateContextAction
+{
+	override bool CanBePerformed(SCR_EditableEntityComponent hoveredEntity, notnull set<SCR_EditableEntityComponent> selectedEntities, vector cursorWorldPosition, int flags)
+	{
+		if (!hoveredEntity || !super.CanBePerformed(hoveredEntity, selectedEntities, cursorWorldPosition, flags)) return false;
+		ResourceName prefab = MS_AdelaideLoadoutComponent.GetCargoVehiclePrefab(hoveredEntity.GetOwner());
+		return prefab.IsEmpty() || (CanBeShown(hoveredEntity, selectedEntities, cursorWorldPosition, flags) && m_PlacingManager.GetPrefabID(prefab) >= 0);
+	}
+
+	override void Perform(SCR_EditableEntityComponent hoveredEntity, notnull set<SCR_EditableEntityComponent> selectedEntities, vector cursorWorldPosition, int flags, int param = -1)
+	{
+		if (!hoveredEntity) return;
+		ResourceName prefab = MS_AdelaideLoadoutComponent.GetCargoVehiclePrefab(hoveredEntity.GetOwner());
+		if (prefab.IsEmpty())
+		{
+			super.Perform(hoveredEntity, selectedEntities, cursorWorldPosition, flags, param);
+			return;
+		}
+
+		m_Recipients.Clear();
+		if (m_PlacingManager && hoveredEntity.CanDuplicate(m_Recipients))
+			m_PlacingManager.SetSelectedPrefab(prefab, false, true, m_Recipients);
 	}
 }
 
@@ -111,10 +161,7 @@ modded class SCR_InteractionHandlerComponent
 		if (vehicle != m_MS_LastSeatedVehicle)
 		{
 			m_MS_LastSeatedVehicle = vehicle;
-			EntityPrefabData data = vehicle.GetPrefabData();
-			IEntitySource parent;
-			if (data && data.GetPrefab()) parent = IEntitySource.Cast(data.GetPrefab().GetParent());
-			m_bMS_AdelaideCargo = SCR_BaseContainerTools.FindComponentSource(parent, MS_AdelaideLoadoutComponent) != null;
+			m_bMS_AdelaideCargo = !MS_AdelaideLoadoutComponent.GetCargoVehiclePrefab(vehicle).IsEmpty();
 		}
 		if (!m_bMS_AdelaideCargo) return;
 

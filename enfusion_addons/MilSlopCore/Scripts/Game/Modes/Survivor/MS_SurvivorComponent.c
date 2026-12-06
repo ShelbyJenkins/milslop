@@ -83,7 +83,7 @@ class MS_SurvivorComponent : MS_BotSpawnProviderComponent
 		m_bDeparted = false;
 		m_fNextTick = 0;
 		m_GroupResource = Resource.Load(MS_BotActor.GROUP_PREFAB);
-		m_WaypointResource = Resource.Load(MS_BotActor.MOVE_WAYPOINT_PREFAB);
+		m_WaypointResource = Resource.Load(MS_SurvivorModeFactory.GetBotWaypointPrefab(entry));
 		if (!m_Matchup || !m_State || !m_Presentation || !m_Placement || !m_Selection || !m_Zone || !m_Zone.IsReady()
 			|| !entry.m_BotConveneMarker || !m_GroupResource || !m_GroupResource.IsValid()
 			|| !m_WaypointResource || !m_WaypointResource.IsValid() || !MS_SpectatorComponent.GetInstance())
@@ -124,7 +124,6 @@ class MS_SurvivorComponent : MS_BotSpawnProviderComponent
 		{
 			m_Boarding = new MS_BotVehicleBoarding();
 			if (!m_Boarding.Begin(boarding, entry.m_BotConveneMarker, context.m_Entities, failureReason)) return false;
-			m_WaypointResource = Resource.Load(MS_BotVehicleBoarding.APPROACH_WAYPOINT);
 		}
 		MS_BotWalkAboardMarkerEntity walkAboard = MS_BotWalkAboardMarkerEntity.Cast(entry.m_BotConveneMarker);
 		if (walkAboard)

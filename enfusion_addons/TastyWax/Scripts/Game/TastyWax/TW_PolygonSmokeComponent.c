@@ -1,7 +1,7 @@
-[ComponentEditorProps(category: "GameScripted/TastyWax/Smoke", description: "Lays a rainbow of ambient smoke around a closed polygon. Edit the outline with the Vector Tool.")]
-class TW_PolygonSmokeComponentClass : ScriptComponentClass {}
+[ComponentEditorProps(visible: false)]
+class TW_PolygonSmokeBaseComponentClass : ScriptComponentClass {}
 
-class TW_PolygonSmokeComponent : ScriptComponent
+class TW_PolygonSmokeBaseComponent : ScriptComponent
 {
 	protected static const ResourceName PALETTE_MANIFEST = "{A0801741DC4A7003}Configs/Smoke/TW_AmbientSmokeStaticColorSmokes.conf";
 	protected static const int MAX_SOURCES = 128;
@@ -37,9 +37,6 @@ class TW_PolygonSmokeComponent : ScriptComponent
 
 	[Attribute("0.3", UIWidgets.EditBox, "PTC VelocityRND in metres per second.", category: "Particles")]
 	protected float m_fVelocityRnd;
-
-	[Attribute("0 0 0.1", UIWidgets.Coords, "PTC Offset from each source in metres along the world axes. Y is up.", category: "Particles")]
-	protected vector m_vOffset;
 
 	[Attribute("0", UIWidgets.EditBox, "Seconds after the scenario or owning match starts to begin emission. Zero starts immediately.", "0 inf 0.1", category: "Playback")]
 	protected float m_fStartTime;
@@ -196,6 +193,8 @@ class TW_PolygonSmokeComponent : ScriptComponent
 		super.OnDelete(owner);
 	}
 
+	protected string ApplyPlacementOffsets(notnull array<vector> outline, out vector sourceOffset);
+
 	protected string BuildLayout(IEntity owner)
 	{
 		m_aPositions.Clear();
@@ -211,9 +210,8 @@ class TW_PolygonSmokeComponent : ScriptComponent
 		if (!(m_fSizeMultiplier >= 0 && m_fSizeMultiplier < float.MAX && m_fSizeRnd >= 0 && m_fSizeRnd < float.MAX))
 			return "Size Multiplier and Size RND must be nonnegative and finite.";
 		if (!(Math.AbsFloat(m_fGravityMultiply) < float.MAX && Math.AbsFloat(m_fGravityMultiplyRnd) < float.MAX
-			&& Math.AbsFloat(m_fVelocity) < float.MAX && Math.AbsFloat(m_fVelocityRnd) < float.MAX
-			&& m_vOffset.LengthSq() < float.MAX))
-			return "Gravity, velocity and offset must be finite.";
+			&& Math.AbsFloat(m_fVelocity) < float.MAX && Math.AbsFloat(m_fVelocityRnd) < float.MAX))
+			return "Gravity and velocity must be finite.";
 
 		array<vector> points = {};
 		shape.GetPointsPositions(points);
@@ -227,6 +225,11 @@ class TW_PolygonSmokeComponent : ScriptComponent
 			point[1] = 0;
 			points[i] = point;
 		}
+
+		vector sourceOffset;
+		string error = ApplyPlacementOffsets(points, sourceOffset);
+		if (!error.IsEmpty())
+			return error;
 
 		array<float> lengths = {};
 		float perimeter;
@@ -268,7 +271,7 @@ class TW_PolygonSmokeComponent : ScriptComponent
 				float fraction = (index * spacing - edgeStart) / length;
 				vector position = origin + vector.Lerp(points[edge], points[(edge + 1) % points.Count()], fraction);
 				position[1] = SCR_TerrainHelper.GetTerrainY(position, world, true);
-				m_aPositions.Insert(position + m_vOffset);
+				m_aPositions.Insert(position + sourceOffset);
 				index++;
 			}
 			edgeStart = edgeEnd;
@@ -316,4 +319,21 @@ class TW_PolygonSmokeComponent : ScriptComponent
 		}
 	}
 #endif
+}
+
+[ComponentEditorProps(category: "GameScripted/TastyWax/Smoke", description: "Lays a rainbow of ambient smoke around a closed polygon. Edit the outline with the Vector Tool.")]
+class TW_PolygonSmokeComponentClass : TW_PolygonSmokeBaseComponentClass {}
+
+class TW_PolygonSmokeComponent : TW_PolygonSmokeBaseComponent
+{
+	[Attribute("0 0 0.1", UIWidgets.Coords, "PTC Offset from each source in metres along the world axes. Y is up.", category: "Particles")]
+	protected vector m_vOffset;
+
+	override protected string ApplyPlacementOffsets(notnull array<vector> outline, out vector sourceOffset)
+	{
+		if (!(m_vOffset.LengthSq() < float.MAX))
+			return "Offset must be finite.";
+		sourceOffset = m_vOffset;
+		return "";
+	}
 }
