@@ -40,7 +40,7 @@ remain vanilla.
 Select **WeatherAuthoring** and its **Mil Slop Weather Authoring Component** in
 Workbench. **Fixed state** uses **Fixed Weather Config**. Under **Weather Transitions**,
 give each schedule a **Starting Weather Config** and its periods. **Transitions** plays
-one schedule. **Random Transitions** draws one with equal odds each time the preview begins.
+one schedule. **Random Transitions** draws one by **Weight** each time the preview begins.
 **Hour** and **Time Scale** control lighting;
 zero time scale freezes the sun while weather keeps advancing. **Warmup
 Seconds**, **Match Seconds**, and **Repeat** control the preview sequence.

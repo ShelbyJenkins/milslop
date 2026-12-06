@@ -4,12 +4,16 @@ class MS_MatchWeatherTransition : JsonApiStruct
 	[Attribute("{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf", UIWidgets.ResourceNamePicker, "Weather from warm-up until the first period starts.", "conf class=WeatherVariant")]
 	ResourceName m_rStartingWeatherConfig;
 
+	[Attribute("1", UIWidgets.EditBox, "Relative chance of drawing this schedule for Random transitions.", "1 1000 1")]
+	int m_iWeight;
+
 	[Attribute("", UIWidgets.Object, "Weather changes in order of Start Seconds from the start of live play.")]
 	ref array<ref MS_MatchWeatherPeriod> m_aPeriods;
 
 	void MS_MatchWeatherTransition()
 	{
 		RegV("m_rStartingWeatherConfig");
+		RegV("m_iWeight");
 		RegV("m_aPeriods");
 	}
 

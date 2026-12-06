@@ -330,7 +330,7 @@ class MS_MatchupEntity : GenericEntity
 	[Attribute("", UIWidgets.Object, "Weighted presets for Random state. Drawn once when this matchup is selected and held through warm-up and play.", category: "Mil Slop/Matchup/Weather")]
 	protected ref array<ref MS_MatchWeatherCandidate> m_aWeatherCandidates;
 
-	[Attribute("", UIWidgets.Object, "Configure one schedule for Transitions. With Random transitions, each listed schedule has an equal chance per match.", category: "Mil Slop/Matchup/Weather")]
+	[Attribute("", UIWidgets.Object, "Configure one schedule for Transitions. For Random transitions, the host draws one schedule per match by Weight.", category: "Mil Slop/Matchup/Weather")]
 	protected ref array<ref MS_MatchWeatherTransition> m_aWeatherTransitions;
 
 	[Attribute("-1", UIWidgets.EditBox, "Wind FROM compass degrees: 0 North, 90 East, 180 South, 270 West, held for the whole round. An explicit direction overrides the global direction even when weather is Inherit. -1 inherits the global direction with Inherit weather, otherwise takes the weather config's direction at round start. Wind speed remains weather-driven.", "-1 359 1", category: "Mil Slop/Matchup/Weather")]

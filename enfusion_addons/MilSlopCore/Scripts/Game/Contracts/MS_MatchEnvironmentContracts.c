@@ -252,7 +252,7 @@ class MS_MatchWeatherSpec : JsonApiStruct
 
 	string m_sStateId;
 
-	[Attribute("", UIWidgets.Object, "Configure one schedule for Transitions. With Random transitions, each listed schedule has an equal chance per match.", category: "Mil Slop/Match Environment")]
+	[Attribute("", UIWidgets.Object, "Configure one schedule for Transitions. For Random transitions, the host draws one schedule per match by Weight.", category: "Mil Slop/Match Environment")]
 	ref array<ref MS_MatchWeatherTransition> m_aWeatherTransitions;
 
 	[Attribute("", UIWidgets.Object, "Weighted presets drawn once per match for Random state.", category: "Mil Slop/Match Environment")]
@@ -374,6 +374,11 @@ class MS_MatchWeatherSpec : JsonApiStruct
 				if (!transition.IsValid(matchSeconds, rejectionReason))
 				{
 					rejectionReason = string.Format("weather schedule %1: %2", index + 1, rejectionReason);
+					return false;
+				}
+				if (m_eBehavior == MS_EMatchWeatherBehavior.RANDOM_TRANSITIONS && (transition.m_iWeight < 1 || transition.m_iWeight > 1000))
+				{
+					rejectionReason = string.Format("weather schedule %1: weight must be from 1 to 1000", index + 1);
 					return false;
 				}
 			}
@@ -692,6 +697,21 @@ class MS_MatchEnvironmentRandomSource
 		if (totalWeight <= 1) return 0;
 		return Math.RandomInt(0, totalWeight);
 	}
+
+	int DrawWeightedIndex(array<int> weights)
+	{
+		int totalWeight;
+		foreach (int weight : weights)
+			totalWeight += weight;
+		int draw = NextWeightDraw(totalWeight);
+		if (draw < 0) return -1;
+		foreach (int index, int weight : weights)
+		{
+			if (draw < weight) return index;
+			draw -= weight;
+		}
+		return -1;
+	}
 }
 
 class MS_MatchEnvironmentResolver
@@ -988,13 +1008,17 @@ class MS_MatchEnvironmentResolver
 
 		MS_MatchEnvironmentRandomSource random = randomSource;
 		if (!random) random = new MS_MatchEnvironmentRandomSource();
+		array<int> weights = {};
+		int index;
 		if (effective.UsesTransitions())
 		{
-			int index;
-			int count = effective.m_aWeatherTransitions.Count();
-			if (count > 1)
-				index = random.NextWeightDraw(count);
-			if (index < 0 || index >= count)
+			if (effective.m_aWeatherTransitions.Count() > 1)
+			{
+				foreach (MS_MatchWeatherTransition schedule : effective.m_aWeatherTransitions)
+					weights.Insert(schedule.m_iWeight);
+				index = random.DrawWeightedIndex(weights);
+			}
+			if (index < 0)
 			{
 				rejectionReason = "random weather draw is outside the transition schedules";
 				return false;
@@ -1007,21 +1031,18 @@ class MS_MatchEnvironmentResolver
 			return true;
 		}
 
-		int totalWeight;
 		foreach (MS_MatchWeatherCandidate candidate : effective.m_aCandidates)
-			totalWeight += candidate.m_iWeight;
-		int draw = random.NextWeightDraw(totalWeight);
-		foreach (MS_MatchWeatherCandidate choice : effective.m_aCandidates)
+			weights.Insert(candidate.m_iWeight);
+		index = random.DrawWeightedIndex(weights);
+		if (index < 0)
 		{
-			draw -= choice.m_iWeight;
-			if (draw >= 0) continue;
-			resolved = MS_ResolvedMatchWeather.Create(level, MS_EMatchWeatherBehavior.RANDOM_STATE,
-				MS_MatchWeatherPresets.StateId(choice.m_rConfig));
-			resolved.SetWindDirection(windDirection);
-			return true;
+			rejectionReason = "random weather draw is outside the candidate weights";
+			return false;
 		}
-		rejectionReason = "random weather draw is outside the candidate weights";
-		return false;
+		resolved = MS_ResolvedMatchWeather.Create(level, MS_EMatchWeatherBehavior.RANDOM_STATE,
+			MS_MatchWeatherPresets.StateId(effective.m_aCandidates[index].m_rConfig));
+		resolved.SetWindDirection(windDirection);
+		return true;
 	}
 
 	static bool IsClockTimeValid(int hour, int minute)

@@ -472,7 +472,8 @@ weather choice inherits independently from its clock and sea choices.
 
 Under **Weather Transitions**, configure one schedule for **Transitions**.
 For **Random Transitions**, configure one or more schedules in the same list.
-The host draws one with equal odds when it selects the matchup. Each schedule's
+The host draws one when it selects the matchup, using each schedule's **Weight**
+(1 to 1000, default 1). Each schedule's
 **Starting Weather Config** holds from warm-up until its first period starts.
 List periods by increasing **Start Seconds**, measured from the start of live
 play. Each period reaches its **Config** over **Transition Seconds**
