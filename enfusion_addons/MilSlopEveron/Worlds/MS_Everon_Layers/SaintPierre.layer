@@ -2,7 +2,7 @@ MS_ArenaEntityClosed SaintPierre {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{AE29786D811B0FBF}Prefabs/Generated/MilSlopEveron/Arenas/SaintPierre/SaintPierre_Content.EFD70A0B00AA620B.et"
+   m_rSnapshot "{7FE0C985E55DA673}Prefabs/Generated/MilSlopEveron/Arenas/SaintPierre/SaintPierre_Content.6820201678F37816.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/SaintPierre"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -67,7 +67,7 @@ MS_ArenaEntityClosed SaintPierre {
     Vehicle Cessna172DeckTakeoff1 : "{2515652C2DD4146C}Prefabs/Vehicles/Cessna172/MS_Cessna172DeckTakeoff.et" {
      components {
       MS_CessnaDeckTakeoffComponent "{90E3B33E5CF6B458}" {
-       m_fStartTime 140
+       m_fStartTime 135
        m_fStopTime 333
        m_fRotateSpeed 60
        m_fClimbPitch 18

@@ -21,7 +21,7 @@ Vehicle : "{330A768644814E71}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaid
      m_bStartEngineOnSpawn 1
      m_aEvents {
       CBM_LowerAnchorRule "{6AB6AE77500DA934}" {
-       m_fStartTime 150
+       m_fStartTime 145
        m_aAnchorIds {
         "stern_starboard" "stern_port" "bow_port" "bow_starboard"
        }
