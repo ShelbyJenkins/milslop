@@ -697,20 +697,25 @@ class MS_MatchEnvironmentRandomSource
 		if (totalWeight <= 1) return 0;
 		return Math.RandomInt(0, totalWeight);
 	}
+}
 
-	int DrawWeightedIndex(array<int> weights)
+class MS_WeightedWeatherDraw<Class T>
+{
+	static T Pick(array<ref T> choices, MS_MatchEnvironmentRandomSource randomSource)
 	{
 		int totalWeight;
-		foreach (int weight : weights)
-			totalWeight += weight;
-		int draw = NextWeightDraw(totalWeight);
-		if (draw < 0) return -1;
-		foreach (int index, int weight : weights)
+		foreach (T choice : choices)
+			totalWeight += choice.m_iWeight;
+		MS_MatchEnvironmentRandomSource random = randomSource;
+		if (!random) random = new MS_MatchEnvironmentRandomSource();
+		int draw = random.NextWeightDraw(totalWeight);
+		if (draw < 0) return null;
+		foreach (T choice : choices)
 		{
-			if (draw < weight) return index;
-			draw -= weight;
+			if (draw < choice.m_iWeight) return choice;
+			draw -= choice.m_iWeight;
 		}
-		return -1;
+		return null;
 	}
 }
 
@@ -1006,41 +1011,28 @@ class MS_MatchEnvironmentResolver
 			return true;
 		}
 
-		MS_MatchEnvironmentRandomSource random = randomSource;
-		if (!random) random = new MS_MatchEnvironmentRandomSource();
-		array<int> weights = {};
-		int index;
+		ResourceName config;
+		MS_MatchWeatherTransition transition;
 		if (effective.UsesTransitions())
 		{
-			if (effective.m_aWeatherTransitions.Count() > 1)
-			{
-				foreach (MS_MatchWeatherTransition schedule : effective.m_aWeatherTransitions)
-					weights.Insert(schedule.m_iWeight);
-				index = random.DrawWeightedIndex(weights);
-			}
-			if (index < 0)
-			{
-				rejectionReason = "random weather draw is outside the transition schedules";
-				return false;
-			}
-			MS_MatchWeatherTransition transition = effective.m_aWeatherTransitions[index];
-			resolved = MS_ResolvedMatchWeather.Create(level, effective.m_eBehavior,
-				MS_MatchWeatherPresets.StateId(transition.m_rStartingWeatherConfig));
-			resolved.CopyPeriods(transition.m_aPeriods);
-			resolved.SetWindDirection(windDirection);
-			return true;
+			if (effective.m_aWeatherTransitions.Count() == 1)
+				transition = effective.m_aWeatherTransitions[0];
+			else
+				transition = MS_WeightedWeatherDraw<MS_MatchWeatherTransition>.Pick(effective.m_aWeatherTransitions, randomSource);
+			if (transition) config = transition.m_rStartingWeatherConfig;
 		}
-
-		foreach (MS_MatchWeatherCandidate candidate : effective.m_aCandidates)
-			weights.Insert(candidate.m_iWeight);
-		index = random.DrawWeightedIndex(weights);
-		if (index < 0)
+		else
 		{
-			rejectionReason = "random weather draw is outside the candidate weights";
+			MS_MatchWeatherCandidate candidate = MS_WeightedWeatherDraw<MS_MatchWeatherCandidate>.Pick(effective.m_aCandidates, randomSource);
+			if (candidate) config = candidate.m_rConfig;
+		}
+		if (config.IsEmpty())
+		{
+			rejectionReason = "random weather draw is outside the configured weights";
 			return false;
 		}
-		resolved = MS_ResolvedMatchWeather.Create(level, MS_EMatchWeatherBehavior.RANDOM_STATE,
-			MS_MatchWeatherPresets.StateId(effective.m_aCandidates[index].m_rConfig));
+		resolved = MS_ResolvedMatchWeather.Create(level, effective.m_eBehavior, MS_MatchWeatherPresets.StateId(config));
+		if (transition) resolved.CopyPeriods(transition.m_aPeriods);
 		resolved.SetWindDirection(windDirection);
 		return true;
 	}
