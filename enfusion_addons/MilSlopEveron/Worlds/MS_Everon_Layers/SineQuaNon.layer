@@ -3364,7 +3364,7 @@ MS_ArenaEntityStraight SineQuaNon {
         }
         m_vSpawnFacingDirection -0.180608 0 -0.983555
         m_iPriority 10
-        m_fPreferredThreatDistance 3
+        m_fPreferredThreatDistance 200
        }
        SpawnTier2 {
         Points {
@@ -3386,7 +3386,7 @@ MS_ArenaEntityStraight SineQuaNon {
         }
         m_vSpawnFacingDirection -0.180608 0 -0.983555
         m_iPriority 9
-        m_fPreferredThreatDistance 25
+        m_fPreferredThreatDistance 200
         m_fMinimumForest 0.5
         m_fMinimumCity 0.5
         m_bMatchAnySoundMapFilter 1
@@ -3411,7 +3411,7 @@ MS_ArenaEntityStraight SineQuaNon {
         }
         m_vSpawnFacingDirection -0.180608 0 -0.983555
         m_iPriority 8
-        m_fPreferredThreatDistance 25
+        m_fPreferredThreatDistance 200
         m_fMinimumForest 0.5
         m_fMinimumCity 0.5
         m_bMatchAnySoundMapFilter 1
@@ -3433,7 +3433,7 @@ MS_ArenaEntityStraight SineQuaNon {
         }
         m_vSpawnFacingDirection -0.180608 0 -0.983555
         m_iPriority 7
-        m_fPreferredThreatDistance 25
+        m_fPreferredThreatDistance 200
         m_fMinimumForest 0.5
         m_fMinimumCity 0.5
         m_bMatchAnySoundMapFilter 1
@@ -3458,7 +3458,7 @@ MS_ArenaEntityStraight SineQuaNon {
         }
         m_vSpawnFacingDirection -0.180608 0 -0.983555
         m_iPriority 6
-        m_fPreferredThreatDistance 25
+        m_fPreferredThreatDistance 200
         m_fMinimumForest 0.5
         m_fMinimumCity 0.5
         m_bMatchAnySoundMapFilter 1
@@ -3489,7 +3489,7 @@ MS_ArenaEntityStraight SineQuaNon {
         }
         m_vSpawnFacingDirection -0.180608 0 -0.983555
         m_iPriority 5
-        m_fPreferredThreatDistance 25
+        m_fPreferredThreatDistance 200
         m_fMinimumForest 0.5
         m_fMinimumCity 0.5
         m_bMatchAnySoundMapFilter 1
@@ -3511,7 +3511,7 @@ MS_ArenaEntityStraight SineQuaNon {
         }
         m_vSpawnFacingDirection -0.180608 0 -0.983555
         m_iPriority 4
-        m_fPreferredThreatDistance 25
+        m_fPreferredThreatDistance 200
         m_fMinimumForest 0.5
         m_fMinimumCity 0.5
         m_bMatchAnySoundMapFilter 1
@@ -3545,7 +3545,7 @@ MS_ArenaEntityStraight SineQuaNon {
         }
         m_vSpawnFacingDirection -0.180608 0 -0.983555
         m_iPriority 3
-        m_fPreferredThreatDistance 25
+        m_fPreferredThreatDistance 200
         m_fMinimumForest 0.5
         m_fMinimumCity 0.5
         m_bMatchAnySoundMapFilter 1
