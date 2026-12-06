@@ -94,3 +94,32 @@ modded class SCR_EditableCharacterComponent
 		super.OnParentEntityChanged(parentEntity, parentEntityPrev, changedByUser);
 	}
 }
+
+modded class SCR_InteractionHandlerComponent
+{
+	protected IEntity m_MS_LastSeatedVehicle;
+	protected bool m_bMS_AdelaideCargo;
+
+	override protected void HandleOverride(notnull ChimeraCharacter character)
+	{
+		super.HandleOverride(character);
+		if (GetManualCollectionOverride() || m_aCollectedNearbyEntities.IsEmpty()) return;
+
+		// HandleVehicle puts the hull first, including when the occupied seat belongs to a turret.
+		IEntity vehicle = m_aCollectedNearbyEntities[0];
+		if (!vehicle || !character.IsInVehicle()) return;
+		if (vehicle != m_MS_LastSeatedVehicle)
+		{
+			m_MS_LastSeatedVehicle = vehicle;
+			EntityPrefabData data = vehicle.GetPrefabData();
+			IEntitySource parent;
+			if (data && data.GetPrefab()) parent = IEntitySource.Cast(data.GetPrefab().GetParent());
+			m_bMS_AdelaideCargo = SCR_BaseContainerTools.FindComponentSource(parent, MS_AdelaideLoadoutComponent) != null;
+		}
+		if (!m_bMS_AdelaideCargo) return;
+
+		// The normal interaction query misses vehicles spawned inside the ship even after release.
+		m_aCollectedEntities.Copy(m_aCollectedNearbyEntities);
+		SetManualCollectionOverride(true);
+	}
+}
