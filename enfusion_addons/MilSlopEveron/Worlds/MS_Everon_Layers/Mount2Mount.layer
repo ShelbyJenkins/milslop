@@ -2901,11 +2901,15 @@ MS_ArenaEntityClosed Mount2Mount {
    m_bOverrideTimeScale 1
    m_fTimeScale 10
    m_eWeatherOverride TRANSITIONS
-   m_rWeatherConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
-   m_aWeatherPeriods {
-    MS_MatchWeatherPeriod "{6ACF51F128524AFA}" {
-     m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
-     m_iTransitionSeconds 999
+   m_aWeatherTransitions {
+    MS_MatchWeatherTransition "{400FDB0067214DAE}" {
+     m_rStartingWeatherConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6ACF51F128524AFA}" {
+       m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+       m_iTransitionSeconds 999
+      }
+     }
     }
    }
    m_eSpawnCamera "Third Person"

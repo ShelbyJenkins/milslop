@@ -296,11 +296,15 @@ MS_ArenaEntityClosed SaintPierre {
    m_bOverrideTimeScale 1
    m_fTimeScale 6
    m_eWeatherOverride TRANSITIONS
-   m_rWeatherConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
    m_iWeatherWindDirection 135
-   m_aWeatherPeriods {
-    MS_MatchWeatherPeriod "{6AB271871B8E987E}" {
-     m_iTransitionSeconds 301
+   m_aWeatherTransitions {
+    MS_MatchWeatherTransition "{7EC04B43EC0B430F}" {
+     m_rStartingWeatherConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6AB271871B8E987E}" {
+       m_iTransitionSeconds 301
+      }
+     }
     }
    }
    m_Sea MS_MatchSeaSpec "{0F0E9E344867429D}" {

@@ -100,7 +100,7 @@ modded class SCR_JumpOutAction
 }
 
 //! Native animated boarding rejects carried vehicles at ship speed. Keep the normal UI checks,
-//! then enter immediately when the character is already standing on the supporting deck.
+//! then enter immediately from the deck or from the parked vehicle's hull.
 modded class SCR_GetInUserAction
 {
 	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
@@ -110,10 +110,12 @@ modded class SCR_GetInUserAction
 		if (deck && character && GetCompartmentSlot() && CanBePerformed(character))
 		{
 			CharacterAnimationComponent animation = character.GetAnimationComponent();
-			IEntity linked;
-			if (animation) linked = animation.GetLinkedEntity();
+			IEntity support;
+			if (animation && animation.PhysicsIsLinked()) support = animation.GetLinkedEntity();
+			if (support) support = support.GetRootParent();
+			bool standingOnVehicle = support == pOwnerEntity.GetRootParent() && !character.IsInVehicle();
 			SCR_CharacterControllerComponent controller = SCR_CharacterControllerComponent.Cast(character.GetCharacterController());
-			if (animation && animation.PhysicsIsLinked() && linked && linked.GetRootParent() == deck.GetOwner() && controller && !controller.IsLoitering())
+			if ((support == deck.GetOwner() || standingOnVehicle) && controller && !controller.IsLoitering())
 			{
 				SCR_CompartmentAccessComponent access = SCR_CompartmentAccessComponent.Cast(character.GetCompartmentAccessComponent());
 				vector local = deck.GetOwner().CoordToLocal(character.GetOrigin());

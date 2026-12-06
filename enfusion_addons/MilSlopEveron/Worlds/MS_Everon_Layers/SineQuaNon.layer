@@ -3319,15 +3319,8 @@ MS_ArenaEntityStraight SineQuaNon {
    m_iTimeDay 14
    m_bOverrideTimeScale 1
    m_fTimeScale 10
-   m_eWeatherOverride TRANSITIONS
-   m_rWeatherConfig "{6A1E9596236C4C38}Configs/Weather/MS_OvercastSnow.conf"
+   m_eWeatherOverride FIXED_STATE
    m_iWeatherWindDirection 45
-   m_aWeatherPeriods {
-    MS_MatchWeatherPeriod "{6B0B5786B27B1E0D}" {
-     m_iStartSeconds 120
-     m_iTransitionSeconds 640
-    }
-   }
    m_eWinnerScope INDIVIDUALS
    m_iLastContenders 0
    m_bAllowRespawns 1

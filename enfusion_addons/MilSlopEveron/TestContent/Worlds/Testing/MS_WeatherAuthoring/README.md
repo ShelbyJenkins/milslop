@@ -38,8 +38,10 @@ its extent when editing this world. Cloud materials and weather preset sizes
 remain vanilla.
 
 Select **WeatherAuthoring** and its **Mil Slop Weather Authoring Component** in
-Workbench. Its **Weather** object offers Fixed state for a single config or
-Transitions for a live timeline. **Hour** and **Time Scale** control lighting;
+Workbench. **Fixed state** uses **Fixed Weather Config**. Under **Weather Transitions**,
+give each schedule a **Starting Weather Config** and its periods. **Transitions** plays
+one schedule. **Random Transitions** draws one with equal odds each time the preview begins.
+**Hour** and **Time Scale** control lighting;
 zero time scale freezes the sun while weather keeps advancing. **Warmup
 Seconds**, **Match Seconds**, and **Repeat** control the preview sequence.
 Stop and replay to restart after editing. The prefab's 570-second transition example

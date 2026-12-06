@@ -29,7 +29,8 @@ enum MS_EMatchWeatherBehavior
 	AUTOMATIC_WEATHER = 2,
 	FIXED_STATE = 3,
 	RANDOM_STATE = 4,
-	TRANSITIONS = 5
+	TRANSITIONS = 5,
+	RANDOM_TRANSITIONS = 6
 }
 
 // Which configurator level produced an applied value. NONE means no level
@@ -246,21 +247,21 @@ class MS_MatchWeatherSpec : JsonApiStruct
 	[Attribute("0", UIWidgets.ComboBox, "How this level selects the match weather.", "", ParamEnumArray.FromEnum(MS_EMatchWeatherBehavior), category: "Mil Slop/Match Environment")]
 	MS_EMatchWeatherBehavior m_eBehavior;
 
-	[Attribute("{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf", UIWidgets.ResourceNamePicker, "Weather for Fixed state. In Transitions, this weather holds from warm-up until the first period starts.", "conf", category: "Mil Slop/Match Environment")]
-	ResourceName m_rConfig;
+	[Attribute("{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf", UIWidgets.ResourceNamePicker, "Weather held through warm-up and play for Fixed state.", "conf class=WeatherVariant", category: "Mil Slop/Match Environment")]
+	ResourceName m_rFixedWeatherConfig;
 
 	string m_sStateId;
 
-	[Attribute("", UIWidgets.Object, "List weather changes by increasing Start Seconds. Each target holds until the next change or match end.", category: "Mil Slop/Match Environment")]
-	ref array<ref MS_MatchWeatherPeriod> m_aPeriods;
+	[Attribute("", UIWidgets.Object, "Configure one schedule for Transitions. With Random transitions, each listed schedule has an equal chance per match.", category: "Mil Slop/Match Environment")]
+	ref array<ref MS_MatchWeatherTransition> m_aWeatherTransitions;
 
 	[Attribute("", UIWidgets.Object, "Weighted presets drawn once per match for Random state.", category: "Mil Slop/Match Environment")]
 	ref array<ref MS_MatchWeatherCandidate> m_aCandidates;
 
 	string GetStateId()
 	{
-		if (!m_rConfig.IsEmpty())
-			return MS_MatchWeatherPresets.StateId(m_rConfig);
+		if (!m_rFixedWeatherConfig.IsEmpty())
+			return MS_MatchWeatherPresets.StateId(m_rFixedWeatherConfig);
 		return m_sStateId;
 	}
 
@@ -270,8 +271,8 @@ class MS_MatchWeatherSpec : JsonApiStruct
 	void MS_MatchWeatherSpec()
 	{
 		RegV("m_iWindDirection");
-		RegV("m_rConfig");
-		RegV("m_aPeriods");
+		RegV("m_rFixedWeatherConfig");
+		RegV("m_aWeatherTransitions");
 		RegV("m_aCandidates");
 		RegV("m_eBehavior");
 		RegV("m_sStateId");
@@ -306,7 +307,7 @@ class MS_MatchWeatherSpec : JsonApiStruct
 		MS_MatchWeatherSpec spec = new MS_MatchWeatherSpec();
 		spec.m_iWindDirection = -1;
 		spec.m_eBehavior = MS_EMatchWeatherBehavior.FIXED_STATE;
-		spec.m_rConfig = "";
+		spec.m_rFixedWeatherConfig = "";
 		spec.m_sStateId = stateId;
 		return spec;
 	}
@@ -325,7 +326,12 @@ class MS_MatchWeatherSpec : JsonApiStruct
 		return m_eBehavior == MS_EMatchWeatherBehavior.INHERIT_LOWER_LEVEL;
 	}
 
-	bool IsValid(out string rejectionReason)
+	bool UsesTransitions()
+	{
+		return m_eBehavior == MS_EMatchWeatherBehavior.TRANSITIONS || m_eBehavior == MS_EMatchWeatherBehavior.RANDOM_TRANSITIONS;
+	}
+
+	bool IsValid(out string rejectionReason, int matchSeconds = -1)
 	{
 		rejectionReason = "";
 		if (m_iWindDirection < -1 || m_iWindDirection > 359)
@@ -334,21 +340,44 @@ class MS_MatchWeatherSpec : JsonApiStruct
 			return false;
 		}
 		if (m_eBehavior < MS_EMatchWeatherBehavior.INHERIT_LOWER_LEVEL
-			|| m_eBehavior > MS_EMatchWeatherBehavior.TRANSITIONS)
+			|| m_eBehavior > MS_EMatchWeatherBehavior.RANDOM_TRANSITIONS)
 		{
 			rejectionReason = "match weather behavior is invalid";
 			return false;
 		}
 
-		if ((m_eBehavior == MS_EMatchWeatherBehavior.FIXED_STATE || m_eBehavior == MS_EMatchWeatherBehavior.TRANSITIONS)
-			&& GetStateId().IsEmpty())
+		if (m_eBehavior == MS_EMatchWeatherBehavior.FIXED_STATE && GetStateId().IsEmpty())
 		{
 			rejectionReason = "match fixed weather state is empty";
 			return false;
 		}
 
-		if (m_eBehavior == MS_EMatchWeatherBehavior.TRANSITIONS)
-			return MS_MatchWeatherPeriod.Validate(m_aPeriods, -1, rejectionReason);
+		if (UsesTransitions())
+		{
+			if (!m_aWeatherTransitions || m_aWeatherTransitions.IsEmpty())
+			{
+				rejectionReason = "weather transitions require at least one schedule";
+				return false;
+			}
+			if (m_eBehavior == MS_EMatchWeatherBehavior.TRANSITIONS && m_aWeatherTransitions.Count() != 1)
+			{
+				rejectionReason = "Transitions requires one schedule. Choose Random transitions for multiple schedules";
+				return false;
+			}
+			foreach (int index, MS_MatchWeatherTransition transition : m_aWeatherTransitions)
+			{
+				if (!transition)
+				{
+					rejectionReason = string.Format("weather schedule %1 is missing", index + 1);
+					return false;
+				}
+				if (!transition.IsValid(matchSeconds, rejectionReason))
+				{
+					rejectionReason = string.Format("weather schedule %1: %2", index + 1, rejectionReason);
+					return false;
+				}
+			}
+		}
 		if (m_eBehavior == MS_EMatchWeatherBehavior.RANDOM_STATE)
 		{
 			if (!m_aCandidates || m_aCandidates.IsEmpty())
@@ -546,7 +575,7 @@ class MS_ResolvedMatchWeather
 	protected ref array<ref MS_MatchWeatherPeriod> m_aPeriods;
 
 	array<ref MS_MatchWeatherPeriod> GetPeriods() { return m_aPeriods; }
-	bool RunsTransitions() { return m_eBehavior == MS_EMatchWeatherBehavior.TRANSITIONS; }
+	bool RunsTransitions() { return m_aPeriods != null; }
 	void CopyPeriods(array<ref MS_MatchWeatherPeriod> periods)
 	{
 		m_aPeriods = {};
@@ -566,12 +595,11 @@ class MS_ResolvedMatchWeather
 		return resolved;
 	}
 
-	// True when the match wants one named state held for its whole duration.
 	bool PinsState()
 	{
 		return (m_eBehavior == MS_EMatchWeatherBehavior.FIXED_STATE
 				|| m_eBehavior == MS_EMatchWeatherBehavior.RANDOM_STATE
-				|| m_eBehavior == MS_EMatchWeatherBehavior.TRANSITIONS)
+				|| RunsTransitions())
 			&& !m_sStateId.IsEmpty();
 	}
 
@@ -947,15 +975,34 @@ class MS_MatchEnvironmentResolver
 			return true;
 		}
 
-		if (effective.m_eBehavior == MS_EMatchWeatherBehavior.FIXED_STATE || effective.m_eBehavior == MS_EMatchWeatherBehavior.TRANSITIONS)
+		if (effective.m_eBehavior == MS_EMatchWeatherBehavior.FIXED_STATE)
 		{
 			resolved = MS_ResolvedMatchWeather.Create(
 				level,
 				effective.m_eBehavior,
 				effective.GetStateId()
 			);
-			if (effective.m_eBehavior == MS_EMatchWeatherBehavior.TRANSITIONS)
-				resolved.CopyPeriods(effective.m_aPeriods);
+			resolved.SetWindDirection(windDirection);
+			return true;
+		}
+
+		MS_MatchEnvironmentRandomSource random = randomSource;
+		if (!random) random = new MS_MatchEnvironmentRandomSource();
+		if (effective.UsesTransitions())
+		{
+			int index;
+			int count = effective.m_aWeatherTransitions.Count();
+			if (count > 1)
+				index = random.NextWeightDraw(count);
+			if (index < 0 || index >= count)
+			{
+				rejectionReason = "random weather draw is outside the transition schedules";
+				return false;
+			}
+			MS_MatchWeatherTransition transition = effective.m_aWeatherTransitions[index];
+			resolved = MS_ResolvedMatchWeather.Create(level, effective.m_eBehavior,
+				MS_MatchWeatherPresets.StateId(transition.m_rStartingWeatherConfig));
+			resolved.CopyPeriods(transition.m_aPeriods);
 			resolved.SetWindDirection(windDirection);
 			return true;
 		}
@@ -963,8 +1010,6 @@ class MS_MatchEnvironmentResolver
 		int totalWeight;
 		foreach (MS_MatchWeatherCandidate candidate : effective.m_aCandidates)
 			totalWeight += candidate.m_iWeight;
-		MS_MatchEnvironmentRandomSource random = randomSource;
-		if (!random) random = new MS_MatchEnvironmentRandomSource();
 		int draw = random.NextWeightDraw(totalWeight);
 		foreach (MS_MatchWeatherCandidate choice : effective.m_aCandidates)
 		{

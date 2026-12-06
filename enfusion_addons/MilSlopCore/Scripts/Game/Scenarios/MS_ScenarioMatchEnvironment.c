@@ -141,7 +141,7 @@ class MS_ScenarioMatchEnvironmentAuthoring
 		string stateId,
 		out MS_MatchWeatherSpec spec,
 		out string rejectionReason,
-		array<ref MS_MatchWeatherPeriod> periods = null,
+		array<ref MS_MatchWeatherTransition> transitions = null,
 		array<ref MS_MatchWeatherCandidate> candidates = null)
 	{
 		spec = null;
@@ -151,7 +151,7 @@ class MS_ScenarioMatchEnvironmentAuthoring
 			spec = MS_MatchWeatherSpec.CreateInherit();
 			return true;
 		}
-		if (weatherOverride == MS_EPlaylistWeatherOverride.FIXED_STATE || weatherOverride == MS_EPlaylistWeatherOverride.TRANSITIONS)
+		if (weatherOverride == MS_EPlaylistWeatherOverride.FIXED_STATE)
 		{
 			if (stateId.IsEmpty())
 			{
@@ -159,11 +159,16 @@ class MS_ScenarioMatchEnvironmentAuthoring
 				return false;
 			}
 			spec = MS_MatchWeatherSpec.CreateFixed(stateId);
-			if (weatherOverride == MS_EPlaylistWeatherOverride.TRANSITIONS)
-			{
-				spec.m_eBehavior = MS_EMatchWeatherBehavior.TRANSITIONS;
-				spec.m_aPeriods = periods;
-			}
+			return spec.IsValid(rejectionReason);
+		}
+		if (weatherOverride == MS_EPlaylistWeatherOverride.TRANSITIONS || weatherOverride == MS_EPlaylistWeatherOverride.RANDOM_TRANSITIONS)
+		{
+			spec = new MS_MatchWeatherSpec();
+			spec.m_iWindDirection = -1;
+			spec.m_eBehavior = MS_EMatchWeatherBehavior.TRANSITIONS;
+			if (weatherOverride == MS_EPlaylistWeatherOverride.RANDOM_TRANSITIONS)
+				spec.m_eBehavior = MS_EMatchWeatherBehavior.RANDOM_TRANSITIONS;
+			spec.m_aWeatherTransitions = transitions;
 			return spec.IsValid(rejectionReason);
 		}
 		if (weatherOverride == MS_EPlaylistWeatherOverride.RANDOM_STATE)
