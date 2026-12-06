@@ -1,0 +1,3 @@
+SCR_AIWaypoint : "{750A8D1695BD6998}Prefabs/AI/Waypoints/AIWaypoint_Move.et" {
+ m_fPriorityLevel 1000
+}

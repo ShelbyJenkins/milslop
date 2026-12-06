@@ -2,7 +2,7 @@ MS_ArenaEntityStraight SineQuaNon {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{C3500040BB89B3E3}Prefabs/Generated/MilSlopEveron/Arenas/SineQuaNon/SineQuaNon_Content.0E85A069D0AC9869.et"
+   m_rSnapshot "{06AEB1B32495FD0B}Prefabs/Generated/MilSlopEveron/Arenas/SineQuaNon/SineQuaNon_Content.7F5E8BDD418583DD.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/SineQuaNon"
   }
   RV_StraightWallConfigurationComponent "{A8A920017A514D42}" {
@@ -433,6 +433,28 @@ MS_ArenaEntityStraight SineQuaNon {
        m_fHandling 1.1
        m_fAssistedAhead 3
       }
+      SlotManagerComponent "{55BCE45E438E4CFF}" {
+       Slots {
+        EntitySlotInfo CBM_WetDock_PortOuter_01 {
+         Prefab "{094D7614FC5D4DC4}Prefabs/Vehicles/Boats/HMAS_Adelaide/Moorings/MS_Pils_PortOuter_01.et"
+        }
+        EntitySlotInfo CBM_WetDock_PortOuter_03 {
+         Prefab "{9C8C524D6DC94974}Prefabs/Vehicles/Boats/HMAS_Adelaide/Moorings/MS_Pils_PortOuter_03.et"
+        }
+        EntitySlotInfo CBM_WetDock_PortOuter_05 {
+         Prefab "{A50B2F0662954B48}Prefabs/Vehicles/Boats/HMAS_Adelaide/Moorings/MS_Pils_PortOuter_05.et"
+        }
+        EntitySlotInfo CBM_WetDock_PortInner_01 {
+         Prefab "{BCBEE8CA0342439A}Prefabs/Vehicles/Boats/HMAS_Adelaide/Moorings/MS_Pils_PortInner_01.et"
+        }
+        EntitySlotInfo CBM_WetDock_PortInner_03 {
+         Prefab "{3BD98E9AEA5D40AD}Prefabs/Vehicles/Boats/HMAS_Adelaide/Moorings/MS_Pils_PortInner_03.et"
+        }
+        EntitySlotInfo CBM_WetDock_PortInner_05 {
+         Prefab "{9C52C4E479E94BB5}Prefabs/Vehicles/Boats/HMAS_Adelaide/Moorings/MS_Pils_PortInner_05.et"
+        }
+       }
+      }
      }
      coords 113.018 -36.402 -1797.077
      angles 0 140.441 0
@@ -554,19 +576,23 @@ MS_ArenaEntityStraight SineQuaNon {
          m_bStartEngineOnSpawn 1
          m_aEvents {
           CBM_HornRule "{6AC37E4CC945875D}" {
-           m_fStartTime 480
+           m_fStartTime 450
            m_fDuration 15
           }
           CBM_HornRule "{6AC37E4CBCFF0312}" {
-           m_fStartTime 540
-           m_fDuration 15
-          }
-          CBM_HornRule "{6AC37E4CB4CE50C5}" {
            m_fStartTime 570
            m_fDuration 15
           }
+          CBM_HornRule "{6AC37E4CB4CE50C5}" {
+           m_fStartTime 630
+           m_fDuration 15
+          }
+          CBM_HornRule "{6B0C478445477A2E}" {
+           m_fStartTime 660
+           m_fDuration 15
+          }
          }
-         m_fDepartureTime 600
+         m_fDepartureTime 660
          m_fDefaultThrottlePercent 100
          m_bStopAtEnd 0
          m_fTurnRadius 1
@@ -576,7 +602,7 @@ MS_ArenaEntityStraight SineQuaNon {
        {
         $grp MP_RouteWaypointEntity : "{C9E2D830A7F1456B}Prefabs/Authoring/MotorPool/MP_RouteWaypoint.et" {
          SineQuaNon_Finish {
-          coords 1193.89 -0.862 1410.181
+          coords 1305.516 -0.862 1306.14
           angles 0 -47.013 0
           m_iOrder 90
           m_fThrottlePercent 100
@@ -588,7 +614,7 @@ MS_ArenaEntityStraight SineQuaNon {
           m_fThrottlePercent 100
          }
          {
-          coords 2053.68 -0.862 2323.7
+          coords 2231.501 -0.862 2006.896
           angles 0 -29.305 0
           m_iOrder 100
           m_fThrottlePercent 100
@@ -3237,7 +3263,7 @@ MS_ArenaEntityStraight SineQuaNon {
         m_eTransition LINEAR_RAMP
        }
       }
-      coords 0 0 1630.956
+      coords 0 0 1840.025
      }
     }
    }
@@ -3309,17 +3335,66 @@ MS_ArenaEntityStraight SineQuaNon {
    m_eActivation ENABLED
    m_iRotationOrder 4
    m_iWarmupAreaId 4
-   m_iTimeLimitSeconds 815
+   m_iTimeLimitSeconds 860
    m_eTimeOverride RANDOM_TIME
    m_sFixedTime "18:30"
-   m_sRandomEarliestStart "17:30"
-   m_sRandomLatestStart "20:00"
+   m_sRandomEarliestStart "18:15"
+   m_sRandomLatestStart "19:15"
    m_eDateOverride FIXED_DATE
    m_iTimeMonth 8
    m_iTimeDay 14
    m_bOverrideTimeScale 1
-   m_fTimeScale 10
-   m_eWeatherOverride FIXED_STATE
+   m_fTimeScale 7
+   m_eWeatherOverride RANDOM_TRANSITIONS
+   m_aWeatherTransitions {
+    MS_MatchWeatherTransition "{4A73551D0CE44A5F}" {
+     m_rStartingWeatherConfig "{C802CD24EBFD409C}Configs/Weather/MS_Blizzard.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0C478C318AE36C}" {
+       m_iTransitionSeconds 777
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B0C478C25441991}" {
+     m_rStartingWeatherConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+     m_iWeight 3
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0C478C1F8C6788}" {
+       m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+       m_iTransitionSeconds 777
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B0C478C0E45EA1A}" {
+     m_rStartingWeatherConfig "{5CB5FE49BDFE1C49}Configs/Weather/MS_OvercastWithLightRainAndFog.conf"
+     m_iWeight 2
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0C478C066AFBEE}" {
+       m_iTransitionSeconds 777
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B0C478C001E1710}" {
+     m_rStartingWeatherConfig "{244C47675482BC6E}Configs/Weather/MS_Thunderstorm.conf"
+     m_iWeight 2
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0C478CFBE13CD9}" {
+       m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+       m_iTransitionSeconds 777
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B0C478CF39DB9B7}" {
+     m_rStartingWeatherConfig "{216F4BEB17304212}Configs/Weather/MS_VanillaOvercast.conf"
+     m_iWeight 4
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0C478CEA9D37AE}" {
+       m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+       m_iTransitionSeconds 777
+      }
+     }
+    }
+   }
    m_iWeatherWindDirection 45
    m_eWinnerScope INDIVIDUALS
    m_iLastContenders 0
@@ -3524,8 +3599,14 @@ MS_ArenaEntityStraight SineQuaNon {
          ShapePoint "{E42D3871D6D94113}" {
           Position -347.955 -36.768 -1558.016
          }
-         ShapePoint "{6AC37E461D315A4F}" {
-          Position -189.911 -35.881 -1608.856
+         ShapePoint "{6B0C478B8FC8A50C}" {
+          Position -317.084 -36.534 -1617.679
+         }
+         ShapePoint "{6B0C478B9BB48293}" {
+          Position -231.658 -36.655 -1738.002
+         }
+         ShapePoint "{6B0C478B9D85379D}" {
+          Position -189.224 -37.602 -1701.66
          }
          ShapePoint "{6AC37E4618E71683}" {
           Position -156.503 -36.054 -1576.06

@@ -227,6 +227,7 @@ Vehicle : "{330A768644814E71}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaid
       Position 0 -12.62 -1.13
      }
     }
+    m_bModern 1
    }
    MS_Adelaide_Ladder_RhibStarboard {
     ID "67595CA4B2CED98D"
@@ -287,6 +288,7 @@ Vehicle : "{330A768644814E71}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaid
       Position 0 -12.42 -0.94
      }
     }
+    m_bModern 1
    }
    MS_Adelaide_Ladder_BowStarboard {
     ID "2A5E7EBEAD29848A"
@@ -313,6 +315,7 @@ Vehicle : "{330A768644814E71}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaid
       Position 0 -15.88 0
      }
     }
+    m_bModern 1
    }
   }
  }

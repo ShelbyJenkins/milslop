@@ -47,7 +47,7 @@ GenericEntity {
     }
    }
    additionalActions {
-    SCR_OpenStorageAction "{82D78E7A8ECF4EBA}" : "{E9B4646CB9AA14B4}Prefabs/Characters/Core/OpenStorageAction.conf" {
+    CBM_OpenToolboxAction "{82D78E7A8ECF4EBA}" : "{E9B4646CB9AA14B4}Prefabs/Characters/Core/OpenStorageAction.conf" {
     }
    }
   }
