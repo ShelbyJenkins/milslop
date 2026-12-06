@@ -11,34 +11,27 @@ class MS_ShipTurretArc
 	float m_fMinElevation;
 }
 
-[ComponentEditorProps(category: "GameScripted/Mil Slop/Everon", description: "Switches on the AutoTurretCore turrets mounted on this ship and sets each one's arc.")]
+[ComponentEditorProps(category: "GameScripted/Mil Slop/Everon", description: "Configures the ship's CIWS mounts.")]
 class MS_ShipWeaponsComponentClass : ScriptComponentClass
 {
 }
 
 class MS_ShipWeaponsComponent : ScriptComponent
 {
-	[Attribute("0", UIWidgets.CheckBox, "Switch on the auto turrets mounted on this ship. Switched off, they cost no frames.")]
+	[Attribute("0", UIWidgets.CheckBox, "Also engage the ship faction's enemies. Incoming rocket and missile defense is always active.")]
 	protected bool m_bWeaponsEnabled;
 
 	[Attribute(desc: "Arc of the turret in each slot. A turret without one turns all the way round.")]
 	protected ref array<ref MS_ShipTurretArc> m_aTurretArcs;
 
-	//! The ship carrying this turret, when that ship has its weapons switched on.
-	static MS_ShipWeaponsComponent FindEnabled(IEntity turret)
+	Faction GetEngagementFaction()
 	{
-		for (IEntity parent = turret.GetParent(); parent; parent = parent.GetParent())
-		{
-			MS_ShipWeaponsComponent weapons = MS_ShipWeaponsComponent.Cast(parent.FindComponent(MS_ShipWeaponsComponent));
-			if (weapons)
-			{
-				if (weapons.m_bWeaponsEnabled)
-					return weapons;
+		if (!m_bWeaponsEnabled)
+			return null;
 
-				return null;
-			}
-		}
-
+		FactionAffiliationComponent affiliation = FactionAffiliationComponent.Cast(GetOwner().FindComponent(FactionAffiliationComponent));
+		if (affiliation)
+			return affiliation.GetDefaultAffiliatedFaction();
 		return null;
 	}
 
