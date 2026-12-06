@@ -146,18 +146,23 @@ class RV_WallContact : RV_WallWake
 		return m_bEnabled && m_Generation && m_Generation.Layout && m_Settings;
 	}
 
-	bool CanConfirmShove(IEntity subject)
+	bool CanConfirmShove(IEntity subject, WorldTimestamp at, float age)
 	{
-		if (!Enabled() || !m_Motion || !subject.GetPhysics()) return false;
-		float speed = m_Motion.GetStraightWallSpeed();
-		if (speed <= 0 || !SampleSubject(subject) || m_Sample.OriginDistance < 0) return false;
-		// The owner's shove and its next replicated pose can arrive in either order.
-		float travel = (speed + subject.GetPhysics().GetVelocity().Length()) * 0.25;
-		float reach = Math.Min(m_Field.LiftoffDistance, m_Field.ContactDistance + travel);
+		vector travel;
+		if (!Enabled() || !m_Motion || !subject.GetPhysics() || !m_Motion.GetTravelSinceShove(at, travel)) return false;
+		vector centre;
+		float extent = RV_WallLift.Extent(subject, m_Inward, centre);
+		float distance = vector.Dot(centre - (m_Line - travel), m_Inward);
+		// Replication can show either the approach or flight pose when the report arrives.
+		vector displacement = subject.GetPhysics().GetVelocity() * (Math.Max(0, age) + 0.25);
+		float projected = vector.Dot(displacement, m_Inward);
+		float margin = m_RosterWallSpeed * 0.05;
 		vector minimum, maximum;
 		subject.GetWorldBounds(minimum, maximum);
-		return m_Sample.CentreDistance - m_Sample.Extent <= reach
-			&& minimum[1] <= m_Generation.Layout.WallTopY && maximum[1] >= m_Generation.Layout.BottomY;
+		return Math.Min(distance, distance - projected) <= m_Field.ContactDistance + extent + margin
+			&& Math.Max(distance, distance - projected) >= -extent - margin
+			&& minimum[1] - Math.Max(0, displacement[1]) <= m_Generation.Layout.WallTopY
+			&& maximum[1] - Math.Min(0, displacement[1]) >= m_Generation.Layout.BottomY;
 	}
 
 	// Signed distance inward from the outer centreline, positive inside, with

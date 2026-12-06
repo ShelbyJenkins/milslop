@@ -203,9 +203,11 @@ class RV_StraightWallPlayerLiftExperimentComponent : RV_StraightWallExperimentCo
 
 	protected void Report(string eventName)
 	{
+		Physics physics = m_Player.GetPhysics();
+		if (!physics) return;
 		CharacterControllerComponent controller = m_Player.GetCharacterController();
 		BaseWeaponComponent weapon = controller.GetWeaponManagerComponent().GetCurrentWeapon();
-		PrintFormat("RV_PLAYER_LIFT event=%1 phase=%2 position=%3 velocity=%4 height=%5 falling=%6 ragdoll=%7 sameWeapon=%8", eventName, m_sPhase, m_Player.GetOrigin(), m_Player.GetPhysics().GetVelocity(), m_Player.GetOrigin()[1] - m_fRestY, controller.IsFalling(), m_bRagdolled, weapon && weapon == m_InitialWeapon);
+		PrintFormat("RV_PLAYER_LIFT event=%1 phase=%2 position=%3 velocity=%4 height=%5 falling=%6 ragdoll=%7 sameWeapon=%8", eventName, m_sPhase, m_Player.GetOrigin(), physics.GetVelocity(), m_Player.GetOrigin()[1] - m_fRestY, controller.IsFalling(), m_bRagdolled, weapon && weapon == m_InitialWeapon);
 		int ammo = -1;
 		array<IEntity> heldWeapons = {};
 		controller.GetWeaponManagerComponent().GetWeaponsList(heldWeapons);

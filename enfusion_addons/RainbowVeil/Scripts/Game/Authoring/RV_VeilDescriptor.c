@@ -136,7 +136,7 @@ class RV_CompiledVeilDescriptor
 	}
 
 	// How far the Movement Path carries the wall from start to finish.
-	protected vector GetTravelOffset()
+	vector GetTravelOffset()
 	{
 		if (!m_StraightTravel)
 			return vector.Zero;
