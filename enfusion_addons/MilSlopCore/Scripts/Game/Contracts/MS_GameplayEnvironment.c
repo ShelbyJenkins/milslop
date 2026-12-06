@@ -2,6 +2,7 @@
 // runs its gameplay effects with the live match; no mode calls it.
 class MS_GameplayEnvironment
 {
+	void BeginWarmup(MS_MatchContext context, int warmupSeconds) {}
 	bool Prepare(MS_MatchContext context, out string failureReason) { failureReason = ""; return true; }
 	bool Start(MS_MatchContext context, out string failureReason) { failureReason = ""; return true; }
 	bool Check(out string failureReason) { failureReason = ""; return true; }

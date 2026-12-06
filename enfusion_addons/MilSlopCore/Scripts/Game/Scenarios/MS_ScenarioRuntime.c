@@ -12,11 +12,8 @@ class MS_ScenarioArenaBinding : MS_ArenaBinding
 	protected ref map<int, ref MS_ArenaContentDefinition> m_WarmupContent;
 	protected ref MS_ArenaContentBuild m_WarmupBuild;
 	protected ref MS_MatchContext m_ActivatingContext;
-	protected bool m_bEnvironmentApplied;
-	protected MS_MatchupEntity m_ActiveMatchup;
+	protected MS_MatchupEntity m_ActivatingMatchup;
 	protected ref MS_RiverCurrentOverrides m_RiverCurrents = new MS_RiverCurrentOverrides();
-	protected ref MS_ScenarioMatchEnvironment m_MatchEnvironment =
-		new MS_ScenarioMatchEnvironment();
 
 	void MS_ScenarioArenaBinding(string worldId, string arenaId, MS_ArenaContentDefinition content = null,
 		map<int, ref MS_ArenaContentDefinition> warmupContent = null)
@@ -117,10 +114,9 @@ class MS_ScenarioArenaBinding : MS_ArenaBinding
 
 		m_sActiveArenaId = context.m_sArenaId;
 		m_ActivatingContext = context;
-		m_ActiveMatchup = matchup.m_Matchup;
+		m_ActivatingMatchup = matchup.m_Matchup;
 		SetLoadoutTeams(matchup.m_aTeams);
 		context.m_GameplayEnvironment = new MS_ScenarioGameplayEnvironment();
-		m_bEnvironmentApplied = false;
 		bool buildWarmup = true;
 #ifdef WORKBENCH
 		MS_WorkbenchPlayRequest request = MS_WorkbenchPlayRequest.Get();
@@ -153,26 +149,19 @@ class MS_ScenarioArenaBinding : MS_ArenaBinding
 			failureReason = "scenario arena content build was not started";
 			return MS_EOperationStatus.FAILED;
 		}
-		MS_EOperationStatus status = MS_EOperationStatus.SUCCEEDED;
-		if (m_WarmupBuild) status = m_WarmupBuild.Poll(failureReason);
-		if (status != MS_EOperationStatus.SUCCEEDED)
-			return status;
-		if (!m_bEnvironmentApplied && m_ActivatingContext)
+		if (m_WarmupBuild)
 		{
-			// Warmup sees the selected environment; arena props are built later.
-			string reason;
-			if (!m_RiverCurrents.Apply(m_ActiveMatchup, reason))
-				PrintFormat("MS_RIVER event=apply_skipped generation=%1 reason=%2", m_ActivatingContext.m_iGeneration, reason, level: LogLevel.WARNING);
-			m_MatchEnvironment.ApplyForMatch(m_ActivatingContext, reason);
-			MS_ScenarioSeaComponent sea = MS_ScenarioSeaComponent.Resolve(reason);
-			if (!sea || !sea.Apply(m_ActivatingContext, reason))
-				PrintFormat("MS_SEA event=apply_skipped generation=%1 reason=%2", m_ActivatingContext.m_iGeneration, reason, level: LogLevel.WARNING);
-			MS_ScenarioWeatherComponent weather = MS_ScenarioWeatherComponent.Resolve(reason);
-			if (!weather || !weather.Apply(m_ActivatingContext, reason))
-				PrintFormat("MS_WEATHER event=apply_skipped generation=%1 reason=%2", m_ActivatingContext.m_iGeneration, reason, level: LogLevel.WARNING);
-			m_bEnvironmentApplied = true;
+			MS_EOperationStatus status = m_WarmupBuild.Poll(failureReason);
+			if (status != MS_EOperationStatus.SUCCEEDED) return status;
 		}
-		return status;
+		if (m_ActivatingMatchup)
+		{
+			string reason;
+			if (!m_RiverCurrents.Apply(m_ActivatingMatchup, reason))
+				PrintFormat("MS_RIVER event=apply_skipped generation=%1 reason=%2", m_ActivatingContext.m_iGeneration, reason, level: LogLevel.WARNING);
+			m_ActivatingMatchup = null;
+		}
+		return MS_EOperationStatus.SUCCEEDED;
 	}
 
 	override MS_EOperationStatus BeginCombatConstruction(out string failureReason)
@@ -267,7 +256,7 @@ class MS_ScenarioArenaBinding : MS_ArenaBinding
 	protected void CancelContentBuild()
 	{
 		m_RiverCurrents.Reset();
-		m_ActiveMatchup = null;
+		m_ActivatingMatchup = null;
 		SetLoadoutTeams(null);
 		IEntity featureOwner = RV_RuntimeComponent.ResolveFeatureOwner(GetGame().GetGameMode());
 		RV_BoundaryCurtainComponent curtain;

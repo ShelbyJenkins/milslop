@@ -91,10 +91,7 @@ class MS_ScenarioWorldRootEntity : MS_WorldRootEntity
 		return config;
 	}
 
-	// World-wide time-of-day default. Every selected match resolves against it
-	// unless the chosen playlist entry authors its own override; the resolved
-	// value is applied when that match's arena activates.
-	[Attribute("1", UIWidgets.ComboBox, "Global time-of-day default applied to every match whose playlist entry inherits.", enums: {
+	[Attribute("1", UIWidgets.ComboBox, "Time of day when play begins. Warm-up begins earlier for fixed and random starts.", enums: {
 		ParamEnum("Continue current time", "1"),
 		ParamEnum("Fixed time", "2"),
 		ParamEnum("Random time", "3")

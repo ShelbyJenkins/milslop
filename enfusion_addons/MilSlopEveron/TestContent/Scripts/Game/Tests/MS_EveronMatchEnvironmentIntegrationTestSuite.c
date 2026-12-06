@@ -41,7 +41,8 @@ class MS_EveronTestMatchEnvironment : MS_ScenarioMatchEnvironment
 
 	override protected bool SetWorldTimeOfDay(
 		float hours24,
-		out string failureReason)
+		out string failureReason,
+		int warmupSeconds)
 	{
 		failureReason = "";
 		m_iTimeApplications++;

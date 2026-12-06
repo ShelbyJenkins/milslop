@@ -107,21 +107,24 @@ class MS_WarmupService : MS_WarmupLifecycle
 			// their colors can issue during warm-up, before any spawn needs one.
 			MS_BotIdentityConsumerComponent identity = MS_BotIdentityConsumerComponent.Cast(GetGame().GetGameMode().FindComponent(MS_BotIdentityConsumerComponent));
 			if (identity) identity.AcquireRoundBotColors();
-			if (m_bSkipWarmup)
+			int warmupSeconds;
+			if (!m_bSkipWarmup)
 			{
-				m_bStarted = true;
-				return MS_EOperationStatus.SUCCEEDED;
+				VDEP_ESpawnFailure failure;
+				if (!m_Placement.BeginWarmupScope(m_Context.m_iMatchSequence, failure) || !m_Zone.SetRuntimeAvailable(false))
+				{
+					reason = "could not activate shared warm-up placement";
+					return MS_EOperationStatus.FAILED;
+				}
+				warmupSeconds = m_Entry.m_Matchup.ResolveWarmupSeconds(m_iDefaultSeconds);
 			}
-			VDEP_ESpawnFailure failure;
-			if (!m_Placement.BeginWarmupScope(m_Context.m_iMatchSequence, failure) || !m_Zone.SetRuntimeAvailable(false))
-			{
-				reason = "could not activate shared warm-up placement";
-				return MS_EOperationStatus.FAILED;
-			}
-			m_fDeadline = now + m_Entry.m_Matchup.ResolveWarmupSeconds(m_iDefaultSeconds);
+			if (m_Context.m_GameplayEnvironment)
+				m_Context.m_GameplayEnvironment.BeginWarmup(m_Context, warmupSeconds);
+			m_bStarted = true;
+			if (m_bSkipWarmup) return MS_EOperationStatus.SUCCEEDED;
+			m_fDeadline = now + warmupSeconds;
 			m_State.Publish(m_Context.m_iMatchSequence, MS_EMatchPhase.MS_MATCH_PHASE_PREPARING,
 				m_fDeadline, m_Context.m_sArenaId, m_Zone.GetActiveOverrideKey());
-			m_bStarted = true;
 			m_Spawn.EnterWarmupDeployment(m_Context.m_iMatchSequence);
 		}
 		if (m_bSkipWarmup) return MS_EOperationStatus.SUCCEEDED;

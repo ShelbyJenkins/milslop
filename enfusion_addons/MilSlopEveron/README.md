@@ -411,14 +411,16 @@ not itself inherit.
 
 Time offers three behaviors: continue whatever time the world is already at, a
 fixed clock time, or a random time drawn once per match from an inclusive
-window. A window whose latest time is earlier than its earliest time wraps past
-midnight, which is how a night window is authored.
+window. Fixed and random times mark the start of live play. Warm-up starts
+earlier by its countdown duration at the selected clock speed. A 30-second
+warm-up at 6× starts at 05:57 for a 06:00 match. A window whose latest time
+is earlier than its earliest time wraps past midnight.
 
 `Global Time Scale` sets world-clock progression from `0` to `12` times real
 time. `0` freezes the day/night clock, `0.5` runs at half speed, `1` is real
 time, and `12` advances twelve in-game seconds per real second. On a matchup,
 enable `Override Time Scale` and set `Time Scale` to use a different rate;
-otherwise it inherits the global rate. The rate is applied at arena activation
+otherwise it inherits the global rate. The rate is applied at warm-up start
 independently of the clock/date settings and restored from the global value
 on each inheriting match. Warm-up, start-delay, and live-match countdowns keep
 their normal duration. The native weather manager replicates clock progression
@@ -533,8 +535,8 @@ The [weather authoring world](TestContent/Worlds/Testing/MS_WeatherAuthoring/REA
 provides a small walk-around scene and a repeating preset sequence.
 
 
-The resolved environment is applied when the match's arena activates, before
-the mode prepares. Transition rules keep the initial sky during warm-up and
+The resolved environment is applied when warm-up begins.
+Transition rules keep the initial sky during warm-up and
 begin their timeline at live match start. Selecting
 the next match resolves these values again, so a random time window redraws each
 rotation. Select `Inherit` with global `Automatic weather` to release a weather pin
