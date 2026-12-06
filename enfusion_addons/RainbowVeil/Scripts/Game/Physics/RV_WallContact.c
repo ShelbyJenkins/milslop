@@ -146,6 +146,20 @@ class RV_WallContact : RV_WallWake
 		return m_bEnabled && m_Generation && m_Generation.Layout && m_Settings;
 	}
 
+	bool CanConfirmShove(IEntity subject)
+	{
+		if (!Enabled() || !m_Motion || !subject.GetPhysics()) return false;
+		float speed = m_Motion.GetStraightWallSpeed();
+		if (speed <= 0 || !SampleSubject(subject) || m_Sample.OriginDistance < 0) return false;
+		// The owner's shove and its next replicated pose can arrive in either order.
+		float travel = (speed + subject.GetPhysics().GetVelocity().Length()) * 0.25;
+		float reach = Math.Min(m_Field.LiftoffDistance, m_Field.ContactDistance + travel);
+		vector minimum, maximum;
+		subject.GetWorldBounds(minimum, maximum);
+		return m_Sample.CentreDistance - m_Sample.Extent <= reach
+			&& minimum[1] <= m_Generation.Layout.WallTopY && maximum[1] >= m_Generation.Layout.BottomY;
+	}
+
 	// Signed distance inward from the outer centreline, positive inside, with
 	// the inward normal there. The search radius bounds the closed-loop lookup
 	// to the field; a body beyond it has no contact to evaluate.
@@ -525,6 +539,11 @@ class RV_WallContact : RV_WallWake
 		vector delta = m_Sample.Inward * (forward - vector.Dot(velocity, m_Sample.Inward)) + vector.Up * (vertical - velocity[1]);
 		if (!bones) delta = RV_WallShove.RandomizeDirection(delta,
 			m_Settings.m_fShoveHorizontalRandomness, m_Settings.m_fShoveVerticalRandomness);
+		if (character && speed > 0)
+		{
+			SCR_CharacterDamageManagerComponent injuries = SCR_CharacterDamageManagerComponent.Cast(character.FindComponent(SCR_CharacterDamageManagerComponent));
+			if (injuries && !injuries.IsDestroyed()) injuries.RV_OnWallShove();
+		}
 		ApplyVelocityDelta(physics, character, delta, bones);
 	}
 

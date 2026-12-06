@@ -718,7 +718,10 @@ The shove leaves at the fastest speed over the ground that lands without fall
 damage after the drop from **Lift Height**, and vehicles leave at that same
 speed. It leaves faster only when a moving
 wall would otherwise lift the body again within **Shove Ground Seconds** of
-landing, and that landing can injure or kill. It climbs only as far as the lift
+landing. A character shoved by a moving wall is protected from fall damage,
+water impact and collisions driven by the character's motion until they land
+or their ragdoll settles. The wall still deals its configured contact damage.
+The shove climbs only as far as the lift
 height by liftoff, where returning gravity brings the body down. Each impact
 rolls a direction using **Shove Horizontal Randomness** and **Shove Vertical
 Randomness**, preserving impulse strength. Both sliders run from `0` (keep the
