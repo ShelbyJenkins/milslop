@@ -12,7 +12,8 @@ enum MS_EPlaylistWeatherOverride
 	INHERIT = 0,
 	FIXED_STATE = 3,
 	RANDOM_STATE = 4,
-	TRANSITIONS = 5
+	TRANSITIONS = 5,
+	RANDOM_TRANSITIONS = 6
 }
 
 // Authoring entities are not guaranteed to participate in BaseWorld's active
@@ -323,22 +324,17 @@ class MS_MatchupEntity : GenericEntity
 	[Attribute("0", UIWidgets.ComboBox, "Match weather for this matchup. Inherit uses the host world's global default.", "", ParamEnumArray.FromEnum(MS_EPlaylistWeatherOverride), category: "Mil Slop/Matchup/Weather")]
 	protected MS_EPlaylistWeatherOverride m_eWeatherOverride;
 
-	[Attribute("{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf", UIWidgets.ResourceNamePicker, "Native weather config for Fixed state, or initial condition through warm-up for Transitions. New custom files require Plugins > Mil Slop Weather > Refresh Weather Catalog, then save. Shared Mil Slop presets are included after the first refresh.", "conf", category: "Mil Slop/Matchup/Weather")]
-	protected ResourceName m_rWeatherConfig;
+	[Attribute("{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf", UIWidgets.ResourceNamePicker, "Weather held through warm-up and play for Fixed state. For new custom presets, run Plugins > Mil Slop Weather > Refresh Weather Catalog and save.", "conf class=WeatherVariant", category: "Mil Slop/Matchup/Weather")]
+	protected ResourceName m_rFixedWeatherConfig;
 
 	[Attribute("", UIWidgets.Object, "Weighted presets for Random state. Drawn once when this matchup is selected and held through warm-up and play.", category: "Mil Slop/Matchup/Weather")]
 	protected ref array<ref MS_MatchWeatherCandidate> m_aWeatherCandidates;
-	array<ref MS_MatchWeatherCandidate> GetWeatherCandidates() { return m_aWeatherCandidates; }
+
+	[Attribute("", UIWidgets.Object, "Configure one schedule for Transitions. With Random transitions, each listed schedule has an equal chance per match.", category: "Mil Slop/Matchup/Weather")]
+	protected ref array<ref MS_MatchWeatherTransition> m_aWeatherTransitions;
 
 	[Attribute("-1", UIWidgets.EditBox, "Wind FROM compass degrees: 0 North, 90 East, 180 South, 270 West, held for the whole round. An explicit direction overrides the global direction even when weather is Inherit. -1 inherits the global direction with Inherit weather, otherwise takes the weather config's direction at round start. Wind speed remains weather-driven.", "-1 359 1", category: "Mil Slop/Matchup/Weather")]
 	protected int m_iWeatherWindDirection;
-	int GetWeatherWindDirection() { return m_iWeatherWindDirection; }
-
-	[Attribute("", UIWidgets.Object, "Ordered, contiguous periods from live match start. Final end is zero (match end).", category: "Mil Slop/Matchup/Weather")]
-	protected ref array<ref MS_MatchWeatherPeriod> m_aWeatherPeriods;
-
-	ResourceName GetWeatherConfig() { return m_rWeatherConfig; }
-	array<ref MS_MatchWeatherPeriod> GetWeatherPeriods() { return m_aWeatherPeriods; }
 
 	[Attribute("", UIWidgets.Object, "Sea conditions for this matchup. Inherit uses the global sea default independently of sky weather. Choose an authored static condition or live-match transitions to override it.", category: "Mil Slop/Matchup/Weather/Sea")]
 	protected ref MS_MatchSeaSpec m_Sea;
@@ -410,11 +406,15 @@ class MS_MatchupEntity : GenericEntity
 	int GetTimeDay() { return m_iTimeDay; }
 	bool HasTimeScaleOverride() { return m_bOverrideTimeScale; }
 	float GetTimeScale() { return m_fTimeScale; }
-	MS_EPlaylistWeatherOverride GetWeatherOverride()
+	bool CompileWeather(out MS_MatchWeatherSpec weather, out string reason)
 	{
-		return m_eWeatherOverride;
+		if (!MS_ScenarioMatchEnvironmentAuthoring.CompilePlaylistWeatherOverride(m_eWeatherOverride,
+			MS_MatchWeatherPresets.StateId(m_rFixedWeatherConfig), weather, reason, m_aWeatherTransitions, m_aWeatherCandidates))
+			return false;
+		weather.m_rFixedWeatherConfig = m_rFixedWeatherConfig;
+		weather.m_iWindDirection = m_iWeatherWindDirection;
+		return true;
 	}
-	string GetWeatherStateId() { return MS_MatchWeatherPresets.StateId(m_rWeatherConfig); }
 	// The arena this matchup belongs to: its nearest MS_ArenaEntity ancestor.
 	MS_ArenaEntity FindOwningArena()
 	{
@@ -472,8 +472,7 @@ class MS_MatchupEntity : GenericEntity
 			return false;
 
 		MS_MatchWeatherSpec weather;
-		return MS_ScenarioMatchEnvironmentAuthoring.CompilePlaylistWeatherOverride(
-			m_eWeatherOverride, GetWeatherStateId(), weather, reason, m_aWeatherPeriods, m_aWeatherCandidates);
+		return CompileWeather(weather, reason);
 	}
 }
 

@@ -121,10 +121,12 @@ class MS_DisconnectStandIns
 		standIn.m_Group.ActivateAI();
 	}
 
-	bool IsReserved(string botKey)
+	bool IsReserved(string botKey, out string identity = "")
 	{
 		MS_DisconnectedPlayer standIn = m_Players.Get(botKey);
-		return standIn && !standIn.m_bRetired;
+		if (!standIn || standIn.m_bRetired) return false;
+		identity = standIn.m_sIdentity;
+		return true;
 	}
 
 	MS_DisconnectedPlayer FindPlayer(int playerId)
@@ -178,7 +180,7 @@ class MS_DisconnectStandIns
 				break;
 			}
 		}
-		standIn.m_bRetired = !slot || !slot.desired || !m_Provider.NeedsBotForTeam(standIn.m_sTeamKey, botKey)
+		standIn.m_bRetired = !slot || !slot.desired || !m_Provider.NeedsBotForTeam(standIn.m_sTeamKey, standIn.m_sBotKey)
 			|| !m_Provider.CanRespawnPlayerStandIn(standIn);
 	}
 

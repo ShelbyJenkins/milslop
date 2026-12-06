@@ -10,6 +10,16 @@ SCR_ChimeraCharacter : "{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_
      SCR_EditableEntityVariant "{60F6B2B4B9D3CC9B}" {
       m_sVariantPrefab "{AFA1000000000008}Prefabs/Characters/MS_FFA_Rifleman_Variant_1.et"
      }
+     SCR_EditableEntityVariant "{AFA100000000000C}" {
+      m_sVariantPrefab "{AFA1000000000009}Prefabs/Characters/MS_FFA_Rifleman_USSR.et"
+     }
+     SCR_EditableEntityVariant "{AFA100000000000D}" {
+      m_sVariantPrefab "{AFA100000000000A}Prefabs/Characters/MS_FFA_Rifleman_USSR_Variant_1.et"
+     }
+     SCR_EditableEntityVariant "{AFA100000000000E}" {
+      m_sVariantPrefab "{AFA100000000000B}Prefabs/Characters/MS_FFA_Rifleman_FIA.et"
+      m_iRandomizerWeight 2
+     }
     }
    }
   }

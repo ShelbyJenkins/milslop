@@ -47,24 +47,18 @@ class RV_CurtainSettingsComponent : RV_SettingsComponent
 	[Attribute("0.5", UIWidgets.EditBox, "Start the rebound when the nearest edge of the body is this many metres from the visible outer wall face.", "0 20 0.1", category: "Outer Curtain - Contact")]
 	protected float m_fContactLeadDistance;
 
-	[Attribute("25", UIWidgets.EditBox, "Distance inward from the outer curtain where gravity starts weakening. Must fit inside Outer Bounds minus Inner Curtain Position Offset and exceed Liftoff Distance.", "0.1 1000 0.1", category: "Outer Curtain - Contact")]
+	[Attribute("25", UIWidgets.EditBox, "Distance inward from the outer curtain where gravity starts weakening. It fades linearly from normal here to none at Liftoff Distance, for a body below its lift height. Must fit inside Outer Bounds minus Inner Curtain Position Offset and exceed Liftoff Distance.", "0.1 1000 0.1", category: "Outer Curtain - Contact")]
 	protected float m_fGravityStartDistance;
-	[Attribute("14", UIWidgets.EditBox, "Distance inward from the outer curtain where dynamic lift starts on approach. A character or vehicle rebounds from a moving wall under normal gravity until it clears this distance. Must exceed the wall half-thickness plus Contact Lead Distance and be less than Gravity Start Distance.", "0.1 1000 0.1", category: "Outer Curtain - Contact")]
+	[Attribute("14", UIWidgets.EditBox, "Distance inward from the outer curtain where dynamic lift starts. Inside this line lift holds a body at its lift height. Must exceed the wall half-thickness plus Contact Lead Distance and be less than Gravity Start Distance.", "0.1 1000 0.1", category: "Outer Curtain - Contact")]
 	protected float m_fLiftoffDistance;
-	[Attribute("0.01", UIWidgets.Slider, "Fixed downward gravity before liftoff, as a fraction of normal gravity. 0.01 means 1% gravity. Keep positive to retain ground contact. Returning bodies use this strength once outside Liftoff Distance.", "0.001 1 0.001", category: "Outer Curtain - Contact")]
-	protected float m_fApproachGravityScale;
-	[Attribute("2", UIWidgets.EditBox, "Distance after field entry over which normal gravity fades linearly to Approach Gravity Scale. The remaining approach zone has fixed strength. Must fit between Gravity Start Distance and Liftoff Distance.", "0.1 1000 0.1", category: "Outer Curtain - Contact")]
-	protected float m_fGravityEntryFadeDistance;
 	[Attribute("0.1", UIWidgets.Slider, "Horizontal acceleration in m/s squared while lift is active. Positive pushes away from the wall and negative pulls toward it. Rises linearly from zero at Liftoff Distance to this value at the wall. Zero disables drift.", "-10 10 0.01", category: "Outer Curtain - Contact")]
 	protected float m_fDriftAcceleration;
-	[Attribute("1.5", UIWidgets.EditBox, "Target lower-bound clearance at wall contact for characters and loose buoyant bodies; vehicles use Vehicle Lift Height. Inside liftoff, current clearance, vertical velocity and speed relative to the wall recalculate lift each physics update. Inward lift can only increase. Outward lift can increase or decrease but never creates net downward gravity. Moving bodies do not become reference surfaces.", "0.1 10 0.1", category: "Outer Curtain - Contact")]
+	[Attribute("1.5", UIWidgets.EditBox, "Target lower-bound clearance at wall contact for characters and loose buoyant bodies; vehicles use Vehicle Lift Height. Inside liftoff, current clearance, vertical velocity and speed relative to the wall recalculate lift each physics update. A body below this height does not sink and rises to meet a closing wall. Above it gravity is normal anywhere in the field, and inside liftoff it settles the body back onto this height. The shove climbs no higher. Moving bodies do not become reference surfaces.", "0.1 10 0.1", category: "Outer Curtain - Contact")]
 	protected float m_fLiftHeight;
 	[Attribute("2", UIWidgets.EditBox, "Target vehicle clearance at the wall. Uses the same dynamic gravity calculation as Lift Height, independently at each vehicle lift point. Does not change character or loose buoyant body lift.", "0.1 10 0.1", category: "Outer Curtain - Contact")]
 	protected float m_fVehicleLiftHeight;
-	[Attribute("10", UIWidgets.EditBox, "Maximum predicted flight time for shoves at stationary walls and for loose buoyant bodies and ragdolls at moving walls. The shove aims halfway from liftoff to field entry at 90% of closing speed, increasing speed as needed to meet this time limit.", "0.1 30 0.1", category: "Outer Curtain - Contact")]
-	protected float m_fPushMaxFlightSeconds;
-	[Attribute("0.25", UIWidgets.Slider, "Fraction of moving wall speed that the field can give a character or vehicle toward safety before contact. At contact the wall carries the body with its face and adds this fraction of closing speed, up to the same limit. The body then lands under normal gravity.", "0 1 0.01", category: "Outer Curtain - Contact")]
-	protected float m_fMovingWallPushFraction;
+	[Attribute("1", UIWidgets.EditBox, "Seconds a shoved body gets on the ground before a moving wall's liftoff line reaches it again. The shove leaves at the fastest speed that lands without fall damage, and faster only when the wall is too quick to leave this long; that landing can injure or kill. A static wall always gets the harmless speed.", "0.1 30 0.1", category: "Outer Curtain - Contact")]
+	protected float m_fShoveGroundSeconds;
 	[Attribute("0.1", UIWidgets.Slider, "Random horizontal heading for each shove. 0 keeps the calculated heading; 1 allows the full +/-180 degrees. Intermediate values scale that angle, so 0.1 allows +/-18 degrees. Independent of vertical randomness; total shove strength is preserved.", "0 1 0.01", category: "Outer Curtain - Contact")]
 	protected float m_fShoveHorizontalRandomness;
 	[Attribute("0.1", UIWidgets.Slider, "Random vertical elevation for each shove. 0 keeps the calculated elevation; 1 allows anything from straight down (-90 degrees) to straight up (+90 degrees). Intermediate values widen from the calculated elevation toward those limits. Independent of horizontal randomness; total shove strength is preserved.", "0 1 0.01", category: "Outer Curtain - Contact")]
@@ -172,20 +166,14 @@ class RV_CurtainSettingsComponent : RV_SettingsComponent
 			values.m_fGravityStartDistance = m_fGravityStartDistance;
 		if (ShouldApply("m_fLiftoffDistance", inherited))
 			values.m_fLiftoffDistance = m_fLiftoffDistance;
-		if (ShouldApply("m_fApproachGravityScale", inherited))
-			values.m_fApproachGravityScale = m_fApproachGravityScale;
-		if (ShouldApply("m_fGravityEntryFadeDistance", inherited))
-			values.m_fGravityEntryFadeDistance = m_fGravityEntryFadeDistance;
 		if (ShouldApply("m_fDriftAcceleration", inherited))
 			values.m_fDriftAcceleration = m_fDriftAcceleration;
 		if (ShouldApply("m_fLiftHeight", inherited))
 			values.m_fLiftHeight = m_fLiftHeight;
 		if (ShouldApply("m_fVehicleLiftHeight", inherited))
 			values.m_fVehicleLiftHeight = m_fVehicleLiftHeight;
-		if (ShouldApply("m_fPushMaxFlightSeconds", inherited))
-			values.m_fPushMaxFlightSeconds = m_fPushMaxFlightSeconds;
-		if (ShouldApply("m_fMovingWallPushFraction", inherited))
-			values.m_fMovingWallPushFraction = m_fMovingWallPushFraction;
+		if (ShouldApply("m_fShoveGroundSeconds", inherited))
+			values.m_fShoveGroundSeconds = m_fShoveGroundSeconds;
 		if (ShouldApply("m_fShoveHorizontalRandomness", inherited))
 			values.m_fShoveHorizontalRandomness = m_fShoveHorizontalRandomness;
 		if (ShouldApply("m_fShoveVerticalRandomness", inherited))

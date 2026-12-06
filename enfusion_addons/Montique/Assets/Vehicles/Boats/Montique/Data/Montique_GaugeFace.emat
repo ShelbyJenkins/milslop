@@ -4,6 +4,7 @@ MatPBRBasic {
  RoughnessScale 1
  MetalnessScale 0
  Emissive 0.35 0.52 0.38 1
- EmissiveLV 0
+ EmissiveLV -2
+ ApplyAlbedoToEmissive 1
  WetnessScale 0
 }

@@ -2,7 +2,7 @@ MS_ArenaEntityClosed SkauPoint {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{21DEC14772E74B8A}Prefabs/Generated/MilSlopEveron/Arenas/SkauPoint/SkauPoint_Content.C2A334603BFD8C60.et"
+   m_rSnapshot "{6B4BA08C12BE0754}Prefabs/Generated/MilSlopEveron/Arenas/SkauPoint/SkauPoint_Content.099F8F5482F9E754.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/SkauPoint"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -1218,13 +1218,6 @@ MS_ArenaEntityClosed SkauPoint {
          RegisterControllers 1
          RegisterWeapons 1
          RegisterCompartments 1
-        }
-        RegisteringComponentSlotInfo AIRadio {
-         Offset -0.72 1 1.35
-         Angles 0 0 0
-         Prefab "{0B7FD3E1E481137A}Prefabs/Vehicles/ModestAssets/ModestCarRadio.et"
-         DisablePhysicsInteraction 1
-         RegisterActions 1
         }
        }
       }

@@ -1043,8 +1043,8 @@ Vehicle : "{ADE1A1DE00000030}Prefabs/Vehicles/Boats/CBM_Boat_Base.et" {
    ActionContexts {
     UserActionContext "{ADE1A1DE00000104}" {
      Position PointInfo "{ADE1A1DE00000105}" {
-      Offset 0.94 1.55 0.62
-      Angles 30 195 0
+      Offset 0.94 2.01 -0.47
+      Angles 30 225 0
      }
      Radius 0.25
      Height 0

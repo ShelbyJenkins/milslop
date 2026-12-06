@@ -211,9 +211,7 @@ class MS_ScenarioWeatherComponent : ScriptComponent
 			float scale = EffectiveTimeScale(ordered.m_Entry.m_Environment, defaults);
 			float dayDuration = retainedDayDuration;
 			if (scale > 0) dayDuration = 86400.0 / scale;
-			if (!ValidateSpec(spec, ordered.m_iTimeLimitSeconds, reason, manager)
-				|| (spec && spec.m_eBehavior == MS_EMatchWeatherBehavior.TRANSITIONS
-					&& !ValidateTransitionDurations(spec.m_aPeriods, dayDuration, reason)))
+			if (!ValidateSpec(spec, ordered.m_iTimeLimitSeconds, reason, manager, dayDuration))
 			{
 				reason = "invalid_match_weather:" + ordered.m_Entry.m_sEntryId + ":" + reason;
 				return false;
@@ -247,24 +245,40 @@ class MS_ScenarioWeatherComponent : ScriptComponent
 		return true;
 	}
 
-	static bool ValidateSpec(MS_MatchWeatherSpec spec, int matchSeconds, out string reason, TimeAndWeatherManagerEntity manager = null)
+	static bool ValidateSpec(MS_MatchWeatherSpec spec, int matchSeconds, out string reason, TimeAndWeatherManagerEntity manager = null, float dayDuration = -1)
 	{
 		reason = "";
 		if (!spec) return true;
-		if (!spec.IsValid(reason)) return false;
+		if (!spec.IsValid(reason, matchSeconds)) return false;
+		if (spec.m_eBehavior == MS_EMatchWeatherBehavior.FIXED_STATE)
+			return ValidateConfig(spec.m_rFixedWeatherConfig, reason, manager);
 		if (spec.m_eBehavior == MS_EMatchWeatherBehavior.RANDOM_STATE)
 		{
 			foreach (MS_MatchWeatherCandidate candidate : spec.m_aCandidates)
 				if (!ValidateConfig(candidate.m_rConfig, reason, manager)) return false;
 		}
-		if (spec.m_eBehavior == MS_EMatchWeatherBehavior.FIXED_STATE || spec.m_eBehavior == MS_EMatchWeatherBehavior.TRANSITIONS)
+		if (!spec.UsesTransitions()) return true;
+		foreach (int index, MS_MatchWeatherTransition transition : spec.m_aWeatherTransitions)
 		{
-			if (!ValidateConfig(spec.m_rConfig, reason, manager)) return false;
+			if (!ValidateConfig(transition.m_rStartingWeatherConfig, reason, manager))
+			{
+				reason = string.Format("weather schedule %1 starting config: %2", index + 1, reason);
+				return false;
+			}
+			foreach (int periodIndex, MS_MatchWeatherPeriod period : transition.m_aPeriods)
+			{
+				if (!ValidateConfig(period.m_rConfig, reason, manager))
+				{
+					reason = string.Format("weather schedule %1 period %2: %3", index + 1, periodIndex + 1, reason);
+					return false;
+				}
+			}
+			if (dayDuration != -1 && !ValidateTransitionDurations(transition.m_aPeriods, dayDuration, reason))
+			{
+				reason = string.Format("weather schedule %1: %2", index + 1, reason);
+				return false;
+			}
 		}
-		if (spec.m_eBehavior != MS_EMatchWeatherBehavior.TRANSITIONS) return true;
-		if (!MS_MatchWeatherPeriod.Validate(spec.m_aPeriods, matchSeconds, reason)) return false;
-		foreach (MS_MatchWeatherPeriod period : spec.m_aPeriods)
-			if (!ValidateConfig(period.m_rConfig, reason, manager)) return false;
 		return true;
 	}
 
@@ -369,21 +383,21 @@ class MS_ScenarioWeatherComponent : ScriptComponent
 
 	override void EOnFrame(IEntity owner, float timeSlice)
 	{
-		if (Replication.IsClient() || !m_Weather || !m_Weather.GetPeriods())
+		if (Replication.IsClient() || !m_Weather)
+			return;
+		array<ref MS_MatchWeatherPeriod> periods = m_Weather.GetPeriods();
+		if (!periods)
 			return;
 		float elapsed = (owner.GetWorld().GetWorldTime() - m_fStartedAt) / 1000;
-		while (m_iNextPeriod < m_Weather.GetPeriods().Count())
+		while (m_iNextPeriod < periods.Count())
 		{
-			MS_MatchWeatherPeriod period = m_Weather.GetPeriods()[m_iNextPeriod];
+			MS_MatchWeatherPeriod period = periods[m_iNextPeriod];
 			if (elapsed < period.m_iStartSeconds)
 				return;
-			// Catch up to the active period without replaying expired blends.
-			if (period.m_iEndSeconds > 0 && elapsed >= period.m_iEndSeconds)
-			{
-				m_iNextPeriod++;
-				continue;
-			}
 			m_iNextPeriod++;
+			// Catch up to the active period without replaying expired blends.
+			if (m_iNextPeriod < periods.Count() && elapsed >= periods[m_iNextPeriod].m_iStartSeconds)
+				continue;
 			if (!m_Manager || !m_Manager.GetTransitionManager())
 			{
 				PrintFormat("MS_WEATHER event=period_skipped generation=%1 period=%2 reason=weather_manager_unavailable", m_iGeneration, m_iNextPeriod, level: LogLevel.WARNING);

@@ -83,7 +83,7 @@ MS_ArenaEntityClosed AirfieldRace {
    m_iWarmupAreaId 4
    m_eTimeOverride FIXED_TIME
    m_eWeatherOverride FIXED_STATE
-   m_rWeatherConfig "{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf"
+   m_rFixedWeatherConfig "{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf"
    {
     MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
      m_rTeamPrefab "{AFA1000000000002}Prefabs/Teams/MS_Team_FreeForAll.et"
@@ -110,7 +110,7 @@ MS_ArenaEntityClosed AirfieldRace {
    m_bOverrideTimeScale 1
    m_fTimeScale 1
    m_eWeatherOverride FIXED_STATE
-   m_rWeatherConfig "{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf"
+   m_rFixedWeatherConfig "{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf"
    {
     MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
      m_rTeamPrefab "{AFA1000000000002}Prefabs/Teams/MS_Team_FreeForAll.et"

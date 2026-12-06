@@ -387,10 +387,11 @@ class MS_WeatherCatalogPlugin : WorldEditorPlugin
 	protected void Collect(BaseContainer source, array<ResourceName> configs)
 	{
 		if (!source) return;
-		array<string> keys = {"m_rDefaultFixed", "m_rWeatherConfig"};
+		array<string> keys = {"m_rDefaultFixed", "m_rFixedWeatherConfig"};
+		if (source.GetClassName() == "MS_MatchWeatherTransition")
+			keys.Insert("m_rStartingWeatherConfig");
 		if (source.GetClassName() == "MS_MatchWeatherPeriod"
-			|| source.GetClassName() == "MS_MatchWeatherCandidate"
-			|| source.GetClassName() == "MS_MatchWeatherSpec")
+			|| source.GetClassName() == "MS_MatchWeatherCandidate")
 			keys.Insert("m_rConfig");
 		foreach (string key : keys)
 		{
@@ -398,7 +399,8 @@ class MS_WeatherCatalogPlugin : WorldEditorPlugin
 			if (source.GetVarIndex(key) >= 0 && source.Get(key, config) && !config.IsEmpty() && !configs.Contains(config))
 				configs.Insert(config);
 		}
-		array<string> lists = {"m_aWeatherPeriods", "m_aPeriods", "m_aGlobalWeatherCandidates", "m_aWeatherCandidates", "m_aCandidates"};
+		array<string> lists = {"m_aWeatherTransitions", "m_aGlobalWeatherCandidates", "m_aWeatherCandidates", "m_aCandidates"};
+		if (source.GetClassName() == "MS_MatchWeatherTransition") lists.Insert("m_aPeriods");
 		foreach (string list : lists)
 		{
 			if (source.GetVarIndex(list) < 0) continue;

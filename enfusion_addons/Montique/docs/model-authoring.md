@@ -171,9 +171,9 @@ positions in the truck's bench passenger poses. The lower bunk is a cargo
 position in `Parts/Montique_Bunk.et`, whose M997 ambulance graph lays the
 occupant on the cushion in the stretcher patient's pose, head aft.
 
-Player boarding uses interior get-in contexts: each is a small sphere
-with a line-of-sight check that faces into the cabin, between the dash and the
-wheel for the captain, above the cushion for each couch place and the bunk.
+Player boarding uses small interaction spheres that face into the cabin and
+require line of sight. The captain's prompt sits at the top of the chair back.
+The couch and bunk prompts sit above their cushions.
 Each place has its own door, whose point on the floor is where its occupant
 gets in from and out to: behind the chair for the captain, between the couch
 and the chair for the couch places and in the lower cabin's aisle for the
@@ -235,9 +235,9 @@ inspired by Soviet cruise ships:
   instrument plate and steering column, and rubbed enamel on the helm paint;
 - worn enamel lining and ceiling panels with joint and fastener relief.
 
-Outside, the hull paint keeps the original Paint01 atlas and the fittings the
-Paint02 atlas, but the topsides, the white band between the red sheer and boot
-stripes, take the boat's paint colour. The forward and side decks have
+The `Montique_Paint` material marks the topsides on each hull LOD. The vehicle
+root draws the LOD0 topsides and colours the band between the red sheer and boot
+stripes. The hull uses the Paint01 atlas and the fittings use Paint02. The forward and side decks have
 weathered gray-brown wood with plank relief on LOD0-4. The aft work deck has its own UV map and a 25-plank
 painted finish with wear at the cabin exit, work area, locker and stern and a
 fine non-skid grit on LOD0-3. On LOD0 the cabin walls and roof have a mottled
@@ -485,7 +485,7 @@ shared Python helpers.
    in Resource Manager. The compass is an adapted Fab download and is kept as
    compiled. After a hull change, the suite's `build_water_erase.py`, with
    the `water_erase` settings in the [Montique boat config](../../CatalinaBoatMixer/tools/boats/Montique.json), rebuilds the water
-   eraser from the live hull FBX and exports it through Workbench.
+   eraser from the live hull and collision FBXs and exports it through Workbench.
 
 `import_source_p3d.py` rebuilds `Montique-source.blend` from the P3D through
 ArmAToolbox 4.2.3.

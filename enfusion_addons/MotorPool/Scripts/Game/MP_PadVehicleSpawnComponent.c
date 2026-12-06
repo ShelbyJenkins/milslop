@@ -322,6 +322,8 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		super.OnDelete(owner);
 	}
 
+	ResourceName GetDefaultCrewCharacter() { return m_rCharacterPrefab; }
+
 	static MP_PadVehicleSpawnComponent GetInstance()
 	{
 		return s_Instance;

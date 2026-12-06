@@ -17,8 +17,10 @@ can carry them higher. Flow pushes only below its configured horizontal speed
 and preserves sideways momentum. Unequal hull-point lift uses the native
 physics pose; flow acts through the centre of mass.
 A ragdoll floats too: every machine simulates its own copy and lifts that
-copy's bones. Flow does not carry a ragdoll; the zone slows it to rest, because
-the engine ends a ragdoll only once it is still.
+copy's bones. Each physics step rolls every bone's share of the lift, and the
+shares add up to the whole, so a floating body's parts keep moving. Flow does
+not carry a ragdoll; the zone slows it to rest, because the engine ends a
+ragdoll only once it is still.
 A quiet base-game electrical hum plays locally inside these zones, including
 their blend. Its volume follows the strongest blend at the listener;
 overlapping fields share one loop, and leaving the field stops it.

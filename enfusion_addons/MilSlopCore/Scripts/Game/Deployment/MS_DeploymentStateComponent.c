@@ -23,6 +23,7 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 	[RplProp()] protected string m_sFailure;
 	protected MS_BotSpawnProviderComponent m_Bots;
 	protected ref MS_DeploymentPolicy m_Policy;
+	ref MS_FFARiflemanKits m_RiflemanKits = new MS_FFARiflemanKits();
 	protected bool m_bFreeForAllPool;
 	[RplProp()] protected bool m_bRetiring;
 	[RplProp()] protected ref array<int> m_aWaitingPlayers = {};
@@ -41,7 +42,11 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 	void Publish(int sequence, int phase, float endsAt, string arena, string overrideKey,
 		bool retiring = false, int startCountdownSeconds = 0, vector countdownAudioPosition = vector.Zero)
 	{
-		if (m_iSequence != sequence) m_aWaitingPlayers.Clear();
+		if (m_iSequence != sequence)
+		{
+			m_aWaitingPlayers.Clear();
+			m_RiflemanKits.ResetMatch();
+		}
 		if (phase == MS_EMatchPhase.MS_MATCH_PHASE_COMPLETE && sequence != m_iCompletedSequence)
 		{
 			m_iCompletedSequence = sequence;
@@ -71,11 +76,17 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 	override void OnGameModeStart()
 	{
 		super.OnGameModeStart();
+		SL_TeamSelectionComponent teams = SL_TeamSelectionComponent.Cast(GetOwner().FindComponent(SL_TeamSelectionComponent));
+		if (Replication.IsServer() && teams)
+			teams.GetOnConnectorIdentityChanged().Insert(m_RiflemanKits.OnIdentityChanged);
 		if (m_iAudibleCountdownSeconds > 0) EnableCountdownAudioUpdates();
 	}
 
 	override void OnGameEnd()
 	{
+		SL_TeamSelectionComponent teams = SL_TeamSelectionComponent.Cast(GetOwner().FindComponent(SL_TeamSelectionComponent));
+		if (Replication.IsServer() && teams)
+			teams.GetOnConnectorIdentityChanged().Remove(m_RiflemanKits.OnIdentityChanged);
 		ClearEventMask(GetOwner(), EntityEvent.FRAME);
 		m_iLastCountdownSecond = 0;
 		super.OnGameEnd();
@@ -237,6 +248,14 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 	}
 
 	MS_BotSpawnProviderComponent GetBotProvider() { return m_Bots; }
+
+	ResourceName GetBotRiflemanKit(string botKey)
+	{
+		string identity;
+		if (m_Bots && m_Bots.IsPlayerStandIn(botKey, identity))
+			return m_RiflemanKits.Resolve("player:" + identity);
+		return m_RiflemanKits.Resolve("bot:" + botKey);
+	}
 	bool IsInitialized() { return m_iPhase != MS_EMatchPhase.MS_MATCH_PHASE_INVALID; }
 	bool IsReady() { return m_sFailure.IsEmpty(); }
 	bool HasHostFailed() { return !m_sFailure.IsEmpty(); }

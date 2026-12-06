@@ -38,7 +38,7 @@ SCR_BaseGameMode WeatherAuthoring : "{E4A57E579A7D4491}Prefabs/GameModes/Testing
   MS_WeatherAuthoringComponent "{16F4BA6D1A564D49}" {
    m_Weather MS_MatchWeatherSpec "{C4942C37B9784163}" {
     m_eBehavior FIXED_STATE
-    m_rConfig "{5CB5FE49BDFE1C49}Configs/Weather/MS_OvercastWithLightRainAndFog.conf"
+    m_rFixedWeatherConfig "{5CB5FE49BDFE1C49}Configs/Weather/MS_OvercastWithLightRainAndFog.conf"
    }
   }
  }

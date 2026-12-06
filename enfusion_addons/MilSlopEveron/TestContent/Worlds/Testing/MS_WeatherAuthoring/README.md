@@ -38,8 +38,10 @@ its extent when editing this world. Cloud materials and weather preset sizes
 remain vanilla.
 
 Select **WeatherAuthoring** and its **Mil Slop Weather Authoring Component** in
-Workbench. Its **Weather** object offers Fixed state for a single config or
-Transitions for a live timeline. **Hour** and **Time Scale** control lighting;
+Workbench. **Fixed state** uses **Fixed Weather Config**. Under **Weather Transitions**,
+give each schedule a **Starting Weather Config** and its periods. **Transitions** plays
+one schedule. **Random Transitions** draws one with equal odds each time the preview begins.
+**Hour** and **Time Scale** control lighting;
 zero time scale freezes the sun while weather keeps advancing. **Warmup
 Seconds**, **Match Seconds**, and **Repeat** control the preview sequence.
 Stop and replay to restart after editing. The prefab's 570-second transition example
@@ -91,18 +93,18 @@ is inferred from issuing a weather command.
   the intended fog and clouds against the distance references; confirm the
   file's actual rain and wind values take effect. Select an invalid config
   type or an unregistered custom variant and confirm an explicit failure.
-- **MS-WEATHER-TIMING**: With Time Scale at zero, observe the initial condition
-  throughout the warm-up hold, then each transition and hold in the authored
-  sequence. Repeat at a nonzero accelerated clock rate; elapsed real timing
-  must agree. Zero transition duration must cut immediately.
+- **MS-WEATHER-TIMING**: With Time Scale at zero, delay the first period.
+  Observe the initial weather through warm-up and until that period starts,
+  then each transition and hold in order. Repeat at an accelerated clock rate
+  and compare elapsed real time. Zero transition duration must cut immediately.
 - **MS-WEATHER-LIFECYCLE**: In the real Mil Slop host, repeat a matchup, move to a
   different schedule, abort during a transition, then select continuation or
   automatic weather. No cancelled schedule may trigger another period.
 - **MS-WEATHER-NETWORK**: Host the authoring world, connect a client, and join
   another during a blend and during a hold. Compare sky, fog and rain with
   authority; clients must not restart the sequence on joining.
-- **MS-WEATHER-RULES**: In a production matchup, introduce a gap, overlap,
-  nonzero final end, and a ramp longer than its period or effective match.
+- **MS-WEATHER-RULES**: In a production matchup, try duplicate or decreasing
+  starts, then a blend that runs past the next start or the match time limit.
   Each must reject startup with the matchup and offending rule identified.
 
 The prefab's timeline starts with Light Showers, Overcast with Light Rain and Fog, and vanilla Rainy,

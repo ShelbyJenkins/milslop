@@ -57,7 +57,6 @@ class MS_ParticipantRoster
 		participant.m_iPlayerId = 0;
 		participant.m_sBotKey = botKey;
 		FindLife(actor).m_Participant = participant;
-		m_Participants.Remove("bot:" + botKey);
 		return participant;
 	}
 
@@ -78,12 +77,8 @@ class MS_ParticipantRoster
 
 	protected string GetPlayerParticipantId(int playerId)
 	{
-		SL_TeamSelectionComponent teams = SL_TeamSelectionComponent.GetInstance();
-		int generation, revision;
-		string identity;
-		SL_ConnectorIdentityScope scope;
-		if (!teams || !teams.TryGetConnectorIdentity(playerId, generation, revision, identity, scope))
-			return "";
+		string identity = MS_DisconnectStandIns.GetIdentity(playerId);
+		if (identity.IsEmpty()) return "";
 		return "player:" + identity;
 	}
 

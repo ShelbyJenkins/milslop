@@ -119,7 +119,7 @@ class MS_SpawnLogic : SCR_AutoSpawnLogic
 		{
 			playerLoadout = null;
 		}
-		if (playerLoadout && !playerLoadout.GetLoadoutResource().IsEmpty())
+		if (HasLoadoutResource(playerLoadout))
 			return true;
 
 		Faction faction = GetGame().GetFactionManager().GetFactionByKey(
@@ -128,8 +128,7 @@ class MS_SpawnLogic : SCR_AutoSpawnLogic
 		SCR_BasePlayerLoadout requestedLoadout;
 		if (faction)
 			requestedLoadout = loadoutManager.GetRandomFactionLoadout(faction);
-		if (!requestedLoadout
-			|| requestedLoadout.GetLoadoutResource().IsEmpty()
+		if (!HasLoadoutResource(requestedLoadout)
 			|| !loadoutComponent.RequestLoadout(requestedLoadout))
 		{
 			return false;
@@ -139,6 +138,14 @@ class MS_SpawnLogic : SCR_AutoSpawnLogic
 		// request. Submit the VoroDeploy request only after the authority reports
 		// that exact loadout as assigned on a subsequent attempt.
 		return false;
+	}
+
+	protected bool HasLoadoutResource(SCR_BasePlayerLoadout loadout)
+	{
+		if (!loadout) return false;
+		if (loadout.Type() == SCR_FactionPlayerLoadout)
+			return !SCR_FactionPlayerLoadout.Cast(loadout).GetDefaultLoadoutResource().IsEmpty();
+		return !loadout.GetLoadoutResource().IsEmpty();
 	}
 
 	void EnterBodylessTransition(string reason)
@@ -597,9 +604,6 @@ class MS_SpawnLogic : SCR_AutoSpawnLogic
 		MS_MatchEntityRegistry entities = m_MatchEntities;
 		if (entities && !entities.IsOpen())
 			return null;
-		ResourceName characterPrefab = playerLoadout.GetLoadoutResource();
-		if (characterPrefab.IsEmpty())
-			return null;
 		// The team's authored loadout replaces its faction kit; the loadout
 		// hook below still puts the body in the team's faction. Until OPZO
 		// has given the player a profile there is no telling which, so wait.
@@ -613,11 +617,14 @@ class MS_SpawnLogic : SCR_AutoSpawnLogic
 			return null;
 		}
 		int outfitPlayerId;
-		if (!teamCharacter.IsEmpty())
+		ResourceName characterPrefab = teamCharacter;
+		if (teamCharacter.IsEmpty())
 		{
-			characterPrefab = teamCharacter;
-			outfitPlayerId = playerId;
+			characterPrefab = MS_FFARiflemanKits.PlayerCharacter(playerId, playerLoadout);
+			if (characterPrefab.IsEmpty()) return null;
 		}
+		else
+			outfitPlayerId = playerId;
 
 		int benchmarkTick;
 		int benchmarkAllocations;

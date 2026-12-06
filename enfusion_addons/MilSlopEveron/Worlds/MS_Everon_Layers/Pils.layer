@@ -2,7 +2,7 @@ MS_ArenaEntityClosed Pils {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{83CCCE13CDD659B2}Prefabs/Generated/MilSlopEveron/Arenas/Pils/Pils_Content.B7BF115A4BE9295A.et"
+   m_rSnapshot "{AD22A15A70F331BE}Prefabs/Generated/MilSlopEveron/Arenas/Pils/Pils_Content.239A48E8BFB280E8.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Pils"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -255,9 +255,20 @@ MS_ArenaEntityClosed Pils {
       }
      }
     }
-    GenericEntity : "{A2B1484849E745A7}Prefabs/Props/Arsenal/MS_CustomWeaponsCrate.et" {
-     coords -57.709 -50.229 -58.784
-     angles 0.272 -102.92 -2.816
+    $grp GenericEntity : "{A2B1484849E745A7}Prefabs/Props/Arsenal/MS_CustomWeaponsCrate.et" {
+     {
+      coords -57.709 -50.229 -58.784
+      angles 0.272 -102.92 -2.816
+     }
+     {
+      coords -104.658 -8.18 -148.358
+      angles 0 134.903 0.422
+     }
+     {
+      coords -164.727 -20.711 39.74
+      angles -0.877 -166.37 0.711
+      scale 1
+     }
     }
     SCR_DestructibleBuildingEntity : "{A9EC0262006FCCD7}PrefabsEditable/Auto/Compositions/Slotted/SlotFlatSmall/E_WatchTower_S_US_01.et" {
      coords -277.288 -12.201 23.121
@@ -424,18 +435,68 @@ MS_ArenaEntityClosed Pils {
     m_iCooldownMatches 1
     m_iWarmupAreaId 1
     m_iTimeLimitSeconds 777
-    m_eTimeOverride FIXED_TIME
+    m_eTimeOverride RANDOM_TIME
     m_sFixedTime "05:47"
+    m_sRandomEarliestStart "5:30"
+    m_sRandomLatestStart "7:30"
     m_bOverrideTimeScale 1
-    m_fTimeScale 6
-    m_eWeatherOverride TRANSITIONS
-    m_iWeatherWindDirection 90
-    m_aWeatherPeriods {
-     MS_MatchWeatherPeriod "{6AB174843B805817}" {
-      m_rConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
-      m_iTransitionSeconds 777
+    m_fTimeScale 3
+    m_eWeatherOverride RANDOM_TRANSITIONS
+    m_aWeatherTransitions {
+     MS_MatchWeatherTransition "{7EC04B43EC0B430F}" {
+      m_rStartingWeatherConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B0C0B84516D65FF}" {
+        m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+        m_iTransitionSeconds 602
+       }
+      }
+     }
+     MS_MatchWeatherTransition "{6B0C0B84F4DECF89}" {
+      m_rStartingWeatherConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B0C0B84EFE782D8}" {
+        m_rConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
+        m_iTransitionSeconds 602
+       }
+      }
+     }
+     MS_MatchWeatherTransition "{6B0C0B8440F27CE4}" {
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B0C0B843EA5B323}" {
+        m_rConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+        m_iTransitionSeconds 602
+       }
+      }
+     }
+     MS_MatchWeatherTransition "{6B0C0B842D549461}" {
+      m_rStartingWeatherConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B0C0B84204AAD79}" {
+        m_rConfig "{C802CD24EBFD409C}Configs/Weather/MS_Blizzard.conf"
+        m_iTransitionSeconds 602
+       }
+      }
+     }
+     MS_MatchWeatherTransition "{6B0C0B840FDDB023}" {
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B0C0B840899FD02}" {
+        m_rConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+        m_iTransitionSeconds 602
+       }
+      }
+     }
+     MS_MatchWeatherTransition "{6B0C0B81685EC2E9}" {
+      m_rStartingWeatherConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B0C0B816298F0B4}" {
+        m_rConfig "{8EB4B25522A0E0E5}Configs/Weather/MS_Gale.conf"
+        m_iTransitionSeconds 666
+       }
+      }
      }
     }
+    m_iWeatherWindDirection 90
     m_Sea MS_MatchSeaSpec "{0F0E9E344867429D}" {
      m_eBehavior "Authored transitions"
      m_aPeriods {
@@ -448,12 +509,7 @@ MS_ArenaEntityClosed Pils {
     {
      MS_BotConveneMarkerEntity {
       ID "A1B7C3D9E5F60217"
-      coords 172.148 -24.514 2.467
-      m_bAuthoringEnabled 0
-     }
-     MS_BotWalkAboardMarkerEntity WalkAboardPilsAdelaide : "{2324502F79AA520B}Prefabs/Authoring/MS_BotWalkAboard.et" {
-      coords 736.927 -18.922 -1.249
-      m_rVehiclePrefab "{9E182F058D67D587}Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaide_Cargo.et"
+      coords 177.905 -31.073 -2.586
      }
      $grp MS_NoSpawnZoneEntity : "{69C6BDC33F2089C0}Prefabs/Authoring/MS_NoSpawnZone.et" {
       {
@@ -661,12 +717,43 @@ MS_ArenaEntityClosed Pils {
     m_iRotationOrder 3
     m_iWarmupAreaId 1
     m_iTimeLimitSeconds 660
-    m_eTimeOverride FIXED_TIME
-    m_sFixedTime "07:11"
+    m_eTimeOverride RANDOM_TIME
+    m_sFixedTime "7:11"
+    m_sRandomEarliestStart "5:30"
+    m_sRandomLatestStart "17:30"
     m_iTimeMonth 7
     m_iTimeDay 14
-    m_eWeatherOverride FIXED_STATE
-    m_rWeatherConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+    m_bOverrideTimeScale 1
+    m_fTimeScale 3
+    m_eWeatherOverride RANDOM_TRANSITIONS
+    m_aWeatherTransitions {
+     MS_MatchWeatherTransition "{7EC04B43EC0B430F}" {
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B0C0B84DB30B43A}" {
+        m_rConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+        m_iTransitionSeconds 602
+       }
+      }
+     }
+     MS_MatchWeatherTransition "{6B0C0B84D0E11623}" {
+      m_rStartingWeatherConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B0C0B84CB4E9903}" {
+        m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+        m_iTransitionSeconds 602
+       }
+      }
+     }
+     MS_MatchWeatherTransition "{6B0C0B84C38C8488}" {
+      m_rStartingWeatherConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B0C0B84AA808A32}" {
+        m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+        m_iTransitionSeconds 333
+       }
+      }
+     }
+    }
     m_iWeatherWindDirection 90
     m_Sea MS_MatchSeaSpec "{0F0E9E344867429D}" {
     }
@@ -680,6 +767,16 @@ MS_ArenaEntityClosed Pils {
        AL_ScoreZoneModifierComponent "{3FD65F8CC7D34D43}" {
         m_eScoringMode PER_TEAM
         m_eContestPolicy UNCONTESTED_ONLY
+       }
+       AL_ScoreZoneSmokeComponent "{A50B6C643006123F}" {
+        m_fDistance 9.9
+        m_fSaturation 0.5
+        m_fSizeMultiplier 9
+        m_fSizeRnd 3
+        m_fGravityMultiply -0.003
+        m_fGravityMultiplyRnd -0.003
+        m_fVelocity 0.1
+        m_vOffset 0 2 0
        }
       }
       coords 106.463 -19.95 3.212
@@ -708,7 +805,7 @@ MS_ArenaEntityClosed Pils {
         $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
          Pils_KOTH_US_VehicleDeck {
           coords 448.504 -20.547 -6.298
-          angles -0 -88.767 -0
+          angles 0 -88.767 0
           Points {
            ShapePoint "{6AF775AA4BDF76F1}" {
             Position -5 0 -8
@@ -728,7 +825,7 @@ MS_ArenaEntityClosed Pils {
          }
          Pils_KOTH_US_HangarDeck {
           coords 514.924 -10.851 -11.354
-          angles -0 -90.148 -0
+          angles 0 -90.148 0
           Points {
            ShapePoint "{6AF775AA4BD1A975}" {
             Position -5 0 -8
@@ -747,7 +844,7 @@ MS_ArenaEntityClosed Pils {
          }
          Pils_KOTH_US_HangarMid {
           coords 442.063 -11.353 0.251
-          angles 0 -0.251 -0
+          angles 0 -0.251 0
           Points {
            ShapePoint "{6AF775AA4BD2614B}" {
             Position -2.65 0 -1.55
@@ -849,6 +946,11 @@ MS_ArenaEntityClosed Pils {
      m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
       m_fSaturation 0.555
      }
+     m_RGBGroundLine RV_RGBGroundLineSettings "{A92363D828A34F22}" {
+      m_bEnabled 0
+      m_fTransparency 0.75
+      m_fWidth 0.333
+     }
      m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" {
       m_bEnabled 0
      }
@@ -858,12 +960,19 @@ MS_ArenaEntityClosed Pils {
       m_vOffset 0 0 0
       m_eVerticalReference BOTTOM_OF_WALL
      }
+     m_Flares RV_CurtainFlareConfiguration "{6C1E84F2B7A0D935}" {
+      m_bEnabled 0
+     }
      m_aRegularSmokes {
       RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" {
        m_bEnabled 0
       }
       RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" {
+       m_fOccurrenceDistance 11
        m_bEnabled 0
+       m_eVerticalReference BOTTOM_OF_WALL
+       m_fHorizontalOffset 0
+       m_fVerticalOffset 100
       }
      }
      m_bCurtainEnvironmentProbeEnabled 0

@@ -1,20 +1,18 @@
 """Build Montique's separate walk/fire-view, hull-shell and keel collision FBX.
 
 Run in an empty Blender 5.2 scene with ``--background --factory-startup --python``.
-By default, the walk/fire-view mesh and the outside hull shell come from the
-staged game visual FBX. ``--visual-fbx`` can instead select the integrated
-cabin movement fixture; its source-opening marker enables tread/couch
-filtering. The original Arma Geometry remains the keel source.
+The production hull combines the visual FBX with the painted topsides in its
+sibling collision FBX. ``--visual-fbx`` also accepts the cabin movement fixture.
+The original Arma Geometry supplies the keel.
 
-This is collision geometry only. A vehicle prefab must use the compiled XOB as
-its MeshObject and mount the visual boat as a child entity. Character linking,
-seat exits, boat physics, and walking aboard still need in-game tests.
+The vehicle root draws the painted topsides and owns the colliders.
 """
 
 from __future__ import annotations
 
 import argparse
 from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
 import sys
 
@@ -86,6 +84,7 @@ SHELL_DECAL = "Montique_Clan"
 # Exterior finishes split out of the Paint01 and Paint02 atlases select
 # collision faces as those atlases do.
 PAINT_FINISHES = {
+    "Montique_Paint": "Montique_Paint01",
     "Montique_DeckWood": "Montique_Paint01",
     "Montique_AftDeck": "Montique_Paint02",
     "Montique_CabinPaint": "Montique_Paint02",
@@ -105,16 +104,16 @@ def append_object(path: Path, name: str) -> bpy.types.Object:
     return obj
 
 
-def import_staged_hull(path: Path = HULL_FBX) -> bpy.types.Object:
-    """Keep only the staged LOD0, with its FBX object transform baked in."""
+def import_staged_hull(path: Path, name: str = "Montique_LOD0") -> bpy.types.Object:
+    """Keep the named mesh with its FBX object transform baked in."""
     if not path.is_file():
         raise RuntimeError(f"Staged visual FBX is missing: {path}")
     before = set(bpy.data.objects)
     bpy.ops.import_scene.fbx(filepath=str(path))
     imported = [obj for obj in bpy.data.objects if obj not in before]
-    matches = [obj for obj in imported if obj.name == "Montique_LOD0"]
+    matches = [obj for obj in imported if obj.name == name]
     if len(matches) != 1 or matches[0].type != "MESH":
-        raise RuntimeError(f"Expected one mesh Montique_LOD0 in {path}: "
+        raise RuntimeError(f"Expected one mesh {name} in {path}: "
                            f"{[(obj.name, obj.type) for obj in imported]}")
     visual = matches[0]
     transform = visual.matrix_world.copy()
@@ -136,6 +135,76 @@ def import_staged_hull(path: Path = HULL_FBX) -> bpy.types.Object:
 
 def game_material(name: str) -> bpy.types.Material:
     return bpy.data.materials.get(name) or bpy.data.materials.new(name)
+
+
+def paint_faces(obj: bpy.types.Object) -> set[int]:
+    slot = obj.data.materials.find("Montique_Paint")
+    return {face.index for face in obj.data.polygons if face.material_index == slot}
+
+
+def retain_faces(obj: bpy.types.Object, face_ids: set[int], *, keep: bool) -> None:
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bm.faces.ensure_lookup_table()
+    remove = [face for face in bm.faces if (face.index in face_ids) != keep]
+    bmesh.ops.delete(bm, geom=remove, context="FACES")
+    for vertex in list(bm.verts):
+        if not vertex.link_faces:
+            bm.verts.remove(vertex)
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.update()
+
+
+@contextmanager
+def preserve_hull_normals(mesh: bpy.types.Mesh):
+    # Keep the continuous hull shading across the two render meshes.
+    normals = mesh.attributes.new("hull_corner_normal", "FLOAT_VECTOR", "CORNER")
+    name = normals.name
+    for corner, normal in zip(normals.data, mesh.corner_normals):
+        corner.vector = normal.vector
+    try:
+        yield
+    finally:
+        normals = mesh.attributes[name]
+        mesh.normals_split_custom_set([corner.vector for corner in normals.data])
+        mesh.attributes.remove(normals)
+
+
+def join_paint(target: bpy.types.Object, source: bpy.types.Object, faces: set[int]) -> None:
+    with preserve_hull_normals(source.data):
+        retain_faces(source, faces, keep=True)
+    material = source.data.materials["Montique_Paint"]
+    source.data.materials.clear()
+    source.data.materials.append(material)
+    for layer in list(source.data.uv_layers)[1:]:
+        source.data.uv_layers.remove(layer)
+    source.data.uv_layers[0].name = target.data.uv_layers[0].name
+    bpy.ops.object.select_all(action="DESELECT")
+    target.select_set(True)
+    source.select_set(True)
+    bpy.context.view_layer.objects.active = target
+    bpy.ops.object.join()
+
+
+def restore_painted_shell(visual: bpy.types.Object, root_fbx: Path) -> None:
+    root = import_staged_hull(root_fbx, "Montique_Collision_LOD0")
+    faces = paint_faces(root)
+    if not faces:
+        raise ValueError(f"Missing Montique_Paint in {root_fbx}")
+    join_paint(visual, root, faces)
+    # make_shell follows connected faces. Restore the seam split across the two FBXs.
+    with preserve_hull_normals(visual.data):
+        bm = bmesh.new()
+        bm.from_mesh(visual.data)
+        slot = visual.data.materials.find("Montique_Paint")
+        hull = {v for face in bm.faces if face.material_index != slot for v in face.verts}
+        seam = {v for v in bm.verts if v not in hull and v.is_boundary}
+        pairs = bmesh.ops.find_doubles(bm, verts=list(hull | seam), keep_verts=list(hull), dist=1e-5)
+        bmesh.ops.weld_verts(bm, targetmap=pairs["targetmap"])
+        bm.to_mesh(visual.data)
+        bm.free()
+        visual.data.update()
 
 
 def _in_stairs(x: float, y: float, z: float) -> bool:
@@ -665,18 +734,7 @@ def make_bounds_anchor() -> bpy.types.Object:
     return obj
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--visual-fbx", type=Path, default=HULL_FBX)
-    parser.add_argument("--output-fbx", type=Path, default=FBX)
-    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:]
-                             if "--" in sys.argv else [])
-    visual_fbx = args.visual_fbx.resolve()
-    output_fbx = args.output_fbx.resolve()
-    assert not bpy.data.filepath, "Start from a fresh unsaved Blender scene"
-    bpy.ops.object.select_all(action="SELECT")
-    bpy.ops.object.delete(use_global=False)
-    visual = import_staged_hull(visual_fbx)
+def collision_objects(visual: bpy.types.Object) -> list[bpy.types.Object]:
     geometry = append_object(ARMA_SOURCE, "Geometry")
     utm = make_trimesh(visual)
     keels = [make_convex(f"UCX_keel_{name}", points)
@@ -686,14 +744,36 @@ def main() -> None:
     engine = make_engine_collider()
     anchor = make_bounds_anchor()
     shell = make_shell(visual)
-    bpy.data.objects.remove(visual, do_unlink=True)
+    if faces := paint_faces(visual):
+        join_paint(anchor, visual, faces)
+    else:
+        bpy.data.objects.remove(visual, do_unlink=True)
     bpy.data.objects.remove(geometry, do_unlink=True)
-    bpy.data.orphans_purge(do_recursive=True)
-    objects = [anchor, utm, *keels, *stair_supports, engine, *make_doorway_fire_view(), shell]
+    return [anchor, utm, *keels, *stair_supports, engine, *make_doorway_fire_view(), shell]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--visual-fbx", type=Path, default=HULL_FBX)
+    parser.add_argument("--output-fbx", type=Path, default=FBX)
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:]
+                             if "--" in sys.argv else [])
+    visual_fbx = args.visual_fbx.resolve()
+    output_fbx = args.output_fbx.resolve()
+    assert not bpy.data.filepath, "Start from a fresh unsaved Blender scene"
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    visual = import_staged_hull(visual_fbx)
+    if visual.get("montique_production_stage_version"):
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from stage_cabin_production_assets import exclude_visual_only_collision_faces
+        if not paint_faces(visual):
+            restore_painted_shell(visual, visual_fbx.with_name(FBX.name))
+        exclude_visual_only_collision_faces(visual)
+    objects = collision_objects(visual)
     bpy.ops.object.select_all(action="DESELECT")
     for obj in objects:
         obj.select_set(True)
-    bpy.context.view_layer.objects.active = anchor
+    bpy.context.view_layer.objects.active = objects[0]
     output_fbx.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.export_scene.fbx(filepath=str(output_fbx), use_selection=True,
                              object_types={"MESH"}, path_mode="STRIP",

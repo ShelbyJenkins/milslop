@@ -22,7 +22,6 @@ from mathutils import Vector
 TOOLS = Path(__file__).resolve().parent
 PROJECT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
-from build_collision import BOUNDS_MAX, BOUNDS_MIN  # noqa: E402
 from generate_exterior_textures import SOURCE  # noqa: E402
 
 LISTING = PROJECT / "Configs/Editor/PlaceableEntities/Montique.conf"
@@ -35,8 +34,6 @@ UNDRAWN = ("Montique_Clan", "Montique_Flare")
 SIDE_V = 0.75
 TRANSOM_UV = (0.48, 0.53, 0.73, 0.64)
 LUMINANCE = np.array((0.2126, 0.7152, 0.0722))
-# Faces pointing further up than this are decks.
-PAINT_MAX_NZ = 0.75
 
 
 def listed_prefabs() -> list[Path]:
@@ -125,30 +122,9 @@ def paint_layers(paint01: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return topside, shade
 
 
-def paint_face_ids(obj: bpy.types.Object) -> set[int]:
-    """The Paint01 faces on the hull-side and transom pieces within the
-    collision model's bounds, which the game paints, in model coordinates."""
-    mesh = obj.data
-    uv = mesh.uv_layers[0].data
-    u0, v0, u1, v1 = TRANSOM_UV
-    faces = set()
-    for poly in mesh.polygons:
-        if (mesh.materials[poly.material_index].name != "Montique_Paint01"
-                or poly.normal.z > PAINT_MAX_NZ):
-            continue
-        u = (sum(uv[loop].uv.x for loop in poly.loop_indices) / poly.loop_total) % 1.0
-        v = sum(uv[loop].uv.y for loop in poly.loop_indices) / poly.loop_total
-        if not (v >= SIDE_V or (u0 <= u <= u1 and v0 <= v <= v1)):
-            continue
-        if all(BOUNDS_MIN[axis] - 1e-4 <= mesh.vertices[vertex].co[axis] <= BOUNDS_MAX[axis] + 1e-4
-               for vertex in poly.vertices for axis in range(3)):
-            faces.add(poly.index)
-    return faces
-
-
-def paint_material(hull: bpy.types.Object) -> bpy.types.ShaderNodeRGB:
+def paint_material() -> bpy.types.ShaderNodeRGB:
     """Paint01 with the topsides in the returned colour node, as Montique_Paint.emat draws them."""
-    material = bpy.data.materials["Montique_Paint01"].copy()
+    material = bpy.data.materials["Montique_Paint"]
     nodes, links = material.node_tree.nodes, material.node_tree.links
     shader = next(node for node in nodes if node.type == 'BSDF_PRINCIPLED')
     atlas = next(node for node in nodes if node.type == 'TEX_IMAGE')
@@ -174,11 +150,6 @@ def paint_material(hull: bpy.types.Object) -> bpy.types.ShaderNodeRGB:
     links.new(shaded.outputs[2], painted.inputs[7])
     links.new(painted.outputs[2], shader.inputs["Base Color"])
 
-    hull.data.materials.append(material)
-    faces = paint_face_ids(hull)
-    for face in faces:
-        hull.data.polygons[face].material_index = len(hull.data.materials) - 1
-    print(f"PAINT {len(faces)} faces")
     return paint
 
 
@@ -260,7 +231,7 @@ def main() -> None:
         nodes.new("ShaderNodeOutputMaterial")
         bpy.data.materials[name].node_tree.links.new(
             nodes.new("ShaderNodeBsdfTransparent").outputs[0], nodes["Material Output"].inputs["Surface"])
-    paint = paint_material(bpy.data.objects["Montique_LOD0"])
+    paint = paint_material()
     stage([obj for obj in scene.objects if obj.type == 'MESH' and not obj.hide_render])
     out = PROJECT / PREVIEWS
     out.mkdir(parents=True, exist_ok=True)

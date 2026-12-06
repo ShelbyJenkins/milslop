@@ -224,7 +224,7 @@ class MS_ScenarioWorldRootEntity : MS_WorldRootEntity
 			return false;
 		}
 
-		weather.m_rConfig = m_rDefaultFixed;
+		weather.m_rFixedWeatherConfig = m_rDefaultFixed;
 		spec = MS_MatchEnvironmentSpec.Create(time, weather);
 		if (m_Sea && !m_Sea.Compile(spec.m_Sea, rejectionReason))
 			return false;

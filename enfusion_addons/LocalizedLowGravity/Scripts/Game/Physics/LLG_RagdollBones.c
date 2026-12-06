@@ -17,6 +17,8 @@ class LLG_RagdollBones
 	protected static const int FEEL_TRIES = 8;
 	protected static const float FEEL_MS = 100;
 	protected static const float TRUST_MS = 150;
+	// Each bone's share of a change of gravity varies by up to this much of it.
+	protected static const float GRAVITY_SPREAD = 1;
 
 	protected static ref map<IEntity, ref LLG_RagdollBones> s_mRagdolls = new map<IEntity, ref LLG_RagdollBones>();
 
@@ -29,6 +31,10 @@ class LLG_RagdollBones
 	protected float m_fHipsAt;
 	protected ref array<string> m_aNames = {};
 	protected ref array<Physics> m_aBones = {};
+	protected vector m_vCarrier;
+	protected float m_fCarriedAt;
+	// The velocity the bones have given up to the carrier.
+	protected vector m_vHidden;
 
 	// Whether the character is a ragdoll. Its bones, for use within this
 	// physics step, are null until they are found.
@@ -84,19 +90,78 @@ class LLG_RagdollBones
 			lowest = Math.Min(lowest, origin[1]);
 		}
 		centre = centre * (1 / mass);
-		velocity = velocity * (1 / mass);
+		velocity = velocity * (1 / mass) + m_vHidden;
 		bottom = centre;
 		bottom[1] = lowest - BONE_RADIUS;
 		return centre;
 	}
 
-	// The same change of velocity for every bone, as a change of gravity gives.
+	// The same change of velocity for every bone.
 	void AddVelocity(vector change)
 	{
 		foreach (Physics bone : m_aBones)
 		{
 			bone.SetVelocity(bone.GetVelocity() + change);
 		}
+	}
+
+	// A field's change of gravity, shared unevenly among the bones each physics
+	// step so that a floating body's parts move apart. Weighted by bone mass, the
+	// shares add up to the whole change.
+	void AddGravity(vector change)
+	{
+		array<float> shares = {};
+		float mean, mass;
+		foreach (Physics bone : m_aBones)
+		{
+			float share = Math.RandomFloat(-GRAVITY_SPREAD, GRAVITY_SPREAD);
+			shares.Insert(share);
+			mean += share * bone.GetMass();
+			mass += bone.GetMass();
+		}
+		mean = mean / mass;
+		foreach (int index, Physics moved : m_aBones)
+		{
+			moved.SetVelocity(moved.GetVelocity() + change * (1 + shares[index] - mean));
+		}
+	}
+
+	// The engine ends a ragdoll only once every bone is slow in the world, which
+	// a carried body never is. A field names what carries the ragdoll every
+	// physics step, and between steps the bones read their velocity against it.
+	void Carry(vector velocity)
+	{
+		m_vCarrier = velocity;
+		m_fCarriedAt = m_fAskedAt;
+	}
+
+	// After a physics step, before the engine handles its ragdolls.
+	static void HideCarriers()
+	{
+		foreach (IEntity character, LLG_RagdollBones ragdoll : s_mRagdolls)
+		{
+			if (ragdoll.m_fCarriedAt != ragdoll.m_fAskedAt || ragdoll.m_vHidden != vector.Zero || !ragdoll.Trusted())
+				continue;
+			ragdoll.m_vHidden = ragdoll.m_vCarrier;
+			ragdoll.AddVelocity(-ragdoll.m_vHidden);
+		}
+	}
+
+	// Before a physics step, after the engine has handled its ragdolls.
+	static void ShowCarriers()
+	{
+		foreach (IEntity character, LLG_RagdollBones ragdoll : s_mRagdolls)
+		{
+			if (ragdoll.Trusted())
+				ragdoll.AddVelocity(ragdoll.m_vHidden);
+			ragdoll.m_vHidden = vector.Zero;
+		}
+	}
+
+	protected bool Trusted()
+	{
+		return m_Character && !m_Character.IsDeleted() && m_Character.GetAnimationComponent().IsRagdollActive()
+			&& m_Character.GetWorld().GetWorldTime() - m_fAskedAt <= TRUST_MS;
 	}
 
 	// A feeler's contact with a character.
@@ -250,5 +315,34 @@ class LLG_RagdollFeeler : GenericEntity
 	{
 		if (other && contact)
 			LLG_RagdollBones.Felt(other, contact);
+	}
+}
+
+// Entity events cannot bracket the engine's ragdoll handling. GadgetManagersSystem is
+// a script system in the base world config whose physics points no add-on takes.
+modded class GadgetManagersSystem
+{
+	override static void InitInfo(WorldSystemInfo outInfo)
+	{
+		super.InitInfo(outInfo);
+		outInfo.AddPoint(WorldSystemPoint.PostSimulatePhysics);
+		outInfo.AddExecuteBefore(HandleRagdollSystem, WorldSystemPoint.PostSimulatePhysics);
+		outInfo.AddPoint(WorldSystemPoint.SimulatePhysics);
+		outInfo.AddExecuteAfter(HandleRagdollSystem, WorldSystemPoint.SimulatePhysics);
+	}
+
+	override protected void OnUpdatePoint(WorldUpdatePointArgs args)
+	{
+		if (args.GetPoint() == WorldSystemPoint.PostSimulatePhysics)
+		{
+			LLG_RagdollBones.HideCarriers();
+			return;
+		}
+		if (args.GetPoint() == WorldSystemPoint.SimulatePhysics)
+		{
+			LLG_RagdollBones.ShowCarriers();
+			return;
+		}
+		super.OnUpdatePoint(args);
 	}
 }

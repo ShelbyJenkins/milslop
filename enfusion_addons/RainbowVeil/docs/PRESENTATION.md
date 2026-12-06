@@ -654,42 +654,39 @@ and other hosts reject the wall build.
 Under **Outer Curtain - Contact**, distances run inward from the outer
 centreline. Bounds, rather than body origins, determine the approach:
 
-- **Gravity Start Distance** begins a linear entry fade of **Gravity Entry
-  Fade Distance**. The rest of the approach holds **Approach Gravity Scale**,
-  a positive fraction of ordinary downward gravity that preserves traction.
-- **Liftoff Distance** begins dynamic lift with zero or upward net acceleration.
-- **Lift Height** and **Vehicle Lift Height** set the target clearance of the
-  body's bottom at wall contact. They are force-calculation inputs, not height
-  clamps.
+- **Gravity Start Distance** is where gravity starts to fade. It falls
+  linearly from ordinary gravity there to none at **Liftoff Distance**.
+- **Liftoff Distance** begins dynamic lift.
+- **Lift Height** and **Vehicle Lift Height** set the clearance of the body's
+  bottom that lift holds inside liftoff. Upward momentum, such as a jump, can
+  still carry a body above it.
 - **Drift Acceleration** adds horizontal force while lift is active, increasing
   linearly from zero at liftoff to its authored strength at the wall. Positive
   pushes away from the wall and negative pulls toward it. Zero disables drift.
 - **Contact Lead Distance** is the maximum gap between the body's nearest
   bound and the visible face at first contact. The default is 0.5 m.
-- **Push Max Flight Seconds** sets the predicted flight time limit for
-  stationary-wall shoves, loose buoyant bodies and ragdolls.
+- **Shove Ground Seconds** is the time a shoved body gets on the ground
+  before a moving wall's liftoff line reaches it again.
 
 The field must fit inside Outer Bounds minus Inner Curtain Position Offset.
-Liftoff must be ahead of contact and behind field entry; the entry fade must
-fit in the approach band. Invalid settings reject the build rather than
-silently rescaling the field.
+Liftoff must be ahead of contact and behind field entry. Invalid settings
+reject the build rather than silently rescaling the field.
 
-Gravity uses current clearance, vertical velocity, speed relative to the wall,
-and previous acceleration at each physics update. Approaching lift can only
-increase until the body reaches its target clearance, and net lift never
-exceeds ordinary gravity. A body held below its target, as by a mooring line,
-therefore stores no launch for its release. A wall that closes fast enough to
-need more than gravity reaches free bodies below their target. Retreating lift
-can vary but cannot create net downward acceleration inside liftoff. Zero
-relative speed retains the existing nonnegative lift.
-Outside liftoff the approach strength resumes, fading to ordinary gravity at
-the field edge.
+Gravity uses current clearance, vertical velocity and speed relative to the
+wall at each physics update, and keeps nothing between updates. Inside
+liftoff, a body below its target clearance does not sink, and rises to arrive
+at the target as a closing wall reaches it. Net lift never exceeds ordinary
+gravity, so a wall that closes fast enough to need more reaches free bodies
+below their target. A body held below its target, as by a mooring line, stores
+no launch for its release. The field lightens only a body below its target:
+above it gravity is ordinary anywhere in the field, and inside liftoff it
+settles the body back onto the target.
 
 Upward lift receives independent random offsets of up to 10% on each direction
 axis before normalization, preserving its strength and keeping it upward. Each
 body samples a direction on field entry and every impact, holding it between
 hits and sharing it across its lift points. Gravity cancellation stays vertical;
-the weak downward approach gravity is unchanged.
+the fading approach gravity is unchanged.
 
 Terrain, water and fixed platforms supply the reference surface. Moving bodies
 do not raise it, so a boat's deck does not create a second field above the boat.
@@ -702,9 +699,9 @@ adds no torque. Each samples hull-bottom clearance and velocity, including
 rotation. Other bodies receive lift at their centre of mass.
 
 Native gravity remains enabled. Characters receive velocity changes and rigid
-bodies receive mass-scaled impulses. A grounded character requires a small,
-collision-checked release before native falling accepts the velocity; swimmers
-can enter falling directly. A guarded main-thread callback releases contact
+bodies receive mass-scaled impulses. A grounded character is teleported onto
+its own pose, which frees it from the ground without moving it, before native
+falling accepts the velocity; swimmers can enter falling directly. A guarded main-thread callback releases contact
 after physics, preserving pending lift and shove velocity. Clearing the wall
 cancels queued releases; the callback rechecks contact, lift and ownership
 before moving a living, unseated character. Seated occupants follow their
@@ -712,19 +709,17 @@ vehicle. Standing riders remain subject to the field and native deck contact.
 Every machine simulates its own copy of an active ragdoll, so each applies the
 field's gravity, lift and shove to the bones of its own copy. The varied lift
 direction and the shove's rolled direction are left out: chance would part the
-copies. Ragdolls remain subject to damage and boundary death.
+copies. Each bone's share of the field's gravity is rolled every physics step,
+and the shares add up to the whole, so a floating body's parts keep moving
+while the body moves as before. Ragdolls remain subject to damage and boundary
+death.
 
-For characters and vehicles, **Moving Wall Push Fraction** limits the speed
-the field can add toward safety. At the default of 0.25, drift and lift can
-carry a stationary body at up to one quarter of wall speed before contact.
-At contact the face cancels the closing speed and adds a rebound of 25% of
-that speed, capped at 25% of wall speed. Normal gravity resumes for the
-landing and the lift field rearms when the body clears Liftoff Distance.
-
-For stationary walls, loose buoyant bodies and ragdolls,
-the shove uses closing speed relative to the wall and calculates its angle from
-the bottom's current clearance. It aims between liftoff and field entry under
-an estimate of zero inner gravity and fixed weak outer gravity. Each impact
+The shove leaves at the fastest speed over the ground that lands without fall
+damage after the drop from **Lift Height**, and vehicles leave at that same
+speed. It leaves faster only when a moving
+wall would otherwise lift the body again within **Shove Ground Seconds** of
+landing, and that landing can injure or kill. It climbs only as far as the lift
+height by liftoff, where returning gravity brings the body down. Each impact
 rolls a direction using **Shove Horizontal Randomness** and **Shove Vertical
 Randomness**, preserving impulse strength. Both sliders run from `0` (keep the
 calculated angle) to `1` (full range), with a default of `0.1`. Horizontal scales

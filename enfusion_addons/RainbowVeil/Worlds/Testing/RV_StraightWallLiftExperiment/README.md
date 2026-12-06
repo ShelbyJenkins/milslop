@@ -21,7 +21,7 @@ impulses and landings. Observation flags do not change the gravity calculation.
 Watch inward lift increase, outward lift remain nonnegative inside liftoff,
 and ordinary gravity resume outside the field. A sphere overlapping the plane
 remains in the field until its entire body passes behind it. With push enabled,
-compare predicted and actual flight, clearance and landing gap. Native contacts
+compare flight, clearance and landing gap. Native contacts
 may change the result. See [soft contact](../../../docs/PRESENTATION.md#soft-contact).
 
 This trial isolates the force model; it does not establish character control,

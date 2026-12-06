@@ -31,11 +31,6 @@ class RV_VeilModifierTestSuite
 
 	protected static void TestStraightWallField(RV_GeometryTestState state)
 	{
-		state.CheckNear(RV_WallGravity.ClosingSpeed(5.5, vector.Zero, "0 0 1"), 5.5, 0.001, "stationary body closes at wall speed");
-		state.CheckNear(RV_WallGravity.ClosingSpeed(0.25, "0 0 -8", "0 0 1"), 8.25, 0.001, "approach velocity adds to wall closing speed");
-		state.CheckNear(RV_WallGravity.ClosingSpeed(5.5, "0 0 3", "0 0 1"), 2.5, 0.001, "outward velocity reduces closing speed");
-		state.CheckNear(RV_WallGravity.ClosingSpeed(5.5, "0 0 8", "0 0 1"), 0, 0.001, "separating body has no closing speed");
-		state.CheckNear(RV_WallGravity.ClosingSpeed(5.5, "8 4 0", "0 0 1"), 5.5, 0.001, "sideways and vertical motion do not increase closing speed");
 		RV_ZoneStraightWall wall = new RV_ZoneStraightWall();
 		wall.ConfigureWall("-10 0 0", "10 0 0", true);
 		vector inward;

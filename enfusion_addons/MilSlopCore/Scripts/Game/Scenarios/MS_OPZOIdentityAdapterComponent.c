@@ -566,9 +566,12 @@ class MS_OPZOIdentityAdapterComponent : MS_BotIdentityConsumerComponent
 			);
 			return null;
 		}
-		if (prefab.IsEmpty())
-			return modeCharacter;
-		return Resource.Load(prefab);
+		if (!prefab.IsEmpty())
+			return Resource.Load(prefab);
+		if (teamKey == "FFA" && modeCharacter && modeCharacter.IsValid()
+			&& modeCharacter.GetResource().GetResourceName() == MS_FFARiflemanKits.PREFAB)
+			return Resource.Load(MS_DeploymentStateComponent.GetInstance().GetBotRiflemanKit(botKey));
+		return modeCharacter;
 	}
 
 	// A body spawned from a team's authored loadout, whose garment shows its

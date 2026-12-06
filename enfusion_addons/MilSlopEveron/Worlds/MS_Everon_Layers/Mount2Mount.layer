@@ -2901,11 +2901,15 @@ MS_ArenaEntityClosed Mount2Mount {
    m_bOverrideTimeScale 1
    m_fTimeScale 10
    m_eWeatherOverride TRANSITIONS
-   m_rWeatherConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
-   m_aWeatherPeriods {
-    MS_MatchWeatherPeriod "{6ACF51F128524AFA}" {
-     m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
-     m_iTransitionSeconds 999
+   m_aWeatherTransitions {
+    MS_MatchWeatherTransition "{400FDB0067214DAE}" {
+     m_rStartingWeatherConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6ACF51F128524AFA}" {
+       m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+       m_iTransitionSeconds 999
+      }
+     }
     }
    }
    m_eSpawnCamera "Third Person"
@@ -4099,12 +4103,9 @@ MS_ArenaEntityClosed Mount2Mount {
      m_bSoftContactEnabled 1
      m_fGravityStartDistance 9.9
      m_fLiftoffDistance 5
-     m_fApproachGravityScale 0.502
-     m_fGravityEntryFadeDistance 4
      m_fDriftAcceleration 0.76
      m_fLiftHeight 1
      m_fVehicleLiftHeight 1
-     m_fPushMaxFlightSeconds 4
      m_fShoveHorizontalRandomness 0.2
      m_fShoveVerticalRandomness 0.2
      m_fContactDamageFraction 0.001

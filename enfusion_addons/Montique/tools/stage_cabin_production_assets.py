@@ -49,7 +49,7 @@ AFT_DECK_UV = "MTQ_AftDeck_UV"
 # Game materials assigned to the live hull and its light parts.
 HULL_MATERIALS = {
     "MTQ_DepthDigitBlank",
-    "Montique_Paint01", "Montique_Paint02", "Montique_Glass",
+    "Montique_Paint", "Montique_Paint01", "Montique_Paint02", "Montique_Glass",
     "Montique_Flare", "Montique_Clan", "Montique_Interior",
     "Montique_CabinFloor", "Montique_DashBody", "Montique_DashWood",
     "Montique_DashMetal", "Montique_HelmMetal", "Montique_DashGauge", "Montique_GaugeFace",
@@ -65,34 +65,14 @@ COLLISION_ONLY_MATERIALS = {
 
 sys.path.insert(0, str(TOOLS))
 from build_collision import (  # noqa: E402
-    ARMA_SOURCE,
     append_object,
-    import_staged_hull,
-    make_bounds_anchor,
-    make_convex,
-    make_doorway_fire_view,
-    make_engine_collider,
-    make_shell,
-    make_stair_supports,
-    make_trimesh,
-    source_hull_components,
+    collision_objects,
+    paint_faces,
+    preserve_hull_normals,
+    retain_faces,
     trim_door_leaf_collider,
     WALL_NAME,
 )
-
-
-def retain_faces(obj: bpy.types.Object, face_ids: set[int], *, keep: bool) -> None:
-    bm = bmesh.new()
-    bm.from_mesh(obj.data)
-    bm.faces.ensure_lookup_table()
-    remove = [face for face in bm.faces if (face.index in face_ids) != keep]
-    bmesh.ops.delete(bm, geom=remove, context="FACES")
-    for vertex in list(bm.verts):
-        if not vertex.link_faces:
-            bm.verts.remove(vertex)
-    bm.to_mesh(obj.data)
-    bm.free()
-    obj.data.update()
 
 
 def compact_materials(obj: bpy.types.Object) -> None:
@@ -528,7 +508,7 @@ def _remap_materials(objects: Iterable[bpy.types.Object]) -> None:
 
 def _detach_images() -> list[tuple[bpy.types.ShaderNodeTexImage, bpy.types.Image]]:
     images = [(node, node.image) for material in bpy.data.materials
-              if material.use_nodes for node in material.node_tree.nodes
+              if material.node_tree for node in material.node_tree.nodes
               if node.type == "TEX_IMAGE" and node.image]
     for node, _image in images:
         node.image = None
@@ -1022,19 +1002,7 @@ def _object_polygon_keys(obj: bpy.types.Object) -> set[tuple[Any, ...]]:
         if obj.data.materials[polygon.material_index].name not in lenses}
 
 
-def _visual_only_lod0_face_keys() -> dict[str, set[tuple[Any, ...]]]:
-    result = {}
-    for name in (*NAVIGATION_FIXTURES_LOD0, *SPOTLIGHT_MOUNTS_LOD0):
-        obj = bpy.data.objects.get(name)
-        if obj is None or obj.type != "MESH":
-            raise RuntimeError(f"Canonical source lacks visual-only mesh {name}")
-        result[name] = _object_polygon_keys(obj)
-    return result
-
-
-def _exclude_visual_only_collision_faces(
-        visual: bpy.types.Object,
-        visual_only_keys: dict[str, set[tuple[Any, ...]]]) -> None:
+def exclude_visual_only_collision_faces(visual: bpy.types.Object) -> None:
     """Remove exact staged LOD0 visual-only geometry before collision selection."""
     visual_keys: dict[tuple[Any, ...], list[int]] = {}
     for polygon in visual.data.polygons:
@@ -1042,7 +1010,12 @@ def _exclude_visual_only_collision_faces(
         visual_keys.setdefault(key, []).append(polygon.index)
 
     excluded = set()
-    for name, keys in visual_only_keys.items():
+    for name in (*NAVIGATION_FIXTURES_LOD0, *SPOTLIGHT_MOUNTS_LOD0):
+        obj = bpy.data.objects.get(name)
+        if obj is None:
+            obj = append_object(SOURCE, name)
+            bpy.context.view_layer.update()
+        keys = _object_polygon_keys(obj)
         missing = keys - set(visual_keys)
         if missing:
             raise RuntimeError(
@@ -1055,28 +1028,6 @@ def _exclude_visual_only_collision_faces(
                 f"{name} keys={len(ambiguous)}")
         excluded.update(visual_keys[key][0] for key in keys)
     retain_faces(visual, excluded, keep=False)
-
-
-def _stage_collision(
-        visual_fbx: Path, collision_fbx: Path,
-        visual_only_keys: dict[str, set[tuple[Any, ...]]]) -> None:
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    visual = import_staged_hull(visual_fbx)
-    _exclude_visual_only_collision_faces(visual, visual_only_keys)
-    geometry = append_object(ARMA_SOURCE, "Geometry")
-    utm = make_trimesh(visual)
-    keels = [make_convex(f"UCX_keel_{name}", points)
-             for name, points in zip(("aft", "mid", "bow"),
-                                     source_hull_components(geometry))]
-    stair_supports = make_stair_supports()
-    engine = make_engine_collider()
-    anchor = make_bounds_anchor()
-    shell = make_shell(visual)
-    bpy.data.objects.remove(visual, do_unlink=True)
-    bpy.data.objects.remove(geometry, do_unlink=True)
-    bpy.data.orphans_purge(do_recursive=True)
-    _export_fbx(collision_fbx, [anchor, utm, *keels, *stair_supports, engine,
-                                *make_doorway_fire_view(), shell])
 
 
 def _export_gauge_needle(output: Path) -> None:
@@ -1109,8 +1060,17 @@ def main() -> None:
     lights = _split_lights(hulls)
     _prepare_exterior_finishes(hulls)
     _remap_materials(hulls)
-    hull_game_path = output / HULL_GAME
-    _export_fbx(hull_game_path, hulls)
+    full_hull = hulls[0].copy()
+    full_hull.data = hulls[0].data.copy()
+    bpy.context.scene.collection.objects.link(full_hull)
+    for hull in hulls:
+        faces = paint_faces(hull)
+        if not faces:
+            raise ValueError(f"Missing Montique_Paint on {hull.name}")
+        with preserve_hull_normals(hull.data):
+            retain_faces(hull, faces, keep=False)
+        compact_materials(hull)
+    _export_fbx(output / HULL_GAME, hulls)
     for name, parts in lights.items():
         _remap_materials(parts)
         _export_fbx(output / LIGHT_DIRECTORY / f"{name}.fbx", parts)
@@ -1155,8 +1115,8 @@ def main() -> None:
         _export_fbx(output / WINDOW_DIRECTORY / f"{name}.fbx", [pane, collider])
         _export_fbx(output / WINDOW_DIRECTORY / f"{name}_dst.fbx", [wreck])
 
-    _stage_collision(hull_game_path, output / COLLISION,
-                     _visual_only_lod0_face_keys())
+    exclude_visual_only_collision_faces(full_hull)
+    _export_fbx(output / COLLISION, collision_objects(full_hull))
 
 
 if __name__ == "__main__":

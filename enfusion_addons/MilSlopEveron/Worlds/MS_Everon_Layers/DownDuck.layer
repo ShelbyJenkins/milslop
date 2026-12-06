@@ -677,7 +677,7 @@ MS_ArenaEntityClosed DuckDown {
    m_bOverrideTimeScale 1
    m_fTimeScale 6
    m_eWeatherOverride RANDOM_STATE
-   m_rWeatherConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+   m_rFixedWeatherConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
    m_aWeatherCandidates {
     MS_MatchWeatherCandidate "{6B0416F7DA864A2B}" {
      m_iWeight 2
@@ -1235,10 +1235,7 @@ MS_ArenaEntityClosed DuckDown {
      m_fContactLeadDistance 0.1
      m_fGravityStartDistance 4.9
      m_fLiftoffDistance 4
-     m_fApproachGravityScale 0.5
-     m_fGravityEntryFadeDistance 0.1
      m_fVehicleLiftHeight 3
-     m_fPushMaxFlightSeconds 5
      m_fContactDamageFraction 0
      m_aExtraWalls {
       RV_CurtainExtraWallConfiguration "{6A7562F2E17DDDDB}" {

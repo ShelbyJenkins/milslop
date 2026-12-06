@@ -451,7 +451,6 @@ MS_ArenaEntityStraight IslandedInAStreamOfStars {
      m_fGravityStartDistance 50
      m_fLiftoffDistance 25
      m_fLiftHeight 0.75
-     m_fPushMaxFlightSeconds 10
      m_fShoveHorizontalRandomness 0.5
      m_fShoveVerticalRandomness 0.2
      m_fContactDamageFraction 0.2
@@ -470,7 +469,7 @@ MS_ArenaEntityStraight IslandedInAStreamOfStars {
    m_iTimeMonth 8
    m_iTimeDay 14
    m_eWeatherOverride FIXED_STATE
-   m_rWeatherConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+   m_rFixedWeatherConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
    m_iWeatherWindDirection 288
    m_Sea MS_MatchSeaSpec "{6AB378F4D55F3F55}" {
     m_eBehavior "Authored transitions"

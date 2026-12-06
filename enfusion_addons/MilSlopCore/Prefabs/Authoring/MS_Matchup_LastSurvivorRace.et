@@ -5,4 +5,7 @@ MS_LastSurvivorRaceMatchupEntity {
   }
  }
  m_iTimeLimitSeconds 300
+ m_aWeatherTransitions {
+  MS_MatchWeatherTransition "{0158C6CC1F7345FE}" {}
+ }
 }

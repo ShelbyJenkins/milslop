@@ -11836,7 +11836,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
    m_bOverrideTimeScale 1
    m_fTimeScale 6
    m_eWeatherOverride RANDOM_STATE
-   m_rWeatherConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+   m_rFixedWeatherConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
    m_aWeatherCandidates {
     MS_MatchWeatherCandidate "{6AE2559A0493BEB4}" {
      m_iWeight 4

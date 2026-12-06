@@ -11,16 +11,13 @@ RV_ZoneSettingsEntity {
    m_fContactLeadDistance 0.5
    m_fGravityStartDistance 25
    m_fLiftoffDistance 14
-   m_fApproachGravityScale 0.01
-   m_fGravityEntryFadeDistance 2
-   m_fDriftAcceleration 0.1
+   m_fDriftAcceleration -2
    m_fLiftHeight 1.5
    m_fVehicleLiftHeight 2
-   m_fPushMaxFlightSeconds 10
-   m_fMovingWallPushFraction 0.25
-   m_fShoveHorizontalRandomness 0.1
-   m_fShoveVerticalRandomness 0.1
-   m_fContactDamageFraction 0.1
+   m_fShoveGroundSeconds 4
+   m_fShoveHorizontalRandomness 0.05
+   m_fShoveVerticalRandomness 0.01
+   m_fContactDamageFraction 0.01
    m_rWallContactSoundProject "{586B5A2044A2CE5B}Sounds/Structures/BuildingParts/Electrical/TransmitterControlPanel_02/Structures_TransmitterControlPanel_02_Sparks.acp"
    m_sWallContactSoundEvent "SOUND_SPARKLES"
    m_rWallDeathSoundProject "{E59C77F94B1AE155}Sounds/Character/Character_Jump_Landing.acp"
@@ -171,8 +168,8 @@ RV_ZoneSettingsEntity {
    m_fVisionDarkeningMaximumEV -20
    m_bChromaticAberrationEnabled 0
    m_fChromaticAberrationStartPercentage -15
-   m_fChromaticAberrationEndPercentage 75
-   m_fChromaticAberrationMaximumPower 0.02
+   m_fChromaticAberrationEndPercentage 80
+   m_fChromaticAberrationMaximumPower 0.015
   }
   Hierarchy "{83C6E869FBC44D88}" {
   }

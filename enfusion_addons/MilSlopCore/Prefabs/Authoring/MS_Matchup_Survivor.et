@@ -3,6 +3,9 @@ MS_SurvivorMatchupEntity {
   Hierarchy "{F98E579B90A24317}" {
   }
  }
+ m_aWeatherTransitions {
+  MS_MatchWeatherTransition "{4A73551D0CE44A5F}" {}
+ }
  m_Evacuation MS_SurvivorEvacuationSettings "{0DBA60C92C27468E}" {
  }
  {
