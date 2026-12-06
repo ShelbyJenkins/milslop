@@ -57,7 +57,7 @@ class RV_CurtainSettingsComponent : RV_SettingsComponent
 	protected float m_fLiftHeight;
 	[Attribute("2", UIWidgets.EditBox, "Target vehicle clearance at the wall. Uses the same dynamic gravity calculation as Lift Height, independently at each vehicle lift point. Does not change character or loose buoyant body lift.", "0.1 10 0.1", category: "Outer Curtain - Contact")]
 	protected float m_fVehicleLiftHeight;
-	[Attribute("1", UIWidgets.EditBox, "Seconds a shoved body gets on the ground before a moving wall's liftoff line reaches it again. The shove leaves at the fastest speed that lands without fall damage, and faster only when the wall is too quick to leave this long; that landing can injure or kill. A static wall always gets the harmless speed.", "0.1 30 0.1", category: "Outer Curtain - Contact")]
+	[Attribute("1", UIWidgets.EditBox, "Seconds a shoved body gets on the ground before a moving wall's liftoff line reaches it again. A moving wall can shove faster to give the body this time. Characters are protected from their resulting landing and collision impacts.", "0.1 30 0.1", category: "Outer Curtain - Contact")]
 	protected float m_fShoveGroundSeconds;
 	[Attribute("0.1", UIWidgets.Slider, "Random horizontal heading for each shove. 0 keeps the calculated heading; 1 allows the full +/-180 degrees. Intermediate values scale that angle, so 0.1 allows +/-18 degrees. Independent of vertical randomness; total shove strength is preserved.", "0 1 0.01", category: "Outer Curtain - Contact")]
 	protected float m_fShoveHorizontalRandomness;

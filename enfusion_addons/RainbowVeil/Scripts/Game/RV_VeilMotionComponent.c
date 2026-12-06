@@ -56,6 +56,18 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 		if (!m_bRunning || m_bTravelComplete || !m_TravelSchedule || m_fTravelDistance <= 0) return 0;
 		return m_TravelSchedule.GetSpeedAtTime(m_TravelSchedule.GetTimeAtDistance(m_fTravelDistance));
 	}
+
+	// Soft walls publish their position from this same schedule on both peers.
+	bool GetTravelSinceShove(WorldTimestamp at, out vector travel)
+	{
+		if (!m_bRunning || !m_bFrameMotion || !m_TravelSchedule) return false;
+		float elapsed = at.DiffSeconds(m_StartTimestamp) - m_Descriptor.m_Motion.m_fStartDelaySeconds;
+		if (elapsed <= 0 || elapsed >= m_TravelSchedule.m_fDuration || m_TravelSchedule.GetSpeedAtTime(elapsed) <= 0) return false;
+		float fraction = (m_fTravelDistance - m_TravelSchedule.GetDistanceAtTime(elapsed)) / m_TravelSchedule.m_fLength;
+		travel = m_Descriptor.GetTravelOffset() * fraction;
+		return true;
+	}
+
 	// Authority's actual remaining travel, including the start delay. Consumers
 	// must not infer completion from nominal duration when a frame bounds a step.
 	float GetStraightWallRemainingSeconds()

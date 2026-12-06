@@ -608,6 +608,12 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		return BuildWallSurfaces(moving, world, mesh, "moving", material, -1, false, true, true, 0, false);
 	}
 
+	bool CanConfirmShove(IEntity subject, WorldTimestamp at, float age)
+	{
+		return m_WallContact.CanConfirmShove(subject, at, age) || (m_ActiveGeneration && m_ActiveGeneration.MovingWallContact
+			&& m_ActiveGeneration.MovingWallContact.CanConfirmShove(subject, at, age));
+	}
+
 	// No collider keeps up with the moving wall, so it always pushes with the soft field.
 	protected void BindZoneMovingWallContact(notnull RV_BoundaryCurtainGeneration generation, notnull RV_OuterCurtainSettings outer)
 	{

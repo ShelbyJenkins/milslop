@@ -711,15 +711,16 @@ field's gravity, lift and shove to the bones of its own copy. The varied lift
 direction and the shove's rolled direction are left out: chance would part the
 copies. Each bone's share of the field's gravity is rolled every physics step,
 and the shares add up to the whole, so a floating body's parts keep moving
-while the body moves as before. Ragdolls remain subject to damage and boundary
-death.
+while the body moves as before. Boundary death still applies to ragdolls.
 
-The shove leaves at the fastest speed over the ground that lands without fall
-damage after the drop from **Lift Height**, and vehicles leave at that same
-speed. It leaves faster only when a moving
-wall would otherwise lift the body again within **Shove Ground Seconds** of
-landing, and that landing can injure or kill. It climbs only as far as the lift
-height by liftoff, where returning gravity brings the body down. Each impact
+Characters and vehicles use the fastest planned shove speed that allows a
+harmless landing from **Lift Height**. A moving wall can exceed it to allow
+**Shove Ground Seconds** before the next lift. Protection starts when that
+wall shoves a character and lasts through landing, water entry or ragdoll settling.
+Incoming bodies can still deal collision damage from their own closing speed.
+The wall deals its configured contact damage at the face.
+
+The shove targets **Lift Height** at liftoff. Each impact
 rolls a direction using **Shove Horizontal Randomness** and **Shove Vertical
 Randomness**, preserving impulse strength. Both sliders run from `0` (keep the
 calculated angle) to `1` (full range), with a default of `0.1`. Horizontal scales
