@@ -110,7 +110,7 @@ class MP_VehicleNavigationComponent : ScriptComponent
 		return GetDriver().StartDirectCourse(pilot, group, points, stopAtEnd, speedKmh, throttle);
 	}
 	bool TakeOverFailedMove() { return GetDriver().TakeOverFailedMove(); }
-	void Stop() { if (m_Driver) m_Driver.Stop(); }
+	void Stop(bool pauseDriver = true) { if (m_Driver) m_Driver.Stop(pauseDriver); }
 	void Drive(float timeSlice) { GetDriver().Drive(timeSlice); }
 
 	// Entity simulation events run too late for native vehicle controls to consume reliably.

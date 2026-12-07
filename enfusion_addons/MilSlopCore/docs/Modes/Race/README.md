@@ -181,10 +181,10 @@ B + overlap and a transition at B - overlap, both sampled along the course.
 At the transition, the next marker's order replaces the current one before
 native AI reaches its destination. Select the marker or track to see **Move
 target** and **Next order**. Leave enough course before and after each marker,
-and keep transition points in increasing course order. A direct leg changes
-to the next order at its marker; it keeps driving through intermediate markers
-and brakes if the final navigation order is Direct. Place the final native destination
-far enough beyond the finish for the car to cross it before native AI stops.
+and keep transition points in increasing course order. Direct keeps control up
+to its marker while the driver plans the next Native move. A final Direct order
+stops at its marker. Place the final Native target beyond the finish so the
+car crosses the line before stopping.
 
 Use as few markers as the route needs. Add native destinations where testing
 shows the engine choosing the wrong route, or where a Direct leg must begin.

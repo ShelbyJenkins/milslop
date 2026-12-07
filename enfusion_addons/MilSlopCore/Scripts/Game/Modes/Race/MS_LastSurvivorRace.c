@@ -135,7 +135,7 @@ class MS_LastSurvivorRaceModeModule : MS_RaceModeModule
 			if (racer.m_SpawnConnector && MS_RaceSpawnConnectorEntity.Reached(racer.m_vConnectionPoint, previous, position))
 			{
 				racer.m_SpawnConnector = null;
-				if (racer.m_Group) StartBot(racer, 0);
+				if (racer.m_Group) AdvanceNavigation(racer, racer.m_fTrackDistance);
 			}
 			if ((racer.m_iNavigationOrder >= 0 || !racer.m_FootWaypoints.IsEmpty()) && !racer.m_bRoutePending)
 				AdvanceNavigation(racer, racer.m_fTrackDistance);

@@ -96,6 +96,7 @@ class MP_VehicleNavigationDriver
 	MP_VehiclePath GetPath() { return m_Path; }
 	float GetDirectCourseLead(float speedKmh) { return Math.Max(60, GetLookAheadDistance(speedKmh / 3.6) * 2); }
 	bool IsRunning() { return m_bDriving; }
+	bool IsDrivingDirect(SCR_AIGroup group) { return m_bDirectMove && m_bDriving && m_Group == group; }
 	bool IsFollowingPath() { return m_bDriving && !m_Controls; }
 	bool IsWaitingForPilot() { return false; }
 	bool HasArrived() { return m_bArrived; }
@@ -525,14 +526,14 @@ class MP_VehicleNavigationDriver
 		return true;
 	}
 
-	void Stop()
+	void Stop(bool pauseDriver = true)
 	{
 		if (!m_bDriving) return;
 		m_bDriving = false;
 		m_aCourse = null;
 		m_bDirectMove = false;
 		m_bNativeToEnd = false;
-		MP_VehicleAI.PauseDriver(m_Pilot, m_Group);
+		if (pauseDriver) MP_VehicleAI.PauseDriver(m_Pilot, m_Group);
 		ClearWaypoints();
 		if (m_bLockedControls && m_Controller) m_Controller.LockPilotControls(false);
 		m_bLockedControls = false;
