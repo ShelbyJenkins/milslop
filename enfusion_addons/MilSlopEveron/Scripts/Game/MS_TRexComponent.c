@@ -86,6 +86,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 	protected int m_iMouthStains;
 	protected ChimeraCharacter m_BiteTarget;
 	protected ChimeraCharacter m_RaceTarget;
+	protected bool m_bRacePursuer;
 	protected ChimeraCharacter m_GuardTarget;
 	protected vector m_vGuardHome;
 	protected float m_fNextGuardSearch;
@@ -180,6 +181,8 @@ class MS_TRexComponent : SCR_MeleeComponent
 	override protected bool CheckCollisionsSimple(out SCR_MeleeHitDataClass pHitData)
 	{
 		if (!m_BiteTarget || m_BiteTarget.GetCharacterController().IsDead())
+			return false;
+		if (IsSheltered(m_BiteTarget))
 			return false;
 		if (m_fGuardRadius > 0 && !IsInGuardArea(m_BiteTarget.GetOrigin()))
 			return false;
@@ -307,7 +310,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 				continue;
 
 			float gap = NeckGap(character);
-			if (gap <= nearestGap)
+			if (gap <= nearestGap && !IsSheltered(character))
 			{
 				nearest = character;
 				nearestGap = gap;
@@ -341,7 +344,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 		QueryNearby(footPosition, m_fStompRadius);
 		foreach (ChimeraCharacter character : m_aNearby)
 		{
-			if (!ShieldingVehicle(character, hipPosition))
+			if (!IsSheltered(character) && !ShieldingVehicle(character, hipPosition))
 				Crush(character);
 		}
 		foreach (Vehicle vehicle : m_aNearbyVehicles)
@@ -350,7 +353,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 		QueryNearby(footPosition, m_fKnockdownRadius);
 		foreach (ChimeraCharacter character : m_aNearby)
 		{
-			if (CompartmentAccessComponent.GetVehicleIn(character))
+			if (CompartmentAccessComponent.GetVehicleIn(character) || IsSheltered(character))
 				continue;
 
 			RplComponent replication = RplComponent.Cast(character.FindComponent(RplComponent));
@@ -499,14 +502,45 @@ class MS_TRexComponent : SCR_MeleeComponent
 		return vector.DistanceSqXZ(m_vGuardHome, position) <= m_fGuardRadius * m_fGuardRadius;
 	}
 
+	bool CanChaseRacer(ChimeraCharacter racer)
+	{
+		m_bRacePursuer = true;
+		return !IsSheltered(racer);
+	}
+
+	protected bool IsSheltered(ChimeraCharacter character)
+	{
+		if (!m_bRacePursuer)
+			return false;
+
+		TraceParam roof = new TraceParam();
+		roof.Start = character.EyePosition();
+		roof.End = roof.Start + vector.Up * 50;
+		roof.Flags = TraceFlags.ENTS;
+		roof.LayerMask = EPhysicsLayerPresets.Projectile;
+		character.GetWorld().TraceMove(roof, IsBuilding);
+		return roof.TraceEnt != null;
+	}
+
+	protected bool IsBuilding(notnull IEntity entity)
+	{
+		while (entity && !BaseBuilding.Cast(entity))
+			entity = entity.GetParent();
+		return entity != null;
+	}
+
+	void ClearRaceTarget() { m_RaceTarget = null; }
+
 	ChimeraCharacter SelectRaceTarget(ChimeraCharacter racer, float chaseDistance)
 	{
 		m_RaceTarget = racer;
-		if (!racer || chaseDistance <= 0)
+		if (chaseDistance <= 0)
 			return racer;
 
 		vector origin = GetOwner().GetOrigin();
-		float nearest = Math.Min(chaseDistance * chaseDistance, vector.DistanceSqXZ(origin, MP_VehicleCrew.GetCharacterPosition(racer)));
+		float nearest = chaseDistance * chaseDistance;
+		if (racer)
+			nearest = Math.Min(nearest, vector.DistanceSqXZ(origin, MP_VehicleCrew.GetCharacterPosition(racer)));
 		QueryNearby(origin, chaseDistance);
 		foreach (ChimeraCharacter character : m_aNearby)
 		{
@@ -515,7 +549,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 				continue;
 
 			float distance = vector.DistanceSqXZ(origin, character.GetOrigin());
-			if (distance < nearest)
+			if (distance < nearest && !IsSheltered(character))
 			{
 				nearest = distance;
 				m_RaceTarget = character;
@@ -658,14 +692,27 @@ class MS_TRexComponent : SCR_MeleeComponent
 
 modded class MS_RacePursuit
 {
+	protected MS_TRexComponent m_TRex;
+
+	override protected bool CanChaseRacer(IEntity racer)
+	{
+		if (!m_TRex)
+			m_TRex = MS_TRexComponent.Cast(m_Actor.FindComponent(MS_TRexComponent));
+		return !m_TRex || m_TRex.CanChaseRacer(ChimeraCharacter.Cast(racer));
+	}
+
 	override protected IEntity SelectTarget(IEntity racer)
 	{
-		MS_TRexComponent rex;
-		if (m_Actor)
-			rex = MS_TRexComponent.Cast(m_Actor.FindComponent(MS_TRexComponent));
-		if (rex)
-			return rex.SelectRaceTarget(ChimeraCharacter.Cast(racer), m_fDirectChaseDistance);
+		if (m_TRex)
+			return m_TRex.SelectRaceTarget(ChimeraCharacter.Cast(racer), m_fDirectChaseDistance);
 		return super.SelectTarget(racer);
+	}
+
+	override void Stop()
+	{
+		if (m_TRex)
+			m_TRex.ClearRaceTarget();
+		super.Stop();
 	}
 }
 

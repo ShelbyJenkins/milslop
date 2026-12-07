@@ -42,33 +42,44 @@ class MS_RacePursuit : MS_BotActor
 		{
 			if (!racer.m_Participant || !MS_DisconnectStandIns.IsAlive(racer.m_Driver)) continue;
 			float distance = vector.DistanceSqXZ(m_Actor.GetOrigin(), MP_VehicleCrew.GetCharacterPosition(racer.m_Driver));
-			if (distance >= nearest) continue;
+			if (distance >= nearest || !CanChaseRacer(racer.m_Driver)) continue;
 			nearest = distance;
 			selected = racer;
 		}
-		if (!selected) { Stop(); return; }
-		IEntity target = SelectTarget(selected.m_Driver);
-		vector destination = MP_VehicleCrew.GetCharacterPosition(target);
-		float progress = track.Project(m_Actor.GetOrigin());
-		float gap = selected.m_fTrackDistance - progress;
-		MP_VehicleSpawnAreaEntity grid = MP_VehicleSpawnAreaEntity.Cast(selected.m_SourcePad);
-		if (target == selected.m_Driver && !(grid && grid.OutlineContains(destination))
-			&& nearest > m_fDirectChaseDistance * m_fDirectChaseDistance && Math.AbsFloat(gap) > m_fDirectChaseDistance)
-		{
-			vector forward;
-			track.SampleCourse(progress + Math.Clamp(gap, -m_fLookAhead, m_fLookAhead), destination, forward);
-			destination[1] = GetGame().GetWorld().GetSurfaceY(destination[0], destination[2]);
-		}
-		m_Waypoint.SetOrigin(destination);
+		m_Waypoint.SetOrigin(GetDestination(track, selected, nearest));
 		// Completed native orders leave the group queue; reuse the same owned marker.
 		if (m_Group.GetCurrentWaypoint() != m_Waypoint) m_Group.AddWaypointToGroup(m_Waypoint);
 	}
 
+	protected bool CanChaseRacer(IEntity racer) { return true; }
 	protected IEntity SelectTarget(IEntity racer) { return racer; }
+
+	protected vector GetDestination(MS_RaceTrack track, MS_Racer selected, float nearest)
+	{
+		IEntity racer;
+		if (selected) racer = selected.m_Driver;
+		IEntity target = SelectTarget(racer);
+		float progress = track.Project(m_Actor.GetOrigin());
+		float step = m_fLookAhead;
+		vector destination;
+		if (target)
+		{
+			destination = MP_VehicleCrew.GetCharacterPosition(target);
+			if (target != racer) return destination;
+			float gap = selected.m_fTrackDistance - progress;
+			MP_VehicleSpawnAreaEntity grid = MP_VehicleSpawnAreaEntity.Cast(selected.m_SourcePad);
+			if ((grid && grid.OutlineContains(destination)) || nearest <= m_fDirectChaseDistance * m_fDirectChaseDistance
+				|| Math.AbsFloat(gap) <= m_fDirectChaseDistance) return destination;
+			step = Math.Clamp(gap, -m_fLookAhead, m_fLookAhead);
+		}
+		vector forward;
+		track.SampleCourse(progress + step, destination, forward);
+		destination[1] = GetGame().GetWorld().GetSurfaceY(destination[0], destination[2]);
+		return destination;
+	}
 
 	void Stop()
 	{
-		SelectTarget(null);
 		if (m_Group && m_Waypoint) m_Group.RemoveWaypoint(m_Waypoint);
 	}
 }
