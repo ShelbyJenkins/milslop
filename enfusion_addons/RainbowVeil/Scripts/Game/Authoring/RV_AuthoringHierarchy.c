@@ -430,7 +430,6 @@ class RV_ZoneAuthoringCompiler
 		RV_CompiledVeilDescriptor compiled = new RV_CompiledVeilDescriptor();
 		if (!polygonEntity.BuildGeometryDescriptor(compiled, failureReason))
 			return false;
-		array<vector> controlPoints = compiled.m_aBoundControlPoints;
 
 		if (lineEntity)
 		{
@@ -453,20 +452,16 @@ class RV_ZoneAuthoringCompiler
 			}
 			if (polygonEntity.IsPath())
 			{
-				// The wall reaches just past the zone's outer wall on both sides.
 				RV_ZoneConfigurationComponent configuration = RV_ZoneConfigurationComponent.Cast(
 					zoneEntity.FindComponent(RV_ZoneConfigurationComponent));
-				float reach = 1;
-				if (configuration)
-					reach += configuration.GetOuterBounds();
 				RV_CompiledVeilDescriptor wall;
-				if (!path.CompileZoneWall(controlPoints, reach, wall, failureReason))
+				if (!path.CompileLinkedWall(configuration, compiled.m_aBoundControlPoints, wall, failureReason))
 					return false;
 				compiled.m_MovingWall = wall;
 			}
-			else if (!compiled.IsStraightWall())
+			else if (!compiled.IsStraightWall() || path.GetStraightWall() != polygonEntity)
 			{
-				failureReason = "movement_path_requires_straight_wall_or_path_zone";
+				failureReason = "movement_path_requires_straight_wall";
 				return false;
 			}
 			else if (!path.CompileMovement(compiled, failureReason))

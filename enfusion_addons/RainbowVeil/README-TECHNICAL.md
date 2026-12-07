@@ -28,9 +28,9 @@ collider-free lift, one shove per impact and contact damage. A closed zone must
 be static for it. Leaving any outer wall, straight or closed, kills players and
 destroys vehicles with their occupants.
 
-[Validation](docs/validation.md) owns the checks it has to pass. Straight-line
-veils and scheduled veil motion are drag-in modifiers beneath a zone polygon,
-described in [Veil modifiers](docs/VEIL_MODIFIERS.md); the older circle-motion
+[Validation](docs/validation.md) owns the checks it has to pass. Line veils
+belong beneath zone polygons and Movement Paths belong beneath straight walls.
+Both are described in [Veil modifiers](docs/VEIL_MODIFIERS.md). The older circle-motion
 analysis in [Dynamic circle zones](docs/DYNAMICS.md) records what the
 presentation still rebuilds wholesale.
 

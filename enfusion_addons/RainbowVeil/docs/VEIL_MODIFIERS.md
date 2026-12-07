@@ -69,8 +69,8 @@ wall is `RV_StraightWall.et` ([Straight walls](STRAIGHT_WALL.md)).
 `RV_AuthoringContractCompiler` has the node kinds `LINE_VEIL` and
 `MOVEMENT_PATH`, checked after zones:
 
-- An enabled modifier needs an owning zone. A separately placed wall's
-  **Path Zone Id** must resolve to a path zone in the same world.
+- An enabled Movement Path belongs beneath a straight wall. To run it from a
+  path zone, set **Path Zone Id** to that zone's ID in the same world.
 - More than one enabled line veil under one zone fails as
   `duplicate_shape_modifier:<zoneId>`; more than one enabled Movement Path as
   `duplicate_motion_modifier:<zoneId>`.

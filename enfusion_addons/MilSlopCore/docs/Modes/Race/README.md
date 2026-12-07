@@ -19,9 +19,9 @@ the results show the match length.
 The pursuer is an entity placed beneath the matchup, `MS_RacePursuer.et`.
 It spawns behind the rearmost driver after the countdown. Its native
 AI receives course orders toward the closest living racer; its prefab owns
-perception, speed and attacks. A Movement Path beneath the arena sends its wall
-after the field when the grid is released. The path's points set its speed and
-where it stops.
+perception, speed and attacks. Grid release triggers the arena's moving wall.
+For a path arena, set **Path Zone Id** on the separately placed wall's Movement
+Path. Its points set the wall's speed and stopping point.
 
 `MS_SurvivalOutcome` and `MS_SurvivalPresentationComponent` are shared with
 Survivor. HUD layout pickers are on that presentation component. Race owns
