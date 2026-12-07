@@ -822,7 +822,7 @@ MS_ArenaEntityClosed Argent {
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59D7CDC98AB0}" {
        m_rConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
-       m_iTransitionSeconds 602
+       m_iTransitionSeconds 600
       }
      }
     }
@@ -831,7 +831,7 @@ MS_ArenaEntityClosed Argent {
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59D7BE8F4A71}" {
        m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
-       m_iTransitionSeconds 602
+       m_iTransitionSeconds 600
       }
      }
     }
@@ -840,7 +840,7 @@ MS_ArenaEntityClosed Argent {
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59D7AD144232}" {
        m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
-       m_iTransitionSeconds 602
+       m_iTransitionSeconds 600
       }
      }
     }

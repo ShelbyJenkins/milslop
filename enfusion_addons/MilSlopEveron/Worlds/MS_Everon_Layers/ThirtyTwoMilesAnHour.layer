@@ -161,37 +161,6 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
          ThirtyTwoMilesAnHour_AI03 {
           coords 623.613 -76.012 -821.882
          }
-         ThirtyTwoMilesAnHour_AI04 {
-          coords 787.21 -71.26 -925.39
-         }
-         ThirtyTwoMilesAnHour_AI05 {
-          coords 964.241 -65.931 -1004.816
-         }
-         ThirtyTwoMilesAnHour_AI06 {
-          coords 1144.657 -74.336 -1087.077
-         }
-         ThirtyTwoMilesAnHour_AI07 {
-          coords 1330.249 -84.171 -1160.126
-         }
-         ThirtyTwoMilesAnHour_AI08 {
-          coords 1502.052 -83.888 -1262.508
-         }
-         ThirtyTwoMilesAnHour_AI09 {
-          coords 1666.142 -90.01 -1375.037
-         }
-         ThirtyTwoMilesAnHour_AI10 {
-          coords 1745.8 -85.328 -1553.45
-         }
-         ThirtyTwoMilesAnHour_AI11 {
-          coords 1794.038 -84.358 -1745.152
-         }
-         ThirtyTwoMilesAnHour_AI12 {
-          coords 1837.674 -95.404 -1939.534
-         }
-         ThirtyTwoMilesAnHour_AI13 {
-          coords 1945.861 -100.984 -2078.758
-          m_fOverlap 5
-         }
         }
        }
       }
