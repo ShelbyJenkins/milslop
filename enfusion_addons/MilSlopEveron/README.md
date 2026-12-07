@@ -219,10 +219,12 @@ road south from Montignac. Each driver gets the
 color, with a local MotorPool navigation adapter. On level road its top
 gear's rev limiter holds it at 31 mph, under the T-Rex's 32 mph. Survive five
 minutes to win; no finish requirement or respawns. The HUD shows time and living
-racers. Its Movement Path sends a rainbow wall down the route at 21 mph
-(9.457 m/s on its points), to stop 25 m before the course end as the time
-limit expires. The T-Rex spawns 100 m behind
-the field after the countdown and runs the course at 32 mph. Its Look Ahead is
+racers. Move or rotate `ThirtyTwoMilesAnHour_Wall` in the arena layer to place
+the rainbow wall independently of the course. Rotate its Movement Path to aim
+travel and drag Finish to set the distance. The T-Rex spawns at
+`ThirtyTwoMilesAnHour_Pursuer` when the
+countdown ends. Move that marker behind the kart grid to set the head start.
+The T-Rex runs the course at 32 mph. Its Look Ahead is
 25 m: at 100 m it cut through a village's yards and stuck on a gate.
 Set the kart on the start area and survival settings on the matchup and its
 Pursuer child.

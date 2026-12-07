@@ -14,6 +14,28 @@ Arma Reforger and [Surface Text](../SurfaceText/README.md).
   `Materials/Tires/MS_TireRubber.physmat`. Keep the surface reference in
   `MS_TireRubber.emat` so the engine loads the physics material.
 
+## Tire barricades and AI navigation
+
+In Arma Reforger 1.9.0.42, an M998 following a native move waypoint hit
+`MS_Tire_BTR70_Barricade.et` on both an Everon airfield and a mapped road.
+After a local navmesh and road-network rebuild, the M998 reached the same
+waypoint without contact at each site. Its centre passed 17.7 m to one side
+of the barricade centre on the airfield and 3.6 m on the road. A driver
+already en route also detoured after a rebuild. Direct race steering follows
+the authored course line.
+
+All 12 tires and both boards already supplied navigation geometry. At spawn,
+`SCR_AIWorld.GetNavmeshRebuildAreas` returned one area with `redoRoads` set.
+After the parts detached, the parent returned zero areas. Removing all parts
+left the crossing blocked until `RequestNavmeshRebuildAreas` refreshed the
+saved area.
+
+For a future race integration, capture the bounds and road flag on the server
+before detachment. Group adjacent barricades and refresh each affected area
+after placement and final removal, before native drivers need it. A broken
+barricade can still leave tires in the lane. The frame-time cost of rebuilding
+a row remains unmeasured.
+
 ## Release checks
 
 In a hosted Mil Slop race, knock a barricade apart. Check the settled
@@ -31,11 +53,11 @@ have one owner.
 | Field | Draft value |
 | --- | --- |
 | Project name | Track Props |
-| Summary | Build race courses with impact-reactive tire barricades, loose tire stacks, and ramps for cars and boats. |
+| Summary | Build race courses with impact-reactive tire barricades, loose tire stacks, ramps for cars and boats, and checkered finish flags. |
 | Description | Use [README.md](README.md) after the author adds the opening. |
 | Category | Miscellaneous |
 | Tags | props racing tires barricades ramps |
 | Visibility | Public |
 | License | Custom: Community Code License ([license.txt](license.txt)) |
 | Version | 1.0.0 |
-| Change notes | Initial release with loose tire stacks, plain and painted physics barricades, and ramps for cars and boats. |
+| Change notes | Initial release with loose tire stacks, plain and painted physics barricades, ramps for cars and boats, and rectangular and feather finish flags. |

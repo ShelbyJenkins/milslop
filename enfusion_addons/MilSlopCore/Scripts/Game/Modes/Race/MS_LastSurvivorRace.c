@@ -44,15 +44,13 @@ class MS_RaceModifierComponent : MS_MatchModifierComponent
 	}
 }
 
-[ComponentEditorProps(category: "GameScripted/Mil Slop/Race", description: "Pursuer released behind the field of the Last Survivor matchup this entity is beneath.")]
+[ComponentEditorProps(category: "GameScripted/Mil Slop/Race", description: "Place this marker behind the starting grid inside the arena. The pursuer spawns here, facing the marker's direction, when the countdown ends. The marker may be before the start of the course.")]
 class MS_RacePursuerModifierComponentClass : MS_RaceModifierComponentClass {}
 
 class MS_RacePursuerModifierComponent : MS_RaceModifierComponent
 {
-	[Attribute("", UIWidgets.ResourceNamePicker, "Character with self-starting AI and a native group, released behind the field after the countdown. Its prefab owns speed, perception and attacks; course guidance supplies native move orders toward the closest living racer, at any distance.", "et class=ChimeraCharacter", category: "Pursuer")]
+	[Attribute("", UIWidgets.ResourceNamePicker, "Character with self-starting AI and a native group. Place the marker where the character should spawn. Its prefab controls speed, perception and attacks.", "et class=ChimeraCharacter", category: "Pursuer")]
 	ResourceName m_rPrefab;
-	[Attribute("100", UIWidgets.EditBox, "Distance along the course behind the rearmost starting driver, in metres. Leave this much course behind the grid.", "1 inf 1", category: "Pursuer")]
-	float m_fSetback;
 	[Attribute("100", UIWidgets.EditBox, "Maximum course distance in metres to the pursuer's next move destination. Smaller values follow bends more closely; larger values let native navigation take longer shortcuts. This is not an aggro range.", "1 inf 1", category: "Pursuer")]
 	float m_fLookAhead;
 	[Attribute("20", UIWidgets.EditBox, "Within this course distance of the selected racer, direct the move order to the racer instead of the course. Native perception and attacks remain independent.", "0 inf 1", category: "Pursuer")]
@@ -63,8 +61,10 @@ class MS_RacePursuerModifierComponent : MS_RaceModifierComponent
 	override bool Validate(MS_RaceCourseMatchupEntity race, out string failureReason)
 	{
 		failureReason = "";
-		if (m_rPrefab.IsEmpty() || m_fSetback <= 0 || m_fLookAhead <= 0 || m_fDirectChaseDistance < 0)
-			failureReason = "Pursuer: choose a character; Setback and Look Ahead must be positive; Direct Chase Distance cannot be negative";
+		if (Of(race) != this)
+			failureReason = "Pursuer: enable only one spawn marker per matchup";
+		else if (m_fLookAhead <= 0 || m_fDirectChaseDistance < 0)
+			failureReason = "Pursuer: Look Ahead must be positive and Direct Chase Distance cannot be negative";
 		return failureReason.IsEmpty();
 	}
 }
@@ -90,30 +90,24 @@ class MS_LastSurvivorRaceModeModule : MS_RaceModeModule
 			m_aRacers.Remove(index);
 			if (waiting.m_iPlayerId > 0) JoinAtPads(waiting.m_iPlayerId, waiting.m_Participant);
 		}
+		return status;
+	}
+
+	override protected bool PrepareGridRelease(out string failureReason)
+	{
+		failureReason = "";
 		MS_RacePursuerModifierComponent chaser = MS_RacePursuerModifierComponent.Of(m_Race);
-		if (!chaser) return status;
-		float rear = m_Track.GetLength();
-		foreach (MS_Racer racer : m_aRacers)
-		{
-			if (racer.m_Participant && IsAlive(racer.m_Driver)) rear = Math.Min(rear, racer.m_fTrackDistance);
-		}
-		if (rear < chaser.m_fSetback)
-		{
-			Print("MS_LAST_SURVIVOR event=pursuer_skipped reason=insufficient_grid_setback", LogLevel.WARNING);
-			return status;
-		}
-		vector position, direction;
-		m_Track.SampleCourse(rear - chaser.m_fSetback, position, direction);
-		position[1] = GetGame().GetWorld().GetSurfaceY(position[0], position[2]);
-		IEntity pursuer = SpawnOwned(chaser.m_rPrefab, position, direction.VectorToAngles(), "survival_pursuer");
+		if (!chaser) return true;
+		IEntity marker = chaser.GetOwner();
+		IEntity pursuer = SpawnOwned(chaser.m_rPrefab, marker.GetOrigin(), marker.GetYawPitchRoll(), "survival_pursuer");
 		if (!pursuer)
 		{
-			Print("MS_LAST_SURVIVOR event=pursuer_skipped reason=spawn_failed", LogLevel.WARNING);
-			return status;
+			failureReason = string.Format("Pursuer: could not spawn %1 at %2 (%3)", chaser.m_rPrefab, marker.GetName(), marker.GetOrigin());
+			return false;
 		}
 		m_Pursuit = new MS_RacePursuit(chaser.m_fLookAhead, chaser.m_fDirectChaseDistance);
 		m_Pursuit.m_Actor = pursuer;
-		return status;
+		return true;
 	}
 
 	override MS_EOperationStatus PollMatch(out MS_MatchResult result, out string failureReason)

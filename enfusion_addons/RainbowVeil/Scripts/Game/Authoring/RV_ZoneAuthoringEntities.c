@@ -36,7 +36,7 @@ class RV_ZonePolylineEntity : PolylineShapeEntity
 #ifdef WORKBENCH
 	override bool _WB_OnKeyChanged(BaseContainer src, string key, BaseContainerList ownerContainers, IEntity parent)
 	{
-		if ((!IsStraightWall() && !IsPath()) || (key != "coords" && key != "angles" && key != "scale" && key != "Points" && key != "Position"))
+		if (!IsStraightWall() || (key != "coords" && key != "angles" && key != "scale" && key != "Points" && key != "Position"))
 			return super._WB_OnKeyChanged(src, key, ownerContainers, parent);
 		// Anchor edits move the path origin with the wall in the same undo action.
 		IEntity child = GetChildren();

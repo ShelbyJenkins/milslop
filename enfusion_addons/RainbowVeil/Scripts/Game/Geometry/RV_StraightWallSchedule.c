@@ -132,6 +132,7 @@ class RV_StraightWallPath
 			failure = "straight_wall_path_invalid";
 			return false;
 		}
+		if (!parameters.IsValid(failure)) return false;
 		RV_StraightWallSchedule result = new RV_StraightWallSchedule();
 		result.m_fLength = length;
 		for (int i = 0; i < descriptor.m_aMovementPoints.Count(); i++)

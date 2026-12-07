@@ -1,0 +1,381 @@
+AnimSrcGraph {
+ AnimSetTemplate "{9C56CCAA18727C55}Assets/Vehicles/Wheeled/M151A2/workspaces/M151A2.ast"
+ ControlTemplate AnimSrcGCT "{52529428D4251800}" {
+  Variables {
+   AnimSrcGCTVarFloat VehicleSteering {
+    DefaultValue 0
+    MinValue -1
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat VehicleThrottle {
+    DefaultValue 0
+    MinValue 0
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat VehicleClutch {
+    DefaultValue 0
+    MinValue 0
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat VehicleBrake {
+    DefaultValue 0
+    MinValue 0
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat VehicleAccelerationFB {
+    DefaultValue 0
+    MinValue -1
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat VehicleAccelerationLR {
+    DefaultValue 0
+    MinValue -1
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat LookX {
+    DefaultValue 0
+    MinValue -180
+    MaxValue 180
+   }
+   AnimSrcGCTVarFloat LookY {
+    DefaultValue 0
+    MinValue -180
+    MaxValue 180
+   }
+   AnimSrcGCTVarInt SeatPositionType {
+    DefaultValue 0
+    MinValue 0
+    MaxValue 15
+   }
+   AnimSrcGCTVarFloat AimY {
+    DefaultValue 0
+    MinValue -100
+    MaxValue 100
+   }
+   AnimSrcGCTVarFloat AimX {
+    DefaultValue 0
+    MinValue -100
+    MaxValue 100
+   }
+   AnimSrcGCTVarBool Horn {
+   }
+   AnimSrcGCTVarFloat VehicleHandBrake {
+    MaxValue 2
+   }
+   AnimSrcGCTVarBool IsDriver {
+   }
+   AnimSrcGCTVarFloat SpineAccelerationLR {
+    MinValue -1
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat SpineAccelerationFB {
+    MinValue -1
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat Vehicle_Wobble {
+    MaxValue 1
+    Synchronized 0
+   }
+   AnimSrcGCTVarFloat RandomIdle {
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat VehicleSpeed {
+    MaxValue 100
+    Synchronized 0
+   }
+   AnimSrcGCTVarFloat suspension_0 {
+    MinValue -1
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat suspension_1 {
+    DefaultValue 0
+    MinValue -1
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat suspension_2 {
+    DefaultValue 0
+    MinValue -1
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat suspension_3 {
+    DefaultValue 0
+    MinValue -1
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat IsInVehicle {
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat SPEED {
+    MaxValue 250
+   }
+   AnimSrcGCTVarFloat Engine_RPM {
+    DefaultValue 0
+    MinValue 0
+    MaxValue 10000
+   }
+   AnimSrcGCTVarFloat Engine_RPM_delay {
+    DefaultValue 0
+    MinValue 0
+    MaxValue 10000
+   }
+   AnimSrcGCTVarFloat wheel_0 {
+    DefaultValue 0
+    MinValue -360
+    MaxValue 360
+   }
+   AnimSrcGCTVarFloat wheel_1 {
+    DefaultValue 0
+    MinValue -360
+    MaxValue 360
+   }
+   AnimSrcGCTVarFloat wheel_2 {
+    DefaultValue 0
+    MinValue -360
+    MaxValue 360
+   }
+   AnimSrcGCTVarFloat wheel_3 {
+    DefaultValue 0
+    MinValue -360
+    MaxValue 360
+   }
+   AnimSrcGCTVarFloat steering {
+    DefaultValue 0
+    MinValue -55
+    MaxValue 55
+   }
+   AnimSrcGCTVarFloat WIPERS_IO {
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat FUEL1 {
+    MaxValue 48.75
+   }
+   AnimSrcGCTVarFloat POWER_IO {
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat POWER_IO_delay {
+    MaxValue 1
+   }
+   AnimSrcGCTVarBool IsUnconscious {
+   }
+   AnimSrcGCTVarInt Death {
+    MaxValue 1
+   }
+  }
+  Commands {
+   AnimSrcGCTCmd CMD_Vehicle_SwitchSeat {
+   }
+   AnimSrcGCTCmd CMD_Unconscious {
+   }
+   AnimSrcGCTCmd CMD_Unconscious_Exit {
+   }
+   AnimSrcGCTCmd CMD_Death {
+   }
+   AnimSrcGCTCmd CMD_OpenDoor {
+   }
+   AnimSrcGCTCmd CMD_Wheeled_Action {
+   }
+   AnimSrcGCTCmd CMD_Lights {
+   }
+   AnimSrcGCTCmd CMD_Vehicle_GetIn {
+   }
+   AnimSrcGCTCmd CMD_Vehicle_GetOut {
+   }
+   AnimSrcGCTCmd CMD_Vehicle_GearSwitch {
+   }
+   AnimSrcGCTCmd CMD_Vehicle_Engine_StartStop {
+   }
+   AnimSrcGCTCmd CMD_HandBrake {
+   }
+   AnimSrcGCTCmd CMD_Vehicle_FinishActionQueue {
+   }
+  }
+  IkChains {
+   AnimSrcGCTIkChain LeftLeg {
+    Joints {
+     "leftleg"
+     "leftlegtwist"
+     "leftknee"
+     "leftkneetwist"
+     "leftfoot"
+    }
+    MiddleJoint "leftknee"
+   }
+   AnimSrcGCTIkChain RightLeg {
+    Joints {
+     "rightleg"
+     "rightlegtwist"
+     "rightknee"
+     "rightkneetwist"
+     "rightfoot"
+    }
+    MiddleJoint "rightknee"
+   }
+   AnimSrcGCTIkChain LeftArm {
+    Joints {
+     "leftarm"
+     "leftarmtwist"
+     "leftforearm"
+     "leftforearmtwist"
+     "lefthand"
+    }
+    MiddleJoint "leftforearm"
+   }
+   AnimSrcGCTIkChain RightArm {
+    Joints {
+     "rightarm"
+     "rightarmtwist"
+     "rightforearm"
+     "rightforearmtwist"
+     "righthand"
+    }
+    MiddleJoint "rightforearm"
+   }
+   AnimSrcGCTIkChain Suspension0 {
+    Joints {
+     "v_suspension0"
+    }
+   }
+   AnimSrcGCTIkChain Driveshaft0 {
+    Joints {
+     "v_driveshaft0"
+    }
+   }
+   AnimSrcGCTIkChain Rotator0 {
+    Joints {
+     "v_wheel_rotator0"
+    }
+   }
+   AnimSrcGCTIkChain Spring_body0 {
+    Joints {
+     "v_spring_body0"
+    }
+   }
+   AnimSrcGCTIkChain Spring_sus0 {
+    Joints {
+     "v_spring_sus0"
+    }
+   }
+   AnimSrcGCTIkChain Suspension1 {
+    Joints {
+     "v_suspension1"
+    }
+   }
+   AnimSrcGCTIkChain Driveshaft1 {
+    Joints {
+     "v_driveshaft1"
+    }
+   }
+   AnimSrcGCTIkChain Rotator1 {
+    Joints {
+     "v_wheel_rotator1"
+    }
+   }
+   AnimSrcGCTIkChain Spring_body1 {
+    Joints {
+     "v_spring_body1"
+    }
+   }
+   AnimSrcGCTIkChain Spring_sus1 {
+    Joints {
+     "v_spring_sus1"
+    }
+   }
+   AnimSrcGCTIkChain Suspension2 {
+    Joints {
+     "v_suspension2"
+    }
+   }
+   AnimSrcGCTIkChain Shock_absorber_sus2 {
+    Joints {
+     "v_shock_absorber_sus2"
+    }
+   }
+   AnimSrcGCTIkChain Shock_absorber_body2 {
+    Joints {
+     "v_shock_absorber_body2"
+    }
+   }
+   AnimSrcGCTIkChain Suspension3 {
+    Joints {
+     "v_suspension3"
+    }
+   }
+   AnimSrcGCTIkChain Shock_absorber_sus3 {
+    Joints {
+     "v_shock_absorber_sus3"
+    }
+   }
+   AnimSrcGCTIkChain Shock_absorber_body3 {
+    Joints {
+     "v_shock_absorber_body3"
+    }
+   }
+  }
+  BoneMasks {
+   AnimSrcGCTBoneMask Chassis {
+    Bones {
+     "v_driveshaft0"
+     "v_driveshaft1"
+     "v_exhaust_mf"
+     "v_leaf_spring2"
+     "v_leaf_spring3"
+     "v_spring_body0"
+     "v_spring_body1"
+     "v_spring_body2"
+     "v_spring_body3"
+     "v_strut2"
+     "v_strut3"
+     "v_suspension0"
+     "v_suspension1"
+     "v_suspension2"
+     "v_suspension3"
+     "v_wheel_rotator_ikTarget0"
+     "v_wheel_rotator_ikTarget1"
+     "v_shock_absorber_body2"
+     "v_shock_absorber_body3"
+     "v_spring_sus0"
+     "v_wheel_rotator0"
+     "v_wheel_L01"
+     "v_spring_sus1"
+     "v_wheel_rotator1"
+     "v_wheel_R01"
+     "v_shock_absorber_sus2"
+     "v_spring_sus2"
+     "v_wheel_L02"
+     "v_shock_absorber_sus3"
+     "v_spring_sus3"
+     "v_wheel_R02"
+     "v_exhaust"
+    }
+   }
+   AnimSrcGCTBoneMask Body {
+    Bones {
+     "v_dashboard_ammeter"
+     "v_dashboard_coolant_temp"
+     "v_dashboard_fuel"
+     "v_dashboard_oil_pressure"
+     "v_dashboard_speed"
+     "v_exhaust_mf"
+     "v_hood_jiggle"
+     "v_rearview_mirror_L"
+     "v_wheel_spare_tire_01"
+     "v_wiper_L"
+     "v_wiper_R"
+     "v_rearview_mirror_L02"
+     "v_rearview_mirror_L03"
+    }
+   }
+  }
+  GlobalTags {
+   "VEHICLE"
+   "WHEELED"
+   "M151A2"
+  }
+ }
+ Debug AnimSrcGD "{52529428D4251993}" {
+ }
+ GraphFilesResourceNames {
+  "{A1AAB410B114C196}Assets/Vehicles/Wheeled/M151A2/workspaces/M151A2.agf"
+ }
+ DefaultRunNode "MasterControl"
+}

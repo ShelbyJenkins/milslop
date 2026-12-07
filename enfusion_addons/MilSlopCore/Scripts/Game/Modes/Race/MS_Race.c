@@ -128,11 +128,17 @@ class MS_RaceModeFactory : MS_AuthoredModeFactory
 		string owner = "race " + entry.m_sMatchupId;
 		int previousErrors = context.m_aErrors.Count();
 		if (race.IsLastSurvivor())
-		{
 			context.RequireComponent(MS_SurvivalPresentationComponent, owner);
-			MS_RacePursuerModifierComponent pursuer = MS_RacePursuerModifierComponent.Of(race);
-			if (pursuer)
-				context.RequireResource(pursuer.m_rPrefab, ChimeraCharacter, owner);
+		MS_RacePursuerModifierComponent pursuer = MS_RacePursuerModifierComponent.Of(race);
+		if (pursuer)
+		{
+			string marker = owner + " Pursuer " + pursuer.GetOwner().GetName();
+			if (!race.IsLastSurvivor()) context.Fail(marker + ": place the marker beneath a Last Survivor matchup");
+			context.RequireResource(pursuer.m_rPrefab, ChimeraCharacter, marker);
+			Resource character = Resource.Load(pursuer.m_rPrefab);
+			if (character && character.IsValid() && !SCR_BaseContainerTools.FindComponentSource(character, AIControlComponent))
+				context.Fail(marker + ": the character needs an AIControlComponent");
+			context.RequireResource(MS_BotActor.MOVE_WAYPOINT_PREFAB, AIWaypoint, marker);
 		}
 		if (entry.m_aTeams.Count() > 1)
 		{
@@ -346,6 +352,9 @@ class MS_RaceModeFactory : MS_AuthoredModeFactory
 	{
 		MS_VoroRainbowVeilPlayArea overall = new MS_VoroRainbowVeilPlayArea();
 		overall.SetZoneShape(shape);
+		MS_RacePursuerModifierComponent pursuer = MS_RacePursuerModifierComponent.Of(race);
+		if (pursuer && !shape.Contains(pursuer.GetOwner().GetOrigin()))
+			context.Fail(owner + ": Pursuer " + pursuer.GetOwner().GetName() + " must be inside the starting arena boundary");
 		VDEP_SpawnArenaConfigurationComponent config = VDEP_SpawnArenaConfigurationComponent.Cast(root.FindComponent(VDEP_SpawnArenaConfigurationComponent));
 		VDEP_SpawnServiceComponent service = VDEP_SpawnServiceComponent.Cast(context.m_GameMode.FindComponent(VDEP_SpawnServiceComponent));
 		if (!service) { context.Fail(owner + ": missing spawn service"); return; }
@@ -2326,6 +2335,12 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 			|| GetGame().GetPlayerManager().GetPlayerControlledEntity(racer.m_iPlayerId) == racer.m_Driver;
 	}
 
+	protected bool PrepareGridRelease(out string failureReason)
+	{
+		failureReason = "";
+		return true;
+	}
+
 	override MS_EOperationStatus PollStart(out string failureReason)
 	{
 		failureReason = "";
@@ -2418,6 +2433,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 			BeginCountdown();
 		}
 		if (GetGame().GetWorld().GetWorldTime() < m_fCountdownEndsAt) return MS_EOperationStatus.PENDING;
+		if (!PrepareGridRelease(failureReason)) return MS_EOperationStatus.FAILED;
 		m_Pads.SetVehiclesHeld(false);
 		m_fStartedAt = GetGame().GetWorld().GetWorldTime();
 		foreach (MS_Racer ready : m_aRacers)
