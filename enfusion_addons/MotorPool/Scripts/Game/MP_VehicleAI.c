@@ -123,6 +123,7 @@ class MP_VehicleAI
 modded class SCR_AIProcessFailedMovementResult
 {
 	protected float m_fMPRetryAt = -1;
+	protected MP_VehicleNavigationDriver m_MPDirectDriver;
 	// The tree runs a new node for each attempt, so the log limit is shared.
 	protected static float s_fMPRetryLogAt;
 	protected static int s_iMPRetries;
@@ -131,6 +132,7 @@ modded class SCR_AIProcessFailedMovementResult
 	{
 		super.OnEnter(owner);
 		m_fMPRetryAt = -1;
+		m_MPDirectDriver = null;
 	}
 
 	override ENodeResult EOnTaskSimulate(AIAgent owner, float dt)
@@ -141,21 +143,32 @@ modded class SCR_AIProcessFailedMovementResult
 			return ENodeResult.FAIL;
 		}
 		// The base game reads the leader's position, and a group whose members all died has none.
-		if (m_Group && !m_Group.GetLeaderEntity()) return ENodeResult.FAIL;
+		if (!m_Group || !m_Group.GetLeaderEntity() || !m_GroupUtilityComponent) return ENodeResult.FAIL;
+		if (m_MPDirectDriver)
+		{
+			if (m_MPDirectDriver.IsDrivingDirect(m_Group)) return ENodeResult.RUNNING;
+			return ENodeResult.FAIL;
+		}
 		int moveResult;
 		int failedHandlerId;
-		if (m_bReturnRunning || !MP_VehicleAI.KeepsCrewSeated(m_Group)
-			|| !GetVariableIn(PORT_MOVE_RESULT, moveResult) || !GetVariableIn(PORT_HANDLER_ID, failedHandlerId)
+		if (m_bReturnRunning || !GetVariableIn(PORT_MOVE_RESULT, moveResult) || moveResult == EMoveError.WAITING_ON_NAVLINK
+			|| !GetVariableIn(PORT_HANDLER_ID, failedHandlerId)
 			|| failedHandlerId == AIGroupMovementComponent.DEFAULT_HANDLER_ID)
 			return super.EOnTaskSimulate(owner, dt);
 		SCR_AIGroupVehicle groupVehicle = m_GroupUtilityComponent.m_VehicleMgr.FindVehicleBySubgroupId(failedHandlerId);
 		if (!groupVehicle || !groupVehicle.GetEntity()) return super.EOnTaskSimulate(owner, dt);
 		MP_VehicleNavigationComponent navigation = MP_VehicleNavigationComponent.FindNavigation(groupVehicle.GetEntity());
+		// Retry from the handoff before a failed preview can order this driver out.
+		if (navigation && navigation.GetDriver().IsDrivingDirect(m_Group))
+		{
+			m_MPDirectDriver = navigation.GetDriver();
+			return ENodeResult.RUNNING;
+		}
+		if (!MP_VehicleAI.KeepsCrewSeated(m_Group)) return super.EOnTaskSimulate(owner, dt);
 		if ((moveResult == EMoveError.STUCK || moveResult == EMoveError.UNREACHABLE || moveResult == EMoveError.UNKNOWN)
 			&& navigation && navigation.TakeOverFailedMove())
 			return ENodeResult.FAIL;
-		if (moveResult == EMoveError.WAITING_ON_NAVLINK || moveResult == EMoveError.UNKNOWN
-			|| moveResult == EMoveError.STOPPED || moveResult == EMoveError.ENTITY_CANT_MOVE)
+		if (moveResult == EMoveError.UNKNOWN || moveResult == EMoveError.STOPPED || moveResult == EMoveError.ENTITY_CANT_MOVE)
 			return super.EOnTaskSimulate(owner, dt);
 		bool isWaypointRelated;
 		vector moveLocation;

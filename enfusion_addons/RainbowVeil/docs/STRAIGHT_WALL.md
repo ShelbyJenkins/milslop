@@ -74,12 +74,13 @@ to 2.75 m/s. Native blocking walls have the lower limit below.
 
 ## Moving wall in a path zone
 
-A `RV_StraightWallPath.et` child of a path zone moves a second wall through the
-zone; the zone's own walls stay put. The path starts at the first point of the
-zone's line. The wall stands across the path's aim and is wide enough to span
-the zone wherever it travels. Points, speeds, start delay and the trigger work
-as above. The wall never turns, so aim the path so that the route always
-advances along it: a stretch that doubles back is swept early.
+Place `RV_MovingStraightWallZone.et` beside the path zone.
+On its Movement Path, set **Path Zone Id** to the arena's
+**Zone Id**. Move or rotate the wall prefab to place it. Its two anchors and
+**Inside Side** set the wall's heading and safe side. Rotate its Movement
+Path to aim travel. The wall spans the corridor throughout its movement.
+On a course that doubles back, the wall can sweep a later stretch early.
+The arena triggers the wall and supplies its effects.
 
 The wall has no collider at any speed. With **Outer Curtain Collision** on it
 pushes with the soft-contact field, using the Outer Curtain - Contact values,

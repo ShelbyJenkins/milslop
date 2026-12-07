@@ -21,9 +21,9 @@ should start. Rotate it to face the racers. It spawns at the marker when the
 countdown ends. To give racers a longer head start, move the marker farther
 behind the grid. It can sit before the course begins, inside the arena. Its native
 AI follows the closest eligible racer. Its prefab controls perception, speed
-and attacks. A Movement Path beneath the arena sends its wall
-after the field when the grid is released. The path's points set its speed and
-where it stops.
+and attacks. Grid release triggers the arena's moving wall.
+For a path arena, set **Path Zone Id** on the separately placed wall's Movement
+Path. Its points set the wall's speed and stopping point.
 
 `MS_SurvivalOutcome` and `MS_SurvivalPresentationComponent` are shared with
 Survivor. HUD layout pickers are on that presentation component. Race owns
@@ -183,10 +183,10 @@ B + overlap and a transition at B - overlap, both sampled along the course.
 At the transition, the next marker's order replaces the current one before
 native AI reaches its destination. Select the marker or track to see **Move
 target** and **Next order**. Leave enough course before and after each marker,
-and keep transition points in increasing course order. A direct leg changes
-to the next order at its marker; it keeps driving through intermediate markers
-and brakes if the final navigation order is Direct. Place the final native destination
-far enough beyond the finish for the car to cross it before native AI stops.
+and keep transition points in increasing course order. Direct keeps control up
+to its marker while the driver plans the next Native move. A final Direct order
+stops at its marker. Place the final Native target beyond the finish so the
+car crosses the line before stopping.
 
 Use as few markers as the route needs. Add native destinations where testing
 shows the engine choosing the wrong route, or where a Direct leg must begin.

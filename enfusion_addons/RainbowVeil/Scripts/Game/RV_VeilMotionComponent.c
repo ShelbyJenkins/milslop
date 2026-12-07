@@ -371,8 +371,6 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 		frameMotion = descriptor.m_bInsideZone || (configuration
 			&& (!configuration.GetCurtainEnabled() || !configuration.GetOuterCurtainCollisionEnabled()
 				|| configuration.GetOuterCurtainSettings().m_bSoftContactEnabled));
-		if (!descriptor.m_Motion.IsValid(failure))
-			return false;
 		if (!RV_StraightWallPath.ResolveSchedule(descriptor, descriptor.m_Motion, schedule, failure))
 			return false;
 		if (!frameMotion && schedule.GetPeakSpeed() > RV_StraightWallPath.MAX_COLLIDER_SPEED_MPS + 0.00001)

@@ -551,6 +551,7 @@ class MS_Racer
 	IEntity m_Driver;
 	SCR_AIGroup m_Group;
 	AIWaypoint m_NavigationWaypoint;
+	MS_RaceNavigationOrder m_NativeOrderToPrepare;
 	ref MP_VehicleSequence m_Sequence;
 	ref array<AIWaypoint> m_FootWaypoints = {};
 	vector m_PreviousPosition;
@@ -630,6 +631,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 	// with a new vehicle instead.
 	protected static const float STAND_IN_SEAT_MS = 3000;
 	protected static const float STANDINGS_INTERVAL_MS = 250;
+	protected static const float NATIVE_PATH_LEAD_SECONDS = 2;
 
 	protected MS_RaceCourseMatchupEntity m_Race;
 	protected ref array<ref MS_Racer> m_aRacers = {};
@@ -2185,7 +2187,25 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 			return;
 		}
 		int next = route.Next(racer.m_iNavigationOrder, progress);
-		if (next < 0 || next == racer.m_iNavigationOrder) return;
+		if (next < 0)
+		{
+			StopRoute(racer);
+			MP_VehicleAI.PauseDriver(racer.m_Driver, racer.m_Group);
+			return;
+		}
+		if (next != racer.m_iNavigationOrder) StartGroundOrder(racer, route, next, progress);
+		if (!racer.m_NativeOrderToPrepare) return;
+		Physics physics = racer.m_Vehicle.GetPhysics();
+		if (physics && route.Get(next).m_fReleaseDistance - progress <= physics.GetVelocity().Length() * NATIVE_PATH_LEAD_SECONDS)
+		{
+			// Direct keeps the controls while the native driver finds its path.
+			StartNativeWaypoint(racer, racer.m_NativeOrderToPrepare.m_vTarget);
+			racer.m_NativeOrderToPrepare = null;
+		}
+	}
+
+	protected void StartGroundOrder(MS_Racer racer, MS_RaceNavigationRoute route, int next, float progress)
+	{
 		MS_RaceNavigationOrder order = route.Get(next);
 		if (racer.m_Sequence) racer.m_Sequence.Cancel();
 		racer.m_Sequence = null;
@@ -2200,11 +2220,18 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 		}
 		else if (order.m_eNavigation == MS_ERaceNavigation.DIRECT)
 		{
+			ClearNavigationWaypoints(racer);
 			MP_VehicleNavigationComponent navigation = MP_VehicleNavigationComponent.FindNavigation(racer.m_Vehicle);
 			array<vector> line = {};
 			float end = order.m_fDistance;
 			// Steering can see through a control change before the vehicle reaches it.
-			if (navigation && next + 1 < route.Count()) end += navigation.GetDriver().GetDirectCourseLead(order.m_fDirectSpeedKmh);
+			if (navigation && next + 1 < route.Count())
+			{
+				end += navigation.GetDriver().GetDirectCourseLead(order.m_fDirectSpeedKmh);
+				MS_RaceNavigationOrder following = route.Get(next + 1);
+				if (!following.UsesSequence() && following.m_eNavigation == MS_ERaceNavigation.NATIVE)
+					racer.m_NativeOrderToPrepare = following;
+			}
 			route.GetCourseLine(progress, end, line);
 			if (!navigation || !navigation.StartDirectCourse(racer.m_Driver, racer.m_Group, line, next == route.Count() - 1,
 				order.m_fDirectSpeedKmh, order.m_fDirectThrottle))
@@ -2217,34 +2244,35 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 		racer.m_iNavigationOrder = next;
 	}
 
+	protected bool StartNativeWaypoint(MS_Racer racer, vector target)
+	{
+		racer.m_NavigationWaypoint = MP_VehicleAI.CreateWaypoint(GetGame().GetWorld(), target, 1);
+		if (!racer.m_NavigationWaypoint) return false;
+		MP_VehicleAI.FollowWaypoints(racer.m_Driver, racer.m_Group, {racer.m_NavigationWaypoint});
+		return true;
+	}
+
 	protected bool SetNativeDestination(MS_Racer racer, vector target)
 	{
 		MP_VehicleNavigationComponent navigation = MP_VehicleNavigationComponent.FindNavigation(racer.m_Vehicle);
 		if (!navigation) { NavigationFailed(racer, "race vehicle navigation unavailable"); return false; }
-		navigation.Stop();
-		if (racer.m_NavigationWaypoint && racer.m_Group.GetCurrentWaypoint() == racer.m_NavigationWaypoint)
+		bool following = racer.m_NavigationWaypoint && racer.m_Group.IsAIActivated() && racer.m_Group.GetCurrentWaypoint() == racer.m_NavigationWaypoint;
+		navigation.Stop(pauseDriver: !following);
+		if (following)
 		{
-			racer.m_NavigationWaypoint.SetOrigin(target);
-			// A direct move paused the driver on this waypoint. A new waypoint would restart its move.
-			if (!racer.m_Group.IsAIActivated())
-			{
-				MP_VehicleAI.ResumeVehicle(racer.m_Vehicle);
-				MP_VehicleAI.FollowWaypoints(racer.m_Driver, racer.m_Group, {});
-			}
+			if (racer.m_NavigationWaypoint.GetOrigin() != target) racer.m_NavigationWaypoint.SetOrigin(target);
+			return true;
 		}
-		else
-		{
-			ClearNavigationWaypoints(racer);
-			racer.m_NavigationWaypoint = MP_VehicleAI.CreateWaypoint(GetGame().GetWorld(), target, 1);
-			if (!racer.m_NavigationWaypoint) { NavigationFailed(racer, "could not create race navigation waypoint"); return false; }
-			MP_VehicleAI.ResumeVehicle(racer.m_Vehicle);
-			MP_VehicleAI.FollowWaypoints(racer.m_Driver, racer.m_Group, {racer.m_NavigationWaypoint});
-		}
-		return true;
+		ClearNavigationWaypoints(racer);
+		MP_VehicleAI.ResumeVehicle(racer.m_Vehicle);
+		if (StartNativeWaypoint(racer, target)) return true;
+		NavigationFailed(racer, "could not create race navigation waypoint");
+		return false;
 	}
 
 	protected void ClearNavigationWaypoints(MS_Racer racer)
 	{
+		racer.m_NativeOrderToPrepare = null;
 		if (!racer.m_NavigationWaypoint && racer.m_FootWaypoints.IsEmpty()) return;
 		MP_VehicleAI.ClearWaypoints(racer.m_Group);
 		if (racer.m_NavigationWaypoint) SCR_EntityHelper.DeleteEntityAndChildren(racer.m_NavigationWaypoint);
@@ -2492,16 +2520,15 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 				&& MS_RaceSpawnConnectorEntity.Reached(racer.m_vConnectionPoint, racer.m_PreviousPosition, position))
 			{
 				racer.m_SpawnConnector = null;
-				float navigationDistance = racer.m_fConnectionDistance;
 				if (MoveToTestStart(racer))
 				{
 					position = racer.m_PreviousPosition;
 					sampledAt = now;
 					racer.m_fHandoverAt = now;
 					racer.m_fHandoverTrackDistance = racer.m_fTrackDistance;
-					navigationDistance = racer.m_fTrackDistance;
+					if (racer.m_Group) StartGroundNavigation(racer, racer.m_fTrackDistance);
 				}
-				if (racer.m_Group) StartGroundNavigation(racer, navigationDistance);
+				else if (racer.m_Group) AdvanceNavigation(racer, racer.m_fConnectionDistance);
 			}
 			racer.m_iProgressLine = m_Track.AdvanceProgress(racer.m_iProgressLine, finishLine, racer.m_PreviousPosition, position);
 			float fraction, previousFraction;

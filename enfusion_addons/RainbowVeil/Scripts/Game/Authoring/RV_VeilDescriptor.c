@@ -73,9 +73,7 @@ class RV_CompiledVeilDescriptor
 	ref RV_StraightWallTravel m_StraightTravel;
 	ref array<ref RV_StraightWallMovementPoint> m_aMovementPoints = {};
 
-	// A path zone's Movement Path moves a second, straight wall through the
-	// zone and leaves the zone's own outline alone. That wall is a whole
-	// straight-wall veil, marked Inside Zone; it never has a native collider.
+	// A path zone keeps its own boundary while its linked straight wall moves.
 	ref RV_CompiledVeilDescriptor m_MovingWall;
 	bool m_bInsideZone;
 
@@ -113,6 +111,26 @@ class RV_CompiledVeilDescriptor
 			Math.AbsFloat(vector.Dot(centre + GetTravelOffset(), tangent)));
 		m_fWorldWallHalfLength = reach + (Math.AbsFloat(tangent[0]) * (m_vWorldMaximum[0] - m_vWorldMinimum[0])
 			+ Math.AbsFloat(tangent[2]) * (m_vWorldMaximum[2] - m_vWorldMinimum[2])) * 0.5 + 100;
+	}
+
+	// Cover the corridor at both ends of travel, including movement along the wall.
+	void FitToCorridor(notnull array<vector> outline, float margin)
+	{
+		vector centre = m_StraightTravel.GetStart();
+		vector tangent = GetLineTangentXZ();
+		float first = float.MAX;
+		float last = -float.MAX;
+		foreach (vector point : outline)
+		{
+			float along = vector.Dot(point - centre, tangent);
+			first = Math.Min(first, along);
+			last = Math.Max(last, along);
+		}
+		float sideways = vector.Dot(GetTravelOffset(), tangent);
+		first -= Math.Max(0, sideways) + margin;
+		last += margin - Math.Min(0, sideways);
+		m_aLinePoints = {centre + tangent * first, centre + tangent * last};
+		m_fWorldWallHalfLength = (last - first) * 0.5;
 	}
 
 	// The wall once it has covered this fraction of its Movement Path.

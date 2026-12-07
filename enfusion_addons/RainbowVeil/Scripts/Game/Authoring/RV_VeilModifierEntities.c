@@ -1,17 +1,10 @@
-// Drag-in veil modifiers. Each is a prefab dropped directly beneath a zone
-// polygon; the nearest ancestor zone owns it.
-// The zone polygon stays the rules boundary every veil sits inside. A line
-// modifier cuts the veil that presentation and the veil rules see; a motion
-// modifier moves it on a schedule. At most one shape modifier and one motion
-// modifier compile per zone; disabled modifiers are parked and inert.
-
 enum RV_ELineVeilInsideSide
 {
 	LEFT,
 	RIGHT
 }
 
-[ComponentEditorProps(category: "GameScripted/RainbowVeil", description: "Associates one veil modifier with its nearest ancestor play zone.")]
+[ComponentEditorProps(category: "GameScripted/RainbowVeil", description: "Enables this veil modifier for its play zone.")]
 class RV_VeilModifierLinkComponentClass : ScriptComponentClass
 {
 }

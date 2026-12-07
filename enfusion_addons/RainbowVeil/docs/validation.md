@@ -93,11 +93,12 @@ features; validate them only through the programmatic and inline geometry path.
 
 ### Veil modifiers
 
-A line veil or Movement Path beneath a requested zone binds to that zone by
-hierarchy alone; orphans, duplicates of one kind, wrong entity types and
-modifiers beneath an unrequested zone reject the request, and disabled
-modifiers are inert. The line cut is exact. The play zone publishes the cut
-veil while its rules boundary stays the uncut polygon.
+A line veil binds to its ancestor zone. A Movement Path belongs beneath a
+straight wall and can link that wall to a path zone by ID. Placing the Movement
+Path beneath the path zone fails with `path_zone_requires_linked_straight_wall`.
+Orphans, duplicate modifiers of one kind and wrong entity types reject the
+request. Disabled modifiers are inert. The play zone publishes the exact line
+cut while its rules boundary stays the uncut polygon.
 
 `RV_AuthoringCompilerTestSuite` and `RV_VeilModifierTestSuite` cover the
 world-free parts. `Worlds/Testing/RV_GeometryValidation` proves the loaded

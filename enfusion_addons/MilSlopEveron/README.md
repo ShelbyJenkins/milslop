@@ -217,8 +217,11 @@ Bots are not expected to complete the Mount2Mount course (`Mount2Mount.layer`).
 road south from Montignac. Each driver gets the
 [Lift, Boost, Race](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_addons/LiftBoostRace/README.md) M151A2 kart in their racer
 color, with a local MotorPool navigation adapter. On level road its top
-gear's rev limiter holds it at 31 mph. Each racer gets one life and wins by surviving to the time limit.
-The HUD shows time and living racers. A rainbow wall follows the field.
+gear's rev limiter holds it at 31 mph. Each racer gets one life and wins by
+surviving to the time limit. The HUD shows time and living racers.
+Move or rotate `ThirtyTwoMilesAnHour_Wall` in the arena layer to place the
+rainbow wall independently of the course. Rotate its Movement Path to aim
+travel and drag Finish to set the distance.
 The 32 mph T-Rex spawns at `ThirtyTwoMilesAnHour_Pursuer` when the grid opens.
 Move the marker to set the head start. Its 25 m Look Ahead limits shortcuts on village bends.
 It chases exposed racers on the grid and diverts to closer beach guests within
