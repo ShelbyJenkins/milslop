@@ -1,6 +1,50 @@
 Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
  ID "44EC665ABD2FF04B"
  components {
+  SCR_WheeledDamageManagerComponent "{141326E9FD94FE40}" {
+   "Additional hit zones" {
+    SCR_FlammableHitZone Hull {
+     MaxHealth 4000
+    }
+    SCR_EngineHitZone Engine_01 {
+     MaxHealth 900
+    }
+    SCR_GearboxHitZone Gearbox_01 {
+     MaxHealth 900
+    }
+    SCR_FuelHitZone FuelTank_01 {
+     MaxHealth 900
+    }
+    SCR_BatteryHitZone Battery_01 {
+     MaxHealth 200
+    }
+    SCR_BatteryHitZone Battery_02 {
+     MaxHealth 200
+    }
+   }
+  }
+  BaseLightManagerComponent "{51E210F17D2534F7}" {
+   EmissiveSurfaceSlots {
+    SCR_EmissiveLightSurfaceSlot FrontHeadlightL {
+     Prefab "{94CF09CD49BEC770}Prefabs/Vehicles/M151A2/Parts/LBR_KartHeadlightLeft.et"
+    }
+    SCR_EmissiveLightSurfaceSlot FrontHeadlightR {
+     Prefab "{98529D1628D9D314}Prefabs/Vehicles/M151A2/Parts/LBR_KartHeadlightRight.et"
+    }
+    SCR_EmissiveLightSurfaceSlot FrontIndicatorL {
+     Prefab "{629F9BE6C3118EA4}Prefabs/Vehicles/M151A2/Parts/LBR_KartIndicatorLeft.et"
+    }
+    SCR_EmissiveLightSurfaceSlot FrontIndicatorR {
+     Prefab "{999404C4A06BCE0E}Prefabs/Vehicles/M151A2/Parts/LBR_KartIndicatorRight.et"
+    }
+    SCR_EmissiveLightSurfaceSlot BreakLightL {
+     Prefab "{0C15F33E47A3E791}Prefabs/Vehicles/M151A2/Parts/LBR_KartBrakeLightLeft.et"
+    }
+    SCR_EmissiveLightSurfaceSlot BreakLightR {
+     Prefab "{033FB326856086E5}Prefabs/Vehicles/M151A2/Parts/LBR_KartBrakeLightRight.et"
+    }
+   }
+  }
   SCR_VehicleSoundComponent "{55C2E66AD4EF2CA6}" {
    m_aNormalizeSignalData {
     SCR_NormalizedSignalData "{698F2D67DAB43DC0}" {
@@ -132,17 +176,20 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
   }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
+    RegisteringComponentSlotInfo Window_front {
+     Prefab "{E4B787DCA7127013}Prefabs/Vehicles/M151A2/Parts/LBR_KartWindshield.et"
+    }
     SCR_WheelSlotInfo Wheel_L01 {
-     Prefab "{B74A05B4FBC742C6}Prefabs/Vehicles/Wheeled/S105/VehParts/Wheels/S105_wheel_01.et"
+     Prefab "{0E817B050C7D3E83}Prefabs/Vehicles/M151A2/Parts/LBR_KartWheel.et"
     }
     SCR_WheelSlotInfo Wheel_R01 {
-     Prefab "{B74A05B4FBC742C6}Prefabs/Vehicles/Wheeled/S105/VehParts/Wheels/S105_wheel_01.et"
+     Prefab "{0E817B050C7D3E83}Prefabs/Vehicles/M151A2/Parts/LBR_KartWheel.et"
     }
     SCR_WheelSlotInfo Wheel_L02 {
-     Prefab "{B74A05B4FBC742C6}Prefabs/Vehicles/Wheeled/S105/VehParts/Wheels/S105_wheel_01.et"
+     Prefab "{0E817B050C7D3E83}Prefabs/Vehicles/M151A2/Parts/LBR_KartWheel.et"
     }
     SCR_WheelSlotInfo Wheel_R02 {
-     Prefab "{B74A05B4FBC742C6}Prefabs/Vehicles/Wheeled/S105/VehParts/Wheels/S105_wheel_01.et"
+     Prefab "{0E817B050C7D3E83}Prefabs/Vehicles/M151A2/Parts/LBR_KartWheel.et"
     }
    }
   }

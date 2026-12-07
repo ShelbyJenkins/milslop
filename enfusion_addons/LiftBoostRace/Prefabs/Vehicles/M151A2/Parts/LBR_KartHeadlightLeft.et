@@ -1,0 +1,12 @@
+GameEntity : "{D8F5FD890C599405}Prefabs/Vehicles/Wheeled/M151A2/Lights/LHeadlight_M15_ES.et" {
+ ID "54DEF484EE00449D"
+ components {
+  SCR_DamageManagerComponent "{607AD7DE2D704BD9}" {
+   "Additional hit zones" {
+    SCR_LightHitZone Light {
+     MaxHealth 20
+    }
+   }
+  }
+ }
+}

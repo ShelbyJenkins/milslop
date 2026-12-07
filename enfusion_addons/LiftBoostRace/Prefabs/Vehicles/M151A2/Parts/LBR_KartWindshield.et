@@ -1,0 +1,12 @@
+GenericEntity : "{2114E1618D017FAC}Prefabs/Vehicles/Wheeled/M151A2/Dst/M151A1_window_front.et" {
+ ID "54ACA4E7EDB33945"
+ components {
+  SCR_DamageManagerComponent "{54ACA4E7F4367947}" {
+   "Additional hit zones" {
+    SCR_DestructibleHitzone Window {
+     MaxHealth 200
+    }
+   }
+  }
+ }
+}
