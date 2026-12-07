@@ -955,6 +955,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       MS_RacePursuerModifierComponent "{3F7B1D9E5A2C4086}" {
        m_rPrefab "{8DA5741ABA8DA678}Prefabs/Characters/MS_TRex.et"
        m_fLookAhead 25
+       m_iPlayersPerPursuer 18
       }
      }
      coords 20.771 23.092 372.017

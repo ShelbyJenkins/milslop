@@ -55,6 +55,8 @@ class MS_RacePursuerModifierComponent : MS_RaceModifierComponent
 	float m_fLookAhead;
 	[Attribute("20", UIWidgets.EditBox, "Chase the racer directly within this distance in metres, measured across the ground or along the course. Racers inside their spawn area are chased directly at any distance.", "0 inf 1", category: "Pursuer")]
 	float m_fDirectChaseDistance;
+	[Attribute("0", UIWidgets.EditBox, "One pursuer spawns for every started group of this many players racing at grid release, side by side across the marker. Zero spawns one pursuer.", "0 inf 1", category: "Pursuer")]
+	int m_iPlayersPerPursuer;
 
 	static MS_RacePursuerModifierComponent Of(MS_RaceCourseMatchupEntity race) { return MS_RacePursuerModifierComponent.Cast(Find(race, MS_RacePursuerModifierComponent)); }
 
@@ -71,7 +73,8 @@ class MS_RacePursuerModifierComponent : MS_RaceModifierComponent
 
 class MS_LastSurvivorRaceModeModule : MS_RaceModeModule
 {
-	protected ref MS_RacePursuit m_Pursuit;
+	protected static const float PURSUER_SPACING = 6;
+	protected ref array<ref MS_RacePursuit> m_aPursuits = {};
 	protected MS_SurvivalPresentationComponent m_Presentation;
 
 	override MS_EOperationStatus PollStart(out string failureReason)
@@ -98,14 +101,35 @@ class MS_LastSurvivorRaceModeModule : MS_RaceModeModule
 		failureReason = "";
 		MS_RacePursuerModifierComponent chaser = MS_RacePursuerModifierComponent.Of(m_Race);
 		if (!chaser) return true;
-		IEntity marker = chaser.GetOwner();
-		IEntity pursuer = SpawnOwned(chaser.m_rPrefab, marker.GetOrigin(), marker.GetYawPitchRoll(), "survival_pursuer");
-		if (!pursuer)
+		int count = 1;
+		if (chaser.m_iPlayersPerPursuer > 0)
 		{
-			failureReason = string.Format("Pursuer: could not spawn %1 at %2 (%3)", chaser.m_rPrefab, marker.GetName(), marker.GetOrigin());
-			return false;
+			int players;
+			foreach (MS_Racer racer : m_aRacers)
+			{
+				if (racer.m_iPlayerId > 0 && racer.m_bHandedOver) players++;
+			}
+			count = Math.Max(1, (players + chaser.m_iPlayersPerPursuer - 1) / chaser.m_iPlayersPerPursuer);
 		}
-		m_Pursuit = new MS_RacePursuit(pursuer, chaser.m_fLookAhead, chaser.m_fDirectChaseDistance);
+		IEntity marker = chaser.GetOwner();
+		vector origin = marker.GetOrigin();
+		vector transform[4];
+		marker.GetWorldTransform(transform);
+		BaseWorld world = GetGame().GetWorld();
+		float markerGround = world.GetSurfaceY(origin[0], origin[2]);
+		for (int index = 0; index < count; index++)
+		{
+			float offset = PURSUER_SPACING * index - PURSUER_SPACING * 0.5 * (count - 1);
+			vector position = origin + transform[0] * offset;
+			position[1] = origin[1] + world.GetSurfaceY(position[0], position[2]) - markerGround;
+			IEntity pursuer = SpawnOwned(chaser.m_rPrefab, position, marker.GetYawPitchRoll(), "survival_pursuer");
+			if (!pursuer)
+			{
+				failureReason = string.Format("Pursuer: could not spawn %1 at %2 (%3)", chaser.m_rPrefab, marker.GetName(), position);
+				return false;
+			}
+			m_aPursuits.Insert(new MS_RacePursuit(pursuer, chaser.m_fLookAhead, chaser.m_fDirectChaseDistance));
+		}
 		return true;
 	}
 
@@ -139,14 +163,14 @@ class MS_LastSurvivorRaceModeModule : MS_RaceModeModule
 		MS_LastSurvivorRaceMatchupEntity survival = MS_LastSurvivorRaceMatchupEntity.Cast(m_Race);
 		if (!outcome.ShouldFinish(now >= m_fDeadline, survival.m_iLastContenders))
 		{
-			if (m_Pursuit) m_Pursuit.Update(m_Context.m_Entities, m_Track, m_aRacers);
+			foreach (MS_RacePursuit pursuit : m_aPursuits) pursuit.Update(m_Context.m_Entities, m_Track, m_aRacers);
 			TakeOverBots();
 			PublishSurvivors(outcome);
 			return MS_EOperationStatus.PENDING;
 		}
 		result = outcome.CreateResult(m_Context, now >= m_fDeadline);
 		m_sResultDetail = FormatRaceTime((Math.Min(now, m_fDeadline) - m_fStartedAt) / 1000.0);
-		if (m_Pursuit) m_Pursuit.Stop();
+		foreach (MS_RacePursuit stopped : m_aPursuits) stopped.Stop();
 		m_State.Publish(m_Context.m_iMatchSequence, MS_EMatchPhase.MS_MATCH_PHASE_COMPLETE,
 			m_State.GetSynchronizedTimeSeconds() + m_Context.m_iCompleteDurationMs / 1000.0, m_Context.m_sArenaId, "");
 		PublishSurvivors(outcome, true);
@@ -202,7 +226,7 @@ class MS_LastSurvivorRaceModeModule : MS_RaceModeModule
 
 	override void ForceTeardown()
 	{
-		if (m_Pursuit) m_Pursuit.Stop();
+		foreach (MS_RacePursuit pursuit : m_aPursuits) pursuit.Stop();
 		if (m_Presentation) m_Presentation.Clear();
 		super.ForceTeardown();
 	}
