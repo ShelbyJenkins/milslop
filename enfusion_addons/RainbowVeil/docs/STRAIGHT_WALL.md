@@ -74,6 +74,12 @@ to 2.75 m/s. Native blocking walls have the lower limit below.
 
 ## Moving wall in a path zone
 
+To place the wall independently, add `RV_MovingStraightWallZone.et` beside
+the path zone. On its Movement Path, set **Path Zone Id** to the arena's
+**Zone Id**. Move or rotate the wall prefab to place it. Its two anchors and
+**Inside Side** set the wall's heading and safe side. Rotate its Movement
+Path to aim travel. The arena triggers the wall and supplies its effects.
+
 A `RV_StraightWallPath.et` child of a path zone moves a second wall through the
 zone; the zone's own walls stay put. The path starts at the first point of the
 zone's line. The wall stands across the path's aim and is wide enough to span

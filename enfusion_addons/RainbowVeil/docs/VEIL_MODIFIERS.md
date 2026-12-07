@@ -1,9 +1,7 @@
 # Veil modifiers
 
-Veil modifiers are prefabs dragged directly beneath a zone polygon. They
-change the veil the zone publishes without touching the polygon itself: a
-line modifier cuts it. With nothing dragged in a zone behaves exactly as
-before.
+Veil modifiers change the veil a zone publishes. A line modifier beneath a
+polygon cuts it. A Movement Path can also run a separately placed wall.
 
 ## The decisions
 
@@ -12,9 +10,8 @@ before.
    is the one authored geometry of a venue. There is no arena without a veil,
    and no veil without an arena. Reusing one geographic location with two
    different veil shapes means authoring two arenas.
-2. **Matchups never carry geometry.** Everything on this page hangs beneath
-   the zone polygon entity. Rulesets, teams, time and weather stay on the
-   matchup and read the zone through the play zone component exactly as today.
+2. **Matchups never carry geometry.** Rulesets, teams, time and weather stay
+   on the matchup and read the zone through the play zone component.
 3. **The closed polygon is the rules boundary.** It is the bound every veil
    must stay inside; the compiler rejects a line that leaves it. The play zone
    component exposes it separately from the veil (`GetRulesBoundaryShape`,
@@ -42,9 +39,9 @@ Arena layer
 ```
 
 The prefab is `Prefabs/Authoring/RV_LineVeil.et`. It carries
-`RV_VeilModifierLinkComponent`, enabled by default. Ownership is hierarchy
-alone, resolved by the nearest ancestor zone. Dropping the prefab in is what
-turns it on; untick the link to park it without deleting it.
+`RV_VeilModifierLinkComponent`, enabled by default. The nearest ancestor
+zone owns the modifier. A separately placed moving wall can name its path
+zone on its Movement Path. Untick the link to park the modifier.
 
 At most one line veil per zone.
 
@@ -72,9 +69,8 @@ wall is `RV_StraightWall.et` ([Straight walls](STRAIGHT_WALL.md)).
 `RV_AuthoringContractCompiler` has the node kinds `LINE_VEIL` and
 `MOVEMENT_PATH`, checked after zones:
 
-- Nearest ancestor of an enabled modifier must be a requested zone, otherwise
-  `orphan_veil_modifier:<label>`; beneath an unrequested typed zone it fails
-  as `veil_modifier_parent_zone_not_enabled`.
+- An enabled modifier needs an owning zone. A separately placed wall's
+  **Path Zone Id** must resolve to a path zone in the same world.
 - More than one enabled line veil under one zone fails as
   `duplicate_shape_modifier:<zoneId>`; more than one enabled Movement Path as
   `duplicate_motion_modifier:<zoneId>`.

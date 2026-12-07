@@ -125,9 +125,7 @@ class RV_AuthoringContractCompiler
 			result.m_aZoneNodeIndices.Insert(nodeIndex);
 		}
 
-		// Veil modifiers bind by hierarchy alone, beneath a compiled zone, at
-		// most one shape modifier and one motion modifier per zone. A line
-		// beside a transform is legal.
+		// Each compiled zone owns at most one shape modifier and one motion modifier.
 		for (int modifierNodeIndex = 0; modifierNodeIndex < nodes.Count(); modifierNodeIndex++)
 		{
 			RV_AuthoringContractNode modifier = nodes[modifierNodeIndex];
@@ -333,7 +331,8 @@ class RV_ZoneAuthoringCompiler
 		if (!RV_PathBayEntity.ValidatePlacement(world, owners, failureReason))
 			return false;
 		array<ref RV_AuthoringContractNode> nodes = {};
-		BuildWorldContractNodes(world, owners, nodes);
+		if (!BuildWorldContractNodes(world, owners, nodes, failureReason))
+			return false;
 		RV_CompiledAuthoringContract contract;
 		if (!RV_AuthoringContractCompiler.Compile(nodes, contract, failureReason))
 			return false;
@@ -531,9 +530,10 @@ class RV_ZoneAuthoringCompiler
 		return null;
 	}
 
-	protected static void BuildWorldContractNodes(BaseWorld world, notnull array<IEntity> requestedOwners,
-		notnull array<ref RV_AuthoringContractNode> nodes)
+	protected static bool BuildWorldContractNodes(BaseWorld world, notnull array<IEntity> requestedOwners,
+		notnull array<ref RV_AuthoringContractNode> nodes, out string failureReason)
 	{
+		failureReason = "";
 		nodes.Clear();
 		array<RV_ZoneConfigurationComponent> configurations = {};
 		RV_ZoneConfigurationComponent.CollectRegisteredConfigurations(world, configurations);
@@ -562,9 +562,6 @@ class RV_ZoneAuthoringCompiler
 			nodes.Insert(node);
 		}
 
-		// Modifiers bind to their nearest zone ancestor. Their geometry is checked
-		// against the owning polygon after ownership compiles, so the node
-		// carries only its kind and owner-type validity here.
 		array<RV_VeilModifierLinkComponent> modifierLinks = {};
 		RV_VeilModifierLinkComponent.CollectRegisteredLinks(world, modifierLinks);
 		foreach (RV_VeilModifierLinkComponent modifierLink : modifierLinks)
@@ -576,11 +573,12 @@ class RV_ZoneAuthoringCompiler
 			modifier.m_Entity = modifierLink.GetModifierOwner();
 			modifier.m_eKind = RV_EAuthoringContractNodeKind.LINE_VEIL;
 			modifier.m_bOwnerTypeValid = false;
+			RV_StraightWallPathEntity path = RV_StraightWallPathEntity.Cast(modifier.m_Entity);
 			if (RV_LineVeilEntity.Cast(modifier.m_Entity))
 			{
 				modifier.m_bOwnerTypeValid = true;
 			}
-			else if (RV_StraightWallPathEntity.Cast(modifier.m_Entity))
+			else if (path)
 			{
 				modifier.m_eKind = RV_EAuthoringContractNodeKind.MOVEMENT_PATH;
 				modifier.m_bOwnerTypeValid = true;
@@ -591,8 +589,22 @@ class RV_ZoneAuthoringCompiler
 				modifier.m_sEditorLabel = modifier.m_Entity.GetName();
 				modifierAncestor = FindNearestZoneAncestor(modifier.m_Entity.GetParent());
 			}
-			// Modifiers beneath an unrequested zone stay unvalidated; one with no
-			// zone ancestor enters with no parent and fails as an orphan.
+			if (path && modifier.m_bEnabled && !path.GetPathZoneId().IsEmpty())
+			{
+				modifierAncestor = null;
+				foreach (RV_ZoneConfigurationComponent target : configurations)
+				{
+					if (target.GetZoneId() != path.GetPathZoneId()) continue;
+					RV_ZonePolylineEntity zone = RV_ZonePolylineEntity.Cast(target.GetZoneOwner());
+					if (zone && zone.IsPath()) modifierAncestor = zone;
+					break;
+				}
+				if (!modifierAncestor)
+				{
+					failureReason = "moving_wall_path_zone_not_found:" + path.GetPathZoneId();
+					return false;
+				}
+			}
 			modifier.m_iParentIndex = FindNodeIndexForEntity(nodes, modifierAncestor);
 			if (modifier.m_iParentIndex == -1 && modifierAncestor)
 				continue;
@@ -601,6 +613,7 @@ class RV_ZoneAuthoringCompiler
 
 		MarkDuplicateZoneConfigurationOwners(nodes, configurations);
 		MarkDuplicateComponentOwners(nodes);
+		return true;
 	}
 
 	protected static void MarkDuplicateZoneConfigurationOwners(notnull array<ref RV_AuthoringContractNode> nodes,

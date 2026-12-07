@@ -9,6 +9,11 @@ class RV_StraightWallPathEntityClass : GenericEntityClass
 
 class RV_StraightWallPathEntity : GenericEntity
 {
+	[Attribute("", UIWidgets.EditBox, "Zone ID of the path arena that runs this separately placed straight wall. Move the wall prefab to set its start and rotate its movement path to aim travel. Leave empty to use the parent zone.", category: "Wall Movement")]
+	protected string m_sPathZoneId;
+
+	string GetPathZoneId() { return m_sPathZoneId; }
+
 	[Attribute("0", UIWidgets.EditBox, "Seconds to wait after TriggerStraightWallMovement before following the points.", "0 86400 0.1", category: "Wall Movement")]
 	protected float m_fStartDelaySeconds;
 
@@ -53,9 +58,7 @@ class RV_StraightWallPathEntity : GenericEntity
 		return GetOrigin();
 	}
 
-	// A path zone's wall stands across this path at its origin and moves
-	// along it without turning. It is as long as the outline is wide, seen
-	// along the path, so it closes the zone wherever it stands.
+	// Cover the corridor throughout the sweep, including travel oblique to the wall.
 	bool CompileZoneWall(notnull array<vector> outline, float margin, out RV_CompiledVeilDescriptor wall, out string failure)
 	{
 		wall = new RV_CompiledVeilDescriptor();
@@ -63,19 +66,33 @@ class RV_StraightWallPathEntity : GenericEntity
 		wall.m_bInsideZone = true;
 		vector transform[4];
 		GetWorldTransform(transform);
-		// The safe side, ahead of the wall, is left of a line running to the path's right.
 		vector across = Vector(transform[2][2], 0, -transform[2][0]);
+		float sideways;
+		if (!m_sPathZoneId.IsEmpty())
+		{
+			RV_ZonePolylineEntity source = RV_ZonePolylineEntity.Cast(RV_ZoneAuthoringCompiler.FindNearestZoneAncestor(GetParent()));
+			if (!source || !source.IsStraightWall())
+			{
+				failure = "linked_movement_path_requires_straight_wall";
+				return false;
+			}
+			if (!source.BuildGeometryDescriptor(wall, failure) || !CompileMovement(wall, failure)) return false;
+			across = wall.m_aLinePoints[1] - wall.m_aLinePoints[0];
+			across[1] = 0;
+			across.Normalize();
+			sideways = vector.Dot(wall.GetTravelOffset(), across);
+		}
 		float first = -margin;
 		float last = margin;
 		foreach (vector point : outline)
 		{
 			float along = vector.Dot(point - transform[3], across);
-			first = Math.Min(first, along - margin);
-			last = Math.Max(last, along + margin);
+			first = Math.Min(first, along - Math.Max(0, sideways) - margin);
+			last = Math.Max(last, along - Math.Min(0, sideways) + margin);
 		}
 		wall.m_aLinePoints = {transform[3] + across * first, transform[3] + across * last};
 		wall.m_fWorldWallHalfLength = (last - first) * 0.5;
-		return CompileMovement(wall, failure);
+		return wall.HasMotion() || CompileMovement(wall, failure);
 	}
 
 	bool CompileMovement(notnull RV_CompiledVeilDescriptor descriptor, out string failure)
@@ -211,7 +228,7 @@ class RV_StraightWallPathEntity : GenericEntity
 		bool compiled;
 		// Timing needs no wall length, so a path zone's outline is not built here.
 		array<vector> outline = {};
-		if (zone.IsPath())
+		if (zone.IsPath() || !m_sPathZoneId.IsEmpty())
 			compiled = CompileZoneWall(outline, 1, descriptor, failure);
 		else
 			compiled = RV_PolygonFootprint.GetOpenLine(zone, descriptor.m_aLinePoints) && CompileMovement(descriptor, failure);

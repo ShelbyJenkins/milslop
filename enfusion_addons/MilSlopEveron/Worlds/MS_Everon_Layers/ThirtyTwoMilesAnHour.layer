@@ -375,30 +375,6 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
     }
    }
   }
-  RV_StraightWallPathEntity ThirtyTwoMilesAnHour_Path : "{41A4C7B53BF14401}Prefabs/Authoring/RV_StraightWallPath.et" {
-   coords 12.256 -11.164 217.964
-   angles 0 148.781 0
-   {
-    RV_StraightWallPointEntity ThirtyTwoMilesAnHour_Path_Finish {
-     ID "CB70E891D4A62F35"
-     components {
-      RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
-       m_fSpeedMetresPerSecond 9.457
-      }
-     }
-     coords 0 0 1423.397
-    }
-    RV_StraightWallStartPointEntity ThirtyTwoMilesAnHour_Path_Start {
-     ID "B4F16C8D709E2A53"
-     components {
-      RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
-       m_fSpeedMetresPerSecond 9.457
-      }
-     }
-     coords 0 0 0
-    }
-   }
-  }
   RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
    components {
     RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
@@ -444,6 +420,37 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
      }
      m_bCurtainEnvironmentProbeEnabled 0
      m_bRoofShadowCasterEnabled 0
+    }
+   }
+  }
+ }
+}
+RV_ZoneStraightEntity ThirtyTwoMilesAnHour_Wall : "{0352CDBDDE114F27}Prefabs/Authoring/RV_MovingStraightWallZone.et" {
+ coords 5356.364 146.335 7503.900
+ angles 0 156.599 0
+ {
+  RV_StraightWallPathEntity ThirtyTwoMilesAnHour_Path {
+   ID "B5F9A03576164EC1"
+   m_sPathZoneId "thirty-two-miles-an-hour"
+   m_fStartDelaySeconds 30
+   {
+    RV_StraightWallStartPointEntity ThirtyTwoMilesAnHour_Path_Start {
+     ID "B4F16C8D709E2A53"
+     components {
+      RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
+       m_fSpeedMetresPerSecond 0
+       m_eTransition EASE_IN_RAMP
+      }
+     }
+    }
+    RV_StraightWallPointEntity ThirtyTwoMilesAnHour_Path_Finish {
+     ID "CB70E891D4A62F35"
+     components {
+      RV_StraightWallPointComponent "{D18F93A2C45B7E60}" {
+       m_fSpeedMetresPerSecond 8
+      }
+     }
+     coords 0 0 855.313
     }
    }
   }
