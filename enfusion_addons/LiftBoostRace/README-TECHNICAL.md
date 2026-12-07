@@ -69,12 +69,12 @@ a randomized prefab for each version.
 
 ## M151A2 Kart
 
-`LBR_M151Kart.et` is the topless M151A2 on S105 wheels. Its low, centred
-mass and firm suspension resist rollovers. One player can right it with
-the stock unflip push or pull action. Top gear targets 27 mph on level ground.
-Boost raises engine torque and the rev limit for a 32 mph top speed. Set
-**Paint Color** on its `LBR_PaintComponent`; the body and detail materials
-draw it.
+`LBR_M151Kart.et` is the topless M151A2 on S105 wheels. Its low centre of mass
+and firm suspension resist rollovers. One player can right it. Forward boost
+briefly lifts the front wheels and raises the level-ground speed limit from
+27 to 32 mph. Crash damage to occupants and the damage threshold for ejection
+are both halved so the same impacts can eject them. **Paint Color** on
+`LBR_PaintComponent` sets the body and detail colours.
 
 ## Test worlds
 

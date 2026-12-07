@@ -2,6 +2,8 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
  ID "44EC665ABD2FF04B"
  components {
   SCR_WheeledDamageManagerComponent "{141326E9FD94FE40}" {
+   m_fOccupantsSpeedDeath 130
+   m_iMinCollisionEjectionDamageThreshold 35
    "Additional hit zones" {
     SCR_FlammableHitZone Hull {
      MaxHealth 4000
@@ -62,11 +64,30 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
    }
   }
   LBR_BoostComponent "{806DA138E7ABC468}" {
+   m_fAcceleration 25
    m_fEngineTorqueMultiplier 5
    m_fBoostRpmMultiplier 1.185185
    m_aBoostWheels {
     "Wheel_L02" "Wheel_R02"
    }
+   m_fPartialChargeStartTime 0
+   m_TwistBoostCurve CurveCubicSplineFloat {
+    SplineType Custom
+    EndCondition Flat
+    Knots {
+     0 0.42
+    }
+    Values {
+     1 0
+    }
+    LeftTangents {
+     0 0
+    }
+    RightTangents {
+     0 0
+    }
+   }
+   m_fForwardPitch 90
   }
   LBR_PaintComponent "{174C363B6FC6DF58}" {
    m_PaintColor 1 1 1 1
@@ -92,7 +113,7 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
    }
   }
   RigidBody "{51DAA09FECF52BBF}" {
-   CenterOfMass 0 0.16 0
+   CenterOfMass 0 0.16 -0.25
   }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
    m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
