@@ -44,7 +44,7 @@ class MS_RaceModifierComponent : MS_MatchModifierComponent
 	}
 }
 
-[ComponentEditorProps(category: "GameScripted/Mil Slop/Race", description: "Place this marker behind the starting grid inside the arena. The pursuer spawns here, facing the marker's direction, when the countdown ends. The marker may be before the start of the course.")]
+[ComponentEditorProps(category: "GameScripted/Mil Slop/Race", description: "Place this marker behind the starting grid inside the arena. The pursuer spawns here, facing the marker's direction, when the countdown ends, and again after each death once its spot is clear and ahead of the moving wall. The marker may be before the start of the course.")]
 class MS_RacePursuerModifierComponentClass : MS_RaceModifierComponentClass {}
 
 class MS_RacePursuerModifierComponent : MS_RaceModifierComponent
@@ -75,7 +75,11 @@ class MS_LastSurvivorRaceModeModule : MS_RaceModeModule
 {
 	protected static const float PURSUER_SPACING = 6;
 	protected ref array<ref MS_RacePursuit> m_aPursuits = {};
+	protected ref array<vector> m_aPursuerSpawns = {};
 	protected MS_SurvivalPresentationComponent m_Presentation;
+	// The first pursuer's model box.
+	protected vector m_vPursuerMins;
+	protected vector m_vPursuerMaxs;
 
 	override MS_EOperationStatus PollStart(out string failureReason)
 	{
@@ -122,15 +126,68 @@ class MS_LastSurvivorRaceModeModule : MS_RaceModeModule
 			float offset = PURSUER_SPACING * index - PURSUER_SPACING * 0.5 * (count - 1);
 			vector position = origin + transform[0] * offset;
 			position[1] = origin[1] + world.GetSurfaceY(position[0], position[2]) - markerGround;
-			IEntity pursuer = SpawnOwned(chaser.m_rPrefab, position, marker.GetYawPitchRoll(), "survival_pursuer");
-			if (!pursuer)
-			{
-				failureReason = string.Format("Pursuer: could not spawn %1 at %2 (%3)", chaser.m_rPrefab, marker.GetName(), position);
-				return false;
-			}
-			m_aPursuits.Insert(new MS_RacePursuit(pursuer, chaser.m_fLookAhead, chaser.m_fDirectChaseDistance));
+			MS_RacePursuit pursuit = SpawnPursuer(chaser, position, failureReason);
+			if (!pursuit) return false;
+			m_aPursuits.Insert(pursuit);
+			m_aPursuerSpawns.Insert(position);
 		}
+		m_aPursuits[0].m_Actor.GetBounds(m_vPursuerMins, m_vPursuerMaxs);
 		return true;
+	}
+
+	protected MS_RacePursuit SpawnPursuer(MS_RacePursuerModifierComponent chaser, vector position, out string failureReason)
+	{
+		failureReason = "";
+		IEntity marker = chaser.GetOwner();
+		IEntity pursuer = SpawnOwned(chaser.m_rPrefab, position, marker.GetYawPitchRoll(), "survival_pursuer");
+		if (pursuer) return new MS_RacePursuit(pursuer, chaser.m_fLookAhead, chaser.m_fDirectChaseDistance);
+		failureReason = string.Format("Pursuer: could not spawn %1 at %2 (%3)", chaser.m_rPrefab, marker.GetName(), position);
+		return null;
+	}
+
+	// A dead pursuer returns at its spawn point once its model's box there holds no vehicle or living character.
+	// It stays dead once the moving wall, which only advances, reaches that box.
+	protected void RespawnPursuer(int index, float now)
+	{
+		MS_RacePursuerModifierComponent chaser = MS_RacePursuerModifierComponent.Of(m_Race);
+		vector transform[4];
+		chaser.GetOwner().GetWorldTransform(transform);
+		transform[3] = m_aPursuerSpawns[index];
+		RV_PlayZoneComponent zone = RV_BoundaryRuntime.ResolvePlayZone(null);
+		RV_VeilMotionComponent motion;
+		if (zone) motion = RV_VeilMotionComponent.Cast(zone.GetOwner().FindComponent(RV_VeilMotionComponent));
+		RV_ZoneStraightWall wall;
+		if (motion) wall = motion.GetZoneMovingWall();
+		for (int corner = 0; wall && corner < 4; corner++)
+		{
+			vector local = m_vPursuerMins;
+			if (corner & 1) local[0] = m_vPursuerMaxs[0];
+			if (corner & 2) local[2] = m_vPursuerMaxs[2];
+			if (wall.SignedDistance(local.Multiply4(transform)) >= 0)
+			{
+				m_aPursuits.Remove(index);
+				m_aPursuerSpawns.Remove(index);
+				return;
+			}
+		}
+		if (!GetGame().GetWorld().QueryEntitiesByOBB(m_vPursuerMins, m_vPursuerMaxs, transform, AllowsPursuerSpawn, null, EQueryEntitiesFlags.DYNAMIC))
+			return;
+		string failureReason;
+		MS_RacePursuit pursuit = SpawnPursuer(chaser, transform[3], failureReason);
+		if (pursuit)
+		{
+			m_aPursuits[index] = pursuit;
+			PrintFormat("MS_LAST_SURVIVOR event=pursuer_respawned elapsedSeconds=%1", (now - m_fStartedAt) / 1000);
+			return;
+		}
+		m_aPursuits.Remove(index);
+		m_aPursuerSpawns.Remove(index);
+		Print("MS_LAST_SURVIVOR event=pursuer_respawn_failed reason=" + failureReason, LogLevel.ERROR);
+	}
+
+	protected bool AllowsPursuerSpawn(IEntity entity)
+	{
+		return !Vehicle.Cast(entity) && !MS_DisconnectStandIns.IsAlive(entity);
 	}
 
 	override MS_EOperationStatus PollMatch(out MS_MatchResult result, out string failureReason)
@@ -163,6 +220,10 @@ class MS_LastSurvivorRaceModeModule : MS_RaceModeModule
 		MS_LastSurvivorRaceMatchupEntity survival = MS_LastSurvivorRaceMatchupEntity.Cast(m_Race);
 		if (!outcome.ShouldFinish(now >= m_fDeadline, survival.m_iLastContenders))
 		{
+			for (int index = m_aPursuits.Count() - 1; index >= 0; index--)
+			{
+				if (!MS_DisconnectStandIns.IsAlive(m_aPursuits[index].m_Actor)) RespawnPursuer(index, now);
+			}
 			foreach (MS_RacePursuit pursuit : m_aPursuits) pursuit.Update(m_Context.m_Entities, m_Track, m_aRacers);
 			TakeOverBots();
 			PublishSurvivors(outcome);

@@ -18,7 +18,9 @@ the results show the match length.
 
 Place `MS_RacePursuer.et` beneath the matchup, on the ground where the pursuer
 should start. Rotate it to face the racers. It spawns at the marker when the
-countdown ends. To give racers a longer head start, move the marker farther
+countdown ends. After each death a new one spawns there once no vehicle or
+living character stands in its space and the moving wall has not reached it.
+To give racers a longer head start, move the marker farther
 behind the grid. It can sit before the course begins, inside the arena. Its native
 AI follows the closest eligible racer. Its prefab controls perception, speed
 and attacks. Grid release triggers the arena's moving wall.
