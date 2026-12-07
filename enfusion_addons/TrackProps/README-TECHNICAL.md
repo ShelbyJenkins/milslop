@@ -31,11 +31,11 @@ have one owner.
 | Field | Draft value |
 | --- | --- |
 | Project name | Track Props |
-| Summary | Build race courses with impact-reactive tire barricades, loose tire stacks, and ramps for cars and boats. |
+| Summary | Build race courses with impact-reactive tire barricades, loose tire stacks, ramps for cars and boats, and checkered finish flags. |
 | Description | Use [README.md](README.md) after the author adds the opening. |
 | Category | Miscellaneous |
 | Tags | props racing tires barricades ramps |
 | Visibility | Public |
 | License | Custom: Community Code License ([license.txt](license.txt)) |
 | Version | 1.0.0 |
-| Change notes | Initial release with loose tire stacks, plain and painted physics barricades, and ramps for cars and boats. |
+| Change notes | Initial release with loose tire stacks, plain and painted physics barricades, ramps for cars and boats, and rectangular and feather finish flags. |
