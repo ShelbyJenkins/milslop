@@ -69,6 +69,7 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
    }
   }
   LBR_PaintComponent "{174C363B6FC6DF58}" {
+   m_PaintColor 1 1 1 1
   }
   MeshObject "{51DAA09FEFBFC0E7}" {
    Materials {

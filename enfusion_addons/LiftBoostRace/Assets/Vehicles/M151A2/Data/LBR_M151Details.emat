@@ -1,4 +1,5 @@
 MatPBRMulti : "{A81E68A0A841F5B5}Assets/Vehicles/Wheeled/M151A2/Data/M151A2_Details.emat" {
+ Color 0.5 0.4 0.27 1
  Refs {
   "Color_1" "LBR_PaintComponent.m_vPaintColor"
   "Color_2" "LBR_PaintComponent.m_vPaintColor"
