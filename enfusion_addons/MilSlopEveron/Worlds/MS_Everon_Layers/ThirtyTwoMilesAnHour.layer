@@ -1,6 +1,12 @@
 MS_ArenaEntityPath ThirtyTwoMilesAnHour {
  components {
+  MS_ArenaAutoContentComponent "{7EB732468D635C91}" {
+   m_bEnabled 1
+   m_rSnapshot "{305AA794D441C616}Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour/ThirtyTwoMilesAnHour_Content.56BDAA9D3AF3C29D.et"
+   m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour"
+  }
   RV_PathZoneConfigurationComponent "{2E3775B379A1D206}" {
+   m_fHalfWidth 55
    m_fOuterWallOffset 5
    m_fMinimumOuterWallOffset 1
   }
@@ -17,13 +23,19 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
    Position 12.256 -11.164 217.964
   }
   ShapePoint "{A921C39F665B4BFC}" {
-   Position -17.528 1.938 -111.106
+   Position 9.412 2.073 -137.554
   }
   ShapePoint "{A469CF0684684346}" {
-   Position -48.134 -1.662 -208.265
+   Position -5.648 -1.07 -200.112
   }
   ShapePoint "{225DB25979AF437B}" {
-   Position -7.689 -2.035 -252.659
+   Position 19.174 -0.666 -231.482
+  }
+  ShapePoint "{6B0D59C91DEE03C2}" {
+   Position 63.43 1.707 -219.987
+  }
+  ShapePoint "{6B0D59C90A0CEF78}" {
+   Position 91.022 4.179 -237.018
   }
   ShapePoint "{B868451DFB7347F8}" {
    Position 150.341 6.128 -290.042
@@ -74,6 +86,136 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
  IsClosed 0
  m_sDisplayName "32 Miles an Hour"
  {
+  GenericEntity props_thirty_two_miles_an_hour {
+   components {
+    Hierarchy "{BB7A390F2EC554DA}" {
+    }
+   }
+   coords 0 0 0
+   {
+    $grp GenericEntity : "{808FF3CEDB9BA970}Prefabs/Props/Tires/MS_Tire_BTR70_Barricade_Race_Arrows.et" {
+     {
+      coords 49.595 1.234 -264.941
+      angles -2.777 -87.243 0.537
+     }
+     {
+      coords 45.903 1.043 -264.58
+      angles -3.197 -84.067 -0.419
+     }
+     {
+      coords 42.206 0.839 -264.136
+      angles -2.799 -84.592 0.408
+     }
+     {
+      coords 38.693 0.638 -263.744
+      angles -3.201 -84.589 -0.39
+     }
+     {
+      coords 35.257 0.445 -263.389
+      angles -3.201 -84.589 -0.39
+     }
+     {
+      coords 31.53 0.236 -263.004
+      angles -3.201 -84.589 -0.39
+     }
+     {
+      coords 28.001 0.038 -262.67
+      angles -3.219 -88.089 -0.194
+     }
+     {
+      coords 24.047 -0.216 -262.309
+      angles -3.219 -88.089 -0.194
+     }
+     {
+      coords 20.238 -0.429 -262.029
+      angles -3.219 -88.089 -0.194
+     }
+     {
+      coords -48.699 -1.831 -215.295
+      angles 2.392 -30.877 1.217
+     }
+     {
+      coords -50.541 -1.757 -211.862
+      angles 0.405 -30.934 -0.798
+     }
+     {
+      coords -52.255 -1.612 -208.421
+      angles 3.605 -31.002 -1.181
+     }
+     {
+      coords -53.071 -1.377 -204.621
+      angles 3.103 -8.398 0.876
+     }
+     {
+      coords -53.556 -1.204 -200.842
+      angles 3.144 -11.288 0.718
+     }
+     {
+      coords -54.137 -1.025 -197.421
+      angles 2.53 -11.289 0.069
+     }
+     {
+      coords -54.657 -0.845 -194.078
+      angles 2.53 -11.289 0.069
+     }
+     {
+      coords -54.93 -0.67 -190.597
+      angles 3.726 -2.048 0.711
+     }
+     {
+      coords -54.746 -0.5 -187.083
+      angles 2.877 2.692 1.456
+     }
+     {
+      coords -54.198 -0.307 -183.082
+      angles 2.721 8.321 1.731
+     }
+    }
+    GenericEntity : "{CF3A7D6CC7189E25}Prefabs/Props/Ramps/MS_WoodenJumpRamp.et" {
+     coords -2.349 -0.341 -216.796
+     angles 5.338 -176.015 0.468
+     scale 1.5
+    }
+    $grp GenericEntity : "{E8AD23C4B23D9826}PrefabLibrary/DefaultLibrary/Props/Industrial/CargoContainer_01_40ft/CargoContainer_01_40ft_red.et" {
+     {
+      coords -35.191 1.885 -102.166
+      angles 0.721 -4.195 -0.53
+     }
+     {
+      coords -35.023 1.678 -115.572
+      angles 0.771 1.618 -0.455
+     }
+     {
+      coords -36.229 1.498 -129
+      angles 1.222 6.324 -1.585
+     }
+     {
+      coords -38.297 1.175 -142.428
+      angles 1.509 7.212 3.243
+     }
+     {
+      coords -40.84 1.782 -154.772
+      angles 0.758 9.873 11.155
+     }
+     {
+      coords -43.867 1.291 -168.192
+      angles 4.472 9.817 -0.87
+     }
+     {
+      coords -57.374 -0.81 -194.278
+      angles 3.094 -7.802 0.908
+     }
+     {
+      coords -56.524 -0.119 -180.498
+      angles 3.404 13.355 1.674
+     }
+     {
+      coords 173.836 6.528 -293.362
+      angles -0.812 7.21 0.377
+     }
+    }
+   }
+  }
   MS_LastSurvivorRaceMatchupEntity ThirtyTwoMilesAnHour_Survival : "{3E5A0D2F85EAF101}Prefabs/Authoring/MS_Matchup_LastSurvivorRace.et" {
    m_sMatchupId "thirty-two-miles-an-hour-survival"
    m_rStartMessageLayout "{D299B144EEC940D0}UI/layouts/StartMessages/MS_Start_ThirtyTwoMilesAnHour.layout"
@@ -103,7 +245,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
          Position -18.271 1.902 -111.977
         }
         ShapePoint "{361DD3BDF3CC4E92}" {
-         Position -48.334 -1.655 -208.173
+         Position -49.155 -1.198 -198.762
         }
         ShapePoint "{E7615709CC57416B}" {
          Position -10.938 -2.172 -253.947
@@ -217,6 +359,8 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
        m_fLookAhead 25
       }
      }
+     coords 12.669 -9.677 203.7
+     angles -5.103 0.278 -3.128
     }
     MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
      m_rTeamPrefab "{AFA1000000000002}Prefabs/Teams/MS_Team_FreeForAll.et"
