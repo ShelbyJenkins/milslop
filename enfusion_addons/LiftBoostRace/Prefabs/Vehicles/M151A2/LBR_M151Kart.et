@@ -19,6 +19,7 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
   }
   LBR_BoostComponent "{806DA138E7ABC468}" {
    m_fEngineTorqueMultiplier 5
+   m_fBoostRpmMultiplier 1.185185
    m_aBoostWheels {
     "Wheel_L02" "Wheel_R02"
    }
@@ -46,7 +47,7 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
    }
   }
   RigidBody "{51DAA09FECF52BBF}" {
-   CenterOfMass 0 0.94 -0.6
+   CenterOfMass 0 0.16 0
   }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
    m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
@@ -63,7 +64,7 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
     }
     Gearbox Gearbox Gearbox {
      Forward {
-      3.06 1.92
+      3.06 2.21
      }
      Output "Diff_02"
     }
@@ -71,7 +72,9 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
      Axle "{4D8B26DF957A8E1C}" {
       TorqueShare 0
       Suspension Suspension "{4D8B26DFF8859A7B}" {
-       SpringRate 15
+       SpringRate 72
+       CompressionDamper 3000
+       RelaxationDamper 4000
        MaxTravelDown 0.04
        MaxSteeringAngle 40
       }
@@ -82,7 +85,9 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
      Axle "{4D8B26DF8CF2F3D8}" {
       TorqueShare 1
       Suspension Suspension "{4D8B26DFF8859A7B}" {
-       SpringRate 44.6
+       SpringRate 72
+       CompressionDamper 3000
+       RelaxationDamper 4000
        MaxTravelDown 0.04
       }
       Wheel Wheel "{4D8B26DFFE211745}" {
@@ -100,6 +105,18 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
       PDY1 1.1
       PEY1 -0.5
      }
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   additionalActions {
+    SCR_UnflipVehicleAction "{5C96333D28423C46}" {
+     m_fMassToForce 9
+     m_fForceLimit 18000
+    }
+    SCR_UnflipVehicleAction "{5D5F64CA576C1D07}" {
+     m_fMassToForce 9
+     m_fForceLimit 18000
     }
    }
   }

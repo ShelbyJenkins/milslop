@@ -18,6 +18,9 @@ class LBR_BoostComponent : ScriptComponent
 	[Attribute("1.5", UIWidgets.EditBox, "Multiplies peak engine torque and power. Boost raises clutch capacity as needed and restores it on release.", "1 30 0.05")]
 	protected float m_fEngineTorqueMultiplier;
 
+	[Attribute("1", UIWidgets.EditBox, "Multiplies the engine redline and maximum RPM while engine boost is active.", "1 2 0.01")]
+	protected float m_fBoostRpmMultiplier;
+
 	[Attribute("", UIWidgets.Auto, "Simulation wheel names used for direction checks, push and slide damping. Empty checks direction at every wheel and disables push and slide damping.")]
 	protected ref array<string> m_aBoostWheels;
 
@@ -66,6 +69,8 @@ class LBR_BoostComponent : ScriptComponent
 	protected bool m_bRunning;
 	protected bool m_bEngineBoosted;
 	protected float m_fBaseClutchTorque;
+	protected float m_fBaseRedline;
+	protected float m_fBaseMaxRpm;
 	protected float m_fSupply;
 	protected float m_fBoostAge;
 	protected bool m_bWaitingForRecharge;
@@ -403,6 +408,21 @@ class LBR_BoostComponent : ScriptComponent
 	{
 		float peakTorque = simulation.EngineGetPeakTorque();
 		bool boosted = multiplier > 1;
+		if (boosted != m_bEngineBoosted && m_fBoostRpmMultiplier > 1)
+		{
+			float rpmScale = 1;
+			if (boosted)
+			{
+				m_fBaseRedline = simulation.EngineGetRPMRedline();
+				m_fBaseMaxRpm = simulation.EngineGetRPMMax();
+				rpmScale = m_fBoostRpmMultiplier;
+			}
+			map<string, float> engine = new map<string, float>();
+			engine.Set("RpmRedline", m_fBaseRedline * rpmScale);
+			engine.Set("RpmMax", m_fBaseMaxRpm * rpmScale);
+			simulation.UpdateEngineConfiguration(engine);
+			m_aGearSpeeds = null;
+		}
 		if (boosted != m_bEngineBoosted && m_fBaseClutchTorque > 0 && m_fBaseClutchTorque < peakTorque * m_fEngineTorqueMultiplier)
 		{
 			float capacity = m_fBaseClutchTorque;
