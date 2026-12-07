@@ -41,7 +41,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 	[Attribute("150", UIWidgets.EditBox, "Damage of one bite to a vehicle's hull.", "0 inf", category: "T-Rex")]
 	protected float m_fBiteVehicleDamage;
 
-	[Attribute("", UIWidgets.ResourceNamePicker, "Effects played where a bite lands.", "ptc", category: "T-Rex")]
+	[Attribute("", UIWidgets.ResourceNamePicker, "Blood effects played where a bite lands, and on the T-Rex where a hit that splashes its blood lands.", "ptc", category: "T-Rex")]
 	protected ref array<ResourceName> m_aBiteEffects;
 
 	[Attribute("", UIWidgets.ResourceNamePicker, "Blood stains a bite leaves on the ground under its victim and, for the first few bites, on the T-Rex's jaws, each picked at random. The base game's wet blood decals draw as water puddles in clear weather.", "emat", category: "T-Rex")]
@@ -228,10 +228,27 @@ class MS_TRexComponent : SCR_MeleeComponent
 
 	protected void PlayBiteEffects(vector position)
 	{
-		foreach (ResourceName effect : m_aBiteEffects)
-			PlayEffect(effect, position);
+		PlayBloodEffects(position);
 		StainGround(position);
 		StainMouth();
+	}
+
+	void SplashBlood(vector position)
+	{
+		PlayBloodEffects(position);
+		Rpc(RpcDo_SplashBlood, position);
+	}
+
+	[RplRpc(RplChannel.Unreliable, RplRcver.Broadcast)]
+	protected void RpcDo_SplashBlood(vector position)
+	{
+		PlayBloodEffects(position);
+	}
+
+	protected void PlayBloodEffects(vector position)
+	{
+		foreach (ResourceName effect : m_aBiteEffects)
+			PlayEffect(effect, position);
 	}
 
 	protected void StainGround(vector position)
