@@ -238,6 +238,9 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
         }
        }
        Points {
+        ShapePoint "{ADA4320C83417F09}" {
+         Position 12.669 -9.677 203.7
+        }
         ShapePoint "{6CC7D3FF17F04ABC}" {
          Position -6.738 2.723 -66.604
         }
@@ -356,6 +359,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
      components {
       MS_RacePursuerModifierComponent "{3F7B1D9E5A2C4086}" {
        m_rPrefab "{8DA5741ABA8DA678}Prefabs/Characters/MS_TRex.et"
+       m_fSetback 180
        m_fLookAhead 25
       }
      }
