@@ -616,13 +616,14 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 			&& m_ActiveGeneration.MovingWallContact.CanConfirmShove(subject, at, age));
 	}
 
-	// No collider keeps up with the moving wall, so it always pushes with the soft field.
+	// No collider keeps up with the moving wall, so it pushes only with soft contact.
 	protected void BindZoneMovingWallContact(notnull RV_BoundaryCurtainGeneration generation, notnull RV_OuterCurtainSettings outer)
 	{
 		if (!generation.MovingWall)
 			return;
 		generation.MovingWallContact = new RV_WallContact();
-		generation.MovingWallContact.Bind(generation.MovingWall, m_Owner, outer, m_bOuterCurtainCollisionEnabled);
+		generation.MovingWallContact.Bind(generation.MovingWall, m_Owner, outer,
+			m_bOuterCurtainCollisionEnabled && outer.m_bMovingWallSoftContactEnabled);
 	}
 
 	// The motion component moved the path zone's wall or returned it to its start.

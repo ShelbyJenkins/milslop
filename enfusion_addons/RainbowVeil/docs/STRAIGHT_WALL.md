@@ -83,12 +83,12 @@ takes its height from its route or **Extend To Skybox**.
 On a course that doubles back, the wall can sweep a later stretch early.
 The arena triggers the wall and supplies its effects.
 
-The wall has no collider at any speed. With **Outer Curtain Collision** on it
-pushes with the soft-contact field, using the Outer Curtain - Contact values,
-whatever **Soft Contact** selects for the zone's own walls. Behind it is lethal
-for anything within the zone's outer wall. Settings > Curtain > **Path Moving
-Wall** picks its material. Smoke, the ground line, inner and extra walls,
-shadows, probes and occluders stay on the zone's own walls.
+The wall has no collider at any speed. With **Outer Curtain Collision** and
+Path Moving Wall > **Soft Contact** on it pushes with the soft-contact field,
+using the Outer Curtain - Contact values; otherwise it does not push. Behind
+it is lethal for anything within the zone's outer wall. Settings > Curtain >
+**Path Moving Wall** also picks its material. Smoke, the ground line, inner
+and extra walls, shadows, probes and occluders stay on the zone's own walls.
 
 ## Movement and presentation cost
 

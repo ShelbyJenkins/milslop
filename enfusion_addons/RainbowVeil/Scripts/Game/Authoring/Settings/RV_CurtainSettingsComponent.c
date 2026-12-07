@@ -85,6 +85,9 @@ class RV_CurtainSettingsComponent : RV_SettingsComponent
 	[Attribute("{0BDC7455F836B8AC}Materials/RainbowVeil/RV_BoundaryCurtainRainbow.emat", UIWidgets.ResourceNamePicker, "Material drawn on the wall a Movement Path moves through a path zone. Leave blank for no visible mesh; the wall still pushes and kills.", "emat", category: "Path Moving Wall")]
 	protected ResourceName m_rMovingWallMaterial;
 
+	[Attribute("1", UIWidgets.CheckBox, "Push with the soft-contact field, using the Outer Curtain - Contact values. Needs Outer Curtain Collision Enabled. Off: the wall does not push; behind it stays lethal.", category: "Path Moving Wall")]
+	protected bool m_bMovingWallSoftContactEnabled;
+
 	[Attribute("", UIWidgets.Object, "Extra pass-through walls, each placed from the inner or the outer wall path with its own material, particle containment and backing. A populated list replaces the inherited list on a polygon or playlist override; author a wall disabled there to drop the inherited ones.", category: "Extra Walls")]
 	protected ref array<ref RV_CurtainExtraWallConfiguration> m_aExtraWalls;
 
@@ -192,6 +195,8 @@ class RV_CurtainSettingsComponent : RV_SettingsComponent
 			values.m_rOuterCurtainMaterial = m_rOuterCurtainMaterial;
 		if (ShouldApply("m_rMovingWallMaterial", inherited))
 			values.m_rMovingWallMaterial = m_rMovingWallMaterial;
+		if (ShouldApply("m_bMovingWallSoftContactEnabled", inherited))
+			values.m_bMovingWallSoftContactEnabled = m_bMovingWallSoftContactEnabled;
 		if (ShouldCommitGroup())
 			settings.m_OuterCurtain = values;
 	}

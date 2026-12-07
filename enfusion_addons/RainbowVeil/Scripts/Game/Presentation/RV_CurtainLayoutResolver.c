@@ -231,9 +231,8 @@ class RV_CurtainLayoutResolver
 			&& outer.m_bSoftContactEnabled
 			&& !outer.IsLiftValid(shape, configuration.GetOuterBounds() - configuration.GetInnerCurtainPositionOffset(), failureReason))
 			return false;
-		// No collider keeps up with a path zone's moving wall, so it always pushes with the soft field.
 		if (configuration.GetCurtainEnabled() && configuration.GetOuterCurtainCollisionEnabled() && movingWall
-			&& !outer.IsLiftValid(movingWall, float.MAX, failureReason))
+			&& outer.m_bMovingWallSoftContactEnabled && !outer.IsLiftValid(movingWall, float.MAX, failureReason))
 			return false;
 		// Vehicle impairment brakes climbs and inbound speed, which cancels the
 		// soft-contact lift and shove, so one zone may not run both.
