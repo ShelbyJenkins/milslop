@@ -30,7 +30,6 @@ class RV_StraightWallPathEntity : GenericEntity
 		return null;
 	}
 
-	// Cover the corridor throughout the sweep, including travel oblique to the wall.
 	bool CompileLinkedWall(RV_ZoneConfigurationComponent target, notnull array<vector> outline, out RV_CompiledVeilDescriptor wall, out string failure)
 	{
 		RV_ZonePolylineEntity source = GetStraightWall();
@@ -42,26 +41,17 @@ class RV_StraightWallPathEntity : GenericEntity
 		wall = new RV_CompiledVeilDescriptor();
 		wall.m_bInsideZone = true;
 		if (!source.BuildGeometryDescriptor(wall, failure) || !CompileMovement(wall, failure)) return false;
-		vector centre = wall.m_StraightTravel.GetStart();
-		vector across = wall.m_aLinePoints[1] - wall.m_aLinePoints[0];
-		across[1] = 0;
-		across.Normalize();
-		float sideways = vector.Dot(wall.GetTravelOffset(), across);
-		float margin = 1 + target.GetOuterBounds();
-		float first = -margin;
-		float last = margin;
-		foreach (vector point : outline)
-		{
-			float along = vector.Dot(point - centre, across);
-			first = Math.Min(first, along - Math.Max(0, sideways) - margin);
-			last = Math.Max(last, along - Math.Min(0, sideways) + margin);
-		}
-		wall.m_aLinePoints = {centre + across * first, centre + across * last};
-		wall.m_fWorldWallHalfLength = (last - first) * 0.5;
+		wall.FitToCorridor(outline, 1 + target.GetOuterBounds());
 		return true;
 	}
 
 	bool CompileMovement(notnull RV_CompiledVeilDescriptor descriptor, out string failure)
+	{
+		float speed;
+		return ReadMovement(descriptor, failure) && RV_StraightWallPath.ResolveSpeed(descriptor, descriptor.m_Motion, speed, failure);
+	}
+
+	protected bool ReadMovement(notnull RV_CompiledVeilDescriptor descriptor, out string failure)
 	{
 		failure = "";
 		vector transform[4];
@@ -121,8 +111,7 @@ class RV_StraightWallPathEntity : GenericEntity
 		descriptor.m_Motion.m_fStartDelaySeconds = m_fStartDelaySeconds;
 		descriptor.m_Motion.m_eVisualCadence = m_eVisualCadence;
 		descriptor.m_Motion.m_eEffectsCadence = m_eEffectsCadence;
-		float speed;
-		return RV_StraightWallPath.ResolveSpeed(descriptor, descriptor.m_Motion, speed, failure);
+		return true;
 	}
 
 #ifdef WORKBENCH
@@ -211,7 +200,7 @@ class RV_StraightWallPathEntity : GenericEntity
 		if (!wall) return null;
 		descriptor.m_bInsideZone = !m_sPathZoneId.IsEmpty();
 		string failure;
-		if (!RV_PolygonFootprint.GetOpenLine(wall, descriptor.m_aLinePoints) || !CompileMovement(descriptor, failure))
+		if (!RV_PolygonFootprint.GetOpenLine(wall, descriptor.m_aLinePoints) || !ReadMovement(descriptor, failure))
 			return null;
 		RV_StraightWallSchedule schedule;
 		RV_ZoneConfigurationComponent configuration = RV_ZoneConfigurationComponent.Cast(wall.FindComponent(RV_ZoneConfigurationComponent));

@@ -1,10 +1,3 @@
-// Drag-in veil modifiers belong to their ancestor zone unless a separately
-// placed wall's Movement Path names the path zone that runs it.
-// The zone polygon stays the rules boundary every veil sits inside. A line
-// modifier cuts the veil that presentation and the veil rules see; a motion
-// modifier moves it on a schedule. At most one shape modifier and one motion
-// modifier compile per zone; disabled modifiers are parked and inert.
-
 enum RV_ELineVeilInsideSide
 {
 	LEFT,

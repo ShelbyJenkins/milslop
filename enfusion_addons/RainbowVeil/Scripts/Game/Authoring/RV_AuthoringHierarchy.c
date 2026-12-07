@@ -476,9 +476,6 @@ class RV_ZoneAuthoringCompiler
 		RV_ZonePolygon bound;
 		if (!compiled.IsStraightWall() && !RV_VeilShapeEvaluator.BuildBoundPolygon(compiled, bound, failureReason))
 			return false;
-		if (!compiled.m_Motion.IsValid(failureReason))
-			return false;
-
 		descriptor = compiled;
 		return true;
 	}
