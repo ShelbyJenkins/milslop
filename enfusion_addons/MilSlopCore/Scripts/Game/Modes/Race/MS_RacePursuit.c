@@ -1,5 +1,4 @@
-// Supplies course guidance to the character's existing AI. Target perception,
-// combat and movement remain in that character's native behavior tree.
+// Steers the pursuer's native AI by moving its group's waypoint.
 class MS_RacePursuit : MS_BotActor
 {
 	protected float m_fNextUpdate;
@@ -42,16 +41,19 @@ class MS_RacePursuit : MS_BotActor
 		foreach (MS_Racer racer : racers)
 		{
 			if (!racer.m_Participant || !MS_DisconnectStandIns.IsAlive(racer.m_Driver)) continue;
-			float distance = vector.DistanceSqXZ(m_Actor.GetOrigin(), racer.m_Driver.GetOrigin());
+			float distance = vector.DistanceSqXZ(m_Actor.GetOrigin(), MP_VehicleCrew.GetCharacterPosition(racer.m_Driver));
 			if (distance >= nearest) continue;
 			nearest = distance;
 			selected = racer;
 		}
 		if (!selected) { Stop(); return; }
-		vector destination = selected.m_Driver.GetOrigin();
+		IEntity target = SelectTarget(selected.m_Driver);
+		vector destination = MP_VehicleCrew.GetCharacterPosition(target);
 		float progress = track.Project(m_Actor.GetOrigin());
 		float gap = selected.m_fTrackDistance - progress;
-		if (Math.AbsFloat(gap) > m_fDirectChaseDistance)
+		MP_VehicleSpawnAreaEntity grid = MP_VehicleSpawnAreaEntity.Cast(selected.m_SourcePad);
+		if (target == selected.m_Driver && !(grid && grid.OutlineContains(destination))
+			&& nearest > m_fDirectChaseDistance * m_fDirectChaseDistance && Math.AbsFloat(gap) > m_fDirectChaseDistance)
 		{
 			vector forward;
 			track.SampleCourse(progress + Math.Clamp(gap, -m_fLookAhead, m_fLookAhead), destination, forward);
@@ -62,8 +64,11 @@ class MS_RacePursuit : MS_BotActor
 		if (m_Group.GetCurrentWaypoint() != m_Waypoint) m_Group.AddWaypointToGroup(m_Waypoint);
 	}
 
+	protected IEntity SelectTarget(IEntity racer) { return racer; }
+
 	void Stop()
 	{
+		SelectTarget(null);
 		if (m_Group && m_Waypoint) m_Group.RemoveWaypoint(m_Waypoint);
 	}
 }

@@ -53,7 +53,7 @@ class MS_RacePursuerModifierComponent : MS_RaceModifierComponent
 	ResourceName m_rPrefab;
 	[Attribute("100", UIWidgets.EditBox, "Maximum course distance in metres to the pursuer's next move destination. Smaller values follow bends more closely; larger values let native navigation take longer shortcuts. This is not an aggro range.", "1 inf 1", category: "Pursuer")]
 	float m_fLookAhead;
-	[Attribute("20", UIWidgets.EditBox, "Within this course distance of the selected racer, direct the move order to the racer instead of the course. Native perception and attacks remain independent.", "0 inf 1", category: "Pursuer")]
+	[Attribute("20", UIWidgets.EditBox, "Chase the racer directly within this distance in metres, measured across the ground or along the course. Racers inside their spawn area are chased directly at any distance.", "0 inf 1", category: "Pursuer")]
 	float m_fDirectChaseDistance;
 
 	static MS_RacePursuerModifierComponent Of(MS_RaceCourseMatchupEntity race) { return MS_RacePursuerModifierComponent.Cast(Find(race, MS_RacePursuerModifierComponent)); }

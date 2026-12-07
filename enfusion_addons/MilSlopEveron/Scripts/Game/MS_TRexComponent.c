@@ -85,6 +85,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 	protected float m_fBiteSearchTimer;
 	protected int m_iMouthStains;
 	protected ChimeraCharacter m_BiteTarget;
+	protected ChimeraCharacter m_RaceTarget;
 	protected ChimeraCharacter m_GuardTarget;
 	protected vector m_vGuardHome;
 	protected float m_fNextGuardSearch;
@@ -164,7 +165,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 		m_fBiteSearchTimer = BITE_SEARCH_INTERVAL;
 		m_BiteTarget = FindBiteTarget();
 		if (m_BiteTarget && !m_Controller.IsMeleeAttack()
-			&& (m_fGuardRadius > 0 || JawGap(m_BiteTarget) <= m_fBiteRadius))
+			&& (m_BiteTarget == m_RaceTarget || m_fGuardRadius > 0 || JawGap(m_BiteTarget) <= m_fBiteRadius))
 			m_Controller.SetMeleeAttack(true);
 	}
 
@@ -291,13 +292,18 @@ class MS_TRexComponent : SCR_MeleeComponent
 		vector transform[4];
 		GetOwner().GetWorldTransform(transform);
 		vector middle = transform[3] + transform[2] * (m_fJawDistance * 0.5);
-		QueryNearby(middle, m_fJawDistance * 0.5 + m_fBiteRadius);
+		float radius = m_fJawDistance * 0.5 + m_fBiteRadius;
+		QueryNearby(middle, radius);
+		// Seated drivers can be absent from the world's dynamic character query.
+		if (m_RaceTarget && !m_RaceTarget.GetCharacterController().IsDead()
+			&& vector.DistanceSq(middle, m_RaceTarget.GetOrigin()) <= radius * radius && !m_aNearby.Contains(m_RaceTarget))
+			m_aNearby.Insert(m_RaceTarget);
 
 		ChimeraCharacter nearest;
 		float nearestGap = m_fBiteRadius;
 		foreach (ChimeraCharacter character : m_aNearby)
 		{
-			if (!IsEnemy(character))
+			if (character != m_RaceTarget && !IsEnemy(character))
 				continue;
 
 			float gap = NeckGap(character);
@@ -493,6 +499,31 @@ class MS_TRexComponent : SCR_MeleeComponent
 		return vector.DistanceSqXZ(m_vGuardHome, position) <= m_fGuardRadius * m_fGuardRadius;
 	}
 
+	ChimeraCharacter SelectRaceTarget(ChimeraCharacter racer, float chaseDistance)
+	{
+		m_RaceTarget = racer;
+		if (!racer || chaseDistance <= 0)
+			return racer;
+
+		vector origin = GetOwner().GetOrigin();
+		float nearest = Math.Min(chaseDistance * chaseDistance, vector.DistanceSqXZ(origin, MP_VehicleCrew.GetCharacterPosition(racer)));
+		QueryNearby(origin, chaseDistance);
+		foreach (ChimeraCharacter character : m_aNearby)
+		{
+			MS_PartyBoatGuestComponent guest = MS_PartyBoatGuestComponent.Cast(character.FindComponent(MS_PartyBoatGuestComponent));
+			if (!guest || !guest.IsBeachGuest())
+				continue;
+
+			float distance = vector.DistanceSqXZ(origin, character.GetOrigin());
+			if (distance < nearest)
+			{
+				nearest = distance;
+				m_RaceTarget = character;
+			}
+		}
+		return m_RaceTarget;
+	}
+
 	bool TryGetGuardDestination(out vector destination, out IEntity aimTarget)
 	{
 		if (!m_Controller || m_fGuardRadius <= 0)
@@ -622,6 +653,19 @@ class MS_TRexComponent : SCR_MeleeComponent
 		hitPosDirNorm[2] = vector.Up;
 		SCR_DamageContext context = new SCR_DamageContext(EDamageType.COLLISION, damage, hitPosDirNorm, vehicle, damageManager.GetDefaultHitZone(), Instigator.CreateInstigator(GetOwner()), null, -1, -1);
 		damageManager.HandleDamage(context);
+	}
+}
+
+modded class MS_RacePursuit
+{
+	override protected IEntity SelectTarget(IEntity racer)
+	{
+		MS_TRexComponent rex;
+		if (m_Actor)
+			rex = MS_TRexComponent.Cast(m_Actor.FindComponent(MS_TRexComponent));
+		if (rex)
+			return rex.SelectRaceTarget(ChimeraCharacter.Cast(racer), m_fDirectChaseDistance);
+		return super.SelectTarget(racer);
 	}
 }
 
