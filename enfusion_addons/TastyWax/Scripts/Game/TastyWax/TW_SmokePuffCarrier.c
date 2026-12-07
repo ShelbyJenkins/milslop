@@ -5,6 +5,7 @@
 // once per puff.
 class TW_SmokePuffFlight
 {
+	bool RandomHuePerPuff;
 	// Puffs launched per second by each member slot while emission is requested.
 	float PuffsPerSecond;
 	float PuffsPerSecondRandom;

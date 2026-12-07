@@ -3332,6 +3332,7 @@ MS_ArenaEntityStraight SineQuaNon {
   }
   MS_SurvivorMatchupEntity SineQuaNonMatchup : "{C79DD2FD0E2A4919}Prefabs/Authoring/MS_Matchup_Survivor.et" {
    m_rStartMessageLayout "{3613C66797EA4E28}UI/layouts/StartMessages/MS_Start_SineQuaNon.layout"
+   m_sLoadingScreenLocation "Sine Qua Non"
    m_eActivation ENABLED
    m_iRotationOrder 4
    m_iWarmupAreaId 4

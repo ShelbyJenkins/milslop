@@ -1,0 +1,36 @@
+FrameWidgetClass : "{95D334EC0AB48046}UI/Layouts/MS_ScreenTextParagraph.layout" {
+ {
+  SizeLayoutWidgetClass "{4DE5C6AA770E9843}" {
+   Prefab "{4DE5C6AA770E9843}"
+   {
+    FrameWidgetClass "{5EDD63B077C8D4CA}" {
+     Prefab "{5EDD63B077C8D4CA}"
+     {
+      SizeLayoutWidgetClass "{4B48EEC062E650DB}" {
+       Prefab "{4B48EEC062E650DB}"
+       Slot FrameWidgetSlot "{865AD7001D90B60E}" {
+       }
+       {
+        ScaleWidgetClass "{D26BB881F1A68B99}" {
+         Prefab "{D26BB881F1A68B99}"
+         {
+          OverlayWidgetClass "{1C271E0786FDB64D}" {
+           Prefab "{1C271E0786FDB64D}"
+           {
+            TextWidgetClass "{23581CA070F41D35}" {
+             Prefab "{23581CA070F41D35}"
+             Text "It was a Sunday eve. It came from the water. We could only wonder. It crawled upon the shore. Did it come or did it awaken?"
+             "Font Size" 42
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -17,7 +17,7 @@ FrameWidgetClass : "{95D334EC0AB48046}UI/Layouts/MS_ScreenTextParagraph.layout" 
            {
             TextWidgetClass "{23581CA070F41D35}" {
              Prefab "{23581CA070F41D35}"
-             Text "\"that which without. That's why we'll be waiting at the beach. We won't leave friends behind. You shouldn't either.\""
+             Text "\"That which without. That's why we'll wait until the fourth horn. We won't leave friends at the beach. You shouldn't either.\""
             }
            }
           }

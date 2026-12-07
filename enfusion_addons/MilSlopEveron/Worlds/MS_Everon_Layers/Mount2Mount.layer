@@ -2892,14 +2892,15 @@ MS_ArenaEntityClosed Mount2Mount {
     }
    }
    m_sMatchupId "mount-2-mount"
-   m_sLoadingScreenLocation "mount 2 mount"
+   m_sLoadingScreenLocation "Mount-2-Mount"
    m_eActivation ENABLED
    m_iWarmupAreaId 4
    m_iTimeLimitSeconds 1200
    m_eTimeOverride RANDOM_TIME
    m_sRandomEarliestStart "05:00"
+   m_sRandomLatestStart "19:00"
    m_bOverrideTimeScale 1
-   m_fTimeScale 10
+   m_fTimeScale 6
    m_eWeatherOverride TRANSITIONS
    m_aWeatherTransitions {
     MS_MatchWeatherTransition "{400FDB0067214DAE}" {

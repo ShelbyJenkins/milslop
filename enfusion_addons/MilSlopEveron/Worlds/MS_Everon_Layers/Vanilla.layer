@@ -1001,8 +1001,10 @@ MS_ArenaEntityClosed Vanilla {
     m_iCooldownMatches 1
     m_iWarmupAreaId 1
     m_iTimeLimitSeconds 900
-    m_eTimeOverride FIXED_TIME
+    m_eTimeOverride RANDOM_TIME
     m_sFixedTime "16:45"
+    m_sRandomEarliestStart "6:00"
+    m_sRandomLatestStart "16:45"
     {
      MS_BotConveneMarkerEntity {
       ID "A1B7C3D9E5F60217"
@@ -1252,8 +1254,59 @@ MS_ArenaEntityClosed Vanilla {
     m_iCooldownMatches 1
     m_iWarmupAreaId 1
     m_iTimeLimitSeconds 900
-    m_eTimeOverride FIXED_TIME
+    m_eTimeOverride RANDOM_TIME
     m_sFixedTime "16:45"
+    m_sRandomLatestStart "16:45"
+    m_eWeatherOverride RANDOM_TRANSITIONS
+    m_aWeatherTransitions {
+     MS_MatchWeatherTransition "{7EC04B43EC0B430F}" {
+      m_rStartingWeatherConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+      m_iWeight 2
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B0C99C34BEFC09D}" {
+        m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+        m_iTransitionSeconds 602
+       }
+      }
+     }
+     MS_MatchWeatherTransition "{6B0C99C33E7AC0A4}" {
+      m_rStartingWeatherConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B0C99C32EBBC2F1}" {
+        m_rConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+        m_iTransitionSeconds 602
+       }
+      }
+     }
+     MS_MatchWeatherTransition "{6B0C99C322E43402}" {
+      m_rStartingWeatherConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B0C99C31C1526AA}" {
+        m_rConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
+        m_iTransitionSeconds 602
+       }
+      }
+     }
+     MS_MatchWeatherTransition "{6B0C99C3F69EDD7D}" {
+      m_iWeight 3
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B0C99C3F262048B}" {
+        m_rConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+        m_iTransitionSeconds 602
+       }
+      }
+     }
+     MS_MatchWeatherTransition "{6B0C99C31797C518}" {
+      m_rStartingWeatherConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+      m_iWeight 2
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B0C99C30819B54C}" {
+        m_rConfig "{5CB5FE49BDFE1C49}Configs/Weather/MS_OvercastWithLightRainAndFog.conf"
+        m_iTransitionSeconds 602
+       }
+      }
+     }
+    }
     {
      MS_BotConveneMarkerEntity {
       ID "A1B7C3D9E5F60217"
@@ -1271,14 +1324,13 @@ MS_ArenaEntityClosed Vanilla {
         m_eContestPolicy UNCONTESTED_ONLY
        }
        AL_ScoreZoneSmokeComponent "{A50B6C643006123F}" {
-        m_fDistance 10
+        m_fDistance 14
         m_fSaturation 0.5
-        m_fSizeMultiplier 12
-        m_fSizeRnd 6
-        m_fGravityMultiply -0.001
-        m_fGravityMultiplyRnd -0.001
+        m_fSizeMultiplier 9
+        m_fGravityMultiply -0.002
+        m_fGravityMultiplyRnd -0.002
         m_fVelocity 0.6
-        m_fCaptureZoneOffset 10
+        m_fCaptureZoneOffset 12.6
        }
       }
       coords 53.557 -8.7 -0.271
@@ -1568,7 +1620,7 @@ MS_ArenaEntityClosed Vanilla {
      m_fCurtainEnvironmentProbeReflectionEV -3
      m_bTornadoesEnabled 1
      m_iTornadoMaximumCount 1
-     m_bTornadoAllowWanderingIntoPlayArea 1
+     m_fTornadoMaximumSpeed 22
     }
     RV_ZoneRulesSettingsComponent "{FE5D8AC6E6FF2A39}" {
      m_bRulesEnabled 1

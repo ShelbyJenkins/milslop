@@ -1,3 +1,168 @@
+GenericEntity Argent_Static {
+ coords 10911 21.875 8733
+ {
+  $grp SCR_DestructibleBuildingEntity : "{034A45B0D41025B9}Prefabs/Structures/Cultural/Castles/Castle_01_OuterWall_01_Corner.et" {
+   {
+    coords -30.143 1.071 -34.222
+    angles 0 92.653 0
+   }
+   {
+    coords 15.701 1.071 33.833
+    angles 0 -88.025 0
+   }
+   {
+    coords 31.435 1.084 -16.978
+    angles 0 -22.897 0
+   }
+   {
+    coords -29.459 1.21 35.906
+    angles 0 -179.734 0
+   }
+  }
+  SCR_DestructibleBuildingEntity : "{07B7B618E3DEFBBF}Prefabs/Structures/Cultural/Castles/Castle_01_InnerWall_02.et" {
+   coords 16.608 0.065 -20.77
+   angles 0 -111.996 0
+  }
+  SCR_DestructibleBuildingEntity : "{2C97FDC04C9E39C0}Prefabs/Structures/Cultural/Castles/Castle_01_InnerWall_Small_01.et" {
+   coords 19.342 -1.405 -9.792
+   angles 0 -24.063 0
+   scale 1.7
+  }
+  $grp SCR_DestructibleBuildingEntity : "{31CAD6AEE7E7E4CF}Prefabs/Structures/Cultural/Castles/Castle_01_Stairs_01.et" {
+   {
+    coords -15.926 1.078 -12.207
+    angles 0 -87.552 0
+   }
+   {
+    coords -3.22 0.982 34.657
+    angles 0 178.904 0
+    scale 1.05
+   }
+   {
+    coords 15.006 1.691 -18.984
+    angles 0 156.268 0
+    scale 0.9
+   }
+  }
+  $grp SCR_DestructibleBuildingEntity : "{47DA19EDF2754DE0}Prefabs/Structures/Cultural/Castles/Castle_01_Pillar.et" {
+   {
+    coords -0.331 5.12 36.44
+    angles 0 -177.638 0
+   }
+   {
+    coords -1.32 5.12 36.478
+    angles 0 -177.638 0
+   }
+   {
+    coords 11.707 5.015 35.942
+    angles 0 -177.638 0
+   }
+   {
+    coords 13.022 5.015 35.89
+    angles 0 -177.638 0
+   }
+   {
+    coords -3.237 1.514 33.564
+    angles 0 2.579 0
+   }
+   {
+    coords -2.349 1.514 33.522
+    angles 0 2.579 0
+   }
+   {
+    coords 11.255 1.514 32.911
+    angles 0 2.579 0
+   }
+   {
+    coords 12.719 1.514 32.845
+    angles 0 2.579 0
+   }
+   {
+    coords -0.909 1.514 33.458
+    angles 0 2.579 0
+   }
+   {
+    coords 0.475 1.514 33.397
+    angles 0 2.579 0
+   }
+   {
+    coords 10.266 1.514 32.956
+    angles 0 2.579 0
+   }
+   {
+    coords 8.984 1.514 33.014
+    angles 0 2.579 0
+   }
+   {
+    coords 11.185 5.015 35.965
+    angles 0 -177.638 0
+   }
+   {
+    coords 1.11 5.12 36.38
+    angles 0 -177.638 0
+   }
+   {
+    coords 2.448 5.12 36.324
+    angles 0 -177.638 0
+   }
+  }
+  SCR_DestructibleBuildingEntity : "{6E10F2B9F8C8BB2C}Prefabs/Structures/Cultural/Castles/Castle_01_OuterWall_01_Round.et" {
+   coords -27.661 1.11 -37.093
+   angles 0 4.707 0
+  }
+  SCR_DestructibleBuildingEntity : "{85D22B7ED8C8024C}Prefabs/Structures/Cultural/Castles/Castle_01_InnerWall_Small_02.et" {
+   coords 12.57 0.644 -12.667
+   angles 0 -23.524 0
+   scale 1.7
+  }
+  SCR_DestructibleBuildingEntity : "{8D5BD6AF6FBD7A62}Prefabs/Structures/Cultural/Castles/Castle_01_OuterWall_01_Hole.et" {
+   coords 12.147 1.107 -25.213
+   angles 0 -23.062 0
+  }
+  $grp SCR_DestructibleBuildingEntity : "{92F8DAE5E56CA22E}Prefabs/Structures/Cultural/Castles/Castle_01_OuterWall_01.et" {
+   {
+    coords -29.779 1.061 -13.209
+    angles 0 91.27 0
+   }
+   {
+    coords -7.064 1.107 -33.379
+    angles 0 -22.998 0
+   }
+   {
+    coords 33.037 1.088 -13.504
+    angles 0 -110.657 0
+   }
+   {
+    coords 28.73 1.047 -2.083
+    angles 0 -110.696 0
+   }
+   {
+    coords 22.247 1.069 14.912
+    angles 0 -108.482 0
+   }
+   {
+    coords -32.565 1.117 24.984
+    angles 0 91.651 0
+   }
+   {
+    coords -3.186 1.273 36.704
+    angles 0 178.234 0
+   }
+   {
+    coords -9.278 1.224 36.516
+    angles 0 178.234 0
+   }
+   {
+    coords -32.309 1.193 34.061
+    angles 0 91.651 0
+   }
+  }
+  SCR_DestructibleBuildingEntity : "{DECF116069DCCC2B}Prefabs/Structures/Cultural/Castles/Castle_01_Tower.et" {
+   coords -29.056 -5.777 -0.565
+   angles 0 2.279 0
+  }
+ }
+}
 MS_ArenaEntityClosed Argent {
  components {
   MS_ArenaAutoContentComponent "{E5D85437E0EF4986}" {
@@ -640,9 +805,46 @@ MS_ArenaEntityClosed Argent {
   }
   AL_MatchupEntity : "{23D37EDD49E3259C}Prefabs/Authoring/AL_Matchup_TimedTeamDeathmatch.et" {
    m_sMatchupId "argent-ttdm"
+   m_sLoadingScreenLocation "Argent Artifact Assault"
    m_eActivation ENABLED
    m_iRotationOrder 4
    m_iWarmupAreaId 1
+   m_eTimeOverride RANDOM_TIME
+   m_sRandomEarliestStart "05:00"
+   m_iTimeMonth 8
+   m_iTimeDay 14
+   m_bOverrideTimeScale 1
+   m_fTimeScale 6
+   m_eWeatherOverride RANDOM_TRANSITIONS
+   m_aWeatherTransitions {
+    MS_MatchWeatherTransition "{7EC04B43EC0B430F}" {
+     m_rStartingWeatherConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0D59D7CDC98AB0}" {
+       m_rConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
+       m_iTransitionSeconds 602
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B0D59D7C4700EBA}" {
+     m_rStartingWeatherConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0D59D7BE8F4A71}" {
+       m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+       m_iTransitionSeconds 602
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B0D59D7B522F9FE}" {
+     m_rStartingWeatherConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0D59D7AD144232}" {
+       m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+       m_iTransitionSeconds 602
+      }
+     }
+    }
+   }
    {
     MS_BotConveneMarkerEntity {
      ID "A1B7C3D9E5F60217"
@@ -1095,171 +1297,6 @@ MS_ArenaEntityClosed Argent {
      m_bRadioRangeEnabled 0
     }
    }
-  }
- }
-}
-GenericEntity Argent_Static {
- coords 10911 21.875 8733
- {
-  $grp SCR_DestructibleBuildingEntity : "{034A45B0D41025B9}Prefabs/Structures/Cultural/Castles/Castle_01_OuterWall_01_Corner.et" {
-   {
-    coords -30.143 1.071 -34.222
-    angles 0 92.653 0
-   }
-   {
-    coords 15.701 1.071 33.833
-    angles 0 -88.025 0
-   }
-   {
-    coords 31.435 1.084 -16.978
-    angles 0 -22.897 0
-   }
-   {
-    coords -29.459 1.21 35.906
-    angles 0 -179.734 0
-   }
-  }
-  SCR_DestructibleBuildingEntity : "{07B7B618E3DEFBBF}Prefabs/Structures/Cultural/Castles/Castle_01_InnerWall_02.et" {
-   coords 16.608 0.065 -20.77
-   angles 0 -111.996 0
-  }
-  SCR_DestructibleBuildingEntity : "{2C97FDC04C9E39C0}Prefabs/Structures/Cultural/Castles/Castle_01_InnerWall_Small_01.et" {
-   coords 19.342 -1.405 -9.792
-   angles 0 -24.063 0
-   scale 1.7
-  }
-  $grp SCR_DestructibleBuildingEntity : "{31CAD6AEE7E7E4CF}Prefabs/Structures/Cultural/Castles/Castle_01_Stairs_01.et" {
-   {
-    coords -15.926 1.078 -12.207
-    angles 0 -87.552 0
-   }
-   {
-    coords -3.22 0.982 34.657
-    angles 0 178.904 0
-    scale 1.05
-   }
-   {
-    coords 15.006 1.691 -18.984
-    angles 0 156.268 0
-    scale 0.9
-   }
-  }
-  $grp SCR_DestructibleBuildingEntity : "{47DA19EDF2754DE0}Prefabs/Structures/Cultural/Castles/Castle_01_Pillar.et" {
-   {
-    coords -0.331 5.12 36.44
-    angles 0 -177.638 0
-   }
-   {
-    coords -1.32 5.12 36.478
-    angles 0 -177.638 0
-   }
-   {
-    coords 11.707 5.015 35.942
-    angles 0 -177.638 0
-   }
-   {
-    coords 13.022 5.015 35.89
-    angles 0 -177.638 0
-   }
-   {
-    coords -3.237 1.514 33.564
-    angles 0 2.579 0
-   }
-   {
-    coords -2.349 1.514 33.522
-    angles 0 2.579 0
-   }
-   {
-    coords 11.255 1.514 32.911
-    angles 0 2.579 0
-   }
-   {
-    coords 12.719 1.514 32.845
-    angles 0 2.579 0
-   }
-   {
-    coords -0.909 1.514 33.458
-    angles 0 2.579 0
-   }
-   {
-    coords 0.475 1.514 33.397
-    angles 0 2.579 0
-   }
-   {
-    coords 10.266 1.514 32.956
-    angles 0 2.579 0
-   }
-   {
-    coords 8.984 1.514 33.014
-    angles 0 2.579 0
-   }
-   {
-    coords 11.185 5.015 35.965
-    angles 0 -177.638 0
-   }
-   {
-    coords 1.11 5.12 36.38
-    angles 0 -177.638 0
-   }
-   {
-    coords 2.448 5.12 36.324
-    angles 0 -177.638 0
-   }
-  }
-  SCR_DestructibleBuildingEntity : "{6E10F2B9F8C8BB2C}Prefabs/Structures/Cultural/Castles/Castle_01_OuterWall_01_Round.et" {
-   coords -27.661 1.11 -37.093
-   angles 0 4.707 0
-  }
-  SCR_DestructibleBuildingEntity : "{85D22B7ED8C8024C}Prefabs/Structures/Cultural/Castles/Castle_01_InnerWall_Small_02.et" {
-   coords 12.57 0.644 -12.667
-   angles 0 -23.524 0
-   scale 1.7
-  }
-  SCR_DestructibleBuildingEntity : "{8D5BD6AF6FBD7A62}Prefabs/Structures/Cultural/Castles/Castle_01_OuterWall_01_Hole.et" {
-   coords 12.147 1.107 -25.213
-   angles 0 -23.062 0
-  }
-  $grp SCR_DestructibleBuildingEntity : "{92F8DAE5E56CA22E}Prefabs/Structures/Cultural/Castles/Castle_01_OuterWall_01.et" {
-   {
-    coords -29.779 1.061 -13.209
-    angles 0 91.27 0
-   }
-   {
-    coords -7.064 1.107 -33.379
-    angles 0 -22.998 0
-   }
-   {
-    coords 33.037 1.088 -13.504
-    angles 0 -110.657 0
-   }
-   {
-    coords 28.73 1.047 -2.083
-    angles 0 -110.696 0
-   }
-   {
-    coords 22.247 1.069 14.912
-    angles 0 -108.482 0
-   }
-   {
-    coords -32.565 1.117 24.984
-    angles 0 91.651 0
-   }
-   {
-    coords -3.186 1.273 36.704
-    angles 0 178.234 0
-   }
-   {
-    coords -9.278 1.224 36.516
-    angles 0 178.234 0
-   }
-   {
-    coords -32.309 1.193 34.061
-    angles 0 91.651 0
-   }
-  }
-  SCR_DestructibleBuildingEntity : "{DECF116069DCCC2B}Prefabs/Structures/Cultural/Castles/Castle_01_Tower.et" {
-   coords -29.056 -5.777 -0.565
-   angles 0 2.279 0
   }
  }
 }

@@ -728,10 +728,82 @@ MS_ArenaEntityClosed ABC {
     }
    }
    m_sMatchupId "abc"
-   m_sLoadingScreenLocation "Adelaide, Bismarck, Chase"
+   m_sLoadingScreenLocation "Adelaide. Bismarck. Chase!"
    m_eActivation ENABLED
    m_iWarmupAreaId 1
    m_iTimeLimitSeconds 1200
+   m_eTimeOverride RANDOM_TIME
+   m_sRandomEarliestStart "05:00"
+   m_sRandomLatestStart "19:00"
+   m_iTimeMonth 8
+   m_iTimeDay 14
+   m_bOverrideTimeScale 1
+   m_fTimeScale 6
+   m_eWeatherOverride RANDOM_TRANSITIONS
+   m_aWeatherTransitions {
+    MS_MatchWeatherTransition "{6B0D59D097E6F0C4}" {
+     m_rStartingWeatherConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0D59D093DB60E8}" {
+       m_iTransitionSeconds 602
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B0D59D7758398EF}" {
+     m_rStartingWeatherConfig "{C802CD24EBFD409C}Configs/Weather/MS_Blizzard.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0D59D7717249F5}" {
+       m_rConfig "{B4F45051A2424601}Configs/Weather/MS_VanillaCloudy.conf"
+       m_iTransitionSeconds 602
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B0D59D761758F97}" {
+     m_rStartingWeatherConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0D59D75229D11B}" {
+       m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+       m_iTransitionSeconds 602
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B0D59D74D2CCEC8}" {
+     m_rStartingWeatherConfig "{5CB5FE49BDFE1C49}Configs/Weather/MS_OvercastWithLightRainAndFog.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0D59D740897DE3}" {
+       m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+       m_iTransitionSeconds 602
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B0D59D71B362950}" {
+     m_rStartingWeatherConfig "{FD587AF8D15B4636}Configs/Weather/MS_VanillaRainy.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0D59D70CCC5BAD}" {
+       m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+       m_iTransitionSeconds 602
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B0D59D73828ABED}" {
+     m_rStartingWeatherConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0D59D73387B60C}" {
+       m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+       m_iTransitionSeconds 602
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B0D59D72D699C25}" {
+     m_rStartingWeatherConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0D59D7293EC907}" {
+       m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+       m_iTransitionSeconds 602
+      }
+     }
+    }
+   }
    m_iRespawnSeconds 1
    m_iBotRespawnSeconds 60
    m_iFinishWaitSeconds 30

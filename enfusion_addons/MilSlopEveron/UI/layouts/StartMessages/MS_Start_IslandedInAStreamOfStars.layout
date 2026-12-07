@@ -17,7 +17,7 @@ FrameWidgetClass : "{95D334EC0AB48046}UI/Layouts/MS_ScreenTextParagraph.layout" 
            {
             TextWidgetClass "{23581CA070F41D35}" {
              Prefab "{23581CA070F41D35}"
-             Text "\"there are decades where nothing happens and days where decades happen. You and your antiques can have a victory, or a future. Either way, the adelaide will hold as long as possible for you.\""
+             Text "\"There are decades where nothing happens and days where decades happen. You and your antiques can have a victory, or a future. Either way, the Adelaide will hold as long as possible for you.\""
             }
            }
           }

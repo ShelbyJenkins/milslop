@@ -65,11 +65,14 @@ class OPZO_GarmentSwap : ScriptedInventoryOperationCallback
 				continue;
 
 			BaseContainer wornPrefab = worn.GetPrefabData().GetPrefab();
-			if (wornPrefab && wornPrefab != prefab && (wornPrefab == parent || wornPrefab.GetAncestor() == parent))
-			{
-				slot = i;
-				return worn;
-			}
+			if (!wornPrefab || wornPrefab == prefab)
+				continue;
+			if (wornPrefab != parent && (wornPrefab.GetAncestor() != parent ||
+				!OPZO_BodyIdentityComponent.IsRegisteredGarment(worn.GetPrefabData().GetPrefabName())))
+				continue;
+
+			slot = i;
+			return worn;
 		}
 		return null;
 	}

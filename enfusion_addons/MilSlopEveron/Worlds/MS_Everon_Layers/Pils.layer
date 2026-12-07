@@ -2,7 +2,7 @@ MS_ArenaEntityClosed Pils {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{AD22A15A70F331BE}Prefabs/Generated/MilSlopEveron/Arenas/Pils/Pils_Content.239A48E8BFB280E8.et"
+   m_rSnapshot "{3C56A9168B3BFAC8}Prefabs/Generated/MilSlopEveron/Arenas/Pils/Pils_Content.DE349F437A4CD743.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Pils"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -57,7 +57,6 @@ MS_ArenaEntityClosed Pils {
     SplineShapeEntity : "{02961B891CDA4121}Prefabs/Mortars/TW_MortarCreepingBarrage.et" {
      components {
       TW_MortarCreepingBarrageComponent "{590FAFE42BDE424A}" {
-       m_bStartOnPlay 0
        m_fStartDelay 10
        m_iRepeatCount 4
        m_fRepeatDelay 222
@@ -86,7 +85,7 @@ MS_ArenaEntityClosed Pils {
        }
       }
       ShapePoint "{7846D27626A14726}" {
-       Position 133.655 6.865 342.31
+       Position 104.333 4.086 333.094
       }
      }
     }
@@ -429,6 +428,7 @@ MS_ArenaEntityClosed Pils {
   $grp AL_MatchupEntity : "{23D37EDD49E3259C}Prefabs/Authoring/AL_Matchup_TimedTeamDeathmatch.et" {
    {
     m_sMatchupId "pils-ttdm"
+    m_sLoadingScreenLocation "Pils"
     m_eActivation ENABLED
     m_iRotationOrder 2
     m_iCooldownMatches 1
@@ -713,6 +713,7 @@ MS_ArenaEntityClosed Pils {
    Pils_Dock_KOTH {
     scale 1.667
     m_sMatchupId "pils-dock-koth"
+    m_sLoadingScreenLocation "Pils - King of the Ruin"
     m_eActivation ENABLED
     m_iRotationOrder 3
     m_iWarmupAreaId 1
@@ -769,29 +770,30 @@ MS_ArenaEntityClosed Pils {
         m_eContestPolicy UNCONTESTED_ONLY
        }
        AL_ScoreZoneSmokeComponent "{A50B6C643006123F}" {
-        m_fDistance 9.9
+        m_fDistance 7.4
         m_fSaturation 0.5
-        m_fSizeMultiplier 9
+        m_fSizeMultiplier 7
         m_fSizeRnd 3
         m_fGravityMultiply -0.003
         m_fGravityMultiplyRnd -0.003
         m_fVelocity 0.1
-        m_fVerticalOffset 2
+        m_fCaptureZoneOffset 10
+        m_fVerticalOffset 1
        }
       }
       coords 106.463 -19.95 3.212
       Points {
        ShapePoint "{2F1D246AB8E04C30}" {
-        Position -15 0 -14
+        Position -11.201 0.31 -8.371
        }
        ShapePoint "{1E09E5B3C8F94D74}" {
-        Position 15 0 -14
+        Position 3.85 -0.003 -6.247
        }
        ShapePoint "{4962EE7814D447D5}" {
-        Position 15 0 14
+        Position 1.068 -0.154 10.988
        }
        ShapePoint "{3D4A4EBFB5B74916}" {
-        Position -15 0 14
+        Position -13.505 0.201 9.264
        }
       }
      }
@@ -841,6 +843,7 @@ MS_ArenaEntityClosed Pils {
            }
           }
           m_sSpawnVehicleName "CBM_HMASAdelaide1"
+          m_eAllowedSpawns PLAYERS_ONLY
          }
          Pils_KOTH_US_HangarMid {
           coords 442.063 -11.353 0.251
@@ -860,6 +863,7 @@ MS_ArenaEntityClosed Pils {
            }
           }
           m_sSpawnVehicleName "CBM_HMASAdelaide1"
+          m_eAllowedSpawns PLAYERS_ONLY
          }
          Pils_KOTH_US_Stern {
           coords 337.839 -12.169 -1.205

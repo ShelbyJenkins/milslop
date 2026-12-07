@@ -48,6 +48,7 @@ class OPZO_BodyIdentityComponent : SCR_BaseGameModeComponent
 
 	protected ref array<ref OPZO_BodyIdentityProfile> m_aMenProfiles = {};
 	protected ref array<ref OPZO_BodyIdentityProfile> m_aWomenProfiles = {};
+	protected ref set<ResourceName> m_aRegisteredGarments = new set<ResourceName>();
 	protected ref map<string, ref OPZO_BodyIdentitySelectionPolicy> m_mSelectionPolicies =
 		new map<string, ref OPZO_BodyIdentitySelectionPolicy>();
 	protected ref map<int, string> m_mConnectionSelectionPolicyKeys =
@@ -259,6 +260,11 @@ class OPZO_BodyIdentityComponent : SCR_BaseGameModeComponent
 	static OPZO_BodyIdentityComponent GetInstance()
 	{
 		return s_Instance;
+	}
+
+	static bool IsRegisteredGarment(ResourceName prefab)
+	{
+		return s_Instance && s_Instance.m_aRegisteredGarments.Contains(prefab);
 	}
 
 	bool IsReady()
@@ -1660,6 +1666,7 @@ class OPZO_BodyIdentityComponent : SCR_BaseGameModeComponent
 	{
 		m_aMenProfiles.Clear();
 		m_aWomenProfiles.Clear();
+		m_aRegisteredGarments.Clear();
 		if (!Catalogs || Catalogs.IsEmpty())
 			return RejectStartup("at least one consumer catalog must be configured");
 
@@ -1709,6 +1716,8 @@ class OPZO_BodyIdentityComponent : SCR_BaseGameModeComponent
 				}
 
 				OPZO_BodyIdentityProfile sealedProfile = profile.CreateRuntimeCopy();
+				foreach (ResourceName garment : sealedProfile.m_aGarments)
+					m_aRegisteredGarments.Insert(garment);
 				if (sealedProfile.m_eGender == OPZO_BodyIdentityGender.MEN)
 					m_aMenProfiles.Insert(sealedProfile);
 				else
@@ -2526,6 +2535,7 @@ class OPZO_BodyIdentityComponent : SCR_BaseGameModeComponent
 		m_mBotIdentities = null;
 		m_aMenProfiles.Clear();
 		m_aWomenProfiles.Clear();
+		m_aRegisteredGarments.Clear();
 		m_mSelectionPolicies.Clear();
 		m_bReady = false;
 		if (s_Instance == this)

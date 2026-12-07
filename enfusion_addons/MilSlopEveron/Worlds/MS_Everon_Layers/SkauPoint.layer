@@ -1665,6 +1665,8 @@ MS_ArenaEntityClosed SkauPoint {
    }
   }
   AL_MatchupEntity : "{23D37EDD49E3259C}Prefabs/Authoring/AL_Matchup_TimedTeamDeathmatch.et" {
+   m_rStartMessageLayout "{180D3767BDA9E502}UI/layouts/StartMessages/MS_Start_SkauPoint.layout"
+   m_sLoadingScreenLocation "Skau Point Recreation Area"
    m_eActivation ENABLED
    m_iWarmupAreaId 2
    m_eTimeOverride FIXED_TIME

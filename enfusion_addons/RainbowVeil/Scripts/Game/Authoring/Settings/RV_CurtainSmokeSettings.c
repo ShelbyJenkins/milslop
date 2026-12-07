@@ -192,7 +192,10 @@ class RV_CurtainPlasmaConfiguration : RV_CurtainRGBConfiguration
 	[Attribute("0", UIWidgets.Slider, "Share of the speed into a surface that is mirrored back on contact. The puff keeps its speed either way: 0 turns it to slide on along the surface, 1 mirrors it. A square hit at 0 is mirrored. Air Resistance and Gravity Scale below still apply. Restart Play after editing.", "0 1 0.01", category: "Puff Motion")]
 	protected float m_fPuffBounce;
 
-	[Attribute("1", UIWidgets.EditBox, "Maximum puffs still emitting at each plasma point, per color. Puffs past their lifetime keep fading without counting. Old colors finish after a color change. Restart Play after editing.", "1 256 1", category: "Puff Motion")]
+	[Attribute("0", UIWidgets.CheckBox, "Choose a random hue for each new puff at the configured saturation and brightness. All hues share the point's puff limit.", category: "RGB Plasma")]
+	protected bool m_bRandomHuePerPuff;
+
+	[Attribute("1", UIWidgets.EditBox, "Maximum puffs still emitting at each plasma point, per color unless Random Hue Per Puff is enabled. Puffs past their lifetime keep fading without counting. Restart Play after editing.", "1 256 1", category: "Puff Motion")]
 	protected int m_iMaxPhysicsPuffs;
 
 	[Attribute("1", UIWidgets.EditBox, "Puffs launched per second at each plasma point. Each point starts at a random point of its first interval, so points do not launch together. Restart Play after editing.", "0 100 0.01", category: "Puff Motion")]
@@ -251,6 +254,7 @@ class RV_CurtainPlasmaConfiguration : RV_CurtainRGBConfiguration
 	TW_SmokePuffFlight CreatePuffFlight()
 	{
 		TW_SmokePuffFlight flight = new TW_SmokePuffFlight();
+		flight.RandomHuePerPuff = m_bRandomHuePerPuff;
 		flight.PuffsPerSecond = m_fPuffsPerSecond;
 		flight.PuffsPerSecondRandom = m_fPuffsPerSecondRandom;
 		flight.LaunchSpeed = m_fPuffLaunchSpeed;

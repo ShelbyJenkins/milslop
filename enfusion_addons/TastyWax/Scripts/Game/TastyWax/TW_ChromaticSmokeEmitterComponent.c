@@ -538,6 +538,15 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 		return outMembers.Count() - initialCount;
 	}
 
+	protected bool IsActivePuff(TW_SmokePuffCarrier puff)
+	{
+		if (!m_bEmissionRequested || !puff || puff.IsDeleted())
+			return false;
+		if (m_PuffFlight.RandomHuePerPuff)
+			return puff.IsEmitting();
+		return puff.GetColorIndex() == GetSelectedResourceIndex();
+	}
+
 	ParticleEffectEntity GetActiveEffect()
 	{
 		if (m_bPhysicsPuffs)
@@ -545,7 +554,7 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 			if (!m_bEmissionRequested)
 				return null;
 			foreach (TW_SmokePuffCarrier puff : m_aPhysicsPuffs)
-				if (puff && !puff.IsDeleted() && puff.GetColorIndex() == GetSelectedResourceIndex())
+				if (IsActivePuff(puff))
 					return puff.GetVisual();
 			return null;
 		}
@@ -564,7 +573,7 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 		{
 			if (m_bEmissionRequested)
 				foreach (TW_SmokePuffCarrier puff : m_aPhysicsPuffs)
-					if (puff && !puff.IsDeleted() && puff.GetColorIndex() == GetSelectedResourceIndex())
+					if (IsActivePuff(puff))
 						effects.Insert(puff.GetVisual());
 			return effects.Count() - initialCount;
 		}
@@ -587,7 +596,13 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 		int initialCount = resourceIndices.Count();
 		if (m_bPhysicsPuffs)
 		{
-			if (m_bInitialized && m_bEmissionRequested)
+			if (m_PuffFlight.RandomHuePerPuff)
+			{
+				foreach (TW_SmokePuffCarrier puff : m_aPhysicsPuffs)
+					if (IsActivePuff(puff) && resourceIndices.Find(puff.GetColorIndex()) < 0)
+						resourceIndices.Insert(puff.GetColorIndex());
+			}
+			else if (m_bInitialized && m_bEmissionRequested)
 				resourceIndices.Insert(GetSelectedResourceIndex());
 			return resourceIndices.Count() - initialCount;
 		}
@@ -609,8 +624,7 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 				if (!puff || puff.IsDeleted())
 					continue;
 				int colorIndex = puff.GetColorIndex();
-				if ((!m_bEmissionRequested || colorIndex != GetSelectedResourceIndex())
-					&& resourceIndices.Find(colorIndex) < 0)
+				if (!IsActivePuff(puff) && resourceIndices.Find(colorIndex) < 0)
 					resourceIndices.Insert(colorIndex);
 			}
 			return resourceIndices.Count() - initialCount;
@@ -1420,7 +1434,7 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 		{
 			int emittingCount;
 			foreach (TW_SmokePuffCarrier live : m_aPhysicsPuffs)
-				if (live.GetSlot() == slot && live.GetColorIndex() == colorIndex && live.IsEmitting())
+				if (live.GetSlot() == slot && live.IsEmitting() && (m_PuffFlight.RandomHuePerPuff || live.GetColorIndex() == colorIndex))
 					emittingCount++;
 			if (Math.Max(0.0, m_PuffFlight.PuffsPerSecond) + Math.Max(0.0, m_PuffFlight.PuffsPerSecondRandom) <= 0.0)
 			{
@@ -1460,6 +1474,13 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 
 	protected bool SpawnPhysicsPuff(int slot, int colorIndex)
 	{
+		if (m_PuffFlight.RandomHuePerPuff)
+		{
+			TW_StaticSmokePaletteDefinition definition = GetPaletteCatalog().GetDefinition();
+			int variant = definition.GetVariantIndexForResource(colorIndex);
+			if (variant >= 0)
+				colorIndex = definition.GetResourceIndex(variant, Math.RandomInt(0, definition.GetVariantHueCount(variant)));
+		}
 		EntitySpawnParams spawn = new EntitySpawnParams();
 		spawn.TransformMode = ETransformMode.WORLD;
 		m_Owner.GetWorldTransform(spawn.Transform);

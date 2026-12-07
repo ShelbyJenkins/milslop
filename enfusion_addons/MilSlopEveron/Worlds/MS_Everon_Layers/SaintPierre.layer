@@ -2,7 +2,7 @@ MS_ArenaEntityClosed SaintPierre {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{7FE0C985E55DA673}Prefabs/Generated/MilSlopEveron/Arenas/SaintPierre/SaintPierre_Content.6820201678F37816.et"
+   m_rSnapshot "{24BA850E1DEE0C3B}Prefabs/Generated/MilSlopEveron/Arenas/SaintPierre/SaintPierre_Content.B0217FBAC0F4D7BA.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/SaintPierre"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -70,7 +70,7 @@ MS_ArenaEntityClosed SaintPierre {
        m_fStartTime 135
        m_fStopTime 333
        m_fRotateSpeed 60
-       m_fClimbPitch 18
+       m_fClimbPitch 25.5
       }
      }
      coords 1497.211 -26.531 -1733.217
@@ -117,6 +117,23 @@ MS_ArenaEntityClosed SaintPierre {
      coords 1456.108 -42.958 -1674.142
      angles 0 -42.418 0
      {
+      MP_VehicleRouteEntity {
+       ID "6ADE0D8B6440B2AD"
+       components {
+        CBM_BoatNavigationComponent "{F36D99A9DB2C413A}" {
+         m_aEvents {
+          CBM_LowerAnchorRule "{6AB6AE77500DA934}" {
+           m_fStartTime 155
+          }
+          MP_HealthRule "{6AB6AE71FA5801A0}" {
+           m_fStartTime 160
+           m_fHealthPercent 0.1
+          }
+         }
+         m_fVariation 1
+        }
+       }
+      }
       Vehicle MS_Adelaide_BRDM2 : "{254289B9C09904AB}Prefabs/Vehicles/Wheeled/BRDM2/BRDM2.et" {
        coords 11.408 16.757 -79.84
        angles 0 -165.871 0
@@ -286,27 +303,77 @@ MS_ArenaEntityClosed SaintPierre {
   }
   AL_MatchupEntity : "{23D37EDD49E3259C}Prefabs/Authoring/AL_Matchup_TimedTeamDeathmatch.et" {
    m_sMatchupId "saintpierre-ttdm"
+   m_rStartMessageLayout "{36FCCDEF34733B6A}UI/layouts/StartMessages/MS_Start_SaintPierre.layout"
+   m_sLoadingScreenLocation "Saint-Pierre"
    m_eActivation ENABLED
    m_iRotationOrder 3
    m_iCooldownMatches 1
    m_iWarmupAreaId 3
    m_iTimeLimitSeconds 777
-   m_eTimeOverride FIXED_TIME
+   m_eTimeOverride RANDOM_TIME
    m_sFixedTime "19:45"
+   m_sRandomEarliestStart "18:15"
+   m_sRandomLatestStart "19:00"
+   m_iTimeDay 14
    m_bOverrideTimeScale 1
    m_fTimeScale 6
-   m_eWeatherOverride TRANSITIONS
-   m_iWeatherWindDirection 135
+   m_eWeatherOverride RANDOM_TRANSITIONS
    m_aWeatherTransitions {
     MS_MatchWeatherTransition "{7EC04B43EC0B430F}" {
-     m_rStartingWeatherConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+     m_rStartingWeatherConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+     m_iWeight 4
      m_aPeriods {
       MS_MatchWeatherPeriod "{6AB271871B8E987E}" {
-       m_iTransitionSeconds 301
+       m_iStartSeconds 60
+       m_iTransitionSeconds 306
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B0D59DAD59FF3D5}" {
+     m_rStartingWeatherConfig "{C802CD24EBFD409C}Configs/Weather/MS_Blizzard.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0D59DACE7EAF3A}" {
+       m_iStartSeconds 60
+       m_rConfig "{B381AEDBB19D4658}Configs/Weather/MS_ClearDayFlurries.conf"
+       m_iTransitionSeconds 306
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B0D59DAC531A863}" {
+     m_rStartingWeatherConfig "{244C47675482BC6E}Configs/Weather/MS_Thunderstorm.conf"
+     m_iWeight 2
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0D59DAC3A472E4}" {
+       m_iStartSeconds 60
+       m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+       m_iTransitionSeconds 306
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B0D59DAB0FF4D21}" {
+     m_rStartingWeatherConfig "{5CB5FE49BDFE1C49}Configs/Weather/MS_OvercastWithLightRainAndFog.conf"
+     m_iWeight 3
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0D59DAA7C39DF2}" {
+       m_iStartSeconds 60
+       m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+       m_iTransitionSeconds 306
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B0D59DA9D9775C3}" {
+     m_rStartingWeatherConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+     m_iWeight 4
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B0D59DA9A046101}" {
+       m_iStartSeconds 60
+       m_rConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+       m_iTransitionSeconds 306
       }
      }
     }
    }
+   m_iWeatherWindDirection 135
    m_Sea MS_MatchSeaSpec "{0F0E9E344867429D}" {
     m_eBehavior "Authored transitions"
     m_iInitialState 6
@@ -623,19 +690,51 @@ MS_ArenaEntityClosed SaintPierre {
   RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
    components {
     RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_bRoofEnabled 1
      m_fMinimumClearanceAboveHighestTerrain 5
+     m_bInnerCurtainParticleContainmentEnabled 1
+     m_aExtraWalls {
+      RV_CurtainExtraWallConfiguration "{6A7562F2E17DDDDB}" {
+      }
+      RV_CurtainExtraWallConfiguration "{6A73744962500732}" {
+       m_fHorizontalOffset 22
+      }
+      RV_CurtainExtraWallConfiguration "{6A7648469352257E}" {
+       m_fHorizontalOffset -22
+      }
+     }
     }
     RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
-     m_bEnvironmentEnabled 0
      m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
-      m_fSaturation 0.555
+      m_fRGBCycleDistance 300
+      m_fSaturation 0.75
+     }
+     m_RGBGroundLine RV_RGBGroundLineSettings "{A92363D828A34F22}" {
+      m_bEnabled 0
      }
      m_Plasma RV_CurtainPlasmaConfiguration "{6A6159E47D504AFF}" {
+      m_bEnabled 1
+      m_fSpacing 100
+      m_vOffset 0 3 33
+      m_eWallReference OUTER_WALL
+      m_bRandomHuePerPuff 1
+      m_fPuffLifetimeRandom 180
      }
      m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{6B753DDB85084702}" {
       m_bEnabled 0
       m_vOffset 0 5 0
       m_eVerticalReference BOTTOM_OF_WALL
+     }
+     m_Flares RV_CurtainFlareConfiguration "{6C1E84F2B7A0D935}" {
+      m_bEnabled 0
+     }
+     m_aRegularSmokes {
+      RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" {
+       m_bEnabled 0
+      }
+      RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" {
+       m_bEnabled 0
+      }
      }
      m_bCurtainEnvironmentProbeEnabled 0
      m_bRoofShadowCasterEnabled 0

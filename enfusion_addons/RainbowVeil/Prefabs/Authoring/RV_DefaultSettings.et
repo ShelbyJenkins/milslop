@@ -77,9 +77,10 @@ RV_ZoneSettingsEntity {
     m_fPuffBounce 0.88
     m_iMaxPhysicsPuffs 1
     m_fPuffsPerSecond 0
-    m_fPuffsPerSecondRandom 0.1
+    m_fPuffsPerSecondRandom 0.001
     m_fPuffGravityScale -0.005
     m_fPuffGravityScaleRandom -0.004
+    m_fPuffLifetimeRandom 90
     m_fPuffLightRadius 111
     m_fPuffLightLV 9.5
    }
