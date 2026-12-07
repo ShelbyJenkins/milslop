@@ -225,7 +225,8 @@ travel and drag Finish to set the distance.
 One T-Rex per 18 players spawns at `ThirtyTwoMilesAnHour_Pursuer` when the grid opens.
 Move the marker to set the head start. Its 25 m Look Ahead limits shortcuts on village bends.
 It chases exposed racers on the grid and diverts to closer beach guests within
-Direct Chase Distance. A building roof shelters a racer until they leave cover.
+Direct Chase Distance. It ignores anyone under a building roof, and anyone on
+foot whose chest is more than Bite Radius above its jaw, such as on a two-storey roof.
 Set the kart on the start area and survival settings on the matchup and its
 Pursuer child.
 **Last Contenders** stays zero. `Run-MS_LastSurvivor.cmd` selects this arena;

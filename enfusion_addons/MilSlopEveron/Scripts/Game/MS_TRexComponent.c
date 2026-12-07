@@ -324,7 +324,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 				continue;
 
 			float gap = NeckGap(character);
-			if (gap <= nearestGap && !IsSheltered(character))
+			if (gap <= nearestGap && !IsOutOfReach(character))
 			{
 				nearest = character;
 				nearestGap = gap;
@@ -358,7 +358,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 		QueryNearby(footPosition, m_fStompRadius);
 		foreach (ChimeraCharacter character : m_aNearby)
 		{
-			if (!IsSheltered(character) && !ShieldingVehicle(character, hipPosition))
+			if (!IsOutOfReach(character) && !ShieldingVehicle(character, hipPosition))
 				Crush(character);
 		}
 		foreach (Vehicle vehicle : m_aNearbyVehicles)
@@ -367,7 +367,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 		QueryNearby(footPosition, m_fKnockdownRadius);
 		foreach (ChimeraCharacter character : m_aNearby)
 		{
-			if (CompartmentAccessComponent.GetVehicleIn(character) || IsSheltered(character))
+			if (CompartmentAccessComponent.GetVehicleIn(character) || IsOutOfReach(character))
 				continue;
 
 			RplComponent replication = RplComponent.Cast(character.FindComponent(RplComponent));
@@ -523,14 +523,21 @@ class MS_TRexComponent : SCR_MeleeComponent
 		m_RaceRoofTrace.LayerMask = EPhysicsLayerPresets.Projectile;
 	}
 
-	bool IsSheltered(ChimeraCharacter character)
+	// Under a building, or on foot with their chest above the jaw's reach.
+	bool IsOutOfReach(ChimeraCharacter character)
 	{
 		if (!m_RaceRoofTrace)
 			return false;
 
+		World world = character.GetWorld();
+		float reach = HeadCentre()[1] - GetOwner().GetOrigin()[1] + m_fBiteRadius;
+		if (!CompartmentAccessComponent.GetVehicleIn(character)
+			&& SCR_TerrainHelper.GetHeightAboveTerrain(character.AimingPosition(), world, true) > reach)
+			return true;
+
 		m_RaceRoofTrace.Start = character.EyePosition();
 		m_RaceRoofTrace.End = m_RaceRoofTrace.Start + vector.Up * 50;
-		return character.GetWorld().TraceMove(m_RaceRoofTrace, IsBuilding) < 1;
+		return world.TraceMove(m_RaceRoofTrace, IsBuilding) < 1;
 	}
 
 	protected bool IsBuilding(notnull IEntity entity)
@@ -560,7 +567,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 				continue;
 
 			float distance = vector.DistanceSqXZ(origin, character.GetOrigin());
-			if (distance < nearest && !IsSheltered(character))
+			if (distance < nearest && !IsOutOfReach(character))
 			{
 				nearest = distance;
 				m_RaceTarget = character;
@@ -713,7 +720,7 @@ modded class MS_RacePursuit
 
 	override protected bool CanChaseRacer(IEntity racer)
 	{
-		return !m_TRex || !m_TRex.IsSheltered(ChimeraCharacter.Cast(racer));
+		return !m_TRex || !m_TRex.IsOutOfReach(ChimeraCharacter.Cast(racer));
 	}
 
 	override protected IEntity SelectTarget(IEntity racer)
