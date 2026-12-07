@@ -1669,8 +1669,11 @@ MS_ArenaEntityClosed SkauPoint {
    m_sLoadingScreenLocation "Skau Point Recreation Area"
    m_eActivation ENABLED
    m_iWarmupAreaId 2
-   m_eTimeOverride FIXED_TIME
+   m_eTimeOverride RANDOM_TIME
    m_sFixedTime "05:59"
+   m_sRandomEarliestStart "05:45"
+   m_iTimeMonth 8
+   m_iTimeDay 14
    m_iWeatherWindDirection 120
    m_Sea MS_MatchSeaSpec "{0F0E9E344867429D}" {
     m_eBehavior Inherit

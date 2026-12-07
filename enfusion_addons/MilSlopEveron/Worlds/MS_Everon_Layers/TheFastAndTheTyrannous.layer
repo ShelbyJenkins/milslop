@@ -11829,8 +11829,8 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
    m_iWarmupAreaId 4
    m_iTimeLimitSeconds 900
    m_eTimeOverride RANDOM_TIME
-   m_sRandomEarliestStart "4:30"
-   m_sRandomLatestStart "20:15"
+   m_sRandomEarliestStart "5:15"
+   m_sRandomLatestStart "20:00"
    m_iTimeMonth 8
    m_iTimeDay 12
    m_bOverrideTimeScale 1
