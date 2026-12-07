@@ -2,11 +2,11 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
  components {
   MS_ArenaAutoContentComponent "{7EB732468D635C91}" {
    m_bEnabled 1
-   m_rSnapshot "{305AA794D441C616}Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour/ThirtyTwoMilesAnHour_Content.56BDAA9D3AF3C29D.et"
+   m_rSnapshot "{DB8681AF0788BDA6}Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour/ThirtyTwoMilesAnHour_Content.2FBEF975FAB11175.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour"
   }
   RV_PathZoneConfigurationComponent "{2E3775B379A1D206}" {
-   m_fHalfWidth 55
+   m_fHalfWidth 33
    m_fOuterWallOffset 5
    m_fMinimumOuterWallOffset 1
   }
@@ -20,25 +20,46 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
  angles 0 57.854 0
  Points {
   ShapePoint "{F37BB8F440C94925}" {
-   Position 12.256 -11.164 217.964
+   Position 11.413 -16.87 450.355
   }
   ShapePoint "{A921C39F665B4BFC}" {
-   Position 9.412 2.073 -137.554
+   Position -5.525 1.79 -130.721
   }
   ShapePoint "{A469CF0684684346}" {
-   Position -5.648 -1.07 -200.112
+   Position -36.197 -1.34 -203.888
   }
   ShapePoint "{225DB25979AF437B}" {
-   Position 19.174 -0.666 -231.482
+   Position -8.665 -2.102 -243.546
   }
   ShapePoint "{6B0D59C91DEE03C2}" {
-   Position 63.43 1.707 -219.987
+   Position 27.826 -0.864 -273.729
   }
-  ShapePoint "{6B0D59C90A0CEF78}" {
-   Position 91.022 4.179 -237.018
+  ShapePoint "{6B0E854EE51AF023}" {
+   Position 44.769 -3.372 -367.434
+  }
+  ShapePoint "{6B0E854EE346190D}" {
+   Position 75.803 -2.772 -376.502
+  }
+  ShapePoint "{6B0E854EE1D9EEC8}" {
+   Position 125.983 5.015 -273.081
+  }
+  ShapePoint "{6B0E854EBB1AAFFA}" {
+   Position 159.542 7.701 -211.906
+  }
+  ShapePoint "{6B0E854EB9B1E706}" {
+   Position 150.937 8.006 -169.736
+  }
+  ShapePoint "{6B0E854EB6F342FD}" {
+   Position 232.823 10.607 -146.54
+  }
+  ShapePoint "{6B0E854EB7D8B60C}" {
+   Position 264.917 0.987 -291.112
   }
   ShapePoint "{B868451DFB7347F8}" {
-   Position 150.341 6.128 -290.042
+   Position 218.509 5.138 -293.316
+  }
+  ShapePoint "{6B0E854E9973A5E7}" {
+   Position 168.074 6.488 -295.343
   }
   ShapePoint "{F15693C73F8F4578}" {
    Position 136.796 -0.966 -412.361
@@ -71,10 +92,10 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
    Position 695.994 -101.201 -727.898
   }
   ShapePoint "{7D1D66D8C1804C3B}" {
-   Position 704.737 -103.58 -789.764
+   Position 703.018 -103.58 -788.591
   }
   ShapePoint "{CB67BEE8AEF54F32}" {
-   Position 659.226 -106.57 -875.889
+   Position 644.384 -102.654 -871.157
   }
   ShapePoint "{BA459E89AEB14ACC}" {
    Position 633.306 -104.618 -1000.458
@@ -93,43 +114,33 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
    }
    coords 0 0 0
    {
+    $grp GenericEntity : "{6A51987D3C29E430}Prefabs/Props/FinishFlags/MS_FinishFlag_Rectangular.et" {
+     {
+      coords 629.071 -104.636 -962.546
+      angles 2.888 -98.077 3.409
+     }
+     {
+      coords 631.284 -104.792 -974.45
+      angles 4.459 -98.084 -0.262
+     }
+     {
+      coords 637.579 -105.391 -974.176
+      angles 5.445 -98.164 -4.602
+     }
+     {
+      coords 636.816 -105.875 -961.434
+      angles 6.077 -98.13 3.025
+     }
+     {
+      coords 641.658 -106.372 -960.81
+      angles 5.608 -98.139 1.094
+     }
+     {
+      coords 643.11 -105.797 -974.075
+      angles -3.646 -99.434 7.958
+     }
+    }
     $grp GenericEntity : "{808FF3CEDB9BA970}Prefabs/Props/Tires/MS_Tire_BTR70_Barricade_Race_Arrows.et" {
-     {
-      coords 49.595 1.234 -264.941
-      angles -2.777 -87.243 0.537
-     }
-     {
-      coords 45.903 1.043 -264.58
-      angles -3.197 -84.067 -0.419
-     }
-     {
-      coords 42.206 0.839 -264.136
-      angles -2.799 -84.592 0.408
-     }
-     {
-      coords 38.693 0.638 -263.744
-      angles -3.201 -84.589 -0.39
-     }
-     {
-      coords 35.257 0.445 -263.389
-      angles -3.201 -84.589 -0.39
-     }
-     {
-      coords 31.53 0.236 -263.004
-      angles -3.201 -84.589 -0.39
-     }
-     {
-      coords 28.001 0.038 -262.67
-      angles -3.219 -88.089 -0.194
-     }
-     {
-      coords 24.047 -0.216 -262.309
-      angles -3.219 -88.089 -0.194
-     }
-     {
-      coords 20.238 -0.429 -262.029
-      angles -3.219 -88.089 -0.194
-     }
      {
       coords -48.699 -1.831 -215.295
       angles 2.392 -30.877 1.217
@@ -170,11 +181,405 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       coords -54.198 -0.307 -183.082
       angles 2.721 8.321 1.731
      }
+     {
+      coords 49.831 1.252 -266.978
+      angles 1.007 2.522 -3.657
+     }
+     {
+      coords 49.599 1.216 -270.958
+      angles -1.331 10.316 -3.32
+     }
+     {
+      coords 49.238 1.296 -274.906
+      angles -1.188 5.892 -2.407
+     }
+     {
+      coords 50.219 1.257 -263.543
+      angles 0.934 15.271 -3.086
+     }
+     {
+      coords 51.273 1.32 -260.3
+      angles 1.41 24.357 -2.9
+     }
+     {
+      coords 52.826 1.381 -257.339
+      angles 1.757 31.45 -2.704
+     }
+     {
+      coords 54.706 1.481 -254.419
+      angles 1.373 42.73 -2.473
+     }
+     {
+      coords 50.68 -3.521 -371.025
+      angles -0.149 -67.433 -0.883
+     }
+     {
+      coords 47.29 -3.454 -369.225
+      angles 0.646 -63.089 -2.754
+     }
+     {
+      coords 44.137 -3.362 -367.06
+      angles 1.219 -52.608 -3.479
+     }
+     {
+      coords 41.589 -3.161 -364.546
+      angles 4.33 -43.917 -2.604
+     }
+     {
+      coords 39.563 -2.876 -361.711
+      angles 4.768 -32.175 -1.669
+     }
+     {
+      coords 38.138 -2.605 -358.579
+      angles 4.467 -21.231 -0.019
+     }
+     {
+      coords 103.112 -2.016 -390.034
+      angles -1.265 -172.084 1.55
+     }
+     {
+      coords 103.97 -1.989 -386.634
+      angles 0.285 -166.453 0.848
+     }
+     {
+      coords 115.73 -1.266 -363.178
+      angles -1.721 -163.86 0.493
+     }
+     {
+      coords 117.022 -1.143 -359.644
+      angles -1.474 -163.854 1.353
+     }
+     {
+      coords 117.505 -1.038 -355.718
+      angles -4.364 -174.986 3.234
+     }
+     {
+      coords 116.959 -0.843 -352.15
+      angles -2.317 153.344 3.82
+     }
+     {
+      coords 115.125 -0.686 -348.933
+      angles -1.484 146.639 3.254
+     }
+     {
+      coords 127.625 5.752 -258.311
+      angles -3.289 -86.626 -2.272
+     }
+     {
+      coords 131.448 5.997 -258.549
+      angles -2.707 -81.225 -1.753
+     }
+     {
+      coords 135.051 6.191 -259.022
+      angles -2.707 -81.225 -1.753
+     }
+     {
+      coords 138.556 6.345 -259.463
+      angles -2.738 -82.262 -1.704
+     }
+     {
+      coords 141.968 6.48 -259.786
+      angles -2.738 -82.262 -1.704
+     }
+     {
+      coords 145.384 6.614 -260.073
+      angles -2.738 -82.262 -1.703
+     }
+     {
+      coords 148.798 6.676 -260.473
+      angles -1.113 -82.332 -2.442
+     }
+     {
+      coords 152.109 6.792 -260.866
+      angles -2.294 -82.272 -2.886
+     }
+     {
+      coords 170.045 6.868 -261.674
+      angles -1.261 172.131 -0.11
+     }
+     {
+      coords 169.784 6.929 -258.323
+      angles -0.686 172.137 0.576
+     }
+     {
+      coords 169.512 6.983 -255.02
+      angles -1.251 176.068 -0.196
+     }
+     {
+      coords 169.216 7.056 -251.672
+      angles -1.261 172.264 -0.113
+     }
+     {
+      coords 147.289 7.832 -171.186
+      angles -2.581 -128.408 1.934
+     }
+     {
+      coords 150.095 7.978 -168.965
+      angles -2.361 -123.967 0.911
+     }
+     {
+      coords 153.015 8.126 -166.928
+      angles -2.339 -118.49 -1.316
+     }
+     {
+      coords 155.971 8.234 -165.137
+      angles -1.225 -117.477 0.32
+     }
+     {
+      coords 238.45 10.644 -144.488
+      angles -0.076 -16.316 -1.264
+     }
+     {
+      coords 239.618 10.602 -147.878
+      angles 1.264 -16.318 -0.076
+     }
+     {
+      coords 240.812 10.517 -151.221
+      angles 1.933 -16.312 0.517
+     }
+     {
+      coords 267.134 0.745 -299.212
+      angles -4.933 81.791 -1.665
+     }
+     {
+      coords 263.684 1.1 -299.576
+      angles -6.95 85.006 -0.323
+     }
+     {
+      coords 260.314 1.537 -299.818
+      angles -7.141 86.4 0.749
+     }
+     {
+      coords 161.825 6.426 -295.718
+      angles -0.312 11.72 -0.839
+     }
+     {
+      coords 162.984 6.444 -292.302
+      angles -0.312 11.72 -0.839
+     }
+     {
+      coords 163.979 6.461 -288.976
+      angles -0.312 11.72 -0.839
+     }
+     {
+      coords 118.297 -2.595 -465.31
+      angles -0.615 -12.621 -4.425
+     }
+     {
+      coords 118.87 -2.653 -468.645
+      angles 1.266 -12.62 0.005
+     }
+     {
+      coords 119.284 -2.749 -471.996
+      angles 2.53 -12.62 0.01
+     }
+     {
+      coords 179.015 -5.957 -560.405
+      angles -0.127 -105.72 -2.527
+     }
+     {
+      coords 175.746 -5.936 -560.768
+      angles 0.536 -105.742 -1.928
+     }
+     {
+      coords 172.46 -5.887 -561.113
+      angles 0.536 -105.742 -1.928
+     }
+     {
+      coords 297.901 -19.043 -591.992
+      angles 4.808 -94.797 -11.277
+     }
+     {
+      coords 301.484 -19.3 -591.727
+      angles 2.988 -98.637 -6.096
+     }
+     {
+      coords 305.152 -19.508 -591.118
+      angles 3.177 -102.775 -10.618
+     }
+     {
+      coords 308.448 -19.738 -590.371
+      angles 3.485 -107.285 -12.127
+     }
+     {
+      coords 429.814 -34.58 -517.514
+      angles 0 -25.757 0
+     }
+     {
+      coords 431.409 -34.663 -520.49
+      angles 3.574 -25.484 4.371
+     }
+     {
+      coords 433.146 -34.938 -523.416
+      angles 0.192 -25.865 6.426
+     }
+     {
+      coords 434.807 -35.416 -526.65
+      angles 4.849 -25.27 7.291
+     }
+     {
+      coords 488.489 -58.801 -617.295
+      angles 12.547 -80.564 7.07
+     }
+     {
+      coords 485.062 -58.387 -616.496
+      angles 6.311 -81.662 9.769
+     }
+     {
+      coords 492.024 -59.588 -618.272
+      angles 10.935 -81.424 2.928
+     }
+     {
+      coords 495.282 -60.191 -619.246
+      angles 11.035 -81.423 0.967
+     }
+     {
+      coords 704.062 -100.206 -670.653
+      angles 0 14.867 0
+     }
+     {
+      coords 703.658 -100.318 -674.178
+      angles 4.116 9.226 -1.738
+     }
+     {
+      coords 703.171 -100.424 -677.684
+      angles 0 9.226 0
+     }
+     {
+      coords 702.63 -100.444 -681.153
+      angles 1.173 9.236 0.476
+     }
+     {
+      coords 702.304 -100.504 -684.752
+      angles 0.825 9.238 -0.348
+     }
+     {
+      coords 701.923 -100.566 -688.441
+      angles 1.173 9.241 0.476
+     }
+     {
+      coords 701.562 -100.643 -692.228
+      angles 0 9.241 0
+     }
+     {
+      coords 701.247 -100.689 -695.745
+      angles 0.825 9.236 -0.349
+     }
+     {
+      coords 630.48 -104.659 -976.95
+      angles 2.282 -97.46 2.755
+     }
+     {
+      coords 627.049 -104.581 -977.125
+      angles 0 -97.46 0
+     }
+     {
+      coords 623.41 -104.581 -976.974
+      angles 0 -97.46 0
+     }
     }
-    GenericEntity : "{CF3A7D6CC7189E25}Prefabs/Props/Ramps/MS_WoodenJumpRamp.et" {
-     coords -2.349 -0.341 -216.796
-     angles 5.338 -176.015 0.468
-     scale 1.5
+    $grp GenericEntity : "{AABB0A6700000000}Prefabs/Compositions/MS_BeachParty.et" {
+     {
+      coords 23.622 3.386 -93.066
+      angles -0.893 -57.812 -2.684
+     }
+     {
+      coords 29.83 -1.114 -277.63
+      angles 5.681 40.361 -1.881
+     }
+     {
+      coords 253.403 9.407 -159.133
+      angles 4.643 -8.606 -2.817
+     }
+     {
+      coords 697.548 -110.747 -991.806
+      angles 0.099 -78.302 2.827
+      {
+       GenericEntity {
+        ID "AABB0A6700000091"
+        coords 6.261 0.505 3.151
+        angles 2.887 -15.751 -2.11
+       }
+       GenericEntity {
+        ID "AABB0A6700000090"
+        coords 3.983 0.331 2
+        angles 4.277 14.835 -2.212
+       }
+       GenericEntity {
+        ID "AABB0A6700000080"
+        coords 3.989 0.222 0
+        angles 2.724 -0.139 -2.93
+       }
+      }
+     }
+     {
+      coords 703.423 -111.717 -962.347
+      angles -5.627 119.145 -5.045
+      {
+       GenericEntity {
+        ID "AABB0A6700000091"
+        coords 6.247 -0.007 3.152
+        angles 3.606 -20.192 -0.611
+       }
+       GenericEntity {
+        ID "AABB0A6700000090"
+        coords 3.966 -0.016 2.012
+        angles 2.247 14.948 2.269
+       }
+       GenericEntity {
+        ID "AABB0A6700000080"
+        coords 3.965 -0.059 0.026
+        angles -1.58 85.778 0.893
+       }
+      }
+     }
+    }
+    $grp GenericEntity : "{B0F99C836D392103}Prefabs/Props/Tires/MS_Tire_BTR70_Barricade_Race.et" {
+     {
+      coords 739.228 -106.961 -820.08
+      angles -1.532 -134.373 -1.287
+     }
+     {
+      coords 736.897 -107.029 -822.811
+      angles -0.042 -134.469 -3.686
+     }
+     {
+      coords 734.479 -106.976 -825.705
+      angles 1.741 -134.456 0.415
+     }
+     {
+      coords 679.334 -107.077 -883.447
+      angles -0.246 3.879 5.2
+     }
+    }
+    PolylineShapeEntity : "{C643000000000050}Prefabs/Smoke/TW_FogBank.et" {
+     coords -0.463 -1.107 37.904
+     angles 0 -86.982 0
+     Points {
+      ShapePoint "{C64D000000000511}" {
+       Position -58.173 3.8 -36.474
+      }
+      ShapePoint "{C64D000000000512}" {
+       Position -58.882 2.188 31.839
+      }
+      ShapePoint "{C64D000000000513}" {
+       Position 35.893 -3.117 31.445
+      }
+      ShapePoint "{C64D000000000514}" {
+       Position 39.679 -0.276 -36.483
+      }
+     }
+    }
+    $grp GenericEntity : "{CF3A7D6CC7189E25}Prefabs/Props/Ramps/MS_WoodenJumpRamp.et" {
+     {
+      coords -2.349 -0.341 -216.796
+      angles 5.338 -176.015 0.468
+      scale 1.5
+     }
+     {
+      coords 51.041 1.547 -248.347
+      angles 11.193 -162.535 1.464
+     }
     }
     $grp GenericEntity : "{E8AD23C4B23D9826}PrefabLibrary/DefaultLibrary/Props/Industrial/CargoContainer_01_40ft/CargoContainer_01_40ft_red.et" {
      {
@@ -210,8 +615,84 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles 3.404 13.355 1.674
      }
      {
-      coords 173.836 6.528 -293.362
-      angles -0.812 7.21 0.377
+      coords 208.016 5.508 -307.098
+      angles 1.422 -86.672 -1.724
+     }
+     {
+      coords 293.445 -1.849 -285.66
+      angles -0.295 162.687 -3.781
+     }
+     {
+      coords 150.084 6.127 -288.456
+      angles -0.674 -160.69 1.072
+     }
+     {
+      coords 165.976 6.839 -267.338
+      angles -1.496 -120.11 -0.417
+     }
+     {
+      coords 167.01 6.677 -278.904
+      angles -1.14 -90.206 -1.235
+     }
+     {
+      coords 109.979 4.293 -266.982
+      angles -0.475 -160.705 1.944
+     }
+     {
+      coords 59.238 1.725 -259.257
+      angles 1.132 170.14 2.592
+     }
+     {
+      coords 39.803 -3.448 -370.212
+      angles -2.332 124.525 5.194
+     }
+     {
+      coords 108.063 -1.915 -382.906
+      angles -1.756 -159.073 0.348
+     }
+     {
+      coords 113.263 -1.469 -370.801
+      angles -1.481 -157.055 2.052
+     }
+     {
+      coords 150.624 8.043 -165.911
+      angles -2.511 -125.961 0.659
+     }
+     {
+      coords 246.516 10.847 -144.852
+      angles 0.107 162.298 1.261
+     }
+     {
+      coords 159.119 1.078 -382.478
+      angles -1.202 179.69 4.179
+     }
+     {
+      coords 116.154 -2.733 -468.137
+      angles -0.46 169.889 0.09
+     }
+     {
+      coords 177.368 -6.077 -564.504
+      angles -0.461 72.029 1.947
+     }
+     {
+      coords 631.35 -104.549 -1009.633
+      angles -0.464 90.909 -0.765
+     }
+     {
+      coords 702.516 -100.205 -663.019
+      angles 0 94.754 0
+     }
+     {
+      coords 24.349 3.704 -77.817
+      angles 0.489 9.865 -1.168
+     }
+     {
+      coords 21.047 3.052 -107.534
+      angles 1.18 14.935 -2.239
+     }
+     {
+      coords 59.274 0.714 -173.301
+      angles 0.528 3.824 0.363
      }
     }
    }
@@ -219,10 +700,10 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
   MS_LastSurvivorRaceMatchupEntity ThirtyTwoMilesAnHour_Survival : "{3E5A0D2F85EAF101}Prefabs/Authoring/MS_Matchup_LastSurvivorRace.et" {
    m_sMatchupId "thirty-two-miles-an-hour-survival"
    m_rStartMessageLayout "{D299B144EEC940D0}UI/layouts/StartMessages/MS_Start_ThirtyTwoMilesAnHour.layout"
-   m_sLoadingScreenLocation "32 Miles an Hour"
+   m_sLoadingScreenLocation "32mph"
    m_eActivation ENABLED
    m_iWarmupAreaId 4
-   m_iTimeLimitSeconds 300
+   m_iTimeLimitSeconds 363
    {
     MS_RaceTrackEntity ThirtyTwoMilesAnHour_Track : "{7CA515E1E66190DF}Prefabs/Authoring/MS_RaceTrack.et" {
      components {
@@ -238,23 +719,53 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
         }
        }
        Points {
-        ShapePoint "{ADA4320C83417F09}" {
-         Position 12.669 -9.677 203.7
-        }
-        ShapePoint "{6CC7D3FF17F04ABC}" {
-         Position -6.738 2.723 -66.604
-        }
         ShapePoint "{049808BB4DC346A3}" {
-         Position -18.271 1.902 -111.977
+         Position -29.724 0.819 -164.935
         }
         ShapePoint "{361DD3BDF3CC4E92}" {
-         Position -49.155 -1.198 -198.762
+         Position -45.955 -1.361 -201.105
         }
         ShapePoint "{E7615709CC57416B}" {
          Position -10.938 -2.172 -253.947
         }
+        ShapePoint "{6B0E854F13B9CA72}" {
+         Position 41.286 0.789 -261.805
+        }
         ShapePoint "{3DD509D67C6F4BFA}" {
-         Position 166.948 6.499 -291.383
+         Position 46.096 -3.239 -364.912
+        }
+        ShapePoint "{6B0E854F0CD0BB6D}" {
+         Position 81.838 -2.593 -379.312
+        }
+        ShapePoint "{6B0E854F0C0BFD07}" {
+         Position 115.069 2.885 -302.974
+        }
+        ShapePoint "{6B0E854F09B138B1}" {
+         Position 118.806 4.465 -283.77
+        }
+        ShapePoint "{6B0E854AA89E8B84}" {
+         Position 162.822 6.954 -257.835
+        }
+        ShapePoint "{6B0E854F0919809C}" {
+         Position 161.542 7.333 -239.063
+        }
+        ShapePoint "{6B0E854F079B5081}" {
+         Position 151.682 8.037 -169.85
+        }
+        ShapePoint "{6B0E854F047C7ACD}" {
+         Position 233.902 10.607 -145.851
+        }
+        ShapePoint "{6B0E854F01B9CFDB}" {
+         Position 258.347 6.61 -214.375
+        }
+        ShapePoint "{6B0E854FFE834872}" {
+         Position 263.074 1.156 -293.202
+        }
+        ShapePoint "{6B0E854FFE16D85E}" {
+         Position 209.743 5.409 -294.129
+        }
+        ShapePoint "{6B0E854FFD27B5C6}" {
+         Position 168.573 6.5 -293.728
         }
         ShapePoint "{02DDE985EDB94626}" {
          Position 136.026 -0.842 -404.78
@@ -298,13 +809,60 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
        {
         $grp MS_RaceNavigationEntity : "{40E88F3ED7D54CB8}Prefabs/Authoring/MS_RaceNavigation.et" {
          ThirtyTwoMilesAnHour_AI01 {
-          coords 409.859 -78.812 -487.831
+          coords -44.949 -1.384 -202.624
+          m_fOverlap 22.1
          }
          ThirtyTwoMilesAnHour_AI02 {
           coords 537.967 -88.801 -641.185
          }
          ThirtyTwoMilesAnHour_AI03 {
-          coords 623.613 -76.012 -821.882
+          coords 663.895 -101.638 -791.373
+          m_eNavigation DIRECT
+         }
+         ThirtyTwoMilesAnHour_AI2 {
+          coords 625.574 -104.522 -962.287
+          angles 0 -57.854 0
+         }
+         ThirtyTwoMilesAnHour_AI3 {
+          coords 708.481 -111.817 -981.647
+          angles 0 -115.708 0
+          m_eNavigation DIRECT
+         }
+         {
+          coords 83.465 -2.509 -378.702
+          angles 0 -57.854 0
+          m_fOverlap 3
+         }
+         {
+          coords 122.415 4.67 -281.643
+          angles 0 -57.854 0
+          m_eNavigation DIRECT
+         }
+         {
+          coords 233.015 10.607 -146.779
+          angles 0 -57.854 0
+         }
+         {
+          coords 262.741 1.183 -293.757
+          angles 0 -57.854 0
+         }
+         {
+          coords 166.618 6.48 -294.92
+          angles 0 -57.854 0
+         }
+         {
+          coords 162.717 6.986 -256.287
+          angles 0 -115.708 0
+          m_eNavigation DIRECT
+         }
+         {
+          coords 159.823 7.682 -216.045
+          angles 0 -173.562 0
+          m_eNavigation DIRECT
+         }
+         {
+          coords 126.436 -2.796 -470.633
+          angles 0 -57.854 0
          }
         }
        }
@@ -327,16 +885,16 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
            }
            Points {
             ShapePoint "{450F447E05CA41E7}" {
-             Position 29.801 -3.736 -68.721
+             Position 33.894 -2.832 -48.9
             }
             ShapePoint "{EC4995995C4449D0}" {
-             Position 29.009 -2.037 90
+             Position 31.183 -2.539 98.17
             }
             ShapePoint "{D411EFF5A8B54886}" {
-             Position -10 0 90
+             Position -16.657 -2.002 104.577
             }
             ShapePoint "{0A501AC2373F43D3}" {
-             Position -10 -2.21 -68.721
+             Position -14.695 -1.19 -51.798
             }
            }
            IsClosed 1
@@ -359,12 +917,11 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
      components {
       MS_RacePursuerModifierComponent "{3F7B1D9E5A2C4086}" {
        m_rPrefab "{8DA5741ABA8DA678}Prefabs/Characters/MS_TRex.et"
-       m_fSetback 180
        m_fLookAhead 25
       }
      }
-     coords 12.669 -9.677 203.7
-     angles -5.103 0.278 -3.128
+     coords 20.771 23.092 372.017
+     angles 1.783 -1.326 -11.739
     }
     MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {
      m_rTeamPrefab "{AFA1000000000002}Prefabs/Teams/MS_Team_FreeForAll.et"
@@ -381,7 +938,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
      m_fCornerRoundness 0
      m_bInnerCurtainEnabled 0
      m_bInnerCurtainBackingEnabled 0
-     m_bOuterCurtainEnabled 1
+     m_bOuterCurtainEnabled 0
      m_aExtraWalls {
       RV_CurtainExtraWallConfiguration "{6A7562F2E17DDDDB}" {
        m_bEnabled 0
@@ -397,6 +954,8 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
      }
     }
     RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_bEnvironmentEnabled 0
+     m_bCurtainSmokeEnabled 0
      m_RGBLayout RV_RGBLayoutSettings "{A92363D828A34F21}" {
       m_bMatchAcross 1
      }
@@ -408,11 +967,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
      }
      m_aRegularSmokes {
       RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" {
-       m_fOccurrenceDistance 20
-       m_rParticleEffect "{C640000000000301}Particles/Smoke/Fog/TW_FogBank.ptc"
-       m_eWallReference MOVING_WALL
-       m_eVerticalReference BOTTOM_OF_WALL
-       m_fHorizontalOffset 350
+       m_bEnabled 0
       }
       RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" {
        m_bEnabled 0
@@ -421,6 +976,28 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
      m_bCurtainEnvironmentProbeEnabled 0
      m_bRoofShadowCasterEnabled 0
     }
+   }
+  }
+  $grp RV_PathBayEntity : "{5B8E2D71C4A96F03}Prefabs/Authoring/RV_PathBay.et" {
+   {
+    coords 51.556 20.118 -225.262
+    angles 0 -57.854 0
+    m_fHalfWidth 44
+   }
+   {
+    coords 40.467 10.375 -180.955
+    angles 0 -115.708 0
+    m_fHalfWidth 44
+   }
+   {
+    coords 713.696 -105.986 -839.532
+    angles 0 -173.562 0
+    m_fHalfWidth 44
+   }
+   {
+    coords 686.639 -88.297 -899.388
+    angles 0 128.584 0
+    m_fHalfWidth 33
    }
   }
  }

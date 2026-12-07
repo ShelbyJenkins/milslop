@@ -20,3 +20,5 @@ __pycache__/
 /enfusion_addons/MilSlop*/**/*_EM.tif
 /enfusion_addons/MilSlop*/**/*_MASK.tif
 /enfusion_addons/MilSlop*/**/*_Graphics_A.tif
+/enfusion_addons/TrackProps/Assets/Props/FinishFlags/*.txo
+/enfusion_addons/TrackProps/Assets/Props/FinishFlags/Data/*_BCR.tif

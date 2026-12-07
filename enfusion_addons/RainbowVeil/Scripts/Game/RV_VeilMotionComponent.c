@@ -229,7 +229,7 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 		return m_StraightSource;
 	}
 
-	// The zone's shape stays as authored while its moving wall carries its effects.
+	// The zone's shape stays as authored; only the curtain's wall follows.
 	protected void MoveZoneWall()
 	{
 		RV_ZoneStraightWall wall = GetZoneMovingWall();
@@ -239,12 +239,6 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 		RV_BoundaryCurtainComponent curtain = RV_BoundaryCurtainComponent.Cast(features.FindComponent(RV_BoundaryCurtainComponent));
 		if (curtain)
 			curtain.MoveZoneWall(wall);
-		if (ShouldUpdateStraightWallEffects(m_PlayZone))
-		{
-			RV_CurtainSmokeComponent smoke = RV_CurtainSmokeComponent.Cast(features.FindComponent(RV_CurtainSmokeComponent));
-			if (smoke)
-				smoke.MoveZoneWall(wall);
-		}
 	}
 
 	protected void Bind()

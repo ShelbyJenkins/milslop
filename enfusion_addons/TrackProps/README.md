@@ -7,7 +7,8 @@ individual tires across the track.
 
 In Workbench, find the barricades and loose tire stacks under
 Prefabs/Props/Tires. Find terrain-fitting duckboard ramps and wooden jumps for
-cars and boats under Prefabs/Props/Ramps.
+cars and boats under Prefabs/Props/Ramps. Mark the finish line with the
+rectangular or feather flag under Prefabs/Props/FinishFlags.
 
 Requires Surface Text for the painted stripes and arrows.
 
@@ -15,3 +16,9 @@ The GitHub source link is omitted because the repository is private.
 
 Licensed under the Community Code License.
 <!-- Add the public terms URL here before publishing. -->
+
+## Asset credits
+
+The feather flag uses cloth from Incg5764's *5 Different Flag Assets*, rigged
+and animated for Reforger with a checkered material.
+[Source model](https://sketchfab.com/3d-models/5-different-flag-assets-4988fa54c0e84a70b03ab7b45e2ca951) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).

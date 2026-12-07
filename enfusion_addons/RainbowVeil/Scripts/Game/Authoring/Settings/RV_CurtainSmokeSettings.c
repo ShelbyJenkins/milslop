@@ -21,7 +21,7 @@ class RV_RGBGroundLineSettings
 {
 	[Attribute("0", UIWidgets.CheckBox, "Draw a terrain-following RGB boundary strip. Uses RGB smoke colors when enabled, otherwise plasma colors. Fitted once and never rebuilt, so validation rejects it on a wall that moves, straight or closed.")]
 	bool m_bEnabled;
-	[Attribute("0", UIWidgets.ComboBox, "Curtain followed by the ground line, independent of the smoke and plasma wall selections.", "", RV_CurtainWallReferenceOptions.BoundaryWalls())]
+	[Attribute("0", UIWidgets.ComboBox, "Curtain followed by the ground line, independent of the smoke and plasma wall selections.", "", ParamEnumArray.FromEnum(RV_ECurtainSmokeWallReference))]
 	RV_ECurtainSmokeWallReference m_eWallReference;
 	[Attribute("0.25", UIWidgets.Slider, "Near-camera transparency: zero allows full opacity, one is invisible. Native texture mip levels add fading with distance; width, viewing angle and graphics settings affect its range.", "0 1 0.01")]
 	float m_fTransparency;
@@ -49,18 +49,7 @@ enum RV_ERGBGroundLineLOD
 enum RV_ECurtainSmokeWallReference
 {
 	INNER_WALL,
-	OUTER_WALL,
-	MOVING_WALL
-}
-
-class RV_CurtainWallReferenceOptions
-{
-	static ParamEnumArray BoundaryWalls()
-	{
-		ParamEnumArray options = ParamEnumArray.FromEnum(RV_ECurtainSmokeWallReference);
-		options.RemoveOrdered(RV_ECurtainSmokeWallReference.MOVING_WALL);
-		return options;
-	}
+	OUTER_WALL
 }
 
 enum RV_ECurtainSmokeVerticalReference
@@ -87,10 +76,10 @@ class RV_CurtainSmokeGroupConfiguration
 	[Attribute("", UIWidgets.ResourceNamePicker, "Particle effect spawned for this smoke entry. Missing resources fail only this entry.", "ptc", category: "Regular Smoke")]
 	protected ResourceName m_rParticleEffect;
 
-	[Attribute("0", UIWidgets.ComboBox, "Wall path from which this group's horizontal offset and occurrence fitting begin. Moving Wall follows a path zone's advancing wall.", "", ParamEnumArray.FromEnum(RV_ECurtainSmokeWallReference), category: "Regular Smoke")]
+	[Attribute("0", UIWidgets.ComboBox, "Wall path from which this group's horizontal offset and occurrence fitting begin.", "", ParamEnumArray.FromEnum(RV_ECurtainSmokeWallReference), category: "Regular Smoke")]
 	protected RV_ECurtainSmokeWallReference m_eWallReference;
 
-	[Attribute("0", UIWidgets.ComboBox, "Bottom uses terrain or water at the wall path, or at the offset emitter for Moving Wall. Top uses the wall's resolved solid top.", "", ParamEnumArray.FromEnum(RV_ECurtainSmokeVerticalReference), category: "Regular Smoke")]
+	[Attribute("0", UIWidgets.ComboBox, "Bottom sets the base origin where the selected wall meets terrain or water. Top uses the wall's resolved solid top. Authored offsets apply from that origin.", "", ParamEnumArray.FromEnum(RV_ECurtainSmokeVerticalReference), category: "Regular Smoke")]
 	protected RV_ECurtainSmokeVerticalReference m_eVerticalReference;
 
 	[Attribute("0", UIWidgets.EditBox, "Move the group origin from the selected wall along the occurrence's local Z axis, in metres. Positive moves inward and negative moves outward; particle-internal offsets remain relative to this origin.", "-500 500 0.1", category: "Regular Smoke")]
@@ -174,7 +163,7 @@ class RV_CurtainPlasmaConfiguration : RV_CurtainRGBConfiguration
 	[Attribute("0 0.1 0", UIWidgets.Coords, "Offset from the selected wall origin in boundary-local X/Y/Z. X follows the wall and positive Z points inward. Bottom starts at the wall's terrain or water contact; Top starts at the wall top. Y is signed, with zero on the selected surface.", category: "RGB Plasma")]
 	protected vector m_vOffset;
 
-	[Attribute("0", UIWidgets.ComboBox, "Wall path from which plasma fitting and the shared offset begin.", "", RV_CurtainWallReferenceOptions.BoundaryWalls(), category: "RGB Plasma")]
+	[Attribute("0", UIWidgets.ComboBox, "Wall path from which plasma fitting and the shared offset begin.", "", ParamEnumArray.FromEnum(RV_ECurtainSmokeWallReference), category: "RGB Plasma")]
 	protected RV_ECurtainSmokeWallReference m_eWallReference;
 
 	[Attribute("0", UIWidgets.ComboBox, "Bottom sets the base origin where the selected wall meets terrain or water. Top uses the wall's resolved solid top. Authored offsets apply from that origin.", "", ParamEnumArray.FromEnum(RV_ECurtainSmokeVerticalReference), category: "RGB Plasma")]
@@ -306,7 +295,7 @@ class RV_CurtainRainbowSmokeConfiguration : RV_CurtainRGBConfiguration
 	[Attribute("0 0.1 0", UIWidgets.Coords, "Offset from the selected wall origin in boundary-local X/Y/Z.", category: "RGB Smoke")]
 	protected vector m_vOffset;
 
-	[Attribute("0", UIWidgets.ComboBox, "Wall path used for RGB smoke fitting and placement.", "", RV_CurtainWallReferenceOptions.BoundaryWalls(), category: "RGB Smoke")]
+	[Attribute("0", UIWidgets.ComboBox, "Wall path used for RGB smoke fitting and placement.", "", ParamEnumArray.FromEnum(RV_ECurtainSmokeWallReference), category: "RGB Smoke")]
 	protected RV_ECurtainSmokeWallReference m_eWallReference;
 
 	[Attribute("0", UIWidgets.ComboBox, "Bottom uses terrain or water contact; Top uses the resolved wall top.", "", ParamEnumArray.FromEnum(RV_ECurtainSmokeVerticalReference), category: "RGB Smoke")]
@@ -341,7 +330,7 @@ class RV_CurtainFlareConfiguration : RV_CurtainRGBConfiguration
 	[Attribute("0 75 0", UIWidgets.Coords, "Where each flare ignites, as an offset from the selected wall origin in boundary-local X/Y/Z. X follows the wall and positive Z points inward. The flare then descends on its parachute.", category: "RGB Flares")]
 	protected vector m_vOffset;
 
-	[Attribute("0", UIWidgets.ComboBox, "Wall path used for flare fitting and placement.", "", RV_CurtainWallReferenceOptions.BoundaryWalls(), category: "RGB Flares")]
+	[Attribute("0", UIWidgets.ComboBox, "Wall path used for flare fitting and placement.", "", ParamEnumArray.FromEnum(RV_ECurtainSmokeWallReference), category: "RGB Flares")]
 	protected RV_ECurtainSmokeWallReference m_eWallReference;
 
 	[Attribute("0", UIWidgets.ComboBox, "Bottom uses terrain or water contact; Top uses the resolved wall top.", "", ParamEnumArray.FromEnum(RV_ECurtainSmokeVerticalReference), category: "RGB Flares")]
@@ -439,7 +428,7 @@ class RV_CurtainSmokeConfiguration
 [BaseContainerProps(category: "Extra Walls")]
 class RV_CurtainExtraWallConfiguration
 {
-	[Attribute("0", UIWidgets.ComboBox, "Wall path this wall's horizontal offset is measured from.", "", RV_CurtainWallReferenceOptions.BoundaryWalls(), category: "Extra Walls")]
+	[Attribute("0", UIWidgets.ComboBox, "Wall path this wall's horizontal offset is measured from.", "", ParamEnumArray.FromEnum(RV_ECurtainSmokeWallReference), category: "Extra Walls")]
 	protected RV_ECurtainSmokeWallReference m_eWallReference;
 
 	[Attribute("0", UIWidgets.EditBox, "Signed horizontal offset from the selected wall path, in metres. Positive moves inward and negative moves outward, as for the smoke groups. Walls that are not exactly coincident must be more than 0.1 m from every other wall, the outer wall included, or the curtain fails its nesting check.", "-500 500 0.01", category: "Extra Walls")]
