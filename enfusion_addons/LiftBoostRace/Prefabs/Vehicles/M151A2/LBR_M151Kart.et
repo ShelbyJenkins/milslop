@@ -65,8 +65,9 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
   }
   LBR_BoostComponent "{806DA138E7ABC468}" {
    m_fAcceleration 25
+   m_bAirborneBoostAndTwist 1
    m_fEngineTorqueMultiplier 5
-   m_fBoostRpmMultiplier 1.185185
+   m_fBoostRpmMultiplier 1.066667
    m_aBoostWheels {
     "Wheel_L02" "Wheel_R02"
    }
@@ -88,6 +89,8 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
     }
    }
    m_fForwardPitch 90
+   m_fSteeringTwistDamping 1
+   m_bImmediateSteeringTwistDamping 1
   }
   LBR_PaintComponent "{174C363B6FC6DF58}" {
    m_PaintColor 1 1 1 1
@@ -121,9 +124,13 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
    }
   }
   VehicleWheeledSimulation "{731B26FCA2F19855}" {
+   Animation VehicleAnimation "{64F17DD896E021F3}" {
+    AnimGraph "{8C1A9B2B9DAD4867}Assets/Vehicles/M151A2/Animation/LBR_M151Kart.agr"
+   }
    Simulation Wheeled "{4D8B26DEA5F25978}" {
     Engine Engine Engine {
-     RpmMax 4400
+     RpmRedline 4663
+     RpmMax 4889
     }
     Clutch Clutch Clutch {
      MaxClutchTorque 250
@@ -132,6 +139,7 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
      Forward {
       3.06 2.21
      }
+     Reverse 2.21
      Output "Diff_02"
     }
     Axles {
@@ -142,7 +150,7 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
        CompressionDamper 3000
        RelaxationDamper 4000
        MaxTravelDown 0.04
-       MaxSteeringAngle 40
+       MaxSteeringAngle 55
       }
       Wheel Wheel "{4D8B26DFFE211745}" {
        Radius 0.295
@@ -174,6 +182,12 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
     }
    }
   }
+  VehicleAnimationComponent "{50B803EAA459B0AF}" {
+   AnimGraph "{8C1A9B2B9DAD4867}Assets/Vehicles/M151A2/Animation/LBR_M151Kart.agr"
+   AnimInjection AnimationAttachmentInfo "{50B803EA8AD25BC8}" {
+    AnimGraph "{8C1A9B2B9DAD4867}Assets/Vehicles/M151A2/Animation/LBR_M151Kart.agr"
+   }
+  }
   ActionsManagerComponent "{C97BE5489221AE18}" {
    additionalActions {
     SCR_UnflipVehicleAction "{5C96333D28423C46}" {
@@ -188,6 +202,18 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
   }
   BaseVehicleNodeComponent "{20FB66C5B2237133}" {
    components {
+    SCR_CarControllerComponent "{20FB66C5BC92275B}" {
+     ReverseCurve {
+      0 1 5300 1
+     }
+     MaxSteeringSpeed 200
+     SteeringForwardSpeed {
+      0 120 2 84 32 108 48 99 80 60 120 30 160 12
+     }
+     SteeringBackwardSpeed {
+      0 120 2 150 32 195 48 177 80 108 120 54 160 21
+     }
+    }
     SCR_BaseHUDComponent "{37C2676694790BC7}" {
      InfoDisplays {
       LBR_BoostInfo "{8726B18961BD4B77}" : "{CB4721CD45D9419B}Configs/UI/LBR_BoostInfo.conf" {

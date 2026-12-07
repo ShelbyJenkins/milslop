@@ -22,7 +22,8 @@ Add `LBR_BoostComponent` to a car with wheeled simulation. For a charge bar, add
 `Configs/UI/LBR_BoostInfo.conf` to the vehicle HUD's **Info Displays**.
 **Boost Wheels** lists the simulation wheels that receive push and slide
 damping. An empty list gives engine boost only. Clear **Require Wheel Contact**
-to allow thrust in the air. Boost pitch requires at least one grounded wheel.
+to allow thrust in the air. Enable **Airborne Boost And Twist** for body-relative
+thrust and pitch when the boost wheels lose contact or the vehicle is on its side.
 
 Hold left mouse to boost with the engine running. W/S selects direction in
 automatic gears. Without either pedal, boost supplies throttle in the travel
@@ -72,7 +73,7 @@ a randomized prefab for each version.
 `LBR_M151Kart.et` is the topless M151A2 on S105 wheels. Its low centre of mass
 and firm suspension resist rollovers. One player can right it. Forward boost
 briefly lifts the front wheels and raises the level-ground speed limit from
-27 to 32 mph. Crash damage to occupants and the damage threshold for ejection
+30 to 32 mph. Crash damage to occupants and the damage threshold for ejection
 are both halved so the same impacts can eject them. **Paint Color** on
 `LBR_PaintComponent` sets the body and detail colours.
 

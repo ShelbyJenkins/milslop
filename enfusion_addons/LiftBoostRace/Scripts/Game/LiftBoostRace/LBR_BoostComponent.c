@@ -27,6 +27,9 @@ class LBR_BoostComponent : ScriptComponent
 	[Attribute("1", UIWidgets.CheckBox, "Require contact at each boost wheel. Clear to allow airborne thrust. Boost pitch requires at least one grounded wheel.")]
 	protected bool m_bRequireWheelContact;
 
+	[Attribute("0", UIWidgets.CheckBox, "Apply boost thrust and pitch along the vehicle axes when the boost wheels are off the ground or the vehicle is on its side. Overrides Require Wheel Contact in those cases.")]
+	protected bool m_bAirborneBoostAndTwist;
+
 	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Engine boost and wheel push. X is active boost time and Y is the boost fraction. An empty curve applies full strength immediately.", params: "type=Custom, ends=Flat, default=1, paramRange=0 3 fixed, valueRange=0 1 fixed")]
 	protected ref CurveFloat m_ForwardBoostCurve;
 
@@ -44,6 +47,9 @@ class LBR_BoostComponent : ScriptComponent
 
 	[Attribute("0", UIWidgets.Slider, "Fraction of boost twist removed at full lock. Scales linearly with steering in either direction.", "0 1 0.01")]
 	protected float m_fSteeringTwistDamping;
+
+	[Attribute("0", UIWidgets.CheckBox, "Apply the full steering twist damping as soon as the wheels turn.")]
+	protected bool m_bImmediateSteeringTwistDamping;
 
 	[Attribute("1", UIWidgets.EditBox, "Throttle removed while boost is held and the tail swings out, per 100 deg/s of drift angle change. Zero disables it.", "0 2 0.05")]
 	protected float m_fSlideDampingThrottle;
@@ -377,14 +383,17 @@ class LBR_BoostComponent : ScriptComponent
 		requested = requested && HasBoostDrive(simulation, contact);
 		StepGuard(simulation, timeSlice, requested);
 		vector forward = GetOwner().GetTransformAxis(2);
-		forward[1] = 0;
+		vector up = GetOwner().GetTransformAxis(1);
+		bool onSide = Math.AbsFloat(GetOwner().GetTransformAxis(0)[1]) > Math.AbsFloat(up[1]);
+		bool bodyBoost = m_bAirborneBoostAndTwist && m_aBoostWheels && !m_aBoostWheels.IsEmpty() && (!contact || onSide);
+		if (!bodyBoost) forward[1] = 0;
 		float acceleration = m_fAcceleration;
 		if (simulation.GetGear() == EVehicleGearboxGear.REVERSE)
 		{
 			acceleration = m_fReverseAcceleration;
 			forward = -forward;
 		}
-		bool canPush = contact || (!m_bRequireWheelContact && m_aBoostWheels && !m_aBoostWheels.IsEmpty());
+		bool canPush = bodyBoost || contact || (!m_bRequireWheelContact && m_aBoostWheels && !m_aBoostWheels.IsEmpty());
 		bool assisted = requested && canPush && acceleration > 0 && forward.LengthSq() > 0.01;
 		bool engine = simulation.GetThrottle() > 0 && simulation.GetClutch() > 0 && m_fGuardMultiplier > 1;
 		float activeTime = AdvanceBoost(timeSlice, requested && (assisted || engine));
@@ -400,7 +409,7 @@ class LBR_BoostComponent : ScriptComponent
 		if (assisted)
 		{
 			forward.Normalize();
-			ApplyWheelBoost(simulation, body, forward, acceleration * activeTime * efficiency, envelope);
+			ApplyWheelBoost(simulation, body, forward, acceleration * activeTime * efficiency, envelope, bodyBoost);
 		}
 	}
 
@@ -752,12 +761,17 @@ class LBR_BoostComponent : ScriptComponent
 		}
 	}
 
-	protected void ApplyWheelBoost(VehicleWheeledSimulation simulation, Physics physics, vector forward, float deltaSpeed, float fraction)
+	protected void ApplyWheelBoost(VehicleWheeledSimulation simulation, Physics physics, vector forward, float deltaSpeed, float fraction, bool bodyBoost)
 	{
 		float magnitude = physics.GetMass() * deltaSpeed;
 		float pushScale = Math.Clamp((90 - Math.AbsFloat(m_fForwardPitch)) / 45, 0, 1);
 		vector impulse = forward * (magnitude * fraction * pushScale);
-		if (!m_bRequireWheelContact && !simulation.HasAnyGroundContact())
+		if (bodyBoost)
+		{
+			physics.ApplyImpulse(forward * (magnitude * fraction));
+			impulse = vector.Zero;
+		}
+		else if (!m_bRequireWheelContact && !simulation.HasAnyGroundContact())
 		{
 			physics.ApplyImpulse(impulse);
 			return;
@@ -765,26 +779,30 @@ class LBR_BoostComponent : ScriptComponent
 		float wheelCount = m_aDriveWheels.Count();
 		impulse = impulse / wheelCount;
 		float twist = GetBoostEnvelope(m_TwistBoostCurve);
-		twist *= 1 - m_fSteeringTwistDamping * Math.AbsFloat(simulation.GetSteering());
+		float steering = Math.AbsFloat(simulation.GetSteering());
+		if (m_bImmediateSteeringTwistDamping && steering > 0) steering = 1;
+		twist *= 1 - m_fSteeringTwistDamping * steering;
 		float pitchImpulse = (magnitude / wheelCount) * twist * Math.Sin(m_fForwardPitch * Math.DEG2RAD);
 		if (impulse.LengthSq() == 0 && pitchImpulse == 0) return;
 		vector up = GetOwner().GetTransformAxis(1);
+		vector pitchAxis = vector.Up;
+		if (bodyBoost) pitchAxis = up;
 		float verticalImpulse;
 		foreach (int wheel : m_aDriveWheels)
 		{
 			vector point;
-			if (simulation.WheelHasContact(wheel))
+			if (!bodyBoost && simulation.WheelHasContact(wheel))
 				point = simulation.WheelGetContactPosition(wheel) + up * simulation.WheelGetRadiusState(wheel);
-			else if (m_bRequireWheelContact)
+			else if (!bodyBoost && m_bRequireWheelContact)
 				continue;
 			else
 				point = GetOwner().CoordToParent(simulation.WheelGetPosition(wheel));
 			float wheelPitch = pitchImpulse;
 			if (pitchImpulse != 0 && simulation.WheelGetPosition(wheel)[2] < 0) wheelPitch = -pitchImpulse;
-			physics.ApplyImpulseAt(point, impulse + vector.Up * wheelPitch);
+			physics.ApplyImpulseAt(point, impulse + pitchAxis * wheelPitch);
 			verticalImpulse += wheelPitch;
 		}
 		// Balance any remaining vertical impulse at the centre of mass.
-		if (verticalImpulse != 0) physics.ApplyImpulse(vector.Up * -verticalImpulse);
+		if (verticalImpulse != 0) physics.ApplyImpulse(pitchAxis * -verticalImpulse);
 	}
 }
