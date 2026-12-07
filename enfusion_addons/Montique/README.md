@@ -36,4 +36,3 @@ The adapted Arma 2 assets use the [Arma Public License](https://www.bohemia.net/
 ## License
 
 Montique's original work uses the Community Code License. The adapted assets credited above keep their own licenses.
-<!-- Add the public terms URL here before publishing. -->

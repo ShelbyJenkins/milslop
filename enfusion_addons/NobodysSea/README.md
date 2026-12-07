@@ -41,4 +41,3 @@ Arma Reforger only. No other mods are needed.
 
 LICENSE
 Community Code License
-<!-- Add the public terms URL here before publishing. -->

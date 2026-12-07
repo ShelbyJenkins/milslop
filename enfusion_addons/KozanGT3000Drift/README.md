@@ -15,4 +15,3 @@ Requires Kozan GT 3000 and Lift, Boost, Race.
 
 
 Licensed under the Community Code License.
-<!-- Add the public terms URL here before publishing. -->

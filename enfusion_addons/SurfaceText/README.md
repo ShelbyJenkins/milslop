@@ -29,4 +29,3 @@ available from DejaVu Fonts.
 https://dejavu-fonts.github.io/License.html
 
 Licensed under the Community Code License.
-<!-- Add the public terms URL here before publishing. -->

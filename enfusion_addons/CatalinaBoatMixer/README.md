@@ -39,4 +39,3 @@ The small anchor chain loop is adapted from chain movement by castlegardener. Th
 ## License
 
 Community Code License.
-<!-- Add the public terms URL here before publishing. -->

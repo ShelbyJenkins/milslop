@@ -26,4 +26,3 @@ Arma Reforger, VoroDeploy, Physics Moorings, and Propeller Flight Core (https://
 
 LICENSE
 Community Code License
-<!-- Add the public terms URL here before publishing. -->

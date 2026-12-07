@@ -36,4 +36,3 @@ Ferry boat horn © 2011 Jeff Rice and the Western Soundscape Archive at the Univ
 
 LICENSE
 The add-on's original work uses the Community Code License. The adapted files and the horn recording credited above keep their own licenses.
-<!-- Add the public terms URL here before publishing. -->

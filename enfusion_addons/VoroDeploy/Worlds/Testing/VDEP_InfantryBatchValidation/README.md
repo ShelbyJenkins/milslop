@@ -79,5 +79,6 @@ waiting for a local observer, but the labels and debug arrows are drawn only
 on a graphical host. Remote clients can inspect the replicated bodies.
 
 Human possession, initial camera facing and human/bot batch separation still
-require an attended Aggressive Loitering session. Use AL's zone batch check (`milslop/enfusion_addons/MilSlopCore/docs/AggressiveLoitering/systems/players/endless-respawn/validation.md`)
+require an attended Aggressive Loitering session. Use AL's
+[zone batch check](../../../../MilSlopCore/docs/AggressiveLoitering/systems/players/endless-respawn/validation.md)
 for those paths. Passing this isolated world does not substitute for that check.

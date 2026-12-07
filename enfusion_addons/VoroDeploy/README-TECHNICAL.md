@@ -243,7 +243,7 @@ Placement keeps normal collision checks, inherits ship velocity and waits for
 CBM deck linking before possession. Terrain-navmesh requirements reject ship
 placements. A region open to bots permits normal AI, which can leave moving decks;
 deck navigation rebuilds after stopping. See the
-Mil Slop example (`milslop/enfusion_addons/MilSlopEveron/TestContent/Worlds/Testing/MS_ShipSpawns/README.md`) and
+[Mil Slop example](../MilSlopEveron/TestContent/Worlds/Testing/MS_ShipSpawns/README.md) and
 standalone CBM prefabs ([Boat Runtime](../CatalinaBoatMixer/docs/boat-runtime.md)).
 
 ## Integrate the service
@@ -637,8 +637,9 @@ of a controlled body before spawning when it elapses. See the
 
 ## Release gate
 
-VoroDeploy has no runner; its [validation](docs/validation.md#release-gate) checks
-are manual.
+From the private repository, `tools/run_headless.py` runs the three validation
+worlds on a headless dedicated server. The other
+[release gate](docs/validation.md#release-gate) checks are manual.
 
 ## Workshop listing
 

@@ -13,4 +13,3 @@ Randomized). Hold the left mouse button to boost in the boost version.
 
 
 Licensed under the Community Code License.
-<!-- Add the public terms URL here before publishing. -->

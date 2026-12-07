@@ -32,4 +32,3 @@ Arma Reforger, Physics Moorings and PhysicsRope (https://reforger.armaplatform.c
 
 LICENSE
 Community Code License
-<!-- Add the public terms URL here before publishing. -->

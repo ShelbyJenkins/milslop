@@ -42,4 +42,3 @@ https://www.bohemia.net/community/licenses/arma-public-license
 
 LICENSE
 Community Code License
-<!-- Add the public terms URL here before publishing. -->

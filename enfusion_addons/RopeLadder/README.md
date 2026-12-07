@@ -12,4 +12,3 @@ and orient the front away from the surface the ladder hangs against.
 
 
 Licensed under the Community Code License.
-<!-- Add the public terms URL here before publishing. -->

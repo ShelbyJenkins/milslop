@@ -571,7 +571,7 @@ class VDEP_GroundValidator
 	// clear but not on walkable surface at all. It does not catch a position that
 	// is on navmesh yet sealed off from the rest of the arena, such as the inside
 	// of a walled garden; that needs connectivity analysis rather than a point
-	// query. See the TODO in the module README.
+	// query.
 	protected bool ResolveOnNavmesh(
 		vector position,
 		float cylinderRadius,

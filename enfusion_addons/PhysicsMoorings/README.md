@@ -40,4 +40,3 @@ https://commons.wikimedia.org/wiki/File:Light_grey_galvanized_slightly_scuffed_d
 
 LICENSE
 Community Code License
-<!-- Add the public terms URL here before publishing. -->
