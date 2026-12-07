@@ -20,8 +20,8 @@ Place `MS_RacePursuer.et` beneath the matchup, on the ground where the pursuer
 should start. Rotate it to face the racers. It spawns at the marker when the
 countdown ends. To give racers a longer head start, move the marker farther
 behind the grid. It can sit before the course begins, inside the arena. Its native
-AI receives course orders toward the closest living racer; its prefab owns
-perception, speed and attacks. A Movement Path beneath the arena sends its wall
+AI follows the closest eligible racer. Its prefab controls perception, speed
+and attacks. A Movement Path beneath the arena sends its wall
 after the field when the grid is released. The path's points set its speed and
 where it stops.
 

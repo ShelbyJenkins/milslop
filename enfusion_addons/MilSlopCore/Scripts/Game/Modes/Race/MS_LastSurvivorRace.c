@@ -105,8 +105,7 @@ class MS_LastSurvivorRaceModeModule : MS_RaceModeModule
 			failureReason = string.Format("Pursuer: could not spawn %1 at %2 (%3)", chaser.m_rPrefab, marker.GetName(), marker.GetOrigin());
 			return false;
 		}
-		m_Pursuit = new MS_RacePursuit(chaser.m_fLookAhead, chaser.m_fDirectChaseDistance);
-		m_Pursuit.m_Actor = pursuer;
+		m_Pursuit = new MS_RacePursuit(pursuer, chaser.m_fLookAhead, chaser.m_fDirectChaseDistance);
 		return true;
 	}
 

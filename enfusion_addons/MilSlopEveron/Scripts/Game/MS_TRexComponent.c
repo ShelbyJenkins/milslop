@@ -86,7 +86,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 	protected int m_iMouthStains;
 	protected ChimeraCharacter m_BiteTarget;
 	protected ChimeraCharacter m_RaceTarget;
-	protected bool m_bRacePursuer;
+	protected ref TraceParam m_RaceRoofTrace;
 	protected ChimeraCharacter m_GuardTarget;
 	protected vector m_vGuardHome;
 	protected float m_fNextGuardSearch;
@@ -180,18 +180,15 @@ class MS_TRexComponent : SCR_MeleeComponent
 
 	override protected bool CheckCollisionsSimple(out SCR_MeleeHitDataClass pHitData)
 	{
-		if (!m_BiteTarget || m_BiteTarget.GetCharacterController().IsDead())
-			return false;
-		if (IsSheltered(m_BiteTarget))
-			return false;
-		if (m_fGuardRadius > 0 && !IsInGuardArea(m_BiteTarget.GetOrigin()))
+		ChimeraCharacter victim = FindBiteTarget();
+		if (!victim)
 			return false;
 
 		vector jaw = HeadCentre();
-		vector position = m_BiteTarget.AimingPosition();
+		vector position = victim.AimingPosition();
 		vector direction = (position - jaw).Normalized();
-		pHitData.m_Entity = m_BiteTarget;
-		pHitData.m_iColliderIndex = m_BiteTarget.GetPhysics().GetGeom("UCX_Chest");
+		pHitData.m_Entity = victim;
+		pHitData.m_iColliderIndex = victim.GetPhysics().GetGeom("UCX_Chest");
 		pHitData.m_iNodeIndex = -1;
 		pHitData.m_vHitPosition = position;
 		pHitData.m_vHitDirection = direction;
@@ -199,7 +196,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 		pHitData.m_SurfaceProps = null;
 		pHitData.m_fDamage = m_fBiteDamage;
 
-		Vehicle vehicle = ShieldingVehicle(m_BiteTarget, jaw);
+		Vehicle vehicle = ShieldingVehicle(victim, jaw);
 		if (vehicle)
 		{
 			pHitData.m_Entity = vehicle;
@@ -502,24 +499,21 @@ class MS_TRexComponent : SCR_MeleeComponent
 		return vector.DistanceSqXZ(m_vGuardHome, position) <= m_fGuardRadius * m_fGuardRadius;
 	}
 
-	bool CanChaseRacer(ChimeraCharacter racer)
+	void BeginRacePursuit()
 	{
-		m_bRacePursuer = true;
-		return !IsSheltered(racer);
+		m_RaceRoofTrace = new TraceParam();
+		m_RaceRoofTrace.Flags = TraceFlags.ENTS;
+		m_RaceRoofTrace.LayerMask = EPhysicsLayerPresets.Projectile;
 	}
 
-	protected bool IsSheltered(ChimeraCharacter character)
+	bool IsSheltered(ChimeraCharacter character)
 	{
-		if (!m_bRacePursuer)
+		if (!m_RaceRoofTrace)
 			return false;
 
-		TraceParam roof = new TraceParam();
-		roof.Start = character.EyePosition();
-		roof.End = roof.Start + vector.Up * 50;
-		roof.Flags = TraceFlags.ENTS;
-		roof.LayerMask = EPhysicsLayerPresets.Projectile;
-		character.GetWorld().TraceMove(roof, IsBuilding);
-		return roof.TraceEnt != null;
+		m_RaceRoofTrace.Start = character.EyePosition();
+		m_RaceRoofTrace.End = m_RaceRoofTrace.Start + vector.Up * 50;
+		return character.GetWorld().TraceMove(m_RaceRoofTrace, IsBuilding) < 1;
 	}
 
 	protected bool IsBuilding(notnull IEntity entity)
@@ -694,11 +688,15 @@ modded class MS_RacePursuit
 {
 	protected MS_TRexComponent m_TRex;
 
+	void MS_RacePursuit(IEntity pursuer, float lookAhead, float directChaseDistance)
+	{
+		m_TRex = MS_TRexComponent.Cast(pursuer.FindComponent(MS_TRexComponent));
+		if (m_TRex) m_TRex.BeginRacePursuit();
+	}
+
 	override protected bool CanChaseRacer(IEntity racer)
 	{
-		if (!m_TRex)
-			m_TRex = MS_TRexComponent.Cast(m_Actor.FindComponent(MS_TRexComponent));
-		return !m_TRex || m_TRex.CanChaseRacer(ChimeraCharacter.Cast(racer));
+		return !m_TRex || !m_TRex.IsSheltered(ChimeraCharacter.Cast(racer));
 	}
 
 	override protected IEntity SelectTarget(IEntity racer)

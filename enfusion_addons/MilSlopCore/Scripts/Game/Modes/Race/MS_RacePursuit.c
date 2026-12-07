@@ -5,8 +5,9 @@ class MS_RacePursuit : MS_BotActor
 	protected float m_fLookAhead;
 	protected float m_fDirectChaseDistance;
 
-	void MS_RacePursuit(float lookAhead, float directChaseDistance)
+	void MS_RacePursuit(IEntity pursuer, float lookAhead, float directChaseDistance)
 	{
+		m_Actor = pursuer;
 		m_fLookAhead = lookAhead;
 		m_fDirectChaseDistance = directChaseDistance;
 	}
@@ -59,17 +60,20 @@ class MS_RacePursuit : MS_BotActor
 		IEntity racer;
 		if (selected) racer = selected.m_Driver;
 		IEntity target = SelectTarget(racer);
-		float progress = track.Project(m_Actor.GetOrigin());
-		float step = m_fLookAhead;
 		vector destination;
 		if (target)
 		{
 			destination = MP_VehicleCrew.GetCharacterPosition(target);
-			if (target != racer) return destination;
-			float gap = selected.m_fTrackDistance - progress;
+			if (target != racer || nearest <= m_fDirectChaseDistance * m_fDirectChaseDistance) return destination;
 			MP_VehicleSpawnAreaEntity grid = MP_VehicleSpawnAreaEntity.Cast(selected.m_SourcePad);
-			if ((grid && grid.OutlineContains(destination)) || nearest <= m_fDirectChaseDistance * m_fDirectChaseDistance
-				|| Math.AbsFloat(gap) <= m_fDirectChaseDistance) return destination;
+			if (grid && grid.OutlineContains(destination)) return destination;
+		}
+		float progress = track.Project(m_Actor.GetOrigin());
+		float step = m_fLookAhead;
+		if (target)
+		{
+			float gap = selected.m_fTrackDistance - progress;
+			if (Math.AbsFloat(gap) <= m_fDirectChaseDistance) return destination;
 			step = Math.Clamp(gap, -m_fLookAhead, m_fLookAhead);
 		}
 		vector forward;
