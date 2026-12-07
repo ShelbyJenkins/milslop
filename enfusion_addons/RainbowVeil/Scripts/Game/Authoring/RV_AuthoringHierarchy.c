@@ -455,7 +455,7 @@ class RV_ZoneAuthoringCompiler
 				RV_ZoneConfigurationComponent configuration = RV_ZoneConfigurationComponent.Cast(
 					zoneEntity.FindComponent(RV_ZoneConfigurationComponent));
 				RV_CompiledVeilDescriptor wall;
-				if (!path.CompileLinkedWall(configuration, compiled.m_aBoundControlPoints, wall, failureReason))
+				if (!path.CompileLinkedWall(configuration, wall, failureReason))
 					return false;
 				compiled.m_MovingWall = wall;
 			}

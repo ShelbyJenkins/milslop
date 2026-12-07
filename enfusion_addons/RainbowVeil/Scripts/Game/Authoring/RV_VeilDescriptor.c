@@ -113,26 +113,6 @@ class RV_CompiledVeilDescriptor
 			+ Math.AbsFloat(tangent[2]) * (m_vWorldMaximum[2] - m_vWorldMinimum[2])) * 0.5 + 100;
 	}
 
-	// Cover the corridor at both ends of travel, including movement along the wall.
-	void FitToCorridor(notnull array<vector> outline, float margin)
-	{
-		vector centre = m_StraightTravel.GetStart();
-		vector tangent = GetLineTangentXZ();
-		float first = float.MAX;
-		float last = -float.MAX;
-		foreach (vector point : outline)
-		{
-			float along = vector.Dot(point - centre, tangent);
-			first = Math.Min(first, along);
-			last = Math.Max(last, along);
-		}
-		float sideways = vector.Dot(GetTravelOffset(), tangent);
-		first -= Math.Max(0, sideways) + margin;
-		last += margin - Math.Min(0, sideways);
-		m_aLinePoints = {centre + tangent * first, centre + tangent * last};
-		m_fWorldWallHalfLength = (last - first) * 0.5;
-	}
-
 	// The wall once it has covered this fraction of its Movement Path.
 	void ConfigureStraightShape(notnull RV_ZoneStraightWall wall, float travelled = 0)
 	{

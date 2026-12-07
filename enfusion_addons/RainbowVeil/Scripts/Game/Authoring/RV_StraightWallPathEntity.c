@@ -30,7 +30,7 @@ class RV_StraightWallPathEntity : GenericEntity
 		return null;
 	}
 
-	bool CompileLinkedWall(RV_ZoneConfigurationComponent target, notnull array<vector> outline, out RV_CompiledVeilDescriptor wall, out string failure)
+	bool CompileLinkedWall(RV_ZoneConfigurationComponent target, out RV_CompiledVeilDescriptor wall, out string failure)
 	{
 		RV_ZonePolylineEntity source = GetStraightWall();
 		if (!source || !target || m_sPathZoneId.IsEmpty() || m_sPathZoneId != target.GetZoneId())
@@ -38,10 +38,8 @@ class RV_StraightWallPathEntity : GenericEntity
 			failure = "path_zone_requires_linked_straight_wall";
 			return false;
 		}
-		wall = new RV_CompiledVeilDescriptor();
+		if (!RV_ZoneAuthoringCompiler.BuildVeilDescriptor(source, null, this, wall, failure)) return false;
 		wall.m_bInsideZone = true;
-		if (!source.BuildGeometryDescriptor(wall, failure) || !CompileMovement(wall, failure)) return false;
-		wall.FitToCorridor(outline, 1 + target.GetOuterBounds());
 		return true;
 	}
 

@@ -78,7 +78,8 @@ Place `RV_MovingStraightWallZone.et` beside the path zone.
 On its Movement Path, set **Path Zone Id** to the arena's
 **Zone Id**. Move or rotate the wall prefab to place it. Its two anchors and
 **Inside Side** set the wall's heading and safe side. Rotate its Movement
-Path to aim travel. The wall spans the corridor throughout its movement.
+Path to aim travel. Like any straight wall, it extends across the world and
+takes its height from its route or **Extend To Skybox**.
 On a course that doubles back, the wall can sweep a later stretch early.
 The arena triggers the wall and supplies its effects.
 

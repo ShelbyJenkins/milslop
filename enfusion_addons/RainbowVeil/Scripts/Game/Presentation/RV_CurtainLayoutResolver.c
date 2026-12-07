@@ -173,6 +173,9 @@ class RV_CurtainLayoutResolver
 			failureReason, configuration.GetOuterWallMinimum())
 			|| !ValidatePresentationLayout(shape, configuration, layout, failureReason, movingWall))
 			return false;
+		RV_CurtainLayoutResult movingLayout;
+		if (movingWall && !ResolveMovingWall(configuration, movingWall, world, movingLayout, failureReason))
+			return false;
 
 		float outerThickness = RV_OuterCurtainSettings.ResolveThickness(shape);
 		if (!RV_BoundaryCurtainGeometry.IsWallOutsideBoundaryLoops(layout.BoundaryLoop, layout.OuterLoop, outerThickness))
@@ -265,6 +268,17 @@ class RV_CurtainLayoutResolver
 			return false;
 		}
 		return true;
+	}
+
+	// A moving wall takes its path zone's offsets and clearance.
+	static bool ResolveMovingWall(notnull RV_ZoneConfigurationComponent configuration, RV_ZoneShape wall, BaseWorld world,
+		out RV_CurtainLayoutResult layout, out string failureReason)
+	{
+		if (ResolveWithSettings(wall, world, configuration.GetInnerCurtainPositionOffset(), null,
+			configuration.GetOuterBounds(), configuration.GetMinimumClearanceAboveHighestTerrain(), false, layout, failureReason))
+			return true;
+		failureReason = "moving_wall_" + failureReason;
+		return false;
 	}
 
 	// Given the layout startup validation resolved, the result is kept for activation.

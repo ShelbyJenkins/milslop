@@ -285,7 +285,6 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		nextGeneration.SnapshotSerial = m_iLastProviderSnapshotSerial;
 		nextGeneration.SourceShape = shape;
 		nextGeneration.EffectsCentre = shape.GetCentre();
-		// A path zone's moving wall stands to the zone's wall heights, which the layout holds.
 		RV_ZoneStraightWall movingWall = ResolveZoneMovingWall();
 		if (!needsInnerGeometry && !needsOuterGeometry && !movingWall)
 		{
@@ -578,27 +577,30 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 	}
 
 	// A path zone's Movement Path moves one more wall, across the zone. It
-	// stands to the zone's wall heights on its own translation root and has
-	// no collider.
+	// stands on its own translation root and has no collider.
 	protected bool BuildZoneMovingWall(notnull RV_BoundaryCurtainGeneration generation, BaseWorld world)
 	{
 		RV_ZoneStraightWall wall = ResolveZoneMovingWall();
-		if (!wall || !generation.Layout)
+		if (!wall)
 			return true;
 		RV_BoundaryCurtainGeneration moving = new RV_BoundaryCurtainGeneration();
 		generation.MovingWall = moving;
 		moving.SourceShape = wall.CreateSnapshot();
-		moving.Layout = generation.Layout;
+		RV_ZoneConfigurationComponent configuration = RV_BoundaryRuntime.ResolveConfiguration(m_Owner, m_PlayZoneProvider);
+		RV_CurtainLayoutResult layout;
+		string failure;
+		if (!RV_CurtainLayoutResolver.ResolveMovingWall(configuration, moving.SourceShape, world, layout, failure))
+			return false;
+		moving.Layout = layout;
 		array<vector> line = {};
 		wall.GetStraightBoundarySegments(line);
 		moving.StraightOuterStart = line[0];
 		moving.StraightOuterEnd = line[1];
-		RV_ZoneConfigurationComponent configuration = RV_BoundaryRuntime.ResolveConfiguration(m_Owner, m_PlayZoneProvider);
 		ResourceName material = configuration.GetOuterCurtainSettings().m_rMovingWallMaterial;
 		if (System.IsConsoleApp() || material == "")
 			return true;
-		float topY = generation.Layout.WallTopY;
-		float bottomY = generation.Layout.BottomY;
+		float topY = layout.WallTopY;
+		float bottomY = layout.BottomY;
 		if (!RV_BoundaryCurtainGeometry.BuildWallVertices(line, topY, bottomY, RV_OuterCurtainSettings.ResolveThickness(wall),
 			m_aWallVertexScratch))
 			return false;
