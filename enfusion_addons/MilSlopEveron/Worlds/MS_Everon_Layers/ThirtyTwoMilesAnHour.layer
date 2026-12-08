@@ -1139,10 +1139,13 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
         $grp MS_RaceNavigationEntity : "{40E88F3ED7D54CB8}Prefabs/Authoring/MS_RaceNavigation.et" {
          ThirtyTwoMilesAnHour_AI01 {
           coords -44.949 -1.384 -202.624
-          m_fOverlap 22.1
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 30
          }
          ThirtyTwoMilesAnHour_AI02 {
           coords 489.811 -58.813 -601.353
+          m_eNavigation DIRECT
          }
          ThirtyTwoMilesAnHour_AI03 {
           coords 678.26 -97.971 -688.865
@@ -1160,7 +1163,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
          {
           coords 83.465 -2.509 -378.702
           angles 0 -57.854 0
-          m_fOverlap 3
+          m_eNavigation DIRECT
          }
          {
           coords 122.415 4.67 -281.643
@@ -1235,6 +1238,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
             }
            }
            coords -6.208 -15.376 119.819
+           m_bDirectConnection 1
           }
          }
         }
