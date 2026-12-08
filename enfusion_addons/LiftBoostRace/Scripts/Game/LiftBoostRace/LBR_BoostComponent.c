@@ -45,11 +45,8 @@ class LBR_BoostComponent : ScriptComponent
 	[Attribute("0", UIWidgets.EditBox, "Positive tips the nose up and negative tips it down. Wheel push tapers from full at 45 degrees to zero at 90.\n[deg]", "-90 90 1")]
 	protected float m_fForwardPitch;
 
-	[Attribute("0", UIWidgets.Slider, "Fraction of boost twist removed at full lock. Scales linearly with steering in either direction.", "0 1 0.01")]
-	protected float m_fSteeringTwistDamping;
-
-	[Attribute("0", UIWidgets.CheckBox, "Apply the full steering twist damping as soon as the wheels turn.")]
-	protected bool m_bImmediateSteeringTwistDamping;
+	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Boost twist removed while steering. X is steering in either direction from straight to full lock and Y is the fraction of twist removed. An empty curve removes none.", params: "type=Custom, ends=OpenFlat, default=0, paramRange=0 1 fixed, valueRange=0 1 fixed")]
+	protected ref CurveFloat m_SteeringTwistDampingCurve;
 
 	[Attribute("1", UIWidgets.EditBox, "Throttle removed while boost is held and the tail swings out, per 100 deg/s of drift angle change. Zero disables it.", "0 2 0.05")]
 	protected float m_fSlideDampingThrottle;
@@ -127,7 +124,6 @@ class LBR_BoostComponent : ScriptComponent
 		m_fRechargeTime = Math.Max(1, m_fRechargeTime);
 		m_fEngineTorqueMultiplier = Math.Max(1, m_fEngineTorqueMultiplier);
 		m_fForwardPitch = Math.Clamp(m_fForwardPitch, -90, 90);
-		m_fSteeringTwistDamping = Math.Clamp(m_fSteeringTwistDamping, 0, 1);
 		if (m_fShiftDownSpeed <= 0)
 			m_fShiftDownSpeed = 0.8 * m_fShiftUpSpeed;
 		m_fShiftDownSpeed = Math.Min(m_fShiftDownSpeed, m_fShiftUpSpeed - 0.01);
@@ -779,9 +775,8 @@ class LBR_BoostComponent : ScriptComponent
 		float wheelCount = m_aDriveWheels.Count();
 		impulse = impulse / wheelCount;
 		float twist = GetBoostEnvelope(m_TwistBoostCurve);
-		float steering = Math.AbsFloat(simulation.GetSteering());
-		if (m_bImmediateSteeringTwistDamping && steering > 0) steering = 1;
-		twist *= 1 - m_fSteeringTwistDamping * steering;
+		if (m_SteeringTwistDampingCurve && !m_SteeringTwistDampingCurve.IsEmpty())
+			twist *= 1 - Math.Clamp(m_SteeringTwistDampingCurve.Compute(Math.AbsFloat(simulation.GetSteering())), 0, 1);
 		float pitchImpulse = (magnitude / wheelCount) * twist * Math.Sin(m_fForwardPitch * Math.DEG2RAD);
 		if (impulse.LengthSq() == 0 && pitchImpulse == 0) return;
 		vector up = GetOwner().GetTransformAxis(1);

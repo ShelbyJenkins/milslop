@@ -54,7 +54,22 @@ Vehicle : "{FED705374DCD4B81}Prefabs/Vehicles/S105/SPR_S105Sirocco.et" {
     }
    }
    m_fForwardPitch 90
-   m_fSteeringTwistDamping 1
+   m_SteeringTwistDampingCurve CurveCubicSplineFloat {
+    SplineType Custom
+    EndCondition OpenFlat
+    Knots {
+     0 1
+    }
+    Values {
+     0 1
+    }
+    LeftTangents {
+     3 0
+    }
+    RightTangents {
+     3 0
+    }
+   }
    m_fSlideDampingThrottle 0.1
    m_fShiftUpSpeed 0.999
    m_fShiftDownSpeed 0.91

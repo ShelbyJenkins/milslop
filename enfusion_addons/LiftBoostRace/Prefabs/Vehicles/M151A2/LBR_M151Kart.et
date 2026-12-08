@@ -67,7 +67,22 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
     }
    }
    m_fForwardPitch 90
-   m_fSteeringTwistDamping 1
+   m_SteeringTwistDampingCurve CurveCubicSplineFloat {
+    SplineType Custom
+    EndCondition OpenFlat
+    Knots {
+     0 1
+    }
+    Values {
+     0 1
+    }
+    LeftTangents {
+     3 0
+    }
+    RightTangents {
+     3 0
+    }
+   }
   }
   LBR_PaintComponent "{174C363B6FC6DF58}" {
    m_PaintColor 1 1 1 1

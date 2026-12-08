@@ -59,7 +59,22 @@ Vehicle : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
     }
    }
    m_fForwardPitch 16
-   m_fSteeringTwistDamping 0.75
+   m_SteeringTwistDampingCurve CurveCubicSplineFloat {
+    SplineType Custom
+    EndCondition OpenFlat
+    Knots {
+     0 1
+    }
+    Values {
+     0 0.75
+    }
+    LeftTangents {
+     2.25 0
+    }
+    RightTangents {
+     2.25 0
+    }
+   }
    m_fSlideDampingThrottle 1
    m_fWaterAcceleration 16
    m_fWaterForwardPitch 23
