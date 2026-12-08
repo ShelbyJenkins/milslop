@@ -88,8 +88,8 @@ RainbowVeil (`milslop/enfusion_addons/RainbowVeil/Prefabs/Authoring`):
 - `RV_PlayZonePolygon.et` is the bare zone for worlds that use RainbowVeil
   without Mil Slop. `RV_StraightWall.et` is the standalone straight zone;
   `RV_MovingStraightWallZone.et` adds its movement path and point entities.
-  To run that wall in a path arena, set **Path Zone Id** on its Movement Path
-  to the arena's **Zone Id**. See [straight-wall authoring](../../../RainbowVeil/docs/STRAIGHT_WALL.md).
+  `RV_PathMovingWall.et` is a path arena's moving wall: set **Path Zone Id** on
+  its Movement Path to the arena's **Zone Id**. See [straight-wall authoring](../../../RainbowVeil/docs/STRAIGHT_WALL.md).
 - `RV_DefaultSettings.et` is the shared settings prefab every `Settings`
   child inherits. Edit it to change every arena at once.
 - `RV_PathBay.et` adds ground beside a path zone's line: drag it beneath the

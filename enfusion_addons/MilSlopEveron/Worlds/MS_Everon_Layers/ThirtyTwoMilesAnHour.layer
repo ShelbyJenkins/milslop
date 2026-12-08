@@ -1040,7 +1040,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
   }
  }
 }
-RV_ZoneStraightEntity ThirtyTwoMilesAnHour_Wall : "{0352CDBDDE114F27}Prefabs/Authoring/RV_MovingStraightWallZone.et" {
+RV_ZoneStraightEntity ThirtyTwoMilesAnHour_Wall : "{2A9CAC4FC20109AD}Prefabs/Authoring/RV_PathMovingWall.et" {
  coords 3719.076 50.826 6930.507
  angles 0 136.672 0
  Points {
@@ -1089,10 +1089,6 @@ RV_ZoneStraightEntity ThirtyTwoMilesAnHour_Wall : "{0352CDBDDE114F27}Prefabs/Aut
      angles 0 -136.672 0
     }
    }
-  }
-  RV_ZoneSettingsEntity {
-   ID "56063AEFB19F4CF2"
-   coords -0.003 -0.001 0
   }
  }
 }
