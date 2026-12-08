@@ -2,6 +2,8 @@ PolylineShapeEntity {
  ID "6AD744B372B7C743"
  components {
   TW_FlareDropZoneComponent "{C64D000000000491}" {
+   m_fMinHeight 75
+   m_fMaxHeight 125
    m_fMinDropInterval 24
    m_fMaxDropInterval 48
    m_bLogDropDetails 0

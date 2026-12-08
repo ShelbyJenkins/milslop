@@ -30,8 +30,8 @@ seats are listed in faction order. Every team uses the default Bot Ratio of 0.5.
 | [Duck Down](../Worlds/MS_Everon_Layers/DownDuck.layer) | Race · `duck-down` | Disabled | 4 | FFA · 100% → 30 | 15 | Arena name |
 | [Adelaide, Bismarck, Chase](../Worlds/MS_Everon_Layers/ABC.layer) | Team Race · `abc` | Disabled | 1 | US / USSR · 50/50% → 15/15 | 8 each | Arena name |
 
-- **Entry splash.** Duck Down uses its own image. The other 15 matchups use
-  the shared Race Day image. Everon Herald is the return-to-warm-up image.
+- **Entry splash.** Skau Point and Duck Down each use their own image.
+  Other matchups use the shared Race Day image.
   [Loading screen rules](../../MilSlopCore/docs/AggressiveLoitering/systems/ui/lifecycle-splash/README.md)
 - **Loading location.** Coordinates means the card has no authored name line.
   Coordinates and date/time still appear.

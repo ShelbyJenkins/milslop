@@ -49,8 +49,6 @@ Vehicle Offroad_Kart : "{7A894DE35BDD8579}Prefabs/Vehicles/M151A2/LBR_M151Kart.e
     }
    }
   }
-  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
-  }
  }
  coords 2344 65.8 1718
 }

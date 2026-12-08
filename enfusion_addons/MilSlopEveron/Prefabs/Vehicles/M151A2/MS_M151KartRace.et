@@ -3,6 +3,11 @@ Vehicle : "{7A894DE35BDD8579}Prefabs/Vehicles/M151A2/LBR_M151Kart.et" {
  components {
   MS_LBRColorComponent "{3C6E1F0A9B5D4E27}" {
   }
+  MP_SpawnLightsComponent "{6D2B8E41F0A37C95}" {
+   m_aLightTypes {
+    Presence HiBeam
+   }
+  }
   MP_VehicleNavigationComponent "{DEA77508A7C28003}" {
    m_Path MP_VehiclePath "{405AC039BAC83F67}" {
    }

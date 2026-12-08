@@ -1073,6 +1073,9 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		float textureRepeatDistance = 0;
 		if (rainbowTextureCoordinates)
 		{
+			// The shadow caster's opacity map, read at the rainbow's constant V,
+			// draws the wall opaque white up close.
+			castShadow = false;
 			textureRepeatDistance = 100;
 			layout.SplitTextureRepeats(textureRepeatDistance);
 		}

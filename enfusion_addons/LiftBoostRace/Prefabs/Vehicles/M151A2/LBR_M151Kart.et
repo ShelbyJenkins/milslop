@@ -95,6 +95,7 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
   RigidBody "{51DAA09FECF52BBF}" {
    Mass 1752.8
    CenterOfMass 0 0.16 -0.25
+   AngularDamping 0.05
   }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
    m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {

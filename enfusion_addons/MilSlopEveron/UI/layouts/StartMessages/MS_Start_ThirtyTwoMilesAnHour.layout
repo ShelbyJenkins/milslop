@@ -17,7 +17,9 @@ FrameWidgetClass : "{95D334EC0AB48046}UI/Layouts/MS_ScreenTextParagraph.layout" 
            {
             TextWidgetClass "{23581CA070F41D35}" {
              Prefab "{23581CA070F41D35}"
-             Text "\"I asked Sean if the 'D' stood for 'Dinosaur,' and he just looked at me like an idiot. I had nightmares before the big day, OK! It's probably just nerves. Ever since he brought those tapes back from his trip to Japan, half the island has been living and breathing it. Initial D, I thought it was silly, but people have been streaming in over the past week for the event. You know you made it as a place when someone from Dallas wants to judge how you cook meat over the fire!\""
+             Text "'You don't need to outrun them! You just need to be faster than the kart next to you.'"
+             "Font Size" 40
+             "Horizontal Alignment" Center
             }
            }
           }
