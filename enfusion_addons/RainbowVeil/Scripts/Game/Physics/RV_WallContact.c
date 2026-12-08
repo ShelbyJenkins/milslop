@@ -71,7 +71,7 @@ class RV_WallContact : RV_WallWake
 		m_DeathRule = RV_RuleOuterWallDeathComponent.Cast(owner.FindComponent(RV_RuleOuterWallDeathComponent));
 		// Only an open wall moves. A closed zone's walls stand still while a wall crosses the zone.
 		RV_PlayZoneComponent provider = RV_BoundaryRuntime.ResolvePlayZone(owner);
-		if (provider && !m_OuterLoop) m_Motion = RV_VeilMotionComponent.Cast(provider.GetOwner().FindComponent(RV_VeilMotionComponent));
+		if (!m_OuterLoop) m_Motion = RV_VeilMotionComponent.ForProvider(provider);
 		if (m_Motion)
 		{
 			float duration;

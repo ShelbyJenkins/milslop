@@ -121,7 +121,6 @@ class RV_CurtainLayoutResolver
 			return false;
 		}
 		RV_ZoneShape shape;
-		RV_ZoneShape movingWall;
 		if (veil)
 		{
 			// Corner roundness can be overridden by a matchup. Recompile into a
@@ -131,9 +130,6 @@ class RV_CurtainLayoutResolver
 				resolvedVeil, failureReason)
 				|| !RV_VeilShapeEvaluator.BuildStaticVeil(resolvedVeil, shape, failureReason))
 				return false;
-			if (resolvedVeil.m_MovingWall
-				&& !RV_VeilShapeEvaluator.BuildStaticVeil(resolvedVeil.m_MovingWall, movingWall, failureReason))
-				return false;
 		}
 		else if (!RV_ZoneAuthoringCompiler.TryBuildZoneShape(owner, shape))
 		{
@@ -141,7 +137,7 @@ class RV_CurtainLayoutResolver
 			return false;
 		}
 		RV_CurtainLayoutResult layout;
-		if (!ValidateAuthoredShape(configuration, shape, layout, failureReason, movingWall))
+		if (!ValidateAuthoredShape(configuration, shape, layout, failureReason))
 			return false;
 		// Mil Slop validates every zone and matchup at server start, so keep the layout
 		// a match will resolve. A straight wall's also depends on its travel and top.
@@ -158,7 +154,7 @@ class RV_CurtainLayoutResolver
 	// The same checks for a shape the caller has already built from the zone,
 	// and the layout that passed them.
 	static bool ValidateAuthoredShape(notnull RV_ZoneConfigurationComponent configuration, RV_ZoneShape shape,
-		out RV_CurtainLayoutResult layout, out string failureReason, RV_ZoneShape movingWall = null)
+		out RV_CurtainLayoutResult layout, out string failureReason)
 	{
 		RV_EnvironmentProbeSettings probe = configuration.GetEnvironmentProbe();
 		bool needsProbes = configuration.GetEnvironmentEnabled() && probe && probe.m_bCurtainEnvironmentProbeEnabled;
@@ -171,10 +167,7 @@ class RV_CurtainLayoutResolver
 		if (!ResolveWithSettings(shape, world, configuration.GetInnerCurtainPositionOffset(), walls,
 			configuration.GetOuterBounds(), configuration.GetMinimumClearanceAboveHighestTerrain(), pairLoops, layout,
 			failureReason, configuration.GetOuterWallMinimum())
-			|| !ValidatePresentationLayout(shape, configuration, layout, failureReason, movingWall))
-			return false;
-		RV_CurtainLayoutResult movingLayout;
-		if (movingWall && !ResolveMovingWall(configuration, movingWall, world, movingLayout, failureReason))
+			|| !ValidatePresentationLayout(shape, configuration, layout, failureReason))
 			return false;
 
 		float outerThickness = RV_OuterCurtainSettings.ResolveThickness(shape);
@@ -223,16 +216,13 @@ class RV_CurtainLayoutResolver
 	}
 
 	static bool ValidatePresentationLayout(RV_ZoneShape shape, notnull RV_ZoneConfigurationComponent configuration,
-		notnull RV_CurtainLayoutResult layout, out string failureReason, RV_ZoneShape movingWall = null)
+		notnull RV_CurtainLayoutResult layout, out string failureReason)
 	{
 		failureReason = "";
 		RV_OuterCurtainSettings outer = configuration.GetOuterCurtainSettings();
 		if (configuration.GetCurtainEnabled() && configuration.GetOuterCurtainCollisionEnabled() && shape
 			&& outer.m_bSoftContactEnabled
 			&& !outer.IsLiftValid(shape, configuration.GetOuterBounds() - configuration.GetInnerCurtainPositionOffset(), failureReason))
-			return false;
-		if (configuration.GetCurtainEnabled() && configuration.GetOuterCurtainCollisionEnabled() && movingWall
-			&& outer.m_bMovingWallSoftContactEnabled && !outer.IsLiftValid(movingWall, float.MAX, failureReason))
 			return false;
 		// Vehicle impairment brakes climbs and inbound speed, which cancels the
 		// soft-contact lift and shove, so one zone may not run both.
@@ -267,17 +257,6 @@ class RV_CurtainLayoutResolver
 			return false;
 		}
 		return true;
-	}
-
-	// A moving wall takes its path zone's offsets and clearance.
-	static bool ResolveMovingWall(notnull RV_ZoneConfigurationComponent configuration, RV_ZoneShape wall, BaseWorld world,
-		out RV_CurtainLayoutResult layout, out string failureReason)
-	{
-		if (ResolveWithSettings(wall, world, configuration.GetInnerCurtainPositionOffset(), null,
-			configuration.GetOuterBounds(), configuration.GetMinimumClearanceAboveHighestTerrain(), false, layout, failureReason))
-			return true;
-		failureReason = "moving_wall_" + failureReason;
-		return false;
 	}
 
 	// Given the layout startup validation resolved, the result is kept for activation.

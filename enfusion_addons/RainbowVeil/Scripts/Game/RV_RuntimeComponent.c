@@ -11,6 +11,12 @@ class RV_RuntimeComponent : SCR_BaseGameModeComponent
 	protected ResourceName m_rRuntimePrefab;
 	protected IEntity m_RuntimeEntity;
 	protected bool m_bRulesStarted;
+	// A path zone's moving wall runs as its own zone, with its own Settings and
+	// a second copy of the features, on every machine.
+	protected static const ResourceName LINKED_WALL_ZONE_PREFAB = "{BA3732EDE0842FCA}Prefabs/Runtime/RV_LinkedWallZone.et";
+	protected RV_PlayZoneComponent m_PlayZone;
+	protected IEntity m_LinkedWallZone;
+	protected IEntity m_LinkedWallRuntime;
 
 	override protected void OnPostInit(IEntity owner)
 	{
@@ -33,18 +39,27 @@ class RV_RuntimeComponent : SCR_BaseGameModeComponent
 		if (!m_RuntimeEntity || m_bRulesStarted)
 			return;
 		m_bRulesStarted = true;
-		RV_ZoneMembershipComponent membership = GetMembershipComponent();
+		int ruleCount = StartRules(m_RuntimeEntity);
+		if (m_LinkedWallRuntime)
+			StartRules(m_LinkedWallRuntime);
+		PrintFormat("RV_RUNTIME event=started rules=%1 prefab=%2", ruleCount, m_rRuntimePrefab);
+	}
+
+	protected static int StartRules(notnull IEntity runtimeEntity)
+	{
+		RV_ZoneMembershipComponent membership = RV_ZoneMembershipComponent.Cast(
+			runtimeEntity.FindComponent(RV_ZoneMembershipComponent));
 		if (membership)
 			membership.StartMembershipRuntime();
 		array<Managed> rules = {};
-		m_RuntimeEntity.FindComponents(RV_RuntimeRuleComponent, rules);
+		runtimeEntity.FindComponents(RV_RuntimeRuleComponent, rules);
 		foreach (Managed entry : rules)
 		{
 			RV_RuntimeRuleComponent rule = RV_RuntimeRuleComponent.Cast(entry);
 			if (rule)
 				rule.OnGameModeStart();
 		}
-		PrintFormat("RV_RUNTIME event=started rules=%1 prefab=%2", rules.Count(), m_rRuntimePrefab);
+		return rules.Count();
 	}
 
 	protected void EnsureRuntime()
@@ -64,7 +79,80 @@ class RV_RuntimeComponent : SCR_BaseGameModeComponent
 			Print("RV_RUNTIME event=start_failed reason=invalid_runtime_entity", LogLevel.ERROR);
 			return;
 		}
+		m_PlayZone = RV_PlayZoneComponent.Cast(GetOwner().FindComponent(RV_PlayZoneComponent));
+		if (m_PlayZone)
+			m_PlayZone.GetOnSnapshotChanged().Insert(OnPlayZoneChanged);
 	}
+
+	protected void OnPlayZoneChanged(RV_PlayZoneComponent provider, RV_ZoneShape snapshot, int snapshotSerial,
+		RV_EPlayZoneStatus status)
+	{
+		RV_CompiledVeilDescriptor wall;
+		if (status == RV_EPlayZoneStatus.READY)
+		{
+			RV_CompiledVeilDescriptor veil = provider.GetActiveVeilDescriptor();
+			if (veil)
+				wall = veil.m_MovingWall;
+		}
+		if (!wall)
+		{
+			StopLinkedWall();
+			return;
+		}
+		bool starting = !m_LinkedWallRuntime;
+		if (starting && !StartLinkedWall())
+			return;
+		if (!GetLinkedWallPlayZone().SelectLinkedWall(wall, provider.GetActiveZoneId()))
+		{
+			StopLinkedWall();
+			return;
+		}
+		RV_VeilMotionComponent motion = RV_VeilMotionComponent.Cast(GetOwner().FindComponent(RV_VeilMotionComponent));
+		if (starting && motion)
+			motion.PublishLinkedWall();
+	}
+
+	protected bool StartLinkedWall()
+	{
+		Resource zoneResource = Resource.Load(LINKED_WALL_ZONE_PREFAB);
+		Resource runtimeResource = Resource.Load(m_rRuntimePrefab);
+		if (zoneResource && zoneResource.IsValid())
+			m_LinkedWallZone = GetGame().SpawnEntityPrefabLocal(zoneResource, GetOwner().GetWorld());
+		RV_PlayZoneComponent playZone;
+		if (m_LinkedWallZone)
+			playZone = RV_PlayZoneComponent.Cast(m_LinkedWallZone.FindComponent(RV_PlayZoneComponent));
+		if (playZone && runtimeResource && runtimeResource.IsValid())
+			m_LinkedWallRuntime = RV_RuntimeEntity.SpawnFor(playZone, runtimeResource, GetOwner().GetWorld());
+		if (!m_LinkedWallRuntime)
+		{
+			StopLinkedWall();
+			Print("RV_RUNTIME event=linked_wall_start_failed", LogLevel.ERROR);
+			return false;
+		}
+		if (m_bRulesStarted)
+			StartRules(m_LinkedWallRuntime);
+		return true;
+	}
+
+	protected void StopLinkedWall()
+	{
+		if (m_LinkedWallRuntime)
+			SCR_EntityHelper.DeleteEntityAndChildren(m_LinkedWallRuntime);
+		if (m_LinkedWallZone)
+			SCR_EntityHelper.DeleteEntityAndChildren(m_LinkedWallZone);
+		m_LinkedWallRuntime = null;
+		m_LinkedWallZone = null;
+	}
+
+	// The play zone of the active path zone's moving wall; null without one.
+	RV_PlayZoneComponent GetLinkedWallPlayZone()
+	{
+		if (!m_LinkedWallZone)
+			return null;
+		return RV_PlayZoneComponent.Cast(m_LinkedWallZone.FindComponent(RV_PlayZoneComponent));
+	}
+
+	IEntity GetLinkedWallRuntimeEntity() { return m_LinkedWallRuntime; }
 
 	override void OnDelete(IEntity owner)
 	{
@@ -74,6 +162,10 @@ class RV_RuntimeComponent : SCR_BaseGameModeComponent
 
 	protected void StopRuntime()
 	{
+		if (m_PlayZone)
+			m_PlayZone.GetOnSnapshotChanged().Remove(OnPlayZoneChanged);
+		m_PlayZone = null;
+		StopLinkedWall();
 		if (m_RuntimeEntity)
 			SCR_EntityHelper.DeleteEntityAndChildren(m_RuntimeEntity);
 		m_RuntimeEntity = null;
@@ -153,4 +245,27 @@ class RV_RuntimeEntityClass : GenericEntityClass
 
 class RV_RuntimeEntity : GenericEntity
 {
+	// Set by SpawnFor before construction, so features bind it from OnPostInit.
+	protected static RV_PlayZoneComponent s_SpawningPlayZone;
+	protected RV_PlayZoneComponent m_PlayZone;
+
+	void RV_RuntimeEntity(IEntitySource src, IEntity parent)
+	{
+		m_PlayZone = s_SpawningPlayZone;
+	}
+
+	// Features on this host follow playZone instead of the game mode's.
+	static IEntity SpawnFor(notnull RV_PlayZoneComponent playZone, notnull Resource resource, BaseWorld world)
+	{
+		s_SpawningPlayZone = playZone;
+		IEntity entity = GetGame().SpawnEntityPrefabLocal(resource, world);
+		s_SpawningPlayZone = null;
+		if (RV_RuntimeEntity.Cast(entity))
+			return entity;
+		if (entity)
+			SCR_EntityHelper.DeleteEntityAndChildren(entity);
+		return null;
+	}
+
+	RV_PlayZoneComponent GetPlayZone() { return m_PlayZone; }
 }

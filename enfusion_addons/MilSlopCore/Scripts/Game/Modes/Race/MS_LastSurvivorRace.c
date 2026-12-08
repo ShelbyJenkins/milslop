@@ -153,17 +153,20 @@ class MS_LastSurvivorRaceModeModule : MS_RaceModeModule
 		vector transform[4];
 		chaser.GetOwner().GetWorldTransform(transform);
 		transform[3] = m_aPursuerSpawns[index];
-		RV_PlayZoneComponent zone = RV_BoundaryRuntime.ResolvePlayZone(null);
-		RV_VeilMotionComponent motion;
-		if (zone) motion = RV_VeilMotionComponent.Cast(zone.GetOwner().FindComponent(RV_VeilMotionComponent));
-		RV_ZoneStraightWall wall;
-		if (motion) wall = motion.GetZoneMovingWall();
+		// The moving wall runs as its own zone; its outer wall is the one that kills.
+		RV_RuntimeComponent runtime = RV_RuntimeComponent.Find();
+		RV_PlayZoneComponent wallZone;
+		if (runtime) wallZone = runtime.GetLinkedWallPlayZone();
+		RV_BoundaryQuery wall;
+		if (wallZone) RV_BoundaryRuntime.AcquireBoundaryQueryForProvider(null, wallZone, wall);
+		RV_BoundaryPositionSample sample = new RV_BoundaryPositionSample();
 		for (int corner = 0; wall && corner < 4; corner++)
 		{
 			vector local = m_vPursuerMins;
 			if (corner & 1) local[0] = m_vPursuerMaxs[0];
 			if (corner & 2) local[2] = m_vPursuerMaxs[2];
-			if (wall.SignedDistance(local.Multiply4(transform)) >= 0)
+			if (wall.SamplePositionInto(local.Multiply4(transform), sample)
+				&& sample.GetOutsideDistance() >= wall.GetOuterBounds())
 			{
 				m_aPursuits.Remove(index);
 				m_aPursuerSpawns.Remove(index);

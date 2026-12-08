@@ -21,10 +21,19 @@ modded class SCR_CharacterDamageManagerComponent
 		if (!at || IsDestroyed() || CompartmentAccessComponent.GetVehicleIn(GetOwner())) return;
 		float age = ChimeraWorld.CastFrom(GetOwner().GetWorld()).GetServerTimestamp().DiffSeconds(at);
 		if (age < -0.25 || age > 1) return;
-		IEntity features = RV_RuntimeComponent.ResolveFeatureOwner(GetGame().GetGameMode());
-		if (!features) return;
-		RV_BoundaryCurtainComponent curtain = RV_BoundaryCurtainComponent.Cast(features.FindComponent(RV_BoundaryCurtainComponent));
-		if (curtain && curtain.CanConfirmShove(GetOwner(), at, age)) RV_BeginWallShove();
+		array<IEntity> hosts = {RV_RuntimeComponent.ResolveFeatureOwner(GetGame().GetGameMode())};
+		RV_RuntimeComponent runtime = RV_RuntimeComponent.Find();
+		if (runtime) hosts.Insert(runtime.GetLinkedWallRuntimeEntity());
+		foreach (IEntity features : hosts)
+		{
+			RV_BoundaryCurtainComponent curtain;
+			if (features) curtain = RV_BoundaryCurtainComponent.Cast(features.FindComponent(RV_BoundaryCurtainComponent));
+			if (curtain && curtain.CanConfirmShove(GetOwner(), at, age))
+			{
+				RV_BeginWallShove();
+				return;
+			}
+		}
 	}
 
 	protected void RV_BeginWallShove()

@@ -1,5 +1,5 @@
 MetaFileClass {
- Name "{2A9CAC4FC20109AD}Prefabs/Authoring/RV_PathMovingWall.et"
+ Name "{BA3732EDE0842FCA}Prefabs/Runtime/RV_LinkedWallZone.et"
  Configurations {
   EntityTemplateResourceClass PC {
   }

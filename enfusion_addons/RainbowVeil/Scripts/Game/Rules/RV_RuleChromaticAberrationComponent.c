@@ -17,6 +17,9 @@ class RV_RuleChromaticAberrationComponent : RV_RuntimeRuleComponent
 	protected float m_fMaximumChromAberPower;
 
 	protected bool m_bChromaticAberrationApplied;
+	// With a path zone's moving wall the player can be in two zones: the first
+	// to apply the effect keeps it until it restores it.
+	protected static RV_RuleChromaticAberrationComponent s_Applying;
 
 	override protected bool ShouldRunOnThisMachine()
 	{
@@ -112,8 +115,11 @@ class RV_RuleChromaticAberrationComponent : RV_RuntimeRuleComponent
 			return;
 		}
 
+		if (s_Applying && s_Applying != this)
+			return;
 		if (power > RV_CHROMATIC_ABERRATION_POWER_EPSILON)
 		{
+			s_Applying = this;
 			RV_ZoneMembershipMetrics.IncrementNativeEffectWrites();
 			SCR_RegenerationScreenEffect.RV_SetZoneChromAberPower(power);
 			m_bChromaticAberrationApplied = true;
@@ -131,5 +137,7 @@ class RV_RuleChromaticAberrationComponent : RV_RuntimeRuleComponent
 		}
 
 		m_bChromaticAberrationApplied = false;
+		if (s_Applying == this)
+			s_Applying = null;
 	}
 }

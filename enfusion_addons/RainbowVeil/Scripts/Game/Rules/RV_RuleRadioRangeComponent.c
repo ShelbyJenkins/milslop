@@ -80,6 +80,9 @@ class RV_RuleRadioRangeComponent : RV_RuntimeRuleComponent
 	protected float m_fEndPercentage;
 	protected float m_fMinimumRange;
 	protected ref array<ref RV_RadioRangeState> m_aStates = {};
+	// With a path zone's moving wall a player can be in two zones: the first
+	// to reduce a radio keeps it until it restores it.
+	protected static ref map<IEntity, RV_RuleRadioRangeComponent> s_mRadioOwners = new map<IEntity, RV_RuleRadioRangeComponent>();
 
 	override protected bool ShouldRunOnThisMachine()
 	{
@@ -197,7 +200,7 @@ class RV_RuleRadioRangeComponent : RV_RuntimeRuleComponent
 				continue;
 
 			if (state)
-				state.Restore();
+				Release(state);
 			m_aStates.Remove(stateIndex);
 		}
 	}
@@ -213,6 +216,9 @@ class RV_RuleRadioRangeComponent : RV_RuntimeRuleComponent
 
 	protected void ApplyRadio(IEntity radioEntity, BaseRadioComponent radio, float strength)
 	{
+		RV_RuleRadioRangeComponent owner = s_mRadioOwners.Get(radioEntity);
+		if (owner && owner != this)
+			return;
 		RV_RadioRangeState state = FindState(radioEntity);
 		if (!state)
 		{
@@ -221,6 +227,7 @@ class RV_RuleRadioRangeComponent : RV_RuntimeRuleComponent
 				return;
 
 			m_aStates.Insert(state);
+			s_mRadioOwners.Set(radioEntity, this);
 		}
 
 		state.ObservedActive = true;
@@ -256,9 +263,16 @@ class RV_RuleRadioRangeComponent : RV_RuntimeRuleComponent
 		foreach (RV_RadioRangeState state : m_aStates)
 		{
 			if (state)
-				state.Restore();
+				Release(state);
 		}
 
 		m_aStates.Clear();
+	}
+
+	protected void Release(notnull RV_RadioRangeState state)
+	{
+		state.Restore();
+		if (s_mRadioOwners.Get(state.RadioEntity) == this)
+			s_mRadioOwners.Remove(state.RadioEntity);
 	}
 }

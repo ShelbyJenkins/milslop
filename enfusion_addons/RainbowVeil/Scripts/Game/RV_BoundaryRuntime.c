@@ -40,6 +40,9 @@ class RV_BoundaryRuntime
 			RV_PlayZoneComponent local = RV_PlayZoneComponent.Cast(context.FindComponent(RV_PlayZoneComponent));
 			if (local)
 				return local;
+			RV_RuntimeEntity runtime = RV_RuntimeEntity.Cast(context);
+			if (runtime && runtime.GetPlayZone())
+				return runtime.GetPlayZone();
 		}
 
 		if (!GetGame())

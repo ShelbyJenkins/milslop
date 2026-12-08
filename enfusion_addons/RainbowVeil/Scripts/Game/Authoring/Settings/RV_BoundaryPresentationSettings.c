@@ -83,9 +83,6 @@ class RV_OuterCurtainSettings
 
 	// Blank draws no visible mesh; collision is independent.
 	ResourceName m_rOuterCurtainMaterial;
-	// Drawn on the wall a Movement Path moves through a path zone.
-	ResourceName m_rMovingWallMaterial;
-	bool m_bMovingWallSoftContactEnabled;
 
 	// Shape policy, not an authored setting. Rendering, occlusion and collision
 	// all use the same centred wall thickness.
@@ -122,8 +119,6 @@ class RV_OuterCurtainSettings
 		settings.m_rWallDeathSoundProject = "{E59C77F94B1AE155}Sounds/Character/Character_Jump_Landing.acp";
 		settings.m_sWallDeathSoundEvent = "SOUND_BODYFALL_TERMINAL";
 		settings.m_rOuterCurtainMaterial = "{8E3D72C1A64F9B05}Materials/RainbowVeil/RV_BoundaryCurtainVariant2.emat";
-		settings.m_rMovingWallMaterial = "{0BDC7455F836B8AC}Materials/RainbowVeil/RV_BoundaryCurtainRainbow.emat";
-		settings.m_bMovingWallSoftContactEnabled = true;
 		return settings;
 	}
 

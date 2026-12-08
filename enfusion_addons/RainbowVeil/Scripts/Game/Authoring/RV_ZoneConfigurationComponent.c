@@ -329,7 +329,37 @@ class RV_ZoneConfigurationComponent : ScriptComponent
 		}
 		m_SelectedOverride = previousSettings;
 		m_SelectedOverrideHost = previousHost;
+		if (valid && veil && veil.m_MovingWall)
+			valid = ValidateLinkedWall(veil.m_MovingWall, failure);
 		return valid;
+	}
+
+	// A path zone's moving wall runs as its own zone under its own Settings,
+	// moved every frame, which a native blocking collider cannot follow.
+	protected static bool ValidateLinkedWall(notnull RV_CompiledVeilDescriptor wall, out string failure)
+	{
+		RV_StraightWallPathEntity path = RV_StraightWallPathEntity.Cast(wall.m_MotionEntity);
+		IEntity owner;
+		if (path)
+			owner = path.GetStraightWall();
+		RV_ZoneConfigurationComponent configuration;
+		if (owner)
+			configuration = RV_ZoneConfigurationComponent.Cast(owner.FindComponent(RV_ZoneConfigurationComponent));
+		if (!configuration)
+		{
+			failure = "linked_wall_configuration_unavailable";
+			return false;
+		}
+		if (configuration.GetCurtainEnabled() && configuration.GetOuterCurtainCollisionEnabled()
+			&& !configuration.GetOuterCurtainSettings().m_bSoftContactEnabled)
+		{
+			failure = "linked_wall:native_collision_unsupported:enable_soft_contact_or_disable_outer_curtain_collision";
+			return false;
+		}
+		if (configuration.ValidateCurtainForOverride(wall, null, failure))
+			return true;
+		failure = "linked_wall:" + failure;
+		return false;
 	}
 
 	// Called by the play-zone provider before it publishes the settings change.

@@ -46,6 +46,9 @@ class RV_RuleBleedComponent : RV_RuntimeRuleComponent
 	protected int m_iTickIntervalMs;
 	protected string m_sTorsoHitZone;
 	protected ref map<int, ref RV_RuleBleedPlayerState> m_mPlayerStates = new map<int, ref RV_RuleBleedPlayerState>();
+	// With a path zone's moving wall a player can be in two zones: the first to
+	// bleed them keeps them until it clears them.
+	protected static ref map<int, RV_RuleBleedComponent> s_mPlayerOwners = new map<int, RV_RuleBleedComponent>();
 
 	override protected bool ShouldRunOnThisMachine()
 	{
@@ -140,6 +143,10 @@ class RV_RuleBleedComponent : RV_RuntimeRuleComponent
 				continue;
 			}
 
+			RV_RuleBleedComponent owner = s_mPlayerOwners.Get(playerId);
+			if (owner && owner != this)
+				continue;
+			s_mPlayerOwners.Set(playerId, this);
 			RV_RuleBleedPlayerState state;
 			if (m_mPlayerStates.Contains(playerId))
 			{
@@ -272,6 +279,8 @@ class RV_RuleBleedComponent : RV_RuntimeRuleComponent
 
 		RV_RuleBleedPlayerState state = m_mPlayerStates.Get(playerId);
 		m_mPlayerStates.Remove(playerId);
+		if (s_mPlayerOwners.Get(playerId) == this)
+			s_mPlayerOwners.Remove(playerId);
 		if (!state)
 			return;
 

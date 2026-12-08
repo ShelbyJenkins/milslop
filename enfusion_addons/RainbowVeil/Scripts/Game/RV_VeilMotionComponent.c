@@ -1,6 +1,7 @@
 // Runs the active zone's straight-wall movement. Each machine moves its own
-// wall, a straight zone's through RV_PlayZoneComponent.SetZoneShape and a path
-// zone's through the curtain; only the schedule and progress replicate.
+// wall through RV_PlayZoneComponent.SetZoneShape: a straight zone's own, or a
+// path zone's moving wall in its linked play zone. Only the schedule and
+// progress replicate.
 // Collider-free walls evaluate the shared clock and publish every frame;
 // presentation has its own cadence. Movement waits for TriggerStraightWallMovement.
 [ComponentEditorProps(category: "GameScripted/RainbowVeil/Runtime", description: "Drives the active zone's straight-wall movement. Place beside RV_PlayZoneComponent on the game mode.")]
@@ -49,6 +50,7 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 	protected ref RV_ZoneStraightWall m_StraightSource = new RV_ZoneStraightWall();
 	protected ref RV_ZoneShape m_RestoreShape;
 	protected string m_sRestoreZoneId;
+	protected bool m_bRestoreLinkedWall;
 	float GetStraightWallTravelDistance() { return m_fTravelDistance; }
 	bool IsStraightWallTravelComplete() { return m_bTravelComplete; }
 	float GetStraightWallSpeed()
@@ -179,27 +181,37 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 	// replacing it and must not restart rules or force membership lanes due.
 	static bool IsMotionPublication(RV_PlayZoneComponent provider)
 	{
-		if (!provider || !provider.GetOwner())
-			return false;
-		RV_VeilMotionComponent motion = RV_VeilMotionComponent.Cast(
-			provider.GetOwner().FindComponent(RV_VeilMotionComponent));
+		RV_VeilMotionComponent motion = ForProvider(provider);
 		return motion && motion.IsPublishingMotion();
 	}
 
 	static bool ShouldUpdateStraightWallVisuals(RV_PlayZoneComponent provider)
 	{
-		if (!provider || !provider.GetOwner()) return true;
-		RV_VeilMotionComponent motion = RV_VeilMotionComponent.Cast(provider.GetOwner().FindComponent(RV_VeilMotionComponent));
+		RV_VeilMotionComponent motion = ForProvider(provider);
 		return !motion || !motion.IsPublishingMotion() || !motion.m_bFrameMotion
 			|| motion.m_bTravelComplete || motion.m_bVisualUpdateDue;
 	}
 
 	static bool ShouldUpdateStraightWallEffects(RV_PlayZoneComponent provider)
 	{
-		if (!provider || !provider.GetOwner()) return true;
-		RV_VeilMotionComponent motion = RV_VeilMotionComponent.Cast(provider.GetOwner().FindComponent(RV_VeilMotionComponent));
+		RV_VeilMotionComponent motion = ForProvider(provider);
 		return !motion || !motion.IsPublishingMotion() || !motion.m_bFrameMotion
 			|| motion.m_bTravelComplete || motion.m_bEffectsUpdateDue;
+	}
+
+	// The motion that moves this provider's zone: its own game mode's, or for a
+	// path zone's linked wall, the motion of the path zone that moves it.
+	static RV_VeilMotionComponent ForProvider(RV_PlayZoneComponent provider)
+	{
+		if (!provider || !provider.GetOwner())
+			return null;
+		RV_VeilMotionComponent motion = RV_VeilMotionComponent.Cast(provider.GetOwner().FindComponent(RV_VeilMotionComponent));
+		if (motion)
+			return motion;
+		RV_RuntimeComponent runtime = RV_RuntimeComponent.Find();
+		if (!runtime || runtime.GetLinkedWallPlayZone() != provider)
+			return null;
+		return RV_VeilMotionComponent.Cast(runtime.GetOwner().FindComponent(RV_VeilMotionComponent));
 	}
 
 	// The straight wall whose Movement Path runs: the active zone's own, or the
@@ -214,31 +226,20 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 		return null;
 	}
 
-	// The active path zone's moving wall where it now stands: at its authored
-	// start until triggered and again once stopped. Null for every other zone.
-	RV_ZoneStraightWall GetZoneMovingWall()
+	// A linked play zone that starts while its wall is under way catches up here.
+	void PublishLinkedWall()
 	{
-		Bind();
-		RV_CompiledVeilDescriptor veil;
-		if (m_PlayZone && m_PlayZone.IsReady())
-			veil = m_PlayZone.GetActiveVeilDescriptor();
-		if (!veil || !veil.m_MovingWall)
-			return null;
-		if (m_Descriptor != veil.m_MovingWall)
-			veil.m_MovingWall.ConfigureStraightShape(m_StraightSource);
-		return m_StraightSource;
+		if (m_bRunning && m_Descriptor && m_Descriptor.m_bInsideZone && m_fLastPhase >= 0)
+			Publish(m_fLastPhase);
 	}
 
-	// The zone's shape stays as authored; only the curtain's wall follows.
-	protected void MoveZoneWall()
+	// The zone's shape stays as authored; its moving wall has its own play zone.
+	protected RV_PlayZoneComponent GetLinkedWallPlayZone()
 	{
-		RV_ZoneStraightWall wall = GetZoneMovingWall();
-		IEntity features = RV_RuntimeComponent.ResolveFeatureOwner(m_Owner);
-		if (!wall || !features)
-			return;
-		RV_BoundaryCurtainComponent curtain = RV_BoundaryCurtainComponent.Cast(features.FindComponent(RV_BoundaryCurtainComponent));
-		if (curtain)
-			curtain.MoveZoneWall(wall);
+		RV_RuntimeComponent runtime = RV_RuntimeComponent.Cast(m_Owner.FindComponent(RV_RuntimeComponent));
+		if (runtime)
+			return runtime.GetLinkedWallPlayZone();
+		return null;
 	}
 
 	protected void Bind()
@@ -482,8 +483,7 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 			return;
 
 		m_fLastPhase = phase;
-		Publish(phase);
-		if (!m_PlayZone.IsReady())
+		if (!Publish(phase))
 		{
 			PrintFormat(
 				"RV_VEIL_MOTION event=provider_rejected zoneId=%1 phase=%2",
@@ -550,15 +550,20 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 		Step();
 	}
 
-	protected void Publish(float travelled)
+	// False when the provider rejects the moved wall. A path zone without its
+	// linked play zone has nothing to move.
+	protected bool Publish(float travelled)
 	{
 		m_Descriptor.ConfigureStraightShape(m_StraightSource, travelled);
-		m_bPublishing = true;
+		RV_PlayZoneComponent target = m_PlayZone;
 		if (m_Descriptor.m_bInsideZone)
-			MoveZoneWall();
-		else
-			m_PlayZone.SetZoneShape(m_StraightSource);
+			target = GetLinkedWallPlayZone();
+		if (!target)
+			return true;
+		m_bPublishing = true;
+		target.SetZoneShape(m_StraightSource);
 		m_bPublishing = false;
+		return target.IsReady();
 	}
 
 	// Stopping usually happens inside a provider event, so the authored veil
@@ -583,11 +588,23 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 			m_sReplicatedZoneId = "";
 			Replication.BumpMe();
 		}
-		if (wasRunning && restoreAuthoredVeil && m_Descriptor && !m_Descriptor.m_bInsideZone && GetGame())
+		// A path zone's moving wall stands at its authored start again.
+		if (wasRunning && m_Descriptor && m_Descriptor.m_bInsideZone && GetGame())
+		{
+			RV_ZoneStraightWall start = new RV_ZoneStraightWall();
+			m_Descriptor.ConfigureStraightShape(start);
+			m_RestoreShape = start;
+			m_bRestoreLinkedWall = true;
+			m_sRestoreZoneId = m_sRunningZoneId;
+			GetGame().GetCallqueue().Remove(RestoreAuthoredVeil);
+			GetGame().GetCallqueue().CallLater(RestoreAuthoredVeil, 0, false);
+		}
+		else if (wasRunning && restoreAuthoredVeil && m_Descriptor && GetGame())
 		{
 			string failure;
 			if (RV_VeilShapeEvaluator.BuildStaticVeil(m_Descriptor, m_RestoreShape, failure))
 			{
+				m_bRestoreLinkedWall = false;
 				m_sRestoreZoneId = m_sRunningZoneId;
 				GetGame().GetCallqueue().Remove(RestoreAuthoredVeil);
 				GetGame().GetCallqueue().CallLater(RestoreAuthoredVeil, 0, false);
@@ -602,9 +619,6 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 		m_TravelSchedule = null;
 		m_sRunningZoneId = "";
 		m_fLastPhase = -1;
-		// With no run, a zone's moving wall stands at its authored start again.
-		if (wasRunning && GetGame())
-			MoveZoneWall();
 	}
 
 	protected WorldTimestamp GetServerTimestamp()
@@ -615,14 +629,17 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 
 	protected void RestoreAuthoredVeil()
 	{
-		if (m_bRunning || !m_PlayZone || !m_RestoreShape
-			|| m_PlayZone.GetActiveZoneId() != m_sRestoreZoneId)
+		RV_PlayZoneComponent target = m_PlayZone;
+		if (m_bRestoreLinkedWall)
+			target = GetLinkedWallPlayZone();
+		if (m_bRunning || !target || !m_RestoreShape
+			|| target.GetActiveZoneId() != m_sRestoreZoneId)
 		{
 			m_RestoreShape = null;
 			return;
 		}
 		m_bPublishing = true;
-		m_PlayZone.SetZoneShape(m_RestoreShape);
+		target.SetZoneShape(m_RestoreShape);
 		m_bPublishing = false;
 		m_RestoreShape = null;
 	}

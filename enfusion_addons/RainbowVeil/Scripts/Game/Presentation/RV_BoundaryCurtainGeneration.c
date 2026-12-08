@@ -49,10 +49,6 @@ class RV_BoundaryCurtainGeneration
 	vector StraightOuterStart;
 	vector StraightOuterEnd;
 	int SnapshotSerial = -1;
-	// A path zone's moving wall: its own surfaces and translation root beside
-	// the zone's walls, built to the same heights, and its soft contact field.
-	ref RV_BoundaryCurtainGeneration MovingWall;
-	ref RV_WallContact MovingWallContact;
 }
 
 // A generation's build steps after its layout resolves. A staged job runs one

@@ -22,12 +22,14 @@ void RV_PlayZoneChangedInvokerMethod(
 typedef func RV_PlayZoneChangedInvokerMethod;
 typedef ScriptInvokerBase<RV_PlayZoneChangedInvokerMethod> RV_PlayZoneChangedInvoker;
 
+// A plain component: RV_RuntimeComponent also hosts an unreplicated one for
+// the straight wall a path zone moves.
 [ComponentEditorProps(category: "GameScripted/RainbowVeil/Runtime", description: "Publishes the active production-arena shape shared by RainbowVeil and other systems")]
-class RV_PlayZoneComponentClass : SCR_BaseGameModeComponentClass
+class RV_PlayZoneComponentClass : ScriptComponentClass
 {
 }
 
-class RV_PlayZoneComponent : SCR_BaseGameModeComponent
+class RV_PlayZoneComponent : ScriptComponent
 {
 	protected ref RV_ZoneShape m_ZoneShape;
 
@@ -46,6 +48,7 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 
 	protected IEntity m_Owner;
 	protected bool m_bIsProxy;
+	protected bool m_bReplicated;
 	protected ref RV_ZoneShape m_CurrentSnapshot;
 	protected ref RV_ZoneShape m_LastObservedSource;
 	protected int m_iLastSourceSnapshotSerial = -1;
@@ -87,41 +90,7 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 			owner.FindComponent(RplComponent)
 		);
 		m_bIsProxy = replication && replication.IsProxy();
-	}
-
-	override void OnGameModeStart()
-	{
-		super.OnGameModeStart();
-
-		if (ShouldAwaitExternalSelection())
-		{
-			return;
-		}
-
-		if (!ResolveWorldAuthoredZone())
-		{
-			CommitUnavailable(RV_EPlayZoneStatus.MISCONFIGURED);
-			return;
-		}
-
-		if (!HasReadySnapshot())
-		{
-			if (m_eStatus != RV_EPlayZoneStatus.MISCONFIGURED)
-				CommitUnavailable(RV_EPlayZoneStatus.MISCONFIGURED);
-
-			Print("RV_PLAY_ZONE event=misconfigured reason=missing_or_invalid_shape", LogLevel.ERROR);
-			return;
-		}
-
-		PrintFormat("RV_PLAY_ZONE event=ready shape=%1 snapshot=%2", m_ZoneShape.GetDebugName(), m_iSnapshotSerial, level: LogLevel.DEBUG);
-	}
-
-	protected bool ShouldAwaitExternalSelection()
-	{
-		if (IsWorldAuthored() || m_ZoneShape || !m_Owner)
-			return false;
-
-		return m_Owner.FindComponent(RV_PlayZoneSelectionComponent) != null;
+		m_bReplicated = replication != null;
 	}
 
 	override void OnDelete(IEntity owner)
@@ -232,7 +201,7 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 		if (!m_bIsProxy)
 		{
 			m_bRuntimeAvailable = false;
-			Replication.BumpMe();
+			BumpReplication();
 		}
 		PrintFormat(
 			"RV_PLAY_ZONE event=presentation_rejected reason=%1 zoneId=%2 snapshot=%3 proxy=%4",
@@ -268,7 +237,7 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 
 		m_iRetainedQueryScopeDepth = 0;
 		m_bRuntimeAvailable = true;
-		Replication.BumpMe();
+		BumpReplication();
 		NotifyRevision();
 		return true;
 	}
@@ -286,7 +255,7 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 			return true;
 
 		m_bRuntimeAvailable = available;
-		Replication.BumpMe();
+		BumpReplication();
 		NotifyRevision();
 		return true;
 	}
@@ -636,6 +605,37 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 		return true;
 	}
 
+	// Publishes the straight wall a path zone moves, at its authored start, with
+	// the wall's own configuration. The path zone's motion moves it from here.
+	bool SelectLinkedWall(notnull RV_CompiledVeilDescriptor wall, string zoneId)
+	{
+		RV_StraightWallPathEntity path = RV_StraightWallPathEntity.Cast(wall.m_MotionEntity);
+		IEntity wallEntity;
+		if (path)
+			wallEntity = path.GetStraightWall();
+		if (!wallEntity || !wallEntity.FindComponent(RV_ZoneConfigurationComponent))
+		{
+			LogZoneSelectionFailure("linked_wall_unavailable", zoneId);
+			return false;
+		}
+		if (m_ActiveVeil == wall && m_sActiveZoneId == zoneId && m_AuthoredZoneEntity == wallEntity)
+			return true;
+		RV_ZoneStraightWall shape = new RV_ZoneStraightWall();
+		wall.ConfigureStraightShape(shape);
+		m_AuthoredZoneEntity = wallEntity;
+		m_ActiveVeil = wall;
+		m_RulesBoundarySnapshot = null;
+		m_sActiveZoneId = zoneId;
+		SetZoneShape(shape);
+		return true;
+	}
+
+	protected void BumpReplication()
+	{
+		if (m_bReplicated)
+			Replication.BumpMe();
+	}
+
 	protected bool IsWorldAuthored()
 	{
 		return !m_sAuthoredZoneId.IsEmpty();
@@ -721,8 +721,10 @@ class RV_PlayZoneComponent : SCR_BaseGameModeComponent
 	// Polls the source once; a rejected non-null source is retried at the same serial.
 	protected void RefreshSnapshot()
 	{
-		// World authoring may still be streaming in, so any query retries it.
-		if (IsWorldAuthored() && !m_ZoneShape && m_eStatus == RV_EPlayZoneStatus.MISCONFIGURED)
+		// The first query selects a manually authored zone. World authoring may
+		// still be streaming in, so a later query retries it.
+		if (IsWorldAuthored() && !m_ZoneShape
+			&& (m_eStatus == RV_EPlayZoneStatus.UNINITIALIZED || m_eStatus == RV_EPlayZoneStatus.MISCONFIGURED))
 		{
 			ResolveWorldAuthoredZone();
 			return;

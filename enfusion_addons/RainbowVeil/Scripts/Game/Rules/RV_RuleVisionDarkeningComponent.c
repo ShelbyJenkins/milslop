@@ -28,6 +28,9 @@ class RV_RuleVisionDarkeningComponent : RV_RuntimeRuleComponent
 	protected float m_fAppliedBlackoutOpacity;
 	protected bool m_bBlackoutCreateFailureLogged;
 	protected int m_iAppliedCameraId = -1;
+	// With a path zone's moving wall the player can be in two zones: the first
+	// to darken the view keeps it until it restores it.
+	protected static RV_RuleVisionDarkeningComponent s_Applying;
 
 	override protected bool ShouldRunOnThisMachine()
 	{
@@ -167,6 +170,8 @@ class RV_RuleVisionDarkeningComponent : RV_RuntimeRuleComponent
 		if (m_iAppliedCameraId >= 0 && m_iAppliedCameraId != cameraId)
 			RestoreVision();
 
+		if (s_Applying && s_Applying != this)
+			return;
 		strength = Math.Clamp(strength, 0, 1);
 		float visualStrength = ResolveVisualStrength(strength, m_fEarlyOpacity, m_fMidpointOpacity, m_fMaximumOpacity);
 		if (visualStrength <= RV_VISION_EFFECT_EPSILON)
@@ -175,6 +180,7 @@ class RV_RuleVisionDarkeningComponent : RV_RuntimeRuleComponent
 		}
 		else
 		{
+			s_Applying = this;
 			m_iAppliedCameraId = cameraId;
 			if (m_bExposureAdjustmentEnabled)
 			{
@@ -203,6 +209,8 @@ class RV_RuleVisionDarkeningComponent : RV_RuntimeRuleComponent
 		ApplyBlackout(0);
 		m_bExposureAdjustmentApplied = false;
 		m_iAppliedCameraId = -1;
+		if (s_Applying == this)
+			s_Applying = null;
 	}
 
 	protected void EnsureBlackoutWidget()

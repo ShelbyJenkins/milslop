@@ -285,8 +285,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		nextGeneration.SnapshotSerial = m_iLastProviderSnapshotSerial;
 		nextGeneration.SourceShape = shape;
 		nextGeneration.EffectsCentre = shape.GetCentre();
-		RV_ZoneStraightWall movingWall = ResolveZoneMovingWall();
-		if (!needsInnerGeometry && !needsOuterGeometry && !movingWall)
+		if (!needsInnerGeometry && !needsOuterGeometry)
 		{
 			CommitCurtainGeneration(nextGeneration);
 			PrintCurtainBuildComplete(nextGeneration);
@@ -322,8 +321,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 				nextGeneration.SnapshotSerial, curtainLayout.TerrainSampleCount, curtainLayout.TerrainCellSizeX,
 				curtainLayout.TerrainCellSizeZ, curtainLayout.InnerPathCornerMaximumY, curtainLayout.InnerPathTerrainMaximumY,
 				curtainLayout.OuterPathCornerMaximumY, curtainLayout.OuterPathTerrainMaximumY, level: LogLevel.DEBUG);
-		if (!RV_CurtainLayoutResolver.ValidatePresentationLayout(shape, configuration, curtainLayout, curtainLayoutFailureReason,
-			movingWall))
+		if (!RV_CurtainLayoutResolver.ValidatePresentationLayout(shape, configuration, curtainLayout, curtainLayoutFailureReason))
 		{
 			LogCurtainBuildFailure(curtainLayoutFailureReason, nextGeneration.SnapshotSerial, false);
 			return;
@@ -552,100 +550,15 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 			return false;
 		}
 
-		if (!BuildZoneMovingWall(generation, job.SpawnWorld))
-		{
-			FailCurtainBuild(generation, "moving_wall_generation");
-			return false;
-		}
-
 		m_BuildJob = null;
 		CommitCurtainGeneration(generation);
 		PrintCurtainBuildComplete(generation);
 		return true;
 	}
 
-	// The active path zone's moving wall where it now stands; null when the zone has none.
-	protected RV_ZoneStraightWall ResolveZoneMovingWall()
-	{
-		if (!m_bCurtainEnabled || !m_PlayZoneProvider)
-			return null;
-		RV_VeilMotionComponent motion = RV_VeilMotionComponent.Cast(
-			m_PlayZoneProvider.GetOwner().FindComponent(RV_VeilMotionComponent));
-		if (!motion)
-			return null;
-		return motion.GetZoneMovingWall();
-	}
-
-	// A path zone's Movement Path moves one more wall, across the zone. It
-	// stands on its own translation root and has no collider.
-	protected bool BuildZoneMovingWall(notnull RV_BoundaryCurtainGeneration generation, BaseWorld world)
-	{
-		RV_ZoneStraightWall wall = ResolveZoneMovingWall();
-		if (!wall)
-			return true;
-		RV_BoundaryCurtainGeneration moving = new RV_BoundaryCurtainGeneration();
-		generation.MovingWall = moving;
-		moving.SourceShape = wall.CreateSnapshot();
-		RV_ZoneConfigurationComponent configuration = RV_BoundaryRuntime.ResolveConfiguration(m_Owner, m_PlayZoneProvider);
-		RV_CurtainLayoutResult layout;
-		string failure;
-		if (!RV_CurtainLayoutResolver.ResolveMovingWall(configuration, moving.SourceShape, world, layout, failure))
-			return false;
-		moving.Layout = layout;
-		array<vector> line = {};
-		wall.GetStraightBoundarySegments(line);
-		moving.StraightOuterStart = line[0];
-		moving.StraightOuterEnd = line[1];
-		ResourceName material = configuration.GetOuterCurtainSettings().m_rMovingWallMaterial;
-		if (System.IsConsoleApp() || material == "")
-			return true;
-		float topY = layout.WallTopY;
-		float bottomY = layout.BottomY;
-		if (!RV_BoundaryCurtainGeometry.BuildWallVertices(line, topY, bottomY, RV_OuterCurtainSettings.ResolveThickness(wall),
-			m_aWallVertexScratch))
-			return false;
-		RV_CurtainWallMeshLayout mesh = new RV_CurtainWallMeshLayout();
-		mesh.Build(m_aWallVertexScratch, line, topY, bottomY);
-		// Both faces draw: the eliminated watch the wall from behind.
-		return BuildWallSurfaces(moving, world, mesh, "moving", material, -1, false, true, true, 0, false);
-	}
-
 	bool CanConfirmShove(IEntity subject, WorldTimestamp at, float age)
 	{
-		return m_WallContact.CanConfirmShove(subject, at, age) || (m_ActiveGeneration && m_ActiveGeneration.MovingWallContact
-			&& m_ActiveGeneration.MovingWallContact.CanConfirmShove(subject, at, age));
-	}
-
-	// No collider keeps up with the moving wall, so it pushes only with soft contact.
-	protected void BindZoneMovingWallContact(notnull RV_BoundaryCurtainGeneration generation, notnull RV_OuterCurtainSettings outer)
-	{
-		if (!generation.MovingWall)
-			return;
-		generation.MovingWallContact = new RV_WallContact();
-		generation.MovingWallContact.Bind(generation.MovingWall, m_Owner, outer,
-			m_bOuterCurtainCollisionEnabled && outer.m_bMovingWallSoftContactEnabled);
-	}
-
-	// The motion component moved the path zone's wall or returned it to its start.
-	void MoveZoneWall(notnull RV_ZoneStraightWall wall)
-	{
-		if (m_bSpawningStopped || !m_ActiveGeneration || !m_ActiveGeneration.MovingWall)
-			return;
-		RV_BoundaryCurtainGeneration moving = m_ActiveGeneration.MovingWall;
-		array<vector> line = {};
-		wall.GetStraightBoundarySegments(line);
-		RV_WallContact contact = m_ActiveGeneration.MovingWallContact;
-		if (contact && contact.Enabled())
-			contact.BeforeMove(m_Owner.GetWorld(), line, moving.Layout.BottomY, moving.Layout.WallTopY,
-				RV_OuterCurtainSettings.ResolveThickness(wall), line[0] - moving.StraightOuterStart, this);
-		moving.StraightOuterStart = line[0];
-		moving.StraightOuterEnd = line[1];
-		if (!moving.WallTranslationRoot || !RV_VeilMotionComponent.ShouldUpdateStraightWallVisuals(m_PlayZoneProvider))
-			return;
-		vector transform[4];
-		moving.WallTranslationRoot.GetWorldTransform(transform);
-		transform[3] = wall.GetCentre();
-		moving.WallTranslationRoot.SetWorldTransform(transform);
+		return m_WallContact.CanConfirmShove(subject, at, age);
 	}
 
 	// A staged generation that will not commit releases what it spawned.
@@ -1822,7 +1735,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 			activity.Register(generation.WallChunks, generation.CollisionTranslationRoot);
 			if (activity.GetSectionCount() > 0) generation.CollisionActivity = activity;
 		}
-		if (!generation.CollisionActivity && !HasSoftContact(generation)) return;
+		if (!generation.CollisionActivity && !m_WallContact.Enabled()) return;
 		RefreshWallCollision();
 		GetGame().GetCallqueue().CallLater(RefreshWallCollision, RV_WallCollisionActivity.REFRESH_MS, true);
 	}
@@ -1839,19 +1752,11 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 			return;
 		if (m_ActiveGeneration.CollisionActivity) m_ActiveGeneration.CollisionActivity.Refresh();
 		m_WallContact.Refresh();
-		if (m_ActiveGeneration.MovingWallContact) m_ActiveGeneration.MovingWallContact.Refresh();
 	}
 
 	override void EOnFixedFrame(IEntity owner, float timeSlice)
 	{
 		m_WallContact.Step(timeSlice);
-		if (m_ActiveGeneration && m_ActiveGeneration.MovingWallContact)
-			m_ActiveGeneration.MovingWallContact.Step(timeSlice);
-	}
-
-	protected bool HasSoftContact(notnull RV_BoundaryCurtainGeneration generation)
-	{
-		return m_WallContact.Enabled() || (generation.MovingWallContact && generation.MovingWallContact.Enabled());
 	}
 
 	protected void RefreshProbeBoundsDebug(RV_BoundaryCurtainGeneration generation)
@@ -1885,9 +1790,8 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		RV_OuterCurtainSettings outer = configuration.GetOuterCurtainSettings();
 		m_WallContact.Bind(generation, m_Owner, outer,
 			m_bCurtainEnabled && m_bOuterCurtainCollisionEnabled && outer.m_bSoftContactEnabled);
-		BindZoneMovingWallContact(generation, outer);
 		StartWallCollisionActivity(generation);
-		if (HasSoftContact(generation))
+		if (m_WallContact.Enabled())
 		{
 			SetEventMask(m_Owner, EntityEvent.FIXEDFRAME);
 			m_Owner.SetFlags(EntityFlags.ACTIVE);
@@ -1904,9 +1808,6 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 	{
 		if (generation == m_ActiveGeneration)
 			m_WallContact.Release();
-		if (generation.MovingWallContact)
-			generation.MovingWallContact.Release();
-		generation.MovingWallContact = null;
 		// PhysicsBlock is a native pointer requiring explicit removal before
 		// either wall host deletion or world teardown.
 		foreach (IEntity vehicle, RV_StraightWallWreckCollisionResources resources : generation.WreckCollisions)
@@ -1948,8 +1849,6 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		if (!generation)
 			return;
 
-		DestroyCurtainGeneration(generation.MovingWall);
-		generation.MovingWall = null;
 		ReleaseUnparentedResources(generation);
 
 		if (generation.ShadowCasterTileRoot && !generation.ShadowCasterTileRoot.IsDeleted())

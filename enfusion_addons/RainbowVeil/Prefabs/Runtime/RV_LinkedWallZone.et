@@ -1,0 +1,8 @@
+// Local host of the play zone for the straight wall a path zone moves.
+// Spawned by RV_RuntimeComponent beside a second copy of its runtime prefab.
+GenericEntity {
+ components {
+  RV_PlayZoneComponent "{4DD04D6BFE304730}" {
+  }
+ }
+}

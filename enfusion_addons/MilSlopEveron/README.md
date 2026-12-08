@@ -221,7 +221,8 @@ gear's rev limiter holds it at 31 mph. Each racer gets one life and wins by
 surviving to the time limit. The HUD shows time and living racers.
 Move or rotate `ThirtyTwoMilesAnHour_Wall` in the arena layer to place the
 rainbow wall independently of the course. Rotate its Movement Path to aim
-travel and drag Finish to set the distance.
+travel and drag Finish to set the distance. Tune the wall on its own Settings
+child.
 One T-Rex per 18 players spawns at `ThirtyTwoMilesAnHour_Pursuer` when the grid opens.
 Move the marker to set the head start. Its 25 m Look Ahead limits shortcuts on village bends.
 It chases exposed racers on the grid and diverts to closer beach guests within

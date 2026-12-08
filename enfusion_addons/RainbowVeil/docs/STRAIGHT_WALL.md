@@ -74,21 +74,21 @@ to 2.75 m/s. Native blocking walls have the lower limit below.
 
 ## Moving wall in a path zone
 
-Place `RV_PathMovingWall.et` beside the path zone and set **Path Zone Id** on
-its Movement Path to the arena's **Zone Id**. The wall has no Zone ID or
-Settings of its own: the arena triggers it and the arena's Settings drive it.
-Move or rotate the wall prefab to place it. Its two anchors and
+Place `RV_MovingStraightWallZone.et` beside the path zone.
+On its Movement Path, set **Path Zone Id** to the arena's
+**Zone Id**. Move or rotate the wall prefab to place it. Its two anchors and
 **Inside Side** set the wall's heading and safe side. Rotate its Movement
 Path to aim travel. Like any straight wall, it extends across the world and
 takes its height from its route or **Extend To Skybox**.
 On a course that doubles back, the wall can sweep a later stretch early.
+The arena triggers the wall and keeps its movement schedule.
 
-The wall has no collider at any speed. With **Outer Curtain Collision** and
-Path Moving Wall > **Soft Contact** on it pushes with the soft-contact field,
-using the Outer Curtain - Contact values; otherwise it does not push. Behind
-it is lethal for anything within the zone's outer wall. Settings > Curtain >
-**Path Moving Wall** also picks its material. Smoke, the ground line, inner
-and extra walls, shadows, probes and occluders stay on the zone's own walls.
+The wall runs as a second zone beside the arena, with every setting on its
+own Settings child; the arena's matchup overrides do not reach it. Its outer
+wall stands at **Outer Bounds** behind its anchors. Startup rejects native
+outer collision, which cannot follow the wall every frame: use **Soft Contact**
+or turn **Outer Curtain Collision** off. A player in both zones' rule bands
+takes each effect from the zone that applied it first.
 
 ## Movement and presentation cost
 

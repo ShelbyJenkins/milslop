@@ -108,6 +108,10 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 	protected bool m_bDirectionTracking;
 	protected ref Resource m_FeedbackResource;
 	protected bool m_bFeedbackResourceFailureLogged;
+	// With a path zone's moving wall a vehicle can be in two zones: the first to
+	// affect it keeps it until it clears it.
+	protected static ref map<IEntity, RV_RuleVehicleEffectsComponent> s_mVehicleOwners =
+		new map<IEntity, RV_RuleVehicleEffectsComponent>();
 	protected ref map<IEntity, ref RV_RuleVehicleEffectsState> m_mVehicleStates =
 		new map<IEntity, ref RV_RuleVehicleEffectsState>();
 
@@ -371,6 +375,10 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 	protected void UpdateVehicle(IEntity vehicle, float linear, float outsideDistance, float percentage,
 		int snapshotSerial)
 	{
+		RV_RuleVehicleEffectsComponent owner = s_mVehicleOwners.Get(vehicle);
+		if (owner && owner != this)
+			return;
+		s_mVehicleOwners.Set(vehicle, this);
 		float strength = ShapeStrength(linear, m_Settings.m_fVehicleEffectsStrengthExponent);
 		RV_RuleVehicleEffectsState state = m_mVehicleStates.Get(vehicle);
 		bool created = !state;
@@ -797,6 +805,8 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 			return;
 
 		m_mVehicleStates.Remove(vehicle);
+		if (s_mVehicleOwners.Get(vehicle) == this)
+			s_mVehicleOwners.Remove(vehicle);
 		DestroyVehicleFeedback(state);
 		ReleaseDamageContract(state);
 		if (m_bDebugLogging && state.LastLoggedStrength >= 0)

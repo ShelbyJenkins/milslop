@@ -70,11 +70,6 @@ class RV_RuleOuterWallDeathComponent : RV_RuntimeRuleComponent
 			return;
 		}
 		RefreshOuterWallLoop(query);
-		// Behind a path zone's moving wall is beyond the wall too.
-		RV_ZoneStraightWall movingWall;
-		RV_VeilMotionComponent motion = RV_VeilMotionComponent.Cast(m_PlayZone.GetOwner().FindComponent(RV_VeilMotionComponent));
-		if (motion)
-			movingWall = motion.GetZoneMovingWall();
 		if (m_iSweepCursor >= m_aSweep.Count())
 			BeginSweep();
 		RV_BoundaryPositionSample sample = new RV_BoundaryPositionSample();
@@ -85,7 +80,7 @@ class RV_RuleOuterWallDeathComponent : RV_RuntimeRuleComponent
 			bool vehicle = m_aSweepVehicles[m_iSweepCursor];
 			m_iSweepCursor++;
 			if (subject && !subject.IsDeleted())
-				EvaluateSubject(subject, vehicle, query, sample, movingWall);
+				EvaluateSubject(subject, vehicle, query, sample);
 		}
 	}
 
@@ -135,7 +130,7 @@ class RV_RuleOuterWallDeathComponent : RV_RuntimeRuleComponent
 	}
 
 	protected void EvaluateSubject(IEntity subject, bool vehicle, RV_BoundaryQuery query,
-		notnull RV_BoundaryPositionSample sample, RV_ZoneStraightWall movingWall)
+		notnull RV_BoundaryPositionSample sample)
 	{
 		DamageManagerComponent damage = DamageManagerComponent.Cast(subject.FindComponent(DamageManagerComponent));
 		if (!damage)
@@ -165,8 +160,7 @@ class RV_RuleOuterWallDeathComponent : RV_RuntimeRuleComponent
 			beyondWall = sample.GetOutsideDistance() - query.GetOuterBounds();
 			isBeyondWall = beyondWall > 0;
 		}
-		bool behindMovingWall = !isBeyondWall && movingWall && movingWall.SignedDistance(subject.GetOrigin()) > 0;
-		if (!isBeyondWall && !behindMovingWall)
+		if (!isBeyondWall)
 		{
 			m_mWithinWall.Set(subject, true);
 			return;
@@ -176,9 +170,7 @@ class RV_RuleOuterWallDeathComponent : RV_RuntimeRuleComponent
 		if (!m_mWithinWall.Contains(subject))
 			return;
 		// Closed walls need the full boundary distance only for a lethal exit.
-		if (behindMovingWall)
-			beyondWall = movingWall.SignedDistance(subject.GetOrigin());
-		else if (m_OuterWallLoop)
+		if (m_OuterWallLoop)
 		{
 			if (!query.SamplePositionInto(subject.GetOrigin(), sample)) return;
 			beyondWall = sample.GetOutsideDistance() - query.GetOuterBounds();

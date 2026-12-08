@@ -1040,21 +1040,21 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
   }
  }
 }
-RV_ZoneStraightEntity ThirtyTwoMilesAnHour_Wall : "{2A9CAC4FC20109AD}Prefabs/Authoring/RV_PathMovingWall.et" {
+RV_ZoneStraightEntity ThirtyTwoMilesAnHour_Wall : "{0352CDBDDE114F27}Prefabs/Authoring/RV_MovingStraightWallZone.et" {
  coords 3719.076 50.826 6930.507
  angles 0 136.672 0
  Points {
   ShapePoint "{3A9ECF657F13A87B}" {
-   Position -2306.461 -45.938 0.002
+   Position -2306.461 -45.938 25.002
   }
   ShapePoint "{ACA16DCB278C411F}" {
-   Position 2213.595 64.244 -0.001
+   Position 2213.595 64.244 24.999
   }
  }
  {
   RV_StraightWallPathEntity ThirtyTwoMilesAnHour_Path {
    ID "B5F9A03576164EC1"
-   coords -46.433 9.153 0
+   coords -46.433 9.153 25
    m_sPathZoneId "thirty-two-miles-an-hour"
    m_fStartDelaySeconds 30
    {
@@ -1089,6 +1089,51 @@ RV_ZoneStraightEntity ThirtyTwoMilesAnHour_Wall : "{2A9CAC4FC20109AD}Prefabs/Aut
      angles 0 -136.672 0
     }
    }
+  }
+  RV_ZoneSettingsEntity {
+   ID "56063AEFB19F4CF2"
+   components {
+    RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
+     m_fOuterBounds 25
+     m_bInnerCurtainEnabled 0
+     m_bSoftContactEnabled 1
+     m_rOuterCurtainMaterial "{0BDC7455F836B8AC}Materials/RainbowVeil/RV_BoundaryCurtainRainbow.emat"
+     m_aExtraWalls {
+      RV_CurtainExtraWallConfiguration "{6A7562F2E17DDDDB}" {
+       m_bEnabled 0
+      }
+      RV_CurtainExtraWallConfiguration "{6A73744962500732}" {
+       m_bParticleContainmentEnabled 0
+       m_bEnabled 0
+      }
+      RV_CurtainExtraWallConfiguration "{6A7648469352257E}" {
+       m_bParticleContainmentEnabled 0
+       m_bEnabled 0
+      }
+     }
+    }
+    RV_EnvironmentSettingsComponent "{14D36363B80BD227}" {
+     m_bEnvironmentEnabled 0
+     m_bCurtainSmokeEnabled 0
+     m_RainbowSmoke RV_CurtainRainbowSmokeConfiguration "{6B753DDB85084702}" {
+      m_bEnabled 0
+     }
+     m_Flares RV_CurtainFlareConfiguration "{6C1E84F2B7A0D935}" {
+      m_bEnabled 0
+     }
+     m_aRegularSmokes {
+      RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" {
+       m_bEnabled 0
+      }
+      RV_CurtainSmokeGroupConfiguration "{F643FE84CEEF4C5B}" {
+       m_bEnabled 0
+      }
+     }
+     m_bCurtainEnvironmentProbeEnabled 0
+     m_bRoofShadowCasterEnabled 0
+    }
+   }
+   coords -0.003 -0.001 0
   }
  }
 }

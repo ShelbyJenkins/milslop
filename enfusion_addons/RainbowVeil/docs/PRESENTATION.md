@@ -203,7 +203,7 @@ every 100 m; **Offset U** shifts the colours along the wall.
 `RV_RainbowWallSmooth.edds`. With **Tiling V** at 0, **Offset V** is half the
 saturation: 0 is white and 0.5 full colour. **Color** sets brightness and
 **Emissive** makes the colours glow. The material draws both faces, so its wall
-needs no backing. It is the default for a path zone's moving wall.
+needs no backing.
 `tools/New-RainbowWallTextures.py` writes both textures.
 
 Every wall picks its material resource directly. The Inner Curtain picker
