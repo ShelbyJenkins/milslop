@@ -5,9 +5,10 @@ EffectDef {
    ShapeType Box
    ShapeSize 10 3 10
    ConeAngle 360 0 90
-   MaxNum 7
-   BirthRate 0.25
-   Offset 0 3.5 0
+   MaxNum 20
+   BirthRate 0.35
+   BirthRateVel 0.07
+   Offset 0 1.5 0
    LodMin 0
    LodMax 2
    Material "{DBA4D7125E51FA61}Particles/_Materials/Gas/Water_Mist_Big_01.emat"
@@ -15,9 +16,9 @@ EffectDef {
    ScaleX 1
    ScaleY 0.25
    FlipU Random
-   Velocity 0.05
-   VelocityRND 0.05
-   VelAffect 1
+   Velocity 0.025
+   VelocityRND 0.025
+   VelAffect 0.5
    AirResistance 0.05
    AnimFPS 4
    Lifetime 30
