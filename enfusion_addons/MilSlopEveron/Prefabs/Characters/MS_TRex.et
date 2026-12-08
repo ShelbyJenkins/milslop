@@ -58,6 +58,7 @@ Bacon_622120A5448725E3_InfectedCharacterHeavy : "{41C8499276EC2A44}trex/trex.et"
    m_aBiteStains {
     "{537CA1BE871EAF43}Assets/Decals/Blood/Decal_Blood2.emat"
    }
+   m_sFog "{A71DDE24223DB489}Particles/Characters/MS_TRexFog.ptc"
   }
  }
  scale 1

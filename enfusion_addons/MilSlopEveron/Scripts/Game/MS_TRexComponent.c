@@ -78,6 +78,9 @@ class MS_TRexComponent : SCR_MeleeComponent
 	[Attribute("0", UIWidgets.EditBox, "Distance in metres from the spawn point that the guard behavior tree can chase enemies and beach party guests. Zero disables guarding.", "0 inf", category: "T-Rex")]
 	protected float m_fGuardRadius;
 
+	[Attribute("", UIWidgets.ResourceNamePicker, "Fog the T-Rex gives off around itself.", "ptc", category: "T-Rex")]
+	protected ResourceName m_sFog;
+
 	protected CharacterControllerComponent m_Controller;
 	protected Faction m_Faction;
 	protected TNodeId m_LeftHip;
@@ -124,6 +127,18 @@ class MS_TRexComponent : SCR_MeleeComponent
 		m_vLastPosition = owner.GetOrigin();
 		m_vGuardHome = m_vLastPosition;
 		SetEventMask(owner, EntityEvent.FRAME);
+		if (!m_sFog.IsEmpty() && !System.IsConsoleApp())
+		{
+			ParticleEffectEntitySpawnParams fog = new ParticleEffectEntitySpawnParams();
+			fog.TargetWorld = owner.GetWorld();
+			fog.Parent = owner;
+			fog.TransformMode = ETransformMode.LOCAL;
+			// A character's physics velocity leaves out its walking, so read the motion from position changes.
+			fog.UseParentAsVelocitySource = false;
+			fog.UseFrameEvent = true;
+			ParticleEffectEntity.SpawnParticleEffect(m_sFog, fog);
+		}
+
 		if (!Replication.IsServer())
 			return;
 
