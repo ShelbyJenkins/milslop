@@ -285,3 +285,40 @@ modded class MS_RaceModeModule
 		PrintFormat("RACENAV event=grid_done cells=%1 occupied=%2", count, occupied);
 	}
 }
+
+modded class MS_LastSurvivorRaceModeModule
+{
+	override MS_EOperationStatus PollMatch(out MS_MatchResult result, out string failureReason)
+	{
+		MS_EOperationStatus status = super.PollMatch(result, failureReason);
+		float now = GetGame().GetWorld().GetWorldTime();
+		if (now - m_fRaceNavLogAt >= 200)
+		{
+			m_fRaceNavLogAt = now;
+			foreach (int index, MS_Racer racer : m_aRacers)
+			{
+				RaceNavLog(index, racer, now);
+				if (!racer.m_Vehicle || !racer.m_Vehicle.GetPhysics()) continue;
+				vector at = racer.m_Vehicle.GetOrigin();
+				float forward = vector.Dot(racer.m_Vehicle.GetPhysics().GetVelocity(), racer.m_Vehicle.GetTransformAxis(2)) * 3.6;
+				AIPathfindingComponent finder = AIPathfindingComponent.Cast(racer.m_Vehicle.FindComponent(AIPathfindingComponent));
+				vector near;
+				int onMesh = -1;
+				float gap = -1;
+				if (finder)
+				{
+					onMesh = finder.GetClosestPositionOnNavmesh(at, Vector(0.5, 3, 0.5), near);
+					if (finder.GetClosestPositionOnNavmesh(at, Vector(8, 4, 8), near)) gap = vector.DistanceXZ(at, near);
+				}
+				PrintFormat("RACENAV event=fwd t=%1 racer=%2 fwd=%3 onmesh=%4 gap=%5", (now - m_fStartedAt) / 1000, index, forward, onMesh, gap);
+			}
+		}
+		if (status != MS_EOperationStatus.PENDING && !m_bRaceNavDone)
+		{
+			m_bRaceNavDone = true;
+			PrintFormat("RACENAV event=done status=%1", status);
+			GetGame().RequestClose();
+		}
+		return status;
+	}
+}
