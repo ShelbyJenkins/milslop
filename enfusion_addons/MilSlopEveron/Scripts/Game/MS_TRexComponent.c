@@ -63,7 +63,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 	[Attribute("60", UIWidgets.EditBox, "Damage of one stomp to the hull of each vehicle under the foot.", "0 inf", category: "T-Rex")]
 	protected float m_fStompVehicleDamage;
 
-	[Attribute("4", UIWidgets.EditBox, "People this close to a foot that comes down are knocked off their feet, in metres.", "0 inf", category: "T-Rex")]
+	[Attribute("2", UIWidgets.EditBox, "People this close to a foot that comes down are knocked off their feet, in metres.", "0 inf", category: "T-Rex")]
 	protected float m_fKnockdownRadius;
 
 	[Attribute("1", UIWidgets.EditBox, "Seconds a knocked-down person lies limp before they can get up.", "0 inf", category: "T-Rex")]
