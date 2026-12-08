@@ -27,6 +27,12 @@ BehaviorTree {
        Name "Run to destination"
        EditorPos 0 320
        Nodes {
+        AITaskSetPathfindingFilters "Stay out of water" {
+         Name "Stay out of water"
+         EditorPos -480 480
+         NavmeshProject "Soldiers"
+         IgnoreFlags 0x8 0
+        }
         AITaskCharacterSetMovementSpeed "Character Set Movement Speed" {
          Name "Character Set Movement Speed"
          EditorPos -160 480

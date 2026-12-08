@@ -11,6 +11,10 @@ class MS_TRexComponent : SCR_MeleeComponent
 {
 	protected static const float BITE_SEARCH_INTERVAL = 0.1;
 	protected static const float GUARD_SEARCH_INTERVAL_MS = 250;
+	// Spacing of the water checks from a destination in water toward the T-Rex, and how far past the T-Rex
+	// they reach once it has run on into the water.
+	protected static const float SHORE_STEP = 2;
+	protected static const float SHORE_OVERRUN = 20;
 	// The legs and body a vehicle can meet, in the T-Rex's frame.
 	protected static const vector BODY_MIN = "-1 0 -1.5";
 	protected static const vector BODY_MAX = "1 3.9 2.4";
@@ -132,16 +136,18 @@ class MS_TRexComponent : SCR_MeleeComponent
 			SCR_EditableEntityComponent group;
 			editable.EOnEditorPlace(group, null, 0, false);
 		}
-		if (m_fGuardRadius > 0)
+		AIAgent agent = control.GetControlAIAgent();
+		SCR_AIGroup group;
+		if (agent)
+			group = SCR_AIGroup.Cast(agent.GetParentGroup());
+		// The trees follow the group's waypoint themselves. The group's own move order would replace their path
+		// with a straight run at the waypoint, into any wall in between.
+		if (group)
+			group.DeactivateAI();
+		if (m_fGuardRadius > 0 && agent)
 		{
-			AIAgent agent = control.GetControlAIAgent();
-			SCR_AIGroup group;
-			if (agent)
-			{
-				// AI far from every player stops, which would freeze the guard among the guests.
-				agent.SetPermanentLOD(0);
-				group = SCR_AIGroup.Cast(agent.GetParentGroup());
-			}
+			// AI far from every player stops, which would freeze the guard among the guests.
+			agent.SetPermanentLOD(0);
 			if (group)
 				MS_BotActor.RequestNavigation(group, m_vGuardHome);
 		}
@@ -549,6 +555,28 @@ class MS_TRexComponent : SCR_MeleeComponent
 
 	void ClearRaceTarget() { m_RaceTarget = null; }
 
+	// The tree keeps paths off water, and a path to a point in water fails, so such a destination becomes
+	// the first dry ground on the line from it through the T-Rex.
+	vector Ashore(vector destination)
+	{
+		IEntity owner = GetOwner();
+		BaseWorld world = owner.GetWorld();
+		vector back = owner.GetOrigin() - destination;
+		back[1] = 0;
+		float length = back.NormalizeSize() + SHORE_OVERRUN;
+		for (float travelled = 0; travelled < length; travelled += SHORE_STEP)
+		{
+			vector point = destination + back * travelled;
+			point[1] = world.GetSurfaceY(point[0], point[2]);
+			if (ChimeraWorldUtils.TryGetWaterSurfaceSimple(world, point))
+				continue;
+			if (travelled == 0)
+				return destination;
+			return point;
+		}
+		return destination;
+	}
+
 	ChimeraCharacter SelectRaceTarget(ChimeraCharacter racer, float chaseDistance)
 	{
 		m_RaceTarget = racer;
@@ -624,6 +652,7 @@ class MS_TRexComponent : SCR_MeleeComponent
 		}
 		destination = target;
 		destination[1] = world.GetSurfaceY(destination[0], destination[2]);
+		destination = Ashore(destination);
 		return true;
 	}
 
@@ -728,6 +757,14 @@ modded class MS_RacePursuit
 		if (m_TRex)
 			return m_TRex.SelectRaceTarget(ChimeraCharacter.Cast(racer), m_fDirectChaseDistance);
 		return super.SelectTarget(racer);
+	}
+
+	override protected vector GetDestination(MS_RaceTrack track, MS_Racer selected, float nearest)
+	{
+		vector destination = super.GetDestination(track, selected, nearest);
+		if (m_TRex)
+			return m_TRex.Ashore(destination);
+		return destination;
 	}
 
 	override void Stop()

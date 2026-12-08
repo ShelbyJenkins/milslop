@@ -715,7 +715,8 @@ It runs at 32 mph on any slope, because slope locomotion is off. Its
 behavior tree, `Prefabs/Characters/MS_TRex.bt`, runs it straight at its group's
 waypoint without Bacon Zombies' pauses at each point, and runs Bacon Zombies'
 tree when it has no waypoint. Bacon Zombies' licence forbids adapting its
-files, so the tree only references them.
+files, so the tree only references them. Its paths avoid water the navmesh
+marks, so it stops at the shore instead of swimming.
 
 ## Native garbage cleanup
 

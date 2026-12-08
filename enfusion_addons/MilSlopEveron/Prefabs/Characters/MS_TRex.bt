@@ -13,6 +13,12 @@ BehaviorTree {
        Name "Follow waypoint"
        EditorPos -320 320
        Nodes {
+        AITaskSetPathfindingFilters "Stay out of water" {
+         Name "Stay out of water"
+         EditorPos -960 480
+         NavmeshProject "Soldiers"
+         IgnoreFlags 0x8 0
+        }
         Bacon_622120A5448725E3_AITryGetWaypoint "Bacon_622120 A5448725 E3_AI Try Get Waypoint" {
          Name "Bacon_622120 A5448725 E3_AI Try Get Waypoint"
          EditorPos -640 480
