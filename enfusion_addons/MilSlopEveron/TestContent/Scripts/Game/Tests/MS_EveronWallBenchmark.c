@@ -40,10 +40,10 @@ modded class RV_VeilMotionComponent
 		m_fMS_BenchmarkMaxStepMetres = Math.Max(m_fMS_BenchmarkMaxStepMetres, m_fTravelDistance - travelled);
 	}
 
-	override protected void Publish(float travelled)
+	override protected bool Publish(float travelled)
 	{
 		m_iMS_BenchmarkPublications++;
-		super.Publish(travelled);
+		return super.Publish(travelled);
 	}
 
 	void MS_ResetBenchmarkSteps()
