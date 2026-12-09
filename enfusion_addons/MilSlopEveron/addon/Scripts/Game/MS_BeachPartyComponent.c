@@ -26,10 +26,11 @@ class MS_BeachPartyComponent : ScriptComponent
 			Resource resource = Resource.Load("{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf");
 			catalog = OPZO_BodyIdentityCatalog.Cast(BaseContainerTools.CreateInstanceFromContainer(resource.GetResource().ToBaseContainer()));
 		}
-		ReleaseChildren(GetOwner(), catalog);
+		float hue = Math.RandomFloat(0, 360);
+		ReleaseChildren(GetOwner(), catalog, hue);
 	}
 
-	protected void ReleaseChildren(IEntity parent, OPZO_BodyIdentityCatalog catalog)
+	protected void ReleaseChildren(IEntity parent, OPZO_BodyIdentityCatalog catalog, inout float hue)
 	{
 		IEntity child = parent.GetChildren();
 		while (child)
@@ -37,7 +38,7 @@ class MS_BeachPartyComponent : ScriptComponent
 			IEntity next = child.GetSibling();
 			MS_PartyBoatGuestComponent guest = MS_PartyBoatGuestComponent.Cast(child.FindComponent(MS_PartyBoatGuestComponent));
 			if (!guest)
-				ReleaseChildren(child, catalog);
+				ReleaseChildren(child, catalog, hue);
 			if (guest || child.FindComponent(NwkPhysicsMovementComponent))
 			{
 				// Detach contents before their furniture so each body moves independently.
@@ -47,7 +48,7 @@ class MS_BeachPartyComponent : ScriptComponent
 				if (guest)
 				{
 					if (catalog)
-						guest.InitializeBeachGuest(parent, catalog);
+						guest.InitializeBeachGuest(parent, catalog, hue);
 				}
 				// A client copy left simulating keeps its own velocity, so it jitters
 				// against the server's replicated pose and shoves its neighbours.

@@ -17,6 +17,7 @@ class MS_PartyBoatComponent : ScriptComponent
 		Resource resource = Resource.Load("{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf");
 		OPZO_BodyIdentityCatalog catalog = OPZO_BodyIdentityCatalog.Cast(BaseContainerTools.CreateInstanceFromContainer(resource.GetResource().ToBaseContainer()));
 		SwitchOnLights(boat);
+		float hue = Math.RandomFloat(0, 360);
 		IEntity child = boat.GetChildren();
 		while (child)
 		{
@@ -26,7 +27,7 @@ class MS_PartyBoatComponent : ScriptComponent
 			{
 				m_aGuests.Insert(child);
 				boat.RemoveChild(child, true);
-				guest.InitializeGuest(boat, catalog);
+				guest.InitializeGuest(boat, catalog, hue);
 			}
 			else
 			{
@@ -81,6 +82,8 @@ class MS_PartyBoatGuestComponent : ScriptComponent
 	protected static const float SEAT_TURN = 7.6;
 	protected static const float SEAT_TOLERANCE = 0.1;
 	protected static const float SWIMSUIT_SATURATION = 0.85;
+	// Golden-angle steps keep every guest at one party far apart in color.
+	protected static const float SWIMSUIT_HUE_STEP = 137.508;
 	protected bool m_bBeachGuest;
 	protected vector m_vSeat;
 	protected vector m_aSpawnTransform[4];
@@ -93,15 +96,15 @@ class MS_PartyBoatGuestComponent : ScriptComponent
 		owner.GetLocalTransform(m_aSpawnTransform);
 	}
 
-	void InitializeGuest(IEntity boat, OPZO_BodyIdentityCatalog catalog)
+	void InitializeGuest(IEntity boat, OPZO_BodyIdentityCatalog catalog, inout float hue)
 	{
-		if (!RandomizeIdentity(catalog))
+		if (!RandomizeIdentity(catalog, hue))
 			return;
 
 		PlaceOnBoat(boat);
 	}
 
-	protected bool RandomizeIdentity(OPZO_BodyIdentityCatalog catalog)
+	protected bool RandomizeIdentity(OPZO_BodyIdentityCatalog catalog, inout float hue)
 	{
 		array<ref OPZO_BodyIdentityProfile> profiles = {};
 		foreach (OPZO_BodyIdentityProfile profile : catalog.m_aProfiles)
@@ -137,7 +140,8 @@ class MS_PartyBoatGuestComponent : ScriptComponent
 		if (swimsuit && color)
 		{
 			int red, green, blue;
-			TW_RainbowColor.GetRgb255ForHue(Math.RandomFloat(0, 360), SWIMSUIT_SATURATION, 1, red, green, blue);
+			TW_RainbowColor.GetRgb255ForHue(hue, SWIMSUIT_SATURATION, 1, red, green, blue);
+			hue += SWIMSUIT_HUE_STEP;
 			color.SetPackedColor(ARGB(255, red, green, blue));
 		}
 		// Each party loads its own catalog copy, so its guests never share a face.
@@ -174,9 +178,9 @@ class MS_PartyBoatGuestComponent : ScriptComponent
 		PrintFormat("MS_PARTY_BOAT missing seat %1", m_sSeat, level: LogLevel.ERROR);
 	}
 
-	void InitializeBeachGuest(IEntity parent, OPZO_BodyIdentityCatalog catalog)
+	void InitializeBeachGuest(IEntity parent, OPZO_BodyIdentityCatalog catalog, inout float hue)
 	{
-		if (!RandomizeIdentity(catalog))
+		if (!RandomizeIdentity(catalog, hue))
 			return;
 
 		vector parentTransform[4], spawnTransform[4];
