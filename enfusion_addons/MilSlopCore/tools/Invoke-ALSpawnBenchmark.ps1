@@ -208,8 +208,11 @@ if ($ExerciseRespawn) {
   }
 "@
     $childGroup = [regex]::Match($runtime.Text, '(?m)^ \{\r?\n')
-    if (-not $childGroup.Success) { throw 'Expected the runtime child group in the benchmark world.' }
-    $updated = $runtime.Text.Insert($childGroup.Index + $childGroup.Length, $gameModePatch + [char]10)
+    if ($childGroup.Success) {
+        $updated = $runtime.Text.Insert($childGroup.Index + $childGroup.Length, $gameModePatch + [char]10)
+    } else {
+        $updated = $runtime.Text.Insert($runtime.Text.LastIndexOf('}'), " {`n$gameModePatch`n }`n")
+    }
     $layers['default.layer'] = $layers['default.layer'].Remove($runtime.Start, $runtime.Text.Length).Insert($runtime.Start, $updated)
 }
 foreach ($arenaName in $ExcludeDraftArena) {
