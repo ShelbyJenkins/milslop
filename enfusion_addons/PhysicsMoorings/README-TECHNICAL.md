@@ -67,7 +67,7 @@ Its success marker is `PM result=PASS`. See the
 | Workbench field | Draft value |
 | --- | --- |
 | Project name | Physics Moorings |
-| Summary | Elastic mooring cables, tie-off points and boat anchors for physics bodies, for scenario makers and modders (requires PhysicsRope). |
+| Summary | Elastic mooring cables, tie-off points and boat anchors for physics bodies, for scenario makers and modders (requires Physics Rope). |
 | Description | [Workshop description](README.md) |
 | Preview Image | [physics-moorings-workshop-1920x1080.jpg](docs/art/workshop/physics-moorings-workshop-1920x1080.jpg) |
 | Screenshots | None |

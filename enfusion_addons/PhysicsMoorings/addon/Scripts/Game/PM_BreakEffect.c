@@ -34,6 +34,14 @@ class PM_BreakEffect
 	{
 		if (System.IsConsoleApp())
 			return;
+		position = CuePosition(world, position);
+		PlayParticle(position, world);
+		PlaySound(world, position);
+	}
+
+	//! Applies the offset and water clearance to a break position.
+	vector CuePosition(BaseWorld world, vector position)
+	{
 		position += m_vOffset;
 		if (world && m_fWaterClearance > 0)
 		{
@@ -43,8 +51,7 @@ class PM_BreakEffect
 			if (ChimeraWorldUtils.TryGetWaterSurface(world, belowCue, surface, waterType, waterTransform, waterExtents))
 				position[1] = Math.Max(position[1], surface[1] + m_fWaterClearance);
 		}
-		PlayParticle(position, world);
-		PlaySound(world, position);
+		return position;
 	}
 
 	ParticleEffectEntity PlayParticle(vector position, BaseWorld world = null)

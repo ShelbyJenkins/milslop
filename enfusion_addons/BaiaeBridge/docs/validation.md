@@ -19,7 +19,7 @@ bridge layouts and appearance still need observation.
   Hulls settle without persistent drift, self-collision or immediate breaks.
 - Reverse the bridge and repeat, then place it dock to dock and ground to ground:
   either bolt pair must hold a dock or terrain end without positional play.
-  The server log must hold no warning that an end's ramp ends above its surface. With the
+  The server log must hold no warning that an end's ramp ends above or below its surface. With the
   bridge's Show Ramps on and `-logLevel debug`, every terrain end's 30 s movement line must be within 2 mm.
 - Spawn the bridge several metres above the beach. It must fall, seat on its
   bolts and pin, rather than pin where a bolt first touches something.

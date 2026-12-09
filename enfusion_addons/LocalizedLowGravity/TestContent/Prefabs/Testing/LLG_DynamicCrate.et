@@ -4,5 +4,6 @@ GenericEntity : "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et" {
    Mass 12
    Static 0
   }
+  NwkPhysicsMovementComponent "{6C9DB325A14078EF}" {}
  }
 }

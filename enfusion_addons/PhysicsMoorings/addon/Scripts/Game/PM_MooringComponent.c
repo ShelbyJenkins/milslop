@@ -147,6 +147,8 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 	protected float m_fLogTime;
 	protected int m_iDamageSnaps;
 	protected bool m_bAnchored;
+	//! Snaps before and during the anchoring step are the body's starting state and play no effects.
+	protected bool m_bQuietSnaps = true;
 	protected bool m_bMoored;
 	protected bool m_bPlaced;
 	protected bool m_bWarnedUnseated;
@@ -649,6 +651,8 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 		if (timeSlice <= 0)
 			return;
 		InitializeSettings();
+		if (m_bAnchored)
+			m_bQuietSnaps = false;
 
 		// Hull destruction also releases fittings with independently managed health,
 		// including a body which has already stopped simulating.
@@ -2513,9 +2517,12 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 
 		Print(string.Format("PM_MooringComponent: %1 %2 %3 snapped, %4; %5 left", owner.GetName(), state.GetKindName(), index, reason, CountIntactLines()), LogLevel.DEBUG);
 
-		vector mouth = PM_GuidedPull.ModelPointInWorld(owner, state.m_vMouth);
-		QueueSnapEffects(mouth);
-		Rpc(RpcDo_SnapEffects, mouth);
+		if (!m_bQuietSnaps)
+		{
+			vector mouth = PM_GuidedPull.ModelPointInWorld(owner, state.m_vMouth);
+			QueueSnapEffects(mouth);
+			Rpc(RpcDo_SnapEffects, mouth);
+		}
 		if (state.m_Socket)
 		{
 			state.m_vMouth = state.m_Socket.Release(!System.IsConsoleApp());

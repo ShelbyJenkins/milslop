@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/LocalizedLowGravity", description: "Carries bodies in this entity's low-gravity zone straight out from, or in toward, the entity's position.")]
+[ComponentEditorProps(category: "GameScripted/Localized Low Gravity", description: "Carries bodies in this entity's low-gravity zone straight out from, or in toward, the entity's position.")]
 class LLG_LowGravityRadialComponentClass : LLG_LowGravityFlowComponentClass {}
 
 class LLG_LowGravityRadialComponent : LLG_LowGravityFlowComponent

@@ -86,10 +86,13 @@ class RL_RopeLadderEntity : PolylineShapeEntity
 		if (GetGame().InPlayMode())
 			ClearFlags(EntityFlags.NO_LINK, false);
 		int stretches = m_aBends.Count() - 1;
+		// The editor leaves an instance the spare ladders its prefab gave it, after the ones it uses.
+		if (stretches > 0 && m_aLadders.Count() > stretches)
+			m_aLadders.Resize(stretches);
 		if (m_aLadders.Count() == stretches && stretches > 1)
 			s_aBent.Insert(this);
 		else if (m_aLadders.Count() != stretches && GetGame().InPlayMode())
-			Print("RL_RopeLadderEntity: " + GetName() + " has " + stretches + " stretches but " + m_aLadders.Count() + " ladders stored; save its world or prefab from the World Editor", LogLevel.ERROR);
+			Print("RL_RopeLadderEntity: " + GetName() + " has " + stretches + " stretches but " + m_aLadders.Count() + " ladders stored; edit it in the World Editor to store its climb, then save", LogLevel.ERROR);
 	}
 
 	//! The bent ladder this engine ladder belongs to, and which stretch of it.
@@ -272,14 +275,32 @@ class RL_RopeLadderEntity : PolylineShapeEntity
 	//! Stores the stretches and prompts that the ladder's saved polyline gives.
 	static void StoreClimb(WorldEditorAPI api, IEntitySource src)
 	{
+		BaseContainer prefab = src.GetAncestor();
+		BaseContainerList prefabPoints;
+		if (prefab)
+			prefabPoints = prefab.GetObjectArray("Points");
 		array<vector> points = {};
 		BaseContainerList saved = src.GetObjectArray("Points");
+		int inherited;
+		bool reordered;
 		for (int index; saved && index < saved.Count(); index++)
 		{
+			BaseContainer point = saved.Get(index);
 			vector position;
-			saved.Get(index).Get("Position", position);
+			point.Get("Position", position);
 			points.Insert(position);
+			// An inherited point the instance leaves alone is the prefab's own container; one it moves has an ancestor.
+			bool own = !point.GetAncestor();
+			for (int other; own && prefabPoints && other < prefabPoints.Count(); other++)
+				own = prefabPoints.Get(other) != point;
+			if (!own)
+			{
+				reordered = reordered || inherited < index;
+				inherited++;
+			}
 		}
+		if (reordered || (prefabPoints && inherited < prefabPoints.Count()))
+			Print("RL_RopeLadderEntity: " + src.GetName() + " will not load as drawn: loading puts the points it inherits from its prefab first and restores deleted ones; move those points instead, and add new points after them", LogLevel.WARNING);
 		array<float> ends = {};
 		array<int> bends = {};
 		int steps = MeasureClimb(points, ends, bends);
@@ -334,7 +355,7 @@ class RL_RopeLadderEntity : PolylineShapeEntity
 		}
 		for (int extra = ladders.Count() - 1; extra >= 0 && ladders.Count() > tops.Count(); extra--)
 		{
-			// An instance keeps the ladder its prefab gave it.
+			// An instance keeps the ladders its prefab gave it; the game leaves the spares unused.
 			if (ladders[extra].GetAncestor())
 				continue;
 			api.DeleteComponent(src, ladders[extra]);

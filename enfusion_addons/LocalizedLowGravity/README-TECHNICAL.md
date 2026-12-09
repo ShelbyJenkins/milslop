@@ -49,7 +49,7 @@ hangs at its last position until cleanup.
 
 ## Workbench
 
-Add `LocalizedLowGravity.gproj` in Workbench or use the Mil Slop project launcher.
+Add `addon/LocalizedLowGravity.gproj` in Workbench or use the Mil Slop project launcher.
 The [diagnostic worlds](TestContent/README.md) and [rope sandbox](RopeTest/README.md)
 live in separate projects. See [gravity field validation](docs/validation.md).
 
@@ -58,11 +58,14 @@ live in separate projects. See [gravity field validation](docs/validation.md).
 | Workbench field | Draft value |
 | --- | --- |
 | Project name | Localized Low Gravity |
+| Preview Image | [localized-low-gravity-cover.jpg](docs/art/workshop/localized-low-gravity-cover.jpg) |
+| Screenshots | None |
+| Contributors | None |
 | Summary | Local gravity and current zones for scenarios, with lift fields and gravity-only spheres. |
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |
 | Tags | gravity physics scenario environment workbench |
-| Visibility | Public |
+| Visibility | Unlisted |
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with sphere and polygon lift zones, current presets, and gravity-only spheres. |

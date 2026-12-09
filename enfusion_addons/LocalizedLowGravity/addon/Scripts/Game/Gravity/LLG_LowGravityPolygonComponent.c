@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/LocalizedLowGravity", description: "Low-gravity liftoff prism drawn with the Vector Tool (V). Blend extends outside the outline.")]
+[ComponentEditorProps(category: "GameScripted/Localized Low Gravity", description: "Low-gravity liftoff prism drawn with the Vector Tool (V). Blend extends outside the outline.")]
 class LLG_LowGravityPolygonComponentClass : LLG_LowGravityZoneComponentClass {}
 
 class LLG_LowGravityPolygonComponent : LLG_LowGravityZoneComponent

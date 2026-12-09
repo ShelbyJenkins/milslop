@@ -92,9 +92,11 @@ The M151 shows how labels follow a vehicle.
 | Project name | Surface Text |
 | Summary | Paint custom signs, graffiti, race markings, and vehicle labels in Workbench with flat or projected text. |
 | Description | [Workshop description](README.md) |
+| Preview Image | [surface-text-bridge.jpg](docs/art/workshop/surface-text-bridge.jpg) |
+| Screenshots | [docs/art/workshop/screenshots/](docs/art/workshop/screenshots/) |
 | Category | Miscellaneous |
 | Tags | `text decals signage graffiti racing` |
-| Visibility | Public |
+| Visibility | Unlisted |
 | Version | `1.0.0` |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with flat and projected lettering, adjustable paint effects, vehicle-mounted labels, and a reusable finish stripe. |

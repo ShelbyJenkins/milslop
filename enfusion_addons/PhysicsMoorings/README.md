@@ -4,7 +4,7 @@ Physics Moorings is a dependency for scenarios and add-ons, with no Game Master 
 
 MOORING LINES
 - Elastic, tension-only cables hold a boat, floating dock or any other physics body to the terrain, a pier or another moving body. Moving ends pull both bodies.
-- The server decides every break, and a boat's owner can predict its cable forces. Each client draws its own cables with PhysicsRope.
+- The server decides every break, and a boat's owner can predict its cable forces. Each client draws its own cables with Physics Rope.
 - A line breaks when it stretches or pulls too hard and falls away. Players who join later see the line already broken.
 
 TIE OFF AND UNTIE
@@ -29,9 +29,11 @@ LIMITS
 Cables are elastic restraints, not chains. They do not collide and can pass through terrain.
 
 REQUIREMENTS
-Arma Reforger and PhysicsRope (https://reforger.armaplatform.com/workshop/69156B5B321244C9).
+Arma Reforger and Physics Rope (https://reforger.armaplatform.com/workshop/69156B5B321244C9).
 
-The GitHub source link is omitted because the repository is private.
+The source repository is private.
+
+
 
 PadEye_01's galvanized texture uses swatches from Feuerverzinkte Oberfläche by
 TMg (public domain) and Light grey galvanized slightly scuffed dirty seamless
