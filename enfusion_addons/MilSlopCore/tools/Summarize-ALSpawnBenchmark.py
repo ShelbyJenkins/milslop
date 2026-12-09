@@ -151,6 +151,9 @@ def assess_population(server, context, manifest, owner_rows):
         return report, samples
     if not isinstance(capacity, int) or not isinstance(humans, int) or not 0 < humans < capacity <= 128:
         raise ValueError("Invalid full-population capacity or expected human count in manifest.")
+    required.update(e["entry"] for e in server if e["event"] == "playlist_entry"
+                    and int(e["minHumans"]) <= humans <= int(e["maxHumans"]))
+    report["requiredPlaylistEntries"] = sorted(required)
     live_rounds = {p["sequence"]: p for p in context["phases"] if p["phase"] == "LIVE"}
     completed = {p["sequence"] for p in context["phases"] if p["phase"] == "COMPLETE"}
     combat_handoffs = {r["sequence"] for r in owner_rows if r["serverCompleted"] and r["firstUpdateObserved"]
@@ -180,7 +183,7 @@ def assess_population(server, context, manifest, owner_rows):
     if not live_rounds:
         report["issues"].append("No LIVE round was observed.")
     if not required:
-        report["issues"].append("Manifest lacks required playlist coverage.")
+        report["issues"].append("No required playlist entries were identified for this player count.")
     for entry in sorted(required - covered):
         report["issues"].append(f"No completed round with full load and a paired combat handoff for {entry}.")
     if manifest.get("exerciseRespawn") and not any(r["serverCompleted"] and r["firstUpdateObserved"]

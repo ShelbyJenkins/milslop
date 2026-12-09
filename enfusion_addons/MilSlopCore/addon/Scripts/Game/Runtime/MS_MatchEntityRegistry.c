@@ -15,7 +15,7 @@ class MS_MatchEntityRegistry
 	// lets native destruction products inherit the source object's lifetime.
 	protected static ref map<EntityID, MS_MatchEntityRegistry> s_Owners = new map<EntityID, MS_MatchEntityRegistry>();
 	protected int m_iGeneration;
-	protected ref array<RplId> m_aRetiringRoots;
+	protected ref set<RplId> m_RetiringRoots;
 	protected bool m_bClosed;
 	protected bool m_bDisposing;
 	protected ref map<EntityID, int> m_mOccupantRequests = new map<EntityID, int>();
@@ -23,10 +23,10 @@ class MS_MatchEntityRegistry
 	protected ref map<EntityID, ref MS_MatchOwnedEntity> m_mEntries =
 		new map<EntityID, ref MS_MatchOwnedEntity>();
 
-	void MS_MatchEntityRegistry(int generation, array<RplId> retiringRoots = null)
+	void MS_MatchEntityRegistry(int generation, set<RplId> retiringRoots = null)
 	{
 		m_iGeneration = generation;
-		m_aRetiringRoots = retiringRoots;
+		m_RetiringRoots = retiringRoots;
 	}
 
 	bool IsOpen()
@@ -113,7 +113,29 @@ class MS_MatchEntityRegistry
 
 	void Close()
 	{
+		if (m_bClosed) return;
 		m_bClosed = true;
+		if (m_RetiringRoots)
+		{
+			foreach (MS_MatchOwnedEntity entry : m_aEntries)
+				RecordRetiringRoot(entry);
+		}
+	}
+
+	// Mode and player teardown can delete entities before the registry sweeps them.
+	protected void RecordRetiringRoot(MS_MatchOwnedEntity entry)
+	{
+		if (!entry.m_Entity || entry.m_Entity.IsDeleted()) return;
+		RplComponent replication = RplComponent.Cast(entry.m_Entity.FindComponent(RplComponent));
+		if (!replication || !replication.Id().IsValid()) return;
+		entry.m_ReplicationId = replication.Id();
+		RplNode node = replication.GetNode();
+		if (node && node.GetParent())
+		{
+			BaseRplComponent parent = BaseRplComponent.Cast(node.GetParent().GetMainItem());
+			if (parent && Contains(parent.GetEntity())) return;
+		}
+		m_RetiringRoots.Insert(entry.m_ReplicationId);
 	}
 
 	// Complete native compartment exit on the controlling peer while both
@@ -169,6 +191,7 @@ class MS_MatchEntityRegistry
 		// Unsubscribe before deletion can emit inventory callbacks.
 		foreach (MS_MatchOwnedEntity entry : m_aEntries)
 		{
+			if (m_RetiringRoots) RecordRetiringRoot(entry);
 			if (!entry.m_Inventory)
 				continue;
 			entry.m_Inventory.m_OnItemAddedInvoker.Remove(OnInventoryItem);
@@ -180,19 +203,12 @@ class MS_MatchEntityRegistry
 			IEntity entity = m_aEntries[index].m_Entity;
 			if (!entity || entity.IsDeleted())
 				continue;
-			// Replicated children retire with their owned ancestor. Detached items
-			// remain independently owned and still need their own delete request.
+			// DeleteEntityAndChildren follows the physical hierarchy.
 			IEntity parent = entity.GetParent();
 			while (parent && !Contains(parent))
 				parent = parent.GetParent();
 			if (parent)
 				continue;
-			if (m_aRetiringRoots)
-			{
-				RplComponent replication = RplComponent.Cast(entity.FindComponent(RplComponent));
-				if (replication && replication.Id().IsValid() && !m_aRetiringRoots.Contains(replication.Id()))
-					m_aRetiringRoots.Insert(replication.Id());
-			}
 			SCR_EntityHelper.DeleteEntityAndChildren(entity);
 		}
 		ReleaseOwnerIndex();
@@ -258,19 +274,13 @@ class MS_MatchEntityRegistry
 
 	// Keep IDs after native deletion so remote peers must observe the removal
 	// of earlier warmup bodies and their equipment as well as live props.
-	void GetReplicationIds(notnull array<RplId> ids)
+	void IncludeAllReplicationIds()
 	{
-		ids.Clear();
+		if (!m_RetiringRoots) return;
 		foreach (MS_MatchOwnedEntity entry : m_aEntries)
 		{
-			if (entry.m_Entity && !entry.m_Entity.IsDeleted())
-			{
-				RplComponent replication = RplComponent.Cast(entry.m_Entity.FindComponent(RplComponent));
-				if (replication)
-					entry.m_ReplicationId = replication.Id();
-			}
-			if (entry.m_ReplicationId.IsValid() && !ids.Contains(entry.m_ReplicationId))
-				ids.Insert(entry.m_ReplicationId);
+			if (entry.m_ReplicationId.IsValid())
+				m_RetiringRoots.Insert(entry.m_ReplicationId);
 		}
 	}
 

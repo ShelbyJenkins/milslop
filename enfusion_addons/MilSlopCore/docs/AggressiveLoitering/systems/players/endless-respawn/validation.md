@@ -202,13 +202,8 @@ or full human batch behavior; use the zone-batch check for those cases.
 
 ## AL-OBS-SPAWN-FULL-POPULATION — Human handoffs with 120 combatants
 
-Use the timing launcher's `-FullPopulation` preset with one attended client.
-It selects capacity 120 and generates identical temporary worlds for server
-and client. Every authored matchup team gets a bot ratio of 1. The authored team ratios determine
-the split. The human occupies one seat and replacement bots fill the other
-119. The checkout's world and shipping population policy remain unchanged.
-`-Capacity` can select another load, but changing capacity alone retains the
-authored bot policy.
+`-FullPopulation` waits for a player and sets the bot ratio to 1 in the test
+world. The default target is one human and 119 bots. `-Capacity` changes it.
 
 Prepare without starting either process:
 
@@ -226,16 +221,13 @@ complete the playlist under load.
 After the session, run the generated `Summarize-Run.ps1`, passing the actual
 observation in `-ReviewerNote`. The summary must find a LIVE snapshot with
 119 living bots and one living, controlled human together in every started
-combat round. It also requires matching population targets, a paired combat
-handoff, and a completed round for every enabled playlist entry recorded in
-the manifest. With `-ExerciseRespawn`, it requires a paired ordinary combat
-replacement as well. Missing counts, incomplete coverage or server/client script
-errors leave this check incomplete and make the summarizer return nonzero.
+combat round. Each eligible entry in the server's compiled playlist must
+complete with matching targets and a paired combat handoff. `-ExerciseRespawn`
+also requires a paired ordinary respawn. Review the script errors recorded in
+the report alongside the population result.
 
-Read `population.csv` and each round's living-count distribution and proportion
-of full samples. Combat deaths and replacement delays can lower later samples;
-reaching full population once does not mean it was sustained. Snapshots are
-taken at LIVE entry and about once per second while population polling runs.
+`population.csv` records the active mode about once per second during LIVE.
+Each round's distribution shows how often all combatants were alive.
 They count non-dead character entities and exclude missing bodies and corpses.
 Compare server frame windows by phase, client frame intervals and human
 handoff timings with a matching lower-load run. Observe camera and input

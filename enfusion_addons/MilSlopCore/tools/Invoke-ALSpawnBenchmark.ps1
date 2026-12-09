@@ -3,8 +3,8 @@
 Hosts a bounded, attended AL spawn-timing session without Workbench.
 .DESCRIPTION
 Uses the authored MS_Everon playlist and normal population policy at capacity
-30, with accelerated warm-up timing. Explicit LiveSeconds also overrides each
-authored matchup timer in temporary server/client world copies. FullPopulation uses capacity 120
+30, with accelerated warm-up timing. Explicit LiveSeconds sets temporary matchup
+timers and inherits the world climate for authored transitions. FullPopulation uses capacity 120
 and a temporary replacement-only population composition. Writes fresh server/client
 profiles and a manifest outside the checkout. LaunchClient opens the diagnostic
 game client for the reviewer. This is an exploratory baseline, not a release gate.
@@ -90,27 +90,18 @@ function Get-EntityInstanceBlocks([string]$Layer, [string]$ClassName) {
     }
 }
 
-function Set-MatchupTimeLimit([string]$Layer, [int]$Seconds) {
-    $instances = @(Get-EntityInstanceBlocks $Layer 'AL_MatchupEntity')
+function Set-InstanceProperties([string]$Layer, [string]$ClassName, [hashtable]$Properties, [string]$When = '') {
+    $instances = @(Get-EntityInstanceBlocks $Layer $ClassName)
     for ($index = $instances.Count - 1; $index -ge 0; $index--) {
         $instance = $instances[$index]
-        $updated = [regex]::Replace($instance.Text, '(?m)^[ \t]*m_iTimeLimitSeconds[ \t]+[^\r\n]+\r?\n', '')
-        $closingLine = $updated.LastIndexOf([char]10, $updated.LastIndexOf('}')) + 1
-        $indent = $updated.Substring($closingLine, $updated.LastIndexOf('}') - $closingLine) + ' '
-        $updated = $updated.Insert($closingLine, $indent + 'm_iTimeLimitSeconds ' + $Seconds + [char]10)
-        $Layer = $Layer.Remove($instance.Start, $instance.Text.Length).Insert($instance.Start, $updated)
-    }
-    return $Layer
-}
-
-function Set-FullPopulation([string]$Layer) {
-    $instances = @(Get-EntityInstanceBlocks $Layer 'MS_MatchupTeamEntity')
-    for ($index = $instances.Count - 1; $index -ge 0; $index--) {
-        $instance = $instances[$index]
-        $updated = [regex]::Replace($instance.Text, '(?m)^[ \t]*m_fBotRatio[ \t]+[^\r\n]+\r?\n', '')
-        $closingLine = $updated.LastIndexOf([char]10, $updated.LastIndexOf('}')) + 1
-        $indent = $updated.Substring($closingLine, $updated.LastIndexOf('}') - $closingLine) + ' '
-        $updated = $updated.Insert($closingLine, $indent + 'm_fBotRatio 1' + [char]10)
+        if ($When -and $instance.Text -notmatch $When) { continue }
+        $updated = $instance.Text
+        foreach ($name in $Properties.Keys) {
+            $updated = [regex]::Replace($updated, '(?m)^[ \t]*' + $name + '[ \t]+[^\r\n]+\r?\n', '')
+            $closingLine = $updated.LastIndexOf([char]10, $updated.LastIndexOf('}')) + 1
+            $indent = $updated.Substring($closingLine, $updated.LastIndexOf('}') - $closingLine) + ' '
+            $updated = $updated.Insert($closingLine, $indent + $name + ' ' + $Properties[$name] + [char]10)
+        }
         $Layer = $Layer.Remove($instance.Start, $instance.Text.Length).Insert($instance.Start, $updated)
     }
     return $Layer
@@ -169,7 +160,6 @@ if ($LocalTestIdentity) {
 }
 $addons = $addonRoots -join ','
 $world = '$MilSlopEveron:Worlds/MS_Everon.ent'
-$requiredPlaylistEntries = @()
 # Warm-up is authored on the world root, so every benchmark uses a temporary copy.
 $sourceWorld = Join-Path $repoRoot 'milslop\enfusion_addons\MilSlopEveron\addon\Worlds\MS_Everon.ent'
 & (Join-Path $PSScriptRoot 'Prepare-ArenaSnapshotCache.ps1') -WorldPath $sourceWorld -IfMissing
@@ -223,38 +213,24 @@ foreach ($arenaName in $ExcludeDraftArena) {
     $key = $matchingLayers[0]
     $layers[$key] = Remove-DraftArenaBlock $layers[$key] $arenaName
 }
-if ($overrideMatchupTimeLimits) {
-    foreach ($key in @($layers.Keys)) {
-        $layers[$key] = Set-MatchupTimeLimit $layers[$key] $LiveSeconds
-    }
-}
-if ($FullPopulation) {
-    $teamCount = 0
-    foreach ($key in @($layers.Keys)) {
+foreach ($key in @($layers.Keys)) {
+    if ($overrideMatchupTimeLimits) {
         $layer = $layers[$key]
-        $teamCount += @(Get-EntityInstanceBlocks $layer 'MS_MatchupTeamEntity').Count
-        $layer = Set-FullPopulation $layer
-        $arenaBlocks = [regex]::Matches($layer, '(?m)^[ \t]*MS_ArenaEntity(?:Closed|Straight)\b')
-        foreach ($arenaMatch in $arenaBlocks) {
-            $arenaBlock = Get-AuthoredBlock $layer $arenaMatch.Index
-            $zoneId = [regex]::Match($arenaBlock, '\bm_sZoneId\s+"([^"]+)"')
-            $entryBlocks = [regex]::Matches($arenaBlock, '(?m)^[ \t]*AL_MatchupEntity\b')
-            foreach ($entryMatch in $entryBlocks) {
-                $entryBlock = Get-AuthoredBlock $arenaBlock $entryMatch.Index
-                if ($entryBlock -notmatch 'm_eActivation\s+(?:ENABLED|1)\b') { continue }
-                $entryId = [regex]::Match($entryBlock, '\bm_sMatchupId\s+"([^"]+)"')
-                if ($entryId.Success) { $resolvedId = $entryId.Groups[1].Value }
-                else {
-                    if (-not $zoneId.Success) { throw 'Enabled fixture matchup needs an explicit ID or a zone ID.' }
-                    $resolvedId = $zoneId.Groups[1].Value + '-timed-team-deathmatch'
-                }
-                $requiredPlaylistEntries += $resolvedId
-            }
+        $layer = $layer -replace '(?m)^([ \t]*m_eWeatherOverride[ \t]+)(?:RANDOM_TRANSITIONS|TRANSITIONS|5|6)\b', '${1}INHERIT'
+        $layer = Set-InstanceProperties $layer 'm_Sea MS_MatchSeaSpec' @{ m_eBehavior = 0 } '(?m)^[ \t]*m_eBehavior[ \t]+(?:"Authored transitions"|3)[ \t]*\r?$'
+        $layer = Set-InstanceProperties $layer 'm_Evacuation MS_SurvivorEvacuationSettings' @{ m_bEnabled = 0 } '(?m)^[ \t]*m_bEnabled[ \t]+1[ \t]*\r?$'
+        $classes = [regex]::Matches($layer, '(?m)^[ \t]*(?:\$grp[ \t]+)?((?:AL_|MS_)\w*MatchupEntity)\b') |
+            ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
+        foreach ($class in $classes) {
+            $properties = @{ m_iTimeLimitSeconds = $LiveSeconds }
+            if ($class -eq 'MS_SurvivorMatchupEntity') { $properties.m_bFinishWithWall = 0 }
+            $layer = Set-InstanceProperties $layer $class $properties
         }
         $layers[$key] = $layer
     }
-    if (-not $teamCount) { throw 'No authored matchup teams found for the population override.' }
-    if (-not $requiredPlaylistEntries.Count) { throw 'No enabled playlist entries found for full-population coverage.' }
+    if ($FullPopulation) {
+        $layers[$key] = Set-InstanceProperties $layers[$key] 'MS_MatchupTeamEntity' @{ m_fBotRatio = 1 }
+    }
 }
 # Preserve layer boundaries and prefab hierarchy. Population and matchup
 # timer changes exist only in these matching server/client validation copies.
@@ -280,6 +256,7 @@ $configAlias = '$profile:AggressiveLoitering/spawn-benchmark.json'
 # Disabling the backend on a diagnostic connection can leave the UUID null.
 $serverArgs = '-gproj "{0}" -server "{1}" -addonsDir "{2}" -profile "{3}" -logsDir "{4}" -logLevel debug -maxFPS {5} -noThrow -disableCrashReport -msMaxPlayersOverride {7} -alRuntimeConfig "{6}" -vdepSpawnPerf -vdepPlayerSpawn -alSpawnBenchmark' -f $project, $world, $addons, $serverProfile, $serverLogs, $MaxFps, $configAlias, $Capacity
 $clientArgs = '-client 127.0.0.1 -addons {4} -addonsDir "{0}" -profile "{1}" -logsDir "{2}" -logLevel debug -maxFPS {3} -noThrow -disableCrashReport -alSpawnBenchmark -forceUpdate -noSplash' -f $addons, $clientProfile, $clientLogs, $MaxFps, $addonGuid
+if ($FullPopulation) { $serverArgs += ' -alSpawnBenchmarkFullPopulation' }
 if ($LocalTestIdentity) {
     $serverArgs += ' -noBackend -alSpawnBenchmarkLocalIdentity'
     $clientArgs += ' -noBackend -alSpawnBenchmarkLocalIdentity'
@@ -307,7 +284,6 @@ $manifest = [ordered]@{
     capacity = $Capacity; maxFps = $MaxFps; attendanceConfirmed = $false
     fullPopulation = $FullPopulation.IsPresent
     expectedConnectedHumans = $(if ($FullPopulation) { 1 } else { $null })
-    requiredPlaylistEntries = $requiredPlaylistEntries
     populationPolicy = $(if ($FullPopulation) { 'replacement-only; vacant human seats filled to derived team hard limits' } else { 'authored' })
     exerciseRespawn = $ExerciseRespawn.IsPresent
     excludedDraftArenas = $ExcludeDraftArena

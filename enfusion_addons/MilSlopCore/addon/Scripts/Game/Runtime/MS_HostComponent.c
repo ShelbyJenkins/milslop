@@ -3,6 +3,7 @@
 
 enum MS_ERetirementScope
 {
+	NONE,
 	WARMUP,
 	MATCH
 }
@@ -48,103 +49,95 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 	// Null in every ordinary process; see MS_PlayerTransitionValidator.
 	protected ref MS_PlayerTransitionValidator m_TransitionValidator;
 
-	// Retain a deletion receipt on the always-replicated game mode. Connected
-	// peers acknowledge its revision through their own player controller; JIP
-	// peers receive the same receipt and cannot resurrect static originals.
+	// Remote controllers acknowledge through their owned RPC. Later joins
+	// receive the current world state without extending the original wait.
 	[RplProp()]
 	protected ref array<RplId> m_aRetiringIds = {};
 	[RplProp()]
 	protected int m_iRetiringGeneration;
 	[RplProp()]
 	protected MS_ERetirementScope m_eRetirementScope;
-	[RplProp()]
-	protected bool m_bAuthorityDisposed;
 	[RplProp(onRplName: "OnRetirementReplicated")]
 	protected int m_iRetirementRevision;
 	protected int m_iLocalAckRevision = -1;
-	// Null until retirement begins; an empty snapshot is still final. Later
-	// connections receive the receipt without joining this match's barrier.
-	protected ref map<int, SCR_PlayerController> m_mRetirementParticipants;
-	protected ref map<int, SCR_PlayerController> m_mRetirementAcknowledgements = new map<int, SCR_PlayerController>();
+	protected ref map<int, SCR_PlayerController> m_mPendingRetirement;
 
-	void ResetRetirement(int generation)
+	protected void ClearRetirement()
 	{
-		if (m_bIsProxy)
-			return;
+		m_mPendingRetirement = null;
+		if (m_eRetirementScope == MS_ERetirementScope.NONE) return;
+		m_eRetirementScope = MS_ERetirementScope.NONE;
 		m_aRetiringIds.Clear();
-		m_iRetiringGeneration = generation;
-		m_eRetirementScope = MS_ERetirementScope.WARMUP;
-		m_bAuthorityDisposed = false;
-		m_mRetirementParticipants = null;
-		m_mRetirementAcknowledgements.Clear();
 		m_iRetirementRevision++;
 		Replication.BumpMe();
 	}
 
-	void BeginRetirement(MS_ERetirementScope scope, int generation, array<RplId> ids)
+	void CaptureRetirementPeers()
 	{
-		if (m_bIsProxy || !GetGame() || !GetGame().GetPlayerManager())
-			return;
-		if (generation != m_iRetiringGeneration || scope != m_eRetirementScope)
-			m_mRetirementParticipants = null;
-		m_iRetiringGeneration = generation;
-		m_eRetirementScope = scope;
-		if (!m_mRetirementParticipants)
-		{
-			m_mRetirementParticipants = new map<int, SCR_PlayerController>();
-			PlayerManager players = GetGame().GetPlayerManager();
-			array<int> playerIds = {};
-			players.GetPlayers(playerIds);
-			foreach (int playerId : playerIds)
-			{
-				SCR_PlayerController controller = SCR_PlayerController.Cast(players.GetPlayerController(playerId));
-				if (controller && controller != GetGame().GetPlayerController())
-					m_mRetirementParticipants.Set(playerId, controller);
-			}
-		}
-		// Disposal refreshes the receipt after player retirement. Preserve the
-		// original participants while invalidating acknowledgements of old data.
-		m_aRetiringIds.Copy(ids);
-		m_bAuthorityDisposed = false;
-		m_mRetirementAcknowledgements.Clear();
-		m_iRetirementRevision++;
-		Replication.BumpMe();
-	}
-
-	bool PollRetirement()
-	{
-		if (m_bIsProxy || !m_mRetirementParticipants || !GetGame() || !GetGame().GetPlayerManager())
-			return false;
-		if (!m_bAuthorityDisposed)
-		{
-			m_bAuthorityDisposed = true;
-			m_iRetirementRevision++;
-			Replication.BumpMe();
-		}
-		if (m_eRetirementScope == MS_ERetirementScope.WARMUP && !PrepareLocalWarmupRetirement())
-			return false;
+		ClearRetirement();
 		PlayerManager players = GetGame().GetPlayerManager();
-		foreach (int playerId, SCR_PlayerController controller : m_mRetirementParticipants)
+		if (!players) return;
+		m_mPendingRetirement = new map<int, SCR_PlayerController>();
+		array<int> playerIds = {};
+		players.GetPlayers(playerIds);
+		foreach (int playerId : playerIds)
 		{
-			if (!controller || !players.IsPlayerConnected(playerId)
-				|| players.GetPlayerController(playerId) != controller)
-				continue;
-			SCR_PlayerController acknowledged;
-			if (!m_mRetirementAcknowledgements.Find(playerId, acknowledged) || acknowledged != controller)
-				return false;
+			SCR_PlayerController controller = SCR_PlayerController.Cast(players.GetPlayerController(playerId));
+			if (controller && controller != GetGame().GetPlayerController())
+				m_mPendingRetirement.Set(playerId, controller);
 		}
+	}
+
+	protected void BeginRetirement(MS_ERetirementScope scope, int generation, set<RplId> ids)
+	{
+		m_eRetirementScope = scope;
+		m_iRetiringGeneration = generation;
+		m_aRetiringIds.Clear();
+		foreach (RplId id : ids)
+			m_aRetiringIds.Insert(id);
+		m_iRetirementRevision++;
+		Replication.BumpMe();
+	}
+
+	bool PollRetirement(MS_ERetirementScope scope, int generation, set<RplId> ids, bool deadlineReached = false)
+	{
+		PlayerManager players = GetGame().GetPlayerManager();
+		if (!players)
+		{
+			if (!deadlineReached) return false;
+			PrintFormat("MS_MATCH_CLEANUP event=peer_timeout generation=%1", generation, level: LogLevel.WARNING);
+			ClearRetirement();
+			return true;
+		}
+		if (m_eRetirementScope != scope || m_iRetiringGeneration != generation)
+		{
+			if (scope == MS_ERetirementScope.MATCH || !m_mPendingRetirement) CaptureRetirementPeers();
+			BeginRetirement(scope, generation, ids);
+		}
+		foreach (int playerId, SCR_PlayerController controller : m_mPendingRetirement)
+		{
+			if (!controller || !players.IsPlayerConnected(playerId) || players.GetPlayerController(playerId) != controller)
+				continue;
+			if (!deadlineReached) return false;
+			PrintFormat("MS_MATCH_CLEANUP event=peer_timeout generation=%1", generation, level: LogLevel.WARNING);
+			break;
+		}
+		if (scope == MS_ERetirementScope.WARMUP && !PrepareLocalWarmupRetirement()) return false;
+		ClearRetirement();
 		return true;
 	}
 
 	void AcknowledgeRetirement(SCR_PlayerController controller, int generation, int revision)
 	{
-		if (m_bIsProxy || !controller || !m_bAuthorityDisposed
+		if (m_bIsProxy || !controller || m_eRetirementScope == MS_ERetirementScope.NONE
 			|| generation != m_iRetiringGeneration || revision != m_iRetirementRevision)
 			return;
 		int playerId = controller.GetPlayerId();
-		if (GetGame().GetPlayerManager().GetPlayerController(playerId) != controller)
+		SCR_PlayerController pending;
+		if (!m_mPendingRetirement.Find(playerId, pending) || pending != controller
+			|| GetGame().GetPlayerManager().GetPlayerController(playerId) != controller)
 			return;
-		m_mRetirementAcknowledgements.Set(playerId, controller);
+		m_mPendingRetirement.Remove(playerId);
 		PrintFormat("%1 event=peer_verified generation=%2 playerId=%3 revision=%4", GetRetirementLogTag(), generation, playerId, revision, level: LogLevel.DEBUG);
 	}
 
@@ -171,14 +164,13 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 
 	protected void PollLocalRetirement()
 	{
-		if (!m_bRunning || !m_bIsProxy || !m_bAuthorityDisposed
+		if (!m_bRunning || !m_bIsProxy || m_eRetirementScope == MS_ERetirementScope.NONE
 			|| m_iLocalAckRevision == m_iRetirementRevision)
 			return;
 		bool ready = m_eRetirementScope == MS_ERetirementScope.MATCH || PrepareLocalWarmupRetirement();
 		foreach (RplId id : m_aRetiringIds)
 		{
-			RplComponent replication = RplComponent.Cast(Replication.FindItem(id));
-			if (replication && replication.GetEntity() && !replication.GetEntity().IsDeleted())
+			if (Replication.FindItem(id))
 			{
 				ready = false;
 				break;
@@ -273,6 +265,7 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 			RejectHostConfiguration(rejectionReason);
 			return;
 		}
+		if (MS_SpawnBenchmark.IsEnabled()) MS_SpawnBenchmark.ConfigurePlaylist(playlist, arenas);
 		m_sWorldId = worldId;
 		if (!RestoreHostState(rejectionReason))
 		{
@@ -372,9 +365,7 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 		KickCauseCode cause,
 		int timeout)
 	{
-		if (m_mRetirementParticipants)
-			m_mRetirementParticipants.Remove(playerId);
-		m_mRetirementAcknowledgements.Remove(playerId);
+		if (m_mPendingRetirement) m_mPendingRetirement.Remove(playerId);
 		LogValidationConnectionEvent("disconnected", playerId);
 		super.OnPlayerDisconnected(playerId, cause, timeout);
 	}

@@ -1,5 +1,4 @@
 // Local-session instrumentation. Enable -alSpawnBenchmark on both processes.
-// No RPCs, gameplay state changes, input simulation, or forced scheduling.
 class MS_SpawnBenchmark
 {
 	protected static int s_iEnabled = -1;
@@ -23,6 +22,23 @@ class MS_SpawnBenchmark
 		if (!replication || replication.Id() == RplId.Invalid())
 			return "none";
 		return replication.Id().AsString();
+	}
+
+	static void ConfigurePlaylist(MS_Playlist playlist, MS_ArenaCatalog arenas)
+	{
+		int tick = System.GetTickCount();
+		bool fullPopulation = System.IsCLIParam("alSpawnBenchmarkFullPopulation");
+		for (int i = 0; i < playlist.Count(); i++)
+		{
+			MS_PlaylistEntry entry = playlist.Get(i);
+			if (fullPopulation && entry.m_iMinimumPlayers == 0) entry.m_iMinimumPlayers = 1;
+			MS_ArenaDefinition arena = arenas.FindArena(entry.m_sArenaId);
+			if (!arena) continue;
+			int limit = arena.m_iMaximumPlayers;
+			if (entry.m_iMaximumPlayers > 0) limit = Math.Min(limit, entry.m_iMaximumPlayers);
+			PrintFormat("MS_SPAWN_BENCH event=playlist_entry schema=1 side=server playerId=0 tick=%1 logTick=%1 entry=%2 minHumans=%3 maxHumans=%4",
+				tick, entry.m_sEntryId, Math.Max(arena.m_iMinimumPlayers, entry.m_iMinimumPlayers), limit, level: LogLevel.DEBUG);
+		}
 	}
 
 	static void StartPhase(out int tick, out int allocations)
@@ -111,6 +127,40 @@ class MS_SpawnBenchmark
 	{
 		if (entity && !entity.IsDeleted())
 			LogEntity("proxy_init", 0, entity, -1, -1, observedTick);
+	}
+}
+
+modded class MS_HostComponent
+{
+	protected int m_iBenchmarkPopulationTick;
+
+	override protected void PublishSnapshot()
+	{
+		super.PublishSnapshot();
+		if (!MS_SpawnBenchmark.IsEnabled() || !m_Coordinator || m_Coordinator.GetPhase() != MS_EHostPhase.LIVE
+			|| System.GetTickCount(m_iBenchmarkPopulationTick) < 1000) return;
+		m_iBenchmarkPopulationTick = System.GetTickCount();
+		MS_DeploymentStateComponent state = MS_DeploymentStateComponent.GetInstance();
+		SL_TeamSelectionComponent teams = SL_TeamSelectionComponent.GetInstance();
+		if (!state || !teams || !state.GetBotProvider()) return;
+		int livingBots, livingHumans, assignedHumans;
+		foreach (MS_BotActorBinding bot : state.GetBotProvider().GetManagedBotActorBindings())
+		{
+			if (MS_DisconnectStandIns.IsAlive(bot.m_Actor)) livingBots++;
+		}
+		PlayerManager manager = GetGame().GetPlayerManager();
+		array<int> players = {};
+		manager.GetPlayers(players);
+		foreach (int playerId : players)
+		{
+			if (teams.GetAssignedTeam(playerId) == SL_TeamKey.UNASSIGNED) continue;
+			assignedHumans++;
+			if (MS_DisconnectStandIns.IsAlive(manager.GetPlayerControlledEntity(playerId))) livingHumans++;
+		}
+		string line = string.Format("AL_SPAWN_BENCH event=population schema=1 side=server playerId=0 body=none tick=%1 logTick=%1 sequence=%2 phase=LIVE livingBots=%3 livingHumans=%4 connectedHumans=%5 assignedHumans=%6 desiredBots=%7 totalLiving=%8",
+			m_iBenchmarkPopulationTick, state.GetMatchSequence(), livingBots, livingHumans, players.Count(),
+			assignedHumans, teams.GetDesiredBotSlotCount(), livingBots + livingHumans);
+		PrintFormat("%1", line, level: LogLevel.DEBUG);
 	}
 }
 

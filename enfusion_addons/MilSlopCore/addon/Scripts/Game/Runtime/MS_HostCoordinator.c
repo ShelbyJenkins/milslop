@@ -799,12 +799,8 @@ class MS_HostCoordinator
 
 	protected void FinishWhenPeersRetired(WorldTimestamp now)
 	{
-		if (!m_MatchLifecycle.PollMatchPeerRetirement(m_iGeneration))
-		{
-			if (!m_State.IsTimedOut(now)) return;
-			PrintFormat("MS_MATCH_CLEANUP event=peer_timeout generation=%1", m_iGeneration, level: LogLevel.WARNING);
-		}
-		FinishTeardown(now);
+		if (m_MatchLifecycle.PollMatchPeerRetirement(m_iGeneration, m_State.IsTimedOut(now)))
+			FinishTeardown(now);
 	}
 
 	protected void BlockTeardown(MS_EHostFailure failure, string reason)

@@ -5,19 +5,10 @@ an arena. Arena builders and modes register their runtime spawn results with
 that match. The registry remains the owner when an entity dies, leaves a group,
 drops equipment, or changes parents.
 
-The selected warm-up area's props, staging bodies and equipment use a separate
-registry, `m_WarmupEntities`, with the Warmup logical layer inside the same match.
-Its builder completes before player preparation. Before combat construction,
-Core closes that scope, snapshots the current remote player controllers, and
-releases vehicle occupants and retires players. Core then disposes the content and waits
-for those original connections to acknowledge removal of the deleted objects.
-Every owned entity must be removed before combat construction. Disconnects release
-their requirement; later joins and replacement controllers receive the cleanup
-receipt without extending the barrier. The other registry, `m_Entities`, owns
-the Arena and Actors layers through combat.
-Full teardown disposes both scopes, including interrupted builds.
-See [warm-up content](../../WARM_UP_AREAS.md#rebuilding-warm-up-content) for authoring
-and reconstruction behavior.
+The Warmup layer, staging bodies and equipment belong to `m_WarmupEntities`.
+Before combat construction, Core disposes them and waits for the remote
+controllers present at warm-up closure to confirm removal. The Arena and Actors
+layers belong to `m_Entities`. See [warm-up content](../../WARM_UP_AREAS.md#rebuilding-warm-up-content).
 
 Logical layers organize content without making character movement depend on a
 parent transform. Their Individual Children flag lets Game Master select the
@@ -50,19 +41,13 @@ The root retains its captured members so Adelaide can release its own loadout
 without finding another ship's members by proximity. Ordinary direct spawns
 still need explicit adoption or an ownership-aware producer.
 
-At teardown Core closes admission and spawn requests, and asks the mode to
-stop its producers. Core then releases vehicle occupants on their controlling
-peers and waits for native compartment exit before retiring player bodies.
-Only after retirement succeeds does the host poll mode cleanup, deactivate the
-arena, and dispose both ownership scopes. Warmup releases its own references;
-it does not retire gameplay actors or clear another mode's state.
-
-Before starting the next arena, Core waits for the server to dispose every
-registered entity and for connected clients to confirm the outgoing replicated
-roots have disappeared locally. Children retire with their owned parent.
-Disconnecting releases that client's wait. Once server disposal succeeds,
-the host can advance at the existing teardown deadline if a client has still
-to acknowledge. It logs `MS_MATCH_CLEANUP event=peer_timeout` in that case.
+At match closure Core records owned replication roots before releasing vehicle
+occupants and retiring bodies. It then stops the mode, deactivates the arena,
+and sweeps both registries, including newly detached roots. After server
+disposal, each connected remote controller confirms that the roots have left
+its local replication table. Disconnects release that connection's wait. At
+the teardown deadline the host logs `MS_MATCH_CLEANUP event=peer_timeout` and
+advances if only client acknowledgements remain. Completed receipts expire.
 
 A failed player retirement, failed server disposal, or a deadline reached while
 the host still owns the match stops rotation in TEARDOWN. The host retains the
