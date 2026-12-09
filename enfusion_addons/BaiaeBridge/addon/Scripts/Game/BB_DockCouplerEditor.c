@@ -18,12 +18,13 @@ modded class BB_DockCouplerComponent
 		vector pin = PointInFrame(sourceWorld, pinLocal[3]);
 		vector matePin = Vector(pinLocal[3][0], pinLocal[3][1], m_Solver.GetTargetEndZ());
 		m_aPlacedCandidates.Clear();
-		GetOwner().GetWorld().QueryEntitiesBySphere(PointInFrame(sourceWorld, GetSeamOffset()), PLACED_SEARCH_DISTANCE, AddPlacedCandidate);
+		float searchDistance = Math.Max(PLACED_SEARCH_DISTANCE, m_Solver.GetCaptureDistance());
+		GetOwner().GetWorld().QueryEntitiesBySphere(PointInFrame(sourceWorld, GetSeamOffset()), searchDistance, AddPlacedCandidate);
 
 		IEntity nearest;
-		pinError = PLACED_SEARCH_DISTANCE;
+		pinError = searchDistance;
 		angle = 0;
-		float minimumAxisDot = Math.Cos(PLACED_SEARCH_ANGLE * Math.DEG2RAD);
+		float minimumAxisDot = Math.Cos(Math.Max(PLACED_SEARCH_ANGLE, m_Solver.GetCaptureAngle()) * Math.DEG2RAD);
 		foreach (IEntity candidate : m_aPlacedCandidates)
 		{
 			vector candidateWorld[4];

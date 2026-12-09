@@ -50,6 +50,15 @@ GenericEntity {
   }
   NwkPhysicsMovementComponent "{2D0894CD6A31016B}" {
   }
+  SCR_EditableEntityComponent "{8544D1C62B348747}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Floating Dock Bridge"
+    Description "Shore bridge. Each end bolts to a dock or to the terrain beneath it."
+    m_aAuthoredLabels {
+     ENTITYTYPE_OBJECT CONTENT_MODDED
+    }
+   }
+  }
   RplComponent "{7D2E4B9A1C6F3058}" {
    "Parent Node From Parent Entity" 0
   }

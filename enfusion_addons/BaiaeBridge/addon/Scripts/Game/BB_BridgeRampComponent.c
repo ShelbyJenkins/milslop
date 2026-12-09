@@ -314,6 +314,7 @@ class BB_BridgeRampComponent : ScriptComponent
 		if (surfaces[0] > height)
 			tangent = gentlest;
 		float steepest = Math.Tan(MAXIMUM_SLOPE * Math.DEG2RAD);
+		bool climbTooSteep = tangent < -steepest;
 		tangent = Math.Clamp(tangent, -steepest, steepest);
 
 		foreach (int at, float run : distances)
@@ -321,6 +322,9 @@ class BB_BridgeRampComponent : ScriptComponent
 			if (height - run * tangent <= surfaces[at] + 0.001)
 			{
 				landing = run;
+				float below = surfaces[at] - height + run * tangent;
+				if (climbTooSteep && below > 0.01)
+					return string.Format("would need more than %1 degrees, so its ramp ends %2 m below the surface", MAXIMUM_SLOPE, below);
 				return string.Empty;
 			}
 		}
