@@ -136,7 +136,7 @@ class MS_PartyBoatGuestComponent : ScriptComponent
 			InventoryStorageManagerComponent inventory = InventoryStorageManagerComponent.Cast(GetOwner().FindComponent(InventoryStorageManagerComponent));
 			inventory.TrySpawnPrefabToStorage("{C5CA10467AE443FB}Prefabs/Characters/HeadGear/MS_CowboyHat.et", null, -1, EStoragePurpose.PURPOSE_LOADOUT_PROXY);
 		}
-		TW_WarmupGarmentColorComponent color = TW_WarmupGarmentColorComponent.Cast(GetOwner().FindComponent(TW_WarmupGarmentColorComponent));
+		MS_WarmupGarmentColorComponent color = MS_WarmupGarmentColorComponent.Cast(GetOwner().FindComponent(MS_WarmupGarmentColorComponent));
 		if (swimsuit && color)
 		{
 			int red, green, blue;

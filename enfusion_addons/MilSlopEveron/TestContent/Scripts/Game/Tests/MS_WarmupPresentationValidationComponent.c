@@ -479,11 +479,11 @@ class MS_WarmupPresentationValidationComponent : SCR_BaseGameModeComponent
 					appearanceErrors
 				);
 			IEntity garment = ResolveGarment(body);
-			TW_WarmupGarmentColorComponent colorComponent;
+			MS_WarmupGarmentColorComponent colorComponent;
 			if (garment)
 			{
-				colorComponent = TW_WarmupGarmentColorComponent.Cast(
-					garment.FindComponent(TW_WarmupGarmentColorComponent)
+				colorComponent = MS_WarmupGarmentColorComponent.Cast(
+					garment.FindComponent(MS_WarmupGarmentColorComponent)
 				);
 			}
 

@@ -10,7 +10,7 @@ class TW_MortarSmokeDropComponent : SCR_EffectsModuleComponent
 	protected bool m_bFired;
 	protected ref Instigator m_DamageInstigator;
 
-	[Attribute("1", UIWidgets.Slider, "Native blast, fragmentation and direct-impact damage multiplier. Zero disables damage; one keeps native damage.", "0 1 0.01", category: "Damage")]
+	[Attribute("1", UIWidgets.Slider, "Native blast, fragmentation and direct-impact damage multiplier. Zero spares characters, vehicles and buildings, but trees can still fall and helmets can still be knocked off; one keeps native damage.", "0 1 0.01", category: "Damage")]
 	protected float m_fDamageScale;
 
 	// Call on the server (or in single player). Position is the impact target,

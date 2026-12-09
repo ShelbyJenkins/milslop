@@ -3,7 +3,7 @@ from pathlib import Path
 from colorsys import hsv_to_rgb
 from PIL import Image, ImageDraw
 
-OUTPUT = Path(__file__).resolve().parents[1] / 'addon/UI/Textures/Items'
+OUTPUT = Path(__file__).resolve().parent / 'source/ItemIcons'
 SCALE = 3
 
 def render(key, body, caps, lines, rings=()):

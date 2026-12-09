@@ -34,7 +34,7 @@ class TW_MortarPatternComponent : ScriptComponent
 	[Attribute("1", UIWidgets.Slider, "HSV brightness. Zero is black; one is full brightness.", "0 1 0.01", category: "Color")]
 	protected float m_fBrightness;
 
-	[Attribute("1", UIWidgets.Slider, "Native blast, fragmentation and direct-impact damage multiplier. Zero disables damage; one keeps native damage.", "0 1 0.01", category: "Damage")]
+	[Attribute("1", UIWidgets.Slider, "Native blast, fragmentation and direct-impact damage multiplier. Zero spares characters, vehicles and buildings, but trees can still fall and helmets can still be knocked off; one keeps native damage.", "0 1 0.01", category: "Damage")]
 	protected float m_fDamageScale;
 
 	protected ref array<vector> m_aPath = {};

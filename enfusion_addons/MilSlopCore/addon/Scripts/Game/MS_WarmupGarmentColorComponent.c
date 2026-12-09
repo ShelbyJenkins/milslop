@@ -1,9 +1,9 @@
 [ComponentEditorProps(category: "GameScripted/Mil Slop", description: "Replicates one OPZO-retained identity color onto a warm-up garment material.")]
-class TW_WarmupGarmentColorComponentClass : ScriptComponentClass
+class MS_WarmupGarmentColorComponentClass : ScriptComponentClass
 {
 }
 
-class TW_WarmupGarmentColorComponent : ScriptComponent
+class MS_WarmupGarmentColorComponent : ScriptComponent
 {
 	[Attribute("0", UIWidgets.CheckBox, "Tint only materials referencing m_vFabricColor; preserve lace and buttons.", category: "Warm-up")]
 	protected bool m_bFabricMaterialOnly;

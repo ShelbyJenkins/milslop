@@ -634,8 +634,8 @@ class MS_OPZOIdentityAdapterComponent : MS_BotIdentityConsumerComponent
 		IEntity garment = storage.GetClothFromArea(LoadoutJacketArea);
 		if (!garment)
 			return;
-		TW_WarmupGarmentColorComponent color = TW_WarmupGarmentColorComponent.Cast(
-			garment.FindComponent(TW_WarmupGarmentColorComponent));
+		MS_WarmupGarmentColorComponent color = MS_WarmupGarmentColorComponent.Cast(
+			garment.FindComponent(MS_WarmupGarmentColorComponent));
 		if (color)
 			color.SetPackedColor(packedColor);
 	}
@@ -644,10 +644,10 @@ class MS_OPZOIdentityAdapterComponent : MS_BotIdentityConsumerComponent
 	// the identity color the garment it replaced showed.
 	protected void OnGarmentReplaced(IEntity replaced, IEntity garment)
 	{
-		TW_WarmupGarmentColorComponent from = TW_WarmupGarmentColorComponent.Cast(
-			replaced.FindComponent(TW_WarmupGarmentColorComponent));
-		TW_WarmupGarmentColorComponent to = TW_WarmupGarmentColorComponent.Cast(
-			garment.FindComponent(TW_WarmupGarmentColorComponent));
+		MS_WarmupGarmentColorComponent from = MS_WarmupGarmentColorComponent.Cast(
+			replaced.FindComponent(MS_WarmupGarmentColorComponent));
+		MS_WarmupGarmentColorComponent to = MS_WarmupGarmentColorComponent.Cast(
+			garment.FindComponent(MS_WarmupGarmentColorComponent));
 		int packedColor;
 		if (from && to && from.TryGetPackedColor(packedColor))
 			to.SetPackedColor(packedColor);
@@ -864,9 +864,9 @@ class MS_OPZOIdentityAdapterComponent : MS_BotIdentityConsumerComponent
 			return false;
 		}
 
-		TW_WarmupGarmentColorComponent colorComponent =
-			TW_WarmupGarmentColorComponent.Cast(
-				garmentEntity.FindComponent(TW_WarmupGarmentColorComponent)
+		MS_WarmupGarmentColorComponent colorComponent =
+			MS_WarmupGarmentColorComponent.Cast(
+				garmentEntity.FindComponent(MS_WarmupGarmentColorComponent)
 			);
 		if (!colorComponent)
 		{

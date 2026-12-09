@@ -68,15 +68,6 @@ GameProject {
      }
     }
    }
-   InputManagerSettings InputManagerSettings "{C64D000000000300}" {
-    Default "{C64D000000000001}Configs/System/TW_Input.conf"
-    UiMappings "{0AD37213EFEB0B61}Configs/System/chimeraMapping.conf"
-    HoldDuration 250
-    ClickDuration 250
-    DoubleClickDuration 250
-    RepeatInitialInterval 400
-    RepeatInterval 50
-   }
   }
   GameProjectConfig HEADLESS {
   }

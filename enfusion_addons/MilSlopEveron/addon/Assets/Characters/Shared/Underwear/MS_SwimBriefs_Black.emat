@@ -2,6 +2,6 @@ MatPBRMulti : "{BDFCE9A9BA107000}Assets/Characters/Shared/Underwear/MS_SwimBrief
  Color_2 1 1 1 1
  BCR_2 "{3213F9AE1E642CEC}Assets/Characters/Basebody/Data/Body_African_01_BCR.edds"
  Refs {
-  "Color_1" "TW_WarmupGarmentColorComponent.m_vFabricColor"
+  "Color_1" "MS_WarmupGarmentColorComponent.m_vFabricColor"
  }
 }

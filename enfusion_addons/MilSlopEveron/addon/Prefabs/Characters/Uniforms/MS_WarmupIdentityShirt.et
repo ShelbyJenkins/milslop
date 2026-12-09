@@ -12,7 +12,7 @@ GenericEntity : "{50F8B1F928F93ABD}Prefabs/Characters/Uniforms/Shirt_Turtleneck_
    MaxItemSize 10 10 10
    m_fMaxWeight 5
   }
-  TW_WarmupGarmentColorComponent "{022F4693E1344B3E}" {
+  MS_WarmupGarmentColorComponent "{022F4693E1344B3E}" {
   }
  }
 }

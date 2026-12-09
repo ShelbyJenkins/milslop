@@ -1,6 +1,6 @@
 MatPBRMulti : "{BDFCE9A9BA107000}Assets/Characters/Shared/Underwear/MS_SwimBriefs_White.emat" {
  BCR_2 "{D92593AF56383966}Assets/Characters/Basebody/Data/Body_Asian_01_BCR.edds"
  Refs {
-  "Color_1" "TW_WarmupGarmentColorComponent.m_vFabricColor"
+  "Color_1" "MS_WarmupGarmentColorComponent.m_vFabricColor"
  }
 }

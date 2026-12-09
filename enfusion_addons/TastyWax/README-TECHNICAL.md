@@ -45,8 +45,8 @@ M127A1 and RSP-30 in the backpack. Equip them through the normal inventory.
 ## Runtime smoke API
 
 Use `Prefabs/TW_ChromaticSmokeEmitter.et` as the generic runtime base for a
-standalone smoke source. A consumer must assign its own member master PTCs on
-the component; TastyWax does not provide a default generated smoke palette:
+standalone smoke source. The prefab has no member master PTCs: assign your own,
+or the M18 Main and Far masters, whose generated palettes ship with TastyWax:
 
 ```c
 TW_ChromaticSmokeEmitterComponent smoke =
@@ -180,7 +180,9 @@ direction arrows preview the layout in Workbench.
 
 **Damage > Damage Scale** on the HE line, creeping barrage, smoke line and
 single-shell drop components controls damage: `1` keeps native damage, `0.5`
-halves it, and `0` disables it. The default is `1`. Flight, impact visuals and
+halves it, and `0` spares characters, vehicles and buildings. Trees and power
+lines still take native blast damage, and helmets can still be knocked off.
+The default is `1`. Flight, impact visuals and
 sound retain their normal settings. Each shot captures its scale at launch.
 
 Both expose start hue, signed hue sweep, saturation and brightness; creeping
@@ -195,8 +197,8 @@ pattern for the original M821 visuals; both modes retain the explosion audio fix
 for the native dark cloud and dirt-burst particles.
 
 Enable **Effects > Shell Glow** for a translucent incoming shell glow matching
-the impact color. It is off by default on both HE prefabs and enabled in the test
-world. Edit the shared `Particles/Mortars/TW_MortarShellGlow.ptc` master and run
+the impact color. It is on by default on the creeping barrage, off on the HE line
+and enabled in the test world. Edit the shared `Particles/Mortars/TW_MortarShellGlow.ptc` master and run
 the same static-color generator to refresh its palette.
 
 `Open-World-TW_MortarPatterns.cmd` opens the side-by-side visual test pad.
@@ -235,8 +237,9 @@ modded content enabled, place an item, then pick it up and choose its color.
 All four handheld casings use a faint, albedo-tinted emissive material
 (`EmissiveLV -5`) so their selected color remains visible at night. This is
 material-only; it adds no light entities or time-of-day logic. The four item
-icons have editable SVG sources and can be regenerated with
-`python tools/Generate-TastyWaxItemIcons.py`, then imported by Workbench.
+icons have editable SVG sources in `tools/source/ItemIcons` and can be regenerated
+with `python tools/Generate-TastyWaxItemIcons.py`, then imported into
+`addon/UI/Textures/Items` by Workbench.
 
 Flares retain vanilla effect particles and materials. They add **no smoke
 palettes, PTCs or generated swatches**. See [flares](docs/FLARES.md) for prefabs,
@@ -325,9 +328,11 @@ Follow the shared publishing procedure (`docs/development/publishing.md`).
 | Project name | Tasty Wax |
 | Summary | Smoke grenades and handheld flares in any color you pick, plus colored mortar smoke, HE barrages and flare drops for scenario makers. Hold Freelook and look around to choose a hue, scroll for saturation, and hold Sprint while scrolling for brightness. Adds the Chromatic M18 and RDG-2 smoke grenades and the Chromatic M127A1 and RSP-30 flares. Requires only the base game. |
 | Description | [Workshop description](README.md) |
+| Preview Image | [tasty-wax-cover.jpg](docs/art/workshop/tasty-wax-cover.jpg) |
+| Screenshots | [tasty-wax-m18-smoke-ring.jpg](docs/art/workshop/screenshots/tasty-wax-m18-smoke-ring.jpg) |
 | Category | Miscellaneous |
 | Tags | smoke grenade flare mortar color effects gamemaster scenario |
-| Visibility | Public |
+| Visibility | Unlisted |
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with chromatic smoke grenades and flares, scenario effects, and palette authoring tools. |

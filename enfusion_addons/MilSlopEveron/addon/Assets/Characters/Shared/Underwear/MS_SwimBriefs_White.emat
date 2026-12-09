@@ -10,6 +10,6 @@ MatPBRMulti : "{0FB93B007F4E3A39}Assets/_BaseMaterials/Characters_MatPBRMulti.em
  BCR_2 "{1ADA563AB082C9FC}Assets/Characters/Basebody/Data/Body_BCR.edds"
  Metalness_2 0
  Refs {
-  "Color_1" "TW_WarmupGarmentColorComponent.m_vFabricColor"
+  "Color_1" "MS_WarmupGarmentColorComponent.m_vFabricColor"
  }
 }

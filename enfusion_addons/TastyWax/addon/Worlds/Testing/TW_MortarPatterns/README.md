@@ -29,7 +29,8 @@ and local smoke material variants, ignores the color controls, and shows orange
 preview markers. The explosion audio fix remains active in both modes. The toggle
 is off by default, preserving existing colored patterns.
 
-Both HE prefabs also expose **Effects > Shell Glow**, off by default. It adds one
+Both HE prefabs also expose **Effects > Shell Glow**, on by default for the
+creeping barrage and off for the line. It adds one
 translucent emissive sprite attached to each incoming shell and removes it at
 impact or shell deletion. The glow selects the same catalog color as the flame
 and light; **Use Native Effects** gives it the native flame's orange instead.

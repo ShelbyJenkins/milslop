@@ -1,7 +1,7 @@
 GameEntity {
  ID "5104869D194C6243"
  components {
-  TW_WarmupGarmentColorComponent "{A8546615DD895D38}" {
+  MS_WarmupGarmentColorComponent "{A8546615DD895D38}" {
    m_bFabricMaterialOnly 1
   }
  }
