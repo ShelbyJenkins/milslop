@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0294065E5D1BB5ED}PrefabsEditable/Props/Ramps/E_MS_DuckboardRamp_Unbreakable.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,15 @@
+GenericEntity : "{B0F99C836D392103}Prefabs/Props/Tires/MS_Tire_BTR70_Barricade_Race.et" {
+ ID "B0F99C836D392103"
+ components {
+  SCR_EditableEntityComponent "{CA6B8420F8CC010F}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Tire Barricade (Striped)"
+    m_aAuthoredLabels {
+     ENTITYTYPE_OBJECT THEME_RECREATION SIZE_M CONTENT_MODDED
+    }
+   }
+  }
+  RplComponent "{CBFB55E5E99C13DE}" {
+  }
+ }
+}

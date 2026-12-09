@@ -1,0 +1,15 @@
+GenericEntity : "{E2E3EB6B23894482}Prefabs/Props/Tires/MS_Tire_BTR70_pile.et" {
+ ID "78A7C72F9F7F67D9"
+ components {
+  SCR_EditableEntityComponent "{25B35F00518CD43F}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Tire Stack"
+    m_aAuthoredLabels {
+     ENTITYTYPE_OBJECT THEME_RECREATION SIZE_S CONTENT_MODDED
+    }
+   }
+  }
+  RplComponent "{B8C212D90ACBBB8A}" {
+  }
+ }
+}

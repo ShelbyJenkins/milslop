@@ -7,6 +7,37 @@ class MS_LooseTirePileComponent : ScriptComponent
 	protected MS_TireBarricadePartComponent m_Support;
 	protected vector m_vFrontLow, m_vFrontHigh, m_vBackLow, m_vBackHigh;
 	protected float m_fRadiusSq;
+	protected bool m_bReleased;
+	protected vector m_aPlaced[4];
+
+	//! Moves a part that left the hierarchy as its old parent moved from one frame to the other.
+	static void Carry(IEntity part, vector from[4], vector to[4])
+	{
+		vector transform[4], local[4];
+		float scale = part.GetScale();
+		GetFrame(part, transform);
+		Math3D.MatrixInvMultiply4(from, transform, local);
+		Math3D.MatrixMultiply4(to, local, transform);
+		part.SetWorldTransform(transform);
+		part.SetScale(scale);
+		part.Update();
+		GenericEntity moved = GenericEntity.Cast(part);
+		if (moved)
+			moved.OnTransformReset();
+
+		// Clients receive the part's new place only from an awake body on the server.
+		Physics physics = part.GetPhysics();
+		if (physics && physics.IsDynamic() && !Replication.IsClient())
+			physics.SetActive(ActiveState.ACTIVE);
+	}
+
+	//! The world transform without scale, so it can be inverted.
+	static void GetFrame(IEntity entity, out vector frame[4])
+	{
+		entity.GetWorldTransform(frame);
+		for (int axis = 0; axis < 3; axis++)
+			frame[axis] = frame[axis].Normalized();
+	}
 
 	protected void CaptureTires()
 	{
@@ -121,6 +152,26 @@ class MS_LooseTirePileComponent : ScriptComponent
 			if (tire && tire.GetParent() == owner)
 				owner.RemoveChild(tire, true);
 		}
+		GetFrame(owner, m_aPlaced);
+		m_bReleased = true;
+	}
+
+	//! Game Master moves a pile, or the barricade holding it, by resetting its transform on every machine.
+	override protected void OnTransformResetImpl(TransformResetParams params)
+	{
+		super.OnTransformResetImpl(params);
+		if (!m_bReleased || params.IsCorrection())
+			return;
+
+		IEntity owner = GetOwner();
+		vector placed[4];
+		GetFrame(owner, placed);
+		foreach (IEntity tire : m_aTires)
+		{
+			if (tire && !tire.IsDeleted() && tire.GetParent() != owner)
+				Carry(tire, m_aPlaced, placed);
+		}
+		Math3D.MatrixCopy(placed, m_aPlaced);
 	}
 
 	override void OnDelete(IEntity owner)
