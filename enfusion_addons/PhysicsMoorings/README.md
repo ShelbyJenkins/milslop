@@ -27,7 +27,9 @@ LIMITS
 Cables are elastic restraints, not chains. They do not collide and can pass through terrain.
 
 REQUIREMENTS
-Arma Reforger and PhysicsRope (https://reforger.armaplatform.com/workshop/69156B5B321244C9).
+Arma Reforger and Physics Rope (https://reforger.armaplatform.com/workshop/69156B5B321244C9).
+
+The source repository is private.
 
 
 

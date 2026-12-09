@@ -26,19 +26,27 @@ modded class SCR_CharacterCommandHandlerComponent
 	protected bool m_bRL_Near;
 	protected bool m_bRL_Remote;
 
+	// Handlers that run before HandleLadders, such as swimming, can take every frame between
+	// two climbs. A change of stretch starts the ladder command again and keeps the climb.
+	override void OnCommandActivate(int pCmdId)
+	{
+		if (pCmdId != ECharacterCommandIDs.LADDER)
+			m_bRL_Climbing = false;
+		super.OnCommandActivate(pCmdId);
+	}
+
 	override bool HandleLadders(CharacterInputContext pInputCtx, float pDt, int pCurrentCommandID)
 	{
 		if (pCurrentCommandID != ECharacterCommandIDs.LADDER)
-		{
-			m_bRL_Climbing = false;
 			return HandleLaddersDefault(pInputCtx, pDt, pCurrentCommandID);
-		}
 		if (!m_bRL_Climbing)
 		{
 			m_bRL_Climbing = true;
 			m_bRL_Near = false;
 			m_fRL_Heading = 0;
+			m_fRL_Rest = 0;
 			m_fRL_Settled = 0;
+			m_fRL_Stood = 0;
 			m_RL_Ladder = RL_RopeLadderEntity.FindBent(GetTargetLadder(), m_iRL_Stretch);
 			m_RL_IdleTag = GameAnimationUtils.RegisterAnimationTag("TagLadderIdle");
 			RplComponent rpl = RplComponent.Cast(m_OwnerEntity.FindComponent(RplComponent));

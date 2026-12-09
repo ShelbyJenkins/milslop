@@ -84,6 +84,9 @@ class BB_SupportBoxesComponent : ScriptComponent
 			return;
 
 		ClearEventMask(owner, EntityEvent.FRAME);
+		BB_NavmeshBakeComponent navmesh = BB_NavmeshBakeComponent.Cast(owner.FindComponent(BB_NavmeshBakeComponent));
+		if (navmesh)
+			navmesh.Rebake();
 
 		DamageManagerComponent damageManager = DamageManagerComponent.Cast(owner.FindComponent(DamageManagerComponent));
 		if (damageManager && !damageManager.IsDestroyed())
@@ -109,7 +112,8 @@ class BB_SupportBoxesComponent : ScriptComponent
 			PrintFormat("BB_SupportBoxesComponent: could not register wreck %1 for cleanup", owner, level: LogLevel.WARNING);
 	}
 
-	//! Probe below the body for local water; fall back to the ocean when present.
+	//! Probe at the body, which finds raised rivers and ponds it sank in, then below it for local water;
+	//! fall back to the ocean when present.
 	protected bool SampleWaterHeight(BaseWorld world, vector position, out float height)
 	{
 		vector probe = Vector(position[0], Math.Min(world.GetOceanBaseHeight(), position[1]) - WATER_PROBE_DEPTH, position[2]);
@@ -117,7 +121,8 @@ class BB_SupportBoxesComponent : ScriptComponent
 		EWaterSurfaceType surfaceType;
 		vector waterTransform[4];
 		vector extents;
-		if (ChimeraWorldUtils.TryGetWaterSurface(world, probe, surface, surfaceType, waterTransform, extents))
+		if (ChimeraWorldUtils.TryGetWaterSurface(world, position, surface, surfaceType, waterTransform, extents)
+			|| ChimeraWorldUtils.TryGetWaterSurface(world, probe, surface, surfaceType, waterTransform, extents))
 		{
 			height = surface[1];
 			return true;
