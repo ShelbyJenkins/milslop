@@ -41,10 +41,10 @@ The root retains its captured members so Adelaide can release its own loadout
 without finding another ship's members by proximity. Ordinary direct spawns
 still need explicit adoption or an ownership-aware producer.
 
-At match closure Core records owned replication roots before releasing vehicle
-occupants and retiring bodies. It then stops the mode, deactivates the arena,
-and sweeps both registries, including newly detached roots. After server
-disposal, each connected remote controller confirms that the roots have left
+At match closure Core records owned replication roots and asks the mode to stop
+producing entities. After occupants exit and bodies retire, Core finishes mode
+teardown, deactivates the arena, and disposes both registries, recording any
+newly detached roots. Each connected remote controller confirms that the roots have left
 its local replication table. Disconnects release that connection's wait. At
 the teardown deadline the host logs `MS_MATCH_CLEANUP event=peer_timeout` and
 advances if only client acknowledgements remain. Completed receipts expire.
@@ -92,5 +92,5 @@ The [live validation procedure](validation.md) covers the production AL host.
 The [isolated hierarchy experiment](../../../Tests/ArenaLifecycleTest/README.md)
 provides the physical-versus-logical movement comparison.
 
-The unresolved [native client retirement crash investigation](retirement-crash-investigation.txt)
-records the failure fingerprint, preserved evidence, and next reproduction experiment.
+The [Arma Reforger 1.8.0.13 report](retirement-crash-investigation.txt) records
+an earlier client crash during the Favorite Movie to Islanded rotation.
