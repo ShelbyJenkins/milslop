@@ -64,7 +64,7 @@ class ACS_CessnaAileron : ACS_CessnaWingSection
 		// The flap linkage lowers both ailerons. Full landing droop is estimated at 13 degrees.
 		float droop = m_FlapDrive.GetCurrentFlapAngle() * (13.0 / 40.0);
 		super.SetFlapAngle(deg + droop);
-		m_fLiftDeflection = (0.39 * deg + m_Config.m_fFlapFraction * droop) * Math.DEG2RAD;
+		m_fLiftDeflection = (0.39 * deg + m_Config.m_fFlapFraction * droop) * Math.DEG2RAD * m_fACSEfficiency;
 	}
 
 	protected override float CalculateDragCoefficient(float aoaRad, float cl)
