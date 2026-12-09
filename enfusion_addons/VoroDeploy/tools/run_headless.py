@@ -54,8 +54,8 @@ def main():
         if bench:
             args += ["-logLevel", "debug"]
         try:
-            log = run_world(ADDON / "addon/VoroDeploy.gproj",
-                            f"$VoroDeploy:Worlds/Testing/{name}/{name}.ent",
+            log = run_world(ADDON / "TestContent/VoroDeployTestContent.gproj",
+                            f"$VoroDeployTestContent:Worlds/Testing/{name}/{name}.ent",
                             profile=profile, timeout=3600 if bench else 300,
                             args=[*args, *options.engine_args],
                             decide=lambda text: check(text, SUITES[suite]))

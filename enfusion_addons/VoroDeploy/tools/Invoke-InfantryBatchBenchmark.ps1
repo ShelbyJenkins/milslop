@@ -39,7 +39,7 @@ if (-not (Test-Path -LiteralPath $ServerExe -PathType Leaf)) { throw "Missing se
 if (-not (Test-Path -LiteralPath $GameAddonsDir -PathType Container)) { throw "Missing game addons: $GameAddonsDir" }
 . (Join-Path $repoRoot 'EnfusionMods/tools/Enfusion-Projects.ps1')
 $addons = (@($GameAddonsDir) + @(Get-RepositoryAddonSearchRoots $repoRoot)) -join ','
-$project = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../addon/VoroDeploy.gproj')).ProviderPath
+$project = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../TestContent/VoroDeployTestContent.gproj')).ProviderPath
 if (-not $OutputDirectory) {
     $OutputDirectory = Join-Path $env:TEMP ('vdep-batch-benchmark-' + [Guid]::NewGuid().ToString('N'))
 }
@@ -50,7 +50,7 @@ if ($OutputDirectory -eq $repoRoot -or $OutputDirectory.StartsWith($repoRoot + '
 if (Test-Path -LiteralPath $OutputDirectory) { throw 'Use a new OutputDirectory for each run.' }
 $logsDir = Join-Path $OutputDirectory 'logs'
 New-Item -ItemType Directory -Path $logsDir -Force | Out-Null
-$world = '$VoroDeploy:Worlds/Testing/VDEP_InfantryBatchBenchmark/VDEP_InfantryBatchBenchmark.ent'
+$world = '$VoroDeployTestContent:Worlds/Testing/VDEP_InfantryBatchBenchmark/VDEP_InfantryBatchBenchmark.ent'
 $arguments = '-gproj "{0}" -server "{1}" -addonsDir "{2}" -profile "{3}" -logsDir "{4}" -logLevel debug -maxFPS {5} -noBackend -noThrow -disableCrashReport' -f $project, $world, $addons, $OutputDirectory, $logsDir, $MaxFps
 $arguments += ' -vdepBatchBenchSizes "{0}" -vdepBatchBenchSpacing "{1}" -vdepBatchBenchScenarios "{2}" -vdepBatchBenchBudget {3} -vdepBatchBenchWarmups {4} -vdepBatchBenchSamples {5} -vdepBatchBenchTimeout {6}' -f $BatchSizes, $Spacing, ($Scenarios -join ' '), $Budget, $Warmups, $Samples, $TrialTimeoutSeconds
 $serverProcess = $null

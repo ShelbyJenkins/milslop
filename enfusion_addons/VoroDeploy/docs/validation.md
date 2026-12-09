@@ -13,15 +13,15 @@ batch authoring and placement checks are covered in Mil Slop Core's
 including the standalone VoroDeploy cases.
 
 For a focused playable check of actual infantry bodies, use the
-[infantry batch validation world](../addon/Worlds/Testing/VDEP_InfantryBatchValidation/README.md).
+[infantry batch validation world](../TestContent/Worlds/Testing/VDEP_InfantryBatchValidation/README.md).
 It measures full batches and solo overflow through the normal scheduler,
 retains the bodies for inspection, and reports a bounded pass/fail result.
 
-Use the [infantry batch benchmark](../addon/Worlds/Testing/VDEP_InfantryBatchBenchmark/README.md)
+Use the [infantry batch benchmark](../TestContent/Worlds/Testing/VDEP_InfantryBatchBenchmark/README.md)
 to compare placement and creation cost across equal live workloads, including
 failed attempts, smaller-prefix fallbacks and timeouts.
 
-The [zone balance validation world](../addon/Worlds/Testing/VDEP_ZoneBalanceValidation/README.md)
+The [zone balance validation world](../TestContent/Worlds/Testing/VDEP_ZoneBalanceValidation/README.md)
 spawns real infantry into zones stacked on the floors of two ruins and into an
 open yard, and passes when every zone holds its share on its own floor.
 

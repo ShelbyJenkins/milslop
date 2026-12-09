@@ -9,11 +9,11 @@ The addon depends only on Arma Reforger. RainbowVeil is not a dependency.
 Projects that already own their boundary through another system can connect it
 with a small `VDEP_PlayArea` and `VDEP_SpawnArenaAuthoringSource` adapter.
 
-The [infantry batch validation world](addon/Worlds/Testing/VDEP_InfantryBatchValidation/README.md)
+The [infantry batch validation world](TestContent/Worlds/Testing/VDEP_InfantryBatchValidation/README.md)
 spawns real infantry through the service, checks their batch size, spacing and
 facing, and retains the bodies for an attended review.
 
-The [infantry batch benchmark](addon/Worlds/Testing/VDEP_InfantryBatchBenchmark/README.md)
+The [infantry batch benchmark](TestContent/Worlds/Testing/VDEP_InfantryBatchBenchmark/README.md)
 compares equal infantry workloads across batch sizes, spacing and physical
 constraints, with separate timing, retry and full-batch completion reports.
 
@@ -132,7 +132,7 @@ with saved values down to 0.5 m still load. The stock infantry floor is
 `0.5 + 0.5 + 0.25 = 1.25 m` between centres. Polygon containment, terrain, obstacles,
 occupants, exclusions, and the active play area are checked for every member
 during placement and again before creation. Use the
-[infantry batch validation world](addon/Worlds/Testing/VDEP_InfantryBatchValidation/README.md)
+[infantry batch validation world](TestContent/Worlds/Testing/VDEP_InfantryBatchValidation/README.md)
 to inspect actual formations with the authored settings.
 
 Each region and pad has a round-start usage:
@@ -220,7 +220,7 @@ limits supporting-floor hits; standing clearance is checked separately, and
 exterior ground in the band can still pass. Regions may be stacked, one for
 each floor of a building or deck of a ship: a spot goes to the region whose
 band holds its height, so keep the bands from overlapping. The
-[zone balance validation world](addon/Worlds/Testing/VDEP_ZoneBalanceValidation/README.md)
+[zone balance validation world](TestContent/Worlds/Testing/VDEP_ZoneBalanceValidation/README.md)
 shows stacked floors filling evenly with real infantry.
 Select the region to preview the floor-search volume: cyan above, orange below,
 joined by vertical edges. Drag the range slider to update the bounds live.
@@ -637,9 +637,13 @@ of a controlled body before spawning when it elapses. See the
 
 ## Release gate
 
-From the private repository, `tools/run_headless.py` runs the three validation
-worlds on a headless dedicated server. The other
-[release gate](docs/validation.md#release-gate) checks are manual.
+Build `addon/VoroDeploy.gproj` for the Workshop. The four development worlds
+belong to `TestContent/VoroDeployTestContent.gproj`, which depends on the
+shipping project.
+
+From the VoroDeploy directory in the private repository, `python tools/run_headless.py`
+runs the three validation worlds on a headless dedicated server. The other
+[release checks](docs/validation.md#release-gate) cover integration and wave performance.
 
 ## Workshop listing
 
@@ -653,6 +657,7 @@ worlds on a headless dedicated server. The other
 | Tags | spawning library game-mode workbench |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Version | 1.0.0 |
+| Change notes | Initial release. Game modes can place players, AI, and vehicles inside authored regions or on exact pads, and queue teammates to spawn together. |
 | Visibility | Unlisted |
 | Summary | Place players, AI, and vehicles in authored spawn regions using a server-side library for game modes. |
 | Description | [Workshop description](README.md) |

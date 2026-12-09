@@ -58,14 +58,14 @@ native human materializer and possession handoff require separate measurement.
 
 ## VDEP-OBS-BATCH-BENCHMARK — Comparable live placement workloads
 
-Use the VoroDeploy project with one local observer. The native FFA spawn flow
+Use the VoroDeployTestContent project with one local observer. The native FFA spawn flow
 supplies the observer; a dedicated process can run without one. Keep the same
 host, engine build, graphics/headless mode, frame cap, logging options and
 client count when comparing results. Keep the observer outside the zones and
 leave the characters and obstacles untouched.
 
 1. Open
-   `$VoroDeploy:Worlds/Testing/VDEP_InfantryBatchBenchmark/VDEP_InfantryBatchBenchmark.ent`
+   `$VoroDeployTestContent:Worlds/Testing/VDEP_InfantryBatchBenchmark/VDEP_InfantryBatchBenchmark.ent`
    in World Editor. In a Mil Slop checkout, `Open-World-VDEP_InfantryBatchBenchmark.cmd`
    opens the same world.
 2. Select the game-mode entity. The benchmark component exposes batch sizes,

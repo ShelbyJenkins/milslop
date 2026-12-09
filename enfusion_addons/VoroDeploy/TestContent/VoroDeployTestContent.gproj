@@ -1,0 +1,13 @@
+GameProject {
+ ID "VoroDeployTestContent"
+ GUID "5A2193C126804016"
+ TITLE "VoroDeploy: Test Content"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "7A3E1C9B24D5F806"
+ }
+ Configurations {
+  GameProjectConfig PC {}
+  GameProjectConfig HEADLESS {}
+ }
+}

@@ -12,7 +12,7 @@ For repeated performance measurements and tuning, use the separate
 
 ## VDEP-OBS-INFANTRY-BATCH — Real bodies form inward-facing batches
 
-One local observer, the VoroDeploy project, and the included `MpTest_Basic`
+One local observer, the VoroDeployTestContent project, and the included `MpTest_Basic`
 world are sufficient for this check. The native FFA spawn flow supplies the
 observer. This is an isolated placement test, with no Aggressive Loitering match
 or bot-population controller running.
@@ -22,7 +22,7 @@ to 32 so the authored transaction cases can run. Ordinary worlds default to
 one; that production limit is covered by the geometry validation suite.
 
 1. Open
-   `$VoroDeploy:Worlds/Testing/VDEP_InfantryBatchValidation/VDEP_InfantryBatchValidation.ent`
+   `$VoroDeployTestContent:Worlds/Testing/VDEP_InfantryBatchValidation/VDEP_InfantryBatchValidation.ent`
    in World Editor. In a Mil Slop checkout, `Open-World-VDEP_InfantryBatchValidation.cmd`
    opens the same world.
 2. Use **Play inside viewport** or **Play in fullscreen**. Wait for the observer

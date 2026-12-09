@@ -9,12 +9,12 @@ finds that zone fuller.
 
 ## VDEP-OBS-ZONE-BALANCE — Stacked and open zones fill evenly
 
-One local observer, the VoroDeploy project, and the included `MpTest_Basic`
+One local observer, the VoroDeployTestContent project, and the included `MpTest_Basic`
 world are sufficient. The check takes a few seconds once the observer has
 spawned.
 
 1. Open
-   `$VoroDeploy:Worlds/Testing/VDEP_ZoneBalanceValidation/VDEP_ZoneBalanceValidation.ent`
+   `$VoroDeployTestContent:Worlds/Testing/VDEP_ZoneBalanceValidation/VDEP_ZoneBalanceValidation.ent`
    in World Editor. In a Mil Slop checkout, `Open-World-VDEP_ZoneBalanceValidation.cmd`
    opens the same world.
 2. Use **Play inside viewport** or **Play in fullscreen** and wait for the

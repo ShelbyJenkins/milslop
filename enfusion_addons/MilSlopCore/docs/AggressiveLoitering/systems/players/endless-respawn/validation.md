@@ -47,12 +47,12 @@ controls use the same group.
 
 ## AL-OBS-SPAWN-BATCH-ZONE — Zone settings govern real infantry batches
 
-The standalone [infantry batch validation world](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_addons/VoroDeploy/addon/Worlds/Testing/VDEP_InfantryBatchValidation/README.md)
+The standalone [infantry batch validation world](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_addons/VoroDeploy/TestContent/Worlds/Testing/VDEP_InfantryBatchValidation/README.md)
 provides an automatic placement check and retained bodies for inspection before
 this AL integration check. It exercises the shared service without human
 possession or AL's population lifecycle.
 
-Use the [infantry batch benchmark](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_addons/VoroDeploy/addon/Worlds/Testing/VDEP_InfantryBatchBenchmark/README.md)
+Use the [infantry batch benchmark](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_addons/VoroDeploy/TestContent/Worlds/Testing/VDEP_InfantryBatchBenchmark/README.md)
 to tune placement budgets, batch caps and spacing with repeated equal workloads
 before checking those settings in this attended match.
 
