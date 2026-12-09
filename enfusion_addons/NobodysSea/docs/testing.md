@@ -3,11 +3,11 @@
 Nobody's Sea uses two worlds. Each automated suite spawns its own fixture; Playground
 spawns the standard rig.
 
-- [NS_OceanTest](../Worlds/Testing/NS_OceanTest/NS_OceanTest.ent) is standalone. Use it
+- [NS_OceanTest](../addon/Worlds/Testing/NS_OceanTest/NS_OceanTest.ent) is standalone. Use it
   for sea states, weather coupling, ocean current, floating props, networking, and
   performance. A submerged terrain tile beneath the dock supplies the terrain bounds
   required by native player spawning.
-- [NS_RiverTest](../Worlds/Testing/NS_RiverTest/NS_RiverTest.ent) uses Everon and adds
+- [NS_RiverTest](../addon/Worlds/Testing/NS_RiverTest/NS_RiverTest.ent) uses Everon and adds
   `NS_PlaygroundCreek`, a raised, widened copy of Buhrstone Creek. Use it for river
   current, river swimmer motion, and native inland-water exclusion.
 
@@ -30,8 +30,8 @@ In Workbench Play, **Ctrl+Alt+C** toggles the native debug camera. In a world wi
 terrain it flies freely; terrain worlds keep their terrain-following settings.
 
 In Playground the configurator spawns
-[NS_OceanPlayground](../Prefabs/Testing/Fixtures/NS_OceanPlayground.et) or
-[NS_RiverPlayground](../Prefabs/Testing/Fixtures/NS_RiverPlayground.et); edit them to
+[NS_OceanPlayground](../addon/Prefabs/Testing/Fixtures/NS_OceanPlayground.et) or
+[NS_RiverPlayground](../addon/Prefabs/Testing/Fixtures/NS_RiverPlayground.et); edit them to
 change the standard controller and props, or assign a custom rig through **Playground
 Prefab**. Both enable swimmer current. The ocean rig starts at State 1 with a beach ball
 and the heavy sphere at the dock, with wind-driven current off and 0.8 m/s independent
@@ -40,7 +40,7 @@ current along X. The river rig puts beach balls, the heavy sphere and its
 
 ## Wave HUD
 
-[NS_WaveMeasurementHUD](../Prefabs/Testing/NS_WaveMeasurementHUD.et) sits under
+[NS_WaveMeasurementHUD](../addon/Prefabs/Testing/NS_WaveMeasurementHUD.et) sits under
 `NS_GameMode` in NS_OceanTest and the Everon trial; drag it under the game mode of other
 ocean worlds. It is enabled by default; uncheck **Enabled** on its
 `NS_LiveSeaHeightOverlayComponent` to hide it. It samples 64 fixed probes covering one
@@ -60,14 +60,14 @@ Workbench Play resets the reading. **Log Measurements** writes `samples.csv`,
 
 ## Transition panel
 
-[NS_SeaTransitionPanel](../Prefabs/Testing/NS_SeaTransitionPanel.et), placed in NS_OceanTest,
+[NS_SeaTransitionPanel](../addon/Prefabs/Testing/NS_SeaTransitionPanel.et), placed in NS_OceanTest,
 shows sea transitions, their predicted flashes and each state's **Wave Height**: in Edit
 mode for **Preview Sea Transition**, from the controller prefab's templates, and in Play for
 the world's sea controller. Drag it into other worlds to use it there.
 
 ## Height ruler
 
-[NS_OceanHeightRuler](../Prefabs/Testing/NS_OceanHeightRuler.et) is a translucent -50 to
+[NS_OceanHeightRuler](../addon/Prefabs/Testing/NS_OceanHeightRuler.et) is a translucent -50 to
 +50 m scale at mean sea level, centred on its placed X/Z and running along ocean wind.
 It is placed offshore in NS_OceanTest and the Everon trial. **Length**, **Opacity** and
 **Enabled** are on the entity.

@@ -16,7 +16,7 @@ def write_dds(path, width, height, levels):
     path.write_bytes(b"DDS " + struct.pack("<31I", *header) + b"".join(levels))
 
 
-root = Path(__file__).resolve().parents[1] / "Assets" / "Textures"
+root = Path(__file__).resolve().parents[1] / "addon" / "Assets" / "Textures"
 root.mkdir(parents=True, exist_ok=True)
 
 # One band for each integer saturation percentage. Six linear hue intervals

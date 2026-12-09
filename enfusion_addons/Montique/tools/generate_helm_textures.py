@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 
 
-DATA = Path(__file__).resolve().parents[1] / "Assets/Vehicles/Boats/Montique/Data"
+DATA = Path(__file__).resolve().parents[1] / "addon/Assets/Vehicles/Boats/Montique/Data"
 SIZE = 1024
 
 

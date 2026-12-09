@@ -13,7 +13,7 @@ import random
 from PIL import Image, ImageDraw
 
 
-PROJECT = Path(__file__).resolve().parents[1]
+PROJECT = Path(__file__).resolve().parents[1] / "addon"
 DATA = PROJECT / "Assets/Vehicles/Boats/Montique/Data"
 ARMA_DIALS = Path(__file__).resolve().parent / "source-assets/Converted/Textures/fishboat_clock_ca.png"
 CHART = Path(__file__).resolve().parent / "source-assets/Converted/Textures/Montique_ChartPrint.png"

@@ -2,7 +2,7 @@
 .SYNOPSIS
 Generates smoke palettes using the native Tasty Wax Workbench plugin.
 .EXAMPLE
-./tools/Invoke-TastyWaxPaletteGeneration.ps1 -Master ./Particles/Smoke/Grenades/M18/TW_Smoke_M18_Near.ptc
+./tools/Invoke-TastyWaxPaletteGeneration.ps1 -Master ./addon/Particles/Smoke/Grenades/M18/TW_Smoke_M18_Near.ptc
 #>
 [CmdletBinding(DefaultParameterSetName = 'Master')]
 param(

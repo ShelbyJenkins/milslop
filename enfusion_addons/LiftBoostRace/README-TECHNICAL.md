@@ -80,7 +80,7 @@ are both halved so the same impacts can eject them. **Paint Color** on
 ## Test worlds
 
 `Open-World-LBR_S105Test.cmd` opens the stock and lifted S105 comparison.
-The [Sirocco boost test world](Worlds/Testing/MS_S105SiroccoBoost/README.md) starts the
+The [Sirocco boost test world](addon/Worlds/Testing/MS_S105SiroccoBoost/README.md) starts the
 player in the Sirocco.
 
 The off-road test uses Arland's terrain-only world. In a fresh checkout, open
@@ -107,5 +107,5 @@ with a client connected, and verify charge, recharge, and the kart launch.
 | Tags | vehicles racing boost suspension sirocco |
 | Visibility | Public |
 | Version | 1.0.0 |
-| License | Custom: Community Code License ([license.txt](license.txt)) |
+| License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with wheel lift, rechargeable boost, the S105 Sirocco, and the M151A2 kart. |

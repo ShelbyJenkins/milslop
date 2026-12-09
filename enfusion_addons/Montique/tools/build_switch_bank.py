@@ -33,7 +33,7 @@ import numpy as np
 TOOLS = Path(__file__).resolve().parent
 SOURCE = TOOLS / "source-assets/SwitchBank7/Montique_HelmSwitchBank7_Textured.blend"
 FOLDER = "Assets/Vehicles/Boats/Montique/SwitchBank"
-DEFAULT_OUTPUT = TOOLS.parent / FOLDER
+DEFAULT_OUTPUT = TOOLS.parent / "addon" / FOLDER
 STEM = "Montique_HelmSwitchBank7"
 MATERIAL = "MTQ_HelmSwitchBank7"
 ROCKER_MATERIAL = "MTQ_HelmSwitchRocker"

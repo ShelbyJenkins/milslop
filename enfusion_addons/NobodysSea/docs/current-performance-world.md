@@ -2,7 +2,7 @@
 
 The **CurrentPerformance**, **CurrentPopulationPerformance**, and
 **CurrentSpherePerformance** suites run in
-[NS_OceanTest](../Worlds/Testing/NS_OceanTest/NS_OceanTest.ent). The performance fixture
+[NS_OceanTest](../addon/Worlds/Testing/NS_OceanTest/NS_OceanTest.ent). The performance fixture
 uses 999 server-owned heavy spheres in three distant groups of 333. A connected client
 observes one group; the other 666 should be absent through native streaming.
 

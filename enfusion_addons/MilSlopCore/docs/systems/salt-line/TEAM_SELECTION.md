@@ -51,8 +51,8 @@ existing configuration API while removing stock-key assumptions in consumers.
 
 Configuration may come from SaltLine's built-in US/USSR/FIA preset, an authored
 component array, or a complete startup document. The
-[runtime config declaration](../../../Scripts/Game/SaltLine/SL_RuntimeConfig.c) owns the JSON
-schema, and the [team definitions](../../../Scripts/Game/SaltLine/SL_TeamDefinition.c) own
+[runtime config declaration](../../../addon/Scripts/Game/SaltLine/SL_RuntimeConfig.c) owns the JSON
+schema, and the [team definitions](../../../addon/Scripts/Game/SaltLine/SL_TeamDefinition.c) own
 the preset values. Faction-backed teams use native faction keys such as `US`,
 `USSR`, and `FIA`. A valid startup document atomically replaces the selected
 preset or authored configuration. Live administrator configuration is not

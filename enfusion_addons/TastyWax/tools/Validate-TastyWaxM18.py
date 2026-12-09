@@ -58,11 +58,11 @@ def main():
     args = native_args(parser)
     tools = Path(__file__).resolve().parent
     fixtures = tools / "tests"
-    source = tools.parent
+    source = tools.parent / "addon"
     run = Path(tempfile.mkdtemp(prefix="tw-m18-validation-"))
     clone = run / 'TastyWax'
     source_particles = fingerprint(source / 'Particles')
-    shutil.copytree(source, clone, ignore=shutil.ignore_patterns("*.rdb", "tools"))
+    shutil.copytree(source, clone, ignore=shutil.ignore_patterns("*.rdb"))
     fixture = 'TW_M18SmokeValidationPlugin.c'
     shutil.copy2(fixtures / fixture,
                  clone / 'Scripts/WorkbenchGame/TastyWax' / fixture)

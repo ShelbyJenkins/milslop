@@ -10,7 +10,7 @@ import re
 import sys
 
 
-CONTROLLER = Path(__file__).resolve().parents[1] / "Prefabs/NS_SeaStateController.et"
+CONTROLLER = Path(__file__).resolve().parents[1] / "addon/Prefabs/NS_SeaStateController.et"
 BAND_UPPER = (0, 0.1, 0.5, 1.25, 2.5, 4, 6, 9, 14, math.inf)
 BAND_NAMES = ("Calm (glassy)", "Calm (rippled)", "Smooth", "Slight", "Moderate", "Rough",
               "Very rough", "High", "Very high", "Phenomenal")

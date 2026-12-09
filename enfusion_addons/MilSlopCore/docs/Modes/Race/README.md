@@ -400,7 +400,7 @@ If the time limit expires without a deck finisher, nobody wins and the results
 show only the match length. The ordinary line-crossing race retains its
 progress-based timeout result.
 
-Use the [Cessna race demonstration](../../../../MilSlopEveron/Worlds/Testing/MS_CessnaRace/README.md)
+Use the [Cessna race demonstration](../../../../MilSlopEveron/addon/Worlds/Testing/MS_CessnaRace/README.md)
 to observe a scripted approach, deck-relative stopping, dismount detection and
 the shared HUD following a moving Adelaide. MotorPool owns aircraft flight
 control; the Core finish rule uses native vehicle contact and deck geometry.

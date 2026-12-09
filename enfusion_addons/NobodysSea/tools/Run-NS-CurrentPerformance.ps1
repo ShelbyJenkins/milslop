@@ -51,7 +51,7 @@ if ($Suite -eq 'CurrentPopulationPerformance' -and $Mode -in @('Probe','Tune') -
 $utf8 = [Text.UTF8Encoding]::new($false)
 $addon = $nsAddon
 $modsRoot = [IO.Path]::GetFullPath((Join-Path $addon '..'))
-$repository = [IO.Path]::GetFullPath((Join-Path $modsRoot '..'))
+$repository = [IO.Path]::GetFullPath((Join-Path $modsRoot '../..'))
 $project = Join-Path $addon 'NobodysSea.gproj'
 $worldPath = 'Worlds/Testing/NS_OceanTest/NS_OceanTest.ent'
 $worldFile = Join-Path $addon $worldPath

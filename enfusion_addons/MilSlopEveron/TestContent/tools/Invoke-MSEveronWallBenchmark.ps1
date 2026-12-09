@@ -63,9 +63,9 @@ $scenarioMatchup = @{ 'pils' = 'pils-ttdm'; 'islanded-in-a-stream-of-stars' = 'i
 $scenarioPrimarySample = @{ 'closed-stationary' = 'stationary'; 'straight-stationary' = 'stationary'; 'straight-moving' = 'moving' }
 $scenarioFirstSample = @{ 'closed-stationary' = 'stationary'; 'straight-stationary' = 'stationary'; 'straight-moving' = 'held' }
 
-$sourceWorld = Join-Path $repository 'milslop/enfusion_addons/MilSlopEveron/Worlds/MS_Everon.ent'
-$sourceLayers = Join-Path $repository 'milslop/enfusion_addons/MilSlopEveron/Worlds/MS_Everon_Layers'
-$pathPrefab = Join-Path $repository 'milslop/enfusion_addons/RainbowVeil/Prefabs/Authoring/RV_StraightWallPath.et'
+$sourceWorld = Join-Path $repository 'milslop/enfusion_addons/MilSlopEveron/addon/Worlds/MS_Everon.ent'
+$sourceLayers = Join-Path $repository 'milslop/enfusion_addons/MilSlopEveron/addon/Worlds/MS_Everon_Layers'
+$pathPrefab = Join-Path $repository 'milslop/enfusion_addons/RainbowVeil/addon/Prefabs/Authoring/RV_StraightWallPath.et'
 # The block must carry the prefab's own component ID, or it replaces the
 # prefab's link instead of patching it.
 $pathLinkId = '{C27298EF147C4B31}'

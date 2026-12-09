@@ -56,7 +56,7 @@ throttle and engine RPM signals before publishing their own controls.
 See [aircraft automation](https://github.com/ShelbyJenkins/milslop/blob/a411f6e516c8d91df876911c34ff46839e10b490/enfusion_addons/MotorPool/docs/systems/aircraft-automation/README.md)
 for shared guidance, adapter integration and Workbench tuning.
 
-The standalone [airplane pad fixture](../Worlds/Testing/MS_AirplanePads/README.md)
+The standalone [airplane pad fixture](../addon/Worlds/Testing/MS_AirplanePads/README.md)
 places one of each pad.
 
 The parked variant uses the plane's existing persistent parking-brake control.

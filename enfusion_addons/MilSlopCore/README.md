@@ -432,7 +432,7 @@ individual native Get In commands, also run CBM-NATIVE-BOARD in
 ## Removal at runtime
 
 Select inherited entities and run **Plugins > Mil Slop > Remove at Runtime**
-(Ctrl+Shift+R). The plugin places a [removal marker](Prefabs/Authoring/MS_Removal.et)
+(Ctrl+Shift+R). The plugin places a [removal marker](addon/Prefabs/Authoring/MS_Removal.et)
 at each target in the active layer. Workbench hides editable targets as they load.
 Play removes the matching entity and its children. Delete the marker to keep them.
 
@@ -443,7 +443,7 @@ The marker keeps looking after a warning.
 
 ## Start Play paused
 
-Put [MS_StartPaused](Prefabs/Authoring/MS_StartPaused.et) in a world where the
+Put [MS_StartPaused](addon/Prefabs/Authoring/MS_StartPaused.et) in a world where the
 camera should start, facing the way it should look. Workbench Play then pauses
 on its first frame: everything stays where the editor left it, a vehicle in the
 air included, and the debug camera opens there. The Pause key resumes and

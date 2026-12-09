@@ -3,4 +3,4 @@ param(
     [switch]$Hidden
 )
 & (Join-Path $PSScriptRoot '../../tools/Open-EnfusionWorld.ps1') `
-    -ProjectPath (Join-Path $PSScriptRoot '../Montique.gproj') -NetAPIPort $Port -Hidden:$Hidden -PassThru
+    -ProjectPath (Join-Path $PSScriptRoot '../addon/Montique.gproj') -NetAPIPort $Port -Hidden:$Hidden -PassThru

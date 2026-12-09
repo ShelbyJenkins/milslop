@@ -61,7 +61,7 @@ function Test-CachePresent {
 }
 if ($IfMissing -and (Test-CachePresent)) { return }
 
-$launcher = Join-Path $projectRoot ('tools/Open-World-' + [IO.Path]::GetFileNameWithoutExtension($world) + '.cmd')
+$launcher = Join-Path ($projectRoot -replace '[\\/]addon$', '') ('tools/Open-World-' + [IO.Path]::GetFileNameWithoutExtension($world) + '.cmd')
 if (!(Test-Path -LiteralPath $launcher)) { throw "Missing owning world launcher: $launcher" }
 $reservation = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0)
 $reservation.Start()

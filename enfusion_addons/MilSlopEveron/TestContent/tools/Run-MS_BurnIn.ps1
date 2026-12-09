@@ -120,7 +120,7 @@ function Send-Directory([string]$Source, [string]$Destination) {
 function Write-Stamped([string]$Text) { Write-Output ('{0}  {1}' -f (Get-Date).ToString('HH:mm:ss'), $Text) }
 
 $repository = Get-EnfusionWorkspaceRoot
-if (!$Preflight) { & (Join-Path $repository 'milslop/enfusion_addons/MilSlopCore/tools/Prepare-ArenaSnapshotCache.ps1') -WorldPath (Join-Path $repository 'milslop/enfusion_addons/MilSlopEveron/Worlds/MS_Everon.ent') -IfMissing }
+if (!$Preflight) { & (Join-Path $repository 'milslop/enfusion_addons/MilSlopCore/tools/Prepare-ArenaSnapshotCache.ps1') -WorldPath (Join-Path $repository 'milslop/enfusion_addons/MilSlopEveron/addon/Worlds/MS_Everon.ent') -IfMissing }
 $repositoryPrefix = $repository.TrimEnd('\') + '\'
 $project = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../MilSlopTestContent.gproj'))
 $clientExe = [IO.Path]::GetFullPath((Join-Path $GameDirectory 'ArmaReforgerSteamDiag.exe'))
@@ -152,7 +152,7 @@ $incomplete = @()
 foreach ($guid in $graph.LoadedGuids) {
     if (!$graph.RepositoryProjects.ContainsKey($guid)) { throw "Add-on $guid is in neither the repository nor $workshop." }
     $directory = Split-Path -Parent $graph.RepositoryProjects[$guid]
-    $name = Split-Path -Leaf $directory
+    $name = Split-Path -Leaf ($directory -replace '[\\/]addon$', '')
     if ($addons.Contains($name)) { throw "Two add-ons share the directory name $name; the server cache keeps them side by side." }
     $addons[$name] = $directory
     if (!$directory.StartsWith($repositoryPrefix, [StringComparison]::OrdinalIgnoreCase)) { continue }
@@ -199,8 +199,8 @@ $stage = Join-Path $session "upload/$runId"
 $clientProfile = Join-Path $session 'client'
 
 # Both peers load the same temporary world from their own profile.
-$sourceWorld = Join-Path $repository 'milslop/enfusion_addons/MilSlopEveron/Worlds/MS_Everon.ent'
-$sourceLayers = Join-Path $repository 'milslop/enfusion_addons/MilSlopEveron/Worlds/MS_Everon_Layers'
+$sourceWorld = Join-Path $repository 'milslop/enfusion_addons/MilSlopEveron/addon/Worlds/MS_Everon.ent'
+$sourceLayers = Join-Path $repository 'milslop/enfusion_addons/MilSlopEveron/addon/Worlds/MS_Everon_Layers'
 $layers = [ordered]@{}
 $enabled = 0
 $selectedLayers = @()

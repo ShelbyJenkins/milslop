@@ -11,7 +11,7 @@ pop-up headlights. `DRC_AntiLag.acp` supplies the exhaust pops.
 shifts and a first-drive hint. Game Master lists a Randomized prefab for each
 version in `Variants/`.
 
-The [test world](Worlds/Testing/MS_SportsCoupeTest/README.md) seats the driver
+The [test world](addon/Worlds/Testing/MS_SportsCoupeTest/README.md) seats the driver
 in the boost car. The [drift bench](TestContent/Worlds/Testing/MS_SportsCoupeDriftBench/README.md)
 scores its handling.
 
@@ -36,5 +36,5 @@ exhaust pops with a connected client.
 | Tags | vehicles drift racing boost coupe |
 | Visibility | Public |
 | Version | 1.0.0 |
-| License | Custom: Community Code License ([license.txt](license.txt)) |
+| License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with standard and boosted drift tunes, adjustable paint, and randomized Game Master entries. |

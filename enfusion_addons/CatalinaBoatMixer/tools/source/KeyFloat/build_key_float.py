@@ -15,7 +15,7 @@ parser.add_argument("--render-previews", action="store_true")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 
 SOURCE = Path(__file__).resolve().parent
-ASSET = SOURCE.parents[2] / "Assets/Vehicles/Boats/Core/KeyFloat"
+ASSET = SOURCE.parents[2] / "addon/Assets/Vehicles/Boats/Core/KeyFloat"
 TEXTURES = SOURCE / "Textures"
 ASSET.mkdir(parents=True, exist_ok=True)
 TEXTURES.mkdir(parents=True, exist_ok=True)

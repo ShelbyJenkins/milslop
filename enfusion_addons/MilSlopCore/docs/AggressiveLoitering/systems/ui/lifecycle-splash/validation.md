@@ -1,7 +1,7 @@
 # Loading-screen acceptance
 
 Run Everon with a dedicated server, connected clients and RainbowVeil enabled.
-Check client presentation and peer logs. [Match hosting](../../match/VALIDATION.md) · [Lifecycle preset](../../../../../Configs/Testing/AL_MatchLifecycleTest.conf)
+Check client presentation and peer logs. [Match hosting](../../match/VALIDATION.md) · [Lifecycle preset](../../../../../addon/Configs/Testing/AL_MatchLifecycleTest.conf)
 
 ## AL-SPLASH-01 joining
 

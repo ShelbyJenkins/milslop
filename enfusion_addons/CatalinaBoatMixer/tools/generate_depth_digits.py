@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 
-DATA = Path(__file__).resolve().parents[1] / "Assets/Vehicles/Boats/Common/DepthSounder/Data"
+DATA = Path(__file__).resolve().parents[1] / "addon/Assets/Vehicles/Boats/Common/DepthSounder/Data"
 SEGMENTS = ("abcdef", "bc", "abdeg", "abcdg", "bcfg", "acdfg",
             "acdefg", "abc", "abcdefg", "abcdfg", "g")
 

@@ -9,7 +9,7 @@ validation pages. The module overview lives in the
 - [Current implementation](IMPLEMENTATION.md)
 - [Server runtime configuration](SERVER_CONFIG.md)
 - [Annotated mode and physical-population setup](SETUP.md)
-- [Official `3 / 60` AL lifecycle test preset](../../Configs/Testing/AL_MatchLifecycleTest.conf)
+- [Official `3 / 60` AL lifecycle test preset](../../addon/Configs/Testing/AL_MatchLifecycleTest.conf)
 - [Official three-cycle lifecycle live validation](systems/match/VALIDATION.md)
 - [Arena and matchup authoring rules](../product/AUTHORING.md)
 - [Add an arena to Everon](../../../MilSlopEveron/docs/ADD_ARENA.md)

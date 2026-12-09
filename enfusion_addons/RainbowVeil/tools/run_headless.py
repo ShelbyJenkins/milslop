@@ -7,7 +7,7 @@ import re
 import sys
 import tempfile
 
-PROJECT = Path(__file__).resolve().parents[1] / "RainbowVeil.gproj"
+PROJECT = Path(__file__).resolve().parents[1] / "addon/RainbowVeil.gproj"
 
 
 WORLDS = {w["Name"]: w for w in json.loads(Path(__file__).with_name("validation_worlds.json").read_text(encoding="utf-8"))
@@ -35,7 +35,7 @@ def main():
     for name in variants:
         if name not in selected:
             parser.error(f"{variants[name]} requires {name}")
-    sys.path.insert(0, str(PROJECT.parents[3] / "tools"))
+    sys.path.insert(0, str(PROJECT.parents[4] / "tools"))
     from headless import run_world
 
     failures = []

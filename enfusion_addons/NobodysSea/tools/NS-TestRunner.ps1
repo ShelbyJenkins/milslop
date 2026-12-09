@@ -1,4 +1,4 @@
-$nsAddon = Split-Path -Parent $PSScriptRoot
+$nsAddon = Join-Path (Split-Path -Parent $PSScriptRoot) 'addon'
 $nsDefaultSettings = Join-Path $nsAddon 'Configs/Testing/NS_TestSettings.conf'
 
 function Get-NSTestSuites {

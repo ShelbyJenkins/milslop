@@ -58,6 +58,6 @@ have one owner.
 | Category | Miscellaneous |
 | Tags | props racing tires barricades ramps |
 | Visibility | Public |
-| License | Custom: Community Code License ([license.txt](license.txt)) |
+| License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Version | 1.0.0 |
 | Change notes | Initial release with loose tire stacks, plain and painted physics barricades, ramps for cars and boats, and rectangular and feather finish flags. |

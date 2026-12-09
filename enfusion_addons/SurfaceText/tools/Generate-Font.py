@@ -8,7 +8,7 @@ from fontTools.ttLib import TTFont
 from matplotlib.font_manager import FontProperties, findfont
 from matplotlib.textpath import TextPath
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "addon"
 CELL, COLUMNS, SIZE = 128, 64, 96
 HIGH_CELL, HIGH_COLUMNS, HIGH_VARIANTS = 512, 8, 2
 

@@ -17,13 +17,13 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 
-project = Path(__file__).resolve().parents[1]
+project = Path(__file__).resolve().parents[1] / 'addon'
 source_zip = Path(sys.argv[sys.argv.index('--') + 1])
 asset_dir = project / 'Assets/Props/FinishFlags'
 data_dir = asset_dir / 'Data'
 data_dir.mkdir(parents=True, exist_ok=True)
 
-temporary_root = project.parents[2] / 'tmp'
+temporary_root = project.parents[3] / 'tmp'
 temporary_root.mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory(prefix='ms-finish-flags-', dir=temporary_root) as temp_dir:
     source_blend = Path(temp_dir) / 'flags.blend'

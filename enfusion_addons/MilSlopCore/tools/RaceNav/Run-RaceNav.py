@@ -68,7 +68,7 @@ def prepare_world(source, run, matchup, marker):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("matchup", nargs="?", default="thirty-two-miles-an-hour-survival")
-    parser.add_argument("--world", type=Path, default=REPO / "milslop/enfusion_addons/MilSlopEveron/Worlds/MS_Everon.ent")
+    parser.add_argument("--world", type=Path, default=REPO / "milslop/enfusion_addons/MilSlopEveron/addon/Worlds/MS_Everon.ent")
     parser.add_argument("--test-start", help="marker name or AI marker number")
     parser.add_argument("--bots", type=int, default=1)
     parser.add_argument("--grid", action="store_true")
@@ -92,7 +92,7 @@ def main():
         project.write_text('GameProject {\n ID "RaceNavProbe"\n GUID "52ACE7A00B5E4A01"\n TITLE "Race nav probe"\n'
                            f' Dependencies {{ "{guid}" }}\n Configurations {{\n  GameProjectConfig PC {{}}\n'
                            '  GameProjectConfig HEADLESS {}\n }\n}\n', encoding="utf-8")
-        manifest = owner.parent.parent / f"tools/world-addons/{owner.stem}.json"
+        manifest = owner.parents[2] / f"tools/world-addons/{owner.stem}.json"
         additional = json.loads(manifest.read_text(encoding="utf-8")).get(source.stem, []) if manifest.is_file() else []
         if args.grid:
             (profile / "profile").mkdir(parents=True)

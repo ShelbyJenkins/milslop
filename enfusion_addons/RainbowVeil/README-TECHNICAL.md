@@ -274,7 +274,7 @@ authorizes damage.
 ## Test worlds
 
 The default development world is
-[RV_Authoring](Worlds/Testing/RV_Authoring/README.md). Open it with
+[RV_Authoring](addon/Worlds/Testing/RV_Authoring/README.md). Open it with
 `tools/Open-World-RV_Authoring.cmd`. Use it for authoring and reviewing RV
 settings, rules, and presentation features.
 
@@ -298,15 +298,15 @@ camera-only fixtures do not require player spawning or loadout grants.
 - `RV_VehicleEffectsTest` drives a stock car and helicopter east across a
   straight 100 m boundary ramp under the vehicle effects rule, with nothing
   authored on the vehicles. See its
-  [README](Worlds/Testing/RV_VehicleEffectsTest/README.md).
+  [README](addon/Worlds/Testing/RV_VehicleEffectsTest/README.md).
 
 Select the zone's Settings child, then its Rules, Curtain, Environment or Debug
 component. Select an override entity to edit only the properties it changes.
 
-The straight-wall [ball](Worlds/Testing/RV_StraightWallLiftExperiment/README.md),
-[player](Worlds/Testing/RV_StraightWallPlayerLiftExperiment/README.md),
-[water](Worlds/Testing/RV_StraightWallWaterLiftExperiment/README.md) and
-[vehicle](Worlds/Testing/RV_StraightWallVehicleLiftExperiment/README.md) trials
+The straight-wall [ball](addon/Worlds/Testing/RV_StraightWallLiftExperiment/README.md),
+[player](addon/Worlds/Testing/RV_StraightWallPlayerLiftExperiment/README.md),
+[water](addon/Worlds/Testing/RV_StraightWallWaterLiftExperiment/README.md) and
+[vehicle](addon/Worlds/Testing/RV_StraightWallVehicleLiftExperiment/README.md) trials
 provide hands-on force and control checks.
 `Run-Validation.cmd` runs the seven regular worlds. The add-on's
 `tools/Invoke-RVValidation.ps1` accepts `-World` to select worlds by name.
@@ -472,7 +472,7 @@ when regenerating them.
 | Tags | boundary zone playzone wall scenario gamemode framework modding smoke |
 | Visibility | Public |
 | Version | 1.0.0 |
-| License | Custom: Community Code License ([license.txt](license.txt)) |
+| License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with play-area curtains, boundary effects and moving straight walls. |
 
 Follow the shared publishing procedure (`docs/development/publishing.md`).

@@ -9,7 +9,7 @@ param(
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../tools/Enfusion-Projects.ps1')
 $repository = Get-EnfusionWorkspaceRoot
-$project = Join-Path $PSScriptRoot '../MilSlopEveron.gproj'
+$project = Join-Path $PSScriptRoot '../addon/MilSlopEveron.gproj'
 $workshop = Join-Path (Get-EnfusionDocumentsDirectory) 'My Games/ArmaReforger/addons'
 $roots = (Get-RepositoryAddonSearchRoots $repository) -join ','
 $graph = Get-EnfusionProjectGraph $project (($roots -split ',') + @($workshop))

@@ -34,6 +34,6 @@ def write_edds(path, hues):
     path.write_bytes(b"DDS " + struct.pack("<31I", *header) + b"COPY" + struct.pack("<I", len(pixels)) + pixels)
 
 
-root = Path(__file__).resolve().parents[1] / "Assets" / "Textures"
+root = Path(__file__).resolve().parents[1] / "addon" / "Assets" / "Textures"
 write_edds(root / "RV_RainbowWallSmooth.edds", [(x + 0.5) / 256 for x in range(256)])
 write_edds(root / "RV_RainbowWallBands.edds", [int((x + 0.5) * 12 / 1024) / 12 for x in range(1024)])

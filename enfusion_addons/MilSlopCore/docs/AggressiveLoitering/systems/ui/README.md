@@ -289,9 +289,9 @@ input behavior; a reviewer watches those.
 
 ## Source references
 
-- [HUD layout](../../../../UI/layouts/MS_MatchHUD.layout)
-- [Layout resource metadata](../../../../UI/layouts/MS_MatchHUD.layout.meta)
-- [HUD presenter](../../../../Scripts/Game/Deployment/MS_MatchHUD.c)
-- [Replicated scoring/lifecycle owner](../../../../Scripts/Game/Modes/AggressiveLoitering/AL_TeamScoreComponent.c)
+- [HUD layout](../../../../addon/UI/layouts/MS_MatchHUD.layout)
+- [Layout resource metadata](../../../../addon/UI/layouts/MS_MatchHUD.layout.meta)
+- [HUD presenter](../../../../addon/Scripts/Game/Deployment/MS_MatchHUD.c)
+- [Replicated scoring/lifecycle owner](../../../../addon/Scripts/Game/Modes/AggressiveLoitering/AL_TeamScoreComponent.c)
 - [Damage scoring](../scoring/README.md)
 - [Match lifecycle](../match/README.md)

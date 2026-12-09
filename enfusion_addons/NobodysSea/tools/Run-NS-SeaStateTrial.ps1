@@ -53,7 +53,7 @@ if ($From -eq $To -and $sampleSeconds -le 60) {
     $TimeoutSeconds = $StartupTimeoutSeconds + ($To - $From + 1) * $holdSeconds * $wallClockFactor + 60
 }
 $addon = $nsAddon
-$repository = [IO.Path]::GetFullPath((Join-Path $addon '..\..'))
+$repository = [IO.Path]::GetFullPath((Join-Path $addon '..\..\..'))
 $project = Join-Path $addon 'NobodysSea.gproj'
 $prefab = Join-Path $addon 'Prefabs\NS_SeaStateController.et'
 $world = Join-Path $addon 'Worlds\Testing\NS_OceanTest\NS_OceanTest.ent'

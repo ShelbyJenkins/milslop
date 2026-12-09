@@ -228,7 +228,7 @@ teardown still work.
 
 ## MP-PAD-AIRPLANE-GROUND
 
-Open Everon's MS_AirplanePads world (`milslop/enfusion_addons/MilSlopEveron/Worlds/Testing/MS_AirplanePads/README.md`).
+Open Everon's MS_AirplanePads world (`milslop/enfusion_addons/MilSlopEveron/addon/Worlds/Testing/MS_AirplanePads/README.md`).
 Its hosted launcher covers ground, air and network cases in one attended
 session. Both the host and connected pilot use the controls beside the spawn
 point to request each start; record each case separately on both peers.

@@ -4,7 +4,7 @@ param([ValidateRange(1024,65535)][int]$Port = 5864, [switch]$Close, [string]$Wor
 $ErrorActionPreference = 'Stop'
 $sharedTools = Join-Path $PSScriptRoot '../../tools'
 . (Join-Path $sharedTools 'Enfusion-Projects.ps1')
-$project = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../NobodysSea.gproj'))
+$project = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../addon/NobodysSea.gproj'))
 $sessionRoot = Join-Path (Get-EnfusionWorkspaceRoot) '.codex-build/ns-floating-props'
 $record = Join-Path $sessionRoot 'workbench-session.json'
 if ($Close) {

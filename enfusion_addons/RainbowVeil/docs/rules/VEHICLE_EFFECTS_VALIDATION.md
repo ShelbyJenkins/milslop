@@ -3,7 +3,7 @@
 [Vehicle effects](VEHICLE_EFFECTS.md) is the rule. This page is the record of
 how its impairment mechanism was chosen and what each unattended run measured.
 The fixture is
-[RV_VehicleEffectsTest](../../Worlds/Testing/RV_VehicleEffectsTest/README.md).
+[RV_VehicleEffectsTest](../../addon/Worlds/Testing/RV_VehicleEffectsTest/README.md).
 
 The runs below were made on the Vehicle Drag Test concept addon, whose world
 became that fixture on 2026-09-23 when the addon was removed. The `VDT_*`

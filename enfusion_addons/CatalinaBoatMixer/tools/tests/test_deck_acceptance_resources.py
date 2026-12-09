@@ -25,7 +25,7 @@ def world_entities(world):
 
 class DeckAcceptanceResourcesTests(unittest.TestCase):
     def test_vehicle_world_runs_all_five_groups_on_distinct_replicable_ships(self):
-        adelaide = next((addon for addon in resources.ADDONS if addon.name == 'Adelaide'), None)
+        adelaide = next((addon for addon in resources.ADDONS if addon.parent.name == 'Adelaide'), None)
         if adelaide is None:
             self.skipTest('The Adelaide add-on is absent from this checkout')
         config = resources.load_config('HMAS_Adelaide')
@@ -65,7 +65,7 @@ class DeckAcceptanceResourcesTests(unittest.TestCase):
         self.assertIn('ADE1A1DE00000002', addons[world.stem])
 
     def test_adelaide_acceptance_scenarios_preserve_shared_settings_and_select_their_check(self):
-        adelaide = next((addon for addon in resources.ADDONS if addon.name == 'Adelaide'), None)
+        adelaide = next((addon for addon in resources.ADDONS if addon.parent.name == 'Adelaide'), None)
         if adelaide is None:
             self.skipTest('The Adelaide add-on is absent from this checkout')
         config = resources.load_config('HMAS_Adelaide')
@@ -116,7 +116,7 @@ class DeckAcceptanceResourcesTests(unittest.TestCase):
     def test_test_ocean_keeps_its_authored_bounds(self):
         # The game gives no player a body outside the world bounds, and Workbench refits them to
         # the open world's content when the shared ocean is saved.
-        ocean = resources.read_file(resources.SUITE / 'Worlds/Shared/CBM_TestOcean/CBM_TestOcean_Layers/default.layer')[0]
+        ocean = resources.read_file(resources.SUITE / 'addon/Worlds/Shared/CBM_TestOcean/CBM_TestOcean_Layers/default.layer')[0]
         self.assertEqual(resources.numbers(ocean.attributes['boundMins']), [-2048, -200, 4096])
         self.assertEqual(resources.numbers(ocean.attributes['boundMaxs']), [4096, 2048, 14336])
 

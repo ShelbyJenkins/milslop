@@ -20,7 +20,7 @@ from mathutils import Vector
 
 
 TOOLS = Path(__file__).resolve().parent
-PROJECT = TOOLS.parent
+PROJECT = TOOLS.parent / "addon"
 sys.path.insert(0, str(TOOLS))
 from generate_exterior_textures import SOURCE  # noqa: E402
 

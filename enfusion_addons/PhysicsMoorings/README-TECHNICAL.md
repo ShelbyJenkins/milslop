@@ -73,7 +73,7 @@ Its success marker is `PM result=PASS`. See the
 | Tags | mooring rope cable anchor boats docks physics scenario |
 | Visibility | Public |
 | Version | 1.0.0 |
-| License | Custom: Community Code License ([license.txt](license.txt)) |
+| License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with cable restraints, operated boat anchors and repairable mooring fittings. |
 
 Follow the shared publishing procedure (`docs/development/publishing.md`).

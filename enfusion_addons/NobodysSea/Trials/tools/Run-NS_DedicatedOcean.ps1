@@ -25,7 +25,7 @@ if ($LASTEXITCODE) { throw 'The ocean analyzer requires the existing NumPy and M
 . (Join-Path $PSScriptRoot '../../../tools/Enfusion-Projects.ps1')
 $repository = Get-EnfusionWorkspaceRoot
 $repositoryAddonRoots = @(Get-RepositoryAddonSearchRoots $repository)
-$trial = Join-Path $nsAddon 'Trials'
+$trial = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $trial 'NobodysSeaTrials.gproj'
 $settingsPath = Join-Path $trial 'Prefabs/NS_EveronSeaPlayground.et'
 $settings = [IO.File]::ReadAllText($settingsPath)

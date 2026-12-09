@@ -27,7 +27,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 TOOLS = Path(__file__).resolve().parent
-DEFAULT_OUTPUT = TOOLS.parent / "Assets/Vehicles/Boats/Montique/Ignition"
+DEFAULT_OUTPUT = TOOLS.parent / "addon/Assets/Vehicles/Boats/Montique/Ignition"
 STEM = "Montique_IgnitionSwitch"
 BRASS, BLACK, MARKS = 0, 1, 2
 MATERIALS = ["CBM_KeyFloat_Fittings", "Montique_DashMetal", "Montique_DashGauge"]

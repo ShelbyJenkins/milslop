@@ -206,7 +206,7 @@ The [regression suite](tools/tests/README.md) describes the staged fixtures and 
 | Tags | dock bridge pontoon boats water mooring repair scenario |
 | Visibility | Public |
 | Version | 1.0.0 |
-| License | Custom: Community Code License ([license.txt](license.txt)) |
+| License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with hinged floating docks, shore bridges, flooding and repairable fittings. |
 
 Follow the shared publishing procedure (`docs/development/publishing.md`).

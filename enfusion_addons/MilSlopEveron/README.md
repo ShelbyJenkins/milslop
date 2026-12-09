@@ -24,10 +24,10 @@ the corresponding `Open-Build-MS_TestContent.cmd`.
 Mil Slop: Everon owns the Everon terrain setup, authored arenas, and test
 worlds. It uses Core's shared scenario framework and built-in AL, FFA, Survivor, and race
 modes. Modes and reusable systems never depend back on this project.
-The [Cessna race demonstration](Worlds/Testing/MS_CessnaRace/README.md)
+The [Cessna race demonstration](addon/Worlds/Testing/MS_CessnaRace/README.md)
 uses the small base test terrain for armed bot flight, altitude changes, a hairpin
 and a moving Adelaide stop-and-exit finish.
-The [Cessna deck exercise](Worlds/Testing/MS_CessnaDeck/README.md) has a player
+The [Cessna deck exercise](addon/Worlds/Testing/MS_CessnaDeck/README.md) has a player
 take off from and land on a moving Adelaide.
 MotorPool supplies reusable vehicle automation. The S105, sports coupe,
 Duckmobile and Cessna come from [Lift, Boost, Race](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_addons/LiftBoostRace/README.md),
@@ -657,9 +657,8 @@ lifts the water over a wall that pinches the channel.
 prefab, with two women and a man in the bow seats, a man in the
 port chair, a woman sunbathing across the flat stern pad, and a woman and man
 loitering in the rear cockpit. The helm is empty so players can take the boat.
-Each guest gets a random body from the identity catalog and an empty
-inventory. A woman is on her swimsuit body, her swimsuit in a random color; a
-man wears his built-in underwear.
+Each guest gets a random body from the identity catalog and an individual
+swimwear color. Men wear cowboy hats and swim briefs. Women wear one-piece swimsuits.
 The Catalina's radio joins the shared live broadcast. Move the named guest
 children in Workbench to place the standing pair; each guest's **Seat** selects
 a native compartment.

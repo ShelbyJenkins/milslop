@@ -429,7 +429,7 @@ top without internal caps or shelves. Repeat after rebuild and removal to detect
 stale geometry.
 
 For diagnostic sphere coverage of large outer walls, run
-[`RV_CurtainCollisionValidation`](../Worlds/Testing/RV_CurtainCollisionValidation/README.md).
+[`RV_CurtainCollisionValidation`](../addon/Worlds/Testing/RV_CurtainCollisionValidation/README.md).
 It throws a native sphere at the production tiled mesh, at seeded random face
 positions and actual chunk joins from both sides, records contacts and crossing
 positions after physics steps, and requires two unobstructed control throws.
@@ -475,7 +475,7 @@ wall, while preserving shove strength.
 No stale contact state may survive a rebuild, zone change or clear.
 
 For the unattended force measurement, run
-[`RV_ClosedWallVehicleLiftExperiment`](../Worlds/Testing/RV_ClosedWallVehicleLiftExperiment/README.md).
+[`RV_ClosedWallVehicleLiftExperiment`](../addon/Worlds/Testing/RV_ClosedWallVehicleLiftExperiment/README.md).
 It drives a stock vehicle at a static closed face and logs the gap at contact,
 the rebound and the hit zone, against the same settings as its straight
 counterpart.
@@ -699,7 +699,7 @@ The shared membership layer delivers one sampling pass to every consumer.
   latency.
 
 `RV_ZoneMembershipHistory` and the
-[membership regression fixture](../Worlds/Testing/RV_ZoneMembershipRegression/README.md)
+[membership regression fixture](../addon/Worlds/Testing/RV_ZoneMembershipRegression/README.md)
 guard scheduling, registration during dispatch, disconnect delivery, provider
 recovery, and bleed-state cleanup. Neither drives a connected controlled entity
 or a vehicle across the boundary, so neither covers the lanes above.
@@ -835,7 +835,7 @@ For a closed loop, run `RV_Authoring`. From inside the band and from inside the
 play area, the band is shaded up to the inner wall with a thin lit gap.
 
 For a moving straight wall, run
-[`RV_StraightWallTerrainValidation`](../Worlds/Testing/RV_StraightWallTerrainValidation/README.md).
+[`RV_StraightWallTerrainValidation`](../addon/Worlds/Testing/RV_StraightWallTerrainValidation/README.md).
 The band side of the wall is shaded. After the wall moves, the shadow has moved with it, and
 `RV_TRAVEL_TEST event=complete result=pass` still logs.
 
