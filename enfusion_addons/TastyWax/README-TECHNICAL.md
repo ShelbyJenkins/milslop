@@ -237,9 +237,9 @@ modded content enabled, place an item, then pick it up and choose its color.
 All four handheld casings use a faint, albedo-tinted emissive material
 (`EmissiveLV -5`) so their selected color remains visible at night. This is
 material-only; it adds no light entities or time-of-day logic. The four item
-icons have editable SVG sources in `tools/source/ItemIcons` and can be regenerated
-with `python tools/Generate-TastyWaxItemIcons.py`, then imported into
-`addon/UI/Textures/Items` by Workbench.
+icons have editable SVG sources in `tools/source/ItemIcons`.
+`python tools/Generate-TastyWaxItemIcons.py` regenerates them and the TGA
+import sources beside the EDDS files, which Workbench then imports.
 
 Flares retain vanilla effect particles and materials. They add **no smoke
 palettes, PTCs or generated swatches**. See [flares](docs/FLARES.md) for prefabs,
