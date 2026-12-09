@@ -327,7 +327,7 @@ Follow the shared publishing procedure (`docs/development/publishing.md`).
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |
 | Tags | smoke grenade flare mortar color effects gamemaster scenario |
-| Visibility | Public |
+| Visibility | Unlisted |
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with chromatic smoke grenades and flares, scenario effects, and palette authoring tools. |
