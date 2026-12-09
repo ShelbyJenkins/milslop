@@ -4,7 +4,7 @@ param(
     [string]$SessionDirectory,
     [ValidateRange(120, 7200)][int]$TimeoutSeconds = 420,
     [string]$ServerDirectory = 'D:/SteamLibrary/steamapps/common/Arma Reforger Server',
-    [string]$LauncherPath = (Join-Path $PSScriptRoot '../../../../../../duct-tale/target/debug/reforger-launcher.exe'),
+    [string]$LauncherPath = (Join-Path $PSScriptRoot '../../../../../../duct-tale/target/release/reforger-launcher.exe'),
     [string]$ClientExecutable,
     [ValidateRange(15, 240)][int]$ClientMaxFps,
     [ValidateRange(0, 65535)][int]$ServerPort,
@@ -254,13 +254,15 @@ try {
             $clientLog = $clientSession.Log
             Write-Output "$Suite client=$($client.Id)"
         }
-        if ($case.LateJoin -and !$late -and $serverText -match $case.LateJoin) {
+        $clientText = Read-Log $clientLog
+        # Local clients share one identity, and the server drops a second connected one.
+        $clientLeft = $case.LateJoin -and $clientText -match $case.ClientPass
+        if ($clientLeft -and !$late -and $serverText -match $case.LateJoin -and $serverText -match 'Player disconnected') {
             $lateSession = Start-Client $lateProfile
             $late = $lateSession.Process
             $lateLog = $lateSession.Log
             Write-Output "$Suite late-client=$($late.Id)"
         }
-        $clientText = Read-Log $clientLog
         $lateText = Read-Log $lateLog
         foreach ($line in [regex]::Matches($serverText + $clientText + $lateText, $logPrefix)) {
             if ($seen.Add($line.Value)) { Write-Output $line.Value }
@@ -283,7 +285,7 @@ try {
             break
         }
         foreach ($process in @($server, $client, $late)) {
-            if (!$process) { continue }
+            if (!$process -or ($clientLeft -and $process -eq $client)) { continue }
             $process.Refresh()
             if ($process.HasExited) { throw "Engine PID $($process.Id) exited before completing the regression (code $($process.ExitCode))." }
         }

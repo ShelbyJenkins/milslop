@@ -1,17 +1,19 @@
 Boat to shore and boat to boat, and when ever you want to attach two things together with semi-realistic physics. Put it on your helicopter and bait the FIA to try and steal it, IDK, go crazy.
 
+Physics Moorings is a dependency for scenarios and add-ons, with no Game Master entries. Boats get tie-off points and anchors from the add-ons and scenarios built with it.
+
 MOORING LINES
 - Elastic, tension-only cables hold a boat, floating dock or any other physics body to the terrain, a pier or another moving body. Moving ends pull both bodies.
-- The server applies every force and decides every break. Each client draws its own cables with PhysicsRope.
-- A line breaks when it stretches or pulls too hard, and a broken line falls away with a break effect. Players who join later see the line already broken.
+- The server decides every break, and a boat's owner can predict its cable forces. Each client draws its own cables with PhysicsRope.
+- A line breaks when it stretches or pulls too hard and falls away. Players who join later see the line already broken.
 
 TIE OFF AND UNTIE
 - Mooring points give Tie off and Untie at both ends, on a pier, a boat's cleat or a floating dock. Free points find a nearby mate by themselves.
-- Placeable cleat, pad eye and VineGrip fittings, with brown rope or black cable. Lines can start tied.
+- Cleat, pad eye and VineGrip fittings to place in Workbench, with brown rope or black cable. Lines can start tied.
 
 BOAT ANCHORS
-- Lower and Weigh commands from the captain's menu, optionally for the driver only.
-- The anchor drags across the seabed until it holds, with an anchor model and winch sounds.
+- Lower and Weigh commands that a boat add-on puts in the captain's menu, optionally for the driver only.
+- The anchor drags across the seabed until it holds. The boat add-on supplies the anchor model and winch sounds.
 - Several separate anchors hold a heading; one bow anchor lets the stern swing.
 
 DAMAGE AND REPAIR
@@ -29,7 +31,7 @@ Cables are elastic restraints, not chains. They do not collide and can pass thro
 REQUIREMENTS
 Arma Reforger and PhysicsRope (https://reforger.armaplatform.com/workshop/69156B5B321244C9).
 
-
+The GitHub source link is omitted because the repository is private.
 
 PadEye_01's galvanized texture uses swatches from Feuerverzinkte Oberfläche by
 TMg (public domain) and Light grey galvanized slightly scuffed dirty seamless

@@ -17,8 +17,9 @@ Workbench Baseline Seconds setting for a three-minute restraint observation;
 shorter runs cover deletion diagnostics only.
 
 The suite samples actual line state, deletes a replicated direct point, observes
-the released client rope, then connects a late client that must draw the three
-intact lines pinned, deletes the body and checks captured entity cleanup.
+the released client rope, then connects a late client after that client leaves,
+since local clients share one identity. The late client must draw the three
+intact lines pinned; the suite then deletes the body and checks entity cleanup.
 Inspect drift/load measurements and captured cable appearance; measurements are
 not stability thresholds. Require completion on server and both clients; runner failure,
 timeout or missing completion rejects the run. Native menus, occupied vehicle
