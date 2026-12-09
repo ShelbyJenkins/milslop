@@ -161,7 +161,7 @@ class BB_DockCouplerComponent : ScriptComponent
 			// Start inside the seam so the probe also finds overlapping neighbours.
 			TraceParam trace = new TraceParam();
 			trace.Start = pinWorld[3] - sourceModel[1] * m_Solver.GetProbeDrop() - sourceModel[2] * m_Solver.GetCaptureDistance();
-			trace.End = trace.Start + sourceModel[2] * (m_Solver.GetReach() + m_Solver.GetCaptureDistance());
+			trace.End = trace.Start + sourceModel[2] * (Math.Max(m_Solver.GetReach(), m_Solver.GetCaptureDistance()) + m_Solver.GetCaptureDistance());
 			trace.Flags = TraceFlags.ENTS;
 			trace.Exclude = source;
 			trace.LayerMask = EPhysicsLayerPresets.Projectile;
@@ -737,6 +737,10 @@ class BB_DockCouplerComponent : ScriptComponent
 
 	override void OnDelete(IEntity owner)
 	{
+		// A marker deleted from a live dock leaves its clevises behind, as a deleted neighbour does.
+		IEntity dock = owner.GetParent();
+		if (!Replication.IsClient() && dock && !dock.IsDeleted())
+			ReleaseClevises();
 		m_ResetPull = null;
 		m_ResettingClevis = null;
 		EndCapture();
@@ -897,9 +901,10 @@ class BB_DockJointSolverComponent : BB_DockHingeSettingsComponent
 			axis = Vector(1, 0, 0);
 		axis.Normalize();
 
-		m_BreakEffect.PlayParticle(centerWorld - axis * m_fPinOffset);
-		m_BreakEffect.PlayParticle(centerWorld + axis * m_fPinOffset);
-		m_BreakEffect.PlaySound(GetOwner().GetWorld(), centerWorld);
+		BaseWorld world = GetOwner().GetWorld();
+		m_BreakEffect.PlayParticle(m_BreakEffect.CuePosition(world, centerWorld - axis * m_fPinOffset), world);
+		m_BreakEffect.PlayParticle(m_BreakEffect.CuePosition(world, centerWorld + axis * m_fPinOffset), world);
+		m_BreakEffect.PlaySound(world, m_BreakEffect.CuePosition(world, centerWorld));
 	}
 
 }

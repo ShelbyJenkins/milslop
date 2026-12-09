@@ -23,7 +23,7 @@ class LLG_LowGravityVolumeComponent : ScriptComponent
 	protected vector m_vWindVelocity;
 	[Attribute("0.15", UIWidgets.EditBox, "Horizontal drag toward authored wind, 1/s. Zero disables coupling including drag.", category: "04 Wind")]
 	protected float m_fWindCoupling;
-	[Attribute("0.02", UIWidgets.EditBox, "Fallback force-update interval, seconds. Registered bodies with LLG_GravityBodyComponent instead use their native physics step. Does not discover objects.", category: "05 Performance")]
+	[Attribute("0.02", UIWidgets.EditBox, "Fallback force-update interval, seconds (0.01..0.1). Registered bodies with LLG_GravityBodyComponent instead use their native physics step. Does not discover objects.", category: "05 Performance")]
 	protected float m_fUpdateInterval;
 	[Attribute("0.1", UIWidgets.EditBox, "Native trigger discovery interval, seconds (0.02..1). Independent of force updates; fast complete crossings can be missed.", category: "05 Performance")]
 	protected float m_fDiscoveryInterval;
@@ -389,11 +389,15 @@ class LLG_LowGravityVolumeComponent : ScriptComponent
 		vector center = body.CoordToParent(physics.GetCenterOfMass());
 		if (nativePose)
 			center = LLG_GravityBodyComponent.GetPhysicalCenter(physics);
-		if (FindVolume(body, center) != this)
+		// A lift zone's hover already sets this body's gravity.
+		if (FindVolume(body, center) != this || LLG_LowGravityZoneComponent.Lifts(body, center))
 			return;
 		physics.SetActive(ActiveState.ACTIVE);
 		physics.ApplyImpulse(GetBodyCorrection(center) * physics.GetMass() * dt);
-		physics.ApplyImpulse(GetWindAcceleration(physics.GetVelocity()) * GetBlend(center) * physics.GetMass() * dt);
+		// Approach the wind without overshooting it in one update.
+		vector windChange = (m_vWindVelocity - physics.GetVelocity()) * Math.Min(Math.Max(0, m_fWindCoupling) * GetBlend(center) * dt, 1);
+		windChange[1] = 0;
+		physics.ApplyImpulse(windChange * physics.GetMass());
 		m_iAppliedBodySteps++;
 	}
 
@@ -405,7 +409,7 @@ class LLG_LowGravityVolumeComponent : ScriptComponent
 		if (!m_bEnabled || !m_bDiscoveryRunning)
 			return;
 		m_fAccumulator += timeSlice;
-		if (m_fAccumulator < Math.Max(0.01, m_fUpdateInterval))
+		if (m_fAccumulator < Math.Clamp(m_fUpdateInterval, 0.01, 0.1))
 			return;
 		float dt = Math.Min(m_fAccumulator, 0.1);
 		m_fAccumulator = 0;

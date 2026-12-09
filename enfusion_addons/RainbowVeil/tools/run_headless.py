@@ -7,7 +7,7 @@ import re
 import sys
 import tempfile
 
-PROJECT = Path(__file__).resolve().parents[1] / "addon/RainbowVeil.gproj"
+PROJECT = Path(__file__).resolve().parents[1] / "TestContent/RainbowVeilTestContent.gproj"
 
 
 WORLDS = {w["Name"]: w for w in json.loads(Path(__file__).with_name("validation_worlds.json").read_text(encoding="utf-8"))
@@ -56,7 +56,7 @@ def main():
         if name in variants:
             args.append(variants[name])
         try:
-            run_world(PROJECT, f"$RainbowVeil:Worlds/Testing/{name}/{name}.ent",
+            run_world(PROJECT, f"$RainbowVeilTestContent:Worlds/Testing/{name}/{name}.ent",
                       profile=profile, timeout=world["DeadlineSeconds"], decide=verdict, args=args)
         except (OSError, RuntimeError, ValueError) as error:
             failures.append(f"{name} failed: {error} (profile {profile})")

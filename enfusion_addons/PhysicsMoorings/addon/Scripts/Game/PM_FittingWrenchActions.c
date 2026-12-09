@@ -244,4 +244,14 @@ class PM_ResetFittingAction : PM_FittingWrenchAction
 	{
 		fitting.ResetDestroyed();
 	}
+
+	override bool CanBePerformedScript(IEntity user)
+	{
+		if (!super.CanBePerformedScript(user))
+			return false;
+		if (!FindFitting().IsOtherEndDown())
+			return true;
+		SetCannotPerformReason("Reset the other fitting first");
+		return false;
+	}
 }

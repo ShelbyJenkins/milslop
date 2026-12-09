@@ -54,6 +54,10 @@ class MP_VehicleNavigationDriver
 	protected float m_fWaterShare;
 	protected float m_fStarted;
 	protected float m_fTrim;
+	// The ground points of the course being driven: the authored ones, or those
+	// planned for a supplied course.
+	protected int m_iCourseLastGround = -1;
+	protected int m_iCourseReturnGround = -1;
 	protected MP_ControlRule m_Controls;
 	protected bool m_bArrived;
 	protected float m_fThrottleScale = 1;
@@ -112,18 +116,26 @@ class MP_VehicleNavigationDriver
 
 	protected bool InitializeCourse(bool readPath = true)
 	{
-		if (!InitializeVehicle() || !m_Path || !GetVehicle().GetPhysics()) return false;
 		string reason;
-		if (readPath)
+		if (!InitializeVehicle() || !GetVehicle().GetPhysics())
+			reason = "the navigator needs a wheeled vehicle with physics";
+		else if (!m_Path)
+			reason = "the navigator has no Path";
+		else if (readPath)
 		{
 			if (m_aCourse) reason = m_Path.SetPoints(m_aCourse);
 			else reason = m_Path.ReadPath(GetVehicle().GetWorld());
 		}
-		if (m_Path.m_aPoints.Count() < 2) reason = "Course needs at least two points";
-		if (!m_bDirectMove && reason == string.Empty && (m_iLastGroundPoint == 0 || m_iLastGroundPoint >= m_Path.m_aPoints.Count()))
+		if (reason == string.Empty && m_Path.m_aPoints.Count() < 2) reason = "Course needs at least two points";
+		if (!m_aCourse)
+		{
+			m_iCourseLastGround = m_iLastGroundPoint;
+			m_iCourseReturnGround = m_iReturnGroundPoint;
+		}
+		if (!m_bDirectMove && reason == string.Empty && (m_iCourseLastGround == 0 || m_iCourseLastGround >= m_Path.m_aPoints.Count()))
 			reason = "Last Ground Point must be -1 or an existing point after the start";
-		if (!m_bDirectMove && reason == string.Empty && m_iReturnGroundPoint >= 0
-			&& (m_iReturnGroundPoint <= Math.Max(0, m_iLastGroundPoint) || m_iReturnGroundPoint >= m_Path.m_aPoints.Count() - 1 || m_Path.m_bClosed))
+		if (!m_bDirectMove && reason == string.Empty && m_iCourseReturnGround >= 0
+			&& (m_iCourseReturnGround <= Math.Max(0, m_iCourseLastGround) || m_iCourseReturnGround >= m_Path.m_aPoints.Count() - 1 || m_Path.m_bClosed))
 			reason = "Return Ground Point needs an open course, a point after Last Ground Point and a further ground waypoint";
 		if (reason != string.Empty)
 		{
@@ -233,8 +245,8 @@ class MP_VehicleNavigationDriver
 		}
 		m_bWater = m_Buoyancy && m_Buoyancy.IsInWater() && GroundedWheels() < 2;
 		if (!m_aCourse)
-			m_bNativeToEnd = !m_Controls && m_iReturnGroundPoint >= 1
-				&& m_Path.m_fProgress >= m_Path.m_aDistances[m_iReturnGroundPoint];
+			m_bNativeToEnd = !m_Controls && m_iCourseReturnGround >= 1
+				&& m_Path.m_fProgress >= m_Path.m_aDistances[m_iCourseReturnGround];
 		m_bStarted = false;
 		m_bGroundDriver = UsesGroundDriver();
 		if (m_bGroundDriver && !PrepareGroundDriver(GetNativeEnd()))
@@ -311,8 +323,8 @@ class MP_VehicleNavigationDriver
 			}
 			length += span;
 		}
-		m_iLastGroundPoint = -1;
-		m_iReturnGroundPoint = -1;
+		m_iCourseLastGround = -1;
+		m_iCourseReturnGround = -1;
 		m_bNativeToEnd = firstWet < 0;
 		if (m_bNativeToEnd) return;
 		bool returns = lastWet + 2 < length - 1;
@@ -321,9 +333,9 @@ class MP_VehicleNavigationDriver
 		if (ashore)
 		{
 			InsertCoursePoint(firstWet - 2);
-			m_iLastGroundPoint = FindCoursePoint(firstWet - 2);
+			m_iCourseLastGround = FindCoursePoint(firstWet - 2);
 		}
-		if (returns) m_iReturnGroundPoint = FindCoursePoint(lastWet + 2);
+		if (returns) m_iCourseReturnGround = FindCoursePoint(lastWet + 2);
 	}
 
 	// Adds a course point at a level distance along the course, unless one stands within half a metre.
@@ -382,7 +394,7 @@ class MP_VehicleNavigationDriver
 			if (!m_aCourse) end += 60;
 			return end;
 		}
-		return m_Path.m_aDistances[m_iLastGroundPoint];
+		return m_Path.m_aDistances[m_iCourseLastGround];
 	}
 
 	// Where native AI's waypoint belongs: Waypoint Lead ahead of the vehicle along the course, up to
@@ -518,8 +530,8 @@ class MP_VehicleNavigationDriver
 	// drives into the water. Anywhere else the move is sent again.
 	bool TakeOverFailedMove()
 	{
-		if (!m_bDriving || !m_bStarted || !m_bGroundDriver || m_bNativeToEnd || m_iLastGroundPoint < 1
-			|| vector.DistanceXZ(GetVehicle().GetOrigin(), m_Path.m_aPoints[m_iLastGroundPoint]) > m_fHandoverDistance + m_fWaypointLead)
+		if (!m_bDriving || !m_bStarted || !m_bGroundDriver || m_bNativeToEnd || m_iCourseLastGround < 1
+			|| vector.DistanceXZ(GetVehicle().GetOrigin(), m_Path.m_aPoints[m_iCourseLastGround]) > m_fHandoverDistance + m_fWaypointLead)
 			return false;
 		TakeScriptedControl();
 		PrintFormat("MP_NAVIGATION vehicle=%1 event=handover_after_failed_move progress=%2 position=%3", GetVehicle().GetName(), m_Path.m_fProgress, GetVehicle().GetOrigin(), level: LogLevel.DEBUG);
@@ -683,13 +695,13 @@ class MP_VehicleNavigationDriver
 				}
 				return;
 			}
-			if (m_Path.m_fProgress < m_Path.m_aDistances[m_iLastGroundPoint] - m_fHandoverDistance
-				|| vector.DistanceXZ(pose[3], m_Path.m_aPoints[m_iLastGroundPoint]) > m_fHandoverDistance)
+			if (m_Path.m_fProgress < m_Path.m_aDistances[m_iCourseLastGround] - m_fHandoverDistance
+				|| vector.DistanceXZ(pose[3], m_Path.m_aPoints[m_iCourseLastGround]) > m_fHandoverDistance)
 				return;
 			TakeScriptedControl();
 		}
-		else if (!m_bDirectMove && !m_bUncrewed && CanUseGroundDriver() && !m_bNativeToEnd && m_iReturnGroundPoint >= 1
-			&& m_Path.m_fProgress >= m_Path.m_aDistances[m_iReturnGroundPoint]
+		else if (!m_bDirectMove && !m_bUncrewed && CanUseGroundDriver() && !m_bNativeToEnd && m_iCourseReturnGround >= 1
+			&& m_Path.m_fProgress >= m_Path.m_aDistances[m_iCourseReturnGround]
 			&& !m_bWater && m_fWaterShare <= 0 && GroundedWheels() >= 2 && (!m_Buoyancy || !m_Buoyancy.IsInWater()))
 		{
 			ReturnToGroundDriver();
@@ -825,7 +837,7 @@ class MP_VehicleNavigationDriver
 	protected bool UsesGroundDriver()
 	{
 		return !m_bDirectMove && !m_Controls && !m_bUncrewed && !m_bWater && CanUseGroundDriver()
-			&& (m_bNativeToEnd || (m_iLastGroundPoint >= 1 && m_Path.m_fProgress < m_Path.m_aDistances[m_iLastGroundPoint]));
+			&& (m_bNativeToEnd || (m_iCourseLastGround >= 1 && m_Path.m_fProgress < m_Path.m_aDistances[m_iCourseLastGround]));
 	}
 
 	//! Whether the vehicle's add-on applies navigation input with nobody in the pilot seat.

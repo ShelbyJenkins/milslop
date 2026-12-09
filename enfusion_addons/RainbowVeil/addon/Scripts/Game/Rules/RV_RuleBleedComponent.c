@@ -215,7 +215,7 @@ class RV_RuleBleedComponent : RV_RuntimeRuleComponent
 		float appliedDPS = Math.Max(state.BaselineDPS, 0) + zoneRate;
 		if (!state.Effect)
 		{
-			state.Effect = CreateBleedEffect(damageManager, torso, character, appliedDPS);
+			state.Effect = CreateBleedEffect(damageManager, torso, appliedDPS);
 			state.CreatedByRule = state.Effect != null;
 			state.BaselineDPS = 0;
 		}
@@ -243,7 +243,7 @@ class RV_RuleBleedComponent : RV_RuntimeRuleComponent
 	}
 
 	protected SCR_BleedingDamageEffect CreateBleedEffect(SCR_CharacterDamageManagerComponent damageManager,
-		SCR_CharacterHitZone torso, IEntity character, float dps)
+		SCR_CharacterHitZone torso, float dps)
 	{
 		SCR_BleedingDamageEffect requestedEffect = new SCR_BleedingDamageEffect();
 		if (torso.GetNumColliderDescriptors() > 0)
@@ -253,7 +253,8 @@ class RV_RuleBleedComponent : RV_RuntimeRuleComponent
 		requestedEffect.SetMaxDuration(0);
 		requestedEffect.SetDamageType(EDamageType.BLEEDING);
 		requestedEffect.SetAffectedHitZone(torso);
-		requestedEffect.SetInstigator(Instigator.CreateInstigator(character));
+		// No killer, like the outer-wall death: a self instigator scores the death as suicide.
+		requestedEffect.SetInstigator(Instigator.CreateInstigator(null));
 		RV_ZoneMembershipMetrics.IncrementNativeEffectWrites();
 		damageManager.AddDamageEffect(requestedEffect);
 

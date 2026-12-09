@@ -265,8 +265,15 @@ class PM_ReviewRun
 		Check(sampled && FiniteVector(tail) && !released.PM_ReviewTailPinned() && ropes[0].m_fReleasedAt >= 0 && drop > 0.02, "released_rope_falls_more_than_2cm");
 		Print(string.Format("PM_REVIEW release_dropM=%1 elapsedSeconds=%2 meanRenderedFps=%3 ropeRows=%4 snappedMask=%5", drop, m_FrameSeconds - m_ObservedSnapAt, m_Frames / Math.Max(0.001, m_FrameSeconds), ropes.Count(), snapped));
 		Check(System.MakeScreenshot("$profile:PM_Review_Released"), "released_screenshot_requested");
-		TrackRopes(ropes);
 		m_RopeChecked = true;
+		// Local clients share one identity, so the late client can join only after this one leaves.
+		Finish();
+		GetGame().GetCallqueue().CallLater(Leave, 2000, false);
+	}
+
+	void Leave()
+	{
+		GetGame().RequestClose();
 	}
 
 	//! A client that joins after the point deletion must draw the three intact lines pinned.

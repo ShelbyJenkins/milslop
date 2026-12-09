@@ -75,8 +75,11 @@ class RV_PlayZoneComponent : ScriptComponent
 	protected ref RV_CompiledVeilDescriptor m_ActiveVeil;
 	protected ref array<string> m_aDuplicateZoneIds = {};
 	protected ref array<string> m_aLoggedDuplicateZoneIds = {};
+	protected ref array<string> m_aLoggedRegistryRejections = {};
 	protected string m_sActiveZoneId;
 	protected string m_sLastZoneSelectionFailure;
+	// Queries do not retry an Authored Zone ID that failed to select.
+	protected string m_sFailedAuthoredZoneId;
 	// The consumer's stable key for the selected override host, replicated by
 	// the selection component so proxies resolve the same entity.
 	protected string m_sActiveOverrideKey;
@@ -97,6 +100,8 @@ class RV_PlayZoneComponent : ScriptComponent
 	{
 		if (m_OnChanged)
 			m_OnChanged.Clear();
+		if (GetGame())
+			GetGame().GetCallqueue().Remove(RetryWorldAuthoredZone);
 		super.OnDelete(owner);
 	}
 
@@ -721,8 +726,8 @@ class RV_PlayZoneComponent : ScriptComponent
 	// Polls the source once; a rejected non-null source is retried at the same serial.
 	protected void RefreshSnapshot()
 	{
-		// The first query selects a manually authored zone. World authoring may
-		// still be streaming in, so a later query retries it.
+		// The first query selects a manually authored zone. A zone still
+		// loading then gets one retry on the next frame.
 		if (IsWorldAuthored() && !m_ZoneShape
 			&& (m_eStatus == RV_EPlayZoneStatus.UNINITIALIZED || m_eStatus == RV_EPlayZoneStatus.MISCONFIGURED))
 		{
@@ -904,7 +909,27 @@ class RV_PlayZoneComponent : ScriptComponent
 	{
 		if (!IsWorldAuthored())
 			return true;
-		return SelectZoneById(m_sAuthoredZoneId);
+		if (m_sAuthoredZoneId == m_sFailedAuthoredZoneId)
+			return false;
+		IEntity authoredEntity;
+		if (TryFindRegisteredZone(m_sAuthoredZoneId, authoredEntity) && SelectZoneById(m_sAuthoredZoneId))
+			return true;
+		m_sFailedAuthoredZoneId = m_sAuthoredZoneId;
+		if (GetGame())
+			GetGame().GetCallqueue().CallLater(RetryWorldAuthoredZone, 0, false);
+		return false;
+	}
+
+	// A zone still missing after the world has loaded is not authored under this ID.
+	protected void RetryWorldAuthoredZone()
+	{
+		if (m_ZoneShape || m_sFailedAuthoredZoneId != m_sAuthoredZoneId)
+			return;
+		IEntity authoredEntity;
+		if (!TryFindRegisteredZone(m_sAuthoredZoneId, authoredEntity))
+			LogZoneSelectionFailure("unknown_or_duplicate_zone_id", m_sAuthoredZoneId);
+		else if (SelectZoneById(m_sAuthoredZoneId))
+			m_sFailedAuthoredZoneId = "";
 	}
 
 	protected bool TryFindRegisteredZone(string zoneId, out IEntity entity)
@@ -970,8 +995,13 @@ class RV_PlayZoneComponent : ScriptComponent
 		string authoringFailure;
 		if (!RV_ZoneAuthoringCompiler.CompileZones(world, requestedOwners, compiledZones, authoringFailure))
 		{
-			PrintFormat("RV_PLAY_ZONE event=zone_registry_rejected reason=authoring_compile detail=%1", authoringFailure,
-				level: LogLevel.ERROR);
+			string rejection = string.Format("%1:%2", zoneId, authoringFailure);
+			if (!m_aLoggedRegistryRejections.Contains(rejection))
+			{
+				m_aLoggedRegistryRejections.Insert(rejection);
+				PrintFormat("RV_PLAY_ZONE event=zone_registry_rejected reason=authoring_compile detail=%1", authoringFailure,
+					level: LogLevel.ERROR);
+			}
 			return;
 		}
 		foreach (RV_CompiledZoneAuthoring compiledZone : compiledZones)

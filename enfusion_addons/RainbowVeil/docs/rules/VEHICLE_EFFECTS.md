@@ -600,29 +600,6 @@ All markers share the `RV_VEHICLE_EFFECTS` prefix; the pre-merge
 - `event=startup_deferred` — waiting on the provider, configuration or
   membership service.
 
-## Known limitation: client prediction
-
-The rule is server-authoritative, like the other server rules. Native vehicle
-movement has an authoritative simulation *and* owner prediction on the driving
-client, so a server-only force is reconciled against the client's own
-prediction. In a listen-host or single-machine test the host is both authority
-and driver and this does not arise.
-
-Axis decomposition makes this **more** visible for aircraft, not less: a
-server-only vertical impulse against a client-predicted rotor produces altitude
-fighting, which reads worse than horizontal position error. This affects
-impairment only; damage and feedback are already replicated state.
-
-Running the same mapping on the owner proxy would remove the reconciliation, and
-the data needed for it is already available client-side: the presentation rules
-resolve the boundary through `AcquireBoundaryQueryForProvider` on clients, so
-zone geometry replicates. What does not exist yet is a client-side path in this
-rule. That is the remaining work before impairment ships to a dedicated server,
-and it is tracked as the peer-agreement case in the
-[measured record](VEHICLE_EFFECTS_VALIDATION.md) of the
-[RV_VehicleEffectsTest](../../addon/Worlds/Testing/RV_VehicleEffectsTest/README.md)
-fixture.
-
 ## A reported runtime exception
 
 A test drive into the boundary once produced a Virtual Machine Exception

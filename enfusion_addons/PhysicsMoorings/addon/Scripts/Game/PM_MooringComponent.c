@@ -14,6 +14,8 @@ class PM_MooringLineState
 	PM_EMooringAnchorMode m_eAnchorMode;
 	string m_sAnchorName;
 	IEntity m_AnchorMarker;
+	//! The Manual marker's mooring point, whose fitting holds the line too.
+	PM_MooringAnchorComponent m_FarPoint;
 	bool m_bDynamicAnchor;
 	float m_fFastenerBreakStretch;
 	//! Null for a fixed world endpoint; otherwise m_vAnchorInBody follows this body.
@@ -145,6 +147,8 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 	protected float m_fLogTime;
 	protected int m_iDamageSnaps;
 	protected bool m_bAnchored;
+	//! Snaps before and during the anchoring step are the body's starting state and play no effects.
+	protected bool m_bQuietSnaps = true;
 	protected bool m_bMoored;
 	protected bool m_bPlaced;
 	protected bool m_bWarnedUnseated;
@@ -440,6 +444,8 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 			Print("PM_MooringComponent: " + owner.GetName() + " has no dynamic physics body, so it is not moored", LogLevel.WARNING);
 			return;
 		}
+		// A sleeping body gets no EOnSimulate, so its lines would neither hold nor break.
+		physics.SetActive(ActiveState.ALWAYS_ACTIVE);
 
 		m_DamageManager = DamageManagerComponent.Cast(owner.FindComponent(DamageManagerComponent));
 		owner.GetWorldTransform(m_InitialTransform);
@@ -624,6 +630,8 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 		foreach (PM_MooringLineState state : m_aStates)
 		{
 			DestroyPin(state);
+			if (state.m_FarPoint)
+				ClaimFarPoint(state.m_FarPoint, false);
 		}
 		s_aPinHolders.RemoveItem(this);
 		for (int index = s_aPinHolders.Count() - 1; index >= 0; index--)
@@ -643,6 +651,8 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 		if (timeSlice <= 0)
 			return;
 		InitializeSettings();
+		if (m_bAnchored)
+			m_bQuietSnaps = false;
 
 		// Hull destruction also releases fittings with independently managed health,
 		// including a body which has already stopped simulating.
@@ -1246,7 +1256,11 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 		foreach (PM_MooringLineState state : m_aStates)
 		{
 			if (state.m_bSnapped && !state.m_bResetting && state.m_Point && state.m_Point.HasHealth())
+			{
 				state.m_Point.SetWithinSnapDistance(IsWithinSnapDistance(state));
+				// The far fitting would snap a reattached line again at once.
+				state.m_Point.SetOtherEndDown(state.m_FarPoint && state.m_FarPoint.HasBrokenLine());
+			}
 		}
 	}
 
@@ -1305,12 +1319,12 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 	//! failure odds. A destroyed fixture releases its cable even while slack.
 	protected bool ConsumeDamagedMountHazard(IEntity owner, int index, PM_MooringLineState state, float timeSlice)
 	{
-		if (!HasMountHealth(index))
-			return false;
-		return ConsumeFittingHazard(owner, index, state, state.m_Point, timeSlice);
+		if (HasMountHealth(index) && ConsumeFittingHazard(owner, index, state, state.m_Point, timeSlice))
+			return true;
+		return state.m_FarPoint && ConsumeFittingHazard(owner, index, state, state.m_FarPoint.GetFitting(), timeSlice);
 	}
 
-	//! Both ends of an operated mooring consume the same line's failure budget.
+	//! Both ends of a Manual line consume the same line's failure budget.
 	protected bool ConsumeFittingHazard(IEntity owner, int index, PM_MooringLineState state, PM_CableFittingComponent point, float timeSlice)
 	{
 		if (!point || !point.HasHealth())
@@ -1434,6 +1448,12 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 		return owner.GetWorld().FindEntityByName(state.m_sAnchorName);
 	}
 
+	//! A named marker holding this line offers no tie-off of its own.
+	protected void ClaimFarPoint(PM_MooringAnchorComponent point, bool claim)
+	{
+		point.SetHeldByManualLine(claim);
+	}
+
 	//! Fixes cables from the level ocean reference when enabled, otherwise from the
 	//! full settled pose. Fasteners always trace from the actual pose.
 	protected bool FixAnchors(IEntity owner, Physics physics)
@@ -1456,6 +1476,8 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 				return false;
 			}
 			manual.m_AnchorMarker = marker;
+			manual.m_FarPoint = anchorMarker;
+			ClaimFarPoint(anchorMarker, true);
 		}
 
 		vector transform[4];
@@ -2495,9 +2517,12 @@ class PM_MooringComponent : PM_MooringSettingsComponent
 
 		Print(string.Format("PM_MooringComponent: %1 %2 %3 snapped, %4; %5 left", owner.GetName(), state.GetKindName(), index, reason, CountIntactLines()), LogLevel.DEBUG);
 
-		vector mouth = PM_GuidedPull.ModelPointInWorld(owner, state.m_vMouth);
-		QueueSnapEffects(mouth);
-		Rpc(RpcDo_SnapEffects, mouth);
+		if (!m_bQuietSnaps)
+		{
+			vector mouth = PM_GuidedPull.ModelPointInWorld(owner, state.m_vMouth);
+			QueueSnapEffects(mouth);
+			Rpc(RpcDo_SnapEffects, mouth);
+		}
 		if (state.m_Socket)
 		{
 			state.m_vMouth = state.m_Socket.Release(!System.IsConsoleApp());

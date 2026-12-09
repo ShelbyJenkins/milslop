@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/LocalizedLowGravity", description: "Low-gravity sphere centred on its entity. Entity scale does not resize it.")]
+[ComponentEditorProps(category: "GameScripted/Localized Low Gravity", description: "Low-gravity sphere centred on its entity. Entity scale does not resize it.")]
 class LLG_LowGravitySphereComponentClass : LLG_LowGravityZoneComponentClass {}
 
 class LLG_LowGravitySphereComponent : LLG_LowGravityZoneComponent

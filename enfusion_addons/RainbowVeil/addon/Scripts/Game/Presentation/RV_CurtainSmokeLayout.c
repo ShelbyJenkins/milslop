@@ -810,8 +810,9 @@ class RV_CurtainSmokeAnchorLayout
 				requestedCount, maximum, spacing, snapshotSerial, level: LogLevel.WARNING);
 	}
 
-	// These positions follow the boundary in order, so one edge cursor replaces
-	// a full signed-distance gradient at every anchor.
+	// These positions follow the boundary in order, except that Match Across lists
+	// its fillers past the loop start last, so one edge cursor that wraps around
+	// replaces a full signed-distance gradient at every anchor.
 	protected static void BuildOrderedInwards(RV_ZoneShape shape, notnull array<vector> positions,
 		notnull array<vector> outInwards)
 	{
@@ -829,9 +830,15 @@ class RV_CurtainSmokeAnchorLayout
 		int edge;
 		foreach (vector position : positions)
 		{
-			while (edge + 3 < segments.Count()
-				&& RV_LoopSegmentMath.PointSegmentDistanceXZ(position, segments[edge], segments[edge + 1]) > 0.05)
-				edge += 2;
+			for (int step = 0; step < segments.Count(); step += 2)
+			{
+				int candidate = (edge + step) % segments.Count();
+				if (RV_LoopSegmentMath.PointSegmentDistanceXZ(position, segments[candidate], segments[candidate + 1]) <= 0.05)
+				{
+					edge = candidate;
+					break;
+				}
+			}
 
 			vector outward;
 			RV_BoundaryCurtainGeometry.ResolveEdgeOutwardNormal(segments[edge], segments[edge + 1], area, outward);

@@ -12,7 +12,7 @@ EffectDef {
    Angles 0 0 -180
    LodMin 0
    LodMax 1
-   Material "{959B2BA2112FB9C5}Particles/_Materials/Smoke_loop_dense_01.emat"
+   Material "{2FFE97E726B7B3C5}Particles/_Materials/RV_SmokeLoopDense.emat"
    StretchMultiplier 1
    SizeMultiplier 19
    SizeRND 7
@@ -51,7 +51,7 @@ EffectDef {
    Angles 0 0 -180
    LodMin 0
    LodMax 2
-   Material "{959B2BA2112FB9C5}Particles/_Materials/Smoke_loop_dense_01.emat"
+   Material "{2FFE97E726B7B3C5}Particles/_Materials/RV_SmokeLoopDense.emat"
    StretchMultiplier 1
    SizeMultiplier 22
    SizeRND 11

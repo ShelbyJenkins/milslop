@@ -1,7 +1,7 @@
 GameProject {
  ID "RainbowVeil"
  GUID "62E1FACFF5F0914C"
- TITLE "RainbowVeil"
+ TITLE "Rainbow Veil"
  Dependencies {
   "922E53352F3F4A35"
   "58D0FB3206B6F859"
@@ -10,15 +10,6 @@ GameProject {
  }
  Configurations {
   GameProjectConfig PC {
-   InputManagerSettings InputManagerSettings "{C64D000000000301}" {
-    Default "{C64D000000000001}Configs/System/TW_Input.conf"
-    UiMappings "{0AD37213EFEB0B61}Configs/System/chimeraMapping.conf"
-    HoldDuration 250
-    ClickDuration 250
-    DoubleClickDuration 250
-    RepeatInitialInterval 400
-    RepeatInterval 50
-   }
   }
   GameProjectConfig HEADLESS {
   }

@@ -9,7 +9,7 @@ EffectDef {
    BirthRateRND 0.4
    LodMin 0
    LodMax 1
-   Material "{959B2BA2112FB9C5}Particles/_Materials/Smoke_loop_dense_01.emat"
+   Material "{2FFE97E726B7B3C5}Particles/_Materials/RV_SmokeLoopDense.emat"
    SizeMultiplier 22
    SizeRND 11
    RotMultiplier 1

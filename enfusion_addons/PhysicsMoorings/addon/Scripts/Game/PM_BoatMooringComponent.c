@@ -6,7 +6,7 @@ class PM_BoatMooringComponent : PM_OperatedCableComponent
 	[Attribute("mooring line", UIWidgets.EditBox, "Name shown by Tie off and Untie.", category: "Mooring")]
 	protected string m_sLineLabel;
 
-	[Attribute("0", UIWidgets.CheckBox, "Tie automatically when the world starts. Give this point and its mate the same Spawn Pair value; at least one end must have Start Tied enabled. Moving bodies require a pair label; empty labels only auto-pair to a fixed point. Untying leaves it free until a player ties it again.", category: "Mooring")]
+	[Attribute("0", UIWidgets.CheckBox, "Tie automatically when the world starts, giving up with a warning after 30 s. Give this point and its mate the same Spawn Pair value; at least one end must have Start Tied enabled. Moving bodies require a pair label; empty labels only auto-pair to a fixed point. Untying leaves it free until a player ties it again.", category: "Mooring")]
 	protected bool m_bStartTied;
 
 	[Attribute("0", UIWidgets.EditBox, "Rope length in metres after tying, before Cable Slack. A pair uses the larger length from its two points. Capture Time controls the gradual take-up; zero brings the fittings together.", params: "0 inf", category: "Mooring")]

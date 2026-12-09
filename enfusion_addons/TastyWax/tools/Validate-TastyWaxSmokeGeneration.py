@@ -157,6 +157,7 @@ def validate_rainbow_veil(args, run, tools):
     ignore = shutil.ignore_patterns("*.rdb")
     clone = run / "RainbowVeil"
     shutil.copytree(rainbow_veil / "addon", clone, ignore=ignore)
+    shutil.copytree(rainbow_veil / "TestContent/Scripts/Game/Tests", clone / "Scripts/Game/Tests")
     shutil.copytree(tools.parent / "addon", run / "TastyWax", ignore=ignore)
     shutil.copytree(addon_root / "LocalizedLowGravity/addon", run / "LocalizedLowGravity", ignore=ignore)
     plugin = "TW_RainbowPaletteValidationPlugin"

@@ -123,7 +123,9 @@ Gaps and completion release movement controls without changing engine state.
 **Events** runs actions at Start Time after sequence activation. **Arrival Events** runs them
 at Start Time after reaching the route's endpoint with **Stop At End** enabled.
 Time limits, cancellation and human takeover do not trigger arrival. Both lists
-accept the same engine, fire, health and add-on actions. A route followed by an
+accept the same engine, fire, health and add-on actions. A wreck stops moving
+and drops its engine events and the events still waiting on movement; its other
+timed events run before the sequence ends. A route followed by an
 anchor action should have no later movement override that departs again.
 
 Events waiting for initialization retry for up to five seconds, then report why

@@ -28,7 +28,8 @@ its perimeter, including the cut edge. Shadows fill the band to the outer wall.
 ## Compiler rules
 
 - An enabled Movement Path belongs beneath a straight wall. To run it from a
-  path zone, set **Path Zone Id** to that zone's ID in the same world.
+  [path zone](STRAIGHT_WALL.md#moving-wall-in-a-path-zone), set **Path Zone Id**
+  to that zone's ID in the same world.
 - More than one enabled line veil under one zone fails as
   `duplicate_shape_modifier:<zoneId>`; more than one enabled Movement Path as
   `duplicate_motion_modifier:<zoneId>`.

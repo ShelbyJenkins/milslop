@@ -1,7 +1,0 @@
-Particle {
- Diffuse 1 1 1 1
- Ambient 1 1 1 1
- ReceiveShadow 0
- ReceiveProbesLighting 0
- ReceiveLights 0
-}
