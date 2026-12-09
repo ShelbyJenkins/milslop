@@ -620,7 +620,7 @@ zone geometry replicates. What does not exist yet is a client-side path in this
 rule. That is the remaining work before impairment ships to a dedicated server,
 and it is tracked as the peer-agreement case in the
 [measured record](VEHICLE_EFFECTS_VALIDATION.md) of the
-[RV_VehicleEffectsTest](../../Worlds/Testing/RV_VehicleEffectsTest/README.md)
+[RV_VehicleEffectsTest](../../addon/Worlds/Testing/RV_VehicleEffectsTest/README.md)
 fixture.
 
 ## A reported runtime exception

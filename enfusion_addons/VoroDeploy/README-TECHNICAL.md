@@ -9,11 +9,11 @@ The addon depends only on Arma Reforger. RainbowVeil is not a dependency.
 Projects that already own their boundary through another system can connect it
 with a small `VDEP_PlayArea` and `VDEP_SpawnArenaAuthoringSource` adapter.
 
-The [infantry batch validation world](Worlds/Testing/VDEP_InfantryBatchValidation/README.md)
+The [infantry batch validation world](addon/Worlds/Testing/VDEP_InfantryBatchValidation/README.md)
 spawns real infantry through the service, checks their batch size, spacing and
 facing, and retains the bodies for an attended review.
 
-The [infantry batch benchmark](Worlds/Testing/VDEP_InfantryBatchBenchmark/README.md)
+The [infantry batch benchmark](addon/Worlds/Testing/VDEP_InfantryBatchBenchmark/README.md)
 compares equal infantry workloads across batch sizes, spacing and physical
 constraints, with separate timing, retry and full-batch completion reports.
 
@@ -132,7 +132,7 @@ with saved values down to 0.5 m still load. The stock infantry floor is
 `0.5 + 0.5 + 0.25 = 1.25 m` between centres. Polygon containment, terrain, obstacles,
 occupants, exclusions, and the active play area are checked for every member
 during placement and again before creation. Use the
-[infantry batch validation world](Worlds/Testing/VDEP_InfantryBatchValidation/README.md)
+[infantry batch validation world](addon/Worlds/Testing/VDEP_InfantryBatchValidation/README.md)
 to inspect actual formations with the authored settings.
 
 Each region and pad has a round-start usage:
@@ -220,7 +220,7 @@ limits supporting-floor hits; standing clearance is checked separately, and
 exterior ground in the band can still pass. Regions may be stacked, one for
 each floor of a building or deck of a ship: a spot goes to the region whose
 band holds its height, so keep the bands from overlapping. The
-[zone balance validation world](Worlds/Testing/VDEP_ZoneBalanceValidation/README.md)
+[zone balance validation world](addon/Worlds/Testing/VDEP_ZoneBalanceValidation/README.md)
 shows stacked floors filling evenly with real infantry.
 Select the region to preview the floor-search volume: cyan above, orange below,
 joined by vertical edges. Drag the range slider to update the bounds live.
@@ -611,7 +611,7 @@ must not enqueue or finalize the engine request itself. The handler owns the
 request handle, exact-entity materializer checks, cancellation, and finalization
 gate. A provider may return `RETRY` until its consumer scope is ready without
 creating a second request. See the
-[provider contract](Scripts/Game/VDEP_PlayerSpawnFinalizationApi.c).
+[provider contract](addon/Scripts/Game/VDEP_PlayerSpawnFinalizationApi.c).
 A placement `COMMITTED` notification precedes possession: the consumer keeps
 the pending body's damage protection and restores phase-specific behavior in
 `OnPlayerSpawnFinalized`, after native finalization.
@@ -632,7 +632,7 @@ eligible lifecycle contexts, and presentation. The helper adds no countdown or
 other client UI. Duplicate death/entity-loss callbacks reuse one generation;
 the consumer must recheck the current connection, phase, generation, and lack
 of a controlled body before spawning when it elapses. See the
-[delay controller](Scripts/Game/VDEP_PlayerRespawnDelay.c) and
+[delay controller](addon/Scripts/Game/VDEP_PlayerRespawnDelay.c) and
 [validation](docs/validation.md).
 
 ## Release gate
@@ -645,12 +645,14 @@ worlds on a headless dedicated server. The other
 
 | Workbench field | Draft value |
 | --- | --- |
-| Project name | VoroDeploy |
-| Summary | Place players, AI, and vehicles in authored spawn regions using a server-side library for game modes. |
-| Description | [Workshop description](README.md) |
+| Project Name | VoroDeploy |
+| Preview Image | [vorodeploy-workshop-1920x1080.jpg](docs/art/workshop/vorodeploy-workshop-1920x1080.jpg) |
+| Screenshots | None |
+| Contributors | None |
 | Category | Miscellaneous |
 | Tags | spawning library game-mode workbench |
-| Visibility | Public |
+| License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Version | 1.0.0 |
-| License | Custom: Community Code License ([license.txt](license.txt)) |
-| Change notes | Initial release with authored spawn regions and pads, placement validation, squad batching, and frame-paced waves. |
+| Visibility | Unlisted |
+| Summary | Place players, AI, and vehicles in authored spawn regions using a server-side library for game modes. |
+| Description | [Workshop description](README.md) |

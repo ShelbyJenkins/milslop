@@ -20,7 +20,7 @@ import bpy
 from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
-ADDON = HERE.parents[2]
+ADDON = HERE.parents[2] / "addon"
 RADIUS = 0.4
 PALETTE = {
     "NS_VinylWhite": ((0.88, 0.91, 0.85), 0.34),

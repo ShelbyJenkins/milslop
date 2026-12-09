@@ -39,7 +39,7 @@ if (-not (Test-Path -LiteralPath $ServerExe -PathType Leaf)) { throw "Missing se
 if (-not (Test-Path -LiteralPath $GameAddonsDir -PathType Container)) { throw "Missing game addons: $GameAddonsDir" }
 . (Join-Path $repoRoot 'EnfusionMods/tools/Enfusion-Projects.ps1')
 $addons = (@($GameAddonsDir) + @(Get-RepositoryAddonSearchRoots $repoRoot)) -join ','
-$project = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../VoroDeploy.gproj')).ProviderPath
+$project = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../addon/VoroDeploy.gproj')).ProviderPath
 if (-not $OutputDirectory) {
     $OutputDirectory = Join-Path $env:TEMP ('vdep-batch-benchmark-' + [Guid]::NewGuid().ToString('N'))
 }

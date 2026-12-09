@@ -28,7 +28,7 @@ authored world instead of maintaining a second timing table here.
 The host policy supplies the result interval, currently `10 seconds` in the
 Everon assembly. That value is not part of the AL configuration.
 
-[`AL_MatchLifecycleTest.conf`](../../../../Configs/Testing/AL_MatchLifecycleTest.conf)
+[`AL_MatchLifecycleTest.conf`](../../../../addon/Configs/Testing/AL_MatchLifecycleTest.conf)
 uses test-preset schema `2` and replaces AL's start/live timings for
 focused runs.
 The existing lifecycle self-validator expects the Everon host's ten-second

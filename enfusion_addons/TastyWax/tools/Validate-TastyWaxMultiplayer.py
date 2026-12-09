@@ -77,10 +77,10 @@ def main():
 
     tools = Path(__file__).resolve().parent
     fixtures = tools / "tests"
-    source = tools.parent
+    source = tools.parent / "addon"
     run = Path(tempfile.mkdtemp(prefix="tw-mp-validation-"))
     clone = run / "TastyWax"
-    shutil.copytree(source, clone, ignore=shutil.ignore_patterns("*.rdb", "tools"))
+    shutil.copytree(source, clone, ignore=shutil.ignore_patterns("*.rdb"))
     for name in ("TW_MultiplayerValidationComponent", "TW_ServerValidationComponent",
                  "TW_M18ServerValidationComponent", "TW_MortarServerValidationComponent",
                  "TW_MortarDropServerValidationComponent", "TW_FlareServerValidationComponent",

@@ -21,7 +21,7 @@ sys.path.insert(0, str(REPO / "tools"))
 from enfusion_projects import addon_roots
 from headless import CLYDE, extra_addon_roots, server_lock, world_arguments
 
-PROJECT = REPO / "milslop/enfusion_addons/MilSlopEveron/MilSlopEveron.gproj"
+PROJECT = REPO / "milslop/enfusion_addons/MilSlopEveron/addon/MilSlopEveron.gproj"
 FIXTURE = REPO / "EnfusionMods/tools/MilSlop/aggressive-loitering-perf-rotation-120.json"
 COUNTERS = ("over16_7", "over33_3", "over50", "over100")
 STAMP = re.compile(r"^(\d\d):(\d\d):(\d\d)\.(\d{3})")

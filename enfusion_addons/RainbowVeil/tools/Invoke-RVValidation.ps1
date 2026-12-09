@@ -77,7 +77,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$addon = Split-Path -Parent $PSScriptRoot
+$addon = Join-Path (Split-Path -Parent $PSScriptRoot) 'addon'
 $gameProject = Join-Path $addon 'RainbowVeil.gproj'
 $graphicsSettings = Join-Path $PSScriptRoot 'RVStraightWallBenchmark.conf'
 $serverPorts = @(2001, 22017)
@@ -155,7 +155,7 @@ $selectedRuns = @($worldRuns | Where-Object {
     if ($requestedWorlds.Count) { $requestedWorlds -contains $_.Name } else { -not $_.ConnectedClient }
 })
 
-$localAddons = Split-Path -Parent $addon
+$localAddons = @((Get-ChildItem -Path (Join-Path $PSScriptRoot '../../*/addon/*.gproj')).Directory.Parent.FullName)
 if (-not (Test-Path -LiteralPath $WorkshopAddonsDir -PathType Container)) {
     throw "Workshop addons directory not found: $WorkshopAddonsDir"
 }
@@ -164,13 +164,13 @@ $clientAddonRoots = @()
 if (@($selectedRuns | Where-Object { -not $_.OnServer -or $_.ConnectedClient }).Count -gt 0) {
     $ClientExecutable = (Resolve-Path -LiteralPath $ClientExecutable).Path
     $clientRetailAddons = (Resolve-Path -LiteralPath (Join-Path (Split-Path -Parent $ClientExecutable) 'addons')).Path
-    $clientAddonRoots = @($localAddons, $clientRetailAddons, $WorkshopAddonsDir)
+    $clientAddonRoots = $localAddons + @($clientRetailAddons, $WorkshopAddonsDir)
 }
 $serverAddonRoots = @()
 if (@($selectedRuns | Where-Object { $_.OnServer }).Count -gt 0) {
     $ServerExecutable = (Resolve-Path -LiteralPath $ServerExecutable).Path
     $serverRetailAddons = (Resolve-Path -LiteralPath (Join-Path (Split-Path -Parent $ServerExecutable) 'addons')).Path
-    $serverAddonRoots = @($localAddons, $serverRetailAddons, $WorkshopAddonsDir)
+    $serverAddonRoots = $localAddons + @($serverRetailAddons, $WorkshopAddonsDir)
 }
 
 $sessionDirectory = Join-Path ([IO.Path]::GetTempPath()) ('rv-validation-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))

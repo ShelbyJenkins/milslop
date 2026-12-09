@@ -1,6 +1,6 @@
 """Author vehicle or player steering clips and optionally export through Enfusion Blender Tools.
 
-    blender --background <collision.blend | pose.blend> --python build_steering_clip.py -- <boat.json> <profiles dir> <add-on dir> <out.blend> [--player] [--export] [--port 5775]
+    blender --background <collision.blend | pose.blend> --python build_steering_clip.py -- <boat.json> <profiles dir> <project dir> <out.blend> [--player] [--export] [--port 5775]
 
 Vehicle input is the scene from build_collision_scene.py. helm.clip controls wheel rotation;
 helm.motor adds outboard rotation. --player uses Bohemia's SampleCar_01_Animations.blend

@@ -1,6 +1,6 @@
 # River current
 
-Place one [NS_RiverCurrentController](../Prefabs/NS_RiverCurrentController.et) for each
+Place one [NS_RiverCurrentController](../addon/Prefabs/NS_RiverCurrentController.et) for each
 native `RiverEntity` that should have current. Give the river a unique entity name in
 World Editor and set that exact **River Entity Name** on the controller. A missing,
 empty, duplicate, or wrong-class reference cannot apply current and reports a warning.

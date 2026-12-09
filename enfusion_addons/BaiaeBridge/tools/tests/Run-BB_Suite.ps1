@@ -11,7 +11,7 @@ param(
     [string]$WorkshopDirectory
 )
 
-$project = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+$project = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../addon'))
 $pmTests = Join-Path $PSScriptRoot '../../../PhysicsMoorings/tools/tests'
 $seaAddons = '2F9D7B2082E0CD14,DFEBE2D19F584025,69156B5B321244C9,B2FC35E0102E446D'
 $case = switch ($Suite) {

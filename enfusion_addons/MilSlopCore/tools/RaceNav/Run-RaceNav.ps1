@@ -9,7 +9,7 @@ racenav.py summary. The procedure is in docs/Modes/Race/README.md.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Matchup,
-    [string]$World = 'milslop/enfusion_addons/MilSlopEveron/Worlds/MS_Everon.ent',
+    [string]$World = 'milslop/enfusion_addons/MilSlopEveron/addon/Worlds/MS_Everon.ent',
     # Marker name, or its number for a <track>_AI## marker.
     [string]$TestStart,
     [ValidateRange(0,128)][int]$Bots = 1,

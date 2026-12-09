@@ -62,11 +62,11 @@ def run_workbench(args, run, project, plugin, phase, *, dependency_roots=()):
 
 
 def validate_tasty_wax(args, run, tools):
-    source = tools.parent
+    source = tools.parent / "addon"
     clone = run / "TastyWax"
     source_particles = source / "Particles"
     source_before = fingerprint(source_particles)
-    shutil.copytree(source, clone, ignore=shutil.ignore_patterns("*.rdb", "tools"))
+    shutil.copytree(source, clone, ignore=shutil.ignore_patterns("*.rdb"))
     fixture_script = "TW_SmokePaletteGenerationValidationPlugin.c"
     plugin = Path(fixture_script).stem
     project = clone / "TastyWax.gproj"
@@ -154,11 +154,11 @@ def validate_tasty_wax(args, run, tools):
 def validate_rainbow_veil(args, run, tools):
     rainbow_veil = args.rainbow_veil.resolve(strict=True)
     addon_root = rainbow_veil.parent
-    ignore = shutil.ignore_patterns("*.rdb", "tools")
+    ignore = shutil.ignore_patterns("*.rdb")
     clone = run / "RainbowVeil"
-    shutil.copytree(rainbow_veil, clone, ignore=ignore)
-    shutil.copytree(tools.parent, run / "TastyWax", ignore=ignore)
-    shutil.copytree(addon_root / "LocalizedLowGravity", run / "LocalizedLowGravity", ignore=ignore)
+    shutil.copytree(rainbow_veil / "addon", clone, ignore=ignore)
+    shutil.copytree(tools.parent / "addon", run / "TastyWax", ignore=ignore)
+    shutil.copytree(addon_root / "LocalizedLowGravity/addon", run / "LocalizedLowGravity", ignore=ignore)
     plugin = "TW_RainbowPaletteValidationPlugin"
     fixture = "TW_RainbowPaletteValidation.c"
     scripts = clone / "Scripts/WorkbenchGame/RainbowVeil"

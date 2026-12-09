@@ -30,7 +30,7 @@ import numpy
 
 
 TOOLS = Path(__file__).resolve().parent
-PROJECT = TOOLS.parent
+PROJECT = TOOLS.parent / "addon"
 CONVERTED = TOOLS / "source-assets/Converted"
 SOURCE = CONVERTED / "Montique-cabin-remodel.blend"
 DEFAULT_OUTPUT = CONVERTED / "ProductionStaging"

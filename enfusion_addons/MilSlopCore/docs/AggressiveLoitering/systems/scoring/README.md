@@ -274,10 +274,10 @@ and replication matrix for runtime acceptance.
 ## Implementation references
 
 The implementation is in
-[`AL_TeamScoreComponent.c`](../../../../Scripts/Game/Modes/AggressiveLoitering/AL_TeamScoreComponent.c),
+[`AL_TeamScoreComponent.c`](../../../../addon/Scripts/Game/Modes/AggressiveLoitering/AL_TeamScoreComponent.c),
 with managed-bot team resolution in
-[`AL_BotPopulationComponent.c`](../../../../Scripts/Game/Modes/AggressiveLoitering/AL_BotPopulationComponent.c).
+[`AL_BotPopulationComponent.c`](../../../../addon/Scripts/Game/Modes/AggressiveLoitering/AL_BotPopulationComponent.c).
 The component and empty vanilla scoring-action array are authored in
-[`GameMode_MilSlop_EveronModes.et`](../../../../../MilSlopEveron/Prefabs/GameModes/GameMode_MilSlop_EveronModes.et),
+[`GameMode_MilSlop_EveronModes.et`](../../../../../MilSlopEveron/addon/Prefabs/GameModes/GameMode_MilSlop_EveronModes.et),
 and the existing display is
-[`MS_MatchHUD.layout`](../../../../UI/layouts/MS_MatchHUD.layout).
+[`MS_MatchHUD.layout`](../../../../addon/UI/layouts/MS_MatchHUD.layout).

@@ -67,7 +67,8 @@ def sync(root, launcher, check):
             if kind:
                 if owner is None:
                     raise ValueError(f"No owning project found for {target}")
-                command = owner / "tools" / f"Open-{kind}-{target.stem}.cmd"
+                home = owner.parent if owner.name == "addon" else owner
+                command = home / "tools" / f"Open-{kind}-{target.stem}.cmd"
                 if str(command).casefold() in windows_paths:
                     raise ValueError(f"Launcher names collide: {command}")
                 windows_paths.add(str(command).casefold())

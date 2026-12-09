@@ -92,7 +92,7 @@ if (-not $AddonsDir -and -not $SummarizeLog) {
         @(Join-Path (Get-EnfusionDocumentsDirectory) 'My Games\ArmaReforger\addons')) -join ','
 }
 if (!$CommandOnly -and !$SummarizeLog) {
-    & (Join-Path $repoRoot 'milslop/enfusion_addons/MilSlopCore/tools/Prepare-ArenaSnapshotCache.ps1') -WorldPath (Join-Path $repoRoot 'milslop/enfusion_addons/MilSlopEveron/Worlds/MS_Everon.ent') -IfMissing
+    & (Join-Path $repoRoot 'milslop/enfusion_addons/MilSlopCore/tools/Prepare-ArenaSnapshotCache.ps1') -WorldPath (Join-Path $repoRoot 'milslop/enfusion_addons/MilSlopEveron/addon/Worlds/MS_Everon.ent') -IfMissing
 }
 $arguments = @('--server-exe', $ServerExe, '--bots', $Bots, '--rotations', $Rotations, '--max-fps', $MaxFps, '--timeout-minutes', $TimeoutMinutes)
 if ($AddonsDir) { $arguments += @('--addons-dir', $AddonsDir) }

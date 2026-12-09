@@ -1,7 +1,7 @@
 # Sea-state tuning
 
 Each State 0-9 has a simulation and surface `.emat` pair under `Materials/SeaStates/`.
-The [controller prefab](../Prefabs/NS_SeaStateController.et) selects the pairs and owns
+The [controller prefab](../addon/Prefabs/NS_SeaStateController.et) selects the pairs and owns
 transition and hold times and each state's **Wave Height**, the H1/3 a transition's
 flashes are counted from; wave and appearance values belong in the materials. States
 0-4 use a 256x256 grid and States 5-9 use 512x512; patch sizes are authored per material.

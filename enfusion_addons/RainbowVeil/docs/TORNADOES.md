@@ -189,5 +189,5 @@ drives them.
 
 ## Review
 
-[`RV_TornadoTest`](../Worlds/Testing/RV_TornadoTest/README.md) is the world for
+[`RV_TornadoTest`](../addon/Worlds/Testing/RV_TornadoTest/README.md) is the world for
 watching this: a small arena inside a deliberately thick glass veil.

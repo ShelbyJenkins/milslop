@@ -19,7 +19,7 @@ def stage_fixture(source, target):
 
 
 def main():
-    source = HERE.parents[1]
+    source = HERE.parents[1] / "addon"
     session = Path(tempfile.mkdtemp(prefix="BB-Swing-"))
     staged = session / "BaiaeBridge"
     profile = session / "server"

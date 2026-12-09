@@ -50,7 +50,7 @@ merge collision into the moving ship. The Fence wrapper owns the independent
 visual sections.
 
 The files listed above stay under APL-SA. Adelaide's original work uses the
-[Community Code License](license.txt). The horn keeps its separate recording licence.
+[Community Code License](addon/license.txt). The horn keeps its separate recording licence.
  
 
 Elevator meshes come from the Worst Case Scenario dependency. Buoyancy,

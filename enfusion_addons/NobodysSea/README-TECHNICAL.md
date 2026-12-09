@@ -10,17 +10,17 @@ current to native ocean and river water. It depends on Arma Reforger only, and o
 The shared controller starts at State 1. Place one controller per ocean. Each prefab
 presets the **Weather Coupling Mode** dropdown; no mode writes global weather:
 
-- [Weather Drives Sea](Prefabs/NS_SeaState_WeatherDrivesSea.et) maps global wind to the
+- [Weather Drives Sea](addon/Prefabs/NS_SeaState_WeatherDrivesSea.et) maps global wind to the
   sea state and, by default, to wave direction. The schedule is inactive.
-- [Independent, Weather Direction](Prefabs/NS_SeaState_IndependentWeatherDirection.et)
+- [Independent, Weather Direction](addon/Prefabs/NS_SeaState_IndependentWeatherDirection.et)
   runs the schedule while wave direction follows global wind direction.
-- [Independent](Prefabs/NS_SeaState_Independent.et) runs the schedule alone.
+- [Independent](addon/Prefabs/NS_SeaState_Independent.et) runs the schedule alone.
 
-All three inherit the [shared controller](Prefabs/NS_SeaStateController.et). Point its
+All three inherit the [shared controller](addon/Prefabs/NS_SeaStateController.et). Point its
 **Simulation Material** and **Surface Material** at the world's ocean materials.
 Retail builds read an ocean's waves only when they build it, so whenever the sea changes
 every machine rebuilds its ocean by spawning two copies of the world's world entity from
-[NS_OceanRebuild](Prefabs/NS_OceanRebuild.et): one without an ocean, then one with the
+[NS_OceanRebuild](addon/Prefabs/NS_OceanRebuild.et): one without an ocean, then one with the
 controller's materials. Each copy re-applies the world entity's prefab settings. Only the
 latest copy stays, and `GetGame().GetWorldEntity()` returns it.
 [Sea-state tuning](docs/sea-state-tuning.md) covers the per-state materials, transitions
@@ -49,7 +49,7 @@ Swimming Characters**, also on, pushes actively swimming local owners.
 `BuoyancyComponent` cannot be modded globally, so bodies are found by a
 bounded census of loaded dynamic bodies. Contact uses `IsInWater()` because a floating
 body's centre of mass can sit above the surface. For native rivers, place one [river
-controller](Prefabs/NS_RiverCurrentController.et) per `RiverEntity`; see [river
+controller](addon/Prefabs/NS_RiverCurrentController.et) per `RiverEntity`; see [river
 current](docs/river-current.md).
 
 Vehicles receive current every physics step so turns do not expose individual batched
@@ -119,7 +119,7 @@ with a red wall down to the ground, so it is visible from anywhere the river is.
 
 A river laid over one the world already has draws two surfaces, and the lower one reads
 through the upper wherever it is within the water's visibility, which for river water is a
-metre. A sub-scene cannot delete an entity it inherits, so [NS_RiverMask](Prefabs/NS_RiverMask.et)
+metre. A sub-scene cannot delete an entity it inherits, so [NS_RiverMask](addon/Prefabs/NS_RiverMask.et)
 removes the covered river a frame into the running world, which is the earliest one inherited
 from the parent is there to remove. World Editor would not save that removal, so there the mask hides
 what it covers instead, and shows it again once the mask is deleted.
@@ -156,8 +156,8 @@ see [vehicle reconciliation checks](docs/validation.md#ns-vehicle-reconciliation
 
 ## Floating props
 
-[NS_BeachBall](Prefabs/Props/NS_BeachBall.et) and
-[NS_HeavyFloatSphere](Prefabs/Props/NS_HeavyFloatSphere.et) are 0.8 m server-simulated
+[NS_BeachBall](addon/Prefabs/Props/NS_BeachBall.et) and
+[NS_HeavyFloatSphere](addon/Prefabs/Props/NS_HeavyFloatSphere.et) are 0.8 m server-simulated
 floats listed in Game Master. `tools/source-assets/floating-props/build_floating_props.py`
 regenerates `NS_FloatingSpheres.blend` in background Blender and exports both props
 through Enfusion Blender Tools to the Workbench started by
@@ -166,8 +166,8 @@ through Enfusion Blender Tools to the Workbench started by
 A beach ball at rest on land sleeps until it is hit, a character comes within 6 m or water
 reaches it; a floating ball stays awake.
 
-[NS_BeachBallGenerator](Prefabs/Props/NS_BeachBallGenerator.et) launches
-[NS_GeneratedBeachBall](Prefabs/Props/NS_GeneratedBeachBall.et) from its origin like a
+[NS_BeachBallGenerator](addon/Prefabs/Props/NS_BeachBallGenerator.et) launches
+[NS_GeneratedBeachBall](addon/Prefabs/Props/NS_GeneratedBeachBall.et) from its origin like a
 particle emitter, aimed relative to its own rotation. Only the authority spawns them;
 each ball replicates itself. That prefab adds an empty `InventoryItemComponent`, so the
 generator can hand each ball to the garbage system under its stock item rule (Lifetime 300).
@@ -197,7 +197,7 @@ after checkout or resource GUID changes. See [test worlds and suites](docs/testi
 | Tags | ocean sea waves weather current river boats water scenario gamemaster |
 | Visibility | Public |
 | Version | 1.0.0 |
-| License | Custom: Community Code License ([license.txt](license.txt)) |
+| License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with ten sea states, ocean and river current, floating props, and scenario authoring tools. |
 
 Follow the shared publishing procedure (`docs/development/publishing.md`).

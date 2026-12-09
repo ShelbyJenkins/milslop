@@ -20,7 +20,7 @@ def verdict(text):
 
 
 def main():
-    project = Path(__file__).resolve().parents[1] / "MilSlopCore.gproj"
+    project = Path(__file__).resolve().parents[1] / "addon/MilSlopCore.gproj"
     profile = Path(tempfile.mkdtemp(prefix="ms-core-tests-"))
     world = profile / "CoreTests.ent"
     world.write_text("", encoding="utf-8")

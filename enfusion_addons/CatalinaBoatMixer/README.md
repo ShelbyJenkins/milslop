@@ -43,4 +43,4 @@ Anchor loops adapt *chain movement* by castlegardener and *anchor raising* uploa
 
 ## License
 
-[Community Code License](license.txt) for original work.
+[Community Code License](addon/license.txt) for original work.

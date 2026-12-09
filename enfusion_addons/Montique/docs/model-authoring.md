@@ -1,6 +1,6 @@
 # Montique
 
-The [Montique project](../Montique.gproj) owns the runtime resources, model sources and export tools. Paths below are relative to the add-on directory.
+The [Montique project](../addon/Montique.gproj) owns the runtime resources, model sources and export tools. Paths below are relative to the add-on directory.
 
 Montique is the Chernarussian fishing boat from Arma 2, by Bohemia Interactive
 under the Arma Public License, rebuilt with an enterable, furnished wheelhouse

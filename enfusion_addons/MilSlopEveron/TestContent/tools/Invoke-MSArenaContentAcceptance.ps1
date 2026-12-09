@@ -15,7 +15,7 @@ if ($RotationLateJoin) {
 }
 function Get-MSArenaPlacementCount([string]$arenaName) {
     # The saved receipt is the authoring expectation; hosted counts must agree with it.
-    $addonRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+    $addonRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\addon'))
     $layer = Join-Path $addonRoot ('Worlds\MS_Everon_Layers\' + $arenaName + '.layer')
     $references = [regex]::Matches((Get-Content -LiteralPath $layer -Raw -Encoding UTF8), 'm_rSnapshot\s+"\{[0-9A-F]{16}\}([^"\r\n]+)"')
     if ($references.Count -ne 1) { throw "Expected one saved snapshot reference in $layer; found $($references.Count)." }

@@ -21,7 +21,7 @@ import bpy
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
-PROJECT = Path(__file__).resolve().parents[1]
+PROJECT = Path(__file__).resolve().parents[1] / "addon"
 CONVERTED = Path(__file__).resolve().parent / "source-assets/Converted"
 ARMA_SOURCE = CONVERTED / "Montique-source.blend"
 HULL_FBX = PROJECT / "Assets/Vehicles/Boats/Montique/Montique.fbx"

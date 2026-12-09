@@ -12,8 +12,8 @@ follow the shared [Workbench setup](../../../../../../docs/development/setup.md)
 
 ## Sandbox development
 
-Open [MilSlopCore.gproj](../../../MilSlopCore.gproj) in Workbench. The
-[SL_GameMode sandbox prefab](../../../Prefabs/MP/Modes/SL_GameMode.et) adds the team
+Open [MilSlopCore.gproj](../../../addon/MilSlopCore.gproj) in Workbench. The
+[SL_GameMode sandbox prefab](../../../addon/Prefabs/MP/Modes/SL_GameMode.et) adds the team
 selection component to the base game mode without Mil Slop's game-mode setup.
 
 [Validation](VALIDATION.md) owns the acceptance cases and the live observation
@@ -49,7 +49,7 @@ must remain independent of every consumer. The full boundary is in
 
 ## Configuration
 
-Use [SL_TeamDefinition](../../../Scripts/Game/SaltLine/SL_TeamDefinition.c) for authored
+Use [SL_TeamDefinition](../../../addon/Scripts/Game/SaltLine/SL_TeamDefinition.c) for authored
 properties, preset content, and the JSON team representation. Team keys are
 non-empty opaque strings; faction-backed consumers use native faction keys.
 Names and identity strings never provide an alternate team mapping.
@@ -58,7 +58,7 @@ A valid startup document replaces the entire preset/authored configuration;
 invalid input leaves it unchanged. Create the document at the configured
 `ProfileConfigPath` (normally `$profile:SaltLine/runtime-config.json`) and enable
 `UseProfileConfigOverride`. Use the schema declared by
-[SL_RuntimeConfig](../../../Scripts/Game/SaltLine/SL_RuntimeConfig.c).
+[SL_RuntimeConfig](../../../addon/Scripts/Game/SaltLine/SL_RuntimeConfig.c).
 Do not copy the runtime struct layout into JSON: that class owns conversion to
 and from the JSON representation. Administrator configuration remains
 unsupported; see [team configuration](TEAM_SELECTION.md#team-configuration).
@@ -91,7 +91,7 @@ active-match history; it is not a durable match identifier.
 
 ## Optional faction and selection-UI adapter
 
-Attach [SL_FactionIntegrationComponent](../../../Scripts/Game/SaltLine/Adapters/SL_FactionIntegrationComponent.c)
+Attach [SL_FactionIntegrationComponent](../../../addon/Scripts/Game/SaltLine/Adapters/SL_FactionIntegrationComponent.c)
 beside the selector only when the consumer wants vanilla faction protection
 and reconciliation. Every enabled `teamKey` must resolve directly through the
 active `FactionManager`; an empty or unknown key keeps the adapter unready.
@@ -127,7 +127,7 @@ owns vanilla-request rejection, reconciliation, and repair logging.
 Use `SetSelectionWindowOpen` for mode lifecycle control. It is independent of
 roster lock. The adapter's authored request interval, selector timeout, and
 reconciliation interval bound those operations; exact fields and defaults are
-in [its component definition](../../../Scripts/Game/SaltLine/Adapters/SL_FactionIntegrationComponent.c).
+in [its component definition](../../../addon/Scripts/Game/SaltLine/Adapters/SL_FactionIntegrationComponent.c).
 
 If spawning depends on displayed team metadata, wait for
 `IsPlayerTeamDisplayMetadataReady(playerId)` on authority. The owning client
@@ -162,7 +162,7 @@ Bots never register as player connectors. The
 [population policy](TEAM_SELECTION.md#bot-population-and-human-replacement)
 owns capacity constraints, replacement targets, and the distinction between
 human limits, desired bots, and living retirement debt. The
-[bot data declarations](../../../Scripts/Game/SaltLine/SL_BotPopulation.c) own exact fields.
+[bot data declarations](../../../addon/Scripts/Game/SaltLine/SL_BotPopulation.c) own exact fields.
 
 ## Connector identity and history
 
@@ -201,18 +201,18 @@ and pending consumer work when that adapter shuts down.
 
 Use these declarations instead of maintaining a parallel signature inventory:
 
-- [SL_TeamSelectionComponent](../../../Scripts/Game/SaltLine/SL_TeamSelectionComponent.c):
+- [SL_TeamSelectionComponent](../../../addon/Scripts/Game/SaltLine/SL_TeamSelectionComponent.c):
   authoritative configuration, connector events, assignment, population,
   display queries, and reset operations.
-- [SL_FactionIntegrationComponent](../../../Scripts/Game/SaltLine/Adapters/SL_FactionIntegrationComponent.c):
+- [SL_FactionIntegrationComponent](../../../addon/Scripts/Game/SaltLine/Adapters/SL_FactionIntegrationComponent.c):
   faction application, selection-window requests, and the typed committed hook.
-- [SL_TeamDefinition](../../../Scripts/Game/SaltLine/SL_TeamDefinition.c) and
-  [SL_RuntimeConfig](../../../Scripts/Game/SaltLine/SL_RuntimeConfig.c): enums, team/display
+- [SL_TeamDefinition](../../../addon/Scripts/Game/SaltLine/SL_TeamDefinition.c) and
+  [SL_RuntimeConfig](../../../addon/Scripts/Game/SaltLine/SL_RuntimeConfig.c): enums, team/display
   types, presets, and configuration documents.
-- [SL_Connector](../../../Scripts/Game/SaltLine/SL_Connector.c),
-  [SL_TeamRoster](../../../Scripts/Game/SaltLine/SL_TeamRoster.c),
-  [SL_PlayerMatchHistory](../../../Scripts/Game/SaltLine/SL_PlayerMatchHistory.c), and
-  [SL_BotPopulation](../../../Scripts/Game/SaltLine/SL_BotPopulation.c): event signatures and
+- [SL_Connector](../../../addon/Scripts/Game/SaltLine/SL_Connector.c),
+  [SL_TeamRoster](../../../addon/Scripts/Game/SaltLine/SL_TeamRoster.c),
+  [SL_PlayerMatchHistory](../../../addon/Scripts/Game/SaltLine/SL_PlayerMatchHistory.c), and
+  [SL_BotPopulation](../../../addon/Scripts/Game/SaltLine/SL_BotPopulation.c): event signatures and
   returned data shapes.
 
 The bounds-named geographic methods are compatibility aliases. New code

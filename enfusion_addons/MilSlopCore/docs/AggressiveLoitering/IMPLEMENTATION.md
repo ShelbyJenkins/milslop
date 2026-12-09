@@ -57,27 +57,27 @@ duration, and native garbage lifetimes.
 
 ## Runtime code boundaries
 
-- [AL_MatchController](../../Scripts/Game/Modes/AggressiveLoitering/AL_MatchController.c) owns AL preparation,
+- [AL_MatchController](../../addon/Scripts/Game/Modes/AggressiveLoitering/AL_MatchController.c) owns AL preparation,
   deployment, countdowns, completion, and teardown. The scenario adapter calls
   this authority-only controller; it coordinates the existing population,
   deployment, scoring, and diagnostic services.
-- [AL_TeamScoreComponent](../../Scripts/Game/Modes/AggressiveLoitering/AL_TeamScoreComponent.c) owns the
+- [AL_TeamScoreComponent](../../addon/Scripts/Game/Modes/AggressiveLoitering/AL_TeamScoreComponent.c) owns the
   replicated match snapshot, damage and modifier score transactions, and HUD.
   It creates the controller on authority and forwards game start/end callbacks.
   The controller changes the snapshot through explicit scoring-service methods;
   the score component does not advance phases or manage deployment.
-- [AL_TeamScorePolicy](../../Scripts/Game/Modes/AggressiveLoitering/AL_TeamScorePolicy.c) supplies roster
+- [AL_TeamScorePolicy](../../addon/Scripts/Game/Modes/AggressiveLoitering/AL_TeamScorePolicy.c) supplies roster
   validation and TTDM's health-loss arithmetic and timeout tie resolution.
   Scoring computes each hit without allocating a result object.
-- [AL_MatchLifecycleDiagnostics](../../Scripts/Game/Modes/AggressiveLoitering/AL_MatchLifecycleDiagnostics.c)
+- [AL_MatchLifecycleDiagnostics](../../addon/Scripts/Game/Modes/AggressiveLoitering/AL_MatchLifecycleDiagnostics.c)
   owns the opt-in lifecycle checkpoints, damage probe callback, and validation
   counters. It reads the score component's public state and receives transition
   details at each checkpoint. Host teardown cancels its pending probe while
   retaining results across heats; game end stops and releases the helper.
-- [AL_DamageScoreSubject](../../Scripts/Game/Modes/AggressiveLoitering/AL_DamageScoreSubject.c) owns each
+- [AL_DamageScoreSubject](../../addon/Scripts/Game/Modes/AggressiveLoitering/AL_DamageScoreSubject.c) owns each
   actor's health subscriptions and deferred baseline updates. Stopping it
   removes both the subscriptions and its pending callback.
-- [MS_MatchHUD](../../Scripts/Game/Deployment/MS_MatchHUD.c)
+- [MS_MatchHUD](../../addon/Scripts/Game/Deployment/MS_MatchHUD.c)
   owns the shared clock and result widgets, startup
   retries, and the local clock callback. `AL_MatchHUDSource` supplies timing and
   resolves AL winner captions. The optional `MS_TeamScoreHUD` owns score cells

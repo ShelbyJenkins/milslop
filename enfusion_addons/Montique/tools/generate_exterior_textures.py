@@ -13,7 +13,7 @@ import bpy
 import numpy as np
 
 
-PROJECT = Path(__file__).resolve().parents[1]
+PROJECT = Path(__file__).resolve().parents[1] / "addon"
 SOURCE = Path(__file__).resolve().parent / "source-assets/Converted/Montique-cabin-remodel.blend"
 DATA = PROJECT / "Assets/Vehicles/Boats/Montique/Data"
 IMAGES = (

@@ -53,7 +53,7 @@ $spec = switch ($Suite) {
 }
 $connected = [bool]$spec[1]
 if ($WhatIf) { [pscustomobject]@{ Suite=$Suite; World=$worldPath; Connected=$connected; Settings=$settings.Text }; return }
-$repository = [IO.Path]::GetFullPath((Join-Path $nsAddon '../..'))
+$repository = [IO.Path]::GetFullPath((Join-Path $nsAddon '../../..'))
 $modsRoot = Split-Path $nsAddon
 $project = Join-Path $nsAddon 'NobodysSea.gproj'
 $world = '$NobodysSea:' + $worldPath

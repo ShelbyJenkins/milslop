@@ -153,8 +153,9 @@ def owning_addon(config, config_path):
     """The directory of the suite's add-on that owns the boat or prop a config describes, the one
     its addon key names. Exits naming config_path, the config's file, when the key names none."""
     path = Path(config_path).resolve()
-    candidates = [addon for addon in ADDONS if addon.name == config.get("addon")]
-    nearby = [addon for addon in candidates if path.is_relative_to(addon.parent)]
+    homes = {addon: addon.parent if addon.name == "addon" else addon for addon in ADDONS}
+    candidates = [addon for addon, home in homes.items() if home.name == config.get("addon")]
+    nearby = [addon for addon in candidates if path.is_relative_to(homes[addon].parent)]
     candidates = nearby or candidates
     if len(candidates) != 1:
         raise SystemExit(f"{config_path} must name one owning addon; found {len(candidates)} for {config.get('addon')!r}.")

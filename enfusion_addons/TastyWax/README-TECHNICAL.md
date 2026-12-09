@@ -25,7 +25,7 @@ color in OKLab, with one generated particle effect per member slot. Every
 member uses the same selected color; on a fixed-position source, previous
 effects stop births and drain before deletion when the color changes.
 
-[`Configs/TW_StaticSmokePalette.conf`](Configs/TW_StaticSmokePalette.conf)
+[`Configs/TW_StaticSmokePalette.conf`](addon/Configs/TW_StaticSmokePalette.conf)
 owns the color catalog. The [static smoke specification](docs/STATIC_SMOKE_COLOR_SPEC.md)
 owns palette policy, selection, generation, and runtime resource ownership.
 Consumer prefabs provide their own members and share the canonical definition.
@@ -200,7 +200,7 @@ world. Edit the shared `Particles/Mortars/TW_MortarShellGlow.ptc` master and run
 the same static-color generator to refresh its palette.
 
 `Open-World-TW_MortarPatterns.cmd` opens the side-by-side visual test pad.
-See the [pattern guide](Worlds/Testing/TW_MortarPatterns/README.md) for Workbench
+See the [pattern guide](addon/Worlds/Testing/TW_MortarPatterns/README.md) for Workbench
 controls, the server API, timing semantics and live validation.
 
 ## Selectable flares
@@ -313,7 +313,7 @@ system temporary directory. Run the shared headless suite from the private repos
 a local dedicated server. The first client uses the handheld items through
 normal input. The second joins after the effects are active. All runtime cases
 and all three peers must pass. Leave input idle during a manual run.
-See [mortar pattern live checks](Worlds/Testing/TW_MortarPatterns/README.md#live-checks)
+See [mortar pattern live checks](addon/Worlds/Testing/TW_MortarPatterns/README.md#live-checks)
 for rendered effects and audio.
 
 Follow the shared publishing procedure (`docs/development/publishing.md`).
@@ -329,5 +329,5 @@ Follow the shared publishing procedure (`docs/development/publishing.md`).
 | Tags | smoke grenade flare mortar color effects gamemaster scenario |
 | Visibility | Public |
 | Version | 1.0.0 |
-| License | Custom: Community Code License ([license.txt](license.txt)) |
+| License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with chromatic smoke grenades and flares, scenario effects, and palette authoring tools. |

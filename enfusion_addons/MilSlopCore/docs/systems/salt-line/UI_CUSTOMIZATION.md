@@ -75,16 +75,16 @@ capacity, team identity, or faction mappings.
 
 The screen uses two resources:
 
-- [`SL_TeamSelectionScreen.layout`](../../../UI/Layouts/SL_TeamSelectionScreen.layout)
+- [`SL_TeamSelectionScreen.layout`](../../../addon/UI/Layouts/SL_TeamSelectionScreen.layout)
   owns the dimmer, panel, headings, team-list container, Auto-assign button,
   and status copy.
-- [`SL_TeamSelectionOption.layout`](../../../UI/Layouts/SL_TeamSelectionOption.layout)
+- [`SL_TeamSelectionOption.layout`](../../../addon/UI/Layouts/SL_TeamSelectionOption.layout)
   is instantiated once for every replicated team and owns its button, color
   swatch, logo, name, tagline, population counts, and unavailable treatment.
 
 You can safely change colors, fonts, padding, alignments, sizes, images, and
 non-runtime wording. Preserve the widget types and names used by
-[`SL_TeamSelectionScreen.c`](../../../Scripts/Game/SaltLine/UI/SL_TeamSelectionScreen.c):
+[`SL_TeamSelectionScreen.c`](../../../addon/Scripts/Game/SaltLine/UI/SL_TeamSelectionScreen.c):
 
 | Layout | Required widget | Required type or role |
 | --- | --- | --- |

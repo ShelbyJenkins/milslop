@@ -15,7 +15,7 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../../tools/Enfusion-Projects.ps1')
 $repo = Get-EnfusionWorkspaceRoot
 if (!$Case) {
-    $project = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+    $project = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../addon'))
     $Case = @{
         Name = 'PM'
         Project = "$project/PhysicsMoorings.gproj"

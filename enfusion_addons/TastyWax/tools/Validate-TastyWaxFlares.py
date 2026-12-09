@@ -21,12 +21,12 @@ def main():
     args = native_args(parser)
     tools = Path(__file__).resolve().parent
     fixtures = tools / "tests"
-    source = tools.parent
+    source = tools.parent / "addon"
     protected = [source / 'Particles', source / 'Materials']
     before = [fingerprint(directory) for directory in protected]
     run = Path(tempfile.mkdtemp(prefix="tw-flare-validation-"))
     clone = run / 'TastyWax'
-    shutil.copytree(source, clone, ignore=shutil.ignore_patterns("*.rdb", "tools"))
+    shutil.copytree(source, clone, ignore=shutil.ignore_patterns("*.rdb"))
     for name in ('TW_ServerValidationComponent', 'TW_FlareRuntimeAccess', 'TW_FlareServerValidationComponent'):
         shutil.copy2(fixtures / (name + '.c'), clone / ('Scripts/Game/TastyWax/' + name + '.c'))
     if args.workbench:

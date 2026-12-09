@@ -51,8 +51,8 @@ are routing hints, not an exhaustive allowlist:
   unknown families for review rather than dropping events outside this list.
 
 Exact fields and severity come from the current emitters, including
-[Core host logging](../../../Scripts/Game/Runtime/MS_HostComponent.c)
-and [AL population logging](../../../Scripts/Game/Modes/AggressiveLoitering/AL_BotPopulationComponent.c).
+[Core host logging](../../../addon/Scripts/Game/Runtime/MS_HostComponent.c)
+and [AL population logging](../../../addon/Scripts/Game/Modes/AggressiveLoitering/AL_BotPopulationComponent.c).
 Do not assume every rejected or failed event uses error severity. For example,
 Core logs `lobby_retry_rejected` as a warning, and its phase record carries
 `failure`/`reason` fields at normal severity. A classifier needs the event,

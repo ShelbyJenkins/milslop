@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 
-PROJECT = Path(__file__).resolve().parents[1]
+PROJECT = Path(__file__).resolve().parents[1] / "addon"
 SOURCE = Path(__file__).resolve().parent / "source-assets/Converted/Textures/fishboat_003_ca.png"
 DESTINATION = PROJECT / "Assets/Vehicles/Boats/Montique/Data/Montique_Glass_BCR.tif"
 

@@ -1,0 +1,1 @@
+`screenshots/surface-text-adelaide-captain.jpg` shows [HMAS Adelaide](https://reforger.armaplatform.com/workshop/5A78300A9F2D7A65-HMASAdelaide) by Worst Case Scenario, licensed under the [Arma Public License Share Alike](https://www.bohemia.net/en/licenses/arma-public-license-share-alike).
