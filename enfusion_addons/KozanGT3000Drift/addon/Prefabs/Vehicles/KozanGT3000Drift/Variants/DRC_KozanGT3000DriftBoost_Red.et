@@ -6,7 +6,7 @@ Vehicle : "{539C79844418490B}Prefabs/Vehicles/KozanGT3000Drift/DRC_KozanGT3000Dr
   }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
    m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
-    Name "Kozan GT 3000 Drift (Boost, Red)"
+    Name "Kozan GT 3000 Touge (Boost, Red)"
    }
   }
  }

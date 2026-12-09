@@ -3,10 +3,11 @@
 Jumping Duckmobile adapts the UAZ from The Duckmobile MANW_2025 (65DAF0F75569809D)
 and uses Lift, Boost, Race (20A292D50A16BAD4) for wheel lift, amphibious boost and jumps.
 `Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et` is that vehicle with fixes;
-`DKM_JumpingDuckmobile.et` adds damage, paint, a boost and jumps. The add-on's
-only Game Master entry, Jumping Duckmobile (Randomized), places the yellow Jumping
-Duckmobile or one of the color prefabs in `Variants` at random; each color prefab
-sets only Paint Color and its name.
+`DKM_JumpingDuckmobile.et` adds damage, paint, a boost and jumps. Game Master
+lists `DKM_Duckmobile.et` as Duckmobile (Repaired), apart from the Workshop
+add-on's own two Duckmobile entries. Jumping Duckmobile (Randomized) places
+the yellow Jumping Duckmobile or one of the color prefabs in `Variants` at
+random; each color prefab sets only Paint Color and its name.
 
 The shallow buoyancy depth offset steadies the duck at the waterline, and
 stronger lift helps it surface after a steep river entry. The offset also
@@ -40,9 +41,9 @@ frames keep the Workshop yellow.
 
 Hold left mouse with the engine running to boost. On the ground, boost pushes
 at the wheels and pitches the nose up. In midair and in water, boost pushes
-through the centre of mass. Left Ctrl jumps one metre from ground or water,
-including when overturned. Press again during ascent to add a second metre.
-Each jump recharges in three seconds. See
+through the centre of mass. Left Ctrl jumps from ground or water, including
+when overturned. Press again during ascent for a second jump. Each jump
+recharges on its own. See
 [Lift, Boost, Race](../LiftBoostRace/README-TECHNICAL.md#boost) for boost controls and tuning.
 
 In a standalone checkout, add `JumpingDuckmobile.gproj` in Workbench and
@@ -76,9 +77,11 @@ and damage on both peers.
 | Project name | Jumping Duckmobile |
 | Summary | Drive a repaired Duckmobile or use rechargeable boost and two jumps in the jumping variant. |
 | Description | [Workshop description](README.md) |
+| Preview Image | [jumping-duckmobile-cover.jpg](docs/art/workshop/jumping-duckmobile-cover.jpg) |
+| Screenshots | [docs/art/workshop/screenshots/](docs/art/workshop/screenshots/) |
 | Category | Vehicles |
 | Tags | vehicles duckmobile amphibious boost jump |
-| Visibility | Public |
+| Visibility | Unlisted |
 | Version | 1.0.0 |
 | License | Arma Public License (APL) |
 | Change notes | Initial release with Duckmobile fixes and a paintable variant with boost, jumps, and vehicle damage. |
