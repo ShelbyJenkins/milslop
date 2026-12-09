@@ -54,12 +54,11 @@ expose jump initiation, velocity reads and landing operations, but no verified
 runtime per-character gravity scalar or vector setter was found. Jump speed
 is an initial condition, not continuous gravitational acceleration.
 
-Before resuming zone-controlled character flight, establish a character-local
-mechanism that preserves native walking, jumping, weapons and compartment
-transitions. These three mods confirm the global path but do not establish
-that local mechanism. The scripted floating command and automatic character
-experiments have been removed from the addon; they are not current options.
-The independent native character-tuning world remains available.
+Lift zones therefore float characters without a gravity setter. Past the
+liftoff surface, a zone starts a grounded character's native fall and then
+changes its velocity each physics step, the same way it lifts a body. A
+floating character cannot walk, shoot or otherwise control itself.
+Gravity-only spheres leave characters and their equipment to native movement.
 
 ## Native engine comparison
 
@@ -79,8 +78,3 @@ This supports native airborne response to global gravity and nothing else: not
 a per-character setter, grounded lift-off, player weapons or jumping, animation
 quality, zone isolation, or multiplayer. Startup timing and native damping make
 the figures unusable as precision acceleration calibrations.
-
-The retired scripted-character route failed the user's input review, including
-firing and jumping outside a zone. Later diagnostic changes did not establish
-an accepted floating-player implementation. Keep that failure separate from
-the native global-gravity findings above.

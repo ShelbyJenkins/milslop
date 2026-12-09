@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/LocalizedLowGravity", description: "Carries bodies in this entity's low-gravity zone along one heading.")]
+[ComponentEditorProps(category: "GameScripted/Localized Low Gravity", description: "Carries bodies in this entity's low-gravity zone along one heading.")]
 class LLG_LowGravityCurrentComponentClass : LLG_LowGravityFlowComponentClass {}
 
 class LLG_LowGravityCurrentComponent : LLG_LowGravityFlowComponent

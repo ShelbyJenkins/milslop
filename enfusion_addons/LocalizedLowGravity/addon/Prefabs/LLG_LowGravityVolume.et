@@ -12,7 +12,7 @@ GenericEntity {
    m_fUpdateInterval 0.02
    m_fDiscoveryInterval 0.1
    m_iMaximumTargets 128
-   m_bDrawDebugSphere 1
+   m_bDrawDebugSphere 0
    m_bLogActivity 1
   }
  }

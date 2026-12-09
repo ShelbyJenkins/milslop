@@ -245,6 +245,17 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 			&& physics.GetSimulationState() == SimulationState.SIMULATION;
 	}
 
+	// Whether a lift zone acts on the subject at this centre of mass.
+	static bool Lifts(IEntity subject, vector centre)
+	{
+		foreach (LLG_LowGravityZoneComponent zone : s_aZones)
+		{
+			if (zone.m_mBodies.Contains(subject) && zone.Depth(centre) > 0)
+				return true;
+		}
+		return false;
+	}
+
 	// Overlapping zones would stack their corrections, so only the deepest
 	// zone holding a body acts on it; the first placed wins a tie.
 	protected bool Wins(IEntity subject, vector centre, float depth)

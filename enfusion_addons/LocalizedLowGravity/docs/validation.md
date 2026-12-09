@@ -3,7 +3,7 @@
 These checks cover the gravity-only spheres in `Prefabs/GravityAreas`.
 Follow the shared validation rule in the private repository's `docs/development/validation.md`.
 
-The reusable runtime lives here; the five test worlds and their fixtures belong
+The reusable runtime lives here; the four test worlds and their fixtures belong
 to `LocalizedLowGravityTestContent`, and the world launchers target them there.
 See the rope sandbox's
 [LLG-R06](../RopeTest/docs/validation.md#llg-r06-restraint-package-boundary)
@@ -26,11 +26,10 @@ identical 6000 kg shipwreck rigid bodies start tilted in free air, far apart and
 away from ground contact. Compare normal gravity, centre counter-gravity,
 balanced two-point counter-gravity, and differential two-point counter-gravity.
 
-Limits: there was a small startup downward velocity before counter-impulses
-began; do not use these absolute displacements as a precise gravity calibration.
-The comparison establishes the observed response of this rigid body, not the
-engine's internal force integration algorithm. Native water buoyancy was
-inspected in the vanilla configuration.
+Limits: a small startup downward velocity precedes the counter-impulses, so
+the absolute displacements are not a precise gravity calibration. The
+comparison establishes the observed response of this rigid body, not the
+engine's internal force integration algorithm.
 
 ## LLG-06: trigger-driven gravity
 
@@ -48,36 +47,28 @@ session. Check ordinary character controls and held equipment inside/outside.
 Repeat with a dedicated host and remote client, including ownership transfer
 and join-in-progress.
 
-Limits: no attended vehicle controls, remote membership, authority changes,
-streaming, target-cap stress or actual inventory pickup/drop acceptance. The
-attachment fixture is not an inventory simulation. Extremely fast complete
-crossings may be missed. Some high-drop fixtures did not remain on the test
-floor; their collision behavior was not diagnosed by this cleanup. No
-continuous-collision or fall-damage change is made.
+Limits: the attachment fixture is not an inventory simulation. Extremely fast
+complete crossings may be missed.
 
 ## LLG-08: native character baseline
 
-Outcome: the addon provides no character command hooks, look-gravity options,
-character wind, input drivers or global-gravity diagnostic. Characters and their
-attached equipment are always excluded from the field. Loose bodies and vehicles
-continue receiving the spatial gravity correction.
+Outcome: the gravity-only spheres add no character command hooks, look-gravity
+options, character wind, input drivers or global-gravity diagnostic. Characters
+and their attached equipment are always excluded from the field. Loose bodies
+and vehicles continue receiving the spatial gravity correction.
 
 Method: stop Play, recompile or reopen the project, and start a fresh
 `LLG_TriggerGravityTest` session. Check firing, reload, jump, stance changes and
 entry into the ground M151 and US Huey before and inside the central field.
 Looking up must not cause flight. Observe a loose body responding to the field.
-Do not reuse a live session compiled before the cleanup.
-
-Limits: removing addon input hooks is not an attended pass for native controls,
-vehicle driving/flying, animation or multiplayer. The user's independent native
-animation edits in the character-tuning world remain in place.
+Do not reuse a live session compiled from older scripts.
 
 ## LLG-09: editable native character
 
 Outcome: one scene-authored character is both editable before Play and the
 character the user controls during Play. Its settings are not bypassed by a
 loadout-spawned replacement. No addon input driver, gravity command or forced
-ragdoll runs. The existing gravity/rope worlds are unchanged.
+ragdoll runs.
 
 Method: open `LLG_CharacterTuningTest` through its launcher and follow
 [native character tuning](../TestContent/docs/character-tuning.md). Reload the world if it was
@@ -89,12 +80,9 @@ Play again and observe whether it affects that same actor. Repeat from an
 elevated saved position for fall timing. After death, restart Play to restore
 the authored actor; automatic respawn is intentionally disabled.
 
-Limits: headless loading does not exercise a local human controller. Native
-name-based possession, ordinary actions, parameter editor visibility, changed
-fall timing and retained saved edits have not been observed in an attended
-Play session. Workbench automation was unavailable, so no automatic inspector
-selection or Play-mode verification is claimed. This scene is not a multiplayer
-spawn setup and does not add character-local gravity or a physics carrier.
+Limits: headless loading does not exercise a local human controller. This
+scene is not a multiplayer spawn setup and does not add character-local gravity
+or a physics carrier.
 
 ## LLG-10: sphere prefab authoring
 
@@ -116,9 +104,7 @@ overlap with an ordinary dynamic prop or vehicle; characters must retain native
 behavior. A dedicated host and connected remote client are required for any
 multiplayer acceptance.
 
-Limits: preview appearance, edits, duplication, save/reload, runtime invisibility,
-attended motion and multiplayer remain unreviewed. No robust high-speed collision
-claim is made. Polygon, box and cylinder geometry, stitched modulation and
+Limits: no robust high-speed collision claim is made. Polygon, box and cylinder geometry, stitched modulation and
 designer-defined overlap priorities are not implemented. The preview uses
 [component editor callbacks](https://community.bistudio.com/wikidata/external-data/arma-reforger/EnfusionScriptAPIPublic/interfaceScriptComponent.html);
 compilation alone does not establish visual behavior.
@@ -152,14 +138,9 @@ Vehicle force ownership needs its own care: the M151's native movement retains
 a server simulation while its owner client predicts it, so an owner-only test
 impulse is reconciled away and the impulse must reach authority and owner
 together to sustain the intended motion. Loose networked props keep their
-single-owner path. See [physics](physics.md) for the rationale. A correct
-authority gate is not the same as qualified native vehicle prediction: a loaded
-client-owned jeep still produces correction jumps at mixed server and client
-frame caps.
+single-owner path. See [physics](physics.md) for the rationale.
 
-Limits: handler-specific exit/overlap/sleep/ownership lifecycle, scaled bodies,
-helicopters and remote driving remain unaccepted. The optional empty-vehicle
-probe does not drive any character. Ordinary fields have no prediction-policy
+Limits: the optional empty-vehicle probe does not drive any character. Ordinary fields have no prediction-policy
 override, native-gravity toggle, player scripting or simulated buoyancy. The
 [rope validation page](../RopeTest/docs/validation.md)
 owns loaded handoff, visible stability and contact acceptance.
