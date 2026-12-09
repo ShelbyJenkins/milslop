@@ -15,6 +15,7 @@ class MS_MatchEntityRegistry
 	// lets native destruction products inherit the source object's lifetime.
 	protected static ref map<EntityID, MS_MatchEntityRegistry> s_Owners = new map<EntityID, MS_MatchEntityRegistry>();
 	protected int m_iGeneration;
+	protected ref array<RplId> m_aRetiringRoots;
 	protected bool m_bClosed;
 	protected bool m_bDisposing;
 	protected ref map<EntityID, int> m_mOccupantRequests = new map<EntityID, int>();
@@ -22,9 +23,10 @@ class MS_MatchEntityRegistry
 	protected ref map<EntityID, ref MS_MatchOwnedEntity> m_mEntries =
 		new map<EntityID, ref MS_MatchOwnedEntity>();
 
-	void MS_MatchEntityRegistry(int generation)
+	void MS_MatchEntityRegistry(int generation, array<RplId> retiringRoots = null)
 	{
 		m_iGeneration = generation;
+		m_aRetiringRoots = retiringRoots;
 	}
 
 	bool IsOpen()
@@ -183,8 +185,15 @@ class MS_MatchEntityRegistry
 			IEntity parent = entity.GetParent();
 			while (parent && !Contains(parent))
 				parent = parent.GetParent();
-			if (!parent)
-				SCR_EntityHelper.DeleteEntityAndChildren(entity);
+			if (parent)
+				continue;
+			if (m_aRetiringRoots)
+			{
+				RplComponent replication = RplComponent.Cast(entity.FindComponent(RplComponent));
+				if (replication && replication.Id().IsValid() && !m_aRetiringRoots.Contains(replication.Id()))
+					m_aRetiringRoots.Insert(replication.Id());
+			}
+			SCR_EntityHelper.DeleteEntityAndChildren(entity);
 		}
 		ReleaseOwnerIndex();
 	}

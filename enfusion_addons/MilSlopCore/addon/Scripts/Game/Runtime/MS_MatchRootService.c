@@ -27,6 +27,11 @@ class MS_MatchLifecycleService
 		return MS_EOperationStatus.SUCCEEDED;
 	}
 
+	bool PollMatchPeerRetirement(int generation)
+	{
+		return true;
+	}
+
 	MS_EOperationStatus PollPlayerRetirement(out string failureReason)
 	{
 		failureReason = "";
@@ -54,6 +59,7 @@ class MS_MatchOwnershipService : MS_MatchLifecycleService
 	protected int m_iMatchSequence;
 	protected bool m_bDisposalStarted;
 	protected bool m_bDisposalLogged;
+	protected ref array<RplId> m_aRetiringRoots;
 
 	void MS_MatchOwnershipService(IEntity host)
 	{
@@ -76,12 +82,13 @@ class MS_MatchOwnershipService : MS_MatchLifecycleService
 			failureReason = "the previous match has not finished disposal";
 			return false;
 		}
-		m_Registry = new MS_MatchEntityRegistry(context.m_iGeneration);
-		m_WarmupRegistry = new MS_MatchEntityRegistry(context.m_iGeneration);
+		m_aRetiringRoots = {};
+		m_Registry = new MS_MatchEntityRegistry(context.m_iGeneration, m_aRetiringRoots);
+		m_WarmupRegistry = new MS_MatchEntityRegistry(context.m_iGeneration, m_aRetiringRoots);
 		context.m_Entities = m_Registry;
 		context.m_WarmupEntities = m_WarmupRegistry;
 		if (m_HostComponent)
-			m_HostComponent.ResetWarmupRetirement(context.m_iGeneration);
+			m_HostComponent.ResetRetirement(context.m_iGeneration);
 		m_iMatchSequence = context.m_iMatchSequence;
 		m_bDisposalStarted = false;
 		m_bDisposalLogged = false;
@@ -179,7 +186,7 @@ class MS_MatchOwnershipService : MS_MatchLifecycleService
 		array<RplId> ids = {};
 		m_WarmupRegistry.GetReplicationIds(ids);
 		if (m_HostComponent)
-			m_HostComponent.BeginWarmupRetirement(m_WarmupRegistry.GetGeneration(), ids);
+			m_HostComponent.BeginRetirement(MS_ERetirementScope.WARMUP, m_WarmupRegistry.GetGeneration(), ids);
 	}
 
 	override MS_EOperationStatus PollWarmupDisposal(out string failureReason)
@@ -199,7 +206,7 @@ class MS_MatchOwnershipService : MS_MatchLifecycleService
 			m_WarmupRegistry.CaptureCurrentContents();
 			array<RplId> ids = {};
 			m_WarmupRegistry.GetReplicationIds(ids);
-			m_HostComponent.BeginWarmupRetirement(m_WarmupRegistry.GetGeneration(), ids);
+			m_HostComponent.BeginRetirement(MS_ERetirementScope.WARMUP, m_WarmupRegistry.GetGeneration(), ids);
 			m_WarmupRegistry.Dispose();
 			return MS_EOperationStatus.PENDING;
 		}
@@ -208,8 +215,9 @@ class MS_MatchOwnershipService : MS_MatchLifecycleService
 			m_WarmupRegistry.Dispose();
 			if (!m_WarmupRegistry.IsDisposalComplete()) return MS_EOperationStatus.PENDING;
 		}
-		if (!m_HostComponent.PollWarmupRetirement())
+		if (!m_HostComponent.PollRetirement())
 			return MS_EOperationStatus.PENDING;
+		m_aRetiringRoots.Clear();
 		return MS_EOperationStatus.SUCCEEDED;
 	}
 
@@ -246,9 +254,17 @@ class MS_MatchOwnershipService : MS_MatchLifecycleService
 				succeeded = 0;
 			PrintFormat("MS_MATCH_ROOT event=verify matchSequence=%1 succeeded=%2 recorded=%3 remaining=%4 globalFlush=0 warmupRecorded=%5",
 				m_iMatchSequence, succeeded, m_Registry.GetRecordedCount(), remaining, m_WarmupRegistry.GetRecordedCount(), level: LogLevel.DEBUG);
+			if (m_HostComponent)
+				m_HostComponent.BeginRetirement(MS_ERetirementScope.MATCH, m_Registry.GetGeneration(), m_aRetiringRoots);
+			m_aRetiringRoots.Clear();
 		}
 		ReleaseRoundBotColors();
 		return MS_EOperationStatus.SUCCEEDED;
+	}
+
+	override bool PollMatchPeerRetirement(int generation)
+	{
+		return !m_HostComponent || !m_Registry || m_Registry.GetGeneration() != generation || m_HostComponent.PollRetirement();
 	}
 
 	// World shutdown only. Rotation always waits for verified disposal.

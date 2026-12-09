@@ -24,6 +24,7 @@ class MS_HostCoordinator
 	bool IsSingleMatchFinished() { return m_bSingleMatchFinished; }
 	protected bool m_bTeardownBlocked;
 	protected bool m_bPlayersRetired;
+	protected bool m_bMatchDisposed;
 	protected string m_sWorldId;
 	protected int m_iMatchSequence;
 	protected int m_iGeneration;
@@ -714,6 +715,7 @@ class MS_HostCoordinator
 		m_Warmup.Stop();
 		m_MatchLifecycle.CloseMatch();
 		m_bPlayersRetired = false;
+		m_bMatchDisposed = false;
 		if (!m_CurrentMode || !m_bModePrepareBegun)
 		{
 			m_eOperationStatus = MS_EOperationStatus.SUCCEEDED;
@@ -729,6 +731,11 @@ class MS_HostCoordinator
 	protected void TickTeardown(WorldTimestamp now)
 	{
 		if (m_bTeardownBlocked) return;
+		if (m_bMatchDisposed)
+		{
+			FinishWhenPeersRetired(now);
+			return;
+		}
 		if (m_State.IsTimedOut(now))
 		{
 			BlockTeardown(MS_EHostFailure.TEARDOWN_TIMEOUT, "teardown did not finish; rotation stopped with ownership retained");
@@ -786,6 +793,17 @@ class MS_HostCoordinator
 			return;
 		}
 
+		m_bMatchDisposed = true;
+		FinishWhenPeersRetired(now);
+	}
+
+	protected void FinishWhenPeersRetired(WorldTimestamp now)
+	{
+		if (!m_MatchLifecycle.PollMatchPeerRetirement(m_iGeneration))
+		{
+			if (!m_State.IsTimedOut(now)) return;
+			PrintFormat("MS_MATCH_CLEANUP event=peer_timeout generation=%1", m_iGeneration, level: LogLevel.WARNING);
+		}
 		FinishTeardown(now);
 	}
 

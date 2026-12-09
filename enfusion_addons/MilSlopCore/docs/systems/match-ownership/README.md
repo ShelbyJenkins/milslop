@@ -57,13 +57,17 @@ Only after retirement succeeds does the host poll mode cleanup, deactivate the
 arena, and dispose both ownership scopes. Warmup releases its own references;
 it does not retire gameplay actors or clear another mode's state.
 
-Disposal remains pending while any registered entity survives. The configured
-host start and teardown deadlines bound these waits. A failed player retirement,
-failed disposal, or teardown timeout stops rotation in TEARDOWN, retains the
+Before starting the next arena, Core waits for the server to dispose every
+registered entity and for connected clients to confirm the outgoing replicated
+roots have disappeared locally. Children retire with their owned parent.
+Disconnecting releases that client's wait. Once server disposal succeeds,
+the host can advance at the existing teardown deadline if a client has still
+to acknowledge. It logs `MS_MATCH_CLEANUP event=peer_timeout` in that case.
+
+A failed player retirement, failed server disposal, or a deadline reached while
+the host still owns the match stops rotation in TEARDOWN. The host retains the
 closed ownership and match context, logs `MS_HOST event=server_stopped`, and
-closes the server. No new generation or replacement registry is created; the
-server's restart policy starts a fresh world. World shutdown makes a final
-disposal attempt without authorizing another match.
+closes the server. World shutdown makes a final disposal attempt.
 
 The native world garbage policy applies during play and to objects outside
 match ownership. MotorPool pads can override their spawned vehicles' native

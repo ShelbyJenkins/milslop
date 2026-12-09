@@ -229,7 +229,7 @@ class MS_StartupValidator
 					owner, policy.m_iStartTimeoutMs, PHASE_MARGIN_MS, startMs));
 		}
 		if (policy.m_iTeardownTimeoutMs < barrierMs + PHASE_MARGIN_MS)
-			context.Fail(string.Format("host: teardown timeout %1 ms is shorter than the retirement barrier and %2 ms margin; a teardown that overruns it stops rotation for good",
+			context.Fail(string.Format("host: teardown timeout %1 ms is shorter than the player retirement barrier and %2 ms margin",
 				policy.m_iTeardownTimeoutMs, PHASE_MARGIN_MS));
 	}
 

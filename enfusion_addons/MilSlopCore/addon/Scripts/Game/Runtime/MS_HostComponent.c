@@ -1,6 +1,12 @@
 // Engine-facing driver for the deterministic host coordinator. Concrete world
 // assemblies subclass this component and supply their policy and catalogs.
 
+enum MS_ERetirementScope
+{
+	WARMUP,
+	MATCH
+}
+
 [ComponentEditorProps(category: "GameScripted/Mil Slop", description: "Drives one authoritative Mil Slop playlist inside the loaded world.")]
 class MS_HostComponentClass : SCR_BaseGameModeComponentClass
 {
@@ -46,41 +52,46 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 	// peers acknowledge its revision through their own player controller; JIP
 	// peers receive the same receipt and cannot resurrect static originals.
 	[RplProp()]
-	protected ref array<RplId> m_aRetiringWarmupIds = {};
+	protected ref array<RplId> m_aRetiringIds = {};
 	[RplProp()]
-	protected int m_iRetiringWarmupGeneration;
+	protected int m_iRetiringGeneration;
 	[RplProp()]
-	protected bool m_bWarmupAuthorityDisposed;
-	[RplProp(onRplName: "OnWarmupRetirementReplicated")]
-	protected int m_iWarmupRetirementRevision;
-	protected int m_iLocalWarmupAckRevision = -1;
+	protected MS_ERetirementScope m_eRetirementScope;
+	[RplProp()]
+	protected bool m_bAuthorityDisposed;
+	[RplProp(onRplName: "OnRetirementReplicated")]
+	protected int m_iRetirementRevision;
+	protected int m_iLocalAckRevision = -1;
 	// Null until retirement begins; an empty snapshot is still final. Later
 	// connections receive the receipt without joining this match's barrier.
-	protected ref map<int, SCR_PlayerController> m_mWarmupParticipants;
-	protected ref map<int, SCR_PlayerController> m_mWarmupAcknowledgements = new map<int, SCR_PlayerController>();
+	protected ref map<int, SCR_PlayerController> m_mRetirementParticipants;
+	protected ref map<int, SCR_PlayerController> m_mRetirementAcknowledgements = new map<int, SCR_PlayerController>();
 
-	void ResetWarmupRetirement(int generation)
+	void ResetRetirement(int generation)
 	{
 		if (m_bIsProxy)
 			return;
-		m_aRetiringWarmupIds.Clear();
-		m_iRetiringWarmupGeneration = generation;
-		m_bWarmupAuthorityDisposed = false;
-		m_mWarmupParticipants = null;
-		m_mWarmupAcknowledgements.Clear();
-		m_iWarmupRetirementRevision++;
+		m_aRetiringIds.Clear();
+		m_iRetiringGeneration = generation;
+		m_eRetirementScope = MS_ERetirementScope.WARMUP;
+		m_bAuthorityDisposed = false;
+		m_mRetirementParticipants = null;
+		m_mRetirementAcknowledgements.Clear();
+		m_iRetirementRevision++;
 		Replication.BumpMe();
 	}
 
-	void BeginWarmupRetirement(int generation, array<RplId> ids)
+	void BeginRetirement(MS_ERetirementScope scope, int generation, array<RplId> ids)
 	{
 		if (m_bIsProxy || !GetGame() || !GetGame().GetPlayerManager())
 			return;
-		if (generation != m_iRetiringWarmupGeneration)
-			ResetWarmupRetirement(generation);
-		if (!m_mWarmupParticipants)
+		if (generation != m_iRetiringGeneration || scope != m_eRetirementScope)
+			m_mRetirementParticipants = null;
+		m_iRetiringGeneration = generation;
+		m_eRetirementScope = scope;
+		if (!m_mRetirementParticipants)
 		{
-			m_mWarmupParticipants = new map<int, SCR_PlayerController>();
+			m_mRetirementParticipants = new map<int, SCR_PlayerController>();
 			PlayerManager players = GetGame().GetPlayerManager();
 			array<int> playerIds = {};
 			players.GetPlayers(playerIds);
@@ -88,53 +99,59 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 			{
 				SCR_PlayerController controller = SCR_PlayerController.Cast(players.GetPlayerController(playerId));
 				if (controller && controller != GetGame().GetPlayerController())
-					m_mWarmupParticipants.Set(playerId, controller);
+					m_mRetirementParticipants.Set(playerId, controller);
 			}
 		}
 		// Disposal refreshes the receipt after player retirement. Preserve the
 		// original participants while invalidating acknowledgements of old data.
-		m_aRetiringWarmupIds.Copy(ids);
-		m_bWarmupAuthorityDisposed = false;
-		m_mWarmupAcknowledgements.Clear();
-		m_iWarmupRetirementRevision++;
+		m_aRetiringIds.Copy(ids);
+		m_bAuthorityDisposed = false;
+		m_mRetirementAcknowledgements.Clear();
+		m_iRetirementRevision++;
 		Replication.BumpMe();
 	}
 
-	bool PollWarmupRetirement()
+	bool PollRetirement()
 	{
-		if (m_bIsProxy || !m_mWarmupParticipants || !GetGame() || !GetGame().GetPlayerManager())
+		if (m_bIsProxy || !m_mRetirementParticipants || !GetGame() || !GetGame().GetPlayerManager())
 			return false;
-		if (!m_bWarmupAuthorityDisposed)
+		if (!m_bAuthorityDisposed)
 		{
-			m_bWarmupAuthorityDisposed = true;
-			m_iWarmupRetirementRevision++;
+			m_bAuthorityDisposed = true;
+			m_iRetirementRevision++;
 			Replication.BumpMe();
 		}
-		if (!PrepareLocalWarmupRetirement())
+		if (m_eRetirementScope == MS_ERetirementScope.WARMUP && !PrepareLocalWarmupRetirement())
 			return false;
 		PlayerManager players = GetGame().GetPlayerManager();
-		foreach (int playerId, SCR_PlayerController controller : m_mWarmupParticipants)
+		foreach (int playerId, SCR_PlayerController controller : m_mRetirementParticipants)
 		{
 			if (!controller || !players.IsPlayerConnected(playerId)
 				|| players.GetPlayerController(playerId) != controller)
 				continue;
 			SCR_PlayerController acknowledged;
-			if (!m_mWarmupAcknowledgements.Find(playerId, acknowledged) || acknowledged != controller)
+			if (!m_mRetirementAcknowledgements.Find(playerId, acknowledged) || acknowledged != controller)
 				return false;
 		}
 		return true;
 	}
 
-	void AcknowledgeWarmupRetirement(SCR_PlayerController controller, int generation, int revision)
+	void AcknowledgeRetirement(SCR_PlayerController controller, int generation, int revision)
 	{
-		if (m_bIsProxy || !controller || !m_bWarmupAuthorityDisposed
-			|| generation != m_iRetiringWarmupGeneration || revision != m_iWarmupRetirementRevision)
+		if (m_bIsProxy || !controller || !m_bAuthorityDisposed
+			|| generation != m_iRetiringGeneration || revision != m_iRetirementRevision)
 			return;
 		int playerId = controller.GetPlayerId();
 		if (GetGame().GetPlayerManager().GetPlayerController(playerId) != controller)
 			return;
-		m_mWarmupAcknowledgements.Set(playerId, controller);
-		PrintFormat("MS_WARMUP_CLEANUP event=peer_verified generation=%1 playerId=%2 revision=%3", generation, playerId, revision, level: LogLevel.DEBUG);
+		m_mRetirementAcknowledgements.Set(playerId, controller);
+		PrintFormat("%1 event=peer_verified generation=%2 playerId=%3 revision=%4", GetRetirementLogTag(), generation, playerId, revision, level: LogLevel.DEBUG);
+	}
+
+	protected string GetRetirementLogTag()
+	{
+		if (m_eRetirementScope == MS_ERetirementScope.MATCH) return "MS_MATCH_CLEANUP";
+		return "MS_WARMUP_CLEANUP";
 	}
 
 	// World assemblies can additionally verify removal of nonreplicated
@@ -144,21 +161,21 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 		return true;
 	}
 
-	protected void OnWarmupRetirementReplicated()
+	protected void OnRetirementReplicated()
 	{
 		if (!m_bIsProxy || !m_bRunning || !GetGame())
 			return;
-		GetGame().GetCallqueue().Remove(PollLocalWarmupRetirement);
-		PollLocalWarmupRetirement();
+		GetGame().GetCallqueue().Remove(PollLocalRetirement);
+		PollLocalRetirement();
 	}
 
-	protected void PollLocalWarmupRetirement()
+	protected void PollLocalRetirement()
 	{
-		if (!m_bRunning || !m_bIsProxy || !m_bWarmupAuthorityDisposed
-			|| m_iLocalWarmupAckRevision == m_iWarmupRetirementRevision)
+		if (!m_bRunning || !m_bIsProxy || !m_bAuthorityDisposed
+			|| m_iLocalAckRevision == m_iRetirementRevision)
 			return;
-		bool ready = PrepareLocalWarmupRetirement();
-		foreach (RplId id : m_aRetiringWarmupIds)
+		bool ready = m_eRetirementScope == MS_ERetirementScope.MATCH || PrepareLocalWarmupRetirement();
+		foreach (RplId id : m_aRetiringIds)
 		{
 			RplComponent replication = RplComponent.Cast(Replication.FindItem(id));
 			if (replication && replication.GetEntity() && !replication.GetEntity().IsDeleted())
@@ -170,13 +187,13 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 		SCR_PlayerController controller = SCR_PlayerController.Cast(GetGame().GetPlayerController());
 		if (ready && controller && controller.GetPlayerId() > 0)
 		{
-			m_iLocalWarmupAckRevision = m_iWarmupRetirementRevision;
-			PrintFormat("MS_WARMUP_CLEANUP event=local_verified generation=%1 revision=%2 remaining=0 observed=%3",
-				m_iRetiringWarmupGeneration, m_iWarmupRetirementRevision, m_aRetiringWarmupIds.Count(), level: LogLevel.DEBUG);
-			controller.MS_ReportWarmupRetirement(m_iRetiringWarmupGeneration, m_iWarmupRetirementRevision);
+			m_iLocalAckRevision = m_iRetirementRevision;
+			PrintFormat("%1 event=local_verified generation=%2 revision=%3 remaining=0 observed=%4",
+				GetRetirementLogTag(), m_iRetiringGeneration, m_iRetirementRevision, m_aRetiringIds.Count(), level: LogLevel.DEBUG);
+			controller.MS_ReportRetirement(m_iRetiringGeneration, m_iRetirementRevision);
 			return;
 		}
-		GetGame().GetCallqueue().CallLater(PollLocalWarmupRetirement, 100, false);
+		GetGame().GetCallqueue().CallLater(PollLocalRetirement, 100, false);
 	}
 
 	override void OnPostInit(IEntity owner)
@@ -197,7 +214,7 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 	{
 		super.OnGameModeStart();
 		m_bRunning = true;
-		OnWarmupRetirementReplicated();
+		OnRetirementReplicated();
 		if (!System.IsConsoleApp())
 		{
 			m_Splash = MS_TransitionSplashComponent.Cast(GetOwner().FindComponent(MS_TransitionSplashComponent));
@@ -355,9 +372,9 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 		KickCauseCode cause,
 		int timeout)
 	{
-		if (m_mWarmupParticipants)
-			m_mWarmupParticipants.Remove(playerId);
-		m_mWarmupAcknowledgements.Remove(playerId);
+		if (m_mRetirementParticipants)
+			m_mRetirementParticipants.Remove(playerId);
+		m_mRetirementAcknowledgements.Remove(playerId);
 		LogValidationConnectionEvent("disconnected", playerId);
 		super.OnPlayerDisconnected(playerId, cause, timeout);
 	}
@@ -392,7 +409,7 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 			GetGame().GetCallqueue().Remove(UpdateStartMessage);
 			GetGame().GetCallqueue().Remove(AwaitServices);
 			GetGame().GetCallqueue().Remove(TickHost);
-			GetGame().GetCallqueue().Remove(PollLocalWarmupRetirement);
+			GetGame().GetCallqueue().Remove(PollLocalRetirement);
 		}
 		m_StartMessage = null;
 		m_StartLocation = null;
