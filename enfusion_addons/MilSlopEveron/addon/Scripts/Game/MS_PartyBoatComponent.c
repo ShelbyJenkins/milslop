@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/Mil Slop/Everon", description: "Seven party guests")]
+[ComponentEditorProps(category: "GameScripted/Mil Slop/Everon", description: "Seven party guests and every light on")]
 class MS_PartyBoatComponentClass : ScriptComponentClass {}
 
 class MS_PartyBoatComponent : ScriptComponent
@@ -16,6 +16,7 @@ class MS_PartyBoatComponent : ScriptComponent
 		IEntity boat = GetOwner();
 		Resource resource = Resource.Load("{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf");
 		OPZO_BodyIdentityCatalog catalog = OPZO_BodyIdentityCatalog.Cast(BaseContainerTools.CreateInstanceFromContainer(resource.GetResource().ToBaseContainer()));
+		SwitchOnLights(boat);
 		IEntity child = boat.GetChildren();
 		while (child)
 		{
@@ -27,9 +28,26 @@ class MS_PartyBoatComponent : ScriptComponent
 				boat.RemoveChild(child, true);
 				guest.InitializeGuest(boat, catalog);
 			}
+			else
+			{
+				SwitchOnLights(child);
+			}
 			child = next;
 		}
 		PrintFormat("MS_PARTY_BOAT READY guests=%1", m_aGuests.Count(), level: LogLevel.DEBUG);
+	}
+
+	// Sets each type directly, so the exclusive navigation and anchor switch positions are both on.
+	protected void SwitchOnLights(IEntity part)
+	{
+		BaseLightManagerComponent lights = BaseLightManagerComponent.Cast(part.FindComponent(BaseLightManagerComponent));
+		if (!lights)
+			return;
+
+		array<BaseLightSlot> slots = {};
+		lights.GetLights(slots);
+		foreach (BaseLightSlot slot : slots)
+			lights.SetLightsState(slot.GetLightType(), true);
 	}
 
 	override void OnDelete(IEntity owner)
