@@ -189,3 +189,16 @@ modded class SCR_AIProcessFailedMovementResult
 		return ENodeResult.RUNNING;
 	}
 }
+
+// Scripted rebuilds, destruction's included, rebuild only the navmeshes; the road network keeps the state the world
+// loaded with. In 1.9, a road network rebuild that lands between an AI car's route request and its first use of that
+// route can crash the server.
+modded class SCR_AIWorld
+{
+	override void RequestNavmeshRebuildAreas(notnull array<ref Tuple2<vector, vector>> areas, notnull array<bool> redoRoads)
+	{
+		array<bool> navmeshOnly = {};
+		navmeshOnly.Resize(areas.Count());
+		super.RequestNavmeshRebuildAreas(areas, navmeshOnly);
+	}
+}

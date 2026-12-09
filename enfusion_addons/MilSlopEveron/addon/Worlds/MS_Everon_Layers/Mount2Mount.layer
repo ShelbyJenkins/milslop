@@ -2,7 +2,7 @@ MS_ArenaEntityClosed Mount2Mount {
  components {
   MS_ArenaAutoContentComponent "{D51F6E8059B74E6E}" {
    m_bEnabled 1
-   m_rSnapshot "{F1475E0AF7D480A6}Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount/Mount2Mount_Content.DE04A7FFDD62FFFF.et"
+   m_rSnapshot "{884EA168849CDB7E}Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount/Mount2Mount_Content.5B8CE0EDACB018ED.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -1900,6 +1900,50 @@ MS_ArenaEntityClosed Mount2Mount {
       coords -105.056 -48.224 -523.656
       angles -1.392 -31.22 -2.295
      }
+     {
+      coords -131.111 -65.13 -675.079
+      angles 6.387 49.428 -8.899
+     }
+     {
+      coords -128.306 -65.247 -672.407
+      angles -6.884 45.464 -5.693
+     }
+     {
+      coords -126.097 -65.617 -668.859
+      angles 3.934 27.459 4.049
+     }
+     {
+      coords -124.913 -65.786 -665.353
+      angles 0.47 13.935 19.606
+     }
+     {
+      coords -124.58 -65.689 -661.557
+      angles 2.469 8.592 7.565
+     }
+     {
+      coords -133.866 -64.562 -662.396
+      angles 1.588 28.571 22.114
+     }
+     {
+      coords -135.653 -64.367 -665.583
+      angles 9.655 31.578 20.521
+     }
+     {
+      coords -138.04 -64.506 -668.581
+      angles 0.613 39.927 31.806
+     }
+     {
+      coords -140.471 -64.475 -671.394
+      angles -6.356 28.236 34.934
+     }
+     {
+      coords -142.174 -64.747 -675.005
+      angles 6.932 17.397 35.155
+     }
+     {
+      coords -142.669 -65.497 -678.847
+      angles 19.294 1.35 20.635
+     }
     }
     $grp GenericEntity : "{87C07222450D841E}Prefabs/Props/Military/SupplyBox/SupplyShippingContainers/SupplyShippingContainers_01/SupplyShippingContainers_USSR_01_20ft_Empty.et" {
      {
@@ -2251,17 +2295,18 @@ MS_ArenaEntityClosed Mount2Mount {
      {
       components {
        LLG_LowGravityCurrentComponent "{9C1132BD39481C73}" {
-        m_fHeading 319
+        m_fSpeed 50
+        m_fHeading 187
        }
        LLG_LowGravitySphereComponent "{08A3C6D3AF2D005A}" {
-        m_fBlendDistance 26
+        m_fBlendDistance 1
         m_fGravityScale 0.086
         m_fVehicleLiftHeight 0.1
-        m_fRadius 125
+        m_fRadius 50.6
        }
       }
-      coords 432.517 -63.415 -1625.237
-      angles 0 -11.334 0
+      coords 457.706 -16.678 -1581.1
+      angles 0 -92.555 0
      }
     }
     $grp StaticModelEntity : "{BB64FBA6986C62F7}Prefabs/Structures/BuildingParts/Entry/ConcreteSlope_02_MediumVehicle.et" {
@@ -2317,8 +2362,8 @@ MS_ArenaEntityClosed Mount2Mount {
         m_fHeight 2.41
        }
       }
-      coords 476.574 15.679 -1503.699
-      angles 6.555 -172.485 -1.175
+      coords 476.449 16.074 -1515.717
+      angles 0.06 170.764 0.94
      }
      {
       components {
@@ -2334,8 +2379,8 @@ MS_ArenaEntityClosed Mount2Mount {
         m_fHeight 2.41
        }
       }
-      coords 472.39 16 -1514.502
-      angles 6.555 -172.485 -1.175
+      coords 468.522 16.111 -1514.659
+      angles 7.661 -158.605 -2.405
      }
     }
     $grp GenericEntity : "{C1E318C4198DFA2A}PrefabLibrary/DefaultLibrary/Props/Military/Duckboard_01.et" {
@@ -2879,16 +2924,58 @@ MS_ArenaEntityClosed Mount2Mount {
       angles 3.521 -0.441 -7.139
      }
      {
-      coords 476.023 14.934 -1504.096
-      angles -1.647 23.819 -1.022
+      coords 475.927 15.287 -1516.206
+      angles -2.999 7.207 2.323
+      {
+       GenericEntity {
+        ID "0AAB6447EF484A84"
+        coords 0.002 -0 -0.002
+       }
+       GenericEntity {
+        ID "B284592931FF45CE"
+        coords 0.022 1.08 0.029
+        angles 0 -50.627 0
+       }
+       GenericEntity {
+        ID "C1A32DC9B20D414C"
+        coords 0.012 0.359 0.027
+        angles 0 51.777 0
+       }
+       GenericEntity {
+        ID "A5F8180A64DD4BAD"
+        coords -0.023 0.718 0.04
+        angles 0 -132.985 0
+       }
+      }
      }
      {
-      coords 474.943 14.945 -1503.969
-      angles -1.403 21.708 -1.811
+      coords 474.865 15.345 -1516.403
+      angles -2.915 5.178 2.428
+      {
+       GenericEntity {
+        ID "0AAB6447EF484A84"
+        coords 0 0 0
+       }
+       GenericEntity {
+        ID "B284592931FF45CE"
+        coords 0.017 1.078 0.032
+        angles 0 -50.627 0
+       }
+       GenericEntity {
+        ID "C1A32DC9B20D414C"
+        coords 0.021 0.363 0.028
+        angles 0 51.777 0
+       }
+       GenericEntity {
+        ID "A5F8180A64DD4BAD"
+        coords -0.023 0.716 0.043
+        angles 0 -132.985 0
+       }
+      }
      }
      {
-      coords 477.091 14.943 -1504.281
-      angles -2.28 24.703 0.619
+      coords 476.996 15.215 -1516.074
+      angles -3.177 8.398 3.142
       {
        GenericEntity {
         ID "0AAB6447EF484A84"
@@ -2896,24 +2983,45 @@ MS_ArenaEntityClosed Mount2Mount {
        }
        GenericEntity {
         ID "B284592931FF45CE"
-        coords 0.02 1.022 0.051
+        coords 0.022 1.055 0.045
         angles 0 -50.627 0
        }
        GenericEntity {
         ID "C1A32DC9B20D414C"
-        coords 0.016 0.341 0.036
+        coords 0.023 0.353 0.033
         angles 0 51.777 0
        }
        GenericEntity {
         ID "A5F8180A64DD4BAD"
-        coords -0.022 0.681 0.056
+        coords -0.021 0.699 0.052
         angles 0 -132.985 0
        }
       }
      }
      {
-      coords 478.175 14.951 -1504.395
-      angles -2.591 24.198 1.475
+      coords 478.064 15.139 -1515.861
+      angles -3.155 8 3.164
+      {
+       GenericEntity {
+        ID "0AAB6447EF484A84"
+        coords 0 -0 0
+       }
+       GenericEntity {
+        ID "B284592931FF45CE"
+        coords 0.023 1.042 0.044
+        angles 0 -50.627 0
+       }
+       GenericEntity {
+        ID "C1A32DC9B20D414C"
+        coords 0.018 0.342 0.034
+        angles 0 51.777 0
+       }
+       GenericEntity {
+        ID "A5F8180A64DD4BAD"
+        coords -0.014 0.701 0.052
+        angles 0 -132.985 0
+       }
+      }
      }
      {
       coords 291.524 -291.987 -2317.163
@@ -2936,101 +3044,101 @@ MS_ArenaEntityClosed Mount2Mount {
       angles 9.474 1.644 9.889
      }
      {
-      coords 471.784 15.366 -1515.297
-      angles -2.827 20.382 -0.096
+      coords 467.707 15.413 -1515.252
+      angles -2.41 35.173 -2.79
       {
        GenericEntity {
         ID "0AAB6447EF484A84"
-        coords 0 0 0
+        coords 0 -0 0
        }
        GenericEntity {
         ID "B284592931FF45CE"
-        coords 0.021 1.027 0.051
+        coords 0.019 1.039 0.049
         angles 0 -50.627 0
        }
        GenericEntity {
         ID "C1A32DC9B20D414C"
-        coords 0.016 0.343 0.036
+        coords 0.016 0.347 0.035
         angles 0 51.777 0
        }
        GenericEntity {
         ID "A5F8180A64DD4BAD"
-        coords -0.02 0.685 0.057
+        coords -0.025 0.693 0.053
         angles 0 -132.985 0
        }
       }
      }
      {
-      coords 470.699 15.379 -1515.234
-      angles -2.829 18.271 0.008
+      coords 466.674 15.376 -1514.921
+      angles -2.511 33.069 -2.7
       {
        GenericEntity {
         ID "0AAB6447EF484A84"
-        coords 0 0 0
+        coords 0 -0 0
        }
        GenericEntity {
         ID "B284592931FF45CE"
-        coords 0.02 1.026 0.051
+        coords 0.016 1.036 0.052
         angles 0 -50.627 0
        }
        GenericEntity {
         ID "C1A32DC9B20D414C"
-        coords 0.017 0.343 0.036
+        coords 0.016 0.347 0.038
         angles 0 51.777 0
        }
        GenericEntity {
         ID "A5F8180A64DD4BAD"
-        coords -0.02 0.684 0.057
+        coords -0.022 0.69 0.06
         angles 0 -132.985 0
        }
       }
      }
      {
-      coords 472.861 15.354 -1515.417
-      angles -2.825 21.261 -0.139
+      coords 468.714 15.434 -1515.64
+      angles -3.421 35.936 -1.374
       {
        GenericEntity {
         ID "0AAB6447EF484A84"
-        coords 0 0 0
+        coords 0.002 -0.001 -0.001
        }
        GenericEntity {
         ID "B284592931FF45CE"
-        coords 0.02 1.028 0.05
+        coords 0.019 1.04 0.046
         angles 0 -50.627 0
        }
        GenericEntity {
         ID "C1A32DC9B20D414C"
-        coords 0.015 0.344 0.036
+        coords 0.015 0.346 0.034
         angles 0 51.777 0
        }
        GenericEntity {
         ID "A5F8180A64DD4BAD"
-        coords -0.022 0.686 0.056
+        coords -0.031 0.694 0.054
         angles 0 -132.985 0
        }
       }
      }
      {
-      coords 473.95 15.339 -1515.466
-      angles -2.826 20.753 -0.114
+      coords 469.751 15.437 -1515.961
+      angles -3.43 35.544 -1.351
       {
        GenericEntity {
         ID "0AAB6447EF484A84"
-        coords 0 0 0
+        coords 0 -0 0
        }
        GenericEntity {
         ID "B284592931FF45CE"
-        coords 0.021 1.028 0.051
+        coords 0.023 1.042 0.051
         angles 0 -50.627 0
        }
        GenericEntity {
         ID "C1A32DC9B20D414C"
-        coords 0.017 0.345 0.036
+        coords 0.018 0.349 0.035
         angles 0 51.777 0
        }
        GenericEntity {
         ID "A5F8180A64DD4BAD"
-        coords -0.021 0.687 0.056
+        coords -0.022 0.694 0.057
         angles 0 -132.985 0
        }
       }

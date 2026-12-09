@@ -390,6 +390,21 @@ to 4,000 metres. Shared-material-only detail, seed, ambient and drift controls
 remain vanilla. Cloudy wind, precipitation and automatic hold times match
 `MS_VanillaCloudy.conf`. Light Showers, Sunny with Medium Fog, and Dry Thunderstorm use the same clouds.
 
+### Modest AI Radio
+
+Core requires [Modest AI Radio 1.0.32](https://reforger.armaplatform.com/workshop/61A6B4C21F6FCF22)
+by Modest23, under the Arma Public License. `Scripts/Game/ModestRadio` adapts its
+startup and multiplayer timing: the server's clock places every track, broadcast
+segment and pause, so radios stay in step after streaming in or rejoining. The
+broadcast skips the add-on's Joke of the day clips. Set a radio's **Default
+Genre** to `-2` for the live broadcast, `-1` to start off, or a genre index to
+start that station.
+
+`Prefabs/Vehicles/ModestAssets/ModestPartyRadio.et` adapts the car radio to join
+the live broadcast at 100% volume. Its sound project,
+`Sounds/RadioBroadcast/ModestPartyRadio.acp`, gives the music and DJ events 3 dB
+more gain and a 100 m outer range.
+
 ## Bot boarding objective
 
 Use `Prefabs/Authoring/MS_BotBoardVehicle.et` beneath a matchup. Each matchup
@@ -452,6 +467,6 @@ and its clients run on.
 
 ## Release gate
 
-Publish under the Arma Public License to match the adapted New Volumetric Clouds. `milslop/enfusion_addons/MilSlopCore/tools/Assert-MilSlopRelease.cmd` must exit 0.
+Publish under the Arma Public License to match the adapted New Volumetric Clouds and Modest AI Radio. `milslop/enfusion_addons/MilSlopCore/tools/Assert-MilSlopRelease.cmd` must exit 0.
 The other checks are in the
 [release gates](docs/product/TEST_STRATEGY.md).

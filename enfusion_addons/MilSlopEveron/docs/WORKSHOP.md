@@ -31,13 +31,12 @@ THE ARMED CESSNA
 - Its guns, control surfaces and smoke can be shot out.
 
 CREDITS
-- Modest AI Radio Opus adapts Modest AI Radio by Modest23.
 - The pickup physics fixes adapt 4x4 Pickup Truck by ONYX56 under the Arma Public License.
 - The T-Rex enlarges the model from Dinosaurs by Driftusy.
 These adaptations use the Arma Public License.
 
 REQUIREMENTS
-Arma Reforger, Mil Slop Core, Mil Slop Content, CBM: HMAS Adelaide, CBM: '79 Catalina, Montique, Baiae Bridge, "Lift, Boost, Race", Kozan GT 3000 Drift, Jumping Duckmobile, Armed Cessna, Cessna 172, Mozzie, Modest AI Radio Opus, 4x4 Pickup Truck, Suburban1989, The Duckmobile MANW_2025, When pigs fly, Planet Arma Watchtower, SHS Fly_Drive-by -Dev, Sample Mod - New Weapon, DC_FN Five-seveN, Desert Eagle .44 Magnum, Kozan GT 3000, Dinosaurs and Bacon Zombies.
+Arma Reforger, Mil Slop Core, Mil Slop Content, CBM: HMAS Adelaide, CBM: '79 Catalina, Montique, Baiae Bridge, "Lift, Boost, Race", Kozan GT 3000 Drift, Jumping Duckmobile, Armed Cessna, Cessna 172, Mozzie, Modest AI Radio, 4x4 Pickup Truck, Suburban1989, The Duckmobile MANW_2025, When pigs fly, Planet Arma Watchtower, SHS Fly_Drive-by -Dev, Sample Mod - New Weapon, DC_FN Five-seveN, Desert Eagle .44 Magnum, Kozan GT 3000, Dinosaurs and Bacon Zombies.
 ```
 
 ## Tags

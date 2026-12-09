@@ -7,8 +7,8 @@ The separate [test-content project](TestContent/README.md) owns integration
 worlds and runners and is not a shipping dependency.
 
 Develop and run tests from the enclosing private checkout. Everon and its
-test project resolve Mil Slop Content, CBM: '79 Catalina, and Modest AI Radio
-Opus from `ArmaAssets` there.
+test project resolve Mil Slop Content and CBM: '79 Catalina from `ArmaAssets`
+there.
 
 Everon owns the [custom weapons crate](docs/custom-weapons-crate/README.md).
 During warm-up, Tasty Wax applies the player's saved color to the men's

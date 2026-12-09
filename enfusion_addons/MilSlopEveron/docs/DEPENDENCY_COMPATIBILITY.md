@@ -67,7 +67,7 @@ hold when nearly stationary. **Parking Hold** on parked pads, and **Air Throttle
 transform sets the launch position and orientation; it provides initial flight
 conditions only, so an unmanned airplane is not held in level flight.
 
-## Modest AI Radio Opus
+## Modest AI Radio
 
 Drivers can reach the Catalina radio on the port console and the Montique radio
 on the wheelhouse dash. Both start silent at 100% volume and use the Party Boat's

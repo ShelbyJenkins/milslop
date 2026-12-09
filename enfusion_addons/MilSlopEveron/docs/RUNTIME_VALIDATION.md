@@ -2,8 +2,8 @@
 
 ## Release gate
 
-Publish under the Arma Public License to match the Modest AI Radio and pickup
-adaptations in [Workshop compatibility](DEPENDENCY_COMPATIBILITY.md).
+Publish under the Arma Public License to match the pickup adaptation in
+[Workshop compatibility](DEPENDENCY_COMPATIBILITY.md).
 Then pass Mil Slop Core's [release gate](../../MilSlopCore/README.md#release-gate).
 
 ## MS-REMOVAL-001 - Streamed scenery and late join
