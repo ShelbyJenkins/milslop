@@ -68,7 +68,9 @@ Material Editor control; the configurator must not reset its authored values. Di
 live tuning when checking scheduled material writes and removal restoration. A
 missing or mismatched material must fail visibly without crashing. Recheck wave
 calibration for a changed material. Removal must restore the world's authored ocean
-materials.
+materials. After each game update, Play a sea controller and check the log for
+`NS_SEA unhandled material property`: a new engine material property disables every
+controller until `NS_SeaStateValues` handles it.
 
 ## NS-SEA-006 — Weather Drives Sea
 
@@ -133,10 +135,11 @@ on its target. A weather-driven sea must step when its wave height has moved **F
 Height Step**, and once more after the wind has held still for a second, while the
 current follows the wind between steps. Each step must reach the server's and the
 client's materials at the shared flash time, with the client's screen white, and the
-client's lightning and thunder must come 0.6 s before it. A client that joins sees the
-current sea at once, without a flash. In Play, watch and listen to a step from a boat and
-from shore by day and at night; the change must not show through the flash, and the other
-sounds must keep playing through the thunder.
+client's lightning and thunder must come 0.6 s before it. A step planned before the
+pending flash joins that flash without moving it or repeating its thunder. A client that
+joins sees the current sea at once, without a flash. In Play, watch and listen to a step
+from a boat and from shore by day and at night; the change must not show through the
+flash, and the other sounds must keep playing through the thunder.
 
 ## NS-CURRENT-001 — Ocean eligibility and cadence
 
@@ -289,8 +292,9 @@ In the ocean playground and **FloatingProps** suite, inspect both original model
 collisions, native water contact, Game Master names, thumbnails, and LODs. The beach
 ball and heavy sphere must float on both peers, respond differently to equal impulses,
 and follow server-owned movement without duplicate client simulation. Compare same-time
-positions after contact. Repeat after rebuilding from the [editable
-source](../README-TECHNICAL.md#floating-props).
+positions after contact. From a connected client, drive a car into each sphere on dry
+ground: the car must not stop at it, and the server must move it. Repeat after
+rebuilding from the [editable source](../README-TECHNICAL.md#floating-props).
 
 ## NS-FLOAT-002 — Beach ball behavior
 

@@ -166,6 +166,10 @@ through Enfusion Blender Tools to the Workbench started by
 A beach ball at rest on land sleeps until it is hit, a character comes within 6 m or water
 reaches it; a floating ball stays awake.
 
+A client's copy of either sphere collides with characters but not vehicles, because a
+vehicle driven from that client would stop dead against a copy only the server moves.
+The server resolves the hit, so the driver briefly sees the sphere inside the vehicle.
+
 [NS_BeachBallGenerator](addon/Prefabs/Props/NS_BeachBallGenerator.et) launches
 [NS_GeneratedBeachBall](addon/Prefabs/Props/NS_GeneratedBeachBall.et) from its origin like a
 particle emitter, aimed relative to its own rotation. Only the authority spawns them;
@@ -180,22 +184,30 @@ any add-on, are smoothed the same way, except on the driver's own client, which 
 the vehicle. A prop from another add-on with a plain `BuoyancyComponent` needs the
 component added.
 
+The smoothing and the experimental reconciliation run as added update points of
+`MotorExhaustSystem`, a base-game script system. A mod that overrides that system's
+`InitInfo` or `OnUpdatePoint` without calling `super` stops both.
+
 ## Development
 
 Use the project and world launchers in [tools](tools). Workbench refreshes the resource database
 after checkout or resource GUID changes. See [test worlds and suites](docs/testing.md),
-[validation](docs/validation.md), and the [Everon trials](Trials/README.md).
+[validation](docs/validation.md), and the [Everon trials](Trials/README.md). The automated
+suites live in the unpublished [test content project](TestContent/NobodysSeaTestContent.gproj).
 
 ## Workshop listing
 
 | Workbench field | Draft value |
 | --- | --- |
-| Project name | Nobody's Sea |
+| Project Name | Nobody's Sea |
+| Preview Image | [nobodys-sea-workshop-1920x1080.jpg](docs/art/workshop/nobodys-sea-workshop-1920x1080.jpg) |
+| Screenshots | [nobodys-sea-montique-into-waves.jpg](docs/art/workshop/screenshots/nobodys-sea-montique-into-waves.jpg), [nobodys-sea-beach-balls-river.jpg](docs/art/workshop/screenshots/nobodys-sea-beach-balls-river.jpg) |
+| Contributors | None |
 | Summary | Sea states 0 to 9 for the native ocean, changing under a flash of lightning, driven by a schedule, by script or by the world's wind. Adds ocean and river current that carries boats, floating props and swimmers, and a beach ball and a heavy float sphere for Game Master. Requires only the base game. |
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |
 | Tags | ocean sea waves weather current river boats water scenario gamemaster |
-| Visibility | Public |
+| Visibility | Unlisted |
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with ten sea states, ocean and river current, floating props, and scenario authoring tools. |

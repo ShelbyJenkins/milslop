@@ -16,7 +16,7 @@ $authored = (New-NSTestSettings $SettingsPath 'SeaState').Text
 $From = [int](Read-NSSetting $authored 'm_iSeaFirst' -1)
 $To = [int](Read-NSSetting $authored 'm_iSeaLast' -1)
 if ($From -lt 0 -and $To -lt 0) {
-    $fixture = [IO.File]::ReadAllText((Join-Path $nsAddon 'Prefabs/Testing/Fixtures/NS_SeaState.et'))
+    $fixture = [IO.File]::ReadAllText((Join-Path $nsTestContent 'Prefabs/Testing/Fixtures/NS_SeaState.et'))
     $controller = [IO.File]::ReadAllText((Join-Path $nsAddon 'Prefabs/NS_SeaStateController.et'))
     $From = $To = [int](Read-NSSetting $fixture 'm_iInitialCode' (Read-NSSetting $controller 'm_iInitialCode' 3))
 }
@@ -54,7 +54,7 @@ if ($From -eq $To -and $sampleSeconds -le 60) {
 }
 $addon = $nsAddon
 $repository = [IO.Path]::GetFullPath((Join-Path $addon '..\..\..'))
-$project = Join-Path $addon 'NobodysSea.gproj'
+$project = Join-Path $nsTestContent 'NobodysSeaTestContent.gproj'
 $prefab = Join-Path $addon 'Prefabs\NS_SeaStateController.et'
 $world = Join-Path $addon 'Worlds\Testing\NS_OceanTest\NS_OceanTest.ent'
 $launcher = Join-Path $PSScriptRoot '../../tools/Open-EnfusionWorld.ps1'
@@ -103,7 +103,7 @@ $overrides = @{
 }
 $testSettings = New-NSTestSettings $SettingsPath 'SeaState' $overrides
 Write-NSProfileSettings $workbenchProfile $testSettings.Text
-$engineArgs = @('-addons', 'B2FC35E0102E446D', '-wbModule=WorldEditor', '-run', '-load', $world,
+$engineArgs = @('-addons', 'CA781211D766934D,B2FC35E0102E446D', '-wbModule=WorldEditor', '-run', '-load', $world,
     '-profile', $workbenchProfile, '-logsDir', $logs, '-plugin=NS_PlayOnLoadPlugin', '-noPause', '-forceUpdate')
 $launcherArgs = @{ ProjectPath = $project; EngineArgs = $engineArgs; PassThru = $true; Hidden = $true }
 if ($WorkbenchPath) { $launcherArgs.WorkbenchPath = $WorkbenchPath }
@@ -133,7 +133,7 @@ try {
             $outcome = 'FAILED: trial log reports an error'
             break
         }
-        $complete = $logText -match 'NS_TRIAL event=project_loaded id=NobodysSea' -and
+        $complete = $logText -match 'NS_TRIAL event=project_loaded id=NobodysSeaTestContent' -and
             $logText -match 'NS_TRIAL event=play_started world=' -and
             $logText -match "NS_TRIAL event=config first=$From last=$To "
         for ($code = $From; $code -le $To; $code++) {

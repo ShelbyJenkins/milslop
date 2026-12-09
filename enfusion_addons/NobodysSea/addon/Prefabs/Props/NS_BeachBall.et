@@ -33,6 +33,7 @@ GameEntity {
    "Parent Node From Parent Entity" 0
   }
   SCR_EditableEntityComponent "{A7E13496B0314808}" {
+   m_bAutoRegister ALWAYS
    m_UIInfo SCR_EditableEntityUIInfo "{A7E13496B0314809}" {
     Name "NS Beach Ball"
     Description "Original 80 cm inflatable beach ball. 0.45 kg shell; air drag, floats on the surface, rolls, characters push it and empty-handed players hit it with the fire button."

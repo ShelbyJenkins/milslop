@@ -13,7 +13,10 @@ spawns the standard rig.
 
 Open the matching `tools/Open-World-NS_OceanTest.cmd` or
 `tools/Open-World-NS_RiverTest.cmd` launcher. Select `NS_TestConfigurator` in the world
-hierarchy and expand **Settings** in **Object Properties** before Play.
+hierarchy and expand **Settings** in **Object Properties** before Play. These launchers
+also load the unpublished [test content project](../TestContent/NobodysSeaTestContent.gproj),
+which adds **Mode**, **Suite** and the suites' fixtures; without it the configurator runs
+Playground.
 
 - **Mode = Playground** gives normal player controls and no timed test sequence. Disable
   **Play from camera position** to use the dock or bank spawn. Enable **Live Material

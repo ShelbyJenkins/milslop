@@ -71,9 +71,34 @@ class NS_SeaTransitionPlugin : WorldEditorPlugin
 		return NS_EditorSeaTransition.Start(ocean,simulation,surface,presets,options.m_iStartingSeaState,options.m_iTargetSeaState,options.m_fTransitionSeconds,options.m_fFlashHeightStep,reason);
 	}
 
+	//! Also tells Play which ocean materials the world authored; only World Editor plugins see Play start.
 	override void OnGameModeStarted(string worldName, string gameMode, bool playFromCameraPos, vector cameraPosition, vector cameraAngles)
 	{
 		NS_EditorSeaTransition.Restore();
+		WorldEditor editor = Workbench.GetModule(WorldEditor);
+		WorldEditorAPI api;
+		if (editor) api = editor.GetApi();
+		IEntitySource ocean;
+		bool unique = true;
+		for (int i = 0; api && i < api.GetEditorEntityCount(); i++)
+		{
+			IEntitySource source = api.GetEditorEntity(i);
+			if (!source) continue;
+			typename entityType = source.GetClassName().ToType();
+			if (!entityType || !entityType.IsInherited(GenericWorldEntity)) continue;
+			if (ocean) { unique = false; break; }
+			ocean = source;
+		}
+		ResourceName simulation, surface;
+		bool known = unique && ocean && ocean.Get("OceanSimulation", simulation) && ocean.Get("OceanMaterial", surface);
+		BaseWorld world;
+		if (GetGame()) world = GetGame().GetWorld();
+		NS_OceanMaterialBinding.SetWorldSource(world, simulation, surface, known);
+	}
+
+	override void OnGameModeEnded()
+	{
+		NS_OceanMaterialBinding.ClearWorldSource();
 	}
 }
 

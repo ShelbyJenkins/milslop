@@ -1,8 +1,9 @@
 $nsAddon = Join-Path (Split-Path -Parent $PSScriptRoot) 'addon'
+$nsTestContent = Join-Path (Split-Path -Parent $PSScriptRoot) 'TestContent'
 $nsDefaultSettings = Join-Path $nsAddon 'Configs/Testing/NS_TestSettings.conf'
 
 function Get-NSTestSuites {
-    $source = [IO.File]::ReadAllText((Join-Path $nsAddon 'Scripts/Game/Testing/NS_TestSettings.c'))
+    $source = [IO.File]::ReadAllText((Join-Path $nsTestContent 'Scripts/Game/Testing/NS_TestSuites.c'))
     $body = [regex]::Match($source, '(?s)enum NS_ETestSuite\s*\{([^}]+)\}').Groups[1].Value
     $suites = [ordered]@{}
     $index = 0
