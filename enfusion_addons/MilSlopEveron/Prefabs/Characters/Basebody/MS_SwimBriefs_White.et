@@ -1,0 +1,16 @@
+GenericEntity : "{0023F898C0FF18AA}Prefabs/Characters/Basebody/CharacterBasebody.et" {
+ components {
+  MeshObject "{56E4FD8779CD19A7}" {
+   Materials {
+    MaterialAssignClass "{92AF6E342301A581}" {
+     SourceMaterial "Basebody_01_Male_Body"
+     AssignedMaterial "{BDFCE9A9BA107000}Assets/Characters/Shared/Underwear/MS_SwimBriefs_White.emat"
+    }
+    MaterialAssignClass "{92AF6E342301A582}" {
+     SourceMaterial "Basebody_01_Male_Body_wound"
+     AssignedMaterial "{BDFCE9A9BA107001}Assets/Characters/Shared/Underwear/MS_SwimBriefs_White_Wound.emat"
+    }
+   }
+  }
+ }
+}

@@ -85,7 +85,7 @@ Vehicle : "{ADE1A1DE0000080E}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_R
   }
   SCR_ChimeraCharacter SternWoman : "{6CB59E787B514A44}Prefabs/Characters/MS_PartyBoatGuest.et" {
    ID "98383A2A64DE4D1D"
-   coords -0.4 0.146 -1.15
+   coords -0.12 0.146 -1.4
    angles 160 0 0
   }
   SCR_ChimeraCharacter SternMan : "{6CB59E787B514A44}Prefabs/Characters/MS_PartyBoatGuest.et" {

@@ -27,7 +27,6 @@ SCR_ChimeraCharacter : "{C5C8EF4EB0335AE0}Prefabs/Characters/MS_Character_MilSlo
    Slots {
     LoadoutSlotInfo Hat {
      Prefab ""
-     Enabled 0
     }
    }
   }

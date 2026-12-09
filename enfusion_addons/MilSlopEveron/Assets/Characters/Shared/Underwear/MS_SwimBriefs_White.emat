@@ -1,0 +1,15 @@
+MatPBRMulti : "{0FB93B007F4E3A39}Assets/_BaseMaterials/Characters_MatPBRMulti.emat" {
+ MaskMap "{F99F9CF9B3F24A40}Assets/Characters/Basebody/Data/Basebody_01_Male_Body_Subsurface_Mask.edds"
+ UVSrcGlobalMaps "UV set 1"
+ GlobalNMOMap "{2202EDA869F59B62}Assets/Characters/Basebody/Data/Body_NMO.edds"
+ Color_1 1 1 1 1
+ BCR_1 "{1ADA563AB082C9FC}Assets/Characters/Basebody/Data/Body_BCR.edds"
+ Metalness_1 0
+ Enabled_2 1
+ Color_2 0.738 0.738 0.738 1
+ BCR_2 "{1ADA563AB082C9FC}Assets/Characters/Basebody/Data/Body_BCR.edds"
+ Metalness_2 0
+ Refs {
+  "Color_1" "TW_WarmupGarmentColorComponent.m_vFabricColor"
+ }
+}

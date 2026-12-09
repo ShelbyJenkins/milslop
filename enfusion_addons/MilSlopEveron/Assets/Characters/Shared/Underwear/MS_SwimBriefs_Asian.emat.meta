@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{BDFCE9A9BA107200}Assets/Characters/Shared/Underwear/MS_SwimBriefs_Asian.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

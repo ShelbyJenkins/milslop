@@ -44,7 +44,7 @@ class MS_PartyBoatComponent : ScriptComponent
 	}
 }
 
-[ComponentEditorProps(category: "GameScripted/Mil Slop/Everon", description: "Random guest in a swimsuit of a random color, or underwear; an empty seat name keeps them standing")]
+[ComponentEditorProps(category: "GameScripted/Mil Slop/Everon", description: "Party guest in randomly colored swimwear. An empty boat seat name keeps them standing.")]
 class MS_PartyBoatGuestComponentClass : ScriptComponentClass {}
 
 class MS_PartyBoatGuestComponent : ScriptComponent
@@ -102,7 +102,6 @@ class MS_PartyBoatGuestComponent : ScriptComponent
 		Identity identity = identityComponent.GetIdentity();
 		VisualIdentity visual = identity.GetVisualIdentity();
 		visual.SetHead(selected.m_rHead);
-		// A woman's swimsuit body wears the swimsuit that takes the guest's color.
 		bool swimsuit = !selected.m_rSwimsuitBody.IsEmpty();
 		if (swimsuit)
 			visual.SetBody(selected.m_rSwimsuitBody);
@@ -111,6 +110,11 @@ class MS_PartyBoatGuestComponent : ScriptComponent
 		identity.SetVisualIdentity(visual);
 		identityComponent.SetIdentity(identity);
 		identityComponent.CommitChanges();
+		if (m_eGender == OPZO_BodyIdentityGender.MEN)
+		{
+			InventoryStorageManagerComponent inventory = InventoryStorageManagerComponent.Cast(GetOwner().FindComponent(InventoryStorageManagerComponent));
+			inventory.TrySpawnPrefabToStorage("{C5CA10467AE443FB}Prefabs/Characters/HeadGear/MS_CowboyHat.et", null, -1, EStoragePurpose.PURPOSE_LOADOUT_PROXY);
+		}
 		TW_WarmupGarmentColorComponent color = TW_WarmupGarmentColorComponent.Cast(GetOwner().FindComponent(TW_WarmupGarmentColorComponent));
 		if (swimsuit && color)
 		{
