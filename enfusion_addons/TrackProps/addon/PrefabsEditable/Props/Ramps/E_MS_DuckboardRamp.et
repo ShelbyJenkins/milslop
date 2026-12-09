@@ -4,6 +4,7 @@ GenericEntity : "{8530E4B598752709}Prefabs/Props/Ramps/MS_DuckboardRamp.et" {
   SCR_EditableEntityComponent "{688B8A613CA0B45B}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
    m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
     Name "Duckboard Ramp"
+    m_Image "{3FF9A4A8042E5E37}UI/Textures/EditorPreviews/Props/Ramps/E_MS_DuckboardRamp.edds"
     m_aAuthoredLabels {
      ENTITYTYPE_OBJECT THEME_RECREATION SIZE_S CONTENT_MODDED
     }

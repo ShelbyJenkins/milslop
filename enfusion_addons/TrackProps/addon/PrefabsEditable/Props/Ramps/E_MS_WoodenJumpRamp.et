@@ -4,6 +4,7 @@ GenericEntity : "{CF3A7D6CC7189E25}Prefabs/Props/Ramps/MS_WoodenJumpRamp.et" {
   SCR_EditableEntityComponent "{9BBFEC206F98C454}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
    m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
     Name "Wooden Jump Ramp"
+    m_Image "{F9AE0CCBAD569035}UI/Textures/EditorPreviews/Props/Ramps/E_MS_WoodenJumpRamp.edds"
     m_aAuthoredLabels {
      ENTITYTYPE_OBJECT THEME_RECREATION SIZE_L CONTENT_MODDED
     }

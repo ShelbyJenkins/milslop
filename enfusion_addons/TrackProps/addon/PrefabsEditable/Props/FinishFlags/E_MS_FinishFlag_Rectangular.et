@@ -4,6 +4,7 @@ GenericEntity : "{6A51987D3C29E430}Prefabs/Props/FinishFlags/MS_FinishFlag_Recta
   SCR_EditableEntityComponent "{AC3BDDF3F753CD98}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
    m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
     Name "Finish Flag (Rectangular)"
+    m_Image "{14ACDAB431A88CEB}UI/Textures/EditorPreviews/Props/FinishFlags/E_MS_FinishFlag_Rectangular.edds"
     m_aAuthoredLabels {
      ENTITYTYPE_OBJECT THEME_RECREATION SIZE_M CONTENT_MODDED
     }
