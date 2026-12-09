@@ -5,6 +5,7 @@ GameProject {
  Dependencies {
   "58D0FB3206B6F859"
   "B2FC35E0102E446D"
+  "CA781211D766934D"
   "ADE1A1DE00000005"
  }
  Configurations {

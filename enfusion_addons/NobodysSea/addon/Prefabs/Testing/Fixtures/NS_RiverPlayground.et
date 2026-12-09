@@ -46,18 +46,5 @@ GenericEntity {
    }
    coords 9382 300 1900
   }
-  GenericEntity NS_PlaygroundRapidMotion {
-   ID "C681E38FB8294906"
-   components {
-    Hierarchy "{C681E38FB8294303}" {}
-    NS_RapidMotionTrialComponent "{C681E38FB8294302}" {
-    }
-    RplComponent "{C681E38FB8294304}" {
-     "Parent Node From Parent Entity" 0
-     Streamable Disabled
-    }
-   }
-   coords 9382 300 1900
-  }
  }
 }

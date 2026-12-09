@@ -1,3 +1,3 @@
-GameMaterial {
+GameMaterial : "{63B8E1D41F2C6F98}Common/Materials/Game/rubber.gamemat" {
  "Physics material" "{AE0E5C6F11AC4BA6}Common/Materials/FloatingSpheres/NS_Inflatable.physmat"
 }

@@ -1,0 +1,16 @@
+GenericEntity : "{B7B72EFEE76092DF}Prefabs/Props/Ramps/MS_WoodenJumpRamp_Boat.et" {
+ ID "6AC94D5261924A9C"
+ components {
+  SCR_EditableEntityComponent "{3FCCE663EE21E0A5}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Wooden Jump Ramp (Boat)"
+    m_Image "{C1AC44F0729787A4}UI/Textures/EditorPreviews/Props/Ramps/E_MS_WoodenJumpRamp_Boat.edds"
+    m_aAuthoredLabels {
+     ENTITYTYPE_OBJECT THEME_RECREATION SIZE_L CONTENT_MODDED
+    }
+   }
+  }
+  RplComponent "{A53175F4FFFF54C9}" {
+  }
+ }
+}

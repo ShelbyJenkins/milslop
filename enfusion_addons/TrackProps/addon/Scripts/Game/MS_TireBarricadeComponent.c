@@ -32,6 +32,8 @@ class MS_TireBarricadeComponent : ScriptComponent
 	protected PhysicsJoint m_Spring;
 	protected ref array<PhysicsJoint> m_aBolts = {};
 	protected bool m_bTornDown;
+	protected bool m_bAssembled;
+	protected vector m_aPlaced[4];
 
 	override void OnPostInit(IEntity owner)
 	{
@@ -104,9 +106,37 @@ class MS_TireBarricadeComponent : ScriptComponent
 			if (board && board.GetParent() == owner)
 				owner.RemoveChild(board, true);
 		}
+		MS_LooseTirePileComponent.GetFrame(owner, m_aPlaced);
+		m_bAssembled = true;
 
 		if (!client && !JoinBoards())
 			Release();
+	}
+
+	//! Game Master moves the barricade by resetting its transform on every machine. Each stack carries its own tires.
+	override protected void OnTransformResetImpl(TransformResetParams params)
+	{
+		super.OnTransformResetImpl(params);
+		if (!m_bAssembled || params.IsCorrection())
+			return;
+
+		IEntity owner = GetOwner();
+		vector placed[4];
+		MS_LooseTirePileComponent.GetFrame(owner, placed);
+		foreach (IEntity board : m_aBoards)
+		{
+			if (board && !board.IsDeleted() && board.GetParent() != owner)
+				MS_LooseTirePileComponent.Carry(board, m_aPlaced, placed);
+		}
+		Math3D.MatrixCopy(placed, m_aPlaced);
+
+		// The bolts hold the boards to points in the world.
+		for (int i = 0; i < m_aBolts.Count(); i++)
+		{
+			if (m_aBolts[i])
+				m_aBolts[i].Destroy();
+			m_aBolts[i] = Bolt(m_aBoards[i]);
+		}
 	}
 
 	protected bool JoinBoards()

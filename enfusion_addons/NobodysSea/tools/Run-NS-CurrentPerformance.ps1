@@ -52,11 +52,11 @@ $utf8 = [Text.UTF8Encoding]::new($false)
 $addon = $nsAddon
 $modsRoot = [IO.Path]::GetFullPath((Join-Path $addon '..'))
 $repository = [IO.Path]::GetFullPath((Join-Path $modsRoot '../..'))
-$project = Join-Path $addon 'NobodysSea.gproj'
+$project = Join-Path $nsTestContent 'NobodysSeaTestContent.gproj'
 $worldPath = 'Worlds/Testing/NS_OceanTest/NS_OceanTest.ent'
 $worldFile = Join-Path $addon $worldPath
-$worldLayerFile = Join-Path $addon 'Prefabs/Testing/Fixtures/NS_CurrentPerformance.et'
-$floaterFile = Join-Path $addon 'Prefabs/Testing/NS_PerformanceHeavySphere.et'
+$worldLayerFile = Join-Path $nsTestContent 'Prefabs/Testing/Fixtures/NS_CurrentPerformance.et'
+$floaterFile = Join-Path $nsTestContent 'Prefabs/Testing/NS_PerformanceHeavySphere.et'
 $populationFixture = $Mode -in @('Population','Streaming') -or $ClientPopulation -ge 0
 if ($populationFixture) {
     if ($SphereClientPhysics -and $SphereClientPhysics -ne 'Collision') { throw 'Population/streaming tests use the authored collision-only sphere proxies.' }
@@ -70,27 +70,27 @@ if ($populationFixture) {
 $sphereFixture = $Mode -eq 'NativeProxy' -or !!$SphereClientPhysics
 if ($sphereFixture) {
     $Suite = 'CurrentSpherePerformance'
-    $worldLayerFile = Join-Path $addon 'Prefabs/Testing/Fixtures/NS_CurrentSpherePerformance.et'
+    $worldLayerFile = Join-Path $nsTestContent 'Prefabs/Testing/Fixtures/NS_CurrentSpherePerformance.et'
     $BypassClientCurrent = $true
 }
 if ($populationFixture) {
     $Suite = 'CurrentPopulationPerformance'
-    $worldLayerFile = Join-Path $addon 'Prefabs/Testing/Fixtures/NS_CurrentPopulationPerformance.et'
+    $worldLayerFile = Join-Path $nsTestContent 'Prefabs/Testing/Fixtures/NS_CurrentPopulationPerformance.et'
 }
 if ($WhatIf) {
     [pscustomobject]@{ Suite=$Suite; Mode=$Mode; SphereClientPhysics=$SphereClientPhysics; ClientPopulation=$ClientPopulation; LayoutRadius=$LayoutRadius; BypassClientCurrent=[bool]$BypassClientCurrent; MaxFps=$MaxFps; TimeoutSeconds=$TimeoutSeconds }
     return
 }
-$harnessFile = Join-Path $addon 'Scripts/Game/Testing/NS_CurrentPerformanceComponent.c'
+$harnessFile = Join-Path $nsTestContent 'Scripts/Game/Testing/NS_CurrentPerformanceComponent.c'
 $cadenceHarnessPath = 'Scripts/Game/Testing/NS_CurrentCadencePerformance.c'
-$cadenceHarnessFile = Join-Path $addon $cadenceHarnessPath
-$rangeHarnessFile = Join-Path $addon 'Scripts/Game/Testing/NS_CurrentRangePerformance.c'
+$cadenceHarnessFile = Join-Path $nsTestContent $cadenceHarnessPath
+$rangeHarnessFile = Join-Path $nsTestContent 'Scripts/Game/Testing/NS_CurrentRangePerformance.c'
 $rangeAnalyzerFile = Join-Path $PSScriptRoot 'Measure-NS-CurrentRange.ps1'
-$clientScriptHarnessFile = Join-Path $addon 'Scripts/Game/Testing/NS_CurrentClientScriptPerformance.c'
+$clientScriptHarnessFile = Join-Path $nsTestContent 'Scripts/Game/Testing/NS_CurrentClientScriptPerformance.c'
 $clientScriptAnalyzerFile = Join-Path $PSScriptRoot 'Measure-NS-CurrentClientScript.ps1'
-$nativeProxyHarnessFile = Join-Path $addon 'Scripts/Game/Testing/NS_CurrentNativeProxyPerformance.c'
+$nativeProxyHarnessFile = Join-Path $nsTestContent 'Scripts/Game/Testing/NS_CurrentNativeProxyPerformance.c'
 $nativeProxyAnalyzerFile = Join-Path $PSScriptRoot 'Measure-NS-CurrentNativeProxy.ps1'
-$populationHarnessFile = Join-Path $addon 'Scripts/Game/Testing/NS_CurrentPopulationPerformance.c'
+$populationHarnessFile = Join-Path $nsTestContent 'Scripts/Game/Testing/NS_CurrentPopulationPerformance.c'
 $populationAnalyzerFile = Join-Path $PSScriptRoot 'Measure-NS-CurrentPopulation.ps1'
 $serverExe = Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe'
 $clientExe = Join-Path $GameDirectory 'ArmaReforgerSteamDiag.exe'
@@ -123,8 +123,8 @@ $Port = Get-NSFreePort $Port
 $projectText = Get-Content -LiteralPath $project -Raw
 $projectId = [regex]::Match($projectText, 'ID "([^"]+)"').Groups[1].Value
 $projectGuid = [regex]::Match($projectText, 'GUID "([0-9A-Fa-f]{16})"').Groups[1].Value
-if ($projectId -ne 'NobodysSea' -or !$projectGuid) { throw "Unexpected project identity in $project" }
-$world = '$' + $projectId + ':' + $worldPath
+if ($projectId -ne 'NobodysSeaTestContent' -or !$projectGuid) { throw "Unexpected project identity in $project" }
+$world = '$NobodysSea:' + $worldPath
 $dependencies = [regex]::Match($projectText, '(?s)Dependencies \{(.*?)\}').Groups[1].Value
 $addonGuids = @($projectGuid) + @([regex]::Matches($dependencies, '"([0-9A-Fa-f]{16})"') | ForEach-Object { $_.Groups[1].Value })
 $addonGuids = (@($addonGuids | Where-Object { $_ -ne '58D0FB3206B6F859' } | Select-Object -Unique)) -join ','
@@ -267,10 +267,10 @@ $runOptions = [ordered]@{
     sphereClientPhysics = $SphereClientPhysics
     clientPopulation = $ClientPopulation
 }
-$scriptSources = @(Get-ChildItem -LiteralPath (Join-Path $addon 'Scripts') -Recurse -File -Filter '*.c' |
+$scriptSources = @(Get-ChildItem -LiteralPath (Join-Path $addon 'Scripts'), (Join-Path $nsTestContent 'Scripts') -Recurse -File -Filter '*.c' |
     Sort-Object FullName | ForEach-Object {
         [ordered]@{
-            path = $_.FullName.Substring($addon.Length + 1).Replace('\', '/')
+            path = $_.FullName.Substring($modsRoot.Length + 1).Replace('\', '/')
             sha256 = (Get-IdentityHash $_.FullName)
         }
     })

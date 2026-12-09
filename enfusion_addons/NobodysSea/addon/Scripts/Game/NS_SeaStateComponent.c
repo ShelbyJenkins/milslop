@@ -490,6 +490,10 @@ class NS_SeaStateComponent : ScriptComponent
 			invalid += ", Flash Height Step > 0";
 		if (!WaveHeightsSet())
 			invalid += ", Wave Height > 0 on every template above state 0";
+		if (m_iInitialCode < 0 || m_iInitialCode > 9 || !FindTemplate(m_iInitialCode))
+			invalid += ", Initial Code 0-9 with a template";
+		if (!TemplatesSet())
+			invalid += ", template codes 0-9 each used once, Transition and Hold Seconds >= 0";
 		if (!(m_fPresetMaximumWindSpeed >= 0.1 && m_fPresetMaximumWindSpeed <= 100))
 			invalid += ", Preset Maximum Wind Speed 0.1-100";
 		if (!(m_fStormWindSpeed >= 0 && m_fStormWindSpeed <= 100))
@@ -513,6 +517,20 @@ class NS_SeaStateComponent : ScriptComponent
 		foreach (NS_SeaStateTemplate entry : m_aTemplates)
 		{
 			if (entry && entry.m_iCode > 0 && !(entry.m_fWaveHeight > 0))
+				return false;
+		}
+		return true;
+	}
+
+	protected bool TemplatesSet()
+	{
+		if (!m_aTemplates)
+			return true;
+		set<int> codes = new set<int>();
+		foreach (NS_SeaStateTemplate entry : m_aTemplates)
+		{
+			if (entry && !(entry.m_iCode >= 0 && entry.m_iCode <= 9 && codes.Insert(entry.m_iCode)
+				&& entry.m_fTransitionSeconds >= 0 && entry.m_fHoldSeconds >= 0))
 				return false;
 		}
 		return true;
@@ -576,7 +594,7 @@ class NS_SeaStateComponent : ScriptComponent
 			return;
 		}
 
-		if (!m_bSeaSelected && !SetSeaState(m_iInitialCode, 0))
+		if (!m_bSeaSelected && !SelectSeaState(m_iInitialCode, 0))
 		{
 			ClearEventMask(owner, EntityEvent.FRAME);
 			return;
@@ -671,6 +689,9 @@ class NS_SeaStateComponent : ScriptComponent
 		m_fIndependentCurrentX = x;
 		m_fIndependentCurrentZ = z;
 		ResolveEffectiveValues();
+		// The initial preset publishes this current with the first sea.
+		if (!m_bSeaSelected)
+			return true;
 		return PublishSea();
 	}
 
@@ -678,9 +699,15 @@ class NS_SeaStateComponent : ScriptComponent
 	//! uses the destination template's duration; zero applies it immediately.
 	bool SetSeaState(int code, float transitionOverrideSeconds = -1)
 	{
-		if (!CanCommand())
+		if (m_iWeatherCouplingMode == 1)
 			return false;
-		if (m_iWeatherCouplingMode == 1 && m_bSeaSelected)
+		return SelectSeaState(code, transitionOverrideSeconds);
+	}
+
+	//! Also selects the initial sea of a Weather Drives Sea controller.
+	protected bool SelectSeaState(int code, float transitionOverrideSeconds)
+	{
+		if (!CanCommand())
 			return false;
 
 		NS_SeaStateTemplate selected = FindTemplate(code);
@@ -702,7 +729,7 @@ class NS_SeaStateComponent : ScriptComponent
 		// A timed request before any sea is published starts from the initial template, shown at once, rather than
 		// from the world's materials.
 		if (duration > 0 && m_iNetworkRevision <= 0)
-			SetSeaState(m_iInitialCode, 0);
+			SelectSeaState(m_iInitialCode, 0);
 		NS_SeaStateValues from = new NS_SeaStateValues();
 		from.CopyFrom(m_Current);
 		from.m_fWindSpeed = m_Template.m_fWindSpeed;
@@ -1108,15 +1135,20 @@ class NS_SeaStateComponent : ScriptComponent
 		string reason;
 		if (!LoadMaterials() || !m_Current.Valid()) return false;
 		if (!m_Authored.Compatible(m_Current,reason,true)) return MaterialError(reason);
-		if (m_FlashValues && !m_bMergeWarningShown)
+		bool merge = m_FlashValues != null;
+		if (merge && !m_bMergeWarningShown)
 		{
 			Print(string.Format("NS_SEA a flash step came within %1 s of the last and merged into it; give the transition more seconds or raise Flash Height Step", FLASH_LEAD_SECONDS), LogLevel.WARNING);
 			m_bMergeWarningShown = true;
 		}
-		if (!m_FlashValues) m_FlashValues = new NS_SeaStateValues();
+		if (!merge) m_FlashValues = new NS_SeaStateValues();
 		m_FlashValues.CopyFrom(m_Current);
 		m_iFlashCode = m_iTargetCode;
 		m_fFlashState = m_fSeaState;
+		// A merged step shows at the flash already announced, so steps closer
+		// than the lead cannot keep postponing it.
+		if (merge)
+			return true;
 		float now = GetSharedTime();
 		m_fFlashAt = 0;
 		m_bThundered = false;

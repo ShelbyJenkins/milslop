@@ -1,0 +1,16 @@
+GenericEntity : "{6AC8C9138E1FD27E}Prefabs/Props/Tires/MS_Tire_BTR70_Barricade.et" {
+ ID "40778A0A895BD267"
+ components {
+  SCR_EditableEntityComponent "{949F69EECE6CA891}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Tire Barricade"
+    m_Image "{A29A23AF9C163460}UI/Textures/EditorPreviews/Props/Tires/E_MS_Tire_BTR70_Barricade.edds"
+    m_aAuthoredLabels {
+     ENTITYTYPE_OBJECT THEME_RECREATION SIZE_M CONTENT_MODDED
+    }
+   }
+  }
+  RplComponent "{E6CBB45A72727437}" {
+  }
+ }
+}

@@ -1,9 +1,9 @@
-[EntityEditorProps(category: "GameScripted/Nobody's Sea/Testing", description: "Expand Settings here to select Playground or Automated before Play. Edit the playground prefab to change its sea, current and props.")]
+[EntityEditorProps(category: "GameScripted/Nobody's Sea/Testing", description: "Expand Settings here to set up the playground before Play. Edit the playground prefab to change its sea, current and props.")]
 class NS_TestConfiguratorEntityClass : GenericEntityClass {}
 
 class NS_TestConfiguratorEntity : GenericEntity
 {
-	[Attribute("", UIWidgets.Object, "Choose the mode, suite and capture options before Play.", category: "Test configuration")]
+	[Attribute("", UIWidgets.Object, "Playground options applied when Play starts.", category: "Test configuration")]
 	protected ref NS_TestSettings m_Settings;
 
 	[Attribute("0", UIWidgets.CheckBox, "This world provides the Everon river fixtures; leave off for the standalone ocean.", category: "Test configuration")]
@@ -34,32 +34,9 @@ class NS_TestConfiguratorEntity : GenericEntity
 			return;
 		if (Replication.IsClient())
 			return;
-		string suite = settings.SuiteName();
-		ResourceName prefab;
-		if (!settings.IsAutomated())
-		{
-			if (m_bRiver)
-				suite = "RiverPlayground";
-			else
-				suite = "OceanPlayground";
-			prefab = m_rPlaygroundPrefab;
-		}
-		else
-		{
-			bool riverSuite = suite == "RiverNetwork" || suite == "RiverMotion" || suite == "RiverSwimmerParity" || suite == "RiverElevation" || suite == "RiverRapidMotion" || suite == "CurrentWetRoster";
-			if (riverSuite != m_bRiver)
-			{
-				Print("NS_TEST event=error reason=suite_requires_other_world suite=" + suite, LogLevel.ERROR);
-				return;
-			}
-		}
+		ResourceName prefab = FixturePrefab(settings);
 		if (prefab.IsEmpty())
-		{
-			string fixture = suite;
-			if (fixture == "RiverMotion" || fixture == "RiverRapidMotion")
-				fixture = "RiverPlayground";
-			prefab = FixtureResource(fixture);
-		}
+			return;
 		Resource resource = Resource.Load(prefab);
 		if (!resource || !resource.IsValid())
 		{
@@ -115,34 +92,13 @@ class NS_TestConfiguratorEntity : GenericEntity
 			Print("NS_TEST event=error reason=playground_sea_rejected; the rig needs a sea controller, Live Material Tuning off and usable codes", LogLevel.ERROR);
 	}
 
-	protected ResourceName FixtureResource(string suite)
+	protected ResourceName FixturePrefab(NS_TestSettings settings)
 	{
-		switch (suite)
-		{
-			case "CurrentIntegration": return "{0F08CD6E0DA24478}Prefabs/Testing/Fixtures/NS_CurrentIntegration.et";
-			case "CurrentNetwork": return "{F38A5A8C12F94FB8}Prefabs/Testing/Fixtures/NS_CurrentNetwork.et";
-			case "CurrentOnly": return "{2CC7E2544C4F44E0}Prefabs/Testing/Fixtures/NS_CurrentOnly.et";
-			case "CurrentPerformance": return "{3809D1FEDBA54916}Prefabs/Testing/Fixtures/NS_CurrentPerformance.et";
-			case "CurrentPopulationPerformance": return "{91E2D000FD934458}Prefabs/Testing/Fixtures/NS_CurrentPopulationPerformance.et";
-			case "CurrentSpherePerformance": return "{D2DFBBDCBD1343A5}Prefabs/Testing/Fixtures/NS_CurrentSpherePerformance.et";
-			case "CurrentWetRoster": return "{C681E38FB8294730}Prefabs/Testing/Fixtures/NS_CurrentWetRoster.et";
-			case "FloatingProps": return "{D0ECAB388CA54FB1}Prefabs/Testing/Fixtures/NS_FloatingProps.et";
-			case "Multiplayer": return "{DB5B0C468B6D4D10}Prefabs/Testing/Fixtures/NS_Multiplayer.et";
-			case "OceanPlayground": return "{B0F6593878EE43DF}Prefabs/Testing/Fixtures/NS_OceanPlayground.et";
-			case "RiverNetwork": return "{C681E38FB8294700}Prefabs/Testing/Fixtures/NS_RiverNetwork.et";
-			case "RiverPlayground": return "{C681E38FB8294710}Prefabs/Testing/Fixtures/NS_RiverPlayground.et";
-			case "RiverSwimmerParity": return "{C681E38FB8294720}Prefabs/Testing/Fixtures/NS_RiverSwimmerParity.et";
-			case "RiverElevation": return "{C681E38FB8294740}Prefabs/Testing/Fixtures/NS_RiverElevation.et";
-			case "SeaState": return "{737A2E7ACF65433F}Prefabs/Testing/Fixtures/NS_SeaState.et";
-			case "SwimmerParity": return "{08B4EDC0EF224759}Prefabs/Testing/Fixtures/NS_SwimmerParity.et";
-			case "Transition": return "{006BE96AEBAA407B}Prefabs/Testing/Fixtures/NS_Transition.et";
-			case "WeatherModeIndependent": return "{AA32155B2F5B48DE}Prefabs/Testing/Fixtures/NS_WeatherModeIndependent.et";
-			case "WeatherModeIndependentWeatherDirection": return "{99D9ADD1E5DF4AF4}Prefabs/Testing/Fixtures/NS_WeatherModeIndependentWeatherDirection.et";
-			case "FlashSteps": return "{DFE2EB994ABD4A73}Prefabs/Testing/Fixtures/NS_FlashSteps.et";
-			case "WeatherModeWeatherDrivesSea": return "{598DAD934B6A4254}Prefabs/Testing/Fixtures/NS_WeatherModeWeatherDrivesSea.et";
-			case "WindCoupling": return "{CE5E5186C51D41F2}Prefabs/Testing/Fixtures/NS_WindCoupling.et";
-		}
-		return string.Empty;
+		if (!m_rPlaygroundPrefab.IsEmpty())
+			return m_rPlaygroundPrefab;
+		if (m_bRiver)
+			return "{C681E38FB8294710}Prefabs/Testing/Fixtures/NS_RiverPlayground.et";
+		return "{B0F6593878EE43DF}Prefabs/Testing/Fixtures/NS_OceanPlayground.et";
 	}
 
 	void ~NS_TestConfiguratorEntity()

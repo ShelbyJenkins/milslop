@@ -44,10 +44,31 @@ class NS_FloatingSphereComponent : ScriptComponent
 				body.SetActive(ActiveState.ACTIVE);
 			}
 			else
+			{
 				body.ChangeSimulationState(SimulationState.COLLISION);
+				LetVehiclesThrough(body);
+			}
 		}
 		NS_BeachBallComponent ball = NS_BeachBallComponent.Cast(owner.FindComponent(NS_BeachBallComponent));
 		if (ball)
 			ball.InitializeSimulation(authority);
+	}
+
+	// A vehicle driven from this client would stop dead against the held copy, so only
+	// the server resolves vehicle hits. Characters still collide through CharCollide.
+	protected static void LetVehiclesThrough(Physics body)
+	{
+		body.SetInteractionLayer(WithoutVehicles(body.GetInteractionLayer()));
+		for (int index = body.GetNumGeoms() - 1; index >= 0; index--)
+		{
+			body.SetGeomInteractionLayer(index, WithoutVehicles(body.GetGeomInteractionLayer(index)));
+		}
+	}
+
+	protected static int WithoutVehicles(int layers)
+	{
+		if (!(layers & EPhysicsLayerDefs.Dynamic))
+			return layers;
+		return (layers & ~EPhysicsLayerDefs.Dynamic) | EPhysicsLayerDefs.CharCollide;
 	}
 }

@@ -1,0 +1,14 @@
+GenericEntity : "{6A51987D3C29E440}Prefabs/Props/FinishFlags/MS_FinishFlag_Feather.et" {
+ ID "6A51987D3C29E448"
+ components {
+  SCR_EditableEntityComponent "{4D212C7470B2ACB2}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Finish Flag (Feather)"
+    m_Image "{6BC0BA2CA97E1957}UI/Textures/EditorPreviews/Props/FinishFlags/E_MS_FinishFlag_Feather.edds"
+    m_aAuthoredLabels {
+     ENTITYTYPE_OBJECT THEME_RECREATION SIZE_M CONTENT_MODDED
+    }
+   }
+  }
+ }
+}

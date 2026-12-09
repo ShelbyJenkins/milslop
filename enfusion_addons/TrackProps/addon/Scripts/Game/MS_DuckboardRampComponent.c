@@ -45,6 +45,27 @@ class MS_DuckboardRampComponent : MS_RampPreviewComponent
 			SpawnPiece(owner, piece);
 	}
 
+	//! Game Master moves a ramp by resetting its transform on every machine.
+	override protected void OnTransformResetImpl(TransformResetParams params)
+	{
+		super.OnTransformResetImpl(params);
+		if (params.IsCorrection() || SCR_Global.IsEditMode())
+			return;
+
+		DeletePieces();
+		EOnInit(GetOwner());
+	}
+
+	protected void DeletePieces()
+	{
+		foreach (IEntity piece : m_aPieces)
+		{
+			if (piece && !piece.IsDeleted())
+				delete piece;
+		}
+		m_aPieces.Clear();
+	}
+
 	protected void FitRamp(IEntity owner, array<ref MS_DuckboardRampPiece> pieces)
 	{
 		vector mins, maxs, frame[4], axes[4];
@@ -243,11 +264,7 @@ class MS_DuckboardRampComponent : MS_RampPreviewComponent
 
 	override void OnDelete(IEntity owner)
 	{
-		foreach (IEntity piece : m_aPieces)
-		{
-			if (piece && !piece.IsDeleted())
-				delete piece;
-		}
+		DeletePieces();
 		super.OnDelete(owner);
 	}
 }

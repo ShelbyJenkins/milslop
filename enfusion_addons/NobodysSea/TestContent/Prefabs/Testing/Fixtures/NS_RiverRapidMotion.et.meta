@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{9A412A1238D04E08}Prefabs/Testing/Fixtures/NS_RiverRapidMotion.et"
+ Configurations {
+  EntityTemplateResourceClass PC {}
+  EntityTemplateResourceClass HEADLESS : PC {}
+ }
+}
