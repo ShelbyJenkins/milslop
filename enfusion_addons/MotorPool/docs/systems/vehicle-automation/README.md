@@ -28,6 +28,11 @@ waypoints, routes and recovery; native AI owns ground pathfinding and speed.
 Multiple groups can share an array of `AIWaypoint`. Keep those entities alive
 until every group has detached. The navigator owns its own waypoints.
 
+Every world that loads MotorPool, Game Master and Conflict sessions included,
+keeps its road network as loaded: rebuilds after placement, deletion or
+destruction update only the navmeshes. In 1.9, a road network rebuild while AI
+vehicles drive native paths crashes Linux dedicated servers.
+
 ## Pilot lifecycle
 
 Add `MP_VehiclePilotComponent` to a vehicle with a native pilot compartment.
