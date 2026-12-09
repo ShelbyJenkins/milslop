@@ -41,7 +41,9 @@ It defaults off and leaves players free to change their view afterwards.
 - A vehicle that wholly leaves its clearance box belongs to the consuming
   mode and stays in play. Empty vehicles and wrecks still on their own pads
   are removed after the inactivity timeout, without waiting for a request.
-- A blocked pad retries without holding up the other pads.
+- A blocked pad keeps its request without holding up the other pads. It
+  looks at its box again after half a second, then twice as long each time
+  the box is still blocked, up to every four seconds.
 - **Inactivity Seconds**, editable on the spawner in Workbench, defaults to
   30. Movement resets the timer only with a running engine and a living,
   conscious seated driver. **Activity Movement Meters**, also in Workbench,
@@ -100,8 +102,8 @@ overrides the pad's single **Vehicle Prefab** when populated. Each new request c
 one list entry with equal probability; repeats are allowed, and retries keep
 the same choice. Every entry is validated at startup for the pad's surface.
 The slot must contain the largest choice, including wings or rotors. Aircraft
-use ordinary ground startup; airborne/parked-airplane startup and spawn areas
-are rejected.
+use ordinary ground startup; airborne/parked-airplane startup, spawn areas and
+round-start-only pads are rejected.
 
 The first vehicle appears at startup without crew and with its engine off,
 regardless of the spawner's crew size. **Empty Seconds** defaults to 30: the entire slot must remain clear
@@ -404,7 +406,9 @@ neither drive nor leave it. `IsPadReady` confirms seating and engine
 readiness; `SetVehiclesHeld(false)` releases the field together.
 
 Set **Crew Size** to zero for empty vehicles when a request has no occupants.
-Requests containing player bodies still seat those players normally.
+Requests containing player bodies still seat those players normally. Above
+zero, the spawner does not start unless the world's faction manager has its
+**Faction Key**.
 
 ## Authoring
 
