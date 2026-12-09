@@ -31,7 +31,10 @@ class RV_TornadoDirectorComponent : RV_RuntimeRuleComponent
 	protected int m_iAttempts;
 	protected int m_iDeclinedAttempts;
 	protected ref array<vector> m_aWitnesses = {};
-	protected int m_iNextSpawnTick;
+	// Elapsed time from a start tick, not a deadline, so the wait survives the
+	// tick count wrapping.
+	protected int m_iWaitStartTick;
+	protected int m_iWaitMs;
 	protected int m_iSpawnedTotal;
 
 	override protected bool ShouldRunOnThisMachine() { return Replication.IsServer(); }
@@ -145,7 +148,7 @@ class RV_TornadoDirectorComponent : RV_RuntimeRuleComponent
 			return;
 
 		int tick = System.GetTickCount();
-		if (tick < m_iNextSpawnTick)
+		if (tick - m_iWaitStartTick < m_iWaitMs)
 			return;
 
 		// A match already at the cap skips this roll rather than deferring it.
@@ -176,7 +179,8 @@ class RV_TornadoDirectorComponent : RV_RuntimeRuleComponent
 		{
 			// A full band, or every candidate too close to an existing funnel.
 			// Retry sooner than a whole interval, but not every tick.
-			m_iNextSpawnTick = tick + RV_TORNADO_PLACEMENT_RETRY_MS;
+			m_iWaitStartTick = tick;
+			m_iWaitMs = RV_TORNADO_PLACEMENT_RETRY_MS;
 			return;
 		}
 
@@ -189,7 +193,8 @@ class RV_TornadoDirectorComponent : RV_RuntimeRuleComponent
 			return;
 
 		float intervalMs = Math.Max(1000, Math.Round(m_Settings.m_fTornadoSpawnAttemptSeconds * 1000));
-		m_iNextSpawnTick = System.GetTickCount() + intervalMs;
+		m_iWaitStartTick = System.GetTickCount();
+		m_iWaitMs = intervalMs;
 	}
 
 	protected void PruneTornadoes()

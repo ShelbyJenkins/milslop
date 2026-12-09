@@ -258,7 +258,7 @@ Rules component, enable/change one rule at a time, and restart play after editin
 `Worlds/Testing/RV_VehicleEffectsTest/RV_VehicleEffectsTest.ent` drives the
 vehicle effects rule with a stock car and helicopter across a straight 100 m
 ramp; its
-[README](../../addon/Worlds/Testing/RV_VehicleEffectsTest/README.md) explains the
+[README](../../TestContent/Worlds/Testing/RV_VehicleEffectsTest/README.md) explains the
 layout and the log, and the
 [measured record](VEHICLE_EFFECTS_VALIDATION.md) holds every unattended run.
 

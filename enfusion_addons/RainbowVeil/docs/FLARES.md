@@ -2,7 +2,8 @@
 
 **Environment > RGB Flares** drops TastyWax mortar flares along one curtain
 wall, each lit in the RGB color of its wall position. It is off in the script
-defaults and in `RV_DefaultSettings.et`.
+defaults. `RV_DefaultSettings.et` turns it on, dropping from the top of the
+outer wall every 51 s.
 
 Unlike the curtain smoke, flares are replicated entities. The server's
 `RV_FlareDirectorComponent`, on the shared runtime prefab, drops them, so every

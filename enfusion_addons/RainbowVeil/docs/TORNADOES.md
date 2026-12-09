@@ -16,10 +16,9 @@ of which respects a veil.
 Everything is on the **Environment** settings component, under the
 **Tornadoes** category, so it inherits and overrides exactly like every other
 environment feature: shared defaults, then the arena's own Settings child, then
-the selected per-match override host. The script default is off, but the shared
-`RV_DefaultSettings.et` turns tornadoes on, with Maximum Count 2 and Wall
-Clearance 20 m, so a zone that inherits it gets tornadoes without authoring the
-category.
+the selected per-match override host. Tornadoes are off in the script defaults
+and in the shared `RV_DefaultSettings.et`, which sets Maximum Count 2 and Wall
+Clearance 20 m for zones that turn them on.
 
 ```text
 Enabled                   master switch, also gated by Environment Enabled
@@ -118,7 +117,9 @@ outer limit. A spawn distance on or past the outer wall is rejected with
 
 A closed arena uses its current perimeter. A straight arena uses only its moving
 half-plane wall, never a spawn-area polygon. The same spawn placement and toggle
-apply to both. Tornadoes placed by hand or Game Master keep their stock behavior.
+apply to both. RainbowVeil restyles the add-on's tornado prefabs, so tornadoes
+placed by hand or Game Master take RainbowVeil's look and sound but keep their
+stock movement.
 
 Clearance measures the funnel centre. Its visible body and forces extend beyond
 that point, so increase clearance if those should start farther from players.
@@ -189,5 +190,5 @@ drives them.
 
 ## Review
 
-[`RV_TornadoTest`](../addon/Worlds/Testing/RV_TornadoTest/README.md) is the world for
+[`RV_TornadoTest`](../TestContent/Worlds/Testing/RV_TornadoTest/README.md) is the world for
 watching this: a small arena inside a deliberately thick glass veil.

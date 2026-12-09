@@ -293,7 +293,13 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 			if (zoneId == m_sRunningZoneId)
 			{
 				if (GetMotionVeil() != m_Descriptor)
+				{
 					Stop(true);
+					// A rebuilt veil, such as a late Corner Roundness override,
+					// rejoins the authority's schedule while it still runs this zone.
+					if (m_bIsProxy)
+						Start(zoneId);
+				}
 				else
 					RefreshParameters();
 				return;
