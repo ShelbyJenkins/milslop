@@ -1,0 +1,35 @@
+GenericEntity : "{0B7FD3E1E481137A}Prefabs/Vehicles/ModestAssets/ModestCarRadio.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MOD_RadioGenreComponent "{66E94103AC5A58D6}" {
+   m_iDefaultGenre -2
+   m_fDefaultVolumePercent 100
+   m_aGenres {
+    MOD_RadioGenreData "{69A674EE64D3645D}" : "{5F626A6CFB7A47DE}Prefabs/Radio_Comp.conf" {
+     m_sSoundProject "{C4EC87F63D514854}Sounds/RadioBroadcast/ModestPartyRadio.acp"
+    }
+    MOD_RadioGenreData "{66E94103B30DF26E}" : "{E2B238EB84615BC0}Prefabs/Country.conf" {
+     m_sSoundProject "{C4EC87F63D514854}Sounds/RadioBroadcast/ModestPartyRadio.acp"
+    }
+    MOD_RadioGenreData "{66E94103B6EB731A}" : "{16BA7F7389BC33B4}Prefabs/Dance.conf" {
+     m_sSoundProject "{C4EC87F63D514854}Sounds/RadioBroadcast/ModestPartyRadio.acp"
+    }
+    MOD_RadioGenreData "{66E94103B7F67EC2}" : "{485256303631BDBB}Prefabs/Radio_Pop.conf" {
+     m_sSoundProject "{C4EC87F63D514854}Sounds/RadioBroadcast/ModestPartyRadio.acp"
+    }
+    MOD_RadioGenreData "{66E94103B4D1288D}" : "{BC5A11A83BECD5CF}Prefabs/Rap.conf" {
+     m_sSoundProject "{C4EC87F63D514854}Sounds/RadioBroadcast/ModestPartyRadio.acp"
+    }
+    MOD_RadioGenreData "{66E94103B522D522}" : "{F58204B7492AA1A5}Prefabs/Reggae.conf" {
+     m_sSoundProject "{C4EC87F63D514854}Sounds/RadioBroadcast/ModestPartyRadio.acp"
+    }
+    MOD_RadioGenreData "{66E94103BA14DA40}" : "{018A432F44F7C9D1}Prefabs/Rock.conf" {
+     m_sSoundProject "{C4EC87F63D514854}Sounds/RadioBroadcast/ModestPartyRadio.acp"
+    }
+    MOD_RadioGenreData "{69A8ED749561D9D8}" : "{1A1E9B9A793ED349}Prefabs/DJ.conf" {
+     m_sSoundProject "{C4EC87F63D514854}Sounds/RadioBroadcast/ModestPartyRadio.acp"
+    }
+   }
+  }
+ }
+}

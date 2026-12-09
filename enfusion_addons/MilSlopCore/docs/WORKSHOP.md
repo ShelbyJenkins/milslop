@@ -9,7 +9,7 @@ Mil Slop Core
 ## Summary
 
 ```text
-The match framework and built-in modes behind Mil Slop. The server runs a rotating playlist of short matches with a shared warm-up between them, fills the teams with bots and rebuilds each arena fresh. Includes Aggressive Loitering, Survivor, Free for All and a race mode. It adds no playable scenario: a world such as Mil Slop: Everon places the arenas. Requires Rainbow Veil, VoroDeploy, Motor Pool, Nobody's Sea and Tasty Wax.
+The match framework and built-in modes behind Mil Slop. The server runs a rotating playlist of short matches with a shared warm-up between them, fills the teams with bots and rebuilds each arena fresh. Includes Aggressive Loitering, Survivor, Free for All and a race mode. It adds no playable scenario: a world such as Mil Slop: Everon places the arenas. Requires Rainbow Veil, VoroDeploy, Motor Pool, Nobody's Sea, Tasty Wax and Modest AI Radio.
 ```
 
 ## Description
@@ -42,9 +42,10 @@ FOR SCENARIO MAKERS (WORKBENCH)
 
 CREDITS
 - The Cloudy with Tall Clouds preset's cloud settings are adapted from New Volumetric Clouds by EO, under the Arma Public License.
+- The Party Radio and the radios' multiplayer timing are adapted from Modest AI Radio by Modest23, under the Arma Public License.
 
 REQUIREMENTS
-Arma Reforger, Rainbow Veil, VoroDeploy, Motor Pool, Nobody's Sea and Tasty Wax.
+Arma Reforger, Rainbow Veil, VoroDeploy, Motor Pool, Nobody's Sea, Tasty Wax and Modest AI Radio.
 ```
 
 ## Tags
