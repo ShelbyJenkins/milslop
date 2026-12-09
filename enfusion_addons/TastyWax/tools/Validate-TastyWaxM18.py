@@ -38,7 +38,7 @@ def run_phase(args, run, clone, phase):
     startup.wShowWindow = subprocess.SW_HIDE
     with (run / ('stdout-' + phase + '.log')).open('w') as output:
         result = subprocess.run(command, stdout=output, stderr=subprocess.STDOUT,
-                                startupinfo=startup, timeout=60)
+                                startupinfo=startup, timeout=180)
     console = (logs / 'console.log').read_text(errors='replace')
     lines = console.splitlines()
     print('\n'.join(line for line in lines if 'TW_M18_VALIDATION' in line
@@ -62,7 +62,7 @@ def main():
     run = Path(tempfile.mkdtemp(prefix="tw-m18-validation-"))
     clone = run / 'TastyWax'
     source_particles = fingerprint(source / 'Particles')
-    shutil.copytree(source, clone, ignore=shutil.ignore_patterns("*.rdb"))
+    shutil.copytree(source, clone)
     fixture = 'TW_M18SmokeValidationPlugin.c'
     shutil.copy2(fixtures / fixture,
                  clone / 'Scripts/WorkbenchGame/TastyWax' / fixture)

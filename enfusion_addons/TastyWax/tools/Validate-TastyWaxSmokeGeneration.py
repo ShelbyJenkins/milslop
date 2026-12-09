@@ -66,7 +66,7 @@ def validate_tasty_wax(args, run, tools):
     clone = run / "TastyWax"
     source_particles = source / "Particles"
     source_before = fingerprint(source_particles)
-    shutil.copytree(source, clone, ignore=shutil.ignore_patterns("*.rdb"))
+    shutil.copytree(source, clone)
     fixture_script = "TW_SmokePaletteGenerationValidationPlugin.c"
     plugin = Path(fixture_script).stem
     project = clone / "TastyWax.gproj"
@@ -154,11 +154,10 @@ def validate_tasty_wax(args, run, tools):
 def validate_rainbow_veil(args, run, tools):
     rainbow_veil = args.rainbow_veil.resolve(strict=True)
     addon_root = rainbow_veil.parent
-    ignore = shutil.ignore_patterns("*.rdb")
     clone = run / "RainbowVeil"
-    shutil.copytree(rainbow_veil / "addon", clone, ignore=ignore)
-    shutil.copytree(tools.parent / "addon", run / "TastyWax", ignore=ignore)
-    shutil.copytree(addon_root / "LocalizedLowGravity/addon", run / "LocalizedLowGravity", ignore=ignore)
+    shutil.copytree(rainbow_veil / "addon", clone)
+    shutil.copytree(tools.parent / "addon", run / "TastyWax")
+    shutil.copytree(addon_root / "LocalizedLowGravity/addon", run / "LocalizedLowGravity")
     plugin = "TW_RainbowPaletteValidationPlugin"
     fixture = "TW_RainbowPaletteValidation.c"
     scripts = clone / "Scripts/WorkbenchGame/RainbowVeil"

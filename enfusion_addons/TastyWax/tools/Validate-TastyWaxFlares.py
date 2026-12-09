@@ -26,7 +26,7 @@ def main():
     before = [fingerprint(directory) for directory in protected]
     run = Path(tempfile.mkdtemp(prefix="tw-flare-validation-"))
     clone = run / 'TastyWax'
-    shutil.copytree(source, clone, ignore=shutil.ignore_patterns("*.rdb"))
+    shutil.copytree(source, clone)
     for name in ('TW_ServerValidationComponent', 'TW_FlareRuntimeAccess', 'TW_FlareServerValidationComponent'):
         shutil.copy2(fixtures / (name + '.c'), clone / ('Scripts/Game/TastyWax/' + name + '.c'))
     if args.workbench:
