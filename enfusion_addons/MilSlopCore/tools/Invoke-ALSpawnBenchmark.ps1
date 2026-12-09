@@ -4,8 +4,8 @@ Hosts a bounded, attended AL spawn-timing session without Workbench.
 .DESCRIPTION
 Uses the authored MS_Everon playlist and normal population policy at capacity
 30, with accelerated warm-up timing. Explicit LiveSeconds sets temporary matchup
-timers and inherits the world climate for authored transitions. FullPopulation uses capacity 120
-and a temporary replacement-only population composition. Writes fresh server/client
+timers and inherits the world climate for authored transitions. FullPopulation
+exercises infantry handoffs at capacity 120. Vehicle-grid races use their own driver placement. Writes fresh server/client
 profiles and a manifest outside the checkout. LaunchClient opens the diagnostic
 game client for the reviewer. This is an exploratory baseline, not a release gate.
 Use LocalTestIdentity for direct diagnostic connections without backend audit;
@@ -214,23 +214,27 @@ foreach ($arenaName in $ExcludeDraftArena) {
     $layers[$key] = Remove-DraftArenaBlock $layers[$key] $arenaName
 }
 foreach ($key in @($layers.Keys)) {
+    $layer = $layers[$key]
     if ($overrideMatchupTimeLimits) {
-        $layer = $layers[$key]
         $layer = $layer -replace '(?m)^([ \t]*m_eWeatherOverride[ \t]+)(?:RANDOM_TRANSITIONS|TRANSITIONS|5|6)\b', '${1}INHERIT'
         $layer = Set-InstanceProperties $layer 'm_Sea MS_MatchSeaSpec' @{ m_eBehavior = 0 } '(?m)^[ \t]*m_eBehavior[ \t]+(?:"Authored transitions"|3)[ \t]*\r?$'
         $layer = Set-InstanceProperties $layer 'm_Evacuation MS_SurvivorEvacuationSettings' @{ m_bEnabled = 0 } '(?m)^[ \t]*m_bEnabled[ \t]+1[ \t]*\r?$'
-        $classes = [regex]::Matches($layer, '(?m)^[ \t]*(?:\$grp[ \t]+)?((?:AL_|MS_)\w*MatchupEntity)\b') |
-            ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
-        foreach ($class in $classes) {
+    }
+    $classes = [regex]::Matches($layer, '(?m)^[ \t]*(?:\$grp[ \t]+)?((?:AL_|MS_)\w*MatchupEntity)\b') |
+        ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
+    foreach ($class in $classes) {
+        if ($FullPopulation -and $class -like '*Race*MatchupEntity') {
+            $layer = Set-InstanceProperties $layer $class @{ m_eActivation = 'DISABLED' }
+        } elseif ($overrideMatchupTimeLimits) {
             $properties = @{ m_iTimeLimitSeconds = $LiveSeconds }
             if ($class -eq 'MS_SurvivorMatchupEntity') { $properties.m_bFinishWithWall = 0 }
             $layer = Set-InstanceProperties $layer $class $properties
         }
-        $layers[$key] = $layer
     }
     if ($FullPopulation) {
-        $layers[$key] = Set-InstanceProperties $layers[$key] 'MS_MatchupTeamEntity' @{ m_fBotRatio = 1 }
+        $layer = Set-InstanceProperties $layer 'MS_MatchupTeamEntity' @{ m_fBotRatio = 1 }
     }
+    $layers[$key] = $layer
 }
 # Preserve layer boundaries and prefab hierarchy. Population and matchup
 # timer changes exist only in these matching server/client validation copies.
@@ -288,7 +292,7 @@ $manifest = [ordered]@{
     exerciseRespawn = $ExerciseRespawn.IsPresent
     excludedDraftArenas = $ExcludeDraftArena
     localTestIdentity = $LocalTestIdentity.IsPresent
-    timingScope = 'Accelerated authored AL rotation; local diagnostic client and server share hardware.'
+    timingScope = $(if ($FullPopulation) { 'Full infantry population. Vehicle grids use direct driver possession.' } else { 'Authored rotation.' })
 }
 [IO.File]::WriteAllText((Join-Path $OutputDirectory 'manifest.json'), ($manifest | ConvertTo-Json -Depth 8), $utf8)
 Write-Host "Session files: $OutputDirectory"

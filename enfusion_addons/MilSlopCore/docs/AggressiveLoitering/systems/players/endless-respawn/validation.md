@@ -204,6 +204,7 @@ or full human batch behavior; use the zone-batch check for those cases.
 
 `-FullPopulation` waits for a player and sets the bot ratio to 1 in the test
 world. The default target is one human and 119 bots. `-Capacity` changes it.
+This fixture exercises infantry matchups. Vehicle races place their own drivers.
 
 Prepare without starting either process:
 
