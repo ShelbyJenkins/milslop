@@ -13,6 +13,10 @@ $bundlePath = Join-Path $websitePath 'dist'
 $sitePath = Join-Path $bundlePath 'public'
 
 function Invoke-Native([scriptblock]$Command) {
+    # Windows PowerShell turns redirected native stderr, such as the remote
+    # messages a push prints, into error records that 'Stop' would treat as
+    # failures. The exit code decides instead.
+    $ErrorActionPreference = 'Continue'
     & $Command
     if ($LASTEXITCODE -ne 0) { throw "Exit code ${LASTEXITCODE} from: $Command" }
 }
