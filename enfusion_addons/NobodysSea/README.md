@@ -21,14 +21,15 @@ CURRENT
 
 FLOATING PROPS
 - A beach ball and a heavy float sphere, both placeable in Game Master.
-- Walk into the beach ball to push it, or press Fire with empty hands to hit it.
+- Walk into a beach ball on land to push it, or press Fire with empty hands to hit it.
+- A beach ball generator, placed in World Editor, launches beach balls like a particle emitter.
 - Floating props and amphibious vehicles rise and fall smoothly on every client, without the small steps of native network movement. This also applies to buoyant vehicles from other mods.
 
 FOR SCENARIO MAKERS (WORKBENCH)
 - Place one sea controller per ocean and pick a starting state, an automatic cycle and transition times.
 - Server script can change the state, hand the sea to the weather and back, and set the current.
 - Actions under Plugins > Nobody's Sea switch and preview sea states, preview transitions and wave direction, edit a state's materials and calibrate its wave height.
-- An open-ocean test world and an Everon river world include a wave height display, a transition panel and a height ruler.
+- An open-ocean test world includes a wave height display, a transition panel and a height ruler. An Everon river world has a river current playground.
 - Experimental: an opt-in component that replaces native movement corrections on a buoyant, client-driven vehicle.
 
 GOOD TO KNOW
@@ -37,7 +38,7 @@ Nobody's Sea replaces the base game's island ocean simulation material with a 25
 REQUIREMENTS
 Arma Reforger only. No other mods are needed.
 
-
+The GitHub source link is omitted because the repository is private.
 
 LICENSE
 Community Code License

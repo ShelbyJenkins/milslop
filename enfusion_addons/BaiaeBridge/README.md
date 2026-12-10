@@ -10,6 +10,7 @@ FLOATING DOCKS
 - A floating dock with four mooring cables, swimming ladders and a toolbox stocked with a repair wrench.
 - Docks join end to end on breakable hinges and ride the waves together. A shore bridge bolts onto a dock and the beach.
 - Players and vehicles can cross, and AI navigation follows the docks once they settle.
+- Game Master can place docks and the shore bridge.
 
 DAMAGE
 - Mooring mounts, bridge bolts and hinge clevises each have their own health. Destroying one releases its cable, bolt or joint.
@@ -27,7 +28,9 @@ FOR SCENARIO MAKERS (WORKBENCH)
 - A demo world on Everon has a four-dock shore chain, its bridge and a separate offshore dock.
 
 REQUIREMENTS
-Arma Reforger, Physics Moorings and PhysicsRope (https://reforger.armaplatform.com/workshop/69156B5B321244C9).
+Arma Reforger, Physics Moorings (https://reforger.armaplatform.com/workshop/DFEBE2D19F584025) and Physics Rope (https://reforger.armaplatform.com/workshop/69156B5B321244C9).
+
+The source repository is private.
 
 
 LICENSE

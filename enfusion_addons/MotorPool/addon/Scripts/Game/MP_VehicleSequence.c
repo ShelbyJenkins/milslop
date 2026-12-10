@@ -23,6 +23,7 @@ class MP_VehicleSequence
 	protected float m_fMovementAttempt;
 	protected float m_fNextEngineAttempt;
 	protected bool m_bMovementCancelled;
+	protected bool m_bWrecked;
 	protected bool m_bOwnedInput;
 	protected bool m_bOwnsNavigation;
 	protected bool m_bRestartEngine;
@@ -108,6 +109,7 @@ class MP_VehicleSequence
 		if (m_eState != MP_EVehicleSequenceState.RUNNING) return;
 		if (!m_Vehicle || m_Vehicle.IsDeleted()) { Cancel(); return; }
 		float elapsed = (m_Vehicle.GetWorld().GetWorldTime() - m_fSpawnTime) / 1000.0;
+		if (!m_bWrecked && !MP_VehicleCrew.IsAlive(m_Vehicle)) Wreck();
 		if (m_ActiveMovement && m_bOwnedInput)
 		{
 			MP_PathRule activePath = MP_PathRule.Cast(m_ActiveMovement);
@@ -127,7 +129,7 @@ class MP_VehicleSequence
 			}
 		}
 		MP_VehicleSequenceRule movement;
-		if (!m_bMovementCancelled)
+		if (!m_bMovementCancelled && !m_bWrecked)
 		{
 			for (int index = m_aRules.Count() - 1; index >= 0; index--)
 			{
@@ -137,7 +139,6 @@ class MP_VehicleSequence
 		if (m_bMovementCancelled) { Finish(MP_EVehicleSequenceState.CANCELLED); return; }
 		UpdateRouteTriggers(elapsed);
 		ApplyActions(elapsed, movement != null);
-		if (!MP_VehicleCrew.IsAlive(m_Vehicle)) { m_bMovementCancelled = true; movement = null; }
 		if (movement != m_ActiveMovement)
 		{
 			ReleaseMovement();
@@ -151,8 +152,8 @@ class MP_VehicleSequence
 			bool pending;
 			foreach (MP_VehicleSequenceRule rule : m_aRules)
 				if (rule.m_fStartTime > elapsed) pending = true;
-			if (m_bMovementCancelled) Finish(MP_EVehicleSequenceState.CANCELLED);
-			else if (!pending && m_aActions.IsEmpty()) Finish(MP_EVehicleSequenceState.COMPLETED);
+			if (m_bWrecked && m_aActions.IsEmpty()) Finish(MP_EVehicleSequenceState.CANCELLED);
+			else if (!m_bWrecked && !pending && m_aActions.IsEmpty()) Finish(MP_EVehicleSequenceState.COMPLETED);
 			return;
 		}
 		if (!m_bOwnedInput)
@@ -178,6 +179,22 @@ class MP_VehicleSequence
 			m_Navigation.SetEngineRunning(engineRunning);
 			m_fNextEngineAttempt = elapsed + 1;
 		}
+	}
+
+	// A wreck moves no more, but its timed events still run, such as one that puts
+	// its fire out. Engine events and events that wait on movement are dropped.
+	protected void Wreck()
+	{
+		m_bWrecked = true;
+		ReleaseMovement();
+		m_ActiveMovement = null;
+		for (int index = m_aActions.Count() - 1; index >= 0; index--)
+		{
+			MP_VehicleSequenceAction action = m_aActions[index];
+			if (MP_EngineRule.Cast(action) || (action.m_bOnArrival && m_fArrivalTime < 0) || (action.m_TriggerPath && action.m_fTriggeredAt < 0))
+				m_aActions.RemoveOrdered(index);
+		}
+		PrintFormat("MP_SEQUENCE vehicle=%1 event=movement_cancelled reason=wrecked events=%2", m_Vehicle.GetName(), m_aActions.Count(), level: LogLevel.DEBUG);
 	}
 
 	// The engine stopped after running under this movement; the once-a-second start retry would otherwise restart it.

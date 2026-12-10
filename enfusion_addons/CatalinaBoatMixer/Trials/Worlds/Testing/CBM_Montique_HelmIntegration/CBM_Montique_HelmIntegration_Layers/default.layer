@@ -27,6 +27,7 @@ Vehicle CBM_Boat : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.e
   }
  }
  coords 1300 -0.244 7500
+ angles 0 90 0
  {
   GenericEntity CBM_DeckSpawn : "{C8629B0F1CF34822}Prefabs/Spawning/CBM_SpawnArea.et" {
    coords 0 0.655 -3.4

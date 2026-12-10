@@ -51,6 +51,10 @@ class PM_FittingComponent : ScriptComponent
 	[RplProp()]
 	protected bool m_bWithinSnapDistance;
 
+	//! Kept current by the server while the fitting is destroyed: the line's far fitting is down too.
+	[RplProp()]
+	protected bool m_bOtherEndDown;
+
 	protected DamageManagerComponent m_Damage;
 	protected bool m_bDamageLookedUp;
 
@@ -121,6 +125,11 @@ class PM_FittingComponent : ScriptComponent
 		return m_bResetting;
 	}
 
+	bool IsOtherEndDown()
+	{
+		return m_bOtherEndDown;
+	}
+
 	bool CanDismantle()
 	{
 		return HasHealth() && !IsDestroyed() && !m_bResetting;
@@ -156,7 +165,7 @@ class PM_FittingComponent : ScriptComponent
 
 	void ResetDestroyed()
 	{
-		if (Replication.IsClient() || !CanReset())
+		if (Replication.IsClient() || !CanReset() || m_bOtherEndDown)
 			return;
 
 		m_bResetting = true;
@@ -197,6 +206,15 @@ class PM_FittingComponent : ScriptComponent
 			return;
 
 		m_bWithinSnapDistance = within;
+		Replication.BumpMe();
+	}
+
+	void SetOtherEndDown(bool down)
+	{
+		if (Replication.IsClient() || down == m_bOtherEndDown)
+			return;
+
+		m_bOtherEndDown = down;
 		Replication.BumpMe();
 	}
 

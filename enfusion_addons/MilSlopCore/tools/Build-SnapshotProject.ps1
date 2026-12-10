@@ -16,7 +16,7 @@ try {
     # A successful process exit alone does not prove that Workbench ran a build.
     if (!(Test-Path -LiteralPath (Join-Path $output 'resourceDatabase.rdb'))) { throw "Data build produced no resource database. See $output" }
     $cache = Join-Path $root ('Prefabs/Generated/' + $id)
-    foreach ($file in Get-ChildItem -LiteralPath $cache -Filter '*.et' -Recurse) {
+    foreach ($file in Get-ChildItem -LiteralPath $cache -Filter '*.et' -Recurse -ErrorAction Ignore) {
         $relative = $file.FullName.Substring($root.Length + 1)
         if (!(Test-Path -LiteralPath (Join-Path $output $relative))) { throw "Generated resource absent from build: $relative" }
     }

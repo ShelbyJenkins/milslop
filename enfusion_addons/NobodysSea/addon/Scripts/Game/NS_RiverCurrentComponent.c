@@ -163,6 +163,8 @@ class NS_RiverCurrentComponent : NS_CurrentComponent
 		m_RiverField.Build(m_ReferencedRiver);
 		if (!m_ReferencedRiver)
 			Print("NS_RIVER unresolved RiverEntity reference: " + m_sRiverEntityName, LogLevel.WARNING);
+		else if (m_RiverField.RiverCount() == 0)
+			Print("NS_RIVER cannot read the course of river '" + m_sRiverEntityName + "'; this controller applies no current", LogLevel.WARNING);
 		else if (m_bScaleWithElevation && m_RiverField.IsLevel())
 		{
 			Print(string.Format("NS_RIVER Scale With Elevation needs a river that falls, but both ends of '%1' are at the same height", m_sRiverEntityName), LogLevel.FATAL);

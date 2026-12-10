@@ -17,8 +17,10 @@ class RV_FlareDirectorComponent : RV_RuntimeRuleComponent
 	protected ref RV_CurtainFlareConfiguration m_Settings;
 	protected int m_iMaximumPoints;
 	protected ref array<ref RV_BoundarySmokeAnchor> m_aPoints = {};
-	// Per point, the tick it may next drop at.
-	protected ref array<int> m_aNextDropTicks = {};
+	// Per point, whether it has dropped and the tick of its last drop. Elapsed
+	// time, not a deadline, so the wait survives the tick count wrapping.
+	protected ref array<bool> m_aHasDropped = {};
+	protected ref array<int> m_aLastDropTicks = {};
 	protected ref RV_ZoneShape m_LayoutShape;
 	protected int m_iLayoutSerial = -1;
 	protected ref array<IEntity> m_aDrops = {};
@@ -61,7 +63,8 @@ class RV_FlareDirectorComponent : RV_RuntimeRuleComponent
 
 		m_aDrops.Clear();
 		m_aPoints.Clear();
-		m_aNextDropTicks.Clear();
+		m_aHasDropped.Clear();
+		m_aLastDropTicks.Clear();
 		m_LayoutShape = null;
 		m_iLayoutSerial = -1;
 	}
@@ -89,17 +92,16 @@ class RV_FlareDirectorComponent : RV_RuntimeRuleComponent
 		RefreshLayout();
 		BaseWorld world = m_Owner.GetWorld();
 		int tick = System.GetTickCount();
-		int nextDropTick = int.MAX;
 		int refreshMs = Math.Round(m_Settings.GetRefreshIntervalSeconds() * 1000);
-		if (refreshMs > 0)
-			nextDropTick = tick + refreshMs;
 
 		foreach (int index, RV_BoundarySmokeAnchor point : m_aPoints)
 		{
-			if (tick < m_aNextDropTicks[index] || !IsPlayerInRange(point.PresentationPosition, range))
+			bool waiting = m_aHasDropped[index] && (refreshMs <= 0 || tick - m_aLastDropTicks[index] < refreshMs);
+			if (waiting || !IsPlayerInRange(point.PresentationPosition, range))
 				continue;
 
-			m_aNextDropTicks[index] = nextDropTick;
+			m_aHasDropped[index] = true;
+			m_aLastDropTicks[index] = tick;
 			vector ground = point.PresentationPosition;
 			ground[1] = RV_CurtainSmokePlacement.ResolveSurfaceY(world, ground);
 			int red;
@@ -165,7 +167,8 @@ class RV_FlareDirectorComponent : RV_RuntimeRuleComponent
 			m_PlayZone, world, m_iMaximumPoints, serial, true, layout.WallTopY, m_aPoints))
 			PrintFormat("RV_FLARE event=layout points=%1 refreshSeconds=%2 playerRange=%3 snapshot=%4", m_aPoints.Count(),
 				m_Settings.GetRefreshIntervalSeconds(), m_Settings.GetPlayerRange(), serial, level: LogLevel.ERROR);
-		m_aNextDropTicks.Resize(m_aPoints.Count());
+		m_aHasDropped.Resize(m_aPoints.Count());
+		m_aLastDropTicks.Resize(m_aPoints.Count());
 	}
 
 	protected bool IsPlayerInRange(vector position, float range)

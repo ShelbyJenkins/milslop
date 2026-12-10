@@ -14,6 +14,15 @@ Arma Reforger and [Surface Text](../SurfaceText/README.md).
   `Materials/Tires/MS_TireRubber.physmat`. Keep the surface reference in
   `MS_TireRubber.emat` so the engine loads the physics material.
 
+## Game Master
+
+`Configs/Editor/PlaceableEntities/TrackProps.conf` lists the
+`PrefabsEditable/Props` entries, and this add-on's `EditorModeEdit.et`
+override registers the list. Each entry adds a replicated root where the
+product prefab has none. A Game Master move resets the root's transform on
+every machine: barricades and stacks carry their detached boards and tires,
+and ramps refit their hidden wedges.
+
 ## Tire barricades and AI navigation
 
 In Arma Reforger 1.9.0.42, an M998 following a native move waypoint hit
@@ -41,7 +50,8 @@ a row remains unmeasured.
 In a hosted Mil Slop race, knock a barricade apart. Check the settled
 positions on a late-joining client, then check that arena teardown removes all
 parts and the next round restores the barricade. Observe the painted variants,
-loose tire stacks, and ramps in use with a client connected.
+loose tire stacks, and ramps in use with a client connected. Place, move, and
+delete each Game Master entry with a client connected.
 
 Build the selected revision in Workbench and retain the build and hosted
 validation results against that revision. Release after Surface Text is
@@ -54,10 +64,10 @@ have one owner.
 | --- | --- |
 | Project name | Track Props |
 | Summary | Build race courses with impact-reactive tire barricades, loose tire stacks, ramps for cars and boats, and checkered finish flags. |
-| Description | Use [README.md](README.md) after the author adds the opening. |
+| Description | [README.md](README.md) |
 | Category | Miscellaneous |
 | Tags | props racing tires barricades ramps |
-| Visibility | Public |
+| Visibility | Unlisted |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Version | 1.0.0 |
-| Change notes | Initial release with loose tire stacks, plain and painted physics barricades, ramps for cars and boats, and rectangular and feather finish flags. |
+| Change notes | Initial release with loose tire stacks, plain and painted physics barricades, ramps for cars and boats, and rectangular and feather finish flags, all placeable in Game Master. |

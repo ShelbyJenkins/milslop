@@ -110,7 +110,10 @@ class PM_OperatedCableComponent : PM_MooringComponent
 		{
 			PM_CableFittingComponent point = PM_CableFittingComponent.Cast(child.FindComponent(PM_CableFittingComponent));
 			if (point)
+			{
 				point.SetWithinSnapDistance(true);
+				point.SetOtherEndDown(false);
+			}
 		}
 	}
 
@@ -123,12 +126,9 @@ class PM_OperatedCableComponent : PM_MooringComponent
 	}
 
 	//! Pins belong to the boat, which may outlive a deleted or detached assembly.
-	override protected void DestroyPin(PM_MooringLineState state)
+	override protected bool PinAnchorExists(PM_MooringLineState state)
 	{
-		PhysicsJoint pin = state.m_Pin;
-		state.m_Pin = null;
-		if (pin && m_DeploymentBody && m_DeploymentBody.GetPhysics() && PinAnchorExists(state))
-			pin.Destroy();
+		return m_DeploymentBody && m_DeploymentBody.GetPhysics() && super.PinAnchorExists(state);
 	}
 
 	void OnDeploymentChanged()

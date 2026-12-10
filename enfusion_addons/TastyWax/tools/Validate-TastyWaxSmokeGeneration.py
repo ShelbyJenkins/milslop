@@ -156,6 +156,7 @@ def validate_rainbow_veil(args, run, tools):
     addon_root = rainbow_veil.parent
     clone = run / "RainbowVeil"
     shutil.copytree(rainbow_veil / "addon", clone)
+    shutil.copytree(rainbow_veil / "TestContent/Scripts/Game/Tests", clone / "Scripts/Game/Tests")
     shutil.copytree(tools.parent / "addon", run / "TastyWax")
     shutil.copytree(addon_root / "LocalizedLowGravity/addon", run / "LocalizedLowGravity")
     plugin = "TW_RainbowPaletteValidationPlugin"

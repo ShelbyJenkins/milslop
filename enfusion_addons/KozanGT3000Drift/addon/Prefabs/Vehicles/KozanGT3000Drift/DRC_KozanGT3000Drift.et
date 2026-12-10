@@ -51,9 +51,13 @@ Vehicle : "{4FB22CC502EE0723}Prefabs/Vehicles/Variants/Car80s_Vehicle_White.et" 
     }
    }
   }
+  RigidBody "{51DAA09FECF52BBF}" {
+   Mass 1300
+   CenterOfMass 0 0.52 -0.02
+  }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
    m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
-    Name "Kozan GT 3000 Drift"
+    Name "Kozan GT 3000 Touge"
     m_aAuthoredLabels {
      ENTITYTYPE_VEHICLE FACTION_CIV TRAIT_PASSENGERS_SMALL VEHICLE_CAR
     }
@@ -94,11 +98,15 @@ Vehicle : "{4FB22CC502EE0723}Prefabs/Vehicles/Variants/Car80s_Vehicle_White.et" 
      Axle "{4D8B26DF957A8E1C}" {
       Suspension Suspension "{4D8B26DFF8859A7B}" {
        MaxSteeringAngle 38.6
-       MaxTravelUp 0.1754
+       SpringRate 50
+       MaxTravelUp 0.1354
       }
       Tyre Tyre "{4D8B26DFFD85E58F}" {
        LongitudinalFriction 1.7
        LateralFriction 1
+      }
+      Swaybar Swaybar "{66A2C7C60890C00B}" {
+       Stiffness 1700
       }
       WheelPositions {
        WheelPosition Wheel_L01 {
@@ -116,11 +124,18 @@ Vehicle : "{4FB22CC502EE0723}Prefabs/Vehicles/Variants/Car80s_Vehicle_White.et" 
        Strength 0.95
       }
       Suspension Suspension "{4D8B26DF2B10AE05}" {
-       MaxTravelUp 0.1954
+       SpringRate 46
+       MaxTravelUp 0.1554
+      }
+      Wheel Wheel "{4D8B26DF30A4E4D7}" {
+       HandbrakeTorqueFactor 1.72
       }
       Tyre Tyre "{4D8B26DF33F76974}" {
        LongitudinalFriction 1.5
        LateralFriction 1
+      }
+      Swaybar Swaybar "{6C80F2B3C4D5E601}" {
+       Stiffness 1100
       }
       WheelPositions {
        WheelPosition Wheel_L02 {

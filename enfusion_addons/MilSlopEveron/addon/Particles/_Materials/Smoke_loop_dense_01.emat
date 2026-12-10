@@ -1,6 +1,9 @@
 Particle {
  Diffuse 0.576 0.576 0.576 1
  Ambient 0.608 0.608 0.608 1
+ ReceiveShadow 0
+ ReceiveProbesLighting 0
+ ReceiveLights 0
  AlphaTest 2
  AlphaMul 0.8
 }

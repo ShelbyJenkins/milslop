@@ -8,6 +8,7 @@ import sys
 import tempfile
 
 ADDON = Path(__file__).resolve().parents[1] / "addon"
+TEST_CONTENT = ADDON.parent / "TestContent"
 CONFIG = ADDON / "Configs/Testing/NS_TestSettings.conf"
 SUITES = {
     "CurrentPerformance": ["NS_SCENE_PERF event=complete"],
@@ -23,7 +24,7 @@ def write_settings(profile, suite, settings_file, overrides):
     text = settings_file.read_text(encoding="utf-8-sig")
     if not re.match(r"\s*NS_TestSettings\s*\{", text):
         raise ValueError(f"Expected NS_TestSettings in {settings_file}")
-    script = (ADDON / "Scripts/Game/Testing/NS_TestSettings.c").read_text(encoding="utf-8-sig")
+    script = (TEST_CONTENT / "Scripts/Game/Testing/NS_TestSuites.c").read_text(encoding="utf-8-sig")
     body = re.search(r"enum NS_ETestSuite\s*\{([^}]*)\}", script).group(1)
     number = 0
     for entry in body.split(","):
@@ -79,7 +80,7 @@ def main():
             overrides.update(m_bPerfServerOnly=1, m_bPerfTune=int(mode != "baseline"))
             if mode != "cadence":
                 overrides["m_aPerfCadence"] = "{ }"
-            fingerprint = current_performance.identity(ADDON, source)
+            fingerprint = current_performance.identity(ADDON.parent, source)
             if options.baseline:
                 baseline = json.loads(options.baseline.read_text(encoding="utf-8"))
                 if baseline.get("mode") != "baseline" or not baseline.get("stable") or baseline.get("identity") != fingerprint:
@@ -98,7 +99,7 @@ def main():
         args = ["-maxFPS", "60"]
         if suite == "CurrentPerformance":
             args += ["-nds", "2", "-nwkResolution", "400"]
-        log = run_world(ADDON / "NobodysSea.gproj", f"$NobodysSea:Worlds/Testing/{name}/{name}.ent",
+        log = run_world(TEST_CONTENT / "NobodysSeaTestContent.gproj", f"$NobodysSea:Worlds/Testing/{name}/{name}.ent",
                         profile=profile, args=args, timeout=360 if suite == "CurrentPerformance" else 300, decide=verdict)
         if suite == "CurrentPerformance" and not current_performance.setting(settings, "m_bPerfQuick"):
             current_performance.report(log.read_text(encoding="utf-8", errors="replace"), profile, mode,

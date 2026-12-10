@@ -54,6 +54,13 @@ class MP_PadCrewRecord
 	int m_iDeferrals;
 	VDEP_ESpawnFailure m_eLastDeferral;
 	bool m_bTerminallyInvalid;
+	// The request the pad holds while its slot is blocked, the pad checks
+	// between looks at the slot, the check the next look is due, and the
+	// vehicle last found blocking it.
+	ref VDEP_SpawnRequest m_HeldRequest;
+	int m_iHoldPasses;
+	int m_iHoldUntilPass;
+	IEntity m_Blocker;
 	bool m_bSeatingComplete;
 	bool m_bPreparationFailed;
 	bool m_bStartEngine;
@@ -211,6 +218,9 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 	// How often a pad checks on the vehicle it holds, or clears wrecks while it
 	// waits for one.
 	static const int PAD_CHECK_MS = 500;
+	// A blocked slot is looked at again after one pad check, then after twice
+	// as many each time it is still blocked, up to this many.
+	protected static const int BLOCKED_CHECK_MAX_PASSES = 8;
 	// How far an authored pad may sit from its ground before it is called out.
 	protected static const float PAD_GROUNDING_TOLERANCE_M = 0.5;
 	// The slot's floor is the spawn height; a parked vehicle settles a few
@@ -422,6 +432,9 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		array<ResourceName> vehicles = {};
 		if (!vehicleOverride.IsEmpty()) vehicles.Insert(vehicleOverride);
 		array<string> errors = {};
+		FactionManager factions = GetGame().GetFactionManager();
+		if (m_iCrewSize > 0 && (!factions || !factions.GetFactionByKey(m_sFactionKey)))
+			errors.Insert("crew faction " + m_sFactionKey + ": not_in_faction_manager");
 		BuildPadRecords(padRoot, pads, areas, vehicles, errors);
 		BaseWorld world = GetGame().GetWorld();
 		array<ref VDEP_SpawnPadBinding> bindings = {};
@@ -609,6 +622,12 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 					if (area || record.m_PadEntity.GetSpawnMode() != MP_EVehicleSpawnMode.GROUND || !record.m_Respawn.HasValidTimers())
 					{
 						errors.Insert("pad " + record.m_sPadKey + ": respawn_requires_ground_or_water_pad_and_valid_timers");
+						continue;
+					}
+					// Respawning stock is requested with standard timing.
+					if (!binding.IsEligibleForStandardTiming())
+					{
+						errors.Insert("pad " + record.m_sPadKey + ": respawn_pad_is_round_start_only");
 						continue;
 					}
 					string respawnTeam = GetRespawnTeamKey(record);
@@ -869,8 +888,8 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 	bool IsPadRequestPending(string spawnKey)
 	{
 		MP_PadCrewRecord record = FindRecord(spawnKey);
-		return record && record.m_eState == MP_EPadCrewState.REQUESTED && m_SpawnService
-			&& m_SpawnService.IsRequestPending(record.m_iRequestHandle);
+		return record && record.m_eState == MP_EPadCrewState.REQUESTED && (record.m_HeldRequest
+			|| (m_SpawnService && m_SpawnService.IsRequestPending(record.m_iRequestHandle)));
 	}
 
 	bool IsPadRequestDeferred(string spawnKey)
@@ -949,10 +968,19 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		string reason;
 		VDEP_SpawnRequest request = PrepareAreaRequest(areaKey, payload, true, record, reason);
 		if (!request)
+		{
+			PrintFormat("MOTORPOOL_PADSPAWN event=request_refused area=%1 reason=%2", areaKey, reason, level: LogLevel.WARNING);
 			return false;
+		}
 		VDEP_ESpawnFailure failure;
 		if (!m_SpawnService.Enqueue(request, record.m_iRequestHandle, failure))
 		{
+			PrintFormat(
+				"MOTORPOOL_PADSPAWN event=request_rejected area=%1 failure=%2",
+				areaKey,
+				typename.EnumToString(VDEP_ESpawnFailure, failure),
+				level: LogLevel.ERROR
+			);
 			m_aRecords.RemoveItem(record);
 			return false;
 		}
@@ -1191,6 +1219,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		record.m_sTeamKey = team;
 		record.m_rCrewCharacterPrefab = crewCharacterPrefab;
 		record.m_iDeferrals = 0;
+		record.m_iHoldPasses = 0;
 		record.m_aOccupants.Clear();
 		if (occupants)
 		{
@@ -1515,8 +1544,17 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 			}
 			if (record.m_eState == MP_EPadCrewState.REQUESTED)
 			{
+				if (record.m_HeldRequest && m_iActivityCheck < record.m_iHoldUntilPass)
+				{
+					// Keeps the blocker's inactivity measured between looks.
+					if (record.m_Blocker && !record.m_Blocker.IsDeleted())
+						ObserveActivity(record.m_Blocker, record.m_bWaterPad, record.m_Surface);
+					continue;
+				}
 				if (!record.m_bAreaPlacement)
-					RemoveBlockingVehicle(record);
+					record.m_Blocker = RemoveBlockingVehicle(record);
+				if (record.m_HeldRequest)
+					ResubmitHeldRequest(record);
 				continue;
 			}
 			if (record.m_eState != MP_EPadCrewState.ACTIVE)
@@ -1700,11 +1738,12 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 
 	// Ordinary requests reclaim inactive blockers; respawning pads only clear
 	// unoccupied wrecks. Characters on foot never qualify for this cleanup.
-	protected void RemoveBlockingVehicle(MP_PadCrewRecord record)
+	// Returns the vehicle left blocking the pad, if any.
+	protected IEntity RemoveBlockingVehicle(MP_PadCrewRecord record)
 	{
 		BaseWorld world = GetGame().GetWorld();
 		if (!world || !record.m_PadEntity)
-			return;
+			return null;
 
 		vector transform[4];
 		GetPadTransform(record, transform);
@@ -1720,21 +1759,58 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 
 		Vehicle vehicle = FindVehicle(trace.TraceEnt);
 		if (!vehicle)
-			return;
+			return null;
 		MP_VehicleActivity activity = ObserveActivity(vehicle, record.m_bWaterPad, record.m_Surface);
 		if (record.m_Respawn)
 		{
 			if (!activity.CanRemoveWreck(record.m_Respawn.GetWreckSeconds()))
-				return;
+				return vehicle;
 			record.m_Respawn.OnCleared();
 		}
 		else if (!activity.IsInactive(m_iInactivitySeconds))
-			return;
+			return vehicle;
 
 		if (record.m_Respawn && record.m_Vehicle == vehicle)
 			ClearPadSet(record, true, true);
 		else
 			SCR_EntityHelper.DeleteEntityAndChildren(vehicle);
+		return null;
+	}
+
+	// Something left in the slot can stay longer than VoroDeploy's materializer
+	// retry window, which would fail the request and take the pad out of
+	// service. The pad holds the request instead and looks again after one pad
+	// check, then twice as long each time the slot is still blocked. Areas keep
+	// VoroDeploy's retries, and respawning pads cancel theirs while blocked.
+	protected VDEP_ESpawnMaterializeOutcome HoldBlockedRequest(MP_PadCrewRecord record, VDEP_SpawnRequest request, IEntity blocker)
+	{
+		if (record.m_bAreaPlacement)
+			return VDEP_ESpawnMaterializeOutcome.RETRY;
+		if (record.m_iDeferrals == 0)
+			PrintFormat("MOTORPOOL_PADSPAWN event=fit_blocked pad=%1 blocker=%2", record.m_sPadKey, blocker, level: LogLevel.DEBUG);
+		if (record.m_Respawn)
+			return VDEP_ESpawnMaterializeOutcome.RETRY;
+		record.m_HeldRequest = request;
+		record.m_iDeferrals++;
+		record.m_iHoldPasses = Math.ClampInt(record.m_iHoldPasses * 2, 1, BLOCKED_CHECK_MAX_PASSES);
+		record.m_iHoldUntilPass = m_iActivityCheck + record.m_iHoldPasses;
+		return VDEP_ESpawnMaterializeOutcome.CANCELLED;
+	}
+
+	protected void ResubmitHeldRequest(MP_PadCrewRecord record)
+	{
+		VDEP_SpawnRequest request = record.m_HeldRequest;
+		record.m_HeldRequest = null;
+		VDEP_ESpawnFailure failure;
+		if (m_SpawnService.Enqueue(request, record.m_iRequestHandle, failure))
+			return;
+		PrintFormat(
+			"MOTORPOOL_PADSPAWN event=request_rejected pad=%1 failure=%2",
+			record.m_sPadKey,
+			typename.EnumToString(VDEP_ESpawnFailure, failure),
+			level: LogLevel.ERROR
+		);
+		record.m_eState = MP_EPadCrewState.IDLE;
 	}
 
 	protected void GetPadTransform(MP_PadCrewRecord record, out vector transform[4])
@@ -1814,10 +1890,11 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 	void CollectLivingOccupants(IEntity vehicle, array<IEntity> occupants)
 	{
 		MP_VehicleCrew.CollectLivingOccupants(vehicle, occupants);
-		// Newly created bodies need a few frames to settle into their seats.
+		// Newly created bodies need a few frames to settle into their seats. Once
+		// the pad gives up on seating them, only bodies in the seats count.
 		foreach (MP_PadCrewRecord pending : m_aRecords)
 		{
-			if (pending.m_Vehicle != vehicle || pending.m_bSeatingComplete)
+			if (pending.m_Vehicle != vehicle || pending.m_bSeatingComplete || pending.m_bPreparationFailed)
 				continue;
 			foreach (IEntity occupant : GetSeatingOccupants(pending))
 			{
@@ -1851,6 +1928,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		if (m_SpawnService && record.m_iRequestHandle > 0 && record.m_Vehicle)
 			m_SpawnService.ReleaseCommittedAnchor(record.m_iRequestHandle, record.m_Vehicle);
 		record.m_iRequestHandle = 0;
+		record.m_HeldRequest = null;
 
 		if (deleteSet)
 		{
@@ -1949,6 +2027,12 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		}
 		if (!record || record.m_eState != MP_EPadCrewState.REQUESTED)
 			return;
+		// VoroDeploy has let go of a request the pad now holds.
+		if (record.m_HeldRequest)
+		{
+			record.m_iRequestHandle = 0;
+			return;
+		}
 
 		if (state == VDEP_ESpawnRequestState.COMMITTED)
 		{
@@ -2129,11 +2213,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 				respawnReady = !record.m_Respawn.NeedsEmptyDelay(IsRespawnSlotOccupied(record, vehicleParams.Transform));
 		}
 		if (clearanceBlocked)
-		{
-			if (record.m_iDeferrals == 0)
-				PrintFormat("MOTORPOOL_PADSPAWN event=fit_blocked pad=%1 blocker=%2", record.m_sPadKey, blocker, level: LogLevel.DEBUG);
-			return VDEP_ESpawnMaterializeOutcome.RETRY;
-		}
+			return HoldBlockedRequest(record, request, blocker);
 		if (!respawnReady)
 			return VDEP_ESpawnMaterializeOutcome.RETRY;
 
@@ -2145,23 +2225,29 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 			return VDEP_ESpawnMaterializeOutcome.RETRY;
 		}
 		Vehicle spawnedVehicle = Vehicle.Cast(vehicle);
-		if (result.m_Surface && !record.m_bWaterPad
-			&& (!PlaceVehicleOnSurface(vehicle, result.m_Surface, vehicleParams.Transform)
-				|| IsPadClearanceBlocked(record, vehicleParams.Transform, blocker, vehicle)))
+		if (result.m_Surface && !record.m_bWaterPad)
 		{
-			SCR_EntityHelper.DeleteEntityAndChildren(vehicle);
-			return VDEP_ESpawnMaterializeOutcome.RETRY;
+			bool placed = PlaceVehicleOnSurface(vehicle, result.m_Surface, vehicleParams.Transform);
+			if (!placed || IsPadClearanceBlocked(record, vehicleParams.Transform, blocker, vehicle))
+			{
+				SCR_EntityHelper.DeleteEntityAndChildren(vehicle);
+				if (!placed)
+					return VDEP_ESpawnMaterializeOutcome.RETRY;
+				return HoldBlockedRequest(record, request, blocker);
+			}
 		}
 		if (spawnedVehicle) spawnedVehicle.MP_SetGarbageLifetime(record.m_PadEntity.GetVehicleLifetimeSeconds());
 		if (spawnedVehicle) m_VehicleCleanup.Track(spawnedVehicle, record.m_bWaterPad);
 		if (record.m_bWaterPad)
 		{
 			// Measure the instantiated hull before physics advances or anyone seats.
-			if (!PlaceAboveWater(vehicle, vehicleParams.Transform)
-				|| IsPadClearanceBlocked(record, vehicleParams.Transform, blocker, vehicle))
+			bool afloat = PlaceAboveWater(vehicle, vehicleParams.Transform);
+			if (!afloat || IsPadClearanceBlocked(record, vehicleParams.Transform, blocker, vehicle))
 			{
 				SCR_EntityHelper.DeleteEntityAndChildren(vehicle);
-				return VDEP_ESpawnMaterializeOutcome.RETRY;
+				if (!afloat)
+					return VDEP_ESpawnMaterializeOutcome.RETRY;
+				return HoldBlockedRequest(record, request, blocker);
 			}
 		}
 
@@ -2788,8 +2874,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 			}
 		}
 		record.m_aOccupants.InsertAll(created);
-		if (deferMovement)
-			record.m_aCreatedOccupants.InsertAll(created);
+		record.m_aCreatedOccupants.InsertAll(created);
 
 		record.m_aSeats.Clear();
 		record.m_aSeats.Insert(pilotSlots[0]);

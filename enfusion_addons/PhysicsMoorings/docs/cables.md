@@ -8,7 +8,7 @@ cables with no collision or force. For Lower/Weigh controls, use
 
 1. Add `PM_MooringComponent` to a dynamic body with positive mass. The consumer
    supplies physics, buoyancy and movement replication, such as RplComponent
-   plus NwkPhysicsMovementComponent.
+   plus NwkPhysicsMovementComponent. The server keeps the body awake.
 2. Add direct `PM_MooringPointComponent` children at mounting eyes. At most 32
    points are read. `PM_MooringPoint.et` is bare; `PM_AnchorPoint.et` adds
    fitting health, query geometry, wrench actions, anchor model and winch
@@ -17,6 +17,7 @@ cables with no collision or force. For Lower/Weigh controls, use
    at Anchor Angle below horizontal, up to Anchor Distance; Lead gives its bearing.
    A miss fixes the endpoint at maximum reach. Manual binds a uniquely named
    `PM_MooringAnchor.et`; parent it to another dynamic body for a moving endpoint.
+   The marker's fitting holds the line too, and the marker offers no tie-off.
    Missing markers delay setup; a marker on the moored body is invalid.
 4. Set **Mouth Distance** along the socket's local +X, or Lead without a socket.
    **Use Socket Lead** uses the socket's initial +X for trace bearing; swivel
@@ -213,12 +214,13 @@ Dismantle destroys intact health. Repair advances surviving damaged health to
 the next Repair Step multiple. Reset reconnects a destroyed fitting and restores
 health only on successful seating. Failed/overloaded pulls remain destroyed.
 
-Reset eligibility updates once a second and is rechecked at start. A cable mouth
-must be within rest length + breaking extension + Snap Distance of its endpoint;
-a fastener must be within Snap Distance of its seat. Reconnected lines winch from
-current span to rest length over **Pull Time** with mechanical limits active.
-Pins return afterward. A fastener already within its rest length pins on the next
-step. Unfastened fasteners reset immediately and resume tracing.
+Reset eligibility updates once a second and is rechecked at start. A line whose
+other end is a destroyed mooring point fitting waits for that fitting's reset.
+A cable mouth must be within rest length + breaking extension + Snap Distance of
+its endpoint; a fastener must be within Snap Distance of its seat. Reconnected
+lines winch from current span to rest length over **Pull Time** with mechanical
+limits active. Pins return afterward. A fastener already within its rest length
+pins on the next step. Unfastened fasteners reset immediately and resume tracing.
 
 Custom fittings extend `PM_FittingComponent`, update SetWithinSnapDistance,
 implement StartReset and call FinishReset on success/failure. `PM_GuidedPull`

@@ -22,8 +22,10 @@ countdown ends. After each death a new one spawns there once no vehicle or
 living character stands in its space and the moving wall has not reached it.
 To give racers a longer head start, move the marker farther
 behind the grid. It can sit before the course begins, inside the arena. Its native
-AI follows the closest eligible racer. Its prefab controls perception, speed
-and attacks. Grid release triggers the arena's moving wall.
+AI follows the closest eligible racer. If it moves less than 2 m in 10 s while
+more than 5 m from where it is heading, it is lifted 1 m where it stands. Its
+prefab controls perception, speed and attacks. Grid release triggers the arena's
+moving wall.
 For a path arena, set **Path Zone Id** on the separately placed wall's Movement
 Path. Its points set the wall's speed and stopping point.
 

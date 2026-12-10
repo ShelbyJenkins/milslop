@@ -79,7 +79,7 @@ On Owner** lets the client owning the boat's rigid body predict intact, fixed
 Auto Terrain lines from replicated endpoints and line state, bounded by strength
 and grip. Other peers draw only. Manual lines, fasteners, dynamic endpoints and
 resetting fittings are excluded from prediction; destroyed lines apply no force.
-The separate [boat mooring attachment](cables.md#operated-boat-moorings) also
+The separate [boat mooring attachment](cables.md#operated-mooring-points) also
 predicts Manual lines to fixed pier endpoints. Prediction rebuilds after body
 ownership or deployment changes; it does not move an authoritative endpoint or
 decide a local break. Validate server and connected-owner pilots on each hull.

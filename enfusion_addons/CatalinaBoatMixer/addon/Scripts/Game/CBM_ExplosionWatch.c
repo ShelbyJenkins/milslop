@@ -1,4 +1,4 @@
-void CBM_ExplosionMethod(vector position, CBM_Blast blast);
+void CBM_ExplosionMethod(vector position, CBM_Blast blast, Instigator instigator);
 typedef func CBM_ExplosionMethod;
 typedef ScriptInvokerBase<CBM_ExplosionMethod> CBM_ExplosionInvoker;
 
@@ -29,7 +29,7 @@ class CBM_ExplosionWatch
 	protected vector m_aLastLook[4];
 	protected bool m_bLooked;
 
-	//! Invoked with an explosion's world position and its damage. The blast is shared: do not change it.
+	//! Invoked with an explosion's world position, its damage and who set it off. The blast is shared: do not change it.
 	CBM_ExplosionInvoker GetOnExplosion()
 	{
 		return m_OnExplosion;
@@ -91,8 +91,14 @@ class CBM_ExplosionWatch
 		}
 
 		// A projectile, a fire or a smoke grenade that has gone off holds no blast of its own.
-		if (blast.m_fDamage > 0)
-			m_OnExplosion.Invoke(triggered.GetOrigin(), blast);
+		if (blast.m_fDamage <= 0)
+			return;
+
+		Instigator instigator;
+		BaseTriggerComponent trigger = BaseTriggerComponent.Cast(triggered.FindComponent(BaseTriggerComponent));
+		if (trigger)
+			instigator = trigger.GetInstigator();
+		m_OnExplosion.Invoke(triggered.GetOrigin(), blast, instigator);
 	}
 
 	//! Keeps the strongest Explosive and the strongest Incendiary effect of the prefab's explosion

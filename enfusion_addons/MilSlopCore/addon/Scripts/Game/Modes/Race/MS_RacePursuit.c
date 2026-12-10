@@ -1,9 +1,15 @@
 // Steers the pursuer's native AI by moving its group's waypoint.
 class MS_RacePursuit : MS_BotActor
 {
+	protected static const float STUCK_MS = 10000;
+	protected static const float STUCK_METRES = 2;
+	// Standing this close to its destination is waiting there, such as at the shore, not being stuck.
+	protected static const float ARRIVED_METRES = 5;
 	protected float m_fNextUpdate;
 	protected float m_fLookAhead;
 	protected float m_fDirectChaseDistance;
+	protected vector m_vStuckAnchor;
+	protected float m_fStuckAt;
 
 	void MS_RacePursuit(IEntity pursuer, float lookAhead, float directChaseDistance)
 	{
@@ -47,9 +53,32 @@ class MS_RacePursuit : MS_BotActor
 			nearest = distance;
 			selected = racer;
 		}
-		m_Waypoint.SetOrigin(GetDestination(track, selected, nearest));
+		vector destination = GetDestination(track, selected, nearest);
+		m_Waypoint.SetOrigin(destination);
 		// Completed native orders leave the group queue; reuse the same owned marker.
 		if (m_Group.GetCurrentWaypoint() != m_Waypoint) m_Group.AddWaypointToGroup(m_Waypoint);
+		Unstick(destination, now);
+	}
+
+	// A pursuer that makes no headway towards a distant destination is lifted a metre where it stands.
+	protected void Unstick(vector destination, float now)
+	{
+		vector origin = m_Actor.GetOrigin();
+		if (vector.DistanceSqXZ(origin, m_vStuckAnchor) > STUCK_METRES * STUCK_METRES
+			|| vector.DistanceSqXZ(origin, destination) <= ARRIVED_METRES * ARRIVED_METRES)
+		{
+			m_vStuckAnchor = origin;
+			m_fStuckAt = now + STUCK_MS;
+			return;
+		}
+		if (now < m_fStuckAt) return;
+
+		vector transform[4];
+		m_Actor.GetWorldTransform(transform);
+		transform[3] = origin + vector.Up;
+		BaseGameEntity.Cast(m_Actor).Teleport(transform);
+		m_fStuckAt = now + STUCK_MS;
+		PrintFormat("MS_LAST_SURVIVOR event=pursuer_unstuck position=%1", origin);
 	}
 
 	protected bool CanChaseRacer(IEntity racer) { return true; }

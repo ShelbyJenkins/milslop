@@ -8,7 +8,7 @@ modded class NS_SeaStateComponent
 			ClearEventMask(owner, EntityEvent.FRAME);
 	}
 
-	bool MS_StartPrefabSea() { return SetSeaState(m_iInitialCode, 0); }
+	bool MS_StartPrefabSea() { return SelectSeaState(m_iInitialCode, 0); }
 }
 
 [ComponentEditorProps(category: "GameScripted/Mil Slop/Scenario", description: "Applies the resolved Mil Slop sea policy through Nobody's Sea. Periods run only during the live match.")]

@@ -130,6 +130,11 @@ rendering machines. Baiae Bridge owns dock hinges, fitting collision,
 flooding, support boxes and navmesh integration. Physics Moorings owns cable
 restraints, sockets and shared fitting interactions.
 
+Game Master places docks and the bridge from
+`Configs/Editor/PlaceableEntities/BB_FloatingDocks.conf`. Moving a placed body
+teleports it, which stretches the cables and bolts already holding it until they
+break.
+
 `BB_BodyPlaybackComponent` uses CBM's precise position/quaternion approach with
 one client playback clock for the dock assembly. **Send Seconds** defaults to
 30 updates per second. Bridge bolts have zero play; a bolt pair on terrain forms
@@ -165,7 +170,7 @@ logs every 30 s how far the bolts of its ends on terrain moved: at
 `-logLevel debug`, or as a warning beyond 2 mm.
 
 `BB_NavmeshBakeComponent` rebuilds after settling, after a released body is
-held again by a hinge or bolt, and after deletion. It needs an AI world.
+held again by a hinge or bolt, after sinking and after deletion. It needs an AI world.
 Normal wave motion does not cause continuous rebuilding, so an adrift body's
 navmesh can retain its last baked pose. The dock's hidden navmesh filler
 bridges seams without adding physical contact.
@@ -200,11 +205,11 @@ The [regression suite](tools/tests/README.md) describes the staged fixtures and 
 | Workbench field | Draft value |
 | --- | --- |
 | Project name | Baiae Bridge |
-| Summary | Floating docks hinged end to end, moored on cables and reached from shore by a bolted bridge. Walk and drive across them, shoot their fittings loose, flood their hulls, and put it all back together with a wrench. For scenario makers; requires Physics Moorings. |
+| Summary | Hinged floating docks on mooring cables with a bolted shore bridge that players walk and drive across, shoot loose, flood and repair with a wrench. |
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |
 | Tags | dock bridge pontoon boats water mooring repair scenario |
-| Visibility | Public |
+| Visibility | Unlisted |
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with hinged floating docks, shore bridges, flooding and repairable fittings. |

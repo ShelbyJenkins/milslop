@@ -21,10 +21,16 @@ class PM_MooringAnchorComponent : PM_BoatMooringComponent
 	protected RplId m_MateId = RplId.Invalid();
 	[RplProp(onRplName: "OnCableMaterialChanged")]
 	protected string m_sPairedCableMaterial;
+	//! A permanent Manual line of another mooring ends here.
+	[RplProp()]
+	protected bool m_bHeldByManualLine;
 	protected PM_MooringAnchorComponent m_Mate;
 	protected float m_fPairRetry;
+	protected float m_fStartTieElapsed;
 	protected RplId m_StartMateId = RplId.Invalid();
 	protected static ref array<PM_MooringAnchorComponent> s_Points = {};
+	//! Start Tied gives up this many simulated seconds after it starts trying.
+	static const float START_TIE_WINDOW = 30;
 
 	override void OnPostInit(IEntity owner)
 	{
@@ -66,6 +72,14 @@ class PM_MooringAnchorComponent : PM_BoatMooringComponent
 
 	bool IsPaired() { return m_MateId.IsValid() || m_Mate != null; }
 
+	void SetHeldByManualLine(bool held)
+	{
+		if (Replication.IsClient() || held == m_bHeldByManualLine)
+			return;
+		m_bHeldByManualLine = held;
+		Replication.BumpMe();
+	}
+
 	PM_MooringAnchorComponent GetMate()
 	{
 		if (!Replication.IsClient())
@@ -92,7 +106,7 @@ class PM_MooringAnchorComponent : PM_BoatMooringComponent
 			return false;
 		if (!editor)
 		{
-			if (IsPaired() || other.IsPaired() || HasBrokenLine() || other.HasBrokenLine() || IsBodyDestroyed(body) || IsBodyDestroyed(otherBody))
+			if (IsPaired() || other.IsPaired() || m_bHeldByManualLine || other.m_bHeldByManualLine || HasBrokenLine() || other.HasBrokenLine() || IsBodyDestroyed(body) || IsBodyDestroyed(otherBody))
 				return false;
 			if ((body && !IsReady()) || (otherBody && !other.IsReady()))
 				return false;
@@ -165,7 +179,7 @@ class PM_MooringAnchorComponent : PM_BoatMooringComponent
 	bool CanTie(out string reason)
 	{
 		reason = "";
-		if (IsPaired())
+		if (IsPaired() || m_bHeldByManualLine)
 			reason = "This mooring point is already tied";
 		else if (HasBrokenLine())
 			reason = "Repair and reset the mooring fitting first";
@@ -216,6 +230,7 @@ class PM_MooringAnchorComponent : PM_BoatMooringComponent
 		nearest.m_StartMateId = id;
 		nearest.m_bStartTied = true;
 		nearest.m_fPairRetry = 0;
+		nearest.m_fStartTieElapsed = 0;
 		nearest.SetEventMask(nearest.GetOwner(), nearest.GetSimulationEventMask());
 		return true;
 	}
@@ -240,6 +255,9 @@ class PM_MooringAnchorComponent : PM_BoatMooringComponent
 	}
 
 	override protected ResourceName GetCableMaterial() { return m_sPairedCableMaterial; }
+
+	//! The mate is paired already.
+	override protected void ClaimFarPoint(PM_MooringAnchorComponent point, bool claim) {}
 
 	override protected bool UpdateRopes(IEntity owner)
 	{
@@ -353,16 +371,6 @@ class PM_MooringAnchorComponent : PM_BoatMooringComponent
 		return PairLength(GetMate());
 	}
 
-	override protected bool ConsumeDamagedMountHazard(IEntity owner, int index, PM_MooringLineState state, float timeSlice)
-	{
-		if (super.ConsumeDamagedMountHazard(owner, index, state, timeSlice))
-			return true;
-		PM_MooringAnchorComponent mate = GetMate();
-		if (!mate || !mate.GetOwner() || mate.GetOwner().IsDeleted())
-			return false;
-		return ConsumeFittingHazard(owner, index, state, mate.GetFitting(), timeSlice);
-	}
-
 	override void EOnFixedFrame(IEntity owner, float timeSlice)
 	{
 		if (GetAnchorBody())
@@ -383,6 +391,14 @@ class PM_MooringAnchorComponent : PM_BoatMooringComponent
 		}
 		if (!m_bStartTied)
 			return;
+		m_fStartTieElapsed += timeSlice;
+		if (m_fStartTieElapsed > START_TIE_WINDOW)
+		{
+			Print(string.Format("PM_MooringAnchorComponent: %1 at %2 found no free mooring point with Spawn Pair '%3' in range within %4 s; Start Tied gives up", owner.GetName(), owner.GetOrigin(), m_sSpawnPair, START_TIE_WINDOW), LogLevel.WARNING);
+			m_bStartTied = false;
+			m_StartMateId = RplId.Invalid();
+			return;
+		}
 		m_fPairRetry -= timeSlice;
 		if (m_fPairRetry <= 0)
 		{

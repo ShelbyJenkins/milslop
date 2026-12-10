@@ -74,6 +74,10 @@ to 2.75 m/s. Native blocking walls have the lower limit below.
 
 ## Moving wall in a path zone
 
+RainbowVeil ships no path-zone entity. A consumer subclass of
+`RV_ZonePolylineEntity` makes one by overriding `IsPath()`, as Mil Slop's
+`MS_ArenaEntityPath` does.
+
 Place `RV_MovingStraightWallZone.et` beside the path zone.
 On its Movement Path, set **Path Zone Id** to the arena's
 **Zone Id**. Move or rotate the wall prefab to place it. Its two anchors and
@@ -184,12 +188,12 @@ All clients must agree on heading, current position and safe side.
 
 ### RV-WALL-004 — Contact and terrain
 
-Use the [native collision trial](../addon/Worlds/Testing/RV_StraightWallPhysicsExperiment/README.md)
+Use the [native collision trial](../TestContent/Worlds/Testing/RV_StraightWallPhysicsExperiment/README.md)
 for collider movement, occupants, crossing death and wreck cleanup. Use the
-[ball trial](../addon/Worlds/Testing/RV_StraightWallLiftExperiment/README.md),
-[player trial](../addon/Worlds/Testing/RV_StraightWallPlayerLiftExperiment/README.md),
-[water trial](../addon/Worlds/Testing/RV_StraightWallWaterLiftExperiment/README.md) and
-[vehicle trial](../addon/Worlds/Testing/RV_StraightWallVehicleLiftExperiment/README.md)
+[ball trial](../TestContent/Worlds/Testing/RV_StraightWallLiftExperiment/README.md),
+[player trial](../TestContent/Worlds/Testing/RV_StraightWallPlayerLiftExperiment/README.md),
+[water trial](../TestContent/Worlds/Testing/RV_StraightWallWaterLiftExperiment/README.md) and
+[vehicle trial](../TestContent/Worlds/Testing/RV_StraightWallVehicleLiftExperiment/README.md)
 for the shared force model and native responses.
 
 Repeat on shipping terrain, including hilltops, water, diagonal headings and

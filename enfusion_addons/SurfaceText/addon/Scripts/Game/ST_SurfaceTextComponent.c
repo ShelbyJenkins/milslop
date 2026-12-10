@@ -122,8 +122,19 @@ class ST_SurfaceTextComponent : ScriptComponent
 		m_Decals.Clear();
 		m_ProjectionMaterials.Clear();
 		m_ProjectionTargets.Clear();
-		if (owner && !owner.IsDeleted()) owner.SetObject(null, "");
+		if (m_Mesh && owner && !owner.IsDeleted()) owner.SetObject(null, "");
 		m_Mesh = null;
+	}
+
+	protected string Describe()
+	{
+		string text = m_sText;
+		if (!m_sTextOverride.IsEmpty()) text = m_sTextOverride;
+		int end;
+		while (end < text.Length() && end < 24) ST_SurfaceFont.ReadCodepoint(text, end);
+		if (end < text.Length()) text = text.Substring(0, end) + "...";
+		text.Replace("\n", " ");
+		return string.Format("label \"%1\" at %2", text, GetOwner().GetOrigin());
 	}
 
 	protected void Build()
@@ -138,7 +149,7 @@ class ST_SurfaceTextComponent : ScriptComponent
 		Color color = m_Color;
 		if (!m_sHexColor.IsEmpty() && !ParseHex(m_sHexColor, color))
 		{
-			Print("ST_SurfaceText: invalid Hex Color; use #RRGGBB or #RRGGBBAA. Using the color picker.", LogLevel.WARNING);
+			Print(string.Format("ST_SurfaceText: invalid Hex Color on %1; use #RRGGBB or #RRGGBBAA. Using the color picker.", Describe()), LogLevel.WARNING);
 			color = m_Color;
 		}
 		m_vColor = Vector(color.R(), color.G(), color.B());
@@ -168,7 +179,7 @@ class ST_SurfaceTextComponent : ScriptComponent
 				{
 					if (glyphs.Count() == ST_SurfaceTextMeshBuffers.MAX_GLYPHS)
 					{
-						Print(string.Format("ST_SurfaceText: text exceeds %1 visible characters.", ST_SurfaceTextMeshBuffers.MAX_GLYPHS), LogLevel.ERROR);
+						Print(string.Format("ST_SurfaceText: %1 exceeds %2 visible characters.", Describe(), ST_SurfaceTextMeshBuffers.MAX_GLYPHS), LogLevel.ERROR);
 						return;
 					}
 					glyphs.Insert(Vector(column, row, font.Glyph(codepoint)));
@@ -278,7 +289,12 @@ class ST_SurfaceTextComponent : ScriptComponent
 				if (overspray > 0 && !spray) pageMaterials.Insert(font.HighMaterial(highPage, 3));
 			}
 			if (m_iSurfaceMode == 0) batch.m_Materials = pageMaterials;
-			else if (!CreateMaterials(owner, pageMaterials, opacities, batch)) return;
+			else if (!CreateMaterials(owner, pageMaterials, opacities, batch))
+			{
+				Clear(owner);
+				Print(string.Format("ST_SurfaceText: cannot load the paint materials for %1.", Describe()), LogLevel.ERROR);
+				return;
+			}
 			if (m_iSurfaceMode == 1) BuildProjection(owner, batch);
 		}
 		if (m_iSurfaceMode == 0)
@@ -296,6 +312,8 @@ class ST_SurfaceTextComponent : ScriptComponent
 		text.Split("\n", lines, false);
 		// The margin keeps a Width that is an exact multiple from losing its last character to rounding.
 		int columns = Math.Max(1, Math.Floor(m_fWidth * lines.Count() * font.m_fLineHeight / (m_fHeight * font.m_fAdvance) + 0.001));
+		// Stop one past the cap: Build reports any label over it.
+		int visible;
 		foreach (int row, string line : lines)
 		{
 			array<string> characters = {};
@@ -307,8 +325,12 @@ class ST_SurfaceTextComponent : ScriptComponent
 				characters.Insert(line.Substring(start, offset - start));
 			}
 			string repeated = "";
-			for (int column = 0; column < columns && !characters.IsEmpty(); column++)
-				repeated += characters[column % characters.Count()];
+			for (int column = 0; column < columns && !characters.IsEmpty() && visible <= ST_SurfaceTextMeshBuffers.MAX_GLYPHS; column++)
+			{
+				string character = characters[column % characters.Count()];
+				if (character != " " && character != "\t") visible++;
+				repeated += character;
+			}
 			lines[row] = repeated;
 		}
 		return SCR_StringHelper.Join("\n", lines);

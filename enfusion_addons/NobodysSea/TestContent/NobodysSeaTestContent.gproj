@@ -1,0 +1,13 @@
+GameProject {
+ ID "NobodysSeaTestContent"
+ GUID "CA781211D766934D"
+ TITLE "Nobody's Sea: Test Content"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "B2FC35E0102E446D"
+ }
+ Configurations {
+  GameProjectConfig PC {}
+  GameProjectConfig HEADLESS {}
+ }
+}

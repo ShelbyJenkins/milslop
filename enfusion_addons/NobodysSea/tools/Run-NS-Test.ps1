@@ -55,19 +55,21 @@ $connected = [bool]$spec[1]
 if ($WhatIf) { [pscustomobject]@{ Suite=$Suite; World=$worldPath; Connected=$connected; Settings=$settings.Text }; return }
 $repository = [IO.Path]::GetFullPath((Join-Path $nsAddon '../../..'))
 $modsRoot = Split-Path $nsAddon
-$project = Join-Path $nsAddon 'NobodysSea.gproj'
+$project = Join-Path $nsTestContent 'NobodysSeaTestContent.gproj'
 $world = '$NobodysSea:' + $worldPath
 $serverExe = Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe'
 $clientExe = Join-Path $GameDirectory 'ArmaReforgerSteamDiag.exe'
-$required = @($project, (Join-Path $nsAddon $worldPath), $serverExe, (Join-Path $nsAddon 'resourceDatabase.rdb'))
+$required = @($project, (Join-Path $nsAddon $worldPath), $serverExe, (Join-Path $nsAddon 'resourceDatabase.rdb'), (Join-Path $nsTestContent 'resourceDatabase.rdb'))
 if ($connected) { $required += $clientExe }
 foreach ($path in $required) { if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing: $path" } }
-$cache = [Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes((Join-Path $nsAddon 'resourceDatabase.rdb')))
-foreach ($meta in Get-ChildItem -LiteralPath $nsAddon -Recurse -File -Filter '*.meta') {
-    $guid = [regex]::Match([IO.File]::ReadAllText($meta.FullName), 'Name "\{([0-9A-Fa-f]{16})\}').Groups[1].Value
-    if (!$guid) { continue }
-    $bytes = for ($index = 14; $index -ge 0; $index -= 2) { [char][Convert]::ToByte($guid.Substring($index, 2), 16) }
-    if (!$cache.Contains(-join $bytes)) { throw "Workbench must refresh resourceDatabase.rdb before testing: $($meta.Name)" }
+foreach ($root in @($nsAddon, $nsTestContent)) {
+    $cache = [Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes((Join-Path $root 'resourceDatabase.rdb')))
+    foreach ($meta in Get-ChildItem -LiteralPath $root -Recurse -File -Filter '*.meta') {
+        $guid = [regex]::Match([IO.File]::ReadAllText($meta.FullName), 'Name "\{([0-9A-Fa-f]{16})\}').Groups[1].Value
+        if (!$guid) { continue }
+        $bytes = for ($index = 14; $index -ge 0; $index -= 2) { [char][Convert]::ToByte($guid.Substring($index, 2), 16) }
+        if (!$cache.Contains(-join $bytes)) { throw "Workbench must refresh resourceDatabase.rdb before testing: $($meta.Name)" }
+    }
 }
 $Port = Get-NSFreePort $Port
 if (!$SessionDirectory) { $SessionDirectory = Join-Path ([IO.Path]::GetTempPath()) ('NSTests/' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0,6)) }
@@ -78,7 +80,7 @@ $serverProfile = Join-Path $session 'server'
 $clientProfile = Join-Path $session 'client'
 Write-NSProfileSettings $serverProfile $settings.Text
 if ($connected) { Write-NSProfileSettings $clientProfile $settings.Text }
-$common = @('-gproj', (Quote-NSArgument $project), '-addons', 'B2FC35E0102E446D', '-logsDir', 'ns-test', '-maxFPS', "$MaxFps", '-noBackend', '-noThrow', '-disableCrashReporter', '-noPause', '-noSound')
+$common = @('-gproj', (Quote-NSArgument $project), '-addons', 'CA781211D766934D,B2FC35E0102E446D', '-logsDir', 'ns-test', '-maxFPS', "$MaxFps", '-noBackend', '-noThrow', '-disableCrashReporter', '-noPause', '-noSound')
 $serverArgs = $common + @('-addonsDir', (Quote-NSArgument "$ServerDirectory/addons,$modsRoot"), '-server', $world, '-addr', "127.0.0.1:$Port", '-profile', (Quote-NSArgument $serverProfile))
 $clientArgs = $common + @('-addonsDir', (Quote-NSArgument "$GameDirectory/addons,$modsRoot"), '-client', "127.0.0.1:$Port", '-profile', (Quote-NSArgument $clientProfile), '-forceUpdate', '-noFocus')
 $fatal = 'NS_\w+ event=(error|play_failed)|NS_SEA .*?(rejected|material write failure|leaving sea as authored|could not write a flash step|could not apply replicated materials)'

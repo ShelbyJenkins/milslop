@@ -22,7 +22,8 @@ print by default.
 `RainbowVeil.gproj` depends on Arma Reforger, Tasty Wax, Localized Low
 Gravity and TornadoAndEarthquake, has the registered RainbowVeil GUID, contains a
 resource database, and introduces no missing metadata, unresolved resources,
-or unexpected cross-project dependencies.
+or unexpected cross-project dependencies. Test scripts and worlds live in
+`TestContent/RainbowVeilTestContent.gproj` and stay out of the build.
 
 Regenerate or refresh the resource database, run static project checks, compile
 both declared script configurations, then run the guarded Workbench PC build
@@ -429,7 +430,7 @@ top without internal caps or shelves. Repeat after rebuild and removal to detect
 stale geometry.
 
 For diagnostic sphere coverage of large outer walls, run
-[`RV_CurtainCollisionValidation`](../addon/Worlds/Testing/RV_CurtainCollisionValidation/README.md).
+[`RV_CurtainCollisionValidation`](../TestContent/Worlds/Testing/RV_CurtainCollisionValidation/README.md).
 It throws a native sphere at the production tiled mesh, at seeded random face
 positions and actual chunk joins from both sides, records contacts and crossing
 positions after physics steps, and requires two unobstructed control throws.
@@ -475,7 +476,7 @@ wall, while preserving shove strength.
 No stale contact state may survive a rebuild, zone change or clear.
 
 For the unattended force measurement, run
-[`RV_ClosedWallVehicleLiftExperiment`](../addon/Worlds/Testing/RV_ClosedWallVehicleLiftExperiment/README.md).
+[`RV_ClosedWallVehicleLiftExperiment`](../TestContent/Worlds/Testing/RV_ClosedWallVehicleLiftExperiment/README.md).
 It drives a stock vehicle at a static closed face and logs the gap at contact,
 the rebound and the hit zone, against the same settings as its straight
 counterpart.
@@ -636,11 +637,7 @@ deletion, destruction, zone swap and a lost boundary query. Confirm the effect
 composes with vehicle damage when both are enabled and that each can be disabled
 independently.
 
-Dedicated-server replication is the open case: the rule is server-authoritative
-while native vehicle movement is owner-predicted, so a driving client must be
-checked for correction pops before this ships. See
-[Vehicle effects](rules/VEHICLE_EFFECTS.md). The unattended runs that
-established the mechanism are in the
+The unattended runs that established the mechanism are in the
 [measured record](rules/VEHICLE_EFFECTS_VALIDATION.md), driven from
 `Worlds/Testing/RV_VehicleEffectsTest`.
 
@@ -699,7 +696,7 @@ The shared membership layer delivers one sampling pass to every consumer.
   latency.
 
 `RV_ZoneMembershipHistory` and the
-[membership regression fixture](../addon/Worlds/Testing/RV_ZoneMembershipRegression/README.md)
+[membership regression fixture](../TestContent/Worlds/Testing/RV_ZoneMembershipRegression/README.md)
 guard scheduling, registration during dispatch, disconnect delivery, provider
 recovery, and bleed-state cleanup. Neither drives a connected controlled entity
 or a vehicle across the boundary, so neither covers the lanes above.
@@ -835,7 +832,7 @@ For a closed loop, run `RV_Authoring`. From inside the band and from inside the
 play area, the band is shaded up to the inner wall with a thin lit gap.
 
 For a moving straight wall, run
-[`RV_StraightWallTerrainValidation`](../addon/Worlds/Testing/RV_StraightWallTerrainValidation/README.md).
+[`RV_StraightWallTerrainValidation`](../TestContent/Worlds/Testing/RV_StraightWallTerrainValidation/README.md).
 The band side of the wall is shaded. After the wall moves, the shadow has moved with it, and
 `RV_TRAVEL_TEST event=complete result=pass` still logs.
 

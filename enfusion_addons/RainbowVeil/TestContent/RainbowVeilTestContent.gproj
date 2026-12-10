@@ -1,0 +1,13 @@
+GameProject {
+ ID "RainbowVeilTestContent"
+ GUID "DD44203971A6BDB0"
+ TITLE "Rainbow Veil: Test Content"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "62E1FACFF5F0914C"
+ }
+ Configurations {
+  GameProjectConfig PC {}
+  GameProjectConfig HEADLESS {}
+ }
+}

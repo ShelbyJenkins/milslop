@@ -331,12 +331,17 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 			EvaluateVehicleObservation(observation);
 		}
 
+		bool deleted;
 		array<IEntity> staleVehicles = {};
 		foreach (IEntity trackedVehicle, RV_RuleVehicleEffectsState trackedState : m_mVehicleStates)
 		{
-			if (!observedVehicles.Contains(trackedVehicle))
+			if (!trackedVehicle || trackedVehicle.IsDeleted())
+				deleted = true;
+			else if (!observedVehicles.Contains(trackedVehicle))
 				staleVehicles.Insert(trackedVehicle);
 		}
+		if (deleted)
+			PruneDeletedVehicleStates();
 		foreach (IEntity staleVehicle : staleVehicles)
 			ClearVehicleState(staleVehicle, "vehicle_not_in_membership_batch");
 	}
@@ -686,19 +691,19 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 
 		float step = Math.Min(timeSlice, RV_VEHICLE_EFFECTS_MAX_TIME_SLICE);
 
-		array<IEntity> staleVehicles = {};
+		bool deleted;
 		foreach (IEntity vehicle, RV_RuleVehicleEffectsState state : m_mVehicleStates)
 		{
 			if (!vehicle || vehicle.IsDeleted())
 			{
-				staleVehicles.Insert(vehicle);
+				deleted = true;
 				continue;
 			}
 
 			ApplyImpairment(vehicle, state, step);
 		}
-		foreach (IEntity staleVehicle : staleVehicles)
-			ClearVehicleState(staleVehicle, "vehicle_deleted");
+		if (deleted)
+			PruneDeletedVehicleStates();
 	}
 
 	protected void ApplyImpairment(IEntity vehicle, RV_RuleVehicleEffectsState state, float timeSlice)
@@ -807,6 +812,35 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 		m_mVehicleStates.Remove(vehicle);
 		if (s_mVehicleOwners.Get(vehicle) == this)
 			s_mVehicleOwners.Remove(vehicle);
+		ReleaseVehicleState(state, reason);
+	}
+
+	// A deleted vehicle's key reads back as null, so Get and Remove by key miss
+	// it; remove by index.
+	protected void PruneDeletedVehicleStates()
+	{
+		for (int index = m_mVehicleStates.Count() - 1; index >= 0; index--)
+		{
+			IEntity vehicle = m_mVehicleStates.GetKey(index);
+			if (vehicle && !vehicle.IsDeleted())
+				continue;
+
+			RV_RuleVehicleEffectsState state = m_mVehicleStates.GetElement(index);
+			m_mVehicleStates.RemoveElement(index);
+			if (state)
+				ReleaseVehicleState(state, "vehicle_deleted");
+		}
+
+		for (int ownerIndex = s_mVehicleOwners.Count() - 1; ownerIndex >= 0; ownerIndex--)
+		{
+			IEntity ownedVehicle = s_mVehicleOwners.GetKey(ownerIndex);
+			if ((!ownedVehicle || ownedVehicle.IsDeleted()) && s_mVehicleOwners.GetElement(ownerIndex) == this)
+				s_mVehicleOwners.RemoveElement(ownerIndex);
+		}
+	}
+
+	protected void ReleaseVehicleState(notnull RV_RuleVehicleEffectsState state, string reason)
+	{
 		DestroyVehicleFeedback(state);
 		ReleaseDamageContract(state);
 		if (m_bDebugLogging && state.LastLoggedStrength >= 0)
@@ -815,6 +849,7 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 
 	protected void ClearAllVehicleStates(string reason)
 	{
+		PruneDeletedVehicleStates();
 		array<IEntity> tracked = {};
 		foreach (IEntity vehicle, RV_RuleVehicleEffectsState state : m_mVehicleStates)
 			tracked.Insert(vehicle);

@@ -1,0 +1,14 @@
+GenericEntity : "{606845D2074EA96A}Prefabs/Props/Ramps/MS_DuckboardRamp_Unbreakable.et" {
+ ID "49E025FA7F7D8923"
+ components {
+  SCR_EditableEntityComponent "{DB7903067F473C18}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Duckboard Ramp (Unbreakable)"
+    m_Image "{B18ABCC0EB00DF4B}UI/Textures/EditorPreviews/Props/Ramps/E_MS_DuckboardRamp_Unbreakable.edds"
+    m_aAuthoredLabels {
+     ENTITYTYPE_OBJECT THEME_RECREATION SIZE_S CONTENT_MODDED
+    }
+   }
+  }
+ }
+}

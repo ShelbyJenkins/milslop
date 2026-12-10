@@ -5,9 +5,7 @@ The five versions of zboq0's Cessna 172 live in `Prefabs/Vehicles/Cessna172`.
 `ACS_Cessna172Armed_Base.et`. Game Master lists a randomized prefab for each
 version with its available stripe colors.
 
-MotorPool supplies the Reforger
-1.9 compatibility fixes for Propeller Flight Core. Tasty Wax supplies the smoke
-effects.
+Tasty Wax supplies the smoke effects.
 
 ## Flight model
 
@@ -113,18 +111,20 @@ local pilot's engine loops higher priority. The revised control-surface animatio
 and `ACS_Cessna172_Stripe_Mask.edds` also derive from the Workshop aircraft
 and its burgundy livery. This add-on is published under
 the APL. Propeller Flight Core by PandaMods is a dependency only.
-No open licensing questions were recorded for the Cessna engine graph or stripe mask.
 
 ## Workshop listing
 
 | Workbench field | Draft value |
 | --- | --- |
 | Project name | Armed Cessna |
-| Summary | Five Cessna 172 variants with retuned flight, quieter audio, stripe colours and Game Master placement. |
+| Summary | Five Cessna 172 variants, four armed with wing guns or rocket pods and a smoke trail, with retuned flight, quieter audio, stripe colours and Game Master placement. |
 | Description | [Workshop description](README.md) |
+| Preview Image | [armed-cessna-workshop.jpg](docs/art/workshop/armed-cessna-workshop.jpg) |
+| Screenshots | None |
+| Contributors | None |
 | Category | Vehicles |
 | Tags | cessna airplane aircraft aviation game-master |
-| Visibility | Public |
+| Visibility | Unlisted |
 | Version | 1.0.0 |
 | License | [Arma Public License](https://www.bohemia.net/community/licenses/arma-public-license) |
 | Change notes | Initial release with one unarmed variant, four armed variants, quieter engine audio and revised flight handling. |

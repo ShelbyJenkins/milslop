@@ -3,7 +3,7 @@ Vehicle : "{C3FC1A1B85BA3B1A}Prefabs/Vehicles/KozanGT3000Drift/DRC_KozanGT3000Dr
  components {
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
    m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
-    Name "Kozan GT 3000 Drift (Randomized)"
+    Name "Kozan GT 3000 Touge (Randomized)"
     Icon "{C431FD61793AA13F}UI/Textures/Editor/EditableEntities/Characters/EditableEntity_Random.edds"
     m_aAuthoredLabels + {
      TRAIT_RANDOMIZED

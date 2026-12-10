@@ -230,7 +230,7 @@ The presentation settings are:
   flag, material, particle containment, backing and cast shadow. They never
   block characters, vehicles or projectiles, and only Curtain Enabled gates
   them.
-- **RV_EnvironmentProbeSettings** ? runtime cave-lighting volumes with perimeter
+- **RV_EnvironmentProbeSettings** — runtime cave-lighting volumes with perimeter
   spacing, position offset, priority, diffuse/reflection EV, wall-derived height,
   and a debug-bounds checkbox.
 - **Curtain Smoke** and **RV_GlintsSettings** — independent presentation
@@ -273,9 +273,10 @@ authorizes damage.
 
 ## Test worlds
 
-The default development world is
-[RV_Authoring](addon/Worlds/Testing/RV_Authoring/README.md). Open it with
-`tools/Open-World-RV_Authoring.cmd`. Use it for authoring and reviewing RV
+Test worlds and fixtures belong to the unpublished
+`TestContent/RainbowVeilTestContent.gproj`. The default development world is
+[RV_Authoring](TestContent/Worlds/Testing/RV_Authoring/README.md). Open it with
+`TestContent/tools/Open-World-RV_Authoring.cmd`. Use it for authoring and reviewing RV
 settings, rules, and presentation features.
 
 Selectable TastyWax M18 and RDG-2 grenade controls are documented in
@@ -288,25 +289,25 @@ camera-only fixtures do not require player spawning or loadout grants.
 - `RV_Authoring` uses a rounded eight-anchor polygon and the shared runtime
   installation, which installs six rules. Select `RV_AuthoringZone > Settings`
   to edit its settings components. The Settings child inherits
-  `RV_DefaultSettings.et`, so the world has the 100 m minimum clearance, an
-  outer wall drawing `RV_BoundaryCurtainVariant2.emat`, RGB plasma and smoke,
-  the environment probe and the Shadow Caster, which shades the band between
-  its walls. Its overrides include Rules Enabled (on), inner-wall particle
-  containment (on), the glass Extra Walls (10 m offsets) and tornadoes (off).
+  `RV_DefaultSettings.et`, so the world has the 100 m minimum clearance, RGB
+  smoke, flares, the environment probe and the Shadow Caster, which shades the
+  band between its walls. Its overrides turn the inner and outer walls off,
+  move the glass Extra Walls to 10 m offsets and turn on Rules Enabled and
+  inner-wall particle containment.
   Outer-wall death does not depend on the Rules master and runs whenever the
   outer wall is on.
 - `RV_VehicleEffectsTest` drives a stock car and helicopter east across a
   straight 100 m boundary ramp under the vehicle effects rule, with nothing
   authored on the vehicles. See its
-  [README](addon/Worlds/Testing/RV_VehicleEffectsTest/README.md).
+  [README](TestContent/Worlds/Testing/RV_VehicleEffectsTest/README.md).
 
 Select the zone's Settings child, then its Rules, Curtain, Environment or Debug
 component. Select an override entity to edit only the properties it changes.
 
-The straight-wall [ball](addon/Worlds/Testing/RV_StraightWallLiftExperiment/README.md),
-[player](addon/Worlds/Testing/RV_StraightWallPlayerLiftExperiment/README.md),
-[water](addon/Worlds/Testing/RV_StraightWallWaterLiftExperiment/README.md) and
-[vehicle](addon/Worlds/Testing/RV_StraightWallVehicleLiftExperiment/README.md) trials
+The straight-wall [ball](TestContent/Worlds/Testing/RV_StraightWallLiftExperiment/README.md),
+[player](TestContent/Worlds/Testing/RV_StraightWallPlayerLiftExperiment/README.md),
+[water](TestContent/Worlds/Testing/RV_StraightWallWaterLiftExperiment/README.md) and
+[vehicle](TestContent/Worlds/Testing/RV_StraightWallVehicleLiftExperiment/README.md) trials
 provide hands-on force and control checks.
 `Run-Validation.cmd` runs the seven regular worlds. The add-on's
 `tools/Invoke-RVValidation.ps1` accepts `-World` to select worlds by name.
@@ -372,29 +373,16 @@ runs it.
 
 ```text
 RainbowVeil/
-  README.md
+  README.md                 Workshop description
+  NOTICE.md
   docs/
-    ZONES.md
-    DYNAMICS.md
-    PRESENTATION.md
-    SHARED_DEFAULTS.md
-    VEIL_MODIFIERS.md
-    rules/
-    validation.md
-  Materials/RainbowVeil/
-  Particles/RainbowVeil/
-  Prefabs/Authoring/
-  Prefabs/Presentation/
-  Prefabs/Runtime/
-  Scripts/Game/
-    Authoring/
-    Geometry/
-    Presentation/
-    Rules/
-    Tests/
-  Sounds/VehicleEffects/    vehicle static bed: looping WAV + staged .acp
-  UI/Layouts/
-  Worlds/Testing/
+  tools/
+  addon/                    published project
+    RainbowVeil.gproj
+    Assets/  Materials/  Particles/  Prefabs/  Scripts/Game/  Sounds/  Textures/  UI/
+  TestContent/              unpublished test project
+    RainbowVeilTestContent.gproj
+    Particles/  Scripts/Game/  Worlds/Testing/  tools/
 ```
 
 ## Existing integrations
@@ -466,11 +454,11 @@ when regenerating them.
 | Workbench field | Draft value |
 | --- | --- |
 | Project name | Rainbow Veil |
-| Summary | A play-area boundary for scenario makers. Draw a zone and it stands up as a rainbow curtain wall, with optional smoke, roaming tornadoes and penalties that grow the farther a player strays outside. Straight walls can sweep across the map. It does nothing until a scenario places a zone. Requires Tasty Wax, Localized Low Gravity and TornadoAndEarthquake. |
+| Summary | A play-area boundary for scenario makers. Draw a polygon zone and it stands up as a rainbow curtain wall, with optional smoke, roaming tornadoes and penalties that grow the farther a player strays outside. Straight walls can sweep across the map. It also restyles TornadoAndEarthquake's tornadoes. Requires Tasty Wax, Localized Low Gravity and TornadoAndEarthquake. |
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |
 | Tags | boundary zone playzone wall scenario gamemode framework modding smoke |
-| Visibility | Public |
+| Visibility | Unlisted |
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with play-area curtains, boundary effects and moving straight walls. |

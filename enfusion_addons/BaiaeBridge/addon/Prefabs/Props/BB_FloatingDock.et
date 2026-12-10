@@ -187,6 +187,15 @@ GenericEntity {
   }
   NwkPhysicsMovementComponent "{89A7B8D1B6A7F89D}" {
   }
+  SCR_EditableEntityComponent "{EFC4E7A1CAE5A5B9}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Floating Dock"
+    Description "Floating dock on mooring cables. Players walk and drive across it."
+    m_aAuthoredLabels {
+     ENTITYTYPE_OBJECT CONTENT_MODDED
+    }
+   }
+  }
   RplComponent "{B23F15A5B7110342}" {
    "Parent Node From Parent Entity" 0
   }

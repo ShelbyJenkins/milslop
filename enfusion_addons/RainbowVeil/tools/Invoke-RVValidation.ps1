@@ -4,7 +4,7 @@ Runs RainbowVeil's unattended pass/fail test worlds and prints one verdict line
 per run.
 
 .DESCRIPTION
-Every world launches under RainbowVeil.gproj with a
+Every world launches under RainbowVeilTestContent.gproj with a
 fresh profile directory under the system temporary folder. A world runs on the
 executable its fixture needs: the game client when the fixture needs a player
 controller, rendering or particles, the dedicated server when it needs only
@@ -77,8 +77,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$addon = Join-Path (Split-Path -Parent $PSScriptRoot) 'addon'
-$gameProject = Join-Path $addon 'RainbowVeil.gproj'
+$gameProject = Join-Path (Split-Path -Parent $PSScriptRoot) 'TestContent\RainbowVeilTestContent.gproj'
 $graphicsSettings = Join-Path $PSScriptRoot 'RVStraightWallBenchmark.conf'
 $serverPorts = @(2001, 22017)
 
@@ -208,7 +207,7 @@ foreach ($run in $selectedRuns) {
 
     $profileDirectory = Join-Path $sessionDirectory ($run.Name + '-' + $side)
     New-Item -ItemType Directory -Path $profileDirectory | Out-Null
-    $worldResource = '$RainbowVeil:Worlds/Testing/' + $run.Name + '/' + $run.Name + '.ent'
+    $worldResource = '$RainbowVeilTestContent:Worlds/Testing/' + $run.Name + '/' + $run.Name + '.ent'
     $arguments = @('-gproj', (Quote-Argument $gameProject),
         '-addonsDir', (Quote-Argument ($addonRoots -join ',')), '-profile', (Quote-Argument $profileDirectory),
         '-noBackend', '-noThrow', '-logLevel', 'debug', '-disableCrashReporter', '-maxFPS', '120')

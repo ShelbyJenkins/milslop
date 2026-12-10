@@ -1,7 +1,7 @@
 GameProject {
  ID "RainbowVeil"
  GUID "62E1FACFF5F0914C"
- TITLE "RainbowVeil"
+ TITLE "Rainbow Veil"
  Dependencies {
   "922E53352F3F4A35"
   "58D0FB3206B6F859"

@@ -67,13 +67,16 @@ Its success marker is `PM result=PASS`. See the
 | Workbench field | Draft value |
 | --- | --- |
 | Project name | Physics Moorings |
-| Summary | Elastic mooring cables, tie-off points and operated boat anchors for boats, floating docks and other physics bodies. Lines stretch and break under load, fittings can be shot away, and a wrench dismantles, repairs and resets them. For scenario makers and modders; requires PhysicsRope. |
+| Summary | Elastic mooring cables, tie-off points and boat anchors for physics bodies, for scenario makers and modders (requires Physics Rope). |
 | Description | [Workshop description](README.md) |
+| Preview Image | [physics-moorings-workshop-1920x1080.jpg](docs/art/workshop/physics-moorings-workshop-1920x1080.jpg) |
+| Screenshots | None |
 | Category | Miscellaneous |
 | Tags | mooring rope cable anchor boats docks physics scenario |
-| Visibility | Public |
+| Visibility | Unlisted |
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
+| Contributors | None |
 | Change notes | Initial release with cable restraints, operated boat anchors and repairable mooring fittings. |
 
 Follow the shared publishing procedure (`docs/development/publishing.md`).

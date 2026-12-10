@@ -50,14 +50,14 @@ def digest(path):
     return hasher.hexdigest()
 
 
-def identity(addon, settings):
+def identity(root, settings):
     files = [
-        "NobodysSea.gproj", "Worlds/Testing/NS_OceanTest/NS_OceanTest.ent",
-        "Prefabs/Testing/Fixtures/NS_CurrentPerformance.et", "Prefabs/Testing/NS_PerformanceHeavySphere.et",
-        "Scripts/Game/Testing/NS_CurrentPerformanceComponent.c", "Scripts/Game/Testing/NS_CurrentRangePerformance.c",
-        "Scripts/Game/Testing/NS_CurrentCadencePerformance.c", "Scripts/Game/Testing/NS_CurrentClientScriptPerformance.c",
+        "addon/NobodysSea.gproj", "addon/Worlds/Testing/NS_OceanTest/NS_OceanTest.ent", "TestContent/NobodysSeaTestContent.gproj",
+        "TestContent/Prefabs/Testing/Fixtures/NS_CurrentPerformance.et", "TestContent/Prefabs/Testing/NS_PerformanceHeavySphere.et",
+        "TestContent/Scripts/Game/Testing/NS_CurrentPerformanceComponent.c", "TestContent/Scripts/Game/Testing/NS_CurrentRangePerformance.c",
+        "TestContent/Scripts/Game/Testing/NS_CurrentCadencePerformance.c", "TestContent/Scripts/Game/Testing/NS_CurrentClientScriptPerformance.c",
     ]
-    return {**{f: digest(addon / f) for f in files}, "analyzer": digest(Path(__file__)),
+    return {**{f: digest(root / f) for f in files}, "analyzer": digest(Path(__file__)),
             "server": digest(server_executable()), "layoutRadius": setting(settings, "m_iPerfLayoutRadius", 200),
             "settleSeconds": setting(settings, "m_fPerfSettleSeconds", 20)}
 

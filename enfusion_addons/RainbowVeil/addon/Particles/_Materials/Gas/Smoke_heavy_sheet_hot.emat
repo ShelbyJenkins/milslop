@@ -1,5 +1,0 @@
-Particle {
- Emissive 1 1 1 0
- EmissiveLV 2
- EmissiveAbsoluteLV 1
-}

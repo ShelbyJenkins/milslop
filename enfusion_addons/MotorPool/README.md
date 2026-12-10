@@ -22,7 +22,9 @@ FOR MODDERS
 REQUIREMENTS
 Arma Reforger, VoroDeploy, Physics Moorings, and Propeller Flight Core (https://reforger.armaplatform.com/workshop/69A8A34027DA65C5).
 
+Loading Motor Pool stops scripted rebuilds from changing the AI road network in every world, not only Motor Pool's; navmeshes still rebuild. On Reforger 1.9 a road-network rebuild can crash the server while AI cars are driving.
 
+The source repository is private.
 
 LICENSE
 Community Code License

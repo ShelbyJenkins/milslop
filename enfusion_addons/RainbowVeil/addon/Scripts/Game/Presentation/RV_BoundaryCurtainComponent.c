@@ -535,8 +535,12 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		if (job.NeedsEnvironmentProbe && !RV_CurtainCaveProbes.Build(generation, job.SpawnWorld, m_EnvironmentProbe,
 			layout.PairedInnerLoop, layout.PairedOuterLoop, layout.WallTopY, layout.BottomY))
 		{
-			FailCurtainBuild(generation, "environment_probe_generation");
-			return false;
+			// Like a missing shadow, missing probes must not take the walls down,
+			// and a retry would fail the same way.
+			DestroyProbeVolumes(generation);
+			job.NeedsEnvironmentProbe = false;
+			PrintFormat("RV_CURTAIN event=environment_probe_skipped prefab=%1 snapshot=%2",
+				m_EnvironmentProbe.m_rCurtainEnvironmentProbePrefab, generation.SnapshotSerial, level: LogLevel.ERROR);
 		}
 
 		bool requestedVisual = job.RequestedPassThroughVisual || job.NeedsShadowCasterVisual || job.NeedsOuterVisual;
@@ -1819,14 +1823,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		if (generation.CollisionActivity)
 			generation.CollisionActivity.Release();
 		generation.CollisionActivity = null;
-		foreach (RV_BoundaryProbeVolumeResources probeResources : generation.ProbeVolumeResources)
-		{
-			if (!probeResources || !probeResources.ProbeEntity || probeResources.ProbeEntity.IsDeleted())
-				continue;
-
-			SCR_EntityHelper.DeleteEntityAndChildren(probeResources.ProbeEntity);
-			probeResources.ProbeEntity = null;
-		}
+		DestroyProbeVolumes(generation);
 		foreach (RV_BoundaryOccluderResources occluderResources : generation.ObjectOccluderResources)
 		{
 			if (!occluderResources || !occluderResources.OccluderEntity || occluderResources.OccluderEntity.IsDeleted())
@@ -1841,9 +1838,21 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 				SCR_EntityHelper.DeleteEntityAndChildren(proxy);
 		}
 		generation.FarShadowProxies.Clear();
+		generation.ObjectOccluderResources.Clear();
+	}
+
+	protected static void DestroyProbeVolumes(notnull RV_BoundaryCurtainGeneration generation)
+	{
+		foreach (RV_BoundaryProbeVolumeResources probeResources : generation.ProbeVolumeResources)
+		{
+			if (!probeResources || !probeResources.ProbeEntity || probeResources.ProbeEntity.IsDeleted())
+				continue;
+
+			SCR_EntityHelper.DeleteEntityAndChildren(probeResources.ProbeEntity);
+			probeResources.ProbeEntity = null;
+		}
 		generation.ProbeVolumeResources.Clear();
 		generation.ProbeBoundsDebug = null;
-		generation.ObjectOccluderResources.Clear();
 		generation.ActiveProbeVolumes = 0;
 	}
 

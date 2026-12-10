@@ -152,6 +152,7 @@ Vehicle CBM_Takeover : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montiq
 }
 Vehicle CBM_TimerOnly : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et" {
  coords 1380 -0.244 7500
+ angles 0 90 0
  {
   MP_VehicleRouteEntity TimerOnlySequence : "{2E1F29ACA4964038}Prefabs/Components/Sequence/CBM_BoatSequence.et" {
    components {

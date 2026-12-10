@@ -643,7 +643,7 @@ its own closing speed and receives the full behaviour.
 Cancelled gravity does not cancel a vehicle's tyre and brake forces. A
 driverless car rolled at a static wall brakes itself to a stop inside the
 field without reaching liftoff; a driven one does not. The
-[closed wall trial](../addon/Worlds/Testing/RV_ClosedWallVehicleLiftExperiment/README.md)
+[closed wall trial](../TestContent/Worlds/Testing/RV_ClosedWallVehicleLiftExperiment/README.md)
 measures this.
 
 Vehicle impairment's climb resistance and inbound drag cancel the lift and

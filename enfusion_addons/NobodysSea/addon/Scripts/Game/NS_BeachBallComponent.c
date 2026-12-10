@@ -491,7 +491,7 @@ class NS_BeachBallComponent : ScriptComponent
 		CharacterControllerComponent controller = character.GetCharacterController();
 		if (!controller || controller.GetCurrentItemInHands() || controller.IsGadgetInHands())
 			return false;
-		return !controller.IsDead() && !controller.IsSwimming() && controller.GetStance() != ECharacterStance.PRONE;
+		return !controller.IsDead() && !controller.IsUnconscious() && !controller.IsSwimming() && controller.GetStance() != ECharacterStance.PRONE;
 	}
 
 	// Gap between the character's collider and the ball's surface.

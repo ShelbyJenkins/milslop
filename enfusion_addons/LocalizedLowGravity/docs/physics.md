@@ -41,15 +41,14 @@ can restrain the motion and apply a turning moment at its attachment.
 
 ## Zone discovery
 
-Use the [area placement prefabs](authoring.md) for new spheres; existing
-`LLG_LowGravityVolume.et` instances do not need to be replaced. Each volume
+Place spheres from the [area placement prefabs](authoring.md). Each volume
 creates an internal, non-blocking scripted
 trigger at runtime. It has no rigid body, TouchComponent or tornado dependency.
 Entry adds eligible roots to the affected list. Exit removes them; several
 overlapping children still represent one vehicle or loose body.
 
-The native trigger performs periodic discovery. The force loop no longer
-searches the world; it updates only registered bodies. Engine callbacks maintain
+The native trigger performs periodic discovery. The force loop does not
+search the world; it updates only registered bodies. Engine callbacks maintain
 membership; they are not polled. Position-dependent gravity is still evaluated
 during motion, not frozen at entry. The two intervals under
 `05 Performance` can be tuned independently; fallback force timing is frame-quantized.
@@ -68,14 +67,11 @@ effect outside the sphere while an exit callback is pending. One eligible
 geometric winner prevents overlapping zones from applying duplicate impulses.
 This does not eliminate discovery latency on entry: an entire fast crossing
 between queries can still be missed, and teleports are discovered on a subsequent
-query. No swept-crossing or CCD policy is added by this change.
+query. There is no swept-crossing or CCD handling.
 
-Ordinary affected objects need no new prefab component. Membership is local
-runtime state; the existing per-target physics-authority check still determines
-which peer may apply forces. Remote-client discovery, authority changes and
-runtime networked-zone lifecycle require the [hosted review](validation.md#llg-06-trigger-driven-gravity)
-before multiplayer acceptance. No CPU-performance improvement is claimed from
-query counts alone.
+Ordinary affected objects need no extra prefab component. Membership is local
+runtime state; the per-target physics-authority check determines which peer
+may apply forces. See the [hosted check](validation.md#llg-06-trigger-driven-gravity).
 
 ## Optional native physics-step updates
 
@@ -104,11 +100,10 @@ conversion; this does not introduce distributed hull buoyancy.
 
 Native vehicles are different from loose replicated props in multiplayer.
 Vehicle forces must run on the authoritative server as well as the owning
-client's prediction. Applying a force only on the owning client was observed
-to be reconciled away by native car movement. The shared force gate now follows
-that distinction; it does not take ownership, modify player controls or change
-the vehicle's prediction settings. This correction still needs attended
-driver/pilot and latency validation. The installed game's
+client's prediction. Native car movement reconciles away a force applied only
+on the owning client. The shared force gate follows that distinction; it does
+not take ownership, modify player controls or change the vehicle's prediction
+settings. The installed game's
 `SCR_PushVehicleAction` uses the authority-or-owner-proxy simulation rule too.
 
 ## Wind is explicit

@@ -1,7 +1,7 @@
 # Lift, Boost, Race
 
 Reusable wheel lift, boost and jump components for wheeled vehicles. Includes the
-S105 Sirocco and depends only on Arma Reforger.
+S105 Sirocco and the M151A2 kart and depends only on Arma Reforger.
 
 Launch the project and its test worlds from [tools](tools). The rally benchmark
 launchers live in [TestContent/tools](TestContent/tools).
@@ -75,7 +75,8 @@ and firm suspension resist rollovers. One player can right it. Forward boost
 briefly lifts the front wheels and raises the level-ground speed limit from
 30 to 32 mph. Crash damage to occupants and the damage threshold for ejection
 are both halved so the same impacts can eject them. **Paint Color** on
-`LBR_PaintComponent` sets the body and detail colours.
+`LBR_PaintComponent` sets the body and detail colours. Game Master lists it as
+M151A2 Kart.
 
 ## Test worlds
 
@@ -93,7 +94,7 @@ an 18 m rise. Continue over the crest for the descent.
 
 Build the production project and its TestContent project. Run the rally
 benchmark on the Sirocco and check its boost and non-boost measurements.
-In a hosted Game Master session, place both Sirocco entries, drive them
+In a hosted Game Master session, place both Sirocco entries and the kart, drive them
 with a client connected, and verify charge, recharge, and the kart launch.
 
 ## Workshop listing
@@ -103,9 +104,11 @@ with a client connected, and verify charge, recharge, and the kart launch.
 | Project name | Lift, Boost, Race |
 | Summary | Give wheeled vehicles adjustable lift and rechargeable boost, or drive the included S105 Sirocco. |
 | Description | [Workshop description](README.md) |
+| Preview Image | [lift-boost-sirocco.jpg](docs/art/workshop/lift-boost-sirocco.jpg) |
+| Screenshots | [docs/art/workshop/screenshots/](docs/art/workshop/screenshots/) |
 | Category | Vehicles |
 | Tags | vehicles racing boost suspension sirocco |
-| Visibility | Public |
+| Visibility | Unlisted |
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with wheel lift, rechargeable boost, the S105 Sirocco, and the M151A2 kart. |

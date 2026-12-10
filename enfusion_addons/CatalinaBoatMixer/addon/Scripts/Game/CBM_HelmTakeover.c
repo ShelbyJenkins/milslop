@@ -68,5 +68,7 @@ modded class SCR_PlayerController
 		// The acknowledgement can arrive before the old AI occupant disappears locally.
 		if (attempts > 0)
 			GetGame().GetCallqueue().CallLater(CBM_EnterPilotSeat, 100, false, boatId, bodyId, door, attempts - 1);
+		else
+			Print(string.Format("CBM helm takeover: could not seat the captain on %1 through door %2", boat.GetEntity().GetPrefabData().GetPrefabName(), door), LogLevel.WARNING);
 	}
 }

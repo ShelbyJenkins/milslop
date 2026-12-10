@@ -150,7 +150,7 @@ take precedence until reset.
 
 ## Change and publish a default
 
-1. Open `tools/Open-World-RV_Authoring.cmd` and select
+1. Open `TestContent/tools/Open-World-RV_Authoring.cmd` and select
    `RV_AuthoringZone > Settings`.
 2. To edit shared defaults while staying in the world, change the Object
    Properties inheritance dropdown from **Entity instance** to

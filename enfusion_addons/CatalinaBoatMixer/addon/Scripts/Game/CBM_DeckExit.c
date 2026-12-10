@@ -106,7 +106,8 @@ modded class SCR_GetInUserAction
 	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
 	{
 		ChimeraCharacter character = ChimeraCharacter.Cast(pUserEntity);
-		CBM_FlightDeckComponent deck = CBM_FlightDeckComponent.DeckBelow(pOwnerEntity);
+		// A turret or door gun seat belongs to a child of the vehicle the deck carries.
+		CBM_FlightDeckComponent deck = CBM_FlightDeckComponent.DeckBelow(SCR_CompartmentAccessComponent.CBM_SeatVehicle(GetCompartmentSlot()));
 		if (deck && character && GetCompartmentSlot() && CanBePerformed(character))
 		{
 			CharacterAnimationComponent animation = character.GetAnimationComponent();

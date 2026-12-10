@@ -2,6 +2,9 @@
 
 Add LocalizedLowGravity (`922E53352F3F4A35`) as a project dependency.
 
+In multiplayer, give a loose prop `NwkPhysicsMovementComponent`, as base-game
+weapons have. Without it, clients do not see an area move the prop.
+
 ## Lift zones and current
 
 Place `LLG_LowGravitySphere.et` or `LLG_LowGravityPolygon.et` from
@@ -23,11 +26,8 @@ The prefabs in `Prefabs/GravityAreas` adjust gravity without hover or current.
 The uniform sphere is the simple starting point; the modulated variant retains
 the spatial up/down field. They share the existing field component, have no visible runtime mesh,
 and do not add a physical obstacle. Characters and their held equipment are
-excluded while player-gravity research is paused.
-
-Existing `LLG_LowGravityVolume.et` instances remain compatible. They keep their
-saved settings, including runtime debug drawing; there is no required migration.
-The internal `LLG_GravityTrigger.et` is not a placement prefab.
+excluded. Where a sphere overlaps a lift zone, the lift zone alone acts on the
+bodies it lifts. The internal `LLG_GravityTrigger.et` is not a placement prefab.
 
 ## Place and tune a sphere
 
@@ -63,7 +63,7 @@ For an authored body that needs smoother correction, such as a tethered hull,
 add `LLG_GravityBodyComponent` to that body's prefab. It uses the body's actual
 simulation step instead of the area's fallback force timer. Do not add it to
 characters. See [physics-step behavior](physics.md#optional-native-physics-step-updates)
-for shared exclusions and the limits of this new path.
+for shared exclusions and limits.
 
 For the spatial field, place `LLG_GravityArea_Sphere_Modulated.et` or edit
 `03 Spatial Field` on a uniform sphere. Variation is measured in percentage
@@ -98,8 +98,6 @@ The fixtures use modest drop heights; they are not a high-speed collision or
 continuous-collision-detection test.
 
 Check preview updates, duplication, save/reload, entry/exit and disabled areas
-in Workbench. Review [LLG-10](validation.md#llg-10-sphere-prefab-authoring) for
-the current acceptance limits. Trigger discovery is periodic, not query-free;
-very fast complete crossings can be missed. Hosted multiplayer and streamed
-or runtime-spawned area lifecycle remain unaccepted. See
-[field behavior](physics.md#zone-discovery) for those shared constraints.
+in Workbench, following [LLG-10](validation.md#llg-10-sphere-prefab-authoring).
+Trigger discovery is periodic, not query-free; very fast complete crossings can
+be missed. See [field behavior](physics.md#zone-discovery).

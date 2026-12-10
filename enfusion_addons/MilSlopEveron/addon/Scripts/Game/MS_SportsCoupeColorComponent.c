@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/Mil Slop/Everon", description: "Paints the Kozan GT 3000 Drift's body, doors and pop-up headlights in the assigned vehicle color.")]
+[ComponentEditorProps(category: "GameScripted/Mil Slop/Everon", description: "Paints the Kozan GT 3000 Touge's body, doors and pop-up headlights in the assigned vehicle color.")]
 class MS_SportsCoupeColorComponentClass : MP_VehicleColorComponentClass {}
 
 class MS_SportsCoupeColorComponent : MP_VehicleColorComponent

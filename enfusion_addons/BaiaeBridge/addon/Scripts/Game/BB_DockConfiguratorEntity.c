@@ -7,7 +7,8 @@ class BB_DockConfiguratorEntity : GenericEntity
 	protected bool m_bEnabled;
 
 	protected static ref array<BB_DockConfiguratorEntity> s_aConfigurators = {};
-	protected static bool s_bWarnedMultiple;
+	// On the first enabled configurator, so each Play world reports its own duplicates.
+	protected bool m_bWarnedMultiple;
 
 	static BB_DockConfiguratorEntity FindFor(BaseWorld world)
 	{
@@ -18,9 +19,9 @@ class BB_DockConfiguratorEntity : GenericEntity
 				continue;
 			if (found)
 			{
-				if (!s_bWarnedMultiple)
+				if (!found.m_bWarnedMultiple)
 					Print("BB_DockConfiguratorEntity: multiple enabled configurators; disable all but one. Docks use their local settings and prefab defaults.", LogLevel.ERROR);
-				s_bWarnedMultiple = true;
+				found.m_bWarnedMultiple = true;
 				return null;
 			}
 			found = candidate;
@@ -36,8 +37,6 @@ class BB_DockConfiguratorEntity : GenericEntity
 	void ~BB_DockConfiguratorEntity()
 	{
 		s_aConfigurators.RemoveItem(this);
-		if (s_aConfigurators.IsEmpty())
-			s_bWarnedMultiple = false;
 	}
 }
 

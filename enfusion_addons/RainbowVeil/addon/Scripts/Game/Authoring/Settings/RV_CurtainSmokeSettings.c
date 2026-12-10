@@ -28,7 +28,7 @@ class RV_RGBGroundLineSettings
 	[Attribute("1", UIWidgets.Slider, "Approximate fade-range multiplier: larger values keep the line visible farther away. Viewing angle, width and graphics settings still affect distance. Restart Play after editing.", "0.25 10 0.05")]
 	float m_fFadeRange;
 	[Attribute("1", UIWidgets.ComboBox, "Geometry built for the strip. LOD0 uses all faces, LOD1 omits the underside, and LOD2 uses only the top.", "", ParamEnumArray.FromEnum(RV_ERGBGroundLineLOD))]
-	RV_ERGBGroundLineLOD m_eNearestLOD = RV_ERGBGroundLineLOD.LOD1;
+	RV_ERGBGroundLineLOD m_eNearestLOD;
 	[Attribute("1", UIWidgets.EditBox, "Width across the ground in metres.", "0.01 100 0.01")]
 	float m_fWidth;
 	[Attribute("0.05", UIWidgets.EditBox, "Vertical thickness in metres; zero draws a flat ribbon.", "0 100 0.01")]
@@ -381,6 +381,7 @@ class RV_CurtainSmokeConfiguration
 		configuration.m_RGBLayout.m_fValue = 1;
 		configuration.m_RGBGroundLine = new RV_RGBGroundLineSettings();
 		configuration.m_RGBGroundLine.m_fTransparency = 0.25;
+		configuration.m_RGBGroundLine.m_eNearestLOD = RV_ERGBGroundLineLOD.LOD1;
 		configuration.m_RGBGroundLine.m_fWidth = 1;
 		configuration.m_RGBGroundLine.m_fThickness = 0.05;
 		configuration.m_RGBGroundLine.m_fVerticalOffset = 0.1;

@@ -47,12 +47,16 @@ class MTQ_PennantComponent : ScriptGameComponent
 		{
 			// Slot parts attach after component initialisation.
 			SlotManagerComponent slots = SlotManagerComponent.Cast(owner.FindComponent(SlotManagerComponent));
-			if (!slots)
-				return;
+			EntitySlotInfo slot;
+			if (slots)
+				slot = slots.GetSlotByName(m_sPennantSlot);
 
-			EntitySlotInfo slot = slots.GetSlotByName(m_sPennantSlot);
 			if (!slot)
+			{
+				Print("MTQ_PennantComponent on " + owner.GetPrefabData().GetPrefabName() + " has no slot \"" + m_sPennantSlot + "\"", LogLevel.ERROR);
+				ClearEventMask(owner, EntityEvent.FRAME);
 				return;
+			}
 
 			m_Pennant = slot.GetAttachedEntity();
 			if (!m_Pennant)

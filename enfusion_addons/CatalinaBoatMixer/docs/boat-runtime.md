@@ -117,7 +117,7 @@ follows the engine's own law: nothing up to 4% throttle, then a quarter of full 
   closed and eases off as the push rises.
 - Use `CBM_Pod.et` for azimuth pods. Pods add rudder force underway and opposed thrust for
   a pivot with the engine running and no throttle order. Tune rudder force, pivot share
-  and yaw damping together.
+  and yaw damping together. `CBM_Inboard.et` is a pod that does not pivot.
 
 Motor forces run where the body is simulated. Moving a motor aft increases yaw leverage;
 lowering it changes running trim. Recheck straight travel and turns after moving a slot.
@@ -220,11 +220,11 @@ a sleeping hull whose support is taken away, and the terrain cannot be.
 A sleeping hull keeps its mass and collider, collision-only, with ordinary collision
 response so that it supports released destructible cargo; a settled wreck keeps that
 response through a blow's wake. It neither creeps nor twitches, and costs about a quarter
-of an awake grounded hull's physics. Three things wake it: its propeller's push (an
+of an awake grounded hull's physics. Four things wake it: its propeller's push (an
 engine running with its throttle open, or with its helm over on a boat whose pods pivot
 it, by key, lever or script), a blow whose incoming momentum could move it through its
-allowance in Sleep Seconds, whose impulse the waking body receives, and being moved by
-anything else. Awake it returns to its momentum class and sleeps again once the ground
+allowance in Sleep Seconds, whose impulse the waking body receives, water filling or
+draining a live hull, and being moved by anything else. Awake it returns to its momentum class and sleeps again once the ground
 has reported anew and it lies still. Destroyed asleep, it stays asleep. Sleep replicates
 to other machines and late joiners.
 
