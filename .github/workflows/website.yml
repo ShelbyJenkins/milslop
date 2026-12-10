@@ -1,0 +1,83 @@
+# Builds website/ and publishes it to GitHub Pages.
+#
+# Repository settings this needs: Pages set to deploy from GitHub Actions, a
+# custom domain in the Pages settings, and the MILSLOP_STATUS_URL Actions
+# variable pointing at the server status JSON. The site is built for the root of
+# the custom domain. Without the status variable the site builds, but the server
+# list shows as unreachable.
+
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - ".github/workflows/website.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  DX_VERSION: 0.7.12
+  # sha256 of dx-x86_64-unknown-linux-gnu.tar.gz from the DX_VERSION release.
+  DX_SHA256: 3b69ca89fee16282f3486a87e5f0fa6e2eb3e44f4fc72f0ac38dae5b86a20dcb
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Add the wasm target
+        run: rustup target add wasm32-unknown-unknown
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            website/target
+          key: website-${{ runner.os }}-${{ hashFiles('website/Cargo.lock') }}
+          restore-keys: website-${{ runner.os }}-
+
+      - name: Install dx
+        run: |
+          archive="$RUNNER_TEMP/dx.tar.gz"
+          curl -sSfL -o "$archive" "https://github.com/DioxusLabs/dioxus/releases/download/v${DX_VERSION}/dx-x86_64-unknown-linux-gnu.tar.gz"
+          echo "${DX_SHA256}  ${archive}" | sha256sum --check
+          tar -xzf "$archive" -C "$HOME/.cargo/bin" dx
+          dx --version
+
+      - name: Build
+        env:
+          MILSLOP_STATUS_URL: ${{ vars.MILSLOP_STATUS_URL }}
+        run: |
+          dx bundle --web --release --out-dir dist
+          # Pages has no SPA fallback. Serving the app as the 404 page lets
+          # addresses like /systems load and route on the client.
+          cp dist/public/index.html dist/public/404.html
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: website/dist/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
