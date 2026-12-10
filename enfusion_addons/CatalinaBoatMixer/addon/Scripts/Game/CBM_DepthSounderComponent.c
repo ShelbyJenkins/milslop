@@ -35,6 +35,7 @@ class CBM_DepthSounderComponent : ScriptGameComponent
 	protected float m_fFiltered = -1;
 	protected ref array<IEntity> m_aDigits = {};
 	protected RplComponent m_Rpl;
+	protected bool m_bSlotsReported;
 
 	override void OnPostInit(IEntity owner)
 	{
@@ -43,6 +44,8 @@ class CBM_DepthSounderComponent : ScriptGameComponent
 			return;
 
 		m_Rpl = RplComponent.Cast(owner.FindComponent(RplComponent));
+		if (!m_aMaterials || m_aMaterials.Count() != 12)
+			Print("CBM_DepthSounderComponent on " + owner.GetPrefabData().GetPrefabName() + " needs 12 display materials", LogLevel.ERROR);
 		SetEventMask(owner, EntityEvent.FRAME);
 	}
 
@@ -159,14 +162,19 @@ class CBM_DepthSounderComponent : ScriptGameComponent
 		if (m_aDigits.Count() != 3)
 		{
 			SlotManagerComponent slots = SlotManagerComponent.Cast(owner.FindComponent(SlotManagerComponent));
-			if (!slots)
-				return;
 			m_aDigits.Clear();
 			for (int index = 0; index < 3; index++)
 			{
-				EntitySlotInfo slot = slots.GetSlotByName(m_sSlotPrefix + index.ToString());
+				EntitySlotInfo slot;
+				if (slots)
+					slot = slots.GetSlotByName(m_sSlotPrefix + index.ToString());
 				if (!slot || !slot.GetAttachedEntity())
+				{
+					if (!m_bSlotsReported)
+						Print("CBM_DepthSounderComponent on " + owner.GetPrefabData().GetPrefabName() + " has no digit in slot " + m_sSlotPrefix + index.ToString(), LogLevel.ERROR);
+					m_bSlotsReported = true;
 					return;
+				}
 				m_aDigits.Insert(slot.GetAttachedEntity());
 			}
 		}

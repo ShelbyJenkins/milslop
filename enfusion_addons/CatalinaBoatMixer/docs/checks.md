@@ -165,8 +165,9 @@ Repeat on Catalina 79 and Adelaide, including a remote client as captain.
 ## CBM-HELM-MP — Helm Hold on a remote captain and a late client
 
 Core's `tools/Run-MultiplayerValidation.cmd` runs it on Montique. A client captain sets Helm Hold
-through the driving actions, then a second client joins; both must report the server's mode and
-held positions.
+through the driving actions, reports, steps out of the seat and leaves the game, then a second
+client joins; both must report the server's mode and held positions. The captain leaves first
+because local clients share one identity and the server drops a second connected one.
 
 ## CBM-BOAT-CLIENT-MOTION — powered Catalina on a connected client
 

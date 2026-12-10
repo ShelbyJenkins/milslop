@@ -234,9 +234,14 @@ class CBM_SpawnLogic : SCR_AutoSpawnLogic
 		if (!GetForcedFaction(faction))
 		{
 			array<Faction> factions = {};
-			GetGame().GetFactionManager().GetFactionsList(factions);
+			FactionManager factionManager = GetGame().GetFactionManager();
+			if (factionManager)
+				factionManager.GetFactionsList(factions);
 			if (factions.IsEmpty())
+			{
+				Print("CBM_SpawnLogic: no faction to spawn player " + playerId + " in; the world needs a faction manager with factions", LogLevel.ERROR);
 				return;
+			}
 			faction = factions.GetRandomElement();
 		}
 		GetPlayerFactionComponent_S(playerId).RequestFaction(faction);

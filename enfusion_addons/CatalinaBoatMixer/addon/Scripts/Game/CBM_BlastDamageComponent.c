@@ -43,7 +43,7 @@ class CBM_BlastDamageComponent : ScriptComponent
 		return entity.GetRootParent() == GetOwner();
 	}
 
-	protected void OnExplosion(vector position, CBM_Blast blast)
+	protected void OnExplosion(vector position, CBM_Blast blast, Instigator instigator)
 	{
 		IEntity owner = GetOwner();
 		vector transform[4];
@@ -79,9 +79,11 @@ class CBM_BlastDamageComponent : ScriptComponent
 		if (nearest >= reach)
 			return;
 
+		if (!instigator)
+			instigator = Instigator.CreateInstigator(null);
 		// The engine's falloffs for a blast and for its incendiary part.
-		Apply(EDamageType.EXPLOSIVE, blast.m_fDamage * Falloff(nearest, blast.m_fReach, 0.1, 0.4), hit);
-		Apply(EDamageType.INCENDIARY, blast.m_fIncendiary * Falloff(nearest, blast.m_fIncendiaryReach, 0.125, 0.3), hit);
+		Apply(EDamageType.EXPLOSIVE, blast.m_fDamage * Falloff(nearest, blast.m_fReach, 0.1, 0.4), hit, instigator);
+		Apply(EDamageType.INCENDIARY, blast.m_fIncendiary * Falloff(nearest, blast.m_fIncendiaryReach, 0.125, 0.3), hit, instigator);
 	}
 
 	//! The share left at a distance: all of it up to the given part of the reach, the given share at
@@ -101,9 +103,9 @@ class CBM_BlastDamageComponent : ScriptComponent
 		return 1;
 	}
 
-	protected void Apply(EDamageType type, float damage, vector hit[3])
+	protected void Apply(EDamageType type, float damage, vector hit[3], Instigator instigator)
 	{
 		if (damage > 0)
-			m_DamageManager.HandleDamage(new SCR_DamageContext(type, damage, hit, GetOwner(), m_DamageManager.GetDefaultHitZone(), Instigator.CreateInstigator(null), null, -1, -1));
+			m_DamageManager.HandleDamage(new SCR_DamageContext(type, damage, hit, GetOwner(), m_DamageManager.GetDefaultHitZone(), instigator, null, -1, -1));
 	}
 }

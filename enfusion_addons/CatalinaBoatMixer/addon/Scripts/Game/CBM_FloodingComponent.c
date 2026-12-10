@@ -97,6 +97,8 @@ class CBM_FloodingComponent : ScriptComponent
 	protected float m_fLastHullHealth;
 	protected float m_fReplicationTime;
 	protected float m_fWaterSampleTime;
+	//! Leaves the engine's flat-patch readings out of overtopping.
+	protected ref CBM_OceanReadingGuard m_OvertopGuard = new CBM_OceanReadingGuard();
 	protected float m_fOvertopDepth;
 	protected float m_fOvertopDryDelay;
 	protected bool m_bReady;
@@ -341,7 +343,7 @@ class CBM_FloodingComponent : ScriptComponent
 			m_Settings = CBM_FloodingSettings.CreateDefaults();
 		if (!ReadCompartments())
 		{
-			Print("CBM flooding disabled: requires compartment components with unique consecutive slots starting at 0 on " + owner.GetName(), LogLevel.ERROR);
+			Print("CBM flooding disabled on " + owner.GetPrefabData().GetPrefabName(), LogLevel.ERROR);
 			return;
 		}
 
@@ -571,7 +573,10 @@ class CBM_FloodingComponent : ScriptComponent
 			for (int axis = 0; axis < 3; axis++)
 			{
 				if (extents[axis] <= 0 || region.GetScale() <= 0)
+				{
+					Print(string.Format("CBM flooding: compartment %1 needs positive half extents and scale, has %2 and %3", region.GetDisplayName(), extents, region.GetScale()), LogLevel.ERROR);
 					return false;
+				}
 			}
 			CBM_FloodCompartment compartment = new CBM_FloodCompartment();
 			compartment.m_Region = region;
@@ -582,7 +587,10 @@ class CBM_FloodingComponent : ScriptComponent
 			if (compartment.m_fCapacity <= 0)
 				compartment.m_fCapacity = m_Settings.m_fCapacity;
 			if (compartment.m_fCapacity <= 0)
+			{
+				Print("CBM flooding: compartment " + compartment.m_sName + " needs a positive capacity", LogLevel.ERROR);
 				return false;
+			}
 			compartment.m_fFloodSeconds = region.GetFloodSecondsOverride();
 			if (compartment.m_fFloodSeconds <= 0)
 				compartment.m_fFloodSeconds = m_Settings.m_fFloodSeconds;
@@ -607,7 +615,13 @@ class CBM_FloodingComponent : ScriptComponent
 			m_fCapacitySum += compartment.m_fCapacity;
 			if (!compartment.m_bEngineRoom) m_fBuoyancyCapacitySum += compartment.m_fCapacity;
 		}
-		return m_fCapacitySum > 0;
+		// Engine compartments take no buoyancy: without a Hull compartment the boat could never sink.
+		if (m_fBuoyancyCapacitySum <= 0)
+		{
+			Print("CBM flooding: needs at least one Hull compartment", LogLevel.ERROR);
+			return false;
+		}
+		return true;
 	}
 
 	//! Called after the native damage manager has updated buoyancy, and once on initialization.
@@ -907,22 +921,32 @@ class CBM_FloodingComponent : ScriptComponent
 		if (m_fWaterSampleTime < WATER_SAMPLE_SECONDS) return;
 		float elapsed = m_fWaterSampleTime;
 		m_fWaterSampleTime = 0;
+		BaseWorld world = GetOwner().GetWorld();
 		for (int i = 0; i < GetCompartmentCount(); i++)
 		{
 			if (GetOvertopSeconds(i) <= 0) continue;
 			CBM_FloodCompartment compartment = m_aCompartments[i];
 			float exposure = 0;
 			bool wet = false;
+			bool read = false;
 			for (int pointIndex = 0; pointIndex < OVERTOP_POINTS; pointIndex++)
 			{
 				vector point = GetOwner().CoordToParent(GetOvertoppingPoint(i, pointIndex));
 				float water;
-				if (!SampleWaterHeight(point, water)) continue;
+				if (!SampleWaterHeight(point, water))
+				{
+					read = true;
+					continue;
+				}
+				if (m_OvertopGuard.Suspect(world, water)) continue;
+				read = true;
 				float depth = water - point[1];
 				if (depth <= 0) continue;
 				wet = true;
 				exposure += Math.Clamp(depth / m_fOvertopDepth, 0, 1) / OVERTOP_POINTS;
 			}
+			// Every reading a fault: keep the compartment as it was until the sea reads true again.
+			if (!read) continue;
 			compartment.m_bWet = wet;
 			if (wet)
 			{
@@ -1053,7 +1077,9 @@ class CBM_FloodingComponent : ScriptComponent
 	}
 	protected void WakeBody()
 	{
-		if (!m_bWreckSettled && m_Motion) m_Motion.Wake();
+		if (m_bWreckSettled || !m_Motion) return;
+		if (CanChangeState()) m_Motion.WakeForFlooding();
+		else m_Motion.Wake();
 	}
 
 	void ContributeMotion(CBM_VesselStep step)

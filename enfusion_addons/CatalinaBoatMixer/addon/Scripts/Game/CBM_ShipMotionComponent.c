@@ -114,6 +114,13 @@ class CBM_ShipMotionComponent : ScriptComponent
 
 	void Wake() { m_bWakeRequested = true; }
 
+	//! On the server, water filling or draining a live hull ends its sleep, so the hull lists and settles as it happens.
+	void WakeForFlooding()
+	{
+		if (m_bAsleep && !(m_Flood && m_Flood.IsWrecked())) SetAsleep(false);
+		Wake();
+	}
+
 	//! Whether breakable props must find the hull solid: while it sleeps, and from then on once its wreck has settled,
 	//! through a blow's wake too. Awake, a large boat breaks through them.
 	bool SupportsProps(Physics body)
@@ -210,7 +217,8 @@ class CBM_ShipMotionComponent : ScriptComponent
 
 	//! One rule puts a hull to sleep: it lies on the ground, its centre of mass has kept within the allowance for
 	//! Sleep Seconds, and its propeller gives no push. A flooding boat sleeps so once it is a wreck; a large boat
-	//! also sleeps alive. Its propeller's push wakes it, and so does being moved; a blow wakes it from EOnContact.
+	//! also sleeps alive. Its propeller's push wakes it, and so does being moved; a blow wakes it from EOnContact,
+	//! and flooding a live hull from WakeForFlooding.
 	protected void UpdateSleep(IEntity owner, Physics body, float dt)
 	{
 		bool wreck = m_Flood && m_Flood.IsReady() && m_Flood.IsWrecked();

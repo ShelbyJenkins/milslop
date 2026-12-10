@@ -2,9 +2,11 @@
 //! ===========================
 //!
 //! A connected captain takes the helm, starts the engine and sets Helm Hold throttle and rudder
-//! through the real input actions. The server then opens a late-join window. Each client reports
-//! its helm mode and held throttle and rudder, which the server compares with its own. The late
-//! client is the one that finds the check past PHASE_LATE when it begins.
+//! through the real input actions. Each client reports its helm mode and held throttle and rudder,
+//! which the server compares with its own. The captain reports, steps out of the seat and leaves the
+//! game first, because local clients share one identity and the server drops a second connected one;
+//! the server then opens a late-join window. The late client is the one that finds the check past
+//! PHASE_LATE when it begins.
 class CBMC_HelmMpCheck : CBMC_Check
 {
 	static const int PHASE_CAPTAIN = 1;
@@ -30,6 +32,7 @@ class CBMC_HelmMpCheck : CBMC_Check
 	protected float m_fPhaseAt;
 	protected bool m_bPresentJudged;
 	protected bool m_bLateJudged;
+	protected bool m_bLateWindowOpen;
 
 	protected bool m_bLate;
 	protected int m_iStartedAt;
@@ -39,6 +42,7 @@ class CBMC_HelmMpCheck : CBMC_Check
 	protected int m_iSetStep;
 	protected int m_iReleasedAt = -1;
 	protected bool m_bReported;
+	protected bool m_bExitRequested;
 
 	override bool RunsOnThisClient() { return true; }
 	override protected float GetCalmSeconds()
@@ -93,9 +97,13 @@ class CBMC_HelmMpCheck : CBMC_Check
 				if (m_Helm.m_iCBMCClientPhase < PHASE_SET)
 					break;
 				SetPhase(PHASE_LATE, t);
-				Log("event=late_join_window check=helm-mp");
 				break;
 			case PHASE_LATE:
+				if (!m_bLateWindowOpen && m_bPresentJudged && GetGame().GetPlayerManager().GetPlayerCount() == 0)
+				{
+					m_bLateWindowOpen = true;
+					Log("event=late_join_window check=helm-mp");
+				}
 				if (m_bPresentJudged && m_bLateJudged)
 					SetPhase(PHASE_DONE, t);
 				break;
@@ -166,7 +174,35 @@ class CBMC_HelmMpCheck : CBMC_Check
 			return;
 		}
 		if (phase >= PHASE_LATE && !m_bReported && System.GetTickCount() - m_iReleasedAt >= RELEASE_MS)
+		{
 			Report();
+			return;
+		}
+		if (m_bReported)
+			StepOutAndLeave();
+	}
+
+	//! The captain leaves the seat, which keeps the held positions, before leaving the game: a
+	//! character removed from the pilot seat stops the engine, which clears them.
+	protected void StepOutAndLeave()
+	{
+		ChimeraCharacter captain = ChimeraCharacter.Cast(SCR_PlayerController.GetLocalControlledEntity());
+		if (captain && captain.IsInVehicle())
+		{
+			if (!m_bExitRequested)
+			{
+				SCR_CompartmentAccessComponent access = SCR_CompartmentAccessComponent.Cast(captain.GetCompartmentAccessComponent());
+				m_bExitRequested = access && access.GetOutVehicle(EGetOutType.ANIMATED, -1, ECloseDoorAfterActions.RETURN_TO_PREVIOUS_STATE, false);
+			}
+			return;
+		}
+		Finish();
+		GetGame().GetCallqueue().CallLater(Leave, 2000);
+	}
+
+	protected void Leave()
+	{
+		GetGame().RequestClose();
 	}
 
 	//! The captain teleports into the pilot seat on its own machine, takes ownership and starts the

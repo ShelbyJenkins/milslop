@@ -274,8 +274,19 @@ class CBM_BoatRouteDriver : MP_VehicleNavigationDriver
 
 	protected void RejoinRoute(float distance)
 	{
-		if (m_Path.m_bClosed && m_Path.m_fProgress > 0)
-			distance += m_Path.m_fProgress - Math.Repeat(m_Path.m_fProgress, m_Path.GetLength());
+		if (m_Path.m_bClosed && m_Path.m_fProgress >= 0)
+		{
+			// Take the lap nearest the last progress, across the seam either way. Before the first lap
+			// ends, a point just behind the seam rejoins at the start rather than a lap on.
+			float length = m_Path.GetLength();
+			distance += m_Path.m_fProgress - Math.Repeat(m_Path.m_fProgress, length);
+			if (distance - m_Path.m_fProgress > length * 0.5)
+			{
+				if (distance >= length) distance -= length;
+				else if (length - distance <= GetLookAheadDistance(0)) distance = 0;
+			}
+			else if (m_Path.m_fProgress - distance > length * 0.5) distance += length;
+		}
 		m_Path.m_fProgress = distance;
 		m_Path.m_bBraking = false;
 		m_Path.m_iSlowPoint = -1;

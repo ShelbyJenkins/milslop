@@ -6,41 +6,36 @@ Also, the navigation scripting tools are slow in the workbench. Sorry, but estim
 
 The deck hold that allows vehicles to work on a moving ship (hello, top gun) works. With caveats. See the CBM Adelaide addon for a working example. Wheeled vehicles, airplanes are ground vehicles, and helicopters work. What doesn't work as well is players. Gun fights on the ship aren't going to feel good because the character model is treated as a foot or so behind where the visually are. I couldn't find a solution for that. Also, ragdolls kinda workable, but have some issues. This is actually an engine limitation. There are also other buggy cases where the movement of the ship sometimes gets treated as a collision against the player causing knock, ragdoll, or even death. Finally, AI can move around the ship provided it is not moving. Navmesh rebuilds are expensive performance wise, and are required while the ship is moving.
 
-# Catalina Boat Mixer
+Catalina Boat Mixer is a framework for driveable boats. It adds no boat or scenario of its own: the separate add-ons Montique (Try Montique) and CBM: HMAS Adelaide (Try HMAS Adelaide, Adelaide Demo Deck) use it.
 
-A framework for driveable boats. Take a fishing boat out in [Try Montique](../Montique/README.md), helm a landing ship in [Try HMAS Adelaide](../Adelaide/README.md), or fly from **Adelaide Demo Deck**.
+HELM AND HULL
+- Controls: Space switches modes. Direct centres on release. Helm Hold keeps throttle (W/S) and rudder (A/D) between captains. Shift for quick changes, Ctrl for fine ones. Release and press again to cross zero. The third-person HUD shows both settings.
+- Propulsion: Fixed-screw thrust, steerable outboards and opposed pods for pivots at neutral. Props follow engine revs and stop before reversing. Optional unlimited fuel.
+- Handling: Native buoyancy with optional reserve lift and wave response. Assisted steering and acceleration, drift resistance and coasting rudder. Grounded ships settle and wake under thrust or impact. Swimmers can push or right equipped boats.
 
-## Helm and hull
+DAMAGE AND REPAIRS
+- Flooding: Water in hull compartments changes list and trim. Submerged breaches admit more water. Flooded engine rooms or submerged intakes stall propulsion. Repair hull or engine at sea with a wrench. Restart after drainage.
+- Wrecks and impacts: Large hulls take local blast and fire damage. Optional crash damage uses speed relative to the ship. Destruction opens every compartment, breaks anchor lines and sinks the wreck.
 
-- **Controls.** Space switches modes. Direct centres on release. Helm Hold keeps throttle (W/S) and rudder (A/D) between captains. Shift for quick changes, Ctrl for fine ones. Release and press again to cross zero. The third-person HUD shows both settings.
-- **Propulsion.** Fixed-screw thrust, steerable outboards and opposed pods for pivots at neutral. Props follow engine revs and stop before reversing. Optional unlimited fuel.
-- **Handling.** Native buoyancy with optional reserve lift and wave response. Assisted steering and acceleration, drift resistance and coasting rudder. Grounded ships settle and wake under thrust or impact. Swimmers can push or right equipped boats.
+DECKS AND FITTINGS
+- Flight decks: Cargo, cars, wheeled aircraft and helicopters ride the deck in multiplayer. Parking holds release as vehicles drive or lift off. Boats can manoeuvre in moving wet docks.
+- Crew: Spawn aboard, walk the deck, use doors, remove casualties and drop gear. AI can board and walk a stopped ship. Workbench and Game Master snap loads to the deck. Motor Pool pads spawn and restock vehicles on deck or in water.
+- Anchors: Lower or weigh fluke, claw and stockless anchors singly or together. Winch sounds, dash lights, deployed counts and broken-line warnings.
+- Fittings: Depth sounder, compass, fuel and RPM gauges, swinging key float, faction flags and paint variants. Navigation lights, day/night circuits and emergency lights on wrecks.
+- Effects: Bow spray and waves, stern foam, propeller wash and swirl, splashes at wave height, and hull impact sounds and particles.
 
-## Damage and repairs
+FOR BOAT AND SCENARIO MAKERS
+- Navigation: Script an empty helm. Direct mode holds throttle per leg. CBM mode brakes, rejoins the route and adapts to damage. Loop routes or resume after a player yields the helm. Workbench previews course and timing.
+- Events: Start engines, sound horns, lower anchors, set fires, damage, repair or flood by time, position or arrival. Randomise water levels or helm orders. Start damaged, burning or anchored.
+- New hulls: Inherit CBM_Boat_Base.et. Sea trial components record roll, pitch, speed, stopping and turning in waves.
 
-- **Flooding.** Water in hull compartments changes list and trim. Submerged breaches admit more water. Flooded engine rooms or submerged intakes stall propulsion. Repair hull or engine at sea with a wrench. Restart after drainage.
-- **Wrecks and impacts.** Large hulls take local blast and fire damage. Optional crash damage uses speed relative to the ship. Destruction opens every compartment, breaks anchor lines and sinks the wreck.
+REQUIREMENTS
+Arma Reforger, Nobody's Sea, Physics Moorings, Motor Pool and VoroDeploy.
 
-## Decks and fittings
+The source repository is private.
 
-- **Flight decks.** Cargo, cars, wheeled aircraft and helicopters ride the deck in multiplayer. Parking holds release as vehicles drive or lift off. Boats can manoeuvre in moving wet docks.
-- **Crew.** Spawn aboard, walk the deck, use doors, remove casualties and drop gear. AI can board and walk a stopped ship. Workbench and Game Master snap loads to the deck. Motor Pool pads spawn and restock vehicles on deck or in water.
-- **Anchors.** Lower or weigh fluke, claw and stockless anchors singly or together. Winch sounds, dash lights, deployed counts and broken-line warnings.
-- **Fittings.** Depth sounder, compass, fuel and RPM gauges, swinging key float, faction flags and paint variants. Navigation lights, day/night circuits and emergency lights on wrecks.
-- **Effects.** Bow spray and waves, stern foam, propeller wash and swirl, splashes at wave height, and hull impact sounds and particles.
+CREDITS
+Anchor winch loops adapt chain movement by castlegardener (https://pixabay.com/sound-effects/film-special-effects-chain-movement-371380/) and anchor raising, uploaded by freesound_community (https://pixabay.com/sound-effects/film-special-effects-anchor-raising-67152/), under the Pixabay Content License. Both were trimmed and looped.
 
-## Boat and scenario tools
-
-- **Navigation.** Script an empty helm. Direct mode holds throttle per leg. CBM mode brakes, rejoins the route and adapts to damage. Loop routes or resume after a player yields the helm. Workbench previews course and timing.
-- **Events.** Start engines, sound horns, lower anchors, set fires, damage, repair or flood by time, position or arrival. Randomise water levels or helm orders. Start damaged, burning or anchored.
-- **Hull authoring.** Inherit `CBM_Boat_Base.et`. Measure hulls, build colliders and water-erasing meshes, and fit buoyancy. Sea trials record roll, pitch, speed, stopping and turning in waves. [Technical guide](README-TECHNICAL.md)
-
-Requires Arma Reforger, Nobody's Sea, Physics Moorings, Motor Pool and VoroDeploy.
-
-## Credits
-
-Anchor loops adapt *chain movement* by castlegardener and *anchor raising* uploaded by freesound_community under the Pixabay Content License. [Credits](PROVENANCE.md)
-
-## License
-
-[Community Code License](addon/license.txt) for original work.
+LICENSE
+Community Code License

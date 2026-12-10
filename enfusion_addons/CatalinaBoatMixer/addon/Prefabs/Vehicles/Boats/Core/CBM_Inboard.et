@@ -1,9 +1,8 @@
-GenericEntity {
+GenericEntity : "{ADE1A1DE0000B0D0}Prefabs/Vehicles/Boats/Core/CBM_Pod.et" {
  ID "ADE1A1DE00000055"
  components {
-  CBM_PropWashComponent "{ADE1A1DE00000056}" {
-  }
-  Hierarchy "{ADE1A1DE00000057}" {
+  CBM_PodComponent "{ADE1A1DE0000005B}" {
+   m_fPivotShare 0
   }
  }
 }
