@@ -1,0 +1,12 @@
+GenericEntity : "{7A6BD9176C77FB61}Prefabs/Vehicles/Wheeled/M151A2/VehParts/Wheels/M151A2_wheel_base.et" {
+ ID "4B42E71698F5739C"
+ components {
+  SCR_DamageManagerComponent "{3EBB276D48AFFF41}" {
+   "Additional hit zones" {
+    SCR_WheelHitZone Wheel {
+     MaxHealth 900
+    }
+   }
+  }
+ }
+}
