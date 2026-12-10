@@ -48,11 +48,15 @@ Join now opens `steam://run/1874880//-client%20<host:port>/`. Steam starts Arma 
 
 ## Deploy
 
-`.github/workflows/website.yml` builds on pushes to `main` that touch `website/` and publishes to GitHub Pages. It needs Pages set to deploy from GitHub Actions in the repository settings, a custom domain in those settings, and the `MILSLOP_STATUS_URL` Actions variable.
+```powershell
+./tools/Publish-Website.ps1
+```
 
-The site is built for the root of the custom domain. Without one, Pages serves it from the project address, `https://<owner>.github.io/milslop/`, and the build needs `--base-path milslop`.
+The script builds a release bundle and force-pushes it to the `gh-pages` branch as a single commit. GitHub Pages serves that branch, so the live site changes only when the script runs, never on ordinary pushes. Set `MILSLOP_STATUS_URL` in the same shell first, or the published server list shows as unreachable.
 
-Pages has no fallback for client-side routes, so the workflow copies `index.html` to `404.html`. A direct visit to `/systems` gets the app with a 404 status, and the app routes from there.
+`dx` copies everything in `public/` to the site root. `public/CNAME` holds the custom domain, and the site is built for the root of that domain. Pages drops the domain from its settings when a publish leaves the file out, so the script refuses to run without it.
+
+Pages has no fallback for client-side routes, so the script copies `index.html` to `404.html`. A direct visit to `/systems` gets the app with a 404 status, and the app routes from there.
 
 ## Links
 
