@@ -80,18 +80,25 @@ class MS_LooseTirePileComponent : ScriptComponent
 		WatchSupport(barricade, bottomTire);
 	}
 
-	bool SupportsBoards(MS_TireBarricadeComponent barricade, vector front[4], vector back[4])
+	bool SupportsBoards(MS_TireBarricadeComponent barricade, vector front[4], vector back[4], array<IEntity> settleParts = null)
 	{
 		vector frontLow = m_vFrontLow.Multiply4(front), frontHigh = m_vFrontHigh.Multiply4(front);
 		vector backLow = m_vBackLow.Multiply4(back), backHigh = m_vBackHigh.Multiply4(back);
-		if (m_Support && InPlace(m_Support.GetOwner(), frontLow, frontHigh, backLow, backHigh))
+		bool supported = m_Support && InPlace(m_Support.GetOwner(), frontLow, frontHigh, backLow, backHigh);
+		if (supported && !settleParts)
 			return true;
 		foreach (IEntity tire : m_aTires)
 		{
-			if (InPlace(tire, frontLow, frontHigh, backLow, backHigh) && WatchSupport(barricade, tire))
+			if (!InPlace(tire, frontLow, frontHigh, backLow, backHigh))
+				continue;
+			if (!supported)
+				supported = WatchSupport(barricade, tire);
+			if (settleParts)
+				settleParts.Insert(tire);
+			else if (supported)
 				return true;
 		}
-		return false;
+		return supported;
 	}
 
 	// One tire in the column supports the stack regardless of where the others go.

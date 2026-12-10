@@ -16,6 +16,9 @@ class MS_TireBarricadeComponent : ScriptComponent
 	[Attribute("0.25", UIWidgets.EditBox, "How far each board can be lifted off its bolt before the bolt snaps, in metres. The pull rises evenly to Bolt Strength over this distance.", params: "0.25 2", category: "Barricade")]
 	protected float m_fBoltStretch;
 
+	[Attribute("10", UIWidgets.EditBox, "Seconds to allow natural settling before checking whether the supported barricade can sleep.", params: "1 300", category: "Barricade")]
+	protected float m_fSettleTimeout;
+
 	// Lower values slow the boards more as the spring closes them; this closes at about 2 mph at the default squeeze.
 	protected static const float SPRING_DAMPING = 0.0000064;
 	// Metres the boards may close from where they are placed.
@@ -23,6 +26,9 @@ class MS_TireBarricadeComponent : ScriptComponent
 	protected static const int AXIS_UP = 1;
 	protected static const int AXIS_ACROSS = 2;
 	protected static const int SUPPORT_CHECK_MS = 100;
+	protected static const int QUIET_WINDOW_MS = 2000;
+	protected static const float QUIET_LINEAR_SPEED = 0.15; // m/s
+	protected static const float QUIET_ANGULAR_SPEED = 0.35; // rad/s
 
 	protected ref array<IEntity> m_aBoards = {};
 	protected ref array<MS_LooseTirePileComponent> m_aStacks = {};
@@ -30,6 +36,7 @@ class MS_TireBarricadeComponent : ScriptComponent
 	protected ref array<PhysicsJoint> m_aBolts = {};
 	protected bool m_bTornDown;
 	protected bool m_bAssembled;
+	protected float m_fCheckSleepAt, m_fQuietSince;
 	protected vector m_aPlaced[4];
 
 	override void OnPostInit(IEntity owner)
@@ -210,7 +217,7 @@ class MS_TireBarricadeComponent : ScriptComponent
 		return m_aBoards.Count() == 2 && m_aBoards[0] && m_aBoards[0].GetPhysics() && m_aBoards[1] && m_aBoards[1].GetPhysics();
 	}
 
-	protected bool StacksHaveSupport()
+	protected bool StacksHaveSupport(array<IEntity> settleParts = null)
 	{
 		if (!BoardsHavePhysics() || m_aStacks.IsEmpty())
 			return false;
@@ -219,7 +226,7 @@ class MS_TireBarricadeComponent : ScriptComponent
 		m_aBoards[1].GetWorldTransform(back);
 		foreach (MS_LooseTirePileComponent pile : m_aStacks)
 		{
-			if (!pile || !pile.SupportsBoards(this, front, back))
+			if (!pile || !pile.SupportsBoards(this, front, back, settleParts))
 				return false;
 		}
 		return true;
@@ -227,10 +234,64 @@ class MS_TireBarricadeComponent : ScriptComponent
 
 	protected void CheckStacks()
 	{
-		if (!StacksHaveSupport())
+		float now = GetOwner().GetWorld().GetWorldTime();
+		array<IEntity> settleParts;
+		if (m_fCheckSleepAt > 0 && now >= m_fCheckSleepAt)
+		{
+			settleParts = {};
+			settleParts.Copy(m_aBoards);
+		}
+		if (!StacksHaveSupport(settleParts))
+		{
 			Release();
-		else if (HasAwakePart())
-			GetGame().GetCallqueue().CallLater(CheckStacks, SUPPORT_CHECK_MS);
+			return;
+		}
+		if (!HasAwakePart())
+		{
+			m_fCheckSleepAt = 0;
+			m_fQuietSince = 0;
+			return;
+		}
+		if (m_fCheckSleepAt == 0)
+			m_fCheckSleepAt = now + m_fSettleTimeout * 1000;
+		if (settleParts)
+			SettleIfQuiet(settleParts, now);
+		// A neighbouring body can wake the assembly in the first physics step after forced sleep.
+		GetGame().GetCallqueue().CallLater(CheckStacks, SUPPORT_CHECK_MS);
+	}
+
+	protected void SettleIfQuiet(array<IEntity> parts, float now)
+	{
+		bool quiet = true;
+		foreach (IEntity part : parts)
+		{
+			Physics body = part.GetPhysics();
+			// Let contacting barricades settle together through the native solver.
+			if (m_fQuietSince == 0)
+				body.SetSleepingTreshold(0.4, 1.0);
+			if (body.IsActive() && (body.GetVelocity().LengthSq() > QUIET_LINEAR_SPEED * QUIET_LINEAR_SPEED
+				|| body.GetAngularVelocity().LengthSq() > QUIET_ANGULAR_SPEED * QUIET_ANGULAR_SPEED))
+				quiet = false;
+		}
+		if (!quiet)
+		{
+			m_fQuietSince = 0;
+			m_fCheckSleepAt = now + m_fSettleTimeout * 1000;
+			return;
+		}
+		if (m_fQuietSince == 0)
+			m_fQuietSince = now;
+		if (now - m_fQuietSince < QUIET_WINDOW_MS)
+			return;
+
+		m_fQuietSince = 0;
+		m_fCheckSleepAt = now + m_fSettleTimeout * 1000;
+		foreach (IEntity part : parts)
+		{
+			Physics body = part.GetPhysics();
+			if (body.IsActive())
+				body.SetActive(ActiveState.INACTIVE);
+		}
 	}
 
 	//! Called while the broken board still exists: a spring left on a deleted board throws the other board out of the world.
