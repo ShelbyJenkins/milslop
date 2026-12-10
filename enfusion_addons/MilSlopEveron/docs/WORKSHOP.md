@@ -32,11 +32,16 @@ THE ARMED CESSNA
 
 CREDITS
 - The pickup physics fixes adapt 4x4 Pickup Truck by ONYX56 under the Arma Public License.
+  https://reforger.armaplatform.com/workshop/6A34F66293DB1483
 - The T-Rex enlarges the model from Dinosaurs by Driftusy.
+  https://reforger.armaplatform.com/workshop/68B552EB2A821575
 These adaptations use the Arma Public License.
 
 REQUIREMENTS
 Arma Reforger, Mil Slop Core, Mil Slop Content, CBM: HMAS Adelaide, CBM: '79 Catalina, Montique, Baiae Bridge, Shootin' Seats, "Lift, Boost, Race", Kozan GT 3000 Touge, Jumping Duckmobile, Armed Cessna, Cessna 172, Mozzie, Modest AI Radio, 4x4 Pickup Truck, Suburban1989, The Duckmobile MANW_2025, When pigs fly, Planet Arma Watchtower, Sample Mod - New Weapon, DC_FN Five-seveN, Desert Eagle .44 Magnum, Kozan GT 3000, Dinosaurs and Bacon Zombies.
+
+LICENSE
+Arma Public License https://www.bohemia.net/community/licenses/arma-public-license
 ```
 
 ## Tags
