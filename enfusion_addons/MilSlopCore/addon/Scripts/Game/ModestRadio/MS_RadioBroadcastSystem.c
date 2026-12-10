@@ -28,10 +28,11 @@ modded class MOD_RadioBroadcastSystem
 		{
 			radio.FillBroadcastMusicList(m_aMusicGenre, m_aMusicTrack, m_aMusicDur);
 			radio.FillBroadcastDjList(m_aDjGenre, m_aDjTrack, m_aDjDur);
-			// Drops the Joke of the day clips, named in Modest AI Radio's DJ.conf.
+			// Drops the Joke of the day clips and the station jingle, named in Modest AI Radio's DJ.conf.
 			for (int i = m_aDjDur.Count() - 1; i >= 0; i--)
 			{
-				if (radio.GetGenreTrackName(m_aDjGenre[i], m_aDjTrack[i]).StartsWith("Jokeoftheday"))
+				string trackName = radio.GetGenreTrackName(m_aDjGenre[i], m_aDjTrack[i]);
+				if (trackName.StartsWith("Jokeoftheday") || trackName == "ModestAIRadio")
 				{
 					m_aDjGenre.Remove(i);
 					m_aDjTrack.Remove(i);

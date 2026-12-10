@@ -396,9 +396,9 @@ Core requires [Modest AI Radio 1.0.32](https://reforger.armaplatform.com/worksho
 by Modest23, under the Arma Public License. `Scripts/Game/ModestRadio` adapts its
 startup and multiplayer timing: the server's clock places every track, broadcast
 segment and pause, so radios stay in step after streaming in or rejoining. The
-broadcast skips the add-on's Joke of the day clips. Set a radio's **Default
-Genre** to `-2` for the live broadcast, `-1` to start off, or a genre index to
-start that station.
+broadcast skips the add-on's Joke of the day clips and station jingle. Set a
+radio's **Default Genre** to `-2` for the live broadcast, `-1` to start off, or a
+genre index to start that station.
 
 `Prefabs/Vehicles/ModestAssets/ModestPartyRadio.et` adapts the car radio to join
 the live broadcast at 100% volume. Its sound project,
