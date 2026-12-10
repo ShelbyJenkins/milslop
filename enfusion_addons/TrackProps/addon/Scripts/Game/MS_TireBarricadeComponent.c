@@ -407,6 +407,17 @@ class MS_TireBarricadePartComponent : ScriptComponent
 {
 	protected MS_TireBarricadeComponent m_Barricade;
 
+	override void OnPostInit(IEntity owner)
+	{
+		if (!System.IsConsoleApp() && !SCR_Global.IsEditMode(owner))
+			GetGame().GetCallqueue().Call(PaintSurfaceText);
+	}
+
+	protected void PaintSurfaceText()
+	{
+		ST_SurfaceTextComponent.PaintNewReceiver(GetOwner());
+	}
+
 	static MS_TireBarricadePartComponent Find(IEntity part)
 	{
 		return MS_TireBarricadePartComponent.Cast(part.FindComponent(MS_TireBarricadePartComponent));
@@ -439,6 +450,7 @@ class MS_TireBarricadePartComponent : ScriptComponent
 
 	override void OnDelete(IEntity owner)
 	{
+		if (GetGame()) GetGame().GetCallqueue().Remove(PaintSurfaceText);
 		if (m_Barricade)
 			m_Barricade.QueueSupportCheck();
 	}
