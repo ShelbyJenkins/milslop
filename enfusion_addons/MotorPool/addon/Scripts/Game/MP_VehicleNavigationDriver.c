@@ -72,6 +72,10 @@ class MP_VehicleNavigationDriver
 	protected float m_fDirectCountdown;
 	protected float m_fDirectElapsed;
 	protected vector m_vDirectInput;
+	protected ref array<float> m_aForwardRatios;
+	// The car controller can restore its gear between physics steps even with the pilot locked.
+	protected int m_iDirectGear;
+	protected float m_fNextDirectShiftAt;
 	// A direct move that advances less than STUCK_METRES along its course in STUCK_SECONDS
 	// stops, tries again, stops, reverses straight and tries once more; then its driver leaves.
 	protected static const float STUCK_SECONDS = 15;
@@ -199,6 +203,11 @@ class MP_VehicleNavigationDriver
 		if (!InitializeVehicle() || !m_Path || points.Count() < 2) return false;
 		bool redirect = m_bDriving && m_bDirectMove && pilot == m_Pilot && group == m_Group;
 		if (m_bDriving && !redirect) Stop();
+		if (!redirect)
+		{
+			m_iDirectGear = m_Simulation.GetGear();
+			m_fNextDirectShiftAt = 0;
+		}
 		m_bDirectMove = true;
 		m_bDirectStopAtEnd = stopAtEnd;
 		m_fDirectSpeedKmh = speedKmh;
@@ -757,6 +766,7 @@ class MP_VehicleNavigationDriver
 				throttle = m_fDirectThrottle;
 				brake = 0;
 			}
+			ShiftDirectGear(throttle);
 		}
 		else if (m_bFullThrottle)
 		{
@@ -881,17 +891,49 @@ class MP_VehicleNavigationDriver
 		input.SetVehicleBrake(brake);
 	}
 
-	// Drives like a player with an automatic gearbox: throttle, brake and steering, with drive or
-	// reverse selected when the direction changes; the vehicle shifts its own gears. A paused AI
-	// pilot's controls never reach the vehicle's controller, so the commands go to the simulation,
-	// and the clutch stays engaged because the controller's launch clutch never sees the throttle.
+	protected void ShiftDirectGear(float throttle)
+	{
+		float now = GetVehicle().GetWorld().GetWorldTime();
+		if (now < m_fNextDirectShiftAt || !m_Simulation.EngineIsOn() || GroundedWheels() < 2) return;
+		int count = m_Simulation.GearboxForwardGearsCount();
+		int index = m_iDirectGear - (m_Simulation.GearboxGearsCount() - count);
+		if (count < 2 || index < 0 || index >= count) return;
+
+		if (!m_aForwardRatios)
+		{
+			m_aForwardRatios = {};
+			BaseContainer source = m_Simulation.GetComponentSource(GetVehicle());
+			if (source) source = source.GetObject("Simulation");
+			if (source) source = source.GetObject("Gearbox");
+			if (source) source.Get("Forward", m_aForwardRatios);
+		}
+		float rpm = m_Simulation.EngineGetRPM();
+		float shaftRpm = Math.AbsFloat(m_Simulation.EngineGetRPMFeedback());
+		float upshiftRpm = m_Simulation.EngineGetRPMPeakPower();
+		if (throttle > 0 && index + 1 < count && Math.Min(rpm, shaftRpm) >= upshiftRpm)
+			m_iDirectGear++;
+		else if (index > 0 && m_aForwardRatios.Count() == count && m_aForwardRatios[index] > 0
+			&& Math.Max(rpm, shaftRpm) < m_Simulation.EngineGetRPMPeakTorque()
+			&& shaftRpm * m_aForwardRatios[index - 1] < upshiftRpm * m_aForwardRatios[index])
+			m_iDirectGear--;
+		else return;
+
+		// Let the drivetrain settle before using RPM from the new gear.
+		m_fNextDirectShiftAt = now + 500;
+	}
+
+	// A paused pilot's inputs do not reach the controller, including its launch clutch.
 	protected void ApplyInput(float throttle, float steering, float brake)
 	{
 		if (m_bDirectMove) m_vDirectInput = Vector(throttle, steering, brake);
 		int neutral = m_Simulation.GearboxGearsCount() - m_Simulation.GearboxForwardGearsCount() - 1;
 		int gear = m_Simulation.GetGear();
-		if (throttle > 0 && gear <= neutral) m_Simulation.SetGear(neutral + 1);
-		if (throttle < 0 && gear >= neutral) m_Simulation.SetGear(neutral - 1);
+		int selected = gear;
+		if (m_bDirectMove) selected = m_iDirectGear;
+		if (throttle > 0 && selected <= neutral) selected = neutral + 1;
+		if (throttle < 0 && selected >= neutral) selected = neutral - 1;
+		if (m_bDirectMove) m_iDirectGear = selected;
+		if (gear != selected) m_Simulation.SetGear(selected);
 		m_Simulation.SetThrottle(Math.AbsFloat(throttle));
 		m_Simulation.SetClutch(1);
 		m_Simulation.SetSteering(steering);
