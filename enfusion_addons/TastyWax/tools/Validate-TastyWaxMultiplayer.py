@@ -123,10 +123,11 @@ def main():
                      if "TW_MP" in line or any(label in line for label in RUNTIME_LABELS)]
             for line in lines[printed:]:
                 print(line, flush=True)
+                # Without distinct names the server drops the second local client as a duplicate identity.
                 if "event=ready" in line and "client" not in peers:
-                    launch("client", game, client)
+                    launch("client", game, client + ["-userName", "TWClient"])
                 if "event=late_join_window" in line and "late-client" not in peers:
-                    launch("late-client", game, client)
+                    launch("late-client", game, client + ["-userName", "TWLateClient"])
             printed = len(lines)
             complete = all(name in peers and re.search(r"TW_MP peer=\w+ (?:player=\d+ )?event=done checks=\d+ failed=\d+",
                            console_log(peers[name][1])) for name in ("server", "client", "late-client"))
