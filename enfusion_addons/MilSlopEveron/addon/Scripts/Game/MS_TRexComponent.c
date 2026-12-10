@@ -592,17 +592,15 @@ class MS_TRexComponent : SCR_MeleeComponent
 		return destination;
 	}
 
-	ChimeraCharacter SelectRaceTarget(ChimeraCharacter racer, float chaseDistance)
+	ChimeraCharacter SelectRaceTarget(ChimeraCharacter racer)
 	{
 		m_RaceTarget = racer;
-		if (chaseDistance <= 0)
-			return racer;
+		if (!racer)
+			return null;
 
 		vector origin = GetOwner().GetOrigin();
-		float nearest = chaseDistance * chaseDistance;
-		if (racer)
-			nearest = Math.Min(nearest, vector.DistanceSqXZ(origin, MP_VehicleCrew.GetCharacterPosition(racer)));
-		QueryNearby(origin, chaseDistance);
+		float nearest = vector.DistanceSqXZ(origin, MP_VehicleCrew.GetCharacterPosition(racer));
+		QueryNearby(origin, Math.Sqrt(nearest));
 		foreach (ChimeraCharacter character : m_aNearby)
 		{
 			MS_PartyBoatGuestComponent guest = MS_PartyBoatGuestComponent.Cast(character.FindComponent(MS_PartyBoatGuestComponent));
@@ -770,7 +768,7 @@ modded class MS_RacePursuit
 	override protected IEntity SelectTarget(IEntity racer)
 	{
 		if (m_TRex)
-			return m_TRex.SelectRaceTarget(ChimeraCharacter.Cast(racer), m_fDirectChaseDistance);
+			return m_TRex.SelectRaceTarget(ChimeraCharacter.Cast(racer));
 		return super.SelectTarget(racer);
 	}
 
