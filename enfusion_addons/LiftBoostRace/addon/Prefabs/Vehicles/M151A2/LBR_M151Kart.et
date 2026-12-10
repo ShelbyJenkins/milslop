@@ -190,7 +190,7 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
       }
       Wheel Wheel "{4D8B26DFFE211745}" {
        Parent "Diff_02"
-       Radius 0.35
+       Radius 0.334
       }
       Tyre Tyre "{4D8B26DFFD85E58F}" {
        LongitudinalFriction 4.5
