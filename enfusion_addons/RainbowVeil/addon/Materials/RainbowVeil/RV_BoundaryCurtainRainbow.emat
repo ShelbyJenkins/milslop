@@ -1,8 +1,9 @@
 MatPBRBasic {
- Color 1 1 1 1
+ Color 0.46 0.46 0.46 1
  ApplyAlbedoToEmissive 1
- Cull none
+ Sort translucent
  CastShadow 0
+ ReceiveShadow 0
  SpecularIBL 0 0 0 1
  SpecularMul 0
  RoughnessScale 1
