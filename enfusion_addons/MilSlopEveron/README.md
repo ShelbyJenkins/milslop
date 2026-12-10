@@ -225,7 +225,9 @@ travel and drag Finish to set the distance. Tune the wall on its own Settings
 child.
 One T-Rex per 18 players spawns at `ThirtyTwoMilesAnHour_Pursuer` when the grid opens.
 Move the marker to set the head start. Its 25 m Look Ahead limits shortcuts on village bends.
-It chases the nearest exposed racer or beach guest, including racers on the grid.
+On the approach to the grid it can divert to a closer beach guest in spawn.
+Once on the course it follows the bends to the racer and can divert to closer
+guests within Direct Chase Distance on the same stretch.
 It ignores anyone under a building roof, and anyone on
 foot whose chest is more than Bite Radius above its jaw, such as on a two-storey roof.
 Set the kart on the start area and survival settings on the matchup and its

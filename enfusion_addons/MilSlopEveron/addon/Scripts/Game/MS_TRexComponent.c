@@ -592,15 +592,17 @@ class MS_TRexComponent : SCR_MeleeComponent
 		return destination;
 	}
 
-	ChimeraCharacter SelectRaceTarget(ChimeraCharacter racer)
+	ChimeraCharacter SelectRaceTarget(ChimeraCharacter racer, MS_RaceTrack track, float progress, float chaseDistance)
 	{
 		m_RaceTarget = racer;
-		if (!racer)
-			return null;
-
 		vector origin = GetOwner().GetOrigin();
-		float nearest = vector.DistanceSqXZ(origin, MP_VehicleCrew.GetCharacterPosition(racer));
-		QueryNearby(origin, Math.Sqrt(nearest));
+		float radius = chaseDistance;
+		if (progress <= 0)
+			radius += vector.DistanceXZ(origin, track.GetStart());
+		if (racer)
+			radius = Math.Min(radius, vector.DistanceXZ(origin, MP_VehicleCrew.GetCharacterPosition(racer)));
+		float nearest = radius * radius;
+		QueryNearby(origin, radius);
 		foreach (ChimeraCharacter character : m_aNearby)
 		{
 			MS_PartyBoatGuestComponent guest = MS_PartyBoatGuestComponent.Cast(character.FindComponent(MS_PartyBoatGuestComponent));
@@ -608,11 +610,13 @@ class MS_TRexComponent : SCR_MeleeComponent
 				continue;
 
 			float distance = vector.DistanceSqXZ(origin, character.GetOrigin());
-			if (distance < nearest && !IsOutOfReach(character))
-			{
-				nearest = distance;
-				m_RaceTarget = character;
-			}
+			if (distance >= nearest) continue;
+			float guestProgress = track.Project(character.GetOrigin());
+			if ((progress > 0 || guestProgress > 0) && (distance > chaseDistance * chaseDistance
+				|| Math.AbsFloat(guestProgress - progress) > chaseDistance)) continue;
+			if (IsOutOfReach(character)) continue;
+			nearest = distance;
+			m_RaceTarget = character;
 		}
 		return m_RaceTarget;
 	}
@@ -765,16 +769,16 @@ modded class MS_RacePursuit
 		return !m_TRex || !m_TRex.IsOutOfReach(ChimeraCharacter.Cast(racer));
 	}
 
-	override protected IEntity SelectTarget(IEntity racer)
+	override protected IEntity SelectTarget(IEntity racer, MS_RaceTrack track, float progress)
 	{
 		if (m_TRex)
-			return m_TRex.SelectRaceTarget(ChimeraCharacter.Cast(racer));
-		return super.SelectTarget(racer);
+			return m_TRex.SelectRaceTarget(ChimeraCharacter.Cast(racer), track, progress, m_fDirectChaseDistance);
+		return super.SelectTarget(racer, track, progress);
 	}
 
-	override protected vector GetDestination(MS_RaceTrack track, MS_Racer selected, float nearest)
+	override protected vector GetDestination(MS_RaceTrack track, MS_Racer selected)
 	{
-		vector destination = super.GetDestination(track, selected, nearest);
+		vector destination = super.GetDestination(track, selected);
 		if (m_TRex)
 			return m_TRex.Ashore(destination);
 		return destination;

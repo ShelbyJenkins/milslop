@@ -53,7 +53,7 @@ class MS_RacePursuit : MS_BotActor
 			nearest = distance;
 			selected = racer;
 		}
-		vector destination = GetDestination(track, selected, nearest);
+		vector destination = GetDestination(track, selected);
 		m_Waypoint.SetOrigin(destination);
 		// Completed native orders leave the group queue; reuse the same owned marker.
 		if (m_Group.GetCurrentWaypoint() != m_Waypoint) m_Group.AddWaypointToGroup(m_Waypoint);
@@ -82,25 +82,25 @@ class MS_RacePursuit : MS_BotActor
 	}
 
 	protected bool CanChaseRacer(IEntity racer) { return true; }
-	protected IEntity SelectTarget(IEntity racer) { return racer; }
+	protected IEntity SelectTarget(IEntity racer, MS_RaceTrack track, float progress) { return racer; }
 
-	protected vector GetDestination(MS_RaceTrack track, MS_Racer selected, float nearest)
+	protected vector GetDestination(MS_RaceTrack track, MS_Racer selected)
 	{
 		IEntity racer;
 		if (selected) racer = selected.m_Driver;
-		IEntity target = SelectTarget(racer);
-		vector destination;
-		if (target)
-		{
-			destination = MP_VehicleCrew.GetCharacterPosition(target);
-			if (target != racer || nearest <= m_fDirectChaseDistance * m_fDirectChaseDistance) return destination;
-			MP_VehicleSpawnAreaEntity grid = MP_VehicleSpawnAreaEntity.Cast(selected.m_SourcePad);
-			if (grid && grid.OutlineContains(destination)) return destination;
-		}
 		float progress = track.Project(m_Actor.GetOrigin());
+		IEntity target = SelectTarget(racer, track, progress);
+		vector destination;
 		float step = m_fLookAhead;
 		if (target)
 		{
+			destination = MP_VehicleCrew.GetCharacterPosition(target);
+			if (target != racer) return destination;
+			if (progress <= 0)
+			{
+				MP_VehicleSpawnAreaEntity grid = MP_VehicleSpawnAreaEntity.Cast(selected.m_SourcePad);
+				if (grid && grid.OutlineContains(destination)) return destination;
+			}
 			float gap = selected.m_fTrackDistance - progress;
 			if (Math.AbsFloat(gap) <= m_fDirectChaseDistance) return destination;
 			step = Math.Clamp(gap, -m_fLookAhead, m_fLookAhead);

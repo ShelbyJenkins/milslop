@@ -53,7 +53,7 @@ class MS_RacePursuerModifierComponent : MS_RaceModifierComponent
 	ResourceName m_rPrefab;
 	[Attribute("100", UIWidgets.EditBox, "Maximum course distance in metres to the pursuer's next move destination. Smaller values follow bends more closely; larger values let native navigation take longer shortcuts. This is not an aggro range.", "1 inf 1", category: "Pursuer")]
 	float m_fLookAhead;
-	[Attribute("20", UIWidgets.EditBox, "Chase the racer directly within this distance in metres, measured across the ground or along the course. Racers inside their spawn area are chased directly at any distance.", "0 inf 1", category: "Pursuer")]
+	[Attribute("20", UIWidgets.EditBox, "Chase the racer directly within this many metres along the course. Before reaching the course, the pursuer can chase racers anywhere on their starting grid.", "0 inf 1", category: "Pursuer")]
 	float m_fDirectChaseDistance;
 	[Attribute("0", UIWidgets.EditBox, "One pursuer spawns for every started group of this many players racing at grid release, side by side across the marker. Zero spawns one pursuer.", "0 inf 1", category: "Pursuer")]
 	int m_iPlayersPerPursuer;
