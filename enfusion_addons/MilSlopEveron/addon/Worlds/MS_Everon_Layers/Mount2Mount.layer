@@ -2,7 +2,7 @@ MS_ArenaEntityClosed Mount2Mount {
  components {
   MS_ArenaAutoContentComponent "{D51F6E8059B74E6E}" {
    m_bEnabled 1
-   m_rSnapshot "{FEDBAC92124A1016}Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount/Mount2Mount_Content.7F1924F0E0A55CF0.et"
+   m_rSnapshot "{1DA62C4261F63DC7}Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount/Mount2Mount_Content.7765EA33D8F22233.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -805,7 +805,7 @@ MS_ArenaEntityClosed Mount2Mount {
         m_sText "2"
        }
       }
-      coords 487.794 5.438 -1554.499
+      coords 478.736 4.705 -1555.405
       angles -49.17 -0.359 4.13
       scale 2.917
       {
@@ -816,6 +816,7 @@ MS_ArenaEntityClosed Mount2Mount {
           m_fProjectionDepth 2
          }
         }
+        coords 0 0.42 0
        }
        GenericEntity {
         ID "0B0160C4496D8277"
@@ -824,7 +825,7 @@ MS_ArenaEntityClosed Mount2Mount {
           m_fProjectionDepth 1
          }
         }
-        coords -7.551 5.553 5.164
+        coords -2.724 0.205 0.26
         angles -0.154 8.837 10.251
        }
        GenericEntity {
@@ -835,6 +836,8 @@ MS_ArenaEntityClosed Mount2Mount {
           m_fWidth 12
          }
         }
+        coords -0.433 3.112 0
+        angles 0 0 9.05
        }
        GenericEntity {
         ID "88C943ADE91887B0"
@@ -844,6 +847,8 @@ MS_ArenaEntityClosed Mount2Mount {
           m_fWidth 12
          }
         }
+        coords -0.433 3.112 0
+        angles 0 0 9.05
        }
       }
      }
@@ -3331,7 +3336,7 @@ MS_ArenaEntityClosed Mount2Mount {
       {
        GenericEntity {
         ID "0AAB6447EF484A84"
-        coords 0.002 -0 -0.002
+        coords 0.002 0 -0.002
        }
        GenericEntity {
         ID "B284592931FF45CE"
@@ -3381,7 +3386,7 @@ MS_ArenaEntityClosed Mount2Mount {
       {
        GenericEntity {
         ID "0AAB6447EF484A84"
-        coords 0 -0 0
+        coords 0 0 0
        }
        GenericEntity {
         ID "B284592931FF45CE"
@@ -3406,7 +3411,7 @@ MS_ArenaEntityClosed Mount2Mount {
       {
        GenericEntity {
         ID "0AAB6447EF484A84"
-        coords 0 -0 0
+        coords 0 0 0
        }
        GenericEntity {
         ID "B284592931FF45CE"
@@ -3451,7 +3456,7 @@ MS_ArenaEntityClosed Mount2Mount {
       {
        GenericEntity {
         ID "0AAB6447EF484A84"
-        coords 0 -0 0
+        coords 0 0 0
        }
        GenericEntity {
         ID "B284592931FF45CE"
@@ -3476,7 +3481,7 @@ MS_ArenaEntityClosed Mount2Mount {
       {
        GenericEntity {
         ID "0AAB6447EF484A84"
-        coords 0 -0 0
+        coords 0 0 0
        }
        GenericEntity {
         ID "B284592931FF45CE"
@@ -3526,7 +3531,7 @@ MS_ArenaEntityClosed Mount2Mount {
       {
        GenericEntity {
         ID "0AAB6447EF484A84"
-        coords 0 -0 0
+        coords 0 0 0
        }
        GenericEntity {
         ID "B284592931FF45CE"
@@ -3577,14 +3582,58 @@ MS_ArenaEntityClosed Mount2Mount {
    m_sRandomLatestStart "19:00"
    m_bOverrideTimeScale 1
    m_fTimeScale 6
-   m_eWeatherOverride TRANSITIONS
+   m_eWeatherOverride RANDOM_TRANSITIONS
    m_aWeatherTransitions {
     MS_MatchWeatherTransition "{400FDB0067214DAE}" {
      m_rStartingWeatherConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
      m_aPeriods {
       MS_MatchWeatherPeriod "{6ACF51F128524AFA}" {
        m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
-       m_iTransitionSeconds 999
+       m_iTransitionSeconds 602
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B143B0C9C16A401}" {
+     m_rStartingWeatherConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B143B0C8E406625}" {
+       m_iTransitionSeconds 602
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B143B0C8B994506}" {
+     m_rStartingWeatherConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B143B0C87FED1D7}" {
+       m_rConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+       m_iTransitionSeconds 602
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B143B0D7E50A65D}" {
+     m_rStartingWeatherConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B143B0D7D165829}" {
+       m_rConfig "{C802CD24EBFD409C}Configs/Weather/MS_Blizzard.conf"
+       m_iTransitionSeconds 602
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B143B0D776E889A}" {
+     m_rStartingWeatherConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B143B0D705EA34E}" {
+       m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+       m_iTransitionSeconds 602
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{6B143B0D6B6A4A0B}" {
+     m_rStartingWeatherConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B143B0D65C55F72}" {
+       m_rConfig "{8EB4B25522A0E0E5}Configs/Weather/MS_Gale.conf"
+       m_iTransitionSeconds 602
       }
      }
     }
@@ -4229,71 +4278,64 @@ MS_ArenaEntityClosed Mount2Mount {
        coords 0 0 0
        {
         $grp MS_RaceNavigationEntity : "{40E88F3ED7D54CB8}Prefabs/Authoring/MS_RaceNavigation.et" {
-         Mount2Mount_DescentTurnExit {
-          coords 559.113 -258.344 -2018.346
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 16
-         }
          Mount2Mount_CliffExit {
           coords 474.767 9.287 -1546.802
           m_eNavigation DIRECT
           m_fDirectSpeedKmh 30
          }
          Mount2Mount_BridgeExit {
-          coords 566.908 -297.044 -2474.512
+          coords 566.214 -312.032 -2475.203
           angles -0.292 42.856 0.036
           m_eNavigation DIRECT
-          m_eDirectControl SPEED
           m_fDirectSpeedKmh 44
          }
          Mount2Mount_BendApproach {
           coords -195.529 -108.511 -2618.227
           m_eNavigation DIRECT
-          m_eDirectControl SPEED
           m_fDirectSpeedKmh 8
+          m_fDirectThrottlePercent 36.1
          }
          Mount2Mount_BendExit {
           coords -250.281 -97.639 -2604.15
           m_eNavigation DIRECT
-          m_eDirectControl SPEED
           m_fDirectSpeedKmh 8
+          m_fDirectThrottlePercent 51.7
          }
          Mount2Mount_RidgeExit {
           coords -465.516 -73.727 -2498.282
           m_eNavigation DIRECT
-          m_eDirectControl SPEED
           m_fDirectSpeedKmh 20
+          m_fDirectThrottlePercent 74
          }
          Mount2Mount_ClimbEntry {
           coords -518.774 -64.528 -2438.498
           m_eNavigation DIRECT
-          m_eDirectControl SPEED
           m_fDirectSpeedKmh 20
+          m_fDirectThrottlePercent 58.9
          }
          Mount2Mount_ClimbTurn {
           coords -560.267 -61.469 -2427.01
           m_eNavigation DIRECT
-          m_eDirectControl SPEED
           m_fDirectSpeedKmh 12
+          m_fDirectThrottlePercent 40
          }
          Mount2Mount_ClimbPath {
           coords -598.263 -50.413 -2404.397
           m_eNavigation DIRECT
-          m_eDirectControl SPEED
           m_fDirectSpeedKmh 15
+          m_fDirectThrottlePercent 27
          }
          Mount2Mount_ClimbBend {
           coords -608.59 -45.052 -2360.833
           m_eNavigation DIRECT
-          m_eDirectControl SPEED
           m_fDirectSpeedKmh 15
+          m_fDirectThrottlePercent 23.9
          }
          Mount2Mount_CastleTurn {
           coords -717.06 -20.911 -2270.733
           m_eNavigation DIRECT
-          m_eDirectControl SPEED
           m_fDirectSpeedKmh 30
+          m_fDirectThrottlePercent 42.7
          }
          Mount2Mount_CastleHairpin {
           coords -724.428 -13.817 -2253.79
@@ -4304,15 +4346,15 @@ MS_ArenaEntityClosed Mount2Mount {
          Mount2Mount_SummitTurn {
           coords -704.943 5.25 -2176.93
           m_eNavigation DIRECT
-          m_eDirectControl SPEED
           m_fDirectSpeedKmh 30
+          m_fDirectThrottlePercent 47.1
          }
          {
           coords 300.529 -293.558 -2323.84
           angles 0 -21.334 0
           m_eNavigation DIRECT
-          m_eDirectControl SPEED
           m_fDirectSpeedKmh 20
+          m_fDirectThrottlePercent 83.4
          }
          {
           coords -12.882 -263.461 -1977.006
@@ -4323,7 +4365,7 @@ MS_ArenaEntityClosed Mount2Mount {
           coords 508.093 -294.286 -2538.129
           angles -0.292 42.856 0.036
           m_eNavigation DIRECT
-          m_fDirectThrottlePercent 1
+          m_fDirectThrottlePercent 55
          }
          {
           coords -105.285 -255.393 -1919.447
@@ -4336,7 +4378,7 @@ MS_ArenaEntityClosed Mount2Mount {
           angles 0 23.236 0
           m_eNavigation DIRECT
           m_fOverlap 13.7
-          m_fDirectThrottlePercent 74.7
+          m_fDirectThrottlePercent 82.8
          }
          {
           coords 160.267 -281.801 -2184.571
@@ -4347,8 +4389,8 @@ MS_ArenaEntityClosed Mount2Mount {
           coords 685.893 -297.537 -2328.121
           angles 0 -44.807 0
           m_eNavigation DIRECT
-          m_eDirectControl SPEED
           m_fDirectSpeedKmh 27
+          m_fDirectThrottlePercent 58.2
          }
          {
           coords 627.895 -297.694 -2287.757
@@ -4388,20 +4430,18 @@ MS_ArenaEntityClosed Mount2Mount {
           coords -980.964 11.628 -1513.422
           angles 0 -36.179 0
           m_eNavigation DIRECT
-          m_eDirectControl SPEED
           m_fDirectSpeedKmh 30
          }
          Mount2Mount_DirectFinish {
           coords -1438.011 61.085 -994.846
           m_eNavigation DIRECT
           m_eDirectControl SPEED
-          m_fDirectSpeedKmh 25
+          m_fDirectSpeedKmh 33.3
          }
          {
           coords 42.228 -39.161 -390.335
           angles 0 45.976 0
           m_eNavigation DIRECT
-          m_eDirectControl SPEED
           m_fDirectSpeedKmh 35
          }
         }

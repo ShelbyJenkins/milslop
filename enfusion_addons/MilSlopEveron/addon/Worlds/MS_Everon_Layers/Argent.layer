@@ -811,6 +811,7 @@ MS_ArenaEntityClosed Argent {
    m_iWarmupAreaId 1
    m_eTimeOverride RANDOM_TIME
    m_sRandomEarliestStart "05:00"
+   m_sRandomLatestStart "19:00"
    m_iTimeMonth 8
    m_iTimeDay 14
    m_bOverrideTimeScale 1

@@ -1675,6 +1675,29 @@ MS_ArenaEntityClosed SkauPoint {
    m_sRandomEarliestStart "05:45"
    m_iTimeMonth 8
    m_iTimeDay 14
+   m_eWeatherOverride RANDOM_STATE
+   m_aWeatherCandidates {
+    MS_MatchWeatherCandidate "{6B143B0C53FC0F88}" {
+    }
+    MS_MatchWeatherCandidate "{6B143B0C511EF88D}" {
+     m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+    }
+    MS_MatchWeatherCandidate "{6B143B0C4BE7134A}" {
+     m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+    }
+    MS_MatchWeatherCandidate "{6B143B0C47FD47AD}" {
+     m_rConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+    }
+    MS_MatchWeatherCandidate "{6B143B0C40B1860E}" {
+     m_rConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+    }
+    MS_MatchWeatherCandidate "{6B143B0C3BA15C3B}" {
+     m_rConfig "{5CB5FE49BDFE1C49}Configs/Weather/MS_OvercastWithLightRainAndFog.conf"
+    }
+    MS_MatchWeatherCandidate "{6B143B0C364D2A49}" {
+     m_rConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+    }
+   }
    m_iWeatherWindDirection 120
    m_Sea MS_MatchSeaSpec "{0F0E9E344867429D}" {
     m_eBehavior Inherit

@@ -41,46 +41,56 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
   }
   LBR_BoostComponent "{806DA138E7ABC468}" {
    m_fRechargeTime 5.55
-   m_fAcceleration 25
-   m_fEngineTorqueMultiplier 5
+   m_fAcceleration 15
+   m_fEngineTorqueMultiplier 6
    m_fBoostRpmMultiplier 1.067
    m_aBoostWheels {
     "Wheel_L02" "Wheel_R02"
    }
    m_bRequireWheelContact 1
    m_bAirborneBoostAndTwist 0
-   m_fPartialChargeStartTime 0
-   m_TwistBoostCurve CurveCubicSplineFloat "{6B0F49737BD88496}" {
+   m_fPartialChargeStartTime 0.25
+   m_TwistBoostCurve CurveCubicSplineFloat {
     SplineType Custom
     EndCondition Flat
     Knots {
-     0 0.42
+     0 0.80391 1
     }
+    ParamMin 0
+    ParamMax 1
+    ValueMin 0
+    ValueMax 1
+    UnrestrictedFlags 0
     Values {
-     1 0
+     1 0.50001 0.2524
     }
     LeftTangents {
-     0 0
+     0 -1.98757 0
     }
     RightTangents {
-     0 0
+     0 -0.04794 0
     }
    }
    m_fForwardPitch 90
-   m_SteeringTwistDampingCurve CurveCubicSplineFloat {
+   m_SteeringTwistDampingCurve CurveCubicSplineFloat "{6B14758C78592457}" {
     SplineType Custom
     EndCondition OpenFlat
     Knots {
      0 1
     }
+    ParamMin 0
+    ParamMax 1
+    ValueMin 0
+    ValueMax 1
+    UnrestrictedFlags 0
     Values {
      0 1
     }
     LeftTangents {
-     3 0
+     0 0
     }
     RightTangents {
-     3 0
+     5.96574 0
     }
    }
   }
@@ -183,7 +193,7 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
      Axle "{4D8B26DF8CF2F3D8}" {
       TorqueShare 1
       Suspension Suspension "{4D8B26DFF8859A7B}" {
-       SpringRate 72
+       SpringRate 99
        CompressionDamper 3000
        RelaxationDamper 4000
        MaxTravelDown 0.04
@@ -216,7 +226,7 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
      }
     }
     SCR_CarControllerComponent "{20FB66C5BC92275B}" {
-     MaxSteeringSpeed 122
+     MaxSteeringSpeed 180
      ReverseCurve {
       0 1 5300 1
      }
