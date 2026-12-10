@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/TrackProps", description: "Joins two duckboards around the tire stacks. Both boards release when a stack empties, a board breaks, or the settle timeout expires.")]
+[ComponentEditorProps(category: "GameScripted/TrackProps", description: "Joins two duckboards around the tire stacks. Both boards release when a stack empties or a board breaks.")]
 class MS_TireBarricadeComponentClass : ScriptComponentClass {}
 
 class MS_TireBarricadeComponent : ScriptComponent
@@ -15,9 +15,6 @@ class MS_TireBarricadeComponent : ScriptComponent
 	// Bolt Strength over Bolt Stretch past about 1000000 N per metre makes the spring throw the barricade.
 	[Attribute("0.25", UIWidgets.EditBox, "How far each board can be lifted off its bolt before the bolt snaps, in metres. The pull rises evenly to Bolt Strength over this distance.", params: "0.25 2", category: "Barricade")]
 	protected float m_fBoltStretch;
-
-	[Attribute("10", UIWidgets.EditBox, "Seconds the barricade may keep moving after it is disturbed before the spring between its boards and their bolts are removed, so each part can come to rest.", params: "1 300", category: "Barricade")]
-	protected float m_fSettleTimeout;
 
 	// Lower values slow the boards more as the spring closes them; this closes at about 2 mph at the default squeeze.
 	protected static const float SPRING_DAMPING = 0.0000064;
@@ -164,8 +161,6 @@ class MS_TireBarricadeComponent : ScriptComponent
 				return false;
 			m_aBolts.Insert(bolt);
 			part.Watch(this);
-			if (board.GetPhysics().IsActive())
-				OnBoardMoving(true);
 		}
 		if (HasAwakePart())
 			QueueSupportCheck(SUPPORT_CHECK_MS);
@@ -245,19 +240,6 @@ class MS_TireBarricadeComponent : ScriptComponent
 			Release();
 	}
 
-	//! The sprung boards wake and sleep together, so either board reports for both.
-	void OnBoardMoving(bool moving)
-	{
-		if (!m_Spring)
-			return;
-
-		ScriptCallQueue queue = GetGame().GetCallqueue();
-		if (!moving)
-			queue.Remove(Release);
-		else if (queue.GetRemainingTime(Release) < 0)
-			queue.CallLater(Release, m_fSettleTimeout * 1000);
-	}
-
 	protected void Release()
 	{
 		foreach (MS_LooseTirePileComponent pile : m_aStacks)
@@ -287,11 +269,7 @@ class MS_TireBarricadeComponent : ScriptComponent
 		m_aBolts.Clear();
 		m_aStacks.Clear();
 		if (GetGame())
-		{
-			ScriptCallQueue queue = GetGame().GetCallqueue();
-			queue.Remove(CheckStacks);
-			queue.Remove(Release);
-		}
+			GetGame().GetCallqueue().Remove(CheckStacks);
 	}
 
 	// A spring from the bottom of the board straight down to the world pulls it back to where it stood; sliding and
@@ -448,13 +426,6 @@ class MS_TireBarricadeBoardComponentClass : MS_TireBarricadePartComponentClass {
 
 class MS_TireBarricadeBoardComponent : MS_TireBarricadePartComponent
 {
-	override void EOnPhysicsActive(IEntity owner, bool activeState)
-	{
-		super.EOnPhysicsActive(owner, activeState);
-		if (m_Barricade)
-			m_Barricade.OnBoardMoving(activeState);
-	}
-
 	override void OnDelete(IEntity owner)
 	{
 		if (m_Barricade)
