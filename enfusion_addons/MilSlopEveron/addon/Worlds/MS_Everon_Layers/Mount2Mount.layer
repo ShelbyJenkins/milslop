@@ -2,7 +2,7 @@ MS_ArenaEntityClosed Mount2Mount {
  components {
   MS_ArenaAutoContentComponent "{D51F6E8059B74E6E}" {
    m_bEnabled 1
-   m_rSnapshot "{251F7FF12710FA6D}Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount/Mount2Mount_Content.0ED2E9BB2D6CA1BB.et"
+   m_rSnapshot "{FEDBAC92124A1016}Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount/Mount2Mount_Content.7F1924F0E0A55CF0.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -2636,6 +2636,46 @@ MS_ArenaEntityClosed Mount2Mount {
      {
       coords 498.113 -190.169 -1849.346
       angles 25.747 -1.727 -3.971
+     }
+     {
+      coords 448.113 -176.294 -1822.346
+      angles 27.743 -2.826 -6.054
+     }
+     {
+      coords 438.113 -171.044 -1809.346
+      angles 30.52 -2.64 -5.187
+     }
+     {
+      coords 461.113 -172.528 -1819.346
+      angles 28.612 -1.465 -3.057
+     }
+     {
+      coords 435.113 -177.466 -1822.346
+      angles 24.641 -3.698 -8.813
+     }
+     {
+      coords 431.113 -211.2 -1888.346
+      angles 20.38 -1.996 -5.715
+     }
+     {
+      coords 444.113 -213.638 -1901.346
+      angles 21.777 2.862 7.676
+     }
+     {
+      coords 422.113 -208.528 -1880.346
+      angles 25.548 -2.997 -6.921
+     }
+     {
+      coords 433.113 -215.388 -1899.346
+      angles 22.341 -3.682 -9.608
+     }
+     {
+      coords 463.113 -206.653 -1889.346
+      angles 21.854 -2.514 -6.727
+     }
+     {
+      coords 471.113 -203.45 -1882.346
+      angles 17.205 1.663 5.608
      }
     }
     $grp GenericEntity : "{BA16FAC58B2C1D6E}Prefabs/Gravity/LLG_LowGravitySphere_Current.et" {
