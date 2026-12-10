@@ -12,6 +12,45 @@ class ST_SurfaceTextMeshBuffers
 	ref array<string> m_Materials;
 }
 
+class ST_SurfaceTextReceiver
+{
+	IEntity m_Entity;
+	VObject m_Object;
+	vector m_Min, m_Max;
+	ref array<Decal> m_Decals = {};
+	int m_SprayCount;
+
+	bool UpdateBounds(IEntity label)
+	{
+		vector mins, maxs, transform[4];
+		m_Entity.GetWorldBounds(mins, maxs);
+		label.GetWorldTransform(transform);
+		vector center = label.CoordToLocal((mins + maxs) * 0.5);
+		vector half = (maxs - mins) * 0.5;
+		vector extent;
+		for (int axis = 0; axis < 3; axis++)
+		{
+			vector basis = transform[axis];
+			vector absolute = Vector(Math.AbsFloat(basis[0]), Math.AbsFloat(basis[1]), Math.AbsFloat(basis[2]));
+			extent[axis] = vector.Dot(half, absolute) / basis.LengthSq();
+		}
+		mins = center - extent;
+		maxs = center + extent;
+		if (mins == m_Min && maxs == m_Max) return false;
+		m_Min = mins;
+		m_Max = maxs;
+		return true;
+	}
+
+	void Clear(World world)
+	{
+		foreach (Decal decal : m_Decals)
+			if (decal) world.RemoveDecal(decal);
+		m_Decals.Clear();
+		m_SprayCount = 0;
+	}
+}
+
 [ComponentEditorProps(category: "GameScripted/Surface Text", description: "Editable text on a flat plane or projected onto nearby geometry. Faces local -Z; projects into local +Z.")]
 class ST_SurfaceTextComponentClass : ScriptComponentClass {}
 
@@ -64,11 +103,9 @@ class ST_SurfaceTextComponent : ScriptComponent
 	float m_fOversprayOpacity;
 
 	protected ref Resource m_Mesh;
-	protected ref array<Decal> m_Decals = {};
 	protected ref map<string, ref Material> m_ProjectionMaterials = new map<string, ref Material>();
-	protected ref array<IEntity> m_ProjectionTargets = {};
-	protected ref array<IEntity> m_NewReceivers = {};
-	protected ref set<IEntity> m_CheckedReceivers = new set<IEntity>();
+	protected ref array<ref ST_SurfaceTextReceiver> m_NewReceivers = {};
+	protected ref map<IEntity, ref ST_SurfaceTextReceiver> m_Receivers = new map<IEntity, ref ST_SurfaceTextReceiver>();
 	protected int m_iSprayDecals;
 	protected string m_sTextOverride;
 	protected static const float CELL = 128;
@@ -120,14 +157,13 @@ class ST_SurfaceTextComponent : ScriptComponent
 
 	protected void Clear(IEntity owner)
 	{
-		if (GetGame()) GetGame().GetCallqueue().Remove(FindNewReceivers);
-		m_CheckedReceivers.Clear();
+		if (GetGame()) GetGame().GetCallqueue().Remove(UpdatePaint);
+		foreach (ST_SurfaceTextReceiver receiver : m_Receivers)
+			receiver.Clear(owner.GetWorld());
+		m_Receivers.Clear();
 		m_iSprayDecals = 0;
-		foreach (Decal decal : m_Decals)
-			owner.GetWorld().RemoveDecal(decal);
-		m_Decals.Clear();
 		m_ProjectionMaterials.Clear();
-		m_ProjectionTargets.Clear();
+		m_NewReceivers.Clear();
 		if (m_Mesh && owner && !owner.IsDeleted()) owner.SetObject(null, "");
 		m_Mesh = null;
 	}
@@ -143,13 +179,40 @@ class ST_SurfaceTextComponent : ScriptComponent
 		return string.Format("label \"%1\" at %2", text, GetOwner().GetOrigin());
 	}
 
-	protected void FindNewReceivers()
+	protected void Build()
 	{
-		IEntity owner = GetOwner();
+		Clear(GetOwner());
+		UpdatePaint(true);
+	}
+
+	protected void UpdatePaint(bool initial)
+	{
+		IEntity terrain;
+		if (m_iSurfaceMode == 1)
+		{
+			if (m_fWidth <= 0 || m_fHeight <= 0 || m_fProjectionDepth <= 0) return;
+			IEntity owner = GetOwner();
+			terrain = CollectReceivers(owner, initial);
+			if (!initial && m_NewReceivers.IsEmpty()) return;
+		}
+		Paint(initial, terrain);
+		m_NewReceivers.Clear();
+	}
+
+	protected IEntity CollectReceivers(IEntity owner, bool initial)
+	{
 		vector transform[4];
 		owner.GetWorldTransform(transform);
 		vector half = Vector(m_fWidth, m_fHeight, m_fProjectionDepth) * 0.5;
 		World world = owner.GetWorld();
+		for (int i = m_Receivers.Count() - 1; i >= 0; i--)
+		{
+			ST_SurfaceTextReceiver old = m_Receivers.GetElement(i);
+			if (old.m_Entity && old.m_Object == old.m_Entity.GetVObject()) continue;
+			m_iSprayDecals -= old.m_SprayCount;
+			old.Clear(world);
+			m_Receivers.RemoveElement(i);
+		}
 		world.QueryEntitiesByOBB(-half, half, transform, CollectNewReceiver);
 		// Some collision meshes are available to traces only.
 		TraceOBB trace = new TraceOBB();
@@ -164,12 +227,11 @@ class ST_SurfaceTextComponent : ScriptComponent
 		trace.Mins = -half;
 		trace.Maxs = half;
 		world.TracePosition(trace, CollectTracedReceiver);
-		if (m_NewReceivers.IsEmpty()) return;
-		for (int i = m_CheckedReceivers.Count() - 1; i >= 0; i--)
-			if (!m_CheckedReceivers.Get(i)) m_CheckedReceivers.Remove(i);
-		foreach (IEntity receiver : m_NewReceivers)
-			if (receiver) Paint(receiver);
-		m_NewReceivers.Clear();
+		if (!initial || Vehicle.Cast(owner.GetRootParent()) || ChimeraCharacter.Cast(owner.GetRootParent())) return null;
+		trace.Flags = TraceFlags.WORLD;
+		world.TracePosition(trace, null);
+		if (trace.TraceEnt && !m_Receivers.Contains(trace.TraceEnt)) AddReceiver(trace.TraceEnt);
+		return trace.TraceEnt;
 	}
 
 	protected bool CollectTracedReceiver(IEntity receiver, vector start, vector direction)
@@ -180,7 +242,14 @@ class ST_SurfaceTextComponent : ScriptComponent
 
 	protected bool CollectNewReceiver(IEntity receiver)
 	{
-		if (m_CheckedReceivers.Contains(receiver) || !FilterProjectionTarget(receiver))
+		ST_SurfaceTextReceiver known = m_Receivers.Get(receiver);
+		if (known)
+		{
+			if (known.m_Decals.IsEmpty() && known.UpdateBounds(GetOwner()))
+				m_NewReceivers.Insert(known);
+			return true;
+		}
+		if (!receiver.GetVObject() || receiver.FindComponent(ST_SurfaceTextComponent))
 			return true;
 		if (!receiver.GetVObject().ToMeshObject()) return true;
 		IEntity labelRoot = GetOwner().GetRootParent();
@@ -189,20 +258,23 @@ class ST_SurfaceTextComponent : ScriptComponent
 		if (labelRoot != receiverRoot && (Vehicle.Cast(labelRoot) || ChimeraCharacter.Cast(labelRoot)
 			|| Vehicle.Cast(receiverRoot) || ChimeraCharacter.Cast(receiverRoot)))
 			return true;
-		m_CheckedReceivers.Insert(receiver);
-		m_NewReceivers.Insert(receiver);
+		AddReceiver(receiver);
 		return true;
 	}
 
-	protected void Build()
+	protected void AddReceiver(IEntity entity)
 	{
-		Paint(null);
+		ST_SurfaceTextReceiver receiver = new ST_SurfaceTextReceiver();
+		receiver.m_Entity = entity;
+		receiver.m_Object = entity.GetVObject();
+		receiver.UpdateBounds(GetOwner());
+		m_Receivers.Insert(entity, receiver);
+		m_NewReceivers.Insert(receiver);
 	}
 
-	protected void Paint(IEntity receiver)
+	protected void Paint(bool initial, IEntity terrain)
 	{
 		IEntity owner = GetOwner();
-		if (!receiver) Clear(owner);
 		string text = m_sText;
 		if (!m_sTextOverride.IsEmpty()) text = m_sTextOverride;
 		if (text.IsEmpty() || m_fWidth <= 0 || m_fHeight <= 0) return;
@@ -319,16 +391,12 @@ class ST_SurfaceTextComponent : ScriptComponent
 		m_fOversprayOpacity = m_fOpacity * overspray;
 		if (m_iSurfaceMode == 1 && spray)
 		{
-			int firstDecal = m_Decals.Count();
 			int previousSpray = m_iSprayDecals;
 			foreach (ST_SurfaceTextMeshBuffers projectedSpray : spray)
 			{
-				if (CreateMaterials(owner, projectedSpray.m_Materials, {m_fOversprayOpacity}, projectedSpray) && BuildProjection(owner, projectedSpray, receiver)) continue;
-				for (int d = m_Decals.Count() - 1; d >= firstDecal; d--)
-				{
-					owner.GetWorld().RemoveDecal(m_Decals[d]);
-					m_Decals.Remove(d);
-				}
+				if (CreateMaterials(owner, projectedSpray.m_Materials, {m_fOversprayOpacity}, projectedSpray) && BuildProjection(owner, projectedSpray, terrain)) continue;
+				foreach (ST_SurfaceTextReceiver receiver : m_NewReceivers)
+					receiver.Clear(owner.GetWorld());
 				m_iSprayDecals = previousSpray;
 				spray = null;
 				break;
@@ -360,11 +428,11 @@ class ST_SurfaceTextComponent : ScriptComponent
 			if (m_iSurfaceMode == 0) batch.m_Materials = pageMaterials;
 			else if (!CreateMaterials(owner, pageMaterials, opacities, batch))
 			{
-				if (!receiver) Clear(owner);
+				if (initial) Clear(owner);
 				Print(string.Format("ST_SurfaceText: cannot load the paint materials for %1.", Describe()), LogLevel.ERROR);
 				return;
 			}
-			if (m_iSurfaceMode == 1) BuildProjection(owner, batch, receiver);
+			if (m_iSurfaceMode == 1) BuildProjection(owner, batch, terrain);
 		}
 		if (m_iSurfaceMode == 0)
 		{
@@ -372,8 +440,8 @@ class ST_SurfaceTextComponent : ScriptComponent
 				foreach (ST_SurfaceTextMeshBuffers sprayBatch : spray) batches.Insert(sprayBatch);
 			m_Mesh = BuildMesh(owner, batches);
 		}
-		else if (!receiver && !SCR_Global.IsEditMode(owner))
-			GetGame().GetCallqueue().CallLater(FindNewReceivers, 1000, true);
+		else if (initial && !SCR_Global.IsEditMode(owner))
+			GetGame().GetCallqueue().CallLater(UpdatePaint, 1000, true, false);
 	}
 
 	protected string RepeatText(string text, ST_SurfaceFont font)
@@ -455,9 +523,8 @@ class ST_SurfaceTextComponent : ScriptComponent
 		return true;
 	}
 
-	protected bool BuildProjection(IEntity owner, ST_SurfaceTextMeshBuffers buffers, IEntity receiver)
+	protected bool BuildProjection(IEntity owner, ST_SurfaceTextMeshBuffers buffers, IEntity terrain)
 	{
-		if (m_fProjectionDepth <= 0) return false;
 		vector transform[4];
 		owner.GetWorldTransform(transform);
 		vector direction = transform[2].Normalized();
@@ -470,22 +537,6 @@ class ST_SurfaceTextComponent : ScriptComponent
 		float depth = m_fProjectionDepth * transform[2].Length();
 		float size = (buffers.m_Vertices[1][0] - buffers.m_Vertices[0][0]) * transform[0].Length();
 		World world = owner.GetWorld();
-		TraceParam terrainTrace = new TraceParam();
-		terrainTrace.Flags = TraceFlags.WORLD;
-		vector terrainPoint = owner.GetOrigin();
-		terrainPoint[1] = world.GetSurfaceY(terrainPoint[0], terrainPoint[2]);
-		terrainTrace.Start = terrainPoint + "0 1 0";
-		terrainTrace.End = terrainPoint - "0 1 0";
-		vector receiverCenter;
-		float receiverRadius;
-		if (receiver)
-		{
-			vector mins, maxs;
-			receiver.GetWorldBounds(mins, maxs);
-			receiverCenter = owner.CoordToLocal((mins + maxs) * 0.5);
-			receiverRadius = vector.Distance(mins, maxs) * 0.5 / owner.GetScale();
-		}
-		else world.TraceMove(terrainTrace, null);
 		vector halfDepth = Vector(0, 0, m_fProjectionDepth * 0.5);
 		for (int glyph = 0; glyph < buffers.m_Count; glyph++)
 		{
@@ -512,60 +563,27 @@ class ST_SurfaceTextComponent : ScriptComponent
 					topRight[axis] = Math.Max(Math.Max(a[axis], b[axis]), Math.Max(c[axis], d[axis]));
 				}
 			}
-			m_ProjectionTargets.Clear();
-			if (receiver)
-			{
-				if (!Math3D.IntersectionSphereAABB(receiverCenter, receiverRadius, bottomLeft - halfDepth, topRight + halfDepth)) continue;
-				m_ProjectionTargets.Insert(receiver);
-			}
-			else CollectProjectionTargets(owner, bottomLeft - halfDepth, topRight + halfDepth, transform, origin, direction * depth, terrainTrace.TraceEnt);
 			int columns = buffers.m_Columns;
 			int atlasIndex = Math.Round(buffers.m_UV[glyph * 8] * columns) + Math.Round(buffers.m_UV[glyph * 8 + 7] * columns) * columns;
 			if (buffers.m_SurfaceSpray) atlasIndex = 0;
-			foreach (IEntity target : m_ProjectionTargets)
+			foreach (ST_SurfaceTextReceiver receiver : m_NewReceivers)
 			{
+				if (receiver.m_Entity != terrain && !Math3D.IntersectionBoxBox(receiver.m_Min, receiver.m_Max, bottomLeft - halfDepth, topRight + halfDepth)) continue;
 				foreach (string projectedMaterial : buffers.m_Materials)
 				{
 					if (buffers.m_SurfaceSpray && m_iSprayDecals == 1024) return false;
-					Decal decal = world.CreateDecal(target, origin, direction, 0, depth, angle, size, stretch, projectedMaterial, 0, 0xFFFFFFFF, atlasIndex);
+					Decal decal = world.CreateDecal(receiver.m_Entity, origin, direction, 0, depth, angle, size, stretch, projectedMaterial, 0, 0xFFFFFFFF, atlasIndex);
 					if (!decal) continue;
-					m_Decals.Insert(decal);
-					if (buffers.m_SurfaceSpray) m_iSprayDecals++;
-					else m_CheckedReceivers.Insert(target);
+					receiver.m_Decals.Insert(decal);
+					if (buffers.m_SurfaceSpray)
+					{
+						m_iSprayDecals++;
+						receiver.m_SprayCount++;
+					}
 				}
 			}
 		}
-		m_ProjectionTargets.Clear();
 		return true;
-	}
-
-	protected void CollectProjectionTargets(IEntity owner, vector bottomLeft, vector topRight, vector transform[4], vector origin, vector projection, IEntity terrain)
-	{
-		World world = owner.GetWorld();
-		world.QueryEntitiesByOBB(bottomLeft, topRight, transform, CollectProjectionTarget);
-		// Some prop receivers are hit by traces but absent from the spatial box query.
-		TraceParam receiverTrace = new TraceParam();
-		receiverTrace.Start = origin;
-		receiverTrace.End = origin + projection;
-		receiverTrace.Flags = TraceFlags.ENTS;
-		receiverTrace.Exclude = owner;
-		world.TraceMove(receiverTrace, FilterProjectionTarget);
-		if (receiverTrace.TraceEnt && !m_ProjectionTargets.Contains(receiverTrace.TraceEnt))
-			CollectProjectionTarget(receiverTrace.TraceEnt);
-		if (terrain && !m_ProjectionTargets.Contains(terrain))
-			m_ProjectionTargets.Insert(terrain);
-	}
-
-	protected bool CollectProjectionTarget(IEntity entity)
-	{
-		if (FilterProjectionTarget(entity))
-			m_ProjectionTargets.Insert(entity);
-		return true;
-	}
-
-	protected bool FilterProjectionTarget(IEntity entity, vector start = "0 0 0", vector direction = "0 0 0")
-	{
-		return entity.GetVObject() && !entity.FindComponent(ST_SurfaceTextComponent);
 	}
 
 	protected Resource BuildMesh(IEntity entity, array<ref ST_SurfaceTextMeshBuffers> batches)
