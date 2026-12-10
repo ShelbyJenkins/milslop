@@ -1,0 +1,13 @@
+AnimSetInstanceSource {
+ + Lines {
+  AnimSetInstanceSource_Line "STS_Seat.Sitting.CoDriver" {
+   Resource "{E5E48D4C91BB17DC}Assets/Vehicles/Wheeled/S105/anm/p_s105_codriver_idle.anm"
+  }
+  AnimSetInstanceSource_Line "STS_Seat.Sitting.GroundUnarmed" {
+   Resource "{3996BF5D860A1536}anims/anm/NPC/male/sitting/p_sitting_ground_unm_idle.anm"
+  }
+  AnimSetInstanceSource_Line "STS_Seat.Sitting.GroundRifle" {
+   Resource "{E0847B9C36260F8F}anims/anm/NPC/male/sitting/p_sitting_ground_rfl_idle.anm"
+  }
+ }
+}

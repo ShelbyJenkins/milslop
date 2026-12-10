@@ -33,11 +33,9 @@ braking. Progress keeps increasing beyond the authored endpoint. An explicit
 - **Return Ground Point** is a dry point on connected vehicle navmesh.
   Native driving resumes after reaching it and confirming dry wheel contact,
   then drives past the end and stops at its last waypoint. Use -1 to end afloat.
-- Scripted control drives like a player with an automatic gearbox: throttle,
-  brake and steering, with drive or reverse selected when the direction
-  changes. The vehicle shifts its own gears. A paused AI driver's controls
-  never reach the vehicle's controller, so these go to the vehicle's
-  simulation with the clutch held engaged.
+- Scripted control sends throttle, brake and steering to the vehicle simulation
+  with the clutch engaged. Direct ground moves also shift through the vehicle's
+  forward gears as the car accelerates and slows.
 - **Turn Radius** and **Look Ahead** tune scripted steering. Wheel contact and
   buoyancy blend land/water handling, with one-second surface confirmation.
   A vehicle knocked off the course steers back as hard as it would toward a

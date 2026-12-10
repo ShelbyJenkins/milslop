@@ -34,7 +34,7 @@ Duckmobile and Cessna come from [Lift, Boost, Race](https://github.com/ShelbyJen
 [Kozan GT 3000 Touge](../KozanGT3000Drift/README.md),
 [Jumping Duckmobile](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_addons/JumpingDuckmobile/README.md) and
 [Armed Cessna](https://github.com/ShelbyJenkins/milslop/blob/c83c57ddef056526a64cf773a7b1f185f83a4a75/enfusion_addons/ArmedCessna/README.md) add-ons. Everon owns their race and
-arena variants, the MotorPool adapters, the drive-by seats, the Cessna's race,
+arena variants, the MotorPool adapters, the shootin' seats, the Cessna's race,
 deck and pad demonstrations, its deck takeoff and CBM deck integration.
 Track tire stacks, barricades, and ramps come from
 [Track Props](https://github.com/ShelbyJenkins/milslop/blob/33472ab86a43d6c36464fd18cf71c6c4855879ee/enfusion_addons/TrackProps/README.md).
@@ -57,7 +57,7 @@ gun-free pair. The other individual races use the gold Desert Eagle pair. Both
 loadouts carry two M67 frag grenades and the same utility gear.
 
 `MS_S105ShootingSeats` starts in manual mode. Enable the car's
-`MS_S105ShootingSeatTestComponent` for entry, weapon draw, U, exit/re-entry, every passenger/driver
+`MS_S105ShootingSeatTestComponent` for entry, weapon draw, exit/re-entry, every passenger/driver
 transfer, scripted placement and body/camera height checks. Its Run launcher tests
 the host, then a connected player; logs use `MS_S105_SHOOTING_TEST`, with a screenshot
 on failure. Inspect animation, aiming and firing on both peers. In Workbench, disable
