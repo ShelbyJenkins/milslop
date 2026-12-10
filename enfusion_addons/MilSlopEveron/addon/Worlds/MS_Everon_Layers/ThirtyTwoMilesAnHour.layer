@@ -2,7 +2,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
  components {
   MS_ArenaAutoContentComponent "{7EB732468D635C91}" {
    m_bEnabled 1
-   m_rSnapshot "{D3F0FF68D7ADA20A}Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour/ThirtyTwoMilesAnHour_Content.1402B6E64732EEE6.et"
+   m_rSnapshot "{ED46417DBE8E230E}Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour/ThirtyTwoMilesAnHour_Content.6342C5201B76BD20.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour"
   }
   RV_PathZoneConfigurationComponent "{2E3775B379A1D206}" {
@@ -101,7 +101,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
    Position 632.885 -104.58 -998.737
   }
   ShapePoint "{32DFF5D09647479D}" {
-   Position 738.34 -114.486 -974.799
+   Position 757.984 -115.251 -970.339
   }
  }
  IsClosed 0
@@ -120,8 +120,17 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles -10.652 128.382 -0.272
      }
      {
-      coords 304.279 -17.478 -577.243
-      angles 3.508 -159.617 -9.77
+      components {
+       SCR_BaseInteractiveLightComponent "{587E9C1D47ACAF0D}" {
+        m_aLightData {
+         SCR_BaseLightData "{58CF01D19C208FF6}" {
+          m_fConeAngle 90
+         }
+        }
+       }
+      }
+      coords 304.221 -17.759 -577.258
+      angles 6.893 -160.204 -9.823
      }
      {
       components {
@@ -134,8 +143,8 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
         }
        }
       }
-      coords 156.661 -4.975 -537.403
-      angles 1.642 121.463 0.021
+      coords 156.675 -5.166 -537.411
+      angles 5.12 121.464 0.021
      }
      {
       components {
@@ -148,8 +157,8 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
         }
        }
       }
-      coords 138.42 -2.927 -473.268
-      angles 4.975 -54.732 -0.797
+      coords 138.41 -3.037 -473.258
+      angles 7.197 -54.763 -0.8
      }
      {
       coords -48.596 0.809 -175.006
@@ -164,6 +173,15 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles -5.8 17.861 9.654
      }
      {
+      components {
+       SCR_BaseInteractiveLightComponent "{587E9C1D47ACAF0D}" {
+        m_aLightData {
+         SCR_BaseLightData "{58CF01D19C208FF6}" {
+          m_fConeAngle 90
+         }
+        }
+       }
+      }
       coords 698.425 -97.649 -662.546
       angles 0 164.671 0
      }
@@ -199,6 +217,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
        SCR_BaseInteractiveLightComponent "{587E9C1D47ACAF0D}" {
         m_aLightData {
          SCR_BaseLightData "{58CF01D19C208FF6}" {
+          m_fConeAngle 60
           m_fRadius 46.9
          }
         }
@@ -273,43 +292,43 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
        SCR_BaseInteractiveLightComponent "{587E9C1D47ACAF0D}" {
         m_aLightData {
          SCR_BaseLightData "{58CF01D19C208FF6}" {
-          m_fConeAngle 90
+          m_fConeAngle 60
           m_fRadius 51.7
          }
         }
        }
       }
-      coords 603.648 -97.671 -850.776
-      angles 0.601 119.099 -3.008
+      coords 603.652 -97.732 -850.782
+      angles 5.501 118.841 -3.022
      }
      {
       components {
        SCR_BaseInteractiveLightComponent "{587E9C1D47ACAF0D}" {
         m_aLightData {
          SCR_BaseLightData "{58CF01D19C208FF6}" {
-          m_fConeAngle 90
+          m_fConeAngle 60
           m_fRadius 43.3
          }
         }
        }
       }
-      coords 629.261 -100.11 -813.811
-      angles 2.854 118.936 -3.195
+      coords 629.269 -100.214 -813.821
+      angles 6.856 118.711 -3.214
      }
      {
       components {
        SCR_BaseInteractiveLightComponent "{587E9C1D47ACAF0D}" {
         m_aLightData {
          SCR_BaseLightData "{58CF01D19C208FF6}" {
-          m_fConeAngle 90
+          m_fConeAngle 60
           m_fRadius 49.8
          }
         }
         m_fDistanceAttenuation 0.3
        }
       }
-      coords 665.653 -100.996 -773.358
-      angles 5.525 85.739 -0.833
+      coords 665.679 -101.117 -773.358
+      angles 12.267 85.639 -0.849
      }
      {
       coords 129.948 6.07 -335.937
@@ -328,15 +347,15 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
        SCR_BaseInteractiveLightComponent "{587E9C1D47ACAF0D}" {
         m_aLightData {
          SCR_BaseLightData "{58CF01D19C208FF6}" {
-          m_fConeAngle 90
+          m_fConeAngle 60
           m_fRadius 38.7
          }
         }
         m_fDistanceAttenuation 0.8
        }
       }
-      coords 271.069 0.203 -282.908
-      angles 14.031 -143.932 -6.525
+      coords 271.053 0.142 -282.917
+      angles 14.975 -144.044 -6.553
      }
      {
       components {
@@ -350,22 +369,22 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
         m_fDistanceAttenuation 0.9
        }
       }
-      coords 224.335 9.116 -161.126
-      angles 11.135 17.18 2.068
+      coords 224.341 8.976 -161.091
+      angles 13.736 17.277 2.089
      }
      {
       components {
        SCR_BaseInteractiveLightComponent "{587E9C1D47ACAF0D}" {
         m_aLightData {
          SCR_BaseLightData "{58CF01D19C208FF6}" {
-          m_fConeAngle 90
-          m_fRadius 42.9
+          m_fConeAngle 60
+          m_fRadius 51.4
          }
         }
        }
       }
-      coords 141.761 7.299 -186.305
-      angles 4.342 55.409 -1.05
+      coords 141.771 7.215 -186.299
+      angles 7.706 55.347 -1.056
      }
      {
       coords 150.024 8.691 -288.434
@@ -410,6 +429,30 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
      {
       coords 636.374 -105.652 -963.802
       angles 4.916 -99.911 2.776
+     }
+     {
+      coords 717.334 -111.582 -974.933
+      angles -0.061 169.912 -0.642
+     }
+     {
+      coords 718.234 -111.587 -979.988
+      angles -0.061 169.912 -0.642
+     }
+     {
+      coords 726.365 -111.59 -978.704
+      angles -0.061 169.912 -0.642
+     }
+     {
+      coords 725.474 -111.585 -973.681
+      angles -0.061 169.912 -0.642
+     }
+     {
+      coords 732.46 -111.587 -972.438
+      angles -0.061 169.912 -0.642
+     }
+     {
+      coords 733.393 -111.613 -977.704
+      angles -0.061 169.912 -0.642
      }
     }
     $grp GenericEntity : "{808FF3CEDB9BA970}Prefabs/Props/Tires/MS_Tire_BTR70_Barricade_Race_Arrows.et" {
@@ -802,6 +845,68 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles -1.772 -65.992 0.253
      }
     }
+    $grp GenericEntity : "{8530E4B598752709}Prefabs/Props/Ramps/MS_DuckboardRamp.et" {
+     {
+      coords 709.929 -111.58 -977.179
+      angles 1.492 -100.302 0
+      scale 2.5
+     }
+     {
+      coords 715.526 -111.788 -978.025
+      angles 0 -8.27 0
+      scale 1.7
+     }
+     {
+      coords 717.615 -111.788 -977.514
+      angles 0 170.529 0
+      scale 1.7
+     }
+     {
+      coords 719.753 -111.788 -977.157
+      angles 0 -8.268 0
+      scale 1.7
+     }
+     {
+      coords 721.886 -111.788 -976.848
+      angles 0 171.712 0
+      scale 1.7
+     }
+     {
+      coords 724.012 -111.788 -976.539
+      angles 0 -8.599 0
+      scale 1.7
+     }
+     {
+      coords 726.125 -111.788 -976.22
+      angles 0 170.599 0
+      scale 1.7
+     }
+     {
+      coords 728.225 -111.788 -975.868
+      angles 0 -9.741 0
+      scale 1.7
+     }
+     {
+      coords 730.328 -111.788 -975.505
+      angles 0 171.47 0
+      scale 1.7
+     }
+     {
+      coords 732.48 -111.788 -975.182
+      angles 0 -6.972 0
+      scale 1.7
+     }
+     {
+      coords 734.579 -111.788 -974.925
+      angles 0 172.503 0
+      scale 1.7
+     }
+     {
+      coords 710.853 -111.544 -980.201
+      angles -0.802 79.358 -1.258
+      scale 2.5
+     }
+    }
     $grp GenericEntity : "{A2B1484849E745A7}Prefabs/Props/Arsenal/MS_CustomWeaponsCrate.et" {
      {
       coords 660.816 -101.61 -986.533
@@ -957,6 +1062,48 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
        }
       }
      }
+     {
+      coords -22.208 -1.598 -225.36
+      angles 0.305 -17.073 -4.457
+      {
+       GenericEntity {
+        ID "AABB0A6700000091"
+        coords 5.522 -0.031 -1.631
+        angles 3.217 -14.913 1.554
+       }
+       GenericEntity {
+        ID "AABB0A6700000090"
+        coords 3.518 0.018 -1.315
+        angles 1.005 15.058 1.476
+       }
+       GenericEntity {
+        ID "AABB0A6700000080"
+        coords 3.999 -0.014 0
+        angles -1.843 -0.025 0.767
+       }
+      }
+     }
+     {
+      coords -9.062 -0.399 3.942
+      angles -2.522 -17.522 0.206
+      {
+       GenericEntity {
+        ID "AABB0A6700000091"
+        coords 5.526 0.058 -1.632
+        angles -0.425 -14.991 -1.191
+       }
+       GenericEntity {
+        ID "AABB0A6700000090"
+        coords 3.513 0.025 -1.318
+        angles -0.51 14.871 -0.734
+       }
+       GenericEntity {
+        ID "AABB0A6700000080"
+        coords 4 0.014 -0.001
+        angles -0.681 0.007 -0.579
+       }
+      }
+     }
     }
     Vehicle CBM_Catalina79_Randomized1 : "{ADE1A1DE0000080E}Prefabs/Vehicles/Boats/Catalina_79/CBM_Catalina79_Randomized.et" {
      coords 717.419 -113.163 -965.246
@@ -997,10 +1144,6 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
      {
       coords 609.578 -103.913 -929.345
       angles 5.832 -52.459 -4.806
-     }
-     {
-      coords 662.17 -106.38 -972.195
-      angles -5.249 18.459 8.553
      }
      {
       coords 563.328 -81.28 -618.5
@@ -1059,12 +1202,49 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles 0 -97.949 0
      }
     }
+    $grp GenericEntity : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
+     {
+      components {
+       ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+        m_iSurfaceMode "Projected Paint"
+        m_fProjectionDepth 1.01
+        m_sText "WHO'S"
+        m_Color 0.196 0.015 0 1
+        m_fEmissionStrength 0.28
+        m_fGloss 0.23
+        m_fPaintGrain 0.47
+        m_fOverspray 0.47
+        m_fWidth 6.4
+        m_fHeight 2.4
+       }
+      }
+      coords 709.57 -111.115 -979.037
+      angles -84.374 132.852 -74.545
+     }
+     {
+      components {
+       ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
+        m_iSurfaceMode "Projected Paint"
+        m_fProjectionDepth 2.1
+        m_sText "Y\nR\nG\nN\nU\nH"
+        m_Color 0.063 0.008 0.004 1
+        m_fEmissionStrength 0.28
+        m_fGloss 0.23
+        m_fPaintGrain 0.47
+        m_fOverspray 0.47
+        m_fWidth 7
+        m_fHeight 28.1
+       }
+      }
+      coords 728.514 -110.966 -975.792
+      angles -84.374 132.852 -51.676
+     }
+    }
     $grp PolylineShapeEntity : "{C643000000000039}Prefabs/Flares/TW_FlareDropZone.et" {
      {
       components {
        TW_FlareDropZoneComponent "{C64D000000000491}" {
         m_fSaturation 0.5
-        m_iMaxFlaresAtOnce 4
         m_fMinDropInterval 6
         m_fMaxDropInterval 12
        }
@@ -1090,7 +1270,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       components {
        TW_FlareDropZoneComponent "{C64D000000000491}" {
         m_fSaturation 0.5
-        m_iMaxFlaresAtOnce 4
+        m_iMaxFlaresAtOnce 2
         m_fMinHeight 125
         m_fMaxHeight 150
        }
@@ -1116,7 +1296,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       components {
        TW_FlareDropZoneComponent "{C64D000000000491}" {
         m_fSaturation 0.5
-        m_iMaxFlaresAtOnce 4
+        m_iMaxFlaresAtOnce 2
        }
       }
       coords 852.229 -119.628 -942.166
@@ -1169,6 +1349,10 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       coords 682.401 -104.646 -981.15
       angles 10.167 106.413 0.574
       scale 0.75
+     }
+     {
+      coords 742.319 -110.893 -973.601
+      angles 7.657 80.441 0.21
      }
     }
     $grp GenericEntity : "{E8AD23C4B23D9826}PrefabLibrary/DefaultLibrary/Props/Industrial/CargoContainer_01_40ft/CargoContainer_01_40ft_red.et" {
@@ -1289,6 +1473,10 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles -0.152 -35.636 -1.995
      }
     }
+    Vehicle MS_PartyBoat3 : "{F6054DFD8EF54CA2}Prefabs/Vehicles/Boats/Catalina_79/MS_PartyBoat.et" {
+     coords 842.161 -112.645 -1019.09
+     angles 0 -72.547 0
+    }
    }
   }
   MS_LastSurvivorRaceMatchupEntity ThirtyTwoMilesAnHour_Survival : "{3E5A0D2F85EAF101}Prefabs/Authoring/MS_Matchup_LastSurvivorRace.et" {
@@ -1299,12 +1487,12 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
    m_iWarmupAreaId 4
    m_iTimeLimitSeconds 343
    m_eTimeOverride RANDOM_TIME
-   m_sRandomEarliestStart "19:30"
-   m_sRandomLatestStart "21:00"
+   m_sRandomEarliestStart "19:15"
+   m_sRandomLatestStart "20:15"
    m_iTimeMonth 8
    m_iTimeDay 13
    m_bOverrideTimeScale 1
-   m_fTimeScale 10
+   m_fTimeScale 12
    m_eWeatherOverride RANDOM_STATE
    m_aWeatherCandidates {
     MS_MatchWeatherCandidate "{6B100928EC1C5D2B}" {
@@ -1427,8 +1615,17 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
         ShapePoint "{54376A7673124622}" {
          Position 625.644 -104.58 -964.149
         }
+        ShapePoint "{6B141994C90318CD}" {
+         Position 659.549 -106.561 -970.644
+        }
         ShapePoint "{42A499ABCF824993}" {
-         Position 709.617 -111.916 -981.887
+         Position 691.405 -110.209 -977.816
+        }
+        ShapePoint "{6B1419940ABA05F1}" {
+         Position 707.985 -111.707 -979.387
+        }
+        ShapePoint "{6B1419940861828E}" {
+         Position 796.439 -115.157 -965.094
         }
        }
       }
@@ -1454,7 +1651,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
           angles 0 -57.854 0
          }
          ThirtyTwoMilesAnHour_AI3 {
-          coords 708.481 -111.817 -981.647
+          coords 796.439 -115.157 -965.094
           angles 0 -115.708 0
           m_eNavigation DIRECT
          }
@@ -1734,7 +1931,7 @@ RV_ZoneStraightEntity ThirtyTwoMilesAnHour_Wall : "{0352CDBDDE114F27}Prefabs/Aut
         m_eTransition LINEAR_RAMP
        }
       }
-      coords 0 0 2267.031
+      coords 0 0 2278.165
       angles 0 -136.672 0
      }
      {
@@ -1774,14 +1971,19 @@ RV_ZoneStraightEntity ThirtyTwoMilesAnHour_Wall : "{0352CDBDDE114F27}Prefabs/Aut
    ID "56063AEFB19F4CF2"
    components {
     RV_CurtainSettingsComponent "{BE8679F5097B7D9A}" {
-     m_fOuterBounds 1
+     m_fOuterBounds 10
+     m_fMinimumClearanceAboveHighestTerrain 1
      m_bSoftContactEnabled 1
+     m_fGravityStartDistance 9.9
+     m_fLiftoffDistance 9
+     m_fDriftAcceleration -3
+     m_fLiftHeight 3
+     m_fVehicleLiftHeight 4
+     m_fShoveGroundSeconds 3
      m_rOuterCurtainMaterial "{0BDC7455F836B8AC}Materials/RainbowVeil/RV_BoundaryCurtainRainbow.emat"
      m_aExtraWalls {
       RV_CurtainExtraWallConfiguration "{6A7562F2E17DDDDB}" {
        m_eWallReference INNER_WALL
-       m_rMaterial "{0D61129ADC92BA7D}Materials/RainbowVeil/RV_BoundaryCurtainVariant4.emat"
-       m_bEnabled 0
       }
       RV_CurtainExtraWallConfiguration "{6A73744962500732}" {
        m_bParticleContainmentEnabled 0
