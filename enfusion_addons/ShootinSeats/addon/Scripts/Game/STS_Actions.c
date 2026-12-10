@@ -1,0 +1,132 @@
+//! Puts a player on a shootin' seat of a vehicle that has no compartment to use for it. The
+//! action belongs to the vehicle that carries STS_VehicleComponent.
+class STS_TakeSeatAction : ScriptedUserAction
+{
+	[Attribute(desc: "The seat this action puts the player on.")]
+	protected ref STS_Seat m_Seat;
+
+	//------------------------------------------------------------------------------------------------
+	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
+	{
+		STS_VehicleComponent vehicle = STS_VehicleComponent.Find(pOwnerEntity);
+		if (vehicle)
+			vehicle.ForgetSeats();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	STS_Seat GetSeat()
+	{
+		return m_Seat;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBeShownScript(IEntity user)
+	{
+		STS_VehicleComponent vehicle = STS_VehicleComponent.Find(GetOwner());
+		ChimeraCharacter character = ChimeraCharacter.Cast(user);
+		if (!vehicle || !m_Seat || !character || character.IsInVehicle() || STS_VehicleComponent.GetSeatOf(user))
+			return false;
+
+		vehicle.GetSeats();
+		return m_Seat.GetIndex() >= 0 && !vehicle.IsTaken(m_Seat) && !vehicle.IsDestroyed();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Only boarding a compartment clears the engine's link to a deck the character stands on, and
+	//! this seat has none.
+	override bool CanBePerformedScript(IEntity user)
+	{
+		return !ChimeraCharacter.Cast(user).GetAnimationComponent().PhysicsIsLinked();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		SCR_CharacterControllerComponent controller = SCR_CharacterControllerComponent.Cast(ChimeraCharacter.Cast(pUserEntity).GetCharacterController());
+		if (controller)
+			controller.STS_AskSeat(m_Seat);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool HasLocalEffectOnlyScript()
+	{
+		return true;
+	}
+}
+
+//! Get-in and switch seat on a compartment that has a shootin' seat put a player on the seat. A
+//! rider uses the vehicle's get-in prompts to switch seat.
+modded class SCR_GetInUserAction
+{
+	//------------------------------------------------------------------------------------------------
+	//! A compartment whose seat has a rider shows no prompt. A rider sees only the prompts of their
+	//! own vehicle, in the section of their seat's compartment.
+	protected bool STS_IsOpenTo(IEntity user)
+	{
+		BaseCompartmentSlot compartment = GetCompartmentSlot();
+		STS_Seat seat = STS_VehicleComponent.FindSeat(compartment);
+		if (seat && STS_VehicleComponent.Find(seat.GetVehicle()).IsTaken(seat))
+			return false;
+
+		STS_Seat riding = STS_VehicleComponent.GetSeatOf(user);
+		if (!riding)
+			return true;
+
+		BaseCompartmentSlot own = riding.GetCompartment();
+		return own && compartment && own.GetOwner().GetRootParent() == compartment.GetOwner().GetRootParent()
+			&& own.GetCompartmentSection() == compartment.GetCompartmentSection();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBeShownScript(IEntity user)
+	{
+		return STS_IsOpenTo(user) && super.CanBeShownScript(user);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A rider is already aboard, so the door checks of a get-in do not apply.
+	override bool CanBePerformedScript(IEntity user)
+	{
+		if (!STS_VehicleComponent.GetSeatOf(user))
+			return super.CanBePerformedScript(user);
+
+		BaseCompartmentSlot compartment = GetCompartmentSlot();
+		if (compartment.GetOccupant())
+		{
+			SetCannotPerformReason("#AR-UserAction_SeatOccupied");
+			return false;
+		}
+
+		if (m_pLockComp && m_pLockComp.IsLocked(user, compartment))
+		{
+			SetCannotPerformReason(m_pLockComp.GetCannotPerformReason(user));
+			return false;
+		}
+
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		ChimeraCharacter character = ChimeraCharacter.Cast(pUserEntity);
+		BaseCompartmentSlot compartment = GetCompartmentSlot();
+		SCR_CharacterControllerComponent controller;
+		if (character)
+			controller = SCR_CharacterControllerComponent.Cast(character.GetCharacterController());
+
+		if (controller && compartment && controller.STS_Board(compartment))
+			return;
+
+		super.PerformAction(pOwnerEntity, pUserEntity);
+	}
+}
+
+modded class SCR_SwitchSeatAction
+{
+	//------------------------------------------------------------------------------------------------
+	override bool CanBeShownScript(IEntity user)
+	{
+		return STS_IsOpenTo(user) && super.CanBeShownScript(user);
+	}
+}

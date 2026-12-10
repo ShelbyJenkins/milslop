@@ -852,8 +852,10 @@ MS_ArenaEntityClosed SkauPoint {
           1
          }
          ContextName "bow_port"
-         m_iShootSeatId_SHS 1
-         m_bCBMAlwaysShooting 1
+         m_STSSeat STS_Seat "{ADE1A1DE00000851}" {
+          m_ePose GROUND_UNARMED
+          m_fAimYawLimit 80
+         }
         }
         CargoCompartmentSlot BowStarboard : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
          CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
@@ -892,8 +894,10 @@ MS_ArenaEntityClosed SkauPoint {
           2
          }
          ContextName "bow_starboard"
-         m_iShootSeatId_SHS 2
-         m_bCBMAlwaysShooting 1
+         m_STSSeat STS_Seat "{ADE1A1DE00000852}" {
+          m_ePose GROUND_RIFLE
+          m_fAimYawLimit 80
+         }
         }
         CargoCompartmentSlot PortPassenger : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
          CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
@@ -931,7 +935,6 @@ MS_ArenaEntityClosed SkauPoint {
           3
          }
          ContextName "port_passenger"
-         m_bCBMAllowShooting 0
         }
         CargoCompartmentSlot BowFront : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
          CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
@@ -974,8 +977,11 @@ MS_ArenaEntityClosed SkauPoint {
           m_sIconName "veh_commander"
          }
          ContextName "number_one_seat"
-         m_iShootSeatId_SHS 3
-         m_bCBMAlwaysShooting 1
+         m_STSSeat CBM_SpotlightSeat "{ADE1A1DE00000853}" {
+          m_fAimYawLimit 80
+          m_bNativeWeaponObstruction 1
+          m_sSpotlightSlot "Spotlight"
+         }
         }
         CargoCompartmentSlot SternSunbath : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
          CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
@@ -1018,7 +1024,6 @@ MS_ArenaEntityClosed SkauPoint {
           m_sIconName "passenger"
          }
          ContextName "sunbath"
-         m_bCBMAllowShooting 0
         }
        }
       }
@@ -1396,60 +1401,6 @@ MS_ArenaEntityClosed SkauPoint {
          m_fMassToForce 5
          m_fForceLimit 18000
         }
-        SHS_ShootingSeatAction "{A5D31C0E73B84211}" {
-         ParentContextList +{
-         }
-         UIInfo UIInfo "{A5D31C0E73B84212}" {
-          Name "Take shooting seat"
-         }
-         m_EntitySlotInfo CBM_ShootingSeatInfo "{A5D31C0E73B84213}" {
-          Offset -0.3631 0.7269 3.0604
-          Angles 0 90 0
-          m_iShootSeatId 3
-          m_ExitPointInfo PointInfo "{A5D31C0E73B84214}" {
-           Offset -1.2661 0.0939 2.4784
-           Angles 0 90 0
-          }
-          m_iSeatedPose CODRIVER
-          m_sSpotlightSlot "Spotlight"
-          m_bNativeWeaponObstruction 1
-          m_fAimYawLimit 80
-         }
-        }
-        SHS_ShootingSeatAction "{A5D31C0E73B84201}" {
-         ParentContextList +{
-         }
-         UIInfo UIInfo "{A5D31C0E73B84202}" {
-          Name "Take shooting seat"
-         }
-         m_EntitySlotInfo CBM_ShootingSeatInfo "{A5D31C0E73B84203}" {
-          Offset -0.595 0.665 2.282
-          Angles 0 11 0
-          m_iShootSeatId 1
-          m_ExitPointInfo PointInfo "{A5D31C0E73B84206}" {
-           Offset 0 0.13 1.95
-          }
-          m_iSeatedPose GROUND_UNARMED
-          m_fAimYawLimit 80
-         }
-        }
-        SHS_ShootingSeatAction "{A5D31C0E73B84207}" {
-         ParentContextList +{
-         }
-         UIInfo UIInfo "{A5D31C0E73B84208}" {
-          Name "Take shooting seat"
-         }
-         m_EntitySlotInfo CBM_ShootingSeatInfo "{A5D31C0E73B84209}" {
-          Offset 0.615 0.665 2.127
-          Angles 0 -18 0
-          m_iShootSeatId 2
-          m_ExitPointInfo PointInfo "{A5D31C0E73B8420C}" {
-           Offset 0 0.14 2.2
-          }
-          m_iSeatedPose GROUND_RIFLE
-          m_fAimYawLimit 80
-         }
-        }
         PM_LowerAnchorAction "{51C756C5DC7C49AA}" : "{8BEE744EF5DA425C}Configs/Actions/Mooring/CBM_LowerAnchor.conf" {
          ParentContextList {
           "anchor_winch"
@@ -1675,6 +1626,29 @@ MS_ArenaEntityClosed SkauPoint {
    m_sRandomEarliestStart "05:45"
    m_iTimeMonth 8
    m_iTimeDay 14
+   m_eWeatherOverride RANDOM_STATE
+   m_aWeatherCandidates {
+    MS_MatchWeatherCandidate "{6B143B0C53FC0F88}" {
+    }
+    MS_MatchWeatherCandidate "{6B143B0C511EF88D}" {
+     m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
+    }
+    MS_MatchWeatherCandidate "{6B143B0C4BE7134A}" {
+     m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+    }
+    MS_MatchWeatherCandidate "{6B143B0C47FD47AD}" {
+     m_rConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+    }
+    MS_MatchWeatherCandidate "{6B143B0C40B1860E}" {
+     m_rConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+    }
+    MS_MatchWeatherCandidate "{6B143B0C3BA15C3B}" {
+     m_rConfig "{5CB5FE49BDFE1C49}Configs/Weather/MS_OvercastWithLightRainAndFog.conf"
+    }
+    MS_MatchWeatherCandidate "{6B143B0C364D2A49}" {
+     m_rConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+    }
+   }
    m_iWeatherWindDirection 120
    m_Sea MS_MatchSeaSpec "{0F0E9E344867429D}" {
     m_eBehavior Inherit

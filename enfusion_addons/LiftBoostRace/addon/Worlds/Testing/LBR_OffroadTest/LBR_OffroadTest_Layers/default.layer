@@ -1,6 +1,8 @@
 SCR_AIWorld Offroad_AI {
+ coords -1225.69 -26.812 1033.046
 }
 RadioManagerEntity Offroad_Radio {
+ coords -1225.69 -26.812 1033.046
 }
 SCR_BaseGameMode Offroad_GameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
  components {
@@ -11,28 +13,55 @@ SCR_BaseGameMode Offroad_GameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/Ga
    m_sAIFallbackFaction "FFA"
   }
  }
+ coords -149.222 24.189 2358.293
 }
 SCR_FactionManager Offroad_Factions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ coords -1225.69 -26.812 1033.046
  Factions {
   SCR_FreeForAllFaction "{4B8617D4A315B1A1}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
   }
  }
 }
 ScriptedChatEntity Offroad_Chat : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" {
+ coords -1544.657 27.702 1034.884
 }
 Vehicle Offroad_Sirocco : "{3FC55060F3EE2425}Prefabs/Vehicles/S105/SPR_S105SiroccoBoost.et" {
- coords 2360 66.1 1718
+ components {
+  VehicleWheeledSimulation "{731B26FCA2F19855}" {
+   Simulation Wheeled "{4D8B26DEA5F25978}" {
+    Axles {
+     Axle "{4D8B26DF957A8E1C}" {
+      Tyre Tyre "{4D8B26DFFD85E58F}" {
+      }
+     }
+     Axle "{4D8B26DF8CF2F3D8}" {
+      Tyre Tyre "{4D8B26DF33F76974}" {
+      }
+     }
+    }
+   }
+  }
+ }
+ coords 644.302 39 2570.652
+ angles 0 77.812 0
+ {
+  GameEnvironmentProbeEntity {
+   ID "654C8CD2D72839C5"
+   coords 0 -0.001 -0.174
+  }
+ }
 }
 $grp GenericEntity : "{51F3E7BE7584AAEE}Prefabs/Structures/Signs/Forest/WoodenSnowPole_01/WoodenSnowPole_01.et" {
- Offroad_CrestWest {
-  coords 2352 82.188 1888
- }
  Offroad_CrestEast {
-  coords 2368 85.094 1888
+  coords 1142.31 58.282 2921.046
+ }
+ Offroad_CrestWest {
+  coords 1126.31 55.376 2921.046
  }
 }
 SCR_SpawnPoint Offroad_Spawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
- coords 2356 66.2 1712
+ coords 637.593 39 2573.293
+ angles 0 77.798 0
  m_bForcedPosition 1
 }
 Vehicle Offroad_Kart : "{7A894DE35BDD8579}Prefabs/Vehicles/M151A2/LBR_M151Kart.et" {
@@ -46,14 +75,21 @@ Vehicle Offroad_Kart : "{7A894DE35BDD8579}Prefabs/Vehicles/M151A2/LBR_M151Kart.e
       Tyre Tyre "{4D8B26DFFD85E58F}" {
       }
      }
+     Axle "{4D8B26DF8CF2F3D8}" {
+      Suspension Suspension "{4D8B26DFF8859A7B}" {
+      }
+     }
     }
    }
   }
  }
- coords 2344 65.8 1718
+ coords 640.923 39 2586.289
+ angles 0 77.797 0
 }
 Vehicle Offroad_UAZ : "{9B3A89DD33FF0483}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered_CIV_blue.et" {
- coords 2352 66.15 1718
+ coords 642.612 39 2578.47
+ angles 0 77.797 0
 }
 SCR_LoadoutManager Offroad_Loadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+ coords -1225.69 -26.812 1033.046
 }

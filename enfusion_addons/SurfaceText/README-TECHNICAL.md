@@ -4,7 +4,8 @@ Place `Prefabs/ST_SurfaceText.et` and edit its **Surface Text** component:
 
 - **Surface Mode** selects **Flat** (the default) or **Projected Paint**.
   Projected Paint follows the receiving geometry, including raised boards and
-  curved surfaces; empty space receives no lettering.
+  curved surfaces. Clients paint props that load after the label automatically.
+  On some props the lettering disappears at a shorter viewing distance than the prop.
 - **Projection Depth** is the total depth centered on the label plane, in metres
   before entity scale. Start with **0.5** and keep it just deep enough to cover
   the intended surface, without reaching nearby rails or surfaces behind it.

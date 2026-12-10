@@ -2,7 +2,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
  components {
   MS_ArenaAutoContentComponent "{7EB732468D635C91}" {
    m_bEnabled 1
-   m_rSnapshot "{ED46417DBE8E230E}Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour/ThirtyTwoMilesAnHour_Content.6342C5201B76BD20.et"
+   m_rSnapshot "{315F9E8A1BCACA0F}Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour/ThirtyTwoMilesAnHour_Content.D06FF76B88A3EF6B.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour"
   }
   RV_PathZoneConfigurationComponent "{2E3775B379A1D206}" {
@@ -1559,13 +1559,16 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
          Position 118.806 4.465 -283.77
         }
         ShapePoint "{6B0E854AA89E8B84}" {
-         Position 162.822 6.954 -257.835
+         Position 163.047 6.889 -261.143
         }
         ShapePoint "{6B0E854F0919809C}" {
          Position 161.542 7.333 -239.063
         }
         ShapePoint "{6B0E854F079B5081}" {
-         Position 151.682 8.037 -169.85
+         Position 148.356 7.867 -175.764
+        }
+        ShapePoint "{6B14882D175D5FFE}" {
+         Position 160.466 8.306 -167.015
         }
         ShapePoint "{6B0E854F047C7ACD}" {
          Position 233.902 10.607 -145.851
@@ -1597,6 +1600,9 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
         ShapePoint "{764D719233CE4156}" {
          Position 285.969 -17.423 -586.924
         }
+        ShapePoint "{6B14882D218EE01D}" {
+         Position 312.716 -19.962 -586.293
+        }
         ShapePoint "{EFE0DBB292CE4338}" {
          Position 424.12 -34.245 -525.166
         }
@@ -1616,7 +1622,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
          Position 625.644 -104.58 -964.149
         }
         ShapePoint "{6B141994C90318CD}" {
-         Position 659.549 -106.561 -970.644
+         Position 659.686 -106.655 -970.048
         }
         ShapePoint "{42A499ABCF824993}" {
          Position 691.405 -110.209 -977.816
@@ -1683,7 +1689,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
           m_eNavigation DIRECT
          }
          {
-          coords 159.823 7.682 -216.045
+          coords 181.736 8.972 -160.885
           angles 0 -173.562 0
           m_eNavigation DIRECT
          }

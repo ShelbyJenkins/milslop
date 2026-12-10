@@ -24,6 +24,8 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
     }
    }
   }
+  LBR_PaintComponent "{DAB7122F4CE3ED19}" {
+  }
   MeshObject "{51DAA09FEFBFC0E7}" {
    Materials {
     MaterialAssignClass "{64D877CE0E0C094D}" {
@@ -67,8 +69,6 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
    m_fVehicleDestroyDamage 7859
    m_fVehicleDamageSpeedThreshold 30
    m_fVehicleSpeedDestroy 100
-  }
-  LBR_PaintComponent "{DAB7122F4CE3ED19}" {
   }
   SPR_WheelLiftComponent "{6C7848D578BA4DE1}" {
    m_fWheelLift 0.016
@@ -173,6 +173,7 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
        MaxTravelDown 0.12
       }
       Wheel Wheel "{4D8B26DFFE211745}" {
+       Parent ""
        Radius 0.315
        Mass 25
        BrakeTorque 1200
@@ -180,7 +181,7 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
       Tyre Tyre "{4D8B26DFFD85E58F}" : "{23BE5725A6E5F97D}Prefabs/Vehicles/Core/Configs/VehicleSimulationTire_Racing.conf" {
        Roughness 0.25
        LongitudinalFriction 1.3
-       LateralFriction 1.35
+       LateralFriction 2
        Tread 0.55
       }
       WheelPositions {
@@ -206,6 +207,7 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
        MaxTravelDown 0.12
       }
       Wheel Wheel "{4D8B26DF30A4E4D7}" {
+       Parent "Diff_02"
        Radius 0.315
        Mass 25
        BrakeTorque 550
@@ -214,7 +216,7 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
       Tyre Tyre "{4D8B26DF33F76974}" : "{23BE5725A6E5F97D}Prefabs/Vehicles/Core/Configs/VehicleSimulationTire_Racing.conf" {
        Roughness 0.25
        LongitudinalFriction 1.3
-       LateralFriction 1.15
+       LateralFriction 1.75
        Tread 0.55
       }
       WheelPositions {
@@ -231,7 +233,6 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
      ReferenceArea 1.8
      DragCoefficient 0.7
     }
-    RoughnessSensitivity 0.3
     TyreModel Pacejka2002 "{6A36E2190A2E41D5}" {
      NominalRadius 0.252
      Longitudinal Pacejka2002Longitudinal "{69E0A8514AD63F2E}" {
@@ -309,6 +310,7 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
       QSSZ2 0.022
      }
     }
+    RoughnessSensitivity 0.3
    }
   }
   BaseVehicleNodeComponent "{20FB66C5B2237133}" {

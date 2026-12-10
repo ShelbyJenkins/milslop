@@ -2613,7 +2613,7 @@ modded class SCR_JumpOutAction
 modded class SCR_CompartmentAccessComponent
 {
 	//! Integrations can identify transfers that release a native compartment for another seat.
-	protected bool CBM_IsInternalSeatTransfer()
+	protected bool CBM_IsInternalSeatTransfer(IEntity vehicle)
 	{
 		return false;
 	}
@@ -2622,7 +2622,7 @@ modded class SCR_CompartmentAccessComponent
 	override protected void OnCompartmentLeft(IEntity targetEntity, BaseCompartmentManagerComponent manager, int mgrID, int slotID, bool move)
 	{
 		CBM_HelmComponent helm;
-		if (manager && !move && !CBM_IsInternalSeatTransfer())
+		if (manager && !move && !CBM_IsInternalSeatTransfer(manager.GetOwner()))
 			helm = CBM_HelmComponent.Find(manager.GetOwner());
 
 		BaseCompartmentSlot slot;
