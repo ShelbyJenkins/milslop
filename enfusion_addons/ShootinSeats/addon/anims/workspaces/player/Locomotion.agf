@@ -1,0 +1,68 @@
+AnimSrcGraphFile {
+ Sheets {
+  AnimSrcGraphSheet Movements {
+   Nodes {
+    AnimSrcNodeWeaponIk NormalWeaponIK {
+     Child "STS_Feet"
+    }
+    AnimSrcNodeWeaponIk NormalWeaponIKDirect {
+     Child "STS_Feet"
+    }
+    AnimSrcNodeBlend STS_Feet {
+     BlendWeight "STS_FootPoints"
+     Child0 "STS_Body"
+     Child1 "STS_FootIK"
+    }
+    AnimSrcNodeIK2 STS_FootIK {
+     Child "STS_Body"
+     Chains {
+      AnimSrcIkBinding "{38E0A59190C94E7A}" {
+       IkTarget "STS_LeftFoot"
+       IkChain "LeftLeg"
+      }
+      AnimSrcIkBinding "{04ADF8D05C534698}" {
+       IkTarget "STS_RightFoot"
+       IkChain "RightLeg"
+      }
+     }
+     Solver AnimSrcNodeIK2TwoBoneSolver "{DCF19D2170A148EB}" {
+     }
+     Version 1
+    }
+    AnimSrcNodeBlend STS_Body {
+     BlendWeight "STS_Pose > 0"
+     Child0 "Ctx Begin 1"
+     Child1 "STS_Legs"
+     SelectMainPath 0
+     Optimization "Always eval both"
+    }
+    AnimSrcNodeFilter STS_Legs {
+     Child "STS_PoseSelect"
+     BoneMask "STS_LowerBody"
+    }
+    AnimSrcNodeBlend STS_PoseSelect {
+     BlendWeight "STS_Pose == 1"
+     Child0 "STS_GroundSelect"
+     Child1 "STS_CoDriver"
+    }
+    AnimSrcNodeSource STS_CoDriver {
+     Source "STS_Seat.Sitting.CoDriver"
+     Looptype Loop
+    }
+    AnimSrcNodeBlend STS_GroundSelect {
+     BlendWeight "STS_Pose == 3"
+     Child0 "STS_GroundUnarmed"
+     Child1 "STS_GroundRifle"
+    }
+    AnimSrcNodeSource STS_GroundUnarmed {
+     Source "STS_Seat.Sitting.GroundUnarmed"
+     Looptype Loop
+    }
+    AnimSrcNodeSource STS_GroundRifle {
+     Source "STS_Seat.Sitting.GroundRifle"
+     Looptype Loop
+    }
+   }
+  }
+ }
+}

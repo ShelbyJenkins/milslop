@@ -1,0 +1,40 @@
+AnimSrcGraph {
+ AnimSetTemplate "{CD0E6C3490BF0847}anims/workspaces/player/player_main.ast"
+ ControlTemplate AnimSrcGCT "{5190AC4BE1BF436F}" {
+  + Variables {
+   AnimSrcGCTVarInt STS_Pose {
+    MaxValue 3
+   }
+   AnimSrcGCTVarBool STS_FootPoints {
+   }
+  }
+  BoneMasks {
+   AnimSrcGCTBoneMask STS_LowerBody {
+    Bones {
+     "Root"
+     "Hips"
+     "LeftLeg"
+     "LeftLegTwist"
+     "LeftLegVolume"
+     "LeftLegClothB"
+     "LeftLegClothF"
+     "RightLeg"
+     "RightLegTwist"
+     "RightLegVolume"
+     "RightLegClothB"
+     "RightLegClothF"
+     "LeftKnee"
+     "LeftKneeTwist"
+     "LeftKneeVolume"
+     "RightKnee"
+     "RightKneeTwist"
+     "RightKneeVolume"
+     "LeftFoot"
+     "RightFoot"
+     "LeftToe"
+     "RightToe"
+    }
+   }
+  }
+ }
+}

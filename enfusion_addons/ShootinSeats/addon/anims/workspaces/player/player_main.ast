@@ -1,0 +1,15 @@
+AnimSetTemplateSource {
+ Groups {
+  AnimSetTemplateSource_AnimationGroup "{079FBADDC54C4CF8}" {
+   Name "STS_Seat"
+   Animations {
+    "CoDriver"
+    "GroundRifle"
+    "GroundUnarmed"
+   }
+   Columns {
+    "Sitting"
+   }
+  }
+ }
+}

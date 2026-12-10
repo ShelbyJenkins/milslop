@@ -4,11 +4,12 @@ Vehicle : "{539C79844418490B}Prefabs/Vehicles/KozanGT3000Drift/DRC_KozanGT3000Dr
   SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
    CompartmentSlots {
     CargoCompartmentSlot Passenger_r01 {
-     m_bCBMAlwaysShooting 1
-     CompartmentAction MS_S105GetInShootingSeatAction "{5086CC2FCCAA457D}" {
+     m_STSSeat STS_Seat "{2B1C8E0B5E0A0012}" {
      }
     }
    }
+  }
+  STS_VehicleComponent "{2B1C8E0B5E0A0011}" {
   }
   MS_SportsCoupeColorComponent "{F31C88F0FB5C3D8D}" {
   }

@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/Mil Slop/Testing", description: "Checks S105 automatic drive-by entry, transfers, U, exit/re-entry and body/camera placement; runs on the host, then the connected player")]
+[ComponentEditorProps(category: "GameScripted/Mil Slop/Testing", description: "Checks S105 shootin' seat entry, transfers, exit/re-entry and body/camera placement; runs on the host, then the connected player")]
 class MS_S105ShootingSeatTestComponentClass : ScriptComponentClass {}
 
 class MS_S105ShootingSeatTestComponent : ScriptComponent
@@ -8,7 +8,8 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 	protected ChimeraCharacter m_Player;
 	protected SCR_CompartmentAccessComponent m_Access;
 	protected SCR_InteractionHandlerComponent m_Interaction;
-	protected SHS_ShootingSeatManagerComponent m_Seat;
+	protected SCR_CharacterControllerComponent m_Rider;
+	protected STS_VehicleComponent m_Seats;
 	protected ref array<BaseCompartmentSlot> m_Slots = {};
 	protected ref array<string> m_Names = {"Passenger_l02", "Passenger_r01", "Passenger_r02"};
 	protected int m_iStage;
@@ -57,7 +58,7 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 	{
 		if (condition) return true;
 		PrintFormat("MS_S105_SHOOTING_TEST FAIL %1 stage=%2 passenger=%3", name, m_iStage, m_iPassenger, level: LogLevel.ERROR);
-		if (m_Player && m_Access && m_Seat) PrintFormat("MS_S105_TEST_STATE native=%1 shooting=%2 gettingIn=%3 gettingOut=%4 position=%5 car=%6", m_Access.GetCompartment(), m_Seat.m_ActiveSeat, m_Access.IsGettingIn(), m_Access.IsGettingOut(), m_Player.GetOrigin(), GetOwner().GetOrigin());
+		if (m_Player && m_Access && m_Rider) PrintFormat("MS_S105_TEST_STATE native=%1 shooting=%2 gettingIn=%3 gettingOut=%4 position=%5 car=%6", m_Access.GetCompartment(), m_Rider.STS_GetSeat(), m_Access.IsGettingIn(), m_Access.IsGettingOut(), m_Player.GetOrigin(), GetOwner().GetOrigin());
 		System.MakeScreenshot("$logs:MS_S105_failure");
 		Finish();
 		return false;
@@ -72,18 +73,15 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 		m_SourceCompartment = m_Access.GetCompartment();
 		if (m_bDirectEntry)
 		{
+			// A rider is outside every compartment, so they switch seat with the get-in prompts.
 			SCR_GetInUserAction action = SCR_GetInUserAction.Cast(slot.GetGetInAction());
-			if (m_Seat.m_ActiveSeat || m_Access.IsInCompartment())
-			{
-				action = SCR_GetInUserAction.Cast(slot.GetSwitchSeatAction());
-				if (m_Seat.m_ActiveSeat) m_TransferWeapon = m_Player.GetWeaponManager().GetCurrentWeapon();
-			}
+			if (m_Access.IsInCompartment()) action = SCR_GetInUserAction.Cast(slot.GetSwitchSeatAction());
+			if (m_Rider.STS_GetSeat()) m_TransferWeapon = m_Player.GetWeaponManager().GetCurrentWeapon();
 			action.SetCompartmentDoorInfoIndex(slot.PickDoorIndexForPoint(m_Player.GetOrigin()));
 			if (!Check(action.CanBePerformedScript(m_Player), "boarding_prompt_available_" + name)) return false;
 			action.PerformAction(slot.GetOwner(), m_Player);
-			if (!Check(m_Seat.SHS_IsTransitioning() || m_Seat.m_ActiveSeat != null, "entry_" + name)) return false;
 		}
-		else if (m_Seat.m_ActiveSeat)
+		else if (m_Rider.STS_GetSeat())
 			GetGame().GetInputManager().SetActionValue("PerformAction", 1);
 		else if (!Check(m_Access.GetInVehicle(slot.GetOwner(), slot, !m_Access.IsInCompartment(), slot.PickDoorIndexForPoint(m_Player.GetOrigin()), ECloseDoorAfterActions.RETURN_TO_PREVIOUS_STATE, false), "entry_" + name)) return false;
 		m_iStage = nextStage;
@@ -110,7 +108,7 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 		m_Player.GetAnimationComponent().PhysicsGetParentTransform(parent);
 		m_Player.GetCharacterController().GetInputContext().SetAimingAngles(direction.InvMultiply3(parent).VectorToAngles() * Math.DEG2RAD);
 
-		BaseUserAction action = Seat("PilotCompartment").GetSwitchSeatAction();
+		BaseUserAction action = Seat("PilotCompartment").GetGetInAction();
 		return action && m_Interaction.GetSelectedAction() == action && action.CanBePerformed(m_Player);
 	}
 
@@ -118,20 +116,25 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 	{
 		BaseCompartmentSlot slot = Seat(m_Names[m_iPassenger]);
 		if (!CheckPlacement()) return false;
-		if (!Check(m_Seat.m_ActiveSeat && m_Seat.m_ActiveSeat == slot.SHS_GetEntitySlotInfoSeat() && !m_Seat.SHS_IsTransitioning(), "automatic_shooting")) return false;
-		vector seat[4];
-		m_Seat.m_ActiveSeat.GetWorldTransform(seat);
-		if (!Check(m_Player.GetParent() == GetOwner() && vector.Distance(m_Player.GetOrigin(), seat[3]) < 0.1, "seat_attachment")) return false;
+		STS_Seat seat = STS_VehicleComponent.FindSeat(slot);
+		if (!Check(seat && m_Rider.STS_GetSeat() == seat && !IsChangingSeat(), "automatic_shooting")) return false;
+		vector transform[4];
+		seat.GetSeatTransform(transform);
+		if (!Check(m_Player.GetParent() == GetOwner() && vector.Distance(m_Player.GetOrigin(), transform[3]) < 0.1, "seat_attachment")) return false;
 		vector muzzle[4];
 		if (!Check(m_Player.GetWeaponManager().GetCurrentWeapon() && m_Player.GetWeaponManager().GetCurrentMuzzleTransform(muzzle), "weapon_drawn")) return false;
 		if (!Check(!slot.GetSwitchSeatAction().CanBeShownScript(m_Player), "current_seat_prompt_hidden")) return false;
-		foreach (BaseCompartmentSlot other : m_Slots)
+		foreach (STS_Seat other : m_Seats.GetSeats())
 		{
-			SHS_EntitySlotInfoSeat paired = other.SHS_GetEntitySlotInfoSeat();
-			if (other != slot && paired && !Check(paired.m_SHS_ClaimedOccupant != m_Player, "previous_claim_released")) return false;
+			if (other != seat && !Check(other.GetRider() != m_Player, "previous_claim_released")) return false;
 		}
-		SHS_ShootingSeatAction action = m_Seat.m_ActiveSeat.m_ShootingSeatAction;
-		return Check(!action || !action.CanBeShownScript(m_Player), "duplicate_shooting_prompt_hidden");
+		return Check(!slot.GetGetInAction().CanBeShownScript(m_Player), "duplicate_shooting_prompt_hidden");
+	}
+
+	//! Between a compartment and a seat: the rider is getting off, or the server's record and this machine's attachment disagree.
+	protected bool IsChangingSeat()
+	{
+		return m_Rider.STS_IsLeaving() || m_Seats.FindSeatOf(m_Player) != m_Rider.STS_GetSeat();
 	}
 
 	override void OnDelete(IEntity owner)
@@ -156,9 +159,10 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 			if (!m_Player) return;
 			if (m_Player.GetCharacterController().IsChangingItem()) return;
 			m_Access = SCR_CompartmentAccessComponent.Cast(m_Player.GetCompartmentAccessComponent());
-			m_Seat = SHS_ShootingSeatManagerComponent.Cast(m_Player.FindComponent(SHS_ShootingSeatManagerComponent));
+			m_Rider = SCR_CharacterControllerComponent.Cast(m_Player.GetCharacterController());
+			m_Seats = STS_VehicleComponent.Find(owner);
 			m_Interaction = SCR_InteractionHandlerComponent.Cast(controller.FindComponent(SCR_InteractionHandlerComponent));
-			if (!Check(m_Access && m_Seat && m_Interaction, "player_components")) return;
+			if (!Check(m_Access && m_Rider && m_Seats && m_Interaction, "player_components")) return;
 			m_Player.GetCharacterController().GetCameraHandlerComponent().SetThirdPerson(!Replication.IsServer());
 			if (!CheckPlacement()) return;
 			Enter("PilotCompartment", 1);
@@ -166,7 +170,7 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 		}
 		if (!Check(!m_Player.GetCharacterController().IsDead(), "alive")) return;
 		// Check throughout each settled seat/exit, so a later checkpoint cannot hide a sunken pose.
-		if (m_fTime >= 1 && now >= m_fNextPlacementCheck && !m_Access.IsGettingIn() && !m_Access.IsGettingOut() && !m_Seat.SHS_IsTransitioning())
+		if (m_fTime >= 1 && now >= m_fNextPlacementCheck && !m_Access.IsGettingIn() && !m_Access.IsGettingOut() && !IsChangingSeat())
 		{
 			m_fNextPlacementCheck = now + 250;
 			if (!CheckPlacement(false)) return;
@@ -175,13 +179,13 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 		if (m_TransferWeapon && !Check(m_Player.GetParent() == owner && m_Player.GetWeaponManager().GetCurrentWeapon() == m_TransferWeapon, "transfer_keeps_attachment_and_weapon")) return;
 		if (m_iStage == 4 || m_iStage == 10 || m_iStage == 12)
 		{
-			GetGame().GetInputManager().SetActionValue("JumpOut", m_Seat.m_ActiveSeat && !m_Seat.SHS_IsTransitioning() && m_fTime < 1);
-			if (m_fTime < 8 || m_Seat.SHS_IsTransitioning() || m_Access.IsGettingIn() || m_Access.IsGettingOut() || m_Player.GetCharacterController().IsChangingItem()) return;
-			if (!CheckPlacement() || !Check(!m_Seat.m_ActiveSeat && !m_Access.IsInCompartment(), "exit_stays_out")) return;
+			GetGame().GetInputManager().SetActionValue("JumpOut", m_Rider.STS_GetSeat() && !IsChangingSeat() && m_fTime < 1);
+			if (m_fTime < 8 || IsChangingSeat() || m_Access.IsGettingIn() || m_Access.IsGettingOut() || m_Player.GetCharacterController().IsChangingItem()) return;
+			if (!CheckPlacement() || !Check(!m_Rider.STS_GetSeat() && !m_Access.IsInCompartment(), "exit_stays_out")) return;
 		}
 		if (m_iStage == 1 && m_fTime >= 8)
 		{
-			if (!CheckPlacement() || !Check(!m_Seat.m_ActiveSeat && m_Access.GetCompartment() == Seat("PilotCompartment"), "driver_stays_driver")) return;
+			if (!CheckPlacement() || !Check(!m_Rider.STS_GetSeat() && m_Access.GetCompartment() == Seat("PilotCompartment"), "driver_stays_driver")) return;
 			foreach (string name : m_Names)
 			{
 				BaseCompartmentSlot slot = Seat(name);
@@ -194,13 +198,6 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 			Enter(m_Names[0], 2);
 		}
 		else if (m_iStage == 2 && m_fTime >= 8)
-		{
-			if (!CheckPassenger()) return;
-			SCR_PlayerController.Cast(GetGame().GetPlayerController()).CBM_TestGunnerSeatKey();
-			m_iStage = 3;
-			m_fTime = 0;
-		}
-		else if (m_iStage == 3 && m_fTime >= 1)
 		{
 			if (!CheckPassenger()) return;
 			m_bDirectEntry = false;
@@ -216,7 +213,7 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 		else if (m_iStage == 5 && m_fTime >= 8)
 		{
 			if (!CheckPassenger()) return;
-			PrintFormat("MS_S105_SHOOTING_TEST PASS seat=%1 entry_u_exit_reentry", m_Names[m_iPassenger]);
+			PrintFormat("MS_S105_SHOOTING_TEST PASS seat=%1 entry_exit_reentry", m_Names[m_iPassenger]);
 			m_iPassenger++;
 			if (m_iPassenger < m_Names.Count()) Enter(m_Names[m_iPassenger], 2);
 			else
@@ -227,9 +224,9 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 		}
 		else if (m_iStage == 6)
 		{
-			GetGame().GetInputManager().SetActionValue("PerformAction", m_Seat.m_ActiveSeat && m_fTime < 2);
+			GetGame().GetInputManager().SetActionValue("PerformAction", m_Rider.STS_GetSeat() && m_fTime < 2);
 			if (m_fTime < 8) return;
-			if (!CheckPlacement() || !Check(!m_Seat.m_ActiveSeat && m_Access.GetCompartment() == Seat("PilotCompartment"), "return_to_driver")) return;
+			if (!CheckPlacement() || !Check(!m_Rider.STS_GetSeat() && m_Access.GetCompartment() == Seat("PilotCompartment"), "return_to_driver")) return;
 			PrintFormat("MS_S105_SHOOTING_TEST PASS driver_from=%1", m_Names[m_iPassenger]);
 			m_iPassenger++;
 			if (m_iPassenger < m_Names.Count()) Enter(m_Names[m_iPassenger], 7);
@@ -273,8 +270,7 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 		else if (m_iStage == 10)
 		{
 			m_iPassenger = 1;
-			m_SourceCompartment = null;
-			m_bDirectEntry = true;
+			// Scripted placement seats the character in the compartment, and they move onto the seat from there.
 			if (!Check(m_Access.MoveInVehicle(owner, ECompartmentType.CARGO, false, Seat(m_Names[m_iPassenger])), "scripted_placement_requested")) return;
 			m_iStage = 11;
 			m_fTime = 0;
@@ -283,7 +279,6 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 		{
 			if (!CheckPassenger()) return;
 			Print("MS_S105_SHOOTING_TEST PASS scripted_placement");
-			m_bDirectEntry = false;
 			GetGame().GetInputManager().SetActionValue("JumpOut", 1);
 			m_iStage = 12;
 			m_fTime = 0;

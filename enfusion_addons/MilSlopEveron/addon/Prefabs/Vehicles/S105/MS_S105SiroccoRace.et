@@ -23,21 +23,20 @@ Vehicle : "{3FC55060F3EE2425}Prefabs/Vehicles/S105/SPR_S105SiroccoBoost.et" {
   SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
    CompartmentSlots {
     CargoCompartmentSlot Passenger_r01 {
-     CompartmentAction MS_S105GetInShootingSeatAction "{5086CC2FCCAA457D}" {
+     m_STSSeat STS_Seat "{2B1C8E0B5E0A0002}" {
      }
-     m_bCBMAlwaysShooting 1
     }
     CargoCompartmentSlot Passenger_l02 {
-     CompartmentAction MS_S105GetInShootingSeatAction "{5086CC2FCCAA457D}" {
+     m_STSSeat STS_Seat "{2B1C8E0B5E0A0003}" {
      }
-     m_bCBMAlwaysShooting 1
     }
     CargoCompartmentSlot Passenger_r02 {
-     CompartmentAction MS_S105GetInShootingSeatAction "{5086CC2FCCAA457D}" {
+     m_STSSeat STS_Seat "{2B1C8E0B5E0A0004}" {
      }
-     m_bCBMAlwaysShooting 1
     }
    }
+  }
+  STS_VehicleComponent "{2B1C8E0B5E0A0001}" {
   }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
    m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
