@@ -10,7 +10,7 @@ class MTQ_SteeringWheelComponent : ScriptGameComponent
 	[Attribute("2", UIWidgets.EditBox, "Full-lock wheel angle in radians, matching the Arma 2 source.", params: "0 8 0.01")]
 	protected float m_fFullLockRadians;
 
-	protected CBM_HelmComponent m_Helm;
+	protected VehicleWheeledSimulation m_Simulation;
 	protected vector m_vRest[4];
 
 	override void OnPostInit(IEntity owner)
@@ -30,22 +30,28 @@ class MTQ_SteeringWheelComponent : ScriptGameComponent
 
 	override void EOnFrame(IEntity owner, float timeSlice)
 	{
-		if (!m_Helm)
+		if (!m_Simulation)
 		{
 			// Slot attachment follows component initialisation.
-			m_Helm = CBM_HelmComponent.Find(owner.GetParent());
-			if (!m_Helm)
+			IEntity parent = owner.GetParent();
+			if (!parent)
 				return;
+
+			CBM_HelmComponent helm = CBM_HelmComponent.Find(parent);
+			if (helm)
+				m_Simulation = VehicleWheeledSimulation.Cast(helm.GetOwner().FindComponent(VehicleWheeledSimulation));
+
+			if (!m_Simulation)
+			{
+				Print("MTQ_SteeringWheelComponent on " + owner.GetPrefabData().GetPrefabName() + " finds no boat helm with a VehicleWheeledSimulation", LogLevel.ERROR);
+				ClearEventMask(owner, EntityEvent.FRAME);
+				return;
+			}
 
 			owner.GetLocalTransform(m_vRest);
 		}
 
-		IEntity boat = m_Helm.GetOwner();
-		VehicleWheeledSimulation simulation = VehicleWheeledSimulation.Cast(boat.FindComponent(VehicleWheeledSimulation));
-		if (!simulation)
-			return;
-
-		float turn = Math.Clamp(simulation.GetSteering(), -1, 1) * m_fFullLockRadians;
+		float turn = Math.Clamp(m_Simulation.GetSteering(), -1, 1) * m_fFullLockRadians;
 		float cosine = Math.Cos(turn);
 		float sine = Math.Sin(turn);
 		vector turned[4];

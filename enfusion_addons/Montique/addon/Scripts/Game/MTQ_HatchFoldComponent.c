@@ -30,7 +30,10 @@ class MTQ_HatchFoldComponent : ScriptGameComponent
 
 		m_Door = BaseDoorComponent.Cast(owner.FindComponent(BaseDoorComponent));
 		if (!m_Door)
+		{
+			Print("MTQ_HatchFoldComponent on " + owner.GetPrefabData().GetPrefabName() + " has no door component", LogLevel.ERROR);
 			return;
+		}
 
 		SetEventMask(owner, EntityEvent.FRAME);
 		owner.SetFlags(EntityFlags.ACTIVE);
@@ -49,12 +52,16 @@ class MTQ_HatchFoldComponent : ScriptGameComponent
 		{
 			// Slot parts attach after component initialisation.
 			SlotManagerComponent slots = SlotManagerComponent.Cast(owner.FindComponent(SlotManagerComponent));
-			if (!slots)
-				return;
+			EntitySlotInfo slot;
+			if (slots)
+				slot = slots.GetSlotByName(m_sFoldSlot);
 
-			EntitySlotInfo slot = slots.GetSlotByName(m_sFoldSlot);
 			if (!slot)
+			{
+				Print("MTQ_HatchFoldComponent on " + owner.GetPrefabData().GetPrefabName() + " has no slot \"" + m_sFoldSlot + "\"", LogLevel.ERROR);
+				ClearEventMask(owner, EntityEvent.FRAME);
 				return;
+			}
 
 			m_Leaf = slot.GetAttachedEntity();
 			if (!m_Leaf)

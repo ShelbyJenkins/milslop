@@ -13,6 +13,7 @@ class MTQ_RudderComponent : ScriptGameComponent
 	[Attribute("35", UIWidgets.EditBox, "Rudder angle at full steering lock, in degrees.", params: "0 60 0.1")]
 	protected float m_fFullLockDegrees;
 
+	protected VehicleWheeledSimulation m_Simulation;
 	protected IEntity m_Rudder;
 	//! Slot-authored local transform, before the rudder turns about its stock.
 	protected vector m_vRest[4];
@@ -23,6 +24,13 @@ class MTQ_RudderComponent : ScriptGameComponent
 		super.OnPostInit(owner);
 		if (SCR_Global.IsEditMode() || System.IsConsoleApp())
 			return;
+
+		m_Simulation = VehicleWheeledSimulation.Cast(owner.FindComponent(VehicleWheeledSimulation));
+		if (!m_Simulation)
+		{
+			Print("MTQ_RudderComponent on " + owner.GetPrefabData().GetPrefabName() + " has no VehicleWheeledSimulation", LogLevel.ERROR);
+			return;
+		}
 
 		SetEventMask(owner, EntityEvent.FRAME);
 	}
@@ -40,12 +48,16 @@ class MTQ_RudderComponent : ScriptGameComponent
 		{
 			// Slot parts attach after component initialisation.
 			SlotManagerComponent slots = SlotManagerComponent.Cast(owner.FindComponent(SlotManagerComponent));
-			if (!slots)
-				return;
+			EntitySlotInfo slot;
+			if (slots)
+				slot = slots.GetSlotByName(m_sRudderSlot);
 
-			EntitySlotInfo slot = slots.GetSlotByName(m_sRudderSlot);
 			if (!slot)
+			{
+				Print("MTQ_RudderComponent on " + owner.GetPrefabData().GetPrefabName() + " has no slot \"" + m_sRudderSlot + "\"", LogLevel.ERROR);
+				ClearEventMask(owner, EntityEvent.FRAME);
 				return;
+			}
 
 			m_Rudder = slot.GetAttachedEntity();
 			if (!m_Rudder)
@@ -54,12 +66,8 @@ class MTQ_RudderComponent : ScriptGameComponent
 			m_Rudder.GetLocalTransform(m_vRest);
 		}
 
-		VehicleWheeledSimulation simulation = VehicleWheeledSimulation.Cast(owner.FindComponent(VehicleWheeledSimulation));
-		if (!simulation)
-			return;
-
 		// Steering to starboard swings the trailing edge to starboard.
-		float radians = -Math.Clamp(simulation.GetSteering(), -1, 1) * m_fFullLockDegrees * Math.DEG2RAD;
+		float radians = -Math.Clamp(m_Simulation.GetSteering(), -1, 1) * m_fFullLockDegrees * Math.DEG2RAD;
 		float cos = Math.Cos(radians);
 		float sin = Math.Sin(radians);
 		vector turned[4];

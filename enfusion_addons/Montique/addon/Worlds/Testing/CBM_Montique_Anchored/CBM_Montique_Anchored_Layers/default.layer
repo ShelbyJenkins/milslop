@@ -42,6 +42,7 @@ Vehicle MTQ_HoldAstern : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Mont
   }
  }
  coords 2200 -0.244 8300
+ angles 0 90 0
  {
   GenericEntity MTQ_HoldAstern_Anchor {
    ID "766AA22830B681B0"
@@ -63,6 +64,7 @@ Vehicle MTQ_HoldAhead : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Monti
   }
  }
  coords 2240 -0.244 8300
+ angles 0 90 0
  {
   GenericEntity MTQ_HoldAhead_Anchor {
    ID "766AA22830B681B0"
@@ -84,6 +86,7 @@ Vehicle MTQ_DragAstern : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Mont
   }
  }
  coords 2280 -0.244 8300
+ angles 0 90 0
  {
   GenericEntity MTQ_DragAstern_Anchor {
    ID "766AA22830B681B0"
@@ -106,6 +109,7 @@ Vehicle MTQ_CatchSlow : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Monti
   }
  }
  coords 2320 -0.244 8300
+ angles 0 90 0
  {
   GenericEntity MTQ_CatchSlow_Anchor {
    ID "766AA22830B681B0"
@@ -127,6 +131,7 @@ Vehicle MTQ_CatchSlowProbe : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/
   }
  }
  coords 2360 -0.244 8300
+ angles 0 90 0
  {
   GenericEntity MTQ_CatchSlowProbe_Anchor {
    ID "766AA22830B681B0"
@@ -149,6 +154,7 @@ Vehicle MTQ_CatchCruise : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Mon
   }
  }
  coords 2400 -0.244 8300
+ angles 0 90 0
  {
   GenericEntity MTQ_CatchCruise_Anchor {
    ID "766AA22830B681B0"
@@ -170,6 +176,7 @@ Vehicle MTQ_CatchCruiseProbe : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montiqu
   }
  }
  coords 2440 -0.244 8300
+ angles 0 90 0
  {
   GenericEntity MTQ_CatchCruiseProbe_Anchor {
    ID "766AA22830B681B0"
@@ -192,6 +199,7 @@ Vehicle MTQ_CatchNearTop : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/Mo
   }
  }
  coords 2480 -0.244 8300
+ angles 0 90 0
  {
   GenericEntity MTQ_CatchNearTop_Anchor {
    ID "766AA22830B681B0"
@@ -213,6 +221,7 @@ Vehicle MTQ_CatchNearTopProbe : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montiq
   }
  }
  coords 2520 -0.244 8300
+ angles 0 90 0
  {
   GenericEntity MTQ_CatchNearTopProbe_Anchor {
    ID "766AA22830B681B0"
@@ -235,6 +244,7 @@ Vehicle MTQ_CatchTerminal : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Montique/M
   }
  }
  coords 2560 -0.244 8300
+ angles 0 90 0
  {
   GenericEntity MTQ_CatchTerminal_Anchor {
    ID "766AA22830B681B0"
@@ -256,6 +266,7 @@ Vehicle MTQ_CatchTerminalProbe : "{ADE1A1DE5EA00022}Prefabs/Vehicles/Boats/Monti
   }
  }
  coords 2600 -0.244 8300
+ angles 0 90 0
  {
   GenericEntity MTQ_CatchTerminalProbe_Anchor {
    ID "766AA22830B681B0"

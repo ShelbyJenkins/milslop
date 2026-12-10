@@ -1342,8 +1342,6 @@ Vehicle : "{ADE1A1DE00000030}Prefabs/Vehicles/Boats/CBM_Boat_Base.et" {
    }
   }
  }
- coords 1300 -0.244 7500
- angles 0 90 0
  {
   $grp GenericEntity : "{AC48C2AB0D674B93}Prefabs/Mooring/PM_MooringAnchor_BrownRope.et" {
    Montique_Mooring_ForwardPort {

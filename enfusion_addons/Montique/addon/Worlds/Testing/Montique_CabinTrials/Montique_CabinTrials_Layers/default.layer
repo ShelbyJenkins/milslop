@@ -16,7 +16,7 @@ SCR_FactionManager Montique_FactionManager : "{A242612865F2A48E}Prefabs/MP/Manag
   }
  }
 }
-Vehicle Montique_Boat : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique_SeatLayoutPrototype.et" {
+Vehicle Montique_Boat : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et" {
  coords 1300 0.2 7500
  angles 0 -17.711 0
  {

@@ -35,6 +35,7 @@ GenericEntity NS_SeaStateController : "{7D35669D2C6A421C}Prefabs/NS_EveronSeaPla
 }
 Vehicle NS_Montique : "{B4B6956EA386C127}Prefabs/Vehicles/Boats/Montique/Montique.et" {
  coords 1485 2 6420
+ angles 0 90 0
  {
   SCR_SpawnPoint NS_MontiqueDeckSpawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
    coords 0 0.655 -3.4
