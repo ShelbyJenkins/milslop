@@ -67,8 +67,8 @@ class ST_SurfaceTextComponent : ScriptComponent
 	protected ref array<Decal> m_Decals = {};
 	protected ref map<string, ref Material> m_ProjectionMaterials = new map<string, ref Material>();
 	protected ref array<IEntity> m_ProjectionTargets = {};
-	protected static ref set<ST_SurfaceTextComponent> s_ProjectedLabels = new set<ST_SurfaceTextComponent>();
-	protected ref set<IEntity> m_PaintedReceivers = new set<IEntity>();
+	protected ref array<IEntity> m_NewReceivers = {};
+	protected ref set<IEntity> m_CheckedReceivers = new set<IEntity>();
 	protected int m_iSprayDecals;
 	protected string m_sTextOverride;
 	protected static const float CELL = 128;
@@ -120,8 +120,8 @@ class ST_SurfaceTextComponent : ScriptComponent
 
 	protected void Clear(IEntity owner)
 	{
-		s_ProjectedLabels.RemoveItem(this);
-		m_PaintedReceivers.Clear();
+		if (GetGame()) GetGame().GetCallqueue().Remove(FindNewReceivers);
+		m_CheckedReceivers.Clear();
 		m_iSprayDecals = 0;
 		foreach (Decal decal : m_Decals)
 			owner.GetWorld().RemoveDecal(decal);
@@ -143,20 +143,55 @@ class ST_SurfaceTextComponent : ScriptComponent
 		return string.Format("label \"%1\" at %2", text, GetOwner().GetOrigin());
 	}
 
-	//! A separately spawned prop can arrive after a world label has projected.
-	static void PaintNewReceiver(IEntity receiver)
+	protected void FindNewReceivers()
 	{
-		if (!receiver || !receiver.GetVObject()) return;
-		vector mins, maxs;
-		receiver.GetWorldBounds(mins, maxs);
-		foreach (ST_SurfaceTextComponent label : s_ProjectedLabels)
+		IEntity owner = GetOwner();
+		vector transform[4];
+		owner.GetWorldTransform(transform);
+		vector half = Vector(m_fWidth, m_fHeight, m_fProjectionDepth) * 0.5;
+		World world = owner.GetWorld();
+		world.QueryEntitiesByOBB(-half, half, transform, CollectNewReceiver);
+		// Some collision meshes are available to traces only.
+		TraceOBB trace = new TraceOBB();
+		trace.Start = transform[3];
+		trace.Flags = TraceFlags.ENTS;
+		trace.Exclude = owner;
+		for (int axis = 0; axis < 3; axis++)
 		{
-			IEntity owner = label.GetOwner();
-			if (owner.GetWorld() != receiver.GetWorld() || label.m_PaintedReceivers.Contains(receiver)) continue;
-			float radius = Vector(label.m_fWidth + label.m_fHeight, label.m_fHeight * 2, label.m_fProjectionDepth).Length() * owner.GetScale();
-			if (Math3D.IntersectionSphereAABB(owner.GetOrigin(), radius, mins, maxs))
-				label.Paint(receiver);
+			trace.Mat[axis] = transform[axis].Normalized();
+			half[axis] = half[axis] * transform[axis].Length();
 		}
+		trace.Mins = -half;
+		trace.Maxs = half;
+		world.TracePosition(trace, CollectTracedReceiver);
+		if (m_NewReceivers.IsEmpty()) return;
+		for (int i = m_CheckedReceivers.Count() - 1; i >= 0; i--)
+			if (!m_CheckedReceivers.Get(i)) m_CheckedReceivers.Remove(i);
+		foreach (IEntity receiver : m_NewReceivers)
+			if (receiver) Paint(receiver);
+		m_NewReceivers.Clear();
+	}
+
+	protected bool CollectTracedReceiver(IEntity receiver, vector start, vector direction)
+	{
+		CollectNewReceiver(receiver);
+		return false; // Continue the overlap query through every receiver.
+	}
+
+	protected bool CollectNewReceiver(IEntity receiver)
+	{
+		if (m_CheckedReceivers.Contains(receiver) || !FilterProjectionTarget(receiver))
+			return true;
+		if (!receiver.GetVObject().ToMeshObject()) return true;
+		IEntity labelRoot = GetOwner().GetRootParent();
+		IEntity receiverRoot = receiver.GetRootParent();
+		// Paint authored on a moving character or vehicle belongs to that assembly.
+		if (labelRoot != receiverRoot && (Vehicle.Cast(labelRoot) || ChimeraCharacter.Cast(labelRoot)
+			|| Vehicle.Cast(receiverRoot) || ChimeraCharacter.Cast(receiverRoot)))
+			return true;
+		m_CheckedReceivers.Insert(receiver);
+		m_NewReceivers.Insert(receiver);
+		return true;
 	}
 
 	protected void Build()
@@ -337,8 +372,8 @@ class ST_SurfaceTextComponent : ScriptComponent
 				foreach (ST_SurfaceTextMeshBuffers sprayBatch : spray) batches.Insert(sprayBatch);
 			m_Mesh = BuildMesh(owner, batches);
 		}
-		else if (!receiver && !owner.GetParent() && !SCR_Global.IsEditMode(owner))
-			s_ProjectedLabels.Insert(this);
+		else if (!receiver && !SCR_Global.IsEditMode(owner))
+			GetGame().GetCallqueue().CallLater(FindNewReceivers, 1000, true);
 	}
 
 	protected string RepeatText(string text, ST_SurfaceFont font)
@@ -496,7 +531,7 @@ class ST_SurfaceTextComponent : ScriptComponent
 					if (!decal) continue;
 					m_Decals.Insert(decal);
 					if (buffers.m_SurfaceSpray) m_iSprayDecals++;
-					else m_PaintedReceivers.Insert(target);
+					else m_CheckedReceivers.Insert(target);
 				}
 			}
 		}
