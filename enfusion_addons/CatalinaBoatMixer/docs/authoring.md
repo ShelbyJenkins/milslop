@@ -282,11 +282,11 @@ Use the boat's measured in-engine waterline. `--spacing`, `--aft`, `--from` and
 response in waves. Enable assistance deliberately in Workbench. See
 [boat runtime](boat-runtime.md) for water-motion and waterplane configuration.
 
-In the boat's addon, create a Trials prefab inheriting the production boat. Add a probe with measured
+In the boat's addon or its TestContent project, create a Trials prefab inheriting the production boat. Add a probe with measured
 waterplane corners, hull-end and forward-keel points, keel/deck heights and the
 same deck-edge lever used for the reference heel band. On a ship with a launch
 dock, measure the aft flight deck separately from the stern-gate sill. `measure_hull.py` with
-`--com-y` and `--at` supplies the geometry. Keep its trial and free-drive worlds in the same addon.
+`--com-y` and `--at` supplies the geometry. Keep its sea and driving trial worlds in one project.
 Keep comparison candidates in trial worlds. Add a [movement layout](checks.md#the-movement-test-layout)
 for boats that carry people, and run the relevant [checks](checks.md).
 

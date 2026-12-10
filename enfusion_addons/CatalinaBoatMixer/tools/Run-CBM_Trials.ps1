@@ -77,7 +77,7 @@ $configHasher = [Security.Cryptography.SHA256]::Create()
 try { $boatConfigHash = [BitConverter]::ToString($configHasher.ComputeHash($boatConfigBytes)).Replace('-', '') }
 finally { $configHasher.Dispose() }
 $trials = $config.trials
-# The boat owns its sea and driving worlds; tuning runs need no development addon.
+# The boat's own project holds its sea and driving worlds; tuning runs need no CBM Development project.
 $firstWorld = $trials.sea_world
 if (!$firstWorld) { $firstWorld = $trials.driving_world }
 if (!$firstWorld) { throw "$boatConfig names no trials sea_world or driving_world." }

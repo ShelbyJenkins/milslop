@@ -25,7 +25,9 @@ PLAY
 - Game Master: place "HMAS Adelaide" from the vehicles. Vehicles placed on its decks settle onto them.
 
 REQUIREMENTS
-Arma Reforger, Catalina Boat Mixer, Surface Text, AutoTurretCore and HMAS Adelaide by Worst Case Scenario. Catalina Boat Mixer brings Nobody's Sea, Physics Moorings and Motor Pool.
+Arma Reforger, Catalina Boat Mixer, Surface Text, AutoTurretCore and HMAS Adelaide by Worst Case Scenario. Catalina Boat Mixer brings Nobody's Sea, Physics Moorings, Motor Pool and VoroDeploy.
+
+The source repository is private.
 
 CREDITS
 The collision, fence, netting and water-erase models, the fittings material and the Game Master picture are adapted from HMAS Adelaide by Worst Case Scenario and stay under the Arma Public License Share Alike (APL-SA).
