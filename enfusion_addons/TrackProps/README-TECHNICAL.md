@@ -8,6 +8,9 @@ Arma Reforger and [Surface Text](../SurfaceText/README.md).
 - `Prefabs/Props/Tires` contains loose tire stacks and plain, striped, and
   arrow barricades. Use **Flip Arrows** on an arrow barricade to reverse its
   direction.
+- The boards release when any stack loses its last in-place tire or a board
+  breaks. **Settle Timeout** gives the parts time to settle before the server
+  helps a supported barricade sleep.
 - `Prefabs/Props/Ramps` contains terrain-fitting duckboard ramps and wooden
   car and boat jump ramps.
 - Tune tire mass and damping on `MS_Tire_BTR70_Realistic.et` and friction in

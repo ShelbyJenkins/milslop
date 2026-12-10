@@ -4,7 +4,7 @@ class MS_LooseTirePileComponentClass : ScriptComponentClass {}
 class MS_LooseTirePileComponent : ScriptComponent
 {
 	protected ref array<IEntity> m_aTires;
-	protected MS_TireBarricadePartComponent m_Support;
+	protected ref array<MS_TireBarricadePartComponent> m_aSupports;
 	protected vector m_vFrontLow, m_vFrontHigh, m_vBackLow, m_vBackHigh;
 	protected float m_fRadiusSq;
 	protected bool m_bReleased;
@@ -52,22 +52,25 @@ class MS_LooseTirePileComponent : ScriptComponent
 	{
 		CaptureTires();
 		IEntity pile = GetOwner();
-		IEntity bottomTire;
+		m_aSupports = {};
 		vector low = Vector(0, float.MAX, 0), high = Vector(0, -float.MAX, 0);
 		foreach (IEntity tire : m_aTires)
 		{
 			if (!tire || !tire.GetPhysics())
 				continue;
+			MS_TireBarricadePartComponent part = MS_TireBarricadePartComponent.Find(tire);
+			if (part)
+			{
+				part.Watch(barricade);
+				m_aSupports.Insert(part);
+			}
 			vector centre = pile.CoordToLocal(tire.CoordToParent(tire.GetPhysics().GetCenterOfMass()));
 			if (centre[1] < low[1])
-			{
 				low = centre;
-				bottomTire = tire;
-			}
 			if (centre[1] > high[1])
 				high = centre;
 		}
-		if (!bottomTire)
+		if (m_aSupports.IsEmpty())
 			return;
 
 		vector bottom = pile.CoordToParent(low), top = pile.CoordToParent(high);
@@ -77,60 +80,50 @@ class MS_LooseTirePileComponent : ScriptComponent
 		m_vBackHigh = back.CoordToLocal(top);
 		float radius = 0.45 * pile.GetScale(); // Less than half the distance to the next stack.
 		m_fRadiusSq = radius * radius;
-		WatchSupport(barricade, bottomTire);
 	}
 
-	bool SupportsBoards(MS_TireBarricadeComponent barricade, vector front[4], vector back[4], array<IEntity> settleParts = null)
+	bool SupportsBoards(vector front[4], vector back[4], notnull array<IEntity> awake, bool collectAllAwake)
 	{
+		if (!m_aSupports)
+			return false;
 		vector frontLow = m_vFrontLow.Multiply4(front), frontHigh = m_vFrontHigh.Multiply4(front);
 		vector backLow = m_vBackLow.Multiply4(back), backHigh = m_vBackHigh.Multiply4(back);
-		bool supported = m_Support && InPlace(m_Support.GetOwner(), frontLow, frontHigh, backLow, backHigh);
-		if (supported && !settleParts)
-			return true;
-		foreach (IEntity tire : m_aTires)
+		bool supported;
+		bool needAwake = collectAllAwake || awake.IsEmpty();
+		foreach (MS_TireBarricadePartComponent part : m_aSupports)
 		{
-			if (!InPlace(tire, frontLow, frontHigh, backLow, backHigh))
+			if (!part)
 				continue;
-			if (!supported)
-				supported = WatchSupport(barricade, tire);
-			if (settleParts)
-				settleParts.Insert(tire);
-			else if (supported)
+			IEntity tire = part.GetOwner();
+			Physics body = tire.GetPhysics();
+			if (tire.IsDeleted() || !body || (supported && !body.IsActive()))
+				continue;
+			vector centre = tire.CoordToParent(body.GetCenterOfMass());
+			if (!InColumn(centre, frontLow, frontHigh) || !InColumn(centre, backLow, backHigh))
+				continue;
+			if (!needAwake)
 				return true;
+			supported = true;
+			if (body.IsActive())
+			{
+				awake.Insert(tire);
+				if (!collectAllAwake)
+					break;
+			}
 		}
 		return supported;
 	}
 
-	// One tire in the column supports the stack regardless of where the others go.
-	protected bool WatchSupport(MS_TireBarricadeComponent barricade, IEntity tire)
-	{
-		MS_TireBarricadePartComponent support = MS_TireBarricadePartComponent.Find(tire);
-		if (!support)
-			return false;
-		StopWatching();
-		m_Support = support;
-		support.Watch(barricade);
-		return true;
-	}
-
-	bool IsSupportAwake()
-	{
-		return m_Support && m_Support.GetOwner().GetPhysics() && m_Support.GetOwner().GetPhysics().IsActive();
-	}
-
-	protected bool InPlace(IEntity tire, vector frontLow, vector frontHigh, vector backLow, vector backHigh)
-	{
-		if (!tire || tire.IsDeleted() || !tire.GetPhysics())
-			return false;
-		vector centre = tire.CoordToParent(tire.GetPhysics().GetCenterOfMass());
-		return InColumn(centre, frontLow, frontHigh) && InColumn(centre, backLow, backHigh);
-	}
-
 	void StopWatching()
 	{
-		if (m_Support)
-			m_Support.StopWatching();
-		m_Support = null;
+		if (!m_aSupports)
+			return;
+		foreach (MS_TireBarricadePartComponent part : m_aSupports)
+		{
+			if (part)
+				part.StopWatching();
+		}
+		m_aSupports = null;
 	}
 
 	protected bool InColumn(vector centre, vector low, vector high)

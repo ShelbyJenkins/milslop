@@ -32,10 +32,12 @@ class MS_TireBarricadeComponent : ScriptComponent
 
 	protected ref array<IEntity> m_aBoards = {};
 	protected ref array<MS_LooseTirePileComponent> m_aStacks = {};
+	protected ref array<IEntity> m_aAwake = {};
 	protected PhysicsJoint m_Spring;
 	protected ref array<PhysicsJoint> m_aBolts = {};
 	protected bool m_bTornDown;
 	protected bool m_bAssembled;
+	protected int m_iQueuedDelay = -1;
 	protected float m_fCheckSleepAt, m_fQuietSince;
 	protected vector m_aPlaced[4];
 
@@ -169,46 +171,18 @@ class MS_TireBarricadeComponent : ScriptComponent
 			m_aBolts.Insert(bolt);
 			part.Watch(this);
 		}
-		if (HasAwakePart())
-			QueueSupportCheck(SUPPORT_CHECK_MS);
+		QueueSupportCheck();
 		return true;
 	}
 
-	protected bool HasAwakePart()
+	void QueueSupportCheck(int delay = SUPPORT_CHECK_MS)
 	{
-		foreach (IEntity board : m_aBoards)
-		{
-			if (board && board.GetPhysics() && board.GetPhysics().IsActive())
-				return true;
-		}
-		foreach (MS_LooseTirePileComponent pile : m_aStacks)
-		{
-			if (pile && pile.IsSupportAwake())
-				return true;
-		}
-		return false;
-	}
-
-	void OnPartActive(bool active)
-	{
-		if (active)
-			QueueSupportCheck(SUPPORT_CHECK_MS);
-		else if (!HasAwakePart())
-			QueueSupportCheck();
-	}
-
-	void QueueSupportCheck(int delay = 0)
-	{
-		if (!m_Spring)
+		if (!m_Spring || (m_iQueuedDelay >= 0 && m_iQueuedDelay <= delay))
 			return;
 		ScriptCallQueue queue = GetGame().GetCallqueue();
-		int remaining = queue.GetRemainingTime(CheckStacks);
-		if (remaining >= 0)
-		{
-			if (remaining <= delay)
-				return;
+		if (m_iQueuedDelay >= 0)
 			queue.Remove(CheckStacks);
-		}
+		m_iQueuedDelay = delay;
 		queue.CallLater(CheckStacks, delay);
 	}
 
@@ -217,16 +191,26 @@ class MS_TireBarricadeComponent : ScriptComponent
 		return m_aBoards.Count() == 2 && m_aBoards[0] && m_aBoards[0].GetPhysics() && m_aBoards[1] && m_aBoards[1].GetPhysics();
 	}
 
-	protected bool StacksHaveSupport(array<IEntity> settleParts = null)
+	protected bool StacksHaveSupport(bool collectAllAwake = false)
 	{
+		m_aAwake.Clear();
 		if (!BoardsHavePhysics() || m_aStacks.IsEmpty())
 			return false;
+		foreach (IEntity board : m_aBoards)
+		{
+			if (board.GetPhysics().IsActive())
+			{
+				m_aAwake.Insert(board);
+				if (!collectAllAwake)
+					break;
+			}
+		}
 		vector front[4], back[4];
 		m_aBoards[0].GetWorldTransform(front);
 		m_aBoards[1].GetWorldTransform(back);
 		foreach (MS_LooseTirePileComponent pile : m_aStacks)
 		{
-			if (!pile || !pile.SupportsBoards(this, front, back, settleParts))
+			if (!pile || !pile.SupportsBoards(front, back, m_aAwake, collectAllAwake))
 				return false;
 		}
 		return true;
@@ -234,64 +218,52 @@ class MS_TireBarricadeComponent : ScriptComponent
 
 	protected void CheckStacks()
 	{
+		m_iQueuedDelay = -1;
 		float now = GetOwner().GetWorld().GetWorldTime();
-		array<IEntity> settleParts;
-		if (m_fCheckSleepAt > 0 && now >= m_fCheckSleepAt)
-		{
-			settleParts = {};
-			settleParts.Copy(m_aBoards);
-		}
-		if (!StacksHaveSupport(settleParts))
+		bool checkSleep = m_fCheckSleepAt > 0 && now >= m_fCheckSleepAt;
+		if (!StacksHaveSupport(checkSleep))
 		{
 			Release();
 			return;
 		}
-		if (!HasAwakePart())
+		if (m_aAwake.IsEmpty())
 		{
 			m_fCheckSleepAt = 0;
 			m_fQuietSince = 0;
 			return;
 		}
-		if (m_fCheckSleepAt == 0)
+		if (checkSleep)
+			SettleIfQuiet(now);
+		else if (m_fCheckSleepAt == 0)
 			m_fCheckSleepAt = now + m_fSettleTimeout * 1000;
-		if (settleParts)
-			SettleIfQuiet(settleParts, now);
 		// A neighbouring body can wake the assembly in the first physics step after forced sleep.
-		GetGame().GetCallqueue().CallLater(CheckStacks, SUPPORT_CHECK_MS);
+		QueueSupportCheck();
 	}
 
-	protected void SettleIfQuiet(array<IEntity> parts, float now)
+	protected void SettleIfQuiet(float now)
 	{
 		bool quiet = true;
-		foreach (IEntity part : parts)
+		foreach (IEntity part : m_aAwake)
 		{
 			Physics body = part.GetPhysics();
 			// Let contacting barricades settle together through the native solver.
 			if (m_fQuietSince == 0)
 				body.SetSleepingTreshold(0.4, 1.0);
-			if (body.IsActive() && (body.GetVelocity().LengthSq() > QUIET_LINEAR_SPEED * QUIET_LINEAR_SPEED
-				|| body.GetAngularVelocity().LengthSq() > QUIET_ANGULAR_SPEED * QUIET_ANGULAR_SPEED))
+			if (body.GetVelocity().LengthSq() > QUIET_LINEAR_SPEED * QUIET_LINEAR_SPEED
+				|| body.GetAngularVelocity().LengthSq() > QUIET_ANGULAR_SPEED * QUIET_ANGULAR_SPEED)
 				quiet = false;
 		}
-		if (!quiet)
+		if (quiet)
 		{
-			m_fQuietSince = 0;
-			m_fCheckSleepAt = now + m_fSettleTimeout * 1000;
-			return;
+			if (m_fQuietSince == 0)
+				m_fQuietSince = now;
+			if (now - m_fQuietSince < QUIET_WINDOW_MS)
+				return;
+			foreach (IEntity part : m_aAwake)
+				part.GetPhysics().SetActive(ActiveState.INACTIVE);
 		}
-		if (m_fQuietSince == 0)
-			m_fQuietSince = now;
-		if (now - m_fQuietSince < QUIET_WINDOW_MS)
-			return;
-
 		m_fQuietSince = 0;
 		m_fCheckSleepAt = now + m_fSettleTimeout * 1000;
-		foreach (IEntity part : parts)
-		{
-			Physics body = part.GetPhysics();
-			if (body.IsActive())
-				body.SetActive(ActiveState.INACTIVE);
-		}
 	}
 
 	//! Called while the broken board still exists: a spring left on a deleted board throws the other board out of the world.
@@ -329,6 +301,7 @@ class MS_TireBarricadeComponent : ScriptComponent
 		}
 		m_aBolts.Clear();
 		m_aStacks.Clear();
+		m_aAwake.Clear();
 		if (GetGame())
 			GetGame().GetCallqueue().Remove(CheckStacks);
 	}
@@ -466,20 +439,20 @@ class MS_TireBarricadePartComponent : ScriptComponent
 	override void EOnPhysicsActive(IEntity owner, bool activeState)
 	{
 		if (m_Barricade)
-			m_Barricade.OnPartActive(activeState);
+			m_Barricade.QueueSupportCheck();
 	}
 
 	override void OnTransformResetImpl(TransformResetParams params)
 	{
 		super.OnTransformResetImpl(params);
 		if (m_Barricade)
-			m_Barricade.QueueSupportCheck();
+			m_Barricade.QueueSupportCheck(0);
 	}
 
 	override void OnDelete(IEntity owner)
 	{
 		if (m_Barricade)
-			m_Barricade.QueueSupportCheck();
+			m_Barricade.QueueSupportCheck(0);
 	}
 }
 
