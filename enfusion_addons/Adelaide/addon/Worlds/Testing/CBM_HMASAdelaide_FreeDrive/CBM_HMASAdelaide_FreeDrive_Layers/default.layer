@@ -28,9 +28,6 @@ Vehicle CBM_Boat : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_H
    m_bInfiniteFuel 1
    m_fHandling 3
   }
-  SCR_VehicleBuoyancyComponent "{5ECC936F0C77E390}" {
-   DrawDebug 1
-  }
   CBM_EngineAirIntakePointComponent "{ADE1A1DEF4000100}" {
    m_vOffset 12.403 20.841 -26.52
   }

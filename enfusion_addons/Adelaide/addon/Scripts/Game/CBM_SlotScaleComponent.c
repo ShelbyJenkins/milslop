@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/Catalina Boat Mixer", description: "Scales the forward stair's vehicle slot after attachment.")]
+[ComponentEditorProps(category: "GameScripted/HMAS Adelaide", description: "Scales the forward stair's vehicle slot after attachment.")]
 class CBM_SlotScaleComponentClass : ScriptComponentClass {}
 
 class CBM_SlotScaleComponent : ScriptComponent

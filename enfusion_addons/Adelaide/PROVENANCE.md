@@ -51,18 +51,14 @@ visual sections.
 
 The files listed above stay under APL-SA. Adelaide's original work uses the
 [Community Code License](addon/license.txt). The horn keeps its separate recording licence.
- 
-
-Elevator meshes come from the Worst Case Scenario dependency. Buoyancy,
-propulsion and damage tuning are authored for CBM.
 
 ## HMAS Adelaide horn, a recording by Jeff Rice
 
 `CBM_HMASAdelaide_Horn.wav` is [Ferry boat horn](https://acousticatlas.org/item/2476)
-by Jeff Rice, recorded for the Western Soundscape Archive. The project's review
-recorded the Acoustic Atlas licence as [CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/).
-The owner-supplied `aa0002476.wav` is trimmed and not otherwise edited.
-The review closed with the following attribution in the [Workshop description](README.md).
+by Jeff Rice, recorded for the Western Soundscape Archive, licensed under
+[CC BY-NC-ND 3.0 US](https://creativecommons.org/licenses/by-nc-nd/3.0/us/).
+The source recording `aa0002476.wav` is trimmed and not otherwise edited.
+The [Workshop description](README.md) carries this attribution:
 
 **Ferry boat horn © 2011 Jeff Rice and the Western Soundscape Archive at the
 University of Utah J. Willard Marriott Library, http://westernsoundscape.org,

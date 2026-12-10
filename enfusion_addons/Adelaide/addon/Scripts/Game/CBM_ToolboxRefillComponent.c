@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/Catalina Boat Mixer", description: "Keeps one stock wrench and two bandages in this toolbox, checking every 30 seconds on the server. Uses native inventory spawning without supply costs.")]
+[ComponentEditorProps(category: "GameScripted/HMAS Adelaide", description: "Keeps one stock wrench and two bandages in this toolbox, checking every 30 seconds on the server. Uses native inventory spawning without supply costs.")]
 class CBM_ToolboxRefillComponentClass : ScriptComponentClass {}
 
 class CBM_ToolboxRefillComponent : ScriptComponent

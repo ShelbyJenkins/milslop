@@ -1,17 +1,17 @@
 MetaFileClass {
  Name "{CBF3ACE31C580313}Assets/Vehicles/Boats/HMAS_Adelaide/CBM_AdelaideFence_Port4.xob"
  Configurations {
-  FBXResourceClass PC {
+  XOBResourceClass PC {
   }
-  FBXResourceClass XBOX_ONE : PC {
+  XOBResourceClass XBOX_ONE : PC {
   }
-  FBXResourceClass XBOX_SERIES : PC {
+  XOBResourceClass XBOX_SERIES : PC {
   }
-  FBXResourceClass PS4 : PC {
+  XOBResourceClass PS4 : PC {
   }
-  FBXResourceClass PS5 : PC {
+  XOBResourceClass PS5 : PC {
   }
-  FBXResourceClass HEADLESS : PC {
+  XOBResourceClass HEADLESS : PC {
   }
  }
 }

@@ -1,0 +1,13 @@
+GameProject {
+ ID "CatalinaBoatMixerAdelaideTestContent"
+ GUID "C915EA898B90F2E3"
+ TITLE "CBM: HMAS Adelaide Test Content"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "ADE1A1DE00000002"
+ }
+ Configurations {
+  GameProjectConfig PC {}
+  GameProjectConfig HEADLESS {}
+ }
+}

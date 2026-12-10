@@ -6,16 +6,18 @@ It inherits the shared runtime of [Catalina Boat Mixer](../CatalinaBoatMixer/REA
 called Core below, and retains native crew, damage and wreck behavior.
 The [asset credits](PROVENANCE.md) own asset sources and licences.
 
-The add-on includes **Try HMAS Adelaide**, **Adelaide Demo Deck**, and its sea,
-driving, anchoring, flooding and effects worlds. The recorded deck and sinking
+The add-on includes **Try HMAS Adelaide** and **Adelaide Demo Deck**. Its sea,
+driving, anchoring, flooding and effects worlds are in the unpublished
+[TestContent](TestContent) project. The recorded deck and sinking
 regression worlds belong to the [CBM Development project](../CatalinaBoatMixer/Trials/README.md).
-The [Workbench and check launchers](tools) live with Adelaide.
+The [Workbench and check launchers](tools) live with Adelaide, and TestContent's
+world launchers in [TestContent/tools](TestContent/tools).
 
 ## Bridge anchor controls
 
 The captain's helm menu operates four anchors individually or together. Whole-boat commands
 skip unavailable assemblies and start available winches together. Only the pilot can use
-these controls. The anchored variant starts them lowered after settling.
+these controls. TestContent's anchored variant starts them lowered after settling.
 
 Select a placed ship's `CBM_Anchor_*` child in the hierarchy to move it and edit
 **PM_BoatAnchorComponent → Start Lowered**. Its **DeploymentPoint** owns exit placement
@@ -380,7 +382,8 @@ geometry; verify descriptor pressure as well as triangle counts.
 
 ## Trial worlds
 
-This add-on provides sea, driving, free-drive, anchor, effects, flooding and demo deck scenes.
+The add-on ships the free-drive and demo deck scenes. TestContent holds the sea, driving,
+anchor, effects and flooding scenes.
 Choose the scene for the behavior being changed. FreeDrive's child deck spawn requires
 Play from camera position disabled on initial spawn.
 
@@ -403,11 +406,27 @@ for seabed contact, anchor release, refloating and impact wakes with a connected
 See the [known deck limitations](../CatalinaBoatMixer/docs/handling-outstanding-issues.md#accepted-deck-limitations)
 and the [deck-load measurement experiment](../CatalinaBoatMixer/docs/deck-velocity-matching.md).
 
+## Release gate
+
+Build `addon/CatalinaBoatMixerAdelaide.gproj` for the Workshop with no failed resource
+in its log. The [anchor regression](tools/tests/Run-AdelaideAnchorRegression.ps1) runs on TestContent's
+anchored world.
+
 ## Workshop listing
 
-- **Name** CBM: HMAS Adelaide
-- **Summary** Makes Worst Case Scenario's HMAS Adelaide driveable. Crew walk its decks under way, vehicles and helicopters ride the moving flight deck, and the captain works four anchors from the bridge. Its compartments flood and the wreck sinks to the seabed. Requires Catalina Boat Mixer, Surface Text, AutoTurretCore and HMAS Adelaide.
-- **Description** [Workshop draft](README.md)
-- **Tags** boat boats ship vehicle water naval navy carrier helicopter
+| Workbench field | Draft value |
+| --- | --- |
+| Project Name | CBM: HMAS Adelaide |
+| Preview Image | [adelaide-workshop-1920x1080.jpg](docs/art/workshop/adelaide-workshop-1920x1080.jpg) |
+| Screenshots | None |
+| Contributors | None |
+| Summary | Makes Worst Case Scenario's HMAS Adelaide driveable. Crew walk its decks under way, vehicles and helicopters ride the moving flight deck, and the captain works four anchors from the bridge. Its compartments flood and the wreck sinks to the seabed. Requires Catalina Boat Mixer, Surface Text, AutoTurretCore and HMAS Adelaide. |
+| Description | [Workshop description](README.md) |
+| Category | Vehicles |
+| Tags | boat boats ship vehicle water naval navy carrier helicopter |
+| Visibility | Unlisted |
+| Version | 1.0.0 |
+| License | Custom: Community Code License ([license.txt](addon/license.txt)) |
+| Change notes | Initial release of the driveable HMAS Adelaide with crew and vehicles on its moving decks, four anchors, flooding compartments, sinking, and the Try HMAS Adelaide and Adelaide Demo Deck scenarios. |
 
-See the publishing checklist.
+Follow the shared publishing procedure (`docs/development/publishing.md`).
