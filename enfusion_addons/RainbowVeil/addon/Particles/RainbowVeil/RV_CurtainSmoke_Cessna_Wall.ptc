@@ -25,7 +25,7 @@ EffectDef {
    AirResistance 0.001
    AirResistanceRND 0.001
    WindInfluence 0.07
-   GravityMultiplyRND -0.005
+   GravityMultiplyRND -0.003
    CollisionDistThresh 10
    NormalRestitution 0.333
    TagentialRestitution 1
