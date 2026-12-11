@@ -184,10 +184,10 @@ still uses the vehicle's MotorPool **Look Ahead** and **Turn Radius** settings.
 
 For a native marker at distance B, **Overlap** creates a fixed move target at
 B + overlap and a transition at B - overlap, both sampled along the course.
-At the transition, the next marker's order replaces the current one before
-native AI reaches its destination. Select the marker or track to see **Move
-target** and **Next order**. Leave enough course before and after each marker,
-and keep transition points in increasing course order. Direct keeps control up
+At the transition between Native legs, the race moves the driver's active
+waypoint to the next target. Select the marker or track to see **Move target**
+and **Next order**. Leave enough course before and after each marker, and
+keep transition points in increasing course order. Direct keeps control up
 to its marker while the driver plans the next Native move. A final Direct order
 stops at its marker. Place the final Native target beyond the finish so the
 car crosses the line before stopping.

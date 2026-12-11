@@ -17,7 +17,7 @@ class MP_VehicleNavigationComponent : ScriptComponent
 	protected float m_fHandoverDistance;
 	[Attribute("60", UIWidgets.EditBox, "Metres ahead along the course where native AI's one waypoint stands. Native AI brakes to a stop at a waypoint it reaches, so the waypoint moves on before then. It waits at a sharp turn until the vehicle is close, so native AI does not cut the corner.", "30 300 1")]
 	protected float m_fWaypointLead;
-	[Attribute("20", UIWidgets.EditBox, "Metres the vehicle covers before its native waypoint moves on by as much.", "5 100 1")]
+	[Attribute("20", UIWidgets.EditBox, "Metres between native waypoint updates. The target moves sooner when the vehicle is within 20 m along the course.", "5 100 1")]
 	protected float m_fWaypointSpacing;
 	[Attribute("60", UIWidgets.EditBox, "A supplied course runs on along its last leg by this many metres, so the vehicle passes its last point at speed. It stops there unless given a new course.", "0 500 1")]
 	protected float m_fOverrun;

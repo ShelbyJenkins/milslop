@@ -62,6 +62,14 @@ class MP_VehicleAI
 		return waypoint;
 	}
 
+	// Replacing a running Move order clears the car's native path while the next order starts.
+	static bool RetargetWaypoint(SCR_AIGroup group, AIWaypoint waypoint, vector target)
+	{
+		if (Replication.IsClient() || !group || !waypoint || group.GetCurrentWaypoint() != waypoint) return false;
+		if (waypoint.GetOrigin() != target) waypoint.SetOrigin(target);
+		return true;
+	}
+
 	static void PauseDriver(IEntity driver, SCR_AIGroup group)
 	{
 		if (Replication.IsClient()) return;

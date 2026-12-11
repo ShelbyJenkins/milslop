@@ -14,7 +14,7 @@ enum MP_EDirectRecovery
 class MP_VehicleNavigationDriver
 {
 	IEntity m_Owner;
-	// Native AI completes a waypoint 15 m early, so one held at a turn moves on just before then.
+	// Move an intermediate waypoint before native AI enters its 15 m completion radius.
 	static const float TURN_RELEASE_METRES = 20;
 	// The course turns by more than 20 degrees.
 	protected static const float SHARP_TURN_COSINE = 0.94;
@@ -445,11 +445,7 @@ class MP_VehicleNavigationDriver
 		m_fWaypointDistance = distance;
 		AIWaypoint current;
 		if (!m_aWaypoints.IsEmpty()) current = m_aWaypoints[0];
-		if (current && m_Group && m_Group.GetCurrentWaypoint() == current)
-		{
-			current.SetOrigin(point);
-			return true;
-		}
+		if (MP_VehicleAI.RetargetWaypoint(m_Group, current, point)) return true;
 		ClearWaypoints();
 		SCR_AIWaypoint waypoint = MP_VehicleAI.CreateWaypoint(GetVehicle().GetWorld(), point);
 		if (!waypoint) return false;
@@ -691,8 +687,8 @@ class MP_VehicleNavigationDriver
 		if (m_bGroundDriver)
 		{
 			float waypointDistance = GetWaypointDistance(m_Path.m_fProgress);
-			if (waypointDistance - m_fWaypointDistance >= m_fWaypointSpacing
-				|| (waypointDistance > m_fWaypointDistance && waypointDistance >= m_fNativeEnd))
+			if (waypointDistance > m_fWaypointDistance && (waypointDistance - m_fWaypointDistance >= m_fWaypointSpacing
+				|| waypointDistance >= m_fNativeEnd || m_fWaypointDistance - m_Path.m_fProgress <= TURN_RELEASE_METRES))
 				PlaceWaypoint(waypointDistance);
 			// Native AI drives to the end, which comes with its last waypoint.
 			if (m_bNativeToEnd)

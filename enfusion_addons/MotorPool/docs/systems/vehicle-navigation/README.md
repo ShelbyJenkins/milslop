@@ -25,9 +25,10 @@ braking. Progress keeps increasing beyond the authored endpoint. An explicit
   control also takes over when native AI's move fails within Handover Distance
   and one **Waypoint Lead** of that waypoint, such as a shore below a steep
   bank. Use -1 for a scripted start, including a boat already afloat.
-- Native AI brakes to a stop at each waypoint it reaches, and for each new
-  one. It gets one waypoint, **Waypoint Lead** ahead along the course, which
-  moves on each time the vehicle covers **Waypoint Spacing**. At a turn sharper
+- A driver brakes when its current Move order is replaced. It follows one
+  active waypoint, **Waypoint Lead** ahead along the course, which
+  moves on each time the vehicle covers **Waypoint Spacing**, or sooner when
+  only 20 m of course remain to that waypoint. At a turn sharper
   than 20 degrees the waypoint waits until the vehicle is 20 m away, so native
   AI does not cut the corner.
 - **Return Ground Point** is a dry point on connected vehicle navmesh.
