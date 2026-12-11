@@ -124,7 +124,7 @@ class MS_LooseTirePileComponent : ScriptComponent
 		m_vFrontHigh = front.CoordToLocal(top);
 		m_vBackLow = back.CoordToLocal(bottom);
 		m_vBackHigh = back.CoordToLocal(top);
-		float radius = 0.45 * pile.GetScale(); // Less than half the distance to the next stack.
+		float radius = 0.50 * pile.GetScale(); // Less than half the distance to the next stack.
 		m_fRadiusSq = radius * radius;
 	}
 

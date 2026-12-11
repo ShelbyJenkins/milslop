@@ -10,7 +10,7 @@ GenericEntity : "{CC66836BF4E211F9}Prefabs/Props/Military/Camps/Duckboard_01.et"
   SCR_DestructionMultiPhaseComponent "{5EAEA75B0523F392}" {
    m_fBaseHealth 200
    m_fMomentumToDamageScale 1
-   m_fRelativeContactForceThresholdMinimum 11
+   m_fRelativeContactForceThresholdMinimum 12
   }
   MS_TireBarricadeBoardComponent "{80272D4404811427}" {
   }
