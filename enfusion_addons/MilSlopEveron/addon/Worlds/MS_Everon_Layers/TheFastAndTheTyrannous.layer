@@ -11936,10 +11936,10 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          Position -1.286 0.465 36.039
         }
         ShapePoint "{24F8EC9B28987B9C}" {
-         Position -10.656 -0.094 -240.539
+         Position -4.227 -0.09 -239.786
         }
         ShapePoint "{6ADE6857F9ADF53F}" {
-         Position 6.701 -0.156 -275.623
+         Position 10.891 -0.156 -270.793
         }
         ShapePoint "{30349C0A2E07D2B7}" {
          Position 76.845 -0.156 -336.467
@@ -11954,19 +11954,19 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          Position -3.529 -0.156 -463.105
         }
         ShapePoint "{6ADE6857D4AB17C4}" {
-         Position -2.745 -0.156 -289.182
+         Position 1.613 -0.156 -308.389
         }
         ShapePoint "{6ADE6857D40C2EC8}" {
-         Position -20.076 -0.156 -281.645
+         Position -20.713 -0.156 -297.403
         }
         ShapePoint "{3D893BD69FECE6F3}" {
-         Position -42.079 -0.156 -308.138
+         Position -41.488 -0.156 -308.547
         }
         ShapePoint "{6ADE6857D15D1E84}" {
          Position -67.969 -0.157 -345.565
         }
         ShapePoint "{6ADE6857CF8DAC19}" {
-         Position -61.836 -0.156 -399.437
+         Position -64.325 -0.156 -396.922
         }
         ShapePoint "{6ADE6857CC4913AE}" {
          Position -79.149 -0.156 -416.576
@@ -12334,59 +12334,51 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        {
         $grp MS_RaceNavigationEntity : "{40E88F3ED7D54CB8}Prefabs/Authoring/MS_RaceNavigation.et" {
          TheFastAndTheTyrannous_AI01 {
-          coords -1.07 -0.128 -259.915
-          m_eNavigation DIRECT
+          coords -2.055 0.32 -36.102
+          m_fOverlap 61.2
           m_eDirectControl SPEED
-          m_fDirectSpeedKmh 77
+          m_fDirectSpeedKmh 300
          }
          TheFastAndTheTyrannous_AI02 {
           coords 73.728 -0.156 -332.936
           m_eNavigation DIRECT
           m_fOverlap 15
           m_eDirectControl SPEED
-          m_fDirectSpeedKmh 77
+          m_fDirectSpeedKmh 87
          }
          TheFastAndTheTyrannous_AI03 {
           coords 76.235 -0.156 -467.034
           m_eNavigation DIRECT
           m_eDirectControl SPEED
-          m_fDirectSpeedKmh 66
-         }
-         TheFastAndTheTyrannous_AI04 {
-          coords 35.741 -0.156 -482.345
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 44
+          m_fDirectSpeedKmh 70.6
          }
          TheFastAndTheTyrannous_AI05 {
           coords -3.279 -0.156 -463.23
           m_eNavigation DIRECT
           m_eDirectControl SPEED
-          m_fDirectSpeedKmh 55
+          m_fDirectSpeedKmh 70.5
          }
          TheFastAndTheTyrannous_AI06 {
-          coords -15.121 -0.156 -283.8
+          coords -47.539 -0.156 -317.006
           m_eNavigation DIRECT
           m_eDirectControl SPEED
-          m_fDirectSpeedKmh 77
-         }
-         TheFastAndTheTyrannous_AI07 {
-          coords -82.699 -0.168 -416.279
-          m_eNavigation DIRECT
-          m_eDirectControl SPEED
-          m_fDirectSpeedKmh 25
+          m_fDirectSpeedKmh 66.9
+          m_fDirectThrottlePercent 60.4
          }
          TheFastAndTheTyrannous_AI09 {
-          coords -127.297 -0.277 -343.883
+          coords -65.019 -0.156 -387.149
           m_eNavigation DIRECT
           m_eDirectControl SPEED
-          m_fDirectSpeedKmh 25
+          m_fDirectSpeedKmh 57
+          m_fDirectThrottlePercent 37.4
          }
          TheFastAndTheTyrannous_AI12 {
-          coords -186.351 -3.774 -416.905
+          coords -190.133 -5.988 -446.357
           m_eNavigation DIRECT
+          m_fOverlap 9.3
           m_eDirectControl SPEED
-          m_fDirectSpeedKmh 44
+          m_fDirectSpeedKmh 59.7
+          m_fDirectThrottlePercent 91.5
          }
          TheFastAndTheTyrannous_AI13 {
           coords -352.109 -21.601 -590.001
@@ -12585,11 +12577,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
          TheFastAndTheTyrannous_End {
           coords 7.167 -5.621 651.693
-         }
-         TheFastAndTheTyrannous_AI2 {
-          coords -1.558 -0.577 144.632
-          m_eNavigation DIRECT
-          m_fOverlap 30
          }
          TheFastAndTheTyrannous_AI3 {
           coords 128.085 0.594 386.267
