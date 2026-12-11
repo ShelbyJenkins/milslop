@@ -2,6 +2,8 @@
 // Consumers own the driver, group and waypoints, including shared route lifetimes.
 class MP_VehicleAI
 {
+	protected static const float DEFAULT_CRUISE_SPEED_KMH = 100;
+
 	// Groups whose drivers stay seated when a vehicle move fails.
 	protected static ref array<SCR_AIGroup> s_aSeatedGroups = {};
 
@@ -28,6 +30,8 @@ class MP_VehicleAI
 			return false;
 		}
 		group.SetDeleteWhenEmpty(false);
+		AICarMovementComponent movement = AICarMovementComponent.Cast(vehicle.FindComponent(AICarMovementComponent));
+		if (movement) movement.SetCruiseSpeed(DEFAULT_CRUISE_SPEED_KMH);
 		// The character's incoming-vehicle side-step stalls a pack of drivers.
 		config.m_mDangerReactions.Remove(EAIDangerEventType.Danger_Vehicle);
 		control.GetControlAIAgent().SetPermanentLOD(0);
