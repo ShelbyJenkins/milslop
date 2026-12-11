@@ -80,6 +80,9 @@ SCR_SpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
 }
 Vehicle MP_TestCar : "{86D830868F026D54}Prefabs/Vehicles/Wheeled/M151A2/M151A2_MERDC.et" {
  components {
+  RplComponent "{517AACDFA78F5EE7}" {
+   "Rpl State Override" None
+  }
   MP_WaypointTrackPilot "{B38294A1D455686D}" {
    m_bStartOnSpawn 1
    m_rPilotPrefab "{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et"

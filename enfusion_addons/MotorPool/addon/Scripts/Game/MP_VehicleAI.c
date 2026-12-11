@@ -70,6 +70,14 @@ class MP_VehicleAI
 		return true;
 	}
 
+	static void DeleteWaypoint(SCR_AIGroup group, inout AIWaypoint waypoint)
+	{
+		if (!waypoint || Replication.IsClient()) return;
+		if (group) group.RemoveWaypoint(waypoint);
+		SCR_EntityHelper.DeleteEntityAndChildren(waypoint);
+		waypoint = null;
+	}
+
 	static void PauseDriver(IEntity driver, SCR_AIGroup group)
 	{
 		if (Replication.IsClient()) return;
