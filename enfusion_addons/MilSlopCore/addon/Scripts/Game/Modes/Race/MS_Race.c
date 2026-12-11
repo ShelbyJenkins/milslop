@@ -641,6 +641,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 	protected static const float STANDINGS_INTERVAL_MS = 250;
 	protected static const float NATIVE_PATH_LEAD_SECONDS = 2;
 
+	protected static MS_RaceModeModule s_DecidedRace;
 	protected MS_RaceCourseMatchupEntity m_Race;
 	protected ref array<ref MS_Racer> m_aRacers = {};
 	protected float m_fStartedAt;
@@ -666,6 +667,16 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 	protected int m_iNextPad;
 	protected MP_AircraftRouteComponent m_AircraftRoute;
 	protected MS_StandingsLineComponent m_Progress;
+
+	static bool IsDriverInDecidedRace(IEntity driver)
+	{
+		if (!driver || !s_DecidedRace) return false;
+		foreach (MS_Racer racer : s_DecidedRace.m_aRacers)
+		{
+			if (racer.m_Participant && racer.m_Driver == driver) return true;
+		}
+		return false;
+	}
 
 	static string FormatRaceTime(float seconds)
 	{
@@ -2648,6 +2659,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 		bool timedOut = m_sWinner.IsEmpty();
 		if (timedOut)
 		{
+			s_DecidedRace = this;
 			m_sResultDetail = FormatRaceTime((m_fDeadline - m_fStartedAt) / 1000.0);
 			// Resolve the standings at the limit, excluding movement after it.
 			if (now > m_fDeadline && now > m_fPreviousPoll)
@@ -2727,6 +2739,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 
 	protected void BeginFinishWait(int winner, float crossedAt, float now)
 	{
+		s_DecidedRace = this;
 		m_sWinner = m_aRacers[winner].m_FinishedParticipant.m_sId;
 		m_sResultDetail = FormatRaceTime((crossedAt - m_fCountdownEndsAt) / 1000.0);
 		int seconds = m_Race.GetFinishWaitSeconds();
@@ -2895,6 +2908,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 
 	override void ForceTeardown()
 	{
+		if (s_DecidedRace == this) s_DecidedRace = null;
 		if (m_Pads)
 		{
 			m_Pads.GetOnPadVehicleSpawned().Remove(OnPadVehicleSpawned);
