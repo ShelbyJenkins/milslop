@@ -666,9 +666,6 @@
   .py-2 {
     padding-block: calc(var(--spacing) * 2);
   }
-  .py-2\.5 {
-    padding-block: calc(var(--spacing) * 2.5);
-  }
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
   }
@@ -859,10 +856,6 @@
   .tracking-\[\.2em\] {
     --tw-tracking: .2em;
     letter-spacing: .2em;
-  }
-  .tracking-\[\.08em\] {
-    --tw-tracking: .08em;
-    letter-spacing: .08em;
   }
   .tracking-\[\.12em\] {
     --tw-tracking: .12em;

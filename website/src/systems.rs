@@ -116,16 +116,50 @@ static IN_PLAY: [Addon; 12] = [
     },
 ];
 
-/// Add-ons other add-ons and scenarios are built with. Players don't meet
-/// these directly, so they get names only.
-const BUILDING_BLOCKS: [&str; 7] = [
-    "Catalina Boat Mixer",
-    "Physics Moorings",
-    "Motor Pool",
-    "Surface Text",
-    "Track Props",
-    "VoroDeploy",
-    "Shootin' Seats",
+/// Add-ons other add-ons and scenarios are built with.
+static BUILDING_BLOCKS: [Addon; 7] = [
+    Addon {
+        name: "Catalina Boat Mixer",
+        summary: "The framework under the drivable boats: helm, motors, flooding and anchors.",
+        cover: asset!("/assets/art/catalina-boat-mixer.jpg", CARD_ART),
+        cover_alt: "Catalina Boat Mixer cover: a cutaway boat at anchor with a helm readout, labeled helm, flooding, decks and anchors.",
+    },
+    Addon {
+        name: "Physics Moorings",
+        summary: "Mooring lines and anchors that hold boats to piers, docks and each other, until they snap.",
+        cover: asset!("/assets/art/physics-moorings.jpg", CARD_ART),
+        cover_alt: "Physics Moorings cover: a mooring line strung from a cleat through a pad eye and an anchor, sparking where it breaks beside a wrench.",
+    },
+    Addon {
+        name: "Motor Pool",
+        summary: "Vehicle pads, starting grids and AI drivers for the game modes.",
+        cover: asset!("/assets/art/motor-pool.jpg", CARD_ART),
+        cover_alt: "Motor Pool cover: a map of vehicle pads, an AI driver's dashed route from the shore into the water, and a plane leaving its pad.",
+    },
+    Addon {
+        name: "Surface Text",
+        summary: "Painted lettering for signs, race markings and labels that ride on vehicles.",
+        cover: asset!("/assets/art/surface-text.jpg", CARD_ART),
+        cover_alt: "The word PAINT and a checkered line painted in white across a wooden pier.",
+    },
+    Addon {
+        name: "Track Props",
+        summary: "Tire barricades that scatter when hit hard, plus ramps and finish flags for race tracks.",
+        cover: asset!("/assets/art/track-props.jpg", CARD_ART),
+        cover_alt: "Stacks of tires and tire barricades with red and white chevron boards, a wooden ramp behind them.",
+    },
+    Addon {
+        name: "VoroDeploy",
+        summary: "Picks where players, AI and vehicles spawn inside each arena, clear of obstacles.",
+        cover: asset!("/assets/art/vorodeploy.jpg", CARD_ART),
+        cover_alt: "VoroDeploy cover: an arena map with a blue team area, a red team area, squad circles and a blocked-off square.",
+    },
+    Addon {
+        name: "Shootin' Seats",
+        summary: "Vehicle seats where riders shoot with their own weapons.",
+        cover: asset!("/assets/art/shootin-seats.jpg", CARD_ART),
+        cover_alt: "Shootin' Seats cover: a rider leaning out of a sedan's rear window and a gunner on a party boat's bow, each with an arc showing how far they can aim.",
+    },
 ];
 
 impl Addon {
@@ -200,18 +234,16 @@ pub fn Systems() -> Element {
                     }
                 }
             }
-            section { aria_labelledby: "blocks-title", class: "flex flex-col gap-4",
-                h2 { id: "blocks-title", class: "section-title", "Building blocks" }
-                p { class: "max-w-[60ch] text-muted",
-                    "These don't show up as things to drive or shoot. Other add-ons and scenarios are built with them."
+            section { aria_labelledby: "blocks-title", class: "flex flex-col gap-7",
+                div { class: "flex flex-col gap-4",
+                    h2 { id: "blocks-title", class: "section-title", "Building blocks" }
+                    p { class: "max-w-[60ch] text-muted",
+                        "These don't show up as things to drive or shoot. Other add-ons and scenarios are built with them."
+                    }
                 }
-                ul { class: "mt-2 flex flex-wrap gap-2.5",
-                    for name in BUILDING_BLOCKS {
-                        li {
-                            key: "{name}",
-                            class: "rounded-xs border border-line px-4 py-2.5 text-[15px] font-semibold tracking-[.08em]",
-                            "{name}"
-                        }
+                ul { class: CARD_GRID,
+                    for addon in BUILDING_BLOCKS.iter() {
+                        {addon.card()}
                     }
                 }
             }
