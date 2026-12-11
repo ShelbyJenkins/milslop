@@ -42,10 +42,15 @@ FOR SCENARIO MAKERS (WORKBENCH)
 
 CREDITS
 - The Cloudy with Tall Clouds preset's cloud settings are adapted from New Volumetric Clouds by EO, under the Arma Public License.
+  https://reforger.armaplatform.com/workshop/64E566A088A001D7
 - The Party Radio and the radios' multiplayer timing are adapted from Modest AI Radio by Modest23, under the Arma Public License.
+  https://reforger.armaplatform.com/workshop/61A6B4C21F6FCF22
 
 REQUIREMENTS
 Arma Reforger, Rainbow Veil, VoroDeploy, Motor Pool, Nobody's Sea, Tasty Wax and Modest AI Radio.
+
+LICENSE
+Arma Public License https://www.bohemia.net/community/licenses/arma-public-license
 ```
 
 ## Tags

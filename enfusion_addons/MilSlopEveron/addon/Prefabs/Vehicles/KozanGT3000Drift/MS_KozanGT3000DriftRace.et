@@ -1,6 +1,13 @@
 Vehicle : "{539C79844418490B}Prefabs/Vehicles/KozanGT3000Drift/DRC_KozanGT3000DriftBoost.et" {
  ID "FB661C8E1576511F"
  components {
+  ChimeraAIVehicleControlComponent "{61C2E46781A66E82}" {
+   components {
+    AICarMovementComponent "{61C2E46796C28D80}" {
+     SteeringPID 6 0.05 0.2
+    }
+   }
+  }
   SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
    CompartmentSlots {
     CargoCompartmentSlot Passenger_r01 {

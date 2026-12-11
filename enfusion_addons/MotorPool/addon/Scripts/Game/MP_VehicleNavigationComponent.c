@@ -3,7 +3,7 @@ class MP_VehicleNavigationComponentClass : ScriptComponentClass {}
 
 class MP_VehicleNavigationComponent : ScriptComponent
 {
-	[Attribute(desc: "Course and scripted speed for standalone native-vehicle navigation. Start Time and Stop Time are measured from Start(), after the pilot is seated. Stop Time 0 disables the timer. Native AI chooses its own speed.")]
+	[Attribute(desc: "Course for standalone vehicle navigation. Start Time and Stop Time are measured from Start(), after the pilot is seated. Stop Time 0 disables the timer.")]
 	protected ref MP_VehiclePath m_Path;
 	[Attribute("0", UIWidgets.CheckBox, "Hold full throttle during scripted navigation. Stop At End still applies when enabled. Path Speed remains the steering and travel-time estimate. Native ground driving is unchanged.")]
 	protected bool m_bFullThrottle;
