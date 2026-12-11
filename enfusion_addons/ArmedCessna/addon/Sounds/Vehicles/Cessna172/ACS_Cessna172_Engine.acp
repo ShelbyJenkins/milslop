@@ -293,6 +293,108 @@ AudioClass {
     1 9999 1 1 1 1
    }
   }
+  SignalClass "154637" {
+   id 154637
+   name "Other aircraft propeller running"
+   tl -64 -1424
+   res "{F07C266FDCFE110E}Sounds/_SharedData/Signals/SimpleHelpers/Multiply_2_inputs.sig"
+   conns {
+    IOPConnectionClass "iop:1" {
+     port 1
+     conn {
+      ConnectionsClass connections {
+       id 9
+       links {
+        ConnectionClass "146445:5" {
+         id 146445
+         port 5
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:3" {
+     port 3
+     conn {
+      ConnectionsClass connections {
+       id 9
+       links {
+        ConnectionClass "153613:9" {
+         id 153613
+         port 9
+        }
+       }
+      }
+     }
+    }
+   }
+   inputsport {
+    1 3
+   }
+   outputsport {
+    2
+   }
+   inputvalues {
+    0 0
+   }
+   inputvaluesmin {
+    0 0
+   }
+   inputvaluesmax {
+    1 1
+   }
+  }
+  SignalClass "155661" {
+   id 155661
+   name "Player aircraft propeller running"
+   tl -64 -1552
+   res "{F07C266FDCFE110E}Sounds/_SharedData/Signals/SimpleHelpers/Multiply_2_inputs.sig"
+   conns {
+    IOPConnectionClass "iop:1" {
+     port 1
+     conn {
+      ConnectionsClass connections {
+       id 9
+       links {
+        ConnectionClass "146445:5" {
+         id 146445
+         port 5
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass "iop:3" {
+     port 3
+     conn {
+      ConnectionsClass connections {
+       id 9
+       links {
+        ConnectionClass "153613:8" {
+         id 153613
+         port 8
+        }
+       }
+      }
+     }
+    }
+   }
+   inputsport {
+    1 3
+   }
+   outputsport {
+    2
+   }
+   inputvalues {
+    0 0
+   }
+   inputvaluesmin {
+    0 0
+   }
+   inputvaluesmax {
+    1 1
+   }
+  }
  }
  filters {
   FilterClass "52246" {
@@ -409,18 +511,9 @@ AudioClass {
     ConnectionsClass "con:0" {
      id 0
      links {
-      ConnectionClass "146445:5" {
-       id 146445
-       port 5
-      }
-     }
-    }
-    ConnectionsClass "con:6" {
-     id 6
-     links {
-      ConnectionClass "153613:40" {
-       id 153613
-       port 40
+      ConnectionClass "154637:2" {
+       id 154637
+       port 2
       }
      }
     }
@@ -439,10 +532,49 @@ AudioClass {
     }
    }
    pi {
-    65 0
+    1 0
    }
    outState 46091
    outStatePort 70663
+   transformation Bone
+   boneName "rotor_fx"
+  }
+  SoundClass "156681" {
+   id 156681
+   name "SOUND_CESSNA_PLAYER_PROPELLER_LP"
+   version 5
+   tl 192 -1184
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "155661:2" {
+       id 155661
+       port 2
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "25618:65" {
+       id 25618
+       port 65
+      }
+      ConnectionClass "113682:65" {
+       id 113682
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    1 0
+   }
+   outState 46091
+   outStatePort 70663
+   priority 100
+   bypassVolumeTest 1
    transformation Bone
    boneName "rotor_fx"
   }
@@ -946,6 +1078,10 @@ AudioClass {
       }
       ConnectionClass "27657:65" {
        id 27657
+       port 65
+      }
+      ConnectionClass "156681:65" {
+       id 156681
        port 65
       }
       ConnectionClass "53257:65" {
@@ -2576,6 +2712,10 @@ AudioClass {
        id 27657
        port 5
       }
+      ConnectionClass "156681:5" {
+       id 156681
+       port 5
+      }
       ConnectionClass "53257:5" {
        id 53257
        port 5
@@ -2652,6 +2792,10 @@ AudioClass {
       }
       ConnectionClass "27657:5" {
        id 27657
+       port 5
+      }
+      ConnectionClass "156681:5" {
+       id 156681
        port 5
       }
       ConnectionClass "53257:5" {
@@ -2732,6 +2876,10 @@ AudioClass {
        id 27657
        port 5
       }
+      ConnectionClass "156681:5" {
+       id 156681
+       port 5
+      }
       ConnectionClass "53257:5" {
        id 53257
        port 5
@@ -2795,6 +2943,6 @@ AudioClass {
   }
  }
  version 2
- sourcesLimit 6
+ sourcesLimit 16
  listenerWindowModel "{267B883EEA521242}models/Cessna172model.xob"
 }
