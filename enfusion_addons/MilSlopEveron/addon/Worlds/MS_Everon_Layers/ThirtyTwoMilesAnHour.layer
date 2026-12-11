@@ -1515,9 +1515,6 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
     }
     MS_MatchWeatherCandidate "{6B100928CF233AEA}" {
     }
-    MS_MatchWeatherCandidate "{6B100928C98EF302}" {
-     m_rConfig "{B381AEDBB19D4658}Configs/Weather/MS_ClearDayFlurries.conf"
-    }
    }
    {
     MS_RaceTrackEntity ThirtyTwoMilesAnHour_Track : "{7CA515E1E66190DF}Prefabs/Authoring/MS_RaceTrack.et" {

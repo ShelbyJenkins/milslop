@@ -4415,8 +4415,7 @@ MS_ArenaEntityClosed Mount2Mount {
          }
          Mount2Mount_CliffApproach {
           coords 478.208 14.529 -1496.45
-          m_eNavigation DIRECT
-          m_fDirectSpeedKmh 35
+          m_eDirectControl SPEED
          }
          Mount2Mount_RockBendEntry {
           coords -189.325 -111.553 -2653.782

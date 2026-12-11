@@ -1,5 +1,5 @@
 MatPBRBasic {
- Color 0.007 0 0.034 1
+ Color 0.002 0 0.012 1
  DiffuseIBL 0 0 0 1
  SpecularIBL 0 0 0 1
  Diffuse 0 0 0 1

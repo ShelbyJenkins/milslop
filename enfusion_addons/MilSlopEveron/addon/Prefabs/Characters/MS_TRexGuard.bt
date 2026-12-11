@@ -21,10 +21,14 @@ BehaviorTree {
          Port 2
          PortName "AimTarget"
         }
+        SingleOutputPortContainer SingleOutputPortContainer {
+         Port 4
+         PortName "Roam"
+        }
        }
       }
       Sequence Sequence {
-       Name "Run to destination"
+       Name "Guard movement"
        EditorPos 0 320
        Nodes {
         AITaskSetPathfindingFilters "Stay out of water" {
@@ -33,20 +37,47 @@ BehaviorTree {
          NavmeshProject "Soldiers"
          IgnoreFlags 0x8 0
         }
-        AITaskCharacterSetMovementSpeed "Character Set Movement Speed" {
-         Name "Character Set Movement Speed"
-         EditorPos -160 480
-         "Movement speed" RUN
-        }
         Repeater Repeater {
          Name "Repeater"
          EditorPos 160 480
          Nodes {
-          AITaskMove Move {
-           Name "Move"
+          Selector Selector {
+           Name "Choose movement"
            EditorPos 160 640
-           InTargetLocation 1
-           PrecisionXZ 0.75
+           Nodes {
+            DecoTestVariable "Roam while idle" {
+             Name "Roam while idle"
+             EditorPos -160 800
+             Nodes {
+              RunBT RunBT {
+               Name "Roam"
+               EditorPos -160 960
+               BehaviorTree "{1DCB032164BE79F0}622120A5448725E3/AI/BehaviorTrees/Roam.bt"
+              }
+             }
+             AbortType AbortChildrenBranchAndParentFurtherChildren
+             InVariable 5
+             TestType EqualsValue
+             TestValue "true"
+            }
+            Sequence Sequence {
+             Name "Run to guard destination"
+             EditorPos 160 800
+             Nodes {
+              AITaskCharacterSetMovementSpeed "Run" {
+               Name "Run"
+               EditorPos 80 960
+               "Movement speed" RUN
+              }
+              AITaskMove Move {
+               Name "Move"
+               EditorPos 240 960
+               InTargetLocation 1
+               PrecisionXZ 0.75
+              }
+             }
+            }
+           }
           }
          }
         }
@@ -101,6 +132,10 @@ BehaviorTree {
    Flags 0
    Desc "IEntity"
   }
+  BtVariableBool roam {
+   Flags 0
+   Desc "bool"
+  }
  }
  VariablesRefs {
   VariableReference destination {
@@ -109,7 +144,7 @@ BehaviorTree {
   }
   VariableReference destination {
    VariableType 0
-   EditorPos 160 800
+   EditorPos 240 1120
   }
   VariableReference aimTarget {
    VariableType 1
@@ -118,6 +153,14 @@ BehaviorTree {
   VariableReference aimTarget {
    VariableType 1
    EditorPos 100 640
+  }
+  VariableReference roam {
+   VariableType 2
+   EditorPos -520 480
+  }
+  VariableReference roam {
+   VariableType 2
+   EditorPos -400 960
   }
  }
 }
