@@ -91,12 +91,12 @@ modded class MS_RaceModeModule
 		return status;
 	}
 
-	protected override bool SetNativeDestination(MS_Racer racer, vector target, float handoffRemaining = 0)
+	protected override bool SetNativeDestination(MS_Racer racer, vector target)
 	{
 		MP_VehicleNavigationComponent navigation = MP_VehicleNavigationComponent.FindNavigation(racer.m_Vehicle);
 		bool direct = navigation && navigation.GetDriver().IsDrivingDirect(racer.m_Group);
 		AIWaypoint prepared = racer.m_NavigationWaypoint;
-		bool started = super.SetNativeDestination(racer, target, handoffRemaining);
+		bool started = super.SetNativeDestination(racer, target);
 		if (!started || !direct) return started;
 
 		string points;

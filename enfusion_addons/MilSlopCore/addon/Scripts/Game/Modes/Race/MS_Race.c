@@ -2240,13 +2240,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 				return;
 			}
 		}
-		else
-		{
-			float handoffEnd = progress;
-			if (racer.m_iNavigationOrder >= 0)
-				handoffEnd = Math.Lerp(route.Get(racer.m_iNavigationOrder).m_fReleaseDistance, order.m_fReleaseDistance, 0.5);
-			if (!SetNativeDestination(racer, order.m_vTarget, handoffEnd - progress)) return;
-		}
+		else if (!SetNativeDestination(racer, order.m_vTarget)) return;
 		racer.m_iNavigationOrder = next;
 	}
 
@@ -2258,27 +2252,11 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 		return true;
 	}
 
-	protected bool SetNativeDestination(MS_Racer racer, vector target, float handoffRemaining = 0)
+	protected bool SetNativeDestination(MS_Racer racer, vector target)
 	{
 		MP_VehicleNavigationComponent navigation = MP_VehicleNavigationComponent.FindNavigation(racer.m_Vehicle);
 		if (!navigation) { NavigationFailed(racer, "race vehicle navigation unavailable"); return false; }
-		bool direct = navigation.GetDriver().IsDrivingDirect(racer.m_Group);
-		if (direct)
-		{
-			racer.m_NativeOrderToPrepare = null;
-			if (handoffRemaining > 0 && !racer.m_NavigationWaypoint) StartNativeWaypoint(racer, target);
-		}
 		bool following = racer.m_Group && racer.m_Group.IsAIActivated() && MP_VehicleAI.RetargetWaypoint(racer.m_Group, racer.m_NavigationWaypoint, target);
-		bool retry;
-		if (direct && following && handoffRemaining > 0 && navigation.GetDriver().WaitForNativeDriver(racer.m_Group, handoffRemaining, retry))
-		{
-			if (retry)
-			{
-				MP_VehicleAI.DeleteWaypoint(racer.m_Group, racer.m_NavigationWaypoint);
-				if (!StartNativeWaypoint(racer, target)) NavigationFailed(racer, "could not recreate race navigation waypoint");
-			}
-			return false;
-		}
 		navigation.Stop(pauseDriver: !following);
 		if (following) return true;
 		ClearNavigationWaypoints(racer);
