@@ -1,0 +1,31 @@
+SCR_AIWorld MS_VanillaSeatsAIWorld : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" {
+}
+RadioManagerEntity MS_VanillaSeatsRadioManager {
+}
+SCR_BaseGameMode MS_VanillaSeatsGameMode : "{F4EA4185CAEB4BF5}Prefabs/Spawning/CBM_SpawnGameMode.et" {
+ components {
+  OPZO_BodyIdentityComponent "{C2514DB73D8A96E3}" {
+   DefaultMenShare 101
+   DefaultWomenShare 100
+   UseProfileSettingsOverride 0
+   Catalogs {
+    OPZO_BodyIdentityCatalogRegistration "{C2514DB73D8A96E4}" {
+     Catalog "{B54D325FC0492911}Configs/OPZO_BodyIdentityCatalog.conf"
+    }
+   }
+  }
+ }
+}
+SCR_FactionManager MS_VanillaSeatsFactions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{C2514DB73D8A96E1}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+SCR_LoadoutManager MS_VanillaSeatsLoadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+}
+ScriptedChatEntity MS_VanillaSeatsChat : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" {
+}
+GenericEntity MS_VanillaSeatsSpawn : "{C8629B0F1CF34822}Prefabs/Spawning/CBM_SpawnArea.et" {
+ coords 128 1.2 10
+}

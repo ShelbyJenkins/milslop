@@ -9,8 +9,6 @@ Vehicle : "{539C79844418490B}Prefabs/Vehicles/KozanGT3000Drift/DRC_KozanGT3000Dr
     }
    }
   }
-  STS_VehicleComponent "{2B1C8E0B5E0A0011}" {
-  }
   MS_SportsCoupeColorComponent "{F31C88F0FB5C3D8D}" {
   }
   MP_SpawnLightsComponent "{8B1A467E74E9ABBB}" {

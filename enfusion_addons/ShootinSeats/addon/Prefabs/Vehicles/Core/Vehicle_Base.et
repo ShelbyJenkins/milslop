@@ -1,0 +1,124 @@
+Vehicle {
+ ID "BBCBA43A9778AE21"
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   m_aVehicleProfiles {
+    STS_VehicleSeatProfile "{7692E14D31484DA6}" {
+     m_sPrefabGUID "ADE1A1DE00000200"
+     m_aSeats {
+      STS_NamedSeat "{ADE1A1DE00000851}" {
+       m_sCompartment "BowPort"
+       m_ePose GROUND_UNARMED
+       m_fAimYawLimit 80
+      }
+      STS_NamedSeat "{ADE1A1DE00000852}" {
+       m_sCompartment "BowStarboard"
+       m_ePose GROUND_RIFLE
+       m_fAimYawLimit 80
+      }
+      STS_NamedSeat "{ADE1A1DE00000853}" {
+       m_sCompartment "BowFront"
+       m_fAimYawLimit 80
+       m_bNativeWeaponObstruction 1
+      }
+     }
+    }
+    STS_VehicleSeatProfile "{AC9509C4F37581F1}" {
+     m_sPrefabGUID "DA79E34823120087"
+     m_aSeats {
+      STS_WindowSeat "{AC9509C4F37581F2}" {
+       m_sCompartment "Passenger_r01"
+       m_sWindowSlot "window_rf"
+       m_bNativeWeaponObstruction 1
+      }
+      STS_WindowSeat "{AC9509C4F37581F3}" {
+       m_sCompartment "Passenger_l02"
+       m_sWindowSlot "window_lr"
+       m_bNativeWeaponObstruction 1
+      }
+      STS_WindowSeat "{AC9509C4F37581F4}" {
+       m_sCompartment "Passenger_r02"
+       m_sWindowSlot "window_rr"
+       m_bNativeWeaponObstruction 1
+      }
+     }
+    }
+    STS_VehicleSeatProfile "{A40779EC88C78BD0}" {
+     m_sPrefabGUID "433436E250FC8C65"
+     m_aSeats {
+      STS_WindowSeat "{A40779EC88C78BD1}" {
+       m_sCompartment "Passenger_r01"
+       m_sWindowSlot "T601_window_front_right"
+       m_bNativeWeaponObstruction 1
+      }
+      STS_WindowSeat "{A40779EC88C78BD2}" {
+       m_sCompartment "Passenger_l02"
+       m_sWindowSlot "T601_window_rear_left"
+       m_bNativeWeaponObstruction 1
+      }
+      STS_WindowSeat "{A40779EC88C78BD3}" {
+       m_sCompartment "Passenger_r02"
+       m_sWindowSlot "T601_window_rear_right"
+       m_bNativeWeaponObstruction 1
+      }
+     }
+    }
+    STS_VehicleSeatProfile "{A40779EC88C78BD4}" {
+     m_sPrefabGUID "5546E82A1C45233D"
+     m_aSeats {
+      STS_WindowSeat "{A40779EC88C78BD5}" {
+       m_sCompartment "Passenger_r01"
+       m_sWindowSlot "Window_RF2"
+       m_bNativeWeaponObstruction 1
+      }
+      STS_WindowSeat "{A40779EC88C78BD6}" {
+       m_sCompartment "Passenger_l02"
+       m_sWindowSlot "Window_LR1"
+       m_bNativeWeaponObstruction 1
+      }
+      STS_WindowSeat "{A40779EC88C78BD7}" {
+       m_sCompartment "Passenger_r02"
+       m_sWindowSlot "Window_RR1"
+       m_bNativeWeaponObstruction 1
+      }
+     }
+    }
+    STS_VehicleSeatProfile "{584C9AC527D13C70}" {
+     m_sPrefabGUID "16A674FE31B0921C"
+     m_aSeats {
+      STS_NamedSeat "{584C9AC527D13C71}" {
+       m_sCompartment "Passenger_r01"
+       m_bNativeWeaponObstruction 1
+      }
+     }
+    }
+    STS_VehicleSeatProfile "{584C9AC527D13C72}" {
+     m_sPrefabGUID "26AF1879FBDA37EB"
+     m_aSeats {
+      STS_NamedSeat "{584C9AC527D13C73}" {
+       m_sCompartment "Passenger_r01"
+       m_bNativeWeaponObstruction 1
+      }
+     }
+    }
+    STS_VehicleSeatProfile "{584C9AC527D13C74}" {
+     m_sPrefabGUID "5674FAEB9AB7BDD0"
+     m_aSeats {
+      STS_NamedSeat "{584C9AC527D13C75}" {
+       m_sCompartment "Passenger_r01"
+       m_bNativeWeaponObstruction 1
+      }
+      STS_NamedSeat "{584C9AC527D13C76}" {
+       m_sCompartment "Passenger_l02"
+       m_bNativeWeaponObstruction 1
+      }
+      STS_NamedSeat "{584C9AC527D13C77}" {
+       m_sCompartment "Passenger_r02"
+       m_bNativeWeaponObstruction 1
+      }
+     }
+    }
+   }
+  }
+ }
+}

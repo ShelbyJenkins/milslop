@@ -2,11 +2,46 @@ AnimSrcGraphFile {
  Sheets {
   AnimSrcGraphSheet Movements {
    Nodes {
+    AnimSrcNodeQueue MeleeQ {
+     QueueItems {
+      AnimSrcNodeQueueItem "{5702BD26687505DF}" {
+       Child "STS_MeleeBody"
+      }
+     }
+    }
+    AnimSrcNodeQueue "MeleeQ 35515" {
+     QueueItems {
+      AnimSrcNodeQueueItem "{5702BD26687505DF}" {
+       Child "STS_MeleeBody"
+      }
+     }
+    }
+    AnimSrcNodeBlend STS_MeleeBody {
+     BlendWeight "STS_Pose > 0"
+     Child0 "MeleeAimH"
+     Child1 "STS_Legs"
+     Optimization "Always eval left"
+     SelectMainPath 0
+    }
     AnimSrcNodeWeaponIk NormalWeaponIK {
-     Child "STS_Feet"
+     Child "STS_UnarmedRest"
     }
     AnimSrcNodeWeaponIk NormalWeaponIKDirect {
-     Child "STS_Feet"
+     Child "STS_UnarmedRest"
+    }
+    AnimSrcNodeBlend STS_UnarmedRest {
+     BlendWeight "STS_Pose > 0 && !STS_FootPoints && IsAttachment(\"STS_SeatedVehicle\") && !WeaponRaised && WeaponType == 0 && !FreeLook && !IsAttachment(\"Gadget\") && !IsTag(\"TagMelee\") && !IsTag(\"TagChangingWeapon\")"
+     Child0 "STS_HeadAim"
+     Child1 "STS_BindSeat"
+     Optimization "Always eval left"
+     SelectMainPath 0
+    }
+    AnimSrcNodeBlend STS_HeadAim {
+     BlendWeight "STS_Pose > 0 && WeaponRaised && !FreeLook"
+     Child0 "STS_Feet"
+     Child1 "AimSprintPose"
+     Optimization "Always eval left"
+     SelectMainPath 0
     }
     AnimSrcNodeBlend STS_Feet {
      BlendWeight "STS_FootPoints"
@@ -37,8 +72,28 @@ AnimSrcGraphFile {
      Optimization "Always eval both"
     }
     AnimSrcNodeFilter STS_Legs {
-     Child "STS_PoseSelect"
+     Child "STS_SeatPose"
      BoneMask "STS_LowerBody"
+    }
+    AnimSrcNodeBlend STS_SeatPose {
+     BlendWeight "IsAttachment(\"STS_SeatedVehicle\")"
+     Child0 "STS_PoseSelect"
+     Child1 "STS_BindSeat"
+    }
+    AnimSrcNodeVarSet STS_BindSeat {
+     Child "STS_VehiclePose"
+     VarSet {
+      AnimSrcNodeVarSetIntItem "{18F7ECB418C37F3E}" {
+       VariableName "SeatPositionType"
+       SetOnInit 1
+       SetOnMainPath 1
+       SetOnBlendOut 1
+       Value "STS_SelectedSeat"
+      }
+     }
+    }
+    AnimSrcNodeAttachment STS_VehiclePose {
+     Binding "STS_SeatedVehicle"
     }
     AnimSrcNodeBlend STS_PoseSelect {
      BlendWeight "STS_Pose == 1"

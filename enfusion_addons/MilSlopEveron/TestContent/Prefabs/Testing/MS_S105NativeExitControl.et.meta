@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{CE034FCA02A44C51}Prefabs/Testing/MS_S105NativeExitControl.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -7,16 +7,35 @@ GameProject {
  }
  Configurations {
   GameProjectConfig PC {
+   ScriptProjectManagerSettings ScriptProjectManagerSettings "{AC4BE58770485E4B}" {
+    Configurations {
+     ScriptConfigurationClass pc {
+      Defines { "STS_PRESENT" }
+     }
+     ScriptConfigurationClass workbench {
+      Defines { "STS_PRESENT" }
+     }
+     ScriptConfigurationClass xbox {
+      Defines { "STS_PRESENT" }
+     }
+     ScriptConfigurationClass ps4 {
+      Defines { "STS_PRESENT" }
+     }
+     ScriptConfigurationClass ps5 {
+      Defines { "STS_PRESENT" }
+     }
+    }
+   }
   }
-  GameProjectConfig XBOX_ONE {
+  GameProjectConfig XBOX_ONE : PC {
   }
-  GameProjectConfig XBOX_SERIES {
+  GameProjectConfig XBOX_SERIES : PC {
   }
-  GameProjectConfig PS4 {
+  GameProjectConfig PS4 : PC {
   }
-  GameProjectConfig PS5 {
+  GameProjectConfig PS5 : PC {
   }
-  GameProjectConfig HEADLESS {
+  GameProjectConfig HEADLESS : PC {
   }
  }
 }

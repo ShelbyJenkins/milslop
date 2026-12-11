@@ -5,6 +5,20 @@ This project depends on Mil Slop Everon and the base game.
 
 ## Worlds
 
+- `Open-World-MS_VanillaShootingSeats.cmd` opens the muted Workbench world.
+  Press Play to spawn beside 11 base-game vehicles, one per cab or cabin.
+  The sedans use their shipping profiles. Additional trial seats apply only
+  to the vehicles parked here. `Test-MS_S105DoorKey.cmd` starts muted Workbench Play
+  directly. In the stock S105, tap Z after the door check hint. The result shows
+  whether the bound action fired and only the adjacent door moved. Tap again to
+  close it. The driver's seat provides a stock comparison for the three passengers.
+  `Test-MS_S105ShootingSeats.cmd` runs muted on a listen host and a connected
+  player. It checks all nine first-person seat prompts and triggers the named
+  door action from each passenger seat.
+- `Test-MS_S105SingleX.cmd` compares a single Get Out action in each parked S105
+  passenger seat with the same seat on a stock control car. It checks the exit
+  animation, the adjacent door, and where the rider ends up.
+  `Test-MS_S105SingleXKeyboard.cmd` runs the same comparison with a physical X tap at each prompt.
 - `MS_WaterNavigation` is a playable 5.3 km Catalina race with two bots and no
   intermediate checkpoints. Nine orders alternate Direct and CBM through long
   legs, slaloms, a hairpin and the return to the finish. Throttle stays at 50%

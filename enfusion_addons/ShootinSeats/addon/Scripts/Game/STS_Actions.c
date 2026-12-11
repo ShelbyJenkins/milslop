@@ -130,3 +130,43 @@ modded class SCR_SwitchSeatAction
 		return STS_IsOpenTo(user) && super.CanBeShownScript(user);
 	}
 }
+
+modded class SCR_GetOutAction
+{
+	// The stock action normally checks speed after the character is inside the compartment.
+	bool STS_AllowsExitSpeed()
+	{
+		Vehicle vehicle = Vehicle.Cast(GetOwner().GetRootParent());
+		return !vehicle || !vehicle.GetPhysics() || vehicle.GetPhysics().GetVelocity().LengthSq() <= MAX_GETOUT_SPEED_METER_PER_SEC_SQ;
+	}
+}
+
+modded class SCR_OpenVehicleDoorUserAction
+{
+	override bool CanBeShownScript(IEntity user)
+	{
+		STS_Seat seat = STS_VehicleComponent.GetSeatOf(user);
+		return (!seat || seat.GetVehicle() == GetOwner()) && super.CanBeShownScript(user);
+	}
+
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		if (!STS_Seat.OperateDoorFromSeat(pOwnerEntity, pUserEntity, GetDoorIndex(), true))
+			super.PerformAction(pOwnerEntity, pUserEntity);
+	}
+}
+
+modded class SCR_CloseVehicleDoorUserAction
+{
+	override bool CanBeShownScript(IEntity user)
+	{
+		STS_Seat seat = STS_VehicleComponent.GetSeatOf(user);
+		return (!seat || seat.GetVehicle() == GetOwner()) && super.CanBeShownScript(user);
+	}
+
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		if (!STS_Seat.OperateDoorFromSeat(pOwnerEntity, pUserEntity, GetDoorIndex(), false))
+			super.PerformAction(pOwnerEntity, pUserEntity);
+	}
+}

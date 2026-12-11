@@ -1,4 +1,4 @@
-//! How a rider's hips and legs sit. The upper body keeps the standing weapon pose.
+//! Seated poses for mounts without a native passenger animation.
 enum STS_EPose
 {
 	CODRIVER = 1,
@@ -20,7 +20,7 @@ class STS_Seat
 	[Attribute(desc: "Where a rider who gets off is put down. Only a seat with no compartment uses it: a compartment seat gets off through its compartment.")]
 	protected ref PointInfo m_ExitPoint;
 
-	[Attribute(STS_EPose.CODRIVER.ToString(), UIWidgets.ComboBox, "Hips and legs of the rider. The upper body keeps the standing weapon pose.", enums: ParamEnumArray.FromEnum(STS_EPose))]
+	[Attribute(STS_EPose.CODRIVER.ToString(), UIWidgets.ComboBox, "Seated pose when the vehicle has no passenger animation.", enums: ParamEnumArray.FromEnum(STS_EPose))]
 	STS_EPose m_ePose;
 
 	[Attribute("120", desc: "How far the rider aims to either side of the seat's heading, in degrees.", params: "0 180")]
@@ -40,6 +40,7 @@ class STS_Seat
 
 	protected IEntity m_Vehicle;
 	protected BaseCompartmentSlot m_Compartment;
+	protected STS_TakeSeatAction m_TakeAction;
 	protected int m_iIndex = -1;
 	//! The rider hangs from a slot of the seat's own, fixed to the vehicle where the seat point was.
 	protected ref EntitySlotInfo m_Slot;
@@ -54,10 +55,11 @@ class STS_Seat
 	float m_fAway;
 
 	//------------------------------------------------------------------------------------------------
-	void Bind(notnull IEntity vehicle, BaseCompartmentSlot compartment, int index)
+	void Bind(notnull IEntity vehicle, BaseCompartmentSlot compartment, int index, STS_TakeSeatAction take = null)
 	{
 		m_Vehicle = vehicle;
 		m_Compartment = compartment;
+		m_TakeAction = take;
 		m_iIndex = index;
 
 		PointInfo point = m_SeatPoint;
@@ -120,6 +122,11 @@ class STS_Seat
 		return m_Vehicle;
 	}
 
+	bool UseWeaponObstruction(notnull ChimeraCharacter rider)
+	{
+		return m_bNativeWeaponObstruction;
+	}
+
 	//------------------------------------------------------------------------------------------------
 	//! Null for a seat carried by a take-seat action.
 	BaseCompartmentSlot GetCompartment()
@@ -127,10 +134,152 @@ class STS_Seat
 		return m_Compartment;
 	}
 
+	bool GetAnimationSeatType(out int seatType)
+	{
+		BaseContainer manager = m_Compartment.GetManager().GetComponentSource(m_Compartment.GetOwner());
+		if (!manager)
+			return false;
+
+		BaseContainerList slots = manager.GetObjectArray("CompartmentSlots");
+		if (!slots)
+			return false;
+
+		string name = m_Compartment.GetCompartmentName();
+		for (int i = 0; i < slots.Count(); i++)
+		{
+			BaseContainer slot = slots.Get(i);
+			if (slot && slot.GetName() == name)
+				return slot.Get("SeatType", seatType);
+		}
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The vehicle door key operates the first door assigned to the native compartment.
+	void ToggleDoor()
+	{
+		if (!m_Compartment || !m_Rider)
+			return;
+
+		array<int> doors = {};
+		if (m_Compartment.GetAvailableDoorIndices(doors) == 0 || m_Compartment.GetManager().IsDoorFake(doors[0]))
+			return;
+
+		BaseActionsManagerComponent manager = BaseActionsManagerComponent.Cast(m_Vehicle.FindComponent(BaseActionsManagerComponent));
+		if (!manager || !manager.IsEnabled())
+			return;
+
+		array<BaseUserAction> actions = {};
+		manager.GetActionsList(actions);
+		foreach (BaseUserAction action : actions)
+		{
+			VehicleDoorUserAction door = VehicleDoorUserAction.Cast(action);
+			if (!door || door.GetDoorIndex() != doors[0] || !door.CanBeShown(m_Rider) || !door.CanBePerformed(m_Rider))
+				continue;
+
+			door.PerformAction(m_Vehicle, m_Rider);
+			return;
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The native outside-door animation moves the character to the entry point.
+	static bool OperateDoorFromSeat(IEntity vehicle, IEntity user, int doorIndex, bool open)
+	{
+		STS_Seat seat = STS_VehicleComponent.GetSeatOf(user);
+		if (!seat)
+			return false;
+
+		if (seat.GetVehicle() == vehicle)
+		{
+			CompartmentAccessComponent access = ChimeraCharacter.Cast(user).GetCompartmentAccessComponent();
+			if (open)
+				access.OpenDoor(vehicle, ECharacterDoorAnimType.NO_CHARACTER_ANIM, doorIndex);
+			else
+				access.CloseDoor(vehicle, ECharacterDoorAnimType.NO_CHARACTER_ANIM, doorIndex);
+		}
+
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: use the boarding action for the rider's actual position and compartment.
+	bool CanBoard(notnull ChimeraCharacter rider)
+	{
+		BaseUserAction action = m_TakeAction;
+		BaseCompartmentSlot current = rider.GetCompartmentAccessComponent().GetCompartment();
+		// Native entry and scripted placement already put this rider in the target compartment.
+		if (m_Compartment && current == m_Compartment && m_Compartment.GetOccupant() == rider)
+			return true;
+
+		SCR_BaseLockComponent lock = SCR_BaseLockComponent.Cast(m_Vehicle.FindComponent(SCR_BaseLockComponent));
+		if (lock && lock.IsLocked(rider, m_Compartment))
+			return false;
+
+		if (m_Compartment)
+		{
+			if (m_Compartment.GetOccupant() || m_Compartment.IsGetInLockedFor(rider))
+				return false;
+
+			action = m_Compartment.GetGetInAction();
+			if (current)
+				action = m_Compartment.GetSwitchSeatAction();
+		}
+
+		if (!action || action.WasDisabledByServer() || !action.CanBeShown(rider))
+			return false;
+
+		if (current || STS_VehicleComponent.GetSeatOf(rider))
+			return m_Compartment && action.CanBePerformed(rider);
+
+		return !m_Compartment && CanBoardFromGround(rider, action);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected bool CanBoardFromGround(notnull ChimeraCharacter rider, notnull BaseUserAction action)
+	{
+		PlayerManager players = GetGame().GetPlayerManager();
+		PlayerController player = players.GetPlayerController(players.GetPlayerIdFromControlledEntity(rider));
+		if (!player)
+			return false;
+
+		BaseInteractionHandlerComponent interaction = BaseInteractionHandlerComponent.Cast(player.FindComponent(BaseInteractionHandlerComponent));
+		ActionsManagerComponent manager = action.GetActionsManager();
+		if (!interaction || !manager || !manager.IsEnabled())
+			return false;
+
+		float range = action.GetVisibilityRange();
+		if (range <= 0)
+			range = interaction.GetVisibilityRange();
+
+		array<UserActionContext> contexts = {};
+		manager.GetContextList(contexts);
+		foreach (UserActionContext context : contexts)
+		{
+			if (action.GetContextIndex(context.GetContextName()) < 0)
+				continue;
+
+			vector origin = context.GetOrigin();
+			if (Math.Min(vector.DistanceSq(origin, rider.GetOrigin()), vector.DistanceSq(origin, rider.EyePosition())) > range * range)
+				continue;
+
+			return action.CanBePerformed(rider);
+		}
+		return false;
+	}
+
 	//------------------------------------------------------------------------------------------------
 	EntitySlotInfo GetSlot()
 	{
 		return m_Slot;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	void SetSlotOwner(notnull IEntity owner)
+	{
+		vector local[4];
+		m_Slot.GetLocalTransform(local);
+		m_Slot.Set(owner, "", local);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -158,7 +307,10 @@ class STS_Seat
 	//------------------------------------------------------------------------------------------------
 	void GetSeatTransform(out vector world[4])
 	{
-		m_Slot.GetWorldTransform(world);
+		vector vehicle[4], local[4];
+		m_Vehicle.GetWorldTransform(vehicle);
+		m_Slot.GetLocalTransform(local);
+		Math3D.MatrixMultiply4(vehicle, local, world);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -193,8 +345,147 @@ modded class BaseCompartmentSlot
 	protected ref STS_Seat m_STSSeat;
 
 	//------------------------------------------------------------------------------------------------
+	override bool IsCompartmentAccessible()
+	{
+		return super.IsCompartmentAccessible() && (!m_STSSeat || !m_STSSeat.IsHeld());
+	}
+
+	//------------------------------------------------------------------------------------------------
 	STS_Seat STS_GetSeat()
 	{
 		return m_STSSeat;
 	}
+
+	void STS_ApplyProfile(notnull STS_NamedSeat seat)
+	{
+		if (!m_STSSeat)
+			m_STSSeat = seat;
+	}
+}
+
+[BaseContainerProps()]
+class STS_NamedSeat : STS_Seat
+{
+	[Attribute(desc: "Name of the native compartment on this vehicle.")]
+	string m_sCompartment;
+}
+
+[BaseContainerProps()]
+class STS_WindowSeat : STS_NamedSeat
+{
+	[Attribute(desc: "Slot holding this seat's breakable side window.")]
+	protected string m_sWindowSlot;
+	protected EntitySlotInfo m_WindowSlot;
+	protected ref TraceSphere m_Clearance;
+
+	IEntity GetWindow()
+	{
+		if (!m_WindowSlot)
+		{
+			SlotManagerComponent slots = SlotManagerComponent.Cast(m_Vehicle.FindComponent(SlotManagerComponent));
+			if (slots)
+				m_WindowSlot = slots.GetSlotByName(m_sWindowSlot);
+		}
+		if (m_WindowSlot)
+			return m_WindowSlot.GetAttachedEntity();
+
+		return null;
+	}
+
+	override bool UseWeaponObstruction(notnull ChimeraCharacter rider)
+	{
+		if (!m_bNativeWeaponObstruction)
+			return false;
+
+		IEntity window = GetWindow();
+		if (!window)
+			return true;
+
+		DamageManagerComponent damage = DamageManagerComponent.Cast(window.FindComponent(DamageManagerComponent));
+		if (!damage || damage.GetState() != EDamageState.DESTROYED)
+			return true;
+
+		BaseWeaponManagerComponent weapons = rider.GetWeaponManager();
+		if (!weapons)
+			return true;
+
+		BaseWeaponComponent weapon = weapons.GetCurrentWeapon();
+		if (!weapon)
+			return true;
+
+		// Obstruction moves the animated head and weapon. The seat and its window
+		// provide a stable origin while the player turns toward the opening.
+		vector start = m_Vehicle.CoordToLocal(rider.GetOrigin());
+		vector pane = m_Vehicle.CoordToLocal(window.GetOrigin());
+		start[1] = pane[1];
+		start = m_Vehicle.CoordToParent(start);
+
+		vector aim[3], parent[4];
+		Math3D.AnglesToMatrix(rider.GetCharacterController().GetInputContext().GetAimingAngles() * Math.RAD2DEG, aim);
+		rider.GetAnimationComponent().PhysicsGetParentTransform(parent);
+		vector mins, maxs;
+		weapon.GetOwner().GetBounds(mins, maxs);
+		float reach = Math.Max(0.9, vector.Distance(mins, maxs));
+		vector end = start + aim[2].Multiply3(parent) * reach;
+		return WindowIntersection(window, start, end) < 0 || !BarrelFits(rider, start, end);
+	}
+
+	protected bool BarrelFits(notnull ChimeraCharacter rider, vector start, vector end)
+	{
+		if (!m_Clearance)
+		{
+			m_Clearance = new TraceSphere();
+			m_Clearance.Radius = 0.035;
+			m_Clearance.LayerMask = EPhysicsLayerDefs.Projectile;
+			m_Clearance.Flags = TraceFlags.ENTS | TraceFlags.WORLD;
+		}
+		m_Clearance.Start = start;
+		m_Clearance.End = end;
+		m_Clearance.Exclude = rider;
+		return rider.GetWorld().TraceMove(m_Clearance, OutsideRider) >= 1;
+	}
+
+	//! Destruction removes the mesh. Its disabled physics shape still describes the moving opening.
+	protected float WindowIntersection(notnull IEntity window, vector start, vector end)
+	{
+		Physics physics = window.GetPhysics();
+		if (!physics)
+			return -1;
+
+		vector from = window.CoordToLocal(start);
+		vector to = window.CoordToLocal(end);
+		for (int i = 0; i < physics.GetNumGeoms(); i++)
+		{
+			vector geom[4], mins, maxs;
+			physics.GetGeomTransform(i, geom);
+			physics.GetGeomDirectBounds(i, mins, maxs);
+			float hit = Math3D.IntersectionRayBox(from.InvMultiply4(geom), to.InvMultiply4(geom), mins, maxs);
+			if (hit >= 0 && hit < 1)
+				return hit;
+		}
+		return -1;
+	}
+
+	protected bool OutsideRider(notnull IEntity entity)
+	{
+		IEntity parent = entity.GetParent();
+		while (parent)
+		{
+			if (parent == m_Rider)
+				return false;
+
+			parent = parent.GetParent();
+		}
+		return true;
+	}
+}
+
+[BaseContainerProps()]
+class STS_VehicleSeatProfile
+{
+	[Attribute(desc: "GUID of the vehicle prefab. Its variants inherit these seats.")]
+	string m_sPrefabGUID;
+
+	[Attribute(desc: "Compartments that players can shoot from.")]
+	ref array<ref STS_NamedSeat> m_aSeats;
 }

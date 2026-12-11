@@ -2,6 +2,9 @@ AnimSrcGraph {
  AnimSetTemplate "{CD0E6C3490BF0847}anims/workspaces/player/player_main.ast"
  ControlTemplate AnimSrcGCT "{5190AC4BE1BF436F}" {
   + Variables {
+   AnimSrcGCTVarInt STS_SelectedSeat {
+    MaxValue 15
+   }
    AnimSrcGCTVarInt STS_Pose {
     MaxValue 3
    }
