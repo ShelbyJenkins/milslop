@@ -740,7 +740,7 @@ modded class SCR_MeleeComponent
 	{
 		STS_WindowSeat seat = m_STSWindowSwing;
 		m_STSWindowSwing = null;
-		if (!seat || seat != STS_VehicleComponent.GetSeatOf(GetOwner()) || !seat.GetWindow())
+		if (!seat || seat != STS_VehicleComponent.GetSeatOf(GetOwner()))
 			return super.CheckCollisionsSimple(pHitData);
 
 		IEntity vehicle = seat.GetVehicle();
@@ -752,7 +752,11 @@ modded class SCR_MeleeComponent
 		trace.LayerMask = EPhysicsLayerDefs.Projectile;
 		trace.Exclude = GetOwner();
 		float fraction = vehicle.GetWorld().TraceMove(trace, TraceFilter);
-		if (trace.TraceEnt != seat.GetWindow())
+		// A door can have multiple panes. Use the first vehicle surface under the original aim.
+		IEntity part = trace.TraceEnt;
+		while (part && part != vehicle)
+			part = part.GetParent();
+		if (!part)
 			return super.CheckCollisionsSimple(pHitData);
 
 		pHitData.m_Entity = trace.TraceEnt;

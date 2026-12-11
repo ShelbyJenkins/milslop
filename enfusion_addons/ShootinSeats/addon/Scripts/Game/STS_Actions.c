@@ -191,6 +191,20 @@ modded class SCR_InteractionHandlerComponent
 
 modded class SCR_OpenVehicleDoorUserAction
 {
+	override bool CanBePerformedScript(IEntity user)
+	{
+		if (super.CanBePerformedScript(user))
+			return true;
+
+		IEntity mount = STS_Seat.LinkMountForDoorCheck(this, user);
+		if (!mount)
+			return false;
+
+		bool allowed = super.CanBePerformedScript(user);
+		GetOwner().RemoveChild(mount, true);
+		return allowed;
+	}
+
 	override bool CanBeShownScript(IEntity user)
 	{
 		STS_Seat seat = STS_VehicleComponent.GetSeatOf(user);
@@ -206,6 +220,20 @@ modded class SCR_OpenVehicleDoorUserAction
 
 modded class SCR_CloseVehicleDoorUserAction
 {
+	override bool CanBePerformedScript(IEntity user)
+	{
+		if (super.CanBePerformedScript(user))
+			return true;
+
+		IEntity mount = STS_Seat.LinkMountForDoorCheck(this, user);
+		if (!mount)
+			return false;
+
+		bool allowed = super.CanBePerformedScript(user);
+		GetOwner().RemoveChild(mount, true);
+		return allowed;
+	}
+
 	override bool CanBeShownScript(IEntity user)
 	{
 		STS_Seat seat = STS_VehicleComponent.GetSeatOf(user);

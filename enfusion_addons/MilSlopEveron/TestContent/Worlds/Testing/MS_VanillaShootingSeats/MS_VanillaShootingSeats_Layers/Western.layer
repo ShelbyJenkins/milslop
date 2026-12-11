@@ -25,3 +25,15 @@ Vehicle MS_UH1H : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" 
  }
  coords 128 1.5 96
 }
+Vehicle MS_M151A2_Transport : "{47D94E1193A88497}Prefabs/Vehicles/Wheeled/M151A2/M151A2_transport.et" {
+ coords 158 1 24
+}
+Vehicle MS_M998_Covered : "{B55C6990A6A9411B}Prefabs/Vehicles/Wheeled/M998/M998_covered.et" {
+ coords 158 1 50
+}
+Vehicle MS_M998_CoveredLong : "{9B1BF9644E0378D6}Prefabs/Vehicles/Wheeled/M998/M998_covered_long.et" {
+ coords 158 1 63
+}
+Vehicle MS_M1025_Hardtop : "{4A71F755A4513227}Prefabs/Vehicles/Wheeled/M998/M1025.et" {
+ coords 158 1 76
+}

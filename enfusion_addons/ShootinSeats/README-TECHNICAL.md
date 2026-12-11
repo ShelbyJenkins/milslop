@@ -28,7 +28,13 @@ cars have one passenger compartment beside the driver.
 
 Stock profiles cover the front passenger on military and civilian open
 UAZ-469s, and all three cab passengers on the open M998, including MERDC.
-These seats use native weapon obstruction for the windshield and bodywork.
+The canvas-roof M151A2, covered UAZ-469, short- and long-canvas M998, and
+M1025 hardtop enable the front passenger and both outer rear passengers.
+The M997 ambulance enables only its front passenger. The seats in its windowless
+medical compartment use vanilla behavior. All enabled seats use native weapon
+obstruction. The enclosed cabs map each seat to its adjacent breakable door
+window. For a window on a removable door or roof, **Window Slot** takes a
+slash-separated path from the vehicle, such as `Canvas/Window_RF`.
 
 With the seat fields left empty, the rider uses the compartment's passenger
 point and seated animation, with a 120 degree aim limit. The vehicle poses
@@ -61,8 +67,9 @@ body and glass. The engine handles compartment calls on the rider's own machine.
 - Rifles, machine guns, sniper rifles and pistols only. Stance changes, jump,
   roll, lean, bipod, item placement and emotes are blocked. Movement
   keys do nothing to the rider, so a vehicle add-on can read them.
-- A rider can melee the adjacent window of a seat with a **Window Slot**. The
-  equipped weapon determines the damage and how far the strike reaches. If
+- From a seat with a **Window Slot**, aim at the pane and use the normal melee
+  control. Each pane takes its own damage, including the small quarter windows.
+  The equipped weapon determines the damage and how far the strike reaches. If
   the rifle was pressed against the glass, it briefly lowers to clear the
   broken opening.
 - A rider comes off when the vehicle is destroyed or stays rolled or pitched

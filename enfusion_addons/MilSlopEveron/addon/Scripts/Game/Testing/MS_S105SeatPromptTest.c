@@ -1,7 +1,9 @@
 class MS_S105SeatPromptTest
 {
 	static const float SEARCH_SECONDS = 20;
-	protected float m_fSeatPromptRelease;
+	protected float m_fPressDeadline;
+	protected ScriptedUserAction m_PressedAction;
+	protected bool m_bPressFinished;
 	protected CharacterControllerComponent m_Controller;
 	protected vector m_vLookCorrection;
 	protected float m_fCorrectAfter;
@@ -12,7 +14,14 @@ class MS_S105SeatPromptTest
 
 	bool IsPressing()
 	{
-		return m_fSeatPromptRelease > 0;
+		return m_PressedAction != null;
+	}
+
+	protected void OnSeatAction(IEntity user, ScriptedUserAction action, EUserActionEvent eventType)
+	{
+		if (user == SCR_PlayerController.GetLocalControlledEntity() && action == m_PressedAction &&
+			(eventType == EUserActionEvent.PerformAction || eventType == EUserActionEvent.CancelAction))
+			m_bPressFinished = true;
 	}
 
 	void ResetSeatPrompt()
@@ -27,7 +36,10 @@ class MS_S105SeatPromptTest
 			m_Controller.GetInputContext().SetFreelook(false);
 			m_Controller = null;
 		}
-		m_fSeatPromptRelease = 0;
+		if (m_PressedAction && m_PressedAction.GetActionsManager())
+			m_PressedAction.GetActionsManager().RemoveUserActionEventListener(m_PressedAction, OnSeatAction);
+		m_PressedAction = null;
+		m_bPressFinished = false;
 		m_vLookCorrection = vector.Zero;
 		m_fCorrectAfter = 0;
 		m_fTurnUntil = 0;
@@ -38,9 +50,14 @@ class MS_S105SeatPromptTest
 	{
 		InputManager input = GetGame().GetInputManager();
 		float now = GetGame().GetWorld().GetWorldTime();
-		if (m_fSeatPromptRelease > 0)
+		if (IsPressing())
 		{
-			if (now >= m_fSeatPromptRelease) return true;
+			if (m_bPressFinished) return true;
+			if (now >= m_fPressDeadline)
+			{
+				PrintFormat("MS_S105_PROMPT timed out target=%1 inputActive=%2 selected=%3 canInteract=%4 menuOpen=%5", target.GetCompartmentName(), input.IsActionActive("PerformAction"), interaction.GetSelectedAction() == action, SCR_CharacterControllerComponent.Cast(m_Controller).CanInteract(), GetGame().GetMenuManager().IsAnyMenuOpen());
+				return true;
+			}
 			if (m_Controller)
 			{
 				input.SetActionValue("Freelook", 1);
@@ -128,13 +145,23 @@ class MS_S105SeatPromptTest
 			}
 			return false;
 		}
-		if (!action || !action.CanBePerformed(player)) return false;
+		// Release in the active interaction context before starting another mapped press.
+		input.SetActionValue("PerformAction", 0);
+		if (!action || !action.CanBePerformed(player) || !input.IsActionActive("PerformAction") || !SCR_CharacterControllerComponent.Cast(m_Controller).CanInteract() || GetGame().GetMenuManager().IsAnyMenuOpen())
+		{
+			m_fSelectedSince = 0;
+			return false;
+		}
 		if (!m_fSelectedSince) m_fSelectedSince = now;
 		if (now - m_fSelectedSince < 150) return false;
 
+		ScriptedUserAction scripted = ScriptedUserAction.Cast(action);
+		if (!scripted || !scripted.GetActionsManager() || !scripted.GetActionsManager().AddUserActionEventListener(scripted, OnSeatAction))
+			return false;
+		m_PressedAction = scripted;
+		m_fPressDeadline = now + 1000 * (Math.Max(action.GetActionDuration(), 0) + 2);
 		input.SetActionValue("SelectAction", 0);
 		input.SetActionValue("PerformAction", 1);
-		m_fSeatPromptRelease = now + 1000 * Math.Max(action.GetActionDuration(), 0) + 100;
 		PrintFormat("MS_S105_PROMPT pressed target=%1 context=%2 raised=%3", target.GetCompartmentName(), context.GetContextName(), m_Controller.IsWeaponRaised());
 		return false;
 	}

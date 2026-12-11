@@ -1,0 +1,8 @@
+Vehicle : "{9B1BF9644E0378D6}Prefabs/Vehicles/Wheeled/M998/M998_covered_long.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+}

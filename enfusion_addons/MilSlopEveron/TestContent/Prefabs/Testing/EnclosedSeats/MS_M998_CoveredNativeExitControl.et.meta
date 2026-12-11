@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{547FB98A0C18A102}Prefabs/Testing/EnclosedSeats/MS_M998_CoveredNativeExitControl.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

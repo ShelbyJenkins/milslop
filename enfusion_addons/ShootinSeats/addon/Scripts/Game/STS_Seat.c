@@ -155,20 +155,44 @@ class STS_Seat
 	}
 
 	//------------------------------------------------------------------------------------------------
+	protected CompartmentDoorInfo GetMainDoor()
+	{
+		array<int> doors = {};
+		if (!m_Compartment || !m_Compartment.GetAvailableDoorIndices(doors))
+			return null;
+
+		BaseCompartmentManagerComponent compartments = m_Compartment.GetManager();
+		if (compartments.IsDoorFake(doors[0]))
+			return null;
+
+		// A seat assembly can number the same door differently from the vehicle that owns its action.
+		return compartments.GetDoorInfo(doors[0]);
+	}
+
+	// The stock clearance trace excludes the rider's hierarchy. Include the cab during
+	// that query so it can still detect a real obstacle beside the door.
+	static IEntity LinkMountForDoorCheck(VehicleDoorUserAction door, IEntity user)
+	{
+		STS_Seat seat = STS_VehicleComponent.GetSeatOf(user);
+		if (!seat || seat.m_Vehicle != door.GetOwner() || !door.GetDoorInfo() || door.GetDoorInfo() != seat.GetMainDoor())
+			return null;
+
+		IEntity mount = seat.m_Slot.GetOwner();
+		if (!mount || user.GetParent() != mount || mount.GetParent() || mount == seat.m_Vehicle)
+			return null;
+
+		seat.m_Vehicle.AddChild(mount, -1, EAddChildFlags.AUTO_TRANSFORM | EAddChildFlags.RECALC_LOCAL_TRANSFORM);
+		if (mount.GetParent() != seat.m_Vehicle)
+			return null;
+		return mount;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The vehicle door key operates the first door assigned to the native compartment.
 	void ToggleDoor()
 	{
-		if (!m_Compartment || !m_Rider)
-			return;
-
-		array<int> doors = {};
-		if (m_Compartment.GetAvailableDoorIndices(doors) == 0)
-			return;
-
-		BaseCompartmentManagerComponent compartments = m_Compartment.GetManager();
-		// A seat assembly can number the same door differently from the vehicle that owns its action.
-		CompartmentDoorInfo mainDoor = compartments.GetDoorInfo(doors[0]);
-		if (!mainDoor || compartments.IsDoorFake(doors[0]))
+		CompartmentDoorInfo mainDoor = GetMainDoor();
+		if (!mainDoor || !m_Rider)
 			return;
 
 		BaseActionsManagerComponent manager = BaseActionsManagerComponent.Cast(m_Vehicle.FindComponent(BaseActionsManagerComponent));
@@ -381,23 +405,31 @@ class STS_NamedSeat : STS_Seat
 [BaseContainerProps()]
 class STS_WindowSeat : STS_NamedSeat
 {
-	[Attribute(desc: "Slot holding this seat's breakable side window.")]
+	[Attribute(desc: "Slot holding this seat's breakable side window. Separate nested slots with /.")]
 	protected string m_sWindowSlot;
-	protected EntitySlotInfo m_WindowSlot;
+	protected ref array<string> m_WindowPath;
 	protected ref TraceSphere m_Clearance;
 
 	IEntity GetWindow()
 	{
-		if (!m_WindowSlot)
+		if (!m_WindowPath)
 		{
-			SlotManagerComponent slots = SlotManagerComponent.Cast(m_Vehicle.FindComponent(SlotManagerComponent));
-			if (slots)
-				m_WindowSlot = slots.GetSlotByName(m_sWindowSlot);
+			m_WindowPath = {};
+			m_sWindowSlot.Split("/", m_WindowPath, true);
 		}
-		if (m_WindowSlot)
-			return m_WindowSlot.GetAttachedEntity();
 
-		return null;
+		IEntity part = m_Vehicle;
+		foreach (string name : m_WindowPath)
+		{
+			SlotManagerComponent slots = SlotManagerComponent.Cast(part.FindComponent(SlotManagerComponent));
+			if (!slots) return null;
+			EntitySlotInfo slot = slots.GetSlotByName(name);
+			if (!slot) return null;
+			part = slot.GetAttachedEntity();
+			if (!part) return null;
+		}
+		if (part == m_Vehicle) return null;
+		return part;
 	}
 
 	override bool UseWeaponObstruction(notnull ChimeraCharacter rider)
@@ -421,10 +453,16 @@ class STS_WindowSeat : STS_NamedSeat
 		if (!weapon)
 			return true;
 
-		// Obstruction moves the animated head and weapon. The seat and its window
-		// provide a stable origin while the player turns toward the opening.
+		// A window entity can pivot at the door hinge, below the actual pane.
+		Physics physics = window.GetPhysics();
+		if (!physics || physics.GetNumGeoms() == 0)
+			return true;
+		vector shape[4], lower, upper;
+		physics.GetGeomTransform(0, shape);
+		physics.GetGeomDirectBounds(0, lower, upper);
+		vector center = (lower + upper) * 0.5;
 		vector start = m_Vehicle.CoordToLocal(rider.GetOrigin());
-		vector pane = m_Vehicle.CoordToLocal(window.GetOrigin());
+		vector pane = m_Vehicle.CoordToLocal(window.CoordToParent(center.Multiply4(shape)));
 		start[1] = pane[1];
 		start = m_Vehicle.CoordToParent(start);
 

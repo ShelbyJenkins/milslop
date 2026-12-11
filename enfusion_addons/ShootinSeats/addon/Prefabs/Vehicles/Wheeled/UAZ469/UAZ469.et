@@ -1,0 +1,19 @@
+Vehicle : "{99F1610551D54D17}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_base.et" {
+ ID "44EC665ABD2FF04B"
+ components {
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   ActionContexts {
+    UserActionContext "{5AD4F813E67DFD0D}" {
+     Position PointInfo "{5AD4F813E67DFD0C}" {
+      Offset -0.048 0.465 -0.355
+     }
+    }
+    UserActionContext "{5AD4F813E67DFD13}" {
+     Position PointInfo "{5AD4F813E67DFD12}" {
+      Offset 0.257 0.48 -0.250
+     }
+    }
+   }
+  }
+ }
+}

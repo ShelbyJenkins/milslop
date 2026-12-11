@@ -39,3 +39,6 @@ Vehicle Ural4320_Open_Transport : "{16C1F16C9B053801}Prefabs/Vehicles/Wheeled/Ur
  }
  coords 138 1.5 63
 }
+Vehicle MS_UAZ469_Covered : "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et" {
+ coords 158 1 37
+}

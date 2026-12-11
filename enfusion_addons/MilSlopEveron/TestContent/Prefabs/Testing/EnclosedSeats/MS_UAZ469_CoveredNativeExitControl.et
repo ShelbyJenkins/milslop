@@ -1,0 +1,8 @@
+Vehicle : "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et" {
+ ID "44EC665ABD2FF04B"
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+}

@@ -1,0 +1,14 @@
+Vehicle : "{4B05A6D73A56A5ED}Prefabs/Vehicles/Wheeled/M998/M998_base.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   ActionContexts {
+    UserActionContext "{50CAED54AEC6E194}" {
+     Position PointInfo "{50CAED5482AD94BF}" {
+      Offset -0.28 0.35 -0.38
+     }
+    }
+   }
+  }
+ }
+}

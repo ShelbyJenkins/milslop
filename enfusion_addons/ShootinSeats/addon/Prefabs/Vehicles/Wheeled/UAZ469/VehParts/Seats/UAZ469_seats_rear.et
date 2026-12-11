@@ -1,0 +1,14 @@
+GenericEntity : "{278E487E19D82680}Prefabs/Vehicles/Core/Vehicle_Cargo_Base.et" {
+ ID "4B42E71698F5739C"
+ components {
+  ActionsManagerComponent "{2CD4A765B4482F53}" {
+   ActionContexts {
+    UserActionContext "{5AD4F813E67D3A6A}" {
+     Position PointInfo "{5AD4F813E67D3A69}" {
+      Offset -0.274 0.36 -0.382
+     }
+    }
+   }
+  }
+ }
+}

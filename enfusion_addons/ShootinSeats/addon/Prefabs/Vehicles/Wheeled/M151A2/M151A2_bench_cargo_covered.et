@@ -1,0 +1,15 @@
+GenericEntity : "{B56FF8E1E075048A}Prefabs/Vehicles/Wheeled/M151A2/M151A2_bench_cargo.et" {
+ ID "4B42E71698F5739C"
+ components {
+  ActionsManagerComponent "{2CD4A765B4482F53}" {
+   ActionContexts {
+    UserActionContext "{50A71CACF06D5564}" {
+     VisibilityAngle 150
+    }
+    UserActionContext "{50A71CACF0763AB6}" {
+     VisibilityAngle 150
+    }
+   }
+  }
+ }
+}
