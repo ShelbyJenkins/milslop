@@ -6,14 +6,12 @@ dedicated `SCR_AIGroup`. Mil Slop races and
 authority after seating crew and assigning their group. Consumers own actors,
 waypoints, routes and recovery; native AI owns ground pathfinding and speed.
 
-- `PrepareDriver(vehicle, driver, group, reason)` validates and registers the
-  vehicle, retains the group, keeps the driver simulated, holds fire and
-  disables the incoming-vehicle side-step that stalls racing drivers. When a
-  vehicle move fails, such as a stuck jeep in a crowded start, the crew stays
-  seated and the group sends the move again a second later; native AI would get
-  out and walk. A navigating vehicle short of the water takes over the move
-  instead. At `-logLevel debug`, `MOTORPOOL_AI event=move_retry` reports retries
-  at most every 10 seconds.
+- `PrepareDriver` registers the vehicle, retains the group, keeps the driver simulated,
+  sets native car cruise speed to 100 km/h, holds fire and disables the
+  incoming-vehicle side-step. A stuck or unreachable move retries after one second.
+  [Race waypoints](../../../../MilSlopCore/docs/Modes/Race/README.md) limit retries.
+  A navigator approaching water can take control on a failed move. At debug level,
+  `MOTORPOOL_AI event=move_retry` reports retries at most once every 10 seconds.
 - `CreateWaypoint(world, position, completionRadius)` creates a terrain-projected
   forced-move waypoint. Radius defaults to 15 metres; the caller owns the entity.
 - `PauseDriver(driver, group)` suspends both without braking or clearing orders.

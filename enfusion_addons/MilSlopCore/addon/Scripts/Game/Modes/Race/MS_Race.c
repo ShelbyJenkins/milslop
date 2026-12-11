@@ -2695,6 +2695,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 			if (racer.m_iPlayerId > 0 && IsConnected(racer.m_iPlayerId, racer.m_PlayerController) && !IsAlive(racer.m_Driver))
 				Spectate(racer);
 			if (racer.m_fFinishedAt >= 0 || !IsAlive(racer.m_Driver) || !ControlsDriver(racer)) continue;
+			UpdateBotCombat(racer);
 			vector position = MP_VehicleCrew.GetCharacterPosition(racer.m_Driver);
 			if (racer.m_Sequence) racer.m_Sequence.Update((now - m_fPreviousPoll) / 1000.0);
 			racer.m_iProgressLine = m_Track.AdvanceProgress(racer.m_iProgressLine, finishLine, racer.m_PreviousPosition, position);

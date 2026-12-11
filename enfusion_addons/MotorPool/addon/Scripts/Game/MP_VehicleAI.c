@@ -183,56 +183,66 @@ modded class SCR_AIProcessFailedMovementResult
 			return super.EOnTaskSimulate(owner, dt);
 		bool isWaypointRelated;
 		GetVariableIn(PORT_IS_WAYPOINT_RELATED, isWaypointRelated);
+		vector moveLocation;
+		bool hasLocation = GetVariableIn(PORT_MOVE_LOCATION, moveLocation);
+		bool routeFailed = moveResult == EMoveError.STUCK || moveResult == EMoveError.UNREACHABLE;
 		SCR_AIWaypoint waypoint;
-		if (isWaypointRelated)
+		if (isWaypointRelated) waypoint = SCR_AIWaypoint.Cast(m_Group.GetCurrentWaypoint());
+		IEntity waypointVehicle;
+		if (waypoint && waypoint.m_MPSeatedVehicle)
 		{
 			SCR_AIActivityBase activity = SCR_AIActivityBase.Cast(m_GroupUtilityComponent.GetCurrentAction());
-			if (activity) waypoint = SCR_AIWaypoint.Cast(activity.m_RelatedWaypoint);
+			if (activity && activity.m_RelatedWaypoint == waypoint) waypointVehicle = waypoint.m_MPSeatedVehicle;
+			// The previous move can fail after its waypoint was replaced or moved.
+			if (routeFailed && (!waypointVehicle
+				|| (hasLocation && vector.DistanceXZ(moveLocation, waypoint.GetOrigin()) > waypoint.GetCompletionRadius())))
+				return ENodeResult.FAIL;
 		}
 		int failedHandlerId;
 		SCR_AIGroupVehicle groupVehicle;
-		if (GetVariableIn(PORT_HANDLER_ID, failedHandlerId) && failedHandlerId != AIGroupMovementComponent.DEFAULT_HANDLER_ID)
+		if (GetVariableIn(PORT_HANDLER_ID, failedHandlerId) && failedHandlerId != AIGroupMovementComponent.DEFAULT_HANDLER_ID
+			&& (failedHandlerId > 0 || !waypointVehicle))
 			groupVehicle = m_GroupUtilityComponent.m_VehicleMgr.FindVehicleBySubgroupId(failedHandlerId);
-		bool reportedVehicle = groupVehicle != null;
 		// An unreachable destination can fail before the planner assigns the vehicle a move handler.
-		if (!reportedVehicle && waypoint && waypoint.m_MPSeatedVehicle && waypoint == m_Group.GetCurrentWaypoint())
-			groupVehicle = m_GroupUtilityComponent.m_VehicleMgr.FindVehicle(waypoint.m_MPSeatedVehicle);
-		if (!groupVehicle || !groupVehicle.GetEntity()) return super.EOnTaskSimulate(owner, dt);
-		MP_VehicleNavigationComponent navigation = MP_VehicleNavigationComponent.FindNavigation(groupVehicle.GetEntity());
+		if (!groupVehicle && waypointVehicle) groupVehicle = m_GroupUtilityComponent.m_VehicleMgr.FindVehicle(waypointVehicle);
+		IEntity vehicle;
+		if (groupVehicle) vehicle = groupVehicle.GetEntity();
+		if (!vehicle) return super.EOnTaskSimulate(owner, dt);
+		MP_VehicleNavigationComponent navigation = MP_VehicleNavigationComponent.FindNavigation(vehicle);
 		// Retry from the handoff before a failed preview can order this driver out.
 		if (navigation && navigation.GetDriver().IsDrivingDirect(m_Group))
 		{
 			m_MPDirectDriver = navigation.GetDriver();
 			return ENodeResult.RUNNING;
 		}
-		if (waypoint && waypoint.m_MPSeatedVehicle == groupVehicle.GetEntity())
+		bool dismount;
+		if (waypointVehicle == vehicle)
 		{
 			IEntity driver = groupVehicle.GetDriver();
-			if ((moveResult != EMoveError.STUCK && moveResult != EMoveError.UNREACHABLE) || driver != m_Group.GetLeaderEntity()
+			if (!routeFailed || driver != m_Group.GetLeaderEntity()
 				|| !groupVehicle.CanMove() || !groupVehicle.DriverIsConscious() || MP_VehicleCrew.IsPlayer(driver))
 				return super.EOnTaskSimulate(owner, dt);
-			if (!waypoint.MP_TakeSeatedRetry())
-			{
-				if (!reportedVehicle) MP_VehicleAI.LeaveVehicle(groupVehicle.GetEntity(), driver, m_Group);
-				return super.EOnTaskSimulate(owner, dt);
-			}
+			dismount = !waypoint.MP_TakeSeatedRetry();
 		}
 		else if (!MP_VehicleAI.KeepsCrewSeated(m_Group)) return super.EOnTaskSimulate(owner, dt);
-		if ((moveResult == EMoveError.STUCK || moveResult == EMoveError.UNREACHABLE || moveResult == EMoveError.UNKNOWN)
-			&& navigation && navigation.TakeOverFailedMove())
+		if (!dismount && (routeFailed || moveResult == EMoveError.UNKNOWN) && navigation && navigation.TakeOverFailedMove())
 			return ENodeResult.FAIL;
 		if (moveResult == EMoveError.UNKNOWN || moveResult == EMoveError.STOPPED || moveResult == EMoveError.ENTITY_CANT_MOVE)
 			return super.EOnTaskSimulate(owner, dt);
-		vector moveLocation;
-		GetVariableIn(PORT_MOVE_LOCATION, moveLocation);
-		m_GroupUtilityComponent.OnMoveFailed(moveResult, groupVehicle.GetEntity(), isWaypointRelated, moveLocation);
+		m_GroupUtilityComponent.OnMoveFailed(moveResult, vehicle, isWaypointRelated, moveLocation);
 		if (moveResult == EMoveError.STUCK) TryTurnOnHazardLightsOnStuck(groupVehicle);
+		if (dismount)
+		{
+			m_GroupUtilityComponent.AddAction(new SCR_AIGetOutActivity(m_GroupUtilityComponent, null, vehicle,
+				priority: SCR_AIActionBase.PRIORITY_BEHAVIOR_GET_OUT_VEHICLE_HIGH_PRIORITY, priorityLevel: SCR_AIActionBase.PRIORITY_LEVEL_PLAYER));
+			return ENodeResult.FAIL;
+		}
 		float now = GetGame().GetWorld().GetWorldTime();
 		s_iMPRetries++;
 		if (now >= s_fMPRetryLogAt)
 		{
-			PrintFormat("MOTORPOOL_AI event=move_retry vehicle=%1 result=%2 retries=%3 position=%4", groupVehicle.GetEntity(),
-				SCR_Enum.GetEnumName(EMoveError, moveResult), s_iMPRetries, groupVehicle.GetEntity().GetOrigin(), level: LogLevel.DEBUG);
+			PrintFormat("MOTORPOOL_AI event=move_retry vehicle=%1 result=%2 retries=%3 position=%4", vehicle,
+				SCR_Enum.GetEnumName(EMoveError, moveResult), s_iMPRetries, vehicle.GetOrigin(), level: LogLevel.DEBUG);
 			s_iMPRetries = 0;
 			s_fMPRetryLogAt = now + 10000;
 		}
