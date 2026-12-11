@@ -2281,7 +2281,7 @@ MS_ArenaEntityClosed Mount2Mount {
       angles 8.146 -71.802 -1.995
      }
     }
-    $grp GenericEntity : "{B63D38376558C9DD}PrefabsEditable/Mines/E_Mine_M15AT.et" {
+    $grp GenericEntity : "{44DCCCB56D42C43B}PrefabsEditable/Mines/E_Mine_TM62M.et" {
      {
       coords 442.113 -152.091 -1776.346
       angles 20.627 -4.047 -11.356
