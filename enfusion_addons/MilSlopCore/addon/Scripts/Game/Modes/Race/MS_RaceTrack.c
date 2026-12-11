@@ -393,18 +393,33 @@ class MS_RaceTrack
 		vector end = CoursePoint(to);
 		if (m_FlightLine && to == m_fFlightLineEnd && end == m_vFlightLineEnd) return m_FlightLine;
 		array<vector> points = {};
-		for (int i = 0; i < m_aPoints.Count() && m_aDistances[i] < to; i++)
+		m_FlightLine = BuildFlightLine(points, 0, to);
+		m_fFlightLineEnd = to;
+		m_vFlightLineEnd = end;
+		return m_FlightLine;
+	}
+
+	// Start at the aircraft so the off-course check measures its return flight.
+	MP_AircraftLine GetRejoinFlightLine(vector position, float from, float to)
+	{
+		array<vector> points = {position};
+		return BuildFlightLine(points, from, to);
+	}
+
+	protected MP_AircraftLine BuildFlightLine(array<vector> points, float from, float to)
+	{
+		points.Insert(CoursePoint(from));
+		int first = MS_RacePathGeometry.SegmentAt(m_aDistances, from) + 1;
+		for (int i = first; i < m_aPoints.Count() && m_aDistances[i] < to; i++)
 		{
 			vector point = m_aPoints[i];
 			point[1] = m_aHeights[i];
 			points.Insert(point);
 		}
-		points.Insert(end);
-		m_FlightLine = new MP_AircraftLine();
-		m_FlightLine.Build(points);
-		m_fFlightLineEnd = to;
-		m_vFlightLineEnd = end;
-		return m_FlightLine;
+		points.Insert(CoursePoint(to));
+		MP_AircraftLine line = new MP_AircraftLine();
+		line.Build(points);
+		return line;
 	}
 
 	protected vector CoursePoint(float distance)
