@@ -205,6 +205,7 @@ class MS_LastSurvivorRaceModeModule : MS_RaceModeModule
 			vector previous = racer.m_PreviousPosition;
 			float moved = vector.DistanceXZ(position, previous);
 			racer.m_fTrackDistance = m_Track.ProjectNear(position, racer.m_fTrackDistance, moved + 10);
+			racer.UpdateNativeRetries();
 			racer.m_PreviousPosition = position;
 			UpdateBotCombat(racer);
 			if (racer.m_bRoutePending && IsSeated(racer)) StartBot(racer, 0);

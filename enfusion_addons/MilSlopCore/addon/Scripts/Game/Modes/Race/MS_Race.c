@@ -550,7 +550,7 @@ class MS_Racer
 	ref MS_RaceVehicleAmmo m_Ammo;
 	IEntity m_Driver;
 	SCR_AIGroup m_Group;
-	AIWaypoint m_NavigationWaypoint;
+	SCR_AIWaypoint m_NavigationWaypoint;
 	MS_RaceNavigationOrder m_NativeOrderToPrepare;
 	ref MP_VehicleSequence m_Sequence;
 	ref array<AIWaypoint> m_FootWaypoints = {};
@@ -597,6 +597,14 @@ class MS_Racer
 	bool m_bOnFoot;
 	// Current authored AI order; -1 when no ground route is owned.
 	int m_iNavigationOrder = -1;
+
+	void UpdateNativeRetries(bool newDestination = false)
+	{
+		if (!m_NavigationWaypoint || !m_Vehicle) return;
+		float progress = m_fTrackDistance;
+		if (m_SpawnConnector) progress = -vector.DistanceXZ(m_Vehicle.GetOrigin(), m_vConnectionPoint);
+		m_NavigationWaypoint.MP_UpdateSeatedRetries(progress, newDestination);
+	}
 }
 
 class MS_RaceTakeover : MS_BotTakeover
@@ -2248,6 +2256,8 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 	{
 		racer.m_NavigationWaypoint = MP_VehicleAI.CreateWaypoint(GetGame().GetWorld(), target, 1);
 		if (!racer.m_NavigationWaypoint) return false;
+		racer.m_NavigationWaypoint.m_MPSeatedVehicle = racer.m_Vehicle;
+		racer.UpdateNativeRetries(true);
 		MP_VehicleAI.FollowWaypoints(racer.m_Driver, racer.m_Group, {racer.m_NavigationWaypoint});
 		return true;
 	}
@@ -2260,7 +2270,11 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 		navigation.Stop(pauseDriver: !following);
 		if (following)
 		{
-			if (racer.m_NavigationWaypoint.GetOrigin() != target) racer.m_NavigationWaypoint.SetOrigin(target);
+			if (racer.m_NavigationWaypoint.GetOrigin() != target)
+			{
+				racer.m_NavigationWaypoint.SetOrigin(target);
+				racer.UpdateNativeRetries(true);
+			}
 			return true;
 		}
 		ClearNavigationWaypoints(racer);
@@ -2570,6 +2584,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 				racer.m_fTrackDistance = m_Track.ProjectFinalLeg(position);
 				racer.m_iRecoveryCheckpoint = m_Track.AdvanceRecovery(racer.m_iRecoveryCheckpoint, racer.m_PreviousPosition, creditEnd);
 			}
+			if (driving) racer.UpdateNativeRetries();
 			if (driving && racer.m_Ammo && (racer.m_iLinesCrossed > previousLines || racer.m_iRecoveryCheckpoint > previousRecovery))
 				racer.m_Ammo.Rearm();
 			if (!finishAvailable) racer.m_fDeckStoppedAt = -1;
@@ -2684,6 +2699,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 			if (racer.m_Sequence) racer.m_Sequence.Update((now - m_fPreviousPoll) / 1000.0);
 			racer.m_iProgressLine = m_Track.AdvanceProgress(racer.m_iProgressLine, finishLine, racer.m_PreviousPosition, position);
 			racer.m_fTrackDistance = m_Track.Project(position, racer.m_iProgressLine, racer.m_fTrackDistance);
+			racer.UpdateNativeRetries();
 			racer.m_PreviousPosition = position;
 			if ((racer.m_iNavigationOrder >= 0 || !racer.m_FootWaypoints.IsEmpty()) && !racer.m_bRoutePending)
 				AdvanceNavigation(racer, racer.m_fTrackDistance);

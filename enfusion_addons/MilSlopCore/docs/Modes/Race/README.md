@@ -227,7 +227,10 @@ progress; sharp turns can still swing wide, and slow legs can stall on kerbs.
 Orders and track geometry are built once per race. Direct transitions copy the
 remaining section with enough following track to steer through the marker. The
 driver searches locally at 10 Hz; paths are rebuilt only when orders change.
-A failed native order remains under native behavior. Spawn areas first send bots
+A conscious driver in a drivable vehicle retries a stuck or unreachable Native
+waypoint twice, waiting one second before each retry. A new destination or
+2 m of forward progress restores both retries. After a third consecutive
+failure the driver can continue on foot. Spawn areas first send bots
 to their course connector. Enable **Direct Connection** on that connector if
 vehicles can drive straight from the spawn area to it. The approach uses the
 next Direct marker's throttle or speed. Other respawns and stand-ins resume

@@ -121,9 +121,34 @@ class MP_VehicleAI
 	}
 }
 
-// A prepared driver whose vehicle move fails stays seated, and its group sends the move again
-// a second later; the base game would order the crew out to go on foot. Short of the water, a
-// navigating vehicle takes over the move itself.
+// The group can reuse a move waypoint by giving it a new destination.
+modded class SCR_AIWaypoint
+{
+	IEntity m_MPSeatedVehicle;
+	protected int m_iMPSeatedRetries;
+	protected float m_fMPRetryProgress;
+	protected static const int MP_SEATED_RETRIES = 2;
+
+	void MP_UpdateSeatedRetries(float progress, bool newDestination = false)
+	{
+		if (!newDestination)
+		{
+			if (progress <= m_fMPRetryProgress) return;
+			if (m_iMPSeatedRetries < MP_SEATED_RETRIES && progress < m_fMPRetryProgress + 2) return;
+		}
+		m_fMPRetryProgress = progress;
+		m_iMPSeatedRetries = MP_SEATED_RETRIES;
+	}
+
+	bool MP_TakeSeatedRetry()
+	{
+		if (m_iMPSeatedRetries == 0) return false;
+		m_iMPSeatedRetries--;
+		return true;
+	}
+}
+
+// Delay a seated retry by one second. Near the shore a navigating vehicle can take over the move itself.
 modded class SCR_AIProcessFailedMovementResult
 {
 	protected float m_fMPRetryAt = -1;
@@ -154,12 +179,24 @@ modded class SCR_AIProcessFailedMovementResult
 			return ENodeResult.FAIL;
 		}
 		int moveResult;
-		int failedHandlerId;
-		if (m_bReturnRunning || !GetVariableIn(PORT_MOVE_RESULT, moveResult) || moveResult == EMoveError.WAITING_ON_NAVLINK
-			|| !GetVariableIn(PORT_HANDLER_ID, failedHandlerId)
-			|| failedHandlerId == AIGroupMovementComponent.DEFAULT_HANDLER_ID)
+		if (m_bReturnRunning || !GetVariableIn(PORT_MOVE_RESULT, moveResult) || moveResult == EMoveError.WAITING_ON_NAVLINK)
 			return super.EOnTaskSimulate(owner, dt);
-		SCR_AIGroupVehicle groupVehicle = m_GroupUtilityComponent.m_VehicleMgr.FindVehicleBySubgroupId(failedHandlerId);
+		bool isWaypointRelated;
+		GetVariableIn(PORT_IS_WAYPOINT_RELATED, isWaypointRelated);
+		SCR_AIWaypoint waypoint;
+		if (isWaypointRelated)
+		{
+			SCR_AIActivityBase activity = SCR_AIActivityBase.Cast(m_GroupUtilityComponent.GetCurrentAction());
+			if (activity) waypoint = SCR_AIWaypoint.Cast(activity.m_RelatedWaypoint);
+		}
+		int failedHandlerId;
+		SCR_AIGroupVehicle groupVehicle;
+		if (GetVariableIn(PORT_HANDLER_ID, failedHandlerId) && failedHandlerId != AIGroupMovementComponent.DEFAULT_HANDLER_ID)
+			groupVehicle = m_GroupUtilityComponent.m_VehicleMgr.FindVehicleBySubgroupId(failedHandlerId);
+		bool reportedVehicle = groupVehicle != null;
+		// An unreachable destination can fail before the planner assigns the vehicle a move handler.
+		if (!reportedVehicle && waypoint && waypoint.m_MPSeatedVehicle && waypoint == m_Group.GetCurrentWaypoint())
+			groupVehicle = m_GroupUtilityComponent.m_VehicleMgr.FindVehicle(waypoint.m_MPSeatedVehicle);
 		if (!groupVehicle || !groupVehicle.GetEntity()) return super.EOnTaskSimulate(owner, dt);
 		MP_VehicleNavigationComponent navigation = MP_VehicleNavigationComponent.FindNavigation(groupVehicle.GetEntity());
 		// Retry from the handoff before a failed preview can order this driver out.
@@ -168,15 +205,25 @@ modded class SCR_AIProcessFailedMovementResult
 			m_MPDirectDriver = navigation.GetDriver();
 			return ENodeResult.RUNNING;
 		}
-		if (!MP_VehicleAI.KeepsCrewSeated(m_Group)) return super.EOnTaskSimulate(owner, dt);
+		if (waypoint && waypoint.m_MPSeatedVehicle == groupVehicle.GetEntity())
+		{
+			IEntity driver = groupVehicle.GetDriver();
+			if ((moveResult != EMoveError.STUCK && moveResult != EMoveError.UNREACHABLE) || driver != m_Group.GetLeaderEntity()
+				|| !groupVehicle.CanMove() || !groupVehicle.DriverIsConscious() || MP_VehicleCrew.IsPlayer(driver))
+				return super.EOnTaskSimulate(owner, dt);
+			if (!waypoint.MP_TakeSeatedRetry())
+			{
+				if (!reportedVehicle) MP_VehicleAI.LeaveVehicle(groupVehicle.GetEntity(), driver, m_Group);
+				return super.EOnTaskSimulate(owner, dt);
+			}
+		}
+		else if (!MP_VehicleAI.KeepsCrewSeated(m_Group)) return super.EOnTaskSimulate(owner, dt);
 		if ((moveResult == EMoveError.STUCK || moveResult == EMoveError.UNREACHABLE || moveResult == EMoveError.UNKNOWN)
 			&& navigation && navigation.TakeOverFailedMove())
 			return ENodeResult.FAIL;
 		if (moveResult == EMoveError.UNKNOWN || moveResult == EMoveError.STOPPED || moveResult == EMoveError.ENTITY_CANT_MOVE)
 			return super.EOnTaskSimulate(owner, dt);
-		bool isWaypointRelated;
 		vector moveLocation;
-		GetVariableIn(PORT_IS_WAYPOINT_RELATED, isWaypointRelated);
 		GetVariableIn(PORT_MOVE_LOCATION, moveLocation);
 		m_GroupUtilityComponent.OnMoveFailed(moveResult, groupVehicle.GetEntity(), isWaypointRelated, moveLocation);
 		if (moveResult == EMoveError.STUCK) TryTurnOnHazardLightsOnStuck(groupVehicle);
