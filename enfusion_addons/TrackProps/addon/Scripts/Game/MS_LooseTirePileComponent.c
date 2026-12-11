@@ -48,6 +48,52 @@ class MS_LooseTirePileComponent : ScriptComponent
 			m_aTires.Insert(tire);
 	}
 
+	protected float GroundOffset(IEntity owner)
+	{
+		IEntity bottom;
+		foreach (IEntity tire : m_aTires)
+		{
+			if (tire && tire.GetPhysics() && (!bottom || tire.GetOrigin()[1] < bottom.GetOrigin()[1]))
+				bottom = tire;
+		}
+		if (!bottom)
+			return 0;
+
+		Physics body = bottom.GetPhysics();
+		int geom, count = body.GetNumGeoms();
+		while (geom < count && body.GetGeomInteractionLayer(geom) != EPhysicsLayerPresets.Prop)
+			geom++;
+		if (geom == count)
+			return 0;
+
+		vector frame[4], mins, maxs;
+		body.GetGeomWorldTransform(geom, frame);
+		body.GetGeomDirectBounds(geom, mins, maxs);
+		vector size = (maxs - mins) * bottom.GetScale();
+		TraceCylinder trace = new TraceCylinder();
+		trace.Radius = size[0] * 0.5;
+		trace.Height = size[1];
+		for (int axis = 0; axis < 3; axis++)
+			trace.Mat[axis] = frame[axis].Normalized();
+		trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
+		trace.LayerMask = EPhysicsLayerPresets.Prop;
+		trace.Start = frame[3] + vector.Up * trace.Height;
+		trace.End = frame[3] - vector.Up * trace.Height;
+		float fraction = owner.GetWorld().TraceMove(trace, IsGround);
+		float offset = (1 - 2 * fraction) * trace.Height;
+		// Only correct gaps or penetrations within half a tire's height.
+		float distance = Math.AbsFloat(offset);
+		if (distance < 0.001 || distance > trace.Height * 0.5 || trace.TraceNorm[1] <= 0)
+			return 0;
+		return offset;
+	}
+
+	protected bool IsGround(notnull IEntity entity)
+	{
+		Physics body = entity.GetPhysics();
+		return !body || (!body.IsDynamic() && !body.IsKinematic());
+	}
+
 	void BindBoards(MS_TireBarricadeComponent barricade, IEntity front, IEntity back)
 	{
 		CaptureTires();
@@ -146,11 +192,24 @@ class MS_LooseTirePileComponent : ScriptComponent
 	{
 		CaptureTires();
 		IEntity owner = GetOwner();
+		float offset;
+		bool wake;
+		if (!Replication.IsClient())
+		{
+			offset = GroundOffset(owner);
+			IEntity parent = owner.GetParent();
+			wake = offset != 0 || (parent && parent.FindComponent(MS_TireBarricadeComponent));
+		}
 		foreach (IEntity tire : m_aTires)
 		{
 			// Parented tires simulate, but their entity transforms do not follow the bodies.
-			if (tire && tire.GetParent() == owner)
-				owner.RemoveChild(tire, true);
+			if (!tire || tire.GetParent() != owner)
+				continue;
+			owner.RemoveChild(tire, true);
+			if (offset != 0)
+				tire.SetOrigin(tire.GetOrigin() + vector.Up * offset);
+			if (wake && tire.GetPhysics())
+				tire.GetPhysics().SetActive(ActiveState.ACTIVE);
 		}
 		GetFrame(owner, m_aPlaced);
 		m_bReleased = true;
