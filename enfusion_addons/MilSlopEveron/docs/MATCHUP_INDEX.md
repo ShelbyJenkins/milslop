@@ -40,7 +40,7 @@ seats are listed in faction order. Every team uses the default Bot Ratio of 0.5.
   `sine-qua-non-survival`, `the-fast-and-the-tyrannous-race` and
   `thirty-two-miles-an-hour-survival` have authored story layouts.
   [Start messages](../addon/UI/layouts/StartMessages)
-- **Roster exceptions.** `its-better-than-i-ever-even-knew-race` requires two humans to start.
+- The Catalina race (`its-better-than-i-ever-even-knew-race`) requires one connected human to start.
 
 ## 128-player validation
 

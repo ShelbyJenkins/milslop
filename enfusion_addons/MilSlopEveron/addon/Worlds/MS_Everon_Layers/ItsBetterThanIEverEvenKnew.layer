@@ -372,7 +372,7 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
    m_sMatchupId "its-better-than-i-ever-even-knew-race"
    m_sLoadingScreenLocation "it's better than i ever even knew"
    m_eActivation ENABLED
-   m_iMinimumPlayers 2
+   m_iMinimumPlayers 1
    m_iWarmupAreaId 4
    m_iBotRespawnSeconds 60
    {
