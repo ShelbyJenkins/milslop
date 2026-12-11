@@ -34,7 +34,7 @@ class MS_S105SeatPromptTest
 		m_fSelectedSince = 0;
 	}
 
-	bool PressSeatPrompt(BaseCompartmentSlot target, ChimeraCharacter player, SCR_InteractionHandlerComponent interaction, UserActionContext context, BaseUserAction action, UserActionContext aimContext = null)
+	bool PressSeatPrompt(BaseCompartmentSlot target, ChimeraCharacter player, SCR_InteractionHandlerComponent interaction, UserActionContext context, BaseUserAction action)
 	{
 		InputManager input = GetGame().GetInputManager();
 		float now = GetGame().GetWorld().GetWorldTime();
@@ -58,21 +58,20 @@ class MS_S105SeatPromptTest
 			phase = (now - m_fTurnUntil) / 650;
 		IEntity owner = target.GetOwner();
 		if (!context) return false;
-		if (!aimContext) aimContext = context;
 
 		vector camera[4];
 		owner.GetWorld().GetCurrentCamera(camera);
-		vector point = aimContext.GetOrigin();
+		vector point = context.GetOrigin();
 		if (phase > 1)
 		{
 			// The interior point may be behind the backrest while the top or edge of its capsule is visible.
-			float radius = aimContext.GetRadius() * 0.7;
+			float radius = context.GetRadius() * 0.7;
 			int step = phase % 8;
 			float angle = step * 45 * Math.DEG2RAD;
 			point += camera[0] * (radius * Math.Sin(angle)) + camera[1] * (radius * Math.Cos(angle));
-			if (aimContext.IsCapsule() && phase % 4 >= 2) point[1] = point[1] + aimContext.GetHeight() * 0.5;
+			if (context.IsCapsule() && phase % 4 >= 2) point[1] = point[1] + context.GetHeight() * 0.5;
 		}
-		else if (phase % 2 == 1) point[1] = point[1] + aimContext.GetRadius() * 0.75;
+		else if (phase % 2 == 1) point[1] = point[1] + context.GetRadius() * 0.75;
 		vector direction = vector.Direction(camera[3], point);
 		vector parent[4];
 		player.GetAnimationComponent().PhysicsGetParentTransform(parent);
@@ -136,7 +135,7 @@ class MS_S105SeatPromptTest
 		input.SetActionValue("SelectAction", 0);
 		input.SetActionValue("PerformAction", 1);
 		m_fSeatPromptRelease = now + 1000 * Math.Max(action.GetActionDuration(), 0) + 100;
-		PrintFormat("MS_S105_PROMPT pressed target=%1 context=%2", target.GetCompartmentName(), interaction.GetCurrentContext().GetContextName());
+		PrintFormat("MS_S105_PROMPT pressed target=%1 context=%2 raised=%3", target.GetCompartmentName(), context.GetContextName(), m_Controller.IsWeaponRaised());
 		return false;
 	}
 }
