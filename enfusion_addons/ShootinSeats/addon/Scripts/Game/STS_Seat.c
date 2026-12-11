@@ -162,7 +162,13 @@ class STS_Seat
 			return;
 
 		array<int> doors = {};
-		if (m_Compartment.GetAvailableDoorIndices(doors) == 0 || m_Compartment.GetManager().IsDoorFake(doors[0]))
+		if (m_Compartment.GetAvailableDoorIndices(doors) == 0)
+			return;
+
+		BaseCompartmentManagerComponent compartments = m_Compartment.GetManager();
+		// A seat assembly can number the same door differently from the vehicle that owns its action.
+		CompartmentDoorInfo mainDoor = compartments.GetDoorInfo(doors[0]);
+		if (!mainDoor || compartments.IsDoorFake(doors[0]))
 			return;
 
 		BaseActionsManagerComponent manager = BaseActionsManagerComponent.Cast(m_Vehicle.FindComponent(BaseActionsManagerComponent));
@@ -174,7 +180,7 @@ class STS_Seat
 		foreach (BaseUserAction action : actions)
 		{
 			VehicleDoorUserAction door = VehicleDoorUserAction.Cast(action);
-			if (!door || door.GetDoorIndex() != doors[0] || !door.CanBeShown(m_Rider) || !door.CanBePerformed(m_Rider))
+			if (!door || door.GetDoorInfo() != mainDoor || !door.CanBeShown(m_Rider) || !door.CanBePerformed(m_Rider))
 				continue;
 
 			door.PerformAction(m_Vehicle, m_Rider);

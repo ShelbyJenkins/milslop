@@ -3,14 +3,16 @@ class MS_UH1HSeatTransferTestComponentClass : ScriptComponentClass {}
 
 enum MS_UH1HTransferPhase
 {
-	ARRANGE, BOARD, SEARCH, ARRIVE
+	ARRANGE, BOARD, DOOR, SEARCH, ARRIVE
 }
 
 class MS_UH1HSeatTransferTestComponent : ScriptComponent
 {
 	protected static const ref array<string> FROM = {"Gunner_l", "Gunner_r", "Passenger_l02", "Passenger_r02", "Passenger_l03", "Gunner_l", "Passenger_r03", "Gunner_r", "Passenger_l01", "Passenger_r01"};
 	protected static const ref array<string> TO = {"Passenger_r01", "Passenger_l01", "Passenger_l01", "Passenger_r01", "Gunner_l", "Passenger_l03", "Gunner_r", "Passenger_r03", "CopilotCompartment", "PilotCompartment"};
+	protected ref set<BaseCompartmentSlot> m_CheckedDoors = new set<BaseCompartmentSlot>();
 	protected ref MS_S105SeatPromptTest m_Prompt = new MS_S105SeatPromptTest();
+	protected ref MS_UH1HDoorKeyTest m_Door;
 	protected UserActionContext m_Context;
 	protected SCR_InteractionHandlerComponent m_Interaction;
 	protected ChimeraCharacter m_Player;
@@ -18,7 +20,7 @@ class MS_UH1HSeatTransferTestComponent : ScriptComponent
 	protected BaseCompartmentSlot m_From, m_To;
 	protected BaseUserAction m_Action;
 	protected MS_UH1HTransferPhase m_Phase;
-	protected int m_iCase, m_iFailures;
+	protected int m_iCase, m_iFailures, m_iDoorCases;
 	protected float m_fStart, m_fSettled;
 	protected bool m_bArrangingExit;
 
@@ -38,6 +40,7 @@ class MS_UH1HSeatTransferTestComponent : ScriptComponent
 	{
 		GetGame().GetCallqueue().Remove(Tick);
 		if (m_Interaction) m_Prompt.ResetSeatPrompt();
+		if (m_Door) GetGame().GetInputManager().SetActionValue("VehicleDoorToggle", 0);
 	}
 
 	protected BaseCompartmentSlot Slot(string name)
@@ -80,7 +83,7 @@ class MS_UH1HSeatTransferTestComponent : ScriptComponent
 		m_iCase++;
 		if (m_iCase == FROM.Count())
 		{
-			PrintFormat("MS_UH1H_TRANSFER COMPLETE cases=%1 failures=%2", m_iCase, m_iFailures);
+			PrintFormat("MS_UH1H_TRANSFER COMPLETE cases=%1 failures=%2 doorCases=%3", m_iCase, m_iFailures, m_iDoorCases);
 			GetGame().GetCallqueue().Remove(Tick);
 			return;
 		}
@@ -165,6 +168,28 @@ class MS_UH1HSeatTransferTestComponent : ScriptComponent
 			BaseActionsManagerComponent manager = BaseActionsManagerComponent.Cast(m_Helicopter.FindComponent(BaseActionsManagerComponent));
 			m_Context = manager.GetContext(contextName);
 			if (!m_Context) { Result(false,"missing interior context " + contextName); return; }
+			if (!m_CheckedDoors.Contains(m_From))
+			{
+				m_CheckedDoors.Insert(m_From);
+				m_Door = new MS_UH1HDoorKeyTest();
+				Advance(MS_UH1HTransferPhase.DOOR, now);
+			}
+			else Advance(MS_UH1HTransferPhase.SEARCH, now);
+		}
+		if (m_Phase == MS_UH1HTransferPhase.DOOR)
+		{
+			string reason;
+			int result = m_Door.Tick(m_Helicopter, FROM[m_iCase], Occupies(m_From), now, reason);
+			if (!result) return;
+			GetGame().GetInputManager().SetActionValue("VehicleDoorToggle", 0);
+			if (result > 0) PrintFormat("MS_UH1H_DOOR PASS seat=%1 %2", FROM[m_iCase], reason);
+			else
+			{
+				m_iFailures++;
+				PrintFormat("MS_UH1H_DOOR FAIL seat=%1 %2", FROM[m_iCase], reason, level: LogLevel.ERROR);
+			}
+			m_iDoorCases++;
+			m_Door = null;
 			Advance(MS_UH1HTransferPhase.SEARCH, now);
 		}
 		if (m_Phase == MS_UH1HTransferPhase.SEARCH)
