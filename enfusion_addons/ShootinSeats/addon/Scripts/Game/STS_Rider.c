@@ -716,12 +716,15 @@ modded class SCR_CharacterCommandHandlerComponent
 
 modded class SCR_MeleeComponent
 {
-	protected STS_WindowSeat m_STSWindowSwing;
-	protected vector m_vSTSStrikeStart, m_vSTSStrikeDirection;
+	protected static const float STS_MAX_VIEW_OFFSET = 0.2;
+	protected static const float STS_SWING_SYNC_MS = 300;
+	protected STS_WindowSeat m_STSWindowSwing, m_STSViewSeat;
+	protected vector m_vSTSStrikeStart, m_vSTSStrikeDirection, m_vSTSViewOffset;
+	protected float m_fSTSStrikeTime, m_fSTSViewTime;
 
 	override void PerformAttack()
 	{
-		if (Replication.IsServer() && !m_bAttackAlreadyExecuted)
+		if (!m_bAttackAlreadyExecuted)
 		{
 			ChimeraCharacter character = ChimeraCharacter.Cast(GetOwner());
 			m_STSWindowSwing = STS_WindowSeat.Cast(STS_VehicleComponent.GetSeatOf(character));
@@ -729,11 +732,30 @@ modded class SCR_MeleeComponent
 			{
 				// The swing animates the eyes and weapon before the engine samples the hit.
 				IEntity vehicle = m_STSWindowSwing.GetVehicle();
-				m_vSTSStrikeStart = vehicle.CoordToLocal(character.EyePosition());
+				vector eye = character.EyePosition();
+				m_fSTSStrikeTime = vehicle.GetWorld().GetWorldTime();
+				m_vSTSStrikeStart = vehicle.CoordToLocal(eye);
 				m_vSTSStrikeDirection = vehicle.VectorToLocal(GetAimingVector(character));
+
+				if (character == SCR_PlayerController.GetLocalControlledEntity() && !character.GetCharacterController().IsInThirdPersonView())
+				{
+					vector view[4];
+					vehicle.GetWorld().GetCurrentCamera(view);
+					Rpc(STS_RpcWindowView, vehicle.VectorToLocal(view[3] - eye));
+				}
 			}
 		}
 		super.PerformAttack();
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void STS_RpcWindowView(vector offset)
+	{
+		m_STSViewSeat = STS_WindowSeat.Cast(STS_VehicleComponent.GetSeatOf(GetOwner()));
+		m_fSTSViewTime = GetOwner().GetWorld().GetWorldTime();
+		m_vSTSViewOffset = vector.Zero;
+		if (offset.LengthSq() <= STS_MAX_VIEW_OFFSET * STS_MAX_VIEW_OFFSET)
+			m_vSTSViewOffset = offset;
 	}
 
 	override protected bool CheckCollisionsSimple(out SCR_MeleeHitDataClass pHitData)
@@ -745,12 +767,27 @@ modded class SCR_MeleeComponent
 
 		IEntity vehicle = seat.GetVehicle();
 		TraceParam trace = new TraceParam();
-		trace.Start = vehicle.CoordToParent(m_vSTSStrikeStart);
+		vector eye = vehicle.CoordToParent(m_vSTSStrikeStart);
 		vector direction = vehicle.VectorToParent(m_vSTSStrikeDirection);
-		trace.End = trace.Start + direction * m_fWeaponMeleeRange;
 		trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
 		trace.LayerMask = EPhysicsLayerDefs.Projectile;
 		trace.Exclude = GetOwner();
+		// Align the strike with the pane in view. The server still tests the entire path from the rider's eyes.
+		if (m_STSViewSeat == seat && Math.AbsFloat(m_fSTSStrikeTime - m_fSTSViewTime) < STS_SWING_SYNC_MS && m_vSTSViewOffset != vector.Zero)
+		{
+			trace.Start = vehicle.CoordToParent(m_vSTSStrikeStart + m_vSTSViewOffset);
+			trace.End = trace.Start + direction * m_fWeaponMeleeRange;
+			float sight = vehicle.GetWorld().TraceMove(trace, TraceFilter);
+			if (trace.TraceEnt)
+			{
+				vector toward = vector.Direction(eye, vector.Lerp(trace.Start, trace.End, sight));
+				if (vector.Dot(toward, direction) > 0)
+					direction = toward.Normalized();
+			}
+		}
+		m_STSViewSeat = null;
+		trace.Start = eye;
+		trace.End = eye + direction * m_fWeaponMeleeRange;
 		float fraction = vehicle.GetWorld().TraceMove(trace, TraceFilter);
 		// A door can have multiple panes. Use the first vehicle surface under the original aim.
 		IEntity part = trace.TraceEnt;
