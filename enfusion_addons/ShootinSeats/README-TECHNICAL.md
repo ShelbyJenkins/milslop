@@ -47,7 +47,10 @@ body and glass. The engine handles compartment calls on the rider's own machine.
 - Get out uses the compartment's normal exit and door animation. Jump out uses
   its jump-out action when available. On a seat without a compartment, Jump out
   puts the rider at its exit point.
-- The vehicle's other get-in prompts work from a seat as switch seat.
+- A seated rider can use the vehicle's interior switch-seat prompts or its
+  get-in prompts to move to another seat in the same compartment section.
+- In helicopter shooting seats, a blocked weapon can retract while the
+  first-person camera stays on the cabin side of the airframe.
 - The vehicle door key toggles the compartment's main door. Using a door
   handle opens or closes the selected door while the rider stays seated.
 - Boarding a compartment from outside uses the vehicle's door and entry

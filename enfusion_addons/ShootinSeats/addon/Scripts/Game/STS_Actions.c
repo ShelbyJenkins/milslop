@@ -90,6 +90,11 @@ modded class SCR_GetInUserAction
 		if (!STS_VehicleComponent.GetSeatOf(user))
 			return super.CanBePerformedScript(user);
 
+		return STS_CanTakeTarget(user);
+	}
+
+	protected bool STS_CanTakeTarget(IEntity user)
+	{
 		BaseCompartmentSlot compartment = GetCompartmentSlot();
 		if (compartment.GetOccupant())
 		{
@@ -124,10 +129,41 @@ modded class SCR_GetInUserAction
 
 modded class SCR_SwitchSeatAction
 {
-	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		return STS_IsOpenTo(user) && super.CanBeShownScript(user);
+		if (!STS_IsOpenTo(user))
+			return false;
+
+		STS_Seat riding = STS_VehicleComponent.GetSeatOf(user);
+		if (!riding)
+			return super.CanBeShownScript(user);
+
+		// The native switch action looks up the source through CompartmentAccess.
+		// An attached passenger still belongs to the source seat's section.
+		BaseCompartmentSlot source = riding.GetCompartment();
+		BaseCompartmentSlot target = GetCompartmentSlot();
+		if (!source || source == target || target.GetOccupant())
+			return false;
+
+		ChimeraCharacter rider = ChimeraCharacter.Cast(user);
+		CompartmentAccessComponent access = rider.GetCompartmentAccessComponent();
+		if (access.IsGettingIn() || access.IsGettingOut() || access.IsSwitchingSeatsAnim())
+			return false;
+
+		VehicleControllerComponent controller = VehicleControllerComponent.Cast(source.GetController());
+		if (controller && !controller.CanSwitchSeat())
+			return false;
+
+		bool inMainCompartment = source.GetOwner() == source.GetOwner().GetRootParent();
+		return (!m_bPilotOnly || inMainCompartment) && (!m_bCargoOnly || !inMainCompartment);
+	}
+
+	override bool CanBePerformedScript(IEntity user)
+	{
+		if (!STS_VehicleComponent.GetSeatOf(user))
+			return super.CanBePerformedScript(user);
+
+		return CanBeShownScript(user) && STS_CanTakeTarget(user);
 	}
 }
 
@@ -138,6 +174,18 @@ modded class SCR_GetOutAction
 	{
 		Vehicle vehicle = Vehicle.Cast(GetOwner().GetRootParent());
 		return !vehicle || !vehicle.GetPhysics() || vehicle.GetPhysics().GetVelocity().LengthSq() <= MAX_GETOUT_SPEED_METER_PER_SEC_SQ;
+	}
+}
+
+modded class SCR_InteractionHandlerComponent
+{
+	override protected bool DoIntersectCheck(IEntity controlledEntity)
+	{
+		if (super.DoIntersectCheck(controlledEntity))
+			return true;
+
+		STS_Seat seat = STS_VehicleComponent.GetSeatOf(controlledEntity);
+		return seat && seat.GetCompartment();
 	}
 }
 

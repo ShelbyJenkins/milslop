@@ -19,6 +19,7 @@ This project depends on Mil Slop Everon and the base game.
   passenger seat with the same seat on a stock control car. It checks the exit
   animation, the adjacent door, and where the rider ends up.
   `Test-MS_S105SingleXKeyboard.cmd` runs the same comparison with a physical X tap at each prompt.
+- `Test-MS_UH1HSeatTransfers.cmd` runs ten first-person free-look transfers in the parked UH-1H. It checks the selected interior action and the seat actually occupied on arrival, including both cockpit seats.
 - `MS_WaterNavigation` is a playable 5.3 km Catalina race with two bots and no
   intermediate checkpoints. Nine orders alternate Direct and CBM through long
   legs, slaloms, a hairpin and the return to the finish. Throttle stays at 50%

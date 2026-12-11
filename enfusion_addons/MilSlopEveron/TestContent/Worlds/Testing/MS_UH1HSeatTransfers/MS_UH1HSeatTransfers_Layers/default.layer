@@ -1,0 +1,7 @@
+GenericEntity MS_UH1HTransfers {
+ components {
+  MS_UH1HSeatTransferTestComponent "{5A9F1D78D3F64B09}" {
+  }
+ }
+ coords 128 1.5 96
+}

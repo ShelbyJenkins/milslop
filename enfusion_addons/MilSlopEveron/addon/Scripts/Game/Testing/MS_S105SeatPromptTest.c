@@ -6,6 +6,9 @@ class MS_S105SeatPromptTest
 	protected vector m_vLookCorrection;
 	protected float m_fCorrectAfter;
 	protected float m_fTurnUntil;
+	protected vector m_vHeldAim;
+	protected vector m_vHeldLook;
+	protected float m_fSelectedSince;
 
 	bool IsPressing()
 	{
@@ -28,56 +31,66 @@ class MS_S105SeatPromptTest
 		m_vLookCorrection = vector.Zero;
 		m_fCorrectAfter = 0;
 		m_fTurnUntil = 0;
+		m_fSelectedSince = 0;
 	}
 
-	bool PressSeatPrompt(BaseCompartmentSlot target, ChimeraCharacter player, SCR_InteractionHandlerComponent interaction)
+	bool PressSeatPrompt(BaseCompartmentSlot target, ChimeraCharacter player, SCR_InteractionHandlerComponent interaction, UserActionContext context, BaseUserAction action, UserActionContext aimContext = null)
 	{
 		InputManager input = GetGame().GetInputManager();
 		float now = GetGame().GetWorld().GetWorldTime();
 		if (m_fSeatPromptRelease > 0)
 		{
 			if (now >= m_fSeatPromptRelease) return true;
+			if (m_Controller)
+			{
+				input.SetActionValue("Freelook", 1);
+				CharacterInputContext held = m_Controller.GetInputContext();
+				held.SetFreelook(true);
+				held.SetAimingAngles(m_vHeldAim);
+				held.SetLookAtAngles(m_vHeldLook);
+			}
 			input.SetActionValue("PerformAction", 1);
 			return false;
 		}
 
-		string name = target.GetCompartmentName();
-		name.ToLower();
-		if (target.GetType() == ECompartmentType.PILOT) name = "driver";
 		int phase;
 		if (m_fTurnUntil && now > m_fTurnUntil)
-		{
 			phase = (now - m_fTurnUntil) / 650;
-			phase = phase % 4;
-		}
-		if (phase >= 2)
-		{
-			if (name == "driver") name = "door_l01";
-			else name.Replace("passenger_", "door_");
-		}
 		IEntity owner = target.GetOwner();
-		BaseActionsManagerComponent manager = BaseActionsManagerComponent.Cast(owner.FindComponent(BaseActionsManagerComponent));
-		UserActionContext context = manager.GetContext(name);
 		if (!context) return false;
+		if (!aimContext) aimContext = context;
 
 		vector camera[4];
 		owner.GetWorld().GetCurrentCamera(camera);
-		vector point = context.GetOrigin();
-		if (phase % 2 == 1) point[1] = point[1] + context.GetRadius() * 0.75;
+		vector point = aimContext.GetOrigin();
+		if (phase > 1)
+		{
+			// The interior point may be behind the backrest while the top or edge of its capsule is visible.
+			float radius = aimContext.GetRadius() * 0.7;
+			int step = phase % 8;
+			float angle = step * 45 * Math.DEG2RAD;
+			point += camera[0] * (radius * Math.Sin(angle)) + camera[1] * (radius * Math.Cos(angle));
+			if (aimContext.IsCapsule() && phase % 4 >= 2) point[1] = point[1] + aimContext.GetHeight() * 0.5;
+		}
+		else if (phase % 2 == 1) point[1] = point[1] + aimContext.GetRadius() * 0.75;
 		vector direction = vector.Direction(camera[3], point);
 		vector parent[4];
 		player.GetAnimationComponent().PhysicsGetParentTransform(parent);
 		m_Controller = player.GetCharacterController();
 		vector look = direction.InvMultiply3(parent).VectorToAngles();
 		// Turn partway toward the next seat, then leave the weapon aimed there while looking around.
-		if (!m_fTurnUntil) m_fTurnUntil = now + 300;
-		if (now < m_fTurnUntil)
+		if (!m_fTurnUntil)
 		{
-			float heading = m_Controller.GetInputContext().GetHeadingAngle() * Math.RAD2DEG;
-			float turn = Math.Clamp(Math.MapAngle(look[0] - heading) * 0.5, -65, 65);
-			m_Controller.GetInputContext().SetAimingAngles(Vector(heading + turn, Math.MapAngle(look[1]) * 0.5, 0) * Math.DEG2RAD);
-			return false;
+			m_fTurnUntil = now + 300;
+			STS_Seat riding = STS_VehicleComponent.GetSeatOf(player);
+			float maxTurn = 90;
+			if (riding) maxTurn = riding.m_fAimYawLimit;
+			float seatYaw = m_Controller.GetInputContext().GetHeadingAngle() * Math.RAD2DEG;
+			float targetYaw = Math.MapAngle(look[0] - seatYaw);
+			m_vHeldAim = Vector(seatYaw + Math.Clamp(targetYaw, -maxTurn, maxTurn), Math.MapAngle(look[1]) * 0.5, 0) * Math.DEG2RAD;
 		}
+		m_Controller.GetInputContext().SetAimingAngles(m_vHeldAim);
+		if (now < m_fTurnUntil) return false;
 		input.SetActionValue("Freelook", 1);
 		CharacterInputContext controls = m_Controller.GetInputContext();
 		bool wasLooking = m_Controller.GetFreeLookInput() && controls.CameraIsFreeLook();
@@ -92,14 +105,18 @@ class MS_S105SeatPromptTest
 			m_vLookCorrection[1] = Math.Clamp(m_vLookCorrection[1] + Math.MapAngle(error[1]) * 0.35, -60, 60);
 			m_fCorrectAfter = now + 70;
 		}
-		controls.SetLookAtAngles((Vector(Math.MapAngle(look[0]), Math.MapAngle(look[1]), 0) + m_vLookCorrection) * Math.DEG2RAD);
+		m_vHeldLook = (Vector(Math.MapAngle(look[0]), Math.MapAngle(look[1]), 0) + m_vLookCorrection) * Math.DEG2RAD;
+		controls.SetLookAtAngles(m_vHeldLook);
 
-		if (!wasLooking || !interaction.GetCurrentContext()) return false;
-		BaseUserAction action = target.GetGetInAction();
-		if (player.GetCompartmentAccessComponent().IsInCompartment()) action = target.GetSwitchSeatAction();
+		if (!wasLooking || interaction.GetCurrentContext() != context)
+		{
+			m_fSelectedSince = 0;
+			return false;
+		}
 		BaseUserAction selected = interaction.GetSelectedAction();
 		if (selected != action)
 		{
+			m_fSelectedSince = 0;
 			array<BaseUserAction> actions = {};
 			array<bool> available = {};
 			interaction.GetFilteredActions(actions, available);
@@ -113,6 +130,8 @@ class MS_S105SeatPromptTest
 			return false;
 		}
 		if (!action || !action.CanBePerformed(player)) return false;
+		if (!m_fSelectedSince) m_fSelectedSince = now;
+		if (now - m_fSelectedSince < 150) return false;
 
 		input.SetActionValue("SelectAction", 0);
 		input.SetActionValue("PerformAction", 1);

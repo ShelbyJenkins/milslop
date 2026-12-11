@@ -208,6 +208,7 @@ class STS_Seat
 	{
 		BaseUserAction action = m_TakeAction;
 		BaseCompartmentSlot current = rider.GetCompartmentAccessComponent().GetCompartment();
+		STS_Seat riding = STS_VehicleComponent.GetSeatOf(rider);
 		// Native entry and scripted placement already put this rider in the target compartment.
 		if (m_Compartment && current == m_Compartment && m_Compartment.GetOccupant() == rider)
 			return true;
@@ -221,15 +222,16 @@ class STS_Seat
 			if (m_Compartment.GetOccupant() || m_Compartment.IsGetInLockedFor(rider))
 				return false;
 
-			action = m_Compartment.GetGetInAction();
-			if (current)
+			if (current || riding)
 				action = m_Compartment.GetSwitchSeatAction();
+			if (!action && !current)
+				action = m_Compartment.GetGetInAction();
 		}
 
 		if (!action || action.WasDisabledByServer() || !action.CanBeShown(rider))
 			return false;
 
-		if (current || STS_VehicleComponent.GetSeatOf(rider))
+		if (current || riding)
 			return m_Compartment && action.CanBePerformed(rider);
 
 		return !m_Compartment && CanBoardFromGround(rider, action);

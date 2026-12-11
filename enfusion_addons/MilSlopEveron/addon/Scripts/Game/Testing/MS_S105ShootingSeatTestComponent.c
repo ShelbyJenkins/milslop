@@ -33,6 +33,8 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 	protected ref array<int> m_Transfers = {0, 1, 0, 2, 1, 2};
 	protected BaseCompartmentSlot m_PromptSource;
 	protected BaseCompartmentSlot m_PromptTarget;
+	protected UserActionContext m_PromptContext;
+	protected UserActionContext m_PromptAim;
 	protected int m_iAfterPrompt;
 	protected ref set<string> m_ReportedTransfers = new set<string>();
 	protected ref set<string> m_FailedCases = new set<string>();
@@ -111,6 +113,16 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 			m_PromptTarget = slot;
 			m_iAfterPrompt = nextStage;
 			if (!Check(m_PromptSource && m_PromptSource != slot, "different_seat_requested")) return false;
+			string contextName = name;
+			contextName.ToLower();
+			if (slot.GetType() == ECompartmentType.PILOT) contextName = "driver";
+			BaseActionsManagerComponent manager = BaseActionsManagerComponent.Cast(GetOwner().FindComponent(BaseActionsManagerComponent));
+			m_PromptContext = manager.GetContext(contextName);
+			m_PromptAim = m_PromptContext;
+			// From the front, the rear-right seat prompt is visible around the door side of the backrest.
+			if (m_PromptSource.GetCompartmentName() == "Passenger_r01" && name == "Passenger_r02")
+				m_PromptAim = manager.GetContext("door_r02");
+			if (!Check(m_PromptContext && m_PromptAim && slot.GetSwitchSeatAction(), "interior_switch_prompt_" + name)) return false;
 			m_bDirectTransfer = CargoCompartmentSlot.Cast(slot) != null;
 			if (m_bDirectTransfer) m_TransferWeapon = m_Player.GetWeaponManager().GetCurrentWeapon();
 			m_iStage = SELECT_SEAT_PROMPT;
@@ -280,7 +292,7 @@ class MS_S105ShootingSeatTestComponent : ScriptComponent
 		}
 		if (m_iStage == SELECT_SEAT_PROMPT)
 		{
-			if (!m_SeatPrompt.PressSeatPrompt(m_PromptTarget, m_Player, m_Interaction))
+			if (!m_SeatPrompt.PressSeatPrompt(m_PromptTarget, m_Player, m_Interaction, m_PromptContext, m_PromptTarget.GetSwitchSeatAction(), m_PromptAim))
 			{
 				if (m_fTime >= MS_S105SeatPromptTest.SEARCH_SECONDS && !m_SeatPrompt.IsPressing())
 					ContinueAfterFailedTransfer("prompt_not_activated");
