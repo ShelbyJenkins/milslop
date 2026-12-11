@@ -91,6 +91,33 @@ modded class MS_RaceModeModule
 		return status;
 	}
 
+	protected override bool SetNativeDestination(MS_Racer racer, vector target)
+	{
+		MP_VehicleNavigationComponent navigation = MP_VehicleNavigationComponent.FindNavigation(racer.m_Vehicle);
+		bool direct = navigation && navigation.GetDriver().IsDrivingDirect(racer.m_Group);
+		AIWaypoint prepared = racer.m_NavigationWaypoint;
+		bool started = super.SetNativeDestination(racer, target);
+		if (!started || !direct) return started;
+
+		string points;
+		int count = RaceNavPath(racer.m_Vehicle, points);
+		vector angles = racer.m_Vehicle.GetYawPitchRoll();
+		PrintFormat("RACENAV event=direct_to_native t=%1 racer=%2 fromOrder=%3 keptMove=%4 pathNodes=%5 position=%6 yaw=%7 points=%8",
+			(GetGame().GetWorld().GetWorldTime() - m_fStartedAt) / 1000, m_aRacers.Find(racer), racer.m_iNavigationOrder,
+			prepared && prepared == racer.m_NavigationWaypoint, count, racer.m_Vehicle.GetOrigin(), angles[0], points);
+		return true;
+	}
+
+	protected int RaceNavPath(IEntity vehicle, out string points)
+	{
+		AICarMovementComponent movement = AICarMovementComponent.Cast(vehicle.FindComponent(AICarMovementComponent));
+		array<vector> path = {};
+		if (movement) movement.GetCurrentPath(path);
+		points = "";
+		foreach (vector p : path) points += string.Format("%1,%2;", Math.Round(p[0]), Math.Round(p[2]));
+		return path.Count();
+	}
+
 	protected void RaceNavLog(int index, MS_Racer racer, float now)
 	{
 		if (!racer.m_Vehicle) return;
@@ -98,11 +125,8 @@ modded class MS_RaceModeModule
 		float speed;
 		Physics physics = racer.m_Vehicle.GetPhysics();
 		if (physics) speed = physics.GetVelocity().Length() * 3.6;
-		AICarMovementComponent movement = AICarMovementComponent.Cast(racer.m_Vehicle.FindComponent(AICarMovementComponent));
-		array<vector> path = {};
-		if (movement) movement.GetCurrentPath(path);
-		string points = "";
-		foreach (vector p : path) points += string.Format("%1,%2;", Math.Round(p[0]), Math.Round(p[2]));
+		string points;
+		RaceNavPath(racer.m_Vehicle, points);
 		if (points != m_mRaceNavPaths.Get(index)) PrintFormat("RACENAV event=path racer=%1 order=%2 points=%3", index, racer.m_iNavigationOrder, points);
 		m_mRaceNavPaths.Set(index, points);
 		if (!m_mRaceNavBest.Contains(index) || racer.m_fTrackDistance > m_mRaceNavBest.Get(index) + 5)
@@ -111,6 +135,8 @@ modded class MS_RaceModeModule
 			m_mRaceNavBestAt.Set(index, now);
 		}
 		string where = string.Format("x=%1 z=%2", pos[0], pos[2]);
+		VehicleWheeledSimulation wheels = VehicleWheeledSimulation.Cast(racer.m_Vehicle.FindComponent(VehicleWheeledSimulation));
+		if (wheels) where += " brake=" + wheels.GetBrake().ToString();
 		PrintFormat("RACENAV event=car t=%1 racer=%2 %3 s=%4 off=%5 order=%6 kmh=%7 lines=%8 finished=%9", (now - m_fStartedAt) / 1000, index, where,
 			racer.m_fTrackDistance, m_Track.RaceNavOffset(pos, racer.m_fTrackDistance), racer.m_iNavigationOrder, speed, racer.m_iLinesCrossed, racer.m_fFinishedAt >= 0);
 	}
