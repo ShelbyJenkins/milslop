@@ -18,6 +18,8 @@ class MP_VehicleNavigationDriver
 	static const float TURN_RELEASE_METRES = 20;
 	// The course turns by more than 20 degrees.
 	protected static const float SHARP_TURN_COSINE = 0.94;
+	protected static const float NATIVE_PATH_TIMEOUT_MS = 8000;
+	protected static const float NATIVE_CHECK_SECONDS = 0.2;
 
 	ref MP_VehiclePath m_Path = new MP_VehiclePath();
 	bool m_bFullThrottle;
@@ -70,6 +72,9 @@ class MP_VehicleNavigationDriver
 	protected bool m_bDirectStopAtEnd;
 	protected float m_fDirectSpeedKmh;
 	protected float m_fDirectThrottle;
+	protected float m_fNativeHandoffUntil;
+	protected float m_fNextNativeCheck;
+	protected bool m_bJoiningNativePath;
 	protected static const float DIRECT_UPDATE_SECONDS = 0.1;
 	protected float m_fDirectCountdown;
 	protected float m_fDirectElapsed;
@@ -111,6 +116,87 @@ class MP_VehicleNavigationDriver
 	bool IsWaitingForPilot() { return false; }
 	bool HasArrived() { return m_bArrived; }
 	bool UsesScriptedControls() { return !m_bGroundDriver && ControlsPilot(); }
+
+	bool WaitForNativeDriver(SCR_AIGroup group, float remaining, out bool refresh)
+	{
+		refresh = false;
+		if (!m_Pilot || !IsDrivingDirect(group) || !ControlsPilot() || m_bWater) return false;
+		IEntity car = GetVehicle();
+		Physics physics = car.GetPhysics();
+		if (!physics) return false;
+		float now = car.GetWorld().GetWorldTime();
+		vector forward = car.GetTransformAxis(2);
+		float speed = vector.DotXZ(physics.GetVelocity(), forward);
+		if (speed < 0.6 || remaining <= speed * NATIVE_CHECK_SECONDS || (m_fNativeHandoffUntil > 0 && now >= m_fNativeHandoffUntil)) return false;
+		if (m_fNativeHandoffUntil > 0 && now < m_fNextNativeCheck) return true;
+		AICarMovementComponent move = AICarMovementComponent.Cast(car.FindComponent(AICarMovementComponent));
+		CharacterControllerComponent pilot = CharacterControllerComponent.Cast(m_Pilot.FindComponent(CharacterControllerComponent));
+		if (!move || !pilot) return false;
+		CharacterInputContext input = pilot.GetInputContext();
+		if (!input) return false;
+		bool braking = input.GetVehicleBrake() >= 0.05;
+		array<vector> path = {};
+		if (!m_bJoiningNativePath || !braking) move.GetCurrentPath(path);
+		vector position = car.GetOrigin();
+		if (path.Count() > 1 && !braking && (input.GetVehicleThrottle() > 0.05
+			|| vector.DotXZ(forward, path[1] - position) > 3)) return false;
+		if (!HasHandoffClearance(car, move, speed)) return false;
+		if (m_fNativeHandoffUntil == 0)
+		{
+			m_fNativeHandoffUntil = now + NATIVE_PATH_TIMEOUT_MS;
+			m_fDirectSpeedKmh = Math.Min(m_fDirectSpeedKmh, Math.Min(speed * 3.6, 12));
+			m_fDirectThrottle = -1;
+		}
+		m_fNextNativeCheck = now + 1000 * NATIVE_CHECK_SECONDS;
+
+		// Join the forward segment. The native path can start with a turn back to where planning began.
+		if (!m_bJoiningNativePath && path.Count() > 1)
+		{
+			int i = 1;
+			while (i < path.Count() && vector.DotXZ(forward, path[i] - position) < 3) i++;
+			if (i == path.Count()) return false;
+			array<vector> line = {path[i - 1]};
+			for (int node = i; node < path.Count(); node++) line.Insert(path[node]);
+			if (!m_Path.SetPoints(line).IsEmpty()) return false;
+			m_Path.Join(position);
+			m_bJoiningNativePath = true;
+			refresh = i > 1;
+			if (refresh) m_fNativeHandoffUntil = now + NATIVE_PATH_TIMEOUT_MS;
+		}
+		return true;
+	}
+
+	protected bool HasHandoffClearance(IEntity car, AICarMovementComponent move, float speed)
+	{
+		vector pose[4];
+		car.GetWorldTransform(pose);
+		vector normal;
+		int contacts;
+		for (int wheel = 0; wheel < m_Simulation.WheelCount(); wheel++)
+		{
+			if (!m_Simulation.WheelHasContact(wheel)) continue;
+			normal += m_Simulation.WheelGetContactNormal(wheel);
+			contacts++;
+		}
+		if (contacts < 2) return false;
+		normal.Normalize();
+		// Braking pitches the body into the road. Sweep along the surface under the wheels.
+		vector travel = (pose[2] - normal * vector.Dot(pose[2], normal)).Normalized();
+		TraceOBB sweep = new TraceOBB();
+		car.GetBounds(sweep.Mins, sweep.Maxs);
+		sweep.Mins[1] = Math.Lerp(sweep.Mins[1], sweep.Maxs[1], 0.15);
+		sweep.Start = pose[3] + pose[2] * sweep.Maxs[2];
+		sweep.Mins[2] = 0;
+		sweep.Maxs[2] = 0.1;
+		for (int i = 0; i < 3; i++) sweep.Mat[i] = pose[i];
+		sweep.End = sweep.Start + travel * (Math.Max(4, GetStoppingDistance(speed)) + speed * NATIVE_CHECK_SECONDS);
+		sweep.Flags = TraceFlags.ENTS | TraceFlags.WORLD | TraceFlags.OCEAN;
+		sweep.Exclude = car;
+		sweep.LayerMask = EPhysicsLayerDefs.VehicleSimple;
+		AIPathfindingComponent navmesh = move.GetPathfindingComponent();
+		vector ground;
+		return navmesh && navmesh.GetClosestPositionOnNavmesh(sweep.Start + travel * 5, "1 2 1", ground) && car.GetWorld().TraceMove(sweep, null) >= 1;
+	}
 
 	protected bool ControlsPilot()
 	{
@@ -211,6 +297,8 @@ class MP_VehicleNavigationDriver
 			m_fNextDirectShiftAt = 0;
 		}
 		m_bDirectMove = true;
+		m_fNativeHandoffUntil = 0;
+		m_bJoiningNativePath = false;
 		m_bDirectStopAtEnd = stopAtEnd;
 		m_fDirectSpeedKmh = speedKmh;
 		m_fDirectThrottle = throttle;

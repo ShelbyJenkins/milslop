@@ -188,10 +188,11 @@ At the transition between Native legs, the race moves the driver's active
 waypoint to the next target. Select the marker or track to see **Move target**
 and **Next order**. Leave enough course before and after each marker, and
 keep transition points in increasing course order. Direct requests the next
-Native move on approach and releases control at its marker. The car can brake
-to a stop if the native path arrives late or starts behind it. A final Direct order
-stops at its marker. Place the final Native target beyond the finish so the
-car crosses the line before stopping.
+Native move on approach. If the car reaches the marker before the native driver
+is ready, Direct targets at most 12 km/h while joining the forward path. It
+requests a fresh Move once if the path doubles back. An obstacle ahead, a timeout,
+or the midpoint between transitions returns control to Native. A final Direct order stops at its marker.
+Place the final Native target beyond the finish so the car crosses before stopping.
 
 Use as few markers as the route needs. Add native destinations where testing
 shows the engine choosing the wrong route, or where a Direct leg must begin.
