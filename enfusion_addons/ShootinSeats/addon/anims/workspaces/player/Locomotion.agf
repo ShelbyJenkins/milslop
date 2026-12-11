@@ -38,10 +38,21 @@ AnimSrcGraphFile {
     }
     AnimSrcNodeBlend STS_HeadAim {
      BlendWeight "STS_Pose > 0 && WeaponRaised && !FreeLook"
-     Child0 "STS_Feet"
+     Child0 "STS_ArmedPassenger"
      Child1 "AimSprintPose"
      Optimization "Always eval left"
      SelectMainPath 0
+    }
+    AnimSrcNodeBlend STS_ArmedPassenger {
+     BlendWeight "STS_Pose > 0 && IsAttachment(\"STS_SeatedVehicle\") && !STS_FootPoints && WeaponType != 0 && !ADS && !IsTag(\"TagMelee\") && !IsTag(\"TagChangingWeapon\")"
+     Child0 "STS_Feet"
+     Child1 "STS_PassengerTorso"
+     Optimization "Always eval left"
+     SelectMainPath 0
+    }
+    AnimSrcNodeFilter STS_PassengerTorso {
+     Child "STS_BindSeat"
+     BoneMask "STS_Torso"
     }
     AnimSrcNodeBlend STS_Feet {
      BlendWeight "STS_FootPoints"

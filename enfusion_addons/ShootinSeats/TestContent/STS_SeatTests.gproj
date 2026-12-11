@@ -1,0 +1,13 @@
+GameProject {
+ ID "STS_SeatTests"
+ GUID "B7C42E8DCB2AF663"
+ TITLE "Shootin' Seats tests"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "7692E14D31484DA5"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+ }
+}
