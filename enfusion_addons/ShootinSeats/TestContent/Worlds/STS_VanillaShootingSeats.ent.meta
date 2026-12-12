@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{71CBBC3CD1F58A86}Worlds/STS_VanillaShootingSeats.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

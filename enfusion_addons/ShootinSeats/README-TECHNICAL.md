@@ -108,6 +108,12 @@ compartment owner's passenger graph, animation instance and start node.
 graph evaluates. An add-on that re-points the same base-game Locomotion
 nodes cannot load beside it.
 
+## Manual test
+
+Run `TestContent/tools/Open-World-STS_VanillaShootingSeats.cmd` and press Play
+to spawn beside 16 vehicles. The vans, trucks, open M151A2, open UAZ rear seats
+and UH-1H have trial seats specific to the test lineup.
+
 ## Release checks
 
 Open `Open-World-STS_NeutralSeat.cmd` and press Play without Catalina.

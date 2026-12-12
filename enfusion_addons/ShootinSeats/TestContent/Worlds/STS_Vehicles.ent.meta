@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{7C91EC5CF563F1F0}Worlds/STS_Vehicles.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

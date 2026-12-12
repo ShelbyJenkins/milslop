@@ -29,3 +29,6 @@ ScriptedChatEntity MS_VanillaSeatsChat : "{F69BC912AC8236F9}Prefabs/MP/ScriptedC
 GenericEntity MS_VanillaSeatsSpawn : "{C8629B0F1CF34822}Prefabs/Spawning/CBM_SpawnArea.et" {
  coords 128 1.2 10
 }
+Vehicle S105_LightBlue : "{F15C1C00BDE5EA70}Prefabs/Testing/MS_StockS105SeatTest.et" {
+ coords 118 1.5 24
+}
