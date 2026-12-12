@@ -149,13 +149,16 @@ class STS_VehicleComponent : ScriptGameComponent
 		if (!data || !data.m_aVehicleProfiles || !owner.GetPrefabData())
 			return;
 
-		BaseContainer prefab = owner.GetPrefabData().GetPrefab();
-		while (prefab)
+		for (BaseContainer prefab = owner.GetPrefabData().GetPrefab(); prefab; prefab = prefab.GetAncestor())
 		{
-			string guid = SCR_ResourceNameUtils.GetPrefabGUID(prefab.GetResourceName());
+			ResourceName name = prefab.GetResourceName();
+			if (!name.IsExternal())
+				continue;
+
+			string guid = SCR_ResourceNameUtils.GetPrefabGUID(name);
 			foreach (int i, STS_VehicleSeatProfile profile : data.m_aVehicleProfiles)
 			{
-				if (!profile || guid.IsEmpty() || guid.Compare(profile.m_sPrefabGUID, false) != 0 || !profile.m_aSeats)
+				if (!profile || guid.Compare(profile.m_sPrefabGUID, false) != 0 || !profile.m_aSeats)
 					continue;
 
 				// Bind mutates the seat, so each vehicle needs its own instance.
@@ -171,7 +174,6 @@ class STS_VehicleComponent : ScriptGameComponent
 				}
 				return;
 			}
-			prefab = prefab.GetAncestor();
 		}
 	}
 

@@ -64,7 +64,7 @@ fresh checkout, open and close the world once with
 ## S105 Sirocco
 
 The Sirocco is a lifted gravel tune with scaled UAZ469 wheels.
-Edit suspension on each axle in `SPR_S105Sirocco.et`. The boost prefab adds
+Edit suspension on each axle in `LBR_S105Sirocco.et`. The boost prefab adds
 rear-wheel push, nose-up pitch and a drivetrain slip limit. Game Master lists
 a randomized prefab for each version.
 

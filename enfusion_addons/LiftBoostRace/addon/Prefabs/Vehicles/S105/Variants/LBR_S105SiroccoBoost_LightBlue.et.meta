@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{94AEE2AB40768878}Prefabs/Vehicles/S105/Variants/LBR_S105SiroccoBoost_LightBlue.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}
