@@ -169,13 +169,13 @@ class MS_SeatWindowMeleeTest
 		return true;
 	}
 
-	protected bool CanStrikePoint(vector point, float yaw)
+	protected bool CanStrikePoint(vector point, float yaw, vector camera[4])
 	{
 		float range = SCR_MeleeWeaponProperties.Cast(m_Weapon.FindComponent(SCR_MeleeWeaponProperties)).GetWeaponRange();
 		TraceParam trace = new TraceParam();
-		trace.Start = m_Rider.EyePosition();
-		if (Math.AbsFloat(yaw) > m_Seat.m_fAimYawLimit || vector.Distance(trace.Start, point) > range) return false;
-		trace.End = trace.Start + vector.Direction(trace.Start, point).Normalized() * range;
+		if (Math.AbsFloat(yaw) > m_Seat.m_fAimYawLimit || vector.Distance(m_Rider.EyePosition(), point) > range) return false;
+		trace.Start = camera[3];
+		trace.End = trace.Start + camera[2] * range;
 		trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
 		trace.LayerMask = EPhysicsLayerDefs.Projectile;
 		trace.Exclude = m_Rider;
@@ -293,13 +293,15 @@ class MS_SeatWindowMeleeTest
 				input.SetRaiseWeapon(true);
 				return false;
 			}
-			vector aim = vector.Direction(m_Rider.EyePosition(), point).InvMultiply3(parent).VectorToAngles();
+			vector camera[4];
+			car.GetWorld().GetCurrentCamera(camera);
+			vector aim = vector.Direction(camera[3], point).InvMultiply3(parent).VectorToAngles();
 			float yaw = Math.MapAngle(aim[0] - heading);
 			aim[0] = heading + Math.Clamp(yaw, -m_Seat.m_fAimYawLimit, m_Seat.m_fAimYawLimit);
 			input.SetAimingAngles(Vector(Math.MapAngle(aim[0]), Math.MapAngle(aim[1]), 0) * Math.DEG2RAD);
-			input.SetRaiseWeapon(true);
+			input.SetRaiseWeapon(vehicle != "S105_LightBlue" || m_bSecondary);
 			if (!m_fNextSwing) m_fNextSwing = now + 1100;
-			if (m_bSecondary && !m_iPresses && now >= m_fNextSwing && !CanStrikePoint(point, yaw))
+			if (m_bSecondary && !m_iPresses && now >= m_fNextSwing && !CanStrikePoint(point, yaw, camera))
 			{
 				if (now - m_fSeated > 5500) return Fail(vehicle, string.Format("quarter pane not in sight and reach from eye=%1 target=%2 yaw=%3", m_Rider.EyePosition(), point, yaw));
 				return false;

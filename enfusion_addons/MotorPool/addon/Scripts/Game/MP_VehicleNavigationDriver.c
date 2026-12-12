@@ -14,7 +14,7 @@ enum MP_EDirectRecovery
 class MP_VehicleNavigationDriver
 {
 	IEntity m_Owner;
-	// Native AI completes a waypoint 15 m early, so one held at a turn moves on just before then.
+	// Move an intermediate waypoint before native AI enters its 15 m completion radius.
 	static const float TURN_RELEASE_METRES = 20;
 	// The course turns by more than 20 degrees.
 	protected static const float SHARP_TURN_COSINE = 0.94;
@@ -38,7 +38,9 @@ class MP_VehicleNavigationDriver
 	protected BuoyancyComponent m_Buoyancy;
 	protected IEntity m_Pilot;
 	protected SCR_AIGroup m_Group;
-	protected ref array<AIWaypoint> m_aWaypoints = {};
+	protected AIWaypoint m_Waypoint;
+	protected bool m_bWaypointCompleted;
+	protected bool m_bWaypointRemoved;
 	protected bool m_bDriving;
 	protected bool m_bUncrewed;
 	protected bool m_bStarted;
@@ -258,6 +260,11 @@ class MP_VehicleNavigationDriver
 				&& m_Path.m_fProgress >= m_Path.m_aDistances[m_iCourseReturnGround];
 		m_bStarted = false;
 		m_bGroundDriver = UsesGroundDriver();
+		if (m_Group && !m_bDirectMove)
+		{
+			m_Group.GetOnWaypointCompleted().Insert(OnWaypointCompleted);
+			m_Group.GetOnWaypointRemoved().Insert(OnWaypointRemoved);
+		}
 		if (m_bGroundDriver && !PrepareGroundDriver(GetNativeEnd()))
 		{
 			Stop();
@@ -284,6 +291,7 @@ class MP_VehicleNavigationDriver
 	// replaces the current one without stopping.
 	bool StartCourse(IEntity pilot, SCR_AIGroup group, notnull array<vector> points)
 	{
+		if (SCR_Global.IsEditMode() || Replication.IsClient() || !GetVehicle()) return false;
 		if (points.Count() < 2)
 		{
 			Print("MotorPool navigation: a supplied course needs two points", LogLevel.ERROR);
@@ -406,16 +414,13 @@ class MP_VehicleNavigationDriver
 		return m_Path.m_aDistances[m_iCourseLastGround];
 	}
 
-	// Where native AI's waypoint belongs: Waypoint Lead ahead of the vehicle along the course, up to
-	// the end of its land, and held at a sharp turn until the vehicle is within TURN_RELEASE_METRES.
 	protected float GetWaypointDistance(float progress)
 	{
 		float target = Math.Min(progress + m_fWaypointLead, m_fNativeEnd);
-		for (int point = 1; point < m_Path.m_aPoints.Count() - 1; point++)
+		for (int point = m_Path.SegmentAt(progress + TURN_RELEASE_METRES) + 1; point < m_Path.m_aPoints.Count() - 1; point++)
 		{
 			float distance = m_Path.m_aDistances[point];
 			if (distance >= target) break;
-			if (distance <= progress + TURN_RELEASE_METRES) continue;
 			vector incoming = m_Path.m_aPoints[point] - m_Path.m_aPoints[point - 1];
 			vector outgoing = m_Path.m_aPoints[point + 1] - m_Path.m_aPoints[point];
 			incoming[1] = 0;
@@ -436,26 +441,33 @@ class MP_VehicleNavigationDriver
 		return m_Path.m_aPoints[last] + direction * (distance - m_Path.GetLength());
 	}
 
-	// Native AI follows its waypoint as it moves, but brakes to a stop for a new one as it does for
-	// each waypoint it reaches. A new waypoint replaces one only when the group no longer has it.
 	protected bool PlaceWaypoint(float distance)
 	{
 		vector point = GetCoursePoint(distance);
 		point[1] = GetVehicle().GetWorld().GetSurfaceY(point[0], point[2]);
-		m_fWaypointDistance = distance;
-		AIWaypoint current;
-		if (!m_aWaypoints.IsEmpty()) current = m_aWaypoints[0];
-		if (current && m_Group && m_Group.GetCurrentWaypoint() == current)
+		bool following = MP_VehicleAI.RetargetWaypoint(m_Group, m_Waypoint, point);
+		if (!following)
 		{
-			current.SetOrigin(point);
-			return true;
+			SCR_AIWaypoint next = MP_VehicleAI.CreateWaypoint(GetVehicle().GetWorld(), point);
+			if (!next) return false;
+			MP_VehicleAI.DeleteWaypoint(m_Group, m_Waypoint);
+			m_Waypoint = next;
 		}
-		ClearWaypoints();
-		SCR_AIWaypoint waypoint = MP_VehicleAI.CreateWaypoint(GetVehicle().GetWorld(), point);
-		if (!waypoint) return false;
-		m_aWaypoints.Insert(waypoint);
-		if (m_bGroundDriver && m_bStarted) m_Group.AddWaypointToGroup(waypoint);
+		m_fWaypointDistance = distance;
+		m_bWaypointCompleted = false;
+		m_bWaypointRemoved = false;
+		if (!following && m_bGroundDriver && m_bStarted) m_Group.AddWaypointToGroup(m_Waypoint);
 		return true;
+	}
+
+	protected void OnWaypointCompleted(AIWaypoint waypoint)
+	{
+		if (waypoint == m_Waypoint) m_bWaypointCompleted = true;
+	}
+
+	protected void OnWaypointRemoved(AIWaypoint waypoint)
+	{
+		if (waypoint == m_Waypoint) m_bWaypointRemoved = true;
 	}
 
 	protected void ReturnToGroundDriver()
@@ -470,7 +482,7 @@ class MP_VehicleNavigationDriver
 		m_Controller.LockPilotControls(false);
 		m_bLockedControls = false;
 		m_bGroundDriver = true;
-		MP_VehicleAI.FollowWaypoints(m_Pilot, m_Group, m_aWaypoints);
+		MP_VehicleAI.FollowWaypoints(m_Pilot, m_Group, {m_Waypoint});
 	}
 
 	// Takes a new supplied course while driving: native AI's waypoint moves onto it on land, and
@@ -482,10 +494,11 @@ class MP_VehicleNavigationDriver
 			Stop();
 			return false;
 		}
+		m_bArrived = false;
 		if (!UsesGroundDriver())
 		{
 			if (m_bGroundDriver && m_bStarted) TakeScriptedControl();
-			else ClearWaypoints();
+			else MP_VehicleAI.DeleteWaypoint(m_Group, m_Waypoint);
 			m_bGroundDriver = false;
 			return true;
 		}
@@ -509,25 +522,14 @@ class MP_VehicleNavigationDriver
 			m_bLockedControls = false;
 		}
 		m_bGroundDriver = true;
-		if (m_bStarted) MP_VehicleAI.FollowWaypoints(m_Pilot, m_Group, m_aWaypoints);
+		if (m_bStarted) MP_VehicleAI.FollowWaypoints(m_Pilot, m_Group, {m_Waypoint});
 		return true;
-	}
-
-	protected void ClearWaypoints()
-	{
-		foreach (AIWaypoint waypoint : m_aWaypoints)
-		{
-			if (!waypoint) continue;
-			if (m_Group) m_Group.RemoveWaypoint(waypoint);
-			SCR_EntityHelper.DeleteEntityAndChildren(waypoint);
-		}
-		m_aWaypoints.Clear();
 	}
 
 	protected void TakeScriptedControl()
 	{
 		MP_VehicleAI.PauseDriver(m_Pilot, m_Group);
-		ClearWaypoints();
+		MP_VehicleAI.DeleteWaypoint(m_Group, m_Waypoint);
 		m_bGroundDriver = false;
 		m_Controller.LockPilotControls(true);
 		m_bLockedControls = true;
@@ -551,22 +553,23 @@ class MP_VehicleNavigationDriver
 	{
 		if (!m_bDriving) return;
 		m_bDriving = false;
+		if (m_Group && !m_bDirectMove)
+		{
+			m_Group.GetOnWaypointCompleted().Remove(OnWaypointCompleted);
+			m_Group.GetOnWaypointRemoved().Remove(OnWaypointRemoved);
+		}
 		m_aCourse = null;
 		m_bDirectMove = false;
 		m_bNativeToEnd = false;
 		if (pauseDriver) MP_VehicleAI.PauseDriver(m_Pilot, m_Group);
-		ClearWaypoints();
+		MP_VehicleAI.DeleteWaypoint(m_Group, m_Waypoint);
 		if (m_bLockedControls && m_Controller) m_Controller.LockPilotControls(false);
 		m_bLockedControls = false;
-		PilotCompartmentSlot seat;
-		if (m_Controller)
+		if (m_Controller && (pauseDriver || !m_bGroundDriver))
 		{
 			m_Controller.SetPersistentHandBrake(false);
-			seat = m_Controller.GetPilotCompartmentSlot();
-		}
-		if (m_Controller && (!seat || !MP_VehicleCrew.IsPlayer(seat.GetOccupant())))
-		{
-			ReleaseInput();
+			PilotCompartmentSlot seat = m_Controller.GetPilotCompartmentSlot();
+			if (!seat || !MP_VehicleCrew.IsPlayer(seat.GetOccupant())) ReleaseInput();
 		}
 		m_Pilot = null;
 		m_Group = null;
@@ -626,6 +629,11 @@ class MP_VehicleNavigationDriver
 			Stop();
 			return;
 		}
+		if (m_bGroundDriver && (!m_Group || (!m_bWaypointCompleted && (m_bWaypointRemoved || !m_Waypoint))))
+		{
+			Stop(pauseDriver: false);
+			return;
+		}
 		if (m_Controls)
 		{
 			if (!m_bStarted) { TakeScriptedControl(); m_bStarted = true; }
@@ -647,7 +655,7 @@ class MP_VehicleNavigationDriver
 			m_bStarted = true;
 			m_Controller.SetPersistentHandBrake(false);
 			if (m_bGroundDriver)
-				MP_VehicleAI.FollowWaypoints(m_Pilot, m_Group, m_aWaypoints);
+				MP_VehicleAI.FollowWaypoints(m_Pilot, m_Group, {m_Waypoint});
 			else TakeScriptedControl();
 		}
 		if (m_bDirectMove)
@@ -690,22 +698,30 @@ class MP_VehicleNavigationDriver
 		if (m_bDirectMove && !Recover(timeSlice)) return;
 		if (m_bGroundDriver)
 		{
-			float waypointDistance = GetWaypointDistance(m_Path.m_fProgress);
-			if (waypointDistance - m_fWaypointDistance >= m_fWaypointSpacing
-				|| (waypointDistance > m_fWaypointDistance && waypointDistance >= m_fNativeEnd))
-				PlaceWaypoint(waypointDistance);
-			// Native AI drives to the end, which comes with its last waypoint.
+			if (!m_bWaypointCompleted && m_Group.GetCurrentWaypoint() != m_Waypoint) return;
+			bool endReached = m_bWaypointCompleted && m_fWaypointDistance == m_fNativeEnd;
+			if (m_fWaypointDistance < m_fNativeEnd)
+			{
+				float progress = m_Path.m_fProgress;
+				if (m_bWaypointCompleted) progress = Math.Max(progress, m_fWaypointDistance);
+				float next = GetWaypointDistance(progress);
+				if (next > m_fWaypointDistance && (next - m_fWaypointDistance >= m_fWaypointSpacing
+					|| next >= m_fNativeEnd || m_fWaypointDistance - progress <= TURN_RELEASE_METRES))
+				{
+					if (!PlaceWaypoint(next)) { Stop(); return; }
+				}
+			}
 			if (m_bNativeToEnd)
 			{
-				if (!m_Group.GetCurrentWaypoint() && vector.DistanceXZ(velocity, vector.Zero) < 0.6)
+				if (endReached && vector.DistanceXZ(velocity, vector.Zero) < 0.6)
 				{
 					m_Path.m_bEnded = true;
 					m_bArrived = m_bStopAtEnd && !m_Path.m_bClosed;
 				}
 				return;
 			}
-			if (m_Path.m_fProgress < m_Path.m_aDistances[m_iCourseLastGround] - m_fHandoverDistance
-				|| vector.DistanceXZ(pose[3], m_Path.m_aPoints[m_iCourseLastGround]) > m_fHandoverDistance)
+			if (!endReached && (m_Path.m_fProgress < m_fNativeEnd - m_fHandoverDistance
+				|| vector.DistanceXZ(pose[3], m_Path.m_aPoints[m_iCourseLastGround]) > m_fHandoverDistance))
 				return;
 			TakeScriptedControl();
 		}

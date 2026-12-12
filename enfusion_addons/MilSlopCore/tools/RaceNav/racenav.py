@@ -250,7 +250,7 @@ def fields(line):
 
 def cmd_summary(run):
     lines = run_lines(run)
-    cars, paths, events, near = {}, {}, [], []
+    cars, paths, handoffs, events, near = {}, {}, {}, [], []
     last_t = 0.0
     for line in lines:
         if "RACENAV event=car " in line:
@@ -260,6 +260,8 @@ def cmd_summary(run):
         elif "RACENAV event=path " in line:
             f = fields(line)
             paths[f["racer"]] = (f["order"], f["points"])
+        elif "RACENAV event=direct_to_native " in line:
+            handoffs[fields(line)["racer"]] = line.split("event=direct_to_native ", 1)[1]
         elif "RACENAV event=near " in line:
             f = fields(line)
             if "RV_RuntimeBoundary" in f["prefab"]:
@@ -297,6 +299,8 @@ def cmd_summary(run):
         print("  marker changes:", "; ".join(changes) or "none")
         if racer in paths:
             print(f"  last engine path (heading for marker {int(paths[racer][0]) + 1}): {paths[racer][1][:300]}")
+        if racer in handoffs:
+            print(f"  last Direct-to-Native handoff: {handoffs[racer]}")
     print("events:")
     print("\n".join(events[:40]))
     if near:

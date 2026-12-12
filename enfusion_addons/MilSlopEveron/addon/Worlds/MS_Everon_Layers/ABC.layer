@@ -728,6 +728,7 @@ MS_ArenaEntityClosed ABC {
     }
    }
    m_sMatchupId "abc"
+   m_rStartMessageLayout "{0D4C6D5B575CAACF}UI/layouts/StartMessages/MS_Start_ABC.layout"
    m_sLoadingScreenLocation "Adelaide. Bismarck. Chase!"
    m_eActivation ENABLED
    m_iWarmupAreaId 1
@@ -854,6 +855,7 @@ MS_ArenaEntityClosed ABC {
           }
          }
          m_sSpawnVehicleName "ABC_USShip"
+         m_iPriority 10
          m_bExclusive 1
         }
         ABC_US_HangarDeck {
@@ -950,6 +952,7 @@ MS_ArenaEntityClosed ABC {
           }
          }
          m_sSpawnVehicleName "ABC_USSRShip"
+         m_iPriority 10
          m_bExclusive 1
         }
         ABC_USSR_HangarDeck {

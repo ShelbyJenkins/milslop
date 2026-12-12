@@ -184,13 +184,13 @@ still uses the vehicle's MotorPool **Look Ahead** and **Turn Radius** settings.
 
 For a native marker at distance B, **Overlap** creates a fixed move target at
 B + overlap and a transition at B - overlap, both sampled along the course.
-At the transition, the next marker's order replaces the current one before
-native AI reaches its destination. Select the marker or track to see **Move
-target** and **Next order**. Leave enough course before and after each marker,
-and keep transition points in increasing course order. Direct keeps control up
-to its marker while the driver plans the next Native move. A final Direct order
-stops at its marker. Place the final Native target beyond the finish so the
-car crosses the line before stopping.
+At the transition between Native legs, the race moves the driver's active
+waypoint to the next target. Select the marker or track to see **Move target**
+and **Next order**. Leave enough course before and after each marker, and
+keep transition points in increasing course order. Direct requests the next
+Native move on approach and releases the controls at its marker. The native
+driver may stop or reverse at a handoff. A final Direct order stops at its
+marker. Place the final Native target beyond the finish.
 
 Use as few markers as the route needs. Add native destinations where testing
 shows the engine choosing the wrong route, or where a Direct leg must begin.
@@ -216,9 +216,10 @@ a course or wall change instead.
 on a copy of the world, on a dedicated server on a hidden desktop. It enables only the
 matchup, sets its bot count, ticks Test Start in the copy, and stops when a car
 stops progressing, every racer finishes or the race ends.
-[`racenav.py`](../../../tools/RaceNav/racenav.py) `summary` reads the run:
-where the car stopped, the marker it was heading for and what it hit. Its other
-commands edit the layer's markers and map the obstacles along the course.
+The [`racenav.py`](../../../tools/RaceNav/racenav.py) summary shows where a car
+stopped, its order and nearby obstacles. Each `direct_to_native` event records
+waypoint reuse, the car's pose and the native path at release. Wheeled vehicle
+samples include brake input (1 is full). The tool also edits markers and maps obstacles.
 
 Native driving uses the engine's navigation mesh. Place markers where its route
 departs from the course. Direct follows the authored track from the car's current

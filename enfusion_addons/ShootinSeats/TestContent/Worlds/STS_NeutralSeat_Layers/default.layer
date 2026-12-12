@@ -1,0 +1,54 @@
+SCR_BaseGameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  SCR_RespawnSystemComponent "{56B2B4793051E7C9}" {
+   m_SpawnLogic SCR_SpawnLogic "{5D36888CC966608A}" {
+   }
+   m_bEnableRespawn 0
+   m_sLoadingLayout ""
+  }
+ }
+ m_bAutoPlayerRespawn 0
+}
+SCR_AIWorld : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" {
+}
+RadioManagerEntity {
+}
+SCR_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_Faction "{56B2B46E999BF3BF}" : "{5EB46557DF2AA24F}Configs/Factions/US.conf" {
+  }
+ }
+}
+SCR_LoadoutManager {
+}
+ScriptedChatEntity : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" {
+}
+SCR_ChimeraCharacter STS_TestPassenger : "{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et" {
+ components {
+  STS_NeutralSeatTestComponent "{6A51DA59AAF09D49}" {
+  }
+ }
+ coords 128 1 28
+}
+Vehicle Covered : "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et" {
+ coords 128 1 35
+}
+Vehicle Covered_Stock : "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 138 1 35
+}
+Vehicle Open : "{16A674FE31B0921C}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered.et" {
+ coords 128 1 45
+}
+Vehicle Open_Stock : "{16A674FE31B0921C}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 138 1 45
+}

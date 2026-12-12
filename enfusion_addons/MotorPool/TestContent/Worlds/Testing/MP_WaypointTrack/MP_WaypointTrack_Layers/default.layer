@@ -1,0 +1,102 @@
+SCR_AIWorld : "{70CCCF16487C927F}Prefabs/AI/SCR_AIWorld_Eden.et" {
+ components {
+  NavmeshWorldComponent "{5584F30E67F617AD}" {
+   NavmeshSettings NavmeshWorld "{50FC63BEBE3973C5}" {
+    NavmeshFilesConfig BaseNavmeshFilesConfig "{60B8A297F9E52831}" {
+     NavmeshFile "{AD5F99CD7C59D5E0}worlds/GameMaster/Navmeshes/GM_Eden.nmn"
+    }
+   }
+  }
+  NavmeshWorldComponent "{5584F30EEFEE1223}" {
+   NavmeshSettings ChimeraNavmeshWorld "{50FC63BEBE3973C5}" {
+    NavmeshFilesConfig BaseNavmeshFilesConfig "{60B8A297F3B4EE8A}" {
+     NavmeshFile "{C35ECF3276824654}worlds/GameMaster/Navmeshes/GM_Eden_vehicles.nmn"
+    }
+   }
+  }
+ }
+}
+SCR_BaseGameMode "6B1684D278C51F22" : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  MP_RaceCameraComponent "{BA04ED8987B66170}" {
+   m_sVehicle "MP_TestCar"
+  }
+  SCR_PerceivedFactionManagerComponent "{61AA7E6E0C6A76F9}" {
+   m_sAIFallbackFaction "FFA"
+  }
+ }
+}
+SCR_FactionManager "6B1684D278C5074E" : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{1E8B65A84E85E576}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+   m_sGroupFlagsImageSet "{68D2847B0077E872}UI/Textures/DeployMenu/Loadout-BG/Loadout_BG_Custom.imageset"
+  }
+  SCR_Faction "{5235282C96C37BB2}" : "{5EB46557DF2AA24F}Configs/Factions/US.conf" {
+  }
+ }
+}
+ScriptedChatEntity : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" {
+}
+PolylineShapeEntity MP_WaypointTrack {
+ coords 4772 28 11060
+ Points {
+  ShapePoint "{31931CEC55F59D30}" {
+   Position 0 0 0
+  }
+  ShapePoint "{0E70CB377AECEC1E}" {
+   Position 0 0 110
+  }
+  ShapePoint "{9F4ACB56CC53BFD2}" {
+   Position 10 0 210
+  }
+  ShapePoint "{E01947AF7CD0875E}" {
+   Position 0 0 320
+  }
+ }
+ IsClosed 0
+}
+$grp GenericEntity : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
+ {
+  coords 4766 27.844 11130
+ }
+ {
+  coords 4778 27.844 11130
+ }
+ {
+  coords 4772 27.844 11230
+ }
+ {
+  coords 4784 27.844 11230
+ }
+ {
+  coords 4766 28.156 11380
+ }
+ {
+  coords 4778 28.156 11380
+ }
+}
+SCR_SpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 4742 28 11060
+}
+Vehicle MP_TestCar : "{86D830868F026D54}Prefabs/Vehicles/Wheeled/M151A2/M151A2_MERDC.et" {
+ components {
+  RplComponent "{517AACDFA78F5EE7}" {
+   "Rpl State Override" None
+  }
+  MP_WaypointTrackPilot "{B38294A1D455686D}" {
+   m_bStartOnSpawn 1
+   m_rPilotPrefab "{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et"
+   m_fProgressTimeout 20
+  }
+  ChimeraAIVehicleControlComponent "{61C2E46781A66E82}" {
+   components {
+    AICarMovementComponent "{61C2E46796C28D80}" {
+     CruiseVehicleSpeedKmh 25
+    }
+   }
+  }
+ }
+ coords 4772 28 11060
+}
+SCR_LoadoutManager : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+}

@@ -996,6 +996,7 @@ MS_ArenaEntityClosed Vanilla {
    {
     coords 0 0 0
     m_sMatchupId "vanilla-ttdm"
+    m_rStartMessageLayout "{ADB1354DE6C3F4F3}UI/layouts/StartMessages/MS_Start_Vanilla.layout"
     m_sLoadingScreenLocation "Vanilla TDM"
     m_eActivation ENABLED
     m_iRotationOrder 0
@@ -1250,6 +1251,7 @@ MS_ArenaEntityClosed Vanilla {
    Vanilla_Fort_KOTH {
     coords 0 0 0
     m_sMatchupId "vanilla-fort-koth"
+    m_rStartMessageLayout "{ADB1354DE6C3F4F3}UI/layouts/StartMessages/MS_Start_Vanilla.layout"
     m_sLoadingScreenLocation "Vanilla KoTH"
     m_eActivation ENABLED
     m_iRotationOrder 1

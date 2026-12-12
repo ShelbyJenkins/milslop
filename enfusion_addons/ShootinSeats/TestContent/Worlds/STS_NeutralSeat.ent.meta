@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{B03B436D9CE2D5BA}Worlds/STS_NeutralSeat.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+ }
+}

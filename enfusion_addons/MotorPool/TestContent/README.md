@@ -1,5 +1,10 @@
 # MotorPool test content
 
+- [Waypoint track](Worlds/Testing/MP_WaypointTrack/MP_WaypointTrack.ent) moves the jeep's active waypoint at two cone gates.
+  Enable **Replace Waypoint** on **MP_TestCar** to compare fresh orders. `MP_WAYPOINT_TRACK` reports entry
+  speed, minimum speed and peak brake (1 is full), sampled every 250 ms until the next handoff or 40 m from the finish.
+  A moving jeep that drops below 1 km/h while reusing its waypoint logs a warning. A host capped at 10 FPS
+  reproduced this at the second gate. The jeep brakes intentionally at the finish.
 - [Vehicle pad spawning](Worlds/Testing/MP_PadVehicleSpawn/README.md): crewed
   M998s and an M151A2 with the optional color component, a mission and the shared
   pad harness.

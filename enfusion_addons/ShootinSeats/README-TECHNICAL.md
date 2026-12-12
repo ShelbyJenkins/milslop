@@ -37,8 +37,9 @@ window. For a window on a removable door or roof, **Window Slot** takes a
 slash-separated path from the vehicle, such as `Canvas/Window_RF`.
 
 With the seat fields left empty, the rider uses the compartment's passenger
-point and seated animation, with a 120 degree aim limit. The vehicle poses
-the hips and legs while the upper body aims. A seat without a passenger
+point and seated animation, with a 120 degree aim limit. With a rifle in
+hand, the centered view follows the passenger's seated torso and head while
+the weapon animation controls the arms. A seat without a passenger
 animation uses its configured pose, which defaults to the S105 codriver.
 
 AI stays in the compartment. While a seat has a rider its compartment is
@@ -98,6 +99,15 @@ graph evaluates. An add-on that re-points the same base-game Locomotion
 nodes cannot load beside it.
 
 ## Release checks
+
+Open `Open-World-STS_NeutralSeat.cmd` and press Play. The test compares the
+open UAZ front passenger and all three covered UAZ shooting seats with their
+stock counterparts. Both rear benches use the same stock idle clip in this
+test world because the UAZ normally picks one at random. With the rifle in
+hand, it compares the hips, legs, torso lean and centered first-person camera.
+Holstering the rifle also checks the chest, head and hands. The console
+reports each difference under `STS_NEUTRAL`. Negative forward lean and
+negative camera Z mean farther back than stock.
 
 Host a vehicle with a compartment seat and one with a take-seat action, with
 a second client. On both peers: board from the ground, from a compartment and

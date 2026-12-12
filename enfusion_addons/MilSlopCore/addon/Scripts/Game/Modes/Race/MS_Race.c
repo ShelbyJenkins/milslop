@@ -2294,15 +2294,12 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 	{
 		MP_VehicleNavigationComponent navigation = MP_VehicleNavigationComponent.FindNavigation(racer.m_Vehicle);
 		if (!navigation) { NavigationFailed(racer, "race vehicle navigation unavailable"); return false; }
-		bool following = racer.m_NavigationWaypoint && racer.m_Group.IsAIActivated() && racer.m_Group.GetCurrentWaypoint() == racer.m_NavigationWaypoint;
+		bool newDestination = racer.m_NavigationWaypoint && racer.m_NavigationWaypoint.GetOrigin() != target;
+		bool following = racer.m_Group && racer.m_Group.IsAIActivated() && MP_VehicleAI.RetargetWaypoint(racer.m_Group, racer.m_NavigationWaypoint, target);
 		navigation.Stop(pauseDriver: !following);
 		if (following)
 		{
-			if (racer.m_NavigationWaypoint.GetOrigin() != target)
-			{
-				racer.m_NavigationWaypoint.SetOrigin(target);
-				racer.UpdateNativeRetries(true);
-			}
+			if (newDestination) racer.UpdateNativeRetries(true);
 			return true;
 		}
 		ClearNavigationWaypoints(racer);

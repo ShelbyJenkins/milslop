@@ -12,6 +12,23 @@ AnimSrcGraph {
    }
   }
   BoneMasks {
+   AnimSrcGCTBoneMask STS_Torso {
+    Bones {
+     "Spine1"
+     "Spine2"
+     "Spine3"
+     "Spine4"
+     "Spine5"
+     "Stomach1"
+     "Stomach2"
+     "Stomach3"
+     "Neck1"
+     "Neck2"
+     "Neck3"
+     "Head"
+     "Camera"
+    }
+   }
    AnimSrcGCTBoneMask STS_LowerBody {
     Bones {
      "Root"
