@@ -3,7 +3,7 @@ modded class SCR_PlayerController
 	protected bool m_bLBR_BoostDown;
 	protected bool m_bLBR_BoostHintShown;
 	protected int m_iLBR_BoostDirection;
-	protected bool m_bLBR_ManualGears;
+	protected EVehicleDrivingAssistanceMode m_eLBR_Assistance;
 	protected LBR_BoostComponent m_LBR_Boost;
 	protected IEntity m_LBR_BoostDriver;
 
@@ -54,7 +54,7 @@ modded class SCR_PlayerController
 		InputManager input = GetGame().GetInputManager();
 		bool down = inDrivingView && input.GetActionValue("LBR_Boost") > 0;
 		if (down && !m_bLBR_BoostDown)
-			m_bLBR_ManualGears = LBR_BoostComponent.GetConfiguredDrivingAssistance() == EVehicleDrivingAssistanceMode.NONE;
+			m_eLBR_Assistance = LBR_BoostComponent.GetConfiguredDrivingAssistance();
 		int direction;
 		if (down)
 		{
@@ -71,9 +71,9 @@ modded class SCR_PlayerController
 	{
 		m_bLBR_BoostDown = down;
 		m_iLBR_BoostDirection = direction;
-		boost.SetHeld(m_LBR_BoostDriver, down, direction, m_bLBR_ManualGears);
+		boost.SetHeld(m_LBR_BoostDriver, down, direction, m_eLBR_Assistance);
 		if (Replication.IsClient())
-			Rpc(LBR_RpcSetBoost, Replication.FindItemId(boost), down, direction, m_bLBR_ManualGears);
+			Rpc(LBR_RpcSetBoost, Replication.FindItemId(boost), down, direction, m_eLBR_Assistance);
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
@@ -84,11 +84,11 @@ modded class SCR_PlayerController
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
-	protected void LBR_RpcSetBoost(RplId target, bool down, int direction, bool manualGears)
+	protected void LBR_RpcSetBoost(RplId target, bool down, int direction, EVehicleDrivingAssistanceMode assistance)
 	{
 		IEntity driver = GetControlledEntity();
 		LBR_BoostComponent boost = LBR_BoostComponent.FindForDriver(driver);
 		if (boost && Replication.FindItemId(boost) == target)
-			boost.SetHeld(driver, down, direction, manualGears);
+			boost.SetHeld(driver, down, direction, assistance);
 	}
 }

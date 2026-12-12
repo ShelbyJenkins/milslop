@@ -68,7 +68,7 @@ class LBR_BoostComponent : ScriptComponent
 	protected SCR_PlayerController m_LocalPlayer;
 	protected bool m_bHeld;
 	protected int m_iDriveDirection;
-	protected bool m_bManualGears;
+	protected EVehicleDrivingAssistanceMode m_eAssistance;
 	protected bool m_bRunning;
 	protected bool m_bEngineBoosted;
 	protected float m_fBaseClutchTorque;
@@ -152,12 +152,12 @@ class LBR_BoostComponent : ScriptComponent
 		super.OnDelete(owner);
 	}
 
-	void SetHeld(IEntity driver, bool held, int driveDirection = 0, bool manualGears = false)
+	void SetHeld(IEntity driver, bool held, int driveDirection = 0, EVehicleDrivingAssistanceMode assistance = EVehicleDrivingAssistanceMode.FULL)
 	{
 		if (!m_Controller || (!held && driver != m_Driver))
 			return;
 		m_iDriveDirection = Math.ClampInt(driveDirection, -1, 1);
-		m_bManualGears = manualGears;
+		m_eAssistance = assistance;
 		if (held == m_bHeld && (!held || driver == m_Driver))
 			return;
 		m_bHeld = held;
@@ -202,6 +202,11 @@ class LBR_BoostComponent : ScriptComponent
 	protected bool HasChargedBoostRequest()
 	{
 		return m_fSupply > 0 && !m_bWaitingForRecharge && HasBoostRequest();
+	}
+
+	protected bool HasBoostDirectionInput()
+	{
+		return m_eAssistance == EVehicleDrivingAssistanceMode.FULL && m_iDriveDirection != 0 && !m_Controller.GetPersistentHandBrake();
 	}
 
 	protected void UpdateLocalControls(float timeSlice)
@@ -375,8 +380,22 @@ class LBR_BoostComponent : ScriptComponent
 
 	protected void SimulateDriveBoost(VehicleWheeledSimulation simulation, Physics body, float timeSlice, float efficiency, bool requested)
 	{
+		// The server can receive the pedal before the replicated gear, or still own the car.
+		bool pedal = requested && HasBoostDirectionInput();
+		if (pedal)
+		{
+			int gear = simulation.GetGear();
+			if (m_iDriveDirection < 0 && gear >= EVehicleGearboxGear.FORWARD)
+				simulation.SetGear(EVehicleGearboxGear.REVERSE);
+			else if (m_iDriveDirection > 0 && gear == EVehicleGearboxGear.REVERSE)
+				simulation.SetGear(EVehicleGearboxGear.FORWARD);
+		}
 		bool contact;
-		requested = requested && HasBoostDrive(simulation, contact);
+		requested = requested && HasBoostDrive(simulation, contact, pedal);
+		// Native pedal input can drop out while the server owns a remote driver's car.
+		if (requested && pedal && !m_LocalPlayer && m_RplComponent && m_RplComponent.IsOwner()
+			&& !m_Controller.GetHandBrake() && simulation.GetThrottle() == 0)
+			simulation.SetThrottle(1);
 		StepGuard(simulation, timeSlice, requested);
 		vector forward = GetOwner().GetTransformAxis(2);
 		vector up = GetOwner().GetTransformAxis(1);
@@ -511,7 +530,7 @@ class LBR_BoostComponent : ScriptComponent
 
 	protected int GetDriveDirection(VehicleWheeledSimulation simulation)
 	{
-		if (m_bManualGears)
+		if (m_eAssistance == EVehicleDrivingAssistanceMode.NONE)
 		{
 			if (simulation.GetGear() == EVehicleGearboxGear.REVERSE) return -1;
 			return 1;
@@ -543,7 +562,7 @@ class LBR_BoostComponent : ScriptComponent
 		}
 	}
 
-	protected bool HasBoostDrive(VehicleWheeledSimulation simulation, out bool contact)
+	protected bool HasBoostDrive(VehicleWheeledSimulation simulation, out bool contact, bool allowCounterRotation)
 	{
 		int gear = simulation.GetGear();
 		int direction = GetDriveDirection(simulation);
@@ -553,7 +572,7 @@ class LBR_BoostComponent : ScriptComponent
 		foreach (int index, int wheel : m_aDriveWheels)
 		{
 			// RPM follows the mirrored wheel mount. Ignore settling noise below 1 RPM.
-			if (simulation.WheelGetRPM(wheel) * m_aWheelRpmSigns[index] * direction < -1) return false;
+			if (!allowCounterRotation && simulation.WheelGetRPM(wheel) * m_aWheelRpmSigns[index] * direction < -1) return false;
 			if (named && !contact) contact = simulation.WheelHasContact(wheel);
 		}
 		return !m_aDriveWheels.IsEmpty();
@@ -569,7 +588,9 @@ class LBR_BoostComponent : ScriptComponent
 	{
 		bool forward = GetDriveDirection(simulation) > 0;
 		int gear = simulation.GetGear() - EVehicleGearboxGear.FORWARD;
-		bool assist = !m_bManualGears && forward && gear >= 0 && simulation.EngineIsOn() && !m_Controller.GetPersistentHandBrake();
+		// Keep full assistance on the pedals until the controller accepts the new direction.
+		bool assist = m_eAssistance != EVehicleDrivingAssistanceMode.NONE && forward && gear >= 0
+			&& m_Controller.GetFutureGear() >= EVehicleGearboxGear.FORWARD && simulation.EngineIsOn() && !m_Controller.GetPersistentHandBrake();
 		if (assist && !m_aGearSpeeds) ReadGearSpeeds(simulation);
 		SetBoostAssistance(assist && gear < m_aGearSpeeds.Count());
 
@@ -577,7 +598,7 @@ class LBR_BoostComponent : ScriptComponent
 		if (m_iDriveDirection == 0)
 			SupplyThrottle(input, forward);
 		bool contact;
-		bool drive = HasBoostDrive(simulation, contact);
+		bool drive = HasBoostDrive(simulation, contact, HasChargedBoostRequest() && HasBoostDirectionInput());
 		if (drive) input.SetActionValue("CarTurbo", 1);
 
 		bool damp = m_fSlideDampingThrottle > 0 && drive && simulation.EngineIsOn();
