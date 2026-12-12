@@ -33,11 +33,11 @@ Vehicle : "{FED705374DCD4B81}Prefabs/Vehicles/S105/SPR_S105Sirocco.et" {
    }
    m_fPartialChargeStartTime 1.5
    m_fDrivetrainSlipLimit 0.03
-   m_TwistBoostCurve CurveCubicSplineFloat "{6B143D5578953409}" {
+   m_TwistBoostCurve CurveCubicSplineFloat {
     SplineType Custom
     EndCondition Flat
     Knots {
-     0 0.0002 1.50112 1.63271 2.01083
+     0 0.0002 1.50112 1.63271 2.01692
     }
     ParamMin 0
     ParamMax 3
@@ -45,7 +45,7 @@ Vehicle : "{FED705374DCD4B81}Prefabs/Vehicles/S105/SPR_S105Sirocco.et" {
     ValueMax 1
     UnrestrictedFlags 0
     Values {
-     0 1 0.23827 0.48864 0
+     0 1 0.23827 0.48864 0.24143
     }
     LeftTangents {
      0 -0.11615 -0.17587 0.44771 0
