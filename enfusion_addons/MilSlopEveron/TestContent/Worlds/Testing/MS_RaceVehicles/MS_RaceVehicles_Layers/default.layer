@@ -77,7 +77,7 @@ MS_ArenaEntityClosed RaceVehiclesArena {
    m_iWarmupAreaId 1
    m_aRaceVehicles {
     "{F319C2D7B80A462E}Prefabs/Vehicles/S105/MS_S105SiroccoRace.et"
-    "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+    "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Touge/MS_KozanGT3000TougeRace.et"
    }
    {
     MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {

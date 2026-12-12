@@ -67,9 +67,9 @@ static IN_PLAY: [Addon; 12] = [
         cover_alt: "Painting of a giant orange duck in a mill pond beside a waterwheel, smaller colored ducks on the hill behind.",
     },
     Addon {
-        name: "Kozan GT 3000 Drift",
+        name: "Kozan GT 3000 Touge",
         summary: "Drift tuning and rechargeable boost.",
-        cover: asset!("/assets/art/kozan-drift.jpg", CARD_ART),
+        cover: asset!("/assets/art/kozan-touge.jpg", CARD_ART),
         cover_alt: "Painting of a white sports coupe drifting through tire smoke on a seaside airfield, a control tower and windsock behind.",
     },
     Addon {

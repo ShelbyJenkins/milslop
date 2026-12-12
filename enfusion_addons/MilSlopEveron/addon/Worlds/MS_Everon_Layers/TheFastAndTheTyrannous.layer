@@ -12079,7 +12079,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
     }
    }
    m_aRaceVehicles {
-    "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+    "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Touge/MS_KozanGT3000TougeRace.et"
    }
    m_eSpawnCamera "Third Person"
    m_iRespawnSeconds 5
@@ -12107,7 +12107,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          m_bEnabled 1
          m_sPadKey "the-fast-and-the-tyrannous-start"
          m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
-         m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+         m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Touge/MS_KozanGT3000TougeRace.et"
          {
           MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_StartOutline {
            components {
@@ -12827,7 +12827,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
           m_bEnabled 1
           m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:1"
           m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
-          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Touge/MS_KozanGT3000TougeRace.et"
           {
            MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint01RespawnOutline {
             components {
@@ -12873,7 +12873,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
           m_bEnabled 1
           m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:2"
           m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
-          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Touge/MS_KozanGT3000TougeRace.et"
           {
            MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint02RespawnOutline {
             components {
@@ -12922,7 +12922,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
           m_bEnabled 1
           m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:3"
           m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
-          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Touge/MS_KozanGT3000TougeRace.et"
           {
            MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint03RespawnOutline {
             components {
@@ -12971,7 +12971,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
           m_bEnabled 1
           m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:4"
           m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
-          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Touge/MS_KozanGT3000TougeRace.et"
           {
            MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint04RespawnOutline {
             components {
@@ -13020,7 +13020,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
           m_bEnabled 1
           m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:5"
           m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
-          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Touge/MS_KozanGT3000TougeRace.et"
           {
            MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint05RespawnOutline {
             components {
@@ -13069,7 +13069,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
           m_bEnabled 1
           m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:6"
           m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
-          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Touge/MS_KozanGT3000TougeRace.et"
           {
            MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint06RespawnOutline {
             components {
@@ -13118,7 +13118,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
           m_bEnabled 1
           m_sPadKey "TheFastAndTheTyrannous_Track:checkpoint:7"
           m_rSlotPrefab "{3D9998855187A405}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Small.et"
-          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+          m_rVehiclePrefab "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Touge/MS_KozanGT3000TougeRace.et"
           {
            MP_GroundSpawnPolygonEntity TheFastAndTheTyrannous_Checkpoint07RespawnOutline {
             components {

@@ -3023,16 +3023,16 @@ MS_ArenaEntityStraight SineQuaNon {
       }
      }
     }
-    $grp Vehicle : "{CB439D19EB3DFE31}Prefabs/Vehicles/KozanGT3000Drift/Variants/DRC_KozanGT3000Drift_Randomized.et" {
-     DRC_KozanGT3000Drift_Randomized1 {
+    $grp Vehicle : "{CB439D19EB3DFE31}Prefabs/Vehicles/KozanGT3000Touge/Variants/DRC_KozanGT3000Touge_Randomized.et" {
+     DRC_KozanGT3000Touge_Randomized1 {
       coords 54.935 3.875 -57.312
       angles 0 117.985 0
      }
-     DRC_KozanGT3000Drift_Randomized2 {
+     DRC_KozanGT3000Touge_Randomized2 {
       coords 251.423 5.882 -268.678
       angles 0 -124.667 0
      }
-     DRC_KozanGT3000Drift_Randomized3 {
+     DRC_KozanGT3000Touge_Randomized3 {
       coords -339.689 -33.002 -941.395
       angles 0 -19.328 0
      }

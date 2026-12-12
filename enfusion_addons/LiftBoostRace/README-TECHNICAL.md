@@ -49,7 +49,7 @@ Depend on `LiftBoostRaceTestContent` for benchmark worlds. On the flat MP test
 terrain, add one `LBR_DriftBenchComponent` and set **Car** to the entity name of
 a placed boost car. Workbench Play and the shared [benchmark runner](tools/Run-Bench.ps1)
 drive the same five manoeuvres with a local player. A valid scorecard requires
-at least 50 FPS on average. See the [Kozan drift bench](../KozanGT3000Drift/TestContent/Worlds/Testing/MS_SportsCoupeDriftBench/README.md).
+at least 50 FPS on average. See the [Kozan drift bench](../KozanGT3000Touge/TestContent/Worlds/Testing/MS_SportsCoupeDriftBench/README.md).
 
 ## Rally benchmark
 

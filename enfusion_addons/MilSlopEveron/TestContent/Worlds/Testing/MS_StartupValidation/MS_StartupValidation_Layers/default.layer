@@ -237,7 +237,7 @@ MS_ArenaEntityClosed StartupValidationArena {
    m_iWarmupAreaId 1
    m_aRaceVehicles {
     "{9ED32078480EC0E3}Prefabs/Vehicles/Duckmobile/MS_DuckmobileRace.et"
-    "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Drift/MS_KozanGT3000DriftRace.et"
+    "{DE7784848E0A54AA}Prefabs/Vehicles/KozanGT3000Touge/MS_KozanGT3000TougeRace.et"
     "{86D830868F026D54}Prefabs/Vehicles/Wheeled/M151A2/M151A2_MERDC.et"
    }
    {

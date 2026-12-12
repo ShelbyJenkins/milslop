@@ -31,7 +31,7 @@ The [Cessna deck exercise](addon/Worlds/Testing/MS_CessnaDeck/README.md) has a p
 take off from and land on a moving Adelaide.
 MotorPool supplies reusable vehicle automation. The S105, sports coupe,
 Duckmobile and Cessna come from [Lift, Boost, Race](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_addons/LiftBoostRace/README.md),
-[Kozan GT 3000 Touge](../KozanGT3000Drift/README.md),
+[Kozan GT 3000 Touge](../KozanGT3000Touge/README.md),
 [Jumping Duckmobile](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_addons/JumpingDuckmobile/README.md) and
 [Armed Cessna](https://github.com/ShelbyJenkins/milslop/blob/c83c57ddef056526a64cf773a7b1f185f83a4a75/enfusion_addons/ArmedCessna/README.md) add-ons. Everon owns their race and
 arena variants, the MotorPool adapters, the shootin' seats, the Cessna's race,

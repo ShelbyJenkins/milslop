@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C3FC1A1B85BA3B1A}Prefabs/Vehicles/KozanGT3000Touge/DRC_KozanGT3000Touge.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}
