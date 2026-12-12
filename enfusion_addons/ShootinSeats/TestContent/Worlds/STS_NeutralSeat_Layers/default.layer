@@ -52,3 +52,55 @@ Vehicle Open_Stock : "{16A674FE31B0921C}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_u
  }
  coords 138 1 45
 }
+Vehicle Covered_Local : "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et" {
+ components {
+  SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
+   CompartmentSlots {
+    CargoCompartmentSlot Passenger_r01 {
+     m_STSSeat STS_Seat "{3B5253A7FA41A651}" {
+     }
+    }
+   }
+  }
+ }
+ coords 148 1 35
+}
+Vehicle Unlisted : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
+ coords 148 1 45
+}
+Vehicle Unlisted_Local : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
+ components {
+  SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
+   CompartmentSlots {
+    CargoCompartmentSlot Passenger_r01 {
+     m_STSSeat STS_Seat "{211C6B1A505C935B}" {
+     }
+    }
+   }
+  }
+ }
+ coords 158 1 45
+}
+Vehicle Inherited : "{94DE32169691AC34}Prefabs/Vehicles/Wheeled/M151A2/M151A2_transport_MERDC.et" {
+ coords 158 1 35
+}
+Vehicle Specific : "{94DE32169691AC34}Prefabs/Vehicles/Wheeled/M151A2/M151A2_transport_MERDC.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   m_aVehicleProfiles {
+    STS_VehicleSeatProfile "{25827B72BB5BA9FE}" {
+     m_sPrefabGUID "94DE32169691AC34"
+     m_aSeats {
+      STS_NamedSeat "{811EC66D33B5F983}" {
+       m_sCompartment "RemovedPassenger"
+      }
+      STS_NamedSeat "{4CAC8673D31B623A}" {
+       m_sCompartment "Passenger_l02"
+      }
+     }
+    }
+   }
+  }
+ }
+ coords 168 1 35
+}

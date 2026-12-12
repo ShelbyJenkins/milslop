@@ -95,6 +95,43 @@ class STS_NeutralSeatTestComponent : ScriptComponent
 		GetGame().GetCallqueue().Remove(Tick);
 	}
 
+	protected bool CheckLayout(string name, array<string> compartments, array<typename> types)
+	{
+		IEntity car = GetOwner().GetWorld().FindEntityByName(name);
+		STS_VehicleComponent vehicle = STS_VehicleComponent.Find(car);
+		if (!vehicle || vehicle.GetSeats().Count() != compartments.Count())
+		{
+			Stop("unexpected seat count on " + name);
+			return false;
+		}
+		foreach (int i, STS_Seat seat : vehicle.GetSeats())
+		{
+			if (seat.GetVehicle() != car || seat.GetIndex() != i || seat.Type() != types[i] ||
+				(types[i] == STS_WindowSeat && !seat.m_bNativeWeaponObstruction) ||
+				!seat.GetCompartment() || seat.GetCompartment().GetCompartmentName() != compartments[i])
+			{
+				Stop(string.Format("wrong binding on %1 seat %2: %3 %4", name, i, seat, seat.GetCompartment()));
+				return false;
+			}
+		}
+		return true;
+	}
+
+	protected bool CheckProfiles()
+	{
+		array<string> passengers = {"Passenger_r01", "Passenger_l02", "Passenger_r02"};
+		if (!CheckLayout("Covered", passengers, {STS_WindowSeat, STS_WindowSeat, STS_WindowSeat}) ||
+			!CheckLayout("Covered_Local", passengers, {STS_Seat, STS_WindowSeat, STS_WindowSeat}) ||
+			!CheckLayout("Unlisted", {}, {}) ||
+			!CheckLayout("Unlisted_Local", {"Passenger_r01"}, {STS_Seat}) ||
+			!CheckLayout("Inherited", passengers, {STS_NamedSeat, STS_NamedSeat, STS_NamedSeat}) ||
+			!CheckLayout("Specific", {"Passenger_l02"}, {STS_NamedSeat}))
+			return false;
+
+		Print("STS_PROFILES PASS");
+		return true;
+	}
+
 	protected void Stop(string error)
 	{
 		if (!error.IsEmpty())
@@ -147,6 +184,7 @@ class STS_NeutralSeatTestComponent : ScriptComponent
 		}
 		if (!m_Boarded)
 		{
+			if (!m_Case && !m_Shooting && !CheckProfiles()) return;
 			string carName = CARS[m_Case];
 			if (!m_Shooting) carName += "_Stock";
 			m_Car = Vehicle.Cast(player.GetWorld().FindEntityByName(carName));

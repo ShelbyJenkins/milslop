@@ -279,6 +279,7 @@ modded class SCR_CharacterControllerComponent
 	//! compartment is the engine's.
 	void STS_Stand()
 	{
+		m_fSTSRetry = 0;
 		STS_SetDoorInput(false);
 		if (m_STSSeatAnimation)
 		{
@@ -317,7 +318,7 @@ modded class SCR_CharacterControllerComponent
 		if (!vehicle)
 			return;
 
-		array<STS_Seat> seats = vehicle.GetSeats();
+		array<ref STS_Seat> seats = vehicle.GetSeats();
 		if (seatIndex < 0 || seatIndex >= seats.Count())
 			return;
 
@@ -468,6 +469,16 @@ modded class SCR_CharacterControllerComponent
 		{
 			if (m_fSTSExit <= 0)
 				m_STSNormalExit = null;
+			// A rapid exit can return true from GetInVehicle without ever entering the compartment.
+			else if (m_STSSeat && m_STSSeat.GetCompartment() && !access.IsGettingIn() && !access.IsGettingOut())
+			{
+				m_fSTSRetry += timeSlice;
+				if (m_fSTSRetry >= STS_RETRY_SECONDS)
+				{
+					m_fSTSRetry = 0;
+					STS_LeaveInto(m_STSSeat.GetCompartment());
+				}
+			}
 			return;
 		}
 

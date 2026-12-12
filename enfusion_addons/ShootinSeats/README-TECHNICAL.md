@@ -5,21 +5,30 @@ weapons work. Each shooting seat must be explicitly selected.
 
 ## Setting up a vehicle
 
-- Vehicles inheriting `Vehicle_Base.et` already carry **Shootin' Seats**
-  (`STS_VehicleComponent`). Other vehicle roots need the component. Uncheck
-  **Enabled** on a prefab to turn off all its shooting seats.
-- **Seat on a compartment:** fill the compartment's Shootin' Seat object. Its
-  get-in and switch-seat prompts then put a player on the seat.
-- **Seat with no compartment:** add a take-seat action (`STS_TakeSeatAction`)
-  to the vehicle's own Actions Manager and fill its seat. A player standing
-  on a boat deck cannot take one.
+### In Shootin' Seats
 
-To support a stock or add-on vehicle, edit **Vehicle Profiles** on the component
-in Shootin' Seats' `Vehicle_Base.et`. Enter the vehicle prefab GUID and the
-names and settings of its eligible compartments. Variants inherit the closest
-matching profile. A compartment's own Shootin' Seat takes precedence. The
-'79 Catalina profile enables `BowPort`, `BowStarboard` and `BowFront` whenever
-both add-ons are loaded.
+For stock and third-party vehicles that inherit
+[`Vehicle_Base.et`](addon/Prefabs/Vehicles/Core/Vehicle_Base.et), edit its
+**Vehicle Profiles**. Enter the prefab GUID from the target's `.et.meta`
+as 16 hex digits. Use exact compartment names on `STS_NamedSeat` or
+`STS_WindowSeat`. The nearest matching prefab supplies the entire profile.
+Neither add-on needs to depend on the other.
+
+### In your own add-on
+
+Declare Shootin' Seats (`7692E14D31484DA5`) as a dependency. Add
+`STS_VehicleComponent` if the vehicle doesn't inherit it from `Vehicle_Base.et`.
+Uncheck **Enabled** to disable all shooting seats on a vehicle.
+
+- On a compartment, set `STS_Seat` under **Shootin' Seats**. It overrides
+  the profile for that compartment only.
+- Without a compartment, set the seat on an `STS_TakeSeatAction` in the
+  vehicle's Actions Manager. Players standing on a deck cannot use it.
+
+## Vehicles and seat settings
+
+The '79 Catalina profile (`ADE1A1DE00000200`) enables `BowPort`,
+`BowStarboard` and `BowFront`.
 
 The stock S105, T601 and V2101 profiles enable the front-right and both rear
 passengers. Each seat names its adjacent breakable side pane in **Window Slot**.
@@ -31,7 +40,7 @@ UAZ-469s, and all three cab passengers on the open M998, including MERDC.
 The canvas-roof M151A2, covered UAZ-469, short- and long-canvas M998, and
 M1025 hardtop enable the front passenger and both outer rear passengers.
 The M997 ambulance enables only its front passenger. The seats in its windowless
-medical compartment use vanilla behavior. All enabled seats use native weapon
+medical compartment use vanilla behavior. Stock profiles enable native weapon
 obstruction. The enclosed cabs map each seat to its adjacent breakable door
 window. For a window on a removable door or roof, **Window Slot** takes a
 slash-separated path from the vehicle, such as `Canvas/Window_RF`.
@@ -84,13 +93,14 @@ it draws the body offset by the seat's position in the vehicle.
 
 ## Script
 
-- `STS_VehicleComponent.Find(vehicle)`, `GetSeats()`, `FindSeatOf(character)`
-  (the server's record) and `ReleaseRider(character)` (server).
+- `STS_VehicleComponent.Find(vehicle)` returns the component. Its `GetSeats()`
+  returns `array<ref STS_Seat>`. `FindSeatOf(character)` reads the server's
+  record. `ReleaseRider(character)` runs on the server.
 - `STS_VehicleComponent.GetSeatOf(character)` and `STS_Seat.GetRider()`: who
   is attached on this machine.
 - `SCR_CharacterControllerComponent.STS_GetOff()`: gets off as jump out does,
   on the rider's own machine.
-- Subclass `STS_Seat` to carry a vehicle's own seat settings.
+- Mark `STS_Seat` subclasses with `[BaseContainerProps()]` for Workbench.
 
 The player animation graph in `addon/anims/workspaces/player` uses the
 compartment owner's passenger graph, animation instance and start node.
@@ -100,19 +110,25 @@ nodes cannot load beside it.
 
 ## Release checks
 
-Open `Open-World-STS_NeutralSeat.cmd` and press Play. The test compares the
-open UAZ front passenger and all three covered UAZ shooting seats with their
-stock counterparts. Both rear benches use the same stock idle clip in this
-test world because the UAZ normally picks one at random. With the rifle in
+Open `Open-World-STS_NeutralSeat.cmd` and press Play without Catalina.
+`STS_PROFILES PASS` covers the UAZ and M151A2 layouts, prefab inheritance,
+local seats, overrides, missing compartments and per-vehicle bindings.
+The test compares the open UAZ front passenger and all three covered UAZ
+shooting seats with their stock counterparts. Both rear benches use the same
+stock idle clip because the UAZ normally picks one at random. With the rifle in
 hand, it compares the hips, legs, torso lean and centered first-person camera.
 Holstering the rifle also checks the chest, head and hands. The console
 reports each difference under `STS_NEUTRAL`. Negative forward lean and
 negative camera Z mean farther back than stock.
 
-Host a vehicle with a compartment seat and one with a take-seat action, with
-a second client. On both peers: board from the ground, from a compartment and
-from another seat; fire; turn to the aim limit; get off parked and moving; and
-join late with a rider already seated.
+Test both compartment seats and take-seat actions with two clients. Check
+entry, seat transfers, aim limits, firing and exits while parked and moving.
+On a dedicated server, join with a rider already seated and confirm both
+clients see the same rider and seat. Have both players request one free seat
+together. Only one should get it. Disconnect that rider, confirm the seat
+clears, then reconnect and take it again. Try exiting immediately after
+boarding. Destroy a vehicle with both seat types occupied and check the
+wreck's damage callbacks for errors.
 
 ## Workshop listing
 

@@ -6,8 +6,6 @@ enum STS_EPose
 	GROUND_RIFLE
 }
 
-//! One shootin' seat of a vehicle that carries STS_VehicleComponent. A compartment has one in its
-//! Shootin' Seat field; a vehicle with no compartment to use has one in an STS_TakeSeatAction.
 [BaseContainerProps()]
 class STS_Seat
 {
@@ -373,7 +371,7 @@ class STS_Seat
 
 modded class BaseCompartmentSlot
 {
-	[Attribute(desc: "Makes this compartment a shootin' seat: a player who boards it sits outside the compartment with their own weapons. The vehicle needs the Shootin' Seats component.")]
+	[Attribute(desc: "Add an STS_Seat to enable this compartment or replace its profile seat. Requires STS_VehicleComponent.", category: "Shootin' Seats")]
 	protected ref STS_Seat m_STSSeat;
 
 	//------------------------------------------------------------------------------------------------
@@ -395,14 +393,14 @@ modded class BaseCompartmentSlot
 	}
 }
 
-[BaseContainerProps()]
+[BaseContainerProps(), SCR_BaseContainerCustomTitleField("m_sCompartment", "Seat %1")]
 class STS_NamedSeat : STS_Seat
 {
 	[Attribute(desc: "Name of the native compartment on this vehicle.")]
 	string m_sCompartment;
 }
 
-[BaseContainerProps()]
+[BaseContainerProps(), SCR_BaseContainerCustomTitleField("m_sCompartment", "Window seat %1")]
 class STS_WindowSeat : STS_NamedSeat
 {
 	[Attribute(desc: "Slot holding this seat's breakable side window. Separate nested slots with /.")]
@@ -526,10 +524,10 @@ class STS_WindowSeat : STS_NamedSeat
 	}
 }
 
-[BaseContainerProps()]
+[BaseContainerProps(), SCR_BaseContainerCustomTitleField("m_sPrefabGUID", "Vehicle %1")]
 class STS_VehicleSeatProfile
 {
-	[Attribute(desc: "GUID of the vehicle prefab. Its variants inherit these seats.")]
+	[Attribute(desc: "Vehicle prefab GUID, 16 hex digits without braces or path. The vehicle add-on stays optional.")]
 	string m_sPrefabGUID;
 
 	[Attribute(desc: "Compartments that players can shoot from.")]

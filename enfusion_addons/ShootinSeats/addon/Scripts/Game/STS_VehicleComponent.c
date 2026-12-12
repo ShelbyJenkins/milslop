@@ -1,19 +1,12 @@
 [ComponentEditorProps(category: "GameScripted/ShootinSeats", description: "Players ride this vehicle's shootin' seats with their own weapons. Uncheck Enabled to switch every seat of the vehicle off.")]
 class STS_VehicleComponentClass : ScriptGameComponentClass
 {
+	[Attribute(desc: "Stock and optional vehicles on Vehicle_Base.et. The closest matching prefab supplies the profile.")]
+	ref array<ref STS_VehicleSeatProfile> m_aVehicleProfiles;
 }
 
-//! The riders of a vehicle's shootin' seats: the compartments with a Shootin' Seat and the
-//! vehicle's take-seat actions.
-//!
-//! The server records who rides which seat. Every machine attaches a recorded rider to the seat
-//! once it has both the vehicle and the character and the character is out of any compartment,
-//! and lets go of a character no longer recorded. So a player who joins later, or a vehicle or
-//! rider that streams in later, ends up seated like everyone else.
-//!
-//! The engine takes compartment calls only on the machine that owns the character. The server
-//! therefore only records, and the rider's machine makes the calls
-//! (SCR_CharacterControllerComponent in STS_Rider.c).
+//! The server replicates rider IDs by seat index. Each peer attaches riders as both entities
+//! stream in. Only the character's owner can issue compartment commands.
 class STS_VehicleComponent : ScriptGameComponent
 {
 	//! Rolled or pitched past 120 degrees for this long, the vehicle drops its riders. Seconds.
@@ -28,14 +21,12 @@ class STS_VehicleComponent : ScriptGameComponent
 	protected static const string LEFT_FOOT = "STS_LeftFoot";
 	protected static const string RIGHT_FOOT = "STS_RightFoot";
 
-	[Attribute(desc: "Shooting seats on stock and add-on vehicle prefabs.")]
-	protected ref array<ref STS_VehicleSeatProfile> m_aVehicleProfiles;
-
 	//! Seat index to the rider's character.
-	[RplProp()]
+	[RplProp(onRplName: "WakeSeats")]
 	protected ref array<RplId> m_aRiders = {};
 
-	protected ref array<STS_Seat> m_aSeats;
+	// A wreck can still receive damage after its take-seat actions are gone.
+	protected ref array<ref STS_Seat> m_aSeats;
 	protected RplComponent m_Replication;
 	protected SCR_DamageManagerComponent m_DamageManager;
 	protected VehicleAnimationComponent m_VehicleAnimation;
@@ -104,9 +95,8 @@ class STS_VehicleComponent : ScriptGameComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The seats in an order every machine shares. Built on first use, and again once a take-seat
-	//! action exists (ForgetSeats).
-	array<STS_Seat> GetSeats()
+	//! Replicated indices follow native compartment order, then action order.
+	array<ref STS_Seat> GetSeats()
 	{
 		if (m_aSeats)
 			return m_aSeats;
@@ -155,25 +145,29 @@ class STS_VehicleComponent : ScriptGameComponent
 
 	protected void ApplyProfile(IEntity owner, BaseCompartmentManagerComponent compartments)
 	{
-		if (!m_aVehicleProfiles || !owner.GetPrefabData())
+		STS_VehicleComponentClass data = STS_VehicleComponentClass.Cast(GetComponentData(owner));
+		if (!data || !data.m_aVehicleProfiles || !owner.GetPrefabData())
 			return;
 
 		BaseContainer prefab = owner.GetPrefabData().GetPrefab();
 		while (prefab)
 		{
 			string guid = SCR_ResourceNameUtils.GetPrefabGUID(prefab.GetResourceName());
-			foreach (STS_VehicleSeatProfile profile : m_aVehicleProfiles)
+			foreach (int i, STS_VehicleSeatProfile profile : data.m_aVehicleProfiles)
 			{
 				if (!profile || guid.IsEmpty() || guid.Compare(profile.m_sPrefabGUID, false) != 0 || !profile.m_aSeats)
 					continue;
 
-				foreach (STS_NamedSeat seat : profile.m_aSeats)
+				// Bind mutates the seat, so each vehicle needs its own instance.
+				BaseContainerList profiles = GetComponentSource(owner).GetObjectArray("m_aVehicleProfiles");
+				BaseContainerList seats = profiles.Get(i).GetObjectArray("m_aSeats");
+				foreach (int j, STS_NamedSeat seat : profile.m_aSeats)
 				{
 					if (!seat || seat.m_sCompartment.IsEmpty())
 						continue;
 					BaseCompartmentSlot slot = compartments.FindCompartmentByName(seat.m_sCompartment);
-					if (slot)
-						slot.STS_ApplyProfile(seat);
+					if (slot && !slot.STS_GetSeat())
+						slot.STS_ApplyProfile(STS_NamedSeat.Cast(BaseContainerTools.CreateInstanceFromContainer(seats.Get(j))));
 				}
 				return;
 			}
@@ -187,6 +181,11 @@ class STS_VehicleComponent : ScriptGameComponent
 	void ForgetSeats()
 	{
 		m_aSeats = null;
+		WakeSeats();
+	}
+
+	protected void WakeSeats()
+	{
 		if (!SCR_Global.IsEditMode())
 			SetEventMask(GetOwner(), EntityEvent.FRAME);
 	}
@@ -260,6 +259,7 @@ class STS_VehicleComponent : ScriptGameComponent
 			m_aRiders[previous] = RplId.Invalid();
 
 		m_aRiders[index] = id;
+		WakeSeats();
 		Replication.BumpMe();
 		return true;
 	}
@@ -340,8 +340,7 @@ class STS_VehicleComponent : ScriptGameComponent
 		m_Replication = RplComponent.Cast(owner.FindComponent(RplComponent));
 		// The vehicle has not stored its own damage manager yet, so SCR_DamageManagerComponent.GetDamageManager finds none.
 		m_DamageManager = SCR_DamageManagerComponent.Cast(owner.FindComponent(SCR_DamageManagerComponent));
-		if (!SCR_Global.IsEditMode())
-			SetEventMask(owner, EntityEvent.FRAME);
+		WakeSeats();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -387,15 +386,13 @@ class STS_VehicleComponent : ScriptGameComponent
 	//------------------------------------------------------------------------------------------------
 	override void EOnFrame(IEntity owner, float timeSlice)
 	{
-		if (GetSeats().IsEmpty())
+		GetSeats();
+		bool recorded = HasRiders();
+		if (!recorded && !m_RiderMount)
 		{
 			ClearEventMask(owner, EntityEvent.FRAME);
 			return;
 		}
-
-		bool recorded = HasRiders();
-		if (!recorded && !m_RiderMount)
-			return;
 
 		UpdateRiderMount(owner);
 		bool authority = IsAuthority();
