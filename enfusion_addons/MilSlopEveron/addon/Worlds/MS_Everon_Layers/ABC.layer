@@ -855,6 +855,7 @@ MS_ArenaEntityClosed ABC {
           }
          }
          m_sSpawnVehicleName "ABC_USShip"
+         m_iPriority 10
          m_bExclusive 1
         }
         ABC_US_HangarDeck {
@@ -951,6 +952,7 @@ MS_ArenaEntityClosed ABC {
           }
          }
          m_sSpawnVehicleName "ABC_USSRShip"
+         m_iPriority 10
          m_bExclusive 1
         }
         ABC_USSR_HangarDeck {
