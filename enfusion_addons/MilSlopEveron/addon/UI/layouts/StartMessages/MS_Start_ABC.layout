@@ -1,0 +1,34 @@
+FrameWidgetClass : "{95D334EC0AB48046}UI/Layouts/MS_ScreenTextParagraph.layout" {
+ {
+  SizeLayoutWidgetClass "{4DE5C6AA770E9843}" {
+   Prefab "{4DE5C6AA770E9843}"
+   {
+    FrameWidgetClass "{5EDD63B077C8D4CA}" {
+     Prefab "{5EDD63B077C8D4CA}"
+     {
+      SizeLayoutWidgetClass "{4B48EEC062E650DB}" {
+       Prefab "{4B48EEC062E650DB}"
+       {
+        ScaleWidgetClass "{D26BB881F1A68B99}" {
+         Prefab "{D26BB881F1A68B99}"
+         {
+          OverlayWidgetClass "{1C271E0786FDB64D}" {
+           Prefab "{1C271E0786FDB64D}"
+           {
+            TextWidgetClass "{23581CA070F41D35}" {
+             Prefab "{23581CA070F41D35}"
+             Text "Action stations! Action stations! Set condition one across the ship. Launch alert fighters, prepare for boarding parties, and have damage control ready to handle flooding in all starboard and engine compartments!"
+             "Font Size" 36
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
