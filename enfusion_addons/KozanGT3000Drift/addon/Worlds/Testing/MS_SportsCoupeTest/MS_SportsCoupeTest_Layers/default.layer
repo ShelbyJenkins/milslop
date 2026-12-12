@@ -18,11 +18,13 @@ SCR_FactionManager Coupe_Factions : "{A242612865F2A48E}Prefabs/MP/Managers/Facti
 ScriptedChatEntity Coupe_Chat : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" {
 }
 SCR_SpawnPoint Coupe_Spawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
- coords 128 1.2 10
+ coords 637.593 39 2573.293
+ angles 0 77.798 0
  m_bForcedPosition 1
 }
 Vehicle Coupe_Race : "{539C79844418490B}Prefabs/Vehicles/KozanGT3000Drift/DRC_KozanGT3000DriftBoost.et" {
- coords 132 0.999 18
+ coords 644.302 39 2570.652
+ angles 0 77.812 0
 }
 SCR_LoadoutManager Coupe_Loadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
 }
