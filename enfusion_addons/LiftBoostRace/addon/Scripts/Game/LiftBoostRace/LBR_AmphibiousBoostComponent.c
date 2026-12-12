@@ -29,7 +29,7 @@ class LBR_AmphibiousBoostComponent : LBR_BoostComponent
 		vector forward = GetOwner().GetTransformAxis(2);
 		forward[1] = 0;
 		int gear = simulation.GetGear();
-		bool inGear = !m_bManualGears || (gear >= EVehicleGearboxGear.REVERSE && gear != EVehicleGearboxGear.NEUTRAL);
+		bool inGear = m_eAssistance != EVehicleDrivingAssistanceMode.NONE || (gear >= EVehicleGearboxGear.REVERSE && gear != EVehicleGearboxGear.NEUTRAL);
 		float activeTime = AdvanceBoost(timeSlice, requested && inGear && m_fWaterAcceleration > 0 && forward.LengthSq() > 0.01);
 		if (activeTime <= 0) return;
 

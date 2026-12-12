@@ -1,15 +1,12 @@
 # Mil Slop Test Content
 
 Unpublished worlds and resources for observing production Mil Slop behavior.
-This project depends on Mil Slop Everon and the base game.
+This project depends on Mil Slop Everon, Shootin' Seats tests and the base game.
 
 ## Worlds
 
-- `Open-World-MS_VanillaShootingSeats.cmd` opens the muted Workbench world.
-  Press Play to spawn beside 16 base-game vehicles. The covered M151A2 and UAZ,
-  short and long canvas M998, and hardtop M1025 use shipping
-  passenger-seat profiles, as do the sedans. Additional trial seats apply only
-  to the vehicles parked here. `Test-MS_S105DoorKey.cmd` starts muted Workbench Play
+- The seat checks share the vehicle lineup with [Shootin' Seats](../../ShootinSeats/README-TECHNICAL.md).
+  `Test-MS_S105DoorKey.cmd` starts muted Workbench Play
   directly. In the stock S105, tap Z after the door check hint. The result shows
   whether the bound action fired and only the adjacent door moved. Tap again to
   close it. The driver's seat provides a stock comparison for the three passengers.

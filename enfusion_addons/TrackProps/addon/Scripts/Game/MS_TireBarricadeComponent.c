@@ -9,11 +9,11 @@ class MS_TireBarricadeComponent : ScriptComponent
 	[Attribute("20000", UIWidgets.EditBox, "How hard the spring between the two boards pulls them onto the tires, in newtons. 1000 is about the weight of 100 kg. Past 30000 the boards are pushed into the tires.", params: "0 30000", category: "Barricade")]
 	protected float m_fSqueezeForce;
 
-	[Attribute("80000", UIWidgets.EditBox, "How hard the bolt under each board can pull it back down before the bolt snaps, in newtons. 1000 is about the weight of 100 kg. At 80000 cars knock the barricade over from about 31 mph, not at 22.", params: "1 250000", category: "Barricade")]
+	[Attribute("80000", UIWidgets.EditBox, "Force in newtons that breaks each board's ground bolt. Each tire releases at half this force.", params: "1 250000", category: "Barricade")]
 	protected float m_fBoltStrength;
 
 	// Bolt Strength over Bolt Stretch past about 1000000 N per metre makes the spring throw the barricade.
-	[Attribute("0.25", UIWidgets.EditBox, "How far each board can be lifted off its bolt before the bolt snaps, in metres. The pull rises evenly to Bolt Strength over this distance.", params: "0.25 2", category: "Barricade")]
+	[Attribute("0.25", UIWidgets.EditBox, "Board travel in metres to reach the breakaway force. Tires allow four times this travel sideways and settle freely vertically.", params: "0.25 2", category: "Barricade")]
 	protected float m_fBoltStretch;
 
 	[Attribute("10", UIWidgets.EditBox, "Seconds to allow natural settling before checking whether the supported barricade can sleep.", params: "1 300", category: "Barricade")]
@@ -26,19 +26,15 @@ class MS_TireBarricadeComponent : ScriptComponent
 	protected static const int AXIS_UP = 1;
 	protected static const int AXIS_ACROSS = 2;
 	protected static const int SUPPORT_CHECK_MS = 100;
-	protected static const int QUIET_WINDOW_MS = 2000;
-	protected static const float QUIET_LINEAR_SPEED = 0.15; // m/s
-	protected static const float QUIET_ANGULAR_SPEED = 0.35; // rad/s
 
 	protected ref array<IEntity> m_aBoards = {};
 	protected ref array<MS_LooseTirePileComponent> m_aStacks = {};
 	protected ref array<IEntity> m_aAwake = {};
 	protected PhysicsJoint m_Spring;
-	protected ref array<PhysicsJoint> m_aBolts = {};
 	protected bool m_bTornDown;
 	protected bool m_bAssembled;
 	protected int m_iQueuedDelay = -1;
-	protected float m_fCheckSleepAt, m_fQuietSince;
+	protected float m_fCheckSleepAt;
 	protected vector m_aPlaced[4];
 
 	override void OnPostInit(IEntity owner)
@@ -135,14 +131,6 @@ class MS_TireBarricadeComponent : ScriptComponent
 				MS_LooseTirePileComponent.Carry(board, m_aPlaced, placed);
 		}
 		Math3D.MatrixCopy(placed, m_aPlaced);
-
-		// The bolts hold the boards to points in the world.
-		for (int i = 0; i < m_aBolts.Count(); i++)
-		{
-			if (m_aBolts[i])
-				m_aBolts[i].Destroy();
-			m_aBolts[i] = Bolt(m_aBoards[i]);
-		}
 	}
 
 	protected bool JoinBoards()
@@ -163,13 +151,8 @@ class MS_TireBarricadeComponent : ScriptComponent
 		foreach (IEntity board : m_aBoards)
 		{
 			MS_TireBarricadePartComponent part = MS_TireBarricadePartComponent.Find(board);
-			if (!part)
+			if (!part || !part.Watch(this))
 				return false;
-			PhysicsJoint bolt = Bolt(board);
-			if (!bolt)
-				return false;
-			m_aBolts.Insert(bolt);
-			part.Watch(this);
 			board.GetPhysics().SetActive(ActiveState.ACTIVE);
 		}
 		QueueSupportCheck();
@@ -230,45 +213,20 @@ class MS_TireBarricadeComponent : ScriptComponent
 		if (m_aAwake.IsEmpty())
 		{
 			m_fCheckSleepAt = 0;
-			m_fQuietSince = 0;
 			return;
 		}
 		if (checkSleep)
-			SettleIfQuiet(now);
-		else if (m_fCheckSleepAt == 0)
+		{
+			// Contact impulses can keep a whole row awake even when the bolts hold it in place.
+			foreach (IEntity part : m_aAwake)
+				part.GetPhysics().SetSleepingTreshold(1.5, 3.0);
+		}
+		if (checkSleep || m_fCheckSleepAt == 0)
 			m_fCheckSleepAt = now + m_fSettleTimeout * 1000;
-		// A neighbouring body can wake the assembly in the first physics step after forced sleep.
 		QueueSupportCheck();
 	}
 
-	protected void SettleIfQuiet(float now)
-	{
-		bool quiet = true;
-		foreach (IEntity part : m_aAwake)
-		{
-			Physics body = part.GetPhysics();
-			// Let contacting barricades settle together through the native solver.
-			if (m_fQuietSince == 0)
-				body.SetSleepingTreshold(0.4, 1.0);
-			if (body.GetVelocity().LengthSq() > QUIET_LINEAR_SPEED * QUIET_LINEAR_SPEED
-				|| body.GetAngularVelocity().LengthSq() > QUIET_ANGULAR_SPEED * QUIET_ANGULAR_SPEED)
-				quiet = false;
-		}
-		if (quiet)
-		{
-			if (m_fQuietSince == 0)
-				m_fQuietSince = now;
-			if (now - m_fQuietSince < QUIET_WINDOW_MS)
-				return;
-			foreach (IEntity part : m_aAwake)
-				part.GetPhysics().SetActive(ActiveState.INACTIVE);
-		}
-		m_fQuietSince = 0;
-		m_fCheckSleepAt = now + m_fSettleTimeout * 1000;
-	}
-
-	//! Called while the broken board still exists: a spring left on a deleted board throws the other board out of the world.
-	void OnBoardBroken()
+	void BreakApart()
 	{
 		if (!m_bTornDown)
 			Release();
@@ -284,7 +242,7 @@ class MS_TireBarricadeComponent : ScriptComponent
 		if (m_Spring && BoardsHavePhysics())
 			m_Spring.Destroy();
 		m_Spring = null;
-		foreach (int i, IEntity board : m_aBoards)
+		foreach (IEntity board : m_aBoards)
 		{
 			if (!board)
 				continue;
@@ -294,44 +252,59 @@ class MS_TireBarricadeComponent : ScriptComponent
 			Physics body = board.GetPhysics();
 			if (!body)
 				continue;
-			if (i < m_aBolts.Count() && m_aBolts[i])
-				m_aBolts[i].Destroy();
 			// Destroying a joint leaves a sleeping board suspended until its body wakes.
 			if (!m_bTornDown && !board.IsDeleted())
 				body.SetActive(ActiveState.ACTIVE);
 		}
-		m_aBolts.Clear();
 		m_aStacks.Clear();
 		m_aAwake.Clear();
 		if (GetGame())
 			GetGame().GetCallqueue().Remove(CheckStacks);
 	}
 
-	// A spring from the bottom of the board straight down to the world pulls it back to where it stood; sliding and
-	// turning stay free, so a car can still shove the barricade along the ground.
-	protected PhysicsJoint Bolt(IEntity board)
+	// Anchor each tire independently. Restraining only the boards lets neighbouring stacks walk out between them.
+	PhysicsJoint Bolt(MS_TireBarricadePartComponent part)
 	{
-		vector boardTransform[4], anchor[4], boardFrame[4];
-		board.GetPhysics().GetDirectWorldTransform(boardTransform);
-		vector up = boardTransform[0].Normalized();
-		if (up[1] < 0)
-			up = up * -1;
-		float scale = board.GetScale();
+		IEntity entity = part.GetOwner();
+		Physics body = entity.GetPhysics();
+		if (!body)
+			return null;
+		bool board = MS_TireBarricadeBoardComponent.Cast(part) != null;
+		vector transform[4], anchor[4], local[4];
+		body.GetDirectWorldTransform(transform);
 		Math3D.MatrixIdentity4(anchor);
-		// The duckboard's collider is 1.25 m tall and 0.1 m thick before scaling, outward from the board's origin.
-		anchor[3] = board.GetOrigin() - up * 0.625 * scale + boardTransform[1].Normalized() * 0.05 * scale;
-		Math3D.MatrixInvMultiply4(boardTransform, anchor, boardFrame);
+		float strength = m_fBoltStrength;
+		float stretch = m_fBoltStretch;
+		if (board)
+		{
+			vector up = transform[0].Normalized();
+			if (up[1] < 0)
+				up = up * -1;
+			// The duckboard's collider is 1.25 m tall and 0.1 m thick before scaling, outward from the board's origin.
+			anchor[3] = entity.GetOrigin() + (transform[1].Normalized() * 0.05 - up * 0.625) * entity.GetScale();
+		}
+		else
+		{
+			anchor[3] = transform[3];
+			strength *= 0.5;
+			stretch *= 4;
+		}
+		Math3D.MatrixInvMultiply4(transform, anchor, local);
 		// The engine snaps a joint on the impulse it carries in one fixed physics step.
-		Physics6DOFSpringJoint bolt = PhysicsJoint.Create6DOFSpring(board, null, boardFrame, anchor, false, m_fBoltStrength * PhysicsWorld.GetTimeSlice(board));
+		Physics6DOFSpringJoint bolt = PhysicsJoint.Create6DOFSpring(entity, null, local, anchor, false, strength * PhysicsWorld.GetTimeSlice(entity));
 		if (!bolt)
 		{
-			Print("MS_TireBarricadeComponent: could not bolt a duckboard down", LogLevel.ERROR);
+			Print("MS_TireBarricadeComponent: could not anchor a barricade part", LogLevel.ERROR);
 			return null;
 		}
 
 		for (int axis = 0; axis < 6; axis++)
 			bolt.SetLimit(axis, 1, -1);
-		bolt.SetSpring(AXIS_UP, m_fBoltStrength / m_fBoltStretch, 1);
+		float stiffness = strength / stretch;
+		bolt.SetSpring(0, stiffness, 1);
+		if (board)
+			bolt.SetSpring(AXIS_UP, stiffness, 1);
+		bolt.SetSpring(2, stiffness, 1);
 		return bolt;
 	}
 
@@ -419,35 +392,76 @@ class MS_TireBarricadePartComponentClass : ScriptComponentClass {}
 class MS_TireBarricadePartComponent : ScriptComponent
 {
 	protected MS_TireBarricadeComponent m_Barricade;
+	protected PhysicsJoint m_Bolt;
+
+	override void OnPostInit(IEntity owner)
+	{
+		if (Replication.IsClient() && !SCR_Global.IsEditMode(owner))
+			SetEventMask(owner, EntityEvent.INIT);
+	}
+
+	override void EOnInit(IEntity owner)
+	{
+		// A proxy can arrive detached. Only the server has the joints that keep the row in place.
+		RplComponent rpl = RplComponent.Cast(owner.FindComponent(RplComponent));
+		if (rpl && rpl.IsProxy() && owner.GetPhysics())
+			owner.GetPhysics().ChangeSimulationState(SimulationState.COLLISION);
+	}
 
 	static MS_TireBarricadePartComponent Find(IEntity part)
 	{
 		return MS_TireBarricadePartComponent.Cast(part.FindComponent(MS_TireBarricadePartComponent));
 	}
 
-	void Watch(MS_TireBarricadeComponent barricade)
+	bool Watch(MS_TireBarricadeComponent barricade)
 	{
+		m_Bolt = barricade.Bolt(this);
+		if (!m_Bolt)
+			return false;
 		m_Barricade = barricade;
 		SetEventMask(GetOwner(), EntityEvent.PHYSICSACTIVE);
+		return true;
 	}
 
 	void StopWatching()
 	{
 		m_Barricade = null;
 		ClearEventMask(GetOwner(), EntityEvent.PHYSICSACTIVE);
+		Physics body = GetOwner().GetPhysics();
+		if (!body)
+			return;
+		if (m_Bolt)
+			m_Bolt.Destroy();
+		m_Bolt = null;
+		body.SetSleepingTreshold(0.4, 1.0);
 	}
 
 	override void EOnPhysicsActive(IEntity owner, bool activeState)
 	{
-		if (m_Barricade)
-			m_Barricade.QueueSupportCheck();
+		if (!m_Barricade)
+			return;
+		if (!activeState && owner.GetPhysics())
+			owner.GetPhysics().SetSleepingTreshold(0.4, 1.0);
+		m_Barricade.QueueSupportCheck();
 	}
 
 	override void OnTransformResetImpl(TransformResetParams params)
 	{
 		super.OnTransformResetImpl(params);
-		if (m_Barricade)
-			m_Barricade.QueueSupportCheck(0);
+		if (!m_Barricade)
+			return;
+		// Game Master carries the detached parts, but their world anchors stay behind.
+		if (!params.IsCorrection() && m_Bolt)
+		{
+			m_Bolt.Destroy();
+			m_Bolt = m_Barricade.Bolt(this);
+			if (!m_Bolt)
+			{
+				m_Barricade.BreakApart();
+				return;
+			}
+		}
+		m_Barricade.QueueSupportCheck(0);
 	}
 
 	override void OnDelete(IEntity owner)
@@ -463,7 +477,8 @@ class MS_TireBarricadeBoardComponent : MS_TireBarricadePartComponent
 {
 	override void OnDelete(IEntity owner)
 	{
+		// Release before deletion so the spring cannot launch the other board.
 		if (m_Barricade)
-			m_Barricade.OnBoardBroken();
+			m_Barricade.BreakApart();
 	}
 }

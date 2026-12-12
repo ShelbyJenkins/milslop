@@ -81,9 +81,8 @@ class MS_LooseTirePileComponent : ScriptComponent
 		trace.End = frame[3] - vector.Up * trace.Height;
 		float fraction = owner.GetWorld().TraceMove(trace, IsGround);
 		float offset = (1 - 2 * fraction) * trace.Height;
-		// Only correct gaps or penetrations within half a tire's height.
-		float distance = Math.AbsFloat(offset);
-		if (distance < 0.001 || distance > trace.Height * 0.5 || trace.TraceNorm[1] <= 0)
+		// A tire embedded past its centre can be pushed through the hill. Ignore blocked starts and large gaps.
+		if (fraction == 0 || trace.TraceNorm[1] <= 0 || offset < -trace.Height * 0.5 || Math.AbsFloat(offset) < 0.001)
 			return 0;
 		return offset;
 	}
@@ -105,11 +104,12 @@ class MS_LooseTirePileComponent : ScriptComponent
 			if (!tire || !tire.GetPhysics())
 				continue;
 			MS_TireBarricadePartComponent part = MS_TireBarricadePartComponent.Find(tire);
-			if (part)
+			if (!part || !part.Watch(barricade))
 			{
-				part.Watch(barricade);
-				m_aSupports.Insert(part);
+				StopWatching();
+				return;
 			}
+			m_aSupports.Insert(part);
 			vector centre = pile.CoordToLocal(tire.CoordToParent(tire.GetPhysics().GetCenterOfMass()));
 			if (centre[1] < low[1])
 				low = centre;

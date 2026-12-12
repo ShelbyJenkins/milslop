@@ -1,0 +1,145 @@
+Vehicle T601_Blue : "{18DB666895492297}Prefabs/Vehicles/Wheeled/T601/T601_blue.et" {
+ coords 118 1 37
+}
+Vehicle V2101_Red : "{1689340AD95AE7F4}Prefabs/Vehicles/Wheeled/V2101/V2101_red.et" {
+ coords 118 1 50
+}
+Vehicle S1203_Transport : "{11A28C90DB40318D}Prefabs/Vehicles/Wheeled/S1203/S1203_transport_red.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   m_aVehicleProfiles {
+    STS_VehicleSeatProfile "{D2ACA7B0C073BB74}" {
+     m_sPrefabGUID "11A28C90DB40318D"
+     m_aSeats {
+      STS_NamedSeat "{FB3E7E494688BAA8}" {
+       m_sCompartment "Passenger_r01"
+      }
+      STS_NamedSeat "{56676B0C0DBB9F44}" {
+       m_sCompartment "Passenger_l02"
+      }
+      STS_NamedSeat "{B16FC40FC98E8F77}" {
+       m_sCompartment "Passenger_r02"
+      }
+      STS_NamedSeat "{0DF4C74B69A7AA60}" {
+       m_sCompartment "passenger_l03"
+      }
+      STS_NamedSeat "{A37807D58E1082E0}" {
+       m_sCompartment "passenger_r03"
+      }
+     }
+    }
+   }
+  }
+ }
+ coords 118 1 63
+}
+Vehicle UAZ452_Transport : "{1FBB492E86002BF5}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_transport.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   m_aVehicleProfiles {
+    STS_VehicleSeatProfile "{C093880584748C94}" {
+     m_sPrefabGUID "1FBB492E86002BF5"
+     m_aSeats {
+      STS_NamedSeat "{10D3321EC06FE7AE}" {
+       m_sCompartment "Passenger_r01"
+      }
+      STS_NamedSeat "{AC6E5E92723D4E86}" {
+       m_sCompartment "Passenger_l02"
+      }
+      STS_NamedSeat "{58706AA78689B442}" {
+       m_sCompartment "Passenger_l03"
+      }
+      STS_NamedSeat "{2F7781E804ED2E48}" {
+       m_sCompartment "Passenger_l04"
+      }
+      STS_NamedSeat "{45E4A0D4E60D4164}" {
+       m_sCompartment "Passenger_l05"
+      }
+      STS_NamedSeat "{D93639913368342C}" {
+       m_sCompartment "Passenger_r02"
+      }
+      STS_NamedSeat "{ECA270BCE5C6124D}" {
+       m_sCompartment "Passenger_r03"
+      }
+     }
+    }
+   }
+  }
+ }
+ coords 118 1 76
+}
+Vehicle UAZ469_Uncovered : "{16A674FE31B0921C}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   m_aVehicleProfiles {
+    STS_VehicleSeatProfile "{584C9AC527D13C70}" {
+     m_aSeats {
+      STS_NamedSeat "{5A6CF0A22014D257}" {
+       m_sCompartment "Passenger_l02"
+      }
+      STS_NamedSeat "{ADAF61D87575244F}" {
+       m_sCompartment "Passenger_r02"
+      }
+     }
+    }
+   }
+  }
+ }
+ coords 138 1 24
+}
+Vehicle Ural4320_Open_Transport : "{16C1F16C9B053801}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   m_aVehicleProfiles {
+    STS_VehicleSeatProfile "{09C1BCBE9D89F70A}" {
+     m_sPrefabGUID "16C1F16C9B053801"
+     m_aSeats {
+      STS_NamedSeat "{C88D33FFA914B3B5}" {
+       m_sCompartment "Passenger_r01"
+      }
+      STS_NamedSeat "{5D1CF36C2D4DFC86}" {
+       m_sCompartment "Passenger_l02"
+      }
+      STS_NamedSeat "{19DC4C0516BA0DE8}" {
+       m_sCompartment "Passenger_r02"
+      }
+      STS_NamedSeat "{770DFB6FE0DB42DD}" {
+       m_sCompartment "Passenger_l03"
+      }
+      STS_NamedSeat "{A30FEACE128A63B1}" {
+       m_sCompartment "Passenger_r03"
+      }
+      STS_NamedSeat "{DAD418BAAB6132C2}" {
+       m_sCompartment "Passenger_l04"
+      }
+      STS_NamedSeat "{D6A3E34251E0D6AD}" {
+       m_sCompartment "Passenger_r04"
+      }
+      STS_NamedSeat "{7731937AD741B3F2}" {
+       m_sCompartment "Passenger_l05"
+      }
+      STS_NamedSeat "{F46CD1086285F864}" {
+       m_sCompartment "Passenger_r05"
+      }
+      STS_NamedSeat "{1AF55D807D3A7C96}" {
+       m_sCompartment "Passenger_l06"
+      }
+      STS_NamedSeat "{D1C7505861807224}" {
+       m_sCompartment "Passenger_r06"
+      }
+      STS_NamedSeat "{204AFD4A9B7C4251}" {
+       m_sCompartment "Passenger_l07"
+      }
+      STS_NamedSeat "{B50230D16C8C04F7}" {
+       m_sCompartment "Passenger_r07"
+      }
+     }
+    }
+   }
+  }
+ }
+ coords 138 1 63
+}
+Vehicle MS_UAZ469_Covered : "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et" {
+ coords 158 1 37
+}

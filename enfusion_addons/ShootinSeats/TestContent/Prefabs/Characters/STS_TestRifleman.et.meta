@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{A2276042DBCD71F6}Prefabs/Characters/STS_TestRifleman.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+ }
+}

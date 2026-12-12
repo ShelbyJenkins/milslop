@@ -25,10 +25,11 @@ damping. An empty list gives engine boost only. Clear **Require Wheel Contact**
 to allow thrust in the air. Enable **Airborne Boost And Twist** for body-relative
 thrust and pitch when the boost wheels lose contact or the vehicle is on its side.
 
-Hold left mouse to boost with the engine running. W/S selects direction in
-automatic gears. Without either pedal, boost supplies throttle in the travel
-direction, or forward at rest. Manual gears select direction directly. Held
-boost resumes at full charge. A fresh press can use partial charge.
+Hold left mouse to boost with the engine running. During boost with full
+driving assistance, W selects forward and S selects reverse even while moving.
+Without pedal input, boost follows travel direction or starts forward at rest.
+Manual gears set direction directly. Held boost resumes at full charge.
+Press again to use partial charge.
 
 For an amphibious car, use `LBR_AmphibiousBoostComponent`. In water its
 **Water Acceleration** pushes the vehicle body in either direction.
