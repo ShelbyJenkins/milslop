@@ -5,7 +5,7 @@ class MS_PlaySettingsPlugin : WorldEditorPlugin
 	[Attribute("0", UIWidgets.CheckBox, "Run the selected matchup's authored warm-up before playing it.")]
 	bool m_bIncludeWarmup;
 
-	[Attribute("1", UIWidgets.CheckBox, "Open Game Master when an arena, matchup or world preview starts.")]
+	[Attribute("1", UIWidgets.CheckBox, "Open Game Master for Base World Only, Preview Arena and Preview Matchup.")]
 	bool m_bStartInGameMaster = true;
 
 	override void Run() { Configure(); }
@@ -41,7 +41,7 @@ class MS_PlaySetup
 			return;
 		}
 		IEntitySource selected;
-		if (action != MS_EWorkbenchPlayAction.PREVIEW_WORLD)
+		if (action != MS_EWorkbenchPlayAction.BASE_WORLD_ONLY)
 		{
 			if (api.GetSelectedEntitiesCount() > 0) selected = api.GetSelectedEntity();
 			while (selected && !selected.GetClassName().ToType().IsInherited(selectedType))
@@ -127,9 +127,9 @@ class MS_PreviewMatchupPlugin : WorldEditorPlugin
 	override void Run() { MS_PlaySetup.Launch(MS_EWorkbenchPlayAction.PREVIEW_MATCHUP, MS_MatchupEntity); }
 }
 
-[WorkbenchPluginAttribute(name: "Preview World", description: "Preview the world's global environment without starting matches.", wbModules: {"WorldEditor"}, category: "Mil Slop/Play")]
-class MS_PreviewWorldPlugin : WorldEditorPlugin
+[WorkbenchPluginAttribute(name: "Base World Only", description: "Play the base map without arena props, warm-up content or matches for this session.", wbModules: {"WorldEditor"}, category: "Mil Slop/Play")]
+class MS_BaseWorldOnlyPlugin : WorldEditorPlugin
 {
-	override void Run() { MS_PlaySetup.Launch(MS_EWorkbenchPlayAction.PREVIEW_WORLD, GenericEntity); }
+	override void Run() { MS_PlaySetup.Launch(MS_EWorkbenchPlayAction.BASE_WORLD_ONLY, GenericEntity); }
 }
 #endif

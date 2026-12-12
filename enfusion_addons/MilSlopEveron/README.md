@@ -372,16 +372,15 @@ part of its field, exercising queued overflow as the first vehicles leave.
 
 ## Workbench preview
 
-Enable **Mil Slop / World / Base World Only** on `MilSlop` to play the
-map in Game Master without arenas, warm-up content or matches. It also works
-when hosted; Mil Slop plugin launches override it for their session.
+Choose **Plugins > Mil Slop > Play > Base World Only** to explore the map
+without arena props, warm-up content or matches for one session. For ordinary
+Play and hosted sessions, enable **Mil Slop / World / Base World Only** on
+`MilSlop`. Plugin launches override that setting for their session.
 
-Use **Plugins > Mil Slop > Play** to launch **Play Matchup**, **Preview
-Arena**, **Preview Matchup**, or **Preview World** directly. **Mil Slop Play
-Settings** saves **Include Warmup** for match launches and **Start In Game
-Master** for previews. Selection and launch preferences do not change world
-authoring. Play Matchup returns to World Editor after results and cleanup;
-previews remain open until Stop.
+The same menu offers **Play Matchup**, **Preview Arena** and **Preview Matchup**.
+**Mil Slop Play Settings** saves **Include Warmup** for match launches and
+**Start In Game Master** for previews, including Base World Only. Play Matchup
+returns to World Editor after results and cleanup. Previews stay open until Stop.
 
 See [Launch matches and previews](docs/WORKBENCH_PREVIEW.md) for selection,
 camera controls, environment experiments and the live validation procedure.

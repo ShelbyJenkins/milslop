@@ -58,8 +58,9 @@ need valid snapshots to retire their originals. The runtime builder creates
 only the selected warm-up or combat content, using the same generated prefabs
 on server and clients, including their authored component overrides.
 
-An arena preview also retires every managed area's originals and builds only
-the selected arena. A world preview retains authored content for inspection.
+Arena and matchup previews retire every managed area's originals and build only
+the selected arena. **Base World Only** removes arena and warm-up props even
+where snapshot capture is disabled and builds no replacements.
 This isolation begins after startup capture and retirement: Enfusion still
 instantiates the authored world first. It does not eliminate initial loading
 of inactive props. Terrain objects outside managed area trees are unchanged.

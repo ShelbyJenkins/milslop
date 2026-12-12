@@ -17,7 +17,8 @@ class MS_WorldRootEntity : GenericEntity
 	static bool IsBaseWorldOnlyRequested()
 	{
 #ifdef WORKBENCH
-		if (MS_WorkbenchPlayRequest.Get()) return false;
+		MS_WorkbenchPlayRequest request = MS_WorkbenchPlayRequest.Get();
+		if (request) return request.GetAction() == MS_EWorkbenchPlayAction.BASE_WORLD_ONLY;
 #endif
 		if (!GetGame())
 			return false;

@@ -9,7 +9,8 @@ Open a Mil Slop world and stop Play. Under **Plugins > Mil Slop > Play**:
 - **Preview Arena** previews the selected arena. Its sole enabled matchup
   supplies overrides; with several enabled matchups, use Preview Matchup.
   An arena without enabled matchups uses global and arena defaults.
-- **Preview World** previews the global environment without activating an arena.
+- **Base World Only** uses the global environment and removes arena and warm-up
+  props for this session. It needs no selection.
 
 Selecting a child also selects its owning matchup or arena for the action.
 Actions start full-screen Play immediately. Previews remain open until Stop.
@@ -31,17 +32,17 @@ settings, including **Game Master Settings > Start On World Editor Camera**.
 Closing Game Master returns to the debug camera; later switches preserve the
 current view. The native **Ctrl+Alt+C** shortcut remains available.
 
-Preview needs valid selected geometry, visual settings and content, but does not
-require a gameplay-ready roster, spawn layout, warm-up area or playlist. Invalid
-preview startup reports its reason and returns to World Editor.
+Arena and matchup previews need valid geometry, visual settings and content.
+They can run without a gameplay-ready roster, spawn layout, warm-up area or
+playlist. Invalid preview startup reports its reason and returns to World Editor.
 
 RainbowVeil's local boundary effects follow the active camera. Movement paths,
 weather and sea timelines start when the preview view is ready. Environment
 inheritance and random selection follow match rules; stop and relaunch to reroll
 or apply authoring edits. Game Master can change the running environment.
 
-Arena previews retire originals from all managed arenas and warm-up areas, then
-build only the selected combat layout. World preview keeps authored content.
+Arena and matchup previews retire originals from all managed arenas and warm-up
+areas, then build only the selected combat layout.
 Refresh generated snapshots through the ordinary
 [arena content workflow](../../MilSlopCore/docs/systems/arena-content/README.md).
 Reproduce experiments worth keeping in World Editor after stopping Play.
@@ -55,13 +56,15 @@ Use a graphical Workbench session with the actual world and prefabs loaded.
   smoke or countdown. Observe results, completed cleanup and automatic return
   to World Editor. Repeat with Include Warmup on and observe the authored
   staging, countdown and transition before the selected match.
-- **MS-OBS-PREVIEW-WORLD:** Launch Preview World and observe global environment
-  progression and camera access for longer than the warm-up interval. No match,
-  player body, bots or rotation starts. Check fixed and advancing clocks.
+- **MS-OBS-BASE-WORLD-ONLY:** With the world setting off, launch Base World Only.
+  Check that arena and warm-up props are gone. Observe the global environment
+  and camera for longer than the warm-up interval with fixed and advancing clocks.
+  No match, player body, bots or rotation starts. Stop and confirm the setting
+  is still off and ordinary Play uses the playlist.
 - **MS-OBS-PREVIEW-ARENA:** Preview an arena with one enabled matchup, a Disabled
   matchup explicitly, and an arena with no enabled matchups. Inspect the correct
   props, environment and boundary effects. Confirm no duplicate props and no
-  content from inactive arenas or warm-up sites. World preview retains originals.
+  content from inactive arenas or warm-up sites.
 - **MS-OBS-PREVIEW-CAMERAS:** Move the Workbench viewport to a distinct position
   and direction. Check preview startup with Start In Game Master both ways and
   the native editor-camera preference enabled. Move and switch between cameras;

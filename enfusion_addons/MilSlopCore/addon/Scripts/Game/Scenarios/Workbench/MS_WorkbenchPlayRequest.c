@@ -4,7 +4,7 @@ enum MS_EWorkbenchPlayAction
 	MATCHUP,
 	PREVIEW_ARENA,
 	PREVIEW_MATCHUP,
-	PREVIEW_WORLD
+	BASE_WORLD_ONLY
 }
 
 // Only this Play world may consume the editor's one-shot launch intent.
