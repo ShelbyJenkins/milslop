@@ -2,7 +2,7 @@ MS_ArenaEntityClosed SkauPoint {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{6B4BA08C12BE0754}Prefabs/Generated/MilSlopEveron/Arenas/SkauPoint/SkauPoint_Content.099F8F5482F9E754.et"
+   m_rSnapshot "{32958468BAD04DCC}Prefabs/Generated/MilSlopEveron/Arenas/SkauPoint/SkauPoint_Content.36D00922B02A6122.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/SkauPoint"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -852,10 +852,6 @@ MS_ArenaEntityClosed SkauPoint {
           1
          }
          ContextName "bow_port"
-         m_STSSeat STS_Seat "{ADE1A1DE00000851}" {
-          m_ePose GROUND_UNARMED
-          m_fAimYawLimit 80
-         }
         }
         CargoCompartmentSlot BowStarboard : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
          CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
@@ -894,10 +890,6 @@ MS_ArenaEntityClosed SkauPoint {
           2
          }
          ContextName "bow_starboard"
-         m_STSSeat STS_Seat "{ADE1A1DE00000852}" {
-          m_ePose GROUND_RIFLE
-          m_fAimYawLimit 80
-         }
         }
         CargoCompartmentSlot PortPassenger : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
          CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
@@ -977,11 +969,7 @@ MS_ArenaEntityClosed SkauPoint {
           m_sIconName "veh_commander"
          }
          ContextName "number_one_seat"
-         m_STSSeat CBM_SpotlightSeat "{ADE1A1DE00000853}" {
-          m_fAimYawLimit 80
-          m_bNativeWeaponObstruction 1
-          m_sSpotlightSlot "Spotlight"
-         }
+         m_sCBMSpotlightSlot "Spotlight"
         }
         CargoCompartmentSlot SternSunbath : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
          CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {

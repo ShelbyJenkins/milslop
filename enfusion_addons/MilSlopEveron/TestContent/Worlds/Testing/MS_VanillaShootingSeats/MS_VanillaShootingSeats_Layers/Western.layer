@@ -1,0 +1,39 @@
+Vehicle MS_M151A2 : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   m_sPassengerSeats "Passenger_r01 Passenger_l02 Passenger_r02"
+  }
+ }
+ coords 138 1.5 37
+}
+Vehicle MS_M998_uncovered : "{5674FAEB9AB7BDD0}Prefabs/Vehicles/Wheeled/M998/M998_uncovered.et" {
+ coords 138 1.5 50
+}
+Vehicle MS_M923A1_transport : "{F1FBD0972FA5FE09}Prefabs/Vehicles/Wheeled/M923A1/M923A1_transport.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   m_sPassengerSeats "Passenger_r01 Passenger_l02 Passenger_r02 Passenger_l03 Passenger_r03 Passenger_l04 Passenger_r04 Passenger_l05 Passenger_r05 Passenger_l06 Passenger_r06 Passenger_l07 Passenger_r07"
+  }
+ }
+ coords 138 1.5 76
+}
+Vehicle MS_UH1H : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   m_sPassengerSeats "Passenger_l01 Passenger_l02 Passenger_l03 Passenger_r01 Passenger_r02 Passenger_r03 Gunner_l Gunner_r"
+  }
+ }
+ coords 128 1.5 96
+}
+Vehicle MS_M151A2_Transport : "{47D94E1193A88497}Prefabs/Vehicles/Wheeled/M151A2/M151A2_transport.et" {
+ coords 158 1 24
+}
+Vehicle MS_M998_Covered : "{B55C6990A6A9411B}Prefabs/Vehicles/Wheeled/M998/M998_covered.et" {
+ coords 158 1 50
+}
+Vehicle MS_M998_CoveredLong : "{9B1BF9644E0378D6}Prefabs/Vehicles/Wheeled/M998/M998_covered_long.et" {
+ coords 158 1 63
+}
+Vehicle MS_M1025_Hardtop : "{4A71F755A4513227}Prefabs/Vehicles/Wheeled/M998/M1025.et" {
+ coords 158 1 76
+}

@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{B9738AB2D2CA358E}Worlds/Testing/MS_EnclosedSeatChecks/MS_EnclosedSeatChecks.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

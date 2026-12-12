@@ -1,0 +1,8 @@
+Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  MS_S105ShootingSeatTestComponent "{190BFB71C6907AD4}" {
+   m_bEnabled 0
+  }
+ }
+}

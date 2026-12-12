@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{71E86940BB4AA4DB}Worlds/Testing/MS_S105SingleX/MS_S105SingleX.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -9,8 +9,8 @@ optional. For wholly native routes, use
 ## Workbench setup
 
 Add the navigator to the vehicle and create its **Path** as `MP_VehiclePath`.
-Name the world spline/polyline in **Path**. **Speed** is scripted km/h;
-native AI selects ground speed. **Start Time** delays route driving after Start.
+Name the world spline/polyline in **Path**. **Speed** sets scripted travel in km/h.
+**Start Time** delays route driving after Start.
 Starting navigation does not apply a brake or zero-throttle command.
 **Stop Time** zero disables the timer.
 Enable **Full Throttle** to hold full power during scripted navigation until

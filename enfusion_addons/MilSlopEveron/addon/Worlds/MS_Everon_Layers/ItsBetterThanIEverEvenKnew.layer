@@ -370,9 +370,10 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
     }
    }
    m_sMatchupId "its-better-than-i-ever-even-knew-race"
-   m_sLoadingScreenLocation "it's better than i ever even knew"
+   m_rStartMessageLayout "{8613C6C6892B7BD9}UI/layouts/StartMessages/MS_Start_ItsBetterThanIEverEvenKnew.layout"
+   m_sLoadingScreenLocation "It's Not an Airboat"
    m_eActivation ENABLED
-   m_iMinimumPlayers 2
+   m_iMinimumPlayers 1
    m_iWarmupAreaId 4
    m_iBotRespawnSeconds 60
    {
@@ -556,12 +557,6 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
          m_sPadKey "its-better-start"
          m_rVehiclePrefab "{20ED7698CE53F72C}Prefabs/Vehicles/Boats/Catalina_79/MS_Catalina79Race.et"
          {
-          MS_RaceSpawnConnectorEntity {
-           components {
-            Hierarchy "{DDA005EE66B345B5}" {
-            }
-           }
-          }
           MP_VehicleSpawnPolygonEntity {
            components {
             Hierarchy "{A183B82B625C4EAA}" {
@@ -584,6 +579,12 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
            IsClosed 1
            LineColor 255 140 0 255
           }
+          MS_RaceSpawnConnectorEntity {
+           components {
+            Hierarchy "{DDA005EE66B345B5}" {
+            }
+           }
+          }
          }
         }
        }
@@ -601,13 +602,6 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
           m_sPadKey "its-better-cp-01"
           m_rVehiclePrefab "{20ED7698CE53F72C}Prefabs/Vehicles/Boats/Catalina_79/MS_Catalina79Race.et"
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{3E8A3A24C84D43AA}" {
-             }
-            }
-            coords -114.177 -20.501 162.122
-           }
            MP_VehicleSpawnPolygonEntity {
             components {
              Hierarchy "{FA9AF0B411A049D4}" {
@@ -630,6 +624,13 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
             IsClosed 1
             LineColor 255 140 0 255
            }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{3E8A3A24C84D43AA}" {
+             }
+            }
+            coords -114.177 -20.501 162.122
+           }
           }
          }
         }
@@ -646,13 +647,6 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
           m_sPadKey "its-better-cp-02"
           m_rVehiclePrefab "{20ED7698CE53F72C}Prefabs/Vehicles/Boats/Catalina_79/MS_Catalina79Race.et"
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{1867EC731C644C35}" {
-             }
-            }
-            coords 76.805 -51.672 182.316
-           }
            MP_VehicleSpawnPolygonEntity {
             components {
              Hierarchy "{B22774F73830433C}" {
@@ -683,6 +677,13 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
             IsClosed 1
             LineColor 255 140 0 255
            }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{1867EC731C644C35}" {
+             }
+            }
+            coords 76.805 -51.672 182.316
+           }
           }
          }
         }
@@ -699,13 +700,6 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
           m_sPadKey "its-better-cp-03"
           m_rVehiclePrefab "{20ED7698CE53F72C}Prefabs/Vehicles/Boats/Catalina_79/MS_Catalina79Race.et"
           {
-           MS_RaceSpawnConnectorEntity {
-            components {
-             Hierarchy "{7CF2819B249F4530}" {
-             }
-            }
-            coords 27.382 19.862 149.082
-           }
            MP_VehicleSpawnPolygonEntity {
             components {
              Hierarchy "{05E0A5D0F8C845D7}" {
@@ -725,6 +719,13 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
             }
             IsClosed 1
             LineColor 255 140 0 255
+           }
+           MS_RaceSpawnConnectorEntity {
+            components {
+             Hierarchy "{7CF2819B249F4530}" {
+             }
+            }
+            coords 27.382 19.862 149.082
            }
           }
          }

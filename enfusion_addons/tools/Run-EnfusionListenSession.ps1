@@ -12,17 +12,44 @@ param(
     [string]$FinishPattern,
     [int]$FinishSeconds,
     [switch]$LowestGraphics,
-    [ValidateSet('respawn', 'area')][string]$MotorPoolValidation
+    [ValidateSet('respawn', 'area')][string]$MotorPoolValidation,
+    [switch]$S105SeatValidation,
+    [switch]$EnclosedSeatValidation,
+    [switch]$WindowMeleeValidation
 )
 $ErrorActionPreference = 'Stop'
 if ($FinishPattern -and !$HostOnly) { throw 'FinishPattern requires HostOnly.' }
 if ($LateJoin -and $HostOnly) { throw 'LateJoin requires the host and initial observer.' }
-if ($MotorPoolValidation -and ($HostOnly -or $LateJoin)) { throw 'MotorPool validation requires the listen host and one observer.' }
+if (@($MotorPoolValidation, $S105SeatValidation, $EnclosedSeatValidation, $WindowMeleeValidation).Where({ $_ }).Count -gt 1) { throw 'Select one multiplayer validation.' }
+$validation = if ($MotorPoolValidation) { "MotorPool $MotorPoolValidation" } elseif ($S105SeatValidation) { 'S105 shooting seats' } elseif ($EnclosedSeatValidation) { 'Enclosed shooting seats' } elseif ($WindowMeleeValidation) { 'Passenger window melee' }
+if ($validation -and ($HostOnly -or $LateJoin)) { throw "$validation requires the listen host and one observer." }
 . (Join-Path $PSScriptRoot 'Enfusion-Projects.ps1')
 
-function Read-MotorPoolVerdict([string]$Profile, [string]$Peer) {
+function Read-ValidationVerdict([string]$Profile, [string]$Peer) {
     $peerLog = Get-ChildItem -LiteralPath $Profile -Recurse -Filter console.log | Select-Object -First 1
     if (!$peerLog) { return $false }
+    if ($S105SeatValidation -or $EnclosedSeatValidation -or $WindowMeleeValidation) {
+        $output = Get-Content -LiteralPath $peerLog.FullName -Raw
+        $suite = if ($WindowMeleeValidation) { 'MS_WINDOW_MELEE' } elseif ($EnclosedSeatValidation) { 'MS_ENCLOSED_SEATS' } else { 'MS_S105_SHOOTING_TEST' }
+        if ($output -match ('(?:{0} FAIL|Virtual Machine Exception|Can.t compile "[^"]+" script module|RplConnection::ValidationError|RplCreationError|Kicked from game\.)[^\r\n]*' -f $suite)) {
+            throw "$Peer failed: $($Matches[0]). Log: $($peerLog.FullName)"
+        }
+        $server = [int]($Peer -eq 'host')
+        if ($WindowMeleeValidation -and $output -match "$suite COMPLETE server=$server\b") {
+            foreach ($vehicle in 'S105_LightBlue', 'MS_UAZ469_Covered', 'MS_M998_Covered', 'MS_M998_CoveredLong', 'MS_M1025_Hardtop') {
+                foreach ($seat in 'Passenger_r01', 'Passenger_l02', 'Passenger_r02') {
+                    if ($output -notmatch "$suite PASS vehicle=$vehicle seat=$seat\b") { throw "$Peer missing $vehicle $seat. Log: $($peerLog.FullName)" }
+                }
+            }
+            foreach ($pair in 'Passenger_r01 window_rf', 'Passenger_l02 window_lr', 'Passenger_r02 window_rr') {
+                $seat, $pane = $pair.Split(' ')
+                foreach ($part in $pane, "${pane}2") {
+                    if ($output -notmatch "$suite PASS vehicle=S105_LightBlue seat=$seat pane=$part\b") { throw "$Peer missing S105 $part. Log: $($peerLog.FullName)" }
+                }
+            }
+        }
+        return [bool]($output -match "$suite COMPLETE server=$server\b")
+    }
     $complete = $false
     foreach ($line in Get-Content -LiteralPath $peerLog.FullName) {
         if ($line -match "MP_VALIDATION suite=$MotorPoolValidation peer=(?:host|client) event=(?:case|complete)\b.*\bresult=FAIL\b") {
@@ -31,6 +58,54 @@ function Read-MotorPoolVerdict([string]$Profile, [string]$Peer) {
         if ($line -match "MP_VALIDATION suite=$MotorPoolValidation peer=$Peer event=complete result=PASS\b") { $complete = $true }
     }
     return $complete
+}
+
+function Get-S105SeatResults([string]$Profile, [string]$Peer) {
+    $log = Get-ChildItem -LiteralPath $Profile -Recurse -Filter console.log | Select-Object -First 1
+    $output = Get-Content -LiteralPath $log.FullName -Raw
+    $passengers = @('Passenger_r01', 'Passenger_l02', 'Passenger_r02')
+    $cases = foreach ($from in $passengers) {
+        "door_action seat=$from"
+        foreach ($to in $passengers + 'PilotCompartment') {
+            if ($from -ne $to) { "free_look from=$from to=$to" }
+        }
+    }
+    foreach ($case in $cases) {
+        $result = 'MISSING'
+        if ($output -match "MS_S105_SHOOTING_TEST CASE_FAIL $case\b([^\r\n]*)") { $result = 'FAIL' + $Matches[1] }
+        elseif ($output -match "MS_S105_SHOOTING_TEST PASS $case\b") { $result = 'PASS' }
+        [pscustomobject]@{ Peer = $Peer; Case = $case; Result = $result }
+    }
+}
+
+function Test-EnclosedSeatResults([string]$Profile, [string]$Peer) {
+    $log = Get-ChildItem -LiteralPath $Profile -Recurse -Filter console.log | Select-Object -First 1
+    $server = [int]($Peer -eq 'host')
+    $report = @(Select-String -LiteralPath $log.FullName -Pattern 'MS_ENCLOSED_SEATS (PASS|CASE_FAIL|COMPLETE)\b')
+    $actual = @(foreach ($entry in $report) {
+        if ($entry.Line -match 'MS_ENCLOSED_SEATS PASS (vehicle=\S+ check=\S+ from=\S* to=\S*)') { $Matches[1] }
+    })
+    $sources = @('Passenger_r01', 'Passenger_l02', 'Passenger_r02')
+    $expected = foreach ($name in 'MS_M151A2_Transport', 'MS_UAZ469_Covered', 'MS_M998_Covered', 'MS_M998_CoveredLong', 'MS_M1025_Hardtop') {
+        "vehicle=$name check=layout from= to="
+        $targets = $sources + 'PilotCompartment'
+        if ($name -eq 'MS_UAZ469_Covered') { $targets += 'Passenger_m02' }
+        $window = if ($name -eq 'MS_M151A2_Transport') { 'open_canvas' } else { 'window' }
+        foreach ($from in $sources) {
+            foreach ($check in $window, 'boarding', 'door_key', 'single_x', 'reentry') {
+                "vehicle=$name check=$check from=$from to="
+            }
+            foreach ($to in $targets) {
+                if ($from -ne $to) { "vehicle=$name check=free_look from=$from to=$to" }
+            }
+        }
+    }
+    $difference = @(Compare-Object -ReferenceObject $expected -DifferenceObject $actual)
+    foreach ($case in $difference) { Write-Host "$Peer $($case.SideIndicator) $($case.InputObject)" }
+    $failures = $report -match 'MS_ENCLOSED_SEATS CASE_FAIL\b'
+    $complete = $report -match "MS_ENCLOSED_SEATS COMPLETE server=$server\b"
+    ($failures + $complete) | ForEach-Object { Write-Host $_.Line }
+    return !$difference -and !$failures -and [bool]($complete -match '\bfailures=0 vehicles=5 seats=15 checks=128\b')
 }
 
 $workspace = Get-EnfusionWorkspaceRoot
@@ -72,10 +147,10 @@ $common = @('-gproj', (Quote-Argument $project), '-addons', ($graph.LoadedGuids 
     '-addonsDir', (Quote-Argument ((@("$gameDirectory/addons") + $roots + @($workshop)) -join ',')),
     '-logLevel', 'debug', '-noThrow', '-disableCrashReporter', '-noPause', '-maxFPS', '60', '-forceUpdate', '-logsDir', 'session')
 if ($NoSound) { $common += '-noSound' }
-if ($LowestGraphics) {
+if ($LowestGraphics -or $EnclosedSeatValidation -or $WindowMeleeValidation) {
     # The game reads graphics settings from the profile's per-account save folder, so reuse the folder names of the real profile.
     $accounts = @(Get-ChildItem -LiteralPath (Join-Path (Get-EnfusionDocumentsDirectory) 'My Games/ArmaReforger/profile/.save') -Directory -Filter 'app*_user*' -ErrorAction SilentlyContinue)
-    if (!$accounts) { throw 'LowestGraphics needs a game profile: start Arma Reforger once.' }
+    if ($LowestGraphics -and !$accounts) { throw 'LowestGraphics needs a game profile: start Arma Reforger once.' }
     foreach ($peerProfile in @($hostProfile, $clientProfile)) {
         foreach ($account in $accounts) {
             $settings = Join-Path $peerProfile "profile/.save/$($account.Name)/settings"
@@ -83,10 +158,14 @@ if ($LowestGraphics) {
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'LowestGraphics.conf') -Destination (Join-Path $settings 'ReforgerEngineSettings.conf')
         }
     }
+}
+if ($LowestGraphics) {
     # A 320x180 window at 20% render scale crashed the game at startup.
     $common += @('-window', '-screenWidth', '640', '-screenHeight', '360')
 }
-if ($LateJoin -or $MotorPoolValidation) { $common += '-noBackend' }
+if ($LateJoin -or $validation) { $common += '-noBackend' }
+if ($S105SeatValidation) { $common += '-msS105SeatValidation' }
+if ($WindowMeleeValidation) { $common += '-msWindowMeleeValidation' }
 $hostProcess = $null
 $clientProcess = $null
 $lateProcess = $null
@@ -103,7 +182,7 @@ try {
         if ($hostProcess.HasExited) { throw "Listen host exited; see $hostProfile." }
         if ((Get-Date) -gt $deadline) { throw "Listen host did not become ready; see $hostProfile." }
         $log = Get-ChildItem -LiteralPath $hostProfile -Recurse -Filter console.log | Select-Object -First 1
-        if ($MotorPoolValidation) { $null = Read-MotorPoolVerdict $hostProfile 'host' }
+        if ($validation) { $null = Read-ValidationVerdict $hostProfile 'host' }
         $ready = $log -and (Select-String -LiteralPath $log.FullName -Pattern $ReadyPattern -Quiet)
     } while (!$ready)
     if ($HostOnly) {
@@ -124,19 +203,31 @@ try {
     else {
         $clientArgs = $common + @('-client', "127.0.0.1:$Port", '-profile', (Quote-Argument $clientProfile), '-userName', 'Observer')
         $clientProcess = Start-Process -FilePath (Join-Path $gameDirectory 'ArmaReforgerSteamDiag.exe') -ArgumentList $clientArgs -WorkingDirectory $gameDirectory -WindowStyle $clientWindowStyle -PassThru
-        if ($MotorPoolValidation) {
-            Write-Output "Waiting for MotorPool $MotorPoolValidation results from both peers. Host PID $($hostProcess.Id); client PID $($clientProcess.Id)."
-            $deadline = (Get-Date).AddSeconds(600)
+        if ($validation) {
+            Write-Output "Waiting for $validation results from both peers. Host PID $($hostProcess.Id); client PID $($clientProcess.Id)."
+            $timeout = if ($EnclosedSeatValidation) { 1800 } elseif ($S105SeatValidation) { 900 } else { 600 }
+            $deadline = (Get-Date).AddSeconds($timeout)
             do {
                 Start-Sleep -Milliseconds 500
-                $hostDone = Read-MotorPoolVerdict $hostProfile 'host'
-                $clientDone = Read-MotorPoolVerdict $clientProfile 'client'
+                $hostDone = Read-ValidationVerdict $hostProfile 'host'
+                $clientDone = Read-ValidationVerdict $clientProfile 'client'
                 if ($hostDone -and $clientDone) { break }
                 $hostProcess.Refresh()
                 $clientProcess.Refresh()
                 if ($hostProcess.HasExited -or $clientProcess.HasExited) { throw "A peer exited before both validation reports arrived; see $session." }
-                if ((Get-Date) -gt $deadline) { throw "MotorPool $MotorPoolValidation timed out: host complete=$hostDone, client complete=$clientDone. Logs: $session" }
+                if ((Get-Date) -gt $deadline) { throw "$validation timed out: host complete=$hostDone, client complete=$clientDone. Logs: $session" }
             } while ($true)
+            if ($S105SeatValidation) {
+                $results = @(Get-S105SeatResults $hostProfile 'host') + @(Get-S105SeatResults $clientProfile 'client')
+                foreach ($case in $results) { Write-Output "$($case.Peer) $($case.Case) $($case.Result)" }
+                $failed = @($results | Where-Object { $_.Result -ne 'PASS' } | ForEach-Object { "$($_.Peer) $($_.Case) $($_.Result)" })
+                if ($failed) { throw ("S105 seat validation failed: " + ($failed -join '; ') + ". Logs: $session") }
+            }
+            if ($EnclosedSeatValidation) {
+                $hostPassed = Test-EnclosedSeatResults $hostProfile 'host'
+                $clientPassed = Test-EnclosedSeatResults $clientProfile 'client'
+                if (!$hostPassed -or !$clientPassed) { throw "$validation failed. Logs: $session" }
+            }
         }
         else {
             Write-Output "Session running. Close the observer client to stop both peers. Host PID $($hostProcess.Id); client PID $($clientProcess.Id)."
@@ -150,12 +241,12 @@ try {
             $lateProcess = Start-Process -FilePath (Join-Path $gameDirectory 'ArmaReforgerSteamDiag.exe') -ArgumentList $lateArgs -WorkingDirectory $gameDirectory -WindowStyle $clientWindowStyle -PassThru
             Write-Output "Late observer PID $($lateProcess.Id). Review all three peers; closing the initial observer stops the session. This attended run does not produce an automatic pass."
         }
-        if (!$MotorPoolValidation) { $clientProcess.WaitForExit() }
+        if (!$validation) { $clientProcess.WaitForExit() }
         foreach ($peerProfile in @($hostProfile, $clientProfile, $lateProfile) | Where-Object { $_ }) {
             $peerLogs = Get-ChildItem -LiteralPath $peerProfile -Recurse -Filter console.log
             if (!$peerLogs) { throw "Peer produced no console log: $peerProfile" }
         }
-        if ($MotorPoolValidation) { Write-Output "MotorPool $MotorPoolValidation passed on the host and observer. Logs: $session" }
+        if ($validation) { Write-Output "$validation passed on the host and observer. Logs: $session" }
     }
 }
 finally {

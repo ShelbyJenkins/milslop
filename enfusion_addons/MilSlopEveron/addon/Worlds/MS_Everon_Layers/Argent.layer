@@ -805,6 +805,7 @@ MS_ArenaEntityClosed Argent {
   }
   AL_MatchupEntity : "{23D37EDD49E3259C}Prefabs/Authoring/AL_Matchup_TimedTeamDeathmatch.et" {
    m_sMatchupId "argent-ttdm"
+   m_rStartMessageLayout "{21A9839545F5C8DD}UI/layouts/StartMessages/MS_Start_Argent.layout"
    m_sLoadingScreenLocation "Argent Artifact Assault"
    m_eActivation ENABLED
    m_iRotationOrder 4

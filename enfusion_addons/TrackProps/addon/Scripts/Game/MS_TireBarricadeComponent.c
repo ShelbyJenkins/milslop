@@ -170,6 +170,7 @@ class MS_TireBarricadeComponent : ScriptComponent
 				return false;
 			m_aBolts.Insert(bolt);
 			part.Watch(this);
+			board.GetPhysics().SetActive(ActiveState.ACTIVE);
 		}
 		QueueSupportCheck();
 		return true;

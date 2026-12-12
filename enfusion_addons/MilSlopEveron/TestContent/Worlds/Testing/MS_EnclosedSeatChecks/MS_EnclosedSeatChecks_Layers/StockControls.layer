@@ -1,0 +1,15 @@
+Vehicle MS_M151A2_Transport_Native : "{547FB98A0C18A100}Prefabs/Testing/EnclosedSeats/MS_M151A2_TransportNativeExitControl.et" {
+ coords 178 1 24
+}
+Vehicle MS_UAZ469_Covered_Native : "{547FB98A0C18A101}Prefabs/Testing/EnclosedSeats/MS_UAZ469_CoveredNativeExitControl.et" {
+ coords 178 1 37
+}
+Vehicle MS_M998_Covered_Native : "{547FB98A0C18A102}Prefabs/Testing/EnclosedSeats/MS_M998_CoveredNativeExitControl.et" {
+ coords 178 1 50
+}
+Vehicle MS_M998_CoveredLong_Native : "{547FB98A0C18A103}Prefabs/Testing/EnclosedSeats/MS_M998_CoveredLongNativeExitControl.et" {
+ coords 178 1 63
+}
+Vehicle MS_M1025_Hardtop_Native : "{547FB98A0C18A104}Prefabs/Testing/EnclosedSeats/MS_M1025_HardtopNativeExitControl.et" {
+ coords 178 1 76
+}

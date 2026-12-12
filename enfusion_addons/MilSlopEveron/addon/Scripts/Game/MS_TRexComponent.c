@@ -621,8 +621,34 @@ class MS_TRexComponent : SCR_MeleeComponent
 		return m_RaceTarget;
 	}
 
-	bool TryGetGuardDestination(out vector destination, out IEntity aimTarget)
+	protected ChimeraCharacter FindGuardTarget(vector origin)
 	{
+		QueryNearby(m_vGuardHome, m_fGuardRadius);
+		// A seated driver can be absent from the character query.
+		foreach (Vehicle vehicle : m_aNearbyVehicles)
+		{
+			BaseCompartmentSlot seat = MP_VehicleCrew.PilotSeat(vehicle);
+			if (!seat) continue;
+			ChimeraCharacter driver = ChimeraCharacter.Cast(seat.GetOccupant());
+			if (driver && !driver.GetCharacterController().IsDead() && !m_aNearby.Contains(driver))
+				m_aNearby.Insert(driver);
+		}
+		ChimeraCharacter nearest;
+		float nearestDistance = float.MAX;
+		foreach (ChimeraCharacter character : m_aNearby)
+		{
+			if (!IsEnemy(character)) continue;
+			float distance = vector.DistanceSqXZ(origin, character.GetOrigin());
+			if (distance >= nearestDistance) continue;
+			nearestDistance = distance;
+			nearest = character;
+		}
+		return nearest;
+	}
+
+	bool TryGetGuardDestination(out vector destination, out IEntity aimTarget, out bool roam)
+	{
+		roam = false;
 		if (!m_Controller || m_fGuardRadius <= 0)
 			return false;
 
@@ -630,30 +656,26 @@ class MS_TRexComponent : SCR_MeleeComponent
 		aimTarget = null;
 		IEntity owner = GetOwner();
 		vector origin = owner.GetOrigin();
-		if (!IsInGuardArea(origin))
-			return true;
-
 		World world = owner.GetWorld();
-		float now = world.GetWorldTime();
-		if (now >= m_fNextGuardSearch)
+		if (MS_RaceModeModule.IsDriverInDecidedRace(m_GuardTarget) && !m_GuardTarget.GetCharacterController().IsDead())
+			m_RaceTarget = m_GuardTarget;
+		else
 		{
-			m_fNextGuardSearch = now + GUARD_SEARCH_INTERVAL_MS;
-			QueryNearby(m_vGuardHome, m_fGuardRadius);
-			m_GuardTarget = null;
-			float nearestDistance = float.MAX;
-			foreach (ChimeraCharacter character : m_aNearby)
+			m_RaceTarget = null;
+			if (!IsInGuardArea(origin))
+				return true;
+			float now = world.GetWorldTime();
+			if (now >= m_fNextGuardSearch)
 			{
-				if (!IsEnemy(character))
-					continue;
-				float distance = vector.DistanceSqXZ(origin, character.GetOrigin());
-				if (distance >= nearestDistance)
-					continue;
-				nearestDistance = distance;
-				m_GuardTarget = character;
+				m_fNextGuardSearch = now + GUARD_SEARCH_INTERVAL_MS;
+				m_GuardTarget = FindGuardTarget(origin);
+			}
+			if (!m_GuardTarget || m_GuardTarget.GetCharacterController().IsDead() || !IsInGuardArea(m_GuardTarget.GetOrigin()))
+			{
+				roam = true;
+				return true;
 			}
 		}
-		if (!m_GuardTarget || m_GuardTarget.GetCharacterController().IsDead() || !IsInGuardArea(m_GuardTarget.GetOrigin()))
-			return true;
 
 		vector target = m_GuardTarget.GetOrigin();
 		float reach = m_fJawDistance + m_fBiteRadius;
@@ -796,7 +818,8 @@ class MS_AITaskTRexGuardDestination : AITaskScripted
 {
 	protected static const string DESTINATION = "Destination";
 	protected static const string AIM_TARGET = "AimTarget";
-	protected static ref TStringArray s_aOutputs = {DESTINATION, AIM_TARGET};
+	protected static const string ROAM = "Roam";
+	protected static ref TStringArray s_aOutputs = {DESTINATION, AIM_TARGET, ROAM};
 
 	static override bool VisibleInPalette() { return true; }
 	override TStringArray GetVariablesOut() { return s_aOutputs; }
@@ -810,9 +833,11 @@ class MS_AITaskTRexGuardDestination : AITaskScripted
 		MS_TRexComponent rex = MS_TRexComponent.Cast(character.FindComponent(MS_TRexComponent));
 		vector destination;
 		IEntity aimTarget;
-		if (!rex || !rex.TryGetGuardDestination(destination, aimTarget))
+		bool roam;
+		if (!rex || !rex.TryGetGuardDestination(destination, aimTarget, roam))
 			return ENodeResult.FAIL;
 
+		SetVariableOut(ROAM, roam);
 		SetVariableOut(DESTINATION, destination);
 		if (aimTarget)
 			SetVariableOut(AIM_TARGET, aimTarget);

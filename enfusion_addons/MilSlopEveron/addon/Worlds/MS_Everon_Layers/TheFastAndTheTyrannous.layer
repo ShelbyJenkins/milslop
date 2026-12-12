@@ -2,7 +2,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
  components {
   MS_ArenaAutoContentComponent "{6ADED1227D3EED49}" {
    m_bEnabled 1
-   m_rSnapshot "{7616A4D834BE336E}Prefabs/Generated/MilSlopEveron/Arenas/TheFastAndTheTyrannous/TheFastAndTheTyrannous_Content.3EA526A9A64A7EA9.et"
+   m_rSnapshot "{D2D2D9FEDBCB73C8}Prefabs/Generated/MilSlopEveron/Arenas/TheFastAndTheTyrannous/TheFastAndTheTyrannous_Content.5C250F87EE9A8787.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/TheFastAndTheTyrannous"
   }
   RV_PathZoneConfigurationComponent "{2E3775B379A1D206}" {
@@ -1609,50 +1609,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
            GenericEntity {
             ID "ED5843451C101324"
             coords 0.002 0 0.001
-           }
-          }
-         }
-        }
-       }
-      }
-     }
-     {
-      coords 1.267 -0.157 -268.456
-      angles 0 -28.932 0
-      {
-       GenericEntity {
-        ID "6AC8C9138E1FD27C"
-        {
-         GenericEntity {
-          ID "E4B2BD26EA65AFBC"
-          coords -0.002 0.107 -0.014
-          {
-           GenericEntity {
-            ID "1392470CB3B50237"
-            coords -0.002 0 0.001
-           }
-           GenericEntity {
-            ID "ED5843451C101324"
-            coords -0.002 0 0.001
-           }
-          }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27D"
-        {
-         GenericEntity {
-          ID "580CC2AC58A84C15"
-          coords -0.002 0.105 -0.021
-          {
-           GenericEntity {
-            ID "1392470CB3B50237"
-            coords 0.006 0 0.005
-           }
-           GenericEntity {
-            ID "ED5843451C101324"
-            coords 0.006 0 0.005
            }
           }
          }
@@ -3371,8 +3327,8 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 199.725 1.678 -688.3
-      angles 0 89.999 1.79
+      coords 200.576 1.594 -691.019
+      angles 0.092 87.06 1.788
      }
      Tyrannous_Tires_109_5 {
       components {
@@ -3380,7 +3336,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 203.275 1.71 -688.3
+      coords 204.079 1.625 -690.947
       angles 0 89.999 1.79
      }
      Tyrannous_Tires_135_4 {
@@ -11330,6 +11286,229 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
       }
      }
+     {
+      coords 1.204 -0.157 -268.989
+      angles 0 -32.382 0
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.002 0.107 -0.014
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords -0.002 0 0.001
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords -0.002 0 0.001
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.002 0.105 -0.021
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0.006 0 0.005
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0.006 0 0.005
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+     {
+      components {
+       MS_TireBarricadeComponent "{6AC8C9138E1FD277}" {
+        m_bFlipArrows 1
+       }
+      }
+      coords -18.757 -0.157 -472.54
+      angles 0 0.364 0
+     }
+     {
+      components {
+       MS_TireBarricadeComponent "{6AC8C9138E1FD277}" {
+        m_bFlipArrows 1
+       }
+      }
+      coords 43.356 -0.156 -444.189
+      angles 0 178.9 0
+     }
+     {
+      components {
+       MS_TireBarricadeComponent "{6AC8C9138E1FD277}" {
+        m_bFlipArrows 1
+       }
+      }
+      coords 43.333 -0.157 -447.81
+      angles 0 -179.367 0
+     }
+     {
+      components {
+       MS_TireBarricadeComponent "{6AC8C9138E1FD277}" {
+        m_bFlipArrows 1
+       }
+      }
+      coords -30.807 -0.156 -325.87
+      angles 0 0.56 0
+     }
+     {
+      components {
+       MS_TireBarricadeComponent "{6AC8C9138E1FD277}" {
+        m_bFlipArrows 1
+       }
+      }
+      coords -33.102 -0.156 -323.718
+      angles 0 -86.327 0
+     }
+     {
+      components {
+       MS_TireBarricadeComponent "{6AC8C9138E1FD277}" {
+        m_bFlipArrows 1
+       }
+      }
+      coords -35.677 -0.157 -325.185
+      angles 0 -176.726 0
+     }
+     {
+      components {
+       MS_TireBarricadeComponent "{6AC8C9138E1FD277}" {
+        m_bFlipArrows 1
+       }
+      }
+      coords -20.654 -0.156 -276.284
+      angles 0 -92.215 0
+     }
+     {
+      components {
+       MS_TireBarricadeComponent "{6AC8C9138E1FD277}" {
+        m_bFlipArrows 1
+       }
+      }
+      coords -26.391 -0.375 -277.021
+      angles 0 -101.305 0
+     }
+     {
+      components {
+       MS_TireBarricadeComponent "{6AC8C9138E1FD277}" {
+        m_bFlipArrows 1
+       }
+      }
+      coords -30.816 -0.375 -278.368
+      angles 0 -115.298 0
+     }
+     {
+      components {
+       MS_TireBarricadeComponent "{6AC8C9138E1FD277}" {
+        m_bFlipArrows 1
+       }
+      }
+      coords -34.907 -0.375 -280.343
+      angles 0 -125.599 0
+     }
+     {
+      components {
+       MS_TireBarricadeComponent "{6AC8C9138E1FD277}" {
+        m_bFlipArrows 1
+       }
+      }
+      coords -38.304 -0.375 -282.689
+      angles 0 -129.739 0
+     }
+     {
+      coords -194.125 -3.746 -415.782
+      angles 0.892 -4.672 -0.073
+     }
+     {
+      coords -193.632 -3.814 -421.617
+      angles 0.892 -4.672 -0.073
+     }
+     {
+      coords -193.506 -3.682 -409.974
+      angles 1.169 22.465 -0.485
+     }
+     {
+      coords -195.754 -3.719 -412.716
+      angles 0 1.872 0
+     }
+     {
+      coords -195.417 -3.769 -418.798
+      angles 0.985 -6.111 0.795
+     }
+     {
+      coords -194.865 -3.83 -424.147
+      angles 0.985 -6.111 0.795
+     }
+     {
+      coords -193.06 -3.912 -426.444
+      angles 1.969 -6.083 1.589
+     }
+     {
+      coords -364.951 -21.812 -582.555
+      angles 0 -2.118 0
+     }
+     {
+      coords -364.182 -21.718 -586.409
+      angles -2.239 -17.198 -1.18
+     }
+     {
+      coords -364.214 -21.812 -578.727
+      angles 0 20.749 0
+     }
+     {
+      coords -362.133 -21.568 -588.77
+      angles -2.99 -11.664 -1.209
+     }
+     {
+      coords -261.435 -9.837 -1083.299
+      angles 9.493 -39.444 23.895
+     }
+     {
+      coords -255.952 -11.217 -1105.264
+      angles -3.166 -67.272 0.613
+     }
+     {
+      coords -246.165 -11.915 -1111.454
+      angles 6.199 -62.003 7.282
+     }
+     {
+      coords 207.661 1.618 -691.306
+      angles -0.205 -75.715 -2.821
+     }
+     {
+      coords 210.827 1.405 -692.209
+      angles 7.999 -69.212 3.969
+     }
+     {
+      coords 213.931 0.984 -693.437
+      angles 6.834 -63.979 6.271
+     }
+     {
+      coords 217.094 0.602 -694.678
+      angles 5.603 -68.018 9.847
+     }
+     {
+      coords 220.344 0.451 -695.701
+      angles 2.405 -74.546 8.036
+     }
+     {
+      coords 223.784 0.22 -696.468
+      angles 4.305 -74.506 1.192
+     }
     }
     $grp GenericEntity : "{88A64A32F78CFB77}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_20ft_blue.et" {
      {
@@ -11796,6 +11975,50 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
      {
       coords 82.769 -3.321 504.568
       angles -1.485 -68.65 1.341
+     }
+     {
+      coords -12.272 -0.156 -264.355
+      angles 0 -41.908 0
+     }
+     {
+      coords -2.284 -0.156 -275.374
+      angles 0 -38.075 0
+     }
+     {
+      coords 6.713 -0.156 -288.295
+      angles 0 -30.769 0
+     }
+     {
+      coords 14.699 -0.157 -301.709
+      angles 0 -30.769 0
+     }
+     {
+      coords 41.402 -0.374 -443.023
+      angles 0 0.513 0
+     }
+     {
+      coords -33.111 -0.157 -332.34
+      angles 0 0.513 0
+     }
+     {
+      coords -33.535 -0.157 -346.468
+      angles 0 0.513 0
+     }
+     {
+      coords -23.479 -0.156 -470.131
+      angles 0 0.513 0
+     }
+     {
+      coords -13.708 -0.157 -274.793
+      angles 0 -66.028 0
+     }
+     {
+      coords -26.788 -0.375 -273.197
+      angles 0 -97.186 0
+     }
+     {
+      coords -39.537 -1.186 -278.904
+      angles 0.183 -121.796 1.993
      }
     }
     $grp GenericEntity : "{EF2962FC3EFD9C17}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_40ft_grey.et" {

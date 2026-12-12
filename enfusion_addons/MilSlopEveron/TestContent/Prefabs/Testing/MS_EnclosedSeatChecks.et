@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "8EA6E03242A148EB"
+ components {
+  RplComponent "{211B514C6E2A4D5C}" {
+   Streamable Disabled
+  }
+  MS_EnclosedSeatTestComponent "{664FEC14CF9E49F7}" {
+  }
+ }
+}

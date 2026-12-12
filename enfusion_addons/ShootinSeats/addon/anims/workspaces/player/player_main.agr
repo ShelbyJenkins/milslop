@@ -2,6 +2,9 @@ AnimSrcGraph {
  AnimSetTemplate "{CD0E6C3490BF0847}anims/workspaces/player/player_main.ast"
  ControlTemplate AnimSrcGCT "{5190AC4BE1BF436F}" {
   + Variables {
+   AnimSrcGCTVarInt STS_SelectedSeat {
+    MaxValue 15
+   }
    AnimSrcGCTVarInt STS_Pose {
     MaxValue 3
    }
@@ -9,6 +12,23 @@ AnimSrcGraph {
    }
   }
   BoneMasks {
+   AnimSrcGCTBoneMask STS_Torso {
+    Bones {
+     "Spine1"
+     "Spine2"
+     "Spine3"
+     "Spine4"
+     "Spine5"
+     "Stomach1"
+     "Stomach2"
+     "Stomach3"
+     "Neck1"
+     "Neck2"
+     "Neck3"
+     "Head"
+     "Camera"
+    }
+   }
    AnimSrcGCTBoneMask STS_LowerBody {
     Bones {
      "Root"

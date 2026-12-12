@@ -2,7 +2,7 @@ MS_ArenaEntityStraight SineQuaNon {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{1C2BEC00E2C47203}Prefabs/Generated/MilSlopEveron/Arenas/SineQuaNon/SineQuaNon_Content.CA6C063F8C92FE3F.et"
+   m_rSnapshot "{45315F91B2CEFCFE}Prefabs/Generated/MilSlopEveron/Arenas/SineQuaNon/SineQuaNon_Content.FB7738CDBD9E30CD.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/SineQuaNon"
   }
   RV_StraightWallConfigurationComponent "{A8A920017A514D42}" {
@@ -1188,10 +1188,6 @@ MS_ArenaEntityStraight SineQuaNon {
           1
          }
          ContextName "bow_port"
-         m_STSSeat STS_Seat "{ADE1A1DE00000851}" {
-          m_ePose GROUND_UNARMED
-          m_fAimYawLimit 80
-         }
         }
         CargoCompartmentSlot BowStarboard : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
          CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
@@ -1230,10 +1226,6 @@ MS_ArenaEntityStraight SineQuaNon {
           2
          }
          ContextName "bow_starboard"
-         m_STSSeat STS_Seat "{ADE1A1DE00000852}" {
-          m_ePose GROUND_RIFLE
-          m_fAimYawLimit 80
-         }
         }
         CargoCompartmentSlot PortPassenger : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
          CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
@@ -1313,11 +1305,7 @@ MS_ArenaEntityStraight SineQuaNon {
           m_sIconName "veh_commander"
          }
          ContextName "number_one_seat"
-         m_STSSeat CBM_SpotlightSeat "{ADE1A1DE00000853}" {
-          m_fAimYawLimit 80
-          m_bNativeWeaponObstruction 1
-          m_sSpotlightSlot "Spotlight"
-         }
+         m_sCBMSpotlightSlot "Spotlight"
         }
         CargoCompartmentSlot SternSunbath : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
          CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
@@ -2343,10 +2331,6 @@ MS_ArenaEntityStraight SineQuaNon {
           1
          }
          ContextName "bow_port"
-         m_STSSeat STS_Seat "{ADE1A1DE00000851}" {
-          m_ePose GROUND_UNARMED
-          m_fAimYawLimit 80
-         }
         }
         CargoCompartmentSlot BowStarboard : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
          CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
@@ -2385,10 +2369,6 @@ MS_ArenaEntityStraight SineQuaNon {
           2
          }
          ContextName "bow_starboard"
-         m_STSSeat STS_Seat "{ADE1A1DE00000852}" {
-          m_ePose GROUND_RIFLE
-          m_fAimYawLimit 80
-         }
         }
         CargoCompartmentSlot PortPassenger : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
          CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
@@ -2468,11 +2448,7 @@ MS_ArenaEntityStraight SineQuaNon {
           m_sIconName "veh_commander"
          }
          ContextName "number_one_seat"
-         m_STSSeat CBM_SpotlightSeat "{ADE1A1DE00000853}" {
-          m_fAimYawLimit 80
-          m_bNativeWeaponObstruction 1
-          m_sSpotlightSlot "Spotlight"
-         }
+         m_sCBMSpotlightSlot "Spotlight"
         }
         CargoCompartmentSlot SternSunbath : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
          CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {

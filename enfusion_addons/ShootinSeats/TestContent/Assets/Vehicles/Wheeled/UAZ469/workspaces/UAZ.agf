@@ -1,0 +1,11 @@
+AnimSrcGraphFile {
+ Sheets {
+  AnimSrcGraphSheet Main {
+   Nodes {
+    AnimSrcNodeVarSet RandomIdleVarSet {
+     Child "PassengerIdleSrc 32775"
+    }
+   }
+  }
+ }
+}

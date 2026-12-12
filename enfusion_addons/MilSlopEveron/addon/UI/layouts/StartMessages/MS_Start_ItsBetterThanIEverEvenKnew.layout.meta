@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8613C6C6892B7BD9}UI/layouts/StartMessages/MS_Start_ItsBetterThanIEverEvenKnew.layout"
+ Configurations {
+  LayoutResourceClass PC {
+  }
+  LayoutResourceClass XBOX_ONE : PC {
+  }
+  LayoutResourceClass XBOX_SERIES : PC {
+  }
+  LayoutResourceClass PS4 : PC {
+  }
+  LayoutResourceClass PS5 : PC {
+  }
+  LayoutResourceClass HEADLESS : PC {
+  }
+ }
+}

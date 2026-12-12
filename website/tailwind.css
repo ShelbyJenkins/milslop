@@ -1,0 +1,109 @@
+/*
+ * Mil Slop Website - Theme
+ *
+ * `dx` compiles this file into assets/tailwind.css on every build. The look
+ * follows the add-ons' Workshop covers: a dark navy ground, pale steel text
+ * and wide-tracked capitals. Signal amber marks joining and the page's one
+ * primary action, and Live mint marks online status. Neither color is used
+ * for anything else, so each always means the same thing.
+ */
+
+@import "tailwindcss" source(none);
+@source "./src";
+
+@theme {
+  --color-ground: #0c1017;
+  --color-surface: #131924;
+  --color-raised: #1a2230;
+  --color-line: #263042;
+  --color-edge: #5d6b83;
+  --color-ink: #e8edf5;
+  --color-lede: #c9d1dd;
+  --color-muted: #a3adbd;
+  --color-faint: #8590a3;
+  --color-signal: #ffb547;
+  --color-signal-hover: #ffc870;
+  --color-live: #74e0a6;
+  --color-alert: #ff8f80;
+
+  --font-sans: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-ground);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+}
+
+/* Small tracked label above a heading. */
+@utility eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+@utility section-title {
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Amber action. Height and padding come from the markup. */
+@utility button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--color-signal);
+  color: var(--color-ground);
+  border-radius: 2px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-signal-hover);
+  }
+}
+
+/* Outlined action. Height and padding come from the markup. */
+@utility button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-edge);
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-raised);
+  }
+}

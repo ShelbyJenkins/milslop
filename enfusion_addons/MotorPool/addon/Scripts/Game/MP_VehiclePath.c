@@ -10,7 +10,7 @@ class MP_VehiclePath
 	[Attribute("0", UIWidgets.EditBox, "Stop time in seconds after navigation starts. 0 disables the timer.", params: "0 inf 0.1")]
 	float m_fStopTime;
 
-	[Attribute("20", UIWidgets.EditBox, "Scripted speed along the path in km/h. Native AI chooses its own speed on ground waypoints.", params: "1 300 1")]
+	[Attribute("20", UIWidgets.EditBox, "Scripted path speed in km/h. Native ground orders use MotorPool's 100 km/h cruise target.", params: "1 300 1")]
 	float m_fSpeed;
 
 	//! The path in world space and the distance along it to each point, measured level.

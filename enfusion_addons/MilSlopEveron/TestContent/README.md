@@ -5,6 +5,29 @@ This project depends on Mil Slop Everon and the base game.
 
 ## Worlds
 
+- `Open-World-MS_VanillaShootingSeats.cmd` opens the muted Workbench world.
+  Press Play to spawn beside 16 base-game vehicles. The covered M151A2 and UAZ,
+  short and long canvas M998, and hardtop M1025 use shipping
+  passenger-seat profiles, as do the sedans. Additional trial seats apply only
+  to the vehicles parked here. `Test-MS_S105DoorKey.cmd` starts muted Workbench Play
+  directly. In the stock S105, tap Z after the door check hint. The result shows
+  whether the bound action fired and only the adjacent door moved. Tap again to
+  close it. The driver's seat provides a stock comparison for the three passengers.
+  `Test-MS_S105ShootingSeats.cmd` runs muted on a listen host and a connected
+  player. It checks all nine first-person seat prompts and triggers the named
+  door action from each passenger seat.
+- `Test-MS_S105SingleX.cmd` compares a single Get Out action in each parked S105
+  passenger seat with the same seat on a stock control car. It checks the exit
+  animation, the adjacent door, and where the rider ends up.
+  `Test-MS_S105SingleXKeyboard.cmd` runs the same comparison with a physical X tap at each prompt.
+- `Test-MS_EnclosedSeatChecks.cmd` runs the five covered layouts muted on a listen
+  host and a connected player. It checks boarding, first-person seat switches,
+  the door key, and a single Get Out tap against each vehicle's stock seat.
+- `Test-MS_WindowMelee.cmd` runs the mapped melee action from all three window seats
+  in the S105, covered UAZ, both canvas M998s, and the M1025. The muted host and
+  connected rider check the struck pane and neighboring glass. Each hardtop pane must
+  take the same damage as its stock counterpart from the same melee impact.
+- `Test-MS_UH1HSeatTransfers.cmd` runs ten first-person free-look transfers in the parked UH-1H. It checks the selected interior action and the seat actually occupied on arrival, including both cockpit seats. From each of the eight cabin seats, it also checks that two taps of the door action move only the adjacent sliding door and return it to its starting position.
 - `MS_WaterNavigation` is a playable 5.3 km Catalina race with two bots and no
   intermediate checkpoints. Nine orders alternate Direct and CBM through long
   legs, slaloms, a hairpin and the return to the finish. Throttle stays at 50%

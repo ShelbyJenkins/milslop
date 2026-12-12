@@ -205,6 +205,7 @@ class MS_LastSurvivorRaceModeModule : MS_RaceModeModule
 			vector previous = racer.m_PreviousPosition;
 			float moved = vector.DistanceXZ(position, previous);
 			racer.m_fTrackDistance = m_Track.ProjectNear(position, racer.m_fTrackDistance, moved + 10);
+			racer.UpdateNativeRetries();
 			racer.m_PreviousPosition = position;
 			UpdateBotCombat(racer);
 			if (racer.m_bRoutePending && IsSeated(racer)) StartBot(racer, 0);
@@ -227,19 +228,30 @@ class MS_LastSurvivorRaceModeModule : MS_RaceModeModule
 			{
 				if (!MS_DisconnectStandIns.IsAlive(m_aPursuits[index].m_Actor)) RespawnPursuer(index, now);
 			}
-			foreach (MS_RacePursuit pursuit : m_aPursuits) pursuit.Update(m_Context.m_Entities, m_Track, m_aRacers);
+			UpdatePursuits();
 			TakeOverBots();
 			PublishSurvivors(outcome);
 			return MS_EOperationStatus.PENDING;
 		}
 		result = outcome.CreateResult(m_Context, now >= m_fDeadline);
 		m_sResultDetail = FormatRaceTime((Math.Min(now, m_fDeadline) - m_fStartedAt) / 1000.0);
-		foreach (MS_RacePursuit stopped : m_aPursuits) stopped.Stop();
 		m_State.Publish(m_Context.m_iMatchSequence, MS_EMatchPhase.MS_MATCH_PHASE_COMPLETE,
 			m_State.GetSynchronizedTimeSeconds() + m_Context.m_iCompleteDurationMs / 1000.0, m_Context.m_sArenaId, "");
 		PublishSurvivors(outcome, true);
 		PrintFormat("MS_LAST_SURVIVOR event=completed winners=%1 living=%2 elapsedSeconds=%3", result.m_aWinnerIds.Count(), outcome.GetLivingCount(), (now - m_fStartedAt) / 1000);
 		return MS_EOperationStatus.SUCCEEDED;
+	}
+
+	override void PollResults()
+	{
+		super.PollResults();
+		UpdatePursuits();
+	}
+
+	protected void UpdatePursuits()
+	{
+		foreach (MS_RacePursuit pursuit : m_aPursuits)
+			pursuit.Update(m_Context.m_Entities, m_Track, m_aRacers);
 	}
 
 	protected MS_SurvivalOutcome CollectSurvivors()

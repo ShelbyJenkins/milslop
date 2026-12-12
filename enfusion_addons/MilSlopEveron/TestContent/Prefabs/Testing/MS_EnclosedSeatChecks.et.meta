@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{187E6A22C18F58AB}Prefabs/Testing/MS_EnclosedSeatChecks.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

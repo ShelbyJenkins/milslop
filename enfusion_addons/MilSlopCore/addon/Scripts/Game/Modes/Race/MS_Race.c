@@ -550,7 +550,7 @@ class MS_Racer
 	ref MS_RaceVehicleAmmo m_Ammo;
 	IEntity m_Driver;
 	SCR_AIGroup m_Group;
-	AIWaypoint m_NavigationWaypoint;
+	SCR_AIWaypoint m_NavigationWaypoint;
 	MS_RaceNavigationOrder m_NativeOrderToPrepare;
 	ref MP_VehicleSequence m_Sequence;
 	ref array<AIWaypoint> m_FootWaypoints = {};
@@ -592,11 +592,19 @@ class MS_Racer
 	PlayerController m_JoiningController;
 	ref MS_RaceTakeover m_Takeover;
 	ref MP_AircraftRoute m_Flight;
-	// The flight or track navigation starts once the driver is seated.
+	// Waiting for the seat or for a bot to regain flight control.
 	bool m_bRoutePending;
 	bool m_bOnFoot;
 	// Current authored AI order; -1 when no ground route is owned.
 	int m_iNavigationOrder = -1;
+
+	void UpdateNativeRetries(bool newDestination = false)
+	{
+		if (!m_NavigationWaypoint || !m_Vehicle) return;
+		float progress = m_fTrackDistance;
+		if (m_SpawnConnector) progress = -vector.DistanceXZ(m_Vehicle.GetOrigin(), m_vConnectionPoint);
+		m_NavigationWaypoint.MP_UpdateSeatedRetries(progress, newDestination);
+	}
 }
 
 class MS_RaceTakeover : MS_BotTakeover
@@ -633,6 +641,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 	protected static const float STANDINGS_INTERVAL_MS = 250;
 	protected static const float NATIVE_PATH_LEAD_SECONDS = 2;
 
+	protected static MS_RaceModeModule s_DecidedRace;
 	protected MS_RaceCourseMatchupEntity m_Race;
 	protected ref array<ref MS_Racer> m_aRacers = {};
 	protected float m_fStartedAt;
@@ -658,6 +667,16 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 	protected int m_iNextPad;
 	protected MP_AircraftRouteComponent m_AircraftRoute;
 	protected MS_StandingsLineComponent m_Progress;
+
+	static bool IsDriverInDecidedRace(IEntity driver)
+	{
+		if (!driver || !s_DecidedRace) return false;
+		foreach (MS_Racer racer : s_DecidedRace.m_aRacers)
+		{
+			if (racer.m_Participant && racer.m_Driver == driver) return true;
+		}
+		return false;
+	}
 
 	static string FormatRaceTime(float seconds)
 	{
@@ -2122,10 +2141,16 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 	{
 		if (m_AircraftRoute)
 		{
-			StopRoute(racer);
-			MP_VehicleAI.PauseDriver(racer.m_Driver, racer.m_Group);
-			if (racer.m_fFinishedAt >= 0) return;
-			racer.m_bRoutePending = !IsSeated(racer);
+			bool rejoinFlight = racer.m_bRoutePending;
+			if (!rejoinFlight)
+			{
+				StopRoute(racer);
+				MP_VehicleAI.PauseDriver(racer.m_Driver, racer.m_Group);
+			}
+			racer.m_bRoutePending = false;
+			if (racer.m_fFinishedAt >= 0 || MP_VehicleCrew.IsPlayer(racer.m_Driver) || !IsDrivable(racer.m_Vehicle)) return;
+			RplComponent replication = RplComponent.Cast(racer.m_Vehicle.FindComponent(RplComponent));
+			racer.m_bRoutePending = !IsSeated(racer) || !MP_VehicleCrew.IsConscious(racer.m_Driver) || (replication && !replication.IsOwner());
 			if (racer.m_bRoutePending) return;
 			MP_VehiclePilotComponent pilot = MP_VehiclePilotComponent.Cast(racer.m_Vehicle.FindComponent(MP_VehiclePilotComponent));
 			if (pilot && !pilot.IsReady()) pilot.Start(racer.m_Driver, racer.m_Group);
@@ -2134,9 +2159,20 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 				progress = Math.Max(progress, m_Track.GetLineDistance(m_Track.GetCheckpointLine(firstWaypoint)));
 			// A landing route leaves the course after the last required checkpoint.
 			float end = m_Track.GetLength();
-			if (m_AircraftRoute.HasLandingTarget() && m_Track.GetLineCount() > 1)
+			bool landAfterCheckpoint = m_AircraftRoute.HasLandingTarget() && m_Track.GetLineCount() > 1;
+			if (landAfterCheckpoint)
 				end = m_Track.GetLineDistance(m_Track.GetLineCount() - 2);
-			racer.m_Flight = m_AircraftRoute.Start(racer.m_Vehicle, racer.m_SourcePad, m_Track.GetFlightLine(end), progress, racer.m_Driver, racer.m_Group);
+			MP_AircraftLine line = m_Track.GetFlightLine(end);
+			if (rejoinFlight && landAfterCheckpoint && racer.m_iProgressLine >= m_Track.GetLineCount() - 1)
+				progress = end;
+			else if (rejoinFlight)
+			{
+				vector position = racer.m_Vehicle.GetOrigin();
+				progress = Math.Clamp(m_Track.Project(position, racer.m_iProgressLine, progress), 0, end);
+				line = m_Track.GetRejoinFlightLine(position, progress, end);
+				progress = 0;
+			}
+			racer.m_Flight = m_AircraftRoute.Start(racer.m_Vehicle, racer.m_SourcePad, line, progress, racer.m_Driver, racer.m_Group);
 			if (!racer.m_Flight) { NavigationFailed(racer, "could not start race aircraft route"); return; }
 			MP_VehicleGunfireComponent guns = MP_VehicleGunfireComponent.Cast(racer.m_Vehicle.FindComponent(MP_VehicleGunfireComponent));
 			if (guns && !racer.m_Flight.IsLanding()) guns.SetBotPilot(racer.m_Driver);
@@ -2248,6 +2284,8 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 	{
 		racer.m_NavigationWaypoint = MP_VehicleAI.CreateWaypoint(GetGame().GetWorld(), target, 1);
 		if (!racer.m_NavigationWaypoint) return false;
+		racer.m_NavigationWaypoint.m_MPSeatedVehicle = racer.m_Vehicle;
+		racer.UpdateNativeRetries(true);
 		MP_VehicleAI.FollowWaypoints(racer.m_Driver, racer.m_Group, {racer.m_NavigationWaypoint});
 		return true;
 	}
@@ -2256,9 +2294,14 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 	{
 		MP_VehicleNavigationComponent navigation = MP_VehicleNavigationComponent.FindNavigation(racer.m_Vehicle);
 		if (!navigation) { NavigationFailed(racer, "race vehicle navigation unavailable"); return false; }
+		bool newDestination = racer.m_NavigationWaypoint && racer.m_NavigationWaypoint.GetOrigin() != target;
 		bool following = racer.m_Group && racer.m_Group.IsAIActivated() && MP_VehicleAI.RetargetWaypoint(racer.m_Group, racer.m_NavigationWaypoint, target);
 		navigation.Stop(pauseDriver: !following);
-		if (following) return true;
+		if (following)
+		{
+			if (newDestination) racer.UpdateNativeRetries(true);
+			return true;
+		}
 		ClearNavigationWaypoints(racer);
 		MP_VehicleAI.ResumeVehicle(racer.m_Vehicle);
 		if (StartNativeWaypoint(racer, target)) return true;
@@ -2278,8 +2321,6 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 		racer.m_FootWaypoints.Clear();
 	}
 
-	// A pilot whose route failed can no longer fly the course. Killing it hands
-	// the racer to the ordinary respawn, which gives it a new aircraft.
 	protected void OnFlightFailed(MP_AircraftRoute route, string reason)
 	{
 		foreach (MS_Racer racer : m_aRacers)
@@ -2287,7 +2328,13 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 			if (racer.m_Flight != route) continue;
 			racer.m_Flight = null;
 			StopRoute(racer);
-			if (racer.m_fFinishedAt >= 0 || !IsAlive(racer.m_Driver)) return;
+			if (racer.m_fFinishedAt >= 0 || !IsAlive(racer.m_Driver) || MP_VehicleCrew.IsPlayer(racer.m_Driver)) return;
+			if (IsDrivable(racer.m_Vehicle) && (reason == "no_progress" || reason == "off_course" || reason == "flight_control_lost"))
+			{
+				// A dismounted pilot resumes through UpdateBotCombat on boarding.
+				racer.m_bRoutePending = IsSeated(racer);
+				return;
+			}
 			LogLevel level = LogLevel.WARNING;
 			if (reason == "flight_control_lost" && racer.m_Vehicle && !racer.m_Vehicle.IsDeleted() && !IsAlive(racer.m_Vehicle))
 				level = LogLevel.DEBUG;
@@ -2566,6 +2613,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 				racer.m_fTrackDistance = m_Track.ProjectFinalLeg(position);
 				racer.m_iRecoveryCheckpoint = m_Track.AdvanceRecovery(racer.m_iRecoveryCheckpoint, racer.m_PreviousPosition, creditEnd);
 			}
+			if (driving) racer.UpdateNativeRetries();
 			if (driving && racer.m_Ammo && (racer.m_iLinesCrossed > previousLines || racer.m_iRecoveryCheckpoint > previousRecovery))
 				racer.m_Ammo.Rearm();
 			if (!finishAvailable) racer.m_fDeckStoppedAt = -1;
@@ -2629,6 +2677,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 		bool timedOut = m_sWinner.IsEmpty();
 		if (timedOut)
 		{
+			s_DecidedRace = this;
 			m_sResultDetail = FormatRaceTime((m_fDeadline - m_fStartedAt) / 1000.0);
 			// Resolve the standings at the limit, excluding movement after it.
 			if (now > m_fDeadline && now > m_fPreviousPoll)
@@ -2676,10 +2725,13 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 			if (racer.m_iPlayerId > 0 && IsConnected(racer.m_iPlayerId, racer.m_PlayerController) && !IsAlive(racer.m_Driver))
 				Spectate(racer);
 			if (racer.m_fFinishedAt >= 0 || !IsAlive(racer.m_Driver) || !ControlsDriver(racer)) continue;
+			UpdateBotCombat(racer);
+			if (m_AircraftRoute && racer.m_bRoutePending && IsSeated(racer)) StartBot(racer, racer.m_iRespawnCheckpoint);
 			vector position = MP_VehicleCrew.GetCharacterPosition(racer.m_Driver);
 			if (racer.m_Sequence) racer.m_Sequence.Update((now - m_fPreviousPoll) / 1000.0);
 			racer.m_iProgressLine = m_Track.AdvanceProgress(racer.m_iProgressLine, finishLine, racer.m_PreviousPosition, position);
 			racer.m_fTrackDistance = m_Track.Project(position, racer.m_iProgressLine, racer.m_fTrackDistance);
+			racer.UpdateNativeRetries();
 			racer.m_PreviousPosition = position;
 			if ((racer.m_iNavigationOrder >= 0 || !racer.m_FootWaypoints.IsEmpty()) && !racer.m_bRoutePending)
 				AdvanceNavigation(racer, racer.m_fTrackDistance);
@@ -2706,6 +2758,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 
 	protected void BeginFinishWait(int winner, float crossedAt, float now)
 	{
+		s_DecidedRace = this;
 		m_sWinner = m_aRacers[winner].m_FinishedParticipant.m_sId;
 		m_sResultDetail = FormatRaceTime((crossedAt - m_fCountdownEndsAt) / 1000.0);
 		int seconds = m_Race.GetFinishWaitSeconds();
@@ -2874,6 +2927,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 
 	override void ForceTeardown()
 	{
+		if (s_DecidedRace == this) s_DecidedRace = null;
 		if (m_Pads)
 		{
 			m_Pads.GetOnPadVehicleSpawned().Remove(OnPadVehicleSpawned);

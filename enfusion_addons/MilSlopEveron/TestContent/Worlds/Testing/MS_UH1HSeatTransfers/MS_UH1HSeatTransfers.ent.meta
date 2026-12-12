@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{ECD91C3FE32EE4A7}Worlds/Testing/MS_UH1HSeatTransfers/MS_UH1HSeatTransfers.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}
