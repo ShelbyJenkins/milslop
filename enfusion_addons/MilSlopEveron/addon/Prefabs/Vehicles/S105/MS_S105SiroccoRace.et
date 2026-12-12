@@ -1,4 +1,4 @@
-Vehicle : "{3FC55060F3EE2425}Prefabs/Vehicles/S105/SPR_S105SiroccoBoost.et" {
+Vehicle : "{3FC55060F3EE2425}Prefabs/Vehicles/S105/LBR_S105SiroccoBoost.et" {
  ID "BBCBA43A9778AE21"
  components {
   ChimeraAIVehicleControlComponent "{61C2E46781A66E82}" {

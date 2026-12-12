@@ -247,14 +247,14 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
     SCR_WheelSlotInfo Wheel_L01 {
      Prefab "{0E817B050C7D3E83}Prefabs/Vehicles/M151A2/Parts/LBR_KartWheel.et"
     }
-    SPR_WheelSlotInfo Wheel_L02 {
+    LBR_WheelSlotInfo Wheel_L02 {
      Prefab "{0E817B050C7D3E83}Prefabs/Vehicles/M151A2/Parts/LBR_KartWheel.et"
      m_fWheelScale 1.186
     }
     SCR_WheelSlotInfo Wheel_R01 {
      Prefab "{0E817B050C7D3E83}Prefabs/Vehicles/M151A2/Parts/LBR_KartWheel.et"
     }
-    SPR_WheelSlotInfo Wheel_R02 {
+    LBR_WheelSlotInfo Wheel_R02 {
      Prefab "{0E817B050C7D3E83}Prefabs/Vehicles/M151A2/Parts/LBR_KartWheel.et"
      m_fWheelScale 1.186
     }

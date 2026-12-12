@@ -108,16 +108,16 @@ Vehicle : "{AC147034AC34D739}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_ModdedDuckmo
   }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
-    SPR_WheelSlotInfo Wheel_L01 {
+    LBR_WheelSlotInfo Wheel_L01 {
      m_fWheelScale 1.25
     }
-    SPR_WheelSlotInfo Wheel_R01 {
+    LBR_WheelSlotInfo Wheel_R01 {
      m_fWheelScale 1.25
     }
-    SPR_WheelSlotInfo Wheel_L02 {
+    LBR_WheelSlotInfo Wheel_L02 {
      m_fWheelScale 1.25
     }
-    SPR_WheelSlotInfo Wheel_R02 {
+    LBR_WheelSlotInfo Wheel_R02 {
      m_fWheelScale 1.25
     }
     RegisteringComponentSlotInfo Door_R02 {

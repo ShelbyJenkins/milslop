@@ -25,7 +25,7 @@ SCR_FactionManager Offroad_Factions : "{A242612865F2A48E}Prefabs/MP/Managers/Fac
 ScriptedChatEntity Offroad_Chat : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" {
  coords -1544.657 27.702 1034.884
 }
-Vehicle Offroad_Sirocco : "{3FC55060F3EE2425}Prefabs/Vehicles/S105/SPR_S105SiroccoBoost.et" {
+Vehicle Offroad_Sirocco : "{3FC55060F3EE2425}Prefabs/Vehicles/S105/LBR_S105SiroccoBoost.et" {
  components {
   VehicleWheeledSimulation "{731B26FCA2F19855}" {
    Simulation Wheeled "{4D8B26DEA5F25978}" {

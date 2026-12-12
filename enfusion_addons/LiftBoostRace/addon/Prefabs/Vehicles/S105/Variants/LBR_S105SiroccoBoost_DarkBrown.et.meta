@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9E565973B2EE1679}Prefabs/Vehicles/S105/Variants/LBR_S105SiroccoBoost_DarkBrown.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

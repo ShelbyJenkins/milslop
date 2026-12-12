@@ -17,7 +17,7 @@ SCR_FactionManager S105_Factions : "{A242612865F2A48E}Prefabs/MP/Managers/Factio
 }
 ScriptedChatEntity S105_Chat : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" {
 }
-Vehicle S105_85pct_Lifted : "{3FC55060F3EE2425}Prefabs/Vehicles/S105/SPR_S105SiroccoBoost.et" {
+Vehicle S105_85pct_Lifted : "{3FC55060F3EE2425}Prefabs/Vehicles/S105/LBR_S105SiroccoBoost.et" {
  coords 129.028 1.087 18.281
 }
 SCR_SpawnPoint S105_Spawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
