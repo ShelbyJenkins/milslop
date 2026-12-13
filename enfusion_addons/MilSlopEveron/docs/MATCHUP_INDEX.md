@@ -13,30 +13,33 @@ seats are listed in faction order. Every team uses the default Bot Ratio of 0.5.
 
 | Arena | Matchup | Rotation | Warm-up | Factions · ratio → seats | Bots per empty team | Loading location |
 | --- | --- | --- | ---: | --- | --- | --- |
-| [Vanilla](../addon/Worlds/MS_Everon_Layers/Vanilla.layer) | TTDM · `vanilla-ttdm` | Enabled | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Coordinates |
-| Vanilla | Fort KOTH · `vanilla-fort-koth` | Enabled | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Coordinates |
+| [Vanilla](../addon/Worlds/MS_Everon_Layers/Vanilla.layer) | TTDM · `vanilla-ttdm` | Enabled | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Vanilla TDM |
+| Vanilla | Fort KOTH · `vanilla-fort-koth` | Enabled | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Vanilla KoTH |
 | [Pils](../addon/Worlds/MS_Everon_Layers/Pils.layer) | TTDM · `pils-ttdm` | Enabled | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Coordinates |
 | Pils | Dock KOTH · `pils-dock-koth` | Enabled | 1 | US / USSR · 50/50% → 15/15 | 8 each | Coordinates |
 | [Skau Point](../addon/Worlds/MS_Everon_Layers/SkauPoint.layer) | TTDM · `skaupoint-timed-team-deathmatch` | Enabled | 2 | US / USSR · 50/50% → 15/15 | 8 each | Coordinates |
 | [Saint-Pierre](../addon/Worlds/MS_Everon_Layers/SaintPierre.layer) | TTDM · `saintpierre-ttdm` | Enabled | 3 | US / USSR / FIA / Survivors · 25% each → 8/8/7/7 | 4 each | Coordinates |
 | [Argent Artifact Assault](../addon/Worlds/MS_Everon_Layers/Argent.layer) | TTDM · `argent-ttdm` | Enabled | 1 | Survivors / US · 50/50% → 15/15 | 8 each | Coordinates |
-| [islanded in a stream of stars](../addon/Worlds/MS_Everon_Layers/IslandedInAStreamOfStars.layer) | Team Survivor · `islanded-in-a-stream-of-stars-survivor` | Enabled | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Coordinates |
+| [islanded in a stream of stars](../addon/Worlds/MS_Everon_Layers/IslandedInAStreamOfStars.layer) | Team Survivor · `islanded-in-a-stream-of-stars-survivor` | Enabled | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Arena name |
 | [sine qua non](../addon/Worlds/MS_Everon_Layers/SineQuaNon.layer) | Individual Survivor · `sine-qua-non-survival` | Enabled | 4 | FFA · 100% → 30 | 15 | Coordinates |
 | [32 Miles an Hour](../addon/Worlds/MS_Everon_Layers/ThirtyTwoMilesAnHour.layer) | Last Survivor Race · `thirty-two-miles-an-hour-survival` | Enabled | 4 | FFA · 100% → 30 | 15 | Arena name |
 | [mount 2 mount](../addon/Worlds/MS_Everon_Layers/Mount2Mount.layer) | Race · `mount-2-mount` | Enabled | 4 | FFA · 100% → 30 | 15 | Arena name |
 | [The Fast and the Tyrannous](../addon/Worlds/MS_Everon_Layers/TheFastAndTheTyrannous.layer) | Race · `the-fast-and-the-tyrannous-race` | Enabled | 4 | FFA · 100% → 30 | 15 | Arena name |
 | [it's better than i ever even knew](../addon/Worlds/MS_Everon_Layers/ItsBetterThanIEverEvenKnew.layer) | Race · `its-better-than-i-ever-even-knew-race` | Enabled | 4 | FFA · 100% → 30 | 15 | Arena name |
-| [it's like i'm living in my favorite movie!](../addon/Worlds/MS_Everon_Layers/FavoriteMovie.layer) | Race · `favorite-movie-race` | Enabled | 4 | FFA · 100% → 30 | 15 | Arena name |
+| [it's like i'm living in my favorite movie!](../addon/Worlds/MS_Everon_Layers/FavoriteMovie.layer) | Race · `favorite-movie-race` | Enabled | 4 | FFA · 100% → 30 | 15 | Somewhere over the sea |
 | [Duck Down](../addon/Worlds/MS_Everon_Layers/DownDuck.layer) | Race · `duck-down` | Disabled | 4 | FFA · 100% → 30 | 15 | Arena name |
 | [Adelaide, Bismarck, Chase](../addon/Worlds/MS_Everon_Layers/ABC.layer) | Team Race · `abc` | Disabled | 1 | US / USSR · 50/50% → 15/15 | 8 each | Arena name |
 
-- **Entry splash.** Skau Point and Duck Down each use their own image.
-  Other matchups use the shared Race Day image.
+- **Entry splash.** Both Vanilla matchups share the [Vanilla image](../addon/UI/Textures/LoadingScreens/MS_Vanilla_UI.png).
+  Skau Point, Islanded in a Stream of Stars, Duck Down,
+  Mount-2-Mount and Favorite Movie each use their own image.
+  Other matchups use **Generic Loading Screen Images** on the world root,
+  currently the [airfield painting](../../MilSlopCore/addon/UI/Textures/LoadingScreens/MS_MatchEntry_UI.png).
   [Loading screen rules](../../MilSlopCore/docs/AggressiveLoitering/systems/ui/lifecycle-splash/README.md)
 - **Loading location.** Coordinates means the card has no authored name line.
   Coordinates and date/time still appear.
   [Card rendering](../../MilSlopCore/addon/Scripts/Game/Runtime/MS_HostComponent.c)
-- **Opening text.** `islanded-in-a-stream-of-stars-survivor`,
+- **Opening text.** Both Vanilla matchups, `islanded-in-a-stream-of-stars-survivor`,
   `sine-qua-non-survival`, `the-fast-and-the-tyrannous-race` and
   `thirty-two-miles-an-hour-survival` have authored story layouts.
   [Start messages](../addon/UI/layouts/StartMessages)

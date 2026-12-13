@@ -13,7 +13,8 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 	[RplProp()] protected string m_sArena;
 	[RplProp()] protected string m_sOverride;
 	[RplProp()] protected int m_iLoadingScreenSequence;
-	[RplProp()] protected ResourceName m_rLoadingScreenImage;
+	[RplProp()] protected ResourceName m_rMatchupLoadingScreenImage;
+	[RplProp()] protected ResourceName m_rGenericLoadingScreenImage;
 	[RplProp()] protected float m_fLoadingScreenFadeSeconds;
 	[RplProp()] protected float m_fLoadingScreenMinimumSeconds;
 	[RplProp()] protected int m_iCompletedSequence = -1;
@@ -53,10 +54,7 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 			m_rWarmupReturnImage = "";
 			array<MS_WorldRootEntity> roots = {};
 			if (MS_WorldRootEntity.CollectRegisteredRoots(GetOwner().GetWorld(), roots) == 1)
-			{
-				array<ResourceName> images = roots[0].GetWarmupReturnImages();
-				if (images && !images.IsEmpty()) m_rWarmupReturnImage = images.GetRandomElement();
-			}
+				m_rWarmupReturnImage = PickImage(roots[0].GetWarmupReturnImages());
 		}
 		m_iSequence = sequence;
 		m_iPhase = phase;
@@ -223,22 +221,30 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 		return !m_bRetiring && IsReady() && (ShouldUseRoundStartDeployment() || m_iPhase == MS_EMatchPhase.MS_MATCH_PHASE_LIVE);
 	}
 
-	void SetLoadingScreenImage(int sequence, ResourceName image, float fadeSeconds = -1, float minimumSeconds = -1)
+	protected static ResourceName PickImage(array<ResourceName> images)
+	{
+		if (!images || images.IsEmpty()) return "";
+		return images.GetRandomElement();
+	}
+
+	void ConfigureLoadingScreen(int sequence, ResourceName matchupImage, MS_WorldRootEntity root)
 	{
 		m_iLoadingScreenSequence = sequence;
-		m_rLoadingScreenImage = image;
-		if (fadeSeconds >= 0) m_fLoadingScreenFadeSeconds = fadeSeconds;
-		if (minimumSeconds >= 0) m_fLoadingScreenMinimumSeconds = minimumSeconds;
+		m_rMatchupLoadingScreenImage = matchupImage;
+		m_rGenericLoadingScreenImage = PickImage(root.GetGenericLoadingScreenImages());
+		m_fLoadingScreenFadeSeconds = root.GetLoadingScreenFadeSeconds();
+		m_fLoadingScreenMinimumSeconds = root.GetLoadingScreenMinimumSeconds();
 		Replication.BumpMe();
 	}
 
 	float GetLoadingScreenFadeSeconds() { return m_fLoadingScreenFadeSeconds; }
 	float GetLoadingScreenMinimumSeconds() { return m_fLoadingScreenMinimumSeconds; }
 
-	ResourceName GetLoadingScreenImage(int sequence)
+	ResourceName GetLoadingScreenImage(int sequence, bool matchArt)
 	{
 		if (m_iLoadingScreenSequence != sequence) return "";
-		return m_rLoadingScreenImage;
+		if (matchArt && !m_rMatchupLoadingScreenImage.IsEmpty()) return m_rMatchupLoadingScreenImage;
+		return m_rGenericLoadingScreenImage;
 	}
 
 	ResourceName GetWarmupReturnImage(int sequence)

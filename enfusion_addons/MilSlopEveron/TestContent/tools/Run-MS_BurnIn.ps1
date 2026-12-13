@@ -153,6 +153,7 @@ foreach ($guid in $graph.LoadedGuids) {
     if (!$graph.RepositoryProjects.ContainsKey($guid)) { throw "Add-on $guid is in neither the repository nor $workshop." }
     $directory = Split-Path -Parent $graph.RepositoryProjects[$guid]
     $name = Split-Path -Leaf ($directory -replace '[\\/]addon$', '')
+    if ($name -eq 'TestContent' -and $guid -ne $graph.ProjectGuid) { $name += "-$guid" }
     if ($addons.Contains($name)) { throw "Two add-ons share the directory name $name; the server cache keeps them side by side." }
     $addons[$name] = $directory
     if (!$directory.StartsWith($repositoryPrefix, [StringComparison]::OrdinalIgnoreCase)) { continue }

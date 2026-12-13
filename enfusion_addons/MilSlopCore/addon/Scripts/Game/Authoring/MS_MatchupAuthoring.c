@@ -262,7 +262,7 @@ class MS_MatchupEntity : GenericEntity
 	protected ResourceName m_rStartMessageLayout;
 	ResourceName GetStartMessageLayout() { return m_rStartMessageLayout; }
 
-	[Attribute("", UIWidgets.ResourceNamePicker, "Full-screen image behind the match intro during loading. Leave blank to use the shared loading screen.", params: "edds", category: "Mil Slop/Matchup")]
+	[Attribute("", UIWidgets.ResourceNamePicker, "Full-screen image behind the match intro during loading. Leave blank to use the world's Generic Loading Screen Images.", params: "edds", category: "Mil Slop/Matchup")]
 	protected ResourceName m_rLoadingScreenImage;
 	ResourceName GetLoadingScreenImage() { return m_rLoadingScreenImage; }
 
@@ -772,25 +772,8 @@ class MS_CompiledArenaAuthoring
 	}
 }
 
-// One resolved Core warm-up area: its footprint entity, addressable id, geo
-// markers in authored order. Empty markers is a
-// valid teamless area.
-class MS_CompiledWarmupAreaAuthoring
+class MS_CompiledWarmupAreaAuthoring : MS_CompiledWorldWarmupArea
 {
-	MS_WarmUpAreaDefEntity m_Area;
-	int m_iWarmupAreaId;
-	ref array<MS_WarmUpAreaTeamGeoMarkerEntity> m_aGeoMarkers = {};
-
-	MS_WarmUpAreaTeamGeoMarkerEntity FindGeoMarkerById(int geoId)
-	{
-		foreach (MS_WarmUpAreaTeamGeoMarkerEntity marker : m_aGeoMarkers)
-		{
-			if (marker && marker.GetWarmupAreaTeamGeoId() == geoId)
-				return marker;
-		}
-		return null;
-	}
-
 	// Stable VoroDeploy arena key for this area. Namespaced so a warm-up ID can
 	// never collide with an arena's RainbowVeil zone ID.
 	string GetVoroArenaKey()

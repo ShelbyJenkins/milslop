@@ -43,7 +43,7 @@ class MS_GeoDeploymentComponent : SCR_BaseGameModeComponent
 	protected MS_WarmUpAreaDefEntity m_WarmupArea;
 	protected int m_iResolvedWarmupAreaId;
 	// The resolved compiled area, kept for geo-marker lookups.
-	protected ref MS_CompiledWarmupAreaAuthoring m_ResolvedArea;
+	protected ref MS_CompiledWorldWarmupArea m_ResolvedArea;
 	// This match's teamKey -> geo marker id assignments. Empty means this
 	// setup is teamless and runs no geographic selector.
 	protected ref map<string, int> m_mTeamGeoAssignments =
@@ -606,16 +606,28 @@ class MS_GeoDeploymentComponent : SCR_BaseGameModeComponent
 			return true;
 		}
 
-		MS_CompiledMatchupCatalog authoring;
-		if (!MS_MatchupCompiler.CompileWorld(
-			world,
-			authoring,
-			m_sLastValidationReason))
+		ref MS_CompiledWorldWarmupArea area;
+		if (Replication.IsClient())
 		{
-			return false;
+			// The host validated the matchups. Clients only need the local warm-up entities.
+			array<ref MS_CompiledWorldWarmupArea> areas = {};
+			if (!MS_WarmUpAreaCompiler.CompileWorld(world, areas, m_sLastValidationReason))
+				return false;
+			foreach (MS_CompiledWorldWarmupArea candidate : areas)
+			{
+				if (candidate.m_iWarmupAreaId != m_iActiveWarmupAreaId)
+					continue;
+				area = candidate;
+				break;
+			}
 		}
-		MS_CompiledWarmupAreaAuthoring area =
-			authoring.FindWarmupAreaById(m_iActiveWarmupAreaId);
+		else
+		{
+			MS_CompiledMatchupCatalog authoring;
+			if (!MS_MatchupCompiler.CompileWorld(world, authoring, m_sLastValidationReason))
+				return false;
+			area = authoring.FindWarmupAreaById(m_iActiveWarmupAreaId);
+		}
 		if (!area)
 		{
 			m_sLastValidationReason = string.Format(

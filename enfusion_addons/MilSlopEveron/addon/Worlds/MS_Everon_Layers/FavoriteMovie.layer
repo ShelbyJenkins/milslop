@@ -571,6 +571,7 @@ MS_ArenaEntityClosed FavoriteMovie {
    }
    m_sMatchupId "favorite-movie-race"
    m_rStartMessageLayout "{CC918EE028FD091B}UI/layouts/StartMessages/MS_Start_FavoriteMovie.layout"
+   m_rLoadingScreenImage "{904F3C94BFD6CBE6}UI/Textures/LoadingScreens/MS_FavoriteMovie_UI.edds"
    m_sLoadingScreenLocation "Somewhere over the sea"
    m_eActivation ENABLED
    m_iWarmupAreaId 4

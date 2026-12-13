@@ -42,12 +42,11 @@ The '79 Catalina profile (`ADE1A1DE00000200`) enables `BowPort`,
 `BowStarboard` and `BowFront`.
 
 See [supported seats](README.md). The S105 Sirocco inherits the S105 profile.
-The canvas M151A2 uses the front-right and two outer rear seats. The M997
-uses the front passenger seat.
 
-Use `STS_WindowSeat` when the cab can obstruct a raised item, including
-an open vehicle with a windshield. Set **Window Slot** to the adjacent
-pane, such as `Canvas/Window_RF`, or leave it empty for seats without one.
+Use `STS_WindowSeat` with **Native Weapon Obstruction** checked when the cab
+can obstruct a raised item, including an open vehicle with a windshield.
+Set **Window Slot** to the adjacent pane, such as `Canvas/Window_RF`, or
+leave it empty for seats without one.
 
 A compartment seat defaults to its passenger point, native seated animation
 and a 120° aim limit. With the weapon raised, the spine and head turn over
