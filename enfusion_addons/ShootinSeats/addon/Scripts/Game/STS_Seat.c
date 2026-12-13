@@ -58,7 +58,6 @@ class STS_Seat
 	//! Server: how long the rider has been away from the seat, in seconds.
 	float m_fAway;
 
-	//------------------------------------------------------------------------------------------------
 	void Bind(notnull IEntity vehicle, BaseCompartmentSlot compartment, int index, STS_TakeSeatAction take = null)
 	{
 		m_Vehicle = vehicle;
@@ -94,7 +93,6 @@ class STS_Seat
 		FootTarget(m_RightFootPoint, seat, m_vRightFoot, m_vRightFootAngles);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected void ToVehicle(notnull PointInfo point, out vector local[4])
 	{
 		vector world[4], vehicle[4];
@@ -103,7 +101,6 @@ class STS_Seat
 		Math3D.MatrixInvMultiply4(vehicle, world, local);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! A foot point as the rider's own leg sees it: the rider never moves on the seat.
 	protected void FootTarget(notnull PointInfo point, vector seat[4], out vector position, out vector angles)
 	{
@@ -114,19 +111,16 @@ class STS_Seat
 		angles = Math3D.MatrixToAngles(local) * Math.DEG2RAD;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	int GetIndex()
 	{
 		return m_iIndex;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	IEntity GetVehicle()
 	{
 		return m_Vehicle;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Null for a seat carried by a take-seat action.
 	BaseCompartmentSlot GetCompartment()
 	{
@@ -153,7 +147,6 @@ class STS_Seat
 		return false;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected CompartmentDoorInfo GetMainDoor()
 	{
 		array<int> doors = {};
@@ -168,25 +161,28 @@ class STS_Seat
 		return compartments.GetDoorInfo(doors[0]);
 	}
 
-	// The stock clearance trace excludes the rider's hierarchy. Include the cab during
-	// that query so it can still detect a real obstacle beside the door.
-	static IEntity LinkMountForDoorCheck(VehicleDoorUserAction door, IEntity user)
+	// The stock clearance trace excludes the rider's hierarchy. Include the cab while the door
+	// checks again, so it can still detect a real obstacle beside the door. That check comes
+	// back here and stops at the linked mount.
+	static bool CanUseDoorFromSeat(VehicleDoorUserAction door, IEntity user)
 	{
 		STS_Seat seat = STS_VehicleComponent.GetSeatOf(user);
 		if (!seat || seat.m_Vehicle != door.GetOwner() || !door.GetDoorInfo() || door.GetDoorInfo() != seat.GetMainDoor())
-			return null;
+			return false;
 
 		IEntity mount = seat.m_Slot.GetOwner();
 		if (!mount || user.GetParent() != mount || mount.GetParent() || mount == seat.m_Vehicle)
-			return null;
+			return false;
 
 		seat.m_Vehicle.AddChild(mount, -1, EAddChildFlags.AUTO_TRANSFORM | EAddChildFlags.RECALC_LOCAL_TRANSFORM);
 		if (mount.GetParent() != seat.m_Vehicle)
-			return null;
-		return mount;
+			return false;
+
+		bool allowed = door.CanBePerformedScript(user);
+		seat.m_Vehicle.RemoveChild(mount, true);
+		return allowed;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! The vehicle door key operates the first door assigned to the native compartment.
 	void ToggleDoor()
 	{
@@ -211,7 +207,6 @@ class STS_Seat
 		}
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! The native outside-door animation moves the character to the entry point.
 	static bool OperateDoorFromSeat(IEntity vehicle, IEntity user, int doorIndex, bool open)
 	{
@@ -231,7 +226,6 @@ class STS_Seat
 		return true;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Server: use the boarding action for the rider's actual position and compartment.
 	bool CanBoard(notnull ChimeraCharacter rider)
 	{
@@ -266,7 +260,6 @@ class STS_Seat
 		return !m_Compartment && CanBoardFromGround(rider, action);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected bool CanBoardFromGround(notnull ChimeraCharacter rider, notnull BaseUserAction action)
 	{
 		PlayerManager players = GetGame().GetPlayerManager();
@@ -299,13 +292,11 @@ class STS_Seat
 		return false;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	EntitySlotInfo GetSlot()
 	{
 		return m_Slot;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	void SetSlotOwner(notnull IEntity owner)
 	{
 		vector local[4];
@@ -313,14 +304,12 @@ class STS_Seat
 		m_Slot.Set(owner, "", local);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! The character attached to the seat on this machine.
 	IEntity GetRider()
 	{
 		return m_Rider;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	void SetRider(IEntity rider)
 	{
 		m_Rider = rider;
@@ -328,14 +317,12 @@ class STS_Seat
 		m_fAway = 0;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Whether a rider was attached and has not been let go of. Their character may be gone.
 	bool IsHeld()
 	{
 		return m_bHeld;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	void GetSeatTransform(out vector world[4])
 	{
 		vector vehicle[4], local[4];
@@ -344,7 +331,6 @@ class STS_Seat
 		Math3D.MatrixMultiply4(vehicle, local, world);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	bool GetExitTransform(out vector world[4])
 	{
 		if (!m_ExitPoint)
@@ -354,13 +340,11 @@ class STS_Seat
 		return true;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	bool HasFootPoints()
 	{
 		return m_bFootPoints;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	void GetFootTargets(out vector left, out vector leftAngles, out vector right, out vector rightAngles)
 	{
 		left = m_vLeftFoot;
@@ -375,13 +359,11 @@ modded class BaseCompartmentSlot
 	[Attribute(desc: "Add an STS_Seat to enable this compartment or replace its profile seat. Requires STS_VehicleComponent.", category: "Shootin' Seats")]
 	protected ref STS_Seat m_STSSeat;
 
-	//------------------------------------------------------------------------------------------------
 	override bool IsCompartmentAccessible()
 	{
 		return super.IsCompartmentAccessible() && (!m_STSSeat || !m_STSSeat.IsHeld());
 	}
 
-	//------------------------------------------------------------------------------------------------
 	STS_Seat STS_GetSeat()
 	{
 		return m_STSSeat;
@@ -505,7 +487,7 @@ class STS_WindowSeat : STS_NamedSeat
 		m_Clearance.Start = start;
 		m_Clearance.End = end;
 		m_Clearance.Exclude = rider;
-		return rider.GetWorld().TraceMove(m_Clearance, OutsideRider) >= 1;
+		return rider.GetWorld().TraceMove(m_Clearance, BlocksWeapon) >= 1;
 	}
 
 	//! Destruction removes the mesh. Its disabled physics shape still describes the moving opening.
@@ -529,17 +511,18 @@ class STS_WindowSeat : STS_NamedSeat
 		return false;
 	}
 
-	protected bool OutsideRider(notnull IEntity entity)
+	//! The cab, the world and the people aboard can be in the way. A person at the window can be shot.
+	protected bool BlocksWeapon(notnull IEntity entity)
 	{
-		IEntity parent = entity.GetParent();
-		while (parent)
-		{
-			if (parent == m_Rider)
-				return false;
+		IEntity person = entity;
+		while (person && !ChimeraCharacter.Cast(person))
+			person = person.GetParent();
 
-			parent = parent.GetParent();
-		}
-		return true;
+		if (!person)
+			return true;
+
+		IEntity root = person.GetRootParent();
+		return person != m_Rider && (root == m_Vehicle || root == m_Slot.GetOwner());
 	}
 }
 

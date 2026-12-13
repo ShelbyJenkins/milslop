@@ -35,7 +35,6 @@ class STS_VehicleComponent : ScriptGameComponent
 	protected float m_fFlipped;
 	protected float m_fMapTime;
 
-	//------------------------------------------------------------------------------------------------
 	//! The component of a vehicle whose seats are on, or null. A prefab that unchecks the component's
 	//! Enabled gets no component at all.
 	static STS_VehicleComponent Find(IEntity vehicle)
@@ -60,7 +59,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		return null;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! The seat a compartment or a take-seat action carries, if its vehicle's seats are on.
 	static STS_Seat FindSeat(BaseCompartmentSlot compartment)
 	{
@@ -79,7 +77,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		return seat;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! The seat the character is attached to on this machine, or null.
 	static STS_Seat GetSeatOf(IEntity character)
 	{
@@ -94,7 +91,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		return controller.STS_GetSeat();
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Replicated indices follow native compartment order, then action order.
 	array<ref STS_Seat> GetSeats()
 	{
@@ -177,7 +173,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		}
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Has the seats collected again on next use. The actions manager makes the vehicle's actions
 	//! after its components, any of which may have asked for the seats by then.
 	void ForgetSeats()
@@ -192,7 +187,6 @@ class STS_VehicleComponent : ScriptGameComponent
 			SetEventMask(GetOwner(), EntityEvent.FRAME);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected void AddSeat(STS_Seat seat, BaseCompartmentSlot compartment, STS_TakeSeatAction take = null)
 	{
 		if (!seat)
@@ -202,7 +196,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		m_aSeats.Insert(seat);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! The seat the server has the character on, whether or not they are attached here yet.
 	STS_Seat FindSeatOf(notnull IEntity character)
 	{
@@ -217,7 +210,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		return m_aSeats[index];
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Whether a character who leaves a compartment of this vehicle leaves it for the seat the
 	//! server has them on, and not to get off.
 	bool IsTakingSeat(notnull ChimeraCharacter character)
@@ -226,7 +218,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		return controller && !controller.STS_IsLeaving() && FindSeatOf(character);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Whether the server has anyone on the seat.
 	bool IsTaken(notnull STS_Seat seat)
 	{
@@ -234,7 +225,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		return index >= 0 && index < m_aRiders.Count() && m_aRiders[index].IsValid();
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Server: puts a living player's character on a free seat, from the ground, a compartment or
 	//! another seat of this vehicle.
 	bool SeatRider(notnull IEntity character, notnull STS_Seat seat)
@@ -266,7 +256,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		return true;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Server: takes the character off their seat. Every machine then lets go of them where they sit.
 	void ReleaseRider(notnull IEntity character)
 	{
@@ -278,7 +267,6 @@ class STS_VehicleComponent : ScriptGameComponent
 			Clear(index);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Server: a hard enough crash ejects any rider. Compartment seats also pass on occupant damage.
 	void DamageRiders(float damage, EDamageType damageType, notnull Instigator instigator)
 	{
@@ -303,7 +291,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		}
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Server: the riders of compartments' seats die with the vehicle's occupants.
 	void KillRiders(notnull Instigator instigator)
 	{
@@ -322,7 +309,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		}
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Lets go of the seat's rider on this machine. One the engine has in a compartment stays where
 	//! the engine put them.
 	void Detach(notnull STS_Seat seat)
@@ -336,7 +322,6 @@ class STS_VehicleComponent : ScriptGameComponent
 			SCR_CharacterControllerComponent.Cast(rider.GetCharacterController()).STS_Stand();
 	}
 
-	//------------------------------------------------------------------------------------------------
 	override void OnPostInit(IEntity owner)
 	{
 		m_Replication = RplComponent.Cast(owner.FindComponent(RplComponent));
@@ -345,20 +330,17 @@ class STS_VehicleComponent : ScriptGameComponent
 		WakeSeats();
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Riders are attached where the vehicle is only a copy too.
 	override protected bool OnTicksOnRemoteProxy()
 	{
 		return true;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	override protected void EOnPhysicsMove(IEntity owner)
 	{
 		UpdateRiderMount(owner);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected void UpdateRiderMount(IEntity owner)
 	{
 		if (!m_RiderMount)
@@ -370,7 +352,6 @@ class STS_VehicleComponent : ScriptGameComponent
 			m_RiderMount.Update();
 	}
 
-	//------------------------------------------------------------------------------------------------
 	override void OnDelete(IEntity owner)
 	{
 		if (m_RiderMount)
@@ -385,7 +366,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		super.OnDelete(owner);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	override void EOnFrame(IEntity owner, float timeSlice)
 	{
 		GetSeats();
@@ -450,7 +430,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		}
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Attaches a recorded rider who is out of any compartment. Their own machine first takes them
 	//! out of the compartment they sit in; every other machine waits for that to reach it.
 	protected void Board(notnull STS_Seat seat, notnull ChimeraCharacter character, float timeSlice)
@@ -472,7 +451,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		Attach(seat, character, controller, false);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! A recorded rider is attached in the call that takes them out of a compartment. A frame later
 	//! the engine has linked them to the vehicle they stand in, and a linked character does not
 	//! hold to a slot.
@@ -491,7 +469,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		Attach(seat, character, SCR_CharacterControllerComponent.Cast(character.GetCharacterController()), true);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected void Attach(notnull STS_Seat seat, notnull ChimeraCharacter character, notnull SCR_CharacterControllerComponent controller, bool fromCompartment)
 	{
 		if (!m_RiderMount)
@@ -533,7 +510,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		controller.STS_Sit(seat, fromCompartment);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Every frame, on every machine: an attached character's body stays out of the simulation,
 	//! its feet go to the seat's foot points, and its map marker follows the vehicle (an attached
 	//! character raises no move events for the map to follow).
@@ -566,7 +542,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		descriptor.Item().SetPos(origin[0], origin[2]);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Server: a destroyed vehicle, or one that stays rolled or pitched past 120 degrees, drops
 	//! everyone.
 	protected bool ShouldDropRiders(float timeSlice)
@@ -584,20 +559,17 @@ class STS_VehicleComponent : ScriptGameComponent
 		return m_fFlipped >= FLIPPED_SECONDS;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	bool IsDestroyed()
 	{
 		return m_DamageManager && m_DamageManager.GetState() == EDamageState.DESTROYED;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected bool IsAbleToRide(notnull ChimeraCharacter character)
 	{
 		CharacterControllerComponent controller = character.GetCharacterController();
 		return controller && controller.GetLifeState() == ECharacterLifeState.ALIVE && !controller.IsSwimming();
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected bool IsAway(notnull STS_Seat seat, notnull ChimeraCharacter character, float timeSlice)
 	{
 		vector transform[4];
@@ -612,7 +584,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		return seat.m_fAway >= AWAY_SECONDS;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected ChimeraCharacter FindRider(int index)
 	{
 		if (index >= m_aRiders.Count() || !m_aRiders[index].IsValid())
@@ -625,7 +596,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		return ChimeraCharacter.Cast(replication.GetEntity());
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected RplId CharacterId(notnull IEntity character)
 	{
 		RplComponent replication = RplComponent.Cast(character.FindComponent(RplComponent));
@@ -635,7 +605,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		return replication.Id();
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected bool HasRiders()
 	{
 		foreach (RplId id : m_aRiders)
@@ -646,7 +615,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		return false;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected void Clear(int index)
 	{
 		m_aRiders[index] = RplId.Invalid();
@@ -656,7 +624,6 @@ class STS_VehicleComponent : ScriptGameComponent
 		Replication.BumpMe();
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected bool IsAuthority()
 	{
 		return !m_Replication || !m_Replication.IsProxy();
@@ -666,7 +633,6 @@ class STS_VehicleComponent : ScriptGameComponent
 //! What a vehicle does to its occupants, it also does to the riders of its compartments' seats.
 modded class SCR_BaseCompartmentManagerComponent
 {
-	//------------------------------------------------------------------------------------------------
 	override void DamageOccupants(float damage, EDamageType damageType, notnull Instigator instigator, bool damageWhileGetIn = false, bool damageWhileGetOut = false)
 	{
 		super.DamageOccupants(damage, damageType, instigator, damageWhileGetIn, damageWhileGetOut);
@@ -675,7 +641,6 @@ modded class SCR_BaseCompartmentManagerComponent
 			seats.DamageRiders(damage, damageType, instigator);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	override void KillOccupants(notnull Instigator instigator, bool eject = false, bool gettingIn = false, bool gettingOut = false)
 	{
 		super.KillOccupants(instigator, eject, gettingIn, gettingOut);
