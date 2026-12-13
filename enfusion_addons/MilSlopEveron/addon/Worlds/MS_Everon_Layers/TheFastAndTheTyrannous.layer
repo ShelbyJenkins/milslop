@@ -2,7 +2,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
  components {
   MS_ArenaAutoContentComponent "{6ADED1227D3EED49}" {
    m_bEnabled 1
-   m_rSnapshot "{D2D2D9FEDBCB73C8}Prefabs/Generated/MilSlopEveron/Arenas/TheFastAndTheTyrannous/TheFastAndTheTyrannous_Content.5C250F87EE9A8787.et"
+   m_rSnapshot "{693A0861447C8DA9}Prefabs/Generated/MilSlopEveron/Arenas/TheFastAndTheTyrannous/TheFastAndTheTyrannous_Content.C88880DCFA1138DC.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/TheFastAndTheTyrannous"
   }
   RV_PathZoneConfigurationComponent "{2E3775B379A1D206}" {
@@ -1257,7 +1257,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       }
      }
      Tyrannous_Tires_083_5 {
-      coords -185.889 -12.188 -1068.996
+      coords -185.889 -12.188 -1068.836
       angles 0 90 0
       {
        GenericEntity {
@@ -1301,7 +1301,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       }
      }
      Tyrannous_Tires_083_6 {
-      coords -182.339 -12.188 -1068.996
+      coords -182.339 -12.188 -1068.836
       angles 0 90 0
       {
        GenericEntity {
@@ -1345,7 +1345,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       }
      }
      Tyrannous_Tires_083_7 {
-      coords -178.789 -12.188 -1068.996
+      coords -178.789 -12.188 -1068.836
       angles 0 90 0
       {
        GenericEntity {
@@ -2006,8 +2006,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.547 0.01
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -2030,8 +2028,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.548 0.01
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -2052,84 +2048,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0.005 -1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.342 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.341 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0 0.008 1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.342 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0
-         }
-        }
-       }
       }
      }
      {
@@ -2143,8 +2061,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -2165,8 +2081,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -2185,84 +2099,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.002 1.023 0.002
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.002 0.342 0.002
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.002 0.682 0.002
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.002 0 0.002
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.342 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.001 0 1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.002 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.002 0.342 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.002 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.002 0 0
-         }
-        }
-       }
       }
      }
      {
@@ -2276,8 +2112,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.53 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -2298,8 +2132,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.552 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -2315,84 +2147,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             coords 0 0 0
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0.006 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.342 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.342 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.001 -0.005 1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.023 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.341 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.681 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 -0.001
          }
         }
        }
@@ -3228,7 +2982,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -527.122 -15.837 -946.264
+      coords -527.247 -15.839 -946.454
       angles 3.234 123.504 -0.495
      }
      Tyrannous_Tires_054_6 {
@@ -3237,7 +2991,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -524.163 -15.829 -948.226
+      coords -524.288 -15.822 -948.416
       angles 4.967 123.418 -1.498
      }
      Tyrannous_Tires_054_7 {
@@ -3246,7 +3000,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -521.204 -15.784 -950.187
+      coords -521.329 -15.774 -950.377
       angles 5.459 123.35 -2.247
      }
      Tyrannous_Tires_054_8 {
@@ -3255,7 +3009,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -518.245 -15.64 -952.147
+      coords -518.37 -15.635 -952.337
       angles 6.711 123.583 0.741
      }
      Tyrannous_Tires_058_4 {
@@ -3291,7 +3045,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 200.2 1.197 -920.825
+      coords 200.52 1.218 -920.825
       angles 3.037 -0.615 -8.891
      }
      Tyrannous_Tires_107_7 {
@@ -3300,7 +3054,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 200.2 1.224 -917.275
+      coords 200.52 1.275 -917.275
       angles 4.77 -0.911 -13.234
      }
      Tyrannous_Tires_107_8 {
@@ -3309,7 +3063,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 200.2 1.33 -913.725
+      coords 200.52 1.403 -913.725
       angles 6.606 -0.677 -9.797
      }
      Tyrannous_Tires_107_9 {
@@ -3318,7 +3072,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 200.2 1.463 -910.175
+      coords 200.52 1.531 -910.175
       angles 6.633 -0.496 -7.158
      }
      Tyrannous_Tires_109_4 {
@@ -3685,8 +3439,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.546 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -3709,8 +3461,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.546 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -3731,84 +3481,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0.001 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.023 0.002
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.341 0.002
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.681 0.002
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.002
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.341 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0 0 1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.023 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.341 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.681 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 -0.001
-         }
-        }
-       }
       }
      }
      {
@@ -3822,8 +3494,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.546 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -3846,8 +3516,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.546 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -3868,84 +3536,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.001 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.341 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.341 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.001 0 1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.002 1.023 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.002 0.341 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.002 0.681 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.002 0 -0.001
-         }
-        }
-       }
       }
      }
      {
@@ -3959,8 +3549,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -3983,8 +3571,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.008
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -4005,84 +3591,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0.001 0.005 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.023 0.003
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.341 0.003
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.681 0.003
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 0.003
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.341 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0 0.002 1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.341 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
       }
      }
      {
@@ -4096,8 +3604,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -4120,8 +3626,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.008
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -4142,84 +3646,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 -0.01 -1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.341 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.341 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.001 0 1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.023 -0.003
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.342 -0.003
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.682 -0.003
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0.001 -0.003
-         }
-        }
-       }
       }
      }
      {
@@ -4233,8 +3659,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -4257,8 +3681,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -4279,84 +3701,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.681 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.001 0 1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.003 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.003 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.003 0.681 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.003 0 -0.001
-         }
-        }
-       }
       }
      }
      {
@@ -4370,8 +3714,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.561 0.53 0.01
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -4394,8 +3736,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.561 0.569 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -4416,84 +3756,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.001 -0.001 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.027 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.002 0.343 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.684 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.002 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.002 -0.014 1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.002 1.024 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.003 0.341 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.679 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.002 0 0
-         }
-        }
-       }
       }
      }
      {
@@ -4507,8 +3769,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.561 0.527 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -4531,8 +3791,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.56 0.564 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -4553,84 +3811,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0.002 0.017 -1.116
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.025 0.003
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.341 0.003
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0.003
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0.003
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.002 1.026 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.002 0.341 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.002 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0 0 1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.002 1.025 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.002 0.341 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.002 0.683 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 -0.001 0.001
-         }
-        }
-       }
       }
      }
      {
@@ -4644,8 +3824,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.561 0.528 0.01
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -4668,8 +3846,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.56 0.562 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -4690,84 +3866,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0.002 0.018 -1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.023 0.002
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.339 0.002
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.002 0.001 0.002
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.023 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.002 0.343 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.684 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.001 -0.015 1.117
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.003 1.022 -0.002
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.006 0.341 -0.002
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.004 0.681 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.005 -0.001 -0.002
-         }
-        }
-       }
       }
      }
      {
@@ -4781,8 +3879,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.536 0.011
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -4805,8 +3901,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.561 0.555 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -4827,84 +3921,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0.001 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.024 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.002 0.341 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.002 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.002 0 -0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.024 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.342 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0 -0.009 1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.002 1.024 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.002 0.34 -0.002
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.002 0.682 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.002 0 -0.001
-         }
-        }
-       }
       }
      }
      {
@@ -4918,8 +3934,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.536 0.011
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -4942,8 +3956,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.56 0.56 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -4964,84 +3976,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 -0.004 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.681 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.023 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.681 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0.002 0.025 1.111
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.003 1.024 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.003 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.002 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.002 0 0.001
-         }
-        }
-       }
       }
      }
      {
@@ -5055,8 +3989,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.561 0.529 0.011
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -5079,8 +4011,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.562 0.01
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -5101,84 +4031,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.001 -0.009 -1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.024 -0.002
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.342 -0.002
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.683 -0.002
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 -0.002
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.342 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.001 0.003 1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.002 1.023 -0.002
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.341 -0.002
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.683 -0.003
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 -0.003
-         }
-        }
-       }
       }
      }
      {
@@ -5192,8 +4044,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.561 0.529 0.011
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -5216,8 +4066,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.556 0.011
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -5235,84 +4083,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             angles 0 0 -1.024
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0.001 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.002 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.341 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.024 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.342 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.002 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.002 -0.017 1.117
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.003 1.025 -0.003
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.003 0.341 -0.003
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.002 0.683 -0.003
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.002 0.001 -0.003
          }
         }
        }
@@ -5558,8 +4328,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.544 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -5580,8 +4348,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.544 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -5600,84 +4366,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.002 0 -1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 -0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0 0 1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.682 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 -0.001
-         }
-        }
-       }
       }
      }
      {
@@ -5691,8 +4379,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.544 0.008
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -5713,8 +4399,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.544 0.008
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -5733,84 +4417,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.002 0 -1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.003 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.003 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.003 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.003 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0.001 0 1.112
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.002 1.022 0.002
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.002 0.34 0.002
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.002 0.682 0.002
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.002 0 0.002
-         }
-        }
-       }
       }
      }
      {
@@ -5824,8 +4430,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.544 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -5846,8 +4450,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.544 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -5866,84 +4468,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.001 0 -1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.003 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.003 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.003 0.682 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.003 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0.001 0 1.112
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.682 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.001
-         }
-        }
-       }
       }
      }
      {
@@ -5957,8 +4481,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.544 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -5979,8 +4501,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.561 0.544 0.01
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -5999,84 +4519,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0.001 0 -1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.682 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0.002 0 1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.003 1.022 0.003
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.003 0.34 0.003
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.003 0.682 0.003
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.003 0 0.003
-         }
-        }
-       }
       }
      }
      {
@@ -6090,8 +4532,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.544 0.01
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -6112,8 +4552,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.544 0.01
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -6132,84 +4570,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.001 0 -1.112
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.002 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.002 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.002 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.002 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0.002 0 1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.004 1.022 0.002
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.004 0.34 0.002
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.004 0.682 0.002
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.004 0 0.002
-         }
-        }
-       }
       }
      }
      {
@@ -6223,8 +4583,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.544 0.01
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -6245,8 +4603,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.544 0.01
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -6262,84 +4618,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             coords 0.002 0 -0.001
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.002 0 -1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 -0.003
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 -0.003
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.682 -0.003
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 -0.003
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0 0 1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 -0.002
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 -0.002
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 -0.002
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 -0.002
          }
         }
        }
@@ -6394,78 +4672,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.001 0 -1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 -0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 -0.001
-          angles 0 -132.985 0
-         }
-        }
-       }
       }
      }
      {
@@ -6488,8 +4694,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.01
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -6512,8 +4716,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.007
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -6534,84 +4736,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0.001 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0 0 1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.682 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.001
-         }
-        }
-       }
       }
      }
      {
@@ -6625,8 +4749,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -6649,8 +4771,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.007
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -6671,84 +4791,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0.002 0 -1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 0.002
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 0.002
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 0.002
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 0.002
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0 0 1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.002 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.002 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.002 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.002 0 0
-         }
-        }
-       }
       }
      }
      {
@@ -6762,8 +4804,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.011
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -6784,8 +4824,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.008
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -6804,84 +4842,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.002 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.002 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.002 0.682 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.002 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0 0 1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
       }
      }
      {
@@ -6895,8 +4855,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.544 0.01
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -6917,8 +4875,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.544 0.008
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -6937,84 +4893,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.002 0 -1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.003 1.021 -0.004
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.003 0.339 -0.004
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.003 0.681 -0.004
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.003 0 -0.004
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.021 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.339 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0 0 1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.021 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.339 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
       }
      }
      {
@@ -7028,8 +4906,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.544 0.011
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -7050,8 +4926,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.544 0.008
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -7070,84 +4944,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0 -1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.002 1.021 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.002 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.002 0.681 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.002 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.021 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0.001 0 1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.021 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0.001 0
-         }
-        }
-       }
       }
      }
      {
@@ -7161,8 +4957,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.563 0.544 0.011
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -7183,8 +4977,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.561 0.544 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -7203,84 +4995,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0 -1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.002 1.021 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.002 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.002 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.002 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.021 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0.001 0 1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.021 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.681 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.001
-         }
-        }
-       }
       }
      }
      {
@@ -7294,8 +5008,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.011
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -7316,8 +5028,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.008
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -7336,84 +5046,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 -0.002 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.021 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.681 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0 0 1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
       }
      }
      {
@@ -7427,8 +5059,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.01
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -7449,8 +5079,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.008
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -7469,84 +5097,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.002 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.002 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.002 0.682 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.002 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0.001 0 1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.003 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.003 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.003 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.003 0.003 0
-         }
-        }
-       }
       }
      }
      {
@@ -7560,8 +5110,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.011
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -7582,8 +5130,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -7602,84 +5148,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0.001 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.021 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0.001 0 1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.002 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.002 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.002 0.682 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.002 0 0.001
-         }
-        }
-       }
       }
      }
      {
@@ -7693,8 +5161,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -7715,8 +5181,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.008
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -7735,84 +5199,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.001 0 -1.116
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.003 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.003 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.003 0.682 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.003 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.342 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0 0 1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
       }
      }
      {
@@ -7826,8 +5212,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.01
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -7848,8 +5232,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -7868,84 +5250,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.001 0 -1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.002 1.021 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.002 0.342 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.002 0.682 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.002 0 -0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.342 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0.001 0.001 1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.005 1.021 -0.002
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.005 0.34 -0.002
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.005 0.681 -0.002
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.005 0 -0.002
-         }
-        }
-       }
       }
      }
      {
@@ -7959,8 +5263,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.01
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -7981,8 +5283,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -8001,84 +5301,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.001 -0.001 -1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.343 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.683 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 -0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0 0 1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.681 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 -0.001
-         }
-        }
-       }
       }
      }
      {
@@ -8092,8 +5314,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.01
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -8114,8 +5334,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.544 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -8131,84 +5349,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             coords 0.001 0 0.001
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.001 -0.053 -1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.021 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.681 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 -0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.021 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.339 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0.001 0.001 1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.003 1.021 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.003 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.003 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.003 0.001 0
          }
         }
        }
@@ -8405,10 +5545,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles 0.097 -96.192 0.89
      }
      {
-      coords -367.701 -16.1 -865.604
-      angles 0.097 -96.192 0.89
-     }
-     {
       components {
        MS_TireBarricadeComponent "{6AC8C9138E1FD277}" {
         m_bFlipArrows 1
@@ -8464,8 +5600,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -8488,8 +5622,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -8507,84 +5639,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             angles -0.003 -0.028 0
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.681 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.001 0 1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.003 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.003 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.003 0.681 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.003 0 -0.001
          }
         }
        }
@@ -8601,8 +5655,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -8625,8 +5677,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -8644,84 +5694,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             angles -0.003 -0.028 0
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.681 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.001 0 1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.003 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.003 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.003 0.681 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.003 0 -0.001
          }
         }
        }
@@ -8738,8 +5710,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -8762,8 +5732,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -8781,84 +5749,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             angles -0.003 -0.028 0
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.681 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.001 0 1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.003 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.003 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.003 0.681 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.003 0 -0.001
          }
         }
        }
@@ -8875,8 +5765,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -8899,8 +5787,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -8918,84 +5804,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             angles -0.003 -0.028 0
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.681 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.001 0 1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.003 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.003 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.003 0.681 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.003 0 -0.001
          }
         }
        }
@@ -9012,8 +5820,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -9036,8 +5842,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -9055,84 +5859,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             angles -0.003 -0.028 0
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.681 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.001 0 1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.003 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.003 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.003 0.681 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.003 0 -0.001
          }
         }
        }
@@ -9149,8 +5875,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -9173,8 +5897,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -9192,84 +5914,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             angles -0.003 -0.028 0
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.681 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.001 0 1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.003 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.003 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.003 0.681 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.003 0 -0.001
          }
         }
        }
@@ -9286,8 +5930,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -9310,8 +5952,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -9329,84 +5969,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             angles -0.003 -0.028 0
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.681 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.001 0 1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.003 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.003 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.003 0.681 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.003 0 -0.001
          }
         }
        }
@@ -9423,8 +5985,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -9447,8 +6007,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -9466,84 +6024,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             angles -0.003 -0.028 0
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.681 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.001 0 1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.003 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.003 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.003 0.681 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.003 0 -0.001
          }
         }
        }
@@ -9560,8 +6040,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -9584,8 +6062,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -9603,84 +6079,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             angles -0.003 -0.028 0
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.681 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.001 0 1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.003 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.003 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.003 0.681 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.003 0 -0.001
          }
         }
        }
@@ -9697,8 +6095,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.009
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -9721,8 +6117,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.009
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -9743,84 +6137,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.001 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.001 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.001 0.681 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.001 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.001 0 1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.003 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.003 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.003 0.681 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.003 0 -0.001
-         }
-        }
-       }
       }
      }
      {
@@ -9834,8 +6150,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.561 0.529 0.011
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -9858,8 +6172,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.556 0.011
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -9877,84 +6189,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             angles 0 0 -1.024
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0.001 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.002 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.341 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.024 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.342 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.002 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.002 -0.017 1.117
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.003 1.025 -0.003
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.003 0.341 -0.003
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.002 0.683 -0.003
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.002 0.001 -0.003
          }
         }
        }
@@ -9971,8 +6205,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.561 0.529 0.011
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -9995,8 +6227,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.556 0.011
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -10014,84 +6244,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             angles 0 0 -1.024
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0.001 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.002 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.341 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.024 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.342 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.002 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.002 -0.017 1.117
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.003 1.025 -0.003
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.003 0.341 -0.003
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.002 0.683 -0.003
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.002 0.001 -0.003
          }
         }
        }
@@ -10108,8 +6260,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.561 0.529 0.011
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -10132,8 +6282,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.556 0.011
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -10151,84 +6299,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             angles 0 0 -1.024
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0.001 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.002 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.341 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.024 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.342 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.002 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.002 -0.017 1.117
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.003 1.025 -0.003
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.003 0.341 -0.003
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.002 0.683 -0.003
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.002 0.001 -0.003
          }
         }
        }
@@ -10245,8 +6315,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.561 0.529 0.011
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -10269,8 +6337,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.556 0.011
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -10288,84 +6354,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             angles 0 0 -1.024
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0.001 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.002 1.023 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.341 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.681 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.024 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.342 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.002 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords -0.002 -0.017 1.117
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.003 1.025 -0.003
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.003 0.341 -0.003
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.002 0.683 -0.003
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.002 0.001 -0.003
          }
         }
        }
@@ -10420,78 +6408,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.001 0 -1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 -0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 -0.001
-          angles 0 -132.985 0
-         }
-        }
-       }
       }
      }
      {
@@ -10540,78 +6456,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             coords -0.002 0 -0.002
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.001 0 -1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 -0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 -0.001
-          angles 0 -132.985 0
          }
         }
        }
@@ -10666,78 +6510,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.001 0 -1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 -0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 -0.001
-          angles 0 -132.985 0
-         }
-        }
-       }
       }
      }
      {
@@ -10786,78 +6558,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             coords -0.002 0 -0.002
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.001 0 -1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 -0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 -0.001
-          angles 0 -132.985 0
          }
         }
        }
@@ -10912,78 +6612,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
          }
         }
        }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.001 0 -1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 -0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 -0.001
-          angles 0 -132.985 0
-         }
-        }
-       }
       }
      }
      {
@@ -11032,78 +6660,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             coords -0.002 0 -0.002
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords -0.001 0 -1.113
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 -0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.001 0 -0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.001 1.022 -0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.001 0.34 -0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.001 0.682 -0.001
-          angles 0 -132.985 0
          }
         }
        }
@@ -11164,8 +6720,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
-        coords 0.562 0.545 0.01
-        angles 0 0 90
         {
          GenericEntity {
           ID "E4B2BD26EA65AFBC"
@@ -11186,8 +6740,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
        }
        GenericEntity {
         ID "6AC8C9138E1FD27D"
-        coords -0.562 0.545 0.008
-        angles 0 0 -90
         {
          GenericEntity {
           ID "580CC2AC58A84C15"
@@ -11203,84 +6755,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             coords 0.002 0 -0.001
            }
           }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD279"
-        coords 0 0 -1.114
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0.002 1.022 0.001
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0.002 0.34 0.001
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0.002 0.682 0.001
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0.002 0 0.001
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27A"
-        coords 0 0 0
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords 0 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords 0 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords 0 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords 0 0 0
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27B"
-        coords 0.001 0 1.115
-        angles 0 -57.873 0
-        {
-         GenericEntity {
-          ID "B284592931FF45CE"
-          coords -0.003 1.022 0
-          angles 0 -50.627 0
-         }
-         GenericEntity {
-          ID "C1A32DC9B20D414C"
-          coords -0.003 0.34 0
-          angles 0 51.777 0
-         }
-         GenericEntity {
-          ID "A5F8180A64DD4BAD"
-          coords -0.003 0.682 0
-          angles 0 -132.985 0
-         }
-         GenericEntity {
-          ID "0AAB6447EF484A84"
-          coords -0.003 0.003 0
          }
         }
        }

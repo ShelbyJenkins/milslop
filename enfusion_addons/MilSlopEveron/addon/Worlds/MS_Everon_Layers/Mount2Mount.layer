@@ -2,7 +2,7 @@ MS_ArenaEntityClosed Mount2Mount {
  components {
   MS_ArenaAutoContentComponent "{D51F6E8059B74E6E}" {
    m_bEnabled 1
-   m_rSnapshot "{8F9772FFBA2894D4}Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount/Mount2Mount_Content.CD5E48DC1908A0DC.et"
+   m_rSnapshot "{E1B9C837AA3F4641}Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount/Mount2Mount_Content.C5A76F87CB358787.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -2976,7 +2976,7 @@ MS_ArenaEntityClosed Mount2Mount {
       angles -0.002 -0.162 -0.895
      }
      {
-      coords 729.046 -296.626 -2239.212
+      coords 728.766 -296.672 -2239.343
       angles 8.16 56.882 -2.13
      }
      {
@@ -2984,7 +2984,7 @@ MS_ArenaEntityClosed Mount2Mount {
       angles 8.196 78.453 0.14
      }
      {
-      coords 735.344 -295.578 -2237.257
+      coords 735.594 -295.536 -2237.212
       angles 9.811 88.656 2.417
      }
      {
@@ -3636,11 +3636,11 @@ MS_ArenaEntityClosed Mount2Mount {
       angles 2.927 -56.953 -4.487
      }
      {
-      coords 1.977 -32.352 -172.803
+      coords 2.147 -32.34 -172.713
       angles 3.716 75.501 3.649
      }
      {
-      coords -1.029 -32.565 -174.4
+      coords -1.199 -32.577 -174.49
       angles 2.99 48.036 3.32
      }
      {
@@ -4221,6 +4221,16 @@ MS_ArenaEntityClosed Mount2Mount {
     }
     $grp GenericEntity : "{E2E3EB6B23894482}Prefabs/Props/Tires/MS_Tire_BTR70_pile.et" {
      {
+      coords 681.427 -297.339 -2326.742
+      angles 0 0.028 0.895
+     }
+     {
+      coords 684.031 -297.338 -2316.516
+      angles 0 0.028 0
+     }
+    }
+    $grp GenericEntity : "{F152EEEF38C2A170}Prefabs/Props/Tires/MS_Tire_BTR70_Stand.et" {
+     {
       coords 491.56 -296.397 -2551.091
       angles 0 0 -0.895
      }
@@ -4239,14 +4249,6 @@ MS_ArenaEntityClosed Mount2Mount {
      {
       coords -899.498 -12.825 -1633.283
       angles 6.2 -0.679 -3.629
-     }
-     {
-      coords 681.427 -297.564 -2326.662
-      angles 0 0.028 0.895
-     }
-     {
-      coords 684.331 -297.513 -2316.616
-      angles 0 0.028 0
      }
      {
       coords -300.235 -91.588 -2603.063
@@ -4314,102 +4316,18 @@ MS_ArenaEntityClosed Mount2Mount {
      {
       coords 475.927 15.287 -1516.206
       angles -2.999 7.207 2.323
-      {
-       GenericEntity {
-        ID "0AAB6447EF484A84"
-        coords 0.002 0 -0.002
-       }
-       GenericEntity {
-        ID "B284592931FF45CE"
-        coords 0.022 1.08 0.029
-        angles 0 -50.627 0
-       }
-       GenericEntity {
-        ID "C1A32DC9B20D414C"
-        coords 0.012 0.359 0.027
-        angles 0 51.777 0
-       }
-       GenericEntity {
-        ID "A5F8180A64DD4BAD"
-        coords -0.023 0.718 0.04
-        angles 0 -132.985 0
-       }
-      }
      }
      {
       coords 474.865 15.345 -1516.403
       angles -2.915 5.178 2.428
-      {
-       GenericEntity {
-        ID "0AAB6447EF484A84"
-        coords 0 0 0
-       }
-       GenericEntity {
-        ID "B284592931FF45CE"
-        coords 0.017 1.078 0.032
-        angles 0 -50.627 0
-       }
-       GenericEntity {
-        ID "C1A32DC9B20D414C"
-        coords 0.021 0.363 0.028
-        angles 0 51.777 0
-       }
-       GenericEntity {
-        ID "A5F8180A64DD4BAD"
-        coords -0.023 0.716 0.043
-        angles 0 -132.985 0
-       }
-      }
      }
      {
       coords 476.996 15.215 -1516.074
       angles -3.177 8.398 3.142
-      {
-       GenericEntity {
-        ID "0AAB6447EF484A84"
-        coords 0 0 0
-       }
-       GenericEntity {
-        ID "B284592931FF45CE"
-        coords 0.022 1.055 0.045
-        angles 0 -50.627 0
-       }
-       GenericEntity {
-        ID "C1A32DC9B20D414C"
-        coords 0.023 0.353 0.033
-        angles 0 51.777 0
-       }
-       GenericEntity {
-        ID "A5F8180A64DD4BAD"
-        coords -0.021 0.699 0.052
-        angles 0 -132.985 0
-       }
-      }
      }
      {
       coords 478.064 15.139 -1515.861
       angles -3.155 8 3.164
-      {
-       GenericEntity {
-        ID "0AAB6447EF484A84"
-        coords 0 0 0
-       }
-       GenericEntity {
-        ID "B284592931FF45CE"
-        coords 0.023 1.042 0.044
-        angles 0 -50.627 0
-       }
-       GenericEntity {
-        ID "C1A32DC9B20D414C"
-        coords 0.018 0.342 0.034
-        angles 0 51.777 0
-       }
-       GenericEntity {
-        ID "A5F8180A64DD4BAD"
-        coords -0.014 0.701 0.052
-        angles 0 -132.985 0
-       }
-      }
      }
      {
       coords 291.524 -291.987 -2317.163
@@ -4434,102 +4352,18 @@ MS_ArenaEntityClosed Mount2Mount {
      {
       coords 467.707 15.413 -1515.252
       angles -2.41 35.173 -2.79
-      {
-       GenericEntity {
-        ID "0AAB6447EF484A84"
-        coords 0 0 0
-       }
-       GenericEntity {
-        ID "B284592931FF45CE"
-        coords 0.019 1.039 0.049
-        angles 0 -50.627 0
-       }
-       GenericEntity {
-        ID "C1A32DC9B20D414C"
-        coords 0.016 0.347 0.035
-        angles 0 51.777 0
-       }
-       GenericEntity {
-        ID "A5F8180A64DD4BAD"
-        coords -0.025 0.693 0.053
-        angles 0 -132.985 0
-       }
-      }
      }
      {
       coords 466.674 15.376 -1514.921
       angles -2.511 33.069 -2.7
-      {
-       GenericEntity {
-        ID "0AAB6447EF484A84"
-        coords 0 0 0
-       }
-       GenericEntity {
-        ID "B284592931FF45CE"
-        coords 0.016 1.036 0.052
-        angles 0 -50.627 0
-       }
-       GenericEntity {
-        ID "C1A32DC9B20D414C"
-        coords 0.016 0.347 0.038
-        angles 0 51.777 0
-       }
-       GenericEntity {
-        ID "A5F8180A64DD4BAD"
-        coords -0.022 0.69 0.06
-        angles 0 -132.985 0
-       }
-      }
      }
      {
       coords 468.714 15.434 -1515.64
       angles -3.421 35.936 -1.374
-      {
-       GenericEntity {
-        ID "0AAB6447EF484A84"
-        coords 0.002 -0.001 -0.001
-       }
-       GenericEntity {
-        ID "B284592931FF45CE"
-        coords 0.019 1.04 0.046
-        angles 0 -50.627 0
-       }
-       GenericEntity {
-        ID "C1A32DC9B20D414C"
-        coords 0.015 0.346 0.034
-        angles 0 51.777 0
-       }
-       GenericEntity {
-        ID "A5F8180A64DD4BAD"
-        coords -0.031 0.694 0.054
-        angles 0 -132.985 0
-       }
-      }
      }
      {
       coords 469.751 15.437 -1515.961
       angles -3.43 35.544 -1.351
-      {
-       GenericEntity {
-        ID "0AAB6447EF484A84"
-        coords 0 0 0
-       }
-       GenericEntity {
-        ID "B284592931FF45CE"
-        coords 0.023 1.042 0.051
-        angles 0 -50.627 0
-       }
-       GenericEntity {
-        ID "C1A32DC9B20D414C"
-        coords 0.018 0.349 0.035
-        angles 0 51.777 0
-       }
-       GenericEntity {
-        ID "A5F8180A64DD4BAD"
-        coords -0.022 0.694 0.057
-        angles 0 -132.985 0
-       }
-      }
      }
     }
     Vehicle MS_PartyBoat1 : "{F6054DFD8EF54CA2}Prefabs/Vehicles/Boats/Catalina_79/MS_PartyBoat.et" {
@@ -4933,8 +4767,14 @@ MS_ArenaEntityClosed Mount2Mount {
         ShapePoint "{6AB951B280C5D7A4}" {
          Position 301.475 -293.675 -2324.394
         }
+        ShapePoint "{6B13B7A8394EA2B1}" {
+         Position 331.597 -294.959 -2250.964
+        }
         ShapePoint "{6AC293DB9E1534F9}" {
-         Position 336.151 -295.153 -2239.862
+         Position 337.761 -295.126 -2242.405
+        }
+        ShapePoint "{6B13B7A8394EA2B2}" {
+         Position 348.134 -295.221 -2240.496
         }
         ShapePoint "{6AC61E9CB14B04F3}" {
          Position 363.577 -295.308 -2241.314
@@ -5330,12 +5170,19 @@ MS_ArenaEntityClosed Mount2Mount {
           m_fDirectSpeedKmh 30
           m_fDirectThrottlePercent 47.1
          }
-         {
-          coords 300.529 -293.558 -2323.84
-          angles 0 -21.334 0
+         Mount2Mount_RampApproach {
+          coords 319.851 -294.957 -2353.785
+          angles 0 -25.122 0
           m_eNavigation DIRECT
           m_fDirectSpeedKmh 20
           m_fDirectThrottlePercent 83.4
+         }
+         Mount2Mount_RampEntry {
+          coords 304.511 -293.804 -2316.993
+          angles 0 22.304 0
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 33
          }
          {
           coords -12.882 -263.461 -1977.006
@@ -5354,12 +5201,18 @@ MS_ArenaEntityClosed Mount2Mount {
           m_eNavigation DIRECT
           m_fDirectThrottlePercent 100
          }
-         {
-          coords 336.274 -296.26 -2242.557
-          angles 0 23.236 0
+         Mount2Mount_RampTurnApproach {
+          coords 324.386 -294.652 -2268.543
+          angles 0 22.304 0
           m_eNavigation DIRECT
-          m_fOverlap 13.7
           m_fDirectThrottlePercent 82.8
+         }
+         Mount2Mount_RampTurnExit {
+          coords 392.417 -296.405 -2249.893
+          angles 0 106.565 0
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 42
          }
          {
           coords 160.267 -281.801 -2184.571

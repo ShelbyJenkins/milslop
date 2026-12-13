@@ -1,7 +1,17 @@
-// Mil Slop's playback for Modest AI Radio. The server stamps each track and
-// broadcast segment with the replicated server clock. Every machine that plays
-// audio starts its own sound at that position once the radio is audible, so radios
-// stay in step after streaming in or rejoining.
+// The sound manager can defer Play until the interior query completes.
+class MS_RadioAudioSource : SCR_AudioSource
+{
+	MOD_RadioGenreComponent m_Radio;
+
+	override bool Play()
+	{
+		if (!m_Radio || !m_Radio.MS_SetPlaybackOffset(this))
+			return false;
+
+		return super.Play();
+	}
+}
+
 modded class MOD_RadioGenreComponent
 {
 	protected WorldTimestamp m_MS_TrackStart;
@@ -259,8 +269,26 @@ modded class MOD_RadioGenreComponent
 		CheckSoundDistance();
 	}
 
-	// Starts the sound at the timeline position when the radio becomes audible. The
-	// sound manager may assign the handle after its interior query completes.
+	bool MS_SetPlaybackOffset(SCR_AudioSource audio)
+	{
+		if (audio != m_CurrentAudio)
+			return false;
+
+		int duration = GetCurrentTrackDurationMs();
+		int elapsed = GetCurrentTrackElapsedMs();
+		if (m_bBroadcastActive)
+		{
+			MOD_RadioBroadcastSystem station = MOD_RadioBroadcastSystem.GetInstance();
+			if (station)
+				elapsed = station.MS_LocalOffsetMs(m_MS_BroadcastEnd, elapsed, duration);
+		}
+		if (duration > 0 && elapsed >= duration)
+			return false;
+
+		audio.SetSignalValue(SIGNAL_OFFSET, elapsed);
+		return true;
+	}
+
 	override protected void CheckSoundDistance()
 	{
 		if (RplSession.Mode() == RplMode.Dedicated || (!m_bBroadcastActive && !HasActiveGenre()))
@@ -289,10 +317,6 @@ modded class MOD_RadioGenreComponent
 		if (!genre || !genre.m_aSoundEvents || eventIndex < 0 || eventIndex >= genre.m_aSoundEvents.Count())
 			return;
 
-		int duration = GetCurrentTrackDurationMs();
-		int elapsed = GetCurrentTrackElapsedMs();
-		if (duration > 0 && elapsed >= duration)
-			return;
 		IEntity owner = GetOwner();
 		vector transform[4];
 		owner.GetWorldTransform(transform);
@@ -305,11 +329,12 @@ modded class MOD_RadioGenreComponent
 		config.m_sSoundProject = genre.m_sSoundProject;
 		config.m_sSoundEventName = soundEvent;
 		config.m_eFlags = EAudioSourceConfigurationFlag.FinishWhenEntityDestroyed;
-		m_CurrentAudio = new SCR_AudioSource(config, transform);
+		MS_RadioAudioSource audio = new MS_RadioAudioSource(config, transform);
+		audio.m_Radio = this;
+		m_CurrentAudio = audio;
 		m_CurrentAudio.m_Owner = owner;
 		m_CurrentAudio.SetSignalValue(SCR_AudioSource.DISTANCE_SINAL_NAME, distance);
 		m_CurrentAudio.SetSignalValue(SIGNAL_TRACK_INDEX, track);
-		m_CurrentAudio.SetSignalValue(SIGNAL_OFFSET, elapsed);
 		ApplyVolumeSignals(m_CurrentAudio);
 		if (!m_SoundManager)
 			m_SoundManager = SCR_SoundManagerModule.GetInstance(owner.GetWorld());

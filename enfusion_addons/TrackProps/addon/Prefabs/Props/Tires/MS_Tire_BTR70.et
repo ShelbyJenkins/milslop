@@ -1,8 +1,22 @@
 GenericEntity : "{C8806310DC354E8B}Prefabs/Props/VehicleParts/Tires/Tire_BTR70.et" {
  components {
+  MS_TireBarricadePartComponent "{BF42D2955C574AEC}" {
+  }
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{151D2C08392FF028}" {
+     SourceMaterial "Tire_BTR70"
+     AssignedMaterial "{BC3A20CAA537A78C}Materials/Tires/MS_TireRubber.emat"
+    }
+   }
+  }
   RigidBody "{5872F0EB7DFB5A9D}" {
    Static 0
-   Mass 150
+   Mass 110
+   Active Active
+   CenterOfMass 0 0.18 0
+   LinearDamping 0.5
+   AngularDamping 0.5
    Gravity 1
    SimState Simulation
    ResponseIndex "Normal"

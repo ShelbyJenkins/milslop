@@ -1,0 +1,73 @@
+GenericEntity {
+ components {
+  MS_LooseTirePileComponent "{F152EEEF38C2A171}" {
+  }
+  Hierarchy "{F152EEEF38C2A172}" {
+  }
+ }
+ {
+  GenericEntity Stand {
+   ID "F152EEEF38C2A173"
+   components {
+    MS_TireBarricadePartComponent "{F152EEEF38C2A174}" {
+    }
+    Hierarchy "{F152EEEF38C2A175}" {
+    }
+    MeshObject "{F152EEEF38C2A176}" {
+     Object "{C32412382CF6B110}Assets/Props/Tires/MS_TireStand.xob"
+    }
+    RigidBody "{F152EEEF38C2A177}" {
+     Static 0
+     Mass 140
+     Active Active
+     CenterOfMass 0 0.065 0
+     LinearDamping 0.5
+     AngularDamping 0.5
+     Gravity 1
+     SimState Simulation
+     ResponseIndex "Normal"
+     ModelGeometry 0
+     Geometries {
+      PhysicsCylinderGeometry Foot {
+       Offset 0 0.05 0
+       Radius 0.51
+       Height 0.1
+       LayerPreset "PropFireView"
+       SurfaceProperties "{190BFA4030F5BC98}Materials/Tires/MS_BarricadeGrip.gamemat"
+      }
+      PhysicsCylinderGeometry Tube {
+       Offset 0 0.83 0
+       Radius 0.145
+       Height 1.46
+       LayerPreset "PropFireView"
+      }
+     }
+    }
+    NwkPhysicsMovementComponent "{F152EEEF38C2A178}" {
+    }
+    RplComponent "{F152EEEF38C2A179}" {
+     Enabled 1
+    }
+   }
+  }
+  GenericEntity : "{9533619BCCA042F2}Prefabs/Props/Tires/MS_Tire_BTR70_StandTire.et" {
+   ID "F152EEEF38C2A17A"
+   coords 0 0.102 0
+  }
+  GenericEntity : "{9533619BCCA042F2}Prefabs/Props/Tires/MS_Tire_BTR70_StandTire.et" {
+   ID "F152EEEF38C2A17B"
+   coords 0 0.444 0
+   angles 0 51.777 0
+  }
+  GenericEntity : "{9533619BCCA042F2}Prefabs/Props/Tires/MS_Tire_BTR70_StandTire.et" {
+   ID "F152EEEF38C2A17C"
+   coords 0 0.786 0
+   angles 0 -132.985 0
+  }
+  GenericEntity : "{9533619BCCA042F2}Prefabs/Props/Tires/MS_Tire_BTR70_StandTire.et" {
+   ID "F152EEEF38C2A17D"
+   coords 0 1.128 0
+   angles 0 -50.627 0
+  }
+ }
+}

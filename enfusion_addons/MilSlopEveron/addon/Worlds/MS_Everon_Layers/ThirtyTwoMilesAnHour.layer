@@ -2,7 +2,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
  components {
   MS_ArenaAutoContentComponent "{7EB732468D635C91}" {
    m_bEnabled 1
-   m_rSnapshot "{315F9E8A1BCACA0F}Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour/ThirtyTwoMilesAnHour_Content.D06FF76B88A3EF6B.et"
+   m_rSnapshot "{EE15F04850C52F48}Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour/ThirtyTwoMilesAnHour_Content.AC39EF44646DE744.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour"
   }
   RV_PathZoneConfigurationComponent "{2E3775B379A1D206}" {
@@ -689,7 +689,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles 2.53 -12.62 0.01
      }
      {
-      coords 179.015 -5.957 -560.405
+      coords 179.277 -5.959 -560.375
       angles -0.127 -105.72 -2.527
      }
      {
@@ -697,7 +697,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles 0.536 -105.742 -1.928
      }
      {
-      coords 172.46 -5.887 -561.113
+      coords 172.198 -5.883 -561.143
       angles 0.536 -105.742 -1.928
      }
      {
@@ -1646,7 +1646,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
           m_eNavigation DIRECT
          }
          ThirtyTwoMilesAnHour_AI03 {
-          coords 678.26 -97.971 -688.865
+          coords 681.761 -101.644 -756.741
           m_eNavigation DIRECT
          }
          ThirtyTwoMilesAnHour_AI2 {

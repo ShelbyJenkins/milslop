@@ -62,6 +62,9 @@ class ST_SurfaceTextComponent : ScriptComponent
 	[Attribute("0.5", UIWidgets.EditBox, "Projected Paint only: total depth in metres, centered on the label plane. Keep it just deep enough to cover the intended surface. Paint projects into local +Z.", "0.01 10", category: "Surface Text")]
 	protected float m_fProjectionDepth;
 
+	[Attribute("0", UIWidgets.CheckBox, "Project only onto the nearest parent mesh. Use for paint attached to a moving part.", category: "Surface Text")]
+	protected bool m_bParentMeshOnly;
+
 	[Attribute("0", UIWidgets.ComboBox, "High uses 512-pixel cells for large or close-up basic Latin/Cyrillic lettering, digits, arrows and blocks. Other characters retain Standard detail. Loads only the High pages used by this label.", "", {ParamEnum("Standard", "0"), ParamEnum("High", "1")}, category: "Surface Text")]
 	protected int m_iDetail;
 
@@ -192,7 +195,16 @@ class ST_SurfaceTextComponent : ScriptComponent
 		{
 			if (m_fWidth <= 0 || m_fHeight <= 0 || m_fProjectionDepth <= 0) return;
 			IEntity owner = GetOwner();
-			terrain = CollectReceivers(owner, initial);
+			if (m_bParentMeshOnly)
+			{
+				IEntity parent = owner.GetParent();
+				while (parent && (!parent.GetVObject() || !parent.GetVObject().ToMeshObject()))
+					parent = parent.GetParent();
+				if (!parent) return;
+				AddReceiver(parent);
+			}
+			else
+				terrain = CollectReceivers(owner, initial);
 			if (!initial && m_NewReceivers.IsEmpty()) return;
 		}
 		Paint(initial, terrain);
@@ -440,7 +452,7 @@ class ST_SurfaceTextComponent : ScriptComponent
 				foreach (ST_SurfaceTextMeshBuffers sprayBatch : spray) batches.Insert(sprayBatch);
 			m_Mesh = BuildMesh(owner, batches);
 		}
-		else if (initial && !SCR_Global.IsEditMode(owner))
+		else if (initial && !m_bParentMeshOnly && !SCR_Global.IsEditMode(owner))
 			GetGame().GetCallqueue().CallLater(UpdatePaint, 1000, true, false);
 	}
 
@@ -692,6 +704,7 @@ class ST_SurfaceTextComponent : ScriptComponent
 		{
 			source.Get("m_iSurfaceMode", m_iSurfaceMode);
 			source.Get("m_fProjectionDepth", m_fProjectionDepth);
+			source.Get("m_bParentMeshOnly", m_bParentMeshOnly);
 			source.Get("m_iDetail", m_iDetail);
 			source.Get("m_sText", m_sText);
 			source.Get("m_Color", m_Color);

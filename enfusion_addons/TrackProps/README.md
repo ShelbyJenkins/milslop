@@ -1,6 +1,6 @@
 Track Props adds physics-driven tire barricades and ramps for building race courses in Arma Reforger. Line a corner with plain, striped, or directional arrow barricades. A hard hit can knock the boards loose and send individual tires across the track.
 
-In Workbench, find the barricades and loose tire stacks under Prefabs/Props/Tires. Find terrain-fitting duckboard ramps and wooden jumps for cars and boats under Prefabs/Props/Ramps. Mark the finish line with the rectangular or feather flag under Prefabs/Props/FinishFlags.
+In Workbench, Prefabs/Props/Tires contains barricades, loose tires and stacks on weighted posts. Prefabs/Props/Ramps contains duckboard ramps and wooden jumps for cars and boats. Finish flags are in Prefabs/Props/FinishFlags.
 
 In Game Master, search the asset browser for Tire Barricade, Tire Stack, Ramp, or Finish Flag.
 

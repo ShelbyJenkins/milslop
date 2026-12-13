@@ -3,6 +3,24 @@
 modded class MOD_RadioBroadcastSystem
 {
 	protected WorldTimestamp m_MS_SegmentEnd;
+	protected WorldTimestamp m_MS_LocalSegmentEnd;
+	protected int m_MS_LocalStartMs;
+
+	// The server clock can jump or slow down while the audio keeps playing.
+	// Anchor each segment once, when the first local radio starts it.
+	int MS_LocalOffsetMs(WorldTimestamp end, int serverOffsetMs, int lengthMs)
+	{
+		if (serverOffsetMs >= lengthMs || end.Less(m_MS_LocalSegmentEnd))
+			return lengthMs;
+
+		int now = System.GetTickCount();
+		if (end.Greater(m_MS_LocalSegmentEnd))
+		{
+			m_MS_LocalSegmentEnd = end;
+			m_MS_LocalStartMs = now - serverOffsetMs;
+		}
+		return now - m_MS_LocalStartMs;
+	}
 
 	// Drops the base's frame point so its OnUpdate never runs.
 	override static void InitInfo(WorldSystemInfo outInfo)

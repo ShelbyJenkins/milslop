@@ -1,0 +1,32 @@
+MetaFileClass {
+ Name "{C32412382CF6B110}Assets/Props/Tires/MS_TireStand.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{C32412382CF6B111}" {
+     SourceMaterial "MS_TireStandPlastic"
+     AssignedMaterial "{9718EA6AA97BDDA0}Materials/Tires/MS_TireStandPlastic.emat"
+    }
+   }
+   MeshParams {
+    MeshParam MS_TireStand {
+    }
+   }
+   Common TXOCommonClass "{C32412382CF6B112}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

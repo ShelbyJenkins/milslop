@@ -1,10 +1,13 @@
 # MotorPool test content
 
-- [Waypoint track](Worlds/Testing/MP_WaypointTrack/MP_WaypointTrack.ent) moves the jeep's active waypoint at two cone gates.
-  Enable **Replace Waypoint** on **MP_TestCar** to compare fresh orders. `MP_WAYPOINT_TRACK` reports entry
-  speed, minimum speed and peak brake (1 is full), sampled every 250 ms until the next handoff or 40 m from the finish.
-  A moving jeep that drops below 1 km/h while reusing its waypoint logs a warning. A host capped at 10 FPS
-  reproduced this at the second gate. The jeep brakes intentionally at the finish.
+- [Waypoint track](Worlds/Testing/MP_WaypointTrack/MP_WaypointTrack.ent) sends one jeep down the runway at 53 km/h.
+  On **MP_TestCar**, **Run** selects Direct to Native, Direct only or Native only. The handoff prepares
+  the offset waypoint two seconds ahead and releases Direct at the first cone gate. The second gate changes
+  the native target. **Replace Waypoint** issues a fresh Move when changing native targets.
+  To reproduce the stop, reset **Min Prediction Distance** and **Max Prediction Distance** on the jeep's
+  **AICarMovementComponent** to the inherited 2 and 4 m. Replay the same approach with each driver.
+  `MP_WAYPOINT_TRACK` logs requested and applied brake separately at each gate (1 is full). It samples every
+  frame until the next gate or 40 m before the finish. Check minimum speed and total time at 99% or more demand.
 - [Vehicle pad spawning](Worlds/Testing/MP_PadVehicleSpawn/README.md): crewed
   M998s and an M151A2 with the optional color component, a mission and the shared
   pad harness.

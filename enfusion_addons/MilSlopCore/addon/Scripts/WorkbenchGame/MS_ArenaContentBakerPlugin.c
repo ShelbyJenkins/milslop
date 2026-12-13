@@ -30,7 +30,7 @@ class MS_ArenaContentBaker
 			reason = "snapshot output must belong to the loaded add-on's generated cache: " + cache;
 			return false;
 		}
-		if (!FileIO.FileExists(outputDirectory) && !FileIO.MakeDirectory(outputDirectory))
+		if (!FileExists(outputDirectory) && !FileIO.MakeDirectory(outputDirectory))
 		{
 			reason = "could not create snapshot cache directory: " + outputDirectory;
 			return false;

@@ -1,26 +1,18 @@
 GenericEntity : "{400726A96697417B}Prefabs/Props/Tires/MS_Tire_BTR70.et" {
  components {
-  MS_TireBarricadePartComponent "{BF42D2955C574AEC}" {
-  }
-  MeshObject "{5872F0EB7FA40561}" {
-   Materials {
-    MaterialAssignClass "{151D2C08392FF028}" {
-     SourceMaterial "Tire_BTR70"
-     AssignedMaterial "{BC3A20CAA537A78C}Materials/Tires/MS_TireRubber.emat"
-    }
-   }
-  }
   RigidBody "{5872F0EB7DFB5A9D}" {
-   Mass 165
-   CenterOfMass 0 0.18 0
-   LinearDamping 0.5
-   AngularDamping 0.5
    ModelGeometry 0
    Geometries {
     PhysicsCylinderGeometry Tire {
      Offset 0 0.1706 0
      Radius 0.5534
-     Height 0.3412
+     Height 0.27
+     LayerPreset "Prop"
+     SurfaceProperties "{4930C9513BE24DC6}Materials/Tires/MS_TireRubber.gamemat"
+    }
+    PhysicsBoxGeometry Sidewall {
+     Offset 0 0.1706 0
+     Extents 0.76 0.3412 0.76
      LayerPreset "Prop"
      SurfaceProperties "{4930C9513BE24DC6}Materials/Tires/MS_TireRubber.gamemat"
     }

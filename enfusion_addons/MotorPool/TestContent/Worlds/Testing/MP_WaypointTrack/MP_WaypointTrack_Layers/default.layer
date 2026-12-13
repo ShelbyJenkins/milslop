@@ -44,10 +44,10 @@ PolylineShapeEntity MP_WaypointTrack {
    Position 0 0 0
   }
   ShapePoint "{0E70CB377AECEC1E}" {
-   Position 0 0 110
+   Position 0 0 155
   }
   ShapePoint "{9F4ACB56CC53BFD2}" {
-   Position 10 0 210
+   Position 30 0 190
   }
   ShapePoint "{E01947AF7CD0875E}" {
    Position 0 0 320
@@ -57,16 +57,16 @@ PolylineShapeEntity MP_WaypointTrack {
 }
 $grp GenericEntity : "{25C8B889A777399D}Prefabs/Props/Infrastructure/ConeTraffic/ConeTraffic_01_red.et" {
  {
-  coords 4766 27.844 11130
+  coords 4766 27.844 11175
  }
  {
-  coords 4778 27.844 11130
+  coords 4778 27.844 11175
  }
  {
-  coords 4772 27.844 11230
+  coords 4767 27.844 11227
  }
  {
-  coords 4784 27.844 11230
+  coords 4799 27.844 11200
  }
  {
   coords 4766 28.156 11380
@@ -80,8 +80,14 @@ SCR_SpawnPoint : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
 }
 Vehicle MP_TestCar : "{86D830868F026D54}Prefabs/Vehicles/Wheeled/M151A2/M151A2_MERDC.et" {
  components {
-  RplComponent "{517AACDFA78F5EE7}" {
-   "Rpl State Override" None
+  ChimeraAIPathfindingComponent "{5676B7807269CA5B}" {
+   "Turn radius" 16
+  }
+  MP_VehicleNavigationComponent "{6B18163F881D835A}" {
+   m_Path MP_VehiclePath "{9B70B22CAC2D0198}" {
+    m_fSpeed 53
+   }
+   m_fVariation 0
   }
   MP_WaypointTrackPilot "{B38294A1D455686D}" {
    m_bStartOnSpawn 1
@@ -91,9 +97,14 @@ Vehicle MP_TestCar : "{86D830868F026D54}Prefabs/Vehicles/Wheeled/M151A2/M151A2_M
   ChimeraAIVehicleControlComponent "{61C2E46781A66E82}" {
    components {
     AICarMovementComponent "{61C2E46796C28D80}" {
-     CruiseVehicleSpeedKmh 25
+     "Min Prediction Distance" 4
+     "Max Prediction Distance" 32
+     "Max Distance to Path" 6
     }
    }
+  }
+  RplComponent "{517AACDFA78F5EE7}" {
+   "Rpl State Override" None
   }
  }
  coords 4772 28 11060
