@@ -430,6 +430,8 @@ class STS_VehicleComponent : ScriptGameComponent
 
 			attached = true;
 			Hold(seat, rider, moveMarker);
+			if (!Replication.IsServer())
+				SCR_CharacterControllerComponent.Cast(rider.GetCharacterController()).STS_ObservePose(timeSlice);
 		}
 		// With no native occupant the vehicle can stop animating even as its doors change state.
 		if (m_RiderMount && m_VehicleAnimation && !m_VehicleAnimation.IsUpdateEnabled(owner))

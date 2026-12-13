@@ -2,6 +2,48 @@ AnimSrcGraph {
  AnimSetTemplate "{CD0E6C3490BF0847}anims/workspaces/player/player_main.ast"
  ControlTemplate AnimSrcGCT "{5190AC4BE1BF436F}" {
   + Variables {
+   AnimSrcGCTVarBool STS_RemoteSeat {
+    Synchronized 0
+   }
+   AnimSrcGCTVarFloat STS_TuckYaw {
+    MinValue -180
+    MaxValue 180
+   }
+   AnimSrcGCTVarFloat STS_TuckPitch {
+    MinValue -90
+    MaxValue 90
+   }
+   AnimSrcGCTVarFloat STS_SeatAim {
+    MinValue -120
+    MaxValue 120
+   }
+   AnimSrcGCTVarFloat STS_Shoulders {
+    MinValue -120
+    MaxValue 120
+   }
+   AnimSrcGCTVarFloat STS_SeatPitch {
+    MinValue -90
+    MaxValue 90
+   }
+   AnimSrcGCTVarFloat STS_HandX {
+    MinValue -1
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat STS_HandY {
+    MinValue -1
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat STS_HandZ {
+    MinValue -1
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat STS_SeatTurn {
+    MinValue -180
+    MaxValue 180
+   }
+   AnimSrcGCTVarFloat STS_WindowObstruction {
+    MaxValue 1
+   }
    AnimSrcGCTVarInt STS_SelectedSeat {
     MaxValue 15
    }

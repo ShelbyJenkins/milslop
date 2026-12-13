@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{B3633E40C13C3F41}Assets/Vehicles/Wheeled/M998/workspaces/M998_door_roof.agf"
+ Configurations {
+  AnimGraphFileResourceClass PC {
+  }
+ }
+}

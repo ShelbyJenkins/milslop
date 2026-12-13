@@ -1,7 +1,6 @@
 # Shootin' Seats
 
-A rider sits attached to the vehicle, outside its compartments, so personal
-weapons work. Each shooting seat must be explicitly selected.
+Shooting seats attach riders to the vehicle outside native compartments.
 
 ## Setting up a vehicle
 
@@ -13,6 +12,18 @@ For stock and third-party vehicles that inherit
 as 16 hex digits. Use exact compartment names on `STS_NamedSeat` or
 `STS_WindowSeat`. The nearest matching prefab supplies the entire profile.
 Neither add-on needs to depend on the other.
+
+- Kozan GT 3000 (`C74C55E166BB7890`) selects only the front passenger and
+  maps the adjacent `window_rf` pane.
+- Suburban 1989 (`83C6E39531F90A14`) supplies all three passenger seats to
+  both the standard and armored models through prefab inheritance.
+- The 4x4 Pickup Truck variants and Everon copies have separate prefab GUIDs.
+  Each entry inherits either the [cargo](addon/Configs/ShootinSeats/STS_PickupCargo.conf)
+  layout for the front passenger or the [transport](addon/Configs/ShootinSeats/STS_PickupTransport.conf)
+  layout that also includes both bed seats.
+
+The pickup and Suburban rely on vehicle collision. Neither provides a separate
+damageable pane for **Window Slot**.
 
 ### In your own add-on
 
@@ -30,76 +41,51 @@ Uncheck **Enabled** to disable all shooting seats on a vehicle.
 The '79 Catalina profile (`ADE1A1DE00000200`) enables `BowPort`,
 `BowStarboard` and `BowFront`.
 
-The stock S105, T601 and V2101 profiles enable the front-right and both rear
-passengers. Each seat names its adjacent breakable side pane in **Window Slot**.
-The Mil Slop S105 Sirocco (Race) inherits the S105 profile. The official Rally
-cars have one passenger compartment beside the driver.
+See [supported seats](README.md). The S105 Sirocco inherits the S105 profile.
+The canvas M151A2 uses the front-right and two outer rear seats. The M997
+uses the front passenger seat.
 
-Stock profiles cover the front passenger on military and civilian open
-UAZ-469s, and all three cab passengers on the open M998, including MERDC.
-The canvas-roof M151A2, covered UAZ-469, short- and long-canvas M998, and
-M1025 hardtop enable the front passenger and both outer rear passengers.
-The M997 ambulance enables only its front passenger. The seats in its windowless
-medical compartment use vanilla behavior. Stock profiles enable native weapon
-obstruction. The enclosed cabs map each seat to its adjacent breakable door
-window. For a window on a removable door or roof, **Window Slot** takes a
-slash-separated path from the vehicle, such as `Canvas/Window_RF`.
+Use `STS_WindowSeat` when the cab can obstruct a raised item, including
+an open vehicle with a windshield. Set **Window Slot** to the adjacent
+pane, such as `Canvas/Window_RF`, or leave it empty for seats without one.
 
-With the seat fields left empty, the rider uses the compartment's passenger
-point and seated animation, with a 120 degree aim limit. With a rifle in
-hand, the centered view follows the passenger's seated torso and head while
-the weapon animation controls the arms. A seat without a passenger
-animation uses its configured pose, which defaults to the S105 codriver.
-
-AI stays in the compartment. While a seat has a rider its compartment is
-closed and its prompts are hidden.
+A compartment seat defaults to its passenger point, native seated animation
+and a 120° aim limit. With the weapon raised, the spine and head turn over
+the seated hips before hand IK. Seats without a passenger animation use
+the configured pose, defaulting to the S105 codriver.
 
 ## Riding
 
-The server records who sits where on the component. Each machine attaches
-riders to a local mount that follows the vehicle so their shots can hit its
-body and glass. The engine handles compartment calls on the rider's own machine.
+The server reserves seats. Each machine attaches riders to a local mount
+so shots can hit the vehicle and its glass. The rider's machine handles
+native compartment actions. AI stays in compartments.
 
-- Get out uses the compartment's normal exit and door animation. Jump out uses
-  its jump-out action when available. On a seat without a compartment, Jump out
-  puts the rider at its exit point.
-- A seated rider can use the vehicle's interior switch-seat prompts or its
-  get-in prompts to move to another seat in the same compartment section.
-- In helicopter shooting seats, a blocked weapon can retract while the
-  first-person camera stays on the cabin side of the airframe.
-- The vehicle door key toggles the compartment's main door. Using a door
-  handle opens or closes the selected door while the rider stays seated.
-- Boarding a compartment from outside uses the vehicle's door and entry
-  animation. The server accepts the shooting seat once the player occupies
-  that compartment. Take-seat actions check interaction range and the vehicle
-  lock. A seated player can switch within their compartment section while
-  the target seat is unlocked.
-- Rifles, machine guns, sniper rifles and pistols only. Stance changes, jump,
-  roll, lean, bipod, item placement and emotes are blocked. Movement
-  keys do nothing to the rider, so a vehicle add-on can read them.
-- From a seat with a **Window Slot**, aim at the pane and use the normal melee
-  control. Each pane takes its own damage, including the small quarter windows.
-  The equipped weapon determines the damage and how far the strike reaches. If
-  the rifle was pressed against the glass, it briefly lowers to clear the
-  broken opening.
-- A rider comes off when the vehicle is destroyed or stays rolled or pitched
-  past 120 degrees, when they die, pass out, swim or return to AI control, and
-  in a crash over the seat's crash eject damage.
-- Damage the vehicle deals to its occupants also reaches the riders of its
-  compartments' seats.
-
-For two frames while the engine takes a rider from a seat into a compartment,
-it draws the body offset by the seat's position in the vehicle.
+- Entry uses the vehicle's door and boarding animation. The server checks
+  compartment occupancy or, for a take-seat action, range and lock. Occupied
+  seats hide their prompts. Riders can switch to unlocked seats in the
+  same compartment section.
+- Get out uses the normal exit. Jump out uses the compartment's jump action
+  when available or the exit point on a seat without a compartment.
+- The door key toggles the main door. Handles operate the selected door.
+- Rifles, machine guns, sniper rifles and pistols are allowed. Stance, jump,
+  roll, lean, bipod, item placement and emotes are blocked. Vehicle add-ons
+  can use the movement keys.
+- From inside, ordinary glass breaks in at most three melee hits per pane.
+  Quarter windows break separately. Armored glass and hits from outside
+  keep stock damage. A broken pane allows the weapon through. Small turns
+  catch at the frame for up to 180 ms. Wider turns release immediately.
+- Riders receive occupant damage. They detach on destruction, sustained
+  roll or pitch past 120°, crashes over the seat threshold, death, loss of
+  consciousness, swimming or transfer to AI.
 
 ## Script
 
 - `STS_VehicleComponent.Find(vehicle)` returns the component. Its `GetSeats()`
   returns `array<ref STS_Seat>`. `FindSeatOf(character)` reads the server's
   record. `ReleaseRider(character)` runs on the server.
-- `STS_VehicleComponent.GetSeatOf(character)` and `STS_Seat.GetRider()`: who
-  is attached on this machine.
-- `SCR_CharacterControllerComponent.STS_GetOff()`: gets off as jump out does,
-  on the rider's own machine.
+- `STS_VehicleComponent.GetSeatOf(character)` and `STS_Seat.GetRider()`
+  read local attachments.
+- `SCR_CharacterControllerComponent.STS_GetOff()` requests a jump out on the rider's machine.
 - Mark `STS_Seat` subclasses with `[BaseContainerProps()]` for Workbench.
 
 The player animation graph in `addon/anims/workspaces/player` uses the
@@ -110,31 +96,30 @@ nodes cannot load beside it.
 
 ## Manual test
 
-Run `TestContent/tools/Open-World-STS_VanillaShootingSeats.cmd` and press Play
-to spawn beside 16 vehicles. The vans, trucks, open M151A2, open UAZ rear seats
-and UH-1H have trial seats specific to the test lineup.
+Run `Open-World-STS_VanillaShootingSeats.cmd` and press Play for a
+16-vehicle lineup with sound. The trucks, open M151A2 and UH-1H
+use test-only seats.
 
 ## Release checks
 
-Open `Open-World-STS_NeutralSeat.cmd` and press Play without Catalina.
-`STS_PROFILES PASS` covers the UAZ and M151A2 layouts, prefab inheritance,
-local seats, overrides, missing compartments and per-vehicle bindings.
-The test compares the open UAZ front passenger and all three covered UAZ
-shooting seats with their stock counterparts. Both rear benches use the same
-stock idle clip because the UAZ normally picks one at random. With the rifle in
-hand, it compares the hips, legs, torso lean and centered first-person camera.
-Holstering the rifle also checks the chest, head and hands. The console
-reports each difference under `STS_NEUTRAL`. Negative forward lean and
-negative camera Z mean farther back than stock.
+Run `Open-World-STS_NeutralSeat.cmd` without Catalina and press Play.
+The test boards 81 seats across the 16 layouts and their stock counterparts.
+Test graphs fix random passenger idles for both sides of the comparison.
 
-Test both compartment seats and take-seat actions with two clients. Check
-entry, seat transfers, aim limits, firing and exits while parked and moving.
-On a dedicated server, join with a rider already seated and confirm both
-clients see the same rider and seat. Have both players request one free seat
-together. Only one should get it. Disconnect that rider, confirm the seat
-clears, then reconnect and take it again. Try exiting immediately after
-boarding. Destroy a vehicle with both seat types occupied and check the
-wreck's damage callbacks for errors.
+- `STS_PROFILES PASS` checks inheritance, overrides, seat counts, compartment
+  bindings and the expected pane paths.
+- `STS_WINDOW` checks clearance, pose, glass damage, firing and sight recovery.
+  Cases include the V2101 cross-cabin view, van and UAZ turns, and both
+  UH-1H sliding doors across eight seats.
+- `STS_NEUTRAL PASS` checks boarding and compares camera and body position
+  with stock. It checks hands only when holstered.
+
+[Mil Slop listen tests](../MilSlopEveron/TestContent/README.md) cover seat
+transfers, doors, exits, adjacent panes and armored glass.
+
+On a dedicated server with two clients, verify both seat types while parked
+and moving. Check late joins, simultaneous requests for one seat, disconnect
+and re-entry, immediate exits, and destruction with both seats occupied.
 
 ## Workshop listing
 

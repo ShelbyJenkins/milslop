@@ -23,34 +23,15 @@ SCR_LoadoutManager {
 }
 ScriptedChatEntity : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" {
 }
-SCR_ChimeraCharacter STS_TestPassenger : "{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et" {
+SCR_ChimeraCharacter STS_TestPassenger : "{A2276042DBCD71F6}Prefabs/Characters/STS_TestRifleman.et" {
  components {
   STS_NeutralSeatTestComponent "{6A51DA59AAF09D49}" {
   }
  }
  coords 128 1 28
 }
-Vehicle Covered : "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et" {
- coords 128 1 35
-}
-Vehicle Covered_Stock : "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et" {
- components {
-  STS_VehicleComponent "{ADE1A1DE00000850}" {
-   Enabled 0
-  }
- }
- coords 138 1 35
-}
-Vehicle Open : "{16A674FE31B0921C}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered.et" {
- coords 128 1 45
-}
-Vehicle Open_Stock : "{16A674FE31B0921C}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered.et" {
- components {
-  STS_VehicleComponent "{ADE1A1DE00000850}" {
-   Enabled 0
-  }
- }
- coords 138 1 45
+Vehicle S105_LightBlue : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
+ coords 118 1 24
 }
 Vehicle Covered_Local : "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et" {
  components {
@@ -79,10 +60,10 @@ Vehicle Unlisted_Local : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151
    }
   }
  }
- coords 158 1 45
+ coords 148 1 55
 }
 Vehicle Inherited : "{94DE32169691AC34}Prefabs/Vehicles/Wheeled/M151A2/M151A2_transport_MERDC.et" {
- coords 158 1 35
+ coords 98 1 102
 }
 Vehicle Specific : "{94DE32169691AC34}Prefabs/Vehicles/Wheeled/M151A2/M151A2_transport_MERDC.et" {
  components {

@@ -1,6 +1,8 @@
 Players can use their own rifle, machine gun or pistol from selected vehicle seats. Loading Shootin' Seats with the '79 Catalina enables the two side bow seats and Number One automatically.
 
-The stock S105, T601 and V2101 support the front passenger and both rear passengers. Official Rally variants have one passenger seat beside the driver. The open UAZ-469 supports the front passenger, and the open M998 supports all three cab passengers.
+The S105, T601 and V2101 support the front passenger and both rear passengers. Official Rally variants support the front passenger. The open and covered UAZ-469, S1203 and UAZ-452 transports support all passengers, including the middle seats. The M998 and M1025 support all three cab passengers.
+
+The Kozan GT 3000 supports the front passenger only. Both Suburban 1989 variants support all three passengers. The 4x4 Pickup Truck supports the front passenger and, on transport models, both bed seats.
 
 Use the usual get-in, switch-seat and exit actions. A vehicle without compartments can offer a take-seat action.
 

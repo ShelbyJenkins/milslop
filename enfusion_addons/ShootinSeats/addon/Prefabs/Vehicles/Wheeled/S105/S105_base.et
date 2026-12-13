@@ -5,7 +5,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
    ActionContexts {
     UserActionContext "{5EFCE85339449F6B}" {
      Position PointInfo "{5EFCE85339449F6A}" {
-      Offset 0.13 0.98 -0.70
+      Offset 0.11 1.02 -0.40
      }
     }
    }

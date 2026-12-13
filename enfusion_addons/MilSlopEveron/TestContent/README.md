@@ -5,6 +5,10 @@ This project depends on Mil Slop Everon, Shootin' Seats tests and the base game.
 
 ## Worlds
 
+- `Open-World-MS_EveronShootingSeats.cmd` opens a test world with the cargo
+  and transport pickups and both Suburbans in the front row. They use the
+  [built-in profiles](../../ShootinSeats/README-TECHNICAL.md#in-shootin-seats).
+  The Suburbans' rear windows slide toward the back.
 - The seat checks share the vehicle lineup with [Shootin' Seats](../../ShootinSeats/README-TECHNICAL.md).
   `Test-MS_S105DoorKey.cmd` starts muted Workbench Play
   directly. In the stock S105, tap Z after the door check hint. The result shows
@@ -17,9 +21,11 @@ This project depends on Mil Slop Everon, Shootin' Seats tests and the base game.
   passenger seat with the same seat on a stock control car. It checks the exit
   animation, the adjacent door, and where the rider ends up.
   `Test-MS_S105SingleXKeyboard.cmd` runs the same comparison with a physical X tap at each prompt.
-- `Test-MS_EnclosedSeatChecks.cmd` runs the five covered layouts muted on a listen
-  host and a connected player. It checks boarding, first-person seat switches,
-  the door key, and a single Get Out tap against each vehicle's stock seat.
+- `Test-MS_EnclosedSeatChecks.cmd` checks first-person transfers on the listen
+  host and connected player, including all six directed passenger pairs on
+  the open, short-canvas and long-canvas M998 and the M1025. The five covered
+  layouts also check boarding, the door key and a single Get Out tap against
+  stock seats at each side window or doorway.
 - `Test-MS_WindowMelee.cmd` runs the mapped melee action from all three window seats
   in the S105, covered UAZ, both canvas M998s, and the M1025. The muted host and
   connected rider check the struck pane and neighboring glass. Each hardtop pane must

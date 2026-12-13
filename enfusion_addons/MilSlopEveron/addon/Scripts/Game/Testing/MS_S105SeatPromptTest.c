@@ -70,14 +70,20 @@ class MS_S105SeatPromptTest
 			return false;
 		}
 
+		if (!context) return false;
+		m_Controller = player.GetCharacterController();
+		CameraHandlerComponent handler = m_Controller.GetCameraHandlerComponent();
+		if (handler.IsCameraBlending() || !CharacterCamera1stPerson.Cast(handler.GetCurrentCamera()))
+		{
+			m_fSelectedSince = 0;
+			return false;
+		}
 		int phase;
 		if (m_fTurnUntil && now > m_fTurnUntil)
 			phase = (now - m_fTurnUntil) / 650;
-		IEntity owner = target.GetOwner();
-		if (!context) return false;
 
 		vector camera[4];
-		owner.GetWorld().GetCurrentCamera(camera);
+		player.GetWorld().GetCurrentCamera(camera);
 		vector point = context.GetOrigin();
 		if (phase > 1)
 		{
@@ -92,23 +98,28 @@ class MS_S105SeatPromptTest
 		vector direction = vector.Direction(camera[3], point);
 		vector parent[4];
 		player.GetAnimationComponent().PhysicsGetParentTransform(parent);
-		m_Controller = player.GetCharacterController();
 		vector look = direction.InvMultiply3(parent).VectorToAngles();
 		// Turn partway toward the next seat, then leave the weapon aimed there while looking around.
 		if (!m_fTurnUntil)
 		{
-			m_fTurnUntil = now + 300;
 			STS_Seat riding = STS_VehicleComponent.GetSeatOf(player);
-			float maxTurn = 90;
-			if (riding) maxTurn = riding.m_fAimYawLimit;
-			float seatYaw = m_Controller.GetInputContext().GetHeadingAngle() * Math.RAD2DEG;
+			if (!riding) return false;
+			m_fTurnUntil = now + 300;
+			vector seat[4], horizontal, vertical;
+			riding.GetSeatTransform(seat);
+			m_Controller.GetAimingComponent().GetAimingLimits(horizontal, vertical);
+			float seatYaw = seat[2].InvMultiply3(parent).VectorToAngles()[0];
 			float targetYaw = Math.MapAngle(look[0] - seatYaw);
-			m_vHeldAim = Vector(seatYaw + Math.Clamp(targetYaw, -maxTurn, maxTurn), Math.MapAngle(look[1]) * 0.5, 0) * Math.DEG2RAD;
+			float turn = Math.Clamp(targetYaw, horizontal[0], horizontal[1]);
+			// Leave at most one shoulder turn for freelook when looking behind the seat.
+			turn = Math.Clamp(turn, targetYaw - horizontal[1], targetYaw - horizontal[0]);
+			turn = Math.Clamp(turn, -riding.m_fAimYawLimit, riding.m_fAimYawLimit);
+			m_vHeldAim = Vector(Math.MapAngle(seatYaw + turn), Math.MapAngle(look[1]) * 0.5, 0) * Math.DEG2RAD;
 		}
-		m_Controller.GetInputContext().SetAimingAngles(m_vHeldAim);
+		CharacterInputContext controls = m_Controller.GetInputContext();
+		controls.SetAimingAngles(m_vHeldAim);
 		if (now < m_fTurnUntil) return false;
 		input.SetActionValue("Freelook", 1);
-		CharacterInputContext controls = m_Controller.GetInputContext();
 		bool wasLooking = m_Controller.GetFreeLookInput() && controls.CameraIsFreeLook();
 		m_Controller.SetFreeLook(true, true, false);
 		controls.SetFreelook(true);

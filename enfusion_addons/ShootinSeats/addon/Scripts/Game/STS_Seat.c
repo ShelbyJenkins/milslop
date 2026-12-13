@@ -9,6 +9,12 @@ enum STS_EPose
 [BaseContainerProps()]
 class STS_Seat
 {
+	static bool HasPlayerCamera(IEntity rider)
+	{
+		PlayerController player = GetGame().GetPlayerController();
+		return player && player.GetControlledEntity() == rider && player.GetPlayerCamera() && GetGame().GetCameraManager().CurrentCamera() == player.GetPlayerCamera();
+	}
+
 	//! The ankle rides this far above the sole a foot point places.
 	protected static const float ANKLE_HEIGHT = 0.1;
 
@@ -118,11 +124,6 @@ class STS_Seat
 	IEntity GetVehicle()
 	{
 		return m_Vehicle;
-	}
-
-	bool UseWeaponObstruction(notnull ChimeraCharacter rider)
-	{
-		return m_bNativeWeaponObstruction;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -400,16 +401,24 @@ class STS_NamedSeat : STS_Seat
 	string m_sCompartment;
 }
 
+enum STS_EWindowAim
+{
+	CLEAR,
+	BLOCKED,
+	THROUGH
+}
+
 [BaseContainerProps(), SCR_BaseContainerCustomTitleField("m_sCompartment", "Window seat %1")]
 class STS_WindowSeat : STS_NamedSeat
 {
-	[Attribute(desc: "Slot holding this seat's breakable side window. Separate nested slots with /.")]
+	[Attribute(desc: "Adjacent pane slot, separated by / for nested parts. Leave empty for interior seats.")]
 	protected string m_sWindowSlot;
 	protected ref array<string> m_WindowPath;
-	protected ref TraceSphere m_Clearance;
+	protected ref TraceParam m_Clearance;
 
 	IEntity GetWindow()
 	{
+		if (m_sWindowSlot.IsEmpty()) return null;
 		if (!m_WindowPath)
 		{
 			m_WindowPath = {};
@@ -430,56 +439,66 @@ class STS_WindowSeat : STS_NamedSeat
 		return part;
 	}
 
-	override bool UseWeaponObstruction(notnull ChimeraCharacter rider)
+	STS_EWindowAim CheckAim(notnull ChimeraCharacter rider, notnull BaseWeaponComponent weapon, vector aimAngles, vector parent[4])
 	{
-		if (!m_bNativeWeaponObstruction)
-			return false;
-
+		vector eye = rider.EyePosition();
+		vector start = eye;
 		IEntity window = GetWindow();
-		if (!window)
-			return true;
-
-		DamageManagerComponent damage = DamageManagerComponent.Cast(window.FindComponent(DamageManagerComponent));
-		if (!damage || damage.GetState() != EDamageState.DESTROYED)
-			return true;
-
-		BaseWeaponManagerComponent weapons = rider.GetWeaponManager();
-		if (!weapons)
-			return true;
-
-		BaseWeaponComponent weapon = weapons.GetCurrentWeapon();
-		if (!weapon)
-			return true;
-
-		// A window entity can pivot at the door hinge, below the actual pane.
-		Physics physics = window.GetPhysics();
-		if (!physics || physics.GetNumGeoms() == 0)
-			return true;
-		vector shape[4], lower, upper;
-		physics.GetGeomTransform(0, shape);
-		physics.GetGeomDirectBounds(0, lower, upper);
-		vector center = (lower + upper) * 0.5;
-		vector start = m_Vehicle.CoordToLocal(rider.GetOrigin());
-		vector pane = m_Vehicle.CoordToLocal(window.CoordToParent(center.Multiply4(shape)));
-		start[1] = pane[1];
-		start = m_Vehicle.CoordToParent(start);
-
-		vector aim[3], parent[4];
-		Math3D.AnglesToMatrix(rider.GetCharacterController().GetInputContext().GetAimingAngles() * Math.RAD2DEG, aim);
-		rider.GetAnimationComponent().PhysicsGetParentTransform(parent);
+		bool sights;
+		if (window)
+		{
+			CharacterControllerComponent controller = rider.GetCharacterController();
+			CameraHandlerComponent handler = controller.GetCameraHandlerComponent();
+			sights = controller.IsWeaponADS() || (handler && handler.IsCameraBlending());
+			if (!sights && HasPlayerCamera(rider) && !controller.IsInThirdPersonView())
+			{
+				vector camera[4];
+				rider.GetWorld().GetCurrentCamera(camera);
+				start = camera[3];
+			}
+		}
+		vector aim[3];
+		Math3D.AnglesToMatrix(aimAngles * Math.RAD2DEG, aim);
 		vector mins, maxs;
 		weapon.GetOwner().GetBounds(mins, maxs);
-		float reach = Math.Max(0.9, vector.Distance(mins, maxs));
-		vector end = start + aim[2].Multiply3(parent) * reach;
-		return WindowIntersection(window, start, end) < 0 || !BarrelFits(rider, start, end);
+		// The grip is ahead of the eye. Bounds behind it do not extend into the cabin.
+		float reach = Math.Max(0.5, maxs[2] + 0.25);
+		vector forward = aim[2].Multiply3(parent);
+		bool through = window && CrossesWindow(window, start, start + forward * reach);
+		bool handgun = weapon.GetWeaponType() == EWeaponType.WT_HANDGUN;
+		// Only the side opening follows the camera. The extended pistol pose reaches 66 cm from the eyes.
+		if (!through)
+		{
+			start = eye;
+			if (handgun) reach = Math.Max(reach, 0.66);
+		}
+		else
+		{
+			DamageManagerComponent damage = DamageManagerComponent.Cast(window.FindComponent(DamageManagerComponent));
+			if (!damage || damage.GetState() != EDamageState.DESTROYED)
+				return STS_EWindowAim.BLOCKED;
+		}
+		vector end = start + forward * reach;
+		if (!BarrelFits(rider, start, end))
+			return STS_EWindowAim.BLOCKED;
+
+		// Check below the view as well, including across the cabin.
+		if (!through || !sights)
+		{
+			vector offset = parent[1] * -0.10;
+			if (handgun) offset = parent[1] * -0.08;
+			else if (!through) offset += aim[0].Multiply3(parent) * 0.10;
+			if (!BarrelFits(rider, start + offset, end + offset)) return STS_EWindowAim.BLOCKED;
+		}
+		if (through) return STS_EWindowAim.THROUGH;
+		return STS_EWindowAim.CLEAR;
 	}
 
 	protected bool BarrelFits(notnull ChimeraCharacter rider, vector start, vector end)
 	{
 		if (!m_Clearance)
 		{
-			m_Clearance = new TraceSphere();
-			m_Clearance.Radius = 0.035;
+			m_Clearance = new TraceParam();
 			m_Clearance.LayerMask = EPhysicsLayerDefs.Projectile;
 			m_Clearance.Flags = TraceFlags.ENTS | TraceFlags.WORLD;
 		}
@@ -490,11 +509,11 @@ class STS_WindowSeat : STS_NamedSeat
 	}
 
 	//! Destruction removes the mesh. Its disabled physics shape still describes the moving opening.
-	protected float WindowIntersection(notnull IEntity window, vector start, vector end)
+	protected bool CrossesWindow(notnull IEntity window, vector start, vector end)
 	{
 		Physics physics = window.GetPhysics();
 		if (!physics)
-			return -1;
+			return false;
 
 		vector from = window.CoordToLocal(start);
 		vector to = window.CoordToLocal(end);
@@ -505,9 +524,9 @@ class STS_WindowSeat : STS_NamedSeat
 			physics.GetGeomDirectBounds(i, mins, maxs);
 			float hit = Math3D.IntersectionRayBox(from.InvMultiply4(geom), to.InvMultiply4(geom), mins, maxs);
 			if (hit >= 0 && hit < 1)
-				return hit;
+				return true;
 		}
-		return -1;
+		return false;
 	}
 
 	protected bool OutsideRider(notnull IEntity entity)
@@ -524,7 +543,7 @@ class STS_WindowSeat : STS_NamedSeat
 	}
 }
 
-[BaseContainerProps(), SCR_BaseContainerCustomTitleField("m_sPrefabGUID", "Vehicle %1")]
+[BaseContainerProps(configRoot: true), SCR_BaseContainerCustomTitleField("m_sPrefabGUID", "Vehicle %1")]
 class STS_VehicleSeatProfile
 {
 	[Attribute(desc: "Vehicle prefab GUID, 16 hex digits without braces or path. The vehicle add-on stays optional.")]

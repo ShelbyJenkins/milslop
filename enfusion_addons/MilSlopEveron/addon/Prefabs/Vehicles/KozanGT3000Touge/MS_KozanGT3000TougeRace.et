@@ -8,14 +8,6 @@ Vehicle : "{539C79844418490B}Prefabs/Vehicles/KozanGT3000Touge/DRC_KozanGT3000To
     }
    }
   }
-  SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
-   CompartmentSlots {
-    CargoCompartmentSlot Passenger_r01 {
-     m_STSSeat STS_Seat "{2B1C8E0B5E0A0012}" {
-     }
-    }
-   }
-  }
   MS_SportsCoupeColorComponent "{F31C88F0FB5C3D8D}" {
   }
   MP_SpawnLightsComponent "{8B1A467E74E9ABBB}" {

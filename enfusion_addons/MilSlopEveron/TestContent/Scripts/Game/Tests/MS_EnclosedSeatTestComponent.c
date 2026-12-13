@@ -20,6 +20,7 @@ class MS_EnclosedSeatTestComponent : ScriptComponent
 	protected MS_EnclosedPhase m_Phase;
 	protected float m_fStart, m_fSettled;
 	protected bool m_bExitRequested, m_bSawGetIn, m_bReentry, m_bInitialChecks, m_bSourceSwitch;
+	protected bool m_bTransfersOnly;
 	protected int m_iCar, m_iSource, m_iTarget, m_iVehicles, m_iSeats, m_iChecks, m_iFailures;
 	[RplProp()]
 	protected int m_iAuthorityProgress;
@@ -43,6 +44,7 @@ class MS_EnclosedSeatTestComponent : ScriptComponent
 			GetGame().GetCallqueue().CallLater(TickWindowMelee, 0, true);
 			return;
 		}
+		m_Cars.Insert("MS_M998_uncovered");
 		string only;
 		if (System.GetCLIParam("msSeatVehicle", only)) m_Cars = {only};
 		if (Replication.IsServer()) Print("MS_ENCLOSED_SEATS READY");
@@ -123,7 +125,8 @@ class MS_EnclosedSeatTestComponent : ScriptComponent
 	protected bool Occupies(BaseCompartmentSlot slot)
 	{
 		STS_Seat seat = STS_VehicleComponent.FindSeat(slot);
-		if (seat) return m_Controller.STS_GetSeat() == seat && seat.GetSlot().GetAttachedEntity() == m_Player;
+		if (seat) return m_Controller.STS_GetSeat() == seat && seat.GetSlot().GetAttachedEntity() == m_Player
+			&& STS_VehicleComponent.Find(m_Car).FindSeatOf(m_Player) == seat;
 		return !m_Controller.STS_GetSeat() && m_Access.GetCompartment() == slot && slot.GetOccupant() == m_Player;
 	}
 
@@ -152,10 +155,11 @@ class MS_EnclosedSeatTestComponent : ScriptComponent
 		if (m_iSource == m_Sources.Count()) { Advance(MS_EnclosedPhase.RELEASE); return; }
 		m_From = m_Sources[m_iSource++];
 		m_iSeats++;
-		CheckWindow();
-		m_bInitialChecks = true;
 		m_bReentry = false;
 		m_iTarget = 0;
+		m_bInitialChecks = !m_bTransfersOnly && m_From.GetCompartmentName() != "Passenger_m02";
+		if (!m_bInitialChecks) { NextTarget(); return; }
+		CheckWindow();
 		Advance(MS_EnclosedPhase.ARRANGE);
 	}
 
@@ -188,6 +192,7 @@ class MS_EnclosedSeatTestComponent : ScriptComponent
 		while (m_iTarget < m_Slots.Count())
 		{
 			m_To = m_Slots[m_iTarget++];
+			if (m_bTransfersOnly && !m_Sources.Contains(m_To)) continue;
 			if (m_From == m_To || m_From.GetCompartmentSection() != m_To.GetCompartmentSection()) continue;
 			m_bSourceSwitch = false;
 			Advance(MS_EnclosedPhase.ARRANGE);
@@ -201,6 +206,7 @@ class MS_EnclosedSeatTestComponent : ScriptComponent
 		if (m_iCar == m_Cars.Count()) { Advance(MS_EnclosedPhase.FINISH); return; }
 		if (!Replication.IsServer() && m_iCar >= m_iAuthorityProgress) return;
 		string name = m_Cars[m_iCar];
+		m_bTransfersOnly = name == "MS_M998_uncovered";
 		BaseWorld world = GetOwner().GetWorld();
 		if (Replication.IsServer())
 		{
@@ -214,7 +220,7 @@ class MS_EnclosedSeatTestComponent : ScriptComponent
 			m_Car = StreamedCar(m_TestCarIds);
 			m_Stock = StreamedCar(m_StockCarIds);
 			if (!m_fWaitForCars) m_fWaitForCars = world.GetWorldTime();
-			if ((!m_Car || !m_Stock) && world.GetWorldTime() - m_fWaitForCars < 20000) return;
+			if ((!m_Car || (!m_bTransfersOnly && !m_Stock)) && world.GetWorldTime() - m_fWaitForCars < 20000) return;
 			m_fWaitForCars = 0;
 		}
 		m_From = null;
@@ -223,13 +229,14 @@ class MS_EnclosedSeatTestComponent : ScriptComponent
 		m_iSource = 0;
 		m_Sources.Clear();
 		m_Slots.Clear();
-		if (!m_Car || !m_Stock) { Record(false, "layout", "missing test vehicle or stock control"); Advance(MS_EnclosedPhase.RELEASE); return; }
+		if (!m_Car || (!m_bTransfersOnly && !m_Stock)) { Record(false, "layout", "missing test vehicle or stock control"); Advance(MS_EnclosedPhase.RELEASE); return; }
 		CollectSlots(m_Car);
 		STS_VehicleComponent seats = STS_VehicleComponent.Find(m_Car);
 		if (seats)
 			foreach (STS_Seat seat : seats.GetSeats())
 				if (seat.GetCompartment()) m_Sources.Insert(seat.GetCompartment());
 		array<string> expected = {"Passenger_r01", "Passenger_l02", "Passenger_r02"};
+		if (name == "MS_UAZ469_Covered") expected.Insert("Passenger_m02");
 		int matched;
 		bool driver;
 		bool covered = m_Sources.Count() == expected.Count();
@@ -357,6 +364,12 @@ class MS_EnclosedSeatTestComponent : ScriptComponent
 		}
 		if (m_Phase == MS_EnclosedPhase.AIM)
 		{
+			if (!m_Prompt.IsPressing() && !Occupies(m_From))
+			{
+				Record(false, "free_look", "lost source before pressing");
+				NextTarget();
+				return;
+			}
 			int index = Math.Min(elapsed * m_Contexts.Count() / (MS_S105SeatPromptTest.SEARCH_SECONDS * 1000), m_Contexts.Count() - 1);
 			if (m_Prompt.PressSeatPrompt(m_To, m_Player, m_Interaction, m_Contexts[index], m_To.GetSwitchSeatAction()))
 			{
@@ -375,13 +388,15 @@ class MS_EnclosedSeatTestComponent : ScriptComponent
 		}
 		if (m_Phase == MS_EnclosedPhase.ARRIVE)
 		{
-			if (Occupies(m_To) && !Occupies(m_From) && !m_Access.IsGettingIn() && !m_Access.IsGettingOut())
+			STS_Seat source = STS_VehicleComponent.FindSeat(m_From);
+			if (Occupies(m_To) && !source.GetSlot().GetAttachedEntity() && !STS_VehicleComponent.Find(m_Car).IsTaken(source)
+				&& !m_Access.IsGettingIn() && !m_Access.IsGettingOut())
 			{
 				if (!m_fSettled) m_fSettled = now;
 				if (now - m_fSettled >= 350) { Record(true, "free_look"); NextTarget(); return; }
 			}
 			else m_fSettled = 0;
-			if (elapsed > 10000) { Record(false, "free_look", "selected target was not occupied"); NextTarget(); }
+			if (elapsed > 10000) { Record(false, "free_look", "source release or target occupancy failed"); NextTarget(); }
 			return;
 		}
 		string check = "boarding";

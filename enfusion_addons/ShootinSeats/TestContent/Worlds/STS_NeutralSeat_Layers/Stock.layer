@@ -1,0 +1,128 @@
+Vehicle T601_Blue_Stock : "{18DB666895492297}Prefabs/Vehicles/Wheeled/T601/T601_blue.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 78 1 37
+}
+Vehicle V2101_Red_Stock : "{1689340AD95AE7F4}Prefabs/Vehicles/Wheeled/V2101/V2101_red.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 78 1 50
+}
+Vehicle S1203_Transport_Stock : "{11A28C90DB40318D}Prefabs/Vehicles/Wheeled/S1203/S1203_transport_red.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 78 1 63
+}
+Vehicle UAZ452_Transport_Stock : "{1FBB492E86002BF5}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_transport.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 78 1 76
+}
+Vehicle UAZ469_Uncovered_Stock : "{16A674FE31B0921C}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_uncovered.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 178 1 24
+}
+Vehicle Ural4320_Open_Transport_Stock : "{16C1F16C9B053801}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 178 1 63
+}
+Vehicle MS_UAZ469_Covered_Stock : "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 198 1 37
+}
+Vehicle MS_M151A2_Stock : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 178 1 37
+}
+Vehicle MS_M998_uncovered_Stock : "{5674FAEB9AB7BDD0}Prefabs/Vehicles/Wheeled/M998/M998_uncovered.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 178 1 50
+}
+Vehicle MS_M923A1_transport_Stock : "{F1FBD0972FA5FE09}Prefabs/Vehicles/Wheeled/M923A1/M923A1_transport.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 178 1 76
+}
+Vehicle MS_UH1H_Stock : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 88 1 96
+}
+Vehicle MS_M151A2_Transport_Stock : "{47D94E1193A88497}Prefabs/Vehicles/Wheeled/M151A2/M151A2_transport.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 198 1 24
+}
+Vehicle MS_M998_Covered_Stock : "{B55C6990A6A9411B}Prefabs/Vehicles/Wheeled/M998/M998_covered.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 198 1 50
+}
+Vehicle MS_M998_CoveredLong_Stock : "{9B1BF9644E0378D6}Prefabs/Vehicles/Wheeled/M998/M998_covered_long.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 198 1 63
+}
+Vehicle MS_M1025_Hardtop_Stock : "{4A71F755A4513227}Prefabs/Vehicles/Wheeled/M998/M1025.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 198 1 76
+}
+Vehicle S105_LightBlue_Stock : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
+ components {
+  STS_VehicleComponent "{ADE1A1DE00000850}" {
+   Enabled 0
+  }
+ }
+ coords 78 1 24
+}

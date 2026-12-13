@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{9DE54788A560D729}Worlds/Testing/MS_EveronShootingSeats/MS_EveronShootingSeats.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

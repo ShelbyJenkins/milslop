@@ -85,15 +85,18 @@ function Test-EnclosedSeatResults([string]$Profile, [string]$Peer) {
     $actual = @(foreach ($entry in $report) {
         if ($entry.Line -match 'MS_ENCLOSED_SEATS PASS (vehicle=\S+ check=\S+ from=\S* to=\S*)') { $Matches[1] }
     })
-    $sources = @('Passenger_r01', 'Passenger_l02', 'Passenger_r02')
-    $expected = foreach ($name in 'MS_M151A2_Transport', 'MS_UAZ469_Covered', 'MS_M998_Covered', 'MS_M998_CoveredLong', 'MS_M1025_Hardtop') {
+    $expected = foreach ($name in 'MS_M151A2_Transport', 'MS_UAZ469_Covered', 'MS_M998_Covered', 'MS_M998_CoveredLong', 'MS_M1025_Hardtop', 'MS_M998_uncovered') {
         "vehicle=$name check=layout from= to="
-        $targets = $sources + 'PilotCompartment'
-        if ($name -eq 'MS_UAZ469_Covered') { $targets += 'Passenger_m02' }
+        $sources = @('Passenger_r01', 'Passenger_l02', 'Passenger_r02')
+        if ($name -eq 'MS_UAZ469_Covered') { $sources += 'Passenger_m02' }
+        $targets = $sources
+        if ($name -ne 'MS_M998_uncovered') { $targets += 'PilotCompartment' }
         $window = if ($name -eq 'MS_M151A2_Transport') { 'open_canvas' } else { 'window' }
         foreach ($from in $sources) {
-            foreach ($check in $window, 'boarding', 'door_key', 'single_x', 'reentry') {
-                "vehicle=$name check=$check from=$from to="
+            if ($name -ne 'MS_M998_uncovered' -and $from -ne 'Passenger_m02') {
+                foreach ($check in $window, 'boarding', 'door_key', 'single_x', 'reentry') {
+                    "vehicle=$name check=$check from=$from to="
+                }
             }
             foreach ($to in $targets) {
                 if ($from -ne $to) { "vehicle=$name check=free_look from=$from to=$to" }
@@ -105,7 +108,7 @@ function Test-EnclosedSeatResults([string]$Profile, [string]$Peer) {
     $failures = $report -match 'MS_ENCLOSED_SEATS CASE_FAIL\b'
     $complete = $report -match "MS_ENCLOSED_SEATS COMPLETE server=$server\b"
     ($failures + $complete) | ForEach-Object { Write-Host $_.Line }
-    return !$difference -and !$failures -and [bool]($complete -match '\bfailures=0 vehicles=5 seats=15 checks=128\b')
+    return !$difference -and !$failures -and [bool]($complete -match '\bfailures=0 vehicles=6 seats=19 checks=139\b')
 }
 
 $workspace = Get-EnfusionWorkspaceRoot

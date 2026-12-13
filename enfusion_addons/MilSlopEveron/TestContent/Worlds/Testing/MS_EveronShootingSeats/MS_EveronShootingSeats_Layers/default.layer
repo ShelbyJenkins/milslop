@@ -1,0 +1,12 @@
+Vehicle MS_Pickup_Cargo : "{395B8156438246BC}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Cargo.et" {
+ coords 113 1 15
+}
+Vehicle MS_Pickup_Transport : "{65BF0582C4424688}Prefabs/Vehicles/Wheeled/Pickup/MS_Pickup_Transport.et" {
+ coords 123 1 15
+}
+Vehicle Suburban1989 : "{83C6E39531F90A14}Prefabs/Vehicles/Wheeled/Suburban1989/Suburban1989.et" {
+ coords 133 1 15
+}
+Vehicle Suburban1989_ACR_Manual : "{D657B92D47F88016}Prefabs/Vehicles/Wheeled/Suburban1989/Suburban1989_ACR_Manual.et" {
+ coords 143 1 15
+}

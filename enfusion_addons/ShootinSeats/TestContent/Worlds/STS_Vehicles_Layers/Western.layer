@@ -78,29 +78,45 @@ Vehicle MS_UH1H : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" 
     STS_VehicleSeatProfile "{94A3FDC7F891A032}" {
      m_sPrefabGUID "70BAEEFC2D3FEE64"
      m_aSeats {
-      STS_NamedSeat "{21E040492F69793D}" {
+      STS_WindowSeat "{21E040492F69793D}" {
        m_sCompartment "Passenger_l01"
+       m_sWindowSlot "Glass_PostWindow_Left"
+       m_bNativeWeaponObstruction 1
       }
-      STS_NamedSeat "{E53B101F0E308DD5}" {
+      STS_WindowSeat "{E53B101F0E308DD5}" {
        m_sCompartment "Passenger_l02"
+       m_sWindowSlot "Glass_CargoDoor_FrontLeft"
+       m_bNativeWeaponObstruction 1
       }
-      STS_NamedSeat "{CC8DBC59DC04D3E2}" {
+      STS_WindowSeat "{CC8DBC59DC04D3E2}" {
        m_sCompartment "Passenger_l03"
+       m_sWindowSlot "Glass_CargoDoor_FrontLeft"
+       m_bNativeWeaponObstruction 1
       }
-      STS_NamedSeat "{E7424A2DC2DF20FE}" {
+      STS_WindowSeat "{E7424A2DC2DF20FE}" {
        m_sCompartment "Passenger_r01"
+       m_sWindowSlot "Glass_PostWindow_Right"
+       m_bNativeWeaponObstruction 1
       }
-      STS_NamedSeat "{EE163A4F57D10242}" {
+      STS_WindowSeat "{EE163A4F57D10242}" {
        m_sCompartment "Passenger_r02"
+       m_sWindowSlot "Glass_CargoDoor_FrontRight"
+       m_bNativeWeaponObstruction 1
       }
-      STS_NamedSeat "{68A0ED40F08D99BF}" {
+      STS_WindowSeat "{68A0ED40F08D99BF}" {
        m_sCompartment "Passenger_r03"
+       m_sWindowSlot "Glass_CargoDoor_FrontRight"
+       m_bNativeWeaponObstruction 1
       }
-      STS_NamedSeat "{167DCFB06E81BAE1}" {
+      STS_WindowSeat "{167DCFB06E81BAE1}" {
        m_sCompartment "Gunner_l"
+       m_sWindowSlot "Glass_CargoDoor_RearLeft"
+       m_bNativeWeaponObstruction 1
       }
-      STS_NamedSeat "{9E0C1B982BCE87DA}" {
+      STS_WindowSeat "{9E0C1B982BCE87DA}" {
        m_sCompartment "Gunner_r"
+       m_sWindowSlot "Glass_CargoDoor_RearRight"
+       m_bNativeWeaponObstruction 1
       }
      }
     }

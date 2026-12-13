@@ -18,33 +18,172 @@ AnimSrcGraphFile {
     }
     AnimSrcNodeBlend STS_MeleeBody {
      BlendWeight "STS_Pose > 0"
-     Child0 "MeleeAimH"
+     Child0 "STS_MeleeTorso"
      Child1 "STS_Legs"
      Optimization "Always eval left"
      SelectMainPath 0
     }
+    AnimSrcNodeBlend STS_MeleeTorso {
+     BlendWeight "STS_Pose > 0 && IsAttachment(\"STS_SeatedVehicle\") && !STS_FootPoints"
+     Child0 "MeleeAimH"
+     Child1 "STS_PassengerTorso"
+     Optimization "Always eval left"
+     SelectMainPath 0
+    }
+    AnimSrcNodeBlend BlendOwnerProxy {
+     BlendWeight "IsSimulatedIK && !STS_RemoteSeat"
+    }
     AnimSrcNodeWeaponIk NormalWeaponIK {
-     Child "STS_UnarmedRest"
+     WeaponDirLr "lerp(AimIKX, STS_TuckYaw - STS_SeatTurn, STS_WindowObstruction)"
+     WeaponDirUd "lerp(AimIKY, STS_TuckPitch, STS_WindowObstruction)"
+     Child "STS_Body"
     }
     AnimSrcNodeWeaponIk NormalWeaponIKDirect {
+     WeaponTransX "STS_HandX"
+     WeaponTransY "STS_HandY"
+     WeaponTransZ "STS_HandZ + float(WeaponType != 4) * ((clamp(if(STS_RemoteSeat, STS_SeatPitch, AimY), -90, 0) / 90 * -0.05) * lerp(1, 4, normalize(ADSAdjust, 1, 0)) + (clamp(if(STS_RemoteSeat, STS_SeatPitch, AimY), 0, 90) / 90 * 0.09) * ADSAdjust)"
+     WeaponDirLr "lerp(if(STS_RemoteSeat, STS_SeatAim - STS_SeatTurn, AimX), STS_TuckYaw - STS_SeatTurn, STS_WindowObstruction)"
+     WeaponDirUd "lerp(if(STS_RemoteSeat, STS_SeatPitch, AimY), STS_TuckPitch, STS_WindowObstruction)"
+     Child "STS_Body"
+    }
+    AnimSrcNodeBlend STS_Body {
+     BlendWeight "STS_Pose > 0"
+     Child0 "Ctx Begin 1"
+     Child1 "STS_SeatLean"
+     Optimization "Always eval left"
+     SelectMainPath 0
+    }
+    AnimSrcNodeProcTransform STS_SeatLean {
+     Child "STS_SeatedAim"
+     Expression "rad(clamp(abs(STS_SeatAim), 0, 90))"
+     Bones {
+      AnimSrcNodeProcTrBoneItem "{388C1D7836A11B11}" {
+       Operation Rotate
+       Axis X
+       Amount "-0.22"
+       Space Model
+       Bone "Spine1"
+      }
+      AnimSrcNodeProcTrBoneItem "{388C1D7836A11B18}" {
+       Operation Rotate
+       Axis X
+       Amount "0.22"
+       Space Model
+       Bone "Neck1"
+      }
+     }
+    }
+    AnimSrcNodeProcTransform STS_SeatTilt {
      Child "STS_UnarmedRest"
+     Expression "if(FreeLook, 0, rad(clamp(STS_SeatPitch, -45, 45)))"
+     Bones {
+      AnimSrcNodeProcTrBoneItem "{388C1D7836A11B1D}" {
+       Operation Rotate
+       Axis X
+       Amount "0.27"
+       Space Model
+       Bone "Neck2"
+      }
+      AnimSrcNodeProcTrBoneItem "{388C1D7836A11B1E}" {
+       Operation Rotate
+       Axis X
+       Amount "0.38"
+       Space Model
+       Bone "Head"
+      }
+     }
+    }
+    AnimSrcNodeProcTransform STS_SeatedAim {
+     Child "STS_SeatHead"
+     Expression "-rad(STS_Shoulders)"
+     Bones {
+      AnimSrcNodeProcTrBoneItem "{388C1D7836A11B12}" {
+       Operation Rotate
+       Axis Y
+       Amount "0.13"
+       Space Model
+       Bone "Spine1"
+      }
+      AnimSrcNodeProcTrBoneItem "{388C1D7836A11B13}" {
+       Operation Rotate
+       Axis Y
+       Amount "0.2"
+       Space Model
+       Bone "Spine2"
+      }
+      AnimSrcNodeProcTrBoneItem "{388C1D7836A11B14}" {
+       Operation Rotate
+       Axis Y
+       Amount "0.22"
+       Space Model
+       Bone "Spine3"
+      }
+      AnimSrcNodeProcTrBoneItem "{388C1D7836A11B15}" {
+       Operation Rotate
+       Axis Y
+       Amount "0.23"
+       Space Model
+       Bone "Spine4"
+      }
+      AnimSrcNodeProcTrBoneItem "{388C1D7836A11B16}" {
+       Operation Rotate
+       Axis Y
+       Amount "0.22"
+       Space Model
+       Bone "Spine5"
+      }
+     }
+    }
+    AnimSrcNodeProcTransform STS_SeatHead {
+     Child "STS_SeatTilt"
+     Expression "-rad(0.95 * STS_SeatAim - STS_Shoulders)"
+     Bones {
+      AnimSrcNodeProcTrBoneItem "{388C1D7836A11B19}" {
+       Operation Rotate
+       Axis Y
+       Amount "0.23"
+       Space Model
+       Bone "Neck1"
+      }
+      AnimSrcNodeProcTrBoneItem "{388C1D7836A11B1A}" {
+       Operation Rotate
+       Axis Y
+       Amount "0.23"
+       Space Model
+       Bone "Neck2"
+      }
+      AnimSrcNodeProcTrBoneItem "{388C1D7836A11B1B}" {
+       Operation Rotate
+       Axis Y
+       Amount "0.26"
+       Space Model
+       Bone "Neck3"
+      }
+      AnimSrcNodeProcTrBoneItem "{388C1D7836A11B1C}" {
+       Operation Rotate
+       Axis Y
+       Amount "0.28"
+       Space Model
+       Bone "Head"
+      }
+     }
     }
     AnimSrcNodeBlend STS_UnarmedRest {
      BlendWeight "STS_Pose > 0 && !STS_FootPoints && IsAttachment(\"STS_SeatedVehicle\") && !WeaponRaised && WeaponType == 0 && !FreeLook && !IsAttachment(\"Gadget\") && !IsTag(\"TagMelee\") && !IsTag(\"TagChangingWeapon\")"
      Child0 "STS_HeadAim"
-     Child1 "STS_BindSeat"
+     Child1 "STS_AnchorHips"
      Optimization "Always eval left"
      SelectMainPath 0
     }
     AnimSrcNodeBlend STS_HeadAim {
-     BlendWeight "STS_Pose > 0 && WeaponRaised && !FreeLook"
+     BlendWeight "STS_Pose > 0 && WeaponRaised && !FreeLook && IsSimulatedIK"
      Child0 "STS_ArmedPassenger"
      Child1 "AimSprintPose"
      Optimization "Always eval left"
      SelectMainPath 0
     }
     AnimSrcNodeBlend STS_ArmedPassenger {
-     BlendWeight "STS_Pose > 0 && IsAttachment(\"STS_SeatedVehicle\") && !STS_FootPoints && WeaponType != 0 && !ADS && !IsTag(\"TagMelee\") && !IsTag(\"TagChangingWeapon\")"
+     BlendWeight "STS_Pose > 0 && IsAttachment(\"STS_SeatedVehicle\") && !STS_FootPoints && WeaponType != 0 && !IsTag(\"TagMelee\") && !IsTag(\"TagChangingWeapon\")"
      Child0 "STS_Feet"
      Child1 "STS_PassengerTorso"
      Optimization "Always eval left"
@@ -56,11 +195,11 @@ AnimSrcGraphFile {
     }
     AnimSrcNodeBlend STS_Feet {
      BlendWeight "STS_FootPoints"
-     Child0 "STS_Body"
+     Child0 "STS_Legs"
      Child1 "STS_FootIK"
     }
     AnimSrcNodeIK2 STS_FootIK {
-     Child "STS_Body"
+     Child "STS_Legs"
      Chains {
       AnimSrcIkBinding "{38E0A59190C94E7A}" {
        IkTarget "STS_LeftFoot"
@@ -75,15 +214,22 @@ AnimSrcGraphFile {
      }
      Version 1
     }
-    AnimSrcNodeBlend STS_Body {
-     BlendWeight "STS_Pose > 0"
-     Child0 "Ctx Begin 1"
-     Child1 "STS_Legs"
-     SelectMainPath 0
-     Optimization "Always eval both"
+    AnimSrcNodeProcTransform STS_AnchorHips {
+     Child "STS_SeatPose"
+     Expression "rad(STS_SeatTurn)"
+     Bones {
+      AnimSrcNodeProcTrBoneItem "{38ED011ACA892D64}" {
+       Operation "Rotate Around"
+       Axis Y
+       Amount "1"
+       Space Model
+       PivotBone "Scene_Root"
+       Bone "Hips"
+      }
+     }
     }
     AnimSrcNodeFilter STS_Legs {
-     Child "STS_SeatPose"
+     Child "STS_AnchorHips"
      BoneMask "STS_LowerBody"
     }
     AnimSrcNodeBlend STS_SeatPose {

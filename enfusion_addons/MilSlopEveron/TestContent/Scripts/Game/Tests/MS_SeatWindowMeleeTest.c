@@ -7,6 +7,9 @@ modded class SCR_MeleeComponent
 
 class MS_SeatWindowMeleeTest
 {
+	protected static const ResourceName RIDER = "{A2276042DBCD71F6}Prefabs/Characters/STS_TestRifleman.et";
+	// The test prefab inherits slot 0 from Character_US_Rifleman and adds another rifle in slot 1.
+	protected static const ResourceName RIFLE = "{3E413771E1834D2F}Prefabs/Weapons/Rifles/M16/Rifle_M16A2.et";
 	protected ref array<string> m_Seats = {"Passenger_r01", "Passenger_l02", "Passenger_r02"};
 	protected ref map<HitZone, float> m_OtherPanes = new map<HitZone, float>();
 	protected STS_WindowSeat m_Seat;
@@ -16,13 +19,23 @@ class MS_SeatWindowMeleeTest
 	protected ref SCR_DamageContext m_StockHit;
 	protected SCR_MeleeComponent m_Melee;
 	protected ChimeraCharacter m_Rider;
-	protected IEntity m_Weapon;
 	protected int m_iCase, m_iCar, m_iSeat, m_iPresses, m_iHits;
 	protected bool m_bSecondary = true;
 	protected bool m_bHostParked, m_bStockApplied;
-	protected float m_fSeated;
+	protected string m_WrongContact;
+	protected float m_fSeated, m_fHealthAtPress;
 	protected float m_fStart, m_fNextBoard, m_fNextSwing, m_fHit, m_fInitialHealth, m_fCompareSince;
-	protected vector m_vCenter;
+	protected vector m_vCenter, m_vNeutralHipRight;
+
+	void MS_SeatWindowMeleeTest()
+	{
+		// Only this automated run replaces the random FFA kit with the manual world's rider.
+		foreach (SCR_BasePlayerLoadout entry : GetGame().GetLoadoutManager().GetPlayerLoadouts())
+		{
+			SCR_PlayerLoadout kit = SCR_PlayerLoadout.Cast(entry);
+			if (kit) kit.m_sLoadoutResource = RIDER;
+		}
+	}
 
 	int GetCaseIndex() { return m_iCase; }
 	int GetCarIndex() { return m_iCar; }
@@ -31,13 +44,21 @@ class MS_SeatWindowMeleeTest
 	{
 		if (m_Melee) m_Melee.GetOnMeleePerformed().Remove(OnHit);
 		m_Melee = null;
-		if (!Replication.IsServer()) GetGame().GetInputManager().SetActionValue("CharacterMelee", 0);
+		if (!Replication.IsServer())
+		{
+			GetGame().GetInputManager().SetActionValue("CharacterMelee", 0);
+			GetGame().GetInputManager().SetActionValue("CharacterWeaponRaised", 0);
+		}
 	}
 
 	protected void OnHit(IEntity attacker)
 	{
 		SCR_MeleeHitDataClass hit = m_Melee.MS_GetWindowTestHit();
-		if (hit.m_Entity != m_Pane) return;
+		if (hit.m_Entity != m_Pane)
+		{
+			m_WrongContact = string.Format("expected %1, struck %2 collider=%3", m_Pane, hit.m_Entity, hit.m_iColliderIndex);
+			return;
+		}
 		m_iHits++;
 		m_fHit = attacker.GetWorld().GetWorldTime();
 		if (!m_StockDamage || m_iHits != 1) return;
@@ -50,7 +71,13 @@ class MS_SeatWindowMeleeTest
 		contact[2] = stock.VectorToParent(m_Pane.VectorToLocal(hit.m_vHitNormal));
 		HitZone zone = m_StockDamage.GetHitZoneByColliderID(hit.m_iColliderIndex);
 		if (!zone) zone = m_StockDamage.GetDefaultHitZone();
-		m_StockHit = new SCR_DamageContext(EDamageType.MELEE, hit.m_fDamage, contact, stock, zone, Instigator.CreateInstigator(attacker), hit.m_SurfaceProps, hit.m_iColliderIndex, hit.m_iNodeIndex);
+		SCR_MeleeWeaponProperties melee = SCR_MeleeWeaponProperties.Cast(hit.m_Weapon.FindComponent(SCR_MeleeWeaponProperties));
+		if (!melee)
+		{
+			m_WrongContact = "missing stock melee properties";
+			return;
+		}
+		m_StockHit = new SCR_DamageContext(EDamageType.MELEE, melee.GetWeaponDamage(), contact, stock, zone, Instigator.CreateInstigator(attacker), hit.m_SurfaceProps, hit.m_iColliderIndex, hit.m_iNodeIndex);
 		m_StockHit.damageSource = hit.m_Weapon;
 		if (hit.m_Bayonet) m_StockHit.damageSource = hit.m_Bayonet;
 		m_StockHit.damageEffect = new SCR_MeleeDamageEffect();
@@ -101,9 +128,10 @@ class MS_SeatWindowMeleeTest
 			break;
 		}
 		if (!m_Pane) return false;
-		m_Damage = DamageManagerComponent.Cast(m_Pane.FindComponent(DamageManagerComponent));
+		DamageManagerComponent damage = DamageManagerComponent.Cast(m_Pane.FindComponent(DamageManagerComponent));
 		Physics physics = m_Pane.GetPhysics();
-		if (!m_Damage || !m_Damage.GetDefaultHitZone() || !physics || !physics.GetNumGeoms()) return false;
+		if (!damage || !damage.GetDefaultHitZone() || !physics || !physics.GetNumGeoms()) return false;
+		m_Damage = damage;
 		vector geom[4], lo, hi;
 		physics.GetGeomTransform(0, geom);
 		physics.GetGeomDirectBounds(0, lo, hi);
@@ -124,41 +152,6 @@ class MS_SeatWindowMeleeTest
 		return true;
 	}
 
-	protected bool IsMeleeWeapon(IEntity item)
-	{
-		if (!item) return false;
-		BaseWeaponComponent weapon = BaseWeaponComponent.Cast(item.FindComponent(BaseWeaponComponent));
-		SCR_MeleeWeaponProperties melee = SCR_MeleeWeaponProperties.Cast(item.FindComponent(SCR_MeleeWeaponProperties));
-		if (!weapon || !melee || melee.GetWeaponDamage() <= 0 || melee.GetWeaponRange() <= 0) return false;
-		EWeaponType type = weapon.GetWeaponType();
-		return type == EWeaponType.WT_RIFLE || type == EWeaponType.WT_MACHINEGUN || type == EWeaponType.WT_SNIPERRIFLE || type == EWeaponType.WT_HANDGUN;
-	}
-
-	protected bool EquipWeapon(SCR_CharacterControllerComponent controller, float now)
-	{
-		BaseWeaponManagerComponent weapons = m_Rider.GetWeaponManager();
-		if (!weapons || controller.IsChangingItem()) return false;
-		BaseWeaponComponent held = weapons.GetCurrentWeapon();
-		if (held && IsMeleeWeapon(held.GetOwner()) && (!m_Weapon || held.GetOwner() == m_Weapon))
-		{
-			m_Weapon = held.GetOwner();
-			return true;
-		}
-		if (now < m_fNextBoard) return false;
-		m_fNextBoard = now + 1000;
-		if (!m_Weapon)
-		{
-			array<IEntity> carried = {};
-			weapons.GetWeaponsList(carried);
-			foreach (IEntity item : carried)
-			{
-				if (IsMeleeWeapon(item)) { m_Weapon = item; break; }
-			}
-		}
-		if (m_Weapon) controller.TryEquipRightHandItem(m_Weapon, EEquipItemType.EEquipTypeWeapon, false);
-		return false;
-	}
-
 	protected bool IgnoreRiderEquipment(IEntity entity)
 	{
 		while (entity)
@@ -169,18 +162,27 @@ class MS_SeatWindowMeleeTest
 		return true;
 	}
 
-	protected bool CanStrikePoint(vector point, float yaw, vector camera[4])
+	protected vector HipRight(Vehicle car)
 	{
-		float range = SCR_MeleeWeaponProperties.Cast(m_Weapon.FindComponent(SCR_MeleeWeaponProperties)).GetWeaponRange();
+		Animation animation = m_Rider.GetAnimation();
+		TNodeId index = animation.GetBoneIndex("Hips");
+		vector hips[4];
+		if (index == -1 || !animation.GetBoneMatrix(index, hips)) return vector.Zero;
+		return car.VectorToLocal(m_Rider.VectorToParent(hips[0])).Normalized();
+	}
+
+	protected bool CanStrikePane(vector camera[4], float range, out float distance)
+	{
 		TraceParam trace = new TraceParam();
-		if (Math.AbsFloat(yaw) > m_Seat.m_fAimYawLimit || vector.Distance(m_Rider.EyePosition(), point) > range) return false;
 		trace.Start = camera[3];
 		trace.End = trace.Start + camera[2] * range;
 		trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
 		trace.LayerMask = EPhysicsLayerDefs.Projectile;
 		trace.Exclude = m_Rider;
-		m_Rider.GetWorld().TraceMove(trace, IgnoreRiderEquipment);
-		return trace.TraceEnt == m_Pane;
+		float fraction = m_Rider.GetWorld().TraceMove(trace, IgnoreRiderEquipment);
+		if (trace.TraceEnt != m_Pane) return false;
+		distance = vector.Distance(m_Rider.EyePosition(), vector.Lerp(trace.Start, trace.End, fraction));
+		return distance <= range;
 	}
 
 	// Client setup uses the same exterior entry and interior transfer as the normal seat actions.
@@ -249,6 +251,7 @@ class MS_SeatWindowMeleeTest
 		float health = m_Damage.GetDefaultHitZone().GetHealth();
 		if (Replication.IsServer())
 		{
+			if (!m_WrongContact.IsEmpty()) return Fail(vehicle, m_WrongContact);
 			ChimeraCharacter striker = ChimeraCharacter.Cast(m_Seat.GetSlot().GetAttachedEntity());
 			if (!striker) return false;
 			if (!m_Melee)
@@ -269,28 +272,54 @@ class MS_SeatWindowMeleeTest
 		}
 		else
 		{
-			if (!m_Rider) m_Rider = ChimeraCharacter.Cast(SCR_PlayerController.GetLocalControlledEntity());
-			if (!m_Rider) return false;
+			if (!m_Rider)
+			{
+				m_Rider = ChimeraCharacter.Cast(SCR_PlayerController.GetLocalControlledEntity());
+				if (!m_Rider) return false;
+				ResourceName prefab = m_Rider.GetPrefabData().GetPrefabName();
+				if (prefab != RIDER) return Fail(vehicle, "unexpected rider " + prefab);
+			}
 			SCR_CharacterControllerComponent controller = SCR_CharacterControllerComponent.Cast(m_Rider.GetCharacterController());
-			controller.GetCameraHandlerComponent().SetThirdPerson(false);
+			CameraHandlerComponent handler = controller.GetCameraHandlerComponent();
+			if (handler.IsInThirdPerson()) handler.SetThirdPerson(false);
 			vector point = m_Pane.CoordToParent(m_vCenter);
 			if (controller.STS_GetSeat() != m_Seat || m_Seat.GetSlot().GetAttachedEntity() != m_Rider)
 			{
 				Board(m_Rider, controller, car, now);
 				return false;
 			}
-			if (!EquipWeapon(controller, now)) return false;
+			if (controller.IsChangingItem() || handler.IsCameraBlending() || !CharacterCamera1stPerson.Cast(handler.GetCurrentCamera())) return false;
+			BaseWeaponComponent held = m_Rider.GetWeaponManager().GetCurrentWeapon();
+			if (!held) return false;
+			ResourceName item = held.GetOwner().GetPrefabData().GetPrefabName();
+			if (item != RIFLE) return Fail(vehicle, "unexpected item " + item);
+			SCR_MeleeWeaponProperties melee = SCR_MeleeWeaponProperties.Cast(held.GetOwner().FindComponent(SCR_MeleeWeaponProperties));
+			if (!melee || melee.GetWeaponDamage() <= 0 || melee.GetWeaponRange() <= 0) return Fail(vehicle, "missing melee properties");
 			vector parent[4];
 			m_Rider.GetAnimationComponent().PhysicsGetParentTransform(parent);
 			CharacterInputContext input = controller.GetInputContext();
-			float heading = input.GetHeadingAngle() * Math.RAD2DEG;
+			InputManager bindings = GetGame().GetInputManager();
+			bool raised = vehicle != "S105_LightBlue" || m_bSecondary;
+			bindings.SetActionValue("CharacterWeaponRaised", raised);
+			// Releasing the raise key leaves the weapon up after the quarter-pane strike.
+			if (!raised) input.SetRaiseWeapon(false);
+			vector seatWorld[4];
+			m_Seat.GetSeatTransform(seatWorld);
+			float heading = seatWorld[2].InvMultiply3(parent).VectorToAngles()[0];
 			if (!m_fSeated) m_fSeated = now;
+			if (m_bSecondary && m_vNeutralHipRight == vector.Zero)
+			{
+				input.SetAimingAngles(Vector(Math.MapAngle(heading), 0, 0) * Math.DEG2RAD);
+				if (now - m_fSeated < 1500 || !controller.IsWeaponRaised()) return false;
+				m_vNeutralHipRight = HipRight(car);
+				if (m_vNeutralHipRight == vector.Zero) return Fail(vehicle, "missing neutral Hips bone");
+				m_fSeated = now;
+			}
 			if (m_bSecondary && now - m_fSeated < 1500)
 			{
 				float side = 90;
 				if (seatName == "Passenger_l02") side = -90;
 				input.SetAimingAngles(Vector(heading + side, 0, 0) * Math.DEG2RAD);
-				input.SetRaiseWeapon(true);
 				return false;
 			}
 			vector camera[4];
@@ -299,27 +328,43 @@ class MS_SeatWindowMeleeTest
 			float yaw = Math.MapAngle(aim[0] - heading);
 			aim[0] = heading + Math.Clamp(yaw, -m_Seat.m_fAimYawLimit, m_Seat.m_fAimYawLimit);
 			input.SetAimingAngles(Vector(Math.MapAngle(aim[0]), Math.MapAngle(aim[1]), 0) * Math.DEG2RAD);
-			input.SetRaiseWeapon(vehicle != "S105_LightBlue" || m_bSecondary);
 			if (!m_fNextSwing) m_fNextSwing = now + 1100;
-			if (m_bSecondary && !m_iPresses && now >= m_fNextSwing && !CanStrikePoint(point, yaw, camera))
+			bool confirmed = m_iPresses > 0 && authorityPassed > m_iCase && (armored || shattered);
+			if (!confirmed)
 			{
-				if (now - m_fSeated > 5500) return Fail(vehicle, string.Format("quarter pane not in sight and reach from eye=%1 target=%2 yaw=%3", m_Rider.EyePosition(), point, yaw));
-				return false;
-			}
-			InputManager bindings = GetGame().GetInputManager();
-			if (m_iPresses > 0 && authorityPassed > m_iCase && (armored || shattered))
-				bindings.SetActionValue("CharacterMelee", 0);
-			else
-			{
-				if (now >= m_fNextSwing && !shattered && (!armored || !m_iPresses))
+				if (now < m_fNextSwing)
 				{
-					if (m_iPresses == 12) return Fail(vehicle, string.Format("glass health %1/%2 after twelve mapped swings", health, m_fInitialHealth));
-					m_iPresses++;
-					if (m_iPresses == 1)
-						PrintFormat("MS_WINDOW_MELEE SWING seat=%1 pane=%2 range=%3 aim=%4 raised=%5", seatName, EntitySlotInfo.GetSlotInfo(m_Pane).GetSourceName(), vector.Distance(m_Rider.EyePosition(), point), aim, input.WeaponIsRaisedOrADS());
-					m_fNextSwing = now + 1300;
+					bindings.SetActionValue("CharacterMelee", m_iPresses > 0 && m_fNextSwing - now > 1150);
+					return false;
 				}
-				bindings.SetActionValue("CharacterMelee", m_iPresses > 0 && m_fNextSwing - now > 1150);
+				if (!m_iPresses && health != m_fInitialHealth) return Fail(vehicle, "target changed before the first press");
+				// A normal pane can take several hits. Never send another press to cover a miss.
+				if (m_iPresses && (armored || shattered || health >= m_fHealthAtPress))
+				{
+					if (now - m_fNextSwing > 2000) return Fail(vehicle, string.Format("unconfirmed swing health=%1 before=%2 authority=%3", health, m_fHealthAtPress, authorityPassed));
+					return false;
+				}
+				float viewYaw = Math.MapAngle(camera[2].InvMultiply3(parent).VectorToAngles()[0] - heading);
+				float distance;
+				if (controller.IsWeaponRaised() != raised || !CanStrikePane(camera, melee.GetWeaponRange(), distance))
+				{
+					if (now - m_fNextSwing > 3000)
+						return Fail(vehicle, string.Format("could not sight pane %1 targetYaw=%2 viewYaw=%3 raised=%4", EntitySlotInfo.GetSlotInfo(m_Pane).GetSourceName(), yaw, viewYaw, controller.IsWeaponRaised()));
+					return false;
+				}
+				if (m_bSecondary && !m_iPresses)
+				{
+					vector hipRight = HipRight(car);
+					if (hipRight == vector.Zero) return Fail(vehicle, "missing aimed Hips bone");
+					float drift = Math.Acos(Math.Clamp(vector.Dot(m_vNeutralHipRight, hipRight), -1, 1)) * Math.RAD2DEG;
+					if (drift > 5) return Fail(vehicle, string.Format("hips rotated %1 degrees at viewYaw=%2", drift, viewYaw));
+				}
+				m_iPresses++;
+				if (m_iPresses == 1)
+					PrintFormat("MS_WINDOW_MELEE SWING seat=%1 pane=%2 range=%3 viewYaw=%4 raised=%5 item=%6 damage=%7", seatName, EntitySlotInfo.GetSlotInfo(m_Pane).GetSourceName(), distance, viewYaw, raised, item, melee.GetWeaponDamage());
+				m_fHealthAtPress = health;
+				m_fNextSwing = now + 1300;
+				bindings.SetActionValue("CharacterMelee", 1);
 				return false;
 			}
 		}
@@ -334,6 +379,13 @@ class MS_SeatWindowMeleeTest
 				return Fail(vehicle, string.Format("armored glass health %1 versus stock %2", health, stockHealth));
 			}
 		}
+		else
+		{
+			int expected = 3;
+			if (vehicle == "MS_M998_Covered" || vehicle == "MS_M998_CoveredLong") expected = 2;
+			if ((Replication.IsServer() && m_iHits != expected) || (!Replication.IsServer() && m_iPresses != expected))
+				return Fail(vehicle, "expected strikes=" + expected);
+		}
 		PrintFormat("MS_WINDOW_MELEE PASS vehicle=%1 seat=%2 pane=%3 health=%4/%5 bystanders=%6 exactHits=%7 presses=%8", vehicle, seatName, EntitySlotInfo.GetSlotInfo(m_Pane).GetSourceName(), health, m_fInitialHealth, m_OtherPanes.Count(), m_iHits, m_iPresses);
 		Stop();
 		m_Seat = null;
@@ -345,6 +397,7 @@ class MS_SeatWindowMeleeTest
 		m_fStart = 0;
 		m_fNextSwing = 0;
 		m_fSeated = 0;
+		m_vNeutralHipRight = vector.Zero;
 		m_iHits = 0;
 		m_iPresses = 0;
 		m_iCase++;

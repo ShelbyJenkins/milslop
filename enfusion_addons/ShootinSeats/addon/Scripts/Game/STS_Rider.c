@@ -14,9 +14,7 @@ class STS_SeatedAnimation : ScriptedCommand
 	}
 }
 
-//! A character on a shootin' seat (STS_VehicleComponent). The seat state lives here on every
-//! machine. On the rider's own machine this also asks the server for seats, makes the compartment
-//! calls the engine takes only from that machine, and applies the seated rules to the controls.
+// Each peer attaches the rider. Only the owner requests transfers and controls the character.
 modded class SCR_CharacterControllerComponent
 {
 	protected static const string STS_CONTEXT = "STS_RiderContext";
@@ -25,9 +23,8 @@ modded class SCR_CharacterControllerComponent
 	//! The UH-1H's door and entry animation can keep the compartment busy for over four seconds.
 	protected static const float STS_RETRY_SECONDS = 0.3;
 	protected static const int STS_RETRIES = 20;
-	//! Maximum wait for the native compartment to accept an exit. Seconds.
 	protected static const float STS_EXIT_SECONDS = 3;
-	//! Keys left to the vehicle while seated, and what a rider may not do.
+	protected static const float STS_CATCH_MS = 180;
 	protected static const ref array<string> STS_BLOCKED_ACTIONS = {
 		"CharacterJump", "CharacterRoll",
 		"CharacterStand", "CharacterCrouch", "CharacterProne", "CharacterStandCrouchToggle", "CharacterStandProneToggle",
@@ -35,39 +32,41 @@ modded class SCR_CharacterControllerComponent
 		"CharacterWeaponBipod", "CharacterWeaponDeploy"
 	};
 
-	//! The seat the character is attached to on this machine.
 	protected STS_Seat m_STSSeat;
 	//! On the server the owner's seat request can arrive before the engine reports the native entry.
 	protected STS_Seat m_STSPendingEntry;
 	protected TAnimGraphVariable m_iSTSPose = -1;
 	protected TAnimGraphVariable m_iSTSFootPoints = -1;
 	protected ref STS_SeatedAnimation m_STSSeatAnimation;
-	//! Own machine: the vehicle whose seat the character has asked to leave, until the server has
-	//! taken them off it.
+	// Ignore seat requests until the server acknowledges the exit.
 	protected IEntity m_STSLeaving;
-	//! Own machine: the normal exit keeps its seat reserved until the native action starts.
+	// Reserve the seat until the native exit starts.
 	protected STS_Seat m_STSNormalExit;
-	protected float m_fSTSExit;
+	protected float m_fSTSExit, m_fSTSRemount;
 	protected float m_fSTSRetry;
 	protected int m_iSTSRetries;
-	//! Own machine: a compartment holstered the weapon, and the exit onto a seat does not give it
-	//! back.
+	// Native boarding holsters the weapon.
 	protected bool m_bSTSDrawWeapon;
 	protected bool m_bSTSObstructionOverridden;
 	protected bool m_bSTSObstructionBeforeSeat;
 	protected bool m_bSTSDoorInput;
 	protected bool m_bSTSAimingThroughWindow;
-	protected float m_fSTSWindowLowerTime;
+	protected TAnimGraphVariable m_iSTSWindowObstruction, m_iSTSADS;
+	protected TAnimGraphVariable m_iSTSSeatTurn, m_iSTSSeatAim, m_iSTSSeatPitch, m_iSTSShoulders;
+	protected TAnimGraphVariable m_iSTSHandX, m_iSTSHandY, m_iSTSHandZ;
+	protected float m_fSTSSeatAim, m_fSTSShoulders;
+	protected bool m_bSTSRightSeat;
+	protected bool m_bSTSFrontRight;
+	protected bool m_bSTSOutward;
+	protected float m_fSTSWindowObstruction;
+	protected vector m_vSTSWindowAim, m_vSTSPreviousWindowAim, m_vSTSEdgeAim, m_vSTSHands;
+	protected float m_fSTSWindowCatch;
 
-	//------------------------------------------------------------------------------------------------
-	//! The seat the character is attached to on this machine, or null.
 	STS_Seat STS_GetSeat()
 	{
 		return m_STSSeat;
 	}
 
-	//------------------------------------------------------------------------------------------------
-	//! Own machine: whether the character is getting off and takes no seat for now.
 	bool STS_IsLeaving()
 	{
 		if (m_fSTSExit > 0)
@@ -84,9 +83,7 @@ modded class SCR_CharacterControllerComponent
 		return false;
 	}
 
-	//------------------------------------------------------------------------------------------------
-	//! Own machine: boards a compartment the way a get-in or switch-seat prompt asks. False when the
-	//! prompt should do what it always does.
+	//! Return false to let the native boarding action run.
 	bool STS_Board(notnull BaseCompartmentSlot compartment)
 	{
 		ChimeraCharacter character = ChimeraCharacter.Cast(GetOwner());
@@ -110,8 +107,6 @@ modded class SCR_CharacterControllerComponent
 		return true;
 	}
 
-	//------------------------------------------------------------------------------------------------
-	//! Own machine: asks the server for the seat.
 	void STS_AskSeat(notnull STS_Seat seat, bool enteredCompartment = false)
 	{
 		RplComponent replication = RplComponent.Cast(seat.GetVehicle().FindComponent(RplComponent));
@@ -119,10 +114,7 @@ modded class SCR_CharacterControllerComponent
 			Rpc(STS_RpcAskSeat, replication.Id(), seat.GetIndex(), enteredCompartment);
 	}
 
-	//------------------------------------------------------------------------------------------------
-	//! Own machine: gets off the seat, as JumpOut does. A compartment's seat boards the compartment
-	//! and jumps out of it, so the vehicle's own exit applies. Any other seat puts the rider at its
-	//! exit point. False when the engine refuses, as it does for a moment after a get-out.
+	//! Jump out through the original compartment or a stand-alone mount's exit point.
 	bool STS_GetOff()
 	{
 		STS_Seat seat = m_STSSeat;
@@ -150,7 +142,6 @@ modded class SCR_CharacterControllerComponent
 		return true;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected void STS_RequestGetOut()
 	{
 		BaseCompartmentSlot compartment = m_STSSeat.GetCompartment();
@@ -171,22 +162,45 @@ modded class SCR_CharacterControllerComponent
 		}
 	}
 
-	//------------------------------------------------------------------------------------------------
-	//! Own machine: leaves the seat for a compartment of the same vehicle. The seat holds the rider
-	//! until the engine has them in the compartment (STS_OnCompartmentEntered). False when the
-	//! engine refuses, as it does for a moment after a get-out.
+	//! Reserve the seat until STS_OnCompartmentEntered confirms the transfer.
 	bool STS_LeaveInto(notnull BaseCompartmentSlot compartment)
 	{
-		if (!m_STSSeat || !STS_IsOwner())
+		if (!m_STSSeat || m_fSTSRemount > 0 || !STS_IsOwner())
 			return false;
 
-		return ChimeraCharacter.Cast(GetOwner()).GetCompartmentAccessComponent().GetInVehicle(compartment.GetOwner(), compartment, true, -1, ECloseDoorAfterActions.INVALID, false);
+		// Release the mount before the engine changes parent. Otherwise the seat's local
+		// position becomes a world position for two frames during the transfer.
+		ChimeraCharacter rider = ChimeraCharacter.Cast(GetOwner());
+		CompartmentAccessComponent access = rider.GetCompartmentAccessComponent();
+		EntitySlotInfo slot = m_STSSeat.GetSlot();
+		if (slot.GetAttachedEntity() != rider)
+			return false;
+		slot.DetachEntity(true);
+		m_fSTSRemount = STS_RETRY_SECONDS;
+		bool accepted = access.GetInVehicle(compartment.GetOwner(), compartment, true, -1, ECloseDoorAfterActions.INVALID, false);
+		if (!accepted && m_STSSeat)
+			STS_TryRemount(rider, STS_RETRY_SECONDS);
+		return accepted;
 	}
 
-	//------------------------------------------------------------------------------------------------
-	//! Own machine: takes the character out of the compartment they sit in, onto the seat the
-	//! server has them on. The body is taken out of the simulation first: a frame later it has
-	//! already begun to fall.
+	// An accepted transfer can be cancelled without a callback, even after the retry delay.
+	protected void STS_TryRemount(IEntity rider, float dt)
+	{
+		if (m_fSTSRemount > dt)
+		{
+			m_fSTSRemount -= dt;
+			return;
+		}
+
+		CompartmentAccessComponent access = ChimeraCharacter.Cast(rider).GetCompartmentAccessComponent();
+		EntitySlotInfo slot = m_STSSeat.GetSlot();
+		if (!access.GetCompartment() && !access.IsGettingIn() && !access.IsGettingOut() && !rider.GetParent() && !slot.GetAttachedEntity())
+			slot.AttachEntity(rider);
+		if (slot.GetAttachedEntity() == rider)
+			m_fSTSRemount = 0;
+	}
+
+	// Disable physics before exiting the compartment or the rider starts falling.
 	void STS_LeaveCompartmentFor(notnull STS_Seat seat, float timeSlice)
 	{
 		ChimeraCharacter character = ChimeraCharacter.Cast(GetOwner());
@@ -220,10 +234,6 @@ modded class SCR_CharacterControllerComponent
 		STS_AskLeave(seat.GetVehicle());
 	}
 
-	//------------------------------------------------------------------------------------------------
-	//! Every machine: a rider the engine has put in a compartment comes off their seat. On their
-	//! own machine, any other player who lands in a compartment that has a seat, however they got
-	//! there, moves onto it.
 	void STS_OnCompartmentEntered(BaseCompartmentSlot compartment)
 	{
 		STS_Seat pending = m_STSPendingEntry;
@@ -251,14 +261,27 @@ modded class SCR_CharacterControllerComponent
 			STS_AskSeat(seat, true);
 	}
 
-	//------------------------------------------------------------------------------------------------
-	//! Every machine: the character has been attached to the seat.
 	void STS_Sit(notnull STS_Seat seat, bool fromCompartment)
 	{
 		m_STSSeat = seat;
 		STS_SetBodySimulated(false);
 		STS_SetPose(seat.m_ePose, seat.HasFootPoints());
 		STS_UseSeatAnimation(seat);
+		CharacterAnimationComponent anim = GetAnimationComponent();
+		vector local[4];
+		seat.GetSlot().GetLocalTransform(local);
+		STS_WindowSeat window = STS_WindowSeat.Cast(seat);
+		// Center seats and inward-facing benches tuck toward the aisle, clear of the rear doors.
+		m_bSTSRightSeat = window && local[3][0] > 0.15 && local[2][0] > -0.7;
+		// A passenger facing the side wall needs room below the window, along their own seat.
+		m_bSTSOutward = window && Math.AbsFloat(local[2][0]) > 0.7 && local[2][0] * local[3][0] > 0;
+		m_bSTSFrontRight = m_bSTSRightSeat && !m_bSTSOutward && window.m_sCompartment == "Passenger_r01";
+		vector tuck = "-9 6 0";
+		if (m_bSTSOutward) tuck = "-28 -69 0";
+		else if (m_bSTSRightSeat) tuck = "-71 -12 0";
+		anim.SetSharedVariableFloat(anim.BindVariableFloat("STS_TuckYaw"), tuck[0], true);
+		anim.SetSharedVariableFloat(anim.BindVariableFloat("STS_TuckPitch"), tuck[1], true);
+		anim.SetSharedVariableBool(anim.BindVariableBool("STS_RemoteSeat"), !STS_IsOwner() && m_STSSeatAnimation && !seat.HasFootPoints(), true);
 		if (!STS_IsOwner())
 			return;
 
@@ -274,9 +297,6 @@ modded class SCR_CharacterControllerComponent
 			SetWeaponRaised(true);
 	}
 
-	//------------------------------------------------------------------------------------------------
-	//! Every machine: the seat has let go of the character. The body of one who already sits in a
-	//! compartment is the engine's.
 	void STS_Stand()
 	{
 		m_fSTSRetry = 0;
@@ -287,8 +307,10 @@ modded class SCR_CharacterControllerComponent
 			m_STSSeatAnimation = null;
 		}
 		m_STSSeat = null;
+		m_fSTSRemount = 0;
 		m_bSTSAimingThroughWindow = false;
-		m_fSTSWindowLowerTime = 0;
+		m_fSTSWindowObstruction = 0;
+		m_fSTSWindowCatch = 0;
 		if (m_bSTSObstructionOverridden)
 		{
 			GetInputContext().ToggleWeaponObstruction(m_bSTSObstructionBeforeSeat);
@@ -296,11 +318,12 @@ modded class SCR_CharacterControllerComponent
 		}
 
 		STS_SetPose(0, false);
+		CharacterAnimationComponent anim = GetAnimationComponent();
+		anim.SetSharedVariableBool(anim.BindVariableBool("STS_RemoteSeat"), false, true);
 		if (!ChimeraCharacter.Cast(GetOwner()).GetCompartmentAccessComponent().GetCompartment())
 			STS_SetBodySimulated(true);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected void STS_AskLeave(notnull IEntity vehicle)
 	{
 		m_STSLeaving = vehicle;
@@ -309,7 +332,6 @@ modded class SCR_CharacterControllerComponent
 			Rpc(STS_RpcAskLeave, replication.Id());
 	}
 
-	//------------------------------------------------------------------------------------------------
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
 	protected void STS_RpcAskSeat(RplId vehicleId, int seatIndex, bool enteredCompartment)
 	{
@@ -331,7 +353,6 @@ modded class SCR_CharacterControllerComponent
 		vehicle.SeatRider(GetOwner(), seat);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
 	protected void STS_RpcAskLeave(RplId vehicleId)
 	{
@@ -341,7 +362,6 @@ modded class SCR_CharacterControllerComponent
 			vehicle.ReleaseRider(GetOwner());
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected STS_VehicleComponent STS_FindVehicle(RplId vehicleId)
 	{
 		RplComponent replication = RplComponent.Cast(Replication.FindItem(vehicleId));
@@ -351,16 +371,13 @@ modded class SCR_CharacterControllerComponent
 		return STS_VehicleComponent.Find(replication.GetEntity());
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected bool STS_IsOwner()
 	{
 		RplComponent replication = ChimeraCharacter.Cast(GetOwner()).GetRplComponent();
 		return !replication || replication.IsOwner();
 	}
 
-	//------------------------------------------------------------------------------------------------
-	//! An attached character's body is out of the simulation: an active one jitters against the
-	//! vehicle, and one in the air counts as falling, which blocks firing.
+	// Active physics makes the rider jitter against the vehicle and enter the fall command.
 	protected void STS_SetBodySimulated(bool simulated)
 	{
 		GetAnimationComponent().PhysicsEnableGravity(simulated);
@@ -374,7 +391,6 @@ modded class SCR_CharacterControllerComponent
 			physics.SetActive(ActiveState.INACTIVE);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected void STS_UseSeatAnimation(notnull STS_Seat seat)
 	{
 		BaseCompartmentSlot slot = seat.GetCompartment();
@@ -414,20 +430,39 @@ modded class SCR_CharacterControllerComponent
 		{
 			m_iSTSPose = animation.BindVariableInt(STS_POSE);
 			m_iSTSFootPoints = animation.BindVariableBool(STS_FOOT_POINTS);
+			m_iSTSSeatTurn = animation.BindVariableFloat("STS_SeatTurn");
+			m_iSTSSeatAim = animation.BindVariableFloat("STS_SeatAim");
+			m_iSTSShoulders = animation.BindVariableFloat("STS_Shoulders");
+			m_iSTSSeatPitch = animation.BindVariableFloat("STS_SeatPitch");
+			m_iSTSHandX = animation.BindVariableFloat("STS_HandX");
+			m_iSTSHandY = animation.BindVariableFloat("STS_HandY");
+			m_iSTSHandZ = animation.BindVariableFloat("STS_HandZ");
+			m_iSTSWindowObstruction = animation.BindVariableFloat("STS_WindowObstruction");
+			m_iSTSADS = animation.BindVariableBool("ADS");
 		}
 
 		animation.SetSharedVariableInt(m_iSTSPose, pose, true);
 		animation.SetSharedVariableBool(m_iSTSFootPoints, footPoints, true);
+		m_fSTSSeatAim = 0;
+		m_fSTSShoulders = 0;
+		animation.SetSharedVariableFloat(m_iSTSShoulders, 0, true);
+		animation.SetSharedVariableFloat(m_iSTSSeatAim, 0, true);
+		animation.SetSharedVariableFloat(m_iSTSSeatPitch, 0, true);
+		STS_ShareHandOffset(vector.Zero);
+		animation.SetSharedVariableFloat(m_iSTSSeatTurn, 0, true);
+		animation.SetSharedVariableFloat(m_iSTSWindowObstruction, 0, true);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	override void OnPrepareControls(IEntity owner, ActionManager am, float dt, bool player)
 	{
-		STS_SetDoorInput(player && m_STSSeat && m_STSSeat.GetCompartment());
+		bool controlsRider = player && m_STSSeat && STS_Seat.HasPlayerCamera(owner);
+		STS_SetDoorInput(controlsRider && m_STSSeat.GetCompartment());
+		if (player && m_STSSeat && m_fSTSRemount > 0)
+			STS_TryRemount(owner, dt);
 		if (player && m_fSTSExit > 0)
 			STS_ExitCompartment(dt);
 
-		if (player && m_STSSeat)
+		if (controlsRider && m_STSSeat)
 			STS_PrepareRiderControls();
 
 		super.OnPrepareControls(owner, am, dt, player);
@@ -448,7 +483,7 @@ modded class SCR_CharacterControllerComponent
 
 	protected void STS_OnDoorToggle(float value, EActionTrigger trigger)
 	{
-		if (m_STSSeat && SCR_PlayerController.GetLocalControlledEntity() == GetOwner())
+		if (m_STSSeat && STS_Seat.HasPlayerCamera(GetOwner()))
 			m_STSSeat.ToggleDoor();
 	}
 
@@ -458,8 +493,6 @@ modded class SCR_CharacterControllerComponent
 		super.OnDelete(owner);
 	}
 
-	//------------------------------------------------------------------------------------------------
-	//! Once the rider occupies the compartment, the chosen native action controls the exit.
 	protected void STS_ExitCompartment(float timeSlice)
 	{
 		m_fSTSExit -= timeSlice;
@@ -516,13 +549,17 @@ modded class SCR_CharacterControllerComponent
 			m_STSNormalExit = null;
 	}
 
-	//------------------------------------------------------------------------------------------------
-	//! The seated rules, before the character reads its controls. The base game reads vehicle exits only
-	//! for a character in a compartment, so the rider's own context keeps it live.
+	// The engine reads vehicle exits only in compartments. Keep the rider's exit context active.
 	protected void STS_PrepareRiderControls()
 	{
 		InputManager input = GetGame().GetInputManager();
 		input.ActivateContext(STS_CONTEXT);
+		// A held action can restart ADS after the controller cancels it at the glass.
+		if (m_fSTSWindowObstruction > 0)
+		{
+			input.SetActionValue("CharacterWeaponADSHold", 0);
+			input.SetActionValue("CharacterWeaponADS", 0);
+		}
 		if (m_STSSeat.GetCompartment())
 			input.ActivateContext("STS_CompartmentExitContext");
 		foreach (string action : STS_BLOCKED_ACTIONS)
@@ -552,23 +589,14 @@ modded class SCR_CharacterControllerComponent
 			else if (!weapon && m_bSTSDrawWeapon)
 				STS_DrawWeapon(weapons);
 		}
-
-		if (!m_bSTSObstructionOverridden)
-		{
-			m_bSTSObstructionBeforeSeat = GetInputContext().IsWeaponObstructionEnabled();
-			m_bSTSObstructionOverridden = true;
-		}
 	}
 
-	//------------------------------------------------------------------------------------------------
-	//! Rifles, machine guns, sniper rifles and pistols only.
 	protected bool STS_IsRiderWeapon(notnull BaseWeaponComponent weapon)
 	{
 		EWeaponType type = weapon.GetWeaponType();
 		return type == EWeaponType.WT_RIFLE || type == EWeaponType.WT_MACHINEGUN || type == EWeaponType.WT_SNIPERRIFLE || type == EWeaponType.WT_HANDGUN;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Draws the first weapon a rider may hold. Tried until the engine takes it.
 	protected void STS_DrawWeapon(notnull BaseWeaponManagerComponent weapons)
 	{
@@ -589,9 +617,6 @@ modded class SCR_CharacterControllerComponent
 		m_bSTSDrawWeapon = false;
 	}
 
-	//------------------------------------------------------------------------------------------------
-	//! The seated rules, once the character has read its controls: no walking, and the aim held
-	//! inside the seat's yaw limit.
 	override void OnApplyControls(IEntity owner, float timeSlice)
 	{
 		super.OnApplyControls(owner, timeSlice);
@@ -599,49 +624,255 @@ modded class SCR_CharacterControllerComponent
 			return;
 
 		CharacterInputContext context = GetInputContext();
-		context.SetMovement(0, vector.Zero);
+		if (!m_bSTSObstructionOverridden)
+		{
+			m_bSTSObstructionBeforeSeat = context.IsWeaponObstructionEnabled();
+			m_bSTSObstructionOverridden = true;
+		}
 
+		// A window seat supplies its own obstruction pose on each peer.
+		STS_WindowSeat window = STS_WindowSeat.Cast(m_STSSeat);
+		context.ToggleWeaponObstruction(m_STSSeat.m_bNativeWeaponObstruction && !window);
+		context.SetMovement(0, vector.Zero);
+		bool local = STS_IsOwner();
+		if (local || Replication.IsServer())
+			STS_UpdatePose(owner, context, window, timeSlice, local);
+	}
+
+	// On observers the engine fills the remote aim after applying controls.
+	void STS_ObservePose(float timeSlice)
+	{
+		if (m_STSSeat && !STS_IsOwner())
+			STS_UpdatePose(GetOwner(), GetInputContext(), STS_WindowSeat.Cast(m_STSSeat), timeSlice, false);
+	}
+
+	protected void STS_UpdatePose(IEntity owner, CharacterInputContext context, STS_WindowSeat window, float timeSlice, bool local)
+	{
+		CharacterAnimationComponent animation = GetAnimationComponent();
 		// Attached characters read their controls in their physical parent's frame.
 		vector seatWorld[4], parent[4], seatLocal[4];
 		m_STSSeat.GetSeatTransform(seatWorld);
-		GetAnimationComponent().PhysicsGetParentTransform(parent);
+		animation.PhysicsGetParentTransform(parent);
 		Math3D.MatrixInvMultiply4(parent, seatWorld, seatLocal);
 		float heading = Math3D.MatrixToAngles(seatLocal)[0];
 		vector aim = context.GetAimingAngles();
 		float offset = Math.MapAngle(aim[0] * Math.RAD2DEG - heading);
 		aim[0] = (heading + Math.Clamp(offset, -m_STSSeat.m_fAimYawLimit, m_STSSeat.m_fAimYawLimit)) * Math.DEG2RAD;
-		context.SetAimingAngles(aim);
-		// The heading stays the seat's, or the whole seated body turns to follow the weapon.
-		context.SetHeadingAngle(heading * Math.DEG2RAD);
-		SetHeadingAngle(heading * Math.DEG2RAD, false);
-		if (m_bSTSObstructionOverridden)
-			STS_ApplyWeaponObstruction(context, timeSlice);
-	}
-
-	protected void STS_ApplyWeaponObstruction(notnull CharacterInputContext context, float timeSlice)
-	{
-		bool obstruct = m_STSSeat.UseWeaponObstruction(ChimeraCharacter.Cast(GetOwner()));
-		bool throughWindow = m_STSSeat.m_bNativeWeaponObstruction && !obstruct;
-		// Disabling native obstruction freezes the current barrel pose. Let a fully
-		// retracted weapon lower first so it can rise through the opening.
-		if (throughWindow && !m_bSTSAimingThroughWindow && context.WeaponIsRaisedOrADS() && GetWeaponObstructedState() == EWeaponObstructedState.FULLY_OBSTRUCTED_CANT_FIRE)
-			m_fSTSWindowLowerTime = 0.65;
-
-		m_bSTSAimingThroughWindow = throughWindow;
-		if (!throughWindow)
-			m_fSTSWindowLowerTime = 0;
-		if (m_fSTSWindowLowerTime > 0)
+		if (local) context.SetAimingAngles(aim);
+		BaseWeaponComponent item;
+		if (context.WeaponIsRaisedOrADS())
 		{
-			m_fSTSWindowLowerTime -= timeSlice;
-			context.SetRaiseWeapon(false);
-			obstruct = true;
+			BaseWeaponManagerComponent weapons = GetWeaponManagerComponent();
+			if (weapons) item = weapons.GetCurrentWeapon();
 		}
-		context.ToggleWeaponObstruction(obstruct);
+		bool handgun = item && item.GetWeaponType() == EWeaponType.WT_HANDGUN;
+		if (window && window.m_bNativeWeaponObstruction)
+			STS_UpdateWindow(window, context, parent, timeSlice, item, handgun, local);
+
+		// Character aim stops at the native shoulder limit. Only turn by the excess.
+		vector limits, vertical;
+		GetAimingComponent().GetAimingLimits(limits, vertical);
+		aim = context.GetAimingAngles();
+		float yaw = Math.MapAngle(aim[0] * Math.RAD2DEG - heading);
+		float extra = yaw - Math.Clamp(yaw, limits[0], limits[1]);
+		float turn, pitch;
+		bool raised = m_STSSeatAnimation && !m_STSSeat.HasFootPoints() && item;
+		if (raised)
+		{
+			turn = Math.Clamp(yaw, -120, 120);
+			pitch = aim[1] * Math.RAD2DEG;
+		}
+		float shoulders = turn * 0.6;
+		if (m_bSTSOutward) shoulders = turn * 0.25;
+		else if (window && !m_bSTSRightSeat) shoulders = turn * 0.38;
+		if (raised && window && !m_fSTSWindowObstruction)
+		{
+			shoulders = turn;
+			if (handgun) shoulders += 10; else shoulders += 27;
+			shoulders = Math.Clamp(shoulders, -100, 120);
+		}
+		float step = Math.Min(1, timeSlice * 20);
+		m_fSTSShoulders = Math.Lerp(m_fSTSShoulders, shoulders, step);
+		m_fSTSSeatAim = Math.Lerp(m_fSTSSeatAim, turn, step);
+		animation.SetSharedVariableFloat(m_iSTSShoulders, m_fSTSShoulders, true);
+		animation.SetSharedVariableFloat(m_iSTSSeatAim, m_fSTSSeatAim, true);
+		animation.SetSharedVariableFloat(m_iSTSSeatPitch, pitch, true);
+		// The movement command can stay turned after looking back. Anchor the hips to the seat.
+		vector forward = owner.VectorToParent("0 0 1").InvMultiply3(seatWorld);
+		animation.SetSharedVariableFloat(m_iSTSSeatTurn, Math.MapAngle(forward.VectorToAngles()[0]), true);
+		context.SetHeadingAngle((heading + extra) * Math.DEG2RAD);
+		SetHeadingAngle((heading + extra) * Math.DEG2RAD, false);
 	}
 
-	//------------------------------------------------------------------------------------------------
-	//! A player given a character that already sits in a compartment with a seat, as a spawn in a
-	//! vehicle does, moves onto the seat.
+	protected STS_EWindowAim STS_WindowAim(STS_WindowSeat window, CharacterInputContext context, vector parent[4], BaseWeaponComponent item)
+	{
+		if (!item)
+		{
+			m_fSTSWindowCatch = 0;
+			return STS_EWindowAim.CLEAR;
+		}
+
+		ChimeraCharacter rider = ChimeraCharacter.Cast(GetOwner());
+		vector aim = context.GetAimingAngles();
+		bool moved = vector.DistanceSq(aim, m_vSTSWindowAim) > 0.000001;
+		// A repeated input at the sill can flicker clear as the eyes settle.
+		if (m_bSTSAimingThroughWindow && m_fSTSWindowCatch && moved && vector.DistanceSq(aim, m_vSTSEdgeAim) <= 0.000001
+			&& rider.GetWorld().GetWorldTime() - m_fSTSWindowCatch < STS_CATCH_MS && !context.CameraIsFreeLook()
+			&& window.CheckAim(rider, item, m_vSTSWindowAim, parent) == STS_EWindowAim.THROUGH)
+		{
+			context.SetAimingAngles(m_vSTSWindowAim);
+			return STS_EWindowAim.THROUGH;
+		}
+
+		STS_EWindowAim state = window.CheckAim(rider, item, aim, parent);
+		if (state == STS_EWindowAim.THROUGH)
+		{
+			// Retracting moves the eyes. Don't reach back through at the same blocked angle.
+			if (!m_bSTSAimingThroughWindow && m_fSTSWindowCatch && !moved)
+				return STS_EWindowAim.BLOCKED;
+			if (!m_bSTSAimingThroughWindow || moved)
+			{
+				m_fSTSWindowCatch = 0;
+				m_vSTSPreviousWindowAim = m_vSTSWindowAim;
+				if (!m_bSTSAimingThroughWindow) m_vSTSPreviousWindowAim = aim;
+				m_vSTSWindowAim = aim;
+			}
+			return state;
+		}
+
+		if (!m_bSTSAimingThroughWindow || context.CameraIsFreeLook())
+			return state;
+
+		// Measure from first contact, even when input arrives less often than simulation ticks.
+		float now = rider.GetWorld().GetWorldTime();
+		if (!m_fSTSWindowCatch) m_fSTSWindowCatch = now;
+		// The camera can settle against the sill between two input samples.
+		vector hold = m_vSTSWindowAim;
+		if (!moved) hold = m_vSTSPreviousWindowAim;
+		vector turn = (aim - hold) * Math.RAD2DEG;
+		turn[0] = Math.MapAngle(turn[0]);
+		if (turn == vector.Zero || turn.LengthSq() > 6 * 6)
+		{
+			m_fSTSWindowCatch = 0;
+			return state;
+		}
+		if (now - m_fSTSWindowCatch >= STS_CATCH_MS)
+		{
+			m_vSTSWindowAim = aim;
+			return state;
+		}
+
+		if (window.CheckAim(rider, item, hold, parent) != STS_EWindowAim.THROUGH)
+		{
+			hold -= turn.Normalized() * (2 * Math.DEG2RAD);
+			if (window.CheckAim(rider, item, hold, parent) != STS_EWindowAim.THROUGH) return state;
+		}
+
+		m_vSTSEdgeAim = aim;
+		m_vSTSWindowAim = hold;
+		context.SetAimingAngles(hold);
+		return STS_EWindowAim.THROUGH;
+	}
+
+	protected void STS_UpdateWindow(STS_WindowSeat window, CharacterInputContext context, vector parent[4], float timeSlice, BaseWeaponComponent item, bool handgun, bool local)
+	{
+		STS_EWindowAim state;
+		if (local) state = STS_WindowAim(window, context, parent, item);
+		else if (item) state = window.CheckAim(ChimeraCharacter.Cast(GetOwner()), item, context.GetAimingAngles(), parent);
+		if (!item && !m_fSTSWindowObstruction && m_vSTSHands == vector.Zero && !m_bSTSAimingThroughWindow)
+			return;
+		m_bSTSAimingThroughWindow = state == STS_EWindowAim.THROUGH;
+
+		float step = timeSlice / 0.17;
+		if (state != STS_EWindowAim.BLOCKED) step = -step;
+		float obstruction = Math.Clamp(m_fSTSWindowObstruction + step, 0, 1);
+		if (obstruction != m_fSTSWindowObstruction)
+		{
+			m_fSTSWindowObstruction = obstruction;
+			GetAnimationComponent().SetSharedVariableFloat(m_iSTSWindowObstruction, obstruction, true);
+		}
+		if (local && (state == STS_EWindowAim.BLOCKED || m_fSTSWindowObstruction > 0))
+		{
+			// Cancelling held ADS at the glass can leave the graph in the sights pose across item changes.
+			GetAnimationComponent().SetSharedVariableBool(m_iSTSADS, false, true);
+			SetWeaponADSInput(false);
+			context.SetWeaponADS(false);
+			context.SetWeaponPullTrigger(false);
+		}
+
+		vector hands;
+		if (item && m_fSTSWindowObstruction < 1)
+		{
+			vector angle = context.GetAimingAngles();
+			float yaw = angle[0] - context.GetHeadingAngle();
+			float s = Math.Sin(yaw), c = Math.Cos(yaw);
+			vector offset = STS_RaisedHands(handgun, c, angle[1]);
+			hands = Vector(offset[2] * s + offset[0] * c, offset[1], offset[2] * c - offset[0] * s) * (1 - m_fSTSWindowObstruction);
+		}
+		if (m_fSTSWindowObstruction > 0) hands += STS_Tuck(handgun) * m_fSTSWindowObstruction;
+		if (local) context.SetWeaponIKTranslation(context.GetWeaponIKTranslation() + hands);
+		if (hands != m_vSTSHands) STS_ShareHandOffset(hands);
+	}
+
+	// Local to the raised pose. Clear the pillar on diagonal turns and lift the support arm at the sill.
+	protected vector STS_RaisedHands(bool handgun, float forward, float pitch)
+	{
+		float across = Math.Clamp((forward - 0.43) * 7, 0, 1);
+		if (handgun)
+		{
+			vector standard = "-0.045 0.10 -0.13";
+			if (!m_bSTSAimingThroughWindow) return standard;
+			if (!m_bSTSRightSeat) return Vector(-0.10, 0.16, -0.16 - Math.Clamp(pitch * 0.1, 0, 0.03));
+			if (m_bSTSFrontRight) return vector.Lerp(standard, "-0.155 0.13 -0.16", Math.Min(2 * across, 1));
+			return standard;
+		}
+		if (!m_bSTSAimingThroughWindow)
+			return vector.Lerp("-0.035 0 -0.06", "-0.08 0.02 -0.11", Math.Clamp((m_fSTSSeatAim - 90) / 30, 0, 1));
+
+		float diagonal = Math.Clamp((forward - 0.5) * 5, 0, 1);
+		if (m_bSTSRightSeat)
+		{
+			float lift = Math.Clamp(0.035 - pitch * 0.14 + Math.Max(0, -pitch - 0.44) * 0.2, 0.025, 0.17);
+			float elbow = Math.Clamp(0.08 + (-pitch - 0.16) * 0.65, 0.08, 0.15);
+			if (m_bSTSFrontRight)
+			{
+				if (IsWeaponADS()) across = 0;
+				float height = Math.Clamp(0.02 - pitch * 0.18 + Math.Max(0, -pitch - 0.39) * 0.5, 0.025, 0.15);
+				return vector.Lerp(Vector(-0.065, height, -0.095), Vector(-0.135, Math.Clamp(0.005 - pitch * 0.24, 0.01, 0.15), -0.095), across);
+			}
+			return Vector(-0.055 - diagonal * 0.01, Math.Max(lift, diagonal * elbow), -0.095 + 0.04 * diagonal);
+		}
+		float steep = Math.Clamp((-pitch - 0.44) * 8, 0, 1) * Math.Clamp((forward - 0.48) * 8, 0, 1);
+		float sill = Math.Clamp(0.01 - pitch * 0.52, 0.045, 0.24);
+		vector level = Vector(-0.035 - 0.03 * diagonal, sill, -0.055);
+		return vector.Lerp(level, Vector(-0.14, Math.Clamp(-pitch - 0.46, 0.115, 0.22), -0.015), steep);
+	}
+
+	protected vector STS_Tuck(bool handgun)
+	{
+		if (m_bSTSOutward) return "0.005 0.06 -0.135";
+		if (!m_bSTSRightSeat)
+		{
+			if (handgun) return "-0.105 0.04 -0.245";
+			return "-0.115 0.055 -0.245";
+		}
+		if (handgun) return "0.10 0.03 -0.04";
+		if (m_bSTSFrontRight) return "0.09 0.06 0.015";
+		// The rear bench needs more elbow room at shallow angles.
+		return vector.Lerp("0.025 0.02 0.15", "0.045 0.04 0.105", Math.Clamp((Math.AbsFloat(m_fSTSSeatAim) - 32) / 28, 0, 1));
+	}
+
+	// The direct IK path on other clients does not read the owner's input translation.
+	protected void STS_ShareHandOffset(vector hands)
+	{
+		m_vSTSHands = hands;
+		CharacterAnimationComponent animation = GetAnimationComponent();
+		animation.SetSharedVariableFloat(m_iSTSHandX, hands[0], true);
+		animation.SetSharedVariableFloat(m_iSTSHandY, hands[1], true);
+		animation.SetSharedVariableFloat(m_iSTSHandZ, hands[2], true);
+	}
+
+	// Players can spawn inside a compartment without a boarding event.
 	override protected void OnControlledByPlayer(IEntity owner, bool controlled)
 	{
 		super.OnControlledByPlayer(owner, controlled);
@@ -659,7 +890,6 @@ modded class SCR_CharacterControllerComponent
 
 modded class SCR_CompartmentAccessComponent
 {
-	//------------------------------------------------------------------------------------------------
 	override protected void OnCompartmentEntered(IEntity targetEntity, BaseCompartmentManagerComponent manager, int mgrID, int slotID, bool move)
 	{
 		super.OnCompartmentEntered(targetEntity, manager, mgrID, slotID, move);
@@ -672,7 +902,6 @@ modded class SCR_CompartmentAccessComponent
 			controller.STS_OnCompartmentEntered(manager.FindCompartment(slotID, mgrID));
 	}
 
-	//------------------------------------------------------------------------------------------------
 	override protected void OnCompartmentLeft(IEntity targetEntity, BaseCompartmentManagerComponent manager, int mgrID, int slotID, bool move)
 	{
 		super.OnCompartmentLeft(targetEntity, manager, mgrID, slotID, move);
@@ -686,19 +915,15 @@ modded class SCR_CompartmentAccessComponent
 	}
 }
 
-//! An attached character hangs in the air as far as the engine can tell, and would be sent into
-//! the fall command, which blocks firing. A rider never falls. Overriding these events replaces the
-//! engine's own handling, which everyone else still gets through the Default calls.
+// A rider outside a native compartment would otherwise enter the fall command.
 modded class SCR_CharacterCommandHandlerComponent
 {
-	//------------------------------------------------------------------------------------------------
 	protected bool STS_IsSeated()
 	{
 		SCR_CharacterControllerComponent controller = SCR_CharacterControllerComponent.Cast(GetControllerComponent());
 		return controller && controller.STS_GetSeat();
 	}
 
-	//------------------------------------------------------------------------------------------------
 	override bool HandleFalling(CharacterInputContext pInputCtx, float pDt, int pCurrentCommandID)
 	{
 		if (!STS_IsSeated())
@@ -711,7 +936,6 @@ modded class SCR_CharacterCommandHandlerComponent
 		return true;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	override bool HandleFinishedCommands(bool pCurrentCommandFinished)
 	{
 		if (!STS_IsSeated())
@@ -730,7 +954,7 @@ modded class SCR_MeleeComponent
 	protected static const float STS_MAX_VIEW_OFFSET = 0.2;
 	protected static const float STS_SWING_SYNC_MS = 300;
 	protected STS_WindowSeat m_STSWindowSwing, m_STSViewSeat;
-	protected vector m_vSTSStrikeStart, m_vSTSStrikeDirection, m_vSTSViewOffset;
+	protected vector m_vSTSStrikeStart, m_vSTSStrikeDirection, m_vSTSViewStart, m_vSTSViewDirection;
 	protected float m_fSTSStrikeTime, m_fSTSViewTime;
 
 	override void PerformAttack()
@@ -748,11 +972,17 @@ modded class SCR_MeleeComponent
 				m_vSTSStrikeStart = vehicle.CoordToLocal(eye);
 				m_vSTSStrikeDirection = vehicle.VectorToLocal(GetAimingVector(character));
 
-				if (character == SCR_PlayerController.GetLocalControlledEntity() && !character.GetCharacterController().IsInThirdPersonView())
+				if (STS_Seat.HasPlayerCamera(character) && !character.GetCharacterController().IsInThirdPersonView())
 				{
 					vector view[4];
 					vehicle.GetWorld().GetCurrentCamera(view);
-					Rpc(STS_RpcWindowView, vehicle.VectorToLocal(view[3] - eye));
+					// The host can sample a different frame of the rider's lean.
+					vector start = vehicle.CoordToLocal(view[3]);
+					vector forward = vehicle.VectorToLocal(view[2]);
+					if (Replication.IsServer())
+						STS_RpcWindowView(start, forward);
+					else
+						Rpc(STS_RpcWindowView, start, forward);
 				}
 			}
 		}
@@ -760,19 +990,17 @@ modded class SCR_MeleeComponent
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
-	protected void STS_RpcWindowView(vector offset)
+	protected void STS_RpcWindowView(vector start, vector forward)
 	{
 		m_STSViewSeat = STS_WindowSeat.Cast(STS_VehicleComponent.GetSeatOf(GetOwner()));
 		m_fSTSViewTime = GetOwner().GetWorld().GetWorldTime();
-		m_vSTSViewOffset = vector.Zero;
-		if (offset.LengthSq() <= STS_MAX_VIEW_OFFSET * STS_MAX_VIEW_OFFSET)
-			m_vSTSViewOffset = offset;
+		m_vSTSViewStart = start;
+		m_vSTSViewDirection = forward.Normalized();
 	}
 
 	override protected bool CheckCollisionsSimple(out SCR_MeleeHitDataClass pHitData)
 	{
 		STS_WindowSeat seat = m_STSWindowSwing;
-		m_STSWindowSwing = null;
 		if (!seat || seat != STS_VehicleComponent.GetSeatOf(GetOwner()))
 			return super.CheckCollisionsSimple(pHitData);
 
@@ -783,11 +1011,15 @@ modded class SCR_MeleeComponent
 		trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
 		trace.LayerMask = EPhysicsLayerDefs.Projectile;
 		trace.Exclude = GetOwner();
-		// Align the strike with the pane in view. The server still tests the entire path from the rider's eyes.
-		if (m_STSViewSeat == seat && Math.AbsFloat(m_fSTSStrikeTime - m_fSTSViewTime) < STS_SWING_SYNC_MS && m_vSTSViewOffset != vector.Zero)
+		// Camera and input can point at different panes. Accept the camera ray within
+		// the stock melee sweep, then check the full path from the rider's eyes.
+		vector deviation = (m_vSTSViewDirection - m_vSTSStrikeDirection) * m_fWeaponMeleeRange;
+		if (m_STSViewSeat == seat && Math.AbsFloat(m_fSTSStrikeTime - m_fSTSViewTime) < STS_SWING_SYNC_MS
+			&& vector.DistanceSq(m_vSTSViewStart, m_vSTSStrikeStart) <= STS_MAX_VIEW_OFFSET * STS_MAX_VIEW_OFFSET
+			&& deviation.LengthSq() <= m_fWeaponMeleeAccuracy * m_fWeaponMeleeAccuracy)
 		{
-			trace.Start = vehicle.CoordToParent(m_vSTSStrikeStart + m_vSTSViewOffset);
-			trace.End = trace.Start + direction * m_fWeaponMeleeRange;
+			trace.Start = vehicle.CoordToParent(m_vSTSViewStart);
+			trace.End = trace.Start + vehicle.VectorToParent(m_vSTSViewDirection) * m_fWeaponMeleeRange;
 			float sight = vehicle.GetWorld().TraceMove(trace, TraceFilter);
 			if (trace.TraceEnt)
 			{
@@ -801,10 +1033,7 @@ modded class SCR_MeleeComponent
 		trace.End = eye + direction * m_fWeaponMeleeRange;
 		float fraction = vehicle.GetWorld().TraceMove(trace, TraceFilter);
 		// A door can have multiple panes. Use the first vehicle surface under the original aim.
-		IEntity part = trace.TraceEnt;
-		while (part && part != vehicle)
-			part = part.GetParent();
-		if (!part)
+		if (!STS_OnVehicle(trace.TraceEnt, vehicle))
 			return super.CheckCollisionsSimple(pHitData);
 
 		pHitData.m_Entity = trace.TraceEnt;
@@ -815,6 +1044,25 @@ modded class SCR_MeleeComponent
 		pHitData.m_SurfaceProps = trace.SurfaceProps;
 		pHitData.m_iNodeIndex = trace.NodeIndex;
 		return true;
+	}
+
+	protected bool STS_OnVehicle(IEntity part, IEntity vehicle)
+	{
+		while (part && part != vehicle)
+			part = part.GetParent();
+		return part != null;
+	}
+
+	// Both the sight ray and the stock melee sweep resolve the actual hit zone here.
+	override protected SCR_DamageManagerComponent SearchHierarchyForDamageManager(IEntity startEntity, out HitZone hitZone)
+	{
+		SCR_DamageManagerComponent damage = super.SearchHierarchyForDamageManager(startEntity, hitZone);
+		if (damage && hitZone && m_STSWindowSwing && m_STSWindowSwing == STS_VehicleComponent.GetSeatOf(GetOwner())
+			&& hitZone.GetName() == "Window" && hitZone.GetDamageThreshold() == 0 && STS_OnVehicle(startEntity, m_STSWindowSwing.GetVehicle()))
+			m_MeleeHitData.m_fDamage = Math.Max(m_MeleeHitData.m_fDamage, Math.Ceil(hitZone.GetMaxHealth() / 3.0) + hitZone.GetDamageReduction());
+
+		m_STSWindowSwing = null;
+		return damage;
 	}
 
 	override protected vector GetAimingVector(notnull ChimeraCharacter character)
@@ -830,10 +1078,8 @@ modded class SCR_MeleeComponent
 	}
 }
 
-//! A rider places no items and plays no emotes.
 modded class SCR_ItemPlacementComponent
 {
-	//------------------------------------------------------------------------------------------------
 	override protected void StartPlaceItem()
 	{
 		if (!STS_VehicleComponent.GetSeatOf(SCR_PlayerController.GetLocalControlledEntity()))
@@ -844,7 +1090,6 @@ modded class SCR_ItemPlacementComponent
 [BaseContainerProps(), SCR_BaseGroupCommandTitleField("m_sCommandName")]
 modded class SCR_EmoteBaseCommand
 {
-	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformed(notnull SCR_ChimeraCharacter user)
 	{
 		return !STS_VehicleComponent.GetSeatOf(user) && super.CanBePerformed(user);
