@@ -1,21 +1,22 @@
 # Match loading screens
 
-Everon's mission header shows the airfield until the client receives the round's image.
-The `MilSlop` world root has two `.edds` lists under **Mil Slop / Transitions**.
+On the `MilSlop` world root, **Mil Slop / Transitions** holds two `.edds` lists.
+The server picks a join image per round and a results image at completion.
 
-- From **Server Join Images**, the server picks one image per round for joining
-  players. An empty list uses Reforger's default image.
-- From **Post Match Images**, the server picks one scoreboard background per
-  completed round. An empty list shows black.
+| Screen | Image | If empty |
+| --- | --- | --- |
+| Server join | **Server Join Images** | Reforger default |
+| Match start | Matchup's **Loading Screen Image** | Round's join image |
+| Results | **Post Match Images** | Black |
 
-At match start the matchup's **Loading Screen Image** takes priority.
-Leave it blank to reuse the round's server join image.
+Until the server's pick arrives, the client uses the first join image.
+Everon's only join image is the airfield, also used by its mission header.
+Players joining during results wait on the join screen.
 
-Under **Transitions**, **Loading Screen Fade Seconds** controls both fades
-(default 0.75, zero for cuts). The image reaches full opacity at the end of
-warmup or the scoreboard interval (**Complete Duration Ms**, default 10000).
+**Loading Screen Fade Seconds** controls both fades (0.75 by default, zero for cuts).
+The image reaches full opacity at the end of warmup or **Complete Duration Ms**.
 **Loading Screen Minimum Seconds** holds it there for at least 3 seconds by default.
 Reveal waits for possession, camera and curtain readiness. Results and spectators
-can appear without a character. Prolonged waits log the missing prerequisite.
+can appear without a character.
 
 [Acceptance checks](validation.md)
