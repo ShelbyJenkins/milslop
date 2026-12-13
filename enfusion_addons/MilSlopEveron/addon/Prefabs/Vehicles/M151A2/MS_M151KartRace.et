@@ -1,9 +1,15 @@
 Vehicle : "{7A894DE35BDD8579}Prefabs/Vehicles/M151A2/LBR_M151Kart.et" {
  ID "44EC665ABD2FF04B"
  components {
+  ChimeraAIPathfindingComponent "{5676B7807269CA5B}" {
+   "Turn radius" 0
+  }
   ChimeraAIVehicleControlComponent "{61C2E46781A66E82}" {
    components {
     AICarMovementComponent "{61C2E46796C28D80}" {
+     "Min Prediction Distance" 6
+     "Max Prediction Distance" 12
+     "Max Distance to Path" 6
      SteeringPID 4.5 0.05 0.2
     }
    }

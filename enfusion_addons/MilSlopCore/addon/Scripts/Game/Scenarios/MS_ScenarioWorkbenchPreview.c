@@ -33,7 +33,7 @@ class MS_ScenarioWorkbenchPreview
 		GetGame().GetWorld().GetCurrentCamera(m_aCameraTransform);
 #ifdef WORKBENCH
 		// The Play world's camera still holds its engine default here. Read
-		// the separate authoring world so world preview starts at the viewport.
+		// the separate authoring world so the debug camera starts at the viewport.
 		WorldEditor editor = Workbench.GetModule(WorldEditor);
 		if (editor && editor.GetApi() && editor.GetApi().GetWorld())
 			editor.GetApi().GetWorld().GetCurrentCamera(m_aCameraTransform);
@@ -93,7 +93,7 @@ class MS_ScenarioWorkbenchPreview
 		MS_MatchupEntity matchup;
 #ifdef WORKBENCH
 		MS_WorkbenchPlayRequest request = MS_WorkbenchPlayRequest.Get();
-		if (request && request.GetAction() != MS_EWorkbenchPlayAction.PREVIEW_WORLD)
+		if (request && request.GetAction() != MS_EWorkbenchPlayAction.BASE_WORLD_ONLY)
 		{
 			IEntity target = request.GetTarget();
 			if (request.GetAction() == MS_EWorkbenchPlayAction.PREVIEW_ARENA)

@@ -39,7 +39,9 @@ class MS_LBRColorComponent : MP_VehicleColorComponent
 		}
 
 		Color color = Color.FromIntSRGB(packedColor);
-		paint.SetPaintColor(Vector(color.R(), color.G(), color.B()));
+		vector body = Vector(color.R(), color.G(), color.B());
+		vector stripe = TW_IdentityColorMath.ContrastingColor(body, LBR_PaintComponent.CREAM, LBR_PaintComponent.CHARCOAL);
+		paint.SetPaintColors(body, stripe);
 	}
 }
 

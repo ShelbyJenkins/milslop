@@ -1,4 +1,10 @@
 MatPBRMulti : "{C7BB9473C68C4D84}Assets/Vehicles/Wheeled/S105/Data/S105Body_mat_white.emat" {
+ MaskMap "{ECA814BF688F3E64}Assets/Vehicles/S105/Data/LBR_S105Stripe_Mask.edds"
+ BCR_2 "{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds"
+ NMO_2 "{8B2130AE208357CB}Assets/_SharedData/Metal/ST_CarPaint_1m_NMO.edds"
+ DetNormal_2 0.2
+ Roughness_2 1.6
+ Metalness_2 0
  BCR_1 "{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds"
  Roughness_1 1.6
  Metalness_1 0
@@ -6,5 +12,6 @@ MatPBRMulti : "{C7BB9473C68C4D84}Assets/Vehicles/Wheeled/S105/Data/S105Body_mat_
  MudOpacity 0.94
  Refs {
   "Color_1" "LBR_PaintComponent.m_vPaintColor"
+  "Color_2" "LBR_PaintComponent.m_vStripeColor"
  }
 }

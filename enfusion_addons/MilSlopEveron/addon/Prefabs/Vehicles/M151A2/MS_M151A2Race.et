@@ -1,6 +1,16 @@
 Vehicle : "{86D830868F026D54}Prefabs/Vehicles/Wheeled/M151A2/M151A2_MERDC.et" {
  ID "44EC665ABD2FF04B"
  components {
+  ChimeraAIPathfindingComponent "{5676B7807269CA5B}" {
+   "Turn radius" 0
+  }
+  ChimeraAIVehicleControlComponent "{61C2E46781A66E82}" {
+   components {
+    AICarMovementComponent "{61C2E46796C28D80}" {
+     "Max Distance to Path" 6
+    }
+   }
+  }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
    m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
     Name "Mil Slop M151A2 (Race)"

@@ -2,6 +2,23 @@
 // Bjorn Ottosson's transforms: https://bottosson.github.io/posts/oklab/
 class TW_IdentityColorMath
 {
+	//! All colors are linear RGB. Return the candidate with the higher contrast ratio.
+	static vector ContrastingColor(vector background, vector first, vector second)
+	{
+		vector weights = "0.2126 0.7152 0.0722";
+		float luminance = vector.Dot(background, weights);
+		float firstRatio = ContrastRatio(luminance, vector.Dot(first, weights));
+		float secondRatio = ContrastRatio(luminance, vector.Dot(second, weights));
+		if (secondRatio > firstRatio)
+			return second;
+		return first;
+	}
+
+	protected static float ContrastRatio(float a, float b)
+	{
+		return (Math.Max(a, b) + 0.05) / (Math.Min(a, b) + 0.05);
+	}
+
 	static Color CreateColor(int packedColor)
 	{
 		int red, green, blue;
