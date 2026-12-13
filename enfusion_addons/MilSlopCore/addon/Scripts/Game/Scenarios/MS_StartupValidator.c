@@ -240,7 +240,6 @@ class MS_StartupValidator
 		context.RequireResource(MS_MatchOwnershipService.MATCH_ROOT_PREFAB, GenericEntity, "host");
 		context.RequireResource(RV_ZoneSettings.SHARED_DEFAULTS, RV_ZoneSettingsEntity, "RainbowVeil");
 		context.RequireLayout(MS_ScreenText.LOCATION_LAYOUT, "host");
-		ValidateWarmupReturnImages(context, compiled.m_Matchups.m_WorldRoot.GetWarmupReturnImages());
 		// Team capacities derive from the world maximum, which the scenario's
 		// advertised player count must match.
 		SCR_MissionHeader header;
@@ -263,30 +262,32 @@ class MS_StartupValidator
 			manager = world.GetTimeAndWeatherManager();
 		if (manager)
 			ValidateFixedDate(context, manager, "world default", compiled.m_Policy.m_DefaultEnvironment);
+		map<ResourceName, string> missing = new map<ResourceName, string>();
+		CollectLoadingImages(missing, "Generic Loading Screen Images", compiled.m_Root.GetGenericLoadingScreenImages());
+		CollectLoadingImages(missing, "Warmup Return Images", compiled.m_Root.GetWarmupReturnImages());
 		foreach (MS_ScenarioOrderedPlaylistEntry ordered : compiled.m_aOrderedEntries)
 		{
 			string owner = "entry " + ordered.m_Entry.m_sEntryId;
+			ResourceName image = ordered.m_Source.GetLoadingScreenImage();
+			if (!image.IsEmpty()) missing.Set(image, owner + " Loading Screen Image");
 			if (!ordered.m_Entry.m_rStartMessageLayout.IsEmpty())
 				context.RequireLayout(ordered.m_Entry.m_rStartMessageLayout, owner);
 			if (manager)
 				ValidateFixedDate(context, manager, owner, ordered.m_Entry.m_Environment);
 		}
-	}
-
-	protected static void ValidateWarmupReturnImages(MS_StartupContext context, array<ResourceName> images)
-	{
-		if (!images || images.IsEmpty()) return;
+		if (missing.IsEmpty()) return;
 		SearchResourcesFilter filter = new SearchResourcesFilter();
 		filter.fileExtensions = {"edds"};
-		set<ResourceName> missing = new set<ResourceName>();
-		foreach (ResourceName image : images)
-			missing.Insert(image);
-		ResourceDatabase.SearchResources(filter, missing.RemoveItem);
-		foreach (int index, ResourceName image : images)
-		{
-			if (missing.Contains(image))
-				context.Fail(string.Format("world: Warmup Return Images entry %1 must reference a registered .edds texture: %2", index + 1, image));
-		}
+		ResourceDatabase.SearchResources(filter, missing.Remove);
+		foreach (ResourceName texture, string setting : missing)
+			context.Fail(string.Format("%1 must reference a registered .edds texture: %2", setting, texture));
+	}
+
+	protected static void CollectLoadingImages(map<ResourceName, string> images, string setting, array<ResourceName> pool)
+	{
+		if (!pool) return;
+		foreach (int index, ResourceName image : pool)
+			images.Set(image, string.Format("world: %1 entry %2", setting, index + 1));
 	}
 
 	// Compile accepts any month/day pair; the engine rejects a date the

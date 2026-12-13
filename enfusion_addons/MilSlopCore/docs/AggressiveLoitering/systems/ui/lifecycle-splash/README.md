@@ -1,28 +1,18 @@
 # Match loading screens
 
-**Loading Screen Fade Seconds** on the world root under **Mil Slop / Transitions**
-sets the duration for both directions. The default is 0.75 seconds. Zero uses hard cuts.
-If a countdown is shorter than the fade, the screen starts partway through the blend.
-The matchup's **Loading Screen Image** or shared rally art fades in during the
-last part of warmup. It is opaque at warmup zero, when the server records
-team-selection positions and retires the warmup characters.
+Everon's mission header shows the airfield before the world loads.
+On the `MilSlop` world root, add `.edds` textures under **Mil Slop / Transitions / Generic Loading Screen Images**.
+The server picks one per round for joins and matchups without a **Loading Screen Image**.
+An empty list uses Reforger's default mission image. Matchup artwork applies only at match start.
 
-At round end, **Complete Duration Ms** (world root, default 10 seconds) sets
-the scoreboard interval. The return image fades in behind the scoreboard and
-is opaque when the interval ends. Add `.edds` textures to **Mil Slop / Warm-up /
-Warmup Return Images** on the world root.
-The default pool contains the *Everon Herald* painting. The server picks one image
-per completed match for all players. An empty pool shows black.
+**Mil Slop / Warm-up / Warmup Return Images** supplies the background behind
+the scoreboard. The server picks one per completed round. An empty list shows black.
 
-**Loading Screen Minimum Seconds**, also under **Mil Slop / Transitions**, sets
-how long each client holds the fully opaque screen. The default is 3 seconds.
-Gameplay begins to appear once that minimum has elapsed and the destination is ready.
-The match intro starts its authored fade-out at reveal. On return, the scoreboard
-fades with the image.
-The spawn system preloads before possession. A player
-needs the new character, a player or manual camera, and the arena curtain in
-combat or a cleared wall in warmup. Results and active spectator views can
-appear without a character. Joining an ongoing session uses black.
+Under **Transitions**, **Loading Screen Fade Seconds** controls both fades
+(default 0.75, zero for cuts). The image reaches full opacity at the end of
+warmup or the scoreboard interval (**Complete Duration Ms**, default 10000).
+**Loading Screen Minimum Seconds** holds it there for at least 3 seconds by default.
+Reveal waits for possession, camera and curtain readiness. Results and spectators
+can appear without a character. Prolonged waits log the missing prerequisite.
 
-A prolonged wait logs the missing prerequisite. A host failure opens the session error dialog.
 [Acceptance checks](validation.md)

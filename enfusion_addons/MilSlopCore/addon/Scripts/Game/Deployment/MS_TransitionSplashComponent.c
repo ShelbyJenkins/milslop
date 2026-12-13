@@ -1,11 +1,19 @@
+enum MS_ESplashBackdrop
+{
+	RETURN_TO_WARMUP,
+	JOIN,
+	MATCH
+}
+
 // Keep Reforger's loading audio, cursor and enter/exit events for Mil Slop handoffs.
 class MS_TransitionLoadingAnim : ArmaReforgerLoadingAnim
 {
 	static const int Z_ORDER = 10000;
+	protected static const ResourceName DEFAULT_IMAGE = "{C58FCC06AF13075B}UI/Textures/MissionLoadingScreens/placeholder_1.edds";
 	protected int m_iShownAtMs = -1;
 	protected ImageWidget m_Image;
 	protected ResourceName m_rImage;
-	protected bool m_bMatchArt;
+	protected MS_ESplashBackdrop m_eBackdrop;
 
 	override void Load()
 	{
@@ -19,13 +27,17 @@ class MS_TransitionLoadingAnim : ArmaReforgerLoadingAnim
 	// The native progress updater requires the vanilla loading layout's handler.
 	override void Update(float timeSlice, float progress, float minDurationRatio) {}
 
-	void SetBackdrop(bool matchArt, ResourceName image, float minimumSeconds, float opacity = 1)
+	void SetBackdrop(MS_ESplashBackdrop backdrop, ResourceName image, float minimumSeconds, float opacity = 1)
 	{
 		if (!m_wRoot || !m_Image) return;
-		// A very short warmup can end while the previous results are still displayed.
-		if (matchArt && !m_bMatchArt && m_iShownAtMs != -1 && !MinimumElapsed(minimumSeconds)) return;
-		if (m_bMatchArt != matchArt) m_iShownAtMs = -1;
-		if (m_bMatchArt != matchArt || m_rImage != image) SetImage(matchArt, image);
+		if (m_eBackdrop != backdrop || m_rImage != image)
+		{
+			// A short warmup can end before the previous results have finished.
+			if (backdrop == MS_ESplashBackdrop.MATCH && m_eBackdrop == MS_ESplashBackdrop.RETURN_TO_WARMUP
+				&& m_iShownAtMs != -1 && !MinimumElapsed(minimumSeconds)) return;
+			m_iShownAtMs = -1;
+			SetImage(backdrop, image);
+		}
 		if (m_iShownAtMs == -1)
 		{
 			m_wRoot.SetOpacity(opacity);
@@ -33,21 +45,19 @@ class MS_TransitionLoadingAnim : ArmaReforgerLoadingAnim
 		}
 	}
 
-	protected void SetImage(bool matchArt, ResourceName image)
+	protected void SetImage(MS_ESplashBackdrop backdrop, ResourceName image)
 	{
-		m_bMatchArt = matchArt;
+		m_eBackdrop = backdrop;
 		m_rImage = image;
-		// Slot zero is the shared match-entry artwork.
-		int slot = 0;
-		if (!image.IsEmpty() && m_Image.LoadImageTexture(1, image)) slot = 1;
-		if (matchArt || slot == 1)
-		{
-			int width, height;
-			m_Image.GetImageSize(slot, width, height);
-			m_Image.SetSize(width, height);
-			m_Image.SetImage(slot);
-		}
-		m_Image.SetVisible(matchArt || slot == 1);
+		bool visible = !image.IsEmpty() && m_Image.LoadImageTexture(0, image);
+		if (!visible && backdrop != MS_ESplashBackdrop.RETURN_TO_WARMUP)
+			visible = m_Image.LoadImageTexture(0, DEFAULT_IMAGE);
+		m_Image.SetVisible(visible);
+		if (!visible) return;
+		int width, height;
+		m_Image.GetImageSize(0, width, height);
+		m_Image.SetSize(width, height);
+		m_Image.SetImage(0);
 	}
 
 	// Native Hide restores audio and cursor at readiness. The visual alone survives to fade.
@@ -58,7 +68,7 @@ class MS_TransitionLoadingAnim : ArmaReforgerLoadingAnim
 		return backdrop;
 	}
 
-	bool IsShowingMatchArt() { return m_bMatchArt; }
+	bool IsShowingMatchArt() { return m_eBackdrop == MS_ESplashBackdrop.MATCH; }
 	bool MinimumElapsed(float seconds) { return !m_Image || (m_iShownAtMs != -1 && System.GetTickCount(m_iShownAtMs) * 0.001 >= seconds); }
 }
 
@@ -119,7 +129,7 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 		if (!m_DeploymentState)
 		{
 			if (m_bLoading) ShowLoading();
-			if (m_Loading) m_Loading.SetBackdrop(false, "", 0);
+			SetBackdrop(false, m_iSequence);
 			return;
 		}
 
@@ -225,10 +235,20 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 	protected void SetBackdrop(bool matchArt, int sequence, float opacity = 1)
 	{
 		if (!m_Loading) return;
+		MS_ESplashBackdrop backdrop = MS_ESplashBackdrop.RETURN_TO_WARMUP;
+		if (matchArt) backdrop = MS_ESplashBackdrop.MATCH;
+		else if (m_iLastCombatSequence < 0 && !Replication.IsServer()) backdrop = MS_ESplashBackdrop.JOIN;
 		ResourceName image;
-		if (matchArt) image = m_DeploymentState.GetLoadingScreenImage(sequence);
-		else image = m_DeploymentState.GetWarmupReturnImage(m_iLastCombatSequence);
-		m_Loading.SetBackdrop(matchArt, image, m_DeploymentState.GetLoadingScreenMinimumSeconds(), opacity);
+		float minimumSeconds;
+		if (m_DeploymentState)
+		{
+			minimumSeconds = m_DeploymentState.GetLoadingScreenMinimumSeconds();
+			if (backdrop == MS_ESplashBackdrop.RETURN_TO_WARMUP)
+				image = m_DeploymentState.GetWarmupReturnImage(m_iLastCombatSequence);
+			else
+				image = m_DeploymentState.GetLoadingScreenImage(sequence, matchArt);
+		}
+		m_Loading.SetBackdrop(backdrop, image, minimumSeconds, opacity);
 	}
 
 	protected void UpdateReveal(float fadeSeconds)

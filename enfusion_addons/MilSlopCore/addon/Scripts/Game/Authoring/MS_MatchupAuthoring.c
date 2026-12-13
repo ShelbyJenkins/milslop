@@ -262,7 +262,7 @@ class MS_MatchupEntity : GenericEntity
 	protected ResourceName m_rStartMessageLayout;
 	ResourceName GetStartMessageLayout() { return m_rStartMessageLayout; }
 
-	[Attribute("", UIWidgets.ResourceNamePicker, "Full-screen image behind the match intro during loading. Leave blank to use the shared loading screen.", params: "edds", category: "Mil Slop/Matchup")]
+	[Attribute("", UIWidgets.ResourceNamePicker, "Full-screen image behind the match intro during loading. Leave blank to use the world's Generic Loading Screen Images.", params: "edds", category: "Mil Slop/Matchup")]
 	protected ResourceName m_rLoadingScreenImage;
 	ResourceName GetLoadingScreenImage() { return m_rLoadingScreenImage; }
 
