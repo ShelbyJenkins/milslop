@@ -1,0 +1,36 @@
+GenericEntity {
+ components {
+  MS_TireBarricadeEndComponent "{5C471DAFC63B9511}" {
+  }
+  Hierarchy "{5C471DAFC63B9512}" {
+  }
+  MeshObject "{5C471DAFC63B9513}" {
+   Object "{13529C76C5E690E0}Assets/Props/Tires/MS_BarricadeEnd.xob"
+  }
+  RigidBody "{5C471DAFC63B9514}" {
+   Static 0
+   Mass 95
+   Active Active
+   CenterOfMass 0 0.533 0
+   LinearDamping 0.5
+   AngularDamping 0.5
+   Gravity 1
+   SimState Simulation
+   ResponseIndex "Normal"
+   ModelGeometry 0
+   Geometries {
+    PhysicsBoxGeometry EndPlate {
+     Offset 0 0.533 0
+     Extents 1.22 1.066 0.048
+     LayerPreset "PropFireView"
+     SurfaceProperties "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+    }
+   }
+  }
+  NwkPhysicsMovementComponent "{5C471DAFC63B9515}" {
+  }
+  RplComponent "{5C471DAFC63B9516}" {
+   Enabled 1
+  }
+ }
+}

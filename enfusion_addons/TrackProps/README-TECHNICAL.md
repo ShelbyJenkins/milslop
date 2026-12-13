@@ -5,15 +5,30 @@ Arma Reforger and [Surface Text](../SurfaceText/README.md).
 
 ## Authoring
 
-- `Prefabs/Props/Tires` contains loose tire stacks and plain, striped, and
-  arrow barricades. Use **Flip Arrows** on an arrow barricade to reverse its
-  direction.
-- The boards release when any stack loses its last in-place tire or a board
-  breaks. **Settle Timeout** gives the parts time to settle before the server
-  helps a supported barricade sleep.
+- Use `MS_Tire_BTR70_Stand.et` for a stack on a weighted post and
+  `MS_Tire_BTR70_pile.et` around an existing post. Both use hollow tires.
+  `MS_BarricadeStack.et` is for barricade interiors only.
+- Use **Flip Arrows** on an arrow barricade to reverse its direction.
+- At spawn the server fits the base to the terrain or a fixed surface and
+  checks for nearby obstacles. It preserves heading and can shift the frame
+  by up to one base width.
+- The base carries the packed tires’ mass and collision and replicates release.
+  A direct hit at 8 m/s normal speed and 140 N·s or a 45° tilt frees the top three.
+  Frame failure or a 90° tilt frees the rest. Released tires stay loose.
+- Keep the lower and top tire boxes in slots 5 and 6 of `MS_BarricadeBase.et`.
+  Start both on FireView to avoid contact with the tires during assembly.
+- End caps attach rigidly to the base. Each board attaches to the base and
+  both caps with damped springs allowing 15 mm of travel in either direction
+  across the frame. **Break Impulse** defaults to 1,100 N·s per joint.
+  Keep the floor, lips and caps behind the board faces. Tune ground grip in
+  `MS_BarricadeGrip.physmat` and board friction in `MS_BarricadeSlide.physmat`.
+  Keep the slide material on `MS_BarricadeSteel.emat` so it stays loaded for impacts.
+- Sleeping barricades and grouped stacks on fixed ground switch to collision
+  only. An impact of at least 50 N·s at 0.5 m/s or faster restores simulation.
 - `Prefabs/Props/Ramps` contains terrain-fitting duckboard ramps and wooden
   car and boat jump ramps.
-- Tune tire mass and damping on `MS_Tire_BTR70_Realistic.et` and friction in
+- Tune tire mass and standalone damping on `MS_Tire_BTR70.et`. Released
+  tires use higher damping in `ApplyLoad`. Tune friction in
   `Materials/Tires/MS_TireRubber.physmat`. Keep the surface reference in
   `MS_TireRubber.emat` so the engine loads the physics material.
 
@@ -23,37 +38,25 @@ Arma Reforger and [Surface Text](../SurfaceText/README.md).
 `PrefabsEditable/Props` entries, and this add-on's `EditorModeEdit.et`
 override registers the list. Each entry adds a replicated root where the
 product prefab has none. A Game Master move resets the root's transform on
-every machine: barricades and stacks carry their detached boards and tires,
+every machine. Barricades and stacks carry their detached frame pieces and tires,
 and ramps refit their hidden wedges.
 
-## Tire barricades and AI navigation
+## AI navigation
 
-In Arma Reforger 1.9.0.42, an M998 following a native move waypoint hit
-`MS_Tire_BTR70_Barricade.et` on both an Everon airfield and a mapped road.
-After a local navmesh and road-network rebuild, the M998 reached the same
-waypoint without contact at each site. Its centre passed 17.7 m to one side
-of the barricade centre on the airfield and 3.6 m on the road. A driver
-already en route also detoured after a rebuild. Direct race steering follows
-the authored course line.
-
-All 12 tires and both boards already supplied navigation geometry. At spawn,
-`SCR_AIWorld.GetNavmeshRebuildAreas` returned one area with `redoRoads` set.
-After the parts detached, the parent returned zero areas. Removing all parts
-left the crossing blocked until `RequestNavmeshRebuildAreas` refreshed the
-saved area.
-
-For a future race integration, capture the bounds and road flag on the server
-before detachment. Group adjacent barricades and refresh each affected area
-after placement and final removal, before native drivers need it. A broken
-barricade can still leave tires in the lane. The frame-time cost of rebuilding
-a row remains unmeasured.
+For AI traffic, capture the affected bounds and road flag before detaching the
+parts. Rebuild the navmesh and roads after placement and removal. The empty
+parent provides no rebuild area. Direct race steering follows the course line.
 
 ## Release checks
+
+Play `TP_TireHill` in TestContent and require `TP_IMPACT result=PASS`.
+The S105 tests cover sliding, breakage, repeated hits and the Mount2Mount bend.
+Other checks cover tilt, board loss at rest, the dock piles and a weighted stand.
 
 In a hosted Mil Slop race, knock a barricade apart. Check the settled
 positions on a late-joining client, then check that arena teardown removes all
 parts and the next round restores the barricade. Observe the painted variants,
-loose tire stacks, and ramps in use with a client connected. Place, move, and
+both stack types, and ramps with a client connected. Place, move, and
 delete each Game Master entry with a client connected.
 
 Build the selected revision in Workbench and retain the build and hosted
@@ -73,4 +76,4 @@ have one owner.
 | Visibility | Unlisted |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Version | 1.0.0 |
-| Change notes | Initial release with loose tire stacks, plain and painted physics barricades, ramps for cars and boats, and rectangular and feather finish flags, all placeable in Game Master. |
+| Change notes | Adds tire stacks, barricades, ramps and finish flags. |

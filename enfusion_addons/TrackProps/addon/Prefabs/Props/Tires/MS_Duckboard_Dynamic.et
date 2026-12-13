@@ -3,9 +3,19 @@ GenericEntity : "{CC66836BF4E211F9}Prefabs/Props/Military/Camps/Duckboard_01.et"
   RigidBody "{5872F0EB7DFB5A9D}" {
    Static 0
    Mass 59
+   Active Active
    Gravity 1
    SimState Simulation
    ResponseIndex "Normal"
+   ModelGeometry 0
+   Geometries {
+    PhysicsBoxGeometry Face {
+     Offset 0 0.05 -0.01055
+     Extents 1.25 0.10 3.98
+     LayerPreset "PropFireView"
+     SurfaceProperties "{9F7025692DCA72B1}Materials/Tires/MS_BarricadeSlide.gamemat"
+    }
+   }
   }
   SCR_DestructionMultiPhaseComponent "{5EAEA75B0523F392}" {
    m_fBaseHealth 200
@@ -19,4 +29,5 @@ GenericEntity : "{CC66836BF4E211F9}Prefabs/Props/Military/Camps/Duckboard_01.et"
   Hierarchy "{6AC8C9138E1FD275}" {
   }
  }
+ Flags 0x3 0x400
 }

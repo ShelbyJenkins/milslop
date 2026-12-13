@@ -1,0 +1,6 @@
+Vehicle : "{9C3269FB43F989A3}Prefabs/Vehicles/Wheeled/S105/S105_darkblue.et" {
+ components {
+  TP_ContactsComponent "{4C69000000000ED0}" {
+  }
+ }
+}

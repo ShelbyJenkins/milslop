@@ -1,0 +1,4 @@
+MatPBRBasic : "{E33455E0FB93DC40}Assets/Props/FinishFlags/Data/MS_FinishFlag_Metal.emat" {
+ SurfaceProperties "{9F7025692DCA72B1}Materials/Tires/MS_BarricadeSlide.gamemat"
+ Color 0.29 0.35 0.38 1
+}

@@ -1,0 +1,3 @@
+GameMaterial : "{8F1BCCA995D7FA4B}Common/Materials/Game/rubber_tire.gamemat" {
+ "Physics material" "{53D696BF6C9AC1E1}Materials/Tires/MS_BarricadeGrip.physmat"
+}

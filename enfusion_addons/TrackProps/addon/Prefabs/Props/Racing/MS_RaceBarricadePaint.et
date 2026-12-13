@@ -14,14 +14,13 @@ GenericEntity : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
    components {
     ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
      m_iSurfaceMode 1
+     m_bParentMeshOnly 1
      m_fProjectionDepth 0.11
      m_iDetail 0
      m_sText "█ █ █ █"
      m_sHexColor "#D71920"
-     m_fEmissionStrength 1
-     m_fGloss 0.8
-     m_fPaintGrain 0.38
-     m_fOverspray 0.18
+     m_fEmissionStrength 0.32
+     m_fGloss 0.38
      m_fWidth 3.05
      m_fHeight 1.19
     }
@@ -35,14 +34,13 @@ GenericEntity : "{BB7137B74C4B4DEA}Prefabs/ST_SurfaceText.et" {
    components {
     ST_SurfaceTextComponent "{42D4C6FE2B7B4CEB}" {
      m_iSurfaceMode 1
+     m_bParentMeshOnly 1
      m_fProjectionDepth 0.11
      m_iDetail 0
      m_sText " █ █ █ "
      m_sHexColor "#F7F7F2"
-     m_fEmissionStrength 1
-     m_fGloss 0.8
-     m_fPaintGrain 0.38
-     m_fOverspray 0.18
+     m_fEmissionStrength 0.32
+     m_fGloss 0.38
      m_fWidth 3.05
      m_fHeight 1.19
     }

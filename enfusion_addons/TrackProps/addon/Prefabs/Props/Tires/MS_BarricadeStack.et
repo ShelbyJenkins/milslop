@@ -1,0 +1,27 @@
+GenericEntity {
+ components {
+  Hierarchy "{ED3CDFA60B2E77A1}" {
+  }
+ }
+ {
+  GenericEntity : "{8A1B22803D858EEB}Prefabs/Props/Tires/MS_Tire_BTR70_Realistic.et" {
+   ID "0AAB6447EF484A84"
+   coords 0 0 0
+  }
+  GenericEntity : "{8A1B22803D858EEB}Prefabs/Props/Tires/MS_Tire_BTR70_Realistic.et" {
+   ID "B284592931FF45CE"
+   coords 0 1.0236 0
+   angles 0 -50.627 0
+  }
+  GenericEntity : "{8A1B22803D858EEB}Prefabs/Props/Tires/MS_Tire_BTR70_Realistic.et" {
+   ID "C1A32DC9B20D414C"
+   coords 0 0.3412 0
+   angles 0 51.777 0
+  }
+  GenericEntity : "{8A1B22803D858EEB}Prefabs/Props/Tires/MS_Tire_BTR70_Realistic.et" {
+   ID "A5F8180A64DD4BAD"
+   coords 0 0.6824 0
+   angles 0 -132.985 0
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{BD634FCF5E3C7E1D}Materials/Tires/MS_BarricadeSlide.physmat"
+ Configurations {
+  PhysicsMaterialResourceClass PC {
+  }
+  PhysicsMaterialResourceClass XBOX_ONE : PC {
+  }
+  PhysicsMaterialResourceClass XBOX_SERIES : PC {
+  }
+  PhysicsMaterialResourceClass PS4 : PC {
+  }
+  PhysicsMaterialResourceClass PS5 : PC {
+  }
+  PhysicsMaterialResourceClass HEADLESS : PC {
+  }
+ }
+}

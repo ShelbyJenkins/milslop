@@ -6,71 +6,42 @@ GenericEntity {
   }
  }
  {
-  GenericEntity LeftStack : "{E2E3EB6B23894482}Prefabs/Props/Tires/MS_Tire_BTR70_pile.et" {
+  GenericEntity Base : "{E98872E70CA19B20}Prefabs/Props/Tires/MS_BarricadeBase.et" {
+   ID "D7478BFEB91DAF25"
+  }
+  GenericEntity LeftEnd : "{5C471DAFC63B9510}Prefabs/Props/Tires/MS_BarricadeEnd.et" {
+   ID "D7478BFEB91DAF26"
+   coords 0 0.253 -1.709
+   angles 0 180 0
+  }
+  GenericEntity RightEnd : "{5C471DAFC63B9510}Prefabs/Props/Tires/MS_BarricadeEnd.et" {
+   ID "D7478BFEB91DAF27"
+   coords 0 0.253 1.709
+  }
+  GenericEntity LeftStack : "{ED3CDFA60B2E77A0}Prefabs/Props/Tires/MS_BarricadeStack.et" {
    ID "6AC8C9138E1FD279"
-   coords 0 0 -1.114
+   coords 0 0.12 -1.114
    angles 0 -57.873 0
-   {
-    GenericEntity {
-     ID "B284592931FF45CE"
-     coords 0 1.0221 0
-    }
-    GenericEntity {
-     ID "C1A32DC9B20D414C"
-     coords 0 0.3407 0
-    }
-    GenericEntity {
-     ID "A5F8180A64DD4BAD"
-     coords 0 0.6814 0
-    }
-   }
   }
-  GenericEntity CentreStack : "{E2E3EB6B23894482}Prefabs/Props/Tires/MS_Tire_BTR70_pile.et" {
+  GenericEntity CentreStack : "{ED3CDFA60B2E77A0}Prefabs/Props/Tires/MS_BarricadeStack.et" {
    ID "6AC8C9138E1FD27A"
+   coords 0 0.12 0
    angles 0 -57.873 0
-   {
-    GenericEntity {
-     ID "B284592931FF45CE"
-     coords 0 1.0221 0
-    }
-    GenericEntity {
-     ID "C1A32DC9B20D414C"
-     coords 0 0.3407 0
-    }
-    GenericEntity {
-     ID "A5F8180A64DD4BAD"
-     coords 0 0.6814 0
-    }
-   }
   }
-  GenericEntity RightStack : "{E2E3EB6B23894482}Prefabs/Props/Tires/MS_Tire_BTR70_pile.et" {
+  GenericEntity RightStack : "{ED3CDFA60B2E77A0}Prefabs/Props/Tires/MS_BarricadeStack.et" {
    ID "6AC8C9138E1FD27B"
-   coords 0 0 1.114
+   coords 0 0.12 1.114
    angles 0 -57.873 0
-   {
-    GenericEntity {
-     ID "B284592931FF45CE"
-     coords 0 1.0221 0
-    }
-    GenericEntity {
-     ID "C1A32DC9B20D414C"
-     coords 0 0.3407 0
-    }
-    GenericEntity {
-     ID "A5F8180A64DD4BAD"
-     coords 0 0.6814 0
-    }
-   }
   }
   GenericEntity FrontBoard : "{6AC8C9138E1FD276}Prefabs/Props/Tires/MS_Duckboard_Dynamic.et" {
    ID "6AC8C9138E1FD27C"
-   coords 0.562 0.545 0.009
+   coords 0.562 0.786 0.009
    angles 0 0 90
    scale 0.853
   }
   GenericEntity BackBoard : "{6AC8C9138E1FD276}Prefabs/Props/Tires/MS_Duckboard_Dynamic.et" {
    ID "6AC8C9138E1FD27D"
-   coords -0.562 0.545 0.009
+   coords -0.562 0.786 0.009
    angles 0 0 -90
    scale 0.853
   }

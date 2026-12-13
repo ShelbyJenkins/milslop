@@ -1,0 +1,72 @@
+GenericEntity {
+ components {
+  MS_TireBarricadeBaseComponent "{E98872E70CA19B21}" {
+  }
+  Hierarchy "{E98872E70CA19B22}" {
+  }
+  MeshObject "{E98872E70CA19B23}" {
+   Object "{414219FFCE14A190}Assets/Props/Tires/MS_BarricadeBase.xob"
+  }
+  RigidBody "{E98872E70CA19B24}" {
+   Static 0
+   Mass 1400
+   Active Active
+   CenterOfMass 0 0.06 0
+   LinearDamping 0.5
+   AngularDamping 0.5
+   Gravity 1
+   SimState Simulation
+   ResponseIndex "Normal"
+   ModelGeometry 0
+   Geometries {
+    PhysicsBoxGeometry Floor {
+     Offset 0 0.06 0
+     Extents 1.24 0.12 3.46
+     LayerPreset "PropFireView"
+     SurfaceProperties "{190BFA4030F5BC98}Materials/Tires/MS_BarricadeGrip.gamemat"
+    }
+    PhysicsBoxGeometry FrontLip {
+     Offset 0.5905 0.186 0
+     Extents 0.059 0.132 3.36
+     LayerPreset "PropFireView"
+     SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+    }
+    PhysicsBoxGeometry BackLip {
+     Offset -0.5905 0.186 0
+     Extents 0.059 0.132 3.36
+     LayerPreset "PropFireView"
+     SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+    }
+    PhysicsBoxGeometry LeftLip {
+     Offset 0 0.186 -1.706
+     Extents 1.24 0.132 0.048
+     LayerPreset "PropFireView"
+     SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+    }
+    PhysicsBoxGeometry RightLip {
+     Offset 0 0.186 1.706
+     Extents 1.24 0.132 0.048
+     LayerPreset "PropFireView"
+     SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+    }
+    PhysicsBoxGeometry LowerTires {
+     Offset 0 0.632 0
+     Extents 0.76 1.024 2.99
+     LayerPreset "FireView"
+     SurfaceProperties "{4930C9513BE24DC6}Materials/Tires/MS_TireRubber.gamemat"
+    }
+    PhysicsBoxGeometry TopTires {
+     Offset 0 1.3145 0
+     Extents 0.76 0.341 2.99
+     LayerPreset "FireView"
+     SurfaceProperties "{4930C9513BE24DC6}Materials/Tires/MS_TireRubber.gamemat"
+    }
+   }
+  }
+  NwkPhysicsMovementComponent "{E98872E70CA19B25}" {
+  }
+  RplComponent "{E98872E70CA19B26}" {
+   Enabled 1
+  }
+ }
+}

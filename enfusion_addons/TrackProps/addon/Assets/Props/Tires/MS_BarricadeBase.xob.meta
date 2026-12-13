@@ -1,0 +1,40 @@
+MetaFileClass {
+ Name "{414219FFCE14A190}Assets/Props/Tires/MS_BarricadeBase.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{414219FFCE14A191}" {
+     SourceMaterial "MS_BarricadeSteel"
+     AssignedMaterial "{C121A529E866388E}Materials/Tires/MS_BarricadeSteel.emat"
+    }
+    MaterialAssignClass "{414219FFCE14A192}" {
+     SourceMaterial "MS_FinishFlag_Metal"
+     AssignedMaterial "{E33455E0FB93DC40}Assets/Props/FinishFlags/Data/MS_FinishFlag_Metal.emat"
+    }
+    MaterialAssignClass "{414219FFCE14A193}" {
+     SourceMaterial "MS_BarricadeGrip"
+     AssignedMaterial "{933DF07BEC9FE0AE}Materials/Tires/MS_BarricadeGrip.emat"
+    }
+   }
+   MeshParams {
+    MeshParam MS_BarricadeBase {
+    }
+   }
+   Common TXOCommonClass "{414219FFCE14A194}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.1 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

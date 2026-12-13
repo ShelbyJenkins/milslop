@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{53D696BF6C9AC1E1}Materials/Tires/MS_BarricadeGrip.physmat"
+ Configurations {
+  PhysicsMaterialResourceClass PC {
+  }
+  PhysicsMaterialResourceClass XBOX_ONE : PC {
+  }
+  PhysicsMaterialResourceClass XBOX_SERIES : PC {
+  }
+  PhysicsMaterialResourceClass PS4 : PC {
+  }
+  PhysicsMaterialResourceClass PS5 : PC {
+  }
+  PhysicsMaterialResourceClass HEADLESS : PC {
+  }
+ }
+}

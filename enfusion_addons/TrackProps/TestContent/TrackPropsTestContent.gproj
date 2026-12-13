@@ -1,0 +1,13 @@
+GameProject {
+ ID "TrackPropsTestContent"
+ GUID "38FE9F7B14B1D082"
+ TITLE "Track Props Test Content"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "AB3928825CFD4AC8"
+ }
+ Configurations {
+  GameProjectConfig PC {}
+  GameProjectConfig HEADLESS {}
+ }
+}
