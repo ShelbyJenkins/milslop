@@ -1646,7 +1646,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
           m_eNavigation DIRECT
          }
          ThirtyTwoMilesAnHour_AI03 {
-          coords 678.26 -97.971 -688.865
+          coords 681.761 -101.644 -756.741
           m_eNavigation DIRECT
          }
          ThirtyTwoMilesAnHour_AI2 {

@@ -4767,8 +4767,14 @@ MS_ArenaEntityClosed Mount2Mount {
         ShapePoint "{6AB951B280C5D7A4}" {
          Position 301.475 -293.675 -2324.394
         }
+        ShapePoint "{6B13B7A8394EA2B1}" {
+         Position 331.597 -294.959 -2250.964
+        }
         ShapePoint "{6AC293DB9E1534F9}" {
-         Position 336.151 -295.153 -2239.862
+         Position 337.761 -295.126 -2242.405
+        }
+        ShapePoint "{6B13B7A8394EA2B2}" {
+         Position 348.134 -295.221 -2240.496
         }
         ShapePoint "{6AC61E9CB14B04F3}" {
          Position 363.577 -295.308 -2241.314
@@ -5164,12 +5170,19 @@ MS_ArenaEntityClosed Mount2Mount {
           m_fDirectSpeedKmh 30
           m_fDirectThrottlePercent 47.1
          }
-         {
-          coords 300.529 -293.558 -2323.84
-          angles 0 -21.334 0
+         Mount2Mount_RampApproach {
+          coords 319.851 -294.957 -2353.785
+          angles 0 -25.122 0
           m_eNavigation DIRECT
           m_fDirectSpeedKmh 20
           m_fDirectThrottlePercent 83.4
+         }
+         Mount2Mount_RampEntry {
+          coords 304.511 -293.804 -2316.993
+          angles 0 22.304 0
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 33
          }
          {
           coords -12.882 -263.461 -1977.006
@@ -5188,12 +5201,18 @@ MS_ArenaEntityClosed Mount2Mount {
           m_eNavigation DIRECT
           m_fDirectThrottlePercent 100
          }
-         {
-          coords 336.274 -296.26 -2242.557
-          angles 0 23.236 0
+         Mount2Mount_RampTurnApproach {
+          coords 324.386 -294.652 -2268.543
+          angles 0 22.304 0
           m_eNavigation DIRECT
-          m_fOverlap 13.7
           m_fDirectThrottlePercent 82.8
+         }
+         Mount2Mount_RampTurnExit {
+          coords 392.417 -296.405 -2249.893
+          angles 0 106.565 0
+          m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 42
          }
          {
           coords 160.267 -281.801 -2184.571

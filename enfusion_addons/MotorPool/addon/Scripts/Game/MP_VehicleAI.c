@@ -2,7 +2,8 @@
 // Consumers own the driver, group and waypoints, including shared route lifetimes.
 class MP_VehicleAI
 {
-	protected static const float DEFAULT_CRUISE_SPEED_KMH = 100;
+	static const float DEFAULT_CRUISE_SPEED_KMH = 100;
+	static const float NATIVE_PATH_LEAD_SECONDS = 2;
 
 	// Groups whose drivers stay seated when a vehicle move fails.
 	protected static ref array<SCR_AIGroup> s_aSeatedGroups = {};

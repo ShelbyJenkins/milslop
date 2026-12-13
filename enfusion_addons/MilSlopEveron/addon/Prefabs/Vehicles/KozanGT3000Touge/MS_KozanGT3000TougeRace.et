@@ -2,12 +2,15 @@ Vehicle : "{539C79844418490B}Prefabs/Vehicles/KozanGT3000Touge/DRC_KozanGT3000To
  ID "FB661C8E1576511F"
  components {
   ChimeraAIPathfindingComponent "{5676B7807269CA5B}" {
-   "Turn radius" 0
+   "Turn radius" 16
   }
   ChimeraAIVehicleControlComponent "{61C2E46781A66E82}" {
    components {
     AICarMovementComponent "{61C2E46796C28D80}" {
-     "Max Distance to Path" 6
+     "Min Prediction Distance" 6
+     "Max Prediction Distance" 24
+     "Max Distance to Path" 14
+     FrictionCoefficient 0.4
      SteeringPID 6 0.05 0.2
     }
    }

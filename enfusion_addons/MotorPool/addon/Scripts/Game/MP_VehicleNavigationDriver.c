@@ -949,7 +949,12 @@ class MP_VehicleNavigationDriver
 		if (throttle > 0 && selected <= neutral) selected = neutral + 1;
 		if (throttle < 0 && selected >= neutral) selected = neutral - 1;
 		if (m_bDirectMove) m_iDirectGear = selected;
-		if (gear != selected) m_Simulation.SetGear(selected);
+		if (gear != selected)
+		{
+			m_Simulation.SetGear(selected);
+			// Shutdown syncs the controller's selected gear to the simulation without stopping the engine.
+			if (m_bDirectMove) m_Controller.Shutdown();
+		}
 		m_Simulation.SetThrottle(Math.AbsFloat(throttle));
 		m_Simulation.SetClutch(1);
 		m_Simulation.SetSteering(steering);

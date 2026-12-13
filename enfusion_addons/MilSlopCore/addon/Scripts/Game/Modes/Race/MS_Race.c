@@ -639,7 +639,6 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 	// with a new vehicle instead.
 	protected static const float STAND_IN_SEAT_MS = 3000;
 	protected static const float STANDINGS_INTERVAL_MS = 250;
-	protected static const float NATIVE_PATH_LEAD_SECONDS = 2;
 
 	protected static MS_RaceModeModule s_DecidedRace;
 	protected MS_RaceCourseMatchupEntity m_Race;
@@ -2232,7 +2231,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 		if (next != racer.m_iNavigationOrder) StartGroundOrder(racer, route, next, progress);
 		if (!racer.m_NativeOrderToPrepare) return;
 		Physics physics = racer.m_Vehicle.GetPhysics();
-		if (physics && route.Get(next).m_fReleaseDistance - progress <= physics.GetVelocity().Length() * NATIVE_PATH_LEAD_SECONDS)
+		if (physics && route.Get(next).m_fReleaseDistance - progress <= physics.GetVelocity().Length() * MP_VehicleAI.NATIVE_PATH_LEAD_SECONDS)
 		{
 			// Direct keeps the controls while the native driver finds its path.
 			StartNativeWaypoint(racer, racer.m_NativeOrderToPrepare.m_vTarget);
