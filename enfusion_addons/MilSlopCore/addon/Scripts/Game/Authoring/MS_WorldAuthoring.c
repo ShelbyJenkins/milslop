@@ -63,6 +63,10 @@ class MS_WorldRootEntity : GenericEntity
 	protected ref array<ResourceName> m_aWarmupReturnImages;
 	array<ResourceName> GetWarmupReturnImages() { return m_aWarmupReturnImages; }
 
+	[Attribute("", UIWidgets.ResourceNamePicker, "One random image per round for joins and matchups without artwork. Leave empty for Reforger's default loading image.", "edds", category: "Mil Slop/Transitions")]
+	protected ref array<ResourceName> m_aGenericLoadingScreenImages;
+	array<ResourceName> GetGenericLoadingScreenImages() { return m_aGenericLoadingScreenImages; }
+
 	[Attribute("0.75", UIWidgets.EditBox, "Seconds to fade into and out of each loading screen. The screen is opaque at the phase deadline. Zero uses a cut.", "0 10 0.05", category: "Mil Slop/Transitions")]
 	protected float m_fLoadingScreenFadeSeconds;
 	float GetLoadingScreenFadeSeconds() { return m_fLoadingScreenFadeSeconds; }

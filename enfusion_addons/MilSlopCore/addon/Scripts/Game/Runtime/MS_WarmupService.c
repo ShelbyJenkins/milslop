@@ -85,8 +85,7 @@ class MS_WarmupService : MS_WarmupLifecycle
 				return MS_EOperationStatus.FAILED;
 			m_State.SetFreeForAllPool(m_Entry.m_aTeams.Count() == 1 && m_Entry.m_aTeams[0].m_sTeamKey == "FFA");
 			m_iDefaultSeconds = roots[0].GetWarmupSeconds();
-			m_State.SetLoadingScreenImage(m_Context.m_iMatchSequence, m_Entry.m_Matchup.GetLoadingScreenImage(),
-				roots[0].GetLoadingScreenFadeSeconds(), roots[0].GetLoadingScreenMinimumSeconds());
+			m_State.ConfigureLoadingScreen(m_Context.m_iMatchSequence, m_Entry.m_Matchup.GetLoadingScreenImage(), roots[0]);
 			map<string, int> signals = new map<string, int>();
 			foreach (MS_CompiledMatchupTeamAuthoring team : m_Entry.m_aTeams)
 			{

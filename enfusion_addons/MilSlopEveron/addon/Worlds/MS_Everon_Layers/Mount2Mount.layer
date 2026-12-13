@@ -4388,6 +4388,7 @@ MS_ArenaEntityClosed Mount2Mount {
     }
    }
    m_sMatchupId "mount-2-mount"
+   m_rLoadingScreenImage "{54ADDB6DDBA63037}UI/Textures/LoadingScreens/MS_Mount2Mount_UI.edds"
    m_sLoadingScreenLocation "Mount-2-Mount"
    m_eActivation ENABLED
    m_iWarmupAreaId 4

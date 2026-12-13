@@ -5,7 +5,6 @@ class STS_TakeSeatAction : ScriptedUserAction
 	[Attribute(desc: "The seat this action puts the player on.")]
 	protected ref STS_Seat m_Seat;
 
-	//------------------------------------------------------------------------------------------------
 	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
 	{
 		STS_VehicleComponent vehicle = STS_VehicleComponent.Find(pOwnerEntity);
@@ -13,13 +12,11 @@ class STS_TakeSeatAction : ScriptedUserAction
 			vehicle.ForgetSeats();
 	}
 
-	//------------------------------------------------------------------------------------------------
 	STS_Seat GetSeat()
 	{
 		return m_Seat;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
 		STS_VehicleComponent vehicle = STS_VehicleComponent.Find(GetOwner());
@@ -31,7 +28,6 @@ class STS_TakeSeatAction : ScriptedUserAction
 		return m_Seat.GetIndex() >= 0 && !vehicle.IsTaken(m_Seat) && !vehicle.IsDestroyed();
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! Only boarding a compartment clears the engine's link to a deck the character stands on, and
 	//! this seat has none.
 	override bool CanBePerformedScript(IEntity user)
@@ -39,7 +35,6 @@ class STS_TakeSeatAction : ScriptedUserAction
 		return !ChimeraCharacter.Cast(user).GetAnimationComponent().PhysicsIsLinked();
 	}
 
-	//------------------------------------------------------------------------------------------------
 	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
 	{
 		SCR_CharacterControllerComponent controller = SCR_CharacterControllerComponent.Cast(ChimeraCharacter.Cast(pUserEntity).GetCharacterController());
@@ -47,7 +42,6 @@ class STS_TakeSeatAction : ScriptedUserAction
 			controller.STS_AskSeat(m_Seat);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	override bool HasLocalEffectOnlyScript()
 	{
 		return true;
@@ -58,7 +52,6 @@ class STS_TakeSeatAction : ScriptedUserAction
 //! rider uses the vehicle's get-in prompts to switch seat.
 modded class SCR_GetInUserAction
 {
-	//------------------------------------------------------------------------------------------------
 	//! A compartment whose seat has a rider shows no prompt. A rider sees only the prompts of their
 	//! own vehicle, in the section of their seat's compartment.
 	protected bool STS_IsOpenTo(IEntity user)
@@ -77,13 +70,11 @@ modded class SCR_GetInUserAction
 			&& own.GetCompartmentSection() == compartment.GetCompartmentSection();
 	}
 
-	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
 		return STS_IsOpenTo(user) && super.CanBeShownScript(user);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	//! A rider is already aboard, so the door checks of a get-in do not apply.
 	override bool CanBePerformedScript(IEntity user)
 	{
@@ -111,7 +102,6 @@ modded class SCR_GetInUserAction
 		return true;
 	}
 
-	//------------------------------------------------------------------------------------------------
 	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
 	{
 		ChimeraCharacter character = ChimeraCharacter.Cast(pUserEntity);
@@ -193,16 +183,7 @@ modded class SCR_OpenVehicleDoorUserAction
 {
 	override bool CanBePerformedScript(IEntity user)
 	{
-		if (super.CanBePerformedScript(user))
-			return true;
-
-		IEntity mount = STS_Seat.LinkMountForDoorCheck(this, user);
-		if (!mount)
-			return false;
-
-		bool allowed = super.CanBePerformedScript(user);
-		GetOwner().RemoveChild(mount, true);
-		return allowed;
+		return super.CanBePerformedScript(user) || STS_Seat.CanUseDoorFromSeat(this, user);
 	}
 
 	override bool CanBeShownScript(IEntity user)
@@ -222,16 +203,7 @@ modded class SCR_CloseVehicleDoorUserAction
 {
 	override bool CanBePerformedScript(IEntity user)
 	{
-		if (super.CanBePerformedScript(user))
-			return true;
-
-		IEntity mount = STS_Seat.LinkMountForDoorCheck(this, user);
-		if (!mount)
-			return false;
-
-		bool allowed = super.CanBePerformedScript(user);
-		GetOwner().RemoveChild(mount, true);
-		return allowed;
+		return super.CanBePerformedScript(user) || STS_Seat.CanUseDoorFromSeat(this, user);
 	}
 
 	override bool CanBeShownScript(IEntity user)

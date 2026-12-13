@@ -192,10 +192,19 @@ modded class SCR_CharacterControllerComponent
 			return;
 		}
 
-		CompartmentAccessComponent access = ChimeraCharacter.Cast(rider).GetCompartmentAccessComponent();
+		ChimeraCharacter character = ChimeraCharacter.Cast(rider);
+		CompartmentAccessComponent access = character.GetCompartmentAccessComponent();
 		EntitySlotInfo slot = m_STSSeat.GetSlot();
 		if (!access.GetCompartment() && !access.IsGettingIn() && !access.IsGettingOut() && !rider.GetParent() && !slot.GetAttachedEntity())
+		{
+			// As in STS_VehicleComponent.Attach: a moving vehicle has left the rider behind.
+			vector seat[4];
+			m_STSSeat.GetSeatTransform(seat);
+			character.Teleport(seat);
+			character.Update();
 			slot.AttachEntity(rider);
+			GetAnimationComponent().GetCommandHandler().StartCommand_Move();
+		}
 		if (slot.GetAttachedEntity() == rider)
 			m_fSTSRemount = 0;
 	}
@@ -275,7 +284,9 @@ modded class SCR_CharacterControllerComponent
 		m_bSTSRightSeat = window && local[3][0] > 0.15 && local[2][0] > -0.7;
 		// A passenger facing the side wall needs room below the window, along their own seat.
 		m_bSTSOutward = window && Math.AbsFloat(local[2][0]) > 0.7 && local[2][0] * local[3][0] > 0;
-		m_bSTSFrontRight = m_bSTSRightSeat && !m_bSTSOutward && window.m_sCompartment == "Passenger_r01";
+		// A seat set on the compartment itself has no compartment name of its own.
+		BaseCompartmentSlot compartment = seat.GetCompartment();
+		m_bSTSFrontRight = m_bSTSRightSeat && !m_bSTSOutward && compartment && compartment.GetCompartmentName() == "Passenger_r01";
 		vector tuck = "-9 6 0";
 		if (m_bSTSOutward) tuck = "-28 -69 0";
 		else if (m_bSTSRightSeat) tuck = "-71 -12 0";
@@ -394,7 +405,7 @@ modded class SCR_CharacterControllerComponent
 	protected void STS_UseSeatAnimation(notnull STS_Seat seat)
 	{
 		BaseCompartmentSlot slot = seat.GetCompartment();
-		if (!slot || System.IsConsoleApp())
+		if (!slot)
 			return;
 
 		int seatType;

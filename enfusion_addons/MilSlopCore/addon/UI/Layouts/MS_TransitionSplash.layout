@@ -30,8 +30,6 @@ FrameWidgetClass "{23C207D641BD4ECB}" {
      Name "LoadingScreenImage"
      Slot AlignableSlot "{E38917F3FDC15BD8}" {
      }
-     Texture "{0CB3A614092E324D}UI/Textures/LoadingScreens/MS_RaceDay_UI.edds"
-     Size 1672 940
     }
    }
   }
