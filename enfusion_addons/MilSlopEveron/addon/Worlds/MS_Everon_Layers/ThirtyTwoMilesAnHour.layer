@@ -1482,6 +1482,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
   MS_LastSurvivorRaceMatchupEntity ThirtyTwoMilesAnHour_Survival : "{3E5A0D2F85EAF101}Prefabs/Authoring/MS_Matchup_LastSurvivorRace.et" {
    m_sMatchupId "thirty-two-miles-an-hour-survival"
    m_rStartMessageLayout "{D299B144EEC940D0}UI/layouts/StartMessages/MS_Start_ThirtyTwoMilesAnHour.layout"
+   m_rLoadingScreenImage "{293ABF540A8C4C28}UI/Textures/LoadingScreens/MS_ThirtyTwoMilesAnHour_UI.edds"
    m_sLoadingScreenLocation "The 37th Annual Harvest Fest Kart Race and BBQ"
    m_eActivation ENABLED
    m_iWarmupAreaId 4

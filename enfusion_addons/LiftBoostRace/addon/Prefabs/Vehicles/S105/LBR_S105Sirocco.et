@@ -26,6 +26,13 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
   }
   LBR_PaintComponent "{DAB7122F4CE3ED19}" {
   }
+  LBR_S105WheelLiftComponent "{6C7848D578BA4DE1}" {
+   m_fWheelLift 0.016
+   m_fAppliedLift 0.016
+   m_aSuspensionBones {
+    "v_suspension_rivet_01" "v_suspension_rivet_02" "v_suspension_upper_01" "v_suspension_upper_02" "v_suspension_01" "v_suspension_02" "v_suspension_03" "v_suspension_04" "v_suspension_axis_ikTarget_01" "v_suspension_axis_ikTarget_02" "v_suspension_rivet_up_ikTarget_01" "v_suspension_rivet_up_ikTarget_02" "v_spring_0_ikTarget" "v_spring_1_ikTarget" "v_spring_2_ikTarget" "v_spring_3_ikTarget" "v_axle_joint_0" "v_axle_joint_1"
+   }
+  }
   MeshObject "{51DAA09FEFBFC0E7}" {
    Materials {
     MaterialAssignClass "{64D877CE0E0C094D}" {
@@ -69,13 +76,6 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
    m_fVehicleDestroyDamage 7859
    m_fVehicleDamageSpeedThreshold 30
    m_fVehicleSpeedDestroy 100
-  }
-  LBR_S105WheelLiftComponent "{6C7848D578BA4DE1}" {
-   m_fWheelLift 0.016
-   m_fAppliedLift 0.016
-   m_aSuspensionBones {
-    "v_suspension_rivet_01" "v_suspension_rivet_02" "v_suspension_upper_01" "v_suspension_upper_02" "v_suspension_01" "v_suspension_02" "v_suspension_03" "v_suspension_04" "v_suspension_axis_ikTarget_01" "v_suspension_axis_ikTarget_02" "v_suspension_rivet_up_ikTarget_01" "v_suspension_rivet_up_ikTarget_02" "v_spring_0_ikTarget" "v_spring_1_ikTarget" "v_spring_2_ikTarget" "v_spring_3_ikTarget" "v_axle_joint_0" "v_axle_joint_1"
-   }
   }
   VehicleWheeledSimulation "{731B26FCA2F19855}" {
    Animation VehicleAnimation "{5EFCE8533939DA6B}" {
@@ -216,7 +216,7 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
       Tyre Tyre "{4D8B26DF33F76974}" : "{23BE5725A6E5F97D}Prefabs/Vehicles/Core/Configs/VehicleSimulationTire_Racing.conf" {
        Roughness 0.25
        LongitudinalFriction 1.25
-       LateralFriction 1.3
+       LateralFriction 1.4
        Tread 0.55
       }
       WheelPositions {

@@ -7521,6 +7521,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
    }
    m_sMatchupId "the-fast-and-the-tyrannous-race"
    m_rStartMessageLayout "{7210157926C649EF}UI/layouts/StartMessages/MS_Start_TheFastAndTheTyrannous.layout"
+   m_rLoadingScreenImage "{40A715D24A41CC8B}UI/Textures/LoadingScreens/MS_TheFastAndTheTyrannous_UI.edds"
    m_sLoadingScreenLocation "The Fast and the Tyrannous"
    m_eActivation ENABLED
    m_iWarmupAreaId 4

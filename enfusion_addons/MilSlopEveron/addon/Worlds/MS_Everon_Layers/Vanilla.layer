@@ -2,7 +2,7 @@ MS_ArenaEntityClosed Vanilla {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{D7894927F4943D5B}Prefabs/Generated/MilSlopEveron/Arenas/Vanilla/Vanilla_Content.1B8B452B6D8BBD2B.et"
+   m_rSnapshot "{84F23A4456637056}Prefabs/Generated/MilSlopEveron/Arenas/Vanilla/Vanilla_Content.5FB952A114F2AAA1.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Vanilla"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -451,7 +451,7 @@ MS_ArenaEntityClosed Vanilla {
           m_fEmptySeconds 60
          }
         }
-        coords 73.096 -0.73 8.227
+        coords 85.039 0.374 17.425
         angles 0 0.194 0
         m_bEnabled 1
         m_sPadKey "vanilla-suburban1989-acr-manual1"
@@ -714,17 +714,22 @@ MS_ArenaEntityClosed Vanilla {
        ID "6A6959585A4DF843"
        coords -0.192 3.153 -9.965
       }
+      GenericEntity {
+       ID "6A6959585A4C4427"
+       coords -9.736 2.703 4.798
+       angles 0 47.256 0
+      }
      }
     }
     Tree : "{61E97F0E89CC920A}Prefabs/Vegetation/Tree/t_picea_abies/t_picea_abies_3fw.et" {
-     coords 71.947 1.672 -29.114
+     coords 79.29 2.666 -28.103
     }
     $grp Tree : "{76BE98B8B85DB643}Prefabs/Vegetation/Tree/t_picea_abies/t_picea_abies_3sw.et" {
      {
       coords 10.443 1.641 33.84
      }
      {
-      coords 78.105 2.063 -10.565
+      coords 72.116 0.823 -21.581
      }
      {
       coords 72.51 2.033 -36.091
@@ -733,7 +738,7 @@ MS_ArenaEntityClosed Vanilla {
       coords 71.624 1.623 -41.593
      }
      {
-      coords 83.916 3.147 -5.887
+      coords 83.616 3.288 -14.613
       angles 0 -20.88 0
       scale 1.1
      }
@@ -758,7 +763,7 @@ MS_ArenaEntityClosed Vanilla {
       coords 27.842 -0.454 43.761
      }
      {
-      coords 77.895 2.414 -21.274
+      coords 77.502 1.845 -10.453
      }
     }
     $grp Tree : "{84D41925E6153AAF}Prefabs/Vegetation/Vegetables/PumpkinCrop_01.et" {
@@ -781,10 +786,20 @@ MS_ArenaEntityClosed Vanilla {
       angles 0 32.354 0.001
       scale 7
      }
+     {
+      coords 77.139 1.093 -2.826
+      angles -5.342 -131.316 13.903
+      scale 4
+     }
+     {
+      coords 71.216 -0.661 3.448
+      angles 0.069 -144.974 7.655
+      scale 4.2
+     }
     }
     Tree : "{8F91FCAFE65FCDA6}Prefabs/Vegetation/Tree/t_carpinus_betulus/t_carpinus_betulus_3s.et" {
-     coords 82.018 0.861 6.752
-     angles -4.744 1.709 -10.757
+     coords 82.42 2.18 -0.514
+     angles -0.032 25.08 -11.745
      scale 1.3
     }
     Tree : "{9CDF9E9D437FE226}Prefabs/Vegetation/Tree/t_sorbus_aucuparia/t_sorbus_aucuparia_3sw.et" {
@@ -810,7 +825,7 @@ MS_ArenaEntityClosed Vanilla {
       coords 23.251 -0.816 26.11
      }
      {
-      coords 76.869 2.417 -27.606
+      coords 72.124 1.743 -29.385
      }
     }
     SCR_DestructibleBuildingEntity : "{BE248D0B31D3B097}Prefabs/Structures/Military/Bunkers/AmmoDump_E_02/AmmoDump_E_02.et" {
@@ -823,6 +838,26 @@ MS_ArenaEntityClosed Vanilla {
     Tree : "{CCAB9CE2D5FD851E}Prefabs/Vegetation/Tree/t_picea_abies/t_picea_abies_3f_high.et" {
      coords 68.72 -1.57 27.744
     }
+    $grp GenericEntity : "{DABC146EB886BF3D}Prefabs/Props/MS_ShelbyPumpkin.et" {
+     {
+      coords 32.864 -3.053 -2.117
+      angles 1.02 -158.768 2.315
+     }
+     {
+      coords 41.833 -3.024 -13.48
+      angles 0.889 -96.86 -0.107
+      scale 0.9
+     }
+     {
+      coords 78.583 -0.069 6.129
+      angles 6.45 -146.436 9.519
+      scale 2.4
+     }
+     {
+      coords 69.033 -1.009 5.074
+      angles -8.408 -67.272 -0.629
+     }
+    }
     Tree : "{DD5F12D63F9F1FC1}Prefabs/Vegetation/Tree/t_sorbus_aucuparia/t_sorbus_aucuparia_3s.et" {
      coords 56.237 -2.846 -10.245
      angles 0 147.68 0
@@ -833,7 +868,7 @@ MS_ArenaEntityClosed Vanilla {
       coords 21.238 0.649 43.086
      }
      {
-      coords 73.5 -1.64 23.562
+      coords 91.812 -0.601 33.364
      }
      {
       coords 69.856 -0.536 -14.581
@@ -842,7 +877,7 @@ MS_ArenaEntityClosed Vanilla {
       coords 57.656 -1.751 -43.626
      }
      {
-      coords 83.016 3.145 -17.866
+      coords 79.384 2.678 -21.702
       scale 0.8
      }
     }
@@ -861,18 +896,14 @@ MS_ArenaEntityClosed Vanilla {
     }
     $grp Tree : "{F8A57337BD45B783}Prefabs/Vegetation/Vegetables/TomatoCrop_01.et" {
      {
-      coords 46.647 -3.062 -10.709
+      coords 35.521 -3.125 -0.056
+      angles -0.477 -96.601 3.655
       scale 5.1
      }
      {
       coords 59.561 -2.246 -10.297
       angles 0 10.049 0.001
       scale 4
-     }
-     {
-      coords 42.837 -3.04 -14.328
-      angles 0 41.781 0.001
-      scale 4.2
      }
      {
       coords 57.109 -2.408 -19.208
@@ -970,8 +1001,8 @@ MS_ArenaEntityClosed Vanilla {
       scale 4.4
      }
      {
-      coords 33.17 -3.137 -0.765
-      angles 0 139.715 0
+      coords 48.49 -3.124 -21.588
+      angles 0.578 139.736 0.683
       scale 5.4
      }
      {
@@ -988,6 +1019,16 @@ MS_ArenaEntityClosed Vanilla {
       coords 31.251 -2.378 11.222
       angles 0 -148.981 -0.001
       scale 3.1
+     }
+     {
+      coords 46.369 -3.064 -11.111
+      angles -0.816 65.735 0.368
+      scale 4.6
+     }
+     {
+      coords 46.353 -3.1 -17.185
+      angles -0.734 145.077 0.512
+      scale 5
      }
     }
    }

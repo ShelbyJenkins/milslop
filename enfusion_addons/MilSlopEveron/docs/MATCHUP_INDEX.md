@@ -21,7 +21,7 @@ seats are listed in faction order. Every team uses the default Bot Ratio of 0.5.
 | [Saint-Pierre](../addon/Worlds/MS_Everon_Layers/SaintPierre.layer) | TTDM · `saintpierre-ttdm` | Enabled | 3 | US / USSR / FIA / Survivors · 25% each → 8/8/7/7 | 4 each | Coordinates |
 | [Argent Artifact Assault](../addon/Worlds/MS_Everon_Layers/Argent.layer) | TTDM · `argent-ttdm` | Enabled | 1 | Survivors / US · 50/50% → 15/15 | 8 each | Coordinates |
 | [islanded in a stream of stars](../addon/Worlds/MS_Everon_Layers/IslandedInAStreamOfStars.layer) | Team Survivor · `islanded-in-a-stream-of-stars-survivor` | Enabled | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Arena name |
-| [sine qua non](../addon/Worlds/MS_Everon_Layers/SineQuaNon.layer) | Individual Survivor · `sine-qua-non-survival` | Enabled | 4 | FFA · 100% → 30 | 15 | Coordinates |
+| [sine qua non](../addon/Worlds/MS_Everon_Layers/SineQuaNon.layer) | Individual Survivor · `sine-qua-non-survival` | Enabled | 4 | FFA · 100% → 30 | 15 | Arena name |
 | [32 Miles an Hour](../addon/Worlds/MS_Everon_Layers/ThirtyTwoMilesAnHour.layer) | Last Survivor Race · `thirty-two-miles-an-hour-survival` | Enabled | 4 | FFA · 100% → 30 | 15 | Arena name |
 | [mount 2 mount](../addon/Worlds/MS_Everon_Layers/Mount2Mount.layer) | Race · `mount-2-mount` | Enabled | 4 | FFA · 100% → 30 | 15 | Arena name |
 | [The Fast and the Tyrannous](../addon/Worlds/MS_Everon_Layers/TheFastAndTheTyrannous.layer) | Race · `the-fast-and-the-tyrannous-race` | Enabled | 4 | FFA · 100% → 30 | 15 | Arena name |
@@ -31,8 +31,8 @@ seats are listed in faction order. Every team uses the default Bot Ratio of 0.5.
 | [Adelaide, Bismarck, Chase](../addon/Worlds/MS_Everon_Layers/ABC.layer) | Team Race · `abc` | Disabled | 1 | US / USSR · 50/50% → 15/15 | 8 each | Arena name |
 
 - **Entry splash.** Both Vanilla matchups share the [Vanilla image](../addon/UI/Textures/LoadingScreens/MS_Vanilla_UI.png).
-  Skau Point, Islanded in a Stream of Stars, Duck Down,
-  Mount-2-Mount and Favorite Movie each use their own image.
+  Skau Point, Islanded in a Stream of Stars, Sine Qua Non, Duck Down, 32 Miles an Hour,
+  Mount-2-Mount, The Fast and the Tyrannous and Favorite Movie each use their own image.
   Other matchups use **Generic Loading Screen Images** on the world root,
   currently the [airfield painting](../../MilSlopCore/addon/UI/Textures/LoadingScreens/MS_MatchEntry_UI.png).
   [Loading screen rules](../../MilSlopCore/docs/AggressiveLoitering/systems/ui/lifecycle-splash/README.md)

@@ -2,7 +2,7 @@ MS_ArenaEntityClosed Mount2Mount {
  components {
   MS_ArenaAutoContentComponent "{D51F6E8059B74E6E}" {
    m_bEnabled 1
-   m_rSnapshot "{E1B9C837AA3F4641}Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount/Mount2Mount_Content.C5A76F87CB358787.et"
+   m_rSnapshot "{084195BF6FF4E73A}Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount/Mount2Mount_Content.DD53F5A0F1B96DA0.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -3335,6 +3335,10 @@ MS_ArenaEntityClosed Mount2Mount {
       coords -142.669 -65.497 -678.847
       angles 19.294 1.35 20.635
      }
+     {
+      coords 457.861 5.198 -1364.837
+      angles -0.794 27.447 -0.413
+     }
     }
     $grp GenericEntity : "{87C07222450D841E}Prefabs/Props/Military/SupplyBox/SupplyShippingContainers/SupplyShippingContainers_01/SupplyShippingContainers_USSR_01_20ft_Empty.et" {
      {
@@ -4364,6 +4368,98 @@ MS_ArenaEntityClosed Mount2Mount {
      {
       coords 469.751 15.437 -1515.961
       angles -3.43 35.544 -1.351
+     }
+     {
+      coords 421.623 -6.094 -1200.942
+      angles -2.673 0.167 -3.58
+     }
+     {
+      coords 420.608 -6.189 -1200.269
+      angles -2.673 0.167 -3.58
+     }
+     {
+      coords 419.511 -6.177 -1197.528
+      angles 4.428 -0.416 -5.372
+     }
+     {
+      coords 420.474 -6.143 -1198.316
+      angles 4.422 -0.415 -6.255
+     }
+     {
+      coords 422.771 -5.954 -1201.475
+      angles -3.504 0.578 -7.147
+     }
+     {
+      coords 423.701 -5.791 -1202.234
+      angles -3.504 0.578 -7.147
+     }
+     {
+      coords 424.652 -5.595 -1202.911
+      angles -3.469 0.572 -10.635
+     }
+     {
+      coords 425.625 -5.407 -1203.416
+      angles 15.963 -3.174 -11.078
+     }
+     {
+      coords 421.345 -6.117 -1199.198
+      angles 4.414 -0.484 -6.261
+     }
+     {
+      coords 422.504 -5.995 -1199.984
+      angles 0.009 0.068 -7.125
+     }
+     {
+      coords 423.785 -5.772 -1200.439
+      angles 5.933 -1.325 -13.256
+     }
+     {
+      coords 424.934 -5.409 -1201.344
+      angles 5.681 -1.206 -25.109
+     }
+     {
+      coords 425.9 -5.128 -1202.13
+      angles 12.045 -0.655 -24.742
+     }
+     {
+      coords 426.656 -5.272 -1203.089
+      angles 12.376 -0.635 3.358
+     }
+     {
+      coords 427.34 -5.457 -1204.138
+      angles 6.303 -1.009 3.445
+     }
+     {
+      coords 428.125 -5.617 -1205.176
+      angles 6.105 -0.98 -8.063
+     }
+     {
+      coords 462.107 5.263 -1353.404
+      angles 4.455 -0.375 -1.814
+     }
+     {
+      coords 461.728 5.149 -1354.728
+      angles 4.455 -0.375 -1.814
+     }
+     {
+      coords 461.263 5.025 -1356.045
+      angles 7.125 -0.378 -0.047
+     }
+     {
+      coords 460.646 5.026 -1357.425
+      angles 13.98 0.472 7.029
+     }
+     {
+      coords 460.036 5.112 -1358.817
+      angles 0 0.414 0
+     }
+     {
+      coords 459.481 5.091 -1360.69
+      angles 0.895 0.414 0.007
+     }
+     {
+      coords 458.915 4.942 -1362.313
+      angles -1.729 -0.242 14.037
      }
     }
     Vehicle MS_PartyBoat1 : "{F6054DFD8EF54CA2}Prefabs/Vehicles/Boats/Catalina_79/MS_PartyBoat.et" {
