@@ -5,9 +5,9 @@ Check client presentation and peer logs. [Match hosting](../../match/VALIDATION.
 
 ## AL-SPLASH-01 joining
 
-Set two **Generic Loading Screen Images**. Join during warmup and live play
+Set two **Server Join Images**. Join during warmup and live play
 on a matchup with its own artwork and story. Check the initial airfield image
-and then the same generic pick on both clients. Only the warmup-to-match
+and then the same server join image on both clients. Only the warmup-to-match
 transition should use the matchup artwork.
 Join after the match has been live longer than the location card's duration.
 Check that only the bottom-right card plays for its authored duration at reveal.
@@ -24,11 +24,12 @@ story layout or location name omits that text. Coordinates and time still displa
 ## AL-SPLASH-03 rotation
 
 Rotate Skau Point to a matchup without entry art and back. Check that the
-matchup without art uses the round's generic pick. Repeat with an empty
-generic list and check Reforger's default image on join and match start.
+matchup without art uses the round's server join image. Repeat with an empty
+join list and check Reforger's default image on join and match start.
 Include a player who finished spectating.
-Set two **Warmup Return Images**. Check that all clients show the same image
-behind the scoreboard by the end of the authored interval. Repeat with an empty pool for black.
+Set two **Post Match Images** distinct from the join images. Check that all
+clients show the same post-match image behind the scoreboard by the end of
+the authored interval. Repeat with an empty list for black.
 Use a results interval shorter than the podium entrance. Populated rows must
 remain readable through cleanup and fade with the return image at reveal.
 In Workbench, skipping warmup uses a black loading screen.

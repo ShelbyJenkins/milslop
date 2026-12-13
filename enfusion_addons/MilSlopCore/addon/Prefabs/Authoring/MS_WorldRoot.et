@@ -2,11 +2,11 @@
 // specialize the entity type and set world attributes.
 MS_WorldRootEntity {
  m_bBaseWorldOnly 0
- m_aWarmupReturnImages {
-  "{F0FB36778B4E4B3E}UI/Textures/LoadingScreens/MS_EveronHerald_UI.edds"
- }
- m_aGenericLoadingScreenImages {
+ m_aServerJoinImages {
   "{0CB3A614092E324D}UI/Textures/LoadingScreens/MS_MatchEntry_UI.edds"
+ }
+ m_aPostMatchImages {
+  "{F0FB36778B4E4B3E}UI/Textures/LoadingScreens/MS_EveronHerald_UI.edds"
  }
  components {
   Hierarchy "{DD8B34F01D104629}" {

@@ -263,8 +263,8 @@ class MS_StartupValidator
 		if (manager)
 			ValidateFixedDate(context, manager, "world default", compiled.m_Policy.m_DefaultEnvironment);
 		map<ResourceName, string> missing = new map<ResourceName, string>();
-		CollectLoadingImages(missing, "Generic Loading Screen Images", compiled.m_Root.GetGenericLoadingScreenImages());
-		CollectLoadingImages(missing, "Warmup Return Images", compiled.m_Root.GetWarmupReturnImages());
+		CollectLoadingImages(missing, "Server Join Images", compiled.m_Root.GetServerJoinImages());
+		CollectLoadingImages(missing, "Post Match Images", compiled.m_Root.GetPostMatchImages());
 		foreach (MS_ScenarioOrderedPlaylistEntry ordered : compiled.m_aOrderedEntries)
 		{
 			string owner = "entry " + ordered.m_Entry.m_sEntryId;

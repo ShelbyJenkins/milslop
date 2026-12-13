@@ -1,12 +1,15 @@
 # Match loading screens
 
-Everon's mission header shows the airfield before the world loads.
-On the `MilSlop` world root, add `.edds` textures under **Mil Slop / Transitions / Generic Loading Screen Images**.
-The server picks one per round for joins and matchups without a **Loading Screen Image**.
-An empty list uses Reforger's default mission image. Matchup artwork applies only at match start.
+Everon's mission header shows the airfield until the client receives the round's image.
+The `MilSlop` world root has two `.edds` lists under **Mil Slop / Transitions**.
 
-**Mil Slop / Warm-up / Warmup Return Images** supplies the background behind
-the scoreboard. The server picks one per completed round. An empty list shows black.
+- From **Server Join Images**, the server picks one image per round for joining
+  players. An empty list uses Reforger's default image.
+- From **Post Match Images**, the server picks one scoreboard background per
+  completed round. An empty list shows black.
+
+At match start the matchup's **Loading Screen Image** takes priority.
+Leave it blank to reuse the round's server join image.
 
 Under **Transitions**, **Loading Screen Fade Seconds** controls both fades
 (default 0.75, zero for cuts). The image reaches full opacity at the end of

@@ -59,13 +59,13 @@ class MS_WorldRootEntity : GenericEntity
 	protected int m_iWarmupSeconds;
 	int GetWarmupSeconds() { return m_iWarmupSeconds; }
 
-	[Attribute("", UIWidgets.ResourceNamePicker, "The server chooses one image per completed match to show behind the scoreboard on return to warm-up. An empty pool uses black.", "edds", category: "Mil Slop/Warm-up")]
-	protected ref array<ResourceName> m_aWarmupReturnImages;
-	array<ResourceName> GetWarmupReturnImages() { return m_aWarmupReturnImages; }
+	[Attribute("", UIWidgets.ResourceNamePicker, "The server picks one image per round for players joining the server. Matchups without a Loading Screen Image use the same pick at match start. Leave empty for Reforger's default image.", "edds", category: "Mil Slop/Transitions")]
+	protected ref array<ResourceName> m_aServerJoinImages;
+	array<ResourceName> GetServerJoinImages() { return m_aServerJoinImages; }
 
-	[Attribute("", UIWidgets.ResourceNamePicker, "One random image per round for joins and matchups without artwork. Leave empty for Reforger's default loading image.", "edds", category: "Mil Slop/Transitions")]
-	protected ref array<ResourceName> m_aGenericLoadingScreenImages;
-	array<ResourceName> GetGenericLoadingScreenImages() { return m_aGenericLoadingScreenImages; }
+	[Attribute("", UIWidgets.ResourceNamePicker, "The server picks one image per completed match to show behind the scoreboard on return to warm-up. Leave empty for black.", "edds", category: "Mil Slop/Transitions")]
+	protected ref array<ResourceName> m_aPostMatchImages;
+	array<ResourceName> GetPostMatchImages() { return m_aPostMatchImages; }
 
 	[Attribute("0.75", UIWidgets.EditBox, "Seconds to fade into and out of each loading screen. The screen is opaque at the phase deadline. Zero uses a cut.", "0 10 0.05", category: "Mil Slop/Transitions")]
 	protected float m_fLoadingScreenFadeSeconds;

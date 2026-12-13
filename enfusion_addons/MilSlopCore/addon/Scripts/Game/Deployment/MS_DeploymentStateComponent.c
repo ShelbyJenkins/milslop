@@ -14,11 +14,11 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 	[RplProp()] protected string m_sOverride;
 	[RplProp()] protected int m_iLoadingScreenSequence;
 	[RplProp()] protected ResourceName m_rMatchupLoadingScreenImage;
-	[RplProp()] protected ResourceName m_rGenericLoadingScreenImage;
+	[RplProp()] protected ResourceName m_rServerJoinImage;
 	[RplProp()] protected float m_fLoadingScreenFadeSeconds;
 	[RplProp()] protected float m_fLoadingScreenMinimumSeconds;
 	[RplProp()] protected int m_iCompletedSequence = -1;
-	[RplProp()] protected ResourceName m_rWarmupReturnImage;
+	[RplProp()] protected ResourceName m_rPostMatchImage;
 	protected int m_iRespawnDelay;
 	protected int m_iRespawnBatchWindow;
 	[RplProp()] protected string m_sFailure;
@@ -51,10 +51,10 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 		if (phase == MS_EMatchPhase.MS_MATCH_PHASE_COMPLETE && sequence != m_iCompletedSequence)
 		{
 			m_iCompletedSequence = sequence;
-			m_rWarmupReturnImage = "";
+			m_rPostMatchImage = "";
 			array<MS_WorldRootEntity> roots = {};
 			if (MS_WorldRootEntity.CollectRegisteredRoots(GetOwner().GetWorld(), roots) == 1)
-				m_rWarmupReturnImage = PickImage(roots[0].GetWarmupReturnImages());
+				m_rPostMatchImage = PickImage(roots[0].GetPostMatchImages());
 		}
 		m_iSequence = sequence;
 		m_iPhase = phase;
@@ -231,7 +231,7 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 	{
 		m_iLoadingScreenSequence = sequence;
 		m_rMatchupLoadingScreenImage = matchupImage;
-		m_rGenericLoadingScreenImage = PickImage(root.GetGenericLoadingScreenImages());
+		m_rServerJoinImage = PickImage(root.GetServerJoinImages());
 		m_fLoadingScreenFadeSeconds = root.GetLoadingScreenFadeSeconds();
 		m_fLoadingScreenMinimumSeconds = root.GetLoadingScreenMinimumSeconds();
 		Replication.BumpMe();
@@ -240,17 +240,19 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 	float GetLoadingScreenFadeSeconds() { return m_fLoadingScreenFadeSeconds; }
 	float GetLoadingScreenMinimumSeconds() { return m_fLoadingScreenMinimumSeconds; }
 
-	ResourceName GetLoadingScreenImage(int sequence, bool matchArt)
+	ResourceName GetServerJoinImage() { return m_rServerJoinImage; }
+
+	ResourceName GetMatchStartImage(int sequence)
 	{
 		if (m_iLoadingScreenSequence != sequence) return "";
-		if (matchArt && !m_rMatchupLoadingScreenImage.IsEmpty()) return m_rMatchupLoadingScreenImage;
-		return m_rGenericLoadingScreenImage;
+		if (!m_rMatchupLoadingScreenImage.IsEmpty()) return m_rMatchupLoadingScreenImage;
+		return m_rServerJoinImage;
 	}
 
-	ResourceName GetWarmupReturnImage(int sequence)
+	ResourceName GetPostMatchImage(int sequence)
 	{
 		if (sequence != m_iCompletedSequence) return "";
-		return m_rWarmupReturnImage;
+		return m_rPostMatchImage;
 	}
 
 	MS_BotSpawnProviderComponent GetBotProvider() { return m_Bots; }

@@ -33,8 +33,8 @@ seats are listed in faction order. Every team uses the default Bot Ratio of 0.5.
 - **Entry splash.** Both Vanilla matchups share the [Vanilla image](../addon/UI/Textures/LoadingScreens/MS_Vanilla_UI.png).
   Skau Point, Islanded in a Stream of Stars, Sine Qua Non, Duck Down, 32 Miles an Hour,
   Mount-2-Mount, The Fast and the Tyrannous and Favorite Movie each use their own image.
-  Other matchups use **Generic Loading Screen Images** on the world root,
-  currently the [airfield painting](../../MilSlopCore/addon/UI/Textures/LoadingScreens/MS_MatchEntry_UI.png).
+  Other matchups use the round's pick from **Server Join Images** on the world root,
+  currently just the [airfield painting](../../MilSlopCore/addon/UI/Textures/LoadingScreens/MS_MatchEntry_UI.png).
   [Loading screen rules](../../MilSlopCore/docs/AggressiveLoitering/systems/ui/lifecycle-splash/README.md)
 - **Loading location.** Coordinates means the card has no authored name line.
   Coordinates and date/time still appear.
