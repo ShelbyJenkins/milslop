@@ -537,6 +537,9 @@ class MS_MatchupTeamEntity : GenericEntity
 	[Attribute("1", UIWidgets.ComboBox, "Authored zones spawns this team only in its enabled spawn-zone descendants, which it then requires; random-in-arena spawns it anywhere in the arena and forbids spawn zones. Mismatched authoring fails compilation.", "", ParamEnumArray.FromEnum(MS_ETeamSpawnMode), category: "Mil Slop/Team")]
 	protected MS_ETeamSpawnMode m_eSpawnMode;
 
+	[Attribute("0", UIWidgets.CheckBox, "In Aggressive Loitering, keep this team's bots at their spawns and skip the Bot Convene order.", category: "Mil Slop/Team")]
+	protected bool m_bHoldBotsAtSpawn;
+
 	[Attribute("0", UIWidgets.ComboBox, "What to do when every spawn zone is temporarily full. Waiting is the safe default.", "", ParamEnumArray.FromEnum(VDEP_ETeamSpawnCapacityBehavior), category: "Mil Slop/Team")]
 	protected VDEP_ETeamSpawnCapacityBehavior m_eCapacityBehavior;
 
@@ -564,6 +567,7 @@ class MS_MatchupTeamEntity : GenericEntity
 	int GetWarmupAreaTeamGeoId() { return m_iWarmupAreaTeamGeoId; }
 	float GetPlayerRatio() { return m_fPlayerRatio; }
 	MS_ETeamSpawnMode GetSpawnMode() { return m_eSpawnMode; }
+	bool HoldBotsAtSpawn() { return m_bHoldBotsAtSpawn; }
 	VDEP_ETeamSpawnCapacityBehavior GetCapacityBehavior()
 	{
 		return m_eCapacityBehavior;
@@ -672,6 +676,7 @@ class MS_CompiledMatchupTeamAuthoring
 	int m_iWarmupAreaTeamGeoId;
 	float m_fPlayerRatio;
 	bool m_bRandomSpawnInArena;
+	bool m_bHoldBotsAtSpawn;
 	bool m_bHasBotRespawnZone;
 	int m_eSpawnCapacityBehavior;
 	float m_fRandomSpawnMinimumForest;
@@ -1041,6 +1046,7 @@ class MS_MatchupCompiler
 					MS_MatchupTeamEntity teamEntity = MS_MatchupTeamEntity.Cast(nodes[contractTeam.m_iTeamNodeIndex].m_Entity);
 					if (teamEntity)
 					{
+						teamAuthoring.m_bHoldBotsAtSpawn = teamEntity.HoldBotsAtSpawn();
 						teamAuthoring.m_rMenCharacterPrefab = teamEntity.GetMenCharacterPrefab();
 						teamAuthoring.m_rWomenCharacterPrefab = teamEntity.GetWomenCharacterPrefab();
 					}
