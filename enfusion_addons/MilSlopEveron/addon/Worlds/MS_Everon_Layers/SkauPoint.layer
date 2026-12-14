@@ -2,7 +2,7 @@ MS_ArenaEntityClosed SkauPoint {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{32958468BAD04DCC}Prefabs/Generated/MilSlopEveron/Arenas/SkauPoint/SkauPoint_Content.36D00922B02A6122.et"
+   m_rSnapshot "{2320C80BFEFC848C}Prefabs/Generated/MilSlopEveron/Arenas/SkauPoint/SkauPoint_Content.8D26DD7B0B01F57B.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/SkauPoint"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {

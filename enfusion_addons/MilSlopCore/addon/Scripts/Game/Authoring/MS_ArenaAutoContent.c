@@ -9,7 +9,7 @@ class MS_ArenaContentSnapshot
 	// How far a copy may stand from a saved position and still be found there.
 	static const float COPY_TOLERANCE = 0.02;
 
-	static MS_ArenaContentSnapshot Load(ResourceName name)
+	protected static Resource Open(ResourceName name)
 	{
 		Resource resource = Resource.Load(name);
 		if (!resource || !resource.IsValid() || resource.GetResource().GetResourceName() != name)
@@ -17,6 +17,24 @@ class MS_ArenaContentSnapshot
 		IEntitySource source = resource.GetResource().ToEntitySource();
 		if (!source || source.GetClassName() != "MS_ArenaContentSnapshotEntity")
 			return null;
+		return resource;
+	}
+
+	static string LoadCurtainGeometry(ResourceName name)
+	{
+		Resource resource = Open(name);
+		array<string> data;
+		if (!resource || !resource.GetResource().ToEntitySource().Get("m_aCurtainGeometry", data)
+			|| !data || data.Count() != 2 || data[0] != data[1].Hash().ToString())
+			return "";
+		return data[1];
+	}
+
+	static MS_ArenaContentSnapshot Load(ResourceName name)
+	{
+		Resource resource = Open(name);
+		if (!resource) return null;
+		IEntitySource source = resource.GetResource().ToEntitySource();
 		MS_ArenaContentSnapshot snapshot = new MS_ArenaContentSnapshot();
 		if (!source.Get("m_aKeys", snapshot.m_aKeys) || !source.Get("m_aPrefabs", snapshot.m_aPrefabs))
 			return null;
@@ -207,6 +225,8 @@ class MS_ArenaContentSnapshotEntity : GenericEntity
 	ref array<ResourceName> m_aPrefabs;
 	[Attribute()]
 	ref array<string> m_aPositions;
+	[Attribute()]
+	ref array<string> m_aCurtainGeometry;
 }
 
 [ComponentEditorProps(category: "GameScripted/Mil Slop/Authoring", description: "Rebuild authored arena and warm-up props, including scenery. Only the selected area's content is built; warm-up content is removed before combat construction.")]

@@ -57,7 +57,10 @@ class RV_CurtainBuildJob
 {
 	ref RV_BoundaryCurtainGeneration Generation;
 	BaseWorld SpawnWorld;
-	// Pass-through wall indices, then the later stages, in build order.
+	RV_ZoneConfigurationComponent Configuration;
+	ref RV_ShadowCasterPlan Shadow;
+	int NextShadowSpan;
+	// Validation, pass-through wall indices, then the later stages, in build order.
 	ref array<int> Steps = {};
 	int NextStep;
 	bool Staged;

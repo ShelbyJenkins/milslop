@@ -113,6 +113,21 @@ class MS_ArenaContentBaker
 		if (!ResolvePrefabs(manager, orderedFiles, prefabs, reason))
 			return false;
 		string content = "arena-receipt-v1\n";
+		array<string> geometry = {};
+		MS_ArenaEntityClosed zone = MS_ArenaEntityClosed.Cast(api.SourceToEntity(arena));
+		if (zone)
+		{
+			RV_ZoneConfigurationComponent configuration = RV_ZoneConfigurationComponent.Cast(zone.FindComponent(RV_ZoneConfigurationComponent));
+			string data;
+			if (!configuration || !RV_CurtainLayoutResolver.BakeGeometry(configuration, data, reason))
+			{
+				reason = "could not bake curtain geometry for " + arena.GetName() + ": " + reason;
+				return false;
+			}
+			geometry.Insert(data.Hash().ToString());
+			geometry.Insert(data);
+			content += "curtain:" + data;
+		}
 		foreach (int i, string key : keys)
 		{
 			string prefab = prefabs[i];
@@ -143,6 +158,7 @@ class MS_ArenaContentBaker
 		bool valid = receipt && MS_ArenaPrefabSynchronizer.WriteStrings(api, receipt, null, "m_aKeys", keys)
 			&& MS_ArenaPrefabSynchronizer.WriteResources(api, receipt, null, "m_aPrefabs", prefabs)
 			&& (positions.IsEmpty() || MS_ArenaPrefabSynchronizer.WriteStrings(api, receipt, null, "m_aPositions", positions))
+			&& (geometry.IsEmpty() || MS_ArenaPrefabSynchronizer.WriteStrings(api, receipt, null, "m_aCurtainGeometry", geometry))
 			&& api.CreateEntityTemplate(receipt, receiptFile);
 		if (receipt && !api.DeleteEntity(receipt))
 			valid = false;
@@ -199,7 +215,8 @@ class MS_ArenaContentBaker
 		array<ResourceName> prefabs = {};
 		if (!ResolvePrefabs(manager, files, prefabs, reason))
 			return false;
-		if (!SameReceipt(snapshot, keys, prefabs, positions))
+		if (!SameReceipt(snapshot, keys, prefabs, positions)
+			|| (MS_ArenaEntityClosed.Cast(api.SourceToEntity(arena)) && MS_ArenaContentSnapshot.LoadCurtainGeometry(identity).IsEmpty()))
 		{
 			reason = "new snapshot receipt does not match the captured content; previous snapshot retained: " + identity;
 			return false;

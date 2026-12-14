@@ -501,21 +501,22 @@ pairedPoints=<n> paired=<0|1> resolveMs=<n>` and wall-relative smoke logs
 `resolveMs` on its `wall_layout_resolved` line; read those first when a rebuild
 coincides with a frame stall. The curtain, its smoke and the ground line share
 one resolve per provider revision, so whichever runs first reports its cost.
-A server keeps the runtime layout that Mil Slop startup validation resolves for
-each closed zone and matchup, so an activation with the same outline and
-settings reuses it; clients, straight walls and a moved veil still resolve.
+A server keeps the layout resolved at Mil Slop startup for each closed zone
+and matchup. Clients can reuse wall paths and paired loops from the arena
+snapshot when the outline and wall settings match. The roof shadow plan also
+checks its own edge offsets. Heights use live terrain. Missing or mismatched
+geometry takes the normal runtime path.
 Only the roof and the environment probes use the paired loops, and only a host
 that draws builds them, so a dedicated server, or a zone with neither, skips
 pairing at runtime and logs `paired=0`. Startup validates required pairings
 on dedicated servers too. The
 geometry suite times a 300-vertex resolve
 (`RV_TEST event=dense_curtain_layout elapsedMs=<n>`) and fails above one
-second. Rebuilds are
-transactional: a complete candidate generation is staged beside the active
-one and required collision must succeed before commit. On a host that draws,
-a closed zone's first build, which replaces nothing on screen, spawns one wall,
-the roof or the shadow caster per frame and commits after the last; every other
-build completes in one frame. A transient failure
+second. A replacement must finish building and pass required collision checks
+before it replaces the active curtain. On a host that draws, the first build
+of a closed zone runs validation, each wall and the roof on separate frames.
+Roof shadow tiles yield between spans after 8 ms of work per frame. Other
+builds still complete in one frame. A transient failure
 while retrying the same provider revision may retain that revision's active
 generation. Transient generation failures retry with bounded exponential
 backoff; invalid topology or collision configuration stops immediately. Success,
