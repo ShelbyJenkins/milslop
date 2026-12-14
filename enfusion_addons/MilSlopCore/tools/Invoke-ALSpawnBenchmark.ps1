@@ -223,6 +223,7 @@ foreach ($key in @($layers.Keys)) {
     $classes = [regex]::Matches($layer, '(?m)^[ \t]*(?:\$grp[ \t]+)?((?:AL_|MS_)\w*MatchupEntity)\b') |
         ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
     foreach ($class in $classes) {
+        if ($FullPopulation) { $layer = Set-InstanceProperties $layer $class @{ m_iBotSharePercent = 100 } }
         if ($FullPopulation -and $class -like '*Race*MatchupEntity') {
             $layer = Set-InstanceProperties $layer $class @{ m_eActivation = 'DISABLED' }
         } elseif ($overrideMatchupTimeLimits) {
@@ -230,9 +231,6 @@ foreach ($key in @($layers.Keys)) {
             if ($class -eq 'MS_SurvivorMatchupEntity') { $properties.m_bFinishWithWall = 0 }
             $layer = Set-InstanceProperties $layer $class $properties
         }
-    }
-    if ($FullPopulation) {
-        $layer = Set-InstanceProperties $layer 'MS_MatchupTeamEntity' @{ m_fBotRatio = 1 }
     }
     $layers[$key] = $layer
 }

@@ -13,19 +13,11 @@ class MS_ArenaDefinition : JsonApiStruct
 	[Attribute("", UIWidgets.EditBox, "Player-facing arena name.", category: "Mil Slop/Arena")]
 	string m_sDisplayName;
 
-	[Attribute("1", UIWidgets.EditBox, "Minimum supported participant count.", "0 256 1", category: "Mil Slop/Arena")]
-	int m_iMinimumPlayers;
-
-	[Attribute("128", UIWidgets.EditBox, "Maximum supported participant count.", "1 256 1", category: "Mil Slop/Arena")]
-	int m_iMaximumPlayers;
-
 	void MS_ArenaDefinition()
 	{
 		RegV("m_sArenaId");
 		RegV("m_sWorldId");
 		RegV("m_sDisplayName");
-		RegV("m_iMinimumPlayers");
-		RegV("m_iMaximumPlayers");
 	}
 
 	bool IsValid(out string rejectionReason)
@@ -37,19 +29,7 @@ class MS_ArenaDefinition : JsonApiStruct
 			return false;
 		}
 
-		if (m_iMinimumPlayers < 0 || m_iMaximumPlayers < m_iMinimumPlayers)
-		{
-			rejectionReason = "arena player range is invalid";
-			return false;
-		}
-
 		return true;
-	}
-
-	bool SupportsPlayerCount(int playerCount)
-	{
-		return playerCount >= m_iMinimumPlayers
-			&& playerCount <= m_iMaximumPlayers;
 	}
 }
 
@@ -100,6 +80,8 @@ class MS_ArenaBinding
 [BaseContainerProps()]
 class MS_PlaylistEntry : JsonApiStruct
 {
+	MS_MatchupEntity m_Source;
+	int m_iTimeLimitSeconds;
 	ResourceName m_rStartMessageLayout;
 	string m_sLoadingScreenLocation;
 
@@ -117,14 +99,11 @@ class MS_PlaylistEntry : JsonApiStruct
 	string m_sModeId;
 	string m_sRulesetId;
 
-	[Attribute("0", UIWidgets.EditBox, "Optional entry-level minimum players; zero uses mode and arena limits.", "0 256 1", category: "Mil Slop/Playlist")]
+	[Attribute("0", UIWidgets.EditBox, "Minimum connected humans at selection.", "0 128 1", category: "Mil Slop/Playlist")]
 	int m_iMinimumPlayers;
 
-	[Attribute("0", UIWidgets.EditBox, "Optional entry-level maximum players; zero uses mode and arena limits.", "0 256 1", category: "Mil Slop/Playlist")]
+	[Attribute("0", UIWidgets.EditBox, "Player capacity inherited from the world.", "0 128 1", category: "Mil Slop/Playlist")]
 	int m_iMaximumPlayers;
-
-	[Attribute("0", UIWidgets.EditBox, "Number of completed selections before this entry is preferred again.", "0 100 1", category: "Mil Slop/Playlist")]
-	int m_iCooldownMatches;
 
 	// Turns per shuffled cycle.
 	float m_fWeight = 1;
@@ -145,7 +124,6 @@ class MS_PlaylistEntry : JsonApiStruct
 		RegV("m_sRulesetId");
 		RegV("m_iMinimumPlayers");
 		RegV("m_iMaximumPlayers");
-		RegV("m_iCooldownMatches");
 		RegV("m_fWeight");
 		RegV("m_Environment");
 	}
@@ -177,12 +155,6 @@ class MS_PlaylistEntry : JsonApiStruct
 			return false;
 		}
 
-		if (m_iCooldownMatches < 0)
-		{
-			rejectionReason = "playlist cooldown is negative";
-			return false;
-		}
-
 		if (!IsWeightValid(m_fWeight))
 		{
 			rejectionReason = "playlist weight is outside 0.01 to 100";
@@ -197,9 +169,6 @@ class MS_PlaylistEntry : JsonApiStruct
 
 	bool SupportsPlayerCount(int playerCount)
 	{
-		if (m_iMinimumPlayers > 0 && playerCount < m_iMinimumPlayers)
-			return false;
-
-		return m_iMaximumPlayers <= 0 || playerCount <= m_iMaximumPlayers;
+		return playerCount >= m_iMinimumPlayers && (m_iMaximumPlayers == 0 || playerCount <= m_iMaximumPlayers);
 	}
 }

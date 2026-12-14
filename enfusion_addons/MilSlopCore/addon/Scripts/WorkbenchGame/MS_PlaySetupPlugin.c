@@ -1,35 +1,139 @@
 #ifdef WORKBENCH
-[WorkbenchPluginAttribute(name: "Mil Slop Play Settings", description: "Saved preferences for Mil Slop match and preview launches.", wbModules: {"WorldEditor"}, category: "Mil Slop/Play")]
-class MS_PlaySettingsPlugin : WorldEditorPlugin
+class MS_PlaySettingsDialog : WorkbenchDialog_OKCancel
 {
-	[Attribute("0", UIWidgets.CheckBox, "Run the selected matchup's authored warm-up before playing it.")]
+	[Attribute("0", UIWidgets.CheckBox, "Run warm-up before Play Matchup. A duration override also runs warm-up.")]
 	bool m_bIncludeWarmup;
+
+	[Attribute("0", UIWidgets.CheckBox, "Use the test duration for every Play Matchup launch.")]
+	bool m_bOverrideWarmupSeconds;
+
+	[Attribute("90", UIWidgets.Slider, "Warm-up countdown in seconds. Zero skips the countdown.", "0 300 1")]
+	int m_iWarmupSeconds;
 
 	[Attribute("1", UIWidgets.CheckBox, "Open Game Master for Base World Only, Preview Arena and Preview Matchup.")]
 	bool m_bStartInGameMaster = true;
 
+	[Attribute("0", UIWidgets.CheckBox, "Use the test capacity for every Play Matchup launch.")]
+	bool m_bOverrideMaximumPlayers;
+
+	[Attribute("30", UIWidgets.Slider, "Total seats across all teams. Each team needs at least one.", "1 128 1")]
+	int m_iMaximumPlayers;
+}
+
+class MS_PlayMatchupSettingsDialog : MS_PlaySettingsDialog
+{
+	[Attribute("0", UIWidgets.CheckBox, "Replace the bot share for this matchup only.")]
+	bool m_bOverrideBotShare;
+
+	[Attribute("50", UIWidgets.Slider, "Percentage of each team's seats to fill. Humans replace bots. Zero disables bots.", "0 100 1")]
+	int m_iBotSharePercent = 50;
+}
+
+[BaseContainerProps()]
+class MS_PlayBotShare
+{
+	[Attribute()] string m_sKey;
+	[Attribute()] int m_iPercent;
+}
+
+[WorkbenchPluginAttribute(name: "Mil Slop Play Settings", description: "Saved preferences for Mil Slop match and preview launches.", wbModules: {"WorldEditor"}, category: "Mil Slop/Play")]
+class MS_PlaySettingsPlugin : WorldEditorPlugin
+{
+	[Attribute("0")] bool m_bIncludeWarmup;
+	[Attribute("0")] bool m_bOverrideWarmupSeconds;
+	[Attribute("90")] int m_iWarmupSeconds = 90;
+	[Attribute("1")] bool m_bStartInGameMaster = true;
+	[Attribute("0")] bool m_bOverrideMaximumPlayers;
+	[Attribute("30")] int m_iMaximumPlayers = 30;
+	[Attribute()] protected ref array<ref MS_PlayBotShare> m_aBotShares = {};
+
+	protected MS_PlayBotShare FindShare(string key)
+	{
+		foreach (MS_PlayBotShare share : m_aBotShares)
+			if (share.m_sKey == key) return share;
+		return null;
+	}
+
+	protected string MatchupKey(WorldEditorAPI api, MS_MatchupEntity matchup)
+	{
+		string world;
+		api.GetWorldPath(world);
+		return world + ":" + matchup.ResolveEffectiveMatchupId();
+	}
+
+	int BotShare(WorldEditorAPI api, MS_MatchupEntity matchup)
+	{
+		MS_PlayBotShare share = FindShare(MatchupKey(api, matchup));
+		if (share) return share.m_iPercent;
+		return -1;
+	}
+
 	override void Run() { Configure(); }
 	override void Configure()
 	{
-		bool warmup = m_bIncludeWarmup;
-		bool gameMaster = m_bStartInGameMaster;
-		if (!Workbench.ScriptDialog("Mil Slop Play Settings", "Launch actions use these preferences without changing the world.", this))
-		{
-			m_bIncludeWarmup = warmup;
-			m_bStartInGameMaster = gameMaster;
-		}
-	}
+		WorldEditor editor = Workbench.GetModule(WorldEditor);
+		WorldEditorAPI api = editor.GetApi();
+		IEntitySource selected = MS_PlaySetup.Selection(api, MS_MatchupEntity);
+		MS_MatchupEntity matchup;
+		if (selected) matchup = MS_MatchupEntity.Cast(api.SourceToEntity(selected));
 
-	[ButtonAttribute("OK", true)]
-	bool Accept() { return true; }
-	[ButtonAttribute("Cancel")]
-	bool Cancel() { return false; }
+		MS_PlaySettingsDialog options;
+		MS_PlayMatchupSettingsDialog local;
+		string prompt = "Select a matchup or one of its children to edit its bot share.";
+		MS_PlayBotShare share;
+		if (matchup)
+		{
+			prompt = "Bot share applies only to " + matchup.ResolveEffectiveMatchupId() + ".";
+			share = FindShare(MatchupKey(api, matchup));
+			local = new MS_PlayMatchupSettingsDialog();
+			local.m_bOverrideBotShare = share != null;
+			if (share) local.m_iBotSharePercent = share.m_iPercent;
+			options = local;
+		}
+		else options = new MS_PlaySettingsDialog();
+		options.m_bIncludeWarmup = m_bIncludeWarmup;
+		options.m_bOverrideWarmupSeconds = m_bOverrideWarmupSeconds;
+		options.m_iWarmupSeconds = m_iWarmupSeconds;
+		options.m_bStartInGameMaster = m_bStartInGameMaster;
+		options.m_bOverrideMaximumPlayers = m_bOverrideMaximumPlayers;
+		options.m_iMaximumPlayers = m_iMaximumPlayers;
+		if (Workbench.ScriptDialog("Mil Slop Play Settings", prompt, options) != 1) return;
+
+		m_bIncludeWarmup = options.m_bIncludeWarmup;
+		m_bOverrideWarmupSeconds = options.m_bOverrideWarmupSeconds;
+		m_iWarmupSeconds = options.m_iWarmupSeconds;
+		m_bStartInGameMaster = options.m_bStartInGameMaster;
+		m_bOverrideMaximumPlayers = options.m_bOverrideMaximumPlayers;
+		m_iMaximumPlayers = options.m_iMaximumPlayers;
+		if (!local) return;
+		if (!local.m_bOverrideBotShare)
+		{
+			if (share) m_aBotShares.RemoveItem(share);
+			return;
+		}
+		if (!share)
+		{
+			share = new MS_PlayBotShare();
+			share.m_sKey = MatchupKey(api, matchup);
+			m_aBotShares.Insert(share);
+		}
+		share.m_iPercent = local.m_iBotSharePercent;
+	}
 
 	override void OnGameModeEnded() { MS_WorkbenchPlayRequest.Clear(); }
 }
 
 class MS_PlaySetup
 {
+	static IEntitySource Selection(WorldEditorAPI api, typename selectedType)
+	{
+		if (!api || api.GetSelectedEntitiesCount() == 0) return null;
+		IEntitySource selected = api.GetSelectedEntity();
+		while (selected && !selected.GetClassName().ToType().IsInherited(selectedType))
+			selected = selected.GetParent();
+		return selected;
+	}
+
 	static void Launch(MS_EWorkbenchPlayAction action, typename selectedType)
 	{
 		WorldEditor editor = Workbench.GetModule(WorldEditor);
@@ -43,9 +147,7 @@ class MS_PlaySetup
 		IEntitySource selected;
 		if (action != MS_EWorkbenchPlayAction.BASE_WORLD_ONLY)
 		{
-			if (api.GetSelectedEntitiesCount() > 0) selected = api.GetSelectedEntity();
-			while (selected && !selected.GetClassName().ToType().IsInherited(selectedType))
-				selected = selected.GetParent();
+			selected = Selection(api, selectedType);
 			if (!selected)
 			{
 				Refuse("Select the arena or matchup to launch, or anything inside it.");
@@ -78,8 +180,18 @@ class MS_PlaySetup
 			}
 		}
 		MS_PlaySettingsPlugin settings = MS_PlaySettingsPlugin.Cast(editor.GetPlugin(MS_PlaySettingsPlugin));
+		int maximumPlayers;
+		int botShare = -1;
+		if (action == MS_EWorkbenchPlayAction.MATCHUP)
+		{
+			MS_MatchupEntity target = MS_MatchupEntity.Cast(api.SourceToEntity(selected));
+			if (!target) { Refuse("The selected matchup is unavailable."); return; }
+			if (settings.m_bOverrideMaximumPlayers) maximumPlayers = settings.m_iMaximumPlayers;
+			botShare = settings.BotShare(api, target);
+		}
 		MS_WorkbenchPlayRequest request = MS_WorkbenchPlayRequest.Arm(api, selected, action,
-			settings.m_bIncludeWarmup, settings.m_bStartInGameMaster);
+			settings.m_bIncludeWarmup || settings.m_bOverrideWarmupSeconds, settings.m_bStartInGameMaster, maximumPlayers, botShare);
+		if (settings.m_bOverrideWarmupSeconds) request.m_iWarmupSeconds = settings.m_iWarmupSeconds;
 		editor.SwitchToGameMode(false, true);
 		thread DiscardUnclaimed(request);
 	}

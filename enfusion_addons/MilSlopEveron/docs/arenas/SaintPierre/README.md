@@ -5,8 +5,7 @@ Deathmatch arena. The arena root sits at `9679.432 14.156 1553.849`, the
 base game's `Prefabs/World/Locations/Eden/St_Pierre.et` location marker. This
 identifies the town; the world instance supplies the authored combat boundary.
 
-The zone ID is `saintpierre`, the matchup ID is `saintpierre-ttdm`, and its
-rotation order is `3`. Activation is `Enabled` for normal rotation. The closed
+The zone ID is `saintpierre` and the matchup ID is `saintpierre-ttdm`. The closed
 arena has an authored polygon and positioned bot convene marker. It inherits
 the shared RainbowVeil settings. Timing,
 time of day, and weather inherit the world/mode defaults.

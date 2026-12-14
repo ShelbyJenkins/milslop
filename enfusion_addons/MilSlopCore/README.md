@@ -33,9 +33,8 @@ The runtime is data-driven and server-authoritative:
   generic results, failures, join-in-progress state, and the match environment
   policy. `MS_GameplayEnvironment` lets world bindings supply gameplay effects
   without making mode modules depend on a specific world.
-- `Runtime` implements validated lifecycle transitions, random playlist
-  selection without replacement, compatibility filtering, soft cooldowns, arena
-  activation/deactivation, a host coordinator, and the authority-only
+- `Runtime` implements validated lifecycle transitions, playlist selection,
+  arena activation and teardown, a host coordinator, and the authority-only
   game-mode component driven by world time. Its `MS_BaseGameRuntime.et` prefab
   supplies the reusable base-game managers for concrete world assemblies, and
   the runtime applies one optional world-wide garbage policy to Reforger's
@@ -49,18 +48,13 @@ The runtime is data-driven and server-authoritative:
   and race, and draws them below the shared clock in `MS_MatchHUD.layout`.
   Core replicates warm-up retirement receipts and waits for
   connected clients to acknowledge cleanup before combat construction.
-  Each cycle deals every matchup its **Weight** in turns: 2 plays twice per
-  cycle and 0.5 every other cycle. **Shuffle Playlist** on the world root
-  defaults to random draws among the turns left, with cooldowns; disable it to
-  follow Rotation Order, then Matchup ID, one turn each, without cooldown
-  reordering.
-- **Scenario Reload Policy** on the world root under **Mil Slop / Rotation**
-  defaults to **After each cycle**. **After N completed matches** instead uses
-  **Scenario Reload Matches** (default 10); **Disabled** turns automatic reloads
-  off. Reloads occur after result presentation and complete match retirement.
+  [Weighted rotation](docs/product/AUTHORING.md#activation-and-rotation)
+  avoids consecutive repeats when another matchup has an eligible turn.
+- **Matches Between Reloads** on the world root under **Mil Slop / Rotation**
+  defaults to 10 (range 1–10,000). Each match counts after results and cleanup.
+  Failed starts do not count.
   Connected players load the scenario again without restarting either process.
-  Session memory retains selection/cooldown history and match counters, so an
-  N-match reload continues the unfinished cycle. Failed starts do not count.
+  Reloads preserve the last matchup, remaining turns and match counters.
   The new host waits for connected clients to acknowledge their new worlds
   before retiring authored originals. Missing previous connections get three
   minutes to return; a connected client that is still loading keeps the host
@@ -85,7 +79,7 @@ The runtime is data-driven and server-authoritative:
   transition aid stays inert unless its CLI parameter is passed. See the shared
   [validation rule](../../../docs/development/validation.md).
   `tools/Run-MS_CoreTests.cmd` runs these fixtures on a local headless server
-  with an empty world, including reload policies, persistence and stop/resume.
+  with an empty world, including the reload interval, persistence and stop/resume.
   The optional `MS_DeploymentValidationComponent` exposes respawn and faction
   exercises as Workbench checkboxes on a test game mode. Respawn validation
   schedules its first human kill after 30 seconds; faction validation requires
@@ -254,20 +248,12 @@ does not inherit the shared base must supply its own single ready OPZO
 service. Player identity policy and mode-specific adapters remain assembly
 concerns.
 
-The host continues selecting at zero connected players for a matchup whose
-**Minimum Players** is zero; playlist-entry and arena player ranges govern
-every selection made with connected players.
+The host checks each matchup's **Minimum Players** only at selection.
+Zero allows bot-only play. Losing players does not end a selected match.
 
 Each Mil Slop world root owns the authoritative server maximum; each mode owns
 how its participating teams divide that capacity. Core rejects an invalid
-maximum without imposing equal team sizes or divisibility. Arenas and playlist
-entries may raise the minimum needed to select a match; they do not author a
-separate maximum.
-
-Cooldowns apply to playlist entry IDs. The host retains at least as many
-selections as the longest effective entry cooldown, even when its configured
-history limit is smaller. The existing fallback when every compatible entry
-is cooling down still applies. Entries sharing an arena have separate cooldowns.
+maximum without imposing equal team sizes or divisibility.
 
 Core validates warm-up polygons, their fallback samples, and team geo markers
 during compilation. See [warm-up authoring](docs/WARM_UP_AREAS.md).

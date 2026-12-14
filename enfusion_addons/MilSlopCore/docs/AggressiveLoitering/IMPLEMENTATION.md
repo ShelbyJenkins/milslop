@@ -52,7 +52,7 @@ and override precedence. Runtime configuration controls match timings and bot
 service policy. Team participation, ratios, and bot targets belong to each
 authored matchup; they cannot be overridden by the profile JSON.
 
-The world assembly and Core host own arena selection, playlist order, result
+The world assembly and Core host own matchup selection, result
 duration, and native garbage lifetimes.
 
 ## Runtime code boundaries

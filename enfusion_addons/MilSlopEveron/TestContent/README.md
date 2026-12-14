@@ -72,8 +72,8 @@ This project depends on Mil Slop Everon, Shootin' Seats tests and the base game.
   is Everon plus the loaded-world scenario checks that
   `milslop/enfusion_addons/MilSlopEveron/tools/Assert-EveronRuntime.ps1` requires.
 
-`tools/Run-MS_MatchCheck.cmd` checks each enabled matchup once, in Rotation
-Order then Matchup ID, with clyde hosting and this PC connected. It waits for
+`tools/Run-MS_MatchCheck.cmd` checks each enabled matchup once in a shuffled
+cycle, with clyde hosting and this PC connected. It waits for
 the client before selecting the first match and stops at the first host failure.
 Edit `Prefabs/Testing/MS_BurnInSettings.et` in Workbench to tune its timings:
 a 10-second warm-up, long enough to stage the client; zero start, splash,
@@ -124,11 +124,8 @@ camera 25 m above the highest surface at each arena's centre, turning clockwise
 once every **Camera Turn Seconds** of `MS_BurnInSettings`. It faces north when
 `server_s` is a multiple of that time.
 
-`tools/Run-MS_ScenarioReload.cmd` runs two quick rotations and requires the world
-root's production policy to trigger at least one reload. Use
-**After N completed matches** and a small enough **Scenario Reload Matches** on
-the world root to exercise that policy instead. It uses the same authored
-matchups and `MS_BurnInSettings` timings as the match check.
+`tools/Run-MS_ScenarioReload.cmd` runs two quick rotations. The world root's
+**Matches Between Reloads** must trigger a reload before the final match.
 Each world must reach live play on both peers, the client must regain a character,
 and the next world must have no surviving sampled entities or stale ownership
 and authoring entries. `MS_SCENARIO_RELOAD` logs record production decisions and
@@ -137,7 +134,7 @@ These checks do not establish that every native subsystem or allocation resets.
 The ordinary runtime-error gate still applies to reload runs.
 
 `tools/Run-MS_ScenarioReloadRecovery.cmd` limits that run to SkauPoint and
-Saint-Pierre, twice each, with three bots. It changes only the temporary copy.
+Saint-Pierre, twice each, with three bots. The temporary world reloads after two matches.
 It ignores the first readiness report in each world, requires a retry within
 ten seconds, and verifies that an older epoch cannot acknowledge the new world.
 The test reports a recovery verdict for every loaded world.

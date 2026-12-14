@@ -231,7 +231,6 @@ class MS_HostSnapshot : JsonApiStruct
 	string m_sArenaId;
 	string m_sModeId;
 	string m_sRulesetId;
-	bool m_bCooldownRelaxed;
 	MS_EHostFailure m_eLastFailure;
 	string m_sLastFailureReason;
 	ref MS_MatchResult m_Result;
@@ -249,7 +248,6 @@ class MS_HostSnapshot : JsonApiStruct
 		RegV("m_sArenaId");
 		RegV("m_sModeId");
 		RegV("m_sRulesetId");
-		RegV("m_bCooldownRelaxed");
 		RegV("m_eLastFailure");
 		RegV("m_sLastFailureReason");
 		RegV("m_Result");
@@ -269,7 +267,6 @@ class MS_HostSnapshot : JsonApiStruct
 		copy.m_sArenaId = m_sArenaId;
 		copy.m_sModeId = m_sModeId;
 		copy.m_sRulesetId = m_sRulesetId;
-		copy.m_bCooldownRelaxed = m_bCooldownRelaxed;
 		copy.m_eLastFailure = m_eLastFailure;
 		copy.m_sLastFailureReason = m_sLastFailureReason;
 		if (m_Result)

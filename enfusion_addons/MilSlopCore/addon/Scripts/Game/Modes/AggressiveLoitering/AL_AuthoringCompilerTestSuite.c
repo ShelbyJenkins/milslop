@@ -83,7 +83,6 @@ class AL_AuthoringCompilerTestSuite
 		TestUsedArenaValidation(state);
 		TestBotConveneMarkers(state);
 		TestMatchupIdentity(state);
-		TestRotationOrderTiesAllowed(state);
 		TestWarmupInputContract(state);
 		TestMatchupWarmupAreaSelection(state);
 		TestTeamContract(state);
@@ -575,7 +574,7 @@ class AL_AuthoringCompilerTestSuite
 
 		// Two matchups in one arena each converge on their own marker.
 		nodes = MakeValidGraph();
-		int secondMatchup = AppendMatchup(nodes, ALPHA, 5);
+		int secondMatchup = AppendMatchup(nodes, ALPHA);
 		nodes[secondMatchup].m_sMatchupId = "alpha-second";
 		int secondMarker = secondMatchup + 1;
 		nodes.Insert(MakeTeam(secondMatchup, "US", 0.5, 1));
@@ -661,7 +660,7 @@ class AL_AuthoringCompilerTestSuite
 		// One arena running one ruleset twice needs an explicit id on one of
 		// them; otherwise both derive the same id.
 		nodes = MakeValidGraph();
-		int secondMatchup = AppendMatchup(nodes, ALPHA, 5);
+		int secondMatchup = AppendMatchup(nodes, ALPHA);
 		AppendTeam(nodes, secondMatchup, "US", 0.5, 1);
 		AppendTeam(nodes, secondMatchup, "USSR", 0.5, 2);
 		state.CheckFailure(
@@ -672,7 +671,7 @@ class AL_AuthoringCompilerTestSuite
 		);
 
 		nodes = MakeValidGraph();
-		secondMatchup = AppendMatchup(nodes, ALPHA, 5);
+		secondMatchup = AppendMatchup(nodes, ALPHA);
 		nodes[secondMatchup].m_sMatchupId = "alpha-tdm-2";
 		AppendTeam(nodes, secondMatchup, "US", 0.5, 1);
 		AppendTeam(nodes, secondMatchup, "USSR", 0.5, 2);
@@ -715,34 +714,6 @@ class AL_AuthoringCompilerTestSuite
 			MakeWarmupInputs(),
 			"matchup_id_invalid:" + longId,
 			"an explicit matchup id over 96 characters fails"
-		);
-	}
-
-	protected static void TestRotationOrderTiesAllowed(
-		AL_AuthoringCompilerTestState state)
-	{
-		array<ref MS_AuthoringContractNode> nodes = MakeValidGraph();
-		nodes[BRAVO_MATCHUP].m_iRotationOrder =
-			nodes[ALPHA_MATCHUP].m_iRotationOrder;
-		MS_CompiledAuthoringContract compiled;
-		string failureReason;
-		state.Check(
-			CompileGraph(nodes, compiled, failureReason)
-				&& compiled.m_aArenas.Count() == 2,
-			"matchups sharing a rotation order compile"
-		);
-
-		// Arena alpha is encountered first but deliberately rotates second.
-		nodes = MakeValidGraph();
-		nodes[ALPHA_MATCHUP].m_iRotationOrder = 20;
-		nodes[BRAVO_MATCHUP].m_iRotationOrder = 10;
-		state.Check(
-			CompileGraph(nodes, compiled, failureReason)
-				&& nodes[compiled.m_aArenas[0].m_aMatchupNodeIndices[0]]
-					.m_iRotationOrder == 20
-				&& nodes[compiled.m_aArenas[1].m_aMatchupNodeIndices[0]]
-					.m_iRotationOrder == 10,
-			"rotation order is explicit data independent of node order"
 		);
 	}
 
@@ -1382,7 +1353,7 @@ class AL_AuthoringCompilerTestSuite
 			ALPHA_MATCHUP
 		));
 		nodes.Insert(MakeNode(MS_EAuthoringContractNodeKind.GENERIC, ALPHA));
-		nodes.Insert(MakeMatchup(ALPHA_FOLDER, 0));
+		nodes.Insert(MakeMatchup(ALPHA_FOLDER));
 		nodes.Insert(MakeTeam(ALPHA_MATCHUP, "US", 0.5, 1));
 		nodes.Insert(MakeTeam(ALPHA_MATCHUP, "USSR", 0.5, 2));
 		nodes.Insert(MakeArena(WORLD, "bravo"));
@@ -1390,7 +1361,7 @@ class AL_AuthoringCompilerTestSuite
 			MS_EAuthoringContractNodeKind.BOT_CONVENE,
 			BRAVO_MATCHUP
 		));
-		nodes.Insert(MakeMatchup(BRAVO, 1));
+		nodes.Insert(MakeMatchup(BRAVO));
 		nodes.Insert(MakeTeam(BRAVO_MATCHUP, "US", 0.5, 1));
 		nodes.Insert(MakeTeam(BRAVO_MATCHUP, "USSR", 0.5, 2));
 		return nodes;
@@ -1465,15 +1436,13 @@ class AL_AuthoringCompilerTestSuite
 
 	// A timed team deathmatch matchup with a blank id, staging in area 1.
 	protected static MS_AuthoringContractNode MakeMatchup(
-		int parentIndex,
-		int rotationOrder)
+		int parentIndex)
 	{
 		MS_AuthoringContractNode node = MakeNode(
 			MS_EAuthoringContractNodeKind.MATCHUP,
 			parentIndex
 		);
 		node.m_sRulesetId = "timed-team-deathmatch";
-		node.m_iRotationOrder = rotationOrder;
 		node.m_iWarmupAreaId = 1;
 		node.m_bRulesetRequiresBotConvene = true;
 		return node;
@@ -1481,11 +1450,10 @@ class AL_AuthoringCompilerTestSuite
 
 	protected static int AppendMatchup(
 		notnull array<ref MS_AuthoringContractNode> nodes,
-		int parentIndex,
-		int rotationOrder)
+		int parentIndex)
 	{
 		int index = nodes.Count();
-		nodes.Insert(MakeMatchup(parentIndex, rotationOrder));
+		nodes.Insert(MakeMatchup(parentIndex));
 		// Timed Team Deathmatch requires a marker beneath the matchup; it is
 		// always the node right after the matchup.
 		nodes.Insert(MakeNode(MS_EAuthoringContractNodeKind.BOT_CONVENE, index));
@@ -1498,7 +1466,7 @@ class AL_AuthoringCompilerTestSuite
 		notnull array<ref MS_AuthoringContractNode> nodes,
 		int parentIndex)
 	{
-		int index = AppendMatchup(nodes, parentIndex, 50);
+		int index = AppendMatchup(nodes, parentIndex);
 		nodes[index].m_sRulesetId = "duel";
 		nodes[index].m_bRulesetRequiresBotConvene = false;
 		return index;

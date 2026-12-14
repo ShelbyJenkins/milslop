@@ -38,34 +38,23 @@ modded class MS_ScenarioHostComponent
 			return false;
 		if (validate)
 		{
-			// Repeat the authored venue, or rotate between the two requested
-			// venues while preserving their production definitions.
-			MS_Playlist repeated = new MS_Playlist();
-			if (System.IsCLIParam("msValidateAutoArena"))
+			bool autoArena = System.IsCLIParam("msValidateAutoArena");
+			bool rotate = System.IsCLIParam("msArenaContentRotation");
+			MS_Playlist sample = new MS_Playlist();
+			foreach (MS_PlaylistEntry entry : playlist.GetEntries())
 			{
-				for (int i; i < playlist.Count(); i++)
-					if (playlist.Get(i).m_sArenaId == "skaupoint")
-						repeated.Add(playlist.Get(i));
-				if (repeated.Count() != 1)
-				{
-					rejectionReason = "auto content validation needs one Skau Point matchup";
-					return false;
-				}
-				if (System.IsCLIParam("msArenaContentRotation"))
-				{
-					for (int i; i < playlist.Count(); i++)
-						if (playlist.Get(i).m_sArenaId == "vanilla")
-							repeated.Add(playlist.Get(i));
-					if (repeated.Count() != 2)
-					{
-						rejectionReason = "rotation validation needs one Vanilla matchup";
-						return false;
-					}
-				}
+				if ((autoArena && entry.m_sArenaId == "skaupoint")
+					|| ((!autoArena || rotate) && entry.m_sEntryId == "vanilla-ttdm"))
+					sample.Add(entry);
 			}
-			else
-				repeated.Add(playlist.Get(0));
-			playlist = repeated;
+			int expected = 1;
+			if (rotate) expected = 2;
+			if (sample.Count() != expected)
+			{
+				rejectionReason = "arena content fixture has missing or duplicate matchups";
+				return false;
+			}
+			playlist = sample;
 		}
 		return true;
 	}

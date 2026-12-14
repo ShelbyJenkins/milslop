@@ -435,15 +435,16 @@ class MS_ScenarioHostComponent : MS_HostComponent
 		if (!m_ReloadState)
 			return true;
 		if (m_ReloadState.m_iEpoch < 2 || m_ReloadState.m_iMatchSequence < 1
-			|| m_ReloadState.m_iGeneration < 1 || m_ReloadState.m_iCompletedMatches < 1)
+			|| m_ReloadState.m_iGeneration < 1 || m_ReloadState.m_iCompletedMatches < 1
+			|| m_ReloadState.m_aEntryIds.Count() != m_ReloadState.m_aTurns.Count())
 		{
 			rejectionReason = "invalid saved scenario rotation";
 			return false;
 		}
 		m_Coordinator.RestoreRotation(m_ReloadState);
-		PrintFormat("MS_SCENARIO_RELOAD event=restored epoch=%1 sequence=%2 completed=%3 recent=%4 cycleTurns=%5 expectedPeers=%6",
+		PrintFormat("MS_SCENARIO_RELOAD event=restored epoch=%1 sequence=%2 completed=%3 lastEntry=%4 expectedPeers=%5",
 			m_iScenarioEpoch, m_ReloadState.m_iMatchSequence, m_ReloadState.m_iCompletedMatches,
-			m_ReloadState.m_aRecentEntries.Count(), m_ReloadState.m_aCycleTurns.Count(), m_ReloadState.m_aExpectedPeers.Count());
+			m_ReloadState.m_sLastEntryId, m_ReloadState.m_aExpectedPeers.Count());
 		return true;
 	}
 
@@ -563,7 +564,7 @@ class MS_ScenarioHostComponent : MS_HostComponent
 			Replication.BumpMe();
 			PrintFormat("MS_SCENARIO_RELOAD event=originals_retired epoch=%1 waitMs=%2", m_iScenarioEpoch, now.DiffMilliseconds(m_ReloadStartedAt), level: LogLevel.DEBUG);
 		}
-		if (!m_Coordinator || m_Coordinator.GetReloadReason().IsEmpty())
+		if (!m_Coordinator || !m_Coordinator.IsReloadDue())
 			return false;
 		if (GameStateTransitions.IsTransitionRequestedOrInProgress())
 			return true;
@@ -589,8 +590,8 @@ class MS_ScenarioHostComponent : MS_HostComponent
 		}
 		state.Pack();
 		GameSessionStorage.s_Data.Set(RELOAD_STATE_KEY, state.AsString());
-		PrintFormat("MS_SCENARIO_RELOAD event=request epoch=%1 policy=%2 sequence=%3 completed=%4 players=%5",
-			m_iScenarioEpoch, m_Coordinator.GetReloadReason(), state.m_iMatchSequence, state.m_iCompletedMatches, ids.Count());
+		PrintFormat("MS_SCENARIO_RELOAD event=request epoch=%1 sequence=%2 completed=%3 players=%4",
+			m_iScenarioEpoch, state.m_iMatchSequence, state.m_iCompletedMatches, ids.Count());
 		m_bScenarioReloadRequested = GameStateTransitions.RequestScenarioRestart();
 		if (!m_bScenarioReloadRequested)
 		{
@@ -699,6 +700,7 @@ class MS_ScenarioHostComponent : MS_HostComponent
 		MS_StartupValidator.Validate(startup);
 		if (!AcceptStartupValidation(startup, rejectionReason))
 			return false;
+		if (!m_ReloadState) MS_ScenarioSettings.Log(compiled);
 		MS_MatchupCompiler.KeepHostCatalog(world, compiled.m_Matchups);
 		m_StartupCompiled = compiled;
 		worldId = compiled.m_sWorldId;

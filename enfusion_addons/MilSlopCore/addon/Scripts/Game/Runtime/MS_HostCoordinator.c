@@ -33,7 +33,6 @@ class MS_HostCoordinator
 	protected WorldTimestamp m_NextSelectionAt;
 	protected int m_iCompletedMatches;
 	protected int m_iCompletedSinceReload;
-	protected string m_sReloadReason;
 	protected MS_EOperationStatus m_eOperationStatus;
 	protected MS_EHostFailure m_eLastFailure;
 	protected string m_sLastFailureReason;
@@ -41,8 +40,7 @@ class MS_HostCoordinator
 	protected ref MS_HostPolicy m_Policy;
 	protected ref MS_Playlist m_Playlist;
 	protected ref MS_ArenaCatalog m_Arenas;
-	protected ref MS_SelectionHistory m_History = new MS_SelectionHistory();
-	protected ref MS_PlaylistSelector m_Selector = new MS_PlaylistSelector();
+	protected ref MS_SelectionHistory m_History;
 	protected ref MS_HostStateMachine m_State = new MS_HostStateMachine();
 	protected ref MS_SelectionDecision m_CurrentSelection;
 	protected ref MS_MatchContext m_CurrentContext;
@@ -75,12 +73,6 @@ class MS_HostCoordinator
 	{
 		if (service)
 			m_MatchLifecycle = service;
-	}
-
-	void SetPlaylistSelector(MS_PlaylistSelector selector)
-	{
-		if (selector)
-			m_Selector = selector;
 	}
 
 	bool Configure(
@@ -119,14 +111,9 @@ class MS_HostCoordinator
 
 		m_sWorldId = worldId;
 		m_Policy = policy;
-		m_Selector.SetShuffle(policy.m_bShufflePlaylist);
 		m_Playlist = playlist;
 		m_Arenas = arenas;
 		m_History = new MS_SelectionHistory();
-		int historyLimit = policy.m_iSelectionHistoryLimit;
-		for (int entryIndex = 0; entryIndex < playlist.Count(); entryIndex++)
-			historyLimit = Math.Max(historyLimit, playlist.Get(entryIndex).m_iCooldownMatches);
-		m_History.SetLimit(historyLimit);
 		m_bConfigured = true;
 		return true;
 	}
@@ -194,7 +181,7 @@ class MS_HostCoordinator
 	void RequestStop(WorldTimestamp now)
 	{
 		m_bStopRequested = true;
-		m_sReloadReason = "";
+		CancelReload();
 		if (m_State.GetPhase() == MS_EHostPhase.LOBBY)
 			return;
 
@@ -293,11 +280,14 @@ class MS_HostCoordinator
 		return count;
 	}
 
-	string GetReloadReason() { return m_sReloadReason; }
+	bool IsReloadDue()
+	{
+		return m_Policy && m_iCompletedSinceReload >= m_Policy.m_iMatchesBetweenReloads;
+	}
 
 	MS_RotationState SaveRotation()
 	{
-		if (m_State.GetPhase() != MS_EHostPhase.SELECTING || m_CurrentContext || m_sReloadReason.IsEmpty())
+		if (m_State.GetPhase() != MS_EHostPhase.SELECTING || m_CurrentContext || !IsReloadDue())
 			return null;
 		MS_RotationState state = new MS_RotationState();
 		state.m_sWorldId = m_sWorldId;
@@ -318,7 +308,6 @@ class MS_HostCoordinator
 
 	void CancelReload()
 	{
-		m_sReloadReason = "";
 		m_iCompletedSinceReload = 0;
 	}
 
@@ -347,9 +336,6 @@ class MS_HostCoordinator
 			snapshot.m_sRulesetId = m_CurrentContext.m_sRulesetId;
 		}
 
-		if (m_CurrentSelection)
-			snapshot.m_bCooldownRelaxed = m_CurrentSelection.m_bCooldownRelaxed;
-
 		if (!includeMatchDetail)
 			return snapshot;
 
@@ -365,13 +351,13 @@ class MS_HostCoordinator
 
 	protected void TickSelecting(WorldTimestamp now)
 	{
-		if (!m_sReloadReason.IsEmpty())
+		if (IsReloadDue())
 			return;
 		if (now.Less(m_NextSelectionAt))
 			return;
 		MS_SelectionDecision decision;
 		string failureReason;
-		if (!m_Selector.TrySelect(
+		if (!MS_PlaylistSelector.TrySelect(
 			m_sWorldId,
 			m_iPlayerCount,
 			m_Playlist,
@@ -392,12 +378,6 @@ class MS_HostCoordinator
 			return;
 		}
 
-		if (decision.m_bBeginsCycle && m_iCompletedSinceReload > 0
-			&& m_Policy.m_eScenarioReloadPolicy == MS_EScenarioReloadPolicy.CYCLE)
-		{
-			m_sReloadReason = "cycle";
-			return;
-		}
 		m_CurrentSelection = decision;
 		m_iMatchSequence++;
 		m_iGeneration++;
@@ -847,10 +827,7 @@ class MS_HostCoordinator
 		{
 			m_iConsecutiveFailedMatches = 0;
 			m_iCompletedMatches++;
-			m_iCompletedSinceReload++;
-			if (!m_bStopRequested && m_Policy.m_eScenarioReloadPolicy == MS_EScenarioReloadPolicy.MATCH_COUNT
-				&& m_iCompletedSinceReload >= m_Policy.m_iScenarioReloadMatches)
-				m_sReloadReason = "match_count";
+			if (!m_bStopRequested) m_iCompletedSinceReload++;
 		}
 		else if (!m_bStopRequested)
 		{

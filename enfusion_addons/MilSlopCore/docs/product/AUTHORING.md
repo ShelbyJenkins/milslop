@@ -120,7 +120,7 @@ defines discovery, native assemblies and cleanup boundaries.
 ## The arena tree
 
 ```text
-Arena                       MS_ArenaEntity: the polygon, Zone ID, Display Name, Minimum Players
+Arena                       MS_ArenaEntity: the polygon, Zone ID, Display Name
 |-- Settings                RV_ZoneSettingsEntity: one component per RainbowVeil feature
 |-- Props                   MS_ArenaPropsEntity: ordinary prefabs and groups, captured when automatic content is enabled
 |-- Content                 MS_ArenaContentEntity, optional runtime content groups
@@ -175,20 +175,19 @@ Drag the arena to move the whole venue.
   Play > Play Matchup** launches the selection once without changing activation.
 - An arena is used when at least one of its matchups is effective. An arena
   without effective matchups is inert and is not validated.
-- Each cycle deals every matchup its `Weight` in turns: 2 plays twice and 0.5
-  every other cycle. Rotation randomly draws among the turns left to
-  compatible matchups, including the first match after startup.
-  A new cycle starts when no compatible matchup has a turn left. With
-  `Shuffle Playlist` off, every matchup gets one turn.
-- `Rotation Order` sorts the compiled listing, then Matchup ID; it does not
-  determine play order. `Cooldown Matches` applies per matchup across cycles
-  and is relaxed only when every remaining choice is cooling down.
+- **Minimum Players** counts connected humans only when selecting a matchup.
+  Set it to at least 1 for matchups that require humans. Disconnects do not
+  end the selected match. The host waits if no matchup qualifies.
+- **Weight** sets turns per shuffled cycle. A weight of 2 gives two turns,
+  0.5 gives one every other cycle. The host avoids the previous matchup
+  whenever another eligible turn remains, even across cycles. A new cycle
+  starts when no eligible turns remain.
 - The starters ship disabled so a freshly dropped arena cannot enter rotation
   before it has an ID and a fitted polygon.
 
-Matchups also expose **Timing**, **Time**, and **Weather** settings. Use Timing
-to override warm-up and live-match lengths independently, or leave either at
-`-1` to inherit [AL's global mode policy](../AggressiveLoitering/SERVER_CONFIG.md).
+**Bot Share Percent** applies to each team's seats. **Timing** sets the
+live-match length. Leave it at `-1` to inherit the mode default.
+The world sets the warm-up countdown for all matchups.
 Time and Weather control clock time and progression, month/day, and the Game Master weather
 presets, with independent global inheritance. See the
 [match environment guide](../../../MilSlopEveron/README.md#match-environment)

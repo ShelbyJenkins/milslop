@@ -6,22 +6,18 @@ Use this checklist for each matchup, including matchups that share an arena.
   and mode rules are ready.
   Follow the [arena and matchup authoring guide](AUTHORING.md).
 - [ ] **Review rotation eligibility and weighting.** Set the matchup's
-  **Activation** and review **Minimum Players** on both the arena and matchup.
-  With **Shuffle Playlist** enabled, **Weight** sets the matchup's turns per
-  cycle, each turn left has equal odds on a draw, and **Cooldown Matches**
-  controls spacing. With shuffle disabled, each matchup gets one turn; set
-  **Rotation Order**.
+  **Activation**, **Minimum Players** and **Weight**.
   Review the arena's share of the cycle if it has several enabled matchups.
   See [activation and rotation](AUTHORING.md#activation-and-rotation).
-- [ ] **Set Bot Ratio** on each matchup team. Multiply its seat count by this
-  fraction and round to the nearest seat (halves round up). Each assigned
+- [ ] **Set Bot Share Percent** on the matchup. Apply it to each team's
+  seat count and round to the nearest seat (halves round up). Each assigned
   human replaces one bot until the target reaches zero.
 - [ ] **Author time and weather.** Set the matchup's **Time** and **Weather**
   in Workbench, including the intended start time or range and weather policy.
   Confirm any inherited values are intentional and verify the result in-game.
   See the [match environment guide](../../../MilSlopEveron/README.md#match-environment).
-- [ ] **Set match timing where it matters.** Use the matchup's **Timing**
-  settings in Workbench to set the warm-up countdown and live round limit.
+- [ ] **Set match timing.** The world sets warm-up. The matchup's **Timing**
+  sets the live round limit.
   Play a hosted round at the authored timings to check that players have time
   to get ready and that the round ends as intended.
 - [ ] **Validate the saved world.** Refresh and save any changed arena or

@@ -518,7 +518,6 @@ MS_ArenaEntityClosed Mount2Mount {
  IsClosed 1
  LineColor 255 155 70 255
  m_sDisplayName "mount 2 mount"
- m_iMinimumPlayers 1
  {
   MS_ArenaPropsEntity props_mount2mount {
    {

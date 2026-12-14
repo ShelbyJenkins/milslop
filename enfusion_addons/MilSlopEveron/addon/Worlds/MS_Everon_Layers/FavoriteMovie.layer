@@ -428,7 +428,6 @@ MS_ArenaEntityClosed FavoriteMovie {
  IsClosed 1
  LineColor 255 155 70 255
  m_sDisplayName "it's like i'm living in my favorite movie!"
- m_iMinimumPlayers 1
  {
   MS_ArenaPropsEntity props_favorite_movie {
    {

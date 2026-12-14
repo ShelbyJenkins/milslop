@@ -86,9 +86,6 @@ class MS_ArenaEntity : RV_ZonePolylineEntity
 	[Attribute("", UIWidgets.EditBox, "Player-facing arena name. Required once the arena has an effective matchup; not runtime identity.", category: "Mil Slop/Arena")]
 	protected string m_sDisplayName;
 
-	[Attribute("1", UIWidgets.EditBox, "Minimum supported participant count. Maximum capacity is inherited from the host.", "0 128 1", category: "Mil Slop/Arena")]
-	protected int m_iMinimumPlayers;
-
 	protected bool m_bPrefabInstance;
 
 	void MS_ArenaEntity(IEntitySource src, IEntity parent)
@@ -105,11 +102,6 @@ class MS_ArenaEntity : RV_ZonePolylineEntity
 	string GetDisplayName()
 	{
 		return m_sDisplayName;
-	}
-
-	int GetMinimumPlayers()
-	{
-		return m_iMinimumPlayers;
 	}
 
 	bool IsPrefabInstance()
@@ -135,7 +127,7 @@ class MS_ArenaEntity : RV_ZonePolylineEntity
 
 	bool IsMetadataValid()
 	{
-		return !m_sDisplayName.IsEmpty() && m_iMinimumPlayers >= 0;
+		return !m_sDisplayName.IsEmpty();
 	}
 
 	// The arena that owns an entity: its nearest MS_ArenaEntity ancestor.
@@ -273,23 +265,17 @@ class MS_MatchupEntity : GenericEntity
 	[Attribute("0", UIWidgets.ComboBox, "Disabled matchups and everything beneath them are excluded from normal rotation. Use Play Matchup to launch a selection without changing activation.", "", ParamEnumArray.FromEnum(MS_EPlaylistEntryActivation), category: "Mil Slop/Matchup")]
 	protected MS_EPlaylistEntryActivation m_eActivation;
 
-	[Attribute("0", UIWidgets.EditBox, "Playlist order, ascending, then Matchup ID. Disable Shuffle Playlist on the world root to play in this order.", "0 100000 1", category: "Mil Slop/Matchup")]
-	protected int m_iRotationOrder;
-
-	[Attribute("1", UIWidgets.EditBox, "Turns this matchup gets per shuffled cycle, which sets its odds against the others: 2 plays twice per cycle, 0.5 every other cycle. Ignored when Shuffle Playlist is off.", "0.01 100 0.01", category: "Mil Slop/Matchup")]
+	[Attribute("1", UIWidgets.EditBox, "Turns per shuffled cycle. 2 plays twice per cycle, 0.5 every other cycle.", "0.01 100 0.01", category: "Mil Slop/Matchup")]
 	protected float m_fWeight;
 
-	[Attribute("1", UIWidgets.EditBox, "Completed selections before this matchup is preferred again. Relaxed when every remaining compatible matchup in the cycle is cooling down.", "0 100 1", category: "Mil Slop/Matchup")]
-	protected int m_iCooldownMatches;
-
-	[Attribute("0", UIWidgets.EditBox, "Minimum connected humans required, including on an empty server. Zero uses the arena's limit.", "0 128 1", category: "Mil Slop/Matchup")]
+	[Attribute("0", UIWidgets.EditBox, "Connected humans required when selecting this matchup. Zero allows bot-only matches. Disconnects do not end a match.", "0 128 1", category: "Mil Slop/Matchup")]
 	protected int m_iMinimumPlayers;
 
 	[Attribute("1", UIWidgets.EditBox, "Core warm-up area (MS_WarmUpArea id) this matchup stages in. Required: zero or an unauthored id fails compilation.", "0 100000 1", category: "Mil Slop/Matchup")]
 	protected int m_iWarmupAreaId;
 
-	[Attribute("-1", UIWidgets.EditBox, "Preparing countdown in seconds. -1 inherits the world warm-up duration; zero skips the countdown.", "-1 300 1", category: "Mil Slop/Matchup/Timing")]
-	protected int m_iWarmupSeconds;
+	[Attribute("50", UIWidgets.Slider, "Percentage of each team's seats filled by bots when empty. Humans replace bots.", "0 100 1", category: "Mil Slop/Matchup")]
+	protected int m_iBotSharePercent;
 
 	[Attribute("-1", UIWidgets.EditBox, "Live match length in seconds. -1 uses the mode's standard length; otherwise use 1 to 7200.", "-1 7200 1", category: "Mil Slop/Matchup/Timing")]
 	protected int m_iTimeLimitSeconds;
@@ -380,17 +366,10 @@ class MS_MatchupEntity : GenericEntity
 	bool RequiresBotConvene() { return false; }
 	bool UsesIndividualSpawns() { return false; }
 	bool ValidateModeAuthoring(out string failureReason) { failureReason = ""; return true; }
-	int GetRotationOrder() { return m_iRotationOrder; }
 	float GetWeight() { return m_fWeight; }
-	int GetCooldownMatches() { return m_iCooldownMatches; }
 	int GetMinimumPlayers() { return m_iMinimumPlayers; }
 	int GetWarmupAreaId() { return m_iWarmupAreaId; }
-	int ResolveWarmupSeconds(int globalSeconds)
-	{
-		if (m_iWarmupSeconds == -1)
-			return globalSeconds;
-		return m_iWarmupSeconds;
-	}
+	int GetBotSharePercent() { return m_iBotSharePercent; }
 	int ResolveTimeLimitSeconds(int globalSeconds)
 	{
 		if (m_iTimeLimitSeconds == -1)
@@ -442,10 +421,7 @@ class MS_MatchupEntity : GenericEntity
 		if ((!m_sMatchupId.IsEmpty()
 				&& !MS_AuthoringContractCompiler.IsValidMatchupId(m_sMatchupId))
 			|| GetModeId().IsEmpty() || GetRulesetId().IsEmpty()
-			|| m_iRotationOrder < 0
-			|| m_iCooldownMatches < 0
 			|| m_iMinimumPlayers < 0
-			|| m_iWarmupSeconds < -1 || m_iWarmupSeconds > 300
 			|| (m_iTimeLimitSeconds != -1
 				&& (m_iTimeLimitSeconds < 1 || m_iTimeLimitSeconds > 7200)))
 		{
@@ -548,9 +524,6 @@ class MS_MatchupTeamEntity : GenericEntity
 	[Attribute("0.5", UIWidgets.EditBox, "Fraction of the connected players this team seats. All team ratios of one matchup must sum to 1.", "0.01 1 0.01", category: "Mil Slop/Team")]
 	protected float m_fPlayerRatio;
 
-	[Attribute("0.5", UIWidgets.EditBox, "Fraction of this team's seats filled by bots when empty (0 to 1). Rounded to the nearest seat. Each assigned player replaces one bot.", "0 1 0.01", category: "Mil Slop/Team")]
-	protected float m_fBotRatio;
-
 	[Attribute("1", UIWidgets.ComboBox, "Authored zones spawns this team only in its enabled spawn-zone descendants, which it then requires; random-in-arena spawns it anywhere in the arena and forbids spawn zones. Mismatched authoring fails compilation.", "", ParamEnumArray.FromEnum(MS_ETeamSpawnMode), category: "Mil Slop/Team")]
 	protected MS_ETeamSpawnMode m_eSpawnMode;
 
@@ -580,7 +553,6 @@ class MS_MatchupTeamEntity : GenericEntity
 
 	int GetWarmupAreaTeamGeoId() { return m_iWarmupAreaTeamGeoId; }
 	float GetPlayerRatio() { return m_fPlayerRatio; }
-	float GetBotRatio() { return m_fBotRatio; }
 	MS_ETeamSpawnMode GetSpawnMode() { return m_eSpawnMode; }
 	VDEP_ETeamSpawnCapacityBehavior GetCapacityBehavior()
 	{
@@ -689,7 +661,6 @@ class MS_CompiledMatchupTeamAuthoring
 	string m_sTeamKey;
 	int m_iWarmupAreaTeamGeoId;
 	float m_fPlayerRatio;
-	float m_fBotRatio;
 	bool m_bRandomSpawnInArena;
 	bool m_bHasBotRespawnZone;
 	int m_eSpawnCapacityBehavior;
@@ -706,6 +677,7 @@ class MS_CompiledMatchupTeamAuthoring
 // otherwise.
 class MS_CompiledMatchupAuthoring
 {
+	int m_iBotSharePercent;
 	MS_MatchupEntity m_Matchup;
 	// The effective id: explicit, or <zoneId>-<rulesetId>.
 	string m_sMatchupId;
@@ -717,6 +689,17 @@ class MS_CompiledMatchupAuthoring
 	MS_BotBoardVehicleMarkerEntity m_BotBoardVehicleMarker;
 	ref array<ref MS_CompiledMatchupTeamAuthoring> m_aTeams = {};
 	ref array<MS_NoSpawnZoneEntity> m_aNoSpawnShapes = {};
+
+	bool ResolveBotSeats(int seats, out int bots, out string reason)
+	{
+		if (m_iBotSharePercent < 0 || m_iBotSharePercent > 100)
+		{
+			reason = "Bot Share Percent must be between 0 and 100";
+			return false;
+		}
+		bots = (seats * m_iBotSharePercent + 50) / 100;
+		return true;
+	}
 
 	bool DeriveTeamHardLimits(int maximumPlayers,
 		notnull array<int> hardLimits, out string failureReason)
@@ -752,13 +735,6 @@ class MS_CompiledArenaAuthoring
 		if (!m_Arena)
 			return "";
 		return m_Arena.GetDisplayName();
-	}
-
-	int GetMinimumPlayers()
-	{
-		if (!m_Arena)
-			return 0;
-		return m_Arena.GetMinimumPlayers();
 	}
 
 	MS_CompiledMatchupAuthoring FindCompiledMatchupById(string matchupId)
@@ -836,11 +812,12 @@ class MS_MatchupCompiler
 	static bool CompileWorld(
 		BaseWorld world,
 		out MS_CompiledMatchupCatalog compiled,
-		out string failureReason)
+		out string failureReason,
+		MS_ScenarioCompiledAuthoring scenario = null)
 	{
 		compiled = null;
 		failureReason = "";
-		if (s_HostCatalog && world && world == s_HostWorld)
+		if (!scenario && s_HostCatalog && world && world == s_HostWorld)
 		{
 			compiled = s_HostCatalog;
 			return true;
@@ -904,6 +881,8 @@ class MS_MatchupCompiler
 			}
 		}
 #endif
+		if (scenario && !MS_ScenarioSettings.Apply(scenario, nodes, failureReason))
+			return false;
 		MS_CompiledAuthoringContract contract;
 		if (!MS_AuthoringContractCompiler.Compile(
 			nodes,
@@ -997,6 +976,9 @@ class MS_MatchupCompiler
 				MS_CompiledMatchupAuthoring matchupAuthoring =
 					new MS_CompiledMatchupAuthoring();
 				matchupAuthoring.m_Matchup = matchupEntity;
+				matchupAuthoring.m_iBotSharePercent = matchupEntity.GetBotSharePercent();
+				if (scenario)
+					matchupAuthoring.m_iBotSharePercent = scenario.m_mSettings.Get(contractMatchup.m_sMatchupId).m_iBotSharePercent;
 				matchupAuthoring.m_sMatchupId = contractMatchup.m_sMatchupId;
 				matchupAuthoring.m_iWarmupAreaId = contract
 					.m_aWarmupAreas[contractMatchup.m_iWarmupAreaIndex]
@@ -1039,7 +1021,6 @@ class MS_MatchupCompiler
 					teamAuthoring.m_iWarmupAreaTeamGeoId =
 						contractTeam.m_iWarmupAreaTeamGeoId;
 					teamAuthoring.m_fPlayerRatio = contractTeam.m_fPlayerRatio;
-					teamAuthoring.m_fBotRatio = contractTeam.m_fBotRatio;
 					teamAuthoring.m_bHasBotRespawnZone = contractTeam.m_bHasBotRespawnZone;
 					teamAuthoring.m_bRandomSpawnInArena =
 						contractTeam.m_bRandomSpawnInArena;
@@ -1278,7 +1259,6 @@ class MS_MatchupCompiler
 			node.m_bEnabled = matchup.IsAuthoringEnabled();
 			node.m_sMatchupId = matchup.GetMatchupId();
 			node.m_sRulesetId = matchup.GetRulesetId();
-			node.m_iRotationOrder = matchup.GetRotationOrder();
 			node.m_iWarmupAreaId = matchup.GetWarmupAreaId();
 			node.m_bMatchupValuesValid = matchup.IsValid(node.m_sMatchupFailure);
 			node.m_iMinimumTeams = matchup.GetMinimumTeams();
@@ -1294,7 +1274,6 @@ class MS_MatchupCompiler
 			node.m_sTeamKey = resolvedTeamKey;
 			node.m_iWarmupAreaTeamGeoId = team.GetWarmupAreaTeamGeoId();
 			node.m_fPlayerRatio = team.GetPlayerRatio();
-			node.m_fBotRatio = team.GetBotRatio();
 			node.m_bRandomSpawnInArena =
 				team.GetSpawnMode() == MS_ETeamSpawnMode.RANDOM_IN_ARENA;
 			node.m_eSpawnCapacityBehavior = team.GetCapacityBehavior();

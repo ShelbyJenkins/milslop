@@ -19,7 +19,7 @@ An **arena** is an authored venue with a stable ID, bounded play area, and
 spawn routing. A **matchup** pairs an arena with a mode and the teams that
 play it, and owns the policy that depends on all three: bot convene marker,
 warm-up area, spawn policy, environment, RainbowVeil overrides,
-playlist listing order, cooldown, and activation. A **match** is one playthrough of a
+minimum humans, weight, and activation. A **match** is one playthrough of a
 matchup. The **playlist** is the world's rotation of enabled matchups.
 
 Workbench, the prefabs, and the authoring documentation say matchup. Core's

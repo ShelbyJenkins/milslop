@@ -4,26 +4,15 @@
 // The probe requests an exact count per team across worlds with different seat allocations.
 modded class MS_CompiledMatchupAuthoring
 {
-	override bool DeriveTeamHardLimits(int maximumPlayers, notnull array<int> hardLimits, out string failureReason)
+	override bool ResolveBotSeats(int seats, out int bots, out string reason)
 	{
-		if (!super.DeriveTeamHardLimits(maximumPlayers, hardLimits, failureReason))
-			return false;
-
 		string requested;
-		if (!System.GetCLIParam("raceNavBots", requested) || !m_Matchup.IsAuthoringEnabled())
-			return true;
-
-		int bots = requested.ToInt();
-		foreach (int index, int seats : hardLimits)
-		{
-			if (bots < 0 || bots > seats)
-			{
-				failureReason = string.Format("race probe requested %1 bots for %2 seats", bots, seats);
-				return false;
-			}
-			m_aTeams[index].m_fBotRatio = (bots * 1.0) / seats;
-		}
-		return true;
+		if (!System.GetCLIParam("raceNavBots", requested))
+			return super.ResolveBotSeats(seats, bots, reason);
+		bots = requested.ToInt();
+		if (bots >= 0 && bots <= seats) return true;
+		reason = string.Format("race probe requested %1 bots for %2 seats", bots, seats);
+		return false;
 	}
 }
 

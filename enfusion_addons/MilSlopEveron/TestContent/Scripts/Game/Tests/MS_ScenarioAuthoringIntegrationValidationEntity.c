@@ -329,57 +329,15 @@ class MS_ScenarioAuthoringIntegrationValidationEntity : GenericEntity
 		return null;
 	}
 
-	// Rotation orders may repeat, so the compiled playlist must be sorted by
-	// rotation order and then by effective matchup ID, and every compiled
-	// entry must carry a distinct matchup ID.
 	protected void CheckAuthoredPlaylist(MS_ScenarioCompiledAuthoring compiled)
 	{
-		Check(
-			compiled.m_Playlist.Count()
-				== compiled.m_aOrderedEntries.Count(),
-			"compiled playlist count matches enabled hierarchy matchups"
-		);
-		array<string> entryIds = {};
-		for (int index = 0; index < compiled.m_aOrderedEntries.Count(); index++)
-		{
-			MS_ScenarioOrderedPlaylistEntry ordered =
-				compiled.m_aOrderedEntries[index];
-			MS_PlaylistEntry entry = compiled.m_Playlist.Get(index);
-			Check(
-				ordered && entry && ordered.m_Entry == entry
-					&& (index == 0
-						|| FollowsInRotation(
-							compiled.m_aOrderedEntries[index - 1],
-							ordered
-						)),
-				string.Format(
-					"playlist index %1 follows rotation order then matchup id",
-					index
-				)
-			);
-			Check(
-				entry && !entryIds.Contains(entry.m_sEntryId),
-				string.Format(
-					"playlist index %1 carries a unique matchup id",
-					index
-				)
-			);
-			if (entry)
-				entryIds.Insert(entry.m_sEntryId);
-		}
-	}
-
-	// Rotation order ascending; equal orders in effective matchup ID order.
-	protected bool FollowsInRotation(
-		MS_ScenarioOrderedPlaylistEntry previous,
-		MS_ScenarioOrderedPlaylistEntry current)
-	{
-		if (!previous || !previous.m_Entry || !current || !current.m_Entry)
-			return false;
-		if (previous.m_iOrder != current.m_iOrder)
-			return previous.m_iOrder < current.m_iOrder;
-		return previous.m_Entry.m_sEntryId.Compare(current.m_Entry.m_sEntryId)
-			< 0;
+		int count;
+		foreach (MS_CompiledArenaAuthoring arena : compiled.m_Matchups.m_aArenas)
+			count += arena.m_aCompiledMatchups.Count();
+		Check(compiled.m_Playlist.Count() == count, "one entry per enabled matchup");
+		foreach (MS_PlaylistEntry entry : compiled.m_Playlist.GetEntries())
+			Check(entry.m_Source && entry.m_Source.ResolveEffectiveMatchupId() == entry.m_sEntryId,
+				"playlist entry matches authored ID " + entry.m_sEntryId);
 	}
 
 	// Reports the environment every authored rotation entry would run in, so a
@@ -403,15 +361,12 @@ class MS_ScenarioAuthoringIntegrationValidationEntity : GenericEntity
 			"loaded world publishes at least one weather state"
 		);
 
-		foreach (MS_ScenarioOrderedPlaylistEntry ordered :
-			compiled.m_aOrderedEntries)
+		foreach (MS_PlaylistEntry entry : compiled.m_Playlist.GetEntries())
 		{
-			if (!ordered || !ordered.m_Entry)
-				continue;
 			MS_ResolvedMatchEnvironment resolved;
 			string rejectionReason;
 			bool resolvedOk = MS_MatchEnvironmentResolver.Resolve(
-				ordered.m_Entry.m_Environment,
+				entry.m_Environment,
 				compiled.m_Policy.m_DefaultEnvironment,
 				null,
 				resolved,
@@ -419,7 +374,7 @@ class MS_ScenarioAuthoringIntegrationValidationEntity : GenericEntity
 			);
 			Check(
 				resolvedOk && resolved,
-				ordered.m_Entry.m_sArenaId
+				entry.m_sArenaId
 					+ " resolves an authored match environment: "
 					+ rejectionReason
 			);
@@ -430,7 +385,7 @@ class MS_ScenarioAuthoringIntegrationValidationEntity : GenericEntity
 			MS_ResolvedMatchWeather weather = resolved.GetWeather();
 			Check(
 				time != null && weather != null,
-				ordered.m_Entry.m_sArenaId
+				entry.m_sArenaId
 					+ " resolves both environment axes"
 			);
 			if (!time || !weather)
@@ -440,7 +395,7 @@ class MS_ScenarioAuthoringIntegrationValidationEntity : GenericEntity
 			{
 				Check(
 					availableStates.Contains(weather.GetStateId()),
-					ordered.m_Entry.m_sArenaId
+					entry.m_sArenaId
 						+ " pins a weather state this world publishes: "
 						+ weather.GetStateId()
 				);

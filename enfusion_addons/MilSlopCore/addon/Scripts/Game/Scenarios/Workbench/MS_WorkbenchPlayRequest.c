@@ -17,9 +17,12 @@ class MS_WorkbenchPlayRequest
 	protected MS_EWorkbenchPlayAction m_Action;
 	protected bool m_bIncludeWarmup;
 	protected bool m_bStartInGameMaster;
+	int m_iMaximumPlayers;
+	int m_iWarmupSeconds = -1;
+	int m_iBotSharePercent;
 
 	static MS_WorkbenchPlayRequest Arm(WorldEditorAPI api, IEntitySource target,
-		MS_EWorkbenchPlayAction action, bool warmup, bool gameMaster)
+		MS_EWorkbenchPlayAction action, bool warmup, bool gameMaster, int maximumPlayers, int botSharePercent)
 	{
 		s_Request = new MS_WorkbenchPlayRequest();
 		s_Request.m_EditorWorld = api.GetWorld();
@@ -27,6 +30,8 @@ class MS_WorkbenchPlayRequest
 		s_Request.m_Action = action;
 		s_Request.m_bIncludeWarmup = warmup;
 		s_Request.m_bStartInGameMaster = gameMaster;
+		s_Request.m_iMaximumPlayers = maximumPlayers;
+		s_Request.m_iBotSharePercent = botSharePercent;
 		return s_Request;
 	}
 

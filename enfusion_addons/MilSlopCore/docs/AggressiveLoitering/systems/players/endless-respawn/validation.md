@@ -202,7 +202,7 @@ or full human batch behavior; use the zone-batch check for those cases.
 
 ## AL-OBS-SPAWN-FULL-POPULATION — Human handoffs with 120 combatants
 
-`-FullPopulation` waits for a player and sets the bot ratio to 1 in the test
+`-FullPopulation` waits for a player and sets bot share to 100% in the test
 world. The default target is one human and 119 bots. `-Capacity` changes it.
 This fixture exercises infantry matchups. Vehicle races place their own drivers.
 

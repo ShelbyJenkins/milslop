@@ -19,4 +19,4 @@ Remaining focused work includes:
 - Measure queue-to-control latency with real clients and resolve bot batch
   rollback and replacement eligibility before using AL bots for throughput
   comparison. A maximum-population comparison requires a validation composition:
-  the shipping playlist's team bot ratios cannot be overridden by the AL profile.
+  the Mil Slop server profile controls bot share per matchup.
