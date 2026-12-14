@@ -2,6 +2,7 @@
 
 On the `MilSlop` world root, **Mil Slop / Transitions** holds two `.edds` lists.
 The server picks a join image per round and a results image at completion.
+Join and results images live in Core, a matchup's own image in the add-on that authors it.
 
 | Screen | Image | If empty |
 | --- | --- | --- |
