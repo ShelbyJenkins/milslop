@@ -11,7 +11,7 @@ MS_ScenarioWorldRootEntity MilSlop {
  m_iMaximumPlayers 30
  m_iWarmupSeconds 90
  m_aServerJoinImages {
-  "{0CB3A614092E324D}UI/Textures/LoadingScreens/MS_MatchEntry_UI.edds"
+  "{0CB3A614092E324D}UI/Textures/LoadingScreens/MS_Airfield_UI.edds"
   "{829480DCD561735E}UI/Textures/LoadingScreens/MS_UnexplainedMysteries_UI.edds"
   "{77FA55DBCFD0031E}UI/Textures/LoadingScreens/MS_AIBreakthrough_UI.edds"
   "{1E0903DF656CCD85}UI/Textures/LoadingScreens/MS_MilitaryCrisisOnAvalon_UI.edds"

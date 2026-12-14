@@ -1,5 +1,5 @@
 MetaFileClass {
- Name "{0CB3A614092E324D}UI/Textures/LoadingScreens/MS_MatchEntry_UI.edds"
+ Name "{0CB3A614092E324D}UI/Textures/LoadingScreens/MS_Airfield_UI.edds"
  Configurations {
   JPGResourceClass PC : "{3549C665CAA9A8EA}Configs/System/ResourceTypes/PC/TextureUI.conf" {
    Conversion DXTCompression
