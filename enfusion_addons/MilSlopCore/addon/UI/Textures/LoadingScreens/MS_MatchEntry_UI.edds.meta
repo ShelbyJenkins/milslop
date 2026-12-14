@@ -2,16 +2,28 @@ MetaFileClass {
  Name "{0CB3A614092E324D}UI/Textures/LoadingScreens/MS_MatchEntry_UI.edds"
  Configurations {
   JPGResourceClass PC : "{3549C665CAA9A8EA}Configs/System/ResourceTypes/PC/TextureUI.conf" {
+   Conversion DXTCompression
+   GenerateMips 0
   }
   JPGResourceClass XBOX_ONE : "{5E6D8E2B87D36B34}Configs/System/ResourceTypes/XBOX_ONE/TextureUI.conf" {
+   Conversion DXTCompression
+   GenerateMips 0
   }
   JPGResourceClass XBOX_SERIES : "{03194CD39583675A}Configs/System/ResourceTypes/XBOX_SERIES/TextureUI.conf" {
+   Conversion DXTCompression
+   GenerateMips 0
   }
   JPGResourceClass PS4 : "{A752014F057BCE60}Configs/System/ResourceTypes/PS4/TextureUI.conf" {
+   Conversion DXTCompression
+   GenerateMips 0
   }
   JPGResourceClass PS5 : "{8BEB72EF65A8FB2E}configs/ResourceTypes/PS5/TextureUI.conf" {
+   Conversion DXTCompression
+   GenerateMips 0
   }
   JPGResourceClass HEADLESS : "{E604D15366D985DF}Configs/System/ResourceTypes/HEADLESS/TextureUI.conf" {
+   Conversion DXTCompression
+   GenerateMips 0
   }
  }
 }
