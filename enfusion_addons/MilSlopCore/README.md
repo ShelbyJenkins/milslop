@@ -392,7 +392,7 @@ remain vanilla. Cloudy wind, precipitation and automatic hold times match
 
 ### Modest AI Radio
 
-Core requires [Modest AI Radio 1.0.32](https://reforger.armaplatform.com/workshop/61A6B4C21F6FCF22)
+Core requires [Modest AI Radio 1.0.35](https://reforger.armaplatform.com/workshop/61A6B4C21F6FCF22)
 by Modest23, under the Arma Public License. `Scripts/Game/ModestRadio` adapts its
 startup and multiplayer timing: the server's clock places every track, broadcast
 segment and pause, so radios stay in step after streaming in or rejoining. The
