@@ -1,11 +1,10 @@
-[ComponentEditorProps(category: "GameScripted/KozanGT3000Touge", description: "Holds the color the coupe's body material draws on this part. The car's own Paint Color paints the body, doors and pop-up headlights.")]
+[ComponentEditorProps(category: "GameScripted/KozanGT3000Touge", description: "Applies the coupe's Paint Color to this part's body material.")]
 class DRC_PaintComponentClass : ScriptComponentClass {}
 
-// A material reference reads only the entity that draws the mesh, so the body,
-// doors and pop-up headlights each carry one of these.
+// A material reference reads only the entity that draws the mesh.
 class DRC_PaintComponent : ScriptComponent
 {
-	[Attribute("0.62 0.62 0.6", UIWidgets.ColorPicker, "Linear color of the body, doors and pop-up headlights. Parts take the car's color.")]
+	[Attribute("0.62 0.62 0.6", UIWidgets.ColorPicker, "Linear body color. Attached painted parts take the car's color.")]
 	vector m_vPaintColor;
 
 	// Parts attach after the car, so each takes the car's current color.

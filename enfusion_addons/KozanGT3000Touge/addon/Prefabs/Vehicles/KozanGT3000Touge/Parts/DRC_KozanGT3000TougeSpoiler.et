@@ -1,0 +1,14 @@
+GenericEntity : "{8B8154EE31B2C325}Prefabs/Vehicles/Parts/Variants/Car80s_serie_spoiler_White.et" {
+ ID "6A59C67DC8BAEA4F"
+ components {
+  MeshObject "{4E7DE3DCA9BC2F88}" {
+   Materials {
+    MaterialAssignClass "{24DCE095BFF28033}" {
+     AssignedMaterial "{262085DC0665EB5B}Assets/Vehicles/SportsCoupe/Data/DRC_SportsCoupeBody.emat"
+    }
+   }
+  }
+  DRC_PaintComponent "{E3C457870CC9D2F9}" {
+  }
+ }
+}

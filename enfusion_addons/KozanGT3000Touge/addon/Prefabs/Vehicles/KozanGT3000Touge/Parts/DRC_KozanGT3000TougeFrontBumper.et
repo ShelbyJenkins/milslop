@@ -1,0 +1,14 @@
+GenericEntity : "{04F9290E62AAA95C}Prefabs/Vehicles/Parts/Variants/Car80s_serie_front_White.et" {
+ ID "8AFD3196F8C97B1C"
+ components {
+  MeshObject "{F282417B051CA12F}" {
+   Materials {
+    MaterialAssignClass "{6551613F198F578A}" {
+     AssignedMaterial "{262085DC0665EB5B}Assets/Vehicles/SportsCoupe/Data/DRC_SportsCoupeBody.emat"
+    }
+   }
+  }
+  DRC_PaintComponent "{2BAE00F158EF5694}" {
+  }
+ }
+}
