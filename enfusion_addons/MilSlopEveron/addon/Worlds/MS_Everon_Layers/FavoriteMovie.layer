@@ -2,7 +2,7 @@ MS_ArenaEntityClosed FavoriteMovie {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{00EA7B04602A1247}Prefabs/Generated/MilSlopEveron/Arenas/FavoriteMovie/FavoriteMovie_Content.BDA6497225BFE172.et"
+   m_rSnapshot "{6B75DB4A73C00636}Prefabs/Generated/MilSlopEveron/Arenas/FavoriteMovie/FavoriteMovie_Content.A733BAA0C77CB2A0.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/FavoriteMovie"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {

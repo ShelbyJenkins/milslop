@@ -486,43 +486,30 @@ under an inward offset) collapses to the miter of its tangent edges, so the
 offset loop may carry fewer corners than the source; a narrow feature whose
 offsets cross other edges is rejected.
 
-Every one of those checks, the nesting test between neighbouring pass-through
-walls and between each of them and the outer wall, and the annulus pairing run
-against a uniform grid index over the loop's edges
-(`RV_LoopSegmentIndex`) with perimeter samples answered from cumulative arc
-lengths (`RV_LoopArcSampler`), so a resolve stays near-linear in vertex count.
-That matters because the resolve is synchronous on the main thread and runs at
-every provider revision, which in a match means once at warm-up and once at
-round start: as nested full-loop scans it stalled a 267-vertex rounded arena
-outline for about five seconds in Workbench and ten on the dedicated server,
-felt as a frozen wait before spawning. The curtain logs
-`RV_CURTAIN event=layout_resolved snapshot=<n> innerPoints=<n> outerPoints=<n>
-pairedPoints=<n> paired=<0|1> resolveMs=<n>` and wall-relative smoke logs
-`resolveMs` on its `wall_layout_resolved` line; read those first when a rebuild
-coincides with a frame stall. The curtain, its smoke and the ground line share
-one resolve per provider revision, so whichever runs first reports its cost.
-A server keeps the runtime layout that Mil Slop startup validation resolves for
-each closed zone and matchup, so an activation with the same outline and
-settings reuses it; clients, straight walls and a moved veil still resolve.
-Only the roof and the environment probes use the paired loops, and only a host
-that draws builds them, so a dedicated server, or a zone with neither, skips
-pairing at runtime and logs `paired=0`. Startup validates required pairings
-on dedicated servers too. The
-geometry suite times a 300-vertex resolve
-(`RV_TEST event=dense_curtain_layout elapsedMs=<n>`) and fails above one
-second. Rebuilds are
-transactional: a complete candidate generation is staged beside the active
-one and required collision must succeed before commit. On a host that draws,
-a closed zone's first build, which replaces nothing on screen, spawns one wall,
-the roof or the shadow caster per frame and commits after the last; every other
-build completes in one frame. A transient failure
-while retrying the same provider revision may retain that revision's active
-generation. Transient generation failures retry with bounded exponential
-backoff; invalid topology or collision configuration stops immediately. Success,
-a replacement revision, disablement, or clear cancels and resets any retry.
-A failed new revision, an unavailable authoritative revision, or an explicit
-`CLEARED` status removes stale collision, keeping the curtain and gameplay rules
-on the same boundary. Material lookup can use the fallback wall material, and
+Offset checks, nesting and pairing use the edge grid (`RV_LoopSegmentIndex`)
+and cumulative arc lengths (`RV_LoopArcSampler`). The geometry suite limits a
+300-vertex resolve to one second (`RV_TEST event=dense_curtain_layout`).
+
+The curtain, smoke and ground line share one synchronous layout per provider
+revision. Check `resolveMs` on `RV_CURTAIN event=layout_resolved` or smoke's
+`wall_layout_resolved` to see which ran first.
+
+Mil Slop servers validate and retain closed layouts at startup. Clients reuse
+snapshot paths only when the boundary and wall settings match. Roof shadows
+also check their edge offsets. Missing or stale geometry is rebuilt locally.
+Heights always use live terrain. Only roofs and environment probes require
+paired wall loops. Startup validates required pairings on dedicated servers.
+
+On a rendering host the first closed curtain builds in stages. Validation,
+each wall and the roof run on separate frames. Shadow tiles yield between
+spans after 8 ms. Other builds finish in one frame. Replacement requires a
+complete generation and valid collision.
+
+Transient failures retry with bounded exponential backoff and may retain the
+same revision's active generation. Invalid topology or collision configuration
+stops retries. Success, a new revision, disablement or clearing cancels retries.
+A failed new revision, unavailable authority or `CLEARED` status removes stale
+collision. Material lookup can use the fallback wall material, and
 collision-only walls use a hidden mesh. If no mesh resource can be created,
 the candidate is rejected because its native trace bounds would be missing.
 Provider identity is part of generation ownership: rebinding always clears the

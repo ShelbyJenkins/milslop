@@ -150,7 +150,17 @@ class MS_ArenaEntity : RV_ZonePolylineEntity
 [EntityEditorProps(category: "GameScripted/Mil Slop/Authoring", description: "Closed Mil Slop arena. Is Closed must be checked. The polygon is its RainbowVeil boundary.", color: "255 155 70 255")]
 class MS_ArenaEntityClosedClass : MS_ArenaEntityClass {}
 
-class MS_ArenaEntityClosed : MS_ArenaEntity {}
+class MS_ArenaEntityClosed : MS_ArenaEntity
+{
+	override string GetCurtainGeometry()
+	{
+		MS_ArenaAutoContentComponent content = MS_ArenaAutoContentComponent.Cast(FindComponent(MS_ArenaAutoContentComponent));
+		if (!content || !content.IsEnabled()) return "";
+		ResourceName snapshot = content.GetSnapshot();
+		if (snapshot.IsEmpty()) return "";
+		return MS_ArenaContentSnapshot.LoadCurtainGeometry(snapshot);
+	}
+}
 
 [EntityEditorProps(category: "GameScripted/Mil Slop/Authoring", description: "Path Mil Slop arena. Is Closed must be unchecked. Draw the line along the route; its RainbowVeil walls stand Half Width either side, with flat ends at the first and last points.", color: "255 155 70 255")]
 class MS_ArenaEntityPathClass : MS_ArenaEntityClass {}

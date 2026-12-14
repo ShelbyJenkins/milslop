@@ -56,6 +56,7 @@ class MS_ArenaSnapshotRefresh
 	protected string m_sOutputDirectory;
 	protected string m_sPrefix;
 	protected string m_sReceiptFile;
+	protected string m_sCurtain;
 	protected ResourceName m_Snapshot;
 	protected ref MS_ArenaSnapshotLog m_Log;
 	protected ref array<string> m_Keys = {};
@@ -172,13 +173,15 @@ class MS_ArenaSnapshotRefresh
 		MS_ArenaContentSnapshot previous;
 		if (IsAvailable(snapshot)) previous = MS_ArenaContentSnapshot.Load(snapshot);
 		MS_ArenaContentSource captured = MS_ArenaContentSource.Capture(arena, api.GetWorld(), true);
-		if (!HashEntries(api, captured, prefix, job.m_EntryFiles, job.m_EntryContents, reason, log, "prepare"))
+		if (!job.CaptureCurtain(arena, job.m_sCurtain, reason)
+			|| !HashEntries(api, captured, prefix, job.m_EntryFiles, job.m_EntryContents, reason, log, "prepare"))
 			return false;
 		ReportMovedParts(arena, captured, job.m_EntryFiles, previous);
 		foreach (MS_ArenaContentSourceEntry entry : captured.m_aEntries)
 			job.m_Keys.Insert(entry.m_sKey);
 		MS_ArenaContentSnapshot.CopyPositions(captured.m_aEntries, job.m_Positions);
-		if (interrupted && !interrupted.MatchesCapture(captured, job.m_EntryFiles, job.m_EntryContents, job.m_Positions, reason))
+		if (interrupted && !interrupted.MatchesCapture(captured, job.m_EntryFiles, job.m_EntryContents,
+			job.m_Positions, job.m_sCurtain, reason))
 			return false;
 		// Content whose file exists is reused as it is. Only missing files are
 		// created, from fresh clones, because the hashed clone carries a
@@ -256,16 +259,29 @@ class MS_ArenaSnapshotRefresh
 		return true;
 	}
 
+	protected bool CaptureCurtain(IEntitySource arena, out string data, out string reason)
+	{
+		MS_ArenaEntityClosed zone = MS_ArenaEntityClosed.Cast(m_API.SourceToEntity(arena));
+		if (!zone) return true;
+		RV_ZoneConfigurationComponent configuration = RV_ZoneConfigurationComponent.Cast(zone.FindComponent(RV_ZoneConfigurationComponent));
+		if (configuration && RV_CurtainLayoutResolver.BakeGeometry(configuration, data, reason))
+			return true;
+		reason = "could not bake curtain geometry for " + m_sAreaName + ": " + reason;
+		return false;
+	}
+
 	// When every file already exists, publish in the hashing step, where no
 	// edit can land between hashing and publishing.
 	protected bool PublishNow(IEntitySource arena, ResourceName snapshot, string outputDirectory)
 	{
 		string receiptFile, reason;
 		ResourceManager manager = Workbench.GetModule(ResourceManager);
-		if (!MS_ArenaContentBaker.PrepareReceipt(m_API, arena, outputDirectory, m_Keys, m_EntryFiles, m_Positions, receiptFile, reason, false)
+		if (!MS_ArenaContentBaker.PrepareReceipt(m_API, arena, outputDirectory, m_Keys, m_EntryFiles,
+			m_Positions, m_sCurtain, receiptFile, reason, false)
 			|| receiptFile.IsEmpty() || !RegistrationFailure(manager, receiptFile).IsEmpty())
 			return false;
-		MS_ArenaContentBaker.Publish(m_API, arena, snapshot, receiptFile, m_Keys, m_EntryFiles, m_Positions, m_iCreated, reason);
+		MS_ArenaContentBaker.Publish(m_API, arena, snapshot, receiptFile, m_Keys, m_EntryFiles,
+			m_Positions, m_sCurtain, m_iCreated, reason);
 		Finish(reason);
 		return true;
 	}
@@ -533,7 +549,8 @@ class MS_ArenaSnapshotRefresh
 		{
 			if (m_sReceiptFile.IsEmpty())
 			{
-				if (!MS_ArenaContentBaker.PrepareReceipt(m_API, arena, m_sOutputDirectory, m_Keys, m_EntryFiles, m_Positions, m_sReceiptFile, reason))
+				if (!MS_ArenaContentBaker.PrepareReceipt(m_API, arena, m_sOutputDirectory, m_Keys, m_EntryFiles,
+					m_Positions, m_sCurtain, m_sReceiptFile, reason))
 				{
 					Finish(reason);
 					return;
@@ -549,23 +566,26 @@ class MS_ArenaSnapshotRefresh
 			array<string> serialized = {};
 			array<string> positions = {};
 			MS_ArenaContentSnapshot.CopyPositions(current.m_aEntries, positions);
+			string curtain;
 			if (!HashEntries(m_API, current, m_sPrefix, files, serialized, reason, m_Log, "verify"))
 				reason = "could not verify the arena's placements after registration: " + reason;
-			if (reason.IsEmpty()) MatchesCapture(current, files, serialized, positions, reason);
+			else if (CaptureCurtain(arena, curtain, reason))
+				MatchesCapture(current, files, serialized, positions, curtain, reason);
 		}
 		if (reason.IsEmpty())
 		{
 			m_Log.Write(string.Format("event=publish previous=%1 next=%2", m_Snapshot, m_sReceiptFile));
-			MS_ArenaContentBaker.Publish(m_API, arena, m_Snapshot, m_sReceiptFile, m_Keys, m_EntryFiles, m_Positions, m_iCreated, reason);
+			MS_ArenaContentBaker.Publish(m_API, arena, m_Snapshot, m_sReceiptFile, m_Keys, m_EntryFiles,
+				m_Positions, m_sCurtain, m_iCreated, reason);
 		}
 		Finish(reason);
 	}
 
 	protected bool MatchesCapture(MS_ArenaContentSource current, array<string> files, array<string> contents,
-		array<string> positions, out string reason)
+		array<string> positions, string curtain, out string reason)
 	{
-		reason = "arena content or copy positions changed during preparation; refresh again";
-		if (current.m_aEntries.Count() != m_Keys.Count() || positions.Count() != m_Positions.Count())
+		reason = "arena content, copy positions or curtain changed during preparation; refresh again";
+		if (curtain != m_sCurtain || current.m_aEntries.Count() != m_Keys.Count() || positions.Count() != m_Positions.Count())
 			return false;
 		foreach (int i, MS_ArenaContentSourceEntry entry : current.m_aEntries)
 		{

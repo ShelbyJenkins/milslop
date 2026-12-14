@@ -2,7 +2,7 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
  components {
   MS_ArenaAutoContentComponent "{6AE8972D5C61D438}" {
    m_bEnabled 1
-   m_rSnapshot "{8B8E7D05FB210A6D}Prefabs/Generated/MilSlopEveron/Arenas/ItsBetterThanIEverEvenKnew/ItsBetterThanIEverEvenKnew_Content.D9F6F77C8BEEEF7C.et"
+   m_rSnapshot "{041564F65A57086B}Prefabs/Generated/MilSlopEveron/Arenas/ItsBetterThanIEverEvenKnew/ItsBetterThanIEverEvenKnew_Content.2907F0AD1880C8AD.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/ItsBetterThanIEverEvenKnew"
   }
   RV_ZoneConfigurationComponent "{71662A9185814911}" {

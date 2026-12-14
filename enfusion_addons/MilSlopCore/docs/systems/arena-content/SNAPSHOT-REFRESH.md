@@ -19,7 +19,9 @@ placement prefabs and their metadata in the ignored cache under
 `Prepare-MS_EveronSnapshots.cmd` and `Prepare-MS_TestSnapshots.cmd` rebuild and
 validate the Everon and ShipSpawns caches. A changed reference requires an
 explicit Workbench refresh, save and commit. `IfMissing` checks files, metadata
-and database GUIDs. Refresh after property edits and before packaging.
+and database GUIDs. Closed arena receipts include wall paths and roof shadow
+spans. Refresh after property edits, including boundary or shadow offset
+changes, and before packaging.
 
 Linux test runners use the saved snapshot references from the checkout. For
 missing generated files, they look in Clyde's prepared `~/reforger/burnin/addons`
