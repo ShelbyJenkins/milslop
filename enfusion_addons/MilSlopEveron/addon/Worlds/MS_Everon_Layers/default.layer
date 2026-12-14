@@ -113,7 +113,7 @@ MS_ScenarioWorldRootEntity MilSlop {
       components {
        MS_ArenaAutoContentComponent "{AAB4000000000006}" {
         m_bEnabled 1
-        m_rSnapshot "{37348323778C3D41}Prefabs/Generated/MilSlopEveron/Warmup/WarmUpArea_1_Content.AC58583A57A6903A.et"
+        m_rSnapshot "{4F66088B932CA21E}Prefabs/Generated/MilSlopEveron/Warmup/WarmUpArea_1_Content.C19231C3BCD3E9C3.et"
         m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Warmup"
        }
        Hierarchy "{AAB1000000000041}" {
@@ -172,18 +172,6 @@ MS_ScenarioWorldRootEntity MilSlop {
           {
            coords 108.254 289.94 -480.32
            angles 0 -85.492 0
-           scale 5
-          }
-         }
-         $grp Vehicle : "{6445C1739978C10A}Prefabs/Vehicles/Flying/Piggy.et" {
-          Piggy1 {
-           coords 442.146 2.59 -28.957
-           angles 0 95.485 0
-           scale 5
-          }
-          Piggy2 {
-           coords -541.123 0.454 -213.676
-           angles 0 19.008 0
            scale 5
           }
          }
@@ -283,7 +271,7 @@ MS_ScenarioWorldRootEntity MilSlop {
       components {
        MS_ArenaAutoContentComponent "{AAB4000000000006}" {
         m_bEnabled 1
-        m_rSnapshot "{2B24F6AE5DF7BC15}Prefabs/Generated/MilSlopEveron/Warmup/WarmUpArea_2_Content.DC14207E06C4987E.et"
+        m_rSnapshot "{A4DB5591D33F83B5}Prefabs/Generated/MilSlopEveron/Warmup/WarmUpArea_2_Content.B59F2ABF049FA2BF.et"
         m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Warmup"
        }
        Hierarchy "{AAB1000000000041}" {
@@ -332,18 +320,6 @@ MS_ScenarioWorldRootEntity MilSlop {
           coords -92.777 393.575 -24.127
           angles -10.615 -85.239 -1.79
           scale 5
-         }
-         $grp Vehicle : "{6445C1739978C10A}Prefabs/Vehicles/Flying/Piggy.et" {
-          Piggy4 {
-           coords -39.17 -7.442 -1.543
-           angles 4.271 18.264 -9.888
-           scale 5
-          }
-          Piggy5 {
-           coords -268.168 -49.489 273.326
-           angles -8.156 -137.026 5.942
-           scale 25
-          }
          }
         }
        }

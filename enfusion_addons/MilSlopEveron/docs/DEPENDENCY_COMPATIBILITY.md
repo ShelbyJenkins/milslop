@@ -156,8 +156,6 @@ component can close the captain's seat for the arena; it is open as placed.
 
 ## Remaining package and model issues
 
-Orphan metadata in When pigs fly is checked within its Workshop package.
-
 Workbench 1.9.0.37 logs `resource not registered` with `Setting null GUID`
 for Suburban 1989's two armor test worlds, an HMAS Adelaide fittings material
 and three Physics Rope resources. These warnings require corrections in the
