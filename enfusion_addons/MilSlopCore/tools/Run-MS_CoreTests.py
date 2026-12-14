@@ -9,6 +9,9 @@ from headless import run_world
 
 
 def verdict(text):
+    exception = text.find("Virtual Machine Exception")
+    if exception >= 0:
+        raise ValueError(text[exception:exception + 1000])
     match = re.search(r"MS_TEST event=core_complete passed=(\d+) failed=(\d+)", text)
     if match:
         for line in text.splitlines():

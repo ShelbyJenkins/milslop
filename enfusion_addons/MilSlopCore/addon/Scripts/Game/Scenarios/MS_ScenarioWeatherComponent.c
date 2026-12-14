@@ -195,25 +195,25 @@ class MS_ScenarioWeatherComponent : ScriptComponent
 		// Check its schedule against every duration the rotation can leave behind,
 		// including the authored duration used before the first match.
 		float retainedDayDuration = manager.GetDayDuration();
-		foreach (MS_ScenarioOrderedPlaylistEntry candidate : compiled.m_aOrderedEntries)
+		foreach (MS_PlaylistEntry entry : compiled.m_Playlist.GetEntries())
 		{
-			float candidateScale = EffectiveTimeScale(candidate.m_Entry.m_Environment, defaults);
+			float candidateScale = EffectiveTimeScale(entry.m_Environment, defaults);
 			if (candidateScale > 0)
 				retainedDayDuration = Math.Max(retainedDayDuration, 86400.0 / candidateScale);
 		}
-		foreach (MS_ScenarioOrderedPlaylistEntry ordered : compiled.m_aOrderedEntries)
+		foreach (MS_PlaylistEntry entry : compiled.m_Playlist.GetEntries())
 		{
-			MS_MatchWeatherSpec spec = ordered.m_Entry.m_Environment.m_Weather;
+			MS_MatchWeatherSpec spec = entry.m_Environment.m_Weather;
 			if (!spec || spec.IsInherit())
 			{
 				if (defaults) spec = defaults.m_Weather;
 			}
-			float scale = EffectiveTimeScale(ordered.m_Entry.m_Environment, defaults);
+			float scale = EffectiveTimeScale(entry.m_Environment, defaults);
 			float dayDuration = retainedDayDuration;
 			if (scale > 0) dayDuration = 86400.0 / scale;
-			if (!ValidateSpec(spec, ordered.m_iTimeLimitSeconds, reason, manager, dayDuration))
+			if (!ValidateSpec(spec, entry.m_iTimeLimitSeconds, reason, manager, dayDuration))
 			{
-				reason = "invalid_match_weather:" + ordered.m_Entry.m_sEntryId + ":" + reason;
+				reason = "invalid_match_weather:" + entry.m_sEntryId + ":" + reason;
 				return false;
 			}
 		}

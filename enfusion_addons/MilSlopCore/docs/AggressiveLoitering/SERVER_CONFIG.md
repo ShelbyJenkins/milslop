@@ -33,8 +33,8 @@ schema, not the values authored in Everon. Inspect the matchups and the world
 root in Workbench for the world's settings.
 
 Each matchup sets its teams in Workbench. Player ratios must sum to one and
-give each team at least one seat. Each team's bot ratio ranges from 0 to 1
-independently.
+give each team at least one seat. [Server settings](../../../MilSlopEveron/README.md#server-settings)
+set bot share per matchup.
 
 ## Accepted ranges
 
@@ -54,8 +54,7 @@ independently.
 
 AL owns its combat start delay and live duration. The host owns warm-up,
 transition presentation and the result interval. A matchup's `Time Limit
-Seconds` overrides the AL default; `Warmup Seconds` overrides the world
-countdown. Each uses `-1` to inherit.
+Seconds` overrides the AL default. Use `-1` to inherit.
 
 Aggressive Loitering does not retain or schedule deletion for dead bots. The
 loaded world's native garbage policy owns character corpses, loose inventory,
@@ -83,7 +82,7 @@ The mode profile cannot select an arena or inject spawn geometry.
 `-alUseTestLifecycleConfig` replaces AL's start and live durations
 with the published accelerated mode preset, including matchup duration
 overrides. `-alValidateMatchLifecycle` also
-ignores the profile and uses built-in AL policy. Arena order and the COMPLETE
+ignores the profile and uses built-in AL policy. Matchup selection and the COMPLETE
 interval continue to come from the Mil Slop host.
 
 The consuming Everon assembly additionally accepts `-msMaxPlayersOverride

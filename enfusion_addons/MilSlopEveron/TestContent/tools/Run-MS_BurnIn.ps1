@@ -7,7 +7,7 @@ Plays every enabled matchup Rotations times with Bots bots beside this PC's
 client. A temporary copy of MS_Everon seats Bots + 1 players and backfills
 every vacant seat with a bot. The temporary world stays loaded
 throughout the run unless ReloadScenario is set. QuickCheck uses the Workbench
-MS_BurnInSettings prefab and authored match order.
+MS_BurnInSettings prefab and gives each matchup one turn per shuffled cycle.
 
 Copies burnin-server.sh and the changed add-ons of the TestContent closure to
 clyde, updates clyde's server when its build differs from this PC's, starts the
@@ -206,25 +206,9 @@ $layers = [ordered]@{}
 $enabled = 0
 $selectedLayers = @()
 $weights = @()
-$worldRoots = 0
+$root = $null
 foreach ($file in Get-ChildItem -LiteralPath $sourceLayers -Filter '*.layer' -File -Recurse) {
     $text = [IO.File]::ReadAllText($file.FullName)
-    # Warm-up sizes teams from the root's authored maximum, so the copy authors the burn-in capacity.
-    $rootBlocks = @(Get-InstanceBlocks $text '[A-Za-z]+_\w*WorldRootEntity')
-    for ($index = $rootBlocks.Count - 1; $index -ge 0; $index--) {
-        $root = $rootBlocks[$index]
-        $fields = [ordered]@{ m_iMaximumPlayers = $capacity }
-        # The final retirement ends this run. A cycle restart can already be
-        # unloading the world by the time the runner observes SELECTING.
-        if (!$ReloadScenario) { $fields.m_eScenarioReloadPolicy = 'DISABLED' }
-        if ($QuickCheck) {
-            $fields.m_iWarmupSeconds = $quickSettings.m_iWarmupSeconds
-            $fields.m_iCompleteDurationMs = $quickSettings.m_iCompleteDurationMs
-            $fields.m_bShufflePlaylist = 0
-        }
-        $text = $text.Remove($root.Start, $root.Text.Length).Insert($root.Start, (Set-BlockFields $root.Text $fields))
-        $worldRoots++
-    }
     if ($QuickCheck) {
         $teamMatchups = @(Get-InstanceBlocks $text 'AL_MatchupEntity')
         for ($index = $teamMatchups.Count - 1; $index -ge 0; $index--) {
@@ -253,15 +237,20 @@ foreach ($file in Get-ChildItem -LiteralPath $sourceLayers -Filter '*.layer' -Fi
         }
         $enabled++
         $selectedLayers += "$($file.BaseName)"
-        # The quick check's authored order deals every matchup one turn per cycle.
-        $weight = Get-BlockField $matchup.Text 'm_fWeight'
-        $weights += $(if ($QuickCheck -or !$weight) { 1 } else { [double]$weight })
         $configured = Set-MatchupPopulation $matchup.Text
         if ($ReloadRecovery -or $RetrySession -or $OnlyLayers) { $configured = Set-BlockFields $configured @{ m_eActivation = 'ENABLED' } }
-        if ($QuickCheck) { $configured = Set-QuickMatchupTiming $configured $matchup.Class $quickSettings }
+        if ($QuickCheck) { $configured = Set-QuickMatchup $configured $matchup.Class $quickSettings }
+        $weight = Get-BlockField $configured 'm_fWeight'
+        $weights += $(if ($weight) { [double]$weight } else { 1 })
         $text = $text.Remove($matchup.Start, $matchup.Text.Length).Insert($matchup.Start, $configured)
     }
-    $layers[$file.FullName.Substring($sourceLayers.Length + 1)] = $text
+    $key = $file.FullName.Substring($sourceLayers.Length + 1)
+    $layers[$key] = $text
+    foreach ($block in (Get-InstanceBlocks $text '[A-Za-z]+_\w*WorldRootEntity')) {
+        if ($root) { throw 'Multiple world roots in MS_Everon.' }
+        $root = $block
+        $rootLayer = $key
+    }
 }
 if ($ReloadRecovery -and $enabled -ne 2) { throw 'Reload recovery requires the enabled SkauPoint and Saint-Pierre matchups.' }
 if ($RetrySession -and $enabled -ne 1) { throw "Expected one matchup matching '$($retry.Matchup)' in the retry world. Found $enabled." }
@@ -269,7 +258,16 @@ $matchupCount = $enabled
 if (!$matchupCount) { throw 'MS_Everon enables no matchups.' }
 $missingLayers = @($OnlyLayers | Where-Object { $_ -and $_ -notin $selectedLayers })
 if ($missingLayers.Count -and !$RetrySession) { throw "No matchup in OnlyLayers layer(s): $($missingLayers -join ', ')." }
-if ($worldRoots -ne 1) { throw "Expected one world root in MS_Everon's layers; found $worldRoots." }
+if (!$root) { throw 'Missing world root in MS_Everon.' }
+$plannedMatches = Get-RotationMatches $weights $Rotations
+$fields = [ordered]@{ m_iMaximumPlayers = $capacity }
+if (!$ReloadScenario) { $fields.m_iMatchesBetweenReloads = $plannedMatches + 1 }
+elseif ($ReloadRecovery) { $fields.m_iMatchesBetweenReloads = $matchupCount }
+if ($QuickCheck) {
+    $fields.m_iWarmupSeconds = $quickSettings.m_iWarmupSeconds
+    $fields.m_iCompleteDurationMs = $quickSettings.m_iCompleteDurationMs
+}
+$layers[$rootLayer] = $layers[$rootLayer].Remove($root.Start, $root.Text.Length).Insert($root.Start, (Set-BlockFields $root.Text $fields))
 $worldGuid = [Guid]::NewGuid().ToString('N').Substring(0, 16).ToUpperInvariant()
 $worldMeta = [regex]::Replace([IO.File]::ReadAllText("$sourceWorld.meta"), 'Name "\{[0-9A-Fa-f]{16}\}[^"]*"',
     ('Name "{' + $worldGuid + '}MSBurnIn/MS_EveronBurnIn.ent"'))
@@ -286,9 +284,8 @@ foreach ($profileDirectory in @((Join-Path $stage 'server'), $clientProfile)) {
 }
 $world = '$profile:MSBurnIn/MS_EveronBurnIn.ent'
 $matchTarget = $Rotations * $matchupCount
-$plannedMatches = Get-RotationMatches $weights $Rotations
 Write-Output "Burn-in ${runId}: $matchupCount matchups x $Rotations, up to $plannedMatches matches, with $Bots bots on $ServerHost. Session: $session"
-if ($QuickCheck) { Write-Output "Match check: authored rotation order, $($quickSettings.m_iWarmupSeconds)s warm-up, $($quickSettings.m_iTimeLimitSeconds)s rounds." }
+if ($QuickCheck) { Write-Output "Match check: one turn per matchup, $($quickSettings.m_iWarmupSeconds)s warm-up, $($quickSettings.m_iTimeLimitSeconds)s rounds." }
 Write-Output "Layers: $($selectedLayers -join ', ')"
 if ($Preflight) { Write-Output 'Preflight only: nothing was sent to the server.'; return }
 

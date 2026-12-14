@@ -45,7 +45,6 @@ MS_ArenaEntityClosed SkauPoint {
  IsClosed 1
  LineColor 255 155 70 255
  m_sDisplayName "Skau Point"
- m_iMinimumPlayers 1
  {
   MS_ArenaPropsEntity props_skp {
    coords -45.259 51.33 307.415

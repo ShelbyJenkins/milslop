@@ -27,7 +27,6 @@ MS_ArenaEntityStraight SineQuaNon {
  IsClosed 0
  LineColor 255 155 70 255
  m_sDisplayName "sine qua non"
- m_iMinimumPlayers 1
  {
   MS_ArenaPropsEntity props_sine_qua_non {
    {
@@ -3213,7 +3212,6 @@ MS_ArenaEntityStraight SineQuaNon {
    m_rLoadingScreenImage "{D2FFC30874D0E09C}UI/Textures/LoadingScreens/MS_SineQuaNon_UI.edds"
    m_sLoadingScreenLocation "Sine Qua Non"
    m_eActivation ENABLED
-   m_iRotationOrder 4
    m_iWarmupAreaId 4
    m_iTimeLimitSeconds 860
    m_eTimeOverride RANDOM_TIME

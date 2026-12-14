@@ -28,8 +28,7 @@ page is only the procedure.
    [world layout](../../MilSlopCore/docs/product/AUTHORING.md#world-layout)).
    Name the entity after the layer. Leave every child unnamed.
 3. On the arena's `RV_ZoneConfigurationComponent` set **Zone ID** (for
-   example `chotain`). On the arena itself set **Display Name** and, if the
-   venue needs it, **Minimum Players**.
+   example `chotain`). Set **Display Name** on the arena.
 4. Move the arena to the venue with the Move tool, then select it, press `V`,
    and draw the polygon on the terrain with the Vector Tool. Add, drag, delete
    and reorder points freely. Keep it closed and free of self-intersections.
@@ -58,10 +57,8 @@ page is only the procedure.
    markers are inert. Teams are deliberately not part of the matchup prefab, so
    an arena that wants fewer factions simply adds fewer teams.
 7. Select the matchup child. Its Matchup ID derives from the zone and mode
-   (`chotain-timed-team-deathmatch`) unless you set one. Set **Rotation
-   Order** if the arena should not simply sort by ID among equal orders and
-   confirm **Warmup Area Id** names the area you chose. Then set
-   **Activation** to `Enabled`.
+   (`chotain-timed-team-deathmatch`) unless you set one. Confirm **Warmup Area Id**,
+   **Minimum Players** and **Weight**, then set **Activation** to `Enabled`.
 8. Optional per-arena work:
    - Resettable props: tick **Enabled** on the arena's
      `MS_ArenaAutoContentComponent`. Add an `MS_ArenaPropsEntity` from the
@@ -110,11 +107,8 @@ page is only the procedure.
    hand, and re-check the `Teams` block is still first in `default.layer`
    after any Workbench save.
 
-The shipping arenas are `Vanilla.layer` (`vanilla-ttdm`, order `0`),
-`IslandedInAStreamOfStars.layer` (`islanded-in-a-stream-of-stars-survivor`, Survivor, order `1`), `Pils.layer`
-(`pils-ttdm`, order `2`) and `SkauPoint.layer` (derived ID
-`skaupoint-timed-team-deathmatch`, order `0`). All four enable automatic
-gameplay-content capture on their arena roots.
+For examples of automatic gameplay-content capture, see `Vanilla.layer`,
+`IslandedInAStreamOfStars.layer`, `Pils.layer` and `SkauPoint.layer`.
 
 `SaintPierre.layer` is an enabled four-faction matchup.
 Its roster, native player loadouts, bot mappings, equal team ratios, and
@@ -192,9 +186,8 @@ proven.
 Host `MS_EveronRuntimeValidation` in `MilSlopTestContent`, which inherits
 Everon, to check that the loaded world compiles, that every compiled arena
 owns its zone, spawn routing, matchups, runtime arena, and any bot marker its
-mode requires, that the
-compiled listing is sorted by order and ID, and that every matchup resolves a match
-environment the world publishes. For the full enabled playlist, add
+mode requires, and that each enabled matchup has one playlist entry and
+resolves a match environment the world publishes. For the full enabled playlist, add
 `-alValidateMatchLifecycle`, which loads the accelerated test configuration
 and requires three complete host cycles. Run the
 [runtime log gate](RUNTIME_VALIDATION.md) against the same session.
@@ -206,8 +199,8 @@ In the attended host run, verify:
 - the boundary, curtain walls, bot marker, spawn routing, rules, and
   presentation all follow the same match generation;
 - every enabled matchup prepares, starts, completes, and tears down;
-- rotation chooses a random first matchup and covers every compatible matchup
-  before repeating, independent of entity or layer order;
+- rotation uses weighted turns and avoids repeats while a different matchup
+  has an eligible turn;
 - switching leaves no effects, actors, tasks, callbacks, reservations, or UI
   behind from the match that just ended; and
 - join-in-progress receives the current world, mode, arena, ruleset, phase,

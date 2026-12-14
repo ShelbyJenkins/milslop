@@ -341,13 +341,40 @@ SaintPierre.layer               four-faction matchup using warm-up area 3
 SkauPoint.layer
 ```
 
-The root-level `MilSlop` entity owns `Maximum Players` (`30` in the
-shipping world), matching the mission header and server configuration.
-Core apportions that maximum over each matchup's participating
-teams using their authored ratios. See [team authoring](docs/ADD_ARENA.md).
-Core does not require
-it to divide evenly by a team count. Arena and matchup authoring can constrain
-only their minimum player count.
+### Server settings
+
+Edit **MilSlop** in `MS_Everon.ent` for **Maximum Players** (30),
+**Warmup Seconds** (90) and **Matches Between Reloads** (10).
+Each matchup owns **Activation**, **Minimum Players**, **Weight** and
+**Bot Share Percent**.
+
+On the Linux host edit `/etc/milslop/MilSlop.json`, then run `milslop-run`.
+Each deployment keeps its own copy for restarts and rollback. Omitted
+fields inherit Workbench defaults. Use [matchup IDs](docs/MATCHUP_INDEX.md) as keys.
+
+```json
+{
+  "maxPlayers": 24,
+  "warmupSeconds": 30,
+  "matchesBetweenReloads": 8,
+  "matchups": {
+    "vanilla-ttdm": { "enabled": true, "minimumPlayers": 0, "weight": 2, "botShare": 75 },
+    "vanilla-fort-koth": { "enabled": false }
+  }
+}
+```
+
+`milslop-run` sets Reforger's admission limit before launch. The mission header's
+player count is menu metadata. For manual hosting edit `$profile:MilSlop.json`
+and set `game.maxPlayers` in the native server config. Omit `maxPlayers` in
+the profile or match the native limit. Check `MS_CONFIG` at startup.
+
+Capacity is 1–128 with at least one seat per team. Warmup is 0–300 seconds.
+Reload after 1–10,000 completed matches. Minimum players counts humans at
+selection only. Weight is 0.01–100 turns per shuffled cycle. Bot share is
+0–100% of each team's seats, rounded half up. Humans replace bots.
+
+### Arena authoring
 
 The base's `MS_EveronAuthoringRoot.et` inherits Core's `MS_WorldRoot.et`.
 Each arena's Settings child is an `RV_DefaultSettings.et` instance; arenas and
@@ -378,9 +405,10 @@ Play and hosted sessions, enable **Mil Slop / World / Base World Only** on
 `MilSlop`. Plugin launches override that setting for their session.
 
 The same menu offers **Play Matchup**, **Preview Arena** and **Preview Matchup**.
-**Mil Slop Play Settings** saves **Include Warmup** for match launches and
-**Start In Game Master** for previews, including Base World Only. Play Matchup
-returns to World Editor after results and cleanup. Previews stay open until Stop.
+**Mil Slop Play Settings** controls warm-up and test capacity for Play Matchup.
+Select a matchup to set its bot share. **Start In Game Master** applies to
+previews, including Base World Only. Play Matchup returns to World Editor
+after results and cleanup. Previews stay open until Stop.
 
 See [Launch matches and previews](docs/WORKBENCH_PREVIEW.md) for selection,
 camera controls, environment experiments and the live validation procedure.
@@ -821,9 +849,9 @@ remain live-client acceptance concerns.
 
 `GameMode_MilSlop_EveronModes.et` composes AL with the selected individual modes and
 shared scenario services. `MS_ScenarioAssemblyCompiler` validates shared arena
-and matchup authoring, creates arena bindings, and sorts the compiled listing
-by rotation order, then matchup ID. By default, the host randomly selects
-compatible matchups without replacement each cycle. `MS_ScenarioHostComponent` supplies
+and matchup authoring and creates arena bindings. The host uses
+[weighted rotation](../MilSlopCore/docs/product/AUTHORING.md#activation-and-rotation).
+`MS_ScenarioHostComponent` supplies
 the compiled RV zones to the provider.
 
 [Core's AL integration](../MilSlopCore/docs/AggressiveLoitering/INTEGRATION.md) supplies

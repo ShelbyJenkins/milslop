@@ -102,14 +102,14 @@ class MS_ScenarioSeaComponent : ScriptComponent
 		reason = "";
 		if (!m_Sea || m_Sea.CanFollowWeather())
 			return true;
-		foreach (MS_ScenarioOrderedPlaylistEntry ordered : compiled.m_aOrderedEntries)
+		foreach (MS_PlaylistEntry entry : compiled.m_Playlist.GetEntries())
 		{
 			MS_MatchSeaSpec sea;
 			string resolveReason;
-			MS_MatchSeaSpec.Resolve(ordered.m_Entry.m_Environment.m_Sea, compiled.m_Policy.m_DefaultEnvironment.m_Sea, sea, resolveReason);
+			MS_MatchSeaSpec.Resolve(entry.m_Environment.m_Sea, compiled.m_Policy.m_DefaultEnvironment.m_Sea, sea, resolveReason);
 			if (!sea || sea.m_eBehavior == MS_EMatchSeaBehavior.WEATHER_DRIVEN)
 			{
-				reason = "invalid_match_sea:" + ordered.m_Entry.m_sEntryId
+				reason = "invalid_match_sea:" + entry.m_sEntryId
 					+ ":weather-driven sea needs Nobody's Sea Storm Wind Speed above its Preset Maximum Wind Speed";
 				return false;
 			}
@@ -120,13 +120,13 @@ class MS_ScenarioSeaComponent : ScriptComponent
 	static bool ValidateSchedules(MS_ScenarioCompiledAuthoring compiled, out string reason)
 	{
 		reason = "";
-		foreach (MS_ScenarioOrderedPlaylistEntry ordered : compiled.m_aOrderedEntries)
+		foreach (MS_PlaylistEntry entry : compiled.m_Playlist.GetEntries())
 		{
 			MS_MatchSeaSpec sea;
-			if (!MS_MatchSeaSpec.Resolve(ordered.m_Entry.m_Environment.m_Sea, compiled.m_Policy.m_DefaultEnvironment.m_Sea, sea, reason)
-				|| !sea.IsValid(reason, ordered.m_iTimeLimitSeconds))
+			if (!MS_MatchSeaSpec.Resolve(entry.m_Environment.m_Sea, compiled.m_Policy.m_DefaultEnvironment.m_Sea, sea, reason)
+				|| !sea.IsValid(reason, entry.m_iTimeLimitSeconds))
 			{
-				reason = "invalid_match_sea:" + ordered.m_Entry.m_sEntryId + ":" + reason;
+				reason = "invalid_match_sea:" + entry.m_sEntryId + ":" + reason;
 				return false;
 			}
 		}

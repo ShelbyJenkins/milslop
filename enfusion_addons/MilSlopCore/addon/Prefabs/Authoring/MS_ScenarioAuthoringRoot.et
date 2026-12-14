@@ -1,7 +1,5 @@
 // Reusable Mil Slop scenario root. Add arenas and their concrete matchups.
 MS_ScenarioWorldRootEntity : "{359CCC46FC9444C1}Prefabs/Authoring/MS_WorldRoot.et" {
- m_eScenarioReloadPolicy 1
- m_iScenarioReloadMatches 10
  m_bHealthLoggingEnabled 1
  m_iHealthLogIntervalSeconds 10
  m_eGlobalWeatherBehavior "Automatic weather"

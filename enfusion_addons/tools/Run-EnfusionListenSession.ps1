@@ -5,6 +5,9 @@ param(
     [Parameter(Mandatory)][int]$Port,
     [Parameter(Mandatory)][string]$ReadyPattern,
     [string]$Matchup,
+    [ValidateRange(1,128)][int]$MaxPlayers,
+    [ValidateRange(0,300)][int]$WarmupSeconds,
+    [ValidateRange(0,100)][int]$BotShare,
     [switch]$HostOnly,
     [switch]$LateJoin,
     [switch]$NoSound,
@@ -18,6 +21,7 @@ param(
     [switch]$WindowMeleeValidation
 )
 $ErrorActionPreference = 'Stop'
+if ($PSBoundParameters.ContainsKey('BotShare') -and !$Matchup) { throw 'BotShare requires a selected Matchup.' }
 if ($FinishPattern -and !$HostOnly) { throw 'FinishPattern requires HostOnly.' }
 if ($LateJoin -and $HostOnly) { throw 'LateJoin requires the host and initial observer.' }
 if (@($MotorPoolValidation, $S105SeatValidation, $EnclosedSeatValidation, $WindowMeleeValidation).Where({ $_ }).Count -gt 1) { throw 'Select one multiplayer validation.' }
@@ -129,23 +133,6 @@ $session = Join-Path ([IO.Path]::GetTempPath()) ([IO.Path]::GetFileNameWithoutEx
 $hostProfile = Join-Path $session 'host'
 $clientProfile = Join-Path $session 'client'
 New-Item -ItemType Directory -Force -Path $hostProfile, $clientProfile | Out-Null
-if ($Matchup) {
-    $copyDirectory = Join-Path $session 'scenario'
-    New-Item -ItemType Directory -Path $copyDirectory | Out-Null
-    Copy-Item -LiteralPath $sourceWorld -Destination $copyDirectory
-    $sourceLayers = [IO.Path]::ChangeExtension($sourceWorld, $null).TrimEnd('.') + '_Layers'
-    Copy-Item -LiteralPath $sourceLayers -Destination $copyDirectory -Recurse
-    $pattern = '(?s)(m_sMatchupId\s+"' + [regex]::Escape($Matchup) + '"(?:[^{}"]|"[^"]*")*?\bm_eActivation\s+)(?:ENABLED|DISABLED|0|1)\b'
-    $selected = 0
-    foreach ($layer in Get-ChildItem -LiteralPath $copyDirectory -Recurse -Filter '*.layer') {
-        $text = [IO.File]::ReadAllText($layer.FullName) -replace '\bm_eActivation\s+(?:ENABLED|1)\b', 'm_eActivation DISABLED'
-        $selected += [regex]::Matches($text, $pattern).Count
-        $text = [regex]::Replace($text, $pattern, '${1}ENABLED')
-        [IO.File]::WriteAllText($layer.FullName, $text, (New-Object Text.UTF8Encoding($false)))
-    }
-    if ($selected -ne 1) { throw "Expected one authored matchup '$Matchup'; found $selected." }
-    $World = Join-Path $copyDirectory (Split-Path $sourceWorld -Leaf)
-}
 $common = @('-gproj', (Quote-Argument $project), '-addons', ($graph.LoadedGuids -join ','),
     '-addonsDir', (Quote-Argument ((@("$gameDirectory/addons") + $roots + @($workshop)) -join ',')),
     '-logLevel', 'debug', '-noThrow', '-disableCrashReporter', '-noPause', '-maxFPS', '60', '-forceUpdate', '-logsDir', 'session')
@@ -177,6 +164,10 @@ $clientWindowStyle = if ($ShowClient) { 'Normal' } else { 'Hidden' }
 try {
     Write-Output "Starting $World. Host only: $HostOnly. Logs: $session"
     $hostArgs = $common + @('-server', (Quote-Argument $World), '-addr', "127.0.0.1:$Port", '-profile', (Quote-Argument $hostProfile))
+    if ($Matchup) { $hostArgs += @('-msMatchupOverride', (Quote-Argument $Matchup)) }
+    if ($MaxPlayers) { $hostArgs += @('-msMaxPlayersOverride', $MaxPlayers) }
+    if ($PSBoundParameters.ContainsKey('WarmupSeconds')) { $hostArgs += @('-msWarmupSecondsOverride', $WarmupSeconds) }
+    if ($PSBoundParameters.ContainsKey('BotShare')) { $hostArgs += @('-msBotShareOverride', (Quote-Argument "${Matchup}:$BotShare")) }
     $hostProcess = Start-Process -FilePath (Join-Path $gameDirectory 'ArmaReforgerSteamDiag.exe') -ArgumentList $hostArgs -WorkingDirectory $gameDirectory -WindowStyle $clientWindowStyle -PassThru
     $deadline = (Get-Date).AddSeconds(90)
     do {
@@ -186,7 +177,8 @@ try {
         if ((Get-Date) -gt $deadline) { throw "Listen host did not become ready; see $hostProfile." }
         $log = Get-ChildItem -LiteralPath $hostProfile -Recurse -Filter console.log | Select-Object -First 1
         if ($validation) { $null = Read-ValidationVerdict $hostProfile 'host' }
-        $ready = $log -and (Select-String -LiteralPath $log.FullName -Pattern $ReadyPattern -Quiet)
+        $ready = if ($log) { Select-String -LiteralPath $log.FullName -Pattern $ReadyPattern, 'MS_HOST event=configuration_failed' | Select-Object -First 1 }
+        if ($ready -and $ready.Line.Contains('MS_HOST event=configuration_failed')) { throw $ready.Line }
     } while (!$ready)
     if ($HostOnly) {
         Write-Output "Single game instance running. Host PID $($hostProcess.Id)."

@@ -27,7 +27,6 @@ MS_ArenaEntityClosed StartupValidationArena {
  IsClosed 1
  LineColor 255 155 70 255
  m_sDisplayName "Startup validation"
- m_iMinimumPlayers 1
  {
   MS_ArenaPropsEntity UnmanagedProps {
    {
@@ -65,6 +64,7 @@ MS_ArenaEntityClosed StartupValidationArena {
   }
   AL_MatchupEntity AlReplacementOverflow : "{23D37EDD49E3259C}Prefabs/Authoring/AL_Matchup_TimedTeamDeathmatch.et" {
    m_sMatchupId "sv-al-invalid-bot-ratio"
+   m_iBotSharePercent 110
    m_eActivation ENABLED
    m_iWarmupAreaId 1
    {
@@ -72,7 +72,6 @@ MS_ArenaEntityClosed StartupValidationArena {
      m_rTeamPrefab "{F0732E15BABF4F6D}Prefabs/Teams/MS_Team_US.et"
      m_iWarmupAreaTeamGeoId 1
      m_fPlayerRatio 0.5
-     m_fBotRatio 1.1
      m_eSpawnMode RANDOM_IN_ARENA
     }
     MS_MatchupTeamEntity : "{B2DBDEBF638C3971}Prefabs/Authoring/MS_MatchupTeam.et" {

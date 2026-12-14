@@ -1,10 +1,3 @@
-enum MS_EScenarioReloadPolicy
-{
-	DISABLED,
-	CYCLE,
-	MATCH_COUNT
-}
-
 [BaseContainerProps()]
 class MS_HostPolicy : JsonApiStruct
 {
@@ -20,12 +13,8 @@ class MS_HostPolicy : JsonApiStruct
 	[Attribute("15000", UIWidgets.EditBox, "Maximum teardown time in milliseconds.", "1 600000 100", category: "Mil Slop/Host")]
 	int m_iTeardownTimeoutMs;
 
-	[Attribute("16", UIWidgets.EditBox, "Recent playlist selections retained for cooldown decisions.", "1 256 1", category: "Mil Slop/Host")]
-	int m_iSelectionHistoryLimit;
-
-	bool m_bShufflePlaylist = true;
-	MS_EScenarioReloadPolicy m_eScenarioReloadPolicy;
-	int m_iScenarioReloadMatches = 10;
+	int m_iWarmupSeconds;
+	int m_iMatchesBetweenReloads = 10;
 	bool m_bHealthLoggingEnabled;
 	int m_iHealthLogIntervalSeconds = 10;
 
@@ -44,10 +33,8 @@ class MS_HostPolicy : JsonApiStruct
 		RegV("m_iStartTimeoutMs");
 		RegV("m_iCompleteDurationMs");
 		RegV("m_iTeardownTimeoutMs");
-		RegV("m_iSelectionHistoryLimit");
-		RegV("m_bShufflePlaylist");
-		RegV("m_eScenarioReloadPolicy");
-		RegV("m_iScenarioReloadMatches");
+		RegV("m_iWarmupSeconds");
+		RegV("m_iMatchesBetweenReloads");
 		RegV("m_bHealthLoggingEnabled");
 		RegV("m_iHealthLogIntervalSeconds");
 		RegV("m_DefaultEnvironment");
@@ -62,20 +49,22 @@ class MS_HostPolicy : JsonApiStruct
 			rejectionReason = "health log interval must be between 1 and 3600 seconds";
 			return false;
 		}
-		if (m_eScenarioReloadPolicy < MS_EScenarioReloadPolicy.DISABLED
-			|| m_eScenarioReloadPolicy > MS_EScenarioReloadPolicy.MATCH_COUNT
-			|| (m_eScenarioReloadPolicy == MS_EScenarioReloadPolicy.MATCH_COUNT && m_iScenarioReloadMatches < 1))
+		if (m_iWarmupSeconds < 0 || m_iWarmupSeconds > 300)
 		{
-			rejectionReason = "scenario reload requires a valid policy and a positive match count";
+			rejectionReason = "Warmup Seconds must be between 0 and 300";
+			return false;
+		}
+		if (m_iMatchesBetweenReloads < 1 || m_iMatchesBetweenReloads > 10000)
+		{
+			rejectionReason = "Matches Between Reloads must be between 1 and 10000";
 			return false;
 		}
 		if (m_iPrepareTimeoutMs <= 0
 			|| m_iStartTimeoutMs <= 0
 			|| m_iCompleteDurationMs < 0
-			|| m_iTeardownTimeoutMs <= 0
-			|| m_iSelectionHistoryLimit <= 0)
+			|| m_iTeardownTimeoutMs <= 0)
 		{
-			rejectionReason = "host policy contains an invalid duration or history limit";
+			rejectionReason = "host policy contains an invalid duration";
 			return false;
 		}
 

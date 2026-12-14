@@ -52,7 +52,6 @@ MS_ArenaEntityStraight ExplicitOnly {
  }
  IsClosed 0
  LineColor 255 155 70 255
- m_iMinimumPlayers 1
  {
   RV_StraightWallPathEntity TravelPath : "{41A4C7B53BF14401}Prefabs/Authoring/RV_StraightWallPath.et" {
    coords 3 0 0
@@ -103,7 +102,6 @@ MS_ArenaEntityClosed InvalidRounded {
  }
  IsClosed 1
  LineColor 255 155 70 255
- m_iMinimumPlayers 1
  {
   RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
    components {
@@ -141,7 +139,6 @@ MS_ArenaEntityStraight outside {
  }
  IsClosed 0
  LineColor 255 155 70 255
- m_iMinimumPlayers 1
  {
   RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
    components {
@@ -193,7 +190,6 @@ MS_ArenaEntityStraight roam {
  }
  IsClosed 0
  LineColor 255 155 70 255
- m_iMinimumPlayers 1
  {
   RV_ZoneSettingsEntity : "{52D07498F34648C6}Prefabs/Authoring/RV_DefaultSettings.et" {
    components {

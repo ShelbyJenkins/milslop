@@ -67,7 +67,6 @@ MS_ArenaEntityClosed AirfieldRace {
  IsClosed 1
  LineColor 255 155 70 255
  m_sDisplayName "Airfield test arena"
- m_iMinimumPlayers 1
  {
   MS_FreeForAllMatchupEntity AirfieldFFA {
    ID "D643CE90657649F2"
@@ -77,9 +76,7 @@ MS_ArenaEntityClosed AirfieldRace {
    }
    m_sMatchupId "airfield-ffa"
    m_eActivation ENABLED
-   m_iRotationOrder 0
    m_iTimeLimitSeconds 30
-   m_iWarmupSeconds 90
    m_iWarmupAreaId 4
    m_eTimeOverride FIXED_TIME
    m_eWeatherOverride FIXED_STATE
@@ -100,8 +97,6 @@ MS_ArenaEntityClosed AirfieldRace {
    }
    m_sMatchupId "airfield-race-test"
    m_eActivation ENABLED
-   m_iRotationOrder 1
-   m_iCooldownMatches 1
    m_iWarmupAreaId 4
    m_iTimeLimitSeconds 180
    m_eTimeOverride FIXED_TIME

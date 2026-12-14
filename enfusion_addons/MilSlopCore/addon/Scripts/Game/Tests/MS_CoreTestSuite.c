@@ -265,14 +265,6 @@ class MS_TestModeFactory : MS_ModeFactory
 	}
 }
 
-class MS_TestOrderedPlaylistSelector : MS_PlaylistSelector
-{
-	override protected int ChooseIndex(int count)
-	{
-		return 0;
-	}
-}
-
 class MS_CoreTestFixture
 {
 	ref MS_HostPolicy m_Policy;
@@ -287,11 +279,9 @@ class MS_CoreTestFixture
 		m_Policy.m_iStartTimeoutMs = 10;
 		m_Policy.m_iCompleteDurationMs = 5;
 		m_Policy.m_iTeardownTimeoutMs = 10;
-		m_Policy.m_iSelectionHistoryLimit = 8;
 		m_Playlist = new MS_Playlist();
 		m_Arenas = new MS_ArenaCatalog();
 		m_Host = new MS_HostCoordinator();
-		m_Host.SetPlaylistSelector(new MS_TestOrderedPlaylistSelector());
 	}
 
 	// A fixture's first ticks cross the signed 32-bit world-millisecond boundary.
@@ -342,9 +332,8 @@ class MS_CoreTestSuite
 		MS_CoreTestState state = new MS_CoreTestState();
 		TestGarbagePolicy(state);
 		TestStateTransitions(state);
-		TestSelectionCycle(state);
-		TestCompatibilityFiltering(state);
-		TestCooldownBehavior(state);
+		TestMinimumHumansAtSelection(state);
+		TestRepeatPrevention(state);
 		TestArenaBindingLifecycle(state);
 		TestArenaActivationFailure(state);
 		TestArenaDeactivationFailure(state);
@@ -380,42 +369,25 @@ class MS_CoreTestSuite
 	protected static void TestScenarioReload(MS_CoreTestState state)
 	{
 		MS_CoreTestFixture fixture = CreateTwoEntryFixture();
-		fixture.m_Policy.m_eScenarioReloadPolicy = MS_EScenarioReloadPolicy.DISABLED;
 		string reason;
-		state.Check(fixture.Configure(reason) && fixture.Start(0, reason), "reload: disabled host starts");
-		int nowMs;
-		for (int match = 0; match < 3; match++)
-			state.Check(CompleteReloadTestMatch(fixture, nowMs) && fixture.m_Host.GetReloadReason().IsEmpty(), "reload: disabled policy crosses cycle without request");
-
-		fixture = CreateTwoEntryFixture();
-		fixture.m_Policy.m_eScenarioReloadPolicy = MS_EScenarioReloadPolicy.CYCLE;
-		state.Check(fixture.Configure(reason) && fixture.Start(0, reason), "reload: cycle host starts");
-		nowMs = 0;
-		state.Check(CompleteReloadTestMatch(fixture, nowMs) && fixture.m_Host.GetReloadReason().IsEmpty(), "reload: unfinished cycle continues");
-		state.Check(CompleteReloadTestMatch(fixture, nowMs), "reload: cycle finishes teardown");
-		fixture.Tick(++nowMs);
-		MS_RotationState saved = fixture.m_Host.SaveRotation();
-		state.Check(saved && fixture.m_Host.GetReloadReason() == "cycle" && saved.m_iMatchSequence == 2
-			&& saved.m_iCompletedMatches == 2 && saved.m_aCycleTurns.Count() == 2, "reload: cycle pauses before constructing the next match");
-		fixture.Tick(++nowMs);
-		state.Check(fixture.m_Host.GetGeneration() == 2, "reload: pending request prevents new match construction");
-		fixture.m_Host.CancelReload();
-		fixture.Tick(++nowMs);
-		state.Check(fixture.m_Host.GetGeneration() == 3 && fixture.m_Host.GetReloadReason().IsEmpty(), "reload: rejected restart resumes rotation without a request loop");
-
-		fixture = CreateTwoEntryFixture();
-		fixture.m_Policy.m_eScenarioReloadPolicy = MS_EScenarioReloadPolicy.MATCH_COUNT;
-		fixture.m_Policy.m_iScenarioReloadMatches = 3;
+		fixture.m_Policy.m_iMatchesBetweenReloads = 0;
+		state.Check(!fixture.Configure(reason), "reload: zero cannot disable reloads");
+		fixture.m_Policy.m_iMatchesBetweenReloads = 10001;
+		state.Check(!fixture.Configure(reason), "reload: reject an interval above the editor range");
+		fixture.m_Policy.m_iMatchesBetweenReloads = 3;
 		state.Check(fixture.Configure(reason) && fixture.Start(0, reason), "reload: match-count host starts");
-		nowMs = 0;
+		int nowMs;
 		for (int completed = 0; completed < 3; completed++)
 		{
 			state.Check(CompleteReloadTestMatch(fixture, nowMs), "reload: counted match completes");
-			state.Check(fixture.m_Host.GetReloadReason().IsEmpty() == (completed < 2), "reload: N-match threshold counts retired results");
+			state.Check(fixture.m_Host.IsReloadDue() == (completed == 2), "reload: N-match threshold counts retired results");
 		}
-		saved = fixture.m_Host.SaveRotation();
+		fixture.Tick(++nowMs);
+		state.Check(fixture.m_Host.GetGeneration() == 3, "reload: pending request prevents new match construction");
+		MS_RotationState saved = fixture.m_Host.SaveRotation();
 		state.Check(saved && saved.m_iMatchSequence == 3 && saved.m_iCompletedMatches == 3
-			&& saved.m_aRecentEntries.Count() == 3 && saved.m_aCycleTurns.Count() == 1, "reload: mid-cycle snapshot retains history and counters");
+			&& saved.m_aEntryIds.Count() == 2 && Math.Floor(saved.m_aTurns[0]) + Math.Floor(saved.m_aTurns[1]) == 1,
+			"reload: mid-cycle snapshot retains the remaining turn and counters");
 		if (!saved) return;
 		saved.m_iEpoch = 2;
 		saved.m_aExpectedPeers.Insert("8cba849c-3cdc-4f49-9555-832403fa1930");
@@ -423,27 +395,27 @@ class MS_CoreTestSuite
 		MS_RotationState restored = new MS_RotationState();
 		restored.ExpandFromRAW(saved.AsString());
 		state.Check(restored.m_sWorldId == "everon" && restored.m_iEpoch == 2
-			&& restored.m_iGeneration == 3 && restored.m_aExpectedPeers.Count() == 1
+			&& restored.m_iGeneration == 3 && restored.m_sLastEntryId == saved.m_sLastEntryId
+			&& restored.m_aExpectedPeers.Count() == 1
 			&& restored.m_aExpectedPeers[0] == saved.m_aExpectedPeers[0], "reload: engine JSON round-trip preserves session values");
 		fixture = CreateTwoEntryFixture();
-		fixture.m_Policy.m_eScenarioReloadPolicy = MS_EScenarioReloadPolicy.MATCH_COUNT;
-		fixture.m_Policy.m_iScenarioReloadMatches = 3;
+		fixture.m_Policy.m_iMatchesBetweenReloads = 3;
 		state.Check(fixture.Configure(reason), "reload: replacement host configures");
 		fixture.m_Host.RestoreRotation(restored);
 		fixture.Start(0, reason);
 		fixture.Tick(1);
-		state.Check(fixture.m_Host.GetCurrentEntryId() == "entry-b" && fixture.m_Host.GetGeneration() == 4,
+		state.Check(fixture.m_Host.GetCurrentEntryId() != saved.m_sLastEntryId && fixture.m_Host.GetGeneration() == 4,
 			"reload: replacement host resumes the unfinished cycle and generation");
 		nowMs = 1;
 		for (int next = 0; next < 3; next++)
 		{
 			state.Check(CompleteReloadTestMatch(fixture, nowMs), "reload: restored host completes another match");
-			state.Check(fixture.m_Host.GetReloadReason().IsEmpty() == (next < 2), "reload: N-match interval restarts in the new world");
+			state.Check(fixture.m_Host.IsReloadDue() == (next == 2), "reload: N-match interval restarts in the new world");
 		}
 		saved = fixture.m_Host.SaveRotation();
 		state.Check(saved && saved.m_iCompletedMatches == 6 && saved.m_iMatchSequence == 6, "reload: lifetime match counters survive reload");
 		fixture.m_Host.RequestStop(MS_CoreTestFixture.Time(++nowMs));
-		state.Check(fixture.m_Host.GetPhase() == MS_EHostPhase.LOBBY && fixture.m_Host.GetReloadReason().IsEmpty()
+		state.Check(fixture.m_Host.GetPhase() == MS_EHostPhase.LOBBY && !fixture.m_Host.IsReloadDue()
 			&& !fixture.m_Host.SaveRotation(), "reload: stopping cancels a pending restart");
 		fixture.Start(++nowMs, reason);
 		fixture.Tick(++nowMs);
@@ -452,30 +424,31 @@ class MS_CoreTestSuite
 		MS_TestModeBehavior behavior = new MS_TestModeBehavior();
 		behavior.m_bFailPrepare = true;
 		fixture = CreateSingleEntryFixture("mode", behavior);
-		fixture.m_Policy.m_eScenarioReloadPolicy = MS_EScenarioReloadPolicy.MATCH_COUNT;
-		fixture.m_Policy.m_iScenarioReloadMatches = 1;
+		fixture.m_Policy.m_iMatchesBetweenReloads = 1;
 		fixture.Configure(reason);
 		fixture.Start(0, reason);
 		nowMs = 0;
 		state.Check(fixture.AdvanceToPhase(MS_EHostPhase.TEARDOWN, nowMs)
 			&& fixture.AdvanceToPhase(MS_EHostPhase.SELECTING, nowMs)
-			&& fixture.m_Host.GetReloadReason().IsEmpty(), "reload: failed starts do not count as completed matches");
+			&& !fixture.m_Host.IsReloadDue(), "reload: failed starts do not count as completed matches");
 		behavior.m_bFailPrepare = false;
 		nowMs += 1000;
 		state.Check(CompleteReloadTestMatch(fixture, nowMs), "reload: healthy match follows failed start");
 		saved = fixture.m_Host.SaveRotation();
 		state.Check(saved && saved.m_iCompletedMatches == 1 && saved.m_iMatchSequence == 2, "reload: only the successful match counts toward N");
+		fixture.m_Host.CancelReload();
+		fixture.Tick(++nowMs);
+		state.Check(fixture.m_Host.GetGeneration() == 3 && !fixture.m_Host.IsReloadDue(), "reload: rejected restart resumes rotation without a request loop");
 
 		behavior = new MS_TestModeBehavior();
 		behavior.m_bTeardownNeverCompletes = true;
 		fixture = CreateSingleEntryFixture("mode", behavior);
-		fixture.m_Policy.m_eScenarioReloadPolicy = MS_EScenarioReloadPolicy.MATCH_COUNT;
-		fixture.m_Policy.m_iScenarioReloadMatches = 1;
+		fixture.m_Policy.m_iMatchesBetweenReloads = 1;
 		fixture.Configure(reason);
 		fixture.Start(0, reason);
 		nowMs = 0;
 		state.Check(fixture.AdvanceToPhase(MS_EHostPhase.TEARDOWN, nowMs)
-			&& fixture.m_Host.GetReloadReason().IsEmpty() && !fixture.m_Host.SaveRotation(), "reload: unfinished retirement cannot request or save a restart");
+			&& !fixture.m_Host.IsReloadDue() && !fixture.m_Host.SaveRotation(), "reload: unfinished retirement cannot request or save a restart");
 		fixture.m_Host.Shutdown();
 	}
 
@@ -620,99 +593,52 @@ class MS_CoreTestSuite
 		state.Check(machine.IsTimedOut(MS_CoreTestFixture.Time(11)), "phase deadline expires at deadline");
 	}
 
-	protected static void TestSelectionCycle(MS_CoreTestState state)
+	protected static void TestMinimumHumansAtSelection(MS_CoreTestState state)
+	{
+		MS_CoreTestFixture fixture = CreateSingleEntryFixture("mode", new MS_TestModeBehavior());
+		fixture.m_Playlist.Get(0).m_iMinimumPlayers = 1;
+		string reason;
+		state.Check(fixture.Configure(reason) && fixture.Start(0, reason), "minimum-human fixture starts");
+		fixture.m_Host.Tick(MS_CoreTestFixture.Time(1), 0);
+		state.Check(fixture.m_Host.GetPhase() == MS_EHostPhase.LOBBY, "human-only matchup waits on an empty server");
+		fixture.m_Host.Start(MS_CoreTestFixture.Time(2), 1, reason);
+		fixture.m_Host.Tick(MS_CoreTestFixture.Time(3), 1);
+		for (int tick = 4; tick < 24 && fixture.m_Host.GetPhase() != MS_EHostPhase.COMPLETE; tick++)
+			fixture.m_Host.Tick(MS_CoreTestFixture.Time(tick), 0);
+		state.Check(fixture.m_Host.GetPhase() == MS_EHostPhase.COMPLETE, "a selected match finishes after the last human leaves");
+	}
+
+	protected static void TestRepeatPrevention(MS_CoreTestState state)
 	{
 		MS_CoreTestFixture fixture = CreateTwoEntryFixture();
-		MS_PlaylistSelector selector = new MS_TestOrderedPlaylistSelector();
+		fixture.m_Playlist.Get(0).m_fWeight = 2;
+		fixture.m_Playlist.Get(1).m_sArenaId = "arena-a";
+		fixture.m_Playlist.Get(1).m_iMinimumPlayers = 8;
 		MS_SelectionHistory history = new MS_SelectionHistory();
 		MS_SelectionDecision decision;
 		string failureReason;
-		state.Check(
-			selector.TrySelect(
-				"everon", 8, fixture.m_Playlist,
-				fixture.m_Arenas, history, decision, failureReason),
-			"selector finds first entry"
-		);
-		state.Check(
-			decision && decision.m_Entry.m_sEntryId == "entry-a",
-			"controlled draw selects first compatible entry"
-		);
-		if (!decision) return;
-		history.Record(decision.m_Entry.m_sEntryId);
-		state.Check(
-			selector.TrySelect(
-				"everon", 8, fixture.m_Playlist,
-				fixture.m_Arenas, history, decision, failureReason),
-			"selector finds second entry"
-		);
-		state.Check(
-			decision && decision.m_Entry.m_sEntryId == "entry-b",
-			"cycle selects the remaining compatible entry"
-		);
-	}
+		array<string> expected = {"entry-a", "entry-b", "entry-a"};
+		array<int> players = {0, 8, 8};
+		foreach (int index, string entryId : expected)
+		{
+			state.Check(MS_PlaylistSelector.TrySelect("everon", players[index], fixture.m_Playlist, fixture.m_Arenas, history, decision, failureReason)
+				&& decision.m_Entry.m_sEntryId == entryId,
+				"weighted turns avoid a repeat within the cycle");
+			if (!decision) return;
+			history.Record(decision.m_Entry.m_sEntryId);
+			state.Check(history.TurnsLeft("entry-a") + history.TurnsLeft("entry-b") == 2 - index, "one weighted turn consumed per match");
+		}
 
-	protected static void TestCompatibilityFiltering(MS_CoreTestState state)
-	{
-		MS_CoreTestFixture fixture = new MS_CoreTestFixture();
-		MS_PlaylistSelector selector = new MS_TestOrderedPlaylistSelector();
-		string rejectionReason;
-		MS_TestModeFactory mode = new MS_TestModeFactory(new MS_TestModeBehavior());
+		MS_RotationState saved = new MS_RotationState();
+		history.SaveRotation(saved);
+		history = new MS_SelectionHistory();
+		history.RestoreRotation(saved);
+		state.Check(MS_PlaylistSelector.TrySelect("everon", 8, fixture.m_Playlist, fixture.m_Arenas, history, decision, failureReason)
+			&& decision.m_Entry.m_sEntryId == "entry-b",
+			"the next cycle avoids the last matchup across a reload");
 
-		fixture.m_Arenas.Register(
-			CreateArena("arena", 1, 32),
-			new MS_TestArenaBinding(),
-			rejectionReason
-		);
-
-		MS_PlaylistEntry tooManyPlayers = CreateEntry("too-many", "arena", mode);
-		tooManyPlayers.m_iMinimumPlayers = 20;
-		fixture.m_Playlist.Add(tooManyPlayers);
-
-		fixture.m_Playlist.Add(CreateEntry("compatible", "arena", mode));
-
-		MS_SelectionDecision decision;
-		state.Check(
-			selector.TrySelect(
-				"everon", 8, fixture.m_Playlist,
-				fixture.m_Arenas, new MS_SelectionHistory(), decision, rejectionReason),
-			"selector skips incompatible entries"
-		);
-		state.Check(
-			decision && decision.m_Entry.m_sEntryId == "compatible",
-			"player count filters selection"
-		);
-	}
-
-	protected static void TestCooldownBehavior(MS_CoreTestState state)
-	{
-		MS_CoreTestFixture fixture = CreateTwoEntryFixture();
-		MS_PlaylistSelector selector = new MS_TestOrderedPlaylistSelector();
-		fixture.m_Playlist.Get(0).m_iCooldownMatches = 2;
-		MS_SelectionHistory history = new MS_SelectionHistory();
-		history.Record("entry-a");
-		MS_SelectionDecision decision;
-		string failureReason;
-		selector.TrySelect(
-			"everon", 8, fixture.m_Playlist,
-			fixture.m_Arenas, history, decision, failureReason
-		);
-		state.Check(
-			decision && decision.m_Entry.m_sEntryId == "entry-b"
-				&& !decision.m_bCooldownRelaxed,
-			"selector prefers an entry outside cooldown"
-		);
-
-		MS_Playlist single = new MS_Playlist();
-		single.Add(fixture.m_Playlist.Get(0));
-		selector.TrySelect(
-			"everon", 8, single,
-			fixture.m_Arenas, history, decision, failureReason
-		);
-		state.Check(
-			decision && decision.m_Entry.m_sEntryId == "entry-a"
-				&& decision.m_bCooldownRelaxed,
-			"selector relaxes cooldown instead of deadlocking"
-		);
+		state.Check(MS_PlaylistSelector.TrySelect("everon", 7, fixture.m_Playlist, fixture.m_Arenas, history, decision, failureReason)
+			&& decision.m_Entry.m_sEntryId == "entry-a", "the only compatible matchup can repeat");
 	}
 
 	protected static void TestLifecycleAndSnapshots(MS_CoreTestState state)
@@ -796,15 +722,16 @@ class MS_CoreTestSuite
 		broken.m_bFailPrepare = true;
 		MS_TestModeBehavior healthy = new MS_TestModeBehavior();
 		fixture.m_Arenas.Register(
-			CreateArena("arena", 1, 32),
+			CreateArena("arena"),
 			new MS_TestArenaBinding(),
 			rejectionReason
 		);
 		fixture.m_Playlist.Add(CreateEntry("broken-entry", "arena", new MS_TestModeFactory(broken), "broken"));
 		fixture.m_Playlist.Add(CreateEntry("healthy-entry", "arena", new MS_TestModeFactory(healthy), "healthy"));
+		fixture.m_Playlist.Get(1).m_iMinimumPlayers = 1;
 		fixture.Configure(rejectionReason);
 		fixture.Start(0, rejectionReason);
-		fixture.Tick(0);
+		fixture.m_Host.Tick(MS_CoreTestFixture.Time(0), 0);
 		int nowMs;
 		state.Check(
 			fixture.AdvanceToPhase(MS_EHostPhase.TEARDOWN, nowMs),
@@ -1338,7 +1265,7 @@ class MS_CoreTestSuite
 		if (!resolvedBinding)
 			resolvedBinding = new MS_TestArenaBinding();
 		fixture.m_Arenas.Register(
-			CreateArena("arena", 1, 32),
+			CreateArena("arena"),
 			resolvedBinding,
 			rejectionReason
 		);
@@ -1352,12 +1279,12 @@ class MS_CoreTestSuite
 		MS_CoreTestFixture fixture = new MS_CoreTestFixture();
 		string rejectionReason;
 		fixture.m_Arenas.Register(
-			CreateArena("arena-a", 1, 32),
+			CreateArena("arena-a"),
 			new MS_TestArenaBinding(),
 			rejectionReason
 		);
 		fixture.m_Arenas.Register(
-			CreateArena("arena-b", 1, 32),
+			CreateArena("arena-b"),
 			new MS_TestArenaBinding(),
 			rejectionReason
 		);
@@ -1366,17 +1293,12 @@ class MS_CoreTestSuite
 		return fixture;
 	}
 
-	protected static MS_ArenaDefinition CreateArena(
-		string arenaId,
-		int minimumPlayers,
-		int maximumPlayers)
+	protected static MS_ArenaDefinition CreateArena(string arenaId)
 	{
 		MS_ArenaDefinition arena = new MS_ArenaDefinition();
 		arena.m_sArenaId = arenaId;
 		arena.m_sWorldId = "everon";
 		arena.m_sDisplayName = arenaId;
-		arena.m_iMinimumPlayers = minimumPlayers;
-		arena.m_iMaximumPlayers = maximumPlayers;
 		return arena;
 	}
 
@@ -1393,6 +1315,7 @@ class MS_CoreTestSuite
 		entry.m_Mode = mode;
 		entry.m_sModeId = modeId;
 		entry.m_sRulesetId = "rules";
+		entry.m_iMaximumPlayers = 32;
 		return entry;
 	}
 

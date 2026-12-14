@@ -33,9 +33,7 @@ class MS_AuthoringContractNode
 	bool m_bInheritsPrefabPoints;
 	// ARENA: placed as a prefab instance. See MS_AreaPrefabGuard.
 	bool m_bPrefabInstance;
-	// ARENA: the Zone ID of the RV configuration on the arena entity, whether
-	// that configuration exists, and whether display name and minimum players
-	// are usable.
+	// ARENA: RainbowVeil configuration and display name.
 	string m_sCanonicalArenaId;
 	bool m_bArenaConfigurationPresent = true;
 	bool m_bMetadataValid = true;
@@ -48,7 +46,6 @@ class MS_AuthoringContractNode
 	int m_iMinimumTeams = 1;
 	int m_iMaximumTeams = 256;
 	bool m_bRulesetRequiresBotConvene;
-	int m_iRotationOrder;
 	// The Core warm-up area this matchup stages in.
 	int m_iWarmupAreaId;
 	// TEAM payload: whether the referenced reusable team prefab resolved to a
@@ -60,7 +57,6 @@ class MS_AuthoringContractNode
 	bool m_bTeamReferenceValid = true;
 	int m_iWarmupAreaTeamGeoId;
 	float m_fPlayerRatio;
-	float m_fBotRatio;
 	bool m_bRandomSpawnInArena;
 	int m_eSpawnCapacityBehavior;
 	// TEAM_SPAWN_ZONE: ordinary respawns must have an eligible region.
@@ -83,7 +79,6 @@ class MS_CompiledMatchupTeam
 	string m_sTeamKey;
 	int m_iWarmupAreaTeamGeoId;
 	float m_fPlayerRatio;
-	float m_fBotRatio;
 	bool m_bRandomSpawnInArena;
 	bool m_bHasBotRespawnZone;
 	int m_eSpawnCapacityBehavior;
@@ -861,7 +856,6 @@ class MS_AuthoringContractCompiler
 			team.m_sTeamKey = teamNode.m_sTeamKey;
 			team.m_iWarmupAreaTeamGeoId = teamNode.m_iWarmupAreaTeamGeoId;
 			team.m_fPlayerRatio = teamNode.m_fPlayerRatio;
-			team.m_fBotRatio = teamNode.m_fBotRatio;
 			team.m_bRandomSpawnInArena = teamNode.m_bRandomSpawnInArena;
 			team.m_eSpawnCapacityBehavior = teamNode.m_eSpawnCapacityBehavior;
 

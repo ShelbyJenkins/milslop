@@ -1,34 +1,33 @@
 # Everon matchup index
 
-`MS_Everon` authors 14 arenas and 16 matchups. Fourteen matchups are enabled.
-The [world](../addon/Worlds/MS_Everon_Layers/default.layer), [mission](../addon/Missions/MS_Everon.conf)
-and [host image](../../../../EnfusionMods/tools/MilSlop/hosting/image/settings.env) each set
-the human cap to 30.
+`MS_Everon` authors 14 arenas and 16 matchups.
+The [world](../addon/Worlds/MS_Everon_Layers/default.layer) defaults to 30 seats.
+[Server settings](../README.md#server-settings) can override capacity and matchups.
 
 ## Matchups
 
 Arena names below are the authored display names. Ratios and derived human
-seats are listed in faction order. Every team uses the default Bot Ratio of 0.5. Empty-team bot counts round half seats up.
+seats are listed in faction order. Matchups default to 50% bot share. Each team rounds half seats up.
 [Team capacity rules](../../MilSlopCore/addon/Scripts/Game/Teams/MS_TeamPopulationPolicy.c)
 
-| Arena | Matchup | Rotation | Warm-up | Factions · ratio → seats | Bots per empty team | Loading location |
-| --- | --- | --- | ---: | --- | --- | --- |
-| [Vanilla](../addon/Worlds/MS_Everon_Layers/Vanilla.layer) | TTDM · `vanilla-ttdm` | Enabled | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Vanilla TDM |
-| Vanilla | Fort KOTH · `vanilla-fort-koth` | Enabled | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Vanilla KoTH |
-| [Pils](../addon/Worlds/MS_Everon_Layers/Pils.layer) | TTDM · `pils-ttdm` | Enabled | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Coordinates |
-| Pils | Dock KOTH · `pils-dock-koth` | Enabled | 1 | US / USSR · 50/50% → 15/15 | 8 each | Coordinates |
-| [Skau Point](../addon/Worlds/MS_Everon_Layers/SkauPoint.layer) | TTDM · `skaupoint-timed-team-deathmatch` | Enabled | 2 | US / USSR · 50/50% → 15/15 | 8 each | Coordinates |
-| [Saint-Pierre](../addon/Worlds/MS_Everon_Layers/SaintPierre.layer) | TTDM · `saintpierre-ttdm` | Enabled | 3 | US / USSR / FIA / Survivors · 25% each → 8/8/7/7 | 4 each | Coordinates |
-| [Argent Artifact Assault](../addon/Worlds/MS_Everon_Layers/Argent.layer) | TTDM · `argent-ttdm` | Enabled | 1 | Survivors / US · 50/50% → 15/15 | 8 each | Coordinates |
-| [islanded in a stream of stars](../addon/Worlds/MS_Everon_Layers/IslandedInAStreamOfStars.layer) | Team Survivor · `islanded-in-a-stream-of-stars-survivor` | Enabled | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Arena name |
-| [sine qua non](../addon/Worlds/MS_Everon_Layers/SineQuaNon.layer) | Individual Survivor · `sine-qua-non-survival` | Enabled | 4 | FFA · 100% → 30 | 15 | Arena name |
-| [32 Miles an Hour](../addon/Worlds/MS_Everon_Layers/ThirtyTwoMilesAnHour.layer) | Last Survivor Race · `thirty-two-miles-an-hour-survival` | Enabled | 4 | FFA · 100% → 30 | 15 | Arena name |
-| [mount 2 mount](../addon/Worlds/MS_Everon_Layers/Mount2Mount.layer) | Race · `mount-2-mount` | Enabled | 4 | FFA · 100% → 30 | 15 | Arena name |
-| [The Fast and the Tyrannous](../addon/Worlds/MS_Everon_Layers/TheFastAndTheTyrannous.layer) | Race · `the-fast-and-the-tyrannous-race` | Enabled | 4 | FFA · 100% → 30 | 15 | Arena name |
-| [it's better than i ever even knew](../addon/Worlds/MS_Everon_Layers/ItsBetterThanIEverEvenKnew.layer) | Race · `its-better-than-i-ever-even-knew-race` | Enabled | 4 | FFA · 100% → 30 | 15 | Arena name |
-| [it's like i'm living in my favorite movie!](../addon/Worlds/MS_Everon_Layers/FavoriteMovie.layer) | Race · `favorite-movie-race` | Enabled | 4 | FFA · 100% → 30 | 15 | Somewhere over the sea |
-| [Duck Down](../addon/Worlds/MS_Everon_Layers/DownDuck.layer) | Race · `duck-down` | Disabled | 4 | FFA · 100% → 30 | 15 | Arena name |
-| [Adelaide, Bismarck, Chase](../addon/Worlds/MS_Everon_Layers/ABC.layer) | Team Race · `abc` | Disabled | 1 | US / USSR · 50/50% → 15/15 | 8 each | Arena name |
+| Arena | Matchup | Warm-up area | Factions · ratio → seats | Bots per empty team | Loading location |
+| --- | --- | ---: | --- | --- | --- |
+| [Vanilla](../addon/Worlds/MS_Everon_Layers/Vanilla.layer) | TTDM · `vanilla-ttdm` | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Vanilla TDM |
+| Vanilla | Fort KOTH · `vanilla-fort-koth` | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Vanilla KoTH |
+| [Pils](../addon/Worlds/MS_Everon_Layers/Pils.layer) | TTDM · `pils-ttdm` | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Coordinates |
+| Pils | Dock KOTH · `pils-dock-koth` | 1 | US / USSR · 50/50% → 15/15 | 8 each | Coordinates |
+| [Skau Point](../addon/Worlds/MS_Everon_Layers/SkauPoint.layer) | TTDM · `skaupoint-timed-team-deathmatch` | 2 | US / USSR · 50/50% → 15/15 | 8 each | Coordinates |
+| [Saint-Pierre](../addon/Worlds/MS_Everon_Layers/SaintPierre.layer) | TTDM · `saintpierre-ttdm` | 3 | US / USSR / FIA / Survivors · 25% each → 8/8/7/7 | 4 each | Coordinates |
+| [Argent Artifact Assault](../addon/Worlds/MS_Everon_Layers/Argent.layer) | TTDM · `argent-ttdm` | 1 | Survivors / US · 50/50% → 15/15 | 8 each | Coordinates |
+| [islanded in a stream of stars](../addon/Worlds/MS_Everon_Layers/IslandedInAStreamOfStars.layer) | Team Survivor · `islanded-in-a-stream-of-stars-survivor` | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Arena name |
+| [sine qua non](../addon/Worlds/MS_Everon_Layers/SineQuaNon.layer) | Individual Survivor · `sine-qua-non-survival` | 4 | FFA · 100% → 30 | 15 | Arena name |
+| [32 Miles an Hour](../addon/Worlds/MS_Everon_Layers/ThirtyTwoMilesAnHour.layer) | Last Survivor Race · `thirty-two-miles-an-hour-survival` | 4 | FFA · 100% → 30 | 15 | Arena name |
+| [mount 2 mount](../addon/Worlds/MS_Everon_Layers/Mount2Mount.layer) | Race · `mount-2-mount` | 4 | FFA · 100% → 30 | 15 | Arena name |
+| [The Fast and the Tyrannous](../addon/Worlds/MS_Everon_Layers/TheFastAndTheTyrannous.layer) | Race · `the-fast-and-the-tyrannous-race` | 4 | FFA · 100% → 30 | 15 | Arena name |
+| [it's better than i ever even knew](../addon/Worlds/MS_Everon_Layers/ItsBetterThanIEverEvenKnew.layer) | Race · `its-better-than-i-ever-even-knew-race` | 4 | FFA · 100% → 30 | 15 | Arena name |
+| [it's like i'm living in my favorite movie!](../addon/Worlds/MS_Everon_Layers/FavoriteMovie.layer) | Race · `favorite-movie-race` | 4 | FFA · 100% → 30 | 15 | Somewhere over the sea |
+| [Duck Down](../addon/Worlds/MS_Everon_Layers/DownDuck.layer) | Race · `duck-down` | 4 | FFA · 100% → 30 | 15 | Arena name |
+| [Adelaide, Bismarck, Chase](../addon/Worlds/MS_Everon_Layers/ABC.layer) | Team Race · `abc` | 1 | US / USSR · 50/50% → 15/15 | 8 each | Arena name |
 
 - **Entry splash.** Both Vanilla matchups share the [Vanilla image](../addon/UI/Textures/LoadingScreens/MS_Vanilla_UI.png).
   Skau Point, Islanded in a Stream of Stars, Sine Qua Non, Duck Down, 32 Miles an Hour,
@@ -64,12 +63,12 @@ checked native clearance every half degree, to the nearest millimetre, both
 immediately after creation and after settling. At 1.027 m an oblique approach
 on the beach still failed.
 
-| Warm-up area | Enabled matchups | 128-human result | Previous time to 128 bodies | Updated time, two runs |
-| --- | ---: | --- | ---: | ---: |
-| `WarmUpArea_1` | 6 | Unverified | 3.367 s | 1.502–1.566 s |
-| `WarmUpArea_2` | 1 | Unverified | 3.546 s | 1.477–1.493 s |
-| `WarmUpArea_3` | 1 | Unverified | 3.981 s | 1.607–1.619 s |
-| `WarmUpArea_4_FFA` | 6 | Unverified | 3.773 s | 1.575–1.605 s |
+| Warm-up area | 128-human result | Previous time to 128 bodies | Updated time, two runs |
+| --- | --- | ---: | ---: |
+| `WarmUpArea_1` | Unverified | 3.367 s | 1.502–1.566 s |
+| `WarmUpArea_2` | Unverified | 3.546 s | 1.477–1.493 s |
+| `WarmUpArea_3` | Unverified | 3.981 s | 1.607–1.619 s |
+| `WarmUpArea_4_FFA` | Unverified | 3.773 s | 1.575–1.605 s |
 
 The eight updated waves completed without rescheduling a placement request.
 Area 1's saved beach polygon covers 5,635 m². On its original 457 m² footprint
@@ -97,7 +96,7 @@ team region one second later. Client possession was outside the probe.
 | Argent Artifact Assault TTDM | 64 / 64 | 4.355 s |
 | islanded in a stream of stars | 44 / 42 / 42 | 3.200 s |
 | sine qua non | 128 FFA | 3.550 s |
-| Adelaide, Bismarck, Chase (disabled, infantry on ship decks) | 64 / 64 | 7.595 s |
+| Adelaide, Bismarck, Chase (infantry on ship decks) | 64 / 64 | 7.595 s |
 
 Skau Point's USSR side placed all 64 within 2.8 s on both original runs. The US
 side repeatedly exhausted VoroDeploy's physical validation budget in its
@@ -142,8 +141,8 @@ The corresponding control runs took 18.454 s and 11.482 s.
   ship-facing gangway. [Known issue](arenas/Pils/README.md#known-issue)
 - [ ] `favorite-movie-race`. Verify 128-human staging and release with the
   authored Cessna formation. [Starting pads](../addon/Worlds/MS_Everon_Layers/FavoriteMovie.layer)
-- [ ] `duck-down`. Finish the native road-network crash verification before
-  enabling it. [Duck Down notes](../README.md)
+- [ ] `duck-down`. Finish the native road-network crash verification.
+  [Duck Down notes](../README.md)
 
 ## Make-ready template
 
@@ -157,7 +156,7 @@ has no open work. Keep recorded results in the index.
 - [ ] Verify the arena display name and loading location. Confirm a custom
   splash or the shared default, and check any authored opening text in-game.
 - [ ] Confirm intended factions, human seat ratios, minimum players,
-  and bot ratios at the intended host capacity.
+  and bot share at the intended host capacity.
 - [ ] Verify the saved arena, gameplay rules, warm-up and round timing in a
   hosted match through results, cleanup and the next match.
 - [ ] Validate the warm-up area and combat start at 128 humans. Record the

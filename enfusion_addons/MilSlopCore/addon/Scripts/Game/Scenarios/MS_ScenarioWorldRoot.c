@@ -33,21 +33,8 @@ class MS_ScenarioWorldRootEntity : MS_WorldRootEntity
 	[Attribute("30000", UIWidgets.EditBox, "Maximum time allowed for mode and arena teardown, in milliseconds.", "1 600000 1000", category: "Mil Slop/Host Timing")]
 	protected int m_iTeardownTimeoutMs;
 
-	[Attribute("16", UIWidgets.EditBox, "Minimum recent selections retained. Automatically increased to cover the longest entry cooldown.", "1 256 1", category: "Mil Slop/Rotation")]
-	protected int m_iSelectionHistoryLimit;
-
-	[Attribute("1", UIWidgets.CheckBox, "Shuffle compatible matchups each cycle. Disable to follow Rotation Order, then Matchup ID, without cooldown reordering.", category: "Mil Slop/Rotation")]
-	protected bool m_bShufflePlaylist;
-
-	[Attribute("1", UIWidgets.ComboBox, "Reload the scenario after match cleanup, keeping players connected and retaining rotation history.", enums: {
-		ParamEnum("Disabled", "0"),
-		ParamEnum("After each cycle", "1"),
-		ParamEnum("After N completed matches", "2")
-	}, category: "Mil Slop/Rotation")]
-	protected MS_EScenarioReloadPolicy m_eScenarioReloadPolicy;
-
-	[Attribute("10", UIWidgets.EditBox, "Completed and fully retired matches between reloads when using After N completed matches. Failed starts do not count.", "1 10000 1", category: "Mil Slop/Rotation")]
-	protected int m_iScenarioReloadMatches;
+	[Attribute("10", UIWidgets.EditBox, "Reload the scenario after this many completed matches and their cleanup. Failed starts do not count. Players stay connected and the playlist resumes.", "1 10000 1", category: "Mil Slop/Rotation")]
+	protected int m_iMatchesBetweenReloads;
 
 	[Attribute("1", UIWidgets.CheckBox, "Write a compact MS_HEALTH line to the server log. Uses engine counters and bounded timing samples.", category: "Mil Slop/Server Health")]
 	protected bool m_bHealthLoggingEnabled;
@@ -153,10 +140,8 @@ class MS_ScenarioWorldRootEntity : MS_WorldRootEntity
 		policy.m_iStartTimeoutMs = m_iStartTimeoutMs;
 		policy.m_iCompleteDurationMs = m_iCompleteDurationMs;
 		policy.m_iTeardownTimeoutMs = m_iTeardownTimeoutMs;
-		policy.m_iSelectionHistoryLimit = m_iSelectionHistoryLimit;
-		policy.m_bShufflePlaylist = m_bShufflePlaylist;
-		policy.m_eScenarioReloadPolicy = m_eScenarioReloadPolicy;
-		policy.m_iScenarioReloadMatches = m_iScenarioReloadMatches;
+		policy.m_iWarmupSeconds = GetWarmupSeconds();
+		policy.m_iMatchesBetweenReloads = m_iMatchesBetweenReloads;
 		policy.m_bHealthLoggingEnabled = m_bHealthLoggingEnabled;
 		policy.m_iHealthLogIntervalSeconds = m_iHealthLogIntervalSeconds;
 		policy.m_Garbage = new MS_GarbagePolicy();

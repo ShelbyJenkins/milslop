@@ -7,14 +7,15 @@ the hosted client observations required by that gate.
 
 ## Configure the load
 
-`-Bots` is the harness's historical name for the connection-capacity override.
-The override scales each team's seat count and bot population using its authored ratios.
+`-Bots` sets capacity (default 120). Each enabled team needs at least one seat.
+`-Rotations` counts samples of three completed matches, independent of playlist size.
 
-For a maximum-population run, first author a validation composition using the
-[arena guide](../../../../MilSlopEveron/docs/ADD_ARENA.md).
-Set **Bot Ratio** to 1 on every participating team to fill all vacant seats. Keep the shipping population policy in the production world;
-use a separate checkout for an attended performance fixture and record its
-source and authoring changes.
+For test runs, `-BotShare` (Python `--bot-share`) accepts a comma-separated
+list such as `pils-ttdm:100,pils-dock-koth:0`. The listen-session runner
+accepts `-MaxPlayers` and one `-BotShare` percentage with `-Matchup`.
+Both accept `-WarmupSeconds` (Python `--warmup-seconds`). Test overrides
+take precedence over the server profile, including explicit zeroes.
+For local Play use [Mil Slop Play Settings](../../../../MilSlopEveron/docs/WORKBENCH_PREVIEW.md).
 
 For the exploratory spawn-timing case with one human and 119 replacement
 bots, the [full-population timing check](../../AggressiveLoitering/systems/players/endless-respawn/validation.md#al-obs-spawn-full-population--human-handoffs-with-120-combatants)
@@ -31,9 +32,8 @@ The harness passes:
   from the run profile; and
 - `-vdepSpawnPerf` for frame, queue, and materialization telemetry.
 
-The profile follows the current [AL schema](../../AggressiveLoitering/SERVER_CONFIG.md).
-It cannot override playlist teams. The capacity override is for validation;
-production servers use their authored capacity.
+The [AL timing profile](../../AggressiveLoitering/SERVER_CONFIG.md) does not
+set team sizes. Configure hosted servers in [MilSlop.json](../../../../MilSlopEveron/README.md#server-settings).
 
 ## Run and review
 

@@ -35,22 +35,11 @@ threshold).
 
 ## AL-OBS-MATCHUP-TIMING
 
-Host Everon with a connected client and at least three consecutive matchups
-(run with `-logLevel debug`; each client and the server have their own
-threshold). Use ordinary mode configuration, without either accelerated
-lifecycle flag, because those flags intentionally replace matchup durations.
-Give the first matchup distinct warm-up and live durations, leave both fields
-at `-1` on the second, and set zero warm-up with a different positive live
-duration on the third. Observe the HUD and phase changes through a wrap to the
-first matchup.
-
-Require each `AL_MATCH event=playlist_configured` diagnostic to name the
-expected effective durations, the PREPARING deadline to span its selected
-warm-up, and the LIVE deadline to span its selected live duration. The
-inheriting matchup must use the resolved global mode policy, including a
-deliberately different explicit profile configuration. Zero warm-up must still
-complete spawn readiness before LIVE. Join a client during a custom-duration
-match and confirm its HUD receives the existing authoritative countdown.
+Host Everon with two matchups. Give the first a custom live duration and
+leave the second at `-1`. Verify both use the world's warm-up countdown and
+the second inherits the mode's live duration. Join during warm-up and check
+that the HUD agrees with the server. Repeat with zero warm-up and confirm
+spawn readiness still completes before LIVE.
 
 ## AL-OBS-LIFECYCLE-READINESS
 
@@ -122,9 +111,8 @@ A disabled parent entry keeps its children out of the effective playlist.
 In the running rotation, each entry configures itself once per generation,
 derives its own human limits and geographic signal count, routes combat under
 its own `ms_entry:<id>` key, and applies its own time of day and RainbowVeil
-variant. A returning entry restores its own settings. An entry's cooldown holds
-it out for the configured number of selections even when the history minimum is
-lower.
+variant. A returning entry restores its own settings. Shuffled rotation avoids
+repeating an entry while another compatible entry has a turn left.
 
 ## AL-OBS-HOST-CONFIGURATION-FAILURE
 
@@ -231,8 +219,8 @@ following:
   cancelled or retained only by an explicitly documented reconnect policy;
 - the disconnection does not restart the phase, mutate a frozen result, or
   block, skip, or duplicate the next transition;
-- with the matchup's **Minimum Players** at zero, the host continues
-  the current heat and subsequent rotation with zero connected players; and
+- the current heat finishes with zero connected players. Only matchups with
+  **Minimum Players** set to zero qualify for the next heat, and
 - a later reconnect receives only the current generation and cannot revive
   callbacks, bodies, placement work, or ownership from the disconnected one.
 

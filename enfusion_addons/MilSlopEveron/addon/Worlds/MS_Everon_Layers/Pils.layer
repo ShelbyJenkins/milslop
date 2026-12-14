@@ -48,7 +48,6 @@ MS_ArenaEntityClosed Pils {
  IsClosed 1
  LineColor 255 155 70 255
  m_sDisplayName "Pils"
- m_iMinimumPlayers 1
  {
   MS_ArenaPropsEntity props_pils {
    coords 254.687 50.498 110.328
@@ -430,8 +429,6 @@ MS_ArenaEntityClosed Pils {
     m_sMatchupId "pils-ttdm"
     m_sLoadingScreenLocation "Pils"
     m_eActivation ENABLED
-    m_iRotationOrder 2
-    m_iCooldownMatches 1
     m_iWarmupAreaId 1
     m_iTimeLimitSeconds 777
     m_eTimeOverride RANDOM_TIME
@@ -715,7 +712,6 @@ MS_ArenaEntityClosed Pils {
     m_sMatchupId "pils-dock-koth"
     m_sLoadingScreenLocation "Pils - King of the Ruin"
     m_eActivation ENABLED
-    m_iRotationOrder 3
     m_iWarmupAreaId 1
     m_iTimeLimitSeconds 660
     m_eTimeOverride RANDOM_TIME
