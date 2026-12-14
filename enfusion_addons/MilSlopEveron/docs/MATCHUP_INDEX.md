@@ -30,12 +30,12 @@ seats are listed in faction order. Every team uses the default Bot Ratio of 0.5.
 | [Duck Down](../addon/Worlds/MS_Everon_Layers/DownDuck.layer) | Race · `duck-down` | Disabled | 4 | FFA · 100% → 30 | 15 | Arena name |
 | [Adelaide, Bismarck, Chase](../addon/Worlds/MS_Everon_Layers/ABC.layer) | Team Race · `abc` | Disabled | 1 | US / USSR · 50/50% → 15/15 | 8 each | Arena name |
 
-- **Entry splash.** Both Vanilla matchups share the [Vanilla image](../addon/UI/Textures/LoadingScreens/MS_Vanilla_UI.png).
+- **Entry splash.** Both Vanilla matchups share the [Vanilla image](../addon/UI/Textures/LoadingScreens/MS_Vanilla_UI.jpg).
   Skau Point, Islanded in a Stream of Stars, Sine Qua Non, Duck Down, 32 Miles an Hour,
   Mount-2-Mount, The Fast and the Tyrannous, Favorite Movie and
-  [ABC](../addon/UI/Textures/LoadingScreens/MS_ABC_UI.png) each use their own image.
+  [ABC](../addon/UI/Textures/LoadingScreens/MS_ABC_UI.jpg) each use their own image.
   Other matchups use the round's pick from **Server Join Images** on the world root,
-  currently just the [airfield painting](../../MilSlopCore/addon/UI/Textures/LoadingScreens/MS_MatchEntry_UI.png).
+  currently just the [airfield painting](../../MilSlopCore/addon/UI/Textures/LoadingScreens/MS_MatchEntry_UI.jpg).
   [Loading screen rules](../../MilSlopCore/docs/AggressiveLoitering/systems/ui/lifecycle-splash/README.md)
 - **Loading location.** Coordinates means the card has no authored name line.
   Coordinates and date/time still appear.
