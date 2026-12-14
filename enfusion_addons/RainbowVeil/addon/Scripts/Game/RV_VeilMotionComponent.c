@@ -1,7 +1,7 @@
 // Runs the active zone's straight-wall movement. Each machine moves its own
 // wall through RV_PlayZoneComponent.SetZoneShape: a straight zone's own, or a
-// path zone's moving wall in its linked play zone. Only the schedule and
-// progress replicate.
+// path zone's moving wall in its linked play zone. Cached route heights replicate on join,
+// then only the schedule and progress.
 // Collider-free walls evaluate the shared clock and publish every frame;
 // presentation has its own cadence. Movement waits for TriggerStraightWallMovement.
 [ComponentEditorProps(category: "GameScripted/RainbowVeil/Runtime", description: "Drives the active zone's straight-wall movement. Place beside RV_PlayZoneComponent on the game mode.")]
@@ -139,6 +139,17 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 			owner.FindComponent(RplComponent)
 		);
 		m_bIsProxy = replication && replication.IsProxy();
+	}
+
+	override bool RplSave(ScriptBitWriter writer)
+	{
+		RV_CurtainLayoutResolver.WriteTravelHeights(writer, GetOwner().GetWorld());
+		return true;
+	}
+
+	override bool RplLoad(ScriptBitReader reader)
+	{
+		return RV_CurtainLayoutResolver.ReadTravelHeights(reader, GetOwner().GetWorld());
 	}
 
 	override void OnGameModeStart()
