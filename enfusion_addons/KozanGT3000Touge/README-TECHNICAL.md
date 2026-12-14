@@ -5,7 +5,7 @@ A drift tune for the white coupe from the Kozan GT 3000 Workshop add-on
 
 `DRC_KozanGT3000Touge.et` owns the tyres, springs, anti-roll bars, weight,
 handbrake, locking rear differential, clutch, steering, shifting and lift.
-**Paint Color** applies to the body, doors and pop-up headlights.
+**Paint Color** applies to the body, doors, pop-up headlights, bumpers and spoiler.
 `DRC_AntiLag.acp` supplies the exhaust pops.
 
 `DRC_KozanGT3000TougeBoost.et` adds engine boost, slide damping, assisted

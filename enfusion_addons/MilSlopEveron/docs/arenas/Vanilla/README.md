@@ -11,13 +11,11 @@ The bot convene child belongs to the arena through ancestry. Bot waypoints are
 scattered around its authored position and projected back into the selected
 playable interior when necessary.
 
-The matchups use authored US, USSR, and FIA spawn zones, with overflow falling
-back to random placement in the arena. The enabled matchup `vanilla-ttdm`
-rotates at order `0`.
+`vanilla-ttdm` and `vanilla-fort-koth` use authored US, USSR, and FIA spawn
+zones, with overflow falling back to random placement in the arena.
 
 `vanilla-fort-koth` adds a hill-scoring modifier to the same TTDM rules, teams,
-spawn zones, 15-minute timer, and warm-up area `1`. It is enabled at rotation
-order `1`. In Workbench,
+spawn zones, 15-minute timer, and warm-up area `1`. In Workbench,
 expand `Vanilla > Vanilla_Fort_KOTH > Fort_Hill_Zone` to position and reshape
 the rough central square around the fort. Its defaults award 1 extra point per
 living member per second, count humans and bots, and pause zone scoring while

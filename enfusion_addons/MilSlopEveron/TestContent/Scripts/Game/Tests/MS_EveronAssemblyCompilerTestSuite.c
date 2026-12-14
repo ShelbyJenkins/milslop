@@ -1,7 +1,3 @@
-// World-free assembly tests protecting inherited identity, explicit ordering,
-// and adapter compatibility. Loaded entity discovery in the production world is
-// established by hosting the scenario, not here.
-//
 // RunAll also invokes the Aggressive Loitering contract suites, which
 // currently have no other caller. Give that project its own runner component
 // before removing the aggregation, or the suites become unreachable.
@@ -14,9 +10,6 @@ class MS_EveronAssemblyCompilerTestSuite
 		int passed;
 		int failed;
 		TestInheritedPlaylistIdentity(passed, failed);
-		TestStablePlaylistIdentity(passed, failed);
-		TestExplicitPlaylistOrder(passed, failed);
-		TestCompatiblePlayerRange(passed, failed);
 		TestArenaBindingContextIdentity(passed, failed);
 		TestRuntimePrefabComponents(passed, failed);
 		Check(
@@ -69,7 +62,6 @@ class MS_EveronAssemblyCompilerTestSuite
 				"pils-cqb",
 				"timed-team-deathmatch",
 				"playlist-test-entry",
-				17,
 				entry,
 				rejectionReason
 			),
@@ -99,7 +91,6 @@ class MS_EveronAssemblyCompilerTestSuite
 				"",
 				"timed-team-deathmatch",
 				"playlist-test-entry",
-				0,
 				invalid,
 				rejectionReason
 			) && rejectionReason == "playlist hierarchy identity is incomplete",
@@ -107,137 +98,16 @@ class MS_EveronAssemblyCompilerTestSuite
 			passed,
 			failed
 		);
-	}
 
-	protected static void TestStablePlaylistIdentity(
-		inout int passed,
-		inout int failed)
-	{
-		MS_PlaylistEntry first;
-		MS_PlaylistEntry reordered;
-		string rejectionReason;
-		bool firstCompiled = MS_ScenarioAssemblyCompiler.CompilePlaylistIdentity(
-			"everon",
-			MS_AggressiveLoiteringModeFactory.MODE_ID,
-			"vanilla",
-			"timed-team-deathmatch",
-			"playlist-test-entry",
-			0,
-			first,
-			rejectionReason
-		);
-		bool reorderedCompiled =
-			MS_ScenarioAssemblyCompiler.CompilePlaylistIdentity(
-				"everon",
-				MS_AggressiveLoiteringModeFactory.MODE_ID,
-				"vanilla",
-				"timed-team-deathmatch",
-				"playlist-test-entry",
-				99,
-				reordered,
-				rejectionReason
-			);
-		Check(
-			firstCompiled && reorderedCompiled && first && reordered
-				&& first.m_sEntryId == reordered.m_sEntryId,
-			"mutable rotation order does not change stable playlist identity",
-			passed,
-			failed
-		);
-
-		MS_Playlist duplicateCombination = new MS_Playlist();
-		duplicateCombination.Add(first);
-		duplicateCombination.Add(reordered);
-		rejectionReason = "";
-		Check(
-			!duplicateCombination.IsValid(rejectionReason)
-				&& rejectionReason
-					== "playlist contains a duplicate entry id",
-			"duplicate authored playlist entry ID fails closed",
-			passed,
-			failed
-		);
-	}
-
-	protected static void TestExplicitPlaylistOrder(
-		inout int passed,
-		inout int failed)
-	{
-		array<ref MS_ScenarioOrderedPlaylistEntry> entries = {};
-		MS_ScenarioAssemblyCompiler.InsertOrdered(entries, MakeOrdered(20, "a"));
-		MS_ScenarioAssemblyCompiler.InsertOrdered(entries, MakeOrdered(5, "b"));
-		MS_ScenarioAssemblyCompiler.InsertOrdered(entries, MakeOrdered(10, "c"));
-		Check(
-			entries.Count() == 3
-				&& entries[0].m_iOrder == 5
-				&& entries[0].m_Entry.m_sEntryId == "b"
-				&& entries[1].m_iOrder == 10
-				&& entries[1].m_Entry.m_sEntryId == "c"
-				&& entries[2].m_iOrder == 20
-				&& entries[2].m_Entry.m_sEntryId == "a",
-			"explicit rotation order is independent of sibling discovery order",
-			passed,
-			failed
-		);
-
-		// Equal orders are legal; the effective matchup id breaks the tie so
-		// the compiled listing is the same regardless of world discovery order.
-		array<ref MS_ScenarioOrderedPlaylistEntry> tied = {};
-		MS_ScenarioAssemblyCompiler.InsertOrdered(
-			tied,
-			MakeOrdered(10, "pils-tdm")
-		);
-		MS_ScenarioAssemblyCompiler.InsertOrdered(
-			tied,
-			MakeOrdered(10, "vanilla-tdm")
-		);
-		MS_ScenarioAssemblyCompiler.InsertOrdered(
-			tied,
-			MakeOrdered(5, "islanded-in-a-stream-of-stars-tdm")
-		);
-		MS_ScenarioAssemblyCompiler.InsertOrdered(
-			tied,
-			MakeOrdered(10, "chotain-tdm")
-		);
-		Check(
-			tied.Count() == 4
-				&& tied[0].m_Entry.m_sEntryId == "islanded-in-a-stream-of-stars-tdm"
-				&& tied[1].m_Entry.m_sEntryId == "chotain-tdm"
-				&& tied[2].m_Entry.m_sEntryId == "pils-tdm"
-				&& tied[3].m_Entry.m_sEntryId == "vanilla-tdm",
-			"equal listing orders sort by matchup id",
-			passed,
-			failed
-		);
-	}
-
-	protected static void TestCompatiblePlayerRange(
-		inout int passed,
-		inout int failed)
-	{
-		MS_ArenaDefinition arena = new MS_ArenaDefinition();
-		arena.m_sArenaId = "test";
-		arena.m_sWorldId = "everon";
-		arena.m_iMinimumPlayers = 1;
-		arena.m_iMaximumPlayers = 30;
-		MS_PlaylistEntry entry = new MS_PlaylistEntry();
-		entry.m_iMinimumPlayers = 0;
-		entry.m_iMaximumPlayers = 0;
-		Check(
-			MS_ScenarioAssemblyCompiler.HasCompatiblePlayerRange(entry, arena),
-			"inherited player range has a selectable intersection",
-			passed,
-			failed
-		);
-
+		MS_Playlist duplicate = new MS_Playlist();
+		duplicate.Add(entry);
+		duplicate.Add(entry);
+		Check(!duplicate.IsValid(rejectionReason) && rejectionReason == "playlist contains a duplicate entry id",
+			"duplicate matchup IDs fail validation", passed, failed);
+		if (!entry) return;
+		entry.m_iMaximumPlayers = 30;
 		entry.m_iMinimumPlayers = 31;
-		entry.m_iMaximumPlayers = 40;
-		Check(
-			!MS_ScenarioAssemblyCompiler.HasCompatiblePlayerRange(entry, arena),
-			"playlist range outside the arena maximum fails closed",
-			passed,
-			failed
-		);
+		Check(!entry.IsValid(rejectionReason), "minimum humans cannot exceed world capacity", passed, failed);
 	}
 
 	protected static void TestArenaBindingContextIdentity(
@@ -260,18 +130,6 @@ class MS_EveronAssemblyCompilerTestSuite
 			passed,
 			failed
 		);
-	}
-
-	protected static MS_ScenarioOrderedPlaylistEntry MakeOrdered(
-		int order,
-		string entryId)
-	{
-		MS_ScenarioOrderedPlaylistEntry ordered =
-			new MS_ScenarioOrderedPlaylistEntry();
-		ordered.m_iOrder = order;
-		ordered.m_Entry = new MS_PlaylistEntry();
-		ordered.m_Entry.m_sEntryId = entryId;
-		return ordered;
 	}
 
 	protected static void TestRuntimePrefabComponents(

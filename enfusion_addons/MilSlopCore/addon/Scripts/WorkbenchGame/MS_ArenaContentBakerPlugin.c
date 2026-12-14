@@ -549,7 +549,7 @@ class MS_ArenaSnapshotBatch
 		return "";
 	}
 
-	static bool VerifySaved(WorldEditorAPI api, array<string> areas, out string reason)
+	static bool VerifySaved(WorldEditorAPI api, array<string> areas, out string reason, MS_ArenaSnapshotApiResponse response = null)
 	{
 		string world;
 		api.GetWorldPath(world);
@@ -588,6 +588,14 @@ class MS_ArenaSnapshotBatch
 			string layer = absolute.Substring(0, absolute.Length() - 4) + "_Layers/"
 				+ api.GetSubsceneLayerPath(area.GetSubScene(), area.GetLayerID()) + ".layer";
 			if (!savedLayers.Contains(layer)) savedLayers.Set(layer, MS_ArenaSnapshotHasher.ReadText(layer));
+			// A managed editor can resolve a layer that FileIO cannot read. Only the
+			// refresh client can check it on disk. A sweep must verify before deletion.
+			if (response && savedLayers.Get(layer).IsEmpty())
+			{
+				response.areas.Insert(name);
+				response.layers.Insert(layer);
+				continue;
+			}
 			if (!savedLayers.Get(layer).Contains("m_rSnapshot \"" + snapshot + "\""))
 			{
 				reason = "snapshot assignment was not written to the saved world: " + name;
@@ -597,12 +605,12 @@ class MS_ArenaSnapshotBatch
 		return true;
 	}
 
-	static bool VerifyLastSaved(WorldEditorAPI api, out string reason)
+	static bool VerifyLastSaved(WorldEditorAPI api, out string reason, MS_ArenaSnapshotApiResponse response)
 	{
 		string world;
 		api.GetWorldPath(world);
 		if (s_Running && s_Running.m_World == api.GetWorld() && s_Running.m_sWorldPath == world)
-			return VerifySaved(api, s_Running.m_aAreas, reason);
+			return VerifySaved(api, s_Running.m_aAreas, reason, response);
 		return true;
 	}
 
@@ -826,6 +834,7 @@ class MS_ArenaSnapshotApiResponse : JsonApiStruct
 	string world;
 	bool pending;
 	ref array<string> areas = {};
+	ref array<string> layers = {};
 
 	void MS_ArenaSnapshotApiResponse()
 	{
@@ -834,6 +843,7 @@ class MS_ArenaSnapshotApiResponse : JsonApiStruct
 		RegV("world");
 		RegV("pending");
 		RegV("areas");
+		RegV("layers");
 	}
 }
 
@@ -875,8 +885,10 @@ class MS_ArenaSnapshotApi : NetApiHandler
 				output.status = "snapshot_refresh_pending";
 			else if (!editor.Save())
 				output.status = "not_saved";
-			else if (!MS_ArenaSnapshotBatch.VerifyLastSaved(api, reason))
+			else if (!MS_ArenaSnapshotBatch.VerifyLastSaved(api, reason, output))
 				output.status = "not_saved: " + reason;
+			else if (!output.layers.IsEmpty())
+				output.status = "verify_on_disk";
 		}
 		else if (input.action == "areas")
 			MS_ArenaContentPluginSelection.FindAllAreas(api, output.areas);

@@ -12,6 +12,7 @@ Sweep plugins do. Workbench's log carries the MS_ARENA_SNAPSHOT lines. Exit code
 """
 import argparse
 import json
+from pathlib import Path
 import socket
 import sys
 import time
@@ -98,14 +99,26 @@ def main():
         if time.monotonic() > deadline:
             sys.exit(f"refresh still running after {args.timeout:g} s")
         time.sleep(1)
+    snapshots = {}
     for area in areas:
         after = call(args.port, {"action": "status", "arena": area})["snapshot"]
+        snapshots[area] = after
         print(f"{area}: snapshot {'changed to' if after != before[area] else 'unchanged at'} {after}")
     if args.sweep:
         print("World saved and swept.")
     elif not args.no_save:
         saved = call(args.port, {"action": "save"})
-        if saved["status"] != "ok":
+        if saved["status"] == "verify_on_disk":
+            if not saved.get("areas") or len(saved["areas"]) != len(saved["layers"]):
+                sys.exit("Missing layer verification details")
+            for area, layer in zip(saved["areas"], saved["layers"]):
+                snapshot = snapshots.get(area)
+                path = Path(layer)
+                if not snapshot or not path.is_absolute() or path.suffix != ".layer":
+                    sys.exit(f"Invalid snapshot verification details for {area}")
+                if f'm_rSnapshot "{snapshot}"' not in path.read_text(encoding="utf-8"):
+                    sys.exit(f"Snapshot for {area} missing from {path}")
+        elif saved["status"] != "ok":
             sys.exit(f"World not saved: {saved['status']}")
         print("World saved.")
     if args.all:

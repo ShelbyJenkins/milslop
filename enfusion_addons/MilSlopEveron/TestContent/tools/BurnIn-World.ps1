@@ -40,9 +40,6 @@ function Get-InstanceBlocks([string]$Text, [string]$ClassPattern) {
 }
 
 function Set-BlockFields([string]$Block, $Fields) {
-    foreach ($field in $Fields.Keys) {
-        $Block = [regex]::Replace($Block, '(?m)^[ \t]*' + $field + '[ \t]+[^\r\n]*\r?\n', '')
-    }
     $quoted = $false
     for ($open = 0; $open -lt $Block.Length; $open++) {
         if ($Block[$open] -eq '"' -and $Block[$open - 1] -ne '\') { $quoted = -not $quoted }
@@ -54,6 +51,9 @@ function Set-BlockFields([string]$Block, $Fields) {
     $id = [regex]::Match($Block.Substring($at), '^\r?\n[ \t]*ID[ \t]+"[^"]*"')
     if ($id.Success) { $at += $id.Length }
     $indent = [regex]::Match($Block.Substring($at), '^\r?\n([ \t]*)').Groups[1].Value
+    foreach ($field in $Fields.Keys) {
+        $Block = [regex]::Replace($Block, '(?m)^' + $indent + $field + '[ \t]+[^\r\n]*\r?\n', '')
+    }
     $lines = ($Fields.Keys | ForEach-Object { $newline + $indent + $_ + ' ' + $Fields[$_] }) -join ''
     return $Block.Insert($at, $lines)
 }
@@ -82,15 +82,10 @@ function Get-RotationMatches([double[]]$Weights, [int]$Rotations, [int]$ExtraCyc
 function Set-MatchupPopulation([string]$Matchup) {
     $teams = @(Get-InstanceBlocks $Matchup 'MS_MatchupTeamEntity')
     if (!$teams.Count) { throw "An enabled matchup authors no teams in its layer: $(($Matchup -split "`n")[0].Trim())" }
-    for ($index = $teams.Count - 1; $index -ge 0; $index--) {
-        $team = $teams[$index]
-        $fields = [ordered]@{ m_fBotRatio = 1 }
-        $Matchup = $Matchup.Remove($team.Start, $team.Text.Length).Insert($team.Start, (Set-BlockFields $team.Text $fields))
-    }
-    return $Matchup
+    return Set-BlockFields $Matchup @{ m_iBotSharePercent = 100 }
 }
 
-function Set-QuickMatchupTiming([string]$Matchup, [string]$Class, $Settings) {
+function Set-QuickMatchup([string]$Matchup, [string]$Class, $Settings) {
     $timelines = @(foreach ($schedule in (Get-InstanceBlocks $Matchup 'MS_MatchWeatherTransition')) {
         $periods = @(Get-InstanceBlocks $schedule.Text 'MS_MatchWeatherPeriod')
         foreach ($period in $periods) { $period.Start += $schedule.Start }
@@ -115,7 +110,7 @@ function Set-QuickMatchupTiming([string]$Matchup, [string]$Class, $Settings) {
     foreach ($edit in ($edits | Sort-Object Start -Descending)) {
         $Matchup = $Matchup.Remove($edit.Start, $edit.Length).Insert($edit.Start, $edit.Text)
     }
-    $fields = [ordered]@{ m_iWarmupSeconds = $Settings.m_iWarmupSeconds; m_iTimeLimitSeconds = $duration }
+    $fields = [ordered]@{ m_fWeight = 1; m_iTimeLimitSeconds = $duration }
     if ($Class -eq 'MS_RaceMatchupEntity') { $fields.m_iFinishWaitSeconds = $Settings.m_iFinishWaitSeconds }
     if ($Class -eq 'MS_SurvivorMatchupEntity') { $fields.m_bFinishWithWall = $Settings.m_bFinishWithWall }
     return Set-BlockFields $Matchup $fields

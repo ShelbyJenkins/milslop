@@ -808,7 +808,6 @@ MS_ArenaEntityClosed Argent {
    m_rStartMessageLayout "{21A9839545F5C8DD}UI/layouts/StartMessages/MS_Start_Argent.layout"
    m_sLoadingScreenLocation "Argent Artifact Assault"
    m_eActivation ENABLED
-   m_iRotationOrder 4
    m_iWarmupAreaId 1
    m_eTimeOverride RANDOM_TIME
    m_sRandomEarliestStart "05:00"

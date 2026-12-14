@@ -44,8 +44,8 @@ foreach ($peer in @('server','client')) {
         $path = $file.FullName
         $name = $file.BaseName
         $layer = Get-Content -LiteralPath $path -Raw -Encoding UTF8
-        $layer = [regex]::Replace($layer, '(?m)^[ \t]*m_eScenarioReloadPolicy[^\r\n]*\r?\n', '')
-        $layer = [regex]::Replace($layer, '(?m)^([ \t]*MS_ScenarioWorldRootEntity\b[^\r\n]*\{)', ('$1' + "`r`n m_eScenarioReloadPolicy 0"))
+        $layer = [regex]::Replace($layer, '(?m)^[ \t]*m_iMatchesBetweenReloads[^\r\n]*\r?\n', '')
+        $layer = [regex]::Replace($layer, '(?m)^([ \t]*MS_ScenarioWorldRootEntity\b[^\r\n]*\{)', ('$1' + "`r`n m_iMatchesBetweenReloads 4"))
         $layer = [regex]::Replace($layer, '(?m)^[ \t]*m_eActivation[ \t]+(?:ENABLED|DISABLED|[01])[ \t]*\r?\n', '')
         $layer = [regex]::Replace($layer, '(?m)^([ \t]*m_eWeatherOverride)[ \t]+[^\r\n]+', '$1 INHERIT')
         foreach ($sea in @([regex]::Matches($layer, '(?m)^[ \t]*m_Sea MS_MatchSeaSpec\b') | Sort-Object Index -Descending)) {

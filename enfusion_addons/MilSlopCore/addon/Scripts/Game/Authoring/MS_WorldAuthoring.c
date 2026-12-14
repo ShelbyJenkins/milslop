@@ -52,10 +52,10 @@ class MS_WorldRootEntity : GenericEntity
 	[Attribute("", UIWidgets.EditBox, "Stable loaded-world identifier.", category: "Mil Slop/World")]
 	protected string m_sWorldId;
 
-	[Attribute("30", UIWidgets.EditBox, "Authoritative server player maximum. Each mode derives participating team capacities from this value.", "1 128 1", category: "Mil Slop/World")]
+	[Attribute("30", UIWidgets.EditBox, "Default server capacity across all teams. A hosted server uses its configured player limit.", "1 128 1", category: "Mil Slop/World")]
 	protected int m_iMaximumPlayers;
 
-	[Attribute("33", UIWidgets.EditBox, "Shared warm-up countdown. Matchups may override it.", "0 300 1", category: "Mil Slop/Warm-up")]
+	[Attribute("33", UIWidgets.EditBox, "Warm-up countdown in seconds for every matchup. Zero skips the countdown.", "0 300 1", category: "Mil Slop/Warm-up")]
 	protected int m_iWarmupSeconds;
 	int GetWarmupSeconds() { return m_iWarmupSeconds; }
 

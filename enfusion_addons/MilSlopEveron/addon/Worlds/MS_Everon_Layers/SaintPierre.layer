@@ -47,7 +47,6 @@ MS_ArenaEntityClosed SaintPierre {
  IsClosed 1
  LineColor 255 155 70 255
  m_sDisplayName "Saint-Pierre"
- m_iMinimumPlayers 1
  {
   MS_ArenaPropsEntity props_saint_pierre {
    coords 466.85 33.472 -226.216
@@ -306,8 +305,6 @@ MS_ArenaEntityClosed SaintPierre {
    m_rStartMessageLayout "{36FCCDEF34733B6A}UI/layouts/StartMessages/MS_Start_SaintPierre.layout"
    m_sLoadingScreenLocation "Saint-Pierre"
    m_eActivation ENABLED
-   m_iRotationOrder 3
-   m_iCooldownMatches 1
    m_iWarmupAreaId 3
    m_iTimeLimitSeconds 777
    m_eTimeOverride RANDOM_TIME

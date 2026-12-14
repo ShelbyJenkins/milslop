@@ -1756,7 +1756,6 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 		MS_Racer racer = takeover.m_Racer;
 		return racer && racer.m_Takeover == takeover && m_aRacers.Contains(racer)
 			&& IsPossessionMatchCurrent(takeover)
-			&& (takeover.m_bPadSpawn || racer.m_bStandIn || m_State.m_RiflemanKits.CanTakeOver(takeover.m_sIdentity, takeover.m_Actor))
 			&& racer.m_Driver == takeover.m_Actor && IsAlive(takeover.m_Actor)
 			&& IsPossessionPlayerCurrent(takeover);
 	}
@@ -1772,6 +1771,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 	{
 		return IsConnected(takeover.m_iPlayerId, takeover.m_Controller)
 			&& MS_DisconnectStandIns.GetIdentity(takeover.m_iPlayerId) == takeover.m_sIdentity
+			&& (takeover.m_bPadSpawn || takeover.m_Racer.m_bStandIn || m_State.m_RiflemanKits.CanTakeOver(takeover.m_sIdentity, takeover.m_Actor))
 			&& m_Teams.GetAssignedTeam(takeover.m_iPlayerId) == "FFA"
 			&& GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(takeover.m_Actor) == 0
 			&& !IsAlive(GetGame().GetPlayerManager().GetPlayerControlledEntity(takeover.m_iPlayerId));

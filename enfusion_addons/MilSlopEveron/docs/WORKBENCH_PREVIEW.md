@@ -19,11 +19,17 @@ Ordinary Play afterward uses the authored playlist or Base World Only setting.
 Launch preferences apply only to local Workbench Play. Use the maintained
 hosted runners for multiplayer validation.
 
-**Mil Slop Play Settings** has two preferences saved for the Workbench user:
+**Mil Slop Play Settings** saves preferences for the Workbench user.
+Select a matchup or one of its children before opening settings to see its bot share.
 
-- **Include Warmup**, off by default, runs the selected matchup's authored
-  warm-up before Play Matchup. Without it, required roster and service
-  preparation still runs, followed directly by combat deployment.
+- **Override Maximum Players** sets the total seats (1–128) for all **Play
+  Matchup** launches. Each team must receive at least one seat.
+- **Override Bot Share** sets the percentage for every team in the selected
+  matchup. At 75%, a 12-seat team targets nine participants. One human leaves
+  eight bots. Zero disables bots. Clear the checkbox to use the matchup's share.
+- **Include Warmup** runs the world countdown. **Override Warmup Seconds**
+  runs a test countdown of 0–300 seconds. With both off, roster preparation
+  goes straight to combat deployment.
 - **Start In Game Master**, on by default, opens Game Master for previews.
   Clear it to start with the debug camera.
 
@@ -76,7 +82,7 @@ Use a graphical Workbench session with the actual world and prefabs loaded.
 - **MS-OBS-PLAY-ISOLATION:** Stop during preview, preparation and gameplay, then
   use ordinary Play. Observe the full authored playlist and normal warm-up.
   Repeat launches and check that cameras, effects and content do not accumulate.
-  Close and reopen Workbench to verify both preferences persist. Cancel settings
+  Close and reopen Workbench to verify saved preferences persist. Cancel settings
   edits and confirm the previously saved values remain in use.
 
 For the existing arena-isolation instrumentation, open the world through the

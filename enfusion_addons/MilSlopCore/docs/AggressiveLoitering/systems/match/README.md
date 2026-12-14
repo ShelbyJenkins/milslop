@@ -10,7 +10,7 @@ scoring, ruleset evaluation, and the replicated match snapshot.
 
 | Concern | Owner |
 | --- | --- |
-| Playlist cycle, cooldown, selected world/arena/mode/ruleset | Mil Slop Core and the world assembly |
+| Playlist cycle, selected world/arena/mode/ruleset | Mil Slop Core and the world assembly |
 | Host phases, deadlines, generation, result interval, failure recovery | Mil Slop Core |
 | Arena roots, RainbowVeil IDs, team/spawn authoring and warm-up | Core and the consuming world |
 | Translation of shared compiled arenas into Everon runtime arenas | MilSlopEveron |

@@ -251,7 +251,7 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 		MS_WorkbenchPlayRequest request = MS_WorkbenchPlayRequest.Get();
 		if (request && !request.IsPreview()) m_Coordinator.SetSingleMatch();
 #endif
-		m_Coordinator.SetWarmupLifecycle(new MS_WarmupService());
+		m_Coordinator.SetWarmupLifecycle(new MS_WarmupService(policy.m_iWarmupSeconds));
 		m_Coordinator.SetMatchLifecycleService(
 			new MS_MatchOwnershipService(m_Owner)
 		);
@@ -265,7 +265,7 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 			RejectHostConfiguration(rejectionReason);
 			return;
 		}
-		if (MS_SpawnBenchmark.IsEnabled()) MS_SpawnBenchmark.ConfigurePlaylist(playlist, arenas);
+		if (MS_SpawnBenchmark.IsEnabled()) MS_SpawnBenchmark.ConfigurePlaylist(playlist);
 		m_sWorldId = worldId;
 		if (!RestoreHostState(rejectionReason))
 		{

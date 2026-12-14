@@ -824,46 +824,46 @@ AudioClass {
    Resampler FIR_8
    Samples {
     AudioBankSampleClass "how-ya-want-it.wav" {
-     Filename "{B8ABC4DDB9998D38}Sounds/CopyrightFreeMusic/Comp/how-ya-want-it.wav"
+     Filename "{2D2C8051EAB86263}Sounds/CopyrightFreeMusic/Comp/how-ya-want-it.snd"
     }
     AudioBankSampleClass "John Wiki.wav" {
-     Filename "{48892E22F812F48A}Sounds/CopyrightFreeMusic/Comp/John Wiki.wav"
+     Filename "{DD0E6AAEAB331BD1}Sounds/CopyrightFreeMusic/Comp/John Wiki.snd"
      Index 1
     }
     AudioBankSampleClass "love-and-harmony.wav" {
-     Filename "{B90F1EAD601162CA}Sounds/CopyrightFreeMusic/Comp/love-and-harmony.wav"
+     Filename "{2C885A2133308D91}Sounds/CopyrightFreeMusic/Comp/love-and-harmony.snd"
      Index 2
     }
     AudioBankSampleClass "Night Vision Veins - Guff.wav" {
-     Filename "{C3D701E354F3C4BF}Sounds/CopyrightFreeMusic/Comp/Night Vision Veins - Guff.wav"
+     Filename "{5650456F07D22BE4}Sounds/CopyrightFreeMusic/Comp/Night Vision Veins - Guff.snd"
      Index 3
     }
     AudioBankSampleClass "Redux _710145.wav" {
-     Filename "{6E54357CBFBC1377}Sounds/CopyrightFreeMusic/Comp/Redux _710145.wav"
+     Filename "{FBD371F0EC9DFC2C}Sounds/CopyrightFreeMusic/Comp/Redux _710145.snd"
      Index 4
     }
     AudioBankSampleClass "Roundhouse Bars 2.wav" {
-     Filename "{A5AC945E6FD8019E}Sounds/CopyrightFreeMusic/Comp/Roundhouse Bars 2.wav"
+     Filename "{302BD0D23CF9EEC5}Sounds/CopyrightFreeMusic/Comp/Roundhouse Bars 2.snd"
      Index 5
     }
     AudioBankSampleClass "sosnovka-dreams.wav" {
-     Filename "{8CF66CFCD9FA6B8F}Sounds/CopyrightFreeMusic/Comp/sosnovka-dreams.wav"
+     Filename "{197128708ADB84D4}Sounds/CopyrightFreeMusic/Comp/sosnovka-dreams.snd"
      Index 6
     }
     AudioBankSampleClass "Static on the radio.wav" {
-     Filename "{1F9AD7BD52643D34}Sounds/CopyrightFreeMusic/Comp/Static on the radio.wav"
+     Filename "{8A1D93310145D26F}Sounds/CopyrightFreeMusic/Comp/Static on the radio.snd"
      Index 7
     }
     AudioBankSampleClass "That Before.wav" {
-     Filename "{D9F9ADD9992AFB15}Sounds/CopyrightFreeMusic/Comp/That Before.wav"
+     Filename "{4C7EE955CA0B144E}Sounds/CopyrightFreeMusic/Comp/That Before.snd"
      Index 8
     }
     AudioBankSampleClass "Try That in a Spawn Town.wav" {
-     Filename "{DBA379C8E874C059}Sounds/CopyrightFreeMusic/Comp/Try That in a Spawn Town.wav"
+     Filename "{4E243D44BB552F02}Sounds/CopyrightFreeMusic/Comp/Try That in a Spawn Town.snd"
      Index 9
     }
     AudioBankSampleClass "BikeWorldWarTwo.wav" {
-     Filename "{EAE2C81328852437}Sounds/CopyrightFreeMusic/Comp/BikeWorldWarTwo.wav"
+     Filename "{7F658C9F7BA4CB6C}Sounds/CopyrightFreeMusic/Comp/BikeWorldWarTwo.snd"
      Index 10
     }
    }
@@ -912,74 +912,74 @@ AudioClass {
    Resampler FIR_8
    Samples {
     AudioBankSampleClass "Coming Home To You.wav" {
-     Filename "{5E8B3D0C3C9642F9}Sounds/CopyrightFreeMusic/Country/Coming Home To You.wav"
+     Filename "{46C372B766975816}Sounds/CopyrightFreeMusic/Country/Coming Home To You.snd"
     }
     AudioBankSampleClass "CowboyDan2.wav" {
-     Filename "{F5CFF388D5D5C619}Sounds/CopyrightFreeMusic/Country/CowboyDan2.wav"
+     Filename "{6048B70486F42942}Sounds/CopyrightFreeMusic/Country/CowboyDan2.snd"
      Index 1
     }
     AudioBankSampleClass "Cupid Stole My Baby.wav" {
-     Filename "{B679B00DCF86AC0B}Sounds/CopyrightFreeMusic/Country/Cupid Stole My Baby.wav"
+     Filename "{83AA6D6C7A4D806F}Sounds/CopyrightFreeMusic/Country/Cupid Stole My Baby.snd"
      Index 2
     }
     AudioBankSampleClass "Everon's Brave.wav" {
-     Filename "{F14B56A16CDA6B09}Sounds/CopyrightFreeMusic/Country/Everon's Brave.wav"
+     Filename "{C3B6BC6C7FE68946}Sounds/CopyrightFreeMusic/Country/Everon's Brave.snd"
      Index 3
     }
     AudioBankSampleClass "First Revelation.wav" {
-     Filename "{D774A7E2F9581553}Sounds/CopyrightFreeMusic/Country/First Revelation.wav"
+     Filename "{3CA96B16FCE88EAD}Sounds/CopyrightFreeMusic/Country/First Revelation.snd"
      Index 4
     }
     AudioBankSampleClass "Fish That Got Away.wav" {
-     Filename "{64DECD19A17C5C03}Sounds/CopyrightFreeMusic/Country/Fish That Got Away.wav"
+     Filename "{7C9682A2FB7D46EC}Sounds/CopyrightFreeMusic/Country/Fish That Got Away.snd"
      Index 5
     }
     AudioBankSampleClass "Flickin The Bean.wav" {
-     Filename "{DFD2EFDA7DC977FC}Sounds/CopyrightFreeMusic/Country/Flickin The Bean.wav"
+     Filename "{F9E9C88F6C6F6A99}Sounds/CopyrightFreeMusic/Country/Flickin The Bean.snd"
      Index 6
     }
     AudioBankSampleClass "Heartache in the Rearview.wav" {
-     Filename "{4E014CE960BAF87A}Sounds/CopyrightFreeMusic/Country/Heartache in the Rearview.wav"
+     Filename "{4051651204324DCF}Sounds/CopyrightFreeMusic/Country/Heartache in the Rearview.snd"
      Index 7
     }
     AudioBankSampleClass "HonkyTonk.wav" {
-     Filename "{FAEA8CC119161432}Sounds/CopyrightFreeMusic/Country/HonkyTonk.wav"
+     Filename "{88F1EFD82673093F}Sounds/CopyrightFreeMusic/Country/HonkyTonk.snd"
      Index 8
     }
     AudioBankSampleClass "lump,-the-no-legged-dog.wav" {
-     Filename "{794E6FE857D4A234}Sounds/CopyrightFreeMusic/Country/lump,-the-no-legged-dog.wav"
+     Filename "{9E08F08F44CF5F64}Sounds/CopyrightFreeMusic/Country/lump,-the-no-legged-dog.snd"
      Index 9
     }
     AudioBankSampleClass "Meow-tains High.wav" {
-     Filename "{AF225B6551AAD9C2}Sounds/CopyrightFreeMusic/Country/Meow-tains High.wav"
+     Filename "{93FCB5B385202FFB}Sounds/CopyrightFreeMusic/Country/Meow-tains High.snd"
      Index 10
     }
     AudioBankSampleClass "My Beetle.wav" {
-     Filename "{B13626446504A939}Sounds/CopyrightFreeMusic/Country/My Beetle.wav"
+     Filename "{24B162C836254662}Sounds/CopyrightFreeMusic/Country/My Beetle.snd"
      Index 11
     }
     AudioBankSampleClass "MyStickYouDick.wav" {
-     Filename "{EF8882C3DF3215E0}Sounds/CopyrightFreeMusic/Country/MyStickYouDick.wav"
+     Filename "{DD75680ECC0EF7AF}Sounds/CopyrightFreeMusic/Country/MyStickYouDick.snd"
      Index 12
     }
     AudioBankSampleClass "Prairie Sundown.wav" {
-     Filename "{68E0ACF5EBF5F448}Sounds/CopyrightFreeMusic/Country/Prairie Sundown.wav"
+     Filename "{336BF97F0D54C76A}Sounds/CopyrightFreeMusic/Country/Prairie Sundown.snd"
      Index 13
     }
     AudioBankSampleClass "SwipeRight.wav" {
-     Filename "{2D14E53712C4A137}Sounds/CopyrightFreeMusic/Country/SwipeRight.wav"
+     Filename "{4A13668447F6F13A}Sounds/CopyrightFreeMusic/Country/SwipeRight.snd"
      Index 14
     }
     AudioBankSampleClass "TMNT.wav" {
-     Filename "{B639DD297D025F5A}Sounds/CopyrightFreeMusic/Country/TMNT.wav"
+     Filename "{AD01FE9EC23BB2BC}Sounds/CopyrightFreeMusic/Country/TMNT.snd"
      Index 15
     }
     AudioBankSampleClass "Buttoned Up Tight.wav" {
-     Filename "{6A5A980D15A582D1}Sounds/CopyrightFreeMusic/Country/Buttoned Up Tight.wav"
+     Filename "{FFDDDC8146846D8A}Sounds/CopyrightFreeMusic/Country/Buttoned Up Tight.snd"
      Index 16
     }
     AudioBankSampleClass "Cant See.wav" {
-     Filename "{4ABE67FEEC9D4F9E}Sounds/CopyrightFreeMusic/Country/Cant See.wav"
+     Filename "{DF392372BFBCA0C5}Sounds/CopyrightFreeMusic/Country/Cant See.snd"
      Index 17
     }
    }
@@ -1028,91 +1028,91 @@ AudioClass {
    Resampler FIR_8
    Samples {
     AudioBankSampleClass "AscensionEcho.wav" {
-     Filename "{579A67DFDDE4BFE1}Sounds/CopyrightFreeMusic/Dance/AscensionEcho.wav"
+     Filename "{FA835CBEA7F7BAFC}Sounds/CopyrightFreeMusic/Dance/AscensionEcho.snd"
      Probability 100
      Index 0
      SampleMetadata ""
     }
     AudioBankSampleClass "Bounce Them Hard.wav" {
-     Filename "{74D08003A31BBD68}Sounds/CopyrightFreeMusic/Dance/Bounce Them Hard.wav"
+     Filename "{7E45C5D7D2299805}Sounds/CopyrightFreeMusic/Dance/Bounce Them Hard.snd"
      Probability 100
      Index 1
      SampleMetadata ""
     }
     AudioBankSampleClass "Crazy In Love.wav" {
-     Filename "{3A2A59D2DA7E2FEB}Sounds/CopyrightFreeMusic/Dance/Crazy In Love.wav"
+     Filename "{7EC5F6F0127520A4}Sounds/CopyrightFreeMusic/Dance/Crazy In Love.snd"
      Probability 100
      Index 2
      SampleMetadata ""
     }
     AudioBankSampleClass "Dont Let Me Fall.wav" {
-     Filename "{DE4AD2ADB60339B4}Sounds/CopyrightFreeMusic/Dance/Dont Let Me Fall.wav"
+     Filename "{D4DF9779C7311CD9}Sounds/CopyrightFreeMusic/Dance/Dont Let Me Fall.snd"
      Probability 100
      Index 3
      SampleMetadata ""
     }
     AudioBankSampleClass "Echoes.wav" {
-     Filename "{BE1D2A4446BCD714}Sounds/CopyrightFreeMusic/Dance/Echoes.wav"
+     Filename "{98AC8BCB10FE44A4}Sounds/CopyrightFreeMusic/Dance/Echoes.snd"
      Probability 100
      Index 4
      SampleMetadata ""
     }
     AudioBankSampleClass "Euphoric Summers.wav" {
-     Filename "{87F7E1E70CEFF1D7}Sounds/CopyrightFreeMusic/Dance/Euphoric Summers.wav"
+     Filename "{40844F9269CB5221}Sounds/CopyrightFreeMusic/Dance/Euphoric Summers.snd"
      Probability 100
      Index 5
      SampleMetadata ""
     }
     AudioBankSampleClass "Got Me Good.wav" {
-     Filename "{0727AB9058C7B6EC}Sounds/CopyrightFreeMusic/Dance/Got Me Good.wav"
+     Filename "{64B5F4C3552ABAB3}Sounds/CopyrightFreeMusic/Dance/Got Me Good.snd"
      Probability 100
      Index 6
      SampleMetadata ""
     }
     AudioBankSampleClass "Journey.wav" {
-     Filename "{7392B8F85F42C6D2}Sounds/CopyrightFreeMusic/Dance/Journey.wav"
+     Filename "{4B5CB18D593163C0}Sounds/CopyrightFreeMusic/Dance/Journey.snd"
      Probability 100
      Index 7
      SampleMetadata ""
     }
     AudioBankSampleClass "Just Close Your Eyes.wav" {
-     Filename "{6E4C9C5D85FCD625}Sounds/CopyrightFreeMusic/Dance/Just Close Your Eyes.wav"
+     Filename "{B82C4219E3FB06A0}Sounds/CopyrightFreeMusic/Dance/Just Close Your Eyes.snd"
      Probability 100
      Index 8
      SampleMetadata ""
     }
     AudioBankSampleClass "Melodic.wav" {
-     Filename "{2BEC1BC166E3C7CA}Sounds/CopyrightFreeMusic/Dance/Melodic.wav"
+     Filename "{132212B4609062D8}Sounds/CopyrightFreeMusic/Dance/Melodic.snd"
      Probability 100
      Index 9
      SampleMetadata ""
     }
     AudioBankSampleClass "Neon Heartbeats.wav" {
-     Filename "{0A172D53E685D966}Sounds/CopyrightFreeMusic/Dance/Neon Heartbeats.wav"
+     Filename "{376A7BEDF9D247D7}Sounds/CopyrightFreeMusic/Dance/Neon Heartbeats.snd"
      Probability 100
      Index 10
      SampleMetadata ""
     }
     AudioBankSampleClass "NewBeginnings.wav" {
-     Filename "{94F7C1B7E13E7ACD}Sounds/CopyrightFreeMusic/Dance/NewBeginnings.wav"
+     Filename "{39EEFAD69B2D7FD0}Sounds/CopyrightFreeMusic/Dance/NewBeginnings.snd"
      Probability 100
      Index 11
      SampleMetadata ""
     }
     AudioBankSampleClass "StarsEyes.wav" {
-     Filename "{6AC8B78FB55905EE}Sounds/CopyrightFreeMusic/Dance/StarsEyes.wav"
+     Filename "{60EBA4C18981E111}Sounds/CopyrightFreeMusic/Dance/StarsEyes.snd"
      Probability 100
      Index 12
      SampleMetadata ""
     }
     AudioBankSampleClass "VibinWithYou.wav" {
-     Filename "{93001D21CCA9D928}Sounds/CopyrightFreeMusic/Dance/VibinWithYou.wav"
+     Filename "{2C643A2CD0CF9626}Sounds/CopyrightFreeMusic/Dance/VibinWithYou.snd"
      Probability 100
      Index 13
      SampleMetadata ""
     }
     AudioBankSampleClass "Whispers.wav" {
-     Filename "{A4EB63C59B7F0E98}Sounds/CopyrightFreeMusic/Dance/Whispers.wav"
+     Filename "{DB0481077DC8D422}Sounds/CopyrightFreeMusic/Dance/Whispers.snd"
      Probability 100
      Index 14
      SampleMetadata ""
@@ -1163,126 +1163,126 @@ AudioClass {
    Resampler FIR_8
    Samples {
     AudioBankSampleClass "A Mistake.wav" {
-     Filename "{65A952DD568CC1A9}Sounds/CopyrightFreeMusic/Pop/A Mistake.wav"
+     Filename "{E36DCA6E0A850E31}Sounds/CopyrightFreeMusic/Pop/A Mistake.snd"
     }
     AudioBankSampleClass "Because of you (I ain't gettin' shit done) v.2.wav" {
-     Filename "{B141111D9E8500BD}Sounds/CopyrightFreeMusic/Pop/Because of you (I ain't gettin' shit done) v.2.wav"
+     Filename "{24C65591CDA4EFE6}Sounds/CopyrightFreeMusic/Pop/Because of you (I ain't gettin' shit done) v.2.snd"
      Index 1
     }
     AudioBankSampleClass "BiteChew.wav" {
-     Filename "{9357BF54C75EF76E}Sounds/CopyrightFreeMusic/Pop/BiteChew.wav"
+     Filename "{06D0FBD8947F1835}Sounds/CopyrightFreeMusic/Pop/BiteChew.snd"
      Index 2
     }
     AudioBankSampleClass "Broken Crayons.wav" {
-     Filename "{3EDE8E03F789990B}Sounds/CopyrightFreeMusic/Pop/Broken Crayons.wav"
+     Filename "{C900245DB50189EA}Sounds/CopyrightFreeMusic/Pop/Broken Crayons.snd"
      Index 3
     }
     AudioBankSampleClass "Campers serenade.wav" {
-     Filename "{035CF9C895A22928}Sounds/CopyrightFreeMusic/Pop/Campers serenade.wav"
+     Filename "{96DBBD44C683C673}Sounds/CopyrightFreeMusic/Pop/Campers serenade.snd"
      Index 4
     }
     AudioBankSampleClass "Devotion.wav" {
-     Filename "{F5847DC880929877}Sounds/CopyrightFreeMusic/Pop/Devotion.wav"
+     Filename "{5D23985AC8B65081}Sounds/CopyrightFreeMusic/Pop/Devotion.snd"
      Index 5
     }
     AudioBankSampleClass "Echoes of Anguish.wav" {
-     Filename "{7D2D91E7AB6EC2F5}Sounds/CopyrightFreeMusic/Pop/Echoes of Anguish.wav"
+     Filename "{AEAD8D713C5B399A}Sounds/CopyrightFreeMusic/Pop/Echoes of Anguish.snd"
      Index 6
     }
     AudioBankSampleClass "ElmoFightsBack.wav" {
-     Filename "{9C5280EECE01AA63}Sounds/CopyrightFreeMusic/Pop/ElmoFightsBack.wav"
+     Filename "{6B8C2AB08C89BA82}Sounds/CopyrightFreeMusic/Pop/ElmoFightsBack.snd"
      Index 7
     }
     AudioBankSampleClass "EndlessSkiesAblaze.wav" {
-     Filename "{BF6A1772096BA292}Sounds/CopyrightFreeMusic/Pop/EndlessSkiesAblaze.wav"
+     Filename "{3B62EEBDF9A4D91F}Sounds/CopyrightFreeMusic/Pop/EndlessSkiesAblaze.snd"
      Index 8
     }
     AudioBankSampleClass "Give It All To You.wav" {
-     Filename "{E49AAD69872C36F9}Sounds/CopyrightFreeMusic/Pop/Give It All To You.wav"
+     Filename "{AAB6E94A029DA201}Sounds/CopyrightFreeMusic/Pop/Give It All To You.snd"
      Index 9
     }
     AudioBankSampleClass "God Are You There.wav" {
-     Filename "{17E9736CB7FB60D6}Sounds/CopyrightFreeMusic/Pop/God Are You There.wav"
+     Filename "{97D8621F1A3B56A9}Sounds/CopyrightFreeMusic/Pop/God Are You There.snd"
      Index 10
     }
     AudioBankSampleClass "Haunting Echoes.wav" {
-     Filename "{696A6DE76806C294}Sounds/CopyrightFreeMusic/Pop/Haunting Echoes.wav"
+     Filename "{51C8701B38881503}Sounds/CopyrightFreeMusic/Pop/Haunting Echoes.snd"
      Index 11
     }
     AudioBankSampleClass "Heaven Told.wav" {
-     Filename "{A88E4CF0DC8D2D95}Sounds/CopyrightFreeMusic/Pop/Heaven Told.wav"
+     Filename "{A80811C395F8ABD4}Sounds/CopyrightFreeMusic/Pop/Heaven Told.snd"
      Index 12
     }
     AudioBankSampleClass "Honorable Battle's Echo.wav" {
-     Filename "{DD0BDBC662BA9DF4}Sounds/CopyrightFreeMusic/Pop/Honorable Battle's Echo.wav"
+     Filename "{3EFDD111ADA278DE}Sounds/CopyrightFreeMusic/Pop/Honorable Battle's Echo.snd"
      Index 13
     }
     AudioBankSampleClass "In Your Shadow.wav" {
-     Filename "{2358FC7856060F44}Sounds/CopyrightFreeMusic/Pop/In Your Shadow.wav"
+     Filename "{D4865626148E1FA5}Sounds/CopyrightFreeMusic/Pop/In Your Shadow.snd"
      Index 14
     }
     AudioBankSampleClass "Insomnia.wav" {
-     Filename "{5879E1AB08D38838}Sounds/CopyrightFreeMusic/Pop/Insomnia.wav"
+     Filename "{F0DE043940F740CE}Sounds/CopyrightFreeMusic/Pop/Insomnia.snd"
      Index 15
     }
     AudioBankSampleClass "Level Up With You.wav" {
-     Filename "{A1EE67BEFA3F2CEC}Sounds/CopyrightFreeMusic/Pop/Level Up With You.wav"
+     Filename "{21DF76CD57FF1A93}Sounds/CopyrightFreeMusic/Pop/Level Up With You.snd"
      Index 16
     }
     AudioBankSampleClass "Minstrel's Rising.wav" {
-     Filename "{378EB6008C219442}Sounds/CopyrightFreeMusic/Pop/Minstrel's Rising.wav"
+     Filename "{E40EAA961B146F2D}Sounds/CopyrightFreeMusic/Pop/Minstrel's Rising.snd"
      Index 17
     }
     AudioBankSampleClass "Pieces Of You.wav" {
-     Filename "{EBF26CB845DCE7A7}Sounds/CopyrightFreeMusic/Pop/Pieces Of You.wav"
+     Filename "{0D66A50B14562914}Sounds/CopyrightFreeMusic/Pop/Pieces Of You.snd"
      Index 18
     }
     AudioBankSampleClass "Rise and Roar.wav" {
-     Filename "{BF32E1B30B929EAD}Sounds/CopyrightFreeMusic/Pop/Rise and Roar.wav"
+     Filename "{B050BC43E8005A4C}Sounds/CopyrightFreeMusic/Pop/Rise and Roar.snd"
      Index 19
     }
     AudioBankSampleClass "Russell.wav" {
-     Filename "{1B8ED0F848C573F9}Sounds/CopyrightFreeMusic/Pop/Russell.wav"
+     Filename "{2972F6414D859162}Sounds/CopyrightFreeMusic/Pop/Russell.snd"
      Index 20
     }
     AudioBankSampleClass "SecondDate.wav" {
-     Filename "{D231B48449AD4143}Sounds/CopyrightFreeMusic/Pop/SecondDate.wav"
+     Filename "{1F71712293B243CB}Sounds/CopyrightFreeMusic/Pop/SecondDate.snd"
      Index 21
     }
     AudioBankSampleClass "Silent Witness.wav" {
-     Filename "{85CC6D2D0221CCD3}Sounds/CopyrightFreeMusic/Pop/Silent Witness.wav"
+     Filename "{B495BF8A5B513F23}Sounds/CopyrightFreeMusic/Pop/Silent Witness.snd"
      Index 22
     }
     AudioBankSampleClass "Sixth Extinction Groove.wav" {
-     Filename "{3A4DFBD57AEF2D41}Sounds/CopyrightFreeMusic/Pop/Sixth Extinction Groove.wav"
+     Filename "{D70FDEDC7670E9E3}Sounds/CopyrightFreeMusic/Pop/Sixth Extinction Groove.snd"
      Index 23
     }
     AudioBankSampleClass "SkywardAnthem.wav" {
-     Filename "{FB6F002B326E6F53}Sounds/CopyrightFreeMusic/Pop/SkywardAnthem.wav"
+     Filename "{1DFBC99863E4A1E0}Sounds/CopyrightFreeMusic/Pop/SkywardAnthem.snd"
      Index 24
     }
     AudioBankSampleClass "Sugar.wav" {
-     Filename "{A3EBCD7ECBAC3A2D}Sounds/CopyrightFreeMusic/Pop/Sugar.wav"
+     Filename "{32A0EF387994E65B}Sounds/CopyrightFreeMusic/Pop/Sugar.snd"
      Index 25
     }
     AudioBankSampleClass "Sweet Anticipation.wav" {
-     Filename "{BC68C0656979B85A}Sounds/CopyrightFreeMusic/Pop/Sweet Anticipation.wav"
+     Filename "{386039AA99B6C3D7}Sounds/CopyrightFreeMusic/Pop/Sweet Anticipation.snd"
      Index 26
     }
     AudioBankSampleClass "Tomorrow's Promise.wav" {
-     Filename "{A48A61467ACF0BFB}Sounds/CopyrightFreeMusic/Pop/Tomorrow's Promise.wav"
+     Filename "{208298898A007076}Sounds/CopyrightFreeMusic/Pop/Tomorrow's Promise.snd"
      Index 27
     }
     AudioBankSampleClass "Unbound Soul Blues.wav" {
-     Filename "{4E68B309DC9D8E22}Sounds/CopyrightFreeMusic/Pop/Unbound Soul Blues.wav"
+     Filename "{CA604AC62C52F5AF}Sounds/CopyrightFreeMusic/Pop/Unbound Soul Blues.snd"
      Index 28
     }
     AudioBankSampleClass "White lines of Power v2.wav" {
-     Filename "{DCCDF42D29BCE59E}Sounds/CopyrightFreeMusic/Pop/White lines of Power v2.wav"
+     Filename "{3F3BFEFAE6A400B4}Sounds/CopyrightFreeMusic/Pop/White lines of Power v2.snd"
      Index 29
     }
     AudioBankSampleClass "Ba-Ba-Ba-Ba-Banana.wav" {
-     Filename "{0743591A5E1CDB36}Sounds/CopyrightFreeMusic/Pop/Ba-Ba-Ba-Ba-Banana.wav"
+     Filename "{92C41D960D3D346D}Sounds/CopyrightFreeMusic/Pop/Ba-Ba-Ba-Ba-Banana.snd"
      Index 30
     }
    }
@@ -1331,86 +1331,86 @@ AudioClass {
    Resampler FIR_8
    Samples {
     AudioBankSampleClass "Bobross.wav" {
-     Filename "{36AC58BDEE28A679}Sounds/CopyrightFreeMusic/Rap/Bobross.wav"
+     Filename "{A32B1C31BD094922}Sounds/CopyrightFreeMusic/Rap/Bobross.snd"
     }
     AudioBankSampleClass "Bodeine in tha Bamptons.wav" {
-     Filename "{1CB4BEB4D954D40C}Sounds/CopyrightFreeMusic/Rap/Bodeine in tha Bamptons.wav"
+     Filename "{B8BEFAB09029C7AA}Sounds/CopyrightFreeMusic/Rap/Bodeine in tha Bamptons.snd"
      Index 1
     }
     AudioBankSampleClass "Chosen paper.wav" {
-     Filename "{D3CBAC1C91C64A27}Sounds/CopyrightFreeMusic/Rap/Chosen paper.wav"
+     Filename "{464CE890C2E7A57C}Sounds/CopyrightFreeMusic/Rap/Chosen paper.snd"
      Index 2
     }
     AudioBankSampleClass "Countin Victories.wav" {
-     Filename "{15D16F388F3C8597}Sounds/CopyrightFreeMusic/Rap/Countin Victories.wav"
+     Filename "{5AC49FC6DA32B5C9}Sounds/CopyrightFreeMusic/Rap/Countin Victories.snd"
      Index 3
     }
     AudioBankSampleClass "Cozy.wav" {
-     Filename "{B0CB7021FC2A8969}Sounds/CopyrightFreeMusic/Rap/Cozy.wav"
+     Filename "{254C34ADAF0B6632}Sounds/CopyrightFreeMusic/Rap/Cozy.snd"
      Index 4
     }
     AudioBankSampleClass "CrazyB.wav" {
-     Filename "{D7854851BD5B6A2E}Sounds/CopyrightFreeMusic/Rap/CrazyB.wav"
+     Filename "{42020CDDEE7A8575}Sounds/CopyrightFreeMusic/Rap/CrazyB.snd"
      Index 5
     }
     AudioBankSampleClass "CrossCountry.wav" {
-     Filename "{520EEBAA709191D6}Sounds/CopyrightFreeMusic/Rap/CrossCountry.wav"
+     Filename "{630F0D8E63E6583F}Sounds/CopyrightFreeMusic/Rap/CrossCountry.snd"
      Index 6
     }
     AudioBankSampleClass "fleeting-beat-(remastered).wav" {
-     Filename "{1C5228B8C875F1D6}Sounds/CopyrightFreeMusic/Rap/fleeting-beat-(remastered).wav"
+     Filename "{89D56C349B541E8D}Sounds/CopyrightFreeMusic/Rap/fleeting-beat-(remastered).snd"
      Index 7
     }
     AudioBankSampleClass "Goodones.wav" {
-     Filename "{9296CFD1B34DF080}Sounds/CopyrightFreeMusic/Rap/Goodones.wav"
+     Filename "{07118B5DE06C1FDB}Sounds/CopyrightFreeMusic/Rap/Goodones.snd"
      Index 8
     }
     AudioBankSampleClass "Hunting.wav" {
-     Filename "{0D4C8A595F7DAE3D}Sounds/CopyrightFreeMusic/Rap/Hunting.wav"
+     Filename "{98CBCED50C5C4166}Sounds/CopyrightFreeMusic/Rap/Hunting.snd"
      Index 9
     }
     AudioBankSampleClass "Mask On.wav" {
-     Filename "{D9AA79E5C9E0E813}Sounds/CopyrightFreeMusic/Rap/Mask On.wav"
+     Filename "{4C2D3D699AC10748}Sounds/CopyrightFreeMusic/Rap/Mask On.snd"
      Index 10
     }
     AudioBankSampleClass "Rotting Away.wav" {
-     Filename "{621E340BC5190163}Sounds/CopyrightFreeMusic/Rap/Rotting Away.wav"
+     Filename "{89E46C61C0691831}Sounds/CopyrightFreeMusic/Rap/Rotting Away.snd"
      Index 11
     }
     AudioBankSampleClass "Sexy_Brothers_RunDMC.wav" {
-     Filename "{EB4EDD7E41A81E45}Sounds/CopyrightFreeMusic/Rap/Sexy_Brothers_RunDMC.wav"
+     Filename "{49D8DE82EA93A46F}Sounds/CopyrightFreeMusic/Rap/Sexy_Brothers_RunDMC.snd"
      Index 12
     }
     AudioBankSampleClass "ShadowBoxing.wav" {
-     Filename "{33CC5248EF2C0079}Sounds/CopyrightFreeMusic/Rap/ShadowBoxing.wav"
+     Filename "{A64B16C4BC0DEF22}Sounds/CopyrightFreeMusic/Rap/ShadowBoxing.snd"
      Index 13
     }
     AudioBankSampleClass "Succubus.wav" {
-     Filename "{54E8FD24583F17BE}Sounds/CopyrightFreeMusic/Rap/Succubus.wav"
+     Filename "{C16FB9A80B1EF8E5}Sounds/CopyrightFreeMusic/Rap/Succubus.snd"
      Index 14
     }
     AudioBankSampleClass "the-same-side-of-the-same-thing-(remastered).wav" {
-     Filename "{7EAED80CA524CD9C}Sounds/CopyrightFreeMusic/Rap/the-same-side-of-the-same-thing-(remastered).wav"
+     Filename "{EB299C80F60522C7}Sounds/CopyrightFreeMusic/Rap/the-same-side-of-the-same-thing-(remastered).snd"
      Index 15
     }
     AudioBankSampleClass "they-told-me-to-shut-up-(remastered).wav" {
-     Filename "{CE074DD71620E8B9}Sounds/CopyrightFreeMusic/Rap/they-told-me-to-shut-up-(remastered).wav"
+     Filename "{5B80095B450107E2}Sounds/CopyrightFreeMusic/Rap/they-told-me-to-shut-up-(remastered).snd"
      Index 16
     }
     AudioBankSampleClass "untitled-(remastered).wav" {
-     Filename "{4811588384ACE134}Sounds/CopyrightFreeMusic/Rap/untitled-(remastered).wav"
+     Filename "{DD961C0FD78D0E6F}Sounds/CopyrightFreeMusic/Rap/untitled-(remastered).snd"
      Index 17
     }
     AudioBankSampleClass "MovingOn.wav" {
-     Filename "{E1E483B39922086E}Sounds/CopyrightFreeMusic/Rap/MovingOn.wav"
+     Filename "{7463C73FCA03E735}Sounds/CopyrightFreeMusic/Rap/MovingOn.snd"
      Index 18
     }
     AudioBankSampleClass "YourGoodbye.wav" {
-     Filename "{34C9011EB4E01090}Sounds/CopyrightFreeMusic/Rap/YourGoodbye.wav"
+     Filename "{A14E4592E7C1FFCB}Sounds/CopyrightFreeMusic/Rap/YourGoodbye.snd"
      Index 19
     }
     AudioBankSampleClass "Make 'Em Famous.wav" {
-     Filename "{094C40CF94BAC2B8}Sounds/CopyrightFreeMusic/Pop/Make 'Em Famous.wav"
+     Filename "{9CCB0443C79B2DE3}Sounds/CopyrightFreeMusic/Pop/Make 'Em Famous.snd"
      Index 20
     }
    }
@@ -1459,61 +1459,61 @@ AudioClass {
    Resampler FIR_8
    Samples {
     AudioBankSampleClass "candy-bar.wav" {
-     Filename "{B6ED0816F2A2EB30}Sounds/CopyrightFreeMusic/Reggae/candy-bar.wav"
+     Filename "{236A4C9AA183046B}Sounds/CopyrightFreeMusic/Reggae/candy-bar.snd"
      Probability 100
      Index 0
      SampleMetadata ""
     }
     AudioBankSampleClass "chillin'-in-the-sun-(remastered).wav" {
-     Filename "{2BC511120F78A9F0}Sounds/CopyrightFreeMusic/Reggae/chillin'-in-the-sun-(remastered).wav"
+     Filename "{BE42559E5C5946AB}Sounds/CopyrightFreeMusic/Reggae/chillin'-in-the-sun-(remastered).snd"
      Probability 100
      Index 1
      SampleMetadata ""
     }
     AudioBankSampleClass "demo.wav" {
-     Filename "{2ABE8602C2BF707A}Sounds/CopyrightFreeMusic/Reggae/demo.wav"
+     Filename "{5F3871E1BC5D8E3B}Sounds/CopyrightFreeMusic/Reggae/demo.snd"
      Probability 100
      Index 2
      SampleMetadata ""
     }
     AudioBankSampleClass "EasyLivin.wav" {
-     Filename "{8E299B888C27EE59}Sounds/CopyrightFreeMusic/Reggae/EasyLivin.wav"
+     Filename "{84990EDA3735BB61}Sounds/CopyrightFreeMusic/Reggae/EasyLivin.snd"
      Probability 100
      Index 3
      SampleMetadata ""
     }
     AudioBankSampleClass "From Dust.wav" {
-     Filename "{62B32B141DEF2891}Sounds/CopyrightFreeMusic/Reggae/From Dust.wav"
+     Filename "{F7346F984ECEC7CA}Sounds/CopyrightFreeMusic/Reggae/From Dust.snd"
      Probability 100
      Index 4
      SampleMetadata ""
     }
     AudioBankSampleClass "I Only Write Poems.wav" {
-     Filename "{6B0391896D836D06}Sounds/CopyrightFreeMusic/Reggae/I Only Write Poems.wav"
+     Filename "{FE84D5053EA2825D}Sounds/CopyrightFreeMusic/Reggae/I Only Write Poems.snd"
      Probability 100
      Index 5
      SampleMetadata ""
     }
     AudioBankSampleClass "love-and-freedom-(remastered).wav" {
-     Filename "{EA49D0413BF0C9E2}Sounds/CopyrightFreeMusic/Reggae/love-and-freedom-(remastered).wav"
+     Filename "{134338562490F36F}Sounds/CopyrightFreeMusic/Reggae/love-and-freedom-(remastered).snd"
      Probability 100
      Index 6
      SampleMetadata ""
     }
     AudioBankSampleClass "the-stem-whispers-through-the-rain-when--(remastered).wav" {
-     Filename "{67ACEF91DBFB3A20}Sounds/CopyrightFreeMusic/Reggae/the-stem-whispers-through-the-rain-when--(remastered).wav"
+     Filename "{F22BAB1D88DAD57B}Sounds/CopyrightFreeMusic/Reggae/the-stem-whispers-through-the-rain-when--(remastered).snd"
      Probability 100
      Index 7
      SampleMetadata ""
     }
     AudioBankSampleClass "Wild Like the Wind.wav" {
-     Filename "{45B8D701AD738A89}Sounds/CopyrightFreeMusic/Reggae/Wild Like the Wind.wav"
+     Filename "{2E2439DC6C297BF1}Sounds/CopyrightFreeMusic/Reggae/Wild Like the Wind.snd"
      Probability 100
      Index 8
      SampleMetadata ""
     }
     AudioBankSampleClass "World Spinning.wav" {
-     Filename "{AF43AEAF0C382A55}Sounds/CopyrightFreeMusic/Reggae/World Spinning.wav"
+     Filename "{3AC4EA235F19C50E}Sounds/CopyrightFreeMusic/Reggae/World Spinning.snd"
      Probability 100
      Index 9
      SampleMetadata ""
@@ -1564,98 +1564,98 @@ AudioClass {
    Resampler FIR_8
    Samples {
     AudioBankSampleClass "Alien Ocean.wav" {
-     Filename "{F3CAD73F3F8CDFD2}Sounds/CopyrightFreeMusic/Rock Music/Alien Ocean.wav"
+     Filename "{D8956108FA3634FB}Sounds/CopyrightFreeMusic/Rock Music/Alien Ocean.snd"
     }
     AudioBankSampleClass "Close.wav" {
-     Filename "{F256D7DFB9D45596}Sounds/CopyrightFreeMusic/Rock Music/Close.wav"
+     Filename "{9B16A23B89C4D4E6}Sounds/CopyrightFreeMusic/Rock Music/Close.snd"
      Index 1
     }
     AudioBankSampleClass "Deer Isle Dread (Remix) (Remastered) 16kMonoWav.wav" {
-     Filename "{CC58AC03A32E9A79}Sounds/CopyrightFreeMusic/Rock Music/Deer Isle Dread (Remix) (Remastered) 16kMonoWav.wav"
+     Filename "{1574E299DE752397}Sounds/CopyrightFreeMusic/Rock Music/Deer Isle Dread (Remix) (Remastered) 16kMonoWav.snd"
      Index 2
     }
     AudioBankSampleClass "Echoes%20of%20Mercury.wav" {
-     Filename "{C98310A68E0875DC}Sounds/CopyrightFreeMusic/Rock Music/Echoes%20of%20Mercury.wav"
+     Filename "{CA088190104557F4}Sounds/CopyrightFreeMusic/Rock Music/Echoes%20of%20Mercury.snd"
      Index 3
     }
     AudioBankSampleClass "Eclipse of Despair.wav" {
-     Filename "{6F515296E50E5FDF}Sounds/CopyrightFreeMusic/Rock Music/Eclipse of Despair.wav"
+     Filename "{B8A12435D91FC522}Sounds/CopyrightFreeMusic/Rock Music/Eclipse of Despair.snd"
      Index 4
     }
     AudioBankSampleClass "Fool's Rivalry.wav" {
-     Filename "{275067F923323D2D}Sounds/CopyrightFreeMusic/Rock Music/Fool's Rivalry.wav"
+     Filename "{BF5BF3974FABB99C}Sounds/CopyrightFreeMusic/Rock Music/Fool's Rivalry.snd"
      Index 5
     }
     AudioBankSampleClass "Forgotten Fire.wav" {
-     Filename "{26412468B62857FC}Sounds/CopyrightFreeMusic/Rock Music/Forgotten Fire.wav"
+     Filename "{B3C660E4E509B8A7}Sounds/CopyrightFreeMusic/Rock Music/Forgotten Fire.snd"
      Index 6
     }
     AudioBankSampleClass "Glass Skin.wav" {
-     Filename "{6B23EFECC69E17E4}Sounds/CopyrightFreeMusic/Rock Music/Glass Skin.wav"
+     Filename "{FEA4AB6095BFF8BF}Sounds/CopyrightFreeMusic/Rock Music/Glass Skin.snd"
      Index 7
     }
     AudioBankSampleClass "Lost in Nirvana.wav" {
-     Filename "{CEA381F626E69CF9}Sounds/CopyrightFreeMusic/Rock Music/Lost in Nirvana.wav"
+     Filename "{2904D73D44AA5F4B}Sounds/CopyrightFreeMusic/Rock Music/Lost in Nirvana.snd"
      Index 8
     }
     AudioBankSampleClass "Lunar Requiem.wav" {
-     Filename "{FAAC5842B00AE791}Sounds/CopyrightFreeMusic/Rock Music/Lunar Requiem.wav"
+     Filename "{C9D0C2AFAC15D75F}Sounds/CopyrightFreeMusic/Rock Music/Lunar Requiem.snd"
      Index 9
     }
     AudioBankSampleClass "My Ex Lives in Our House(DivorcedDadRock).wav" {
-     Filename "{B839A4DDD8C0369B}Sounds/CopyrightFreeMusic/Rock Music/My Ex Lives in Our House(DivorcedDadRock).wav"
+     Filename "{2DBEE0518BE1D9C0}Sounds/CopyrightFreeMusic/Rock Music/My Ex Lives in Our House(DivorcedDadRock).snd"
      Index 10
     }
     AudioBankSampleClass "No Escape From Love.wav" {
-     Filename "{86BDD71B1C6170BB}Sounds/CopyrightFreeMusic/Rock Music/No Escape From Love.wav"
+     Filename "{242979C7606DE193}Sounds/CopyrightFreeMusic/Rock Music/No Escape From Love.snd"
      Index 11
     }
     AudioBankSampleClass "no saints.wav" {
-     Filename "{4693ED748F465221}Sounds/CopyrightFreeMusic/Rock Music/no saints.wav"
+     Filename "{D314A9F8DC67BD7A}Sounds/CopyrightFreeMusic/Rock Music/no saints.snd"
      Index 12
     }
     AudioBankSampleClass "Pleasejuststay.wav" {
-     Filename "{790E5B81ACEF4CDB}Sounds/CopyrightFreeMusic/Rock Music/Pleasejuststay.wav"
+     Filename "{E105CFEFC076C86A}Sounds/CopyrightFreeMusic/Rock Music/Pleasejuststay.snd"
      Index 13
     }
     AudioBankSampleClass "Show You How I Like To.wav" {
-     Filename "{F358F551D1135831}Sounds/CopyrightFreeMusic/Rock Music/Show You How I Like To.wav"
+     Filename "{F1B35A312C1A1172}Sounds/CopyrightFreeMusic/Rock Music/Show You How I Like To.snd"
      Index 14
     }
     AudioBankSampleClass "so typical.wav" {
-     Filename "{C51A09504BAB8550}Sounds/CopyrightFreeMusic/Rock Music/so typical.wav"
+     Filename "{FCC240905352C745}Sounds/CopyrightFreeMusic/Rock Music/so typical.snd"
      Index 15
     }
     AudioBankSampleClass "Through the Ashes.wav" {
-     Filename "{3C2E660C63A7D2FB}Sounds/CopyrightFreeMusic/Rock Music/Through the Ashes.wav"
+     Filename "{A9A9228030863DA0}Sounds/CopyrightFreeMusic/Rock Music/Through the Ashes.snd"
      Index 16
     }
     AudioBankSampleClass "Untouchable (Remastered) (Edit).wav" {
-     Filename "{C8704D368D1F1909}Sounds/CopyrightFreeMusic/Rock Music/Untouchable (Remastered) (Edit).wav"
+     Filename "{5DF709BADE3EF652}Sounds/CopyrightFreeMusic/Rock Music/Untouchable (Remastered) (Edit).snd"
      Index 17
     }
     AudioBankSampleClass "Valhalla.wav" {
-     Filename "{F5DBF24EF044948B}Sounds/CopyrightFreeMusic/Rock Music/Valhalla.wav"
+     Filename "{971881E7AA21C8CF}Sounds/CopyrightFreeMusic/Rock Music/Valhalla.snd"
      Index 18
     }
     AudioBankSampleClass "Wake Me to Fuego (MariachiRock).wav" {
-     Filename "{734A6DB4EEFE7358}Sounds/CopyrightFreeMusic/Rock Music/Wake Me to Fuego (MariachiRock).wav"
+     Filename "{E6CD2938BDDF9C03}Sounds/CopyrightFreeMusic/Rock Music/Wake Me to Fuego (MariachiRock).snd"
      Index 19
     }
     AudioBankSampleClass "Your Mum.wav" {
-     Filename "{A3AD2D3C13D99C83}Sounds/CopyrightFreeMusic/Rock Music/Your Mum.wav"
+     Filename "{338E9A9B9B39EF13}Sounds/CopyrightFreeMusic/Rock Music/Your Mum.snd"
      Index 20
     }
     AudioBankSampleClass "Black Lips.wav" {
-     Filename "{8F44E41E38F3C043}Sounds/CopyrightFreeMusic/Rock Music/Black Lips.wav"
+     Filename "{1AC3A0926BD22F18}Sounds/CopyrightFreeMusic/Rock Music/Black Lips.snd"
      Index 21
     }
     AudioBankSampleClass "Pick Up The Boys.wav" {
-     Filename "{638A090234AEDACE}Sounds/CopyrightFreeMusic/Rock Music/Pick Up The Boys.wav"
+     Filename "{F60D4D8E678F3595}Sounds/CopyrightFreeMusic/Rock Music/Pick Up The Boys.snd"
      Index 22
     }
     AudioBankSampleClass "What I've Done.wav" {
-     Filename "{1B91A9B0A9B7ECFE}Sounds/CopyrightFreeMusic/Rock Music/What I've Done.wav"
+     Filename "{8E16ED3CFA9603A5}Sounds/CopyrightFreeMusic/Rock Music/What I've Done.snd"
      Index 23
     }
    }
@@ -1704,366 +1704,366 @@ AudioClass {
    Resampler FIR_8
    Samples {
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
     }
     AudioBankSampleClass "AI Driving.wav" {
-     Filename "{29FA28DCC071F032}Sounds/CopyrightFreeMusic/Radio Jingles/AI Driving.wav"
+     Filename "{BC7D6C5093501F69}Sounds/CopyrightFreeMusic/Radio Jingles/AI Driving.snd"
      Index 1
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 2
     }
     AudioBankSampleClass "Blackheartsix.wav" {
-     Filename "{B664D2F92E3021D5}Sounds/CopyrightFreeMusic/Radio Jingles/Blackheartsix.wav"
+     Filename "{23E396757D11CE8E}Sounds/CopyrightFreeMusic/Radio Jingles/Blackheartsix.snd"
      Index 3
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 4
     }
     AudioBankSampleClass "Caller prank.wav" {
-     Filename "{C57ED7E0D23BFD17}Sounds/CopyrightFreeMusic/Radio Jingles/Caller prank.wav"
+     Filename "{50F9936C811A124C}Sounds/CopyrightFreeMusic/Radio Jingles/Caller prank.snd"
      Index 5
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 6
     }
     AudioBankSampleClass "CallerConfesions1.wav" {
-     Filename "{8E8A8A7CB71D4987}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions1.wav"
+     Filename "{AE4EE36F9DB10347}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions1.snd"
      Index 7
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 8
     }
     AudioBankSampleClass "CallerConfesions10.wav" {
-     Filename "{60324C23398A57CD}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions10.wav"
+     Filename "{F5B508AF6AABB896}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions10.snd"
      Index 9
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 10
     }
     AudioBankSampleClass "CallerConfesions2.wav" {
-     Filename "{179433E5AAFA7817}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions2.wav"
+     Filename "{37505AF6805632D7}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions2.snd"
      Index 11
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 12
     }
     AudioBankSampleClass "CallerConfesions3.wav" {
-     Filename "{609E5B6D5E589767}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions3.wav"
+     Filename "{405A327E74F4DDA7}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions3.snd"
      Index 13
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 14
     }
     AudioBankSampleClass "CallerConfesions4.wav" {
-     Filename "{D21A8CA34153883F}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions4.wav"
+     Filename "{479DC82F12726764}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions4.snd"
      Index 15
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 16
     }
     AudioBankSampleClass "CallerConfesions5.wav" {
-     Filename "{A510E42BB5F1674F}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions5.wav"
+     Filename "{3097A0A7E6D08814}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions5.snd"
      Index 17
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 18
     }
     AudioBankSampleClass "CallerConfesions6.wav" {
-     Filename "{3C0E5DB2A81656DF}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions6.wav"
+     Filename "{A989193EFB37B984}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions6.snd"
      Index 19
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 20
     }
     AudioBankSampleClass "CallerConfesions7.wav" {
-     Filename "{4B04353A5CB4B9AF}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions7.wav"
+     Filename "{DE8371B60F9556F4}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions7.snd"
      Index 21
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 22
     }
     AudioBankSampleClass "CallerConfesions8.wav" {
-     Filename "{3381A910651B2359}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions8.wav"
+     Filename "{A606ED9C363ACC02}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions8.snd"
      Index 23
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 24
     }
     AudioBankSampleClass "CallerConfesions9.wav" {
-     Filename "{448BC19891B9CC29}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions9.wav"
+     Filename "{D10C8514C2982372}Sounds/CopyrightFreeMusic/Radio Jingles/CallerConfesions9.snd"
      Index 25
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 26
     }
     AudioBankSampleClass "Competition.wav" {
-     Filename "{29E9DD51E4AD2AD3}Sounds/CopyrightFreeMusic/Radio Jingles/Competition.wav"
+     Filename "{BC6E99DDB78CC588}Sounds/CopyrightFreeMusic/Radio Jingles/Competition.snd"
      Index 27
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 28
     }
     AudioBankSampleClass "CoupleGame.wav" {
-     Filename "{23813E7D480BE961}Sounds/CopyrightFreeMusic/Radio Jingles/CoupleGame.wav"
+     Filename "{B6067AF11B2A063A}Sounds/CopyrightFreeMusic/Radio Jingles/CoupleGame.snd"
      Index 29
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 30
     }
     AudioBankSampleClass "Crack Open Happiness.wav" {
-     Filename "{3360CE5FBC87720D}Sounds/CopyrightFreeMusic/Radio Jingles/Crack Open Happiness.wav"
+     Filename "{A6E78AD3EFA69D56}Sounds/CopyrightFreeMusic/Radio Jingles/Crack Open Happiness.snd"
      Index 31
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 32
     }
     AudioBankSampleClass "dayz.wav" {
-     Filename "{1C588C1FE07975D0}Sounds/CopyrightFreeMusic/Radio Jingles/dayz.wav"
+     Filename "{89DFC893B3589A8B}Sounds/CopyrightFreeMusic/Radio Jingles/dayz.snd"
      Index 33
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 34
     }
     AudioBankSampleClass "Jokeoftheday1.wav" {
-     Filename "{7101575B001A8667}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday1.wav"
+     Filename "{329873DE3482E93F}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday1.snd"
      Index 35
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 36
     }
     AudioBankSampleClass "Jokeoftheday10.wav" {
-     Filename "{FD30CA7AF574EB8E}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday10.wav"
+     Filename "{68B78EF6A65504D5}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday10.snd"
      Index 37
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 38
     }
     AudioBankSampleClass "Jokeoftheday10.wav" {
-     Filename "{FD30CA7AF574EB8E}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday10.wav"
+     Filename "{68B78EF6A65504D5}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday10.snd"
      Index 39
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 40
     }
     AudioBankSampleClass "Jokeoftheday11.wav" {
-     Filename "{8A3AA2F201D604FE}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday11.wav"
+     Filename "{1FBDE67E52F7EBA5}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday11.snd"
      Index 41
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 42
     }
     AudioBankSampleClass "Jokeoftheday12.wav" {
-     Filename "{13241B6B1C31356E}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday12.wav"
+     Filename "{86A35FE74F10DA35}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday12.snd"
      Index 43
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 44
     }
     AudioBankSampleClass "Jokeoftheday13.wav" {
-     Filename "{642E73E3E893DA1E}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday13.wav"
+     Filename "{F1A9376FBBB23545}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday13.snd"
      Index 45
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 46
     }
     AudioBankSampleClass "Jokeoftheday14.wav" {
-     Filename "{63E989B28E1560DD}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday14.wav"
+     Filename "{F66ECD3EDD348F86}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday14.snd"
      Index 47
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 48
     }
     AudioBankSampleClass "Jokeoftheday15.wav" {
-     Filename "{14E3E13A7AB78FAD}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday15.wav"
+     Filename "{8164A5B6299660F6}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday15.snd"
      Index 49
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 50
     }
     AudioBankSampleClass "Jokeoftheday16.wav" {
-     Filename "{8DFD58A36750BE3D}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday16.wav"
+     Filename "{187A1C2F34715166}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday16.snd"
      Index 51
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 52
     }
     AudioBankSampleClass "Jokeoftheday17.wav" {
-     Filename "{FAF7302B93F2514D}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday17.wav"
+     Filename "{6F7074A7C0D3BE16}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday17.snd"
      Index 53
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 54
     }
     AudioBankSampleClass "Jokeoftheday18.wav" {
-     Filename "{8272AC01AA5DCBBB}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday18.wav"
+     Filename "{17F5E88DF97C24E0}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday18.snd"
      Index 55
     }
     AudioBankSampleClass "ModestAIRadio.wav" {
-     Filename "{7278B14B36F7D8C6}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.wav"
+     Filename "{31E195CE026FB79E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestAIRadio.snd"
      Index 56
     }
     AudioBankSampleClass "Jokeoftheday19.wav" {
-     Filename "{F578C4895EFF24CB}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday19.wav"
+     Filename "{60FF80050DDECB90}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday19.snd"
      Index 57
     }
     AudioBankSampleClass "Jokeoftheday2.wav" {
-     Filename "{E81FEEC21DFDB7F7}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday2.wav"
+     Filename "{AB86CA472965D8AF}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday2.snd"
      Index 58
     }
     AudioBankSampleClass "Jokeoftheday20.wav" {
-     Filename "{A3D8E3394AF96581}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday20.wav"
+     Filename "{365FA7B519D88ADA}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday20.snd"
      Index 59
     }
     AudioBankSampleClass "Jokeoftheday21.wav" {
-     Filename "{D4D28BB1BE5B8AF1}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday21.wav"
+     Filename "{4155CF3DED7A65AA}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday21.snd"
      Index 60
     }
     AudioBankSampleClass "Jokeoftheday22.wav" {
-     Filename "{4DCC3228A3BCBB61}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday22.wav"
+     Filename "{D84B76A4F09D543A}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday22.snd"
      Index 61
     }
     AudioBankSampleClass "Jokeoftheday23.wav" {
-     Filename "{3AC65AA0571E5411}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday23.wav"
+     Filename "{AF411E2C043FBB4A}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday23.snd"
      Index 62
     }
     AudioBankSampleClass "Jokeoftheday24.wav" {
-     Filename "{3D01A0F13198EED2}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday24.wav"
+     Filename "{A886E47D62B90189}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday24.snd"
      Index 63
     }
     AudioBankSampleClass "Jokeoftheday25.wav" {
-     Filename "{4A0BC879C53A01A2}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday25.wav"
+     Filename "{DF8C8CF5961BEEF9}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday25.snd"
      Index 64
     }
     AudioBankSampleClass "Jokeoftheday26.wav" {
-     Filename "{D31571E0D8DD3032}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday26.wav"
+     Filename "{4692356C8BFCDF69}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday26.snd"
      Index 65
     }
     AudioBankSampleClass "Jokeoftheday27.wav" {
-     Filename "{A41F19682C7FDF42}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday27.wav"
+     Filename "{31985DE47F5E3019}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday27.snd"
      Index 66
     }
     AudioBankSampleClass "Jokeoftheday28.wav" {
-     Filename "{DC9A854215D045B4}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday28.wav"
+     Filename "{491DC1CE46F1AAEF}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday28.snd"
      Index 67
     }
     AudioBankSampleClass "Jokeoftheday29.wav" {
-     Filename "{AB90EDCAE172AAC4}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday29.wav"
+     Filename "{3E17A946B253459F}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday29.snd"
      Index 68
     }
     AudioBankSampleClass "Jokeoftheday3.wav" {
-     Filename "{9F15864AE95F5887}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday3.wav"
+     Filename "{DC8CA2CFDDC737DF}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday3.snd"
      Index 69
     }
     AudioBankSampleClass "Jokeoftheday30.wav" {
-     Filename "{57D0A4A147240DF5}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday30.wav"
+     Filename "{C257E02D1405E2AE}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday30.snd"
      Index 70
     }
     AudioBankSampleClass "Jokeoftheday31.wav" {
-     Filename "{20DACC29B386E285}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday31.wav"
+     Filename "{B55D88A5E0A70DDE}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday31.snd"
      Index 71
     }
     AudioBankSampleClass "Jokeoftheday32.wav" {
-     Filename "{B9C475B0AE61D315}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday32.wav"
+     Filename "{2C43313CFD403C4E}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday32.snd"
      Index 72
     }
     AudioBankSampleClass "Jokeoftheday33.wav" {
-     Filename "{CECE1D385AC33C65}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday33.wav"
+     Filename "{5B4959B409E2D33E}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday33.snd"
      Index 73
     }
     AudioBankSampleClass "Jokeoftheday4.wav" {
-     Filename "{98D27C1B8FD9E244}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday4.wav"
+     Filename "{DB4B589EBB418D1C}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday4.snd"
      Index 74
     }
     AudioBankSampleClass "Jokeoftheday5.wav" {
-     Filename "{EFD814937B7B0D34}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday5.wav"
+     Filename "{AC4130164FE3626C}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday5.snd"
      Index 75
     }
     AudioBankSampleClass "Jokeoftheday6.wav" {
-     Filename "{76C6AD0A669C3CA4}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday6.wav"
+     Filename "{355F898F520453FC}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday6.snd"
      Index 76
     }
     AudioBankSampleClass "Jokeoftheday7.wav" {
-     Filename "{01CCC582923ED3D4}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday7.wav"
+     Filename "{4255E107A6A6BC8C}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday7.snd"
      Index 77
     }
     AudioBankSampleClass "Jokeoftheday8.wav" {
-     Filename "{794959A8AB914922}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday8.wav"
+     Filename "{3AD07D2D9F09267A}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday8.snd"
      Index 78
     }
     AudioBankSampleClass "Jokeoftheday9.wav" {
-     Filename "{D85D5129388A2651}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday9.wav"
+     Filename "{4DDA15A56BABC90A}Sounds/CopyrightFreeMusic/Radio Jingles/Jokeoftheday9.snd"
      Index 79
     }
     AudioBankSampleClass "MakeArmaNotWar.wav" {
-     Filename "{A90E75E9DB650C10}Sounds/CopyrightFreeMusic/Radio Jingles/MakeArmaNotWar.wav"
+     Filename "{3C8931658844E34B}Sounds/CopyrightFreeMusic/Radio Jingles/MakeArmaNotWar.snd"
      Index 80
     }
     AudioBankSampleClass "ModestDownloads.wav" {
-     Filename "{CABA96A16BBFB90A}Sounds/CopyrightFreeMusic/Radio Jingles/ModestDownloads.wav"
+     Filename "{2DAF5C7B609A8ACD}Sounds/CopyrightFreeMusic/Radio Jingles/ModestDownloads.snd"
      Index 81
     }
     AudioBankSampleClass "ModestRadio.wav" {
-     Filename "{CFB77F065786475E}Sounds/CopyrightFreeMusic/Radio Jingles/ModestRadio.wav"
+     Filename "{60E0A2C8819ECC04}Sounds/CopyrightFreeMusic/Radio Jingles/ModestRadio.snd"
      Index 82
     }
     AudioBankSampleClass "MotorboatAdvert.wav" {
-     Filename "{3542FF2DD3204164}Sounds/CopyrightFreeMusic/Radio Jingles/MotorboatAdvert.wav"
+     Filename "{A0C5BBA18001AE3F}Sounds/CopyrightFreeMusic/Radio Jingles/MotorboatAdvert.snd"
      Index 83
     }
     AudioBankSampleClass "Ready-to-Eat Beat.wav" {
-     Filename "{C18A774D7DA0CB56}Sounds/CopyrightFreeMusic/Radio Jingles/Ready-to-Eat Beat.wav"
+     Filename "{540D33C12E81240D}Sounds/CopyrightFreeMusic/Radio Jingles/Ready-to-Eat Beat.snd"
      Index 84
     }
     AudioBankSampleClass "riddle.wav" {
-     Filename "{EEDCB4AFB2C5D7D6}Sounds/CopyrightFreeMusic/Radio Jingles/riddle.wav"
+     Filename "{7B5BF023E1E4388D}Sounds/CopyrightFreeMusic/Radio Jingles/riddle.snd"
      Index 85
     }
     AudioBankSampleClass "s103.wav" {
-     Filename "{142543C4199B1C1A}Sounds/CopyrightFreeMusic/Radio Jingles/s103.wav"
+     Filename "{81A207484ABAF341}Sounds/CopyrightFreeMusic/Radio Jingles/s103.snd"
      Index 86
     }
     AudioBankSampleClass "Sakra 105.wav" {
-     Filename "{5CCBEC8389587DF6}Sounds/CopyrightFreeMusic/Radio Jingles/Sakra 105.wav"
+     Filename "{C94CA80FDA7992AD}Sounds/CopyrightFreeMusic/Radio Jingles/Sakra 105.snd"
      Index 87
     }
     AudioBankSampleClass "TaskForceGaming.wav" {
-     Filename "{C7F39ABA224A9A7E}Sounds/CopyrightFreeMusic/Radio Jingles/TaskForceGaming.wav"
+     Filename "{20E65060296FA9B9}Sounds/CopyrightFreeMusic/Radio Jingles/TaskForceGaming.snd"
      Index 88
     }
     AudioBankSampleClass "Test-Radio-01.wav" {
-     Filename "{EBB3224B27FC86D3}Sounds/CopyrightFreeMusic/Radio Jingles/Test-Radio-01.wav"
+     Filename "{7E3466C774DD6988}Sounds/CopyrightFreeMusic/Radio Jingles/Test-Radio-01.snd"
      Index 89
     }
     AudioBankSampleClass "The Classic Ride.wav" {
-     Filename "{FE0D600FA88B8459}Sounds/CopyrightFreeMusic/Radio Jingles/The Classic Ride.wav"
+     Filename "{6B8A2483FBAA6B02}Sounds/CopyrightFreeMusic/Radio Jingles/The Classic Ride.snd"
      Index 90
     }
    }

@@ -24,20 +24,15 @@ class MS_SpawnBenchmark
 		return replication.Id().AsString();
 	}
 
-	static void ConfigurePlaylist(MS_Playlist playlist, MS_ArenaCatalog arenas)
+	static void ConfigurePlaylist(MS_Playlist playlist)
 	{
 		int tick = System.GetTickCount();
 		bool fullPopulation = System.IsCLIParam("alSpawnBenchmarkFullPopulation");
-		for (int i = 0; i < playlist.Count(); i++)
+		foreach (MS_PlaylistEntry entry : playlist.GetEntries())
 		{
-			MS_PlaylistEntry entry = playlist.Get(i);
 			if (fullPopulation && entry.m_iMinimumPlayers == 0) entry.m_iMinimumPlayers = 1;
-			MS_ArenaDefinition arena = arenas.FindArena(entry.m_sArenaId);
-			if (!arena) continue;
-			int limit = arena.m_iMaximumPlayers;
-			if (entry.m_iMaximumPlayers > 0) limit = Math.Min(limit, entry.m_iMaximumPlayers);
 			PrintFormat("MS_SPAWN_BENCH event=playlist_entry schema=1 side=server playerId=0 tick=%1 logTick=%1 entry=%2 minHumans=%3 maxHumans=%4",
-				tick, entry.m_sEntryId, Math.Max(arena.m_iMinimumPlayers, entry.m_iMinimumPlayers), limit, level: LogLevel.DEBUG);
+				tick, entry.m_sEntryId, entry.m_iMinimumPlayers, entry.m_iMaximumPlayers, level: LogLevel.DEBUG);
 		}
 	}
 

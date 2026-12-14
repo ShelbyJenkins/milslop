@@ -1,0 +1,14 @@
+GenericEntity : "{6720A3EFB6FE0B33}Prefabs/Vehicles/Parts/Variants/Car80s_serie_heck_White.et" {
+ ID "32783791813D015F"
+ components {
+  MeshObject "{BFBB9AAC2966B6EA}" {
+   Materials {
+    MaterialAssignClass "{50A80645F725F1F3}" {
+     AssignedMaterial "{262085DC0665EB5B}Assets/Vehicles/SportsCoupe/Data/DRC_SportsCoupeBody.emat"
+    }
+   }
+  }
+  DRC_PaintComponent "{80FA6FA1004C50BD}" {
+  }
+ }
+}

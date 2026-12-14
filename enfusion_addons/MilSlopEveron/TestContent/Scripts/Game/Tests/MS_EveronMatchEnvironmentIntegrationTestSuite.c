@@ -256,12 +256,10 @@ class MS_EveronMatchEnvironmentFixture
 		m_Policy.m_iStartTimeoutMs = 1000;
 		m_Policy.m_iCompleteDurationMs = 0;
 		m_Policy.m_iTeardownTimeoutMs = 1000;
-		m_Policy.m_iSelectionHistoryLimit = 16;
 		m_Policy.m_DefaultEnvironment = worldDefault;
 		m_Playlist = new MS_Playlist();
 		m_Arenas = new MS_ArenaCatalog();
 		m_Host = new MS_HostCoordinator();
-		m_Host.SetPlaylistSelector(new MS_TestOrderedPlaylistSelector());
 		m_Environment = new MS_EveronTestMatchEnvironment();
 	}
 
@@ -269,7 +267,6 @@ class MS_EveronMatchEnvironmentFixture
 	// its single enabled playlist entry.
 	bool AddArena(
 		string arenaId,
-		int rotationOrder,
 		MS_MatchEnvironmentSpec entryEnvironment,
 		out string rejectionReason)
 	{
@@ -278,8 +275,6 @@ class MS_EveronMatchEnvironmentFixture
 		arena.m_sArenaId = arenaId;
 		arena.m_sWorldId = WORLD_ID;
 		arena.m_sDisplayName = arenaId;
-		arena.m_iMinimumPlayers = 1;
-		arena.m_iMaximumPlayers = MAXIMUM_PLAYERS;
 		if (!m_Arenas.Register(
 			arena,
 			new MS_EveronTestArenaBinding(
@@ -300,7 +295,6 @@ class MS_EveronMatchEnvironmentFixture
 			arenaId,
 			"timed-team-deathmatch",
 			"environment-" + arenaId,
-			rotationOrder,
 			entry,
 			rejectionReason
 		))
@@ -309,7 +303,6 @@ class MS_EveronMatchEnvironmentFixture
 		}
 		entry.m_Mode = m_Mode;
 		entry.m_iMaximumPlayers = MAXIMUM_PLAYERS;
-		entry.m_iCooldownMatches = 1;
 		entry.m_Environment = entryEnvironment;
 		if (!entry.IsValid(rejectionReason))
 			return false;
@@ -355,11 +348,11 @@ class MS_EveronMatchEnvironmentFixture
 		return false;
 	}
 
-	MS_EveronMatchEnvironmentRecord GetRecord(int index)
+	MS_EveronMatchEnvironmentRecord GetRecord(string arenaId)
 	{
-		if (index < 0 || index >= m_aRecords.Count())
-			return null;
-		return m_aRecords[index];
+		foreach (MS_EveronMatchEnvironmentRecord record : m_aRecords)
+			if (record.m_sArenaId == arenaId) return record;
+		return null;
 	}
 }
 
@@ -670,7 +663,6 @@ class MS_EveronMatchEnvironmentIntegrationTestSuite
 
 		bool located = fixture.AddArena(
 			"vanilla",
-			0,
 			CompileEntryOverride(
 				MS_EPlaylistTimeOverride.INHERIT,
 				12,
@@ -681,7 +673,6 @@ class MS_EveronMatchEnvironmentIntegrationTestSuite
 		);
 		located = located && fixture.AddArena(
 			"islanded-in-a-stream-of-stars",
-			1,
 			CompileEntryOverride(
 				MS_EPlaylistTimeOverride.FIXED_TIME,
 				17,
@@ -692,7 +683,6 @@ class MS_EveronMatchEnvironmentIntegrationTestSuite
 		);
 		located = located && fixture.AddArena(
 			"pils",
-			2,
 			CompileEntryOverride(
 				MS_EPlaylistTimeOverride.INHERIT,
 				12,
@@ -708,18 +698,12 @@ class MS_EveronMatchEnvironmentIntegrationTestSuite
 			failed
 		);
 
-		Check(fixture.RunMatches(3), "environment rotation completes three matches", passed, failed);
-		Check(
-			fixture.m_aRecords.Count() == 3,
-			"three complete match cycles activate three arenas",
-			passed,
-			failed
-		);
+		// A fourth match guarantees a return to inherited time even if the override plays last.
+		Check(fixture.RunMatches(4) && fixture.m_aRecords.Count() == 4, "environment rotation crosses a cycle", passed, failed);
 
-		MS_EveronMatchEnvironmentRecord vanillaRecord = fixture.GetRecord(0);
+		MS_EveronMatchEnvironmentRecord vanillaRecord = fixture.GetRecord("vanilla");
 		Check(
 			vanillaRecord
-				&& vanillaRecord.m_sArenaId == "vanilla"
 				&& vanillaRecord.m_bTimeApplied
 				&& vanillaRecord.m_iMinuteOfDay == 1080
 				&& vanillaRecord.m_eTimeSource
@@ -732,10 +716,9 @@ class MS_EveronMatchEnvironmentIntegrationTestSuite
 			failed
 		);
 
-		MS_EveronMatchEnvironmentRecord islandedRecord = fixture.GetRecord(1);
+		MS_EveronMatchEnvironmentRecord islandedRecord = fixture.GetRecord("islanded-in-a-stream-of-stars");
 		Check(
 			islandedRecord
-				&& islandedRecord.m_sArenaId == "islanded-in-a-stream-of-stars"
 				&& islandedRecord.m_iMinuteOfDay == 1020
 				&& islandedRecord.m_eTimeSource
 					== MS_EMatchEnvironmentSource.PLAYLIST_ENTRY
@@ -748,20 +731,23 @@ class MS_EveronMatchEnvironmentIntegrationTestSuite
 			failed
 		);
 
-		MS_EveronMatchEnvironmentRecord pils = fixture.GetRecord(2);
+		MS_EveronMatchEnvironmentRecord pils = fixture.GetRecord("pils");
 		Check(
 			pils
-				&& pils.m_sArenaId == "pils"
 				&& pils.m_iMinuteOfDay == 1080
 				&& pils.m_sAppliedStateId == "MS_216F4BEB17304212",
-			"a later inheriting arena is not left at the override time",
+			"Pils inherits the world environment",
 			passed,
 			failed
 		);
 
+		int overrideIndex = fixture.m_aRecords.Find(islandedRecord);
+		Check(overrideIndex >= 0 && overrideIndex + 1 < fixture.m_aRecords.Count()
+			&& fixture.m_aRecords[overrideIndex + 1].m_iAppliedMinuteOfDay == 1080,
+			"the match after the override inherits world time", passed, failed);
 		Check(
-			fixture.m_Environment.m_iTimeApplications == 3
-				&& fixture.m_Environment.m_iWeatherApplications == 3,
+			fixture.m_Environment.m_iTimeApplications == 4
+				&& fixture.m_Environment.m_iWeatherApplications == 4,
 			"each match applies both environment axes exactly once",
 			passed,
 			failed
@@ -784,7 +770,6 @@ class MS_EveronMatchEnvironmentIntegrationTestSuite
 			);
 		fixture.AddArena(
 			"vanilla",
-			0,
 			CompileEntryOverride(
 				MS_EPlaylistTimeOverride.INHERIT,
 				12,
@@ -796,7 +781,7 @@ class MS_EveronMatchEnvironmentIntegrationTestSuite
 		fixture.Configure(rejectionReason);
 		Check(fixture.RunMatches(1), "entry override match completes", passed, failed);
 
-		MS_EveronMatchEnvironmentRecord record = fixture.GetRecord(0);
+		MS_EveronMatchEnvironmentRecord record = fixture.GetRecord("vanilla");
 		Check(
 			record
 				&& record.m_iMinuteOfDay == 1080
@@ -828,7 +813,6 @@ class MS_EveronMatchEnvironmentIntegrationTestSuite
 			);
 		automaticFixture.AddArena(
 			"vanilla",
-			0,
 			CompileEntryOverride(
 				MS_EPlaylistTimeOverride.INHERIT,
 				12,
@@ -840,7 +824,7 @@ class MS_EveronMatchEnvironmentIntegrationTestSuite
 		automaticFixture.Configure(rejectionReason);
 		Check(automaticFixture.RunMatches(1), "automatic weather match completes", passed, failed);
 		MS_EveronMatchEnvironmentRecord released =
-			automaticFixture.GetRecord(0);
+			automaticFixture.GetRecord("vanilla");
 		Check(
 			released
 				&& released.m_bWeatherCallMade
@@ -870,7 +854,6 @@ class MS_EveronMatchEnvironmentIntegrationTestSuite
 			);
 		fixture.AddArena(
 			"vanilla",
-			0,
 			CompileEntryOverride(
 				MS_EPlaylistTimeOverride.INHERIT,
 				12,
@@ -883,7 +866,7 @@ class MS_EveronMatchEnvironmentIntegrationTestSuite
 		Check(fixture.RunMatches(1), "unknown weather match still completes", passed, failed);
 
 		MS_HostSnapshot snapshot = fixture.m_Host.BuildSnapshot();
-		MS_EveronMatchEnvironmentRecord record = fixture.GetRecord(0);
+		MS_EveronMatchEnvironmentRecord record = fixture.GetRecord("vanilla");
 		Check(
 			record
 				&& !record.m_bWeatherCallMade
@@ -912,7 +895,6 @@ class MS_EveronMatchEnvironmentIntegrationTestSuite
 		fixture.m_Environment.m_bFailTimeApplication = true;
 		fixture.AddArena(
 			"vanilla",
-			0,
 			CompileEntryOverride(
 				MS_EPlaylistTimeOverride.INHERIT,
 				12,

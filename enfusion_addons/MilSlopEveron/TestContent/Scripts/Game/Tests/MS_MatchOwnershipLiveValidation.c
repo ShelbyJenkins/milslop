@@ -27,11 +27,11 @@ modded class MS_HostCoordinator
 	override bool Configure(string worldId, MS_HostPolicy policy, MS_Playlist playlist,
 		MS_ArenaCatalog arenas, out string rejectionReason)
 	{
-		// These acceptance scenarios require a named first arena. Ordinary
-		// sessions, including burn-in, retain the production random selector.
-		if (System.IsCLIParam("msArenaContentRotation") || System.IsCLIParam("msValidateArenaIsolation"))
-			SetPlaylistSelector(new MS_TestOrderedPlaylistSelector());
-		return super.Configure(worldId, policy, playlist, arenas, rejectionReason);
+		if (!super.Configure(worldId, policy, playlist, arenas, rejectionReason)) return false;
+		// The two-arena fixtures start after a known matchup and use normal repeat prevention.
+		if (System.IsCLIParam("msArenaContentRotation")) m_History.Record("vanilla-ttdm");
+		if (System.IsCLIParam("msValidateArenaIsolation")) m_History.Record("pils-ttdm");
+		return true;
 	}
 
 	MS_MatchContext MS_GetOwnershipValidationContext()

@@ -552,7 +552,6 @@ MS_ScenarioWorldRootEntity MilSlop {
  m_iMaximumPlayers 4
  m_iWarmupSeconds 0
  m_iCompleteDurationMs 5000
- m_eScenarioReloadPolicy Disabled
  m_eGlobalTimeBehavior "Fixed time"
  m_eGlobalWeatherBehavior "Fixed state"
  {

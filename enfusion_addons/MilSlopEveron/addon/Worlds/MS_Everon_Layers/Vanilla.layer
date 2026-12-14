@@ -64,7 +64,6 @@ MS_ArenaEntityClosed Vanilla {
  IsClosed 1
  LineColor 255 155 70 255
  m_sDisplayName "Vanilla"
- m_iMinimumPlayers 1
  {
   MS_ArenaPropsEntity props_mont {
    coords 4.334 -0.55 6.022
@@ -1041,8 +1040,6 @@ MS_ArenaEntityClosed Vanilla {
     m_rLoadingScreenImage "{69D7289920A089D7}UI/Textures/LoadingScreens/MS_Vanilla_UI.edds"
     m_sLoadingScreenLocation "Vanilla TDM"
     m_eActivation ENABLED
-    m_iRotationOrder 0
-    m_iCooldownMatches 1
     m_iWarmupAreaId 1
     m_iTimeLimitSeconds 900
     m_eTimeOverride RANDOM_TIME
@@ -1297,8 +1294,6 @@ MS_ArenaEntityClosed Vanilla {
     m_rLoadingScreenImage "{69D7289920A089D7}UI/Textures/LoadingScreens/MS_Vanilla_UI.edds"
     m_sLoadingScreenLocation "Vanilla KoTH"
     m_eActivation ENABLED
-    m_iRotationOrder 1
-    m_iCooldownMatches 1
     m_iWarmupAreaId 1
     m_iTimeLimitSeconds 900
     m_eTimeOverride RANDOM_TIME

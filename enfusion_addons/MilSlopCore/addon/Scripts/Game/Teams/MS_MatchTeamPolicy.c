@@ -48,7 +48,7 @@ class MS_MatchTeamPolicy
 		return true;
 	}
 
-	// The entry's seated teams first, in playlist order, then every other
+	// The entry's seated teams first, in authored team order, then every other
 	// definition disabled. Startup validation checks the same list that SaltLine
 	// is later asked to configure.
 	static bool BuildEntryTeams(MS_CompiledMatchupAuthoring entry, int maximumPlayers,
@@ -67,8 +67,6 @@ class MS_MatchTeamPolicy
 		}
 
 		array<string> seatedTeamKeys = {};
-		// Selected entries come first in playlist order. Disabled definitions stay
-		// available for subsequent entries, without owning a score slot.
 		foreach (int participantIndex, MS_CompiledMatchupTeamAuthoring participant : entry.m_aTeams)
 		{
 			SL_TeamDefinition activeTeam = null;
@@ -86,17 +84,10 @@ class MS_MatchTeamPolicy
 				return false;
 			}
 
-			if (!(participant.m_fBotRatio >= 0 && participant.m_fBotRatio <= 1))
-			{
-				rejectionReason = string.Format("team %1 bot ratio must be between 0 and 1", participant.m_sTeamKey);
-				return false;
-			}
-
 			int hardLimit = hardLimits[participantIndex];
-			int botSeats = Math.Floor(hardLimit * participant.m_fBotRatio);
-			// Compare in ratio space so an authored half seat (e.g. 0.53 of 50) rounds up.
-			if (participant.m_fBotRatio >= (botSeats + 0.5) / hardLimit)
-				botSeats++;
+			int botSeats;
+			if (!entry.ResolveBotSeats(hardLimit, botSeats, rejectionReason))
+				return false;
 			if (botSeats > 0 && !participant.m_bRandomSpawnInArena && !participant.m_bHasBotRespawnZone)
 			{
 				rejectionReason = "authored_zones_team_has_no_bot_zone:" + participant.m_sTeamKey;

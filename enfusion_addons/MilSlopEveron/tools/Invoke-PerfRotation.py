@@ -58,8 +58,8 @@ def metrics(log, args):
                     version = match[1]
             if "MS_HOST event=phase " in line:
                 phases.append(dict(FIELDS.findall(line.split("MS_HOST ", 1)[1])))
-            elif "MS_ASSEMBLY event=capacity_override " in line:
-                capacity = int(dict(FIELDS.findall(line)).get("override", capacity))
+            elif "MS_CONFIG maxPlayers=" in line:
+                capacity = int(dict(FIELDS.findall(line))["maxPlayers"])
             elif "AL_CONFIG event=loaded " in line:
                 config = dict(FIELDS.findall(line)).get("id", config)
             elif "AL_POPULATION event=starting_begin " in line or "AL_POPULATION event=live_begin " in line:
@@ -238,6 +238,10 @@ def launch(args, server):
     cmd = [str(server), *map(str, project_args), "-profile", str(profile), "-logsDir", str(logs), "-logLevel", "debug", "-maxFPS",
            str(args.max_fps), "-noBackend", "-noThrow", "-disableCrashReport", "-msMaxPlayersOverride",
            str(args.bots), "-alRuntimeConfig", "$profile:AggressiveLoitering/perf-rotation.json", "-vdepSpawnPerf"]
+    if args.bot_share:
+        cmd.extend(["-msBotShareOverride", args.bot_share])
+    if args.warmup_seconds is not None:
+        cmd.extend(["-msWarmupSecondsOverride", str(args.warmup_seconds)])
     if os.name == "nt":
         # Preserve the existing Windows -ExtraArgs command-line tail, including quoted arguments.
         command = subprocess.list2cmdline(cmd) + (" " + args.extra_args if args.extra_args else "")
@@ -270,6 +274,8 @@ def launch(args, server):
                             if not line.endswith(b"\n"):
                                 break
                             position += len(line)
+                            if b"MS_HOST event=configuration_failed" in line:
+                                raise RuntimeError(line.decode(errors="replace").strip())
                             if b"MS_HOST event=phase phase=COMPLETE" in line:
                                 complete += 1
                 if complete >= wanted:
@@ -301,6 +307,8 @@ if __name__ == "__main__":
     parser.add_argument("--server-exe", type=Path, default=Path(os.environ.get("REFORGER_SERVER", CLYDE / "server/ArmaReforgerServerDiag")))
     parser.add_argument("--addons-dir", help="comma-separated add-on search roots")
     parser.add_argument("--bots", type=int, default=120, help="connection capacity override")
+    parser.add_argument("--bot-share", help="comma-separated matchupId:percent overrides")
+    parser.add_argument("--warmup-seconds", type=int, help="global warm-up countdown (0-300)")
     parser.add_argument("--rotations", type=int, default=1)
     parser.add_argument("--max-fps", type=int, default=60)
     parser.add_argument("--timeout-minutes", type=int, default=30)
@@ -315,8 +323,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.ledger_dir.resolve().is_relative_to(REPO):
         parser.error("ledger directory must be outside the repository")
-    if not 3 <= args.bots <= 128 or min(args.rotations, args.timeout_minutes, args.max_fps) < 1:
-        parser.error("capacity must be 3–128, and rotations, timeout and FPS must be positive")
+    if args.warmup_seconds is not None and not 0 <= args.warmup_seconds <= 300:
+        parser.error("warm-up must be 0–300 seconds")
+    if not 1 <= args.bots <= 128 or min(args.rotations, args.timeout_minutes, args.max_fps) < 1:
+        parser.error("capacity must be 1–128, and rotations, timeout and FPS must be positive")
     try:
         if args.summarize_log:
             summarize(args.summarize_log, args.summarize_log.with_name("perf-rotation-summary.md"), args)

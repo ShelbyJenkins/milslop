@@ -232,6 +232,15 @@ Vehicle : "{4FB22CC502EE0723}Prefabs/Vehicles/Variants/Car80s_Vehicle_White.et" 
     EntitySlotInfo Part_popup_R {
      Prefab "{DF3AF54CE79FC583}Prefabs/Vehicles/KozanGT3000Touge/Parts/DRC_KozanGT3000TougePopup_R.et"
     }
+    EntitySlotInfo Part_serie_front {
+     Prefab "{917A45260BD31961}Prefabs/Vehicles/KozanGT3000Touge/Parts/DRC_KozanGT3000TougeFrontBumper.et"
+    }
+    EntitySlotInfo Part_serie_heck {
+     Prefab "{EA1EF45A418126C3}Prefabs/Vehicles/KozanGT3000Touge/Parts/DRC_KozanGT3000TougeRearBumper.et"
+    }
+    EntitySlotInfo Part_serie_spoiler {
+     Prefab "{DB33F561FCD0949F}Prefabs/Vehicles/KozanGT3000Touge/Parts/DRC_KozanGT3000TougeSpoiler.et"
+    }
     SCR_WheelSlotInfo Wheel_L01 {
      Prefab "{E8E6EB76F7E64FE1}Prefabs/Vehicles/KozanGT3000Touge/Parts/DRC_KozanGT3000TougeWheel.et"
     }

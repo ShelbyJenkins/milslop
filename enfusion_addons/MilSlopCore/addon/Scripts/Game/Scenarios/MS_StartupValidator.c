@@ -213,17 +213,16 @@ class MS_StartupValidator
 	protected static void ValidateHostTiming(MS_StartupContext context)
 	{
 		MS_HostPolicy policy = context.m_Compiled.m_Policy;
-		MS_WorldRootEntity root = context.m_Compiled.m_Matchups.m_WorldRoot;
 		int barrierMs = MS_BodyRetirement.MS_TRANSITION_RETIRE_BARRIER_TIMEOUT_MS;
-		foreach (MS_ScenarioOrderedPlaylistEntry ordered : context.m_Compiled.m_aOrderedEntries)
+		int prepareMs = policy.m_iWarmupSeconds * 1000 + PHASE_MARGIN_MS;
+		if (policy.m_iPrepareTimeoutMs < prepareMs)
+			context.Fail(string.Format("host: prepare timeout %1 ms is shorter than warm-up plus the %2 ms margin (%3 ms)",
+				policy.m_iPrepareTimeoutMs, PHASE_MARGIN_MS, prepareMs));
+		foreach (MS_PlaylistEntry entry : context.m_Compiled.m_Playlist.GetEntries())
 		{
-			string owner = "entry " + ordered.m_Entry.m_sEntryId;
-			int prepareMs = ordered.m_Source.ResolveWarmupSeconds(root.GetWarmupSeconds()) * 1000 + PHASE_MARGIN_MS;
-			if (policy.m_iPrepareTimeoutMs < prepareMs)
-				context.Fail(string.Format("%1: prepare timeout %2 ms is shorter than its warm-up countdown and %3 ms margin (%4 ms)",
-					owner, policy.m_iPrepareTimeoutMs, PHASE_MARGIN_MS, prepareMs));
-			MS_AuthoredModeFactory mode = MS_AuthoredModeFactory.Cast(ordered.m_Entry.m_Mode);
-			int startMs = barrierMs + PHASE_MARGIN_MS + Math.Max(mode.ResolveStartDelaySeconds(ordered.m_Source), 0) * 1000;
+			string owner = "entry " + entry.m_sEntryId;
+			MS_AuthoredModeFactory mode = MS_AuthoredModeFactory.Cast(entry.m_Mode);
+			int startMs = barrierMs + PHASE_MARGIN_MS + Math.Max(mode.ResolveStartDelaySeconds(entry.m_Source), 0) * 1000;
 			if (policy.m_iStartTimeoutMs < startMs)
 				context.Fail(string.Format("%1: start timeout %2 ms is shorter than the retirement barrier, mode start delay and %3 ms margin (%4 ms)",
 					owner, policy.m_iStartTimeoutMs, PHASE_MARGIN_MS, startMs));
@@ -240,22 +239,6 @@ class MS_StartupValidator
 		context.RequireResource(MS_MatchOwnershipService.MATCH_ROOT_PREFAB, GenericEntity, "host");
 		context.RequireResource(RV_ZoneSettings.SHARED_DEFAULTS, RV_ZoneSettingsEntity, "RainbowVeil");
 		context.RequireLayout(MS_ScreenText.LOCATION_LAYOUT, "host");
-		// Team capacities derive from the world maximum, which the scenario's
-		// advertised player count must match.
-		SCR_MissionHeader header;
-		if (context.m_bServer)
-			header = SCR_MissionHeader.Cast(GetGame().GetMissionHeader());
-		if (header && header.m_iPlayerCount != compiled.m_iMaximumPlayers)
-			context.Fail(string.Format("host: mission header player count %1 differs from the world maximum %2",
-				header.m_iPlayerCount, compiled.m_iMaximumPlayers));
-		// With more players connected than the world seats, no entry accepts
-		// the count and the host waits in the lobby until some leave.
-		ServerConfig server;
-		if (context.m_bServer)
-			server = ServerLobbyApi.GetServerConfig();
-		if (server && server.GetMaxPlayers() > compiled.m_iMaximumPlayers)
-			context.Fail(string.Format("host: the server admits %1 players but the world seats %2; set the server's maxPlayers to %2",
-				server.GetMaxPlayers(), compiled.m_iMaximumPlayers));
 		ChimeraWorld world = ChimeraWorld.CastFrom(context.m_World);
 		TimeAndWeatherManagerEntity manager;
 		if (world)
@@ -265,15 +248,15 @@ class MS_StartupValidator
 		map<ResourceName, string> missing = new map<ResourceName, string>();
 		CollectLoadingImages(missing, "Server Join Images", compiled.m_Root.GetServerJoinImages());
 		CollectLoadingImages(missing, "Post Match Images", compiled.m_Root.GetPostMatchImages());
-		foreach (MS_ScenarioOrderedPlaylistEntry ordered : compiled.m_aOrderedEntries)
+		foreach (MS_PlaylistEntry entry : compiled.m_Playlist.GetEntries())
 		{
-			string owner = "entry " + ordered.m_Entry.m_sEntryId;
-			ResourceName image = ordered.m_Source.GetLoadingScreenImage();
+			string owner = "entry " + entry.m_sEntryId;
+			ResourceName image = entry.m_Source.GetLoadingScreenImage();
 			if (!image.IsEmpty()) missing.Set(image, owner + " Loading Screen Image");
-			if (!ordered.m_Entry.m_rStartMessageLayout.IsEmpty())
-				context.RequireLayout(ordered.m_Entry.m_rStartMessageLayout, owner);
+			if (!entry.m_rStartMessageLayout.IsEmpty())
+				context.RequireLayout(entry.m_rStartMessageLayout, owner);
 			if (manager)
-				ValidateFixedDate(context, manager, owner, ordered.m_Entry.m_Environment);
+				ValidateFixedDate(context, manager, owner, entry.m_Environment);
 		}
 		if (missing.IsEmpty()) return;
 		SearchResourcesFilter filter = new SearchResourcesFilter();

@@ -31,12 +31,10 @@ MS_ArenaEntityClosed ShipArena {
  IsClosed 1
  LineColor 255 155 70 255
  m_sDisplayName "Ship spawn validation"
- m_iMinimumPlayers 1
  {
   AL_MatchupEntity ShipTeams : "{23D37EDD49E3259C}Prefabs/Authoring/AL_Matchup_TimedTeamDeathmatch.et" {
    m_sMatchupId "ship-spawns-ttdm"
    m_eActivation ENABLED
-   m_iCooldownMatches 0
    m_iWarmupAreaId 1
    m_iTimeLimitSeconds 180
    m_Sea MS_MatchSeaSpec "{0F0E9E344867429D}" {

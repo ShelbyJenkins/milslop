@@ -2,18 +2,11 @@
 // Core compiles shared arenas and matchups, discovered by type
 // anywhere in the world; no assembly arena list exists.
 
-class MS_ScenarioOrderedPlaylistEntry
-{
-	int m_iOrder;
-	ref MS_PlaylistEntry m_Entry;
-	MS_MatchupEntity m_Source;
-	int m_iTimeLimitSeconds;
-}
-
 class MS_ScenarioCompiledAuthoring
 {
 	string m_sWorldId;
 	int m_iMaximumPlayers;
+	ref map<string, ref MS_MatchupSettings> m_mSettings = new map<string, ref MS_MatchupSettings>();
 	ref MS_HostPolicy m_Policy;
 	ref MS_Playlist m_Playlist;
 	MS_ScenarioWorldRootEntity m_Root;
@@ -21,7 +14,6 @@ class MS_ScenarioCompiledAuthoring
 	ref array<ref MS_AuthoredModeFactory> m_aModes = {};
 	ref MS_ArenaCatalog m_Arenas;
 	ref MS_CompiledMatchupCatalog m_Matchups;
-	ref array<ref MS_ScenarioOrderedPlaylistEntry> m_aOrderedEntries = {};
 	// Every managed warmup area is validated before originals are retired,
 	// including unused or disabled areas that can overlap a combat arena.
 	ref array<MS_WarmUpAreaDefEntity> m_aManagedWarmupAreas = {};
@@ -52,14 +44,13 @@ class MS_ScenarioAssemblyCompiler
 		string arenaId,
 		string rulesetId,
 		string matchupId,
-		int rotationOrder,
 		out MS_PlaylistEntry entry,
 		out string rejectionReason)
 	{
 		entry = null;
 		rejectionReason = "";
 		if (worldId.IsEmpty() || modeId.IsEmpty() || arenaId.IsEmpty()
-			|| rulesetId.IsEmpty() || rotationOrder < 0
+			|| rulesetId.IsEmpty()
 			|| !MS_AuthoringContractCompiler.IsValidMatchupId(matchupId))
 		{
 			rejectionReason = "playlist hierarchy identity is incomplete";
@@ -109,18 +100,14 @@ class MS_ScenarioAssemblyCompiler
 		compiled = new MS_ScenarioCompiledAuthoring();
 		compiled.m_Root = root;
 		compiled.m_sWorldId = root.GetWorldId();
-		if (!ResolveMaximumPlayers(root, compiled.m_iMaximumPlayers, rejectionReason))
-		{
-			compiled = null;
-			return false;
-		}
+		compiled.m_iMaximumPlayers = root.GetMaximumPlayers();
 		compiled.m_Policy = root.CreateHostPolicy();
 		compiled.m_Playlist = new MS_Playlist();
 		compiled.m_Arenas = new MS_ArenaCatalog();
 		if (!MS_MatchupCompiler.CompileWorld(
 			world,
 			compiled.m_Matchups,
-			rejectionReason))
+			rejectionReason, compiled))
 		{
 			compiled = null;
 			return false;
@@ -162,48 +149,16 @@ class MS_ScenarioAssemblyCompiler
 	static bool ResolveModeTimeLimits(MS_ScenarioCompiledAuthoring compiled, out string reason)
 	{
 		reason = "";
-		foreach (MS_ScenarioOrderedPlaylistEntry ordered : compiled.m_aOrderedEntries)
+		foreach (MS_PlaylistEntry entry : compiled.m_Playlist.GetEntries())
 		{
-			MS_AuthoredModeFactory mode = MS_AuthoredModeFactory.Cast(ordered.m_Entry.m_Mode);
-			ordered.m_iTimeLimitSeconds = mode.ResolveTimeLimitSeconds(ordered.m_Source);
-			if (ordered.m_iTimeLimitSeconds <= 0)
+			MS_AuthoredModeFactory mode = MS_AuthoredModeFactory.Cast(entry.m_Mode);
+			entry.m_iTimeLimitSeconds = mode.ResolveTimeLimitSeconds(entry.m_Source);
+			if (entry.m_iTimeLimitSeconds <= 0)
 			{
-				reason = "invalid_match_time_limit:" + ordered.m_Entry.m_sEntryId;
+				reason = "invalid_match_time_limit:" + entry.m_sEntryId;
 				return false;
 			}
 		}
-		return true;
-	}
-
-	// Validation-only process capacity override for performance and load
-	// fixtures. Replacing the world-authored maximum here, before any
-	// derivation, keeps per-team capacity, mode policy validation, mode
-	// registration, and playlist ranges on one consistent value. Production
-	// servers must never set the flag; an active override logs a
-	// checkpoint so an accidental one is visible, and an invalid one
-	// stops the server.
-	protected static bool ResolveMaximumPlayers(MS_WorldRootEntity root, out int maximumPlayers, out string rejectionReason)
-	{
-		rejectionReason = "";
-		maximumPlayers = root.GetMaximumPlayers();
-		string overrideValue;
-		if (!System.GetCLIParam("msMaxPlayersOverride", overrideValue))
-			return true;
-
-		int requested = overrideValue.ToInt();
-		if (requested < 1 || requested > 128
-			|| requested.ToString() != overrideValue)
-		{
-			rejectionReason = "-msMaxPlayersOverride must be an integer from 1 to 128, not '" + overrideValue + "'";
-			return false;
-		}
-
-		PrintFormat(
-			"MS_ASSEMBLY event=capacity_override authored=%1 override=%2",
-			maximumPlayers,
-			requested
-		);
-		maximumPlayers = requested;
 		return true;
 	}
 
@@ -244,8 +199,6 @@ class MS_ScenarioAssemblyCompiler
 			arena.m_sArenaId = compiledArena.GetArenaId();
 			arena.m_sWorldId = compiled.m_sWorldId;
 			arena.m_sDisplayName = compiledArena.GetDisplayName();
-			arena.m_iMinimumPlayers = compiledArena.GetMinimumPlayers();
-			arena.m_iMaximumPlayers = compiled.m_iMaximumPlayers;
 			foreach (MS_CompiledMatchupAuthoring supported : compiledArena.m_aCompiledMatchups)
 			{
 				IEntity overrideHost = null;
@@ -310,7 +263,6 @@ class MS_ScenarioAssemblyCompiler
 					compiledArena.GetArenaId(),
 					matchup.GetRulesetId(),
 					matchupId,
-					matchup.GetRotationOrder(),
 					entry,
 					rejectionReason
 				))
@@ -330,10 +282,10 @@ class MS_ScenarioAssemblyCompiler
 					return false;
 				}
 				entry.m_Mode = compiled.ModeOf(matchup);
-				entry.m_iMinimumPlayers = matchup.GetMinimumPlayers();
+				MS_MatchupSettings settings = compiled.m_mSettings.Get(matchupId);
+				entry.m_iMinimumPlayers = settings.m_iMinimumPlayers;
 				entry.m_iMaximumPlayers = compiled.m_iMaximumPlayers;
-				entry.m_iCooldownMatches = matchup.GetCooldownMatches();
-				entry.m_fWeight = matchup.GetWeight();
+				entry.m_fWeight = settings.m_fWeight;
 				entry.m_rStartMessageLayout = matchup.GetStartMessageLayout();
 				entry.m_sLoadingScreenLocation = matchup.GetLoadingScreenLocation();
 				MS_MatchEnvironmentSpec matchupEnvironment;
@@ -355,29 +307,9 @@ class MS_ScenarioAssemblyCompiler
 				entry.m_Environment = matchupEnvironment;
 				if (!entry.IsValid(rejectionReason))
 					return false;
-				if (!HasCompatiblePlayerRange(entry, arena))
-				{
-					rejectionReason = string.Format(
-						"unsupported_arena_player_range:%1:%2",
-						compiledArena.GetArenaId(),
-						matchupId
-					);
-					return false;
-				}
-
-				MS_ScenarioOrderedPlaylistEntry ordered =
-					new MS_ScenarioOrderedPlaylistEntry();
-				ordered.m_iOrder = matchup.GetRotationOrder();
-				ordered.m_Entry = entry;
-				ordered.m_Source = matchup;
-				InsertOrdered(compiled.m_aOrderedEntries, ordered);
+				entry.m_Source = matchup;
+				compiled.m_Playlist.Add(entry);
 			}
-		}
-
-		foreach (MS_ScenarioOrderedPlaylistEntry orderedEntry :
-			compiled.m_aOrderedEntries)
-		{
-			compiled.m_Playlist.Add(orderedEntry.m_Entry);
 		}
 		if (compiled.m_Playlist.Count() == 0)
 		{
@@ -462,48 +394,5 @@ class MS_ScenarioAssemblyCompiler
 		if (!MS_RiverCurrentOverrides.Resolve(matchup, riverRules, riverControllers, rejectionReason))
 			return false;
 		return spec.IsValid(rejectionReason);
-	}
-
-	static bool HasCompatiblePlayerRange(MS_PlaylistEntry entry, MS_ArenaDefinition arena)
-	{
-		if (!entry || !arena)
-			return false;
-
-		int minimumPlayers = Math.Max(arena.m_iMinimumPlayers, entry.m_iMinimumPlayers);
-		int maximumPlayers = arena.m_iMaximumPlayers;
-		if (entry.m_iMaximumPlayers > 0
-			&& entry.m_iMaximumPlayers < maximumPlayers)
-		{
-			maximumPlayers = entry.m_iMaximumPlayers;
-		}
-
-		return minimumPlayers <= maximumPlayers;
-	}
-
-	static void InsertOrdered(
-		notnull array<ref MS_ScenarioOrderedPlaylistEntry> entries,
-		MS_ScenarioOrderedPlaylistEntry candidate)
-	{
-		for (int index = 0; index < entries.Count(); index++)
-		{
-			if (PrecedesInRotation(candidate, entries[index]))
-			{
-				entries.InsertAt(candidate, index);
-				return;
-			}
-		}
-		entries.Insert(candidate);
-	}
-
-	// Rotation order first. Orders may repeat, so equal orders fall back to
-	// the effective matchup ID: the playlist is then the same whatever order
-	// the world discovered the matchups in.
-	static bool PrecedesInRotation(
-		MS_ScenarioOrderedPlaylistEntry first,
-		MS_ScenarioOrderedPlaylistEntry second)
-	{
-		if (first.m_iOrder != second.m_iOrder)
-			return first.m_iOrder < second.m_iOrder;
-		return first.m_Entry.m_sEntryId.Compare(second.m_Entry.m_sEntryId) < 0;
 	}
 }

@@ -7,8 +7,8 @@ admits neutral bodies, publishes the countdown, and retires those
 bodies before gameplay begins. It calls no concrete game mode. Shared spawn,
 loadout and presentation services remain reusable by gameplay modules.
 
-The world root's `Warmup Seconds` sets the default countdown. A matchup may
-override it. The shared SaltLine component sets team assignment randomization.
+The world root's `Warmup Seconds` sets the countdown for all matchups.
+The shared SaltLine component sets team assignment randomization.
 
 ## Personal radios
 

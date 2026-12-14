@@ -42,13 +42,9 @@ policy includes bots. Human loadouts still come from the native loadout manager;
 AL does not add loadout profiles or equipment selection. Preflight checks
 native affiliation, including eligible random character variants.
 
-Which of these roster teams a match seats â€” and each team's player ratio
-and bot ratio â€” is authored per matchup in the world
-(see the [arena guide](../../../MilSlopEveron/docs/ADD_ARENA.md)).
-The Mil Slop world root is the single authored player maximum and must
-match the mission header and dedicated server `game.maxPlayers`. Per-team
-human seat limits are apportioned from that maximum over
-the entry's authored player ratios by largest remainder; the shipped
+Each [matchup](../../../MilSlopEveron/docs/ADD_ARENA.md) sets the teams,
+player ratios and bot share. The server defaults to the world's maximum
+players and apportions seats by largest remainder. The shipped
 `0.34/0.33/0.33` split at maximum `30` derives `10/10/10`. Each match
 prepare applies the entry's team set to SaltLine: while the previous roster
 is still locked the configuration queues and activates at SaltLine's
@@ -282,7 +278,7 @@ world host owns the shared corpse, loose-item, and vehicle lifetimes.
 | `IslandedInAStreamOfStars.layer` arena | Zone ID `islanded-in-a-stream-of-stars` | Second Everon arena in the initial Mil Slop playlist. |
 | `Pils.layer` arena | Zone ID `pils` | Third production arena and mixed-team-spawn acceptance venue. |
 | `RV_PlayZoneComponent` | host-selected arena binding | The single provider activates the arena selected by MilSlopCore. |
-| matchups | explicit order `0`, `1`, `2` for Vanilla, islanded in a stream of stars, Pils | Matchups inherit world, mode, and arena IDs. Sibling, entity, and layer order have no runtime meaning. |
+| matchups | weighted rotation | Matchups inherit world, mode, and arena IDs. |
 | `VDEP_SpawnGeometryComponent.m_PlayArea` | `MS_VoroRainbowVeilPlayArea` | AL-owned adapter over the provider snapshot; contains no geometry of its own. |
 | per-matchup spawn authoring | Pils and islanded in a stream of stars teams bind authored zones; FIA is explicit random-in-arena everywhere; overall boundary buffer `3 m` by default | `MS_VoroRainbowVeilArenaAuthoringSource` publishes one VoroDeploy arena per effective playlist entry, keyed `ms_entry:entryId`, from the entry's compiled team bindings and no-spawn shapes; no authored VoroDeploy arena ID or Mil Slop arena record is required. |
 | `Curtain / Boundary / Outer Bounds` | `100 m` | Defines the logical 100% point and the distance at which every arena's outer wall is generated. |
