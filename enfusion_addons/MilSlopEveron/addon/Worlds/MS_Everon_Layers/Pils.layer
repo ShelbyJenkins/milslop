@@ -799,6 +799,7 @@ MS_ArenaEntityClosed Pils {
        m_iWarmupAreaTeamGeoId 1
        m_fPlayerRatio 0.5
        m_eSpawnMode AUTHORED_ZONES
+       m_bHoldBotsAtSpawn 1
        {
         $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
          Pils_KOTH_US_VehicleDeck {

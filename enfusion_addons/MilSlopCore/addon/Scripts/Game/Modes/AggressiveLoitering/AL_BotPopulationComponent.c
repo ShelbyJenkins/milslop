@@ -78,6 +78,7 @@ class AL_BotCharacterSettings
 class AL_BotTeamState
 {
 	string m_sTeamKey;
+	bool m_bHoldBotsAtSpawn;
 	ref array<ref Resource> m_aCharacterResources = {};
 	int m_iSpawned;
 	int m_iDeaths;
@@ -1121,9 +1122,10 @@ class AL_BotPopulationComponent : MS_BotSpawnProviderComponent
 		if (m_Boarding) waypointResource = Resource.Load(MS_BotVehicleBoarding.APPROACH_WAYPOINT);
 		if (m_WalkAboard) waypointResource = Resource.Load(MS_BotActor.MOVE_WAYPOINT_PREFAB);
 		AIWaypoint waypoint;
-		if (m_bBotsConvene)
+		bool convene = m_bBotsConvene && !teamState.m_bHoldBotsAtSpawn;
+		if (convene)
 			waypoint = AIWaypoint.Cast(GetGame().SpawnEntityPrefab(waypointResource, world, waypointParams));
-		if (m_bBotsConvene && !waypoint)
+		if (convene && !waypoint)
 		{
 			group.RemoveAIEntityFromGroup(character);
 			SCR_EntityHelper.DeleteEntityAndChildren(character);
@@ -1164,6 +1166,8 @@ class AL_BotPopulationComponent : MS_BotSpawnProviderComponent
 			waypoint.SetCompletionRadius(completionRadius);
 			group.AddWaypointToGroup(waypoint);
 		}
+		if (teamState.m_bHoldBotsAtSpawn)
+			HoldBotPosition(group);
 		group.ActivateAI();
 		if (group.GetCurrentWaypoint() != waypoint)
 		{
@@ -1329,11 +1333,22 @@ class AL_BotPopulationComponent : MS_BotSpawnProviderComponent
 		EmitRoster();
 	}
 
+	// Without a waypoint, autonomous movement can still take a bot off its deck.
+	protected void HoldBotPosition(SCR_AIGroup group)
+	{
+		SCR_AIGroupSettingsComponent settings = SCR_AIGroupSettingsComponent.Cast(
+			group.FindComponent(SCR_AIGroupSettingsComponent));
+		if (!settings || !settings.AddSetting(SCR_AICharacterMovementSpeedSetting.Create(
+			SCR_EAISettingOrigin.SCENARIO, SCR_EAIBehaviorCause.ALWAYS, EMovementType.IDLE), false))
+			Print("AL_POPULATION event=bot_hold_unavailable", LogLevel.WARNING);
+	}
+
 	// Narrow public surface used by MS_VoroSpawnAdapterComponent.  SaltLine owns
 	// team identity; the adapter must never infer it from a faction or bot key.
 	override bool CreatePlayerStandIn(MS_DisconnectedPlayer standIn, IEntity body)
 	{
 		int team = FindTeamIndex(standIn.m_sTeamKey);
+		if (team < 0) return false;
 		Resource waypointResource = m_WaypointResource;
 		float completionRadius = m_fWaypointRadius;
 		if (m_Boarding)
@@ -1341,10 +1356,12 @@ class AL_BotPopulationComponent : MS_BotSpawnProviderComponent
 			waypointResource = Resource.Load(MS_BotVehicleBoarding.APPROACH_WAYPOINT);
 			completionRadius = Math.Min(completionRadius, m_Boarding.GetArrivalRadius() * 0.5);
 		}
-		if (!m_bBotsConvene)
+		if (!m_bBotsConvene || m_aTeams[team].m_bHoldBotsAtSpawn)
 			waypointResource = null;
-		if (team < 0 || !standIn.ReplacePlayer(m_MatchEntities, m_GroupResource, waypointResource,
+		if (!standIn.ReplacePlayer(m_MatchEntities, m_GroupResource, waypointResource,
 			body, GetFactionKeyForTeam(team), GetWaypointPosition(team), completionRadius)) return false;
+		if (m_aTeams[team].m_bHoldBotsAtSpawn)
+			HoldBotPosition(standIn.m_Group);
 		m_iNextSerial++;
 		m_aBots.Insert(new AL_BotRecord(team, m_iNextSerial, standIn.m_sBotKey, standIn.m_Actor,
 			standIn.m_Group, standIn.m_Waypoint, standIn.m_sTeamKey, m_iInitialPopulationSequence));
@@ -1940,6 +1957,12 @@ class AL_BotPopulationComponent : MS_BotSpawnProviderComponent
 		}
 		MS_BotConveneMarkerEntity marker = matchup.m_BotConveneMarker;
 		m_bBotsConvene = marker != null;
+		foreach (MS_CompiledMatchupTeamAuthoring binding : matchup.m_aTeams)
+		{
+			AL_BotTeamState state = GetTeamState(FindTeamIndex(binding.m_sTeamKey));
+			if (state)
+				state.m_bHoldBotsAtSpawn = binding.m_bHoldBotsAtSpawn;
+		}
 		if (!marker)
 		{
 			// Without a marker the bots get no order and stay where they spawn.
