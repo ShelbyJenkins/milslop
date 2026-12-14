@@ -33,8 +33,7 @@ seats are listed in faction order. Matchups default to 50% bot share. Each team 
   Skau Point, Islanded in a Stream of Stars, Sine Qua Non, Duck Down, 32 Miles an Hour,
   Mount-2-Mount, The Fast and the Tyrannous, Favorite Movie and
   [ABC](../addon/UI/Textures/LoadingScreens/MS_ABC_UI.jpg) each use their own image.
-  Other matchups use the round's pick from **Server Join Images** on the world root,
-  currently just the [airfield painting](../../MilSlopCore/addon/UI/Textures/LoadingScreens/MS_MatchEntry_UI.jpg).
+  Other matchups use the round's pick from **Server Join Images** on the world root.
   [Loading screen rules](../../MilSlopCore/docs/AggressiveLoitering/systems/ui/lifecycle-splash/README.md)
 - **Loading location.** Coordinates means the card has no authored name line.
   Coordinates and date/time still appear.

@@ -10,7 +10,7 @@ The server picks a join image per round and a results image at completion.
 | Results | **Post Match Images** | Black |
 
 Until the server's pick arrives, the client uses the first join image.
-Everon's only join image is the airfield, also used by its mission header.
+Everon lists the airfield first because its mission header uses it.
 Players joining during results wait on the join screen.
 
 **Loading Screen Fade Seconds** controls both fades (0.75 by default, zero for cuts).
