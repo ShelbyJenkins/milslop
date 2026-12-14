@@ -79,7 +79,8 @@ class MS_ArenaContentBaker
 	// invalidate either the saved world's receipt or the editor's current one.
 	// Without write, a receipt that does not exist yet comes back empty.
 	static bool PrepareReceipt(WorldEditorAPI api, IEntitySource arena, string outputDirectory,
-		array<string> keys, array<string> files, array<string> positions, out string receiptFile, out string reason, bool write = true)
+		array<string> keys, array<string> files, array<string> positions, string curtain,
+		out string receiptFile, out string reason, bool write = true)
 	{
 		string directory;
 		if (!ResolveOutput(arena, outputDirectory, directory, reason))
@@ -114,19 +115,11 @@ class MS_ArenaContentBaker
 			return false;
 		string content = "arena-receipt-v1\n";
 		array<string> geometry = {};
-		MS_ArenaEntityClosed zone = MS_ArenaEntityClosed.Cast(api.SourceToEntity(arena));
-		if (zone)
+		if (!curtain.IsEmpty())
 		{
-			RV_ZoneConfigurationComponent configuration = RV_ZoneConfigurationComponent.Cast(zone.FindComponent(RV_ZoneConfigurationComponent));
-			string data;
-			if (!configuration || !RV_CurtainLayoutResolver.BakeGeometry(configuration, data, reason))
-			{
-				reason = "could not bake curtain geometry for " + arena.GetName() + ": " + reason;
-				return false;
-			}
-			geometry.Insert(data.Hash().ToString());
-			geometry.Insert(data);
-			content += "curtain:" + data;
+			geometry.Insert(curtain.Hash().ToString());
+			geometry.Insert(curtain);
+			content += "curtain:" + curtain;
 		}
 		foreach (int i, string key : keys)
 		{
@@ -187,7 +180,7 @@ class MS_ArenaContentBaker
 	// Publication changes just one world property after the complete registered
 	// receipt has been checked. No resource referenced by the world is edited.
 	static bool Publish(WorldEditorAPI api, IEntitySource arena, ResourceName currentSnapshot, string receiptFile,
-		array<string> keys, array<string> files, array<string> positions, int created, out string reason)
+		array<string> keys, array<string> files, array<string> positions, string curtain, int created, out string reason)
 	{
 		reason = "";
 		if (!api || api.IsGameMode() || api.IsPrefabEditMode() || api.IsDoingEditAction() || api.UndoOrRedoIsRestoring())
@@ -216,7 +209,7 @@ class MS_ArenaContentBaker
 		if (!ResolvePrefabs(manager, files, prefabs, reason))
 			return false;
 		if (!SameReceipt(snapshot, keys, prefabs, positions)
-			|| (MS_ArenaEntityClosed.Cast(api.SourceToEntity(arena)) && MS_ArenaContentSnapshot.LoadCurtainGeometry(identity).IsEmpty()))
+			|| (!curtain.IsEmpty() && MS_ArenaContentSnapshot.LoadCurtainGeometry(identity) != curtain))
 		{
 			reason = "new snapshot receipt does not match the captured content; previous snapshot retained: " + identity;
 			return false;
