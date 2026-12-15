@@ -330,6 +330,11 @@ modded class GadgetsSystem
 		outInfo.AddPoint(WorldSystemPoint.SimulatePhysics);
 		outInfo.AddExecuteBefore(VehicleSimulationSystem, WorldSystemPoint.SimulatePhysics);
 		outInfo.AddExecuteBefore(VehiclePostSimulationSystem, WorldSystemPoint.SimulatePhysics);
+		outInfo.AddPoint(WorldSystemPoint.PostSimulatePhysics);
+		// Deck carry moves vehicles from this system at the same point.
+		outInfo.AddExecuteAfter(FuelConsumptionSystem, WorldSystemPoint.PostSimulatePhysics);
+		outInfo.AddPoint(WorldSystemPoint.AfterPhysics);
+		outInfo.AddPoint(WorldSystemPoint.PostFrame);
 	}
 
 	protected override void OnUpdatePoint(WorldUpdatePointArgs args)
@@ -339,6 +344,21 @@ modded class GadgetsSystem
 			MP_AirplaneSpawnComponent.BeforePhysics(GetWorld(), args.GetTimeSliceSeconds());
 			MP_VehicleHold.BeforePhysics(GetWorld());
 			MP_VehicleNavigationComponent.BeforePhysics(GetWorld(), args.GetTimeSliceSeconds());
+			return;
+		}
+		if (args.GetPoint() == WorldSystemPoint.PostSimulatePhysics)
+		{
+			MP_DrivenVehicleView.AfterStep(args.GetTimeSliceSeconds());
+			return;
+		}
+		if (args.GetPoint() == WorldSystemPoint.AfterPhysics)
+		{
+			MP_DrivenVehicleView.AfterPhysics();
+			return;
+		}
+		if (args.GetPoint() == WorldSystemPoint.PostFrame)
+		{
+			MP_DrivenVehicleView.AfterFrame(args.GetTimeSliceSeconds());
 			return;
 		}
 		super.OnUpdatePoint(args);
