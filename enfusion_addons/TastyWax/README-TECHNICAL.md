@@ -63,8 +63,8 @@ smoke.SetWind(true);
 smoke.StartEmission();
 ```
 
-`SetBlendColorRGB` remains as a compatibility alias for `SetColorRGB`, but it
-does not blend resources. `GetRequestedRGB01()` reports the clamped request;
+If `SetColorRGB` fails during emission, the previous selection stays active.
+`GetRequestedRGB01()` reports the last accepted RGB request.
 `GetSelectedRGB01()` and `GetResolvedRGB01()` report the selected swatch.
 `GetSelectedResourceIndex()`, `GetSelectedColorName()`, active/draining index
 snapshots, and the materialized-effect count are available for diagnostics.
@@ -297,11 +297,6 @@ particles. Publish a reviewed draft with
 `Plugins > TastyWax > Palette Editor > Publish Palette Editor Draft`. Open the
 world with `Open-World-TW_PaletteEditor.cmd`.
 
-TastyWax ships no assertion-style test suites. The rainbow ring and identity
-color laboratory worlds under `Worlds/Testing/` are visual instruments built
-on production APIs; consumers still validate their own integration against the
-production emitter and palette APIs.
-
 ## Release gate
 
 The validators under `tools/` copy fixtures into disposable add-ons in the
@@ -323,10 +318,10 @@ Follow the shared publishing procedure (`docs/development/publishing.md`).
 
 ## Workshop listing
 
-| Workbench field | Draft value |
+| Workbench field | Value |
 | --- | --- |
 | Project name | Tasty Wax |
-| Summary | Smoke grenades and handheld flares in any color you pick, plus colored mortar smoke, HE barrages and flare drops for scenario makers. Hold Freelook and look around to choose a hue, scroll for saturation, and hold Sprint while scrolling for brightness. Adds the Chromatic M18 and RDG-2 smoke grenades and the Chromatic M127A1 and RSP-30 flares. Requires only the base game. |
+| Summary | Smoke grenades and handheld flares in any color you pick, plus colored mortar smoke, HE barrages and flare drops for scenario makers. |
 | Description | [Workshop description](README.md) |
 | Preview Image | [tasty-wax-cover.jpg](docs/art/workshop/tasty-wax-cover.jpg) |
 | Screenshots | [tasty-wax-m18-smoke-ring.jpg](docs/art/workshop/screenshots/tasty-wax-m18-smoke-ring.jpg) |
@@ -335,4 +330,3 @@ Follow the shared publishing procedure (`docs/development/publishing.md`).
 | Visibility | Unlisted |
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
-| Change notes | Initial release with chromatic smoke grenades and flares, scenario effects, and palette authoring tools. |
