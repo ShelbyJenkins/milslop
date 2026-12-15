@@ -63,8 +63,8 @@ smoke.SetWind(true);
 smoke.StartEmission();
 ```
 
-`SetBlendColorRGB` remains as a compatibility alias for `SetColorRGB`, but it
-does not blend resources. `GetRequestedRGB01()` reports the clamped request;
+If `SetColorRGB` fails during emission, the previous selection stays active.
+`GetRequestedRGB01()` reports the last accepted RGB request.
 `GetSelectedRGB01()` and `GetResolvedRGB01()` report the selected swatch.
 `GetSelectedResourceIndex()`, `GetSelectedColorName()`, active/draining index
 snapshots, and the materialized-effect count are available for diagnostics.
@@ -123,7 +123,7 @@ M18** and **Chromatic RDG-2**, with selectable-color descriptions and distinct
 spectrum-marked item icons. Their US/USSR faction labels remain available.
 
 The grenades share the same near, main and far palettes and color definition:
-**three palette families, 2,139 swatches total** with the default 713 colors.
+**three palette families, 270 generated PTCs total** with the default 713 colors.
 RDG-2 adds no generated assets. See [shared grenade smoke](docs/M18_SMOKE.md)
 for behavior and validation.
 
@@ -166,7 +166,7 @@ Set its local transform for the offset; Workbench shows the parent link.
 See [attached smoke lines](docs/MORTAR_SMOKE.md#attached-smoke-line).
 
 Three dedicated particle palettes preserve the mortar's baked shapes and
-curves, with 2,139 swatches at the default 713 colors. The drop shares those
+curves, with 270 generated PTCs at the default 713 colors. The drop shares those
 palettes and adds only one PTC for the native impact effects. See
 [mortar smoke](docs/MORTAR_SMOKE.md) for native timing, asset cost and validation.
 
@@ -189,8 +189,8 @@ Both expose start hue, signed hue sweep, saturation and brightness; creeping
 adds hue shift per row. The native M821 blast retains its damage, sound and
 flight and surface-dependent grey smoke, with matching RGB flame sprites and a
 native point-light flash at collision. There is no in-flight trail. The existing
-static-color generator builds 713 variants from `Particles/Mortars/TW_Explosion_Mortar.ptc`;
-only flame and light colors change. Edit that shared master and run **TastyWax >
+static-color generator builds the 713 colors from `Particles/Mortars/TW_Explosion_Mortar.ptc`,
+eight to a file; only flame and light colors change. Edit that shared master and run **TastyWax >
 Generate Static Color Smokes** to refresh the palette. Native size, timing and
 emissive settings are preserved. Enable **Effects > Use Native Effects** on either
 pattern for the original M821 visuals; both modes retain the explosion audio fix. Local material variants enable light reception
@@ -297,11 +297,6 @@ particles. Publish a reviewed draft with
 `Plugins > TastyWax > Palette Editor > Publish Palette Editor Draft`. Open the
 world with `Open-World-TW_PaletteEditor.cmd`.
 
-TastyWax ships no assertion-style test suites. The rainbow ring and identity
-color laboratory worlds under `Worlds/Testing/` are visual instruments built
-on production APIs; consumers still validate their own integration against the
-production emitter and palette APIs.
-
 ## Release gate
 
 The validators under `tools/` copy fixtures into disposable add-ons in the
@@ -323,10 +318,10 @@ Follow the shared publishing procedure (`docs/development/publishing.md`).
 
 ## Workshop listing
 
-| Workbench field | Draft value |
+| Workbench field | Value |
 | --- | --- |
 | Project name | Tasty Wax |
-| Summary | Smoke grenades and handheld flares in any color you pick, plus colored mortar smoke, HE barrages and flare drops for scenario makers. Hold Freelook and look around to choose a hue, scroll for saturation, and hold Sprint while scrolling for brightness. Adds the Chromatic M18 and RDG-2 smoke grenades and the Chromatic M127A1 and RSP-30 flares. Requires only the base game. |
+| Summary | Smoke grenades and handheld flares in any color you pick, plus colored mortar smoke, HE barrages and flare drops for scenario makers. |
 | Description | [Workshop description](README.md) |
 | Preview Image | [tasty-wax-cover.jpg](docs/art/workshop/tasty-wax-cover.jpg) |
 | Screenshots | [tasty-wax-m18-smoke-ring.jpg](docs/art/workshop/screenshots/tasty-wax-m18-smoke-ring.jpg) |
@@ -335,4 +330,3 @@ Follow the shared publishing procedure (`docs/development/publishing.md`).
 | Visibility | Unlisted |
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
-| Change notes | Initial release with chromatic smoke grenades and flares, scenario effects, and palette authoring tools. |

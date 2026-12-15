@@ -8,7 +8,7 @@
    [palette definition](PALETTE_DEFINITIONS.md). A master and definition pair
    shares its generated resources across consumers.
 3. In Workbench use **TastyWax > Generate Chromatic Smoke Palettes**. Select the
-   master or prefab and review the swatch count. Saving or rebuilding refreshes
+   master or prefab and review the file count. Saving or rebuilding refreshes
    existing palettes. Commit changed PTCs and metadata. Restart Workbench when
    new resource names are generated.
 4. Set color with `SetColorRGB`. Configure runtime tuning with a shared

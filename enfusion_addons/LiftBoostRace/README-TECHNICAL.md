@@ -65,6 +65,11 @@ fresh checkout, open and close the world once with
 ## S105 Sirocco
 
 The Sirocco is a lifted gravel tune with scaled UAZ469 wheels.
+Keep the stock open rear differential. With limited slip, the driver and
+server disagree on wheel speeds over rough ground and the car pauses during
+corrections. `Test-LBR_SiroccoSync.cmd` in `TestContent/tools` checks for these
+pauses on a dedicated server with a connected driver.
+
 `LBR_PaintComponent.SetPaintColors` takes the body and stripe colors in linear RGB.
 Edit suspension on each axle in `LBR_S105Sirocco.et`. The boost prefab adds
 rear-wheel push, nose-up pitch and a drivetrain slip limit. Game Master lists

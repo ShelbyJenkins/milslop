@@ -73,7 +73,8 @@ Brightness** is brightened on it.
 
 The armed pilot fires the wing guns with the turret fire binding (left
 mouse): the NSVs and the pods in turn, the KPVTs together. The pods sit on top
-of the wings, clear of the flaps. With a color, the tracers and rocket flames
+of the wings, clear of the flaps. The guns and pods have no collision shapes:
+on the pilot's client the plane's own body struck them. With a color, the tracers and rocket flames
 take the nearest color in `ACS_CessnaTracerPalette.conf`, whose colors are all
 at half value or brighter; a darker color glows at half value in its own hue
 and saturation. **Color Tracers** and **Color Flames** bake them from

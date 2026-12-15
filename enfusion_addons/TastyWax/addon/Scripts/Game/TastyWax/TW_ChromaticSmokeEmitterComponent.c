@@ -63,7 +63,8 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 	// (SetLifetime, SetVelocity, ...).
 	protected static const int EMITTER_INDEX = 0;
 	// Member slot N plays as the Nth effect. Its profile replays onto every
-	// emitter; slot overrides and the slot birth rate address this emitter.
+	// emitter of the selected color; slot overrides and the slot birth rate
+	// address this one of them.
 	protected static const int SWATCH_EMITTER_INDEX = 0;
 
 	[Attribute("1", UIWidgets.CheckBox, "Allow this placed smoke object to emit. Disable it without deleting the authored instance.", category: "Tasty Wax/Source")]
@@ -254,8 +255,6 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 		super.OnDelete(owner);
 	}
 
-	// Existing consumer-facing RGB selection contract. The picker and network
-	// state remain arbitrary RGB; only this final resource-resolution step changed.
 	bool SetColorRGB(int red, int green, int blue)
 	{
 		TW_StaticSmokeSelection selection =
@@ -263,11 +262,11 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 		if (!selection || !selection.IsValid())
 			return false;
 
-		m_SelectedColor = selection;
-		if (!m_bInitialized || !m_bEmissionRequested)
-			return true;
+		if (m_bInitialized && m_bEmissionRequested)
+			return TransitionToSelection(selection);
 
-		return TransitionToSelection(selection);
+		m_SelectedColor = selection;
+		return true;
 	}
 
 	// Compatibility alias for callers written against the former blend engine.
@@ -967,11 +966,11 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 			return false;
 		if (m_bPhysicsPuffs)
 		{
-			m_SelectedColor = selection;
 			if (!m_PuffResource)
 				m_PuffResource = Resource.Load("{D75A216CCE820301}Prefabs/Parts/TW_SmokePuffCarrier.et");
 			if (!m_PuffResource || !m_PuffResource.IsValid())
 				return false;
+			m_SelectedColor = selection;
 			while (m_aPuffBirthBudgets.Count() < m_aCompositionMembers.Count())
 			{
 				m_aPuffBirthBudgets.Insert(0.0);
@@ -993,16 +992,19 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 		{
 			if (activeIndex == resourceIndex)
 				continue;
-			ZeroColorGroupBirthRates(activeIndex);
-			MarkEffectDraining(activeIndex);
+			StopColorGroup(activeIndex);
 		}
 
-		RemoveDrainingIndex(resourceIndex);
+		int draining = m_aDrainingColorIndices.Find(resourceIndex);
+		if (draining >= 0)
+			m_aDrainingColorIndices.Remove(draining);
 		for (int slot = 0; slot < group.Count(); slot++)
 		{
 			ParticleEffectEntity effect = group[slot];
 			if (!effect || effect.IsDeleted())
 				continue;
+			if (draining >= 0 && !m_bUseFrameEvent)
+				effect.SetUseFrameEvent(false);
 			// Restarting a native STOPPING_EMISSION effect restores resource
 			// defaults. Do that before replaying the profile, then resume from
 			// PAUSED so Play cannot overwrite the restored rate and Repeat.
@@ -1011,10 +1013,10 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 			Particles particles = effect.GetParticles();
 			if (!particles)
 				continue;
-			if (slot < m_aSlotSnapshots.Count() && m_aSlotSnapshots[slot])
-				m_aSlotSnapshots[slot].Apply(particles);
-			ApplyOverridesToSlot(particles, slot);
-			ApplySlotBirthRates(particles, slot);
+			int emitterOffset = GetColorEmitterOffset(resourceIndex, slot);
+			m_aSlotSnapshots[slot].Apply(particles, emitterOffset);
+			ApplyOverridesToSlot(particles, slot, emitterOffset);
+			ApplySlotBirthRates(particles, slot, emitterOffset);
 			// The native stop state suppresses velocity-driven births as well.
 			// Play resumes a paused new effect or an effect being reactivated.
 			effect.Play();
@@ -1044,13 +1046,12 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 			return null;
 
 		int memberCount = m_aCompositionMembers.Count();
-		ref array<ParticleEffectEntity> group = GetColorGroup(resourceIndex);
-		if (!group)
+		array<ParticleEffectEntity> cached = GetColorGroup(resourceIndex);
+		ref array<ParticleEffectEntity> group;
+		if (!cached)
 		{
 			group = {};
-			for (int slot = 0; slot < memberCount; slot++)
-				group.Insert(null);
-			m_mColorEffects.Insert(resourceIndex, group);
+			group.Resize(memberCount);
 		}
 
 		for (int slot = 0; slot < memberCount; slot++)
@@ -1059,51 +1060,57 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 			// their slots so overrides still address the same composition member.
 			if (m_aSlotSnapshots[slot].GetEmitterCount() == 0)
 				continue;
-			ParticleEffectEntity existing = group[slot];
-			if (existing && !existing.IsDeleted())
+			if (cached && cached[slot] && !cached[slot].IsDeleted())
 				continue;
 
-			ResourceName effectResource =
-				TW_ChromaticSmokeGeneratedResources.GetEffectResourceFromCatalog(
-					m_aCompositionMembers[slot],
-					resourceIndex, GetPaletteCatalog()
-				);
-			ParticleEffectEntity created = SpawnEffect(effectResource);
-			if (!created)
+			// Keep the cached group intact until every missing member is ready.
+			if (!group)
 			{
-				PrintFormat(
-					"TW_SMOKE event=initialization_failed reason=static_color_missing index=%1 slot=%2 member=%3 expected=%4 action=run_workbench_plugin plugin=\"TastyWax > Generate Chromatic Smoke Palettes\"",
-					resourceIndex,
-					slot,
-					m_aCompositionMembers[slot],
-					effectResource,
-					level: LogLevel.ERROR
-				);
+				group = {};
+				group.Copy(cached);
+			}
+			group[slot] = SpawnColorMember(resourceIndex, slot);
+			if (!group[slot])
+			{
+				for (int i = 0; i < slot; i++)
+					if (!cached || group[i] != cached[i])
+						DeleteEffect(group[i]);
 				return null;
 			}
-
-			// Replay maps master emitter N onto swatch emitter N. A palette baked
-			// from an older master layout would leave emitters on engine defaults.
-			Particles createdParticles = created.GetParticles();
-			if (!createdParticles
-				|| createdParticles.GetNumEmitters() != m_aSlotSnapshots[slot].GetEmitterCount())
-			{
-				PrintFormat(
-					"TW_SMOKE event=initialization_failed reason=swatch_emitters_differ_from_master resource=%1 masterEmitters=%2 action=run_workbench_plugin plugin=\"TastyWax > Generate Chromatic Smoke Palettes\"",
-					effectResource,
-					m_aSlotSnapshots[slot].GetEmitterCount(),
-					level: LogLevel.ERROR
-				);
-				DeleteEffect(created);
-				return null;
-			}
-
-			// SpawnEffect initializes and pauses synchronously. No simulation
-			// step can observe defaults before the full member profile is set.
-			ZeroEffectBirthRates(created);
-			group[slot] = created;
 		}
+		if (!group)
+			return cached;
+		m_mColorEffects.Set(resourceIndex, group);
 		return group;
+	}
+
+	protected ParticleEffectEntity SpawnColorMember(int resourceIndex, int slot)
+	{
+		ResourceName resource = TW_ChromaticSmokeGeneratedResources.GetEffectResourceFromCatalog(
+			m_aCompositionMembers[slot], resourceIndex, GetPaletteCatalog());
+		ParticleEffectEntity effect = SpawnEffect(resource);
+		if (!effect)
+		{
+			PrintFormat(
+				"TW_SMOKE event=initialization_failed reason=static_color_missing index=%1 slot=%2 member=%3 expected=%4 action=run_workbench_plugin plugin=\"TastyWax > Generate Chromatic Smoke Palettes\"",
+				resourceIndex, slot, m_aCompositionMembers[slot], resource, level: LogLevel.ERROR);
+			return null;
+		}
+
+		Particles particles = effect.GetParticles();
+		int expected = m_aSlotSnapshots[slot].GetEmitterCount();
+		int effectColors = TW_ChromaticSmokeGeneratedResources.GetEffectColorCount(
+			resourceIndex, GetPaletteCatalog().GetResourceCount());
+		if (!particles || particles.GetNumEmitters() != expected * effectColors)
+		{
+			PrintFormat(
+				"TW_SMOKE event=initialization_failed reason=swatch_emitters_differ_from_master resource=%1 masterEmitters=%2 action=run_workbench_plugin plugin=\"TastyWax > Generate Chromatic Smoke Palettes\"",
+				resource, expected, level: LogLevel.ERROR);
+			DeleteEffect(effect);
+			return null;
+		}
+		ZeroEffectBirthRates(effect);
+		return effect;
 	}
 
 	protected ParticleEffectEntity SpawnEffect(ResourceName effectPath)
@@ -1140,10 +1147,7 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 	protected void StopActiveEffects()
 	{
 		foreach (int resourceIndex : m_aActiveColorIndices)
-		{
-			ZeroColorGroupBirthRates(resourceIndex);
-			MarkEffectDraining(resourceIndex);
-		}
+			StopColorGroup(resourceIndex);
 		m_aActiveColorIndices.Clear();
 		if (!m_aDrainingColorIndices.IsEmpty())
 			ScheduleDrainCleanup();
@@ -1160,22 +1164,28 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 			{
 				ParticleEffectEntity effect = group[slot];
 				if (effect && !effect.IsDeleted() && effect.GetParticles())
-					ApplySlotBirthRates(effect.GetParticles(), slot);
+					ApplySlotBirthRates(effect.GetParticles(), slot,
+						GetColorEmitterOffset(resourceIndex, slot));
 			}
 		}
 	}
 
-	protected void ZeroColorGroupBirthRates(int resourceIndex)
+	protected void StopColorGroup(int resourceIndex)
 	{
 		array<ParticleEffectEntity> group = GetColorGroup(resourceIndex);
 		if (!group)
 			return;
 		foreach (ParticleEffectEntity effect : group)
 		{
+			if (!effect || effect.IsDeleted())
+				continue;
 			ZeroEffectBirthRates(effect);
-			if (effect && !effect.IsDeleted())
-				effect.StopEmission();
+			// Without frame updates a stopped emitter can retain its last particle count.
+			if (!m_bUseFrameEvent)
+				effect.SetUseFrameEvent(true);
+			effect.StopEmission();
 		}
+		MarkEffectDraining(resourceIndex);
 	}
 
 	protected void ZeroEffectBirthRates(ParticleEffectEntity effect)
@@ -1189,21 +1199,29 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 			particles.SetParam(emitterIndex, EmitterParam.BIRTH_RATE, 0.0);
 	}
 
+	// First emitter of a color's copy of the member inside its generated effect.
+	protected int GetColorEmitterOffset(int resourceIndex, int slot)
+	{
+		return TW_ChromaticSmokeGeneratedResources.GetEmitterOffset(
+			resourceIndex, m_aSlotSnapshots[slot].GetEmitterCount());
+	}
+
 	// The slot rate drives the swatch emitter. The member's other emitters
 	// keep their authored share of it, as SetBirthRate does across slots.
-	protected void ApplySlotBirthRates(notnull Particles particles, int slot)
+	protected void ApplySlotBirthRates(notnull Particles particles, int slot,
+		int emitterOffset)
 	{
 		float slotRate = GetEmitterBirthRate(slot);
 		TW_SmokeProfileSnapshot snapshot = m_aSlotSnapshots[slot];
 		float authoredSlotRate = snapshot.GetEmitterBirthRate(SWATCH_EMITTER_INDEX);
-		for (int emitterIndex = 0; emitterIndex < particles.GetNumEmitters(); emitterIndex++)
+		for (int emitterIndex = 0; emitterIndex < snapshot.GetEmitterCount(); emitterIndex++)
 		{
 			float birthRate = snapshot.GetEmitterBirthRate(emitterIndex);
 			if (emitterIndex == SWATCH_EMITTER_INDEX)
 				birthRate = slotRate;
 			else if (authoredSlotRate > 0.0)
 				birthRate *= slotRate / authoredSlotRate;
-			particles.SetParam(emitterIndex, EmitterParam.BIRTH_RATE, birthRate);
+			particles.SetParam(emitterOffset + emitterIndex, EmitterParam.BIRTH_RATE, birthRate);
 		}
 	}
 
@@ -1275,16 +1293,17 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 				continue;
 			Particles particles = effect.GetParticles();
 			if (particles)
-				entry.ApplyTo(particles, SWATCH_EMITTER_INDEX);
+				entry.ApplyTo(particles, GetColorEmitterOffset(resourceIndex, slot) + SWATCH_EMITTER_INDEX);
 		}
 	}
 
-	protected void ApplyOverridesToSlot(notnull Particles particles, int slot)
+	protected void ApplyOverridesToSlot(notnull Particles particles, int slot,
+		int emitterOffset)
 	{
 		foreach (TW_SmokeEmitterOverride entry : m_aOverrides)
 		{
 			if (entry.GetEmitterIndex() == slot)
-				entry.ApplyTo(particles, SWATCH_EMITTER_INDEX);
+				entry.ApplyTo(particles, emitterOffset + SWATCH_EMITTER_INDEX);
 		}
 	}
 
@@ -1294,13 +1313,6 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 			return;
 		if (m_aDrainingColorIndices.Find(resourceIndex) < 0)
 			m_aDrainingColorIndices.Insert(resourceIndex);
-	}
-
-	protected void RemoveDrainingIndex(int resourceIndex)
-	{
-		int index = m_aDrainingColorIndices.Find(resourceIndex);
-		if (index >= 0)
-			m_aDrainingColorIndices.Remove(index);
 	}
 
 	protected void ScheduleDrainCleanup()
@@ -1353,24 +1365,19 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 				continue;
 			}
 
-			int activeParticles;
-			bool anyAlive;
+			bool hasParticles = false;
 			foreach (ParticleEffectEntity effect : group)
 			{
 				if (!effect || effect.IsDeleted())
 					continue;
-				anyAlive = true;
 				Particles particles = effect.GetParticles();
-				if (!particles)
-					continue;
-				for (int emitterIndex = 0; emitterIndex < particles.GetNumEmitters(); emitterIndex++)
+				if (particles && particles.GetNumParticles() > 0)
 				{
-					int emitterParticles;
-					particles.GetParam(emitterIndex, EmitterParam.ACTIVE_PARTICLES, emitterParticles);
-					activeParticles += emitterParticles;
+					hasParticles = true;
+					break;
 				}
 			}
-			if (anyAlive && activeParticles > 0)
+			if (hasParticles)
 				continue;
 
 			foreach (ParticleEffectEntity drained : group)
@@ -1390,12 +1397,13 @@ class TW_ChromaticSmokeEmitterComponent : ScriptComponent
 			array<ParticleEffectEntity> group = GetColorGroup(colorIndex);
 			if (!group)
 				continue;
-			foreach (ParticleEffectEntity effect : group)
+			foreach (int slot, ParticleEffectEntity effect : group)
 			{
 				if (!effect || effect.IsDeleted() || !effect.GetParticles())
 					continue;
 				bool repeat;
-				effect.GetParticles().GetParam(SWATCH_EMITTER_INDEX, EmitterParam.REPEAT, repeat);
+				effect.GetParticles().GetParam(GetColorEmitterOffset(colorIndex, slot) + SWATCH_EMITTER_INDEX,
+					EmitterParam.REPEAT, repeat);
 				if (!repeat)
 					return true;
 			}

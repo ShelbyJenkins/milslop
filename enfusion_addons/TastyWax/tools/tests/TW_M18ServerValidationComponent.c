@@ -48,17 +48,19 @@ class TW_M18ServerValidationComponent : TW_ServerValidationComponent
 		Check(effects.Count() == originalCount && originalCount > 0, "native_occluding_layer_count=" + originalCount);
 		ref array<string> names = {};
 		m_Original.GetParticles().GetEmitterNames(names);
+		int selected = TW_ChromaticSmokeGeneratedResources.GetEmitterOffset(m_Emitter.GetSelectedResourceIndex(), 1);
 		foreach (int index, ParticleEffectEntity effect : effects)
 		{
 			ref array<string> memberNames = {};
 			effect.GetParticles().GetEmitterNames(memberNames);
-			Check(memberNames.Count() == 1 && names.Find(memberNames[0]) >= 0, "native_occluding_layer_name");
+			Check(names.Find(TW_ChromaticSmokeGeneratedResources.GetMasterEmitterName(memberNames[selected])) >= 0,
+				"native_occluding_layer_name");
 			float duration;
 			float rate;
 			bool repeat;
-			effect.GetParticles().GetParam(0, EmitterParam.EMITTING_TIME, duration);
-			effect.GetParticles().GetParam(0, EmitterParam.BIRTH_RATE, rate);
-			effect.GetParticles().GetParam(0, EmitterParam.REPEAT, repeat);
+			effect.GetParticles().GetParam(selected, EmitterParam.EMITTING_TIME, duration);
+			effect.GetParticles().GetParam(selected, EmitterParam.BIRTH_RATE, rate);
+			effect.GetParticles().GetParam(selected, EmitterParam.REPEAT, repeat);
 			Check(duration == 90 && !repeat && rate > 0, "headless_profile_replayed");
 		}
 		if (m_Failed)

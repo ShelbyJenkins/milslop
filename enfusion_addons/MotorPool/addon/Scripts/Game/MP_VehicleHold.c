@@ -4,9 +4,7 @@ class MP_VehiclePin
 	Physics6DOFJoint m_Joint;
 }
 
-// While MP_PadVehicleSpawnComponent holds its vehicles, the machine that simulates
-// each one pins it in place, and a player seated in one has their vehicle keys and
-// action menu blocked. An air spawn already hangs on its own staging joint.
+// Block driving and interaction while held. Airborne spawns manage their own physics.
 class MP_VehicleHold
 {
 	// A context blocks every lower-priority one; its own actions keep the in-game
@@ -51,7 +49,7 @@ class MP_VehicleHold
 			vector anchor[4];
 			MP_VehiclePin pin = new MP_VehiclePin();
 			pin.m_Vehicle = vehicle;
-			pin.m_Joint = MP_AirplaneSpawnComponent.CreateJoint(vehicle, anchor, -1, false);
+			pin.m_Joint = MP_AirplaneSpawnComponent.CreateJoint(vehicle, anchor, -1);
 			if (pin.m_Joint) s_aPins.Insert(pin);
 		}
 	}
@@ -62,8 +60,9 @@ class MP_VehicleHold
 		RplComponent replication = RplComponent.Cast(Replication.FindItem(id));
 		if (!replication || !replication.IsOwner()) return null;
 		IEntity vehicle = replication.GetEntity();
+		if (!vehicle || vehicle.IsDeleted()) return null;
 		MP_AirplaneSpawnComponent airplane = MP_AirplaneSpawnComponent.Cast(vehicle.FindComponent(MP_AirplaneSpawnComponent));
-		if (!vehicle.GetPhysics() || (airplane && airplane.IsAirborneSpawn())) return null;
+		if ((airplane && airplane.IsAirborneSpawn()) || !vehicle.GetPhysics()) return null;
 		return vehicle;
 	}
 }

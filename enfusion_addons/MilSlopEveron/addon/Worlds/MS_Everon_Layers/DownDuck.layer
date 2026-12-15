@@ -2,7 +2,7 @@ MS_ArenaEntityClosed DuckDown {
  components {
   MS_ArenaAutoContentComponent "{C6C637B6F11E4D79}" {
    m_bEnabled 1
-   m_rSnapshot "{E24BBA6932DD3A3A}Prefabs/Generated/MilSlopEveron/Arenas/DuckDown/DuckDown_Content.6692015AC6F8795A.et"
+   m_rSnapshot "{5A1F53ED802CD7AD}Prefabs/Generated/MilSlopEveron/Arenas/DuckDown/DuckDown_Content.B25519A2CDF8D1A2.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/DuckDown"
   }
   RV_ZoneConfigurationComponent "{B9A9037206704BA4}" {

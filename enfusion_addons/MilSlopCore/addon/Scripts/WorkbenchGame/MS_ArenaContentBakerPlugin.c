@@ -79,7 +79,8 @@ class MS_ArenaContentBaker
 	// invalidate either the saved world's receipt or the editor's current one.
 	// Without write, a receipt that does not exist yet comes back empty.
 	static bool PrepareReceipt(WorldEditorAPI api, IEntitySource arena, string outputDirectory,
-		array<string> keys, array<string> files, array<string> positions, out string receiptFile, out string reason, bool write = true)
+		array<string> keys, array<string> files, array<string> positions, string curtain,
+		out string receiptFile, out string reason, bool write = true)
 	{
 		string directory;
 		if (!ResolveOutput(arena, outputDirectory, directory, reason))
@@ -113,6 +114,13 @@ class MS_ArenaContentBaker
 		if (!ResolvePrefabs(manager, orderedFiles, prefabs, reason))
 			return false;
 		string content = "arena-receipt-v1\n";
+		array<string> geometry = {};
+		if (!curtain.IsEmpty())
+		{
+			geometry.Insert(curtain.Hash().ToString());
+			geometry.Insert(curtain);
+			content += "curtain:" + curtain;
+		}
 		foreach (int i, string key : keys)
 		{
 			string prefab = prefabs[i];
@@ -143,6 +151,7 @@ class MS_ArenaContentBaker
 		bool valid = receipt && MS_ArenaPrefabSynchronizer.WriteStrings(api, receipt, null, "m_aKeys", keys)
 			&& MS_ArenaPrefabSynchronizer.WriteResources(api, receipt, null, "m_aPrefabs", prefabs)
 			&& (positions.IsEmpty() || MS_ArenaPrefabSynchronizer.WriteStrings(api, receipt, null, "m_aPositions", positions))
+			&& (geometry.IsEmpty() || MS_ArenaPrefabSynchronizer.WriteStrings(api, receipt, null, "m_aCurtainGeometry", geometry))
 			&& api.CreateEntityTemplate(receipt, receiptFile);
 		if (receipt && !api.DeleteEntity(receipt))
 			valid = false;
@@ -171,7 +180,7 @@ class MS_ArenaContentBaker
 	// Publication changes just one world property after the complete registered
 	// receipt has been checked. No resource referenced by the world is edited.
 	static bool Publish(WorldEditorAPI api, IEntitySource arena, ResourceName currentSnapshot, string receiptFile,
-		array<string> keys, array<string> files, array<string> positions, int created, out string reason)
+		array<string> keys, array<string> files, array<string> positions, string curtain, int created, out string reason)
 	{
 		reason = "";
 		if (!api || api.IsGameMode() || api.IsPrefabEditMode() || api.IsDoingEditAction() || api.UndoOrRedoIsRestoring())
@@ -199,7 +208,8 @@ class MS_ArenaContentBaker
 		array<ResourceName> prefabs = {};
 		if (!ResolvePrefabs(manager, files, prefabs, reason))
 			return false;
-		if (!SameReceipt(snapshot, keys, prefabs, positions))
+		if (!SameReceipt(snapshot, keys, prefabs, positions)
+			|| (!curtain.IsEmpty() && MS_ArenaContentSnapshot.LoadCurtainGeometry(identity) != curtain))
 		{
 			reason = "new snapshot receipt does not match the captured content; previous snapshot retained: " + identity;
 			return false;

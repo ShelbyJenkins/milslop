@@ -9,6 +9,11 @@ This project depends on Mil Slop Everon, Shootin' Seats tests and the base game.
   and transport pickups and both Suburbans in the front row. They use the
   [built-in profiles](../../ShootinSeats/README-TECHNICAL.md#in-shootin-seats).
   The Suburbans' rear windows slide toward the back.
+- `MS_S105ShootingSeats` starts in manual mode. Tap Z in a passenger seat when
+  the door check hint appears to test the keyboard binding and adjacent door.
+  Enable the car's `MS_S105ShootingSeatTestComponent` for automatic checks of
+  free-look seat transfers, the door action, entry, exit, weapon draw and rider
+  placement. Disable Play from camera position to use the authored spawn.
 - The seat checks share the vehicle lineup with [Shootin' Seats](../../ShootinSeats/README-TECHNICAL.md).
   `Test-MS_S105DoorKey.cmd` starts muted Workbench Play
   directly. In the stock S105, tap Z after the door check hint. The result shows
@@ -16,7 +21,7 @@ This project depends on Mil Slop Everon, Shootin' Seats tests and the base game.
   close it. The driver's seat provides a stock comparison for the three passengers.
   `Test-MS_S105ShootingSeats.cmd` runs muted on a listen host and a connected
   player. It checks all nine first-person seat prompts and triggers the named
-  door action from each passenger seat.
+  door action from each passenger seat. Look for `MS_S105_SHOOTING_TEST` in each peer's log.
 - `Test-MS_S105SingleX.cmd` compares a single Get Out action in each parked S105
   passenger seat with the same seat on a stock control car. It checks the exit
   animation, the adjacent door, and where the rider ends up.

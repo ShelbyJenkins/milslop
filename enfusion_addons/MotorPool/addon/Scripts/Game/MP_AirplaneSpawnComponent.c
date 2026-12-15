@@ -27,6 +27,7 @@ class MP_AirplaneSpawnComponent : ScriptComponent
 	[RplProp()]
 	protected bool m_bParkingBroken;
 	protected bool m_bWasPreparing;
+	protected bool m_bLaunched;
 	protected bool m_bAppliedBrake;
 	protected bool m_bAirborneBrakeReleased;
 
@@ -104,20 +105,20 @@ class MP_AirplaneSpawnComponent : ScriptComponent
 	protected void RpcDo_ReleaseSpawn()
 	{
 		m_bPreparing = false;
-		m_bWasPreparing = false;
-		DestroyJoint();
-		if (!OwnsPhysics())
+		EndPreparation();
+		if (!IsAirborneSpawn() || m_bLaunched)
 			return;
-		if (m_eMode == MP_EVehicleSpawnMode.AIRBORNE_AIRPLANE)
-		{
-			if (m_bStartEngine)
-				StartAircraft(m_fThrottle);
-			vector transform[4];
-			GetOwner().GetWorldTransform(transform);
-			Physics physics = GetOwner().GetPhysics();
-			physics.SetVelocity(transform[2].Normalized() * m_fSpeed);
-			physics.SetAngularVelocity(vector.Zero);
-		}
+		Physics physics = GetOwnedPhysics();
+		if (!physics)
+			return;
+
+		m_bLaunched = true;
+		if (m_bStartEngine)
+			StartAircraft(m_fThrottle);
+		vector transform[4];
+		GetOwner().GetWorldTransform(transform);
+		physics.SetVelocity(transform[2].Normalized() * m_fSpeed);
+		physics.SetAngularVelocity(vector.Zero);
 	}
 
 	protected bool OwnsPhysics()
@@ -125,14 +126,24 @@ class MP_AirplaneSpawnComponent : ScriptComponent
 		return !m_Replication || m_Replication.IsOwner();
 	}
 
-	// Native parking-brake state is local and a new plane can start with it set.
-	// Release it once on every peer at the air spawn; later pilot input is native.
+	protected Physics GetOwnedPhysics()
+	{
+		if (!OwnsPhysics())
+			return null;
+		SCR_DamageManagerComponent damage = SCR_DamageManagerComponent.GetDamageManager(GetOwner());
+		if (damage && damage.IsDestroyed())
+			return null;
+		return GetOwner().GetPhysics();
+	}
+
+	// Release the native brake once per peer so later pilot input still works.
 	protected void ReleaseAirborneBrake()
 	{
-		if (m_bAirborneBrakeReleased || !m_Controller)
+		VehicleWheeledSimulation wheels = m_Controller.GetSimulation();
+		if (!wheels)
 			return;
 		m_Controller.SetPersistentHandBrake(false);
-		m_Controller.GetSimulation().SetBreak(0, false);
+		wheels.SetBreak(0, false);
 		m_bAirborneBrakeReleased = true;
 	}
 
@@ -151,54 +162,55 @@ class MP_AirplaneSpawnComponent : ScriptComponent
 	{
 		if (!m_bConfigured || !m_Controller)
 			return;
-		if (m_eMode == MP_EVehicleSpawnMode.AIRBORNE_AIRPLANE)
+		// Replication can precede the RPC. Apply launch velocity in the same step as release.
+		if (m_bWasPreparing && !m_bPreparing)
+			RpcDo_ReleaseSpawn();
+
+		bool airborne = IsAirborneSpawn();
+		if (airborne)
 		{
-			ReleaseAirborneBrake();
-			if (!m_bPreparing && !m_bWasPreparing)
+			if (!m_bAirborneBrakeReleased)
+				ReleaseAirborneBrake();
+			if (m_bLaunched || !m_bPreparing)
 				return;
 		}
-		Physics physics = GetOwner().GetPhysics();
-		SCR_DamageManagerComponent damage = SCR_DamageManagerComponent.GetDamageManager(GetOwner());
-		if (!physics || !OwnsPhysics() || (damage && damage.IsDestroyed()))
+		Physics physics = GetOwnedPhysics();
+		if (!physics)
 		{
-			DestroyJoint();
+			if (m_bWasPreparing || m_Joint)
+				EndPreparation();
 			return;
 		}
 
-		VehicleWheeledSimulation wheels = m_Controller.GetSimulation();
 		if (m_eMode == MP_EVehicleSpawnMode.GROUND)
 		{
 			if (!m_Controller.GetPersistentHandBrake())
-				UpdateReleasedBrakes(wheels);
+				UpdateReleasedBrakes(m_Controller.GetSimulation());
 			return;
 		}
 		if (m_bPreparing)
 		{
-			m_bWasPreparing = true;
 			m_Controller.SetPersistentHandBrake(m_eMode == MP_EVehicleSpawnMode.PARKED_AIRPLANE);
 			if (m_bStartEngine && !m_bStarted)
 			{
 				float throttle;
-				if (m_eMode == MP_EVehicleSpawnMode.AIRBORNE_AIRPLANE)
+				if (airborne)
 					throttle = m_fThrottle;
 				m_bStarted = StartAircraft(throttle);
 			}
-			if (m_eMode == MP_EVehicleSpawnMode.AIRBORNE_AIRPLANE)
+			if (airborne)
 			{
-				if (!m_Joint)
-					m_Joint = CreateJoint(GetOwner(), m_Anchor, -1, true);
-				return;
+				// A staging joint can drift far enough for the pad to register a departure.
+				if (physics.GetSimulationState() != SimulationState.SIMULATION)
+					return;
+				physics.ChangeSimulationState(SimulationState.COLLISION);
 			}
-		}
-		else if (m_bWasPreparing)
-		{
-			// Replication may arrive before the release RPC.
-			DestroyJoint();
-			m_bWasPreparing = false;
+			m_bWasPreparing = true;
 		}
 
 		if (m_eMode != MP_EVehicleSpawnMode.PARKED_AIRPLANE)
 			return;
+		VehicleWheeledSimulation wheels = m_Controller.GetSimulation();
 		if (!m_Controller.GetPersistentHandBrake())
 		{
 			DestroyJoint();
@@ -235,7 +247,7 @@ class MP_AirplaneSpawnComponent : ScriptComponent
 		}
 		else if (!m_bParkingBroken && wheels.HasAnyGroundContact() && physics.GetVelocity().LengthSq() < 0.09)
 		{
-			m_Joint = CreateJoint(GetOwner(), m_Anchor, m_fHold * physics.GetMass() * 9.81 * timeSlice, false);
+			m_Joint = CreateJoint(GetOwner(), m_Anchor, m_fHold * physics.GetMass() * 9.81 * timeSlice);
 		}
 	}
 
@@ -267,7 +279,7 @@ class MP_AirplaneSpawnComponent : ScriptComponent
 	}
 
 	// Anchors a vehicle to the world where it is. MP_VehicleHold pins held vehicles with it.
-	static Physics6DOFJoint CreateJoint(IEntity vehicle, out vector anchor[4], float breakImpulse, bool staging)
+	static Physics6DOFJoint CreateJoint(IEntity vehicle, out vector anchor[4], float breakImpulse)
 	{
 		vehicle.GetPhysics().GetDirectWorldTransform(anchor);
 		vector frame[4];
@@ -275,18 +287,22 @@ class MP_AirplaneSpawnComponent : ScriptComponent
 		Physics6DOFJoint joint = PhysicsJoint.Create6DOF(vehicle, null, frame, anchor, false, breakImpulse);
 		if (!joint)
 			return null;
-		if (staging)
-		{
-			joint.SetLinearLimits("0.000001 0.000001 0.000001", "0.000001 0.000001 0.000001");
-			joint.SetAngularLimits("0.000001 0.000001 0.000001", "0.000001 0.000001 0.000001");
-		}
-		else
-		{
-			// Leave suspension and pitch/roll free, as on the CBM flight deck.
-			joint.SetLinearLimits("0.000001 1 0.000001", "0.000001 -1 0.000001");
-			joint.SetAngularLimits("1 0.000001 1", "-1 0.000001 -1");
-		}
+		// Leave suspension and pitch/roll free, as on the CBM flight deck.
+		joint.SetLinearLimits("0.000001 1 0.000001", "0.000001 -1 0.000001");
+		joint.SetAngularLimits("1 0.000001 1", "-1 0.000001 -1");
 		return joint;
+	}
+
+	protected void EndPreparation()
+	{
+		if (m_bWasPreparing && IsAirborneSpawn())
+		{
+			Physics physics = GetOwner().GetPhysics();
+			if (physics && physics.GetSimulationState() == SimulationState.COLLISION)
+				physics.ChangeSimulationState(SimulationState.SIMULATION);
+		}
+		m_bWasPreparing = false;
+		DestroyJoint();
 	}
 
 	protected void DestroyJoint()
@@ -314,6 +330,11 @@ modded class GadgetsSystem
 		outInfo.AddPoint(WorldSystemPoint.SimulatePhysics);
 		outInfo.AddExecuteBefore(VehicleSimulationSystem, WorldSystemPoint.SimulatePhysics);
 		outInfo.AddExecuteBefore(VehiclePostSimulationSystem, WorldSystemPoint.SimulatePhysics);
+		outInfo.AddPoint(WorldSystemPoint.PostSimulatePhysics);
+		// Deck carry moves vehicles from this system at the same point.
+		outInfo.AddExecuteAfter(FuelConsumptionSystem, WorldSystemPoint.PostSimulatePhysics);
+		outInfo.AddPoint(WorldSystemPoint.AfterPhysics);
+		outInfo.AddPoint(WorldSystemPoint.PostFrame);
 	}
 
 	protected override void OnUpdatePoint(WorldUpdatePointArgs args)
@@ -323,6 +344,21 @@ modded class GadgetsSystem
 			MP_AirplaneSpawnComponent.BeforePhysics(GetWorld(), args.GetTimeSliceSeconds());
 			MP_VehicleHold.BeforePhysics(GetWorld());
 			MP_VehicleNavigationComponent.BeforePhysics(GetWorld(), args.GetTimeSliceSeconds());
+			return;
+		}
+		if (args.GetPoint() == WorldSystemPoint.PostSimulatePhysics)
+		{
+			MP_DrivenVehicleView.AfterStep(args.GetTimeSliceSeconds());
+			return;
+		}
+		if (args.GetPoint() == WorldSystemPoint.AfterPhysics)
+		{
+			MP_DrivenVehicleView.AfterPhysics();
+			return;
+		}
+		if (args.GetPoint() == WorldSystemPoint.PostFrame)
+		{
+			MP_DrivenVehicleView.AfterFrame(args.GetTimeSliceSeconds());
 			return;
 		}
 		super.OnUpdatePoint(args);

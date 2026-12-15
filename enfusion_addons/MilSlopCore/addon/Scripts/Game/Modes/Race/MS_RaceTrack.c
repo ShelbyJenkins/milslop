@@ -439,7 +439,7 @@ class MS_RaceTrack
 		{
 			int line = GetCheckpointLine(checkpoint);
 			float fraction;
-			if (Crosses(line, from, to, fraction)
+			if (Reached(line, from, to, fraction)
 				&& vector.Dot(m_FinishPoint.GetFinishPosition() - m_aLinePoints[line], m_aLineDirections[line]) >= m_fRecoverySetback)
 				previous = checkpoint;
 		}
@@ -489,16 +489,20 @@ class MS_RaceTrack
 		return true;
 	}
 
-	bool Crosses(int line, vector from, vector to, out float fraction)
+	bool Reached(int line, vector from, vector to, out float fraction, float previousFraction = 0)
 	{
-		fraction = 0;
-		return m_aLines[line] && m_aLines[line].Crosses(from, to, fraction);
+		MS_RaceCheckpoint gate = m_aLines[line];
+		if (!gate) return false;
+		if (gate.Crosses(from, to, fraction) && fraction >= previousFraction) return true;
+		// After a gap we only know the racer was past this line at the new sample.
+		fraction = 1;
+		return gate.IsBeyond(to);
 	}
 
 	int AdvanceProgress(int line, int finishLine, vector from, vector to)
 	{
 		float fraction, previousFraction;
-		while (line < finishLine && Crosses(line, from, to, fraction) && fraction >= previousFraction)
+		while (line < finishLine && Reached(line, from, to, fraction, previousFraction))
 		{
 			previousFraction = fraction;
 			line++;

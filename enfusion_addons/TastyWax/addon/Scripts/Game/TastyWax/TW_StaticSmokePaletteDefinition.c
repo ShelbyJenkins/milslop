@@ -84,7 +84,7 @@ class TW_StaticSmokePaletteDefinition
 	static const int MAX_HUE_COUNT = 360;
 	static const int MAX_SATURATION_STEP_COUNT = 32;
 	static const int MAX_VARIANT_COUNT = 128;
-	// Every palette member becomes a generated PTC for every opted-in master.
+	// Every palette member is generated for every opted-in master.
 	// Keep this product-level ceiling explicit and validated at the source.
 	static const int MAX_RESOURCE_COUNT = 720;
 

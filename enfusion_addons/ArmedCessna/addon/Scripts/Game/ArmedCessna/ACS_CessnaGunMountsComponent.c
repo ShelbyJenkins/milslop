@@ -64,15 +64,16 @@ class ACS_CessnaGunMountComponent : ScriptComponent
 				if (!flame)
 					continue;
 				// A playing effect ignores a new path, so the baked flame replaces it.
-				ResourceName effect = GetPlaneGlow(true);
-				if (!effect.IsEmpty())
+				ACS_CessnaGunMountsComponent mounts;
+				int color;
+				if (GetPlaneColor(mounts, color))
 				{
 					ParticleEffectEntitySpawnParams params = new ParticleEffectEntitySpawnParams();
 					params.FollowParent = rocket;
 					params.UseFrameEvent = true;
 					params.UseParentAsVelocitySource = false;
-					ParticleEffectEntity.SpawnParticleEffect(effect, params);
-					flame.Stop();
+					if (mounts.SpawnRocketFlame(color, params))
+						flame.Stop();
 				}
 			}
 			m_aUnlitRockets.Remove(i);
@@ -159,7 +160,7 @@ class ACS_CessnaGunMountComponent : ScriptComponent
 	// Tracer rounds glow in the plane's color on every peer that draws them.
 	protected void OnWeaponFired(IEntity effectEntity, BaseMuzzleComponent muzzle, IEntity projectileEntity)
 	{
-		if (!TracerProjectile.Cast(projectileEntity) || GetPlaneGlow(false).IsEmpty())
+		if (!TracerProjectile.Cast(projectileEntity) || GetTracerMaterial().IsEmpty())
 			return;
 
 		m_aUnlitTracers.Insert(projectileEntity);
@@ -187,7 +188,7 @@ class ACS_CessnaGunMountComponent : ScriptComponent
 
 	protected void PaintTracer(IEntity tracer)
 	{
-		ResourceName material = GetPlaneGlow(false);
+		ResourceName material = GetTracerMaterial();
 		VObject mesh = tracer.GetVObject();
 		if (material.IsEmpty() || !mesh)
 			return;
@@ -202,16 +203,26 @@ class ACS_CessnaGunMountComponent : ScriptComponent
 		tracer.SetObject(mesh, remap);
 	}
 
-	// The tracer material or rocket flame for the plane's color; empty when the plane has no color.
-	protected ResourceName GetPlaneGlow(bool rocketFlame)
+	// The tracer material for the plane's color; empty when the plane has no color.
+	protected ResourceName GetTracerMaterial()
+	{
+		ACS_CessnaGunMountsComponent mounts;
+		int color;
+		if (!GetPlaneColor(mounts, color))
+			return ResourceName.Empty;
+		return mounts.GetTracerMaterial(color);
+	}
+
+	// The plane's gun mounts and color; false when the plane has no color.
+	protected bool GetPlaneColor(out ACS_CessnaGunMountsComponent mounts, out int color)
 	{
 		IEntity vehicle = GetOwner().GetRootParent();
 		ACS_CessnaColorComponent vehicleColor = ACS_CessnaColorComponent.Cast(vehicle.FindComponent(ACS_CessnaColorComponent));
-		ACS_CessnaGunMountsComponent mounts = ACS_CessnaGunMountsComponent.Cast(vehicle.FindComponent(ACS_CessnaGunMountsComponent));
+		mounts = ACS_CessnaGunMountsComponent.Cast(vehicle.FindComponent(ACS_CessnaGunMountsComponent));
 		if (!vehicleColor || vehicleColor.GetColor() == 0 || !mounts)
-			return ResourceName.Empty;
-
-		return mounts.GetGlow(vehicleColor.GetColor(), rocketFlame);
+			return false;
+		color = vehicleColor.GetColor();
+		return true;
 	}
 
 	void ConfigureMount(vector transform[4])
@@ -298,28 +309,39 @@ class ACS_CessnaGunMountsComponent : ScriptComponent
 		return m_iRoundsPerGun;
 	}
 
-	// The baked tracer material or rocket flame nearest a packed sRGB color. A color
-	// darker than half value glows at half value in its own hue and saturation.
-	ResourceName GetGlow(int packedColor, bool rocketFlame)
+	// The baked tracer material nearest a packed sRGB color.
+	ResourceName GetTracerMaterial(int packedColor)
 	{
 		string reason;
-		ResourceName source;
-		TW_StaticColorSmokeManifest palette;
-		if (rocketFlame)
-		{
-			source = m_rColorFlames;
-			if (!m_ColorFlames)
-				m_ColorFlames = TW_StaticColorSmokeManifest.Load(source, reason);
-			palette = m_ColorFlames;
-		}
-		else
-		{
-			source = m_rColorTracers;
-			if (!m_ColorTracers)
-				m_ColorTracers = TW_StaticColorSmokeManifest.Load(source, reason);
-			palette = m_ColorTracers;
-		}
+		if (!m_ColorTracers)
+			m_ColorTracers = TW_StaticColorSmokeManifest.Load(m_rColorTracers, reason);
+		vector rgb = GetGlowColor(packedColor);
+		ResourceName material;
+		if (m_ColorTracers)
+			material = m_ColorTracers.GetClosestOutput(rgb[0], rgb[1], rgb[2]);
+		if (material.IsEmpty())
+			PrintFormat("ACS_CESSNA_TRACER event=color_unavailable reason=palette_missing palette=%1", m_rColorTracers, level: LogLevel.ERROR);
+		return material;
+	}
 
+	// Spawns the baked rocket flame nearest a packed sRGB color.
+	ParticleEffectEntity SpawnRocketFlame(int packedColor, ParticleEffectEntitySpawnParams params)
+	{
+		string reason;
+		if (!m_ColorFlames)
+			m_ColorFlames = TW_StaticColorSmokeManifest.Load(m_rColorFlames, reason);
+		vector rgb = GetGlowColor(packedColor);
+		ParticleEffectEntity flame;
+		if (m_ColorFlames)
+			flame = m_ColorFlames.SpawnClosestOutput(rgb[0], rgb[1], rgb[2], params);
+		if (!flame)
+			PrintFormat("ACS_CESSNA_TRACER event=color_unavailable reason=palette_missing palette=%1", m_rColorFlames, level: LogLevel.ERROR);
+		return flame;
+	}
+
+	// A color darker than half value glows at half value in its own hue and saturation.
+	protected vector GetGlowColor(int packedColor)
+	{
 		int red = (packedColor >> 16) & 0xFF;
 		int green = (packedColor >> 8) & 0xFF;
 		int blue = packedColor & 0xFF;
@@ -329,12 +351,7 @@ class ACS_CessnaGunMountsComponent : ScriptComponent
 			rgb = "128 128 128";
 		else if (brightest < 128)
 			rgb = rgb * (128 / brightest);
-		ResourceName glow;
-		if (palette)
-			glow = palette.GetClosestOutput(Math.Round(rgb[0]), Math.Round(rgb[1]), Math.Round(rgb[2]));
-		if (glow.IsEmpty())
-			PrintFormat("ACS_CESSNA_TRACER event=color_unavailable reason=palette_missing palette=%1", source, level: LogLevel.ERROR);
-		return glow;
+		return Vector(Math.Round(rgb[0]), Math.Round(rgb[1]), Math.Round(rgb[2]));
 	}
 
 	override void OnPostInit(IEntity owner)

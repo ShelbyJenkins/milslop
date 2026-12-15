@@ -56,6 +56,8 @@ class TW_SmokePuffCarrier : GenericEntity
 	protected float m_MaxDisplacement;
 	protected int m_Slot;
 	protected int m_ColorIndex;
+	// First emitter of this color's copy inside the generated effect.
+	protected int m_EmitterOffset;
 	protected int m_Contacts;
 	protected IEntity m_LastContact;
 	protected vector m_LastContactNormal;
@@ -128,24 +130,26 @@ class TW_SmokePuffCarrier : GenericEntity
 		if (!m_Visual || !m_Visual.GetParticles())
 			return false;
 		Particles particles = m_Visual.GetParticles();
-		int emitterCount = particles.GetNumEmitters();
-		// Replay maps master emitter N onto swatch emitter N. A palette baked
-		// from an older master layout would leave emitters on engine defaults.
-		if (emitterCount != profile.GetEmitterCount())
+		int emitterCount = profile.GetEmitterCount();
+		m_EmitterOffset = TW_ChromaticSmokeGeneratedResources.GetEmitterOffset(colorIndex, emitterCount);
+		// Replay maps master emitter N onto this color's Nth emitter. A palette
+		// baked from an older layout would leave emitters on engine defaults.
+		if (emitterCount <= 0 || particles.GetNumEmitters() % emitterCount != 0
+			|| particles.GetNumEmitters() < m_EmitterOffset + emitterCount)
 		{
 			PrintFormat(
 				"TW_SMOKE event=carrier_failed reason=swatch_emitters_differ_from_master resource=%1 swatchEmitters=%2 masterEmitters=%3 action=run_workbench_plugin plugin=\"TastyWax > Generate Chromatic Smoke Palettes\"",
 				resource,
+				particles.GetNumEmitters(),
 				emitterCount,
-				profile.GetEmitterCount(),
 				level: LogLevel.ERROR
 			);
 			return false;
 		}
-		profile.Apply(particles);
+		profile.Apply(particles, m_EmitterOffset);
 		foreach (TW_SmokeEmitterOverride parameter : overrides)
 			if (parameter.GetEmitterIndex() == slot)
-				parameter.ApplyTo(particles, 0);
+				parameter.ApplyTo(particles, m_EmitterOffset);
 		// Swatches bake BirthRate 0 on every emitter. Restoring each master
 		// rate lets attached emitters re-emit and trail emitters fill in.
 		// Repeat is forced on so the master's EmittingTime only sets the loop
@@ -155,9 +159,9 @@ class TW_SmokePuffCarrier : GenericEntity
 		// tick: each birth starts moving with the puff and its own air
 		// resistance slows it, which draws a comet tail. The engine's parent
 		// velocity inheritance cannot do this: it needs a physics body.
-		for (int emitterIndex = 0; emitterIndex < emitterCount; emitterIndex++)
+		for (int emitterIndex = m_EmitterOffset; emitterIndex < m_EmitterOffset + emitterCount; emitterIndex++)
 		{
-			particles.SetParam(emitterIndex, EmitterParam.BIRTH_RATE, profile.GetEmitterBirthRate(emitterIndex));
+			particles.SetParam(emitterIndex, EmitterParam.BIRTH_RATE, profile.GetEmitterBirthRate(emitterIndex - m_EmitterOffset));
 			particles.SetParam(emitterIndex, EmitterParam.REPEAT, true);
 			bool localTransform;
 			particles.GetParam(emitterIndex, EmitterParam.LOCAL_TRANSFORM, localTransform);
@@ -179,8 +183,8 @@ class TW_SmokePuffCarrier : GenericEntity
 		return true;
 	}
 
-	// The named emitters of the swatch get no births for the rest of the
-	// puff's life. Call it right after Initialize, before the effect's first
+	// The named master emitters get no births for the rest of the puff's
+	// life. Call it right after Initialize, before the effect's first
 	// simulated frame. BirthRateVel adds nothing on a puff, so a zero rate
 	// silences the emitter completely.
 	void DisableEmitters(notnull array<string> emitterNames)
@@ -192,7 +196,7 @@ class TW_SmokePuffCarrier : GenericEntity
 		particles.GetEmitterNames(swatchEmitterNames);
 		foreach (int emitterIndex, string emitterName : swatchEmitterNames)
 		{
-			if (!emitterNames.Contains(emitterName))
+			if (!emitterNames.Contains(TW_ChromaticSmokeGeneratedResources.GetMasterEmitterName(emitterName)))
 				continue;
 			particles.SetParam(emitterIndex, EmitterParam.BIRTH_RATE, 0.0);
 			particles.SetParam(emitterIndex, EmitterParam.BIRTH_RATE_RND, 0.0);

@@ -93,7 +93,7 @@ python milslop/enfusion_addons/TastyWax/tools/Validate-TastyWaxM18.py --workbenc
 ```
 
 The runner uses a disposable addon in the system temporary directory. `--apply` copies its validated
-M18 swatches and metadata back into the source addon; `--runtime-only` skips
+M18 PTCs and metadata back into the source addon; `--runtime-only` skips
 generation when checking runtime edits. Test scripts stay outside production
 `Scripts/` and are copied only into the disposable addon.
 

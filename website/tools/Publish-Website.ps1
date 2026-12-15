@@ -1,7 +1,6 @@
 # Builds the website and force-pushes the bundle to the gh-pages branch as a
 # single commit. GitHub Pages serves that branch, so the live site changes only
-# when this runs. Set MILSLOP_STATUS_URL first to build the server list against
-# a live status document.
+# when this runs. The release build uses the roster in hosts.json.
 param(
     # Where to push. Defaults to this checkout's origin.
     [string]$Remote

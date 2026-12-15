@@ -1,7 +1,7 @@
 EffectDef {
  Version 2
  Emitters {
-  EmitterDef Glow {
+  EmitterDef Glow_c0 {
    ShapeType Point
    MaxNum 1
    BirthRate 1000
@@ -20,6 +20,216 @@ EffectDef {
    Color {
     0 0.1529 0.502 0.4118
     1 0.1529 0.502 0.4118
+   }
+   Alpha {
+    0 0.45
+   }
+   Emissivity {
+    0 1
+   }
+   EmittingTime 60
+   Repeat 1
+   EnableLight 0
+  }
+  EmitterDef Glow_c1 {
+   ShapeType Point
+   MaxNum 1
+   BirthRate 1000
+   LocalTransform 1
+   Material "{C67F000000000004}Particles/Mortars/Materials/TW_MortarShellGlow.emat"
+   SizeMultiplier 0.6
+   SizeRND 0
+   BillboardingType Full
+   Velocity 0
+   VelocityRND 0
+   VelAffect 0
+   WindInfluence 0
+   GravityMultiply 0
+   Lifetime 60
+   LifetimeRND 0
+   Color {
+    0 0.1529 0.502 0.4588
+    1 0.1529 0.502 0.4588
+   }
+   Alpha {
+    0 0.45
+   }
+   Emissivity {
+    0 1
+   }
+   EmittingTime 60
+   Repeat 1
+   EnableLight 0
+  }
+  EmitterDef Glow_c2 {
+   ShapeType Point
+   MaxNum 1
+   BirthRate 1000
+   LocalTransform 1
+   Material "{C67F000000000004}Particles/Mortars/Materials/TW_MortarShellGlow.emat"
+   SizeMultiplier 0.6
+   SizeRND 0
+   BillboardingType Full
+   Velocity 0
+   VelocityRND 0
+   VelAffect 0
+   WindInfluence 0
+   GravityMultiply 0
+   Lifetime 60
+   LifetimeRND 0
+   Color {
+    0 0.1529 0.502 0.502
+    1 0.1529 0.502 0.502
+   }
+   Alpha {
+    0 0.45
+   }
+   Emissivity {
+    0 1
+   }
+   EmittingTime 60
+   Repeat 1
+   EnableLight 0
+  }
+  EmitterDef Glow_c3 {
+   ShapeType Point
+   MaxNum 1
+   BirthRate 1000
+   LocalTransform 1
+   Material "{C67F000000000004}Particles/Mortars/Materials/TW_MortarShellGlow.emat"
+   SizeMultiplier 0.6
+   SizeRND 0
+   BillboardingType Full
+   Velocity 0
+   VelocityRND 0
+   VelAffect 0
+   WindInfluence 0
+   GravityMultiply 0
+   Lifetime 60
+   LifetimeRND 0
+   Color {
+    0 0.1529 0.4588 0.502
+    1 0.1529 0.4588 0.502
+   }
+   Alpha {
+    0 0.45
+   }
+   Emissivity {
+    0 1
+   }
+   EmittingTime 60
+   Repeat 1
+   EnableLight 0
+  }
+  EmitterDef Glow_c4 {
+   ShapeType Point
+   MaxNum 1
+   BirthRate 1000
+   LocalTransform 1
+   Material "{C67F000000000004}Particles/Mortars/Materials/TW_MortarShellGlow.emat"
+   SizeMultiplier 0.6
+   SizeRND 0
+   BillboardingType Full
+   Velocity 0
+   VelocityRND 0
+   VelAffect 0
+   WindInfluence 0
+   GravityMultiply 0
+   Lifetime 60
+   LifetimeRND 0
+   Color {
+    0 0.1529 0.4118 0.502
+    1 0.1529 0.4118 0.502
+   }
+   Alpha {
+    0 0.45
+   }
+   Emissivity {
+    0 1
+   }
+   EmittingTime 60
+   Repeat 1
+   EnableLight 0
+  }
+  EmitterDef Glow_c5 {
+   ShapeType Point
+   MaxNum 1
+   BirthRate 1000
+   LocalTransform 1
+   Material "{C67F000000000004}Particles/Mortars/Materials/TW_MortarShellGlow.emat"
+   SizeMultiplier 0.6
+   SizeRND 0
+   BillboardingType Full
+   Velocity 0
+   VelocityRND 0
+   VelAffect 0
+   WindInfluence 0
+   GravityMultiply 0
+   Lifetime 60
+   LifetimeRND 0
+   Color {
+    0 0.1529 0.3686 0.502
+    1 0.1529 0.3686 0.502
+   }
+   Alpha {
+    0 0.45
+   }
+   Emissivity {
+    0 1
+   }
+   EmittingTime 60
+   Repeat 1
+   EnableLight 0
+  }
+  EmitterDef Glow_c6 {
+   ShapeType Point
+   MaxNum 1
+   BirthRate 1000
+   LocalTransform 1
+   Material "{C67F000000000004}Particles/Mortars/Materials/TW_MortarShellGlow.emat"
+   SizeMultiplier 0.6
+   SizeRND 0
+   BillboardingType Full
+   Velocity 0
+   VelocityRND 0
+   VelAffect 0
+   WindInfluence 0
+   GravityMultiply 0
+   Lifetime 60
+   LifetimeRND 0
+   Color {
+    0 0.1529 0.3255 0.502
+    1 0.1529 0.3255 0.502
+   }
+   Alpha {
+    0 0.45
+   }
+   Emissivity {
+    0 1
+   }
+   EmittingTime 60
+   Repeat 1
+   EnableLight 0
+  }
+  EmitterDef Glow_c7 {
+   ShapeType Point
+   MaxNum 1
+   BirthRate 1000
+   LocalTransform 1
+   Material "{C67F000000000004}Particles/Mortars/Materials/TW_MortarShellGlow.emat"
+   SizeMultiplier 0.6
+   SizeRND 0
+   BillboardingType Full
+   Velocity 0
+   VelocityRND 0
+   VelAffect 0
+   WindInfluence 0
+   GravityMultiply 0
+   Lifetime 60
+   LifetimeRND 0
+   Color {
+    0 0.1529 0.2824 0.502
+    1 0.1529 0.2824 0.502
    }
    Alpha {
     0 0.45

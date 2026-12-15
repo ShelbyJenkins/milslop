@@ -80,8 +80,9 @@ $arguments = ' -noSound -noPause -msValidateMatchOwnership -msValidateArenaIsola
 $started = New-Object System.Collections.Generic.List[object]
 $serverLog = Join-Path $SessionDirectory 'server/logs/console.log'
 $clientLog = Join-Path $SessionDirectory 'client/logs/console.log'
+. (Join-Path $PSScriptRoot '../../../MilSlopCore/tools/MS-TestEngine.ps1')
 try {
-    $server = Start-Process -FilePath $serverExe -ArgumentList ($manifest.serverArguments + $arguments) -WorkingDirectory (Split-Path -Parent $serverExe) -WindowStyle Hidden -PassThru
+    $server = Start-MSTestEngine $serverExe (Join-Path $SessionDirectory 'server') ($manifest.serverArguments + $arguments) Hidden
     $started.Add([pscustomobject]@{ Id=$server.Id; Name=$server.ProcessName; Start=$server.StartTime })
     $deadline = (Get-Date).AddSeconds($DurationSeconds)
     $client = $null
@@ -94,7 +95,7 @@ try {
         $log = Get-Content -LiteralPath $serverLog -Raw -Encoding UTF8
         if ($log -match 'MS_ISOLATION event=failed|MS_HOST event=configuration_failed') { throw "Server regression; see $serverLog" }
         if (-not $client -and $log -match 'MS_HOST event=started') {
-            $client = Start-Process -FilePath $clientExe -ArgumentList ($manifest.clientArguments + $arguments) -WorkingDirectory (Split-Path -Parent $clientExe) -WindowStyle $style -PassThru
+            $client = Start-MSTestEngine $clientExe (Join-Path $SessionDirectory 'client') ($manifest.clientArguments + $arguments) $style
             $started.Add([pscustomobject]@{ Id=$client.Id; Name=$client.ProcessName; Start=$client.StartTime })
         }
         if ($client -and $client.HasExited) { throw "Client exited; see $clientLog" }
@@ -119,5 +120,6 @@ try {
         $process = Get-Process -Id $entry.Id -ErrorAction SilentlyContinue
         if ($process -and $process.ProcessName -eq $entry.Name -and $process.StartTime -eq $entry.Start) { Stop-Process -Id $entry.Id }
     }
+    Remove-MSTestEngines
 }
 & (Join-Path $PSScriptRoot 'Read-MSArenaIsolationValidation.ps1') -SessionDirectory $SessionDirectory

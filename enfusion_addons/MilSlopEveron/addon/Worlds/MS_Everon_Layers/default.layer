@@ -11,14 +11,21 @@ MS_ScenarioWorldRootEntity MilSlop {
  m_iMaximumPlayers 30
  m_iWarmupSeconds 90
  m_aServerJoinImages {
-  "{0CB3A614092E324D}UI/Textures/LoadingScreens/MS_MatchEntry_UI.edds"
+  "{0CB3A614092E324D}UI/Textures/LoadingScreens/MS_Airfield_UI.edds"
+  "{829480DCD561735E}UI/Textures/LoadingScreens/MS_UnexplainedMysteries_UI.edds"
+  "{77FA55DBCFD0031E}UI/Textures/LoadingScreens/MS_AIBreakthrough_UI.edds"
+  "{1E0903DF656CCD85}UI/Textures/LoadingScreens/MS_MilitaryCrisisOnAvalon_UI.edds"
+  "{602FA5E6F220FA70}UI/Textures/LoadingScreens/MS_BubblesInTheArctic_UI.edds"
  }
  m_aPostMatchImages {
-  "{F0FB36778B4E4B3E}UI/Textures/LoadingScreens/MS_EveronHerald_UI.edds"
   "{E6BC43A4445FCB43}UI/Textures/LoadingScreens/MS_HikeThePeaks_UI.edds"
   "{09D2146B913C8100}UI/Textures/LoadingScreens/MS_IleAuxPins_UI.edds"
   "{5893E87E2DC77533}UI/Textures/LoadingScreens/MS_IsleDArgent_UI.edds"
   "{039D4FDDC278C439}UI/Textures/LoadingScreens/MS_SaintPierre_UI.edds"
+  "{829480DCD561735E}UI/Textures/LoadingScreens/MS_UnexplainedMysteries_UI.edds"
+  "{77FA55DBCFD0031E}UI/Textures/LoadingScreens/MS_AIBreakthrough_UI.edds"
+  "{1E0903DF656CCD85}UI/Textures/LoadingScreens/MS_MilitaryCrisisOnAvalon_UI.edds"
+  "{602FA5E6F220FA70}UI/Textures/LoadingScreens/MS_BubblesInTheArctic_UI.edds"
  }
  m_fCorpseLifetimeSeconds 60
  m_fLooseItemLifetimeSeconds 111

@@ -1,7 +1,7 @@
 EffectDef {
  Version 2
  Emitters {
-  EmitterDef Glow {
+  EmitterDef Glow_c0 {
    ShapeType Point
    MaxNum 1
    BirthRate 1000
@@ -20,6 +20,216 @@ EffectDef {
    Color {
     0 1 0 0.4
     1 1 0 0.4
+   }
+   Alpha {
+    0 0.45
+   }
+   Emissivity {
+    0 1
+   }
+   EmittingTime 60
+   Repeat 1
+   EnableLight 0
+  }
+  EmitterDef Glow_c1 {
+   ShapeType Point
+   MaxNum 1
+   BirthRate 1000
+   LocalTransform 1
+   Material "{C67F000000000004}Particles/Mortars/Materials/TW_MortarShellGlow.emat"
+   SizeMultiplier 0.6
+   SizeRND 0
+   BillboardingType Full
+   Velocity 0
+   VelocityRND 0
+   VelAffect 0
+   WindInfluence 0
+   GravityMultiply 0
+   Lifetime 60
+   LifetimeRND 0
+   Color {
+    0 1 0 0.3647
+    1 1 0 0.3647
+   }
+   Alpha {
+    0 0.45
+   }
+   Emissivity {
+    0 1
+   }
+   EmittingTime 60
+   Repeat 1
+   EnableLight 0
+  }
+  EmitterDef Glow_c2 {
+   ShapeType Point
+   MaxNum 1
+   BirthRate 1000
+   LocalTransform 1
+   Material "{C67F000000000004}Particles/Mortars/Materials/TW_MortarShellGlow.emat"
+   SizeMultiplier 0.6
+   SizeRND 0
+   BillboardingType Full
+   Velocity 0
+   VelocityRND 0
+   VelAffect 0
+   WindInfluence 0
+   GravityMultiply 0
+   Lifetime 60
+   LifetimeRND 0
+   Color {
+    0 1 0 0.3333
+    1 1 0 0.3333
+   }
+   Alpha {
+    0 0.45
+   }
+   Emissivity {
+    0 1
+   }
+   EmittingTime 60
+   Repeat 1
+   EnableLight 0
+  }
+  EmitterDef Glow_c3 {
+   ShapeType Point
+   MaxNum 1
+   BirthRate 1000
+   LocalTransform 1
+   Material "{C67F000000000004}Particles/Mortars/Materials/TW_MortarShellGlow.emat"
+   SizeMultiplier 0.6
+   SizeRND 0
+   BillboardingType Full
+   Velocity 0
+   VelocityRND 0
+   VelAffect 0
+   WindInfluence 0
+   GravityMultiply 0
+   Lifetime 60
+   LifetimeRND 0
+   Color {
+    0 1 0 0.298
+    1 1 0 0.298
+   }
+   Alpha {
+    0 0.45
+   }
+   Emissivity {
+    0 1
+   }
+   EmittingTime 60
+   Repeat 1
+   EnableLight 0
+  }
+  EmitterDef Glow_c4 {
+   ShapeType Point
+   MaxNum 1
+   BirthRate 1000
+   LocalTransform 1
+   Material "{C67F000000000004}Particles/Mortars/Materials/TW_MortarShellGlow.emat"
+   SizeMultiplier 0.6
+   SizeRND 0
+   BillboardingType Full
+   Velocity 0
+   VelocityRND 0
+   VelAffect 0
+   WindInfluence 0
+   GravityMultiply 0
+   Lifetime 60
+   LifetimeRND 0
+   Color {
+    0 1 0 0.2667
+    1 1 0 0.2667
+   }
+   Alpha {
+    0 0.45
+   }
+   Emissivity {
+    0 1
+   }
+   EmittingTime 60
+   Repeat 1
+   EnableLight 0
+  }
+  EmitterDef Glow_c5 {
+   ShapeType Point
+   MaxNum 1
+   BirthRate 1000
+   LocalTransform 1
+   Material "{C67F000000000004}Particles/Mortars/Materials/TW_MortarShellGlow.emat"
+   SizeMultiplier 0.6
+   SizeRND 0
+   BillboardingType Full
+   Velocity 0
+   VelocityRND 0
+   VelAffect 0
+   WindInfluence 0
+   GravityMultiply 0
+   Lifetime 60
+   LifetimeRND 0
+   Color {
+    0 1 0 0.2314
+    1 1 0 0.2314
+   }
+   Alpha {
+    0 0.45
+   }
+   Emissivity {
+    0 1
+   }
+   EmittingTime 60
+   Repeat 1
+   EnableLight 0
+  }
+  EmitterDef Glow_c6 {
+   ShapeType Point
+   MaxNum 1
+   BirthRate 1000
+   LocalTransform 1
+   Material "{C67F000000000004}Particles/Mortars/Materials/TW_MortarShellGlow.emat"
+   SizeMultiplier 0.6
+   SizeRND 0
+   BillboardingType Full
+   Velocity 0
+   VelocityRND 0
+   VelAffect 0
+   WindInfluence 0
+   GravityMultiply 0
+   Lifetime 60
+   LifetimeRND 0
+   Color {
+    0 1 0 0.2
+    1 1 0 0.2
+   }
+   Alpha {
+    0 0.45
+   }
+   Emissivity {
+    0 1
+   }
+   EmittingTime 60
+   Repeat 1
+   EnableLight 0
+  }
+  EmitterDef Glow_c7 {
+   ShapeType Point
+   MaxNum 1
+   BirthRate 1000
+   LocalTransform 1
+   Material "{C67F000000000004}Particles/Mortars/Materials/TW_MortarShellGlow.emat"
+   SizeMultiplier 0.6
+   SizeRND 0
+   BillboardingType Full
+   Velocity 0
+   VelocityRND 0
+   VelAffect 0
+   WindInfluence 0
+   GravityMultiply 0
+   Lifetime 60
+   LifetimeRND 0
+   Color {
+    0 1 0 0.1647
+    1 1 0 0.1647
    }
    Alpha {
     0 0.45

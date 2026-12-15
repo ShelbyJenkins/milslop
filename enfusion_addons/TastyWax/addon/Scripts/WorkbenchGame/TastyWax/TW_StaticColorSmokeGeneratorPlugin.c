@@ -1,5 +1,6 @@
 // Bake fixed-color effects from TW_StaticColorSmokeManifest configs.
-// Palette manifests expand one source template into all catalog colors.
+// Palette manifests expand one source template into all catalog colors,
+// several colors to an effect file.
 
 [WorkbenchPluginAttribute(
 	name: "Generate Static Color Smokes",
@@ -240,9 +241,11 @@ class TW_StaticColorSmokeGeneratorPlugin : ResourceManagerPlugin
 
 		ref array<string> registerPaths = {};
 		ref array<string> rebuildPaths = {};
+		int outputCount;
 		int unchangedCount;
-		for (int index = 0; index < requestCount; index++)
+		for (int index = 0; index < requestCount; index += manifest.GetColorsPerOutput())
 		{
+			outputCount++;
 			string requestError;
 			bool unchanged;
 			if (!GenerateRequest(resourceManager, manifest, index,
@@ -275,7 +278,7 @@ class TW_StaticColorSmokeGeneratorPlugin : ResourceManagerPlugin
 			m_bRestartRequired = true;
 
 		string changedToken = "true";
-		if (unchangedCount == requestCount)
+		if (unchangedCount == outputCount)
 			changedToken = "false";
 		details = "changed=" + changedToken + " manifest=" + manifestResource
 			+ " requests=" + requestCount.ToString()
@@ -302,95 +305,42 @@ class TW_StaticColorSmokeGeneratorPlugin : ResourceManagerPlugin
 		}
 		string requestToken = " request=" + request.GetOutputName();
 
-		ResourceName source = request.GetSourceEffect();
-		Resource sourceResource = BaseContainerTools.LoadContainer(source);
-		BaseContainer effect;
-		if (sourceResource && sourceResource.IsValid()
-			&& sourceResource.GetResource())
-			effect = sourceResource.GetResource().ToBaseContainer();
+		// Each color's copy of the source stays loaded until the output saves.
+		ref array<ref Resource> colorSources = {};
+		BaseContainer effect = BuildColor(request, colorSources, error);
 		if (!effect)
-		{
-			error = "reason=source_load" + requestToken;
 			return false;
-		}
-		float red = request.GetRed() / 255.0;
-		float green = request.GetGreen() / 255.0;
-		float blue = request.GetBlue() / 255.0;
-		BaseContainer target = effect;
-		if (request.GetOutputExtension() == "emat")
+		if (manifest.GetColorsPerOutput() > 1)
 		{
-			// Material colors are linear; the requested RGB is sRGB.
-			Color linear = new Color(red, green, blue, 0);
-			linear.SRGBToLinear();
-			if (!effect.Set("Color", linear) || !effect.Set("Emissive", linear))
+			// A loaded list refuses inserts; this handle to it accepts them.
+			BaseContainerList effectEmitters = effect.SetObjectArray("Emitters");
+			int colorEnd = Math.Min(index + manifest.GetColorsPerOutput(), manifest.GetRequestCount());
+			for (int color = index; color < colorEnd; color++)
 			{
-				error = "reason=color_write" + requestToken;
-				return false;
-			}
-		}
-		else
-		{
-			BaseContainerList emitters = effect.GetObjectArray("Emitters");
-			int emitterCount;
-			if (emitters)
-				emitterCount = emitters.Count();
-			bool tintAll = request.GetColorEmitter() == "*";
-			if (tintAll && request.GetSettingCount() > 0)
-			{
-				error = "reason=all_emitters_with_setting_overrides" + requestToken;
-				return false;
-			}
-			if (!tintAll)
-				target = FindEmitter(emitters, request.GetColorEmitter());
-			if (emitterCount == 0 || !target)
-			{
-				error = "reason=source_emitters emitters=" + emitterCount.ToString()
-					+ requestToken;
-				return false;
-			}
-
-			// The baked color is a flat lifecycle curve at the requested RGB.
-			ref array<float> colorCurve = {0.0, red, green, blue, 1.0, red, green, blue};
-			int tintCount = 1;
-			if (tintAll)
-				tintCount = emitterCount;
-			for (int i = 0; i < tintCount; i++)
-			{
-				BaseContainer emitter = target;
-				if (tintAll)
-					emitter = emitters.Get(i);
-				if (!emitter.Set("Color", colorCurve))
+				BaseContainerList emitters = effectEmitters;
+				if (color > index)
 				{
-					error = "reason=color_write" + requestToken;
-					return false;
+					BaseContainer colorEffect = BuildColor(manifest.GetRequest(color), colorSources, error);
+					if (!colorEffect)
+						return false;
+					emitters = colorEffect.GetObjectArray("Emitters");
 				}
-			}
-			if (!request.GetLightEmitter().IsEmpty())
-			{
-				BaseContainer light = FindEmitter(emitters, request.GetLightEmitter());
-				ref array<float> lightColor = {0.0, red, green, blue};
-				if (!light || !light.Set("LightColorMast", lightColor))
+				int emitterCount = emitters.Count();
+				for (int emitterIndex = 0; emitterIndex < emitterCount; emitterIndex++)
 				{
-					error = "reason=light_color_write" + requestToken;
-					return false;
+					BaseContainer emitter = emitters.Get(emitterIndex);
+					emitter.SetName(emitter.GetName()
+						+ TW_ChromaticSmokeGeneratedResources.EMITTER_COLOR_SUFFIX + (color - index).ToString());
+					if (color > index && !effectEmitters.Insert(emitter))
+					{
+						error = "reason=emitter_write color=" + color.ToString() + requestToken;
+						return false;
+					}
 				}
 			}
 		}
 
-		for (int settingIndex = 0; settingIndex < request.GetSettingCount(); settingIndex++)
-		{
-			TW_StaticColorSmokeSetting setting = request.GetSetting(settingIndex);
-			if (!setting || !setting.Apply(target))
-			{
-				string propertyName = "null";
-				if (setting)
-					propertyName = setting.GetProperty();
-				error = "reason=setting_write property=" + propertyName
-					+ requestToken;
-				return false;
-			}
-		}
-
+		ResourceName source = request.GetSourceEffect();
 		ResourceName outputResource = manifest.GetOutputResource(index);
 		string outputRelative;
 		if (!TW_SmokeGenerationIO.GetResourcePath(outputResource, outputRelative))
@@ -420,6 +370,104 @@ class TW_StaticColorSmokeGeneratorPlugin : ResourceManagerPlugin
 		}
 		return true;
 	}
+
+	// A copy of the request's source with its color, light and settings baked.
+	protected BaseContainer BuildColor(notnull TW_StaticColorSmokeRequest request,
+		notnull array<ref Resource> colorSources, out string error)
+	{
+		string requestToken = " request=" + request.GetOutputName();
+		Resource sourceResource = BaseContainerTools.LoadContainer(request.GetSourceEffect());
+		BaseContainer effect;
+		if (sourceResource && sourceResource.IsValid()
+			&& sourceResource.GetResource())
+			effect = sourceResource.GetResource().ToBaseContainer();
+		if (!effect)
+		{
+			error = "reason=source_load" + requestToken;
+			return null;
+		}
+		colorSources.Insert(sourceResource);
+		float red = request.GetRed() / 255.0;
+		float green = request.GetGreen() / 255.0;
+		float blue = request.GetBlue() / 255.0;
+		BaseContainer target = effect;
+		if (request.GetOutputExtension() == "emat")
+		{
+			// Material colors are linear; the requested RGB is sRGB.
+			Color linear = new Color(red, green, blue, 0);
+			linear.SRGBToLinear();
+			if (!effect.Set("Color", linear) || !effect.Set("Emissive", linear))
+			{
+				error = "reason=color_write" + requestToken;
+				return null;
+			}
+		}
+		else
+		{
+			BaseContainerList emitters = effect.GetObjectArray("Emitters");
+			int emitterCount;
+			if (emitters)
+				emitterCount = emitters.Count();
+			bool tintAll = request.GetColorEmitter() == "*";
+			if (tintAll && request.GetSettingCount() > 0)
+			{
+				error = "reason=all_emitters_with_setting_overrides" + requestToken;
+				return null;
+			}
+			if (!tintAll)
+				target = FindEmitter(emitters, request.GetColorEmitter());
+			if (emitterCount == 0 || !target)
+			{
+				error = "reason=source_emitters emitters=" + emitterCount.ToString()
+					+ requestToken;
+				return null;
+			}
+
+			// The baked color is a flat lifecycle curve at the requested RGB.
+			ref array<float> colorCurve = {0.0, red, green, blue, 1.0, red, green, blue};
+			int tintCount = 1;
+			if (tintAll)
+				tintCount = emitterCount;
+			for (int i = 0; i < tintCount; i++)
+			{
+				BaseContainer emitter = target;
+				if (tintAll)
+					emitter = emitters.Get(i);
+				if (!emitter.Set("Color", colorCurve))
+				{
+					error = "reason=color_write" + requestToken;
+					return null;
+				}
+			}
+			if (!request.GetLightEmitter().IsEmpty())
+			{
+				BaseContainer light = FindEmitter(emitters, request.GetLightEmitter());
+				ref array<float> lightColor = {0.0, red, green, blue};
+				if (!light || !light.Set("LightColorMast", lightColor))
+				{
+					error = "reason=light_color_write" + requestToken;
+					return null;
+				}
+			}
+		}
+
+		for (int settingIndex = 0; settingIndex < request.GetSettingCount(); settingIndex++)
+		{
+			TW_StaticColorSmokeSetting setting = request.GetSetting(settingIndex);
+			if (!setting || !setting.Apply(target))
+			{
+				string propertyName = "null";
+				if (setting)
+					propertyName = setting.GetProperty();
+				error = "reason=setting_write property=" + propertyName
+					+ requestToken;
+				return null;
+			}
+		}
+
+		return effect;
+	}
+
 
 	protected BaseContainer FindEmitter(BaseContainerList emitters, string name)
 	{

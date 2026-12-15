@@ -1,7 +1,7 @@
 EffectDef {
  Version 2
  Emitters {
-  EmitterDef Smoke_instant {
+  EmitterDef Smoke_instant_c0 {
    ShapeType Ellipse
    ShapeSize 10 1 10
    MaxNum 20
@@ -39,6 +39,8 @@ EffectDef {
     0.012 1
     0.534 0.742
    }
+   EmittingTime 0
+   Repeat 0
    ColorMast {
     0 1 1 1
     0.431 1 1 1

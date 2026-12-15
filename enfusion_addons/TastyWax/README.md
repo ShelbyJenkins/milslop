@@ -25,12 +25,6 @@ FOR SCENARIO MAKERS (WORKBENCH)
 - A colored smoke emitter prefab with a script API for color, birth rate, lifetime, size and wind. Assign its smoke layers first; the M18 smoke layers already come in all 713 colors.
 
 FOR MODDERS
-Tasty Wax can be used as a dependency. Workbench plugins generate color palettes for your own smoke particle effects, and a script-side identity color generator hands out visually distinct colors. The mod includes test worlds for smoke, flares, mortar patterns and identity colors.
-
-REQUIREMENTS
-Arma Reforger only. No other mods are needed.
+The Workbench plugin generates each smoke effect in every palette color, eight colors to a particle file. The default palette has 713 colors. A separate script API assigns distinct colors to players.
 
 The source repository is private.
-
-LICENSE
-Community Code License

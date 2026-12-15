@@ -287,20 +287,22 @@ function Invoke-ScenarioRun([string]$scenarioId, [int]$repeat, $tree) {
     $roots = @(Get-RepositoryAddonSearchRoots $repository) + @(
         (Join-Path (Split-Path -Parent $Executable) 'addons'), (Join-Path (Get-EnfusionDocumentsDirectory) 'My Games\ArmaReforger\addons'))
     $arguments = '-gproj "' + $repository + '\milslop\enfusion_addons\MilSlopEveron\TestContent\MilSlopTestContent.gproj" -addonsDir "' + ($roots -join ',') + '" -profile "' + $runDirectory +
-        '" -noBackend -noThrow -disableCrashReport -maxFPS 240 -msWallBenchmark -msWallBenchmarkArena ' + $arena + ' -msWallBenchmarkScenario ' + $scenarioId +
+        '" -noBackend -noThrow -disableCrashReporter -maxFPS 240 -msWallBenchmark -msWallBenchmarkArena ' + $arena + ' -msWallBenchmarkScenario ' + $scenarioId +
         ' -alSpawnBenchmark -alSpawnBenchmarkLocalIdentity -world "' + $world + '" -cfg "' + $runDirectory + '\graphics.conf" -forceUpdate -noFocus'
 
     $background = New-Object 'System.Collections.Generic.HashSet[string]'
     foreach ($entry in (Get-ReforgerProcesses 0)) { $null = $background.Add($entry) }
-    $process = Start-Process -FilePath $Executable -ArgumentList $arguments -WindowStyle Normal -PassThru
-    Write-Host ('RV_EVERON_BENCH_RUN scenario={0} repeat={1}/{2} event=launched pid={3} profile={4}' -f $scenarioId, $repeat, $Repeats, $process.Id, $runDirectory)
+    . (Join-Path $PSScriptRoot '../../../MilSlopCore/tools/MS-TestEngine.ps1')
+    $process = $null
     $reader = @{ Root = $runDirectory; Path = $null; Offset = [long]0; Decoder = $utf8.GetDecoder(); Pending = '' }
     $lines = New-Object 'System.Collections.Generic.List[string]'
     $marker = $null
     $markerLine = ''
     $reason = 'timeout'
-    $deadline = (Get-Date).AddMinutes($runDeadlineMinutes)
     try {
+        $process = Start-MSTestEngine $Executable $runDirectory $arguments Normal
+        Write-Host ('RV_EVERON_BENCH_RUN scenario={0} repeat={1}/{2} event=launched pid={3} profile={4}' -f $scenarioId, $repeat, $Repeats, $process.Id, $runDirectory)
+        $deadline = (Get-Date).AddMinutes($runDeadlineMinutes)
         while ($true) {
             Start-Sleep -Seconds 2
             $process.Refresh()
@@ -319,12 +321,12 @@ function Invoke-ScenarioRun([string]$scenarioId, [int]$repeat, $tree) {
         # The last sample's screenshot is written asynchronously after the result.
         if ($marker -eq 'pass') { Start-Sleep -Seconds 2 }
     } finally {
-        $process.Refresh()
-        if (-not $process.HasExited) {
-            Stop-Process -Id $process.Id -Force -Confirm:$false
+        if ($process) {
+            Stop-OwnedProcess $process $runDirectory
             $null = $process.WaitForExit(15000)
+            $process.Dispose()
         }
-        $process.Dispose()
+        Remove-MSTestEngines
     }
 
     $parsed = ConvertFrom-BenchmarkLines $lines

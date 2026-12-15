@@ -1,7 +1,7 @@
 EffectDef {
  Version 2
  Emitters {
-  EmitterDef Light {
+  EmitterDef Light_c0 {
    ShapeType Sphere
    ShapeSize 1 1 1
    MaxNum 1
@@ -53,7 +53,7 @@ EffectDef {
    }
    LightIntensityResponse 10
   }
-  EmitterDef Explosion_Flame {
+  EmitterDef Explosion_Flame_c0 {
    ShapeType Ellipse
    ShapeSize 2 1 2
    ConeAngle 360 10 50
@@ -105,7 +105,7 @@ EffectDef {
     1 0.803
    }
   }
-  EmitterDef trigger_Mortar {
+  EmitterDef trigger_Mortar_c0 {
    ConeAngle 360 0 1
    MaxNum 1
    BirthRate 100

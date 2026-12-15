@@ -29,6 +29,8 @@ class RV_ZonePolylineEntityClass : PolylineShapeEntityClass
 // Settings and identity belong to this entity for both closed and straight zones.
 class RV_ZonePolylineEntity : PolylineShapeEntity
 {
+	// A consuming world may ship its static curtain paths with its arena data.
+	string GetCurtainGeometry() { return ""; }
 	bool IsStraightWall() { return false; }
 	// An open line whose walls stand Half Width either side of it.
 	bool IsPath() { return false; }

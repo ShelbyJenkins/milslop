@@ -2,7 +2,7 @@ MS_ArenaEntityClosed Pils {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{3C56A9168B3BFAC8}Prefabs/Generated/MilSlopEveron/Arenas/Pils/Pils_Content.DE349F437A4CD743.et"
+   m_rSnapshot "{7D162111FB779ED5}Prefabs/Generated/MilSlopEveron/Arenas/Pils/Pils_Content.B3BFDD334F895533.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Pils"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -427,6 +427,7 @@ MS_ArenaEntityClosed Pils {
   $grp AL_MatchupEntity : "{23D37EDD49E3259C}Prefabs/Authoring/AL_Matchup_TimedTeamDeathmatch.et" {
    {
     m_sMatchupId "pils-ttdm"
+    m_rLoadingScreenImage "{E2AB5E5F2D4CA044}UI/Textures/LoadingScreens/MS_Pils_UI.edds"
     m_sLoadingScreenLocation "Pils"
     m_eActivation ENABLED
     m_iWarmupAreaId 1
@@ -710,6 +711,7 @@ MS_ArenaEntityClosed Pils {
    Pils_Dock_KOTH {
     scale 1.667
     m_sMatchupId "pils-dock-koth"
+    m_rLoadingScreenImage "{E2AB5E5F2D4CA044}UI/Textures/LoadingScreens/MS_Pils_UI.edds"
     m_sLoadingScreenLocation "Pils - King of the Ruin"
     m_eActivation ENABLED
     m_iWarmupAreaId 1
@@ -799,6 +801,7 @@ MS_ArenaEntityClosed Pils {
        m_iWarmupAreaTeamGeoId 1
        m_fPlayerRatio 0.5
        m_eSpawnMode AUTHORED_ZONES
+       m_bHoldBotsAtSpawn 1
        {
         $grp MS_TeamSpawnZoneEntity : "{B07A58CFEF9B77FA}Prefabs/Authoring/MS_TeamSpawnZone.et" {
          Pils_KOTH_US_VehicleDeck {

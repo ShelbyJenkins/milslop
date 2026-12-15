@@ -1,0 +1,148 @@
+// Only injected for the dedicated Sirocco downhill run. Use the normal driver's
+// input path so the owning client predicts the car and receives native corrections.
+modded class FuelConsumptionSystem
+{
+	protected Vehicle m_Car;
+	protected int m_iNextBoard;
+	protected int m_iSeated;
+	protected int m_iSteps;
+	protected int m_iSteadyFrames;
+	protected int m_iSamples;
+	protected int m_iPauses;
+	protected vector m_vIntegrated;
+	protected vector m_vPrevious;
+	protected bool m_bDone;
+
+	override static void InitInfo(WorldSystemInfo outInfo)
+	{
+		super.InitInfo(outInfo);
+		outInfo.AddPoint(WorldSystemPoint.FrameStartBegin);
+		outInfo.AddPoint(WorldSystemPoint.PostSimulatePhysics);
+		outInfo.AddPoint(WorldSystemPoint.PostFrame);
+	}
+
+	override protected void OnUpdatePoint(WorldUpdatePointArgs args)
+	{
+		switch (args.GetPoint())
+		{
+			case WorldSystemPoint.FrameStartBegin:
+				if (!m_bDone) Drive();
+				break;
+			case WorldSystemPoint.PostSimulatePhysics:
+				if (!m_bDone && m_iSeated)
+				{
+					vector pose[4];
+					m_Car.GetPhysics().GetWorldTransform(pose);
+					m_vIntegrated = pose[3];
+					m_iSteps++;
+				}
+				break;
+			case WorldSystemPoint.PostFrame:
+				if (!m_bDone && m_iSeated) Sample();
+				m_iSteps = 0;
+				break;
+			default:
+				super.OnUpdatePoint(args);
+		}
+	}
+
+	protected void Drive()
+	{
+		if (!m_Car)
+		{
+			PlayerManager players = GetGame().GetPlayerManager();
+			array<int> ids = {};
+			players.GetPlayers(ids);
+			if (ids.Count() != 1) return;
+			ChimeraCharacter driver = ChimeraCharacter.Cast(players.GetPlayerControlledEntity(ids[0]));
+			if (!driver) return;
+			SCR_CompartmentAccessComponent access = SCR_CompartmentAccessComponent.Cast(driver.GetCompartmentAccessComponent());
+			BaseCompartmentSlot seat = access.GetCompartment();
+			if (!seat)
+			{
+				if (Replication.IsServer() && System.GetTickCount() >= m_iNextBoard)
+				{
+					access.MoveInVehicle(GetWorld().FindEntityByName("Sirocco"), ECompartmentType.PILOT);
+					m_iNextBoard = System.GetTickCount() + 1000;
+				}
+				return;
+			}
+			m_Car = Vehicle.Cast(seat.GetOwner());
+		}
+		if (!m_Car || !m_Car.GetPilotCompartmentSlot().GetOccupant())
+		{
+			Finish(false);
+			return;
+		}
+
+		if (!m_iSeated)
+		{
+			m_iSeated = System.GetTickCount();
+			if (Replication.IsServer())
+			{
+				CarControllerComponent controller = CarControllerComponent.Cast(m_Car.FindComponent(CarControllerComponent));
+				controller.SetPersistentHandBrake(false);
+				controller.ForceStartEngine();
+			}
+		}
+		if (System.GetTickCount(m_iSeated) > 15000)
+		{
+			Finish(false);
+			return;
+		}
+		if (!Replication.IsClient() || System.GetTickCount(m_iSeated) < 2500) return;
+
+		InputManager input = GetGame().GetInputManager();
+		input.ActivateContext("CarContext");
+		input.SetActionValue("CarThrust", 1);
+		input.SetActionValue("CarBrake", 0);
+		input.SetActionValue("CarHandBrake", 0);
+	}
+
+	protected void Sample()
+	{
+		vector position = m_Car.GetOrigin();
+		float distance = vector.Distance(position, m_vPrevious);
+		m_vPrevious = position;
+		float speed = m_Car.GetPhysics().GetVelocity().Length();
+		if (Replication.IsClient() && speed >= 10)
+		{
+			RplComponent replication = RplComponent.Cast(m_Car.FindComponent(RplComponent));
+			if (!replication.IsOwner())
+			{
+				Finish(false);
+				return;
+			}
+			float dt = GetWorld().GetTimeSlice();
+			// A missed tick can make the client catch up several frames later.
+			// Require 100 ms of consecutive single-step frames at the test's 60 FPS.
+			if (m_iSteps != 1 || dt < 0.014 || dt > 0.020)
+				m_iSteadyFrames = 0;
+			else
+			{
+				m_iSteadyFrames++;
+				bool steady = m_iSteadyFrames >= 6;
+				if (steady) m_iSamples++;
+				vector pose[4];
+				m_Car.GetPhysics().GetWorldTransform(pose);
+				float shift = vector.Distance(m_vIntegrated, pose[3]);
+				if (shift > 0.002 && distance < 0.2 * speed * dt)
+				{
+					if (steady) m_iPauses++;
+					PrintFormat("LBR_SYNC pause steady=%1 position=%2 speed=%3 travel=%4 shift=%5", steady, position, speed, distance, shift);
+				}
+			}
+		}
+		// Stop before the first obstacle. A stalled client must not pass on too few samples.
+		if (position[2] < 3620)
+			Finish(speed > 24 && (Replication.IsServer() || (m_iSamples >= 300 && !m_iPauses)));
+	}
+
+	protected void Finish(bool passed)
+	{
+		m_bDone = true;
+		string result = "FAIL";
+		if (passed) result = "PASS";
+		PrintFormat("LBR_SYNC result=%1 client=%2 samples=%3 pauses=%4 car=%5", result, Replication.IsClient(), m_iSamples, m_iPauses, m_Car);
+	}
+}

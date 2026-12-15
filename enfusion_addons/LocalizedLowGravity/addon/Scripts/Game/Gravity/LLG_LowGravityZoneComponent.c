@@ -4,6 +4,7 @@ class LLG_LowGravityZoneComponentClass : ScriptComponentClass {}
 class LLG_LowGravityZoneBody
 {
 	bool IsVehicle;
+	VehicleWheeledSimulation Wheels;
 	bool Measured;
 	bool Lifting;
 	bool ReleasePending;
@@ -41,6 +42,7 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 	protected float m_fHumRetry;
 	protected float m_fGravity;
 	protected int m_iFixedFrame;
+	protected int m_iCarStep;
 	protected float m_fSampleInterval;
 	protected bool m_bActive;
 
@@ -204,6 +206,8 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 			return;
 		LLG_LowGravityZoneBody body = new LLG_LowGravityZoneBody();
 		body.IsVehicle = vehicle;
+		if (vehicle && Replication.IsRunning() && subject.FindComponent(NwkCarMovementComponent))
+			body.Wheels = VehicleWheeledSimulation.Cast(subject.FindComponent(VehicleWheeledSimulation));
 		m_mBodies.Set(subject, body);
 	}
 
@@ -279,15 +283,35 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 
 	override void EOnFixedFrame(IEntity owner, float timeSlice)
 	{
+		StepBodies(timeSlice, false);
+	}
+
+	// The two peers' fixed frames can land on opposite vehicle physics steps.
+	static void StepCars(BaseWorld world, float dt)
+	{
+		foreach (LLG_LowGravityZoneComponent zone : s_aZones)
+		{
+			if (zone.GetOwner().GetWorld() == world)
+				zone.StepBodies(dt, true);
+		}
+	}
+
+	protected void StepBodies(float timeSlice, bool cars)
+	{
 		if (!m_bActive || timeSlice <= 0)
 			return;
-		m_iFixedFrame++;
+		if (cars)
+			m_iCarStep++;
+		else
+			m_iFixedFrame++;
 		m_fSampleInterval = timeSlice;
 		float step = Math.Min(timeSlice, 0.1);
 		for (int index = m_mBodies.Count() - 1; index >= 0; index--)
 		{
 			IEntity subject = m_mBodies.GetKey(index);
 			LLG_LowGravityZoneBody body = m_mBodies.GetElement(index);
+			if ((body.Wheels != null) != cars)
+				continue;
 			body.Lifting = false;
 			// Discovery removes bodies that left; this only skips what it has not yet.
 			if (!subject || subject.IsDeleted() || !subject.GetPhysics())
@@ -326,6 +350,12 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 			if (points.Count() > 1)
 				body.LiftPoints = points;
 			body.Measured = true;
+		}
+		if (body.Wheels && depth >= m_fBlendDistance && body.Wheels.IsValid() && !body.Wheels.HasAnyGroundContact())
+		{
+			Vehicle car = Vehicle.Cast(subject);
+			if (car)
+				car.LLG_TrackLift(body, physics, centre, m_iCarStep, dt);
 		}
 		float target = m_fLiftHeight;
 		if (body.IsVehicle)
@@ -409,9 +439,12 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 		if (depth < m_fBlendDistance)
 			return 0;
 		float interval;
-		if (body.LastHoverFrame == m_iFixedFrame - 1 && body.SampledRagdoll == ragdoll)
+		int frame = m_iFixedFrame;
+		if (body.Wheels)
+			frame = m_iCarStep;
+		if (body.LastHoverFrame == frame - 1 && body.SampledRagdoll == ragdoll)
 			interval = m_fSampleInterval;
-		body.LastHoverFrame = m_iFixedFrame;
+		body.LastHoverFrame = frame;
 		body.SampledRagdoll = ragdoll;
 		return interval;
 	}

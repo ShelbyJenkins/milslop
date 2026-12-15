@@ -2572,45 +2572,42 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 				}
 				else if (racer.m_Group) AdvanceNavigation(racer, racer.m_fConnectionDistance);
 			}
-			racer.m_iProgressLine = m_Track.AdvanceProgress(racer.m_iProgressLine, finishLine, racer.m_PreviousPosition, position);
 			float fraction, previousFraction;
-			float creditUntil = Math.Min(now, m_fDeadline);
-			vector creditEnd = position;
-			if (now > m_fDeadline)
-			{
-				creditEnd = racer.m_PreviousPosition;
-				if (sampledAt < m_fDeadline)
-					creditEnd = vector.Lerp(creditEnd, position, (m_fDeadline - sampledAt) / (now - sampledAt));
-			}
 			int previousLines = racer.m_iLinesCrossed;
 			int previousRecovery = racer.m_iRecoveryCheckpoint;
-			while (racer.m_iLinesCrossed <= finishLine
-				&& (!m_Track.HasFinishPoint() || racer.m_iLinesCrossed < finishLine)
-				&& m_Track.Crosses(racer.m_iLinesCrossed, racer.m_PreviousPosition, creditEnd, fraction)
-				&& fraction >= previousFraction)
+			int lastLine = finishLine;
+			if (racer.m_bStandIn || m_Track.HasFinishPoint()) lastLine--;
+			while (racer.m_iLinesCrossed <= lastLine
+				&& m_Track.Reached(racer.m_iLinesCrossed, racer.m_PreviousPosition, position, fraction, previousFraction))
 			{
+				float crossedAt = sampledAt + (now - sampledAt) * fraction;
+				if (crossedAt > m_fDeadline) break;
 				previousFraction = fraction;
 				int line = racer.m_iLinesCrossed;
-				float crossedAt = sampledAt + (creditUntil - sampledAt) * fraction;
 				racer.m_iLinesCrossed++;
 				if (line == finishLine - 1)
 				{
 					racer.m_fLastCheckpointAt = crossedAt;
 					if (!finishAvailable) racer.m_fTrackDistance = m_Track.GetLineDistance(line);
 				}
-				// A player who is away cannot win, so a stand-in's finish counts for nobody.
-				if (line == finishLine && !racer.m_bStandIn)
+				if (line == finishLine)
 				{
 					racer.m_fFinishedAt = crossedAt;
 					racer.m_FinishedParticipant = racer.m_Participant;
 				}
 			}
+			// A respawn can put the racer behind an earned checkpoint.
+			if (racer.m_iProgressLine == previousLines && now <= m_fDeadline)
+				racer.m_iProgressLine = Math.Min(racer.m_iLinesCrossed, finishLine);
+			else
+				racer.m_iProgressLine = m_Track.AdvanceProgress(racer.m_iProgressLine, finishLine, racer.m_PreviousPosition, position);
 			if (!m_Track.HasFinishPoint() || racer.m_iLinesCrossed != finishLine)
 				racer.m_fTrackDistance = m_Track.Project(position, racer.m_iProgressLine, racer.m_fTrackDistance);
 			else if (finishAvailable)
 			{
 				racer.m_fTrackDistance = m_Track.ProjectFinalLeg(position);
-				racer.m_iRecoveryCheckpoint = m_Track.AdvanceRecovery(racer.m_iRecoveryCheckpoint, racer.m_PreviousPosition, creditEnd);
+				if (now <= m_fDeadline)
+					racer.m_iRecoveryCheckpoint = m_Track.AdvanceRecovery(racer.m_iRecoveryCheckpoint, racer.m_PreviousPosition, position);
 			}
 			if (driving) racer.UpdateNativeRetries();
 			if (driving && racer.m_Ammo && (racer.m_iLinesCrossed > previousLines || racer.m_iRecoveryCheckpoint > previousRecovery))

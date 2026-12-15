@@ -240,13 +240,12 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 	float GetLoadingScreenFadeSeconds() { return m_fLoadingScreenFadeSeconds; }
 	float GetLoadingScreenMinimumSeconds() { return m_fLoadingScreenMinimumSeconds; }
 
-	ResourceName GetServerJoinImage() { return m_rServerJoinImage; }
-
-	ResourceName GetMatchStartImage(int sequence)
+	bool TryGetLoadingImage(bool matchArt, out ResourceName image)
 	{
-		if (m_iLoadingScreenSequence != sequence) return "";
-		if (!m_rMatchupLoadingScreenImage.IsEmpty()) return m_rMatchupLoadingScreenImage;
-		return m_rServerJoinImage;
+		if (!IsInitialized() || m_iLoadingScreenSequence != m_iSequence) return false;
+		image = m_rServerJoinImage;
+		if (matchArt && !m_rMatchupLoadingScreenImage.IsEmpty()) image = m_rMatchupLoadingScreenImage;
+		return true;
 	}
 
 	ResourceName GetPostMatchImage(int sequence)

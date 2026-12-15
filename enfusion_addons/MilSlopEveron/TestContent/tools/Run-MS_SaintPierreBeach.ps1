@@ -19,6 +19,7 @@ if (!$names.Count) { throw "No landings in $layer." }
 if (!$SessionDirectory) { $SessionDirectory = Join-Path ([IO.Path]::GetTempPath()) ('ms-saint-pierre-beach-' + [Guid]::NewGuid().ToString('N')) }
 $session = [IO.Path]::GetFullPath($SessionDirectory)
 $report = 'MS_BEACH landing=\d+ state=(\w+) since_placed_s=([\d.]+) physics_ms_step=([\d.]+) .*drift_m=([\d.]+)'
+. (Join-Path $PSScriptRoot '../../../MilSlopCore/tools/MS-TestEngine.ps1')
 $rows = for ($landing = 1; $landing -le $names.Count; $landing++) {
     $serverProfile = Join-Path $session "landing$landing"
     New-Item -ItemType Directory -Force -Path $serverProfile | Out-Null
@@ -29,7 +30,7 @@ $rows = for ($landing = 1; $landing -le $names.Count; $landing++) {
     $server = $null
     $samples = @()
     try {
-        $server = Start-Process -FilePath (Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe') -ArgumentList $arguments -WorkingDirectory $repository -WindowStyle Hidden -PassThru
+        $server = Start-MSTestEngine (Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe') $serverProfile $arguments Hidden
         # The unfocused server otherwise lands on the efficiency cores and its timings wander.
         try { $server.ProcessorAffinity = [IntPtr]0xFFF } catch { Write-Warning "Could not pin the server: $($_.Exception.Message)" }
         $deadline = (Get-Date).AddSeconds(240)
@@ -50,7 +51,10 @@ $rows = for ($landing = 1; $landing -le $names.Count; $landing++) {
             $held = @($samples | Where-Object State -eq 'held').Count
         } while ($held -lt 5 -and (!$samples.Count -or $samples[-1].Since -lt 75))
     }
-    finally { Stop-OwnedProcess $server $session }
+    finally {
+        Stop-OwnedProcess $server $session
+        Remove-MSTestEngines
+    }
     $previous = 0.0
     $spans = foreach ($sample in $samples) {
         [pscustomobject]@{ State = $sample.State; Seconds = $sample.Since - $previous; Cost = $sample.Cost }

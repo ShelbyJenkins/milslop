@@ -1,6 +1,9 @@
 GenericEntity : "{E4367156CB0D8ECE}Prefabs/Weapons/HeavyWeapons/NSV/HMG_NSV.et" {
  ID "CFBAA4B725411E45"
  components {
+  RigidBody "{5EB268B9C3816D1A}" {
+   ModelGeometry 0
+  }
   WeaponComponent "{CFBAA4B706BA66E8}" {
    components {
     MuzzleComponent "{50F64C4591CD7AA6}" {

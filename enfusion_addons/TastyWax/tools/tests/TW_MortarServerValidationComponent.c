@@ -59,12 +59,13 @@ class TW_MortarServerValidationComponent : TW_ServerValidationComponent
 				cloudCount++;
 		Check(effects.Count() == cloudCount && cloudCount == 2, "two_native_occluding_layers");
 		float maxDuration;
+		int selected = TW_ChromaticSmokeGeneratedResources.GetEmitterOffset(m_Emitter.GetSelectedResourceIndex(), 1);
 		foreach (ParticleEffectEntity effect : effects)
 		{
 			ref array<string> memberNames = {};
 			effect.GetParticles().GetEmitterNames(memberNames);
-			int originalIndex = names.Find(memberNames[0]);
-			Check(originalIndex >= 0, "native_layer_name=" + memberNames[0]);
+			int originalIndex = names.Find(TW_ChromaticSmokeGeneratedResources.GetMasterEmitterName(memberNames[selected]));
+			Check(originalIndex >= 0, "native_layer_name=" + memberNames[selected]);
 			if (originalIndex < 0)
 				continue;
 			float duration;
@@ -72,10 +73,10 @@ class TW_MortarServerValidationComponent : TW_ServerValidationComponent
 			float lifetime;
 			float lifetimeRandom;
 			bool repeat;
-			effect.GetParticles().GetParam(0, EmitterParam.EMITTING_TIME, duration);
-			effect.GetParticles().GetParam(0, EmitterParam.LIFETIME, lifetime);
-			effect.GetParticles().GetParam(0, EmitterParam.LIFETIME_RND, lifetimeRandom);
-			effect.GetParticles().GetParam(0, EmitterParam.REPEAT, repeat);
+			effect.GetParticles().GetParam(selected, EmitterParam.EMITTING_TIME, duration);
+			effect.GetParticles().GetParam(selected, EmitterParam.LIFETIME, lifetime);
+			effect.GetParticles().GetParam(selected, EmitterParam.LIFETIME_RND, lifetimeRandom);
+			effect.GetParticles().GetParam(selected, EmitterParam.REPEAT, repeat);
 			m_Original.GetParticles().GetParamOrig(originalIndex, EmitterParam.EMITTING_TIME, originalDuration);
 			Check(duration == originalDuration && !repeat, "native_finite_timing");
 			maxDuration = Math.Max(maxDuration, duration + lifetime + lifetimeRandom);

@@ -2,8 +2,6 @@
 //! ===========================
 //!
 //! The Mil Slop website: a client-side Dioxus app published to GitHub Pages.
-//! Home carries the live server browser, Systems lists the add-ons the servers
-//! run, and About covers joining, credits and links.
 //!
 //! Styling is Tailwind v4. `dx` compiles `tailwind.css` at the crate root into
 //! `assets/tailwind.css` on every build, and the theme tokens live there.
@@ -12,7 +10,7 @@
 //! it rather than added by the app, so the page is styled from its first paint
 //! and link previews can read it.
 
-mod about;
+mod arenas;
 mod home;
 mod layout;
 mod servers;
@@ -20,7 +18,7 @@ mod systems;
 
 use dioxus::prelude::*;
 
-use about::About;
+use arenas::Arenas;
 use home::Home;
 use layout::{NotFound, SiteLayout};
 use systems::Systems;
@@ -32,7 +30,15 @@ const STEAM_STORE_URL: &str = "https://store.steampowered.com/app/1874880/";
 /// Community links. A link left as `None` is hidden everywhere it would appear.
 const DISCORD_INVITE_URL: Option<&str> = None;
 const WORKSHOP_AUTHOR_URL: Option<&str> = None;
-const CONTACT_URL: Option<&str> = None;
+
+/// Footer social accounts as name and address. A `None` address shows the
+/// name without a link.
+const SOCIAL_LINKS: [(&str, Option<&str>); 4] = [
+    ("GitHub", None),
+    ("Instagram", None),
+    ("YouTube", None),
+    ("X", None),
+];
 
 // Linked from the page shell by dx, so the app never references it.
 const _: Asset = asset!(
@@ -51,8 +57,9 @@ enum Route {
         Home { section: String },
         #[route("/systems")]
         Systems {},
-        #[route("/about")]
-        About {},
+        #[redirect("/about", || Route::Arenas {})]
+        #[route("/arenas")]
+        Arenas {},
         #[route("/:..segments")]
         NotFound { segments: Vec<String> },
 }

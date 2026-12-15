@@ -17,8 +17,19 @@ class RV_PassThroughWallLayout
 	float PathTopDatumY;
 }
 
+class RV_ShadowCasterPlan
+{
+	float InnerOffset;
+	float OuterOffset;
+	ref array<vector> Inner = {};
+	ref array<vector> Outer = {};
+	ref array<int> Columns = {};
+	int Rows;
+}
+
 class RV_CurtainLayoutResult
 {
+	ref RV_ShadowCasterPlan Shadow;
 	ref array<vector> BoundarySegments = {};
 	ref array<vector> BoundaryLoop = {};
 	// The inner reference path; the inner wall sits on it.
@@ -73,8 +84,7 @@ class RV_CurtainTravelHeight
 	float CellSizeZ;
 }
 
-// A closed zone's runtime layout resolved at server start, and the settings it
-// was resolved for. The outline is the layout's own.
+// The settings and exact world outline that a retained or baked layout must match.
 class RV_KeptCurtainLayout
 {
 	float InnerPositionOffset;
@@ -83,6 +93,31 @@ class RV_KeptCurtainLayout
 	float OuterWallMinimum;
 	ref array<ref RV_PassThroughWall> Walls = {};
 	ref RV_CurtainLayoutResult Layout;
+
+	static RV_KeptCurtainLayout Request(notnull RV_ZoneConfigurationComponent configuration)
+	{
+		RV_KeptCurtainLayout kept = new RV_KeptCurtainLayout();
+		kept.InnerPositionOffset = configuration.GetInnerCurtainPositionOffset();
+		kept.OuterBounds = configuration.GetOuterBounds();
+		kept.Clearance = configuration.GetMinimumClearanceAboveHighestTerrain();
+		kept.OuterWallMinimum = configuration.GetOuterWallMinimum();
+		configuration.ResolvePassThroughWalls(kept.Walls);
+		return kept;
+	}
+
+	bool Matches(notnull RV_KeptCurtainLayout request, notnull array<vector> segments, bool pairLoops)
+	{
+		if (!Layout || (pairLoops && !Layout.HasPairedLoops) || InnerPositionOffset != request.InnerPositionOffset
+			|| OuterBounds != request.OuterBounds || Clearance != request.Clearance
+			|| OuterWallMinimum != request.OuterWallMinimum || Walls.Count() != request.Walls.Count()
+			|| Layout.BoundarySegments.Count() != segments.Count())
+			return false;
+		foreach (int wallIndex, RV_PassThroughWall wall : Walls)
+			if (!wall.Matches(request.Walls[wallIndex])) return false;
+		foreach (int pointIndex, vector point : segments)
+			if (point != Layout.BoundarySegments[pointIndex]) return false;
+		return true;
+	}
 }
 
 class RV_CurtainLayoutResolver
@@ -159,8 +194,7 @@ class RV_CurtainLayoutResolver
 	{
 		RV_EnvironmentProbeSettings probe = configuration.GetEnvironmentProbe();
 		bool needsProbes = configuration.GetEnvironmentEnabled() && probe && probe.m_bCurtainEnvironmentProbeEnabled;
-		bool needsRoof = configuration.GetCurtainEnabled() && configuration.GetRoofEnabled();
-		bool pairLoops = needsRoof || needsProbes;
+		bool pairLoops = NeedsPairing(configuration);
 		array<ref RV_PassThroughWall> walls = {};
 		configuration.ResolvePassThroughWalls(walls, true);
 		// Preserve the native world handle while the remaining arguments are evaluated.
@@ -204,16 +238,8 @@ class RV_CurtainLayoutResolver
 			failureReason = "environment_probe_generation";
 			return false;
 		}
-		RV_ShadowCasterSettings shadow = configuration.GetShadowCaster();
-		if (!configuration.GetEnvironmentEnabled() || !shadow || !shadow.m_bShadowCasterEnabled)
-			return true;
-		array<vector> shadowInnerLoop = {};
-		array<vector> shadowOuterLoop = {};
-		array<int> shadowSpanColumnCounts = {};
-		int shadowRowCount;
-		return RV_BoundaryCurtainComponent.PlanShadowCaster(shape, layout.BoundarySegments, shadow,
-			configuration.GetOuterBounds(), shadowInnerLoop, shadowOuterLoop, shadowSpanColumnCounts, shadowRowCount,
-			failureReason, layout.OuterWallMinimum);
+		RV_ShadowCasterPlan shadow;
+		return RV_BoundaryCurtainComponent.PlanShadowCaster(shape, layout, configuration, shadow, failureReason);
 	}
 
 	static bool ValidatePresentationLayout(RV_ZoneShape shape, notnull RV_ZoneConfigurationComponent configuration,
@@ -260,6 +286,68 @@ class RV_CurtainLayoutResolver
 		return true;
 	}
 
+	protected static bool NeedsPairing(notnull RV_ZoneConfigurationComponent configuration)
+	{
+		RV_EnvironmentProbeSettings probe = configuration.GetEnvironmentProbe();
+		return (configuration.GetCurtainEnabled() && configuration.GetRoofEnabled())
+			|| (configuration.GetEnvironmentEnabled() && probe && probe.m_bCurtainEnvironmentProbeEnabled);
+	}
+
+	// Increment the format key when the path or shadow planning algorithm changes.
+	protected static const string RV_GEOMETRY_KEY = "curtain1";
+
+#ifdef WORKBENCH
+	static bool BakeGeometry(notnull RV_ZoneConfigurationComponent configuration, out string data, out string failureReason)
+	{
+		RV_ZoneShape shape;
+		if (!RV_ZoneAuthoringCompiler.TryBuildZoneShape(configuration.GetZoneOwner(), shape, failureReason)
+			|| !shape.IsValid() || shape.HasOpenBoundary())
+			return false;
+		RV_KeptCurtainLayout kept = RV_KeptCurtainLayout.Request(configuration);
+		bool pairs = NeedsPairing(configuration);
+		RV_CurtainLayoutResult layout;
+		if (!BuildPaths(shape, kept.InnerPositionOffset, kept.Walls, kept.OuterBounds, kept.Clearance,
+			pairs, layout, failureReason, kept.OuterWallMinimum))
+			return false;
+		if (pairs && !layout.HasPairedLoops)
+		{
+			failureReason = "non_crossing_pairing_unavailable" + layout.PairingFailureLocation;
+			return false;
+		}
+		if (!RV_BoundaryCurtainComponent.PlanShadowCaster(shape, layout, configuration, layout.Shadow, failureReason))
+			return false;
+		kept.Layout = layout;
+		JsonSaveContext writer = new JsonSaveContext();
+		writer.SetMaxDecimalPlaces(12);
+		if (!writer.WriteValue(RV_GEOMETRY_KEY, kept)) return false;
+		data = writer.SaveToString();
+		return !data.IsEmpty();
+	}
+#endif
+
+	protected static RV_CurtainLayoutResult LoadGeometry(notnull RV_ZoneConfigurationComponent configuration,
+		notnull RV_ZoneShape shape, notnull RV_KeptCurtainLayout request, bool pairLoops)
+	{
+		RV_ZonePolylineEntity owner = RV_ZonePolylineEntity.Cast(configuration.GetZoneOwner());
+		if (!owner) return null;
+		string data = owner.GetCurtainGeometry();
+		if (data.IsEmpty()) return null;
+		JsonLoadContext reader = new JsonLoadContext();
+		RV_KeptCurtainLayout saved;
+		if (!reader.LoadFromString(data) || !reader.ReadValue(RV_GEOMETRY_KEY, saved) || !saved)
+			return null;
+		shape.BeginQuery();
+		array<vector> segments = {};
+		shape.GetStraightBoundarySegments(segments);
+		if (!saved.Matches(request, segments, pairLoops)) return null;
+		RV_CurtainLayoutResult layout = saved.Layout;
+		if (layout.OuterLoop.Count() < 3 || layout.InnerLoop.Count() < 3 || layout.PassThroughWalls.Count() != request.Walls.Count())
+			return null;
+		if (pairLoops && (layout.PairedInnerLoop.Count() < 3 || layout.PairedInnerLoop.Count() != layout.PairedOuterLoop.Count()))
+			return null;
+		return layout;
+	}
+
 	// Given the layout startup validation resolved, the result is kept for activation.
 	static bool Resolve(RV_ZoneShape shape, BaseWorld world, RV_ZoneConfigurationComponent configuration,
 		out RV_CurtainLayoutResult result, out string failureReason, RV_CurtainLayoutResult validated = null)
@@ -272,16 +360,8 @@ class RV_CurtainLayoutResolver
 			return false;
 		}
 
-		RV_KeptCurtainLayout kept = new RV_KeptCurtainLayout();
-		kept.InnerPositionOffset = configuration.GetInnerCurtainPositionOffset();
-		kept.OuterBounds = configuration.GetOuterBounds();
-		kept.Clearance = configuration.GetMinimumClearanceAboveHighestTerrain();
-		kept.OuterWallMinimum = configuration.GetOuterWallMinimum();
-		configuration.ResolvePassThroughWalls(kept.Walls);
-		// Only hosts that draw build the roof and probes at runtime.
-		RV_EnvironmentProbeSettings probe = configuration.GetEnvironmentProbe();
-		bool pairLoops = !System.IsConsoleApp() && ((configuration.GetCurtainEnabled() && configuration.GetRoofEnabled())
-			|| (configuration.GetEnvironmentEnabled() && probe && probe.m_bCurtainEnvironmentProbeEnabled));
+		RV_KeptCurtainLayout kept = RV_KeptCurtainLayout.Request(configuration);
+		bool pairLoops = !System.IsConsoleApp() && NeedsPairing(configuration);
 
 		result = FindKeptLayout(shape, world, kept, pairLoops);
 		if (result)
@@ -290,7 +370,13 @@ class RV_CurtainLayoutResolver
 		// inner wall, so only that wall makes the runtime layout differ.
 		if (validated && configuration.GetInnerCurtainEnabled())
 			result = validated;
-		else if (!ResolveWithSettings(shape, world, kept.InnerPositionOffset, kept.Walls, kept.OuterBounds, kept.Clearance,
+		else if (!validated && world && !System.IsConsoleApp() && shape && shape.IsValid() && !shape.HasOpenBoundary())
+		{
+			RV_CurtainLayoutResult baked = LoadGeometry(configuration, shape, kept, pairLoops);
+			if (baked)
+				return FitHeights(shape, world, kept.InnerPositionOffset, kept.OuterBounds, baked, result, failureReason);
+		}
+		if (!result && !ResolveWithSettings(shape, world, kept.InnerPositionOffset, kept.Walls, kept.OuterBounds, kept.Clearance,
 			pairLoops, result, failureReason, kept.OuterWallMinimum))
 			return false;
 		if (validated)
@@ -316,21 +402,7 @@ class RV_CurtainLayoutResolver
 		array<vector> segments = {};
 		shape.GetStraightBoundarySegments(segments);
 		foreach (RV_KeptCurtainLayout kept : s_aKeptLayouts)
-		{
-			RV_CurtainLayoutResult layout = kept.Layout;
-			if ((pairLoops && !layout.HasPairedLoops) || kept.InnerPositionOffset != request.InnerPositionOffset
-				|| kept.OuterBounds != request.OuterBounds || kept.Clearance != request.Clearance
-				|| kept.OuterWallMinimum != request.OuterWallMinimum || kept.Walls.Count() != request.Walls.Count()
-				|| layout.BoundarySegments.Count() != segments.Count())
-				continue;
-			bool same = true;
-			foreach (int wallIndex, RV_PassThroughWall wall : kept.Walls)
-				same = same && wall.Matches(request.Walls[wallIndex]);
-			foreach (int pointIndex, vector point : segments)
-				same = same && point == layout.BoundarySegments[pointIndex];
-			if (same)
-				return layout;
-		}
+			if (kept.Matches(request, segments, pairLoops)) return kept.Layout;
 		return null;
 	}
 
@@ -379,8 +451,19 @@ class RV_CurtainLayoutResolver
 			return false;
 		}
 
+		RV_CurtainLayoutResult next;
+		if (!BuildPaths(shape, innerPositionOffset, passThroughWalls, outerBounds, minimumClearanceAboveHighestTerrain,
+			pairLoops, next, failureReason, outerWallMinimum))
+			return false;
+		return FitHeights(shape, world, innerPositionOffset, outerBounds, next, result, failureReason);
+	}
+
+	protected static bool BuildPaths(notnull RV_ZoneShape shape, float innerPositionOffset,
+		array<ref RV_PassThroughWall> passThroughWalls, float outerBounds, float minimumClearanceAboveHighestTerrain,
+		bool pairLoops, out RV_CurtainLayoutResult next, out string failureReason, float outerWallMinimum)
+	{
 		shape.BeginQuery();
-		RV_CurtainLayoutResult next = new RV_CurtainLayoutResult();
+		next = new RV_CurtainLayoutResult();
 		next.MinimumClearanceAboveHighestTerrain = minimumClearanceAboveHighestTerrain;
 		next.OuterWallMinimum = outerWallMinimum;
 		shape.GetStraightBoundarySegments(next.BoundarySegments);
@@ -484,6 +567,13 @@ class RV_CurtainLayoutResolver
 			next.PairingFailureLocation = failureLocation;
 		}
 
+		return true;
+	}
+
+	// Workbench may have only a portion of the terrain loaded. Fit the top and floor in the live world.
+	protected static bool FitHeights(notnull RV_ZoneShape shape, notnull BaseWorld world, float innerPositionOffset,
+		float outerBounds, notnull RV_CurtainLayoutResult next, out RV_CurtainLayoutResult result, out string failureReason)
+	{
 		RV_ZoneStraightWall straightWall = RV_ZoneStraightWall.Cast(shape);
 		if (straightWall && straightWall.GetAbsoluteTopY() > 0)
 		{
@@ -499,7 +589,7 @@ class RV_CurtainLayoutResolver
 				failureReason = "travel_surface_height_unavailable";
 				return false;
 			}
-			return FinishLayout(next, next.InnerPathTopDatumY + minimumClearanceAboveHighestTerrain, result, failureReason);
+			return FinishLayout(next, next.InnerPathTopDatumY + next.MinimumClearanceAboveHighestTerrain, result, failureReason);
 		}
 		RV_CurtainSurfaceHeightResolver heightResolver = new RV_CurtainSurfaceHeightResolver(world, next.OuterLoop[0]);
 		next.BottomY = heightResolver.ResolveMapBottomY();

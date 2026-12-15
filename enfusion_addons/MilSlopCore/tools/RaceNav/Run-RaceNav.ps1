@@ -136,9 +136,12 @@ try {
         '-addonsDir', (Quote-Argument ((@("$ServerDirectory/addons") + $roots) -join ',')),
         '-raceNavBots', $Bots, '-noBackend', '-noThrow', '-disableCrashReporter', '-noPause', '-maxFPS', '60', '-logsDir', 'racenav', '-logLevel', 'debug', '-noSound',
         '-server', (Quote-Argument (Join-Path $scenario (Split-Path $worldSource -Leaf))), '-addr', "127.0.0.1:$Port", '-profile', (Quote-Argument $profile))
-    $process = Start-Process -FilePath (Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe') -ArgumentList $serverArgs -WorkingDirectory $ServerDirectory -NoNewWindow -PassThru
+    . (Join-Path $PSScriptRoot '../MS-TestEngine.ps1')
+    $process = $null
     $result = 'cap'
     try {
+        $image = New-MSTestEngine (Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe') $profile
+        $process = Start-Process -FilePath $image -ArgumentList $serverArgs -WorkingDirectory (Split-Path -Parent $image) -NoNewWindow -PassThru
         while ($true) {
             Start-Sleep -Seconds 2
             $log = Get-ChildItem -LiteralPath $profile -Recurse -Filter console.log -ErrorAction SilentlyContinue | Select-Object -First 1
@@ -159,6 +162,7 @@ try {
     finally {
         Start-Sleep -Seconds 2
         Stop-OwnedProcess $process $RunDirectory
+        Remove-MSTestEngines
         if ($log) { Copy-Item -LiteralPath $log.FullName -Destination (Join-Path $RunDirectory 'console.log') }
     }
     Set-Content -LiteralPath $resultFile -Value "result=$result seconds=$([int]((Get-Date) - $start).TotalSeconds) run=$RunDirectory"

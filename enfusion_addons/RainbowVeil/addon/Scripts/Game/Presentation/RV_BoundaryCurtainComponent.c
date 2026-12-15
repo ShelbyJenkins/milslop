@@ -62,6 +62,8 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 	protected static const int RV_BUILD_STEP_ROOF = -2;
 	protected static const int RV_BUILD_STEP_SHADOW_CASTER = -3;
 	protected static const int RV_BUILD_STEP_FINISH = -4;
+	protected static const int RV_BUILD_STEP_VALIDATE = -5;
+	protected static const int RV_SHADOW_BATCH_MS = 8;
 
 	// Runtime cache populated from RV_ZoneConfigurationComponent.
 	protected bool m_bCurtainEnabled;
@@ -267,15 +269,14 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		bool needsEnvironmentProbe = createVisuals && m_bEnvironmentEnabled && m_EnvironmentProbe
 			&& m_EnvironmentProbe.m_bCurtainEnvironmentProbeEnabled;
 		RV_ZoneConfigurationComponent configuration = RV_BoundaryRuntime.ResolveConfiguration(m_Owner, m_PlayZoneProvider);
+		if (!configuration)
+		{
+			OnConfigurationUnavailable(m_iLastProviderSnapshotSerial);
+			return;
+		}
 		RV_OuterCurtainSettings outer = configuration.GetOuterCurtainSettings();
 		bool needsSoftContact = m_bCurtainEnabled && m_bOuterCurtainCollisionEnabled
 			&& outer.m_bSoftContactEnabled;
-		string softContactFailure;
-		if (needsSoftContact && !outer.IsLiftValid(shape, configuration.GetOuterBounds() - configuration.GetInnerCurtainPositionOffset(), softContactFailure))
-		{
-			LogCurtainBuildFailure(softContactFailure, m_iLastProviderSnapshotSerial, false);
-			return;
-		}
 		bool needsOuterCollision = m_bCurtainEnabled && m_bOuterCurtainCollisionEnabled && !needsSoftContact;
 		bool needsRoof = createVisuals && m_bCurtainEnabled && m_bRoofEnabled;
 		bool needsInnerGeometry = needsPassThroughWalls || needsRoof || needsShadowCasterVisual || needsEnvironmentProbe;
@@ -321,11 +322,6 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 				nextGeneration.SnapshotSerial, curtainLayout.TerrainSampleCount, curtainLayout.TerrainCellSizeX,
 				curtainLayout.TerrainCellSizeZ, curtainLayout.InnerPathCornerMaximumY, curtainLayout.InnerPathTerrainMaximumY,
 				curtainLayout.OuterPathCornerMaximumY, curtainLayout.OuterPathTerrainMaximumY, level: LogLevel.DEBUG);
-		if (!RV_CurtainLayoutResolver.ValidatePresentationLayout(shape, configuration, curtainLayout, curtainLayoutFailureReason))
-		{
-			LogCurtainBuildFailure(curtainLayoutFailureReason, nextGeneration.SnapshotSerial, false);
-			return;
-		}
 		LogOffsetFallback("inner", curtainLayout.InnerFallbackCornerCount);
 		foreach (RV_PassThroughWallLayout reportedWall : curtainLayout.PassThroughWalls)
 			LogOffsetFallback(reportedWall.Wall.Label, reportedWall.FallbackCornerCount);
@@ -337,6 +333,8 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		RV_CurtainBuildJob job = new RV_CurtainBuildJob();
 		job.Generation = nextGeneration;
 		job.SpawnWorld = world;
+		job.Configuration = configuration;
+		job.Steps.Insert(RV_BUILD_STEP_VALIDATE);
 		job.NeedsOuterVisual = needsOuterVisual;
 		job.NeedsOuterCollision = needsOuterCollision;
 		job.NeedsShadowCasterVisual = needsShadowCasterVisual;
@@ -370,6 +368,11 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		RV_CurtainBuildJob job = m_BuildJob;
 		while (job && job == m_BuildJob)
 		{
+			if (!job.Configuration)
+			{
+				OnConfigurationUnavailable(job.Generation.SnapshotSerial);
+				return;
+			}
 			int step = job.Steps[job.NextStep];
 			job.NextStep++;
 			if (!RunCurtainBuildStep(job, step) || step == RV_BUILD_STEP_FINISH)
@@ -391,6 +394,14 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 	{
 		RV_BoundaryCurtainGeneration generation = job.Generation;
 		RV_CurtainLayoutResult layout = generation.Layout;
+		if (step == RV_BUILD_STEP_VALIDATE)
+		{
+			string failure;
+			if (RV_CurtainLayoutResolver.ValidatePresentationLayout(generation.SourceShape, job.Configuration, layout, failure))
+				return true;
+			FailCurtainBuild(generation, failure, false);
+			return false;
+		}
 		if (step >= 0)
 			return BuildPassThroughWall(job, layout.PassThroughWalls[step]);
 		if (step == RV_BUILD_STEP_OUTER)
@@ -405,8 +416,7 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		if (step == RV_BUILD_STEP_SHADOW_CASTER)
 		{
 			string shadowCasterFailure;
-			if (!BuildShadowCaster(generation, job.SpawnWorld, generation.SourceShape, layout, layout.WallTopY,
-				shadowCasterFailure))
+			if (!BuildShadowCaster(job, shadowCasterFailure))
 			{
 				// A missing shadow must not take the walls down with it, and
 				// is not a failed visual.
@@ -681,27 +691,31 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		return resource;
 	}
 
-	// The shadow caster's paired edge loops and tile grid, before any tile
-	// spawns. Startup validation plans an enabled caster the same way.
-	static bool PlanShadowCaster(notnull RV_ZoneShape shape, notnull array<vector> boundarySegments,
-		notnull RV_ShadowCasterSettings settings, float outerBounds, notnull array<vector> pairedInnerLoop,
-		notnull array<vector> pairedOuterLoop, notnull array<int> spanColumnCounts, out int rowCount,
-		out string failureReason, float outerWallMinimum = 0)
+	static bool PlanShadowCaster(notnull RV_ZoneShape shape, notnull RV_CurtainLayoutResult layout,
+		notnull RV_ZoneConfigurationComponent configuration, out RV_ShadowCasterPlan plan, out string failureReason)
 	{
+		plan = null;
+		RV_ShadowCasterSettings settings = configuration.GetShadowCaster();
+		if (!configuration.GetEnvironmentEnabled() || !settings || !settings.m_bShadowCasterEnabled)
+			return true;
+
+		plan = new RV_ShadowCasterPlan();
+		plan.InnerOffset = settings.m_fShadowCasterInnerEdgeOffset;
+		plan.OuterOffset = settings.m_fShadowCasterOuterEdgeOffset;
 		array<vector> innerLoop = {};
 		int innerFallbackCornerCount;
 		vector failurePosition;
-		if (!RV_BoundaryCurtainGeometry.BuildSignedOffsetLoop(shape, boundarySegments,
-			settings.m_fShadowCasterInnerEdgeOffset, innerLoop, innerFallbackCornerCount, failurePosition, null,
-			outerWallMinimum))
+		if (!RV_BoundaryCurtainGeometry.BuildSignedOffsetLoop(shape, layout.BoundarySegments,
+			plan.InnerOffset, innerLoop, innerFallbackCornerCount, failurePosition, null,
+			layout.OuterWallMinimum))
 		{
 			failureReason = "shadow_caster_inner_offset_failed";
 			return false;
 		}
 		array<vector> outerLoop = {};
 		int outerFallbackCornerCount;
-		if (!RV_BoundaryCurtainGeometry.BuildOutwardOffsetLoop(shape, boundarySegments,
-			outerBounds + settings.m_fShadowCasterOuterEdgeOffset, outerLoop, outerFallbackCornerCount, outerWallMinimum))
+		if (!RV_BoundaryCurtainGeometry.BuildOutwardOffsetLoop(shape, layout.BoundarySegments,
+			configuration.GetOuterBounds() + plan.OuterOffset, outerLoop, outerFallbackCornerCount, layout.OuterWallMinimum))
 		{
 			failureReason = "shadow_caster_outer_offset_failed";
 			return false;
@@ -709,28 +723,27 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 		LogOffsetFallback("shadow_caster", innerFallbackCornerCount);
 		LogOffsetFallback("shadow_caster_outer", outerFallbackCornerCount);
 
-		if (!RV_BoundaryCurtainGeometry.BuildPairedNestedLoops(innerLoop, outerLoop, pairedInnerLoop, pairedOuterLoop))
+		if (!RV_BoundaryCurtainGeometry.BuildPairedNestedLoops(innerLoop, outerLoop, plan.Inner, plan.Outer))
 		{
 			failureReason = "shadow_caster_non_crossing_pairing_unavailable";
 			return false;
 		}
 
-		int pointCount = pairedInnerLoop.Count();
-		int spanCount = RV_BoundaryCurtainGeometry.CountSpans(pairedInnerLoop);
+		int pointCount = plan.Inner.Count();
+		int spanCount = RV_BoundaryCurtainGeometry.CountSpans(plan.Inner);
 		float bandDepth = 0;
 		for (int depthIndex = 0; depthIndex < pointCount; depthIndex++)
-			bandDepth = Math.Max(bandDepth, vector.DistanceXZ(pairedInnerLoop[depthIndex], pairedOuterLoop[depthIndex]));
-		rowCount = Math.Max(1, Math.Ceil(bandDepth / RV_SHADOW_CASTER_TILE_SIZE));
-		spanColumnCounts.Clear();
+			bandDepth = Math.Max(bandDepth, vector.DistanceXZ(plan.Inner[depthIndex], plan.Outer[depthIndex]));
+		plan.Rows = Math.Max(1, Math.Ceil(bandDepth / RV_SHADOW_CASTER_TILE_SIZE));
 		int plannedTileCount = 0;
 		for (int countSpanIndex = 0; countSpanIndex < spanCount; countSpanIndex++)
 		{
 			int countNextIndex = (countSpanIndex + 1) % pointCount;
-			float spanLength = Math.Max(vector.DistanceXZ(pairedInnerLoop[countSpanIndex], pairedInnerLoop[countNextIndex]),
-				vector.DistanceXZ(pairedOuterLoop[countSpanIndex], pairedOuterLoop[countNextIndex]));
+			float spanLength = Math.Max(vector.DistanceXZ(plan.Inner[countSpanIndex], plan.Inner[countNextIndex]),
+				vector.DistanceXZ(plan.Outer[countSpanIndex], plan.Outer[countNextIndex]));
 			int spanColumnCount = Math.Max(1, Math.Ceil(spanLength / RV_SHADOW_CASTER_TILE_SIZE));
-			spanColumnCounts.Insert(spanColumnCount);
-			plannedTileCount += spanColumnCount * rowCount;
+			plan.Columns.Insert(spanColumnCount);
+			plannedTileCount += spanColumnCount * plan.Rows;
 		}
 		if (plannedTileCount > RV_SHADOW_CASTER_MAX_TILES)
 		{
@@ -746,39 +759,56 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 	// The static shadow caster: invisible flat tiles at the wall top over the
 	// band from the boundary out to the outer wall. Every tile stretches one
 	// shared unit square, and all spans share one row count and cell corners.
-	protected bool BuildShadowCaster(notnull RV_BoundaryCurtainGeneration generation, BaseWorld world,
-		notnull RV_ZoneShape shape, notnull RV_CurtainLayoutResult layout, float topY, out string failureReason)
+	protected bool BuildShadowCaster(notnull RV_CurtainBuildJob job, out string failureReason)
 	{
-		array<vector> pairedInnerLoop = {};
-		array<vector> pairedOuterLoop = {};
-		array<int> spanColumnCounts = {};
-		int rowCount;
-		if (!PlanShadowCaster(shape, layout.BoundarySegments, m_ShadowCaster, m_fOuterBounds, pairedInnerLoop,
-			pairedOuterLoop, spanColumnCounts, rowCount, failureReason, layout.OuterWallMinimum))
-			return false;
+		int started = System.GetTickCount();
+		RV_BoundaryCurtainGeneration generation = job.Generation;
+		RV_CurtainLayoutResult layout = generation.Layout;
+		BaseWorld world = job.SpawnWorld;
+		float topY = layout.WallTopY;
+		RV_ShadowCasterPlan plan = job.Shadow;
+		if (!plan)
+		{
+			plan = layout.Shadow;
+			if (!plan || plan.InnerOffset != m_ShadowCaster.m_fShadowCasterInnerEdgeOffset
+				|| plan.OuterOffset != m_ShadowCaster.m_fShadowCasterOuterEdgeOffset
+				|| plan.Rows < 1 || plan.Inner.Count() < 3 || plan.Inner.Count() != plan.Outer.Count()
+				|| plan.Inner.Count() != plan.Columns.Count())
+			{
+				if (!PlanShadowCaster(generation.SourceShape, layout, job.Configuration, plan, failureReason) || !plan)
+					return false;
+			}
+			job.Shadow = plan;
+		}
+		array<vector> pairedInnerLoop = plan.Inner;
+		array<vector> pairedOuterLoop = plan.Outer;
+		array<int> spanColumnCounts = plan.Columns;
+		int rowCount = plan.Rows;
 		int pointCount = pairedInnerLoop.Count();
 		int spanCount = spanColumnCounts.Count();
 
 		failureReason = "shadow_caster_generation";
-		generation.ShadowCasterTileRoot = SpawnSurface(world, "shadow_caster", ResolveSurfaceOrigin(pairedOuterLoop));
-		if (!generation.ShadowCasterTileRoot)
-			return false;
-		// Like the wall's translation root: a moved root carries its tiles.
-		if (pointCount == 2)
-			generation.ShadowCasterTileRoot.SetFlags(EntityFlags.ACTIVE);
-
 		ResourceName material = m_ShadowCaster.m_rShadowCasterMaterial;
 		if (material == "")
 			material = RV_DEFAULT_SHADOW_CASTER_MATERIAL;
-		generation.ShadowCasterTileMesh = CreateShadowCasterTileMesh(material);
-		if (!generation.ShadowCasterTileMesh)
-			return false;
+		if (job.NextShadowSpan == 0)
+		{
+			generation.ShadowCasterTileRoot = SpawnSurface(world, "shadow_caster", ResolveSurfaceOrigin(pairedOuterLoop));
+			if (!generation.ShadowCasterTileRoot)
+				return false;
+			// Like the wall's translation root: a moved root carries its tiles.
+			if (pointCount == 2)
+				generation.ShadowCasterTileRoot.SetFlags(EntityFlags.ACTIVE);
+			generation.ShadowCasterTileMesh = CreateShadowCasterTileMesh(material);
+			if (!generation.ShadowCasterTileMesh)
+				return false;
+		}
 		MeshObject tileMesh = generation.ShadowCasterTileMesh.GetResource().ToMeshObject();
 		if (!tileMesh)
 			return false;
 
 		array<vector> cellCorners = {};
-		for (int spanIndex = 0; spanIndex < spanCount; spanIndex++)
+		for (int spanIndex = job.NextShadowSpan; spanIndex < spanCount; spanIndex++)
 		{
 			int nextIndex = (spanIndex + 1) % pointCount;
 			int columnCount = spanColumnCounts[spanIndex];
@@ -814,6 +844,13 @@ class RV_BoundaryCurtainComponent : RV_BoundaryPresentationComponent
 						stopAtSpanStart && cellColumn == 0, stopAtSpanEnd && cellColumn == columnCount - 1))
 						return false;
 				}
+			}
+			// Resume the same step at the next whole span.
+			if (job.Staged && spanIndex + 1 < spanCount && System.GetTickCount() - started >= RV_SHADOW_BATCH_MS)
+			{
+				job.NextShadowSpan = spanIndex + 1;
+				job.NextStep--;
+				return true;
 			}
 		}
 

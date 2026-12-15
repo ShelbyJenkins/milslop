@@ -5,12 +5,15 @@ Check client presentation and peer logs. [Match hosting](../../match/VALIDATION.
 
 ## AL-SPLASH-01 joining
 
-Launch Everon directly and check for the airfield without a placeholder flash.
-Set two **Server Join Images**. Join during warmup and again late in live play.
-Check the first image, then the same server pick on both clients. Only
-match start shows the matchup artwork and story. Late joins show the location
-card for its full duration at reveal. Join during results and check that the
-previous scoreboard and post-match image stay hidden.
+Check mission and direct world launches.
+
+- Join early in warmup. Both clients see the same pick from **Server Join Images**.
+- Join with 5 seconds left at default settings. Check that matchup art appears
+  first and warmup stays hidden until combat.
+- Join a matchup with its own image during the start countdown and during live
+  play. Its art appears first. Check the story, location and reveal timing.
+- Join during results or let the round end before the first reveal. Neither
+  the scoreboard nor the results image appears.
 
 ## AL-SPLASH-02 warmup
 

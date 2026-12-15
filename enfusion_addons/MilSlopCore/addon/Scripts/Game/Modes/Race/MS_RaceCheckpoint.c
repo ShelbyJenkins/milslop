@@ -125,6 +125,8 @@ class MS_RaceCheckpoint
 {
 	protected vector m_vStart;
 	protected vector m_vSpan;
+	protected ref array<vector> m_aBeyond;
+	protected vector m_vMin, m_vMax;
 	float m_fDistance;
 
 	vector GetStart() { return m_vStart; }
@@ -188,17 +190,28 @@ class MS_RaceCheckpoint
 		walls.GetStraightBoundarySegments(edges);
 		float left = -float.MAX;
 		float right = float.MAX;
+		int leftEdge, rightEdge;
+		float winding;
 		for (int edge = 0; edge + 1 < edges.Count(); edge += 2)
 		{
 			vector span = edges[edge + 1] - edges[edge];
+			vector offset = edges[edge] - anchor;
+			winding += CrossXZ(offset, span);
 			float determinant = CrossXZ(direction, span);
 			if (Math.AbsFloat(determinant) <= 0.000001) continue;
-			vector offset = edges[edge] - anchor;
 			float across = CrossXZ(offset, direction) / determinant;
 			if (across < -0.000001 || across > 1.000001) continue;
 			float along = CrossXZ(offset, span) / determinant;
-			if (along < 0) left = Math.Max(left, along);
-			else right = Math.Min(right, along);
+			if (along < 0 && along > left)
+			{
+				left = along;
+				leftEdge = edge;
+			}
+			if (along >= 0 && along < right)
+			{
+				right = along;
+				rightEdge = edge;
+			}
 		}
 		if (left == -float.MAX || right == float.MAX)
 		{
@@ -209,11 +222,12 @@ class MS_RaceCheckpoint
 		m_vSpan = direction * (right - left);
 		float gateLength = right - left;
 		float gateLengthSq = m_vSpan.LengthSq();
-		bool crosses;
+		float crossingDirection;
 		for (int i = 1; i < course.Count(); i++)
 		{
 			vector segment = course[i] - course[i - 1];
-			if (Math.AbsFloat(CrossXZ(segment, m_vSpan)) <= 0.000001 * segment.Length() * gateLength
+			float orientation = CrossXZ(segment, m_vSpan);
+			if (Math.AbsFloat(orientation) <= 0.000001 * segment.Length() * gateLength
 				&& Math.AbsFloat(CrossXZ(course[i - 1] - m_vStart, m_vSpan)) <= 0.01 * gateLength)
 			{
 				float from = vector.Dot(course[i - 1] - m_vStart, m_vSpan) / gateLengthSq;
@@ -228,16 +242,47 @@ class MS_RaceCheckpoint
 			if (!Intersect(course[i - 1], course[i], alongCourse, acrossGate)) continue;
 			float tolerance = 0.01 / (distances[i] - distances[i - 1]);
 			if (alongCourse < -tolerance || alongCourse > 1 + tolerance || acrossGate < 0 || acrossGate > 1) continue;
-			crosses = true;
 			float crossing = Math.Lerp(distances[i - 1], distances[i], Math.Clamp(alongCourse, 0, 1));
-			if (Math.AbsFloat(crossing - m_fDistance) > 0.02)
+			if (Math.AbsFloat(crossing - m_fDistance) > 0.02 || crossingDirection * orientation < 0)
 			{
-				reason = "race checkpoint angle crosses another leg of the track";
+				reason = "race checkpoint angle must cross the track exactly once";
 				return false;
 			}
+			crossingDirection = orientation;
 		}
-		if (!crosses) reason = "race checkpoint angle must cross the track";
-		return crosses;
+		if (crossingDirection == 0)
+		{
+			reason = "race checkpoint angle must cross the track";
+			return false;
+		}
+		// Follow the wall on the far side of the gate, even when the course doubles back.
+		if (winding * crossingDirection > 0) BuildBeyond(edges, leftEdge, rightEdge, GetStart(), GetEnd());
+		else BuildBeyond(edges, rightEdge, leftEdge, GetEnd(), GetStart());
+		return true;
+	}
+
+	protected void BuildBeyond(array<vector> edges, int first, int last, vector start, vector end)
+	{
+		m_aBeyond = {start};
+		for (int edge = first; edge != last; edge = (edge + 2) % edges.Count())
+			m_aBeyond.Insert(edges[edge + 1]);
+		m_aBeyond.Insert(end);
+		m_vMin = start;
+		m_vMax = start;
+		foreach (vector corner : m_aBeyond)
+		{
+			m_vMin[0] = Math.Min(m_vMin[0], corner[0]);
+			m_vMax[0] = Math.Max(m_vMax[0], corner[0]);
+			m_vMin[2] = Math.Min(m_vMin[2], corner[2]);
+			m_vMax[2] = Math.Max(m_vMax[2], corner[2]);
+		}
+	}
+
+	bool IsBeyond(vector position)
+	{
+		return position[0] >= m_vMin[0] && position[0] <= m_vMax[0]
+			&& position[2] >= m_vMin[2] && position[2] <= m_vMax[2]
+			&& Math2D.IsPointInPolygonXZ(m_aBeyond, position);
 	}
 
 	bool Crosses(vector from, vector to, out float fraction)

@@ -1,7 +1,7 @@
 EffectDef {
  Version 2
  Emitters {
-  EmitterDef Light {
+  EmitterDef Light_c0 {
    ShapeType Sphere
    ShapeSize 1 1 1
    MaxNum 1
@@ -53,7 +53,7 @@ EffectDef {
    }
    LightIntensityResponse 10
   }
-  EmitterDef Explosion_Flame {
+  EmitterDef Explosion_Flame_c0 {
    ShapeType Ellipse
    ShapeSize 2 1 2
    ConeAngle 360 10 50
@@ -105,7 +105,861 @@ EffectDef {
     1 0.803
    }
   }
-  EmitterDef trigger_Mortar {
+  EmitterDef trigger_Mortar_c0 {
+   ConeAngle 360 0 1
+   MaxNum 1
+   BirthRate 100
+   Offset 0 1 0
+   Angles 180 0 0
+   ParticleType Prefab
+   Prefab "{C67A100000000002}Prefabs/Mortars/Parts/TW_MortarBlastTrigger.et"
+   Velocity 55
+   EnableCollisions 1
+   NormalRestitution 0
+   TagentialRestitution 0
+   Friction 0
+   Lifetime 0.2
+   LifetimeShortening 0
+   EmittingTime 0.1
+   Repeat 0
+  }
+  EmitterDef Light_c1 {
+   ShapeType Sphere
+   ShapeSize 1 1 1
+   MaxNum 1
+   BirthRate 0
+   Offset 0 1.5 1.5
+   Angles 0 0 0
+   LocalTransform 0
+   LodMin 0
+   LodMax 2
+   Material "{77ED367ABC13B69F}Particles/_Materials/Fire/FireBurn_anim_01_Strong_Blurred.emat"
+   SizeMultiplier 0.01
+   RandomRotDir 0
+   RandomAngle 1
+   Velocity 0
+   AnimOnce 0
+   AnimFPS 80
+   LifetimeByAnim 0
+   RandomFrame 1
+   Lifetime 0.5
+   LifetimeRND 0
+   Color {
+    0 1 1 1
+    1 1 1 1
+   }
+   Alpha {
+    0 0
+    0.045 0.5
+    0.703 0.321
+    1 0
+   }
+   Size {
+    0 0.311
+    1 1
+   }
+   EmittingTime 4.5
+   Repeat 0
+   EnableLight 1
+   MaxLV 7
+   RelativeLV 1
+   LightColorMast {
+    0 0.302 0.0902 0.2667
+   }
+   LightIntensityMast {
+    0 0
+    0 1
+    0.013 1
+    0.028 0
+    1 0
+   }
+   LightIntensityResponse 10
+  }
+  EmitterDef Explosion_Flame_c1 {
+   ShapeType Ellipse
+   ShapeSize 2 1 2
+   ConeAngle 360 10 50
+   ConeAngleMinDist 180
+   MaxNum 2
+   BirthRate 2000
+   Offset 0 0.3 0
+   Angles 0 0 0
+   LocalTransform 0
+   Material "{6E033C070B32B17C}Particles/_Materials/Fire/Explosion_Base_03.emat"
+   StretchMultiplier 1
+   StreakFullUV 0
+   SizeMultiplier 1.5
+   SizeRND 2
+   RotMultiplier 4
+   RotRND 2
+   RandomRotDir 1
+   RandomAngle 1
+   FlipU Random
+   Velocity 0
+   AirResistance 1.95
+   WindInfluence 0.2
+   GravityMultiply 0.05
+   GravityMultiplyRND -0.1
+   AnimFPS 300
+   Lifetime 0.01
+   LifetimeRND 0
+   Color {
+    0 0.302 0.0902 0.2667
+    1 0.302 0.0902 0.2667
+   }
+   Emissivity {
+    0 0.777
+   }
+   RotationSpeed {
+    0 1
+    1 0.624
+   }
+   EmittingTime 0.05
+   Repeat 0
+   AlphaMast {
+    0 1
+    0.619 0.707
+    1 0
+   }
+   VelocityMast {
+    0 1
+    0.488 0.959
+    1 0.803
+   }
+  }
+  EmitterDef trigger_Mortar_c1 {
+   ConeAngle 360 0 1
+   MaxNum 1
+   BirthRate 100
+   Offset 0 1 0
+   Angles 180 0 0
+   ParticleType Prefab
+   Prefab "{C67A100000000002}Prefabs/Mortars/Parts/TW_MortarBlastTrigger.et"
+   Velocity 55
+   EnableCollisions 1
+   NormalRestitution 0
+   TagentialRestitution 0
+   Friction 0
+   Lifetime 0.2
+   LifetimeShortening 0
+   EmittingTime 0.1
+   Repeat 0
+  }
+  EmitterDef Light_c2 {
+   ShapeType Sphere
+   ShapeSize 1 1 1
+   MaxNum 1
+   BirthRate 0
+   Offset 0 1.5 1.5
+   Angles 0 0 0
+   LocalTransform 0
+   LodMin 0
+   LodMax 2
+   Material "{77ED367ABC13B69F}Particles/_Materials/Fire/FireBurn_anim_01_Strong_Blurred.emat"
+   SizeMultiplier 0.01
+   RandomRotDir 0
+   RandomAngle 1
+   Velocity 0
+   AnimOnce 0
+   AnimFPS 80
+   LifetimeByAnim 0
+   RandomFrame 1
+   Lifetime 0.5
+   LifetimeRND 0
+   Color {
+    0 1 1 1
+    1 1 1 1
+   }
+   Alpha {
+    0 0
+    0.045 0.5
+    0.703 0.321
+    1 0
+   }
+   Size {
+    0 0.311
+    1 1
+   }
+   EmittingTime 4.5
+   Repeat 0
+   EnableLight 1
+   MaxLV 7
+   RelativeLV 1
+   LightColorMast {
+    0 0.302 0.0902 0.2314
+   }
+   LightIntensityMast {
+    0 0
+    0 1
+    0.013 1
+    0.028 0
+    1 0
+   }
+   LightIntensityResponse 10
+  }
+  EmitterDef Explosion_Flame_c2 {
+   ShapeType Ellipse
+   ShapeSize 2 1 2
+   ConeAngle 360 10 50
+   ConeAngleMinDist 180
+   MaxNum 2
+   BirthRate 2000
+   Offset 0 0.3 0
+   Angles 0 0 0
+   LocalTransform 0
+   Material "{6E033C070B32B17C}Particles/_Materials/Fire/Explosion_Base_03.emat"
+   StretchMultiplier 1
+   StreakFullUV 0
+   SizeMultiplier 1.5
+   SizeRND 2
+   RotMultiplier 4
+   RotRND 2
+   RandomRotDir 1
+   RandomAngle 1
+   FlipU Random
+   Velocity 0
+   AirResistance 1.95
+   WindInfluence 0.2
+   GravityMultiply 0.05
+   GravityMultiplyRND -0.1
+   AnimFPS 300
+   Lifetime 0.01
+   LifetimeRND 0
+   Color {
+    0 0.302 0.0902 0.2314
+    1 0.302 0.0902 0.2314
+   }
+   Emissivity {
+    0 0.777
+   }
+   RotationSpeed {
+    0 1
+    1 0.624
+   }
+   EmittingTime 0.05
+   Repeat 0
+   AlphaMast {
+    0 1
+    0.619 0.707
+    1 0
+   }
+   VelocityMast {
+    0 1
+    0.488 0.959
+    1 0.803
+   }
+  }
+  EmitterDef trigger_Mortar_c2 {
+   ConeAngle 360 0 1
+   MaxNum 1
+   BirthRate 100
+   Offset 0 1 0
+   Angles 180 0 0
+   ParticleType Prefab
+   Prefab "{C67A100000000002}Prefabs/Mortars/Parts/TW_MortarBlastTrigger.et"
+   Velocity 55
+   EnableCollisions 1
+   NormalRestitution 0
+   TagentialRestitution 0
+   Friction 0
+   Lifetime 0.2
+   LifetimeShortening 0
+   EmittingTime 0.1
+   Repeat 0
+  }
+  EmitterDef Light_c3 {
+   ShapeType Sphere
+   ShapeSize 1 1 1
+   MaxNum 1
+   BirthRate 0
+   Offset 0 1.5 1.5
+   Angles 0 0 0
+   LocalTransform 0
+   LodMin 0
+   LodMax 2
+   Material "{77ED367ABC13B69F}Particles/_Materials/Fire/FireBurn_anim_01_Strong_Blurred.emat"
+   SizeMultiplier 0.01
+   RandomRotDir 0
+   RandomAngle 1
+   Velocity 0
+   AnimOnce 0
+   AnimFPS 80
+   LifetimeByAnim 0
+   RandomFrame 1
+   Lifetime 0.5
+   LifetimeRND 0
+   Color {
+    0 1 1 1
+    1 1 1 1
+   }
+   Alpha {
+    0 0
+    0.045 0.5
+    0.703 0.321
+    1 0
+   }
+   Size {
+    0 0.311
+    1 1
+   }
+   EmittingTime 4.5
+   Repeat 0
+   EnableLight 1
+   MaxLV 7
+   RelativeLV 1
+   LightColorMast {
+    0 0.302 0.0902 0.1961
+   }
+   LightIntensityMast {
+    0 0
+    0 1
+    0.013 1
+    0.028 0
+    1 0
+   }
+   LightIntensityResponse 10
+  }
+  EmitterDef Explosion_Flame_c3 {
+   ShapeType Ellipse
+   ShapeSize 2 1 2
+   ConeAngle 360 10 50
+   ConeAngleMinDist 180
+   MaxNum 2
+   BirthRate 2000
+   Offset 0 0.3 0
+   Angles 0 0 0
+   LocalTransform 0
+   Material "{6E033C070B32B17C}Particles/_Materials/Fire/Explosion_Base_03.emat"
+   StretchMultiplier 1
+   StreakFullUV 0
+   SizeMultiplier 1.5
+   SizeRND 2
+   RotMultiplier 4
+   RotRND 2
+   RandomRotDir 1
+   RandomAngle 1
+   FlipU Random
+   Velocity 0
+   AirResistance 1.95
+   WindInfluence 0.2
+   GravityMultiply 0.05
+   GravityMultiplyRND -0.1
+   AnimFPS 300
+   Lifetime 0.01
+   LifetimeRND 0
+   Color {
+    0 0.302 0.0902 0.1961
+    1 0.302 0.0902 0.1961
+   }
+   Emissivity {
+    0 0.777
+   }
+   RotationSpeed {
+    0 1
+    1 0.624
+   }
+   EmittingTime 0.05
+   Repeat 0
+   AlphaMast {
+    0 1
+    0.619 0.707
+    1 0
+   }
+   VelocityMast {
+    0 1
+    0.488 0.959
+    1 0.803
+   }
+  }
+  EmitterDef trigger_Mortar_c3 {
+   ConeAngle 360 0 1
+   MaxNum 1
+   BirthRate 100
+   Offset 0 1 0
+   Angles 180 0 0
+   ParticleType Prefab
+   Prefab "{C67A100000000002}Prefabs/Mortars/Parts/TW_MortarBlastTrigger.et"
+   Velocity 55
+   EnableCollisions 1
+   NormalRestitution 0
+   TagentialRestitution 0
+   Friction 0
+   Lifetime 0.2
+   LifetimeShortening 0
+   EmittingTime 0.1
+   Repeat 0
+  }
+  EmitterDef Light_c4 {
+   ShapeType Sphere
+   ShapeSize 1 1 1
+   MaxNum 1
+   BirthRate 0
+   Offset 0 1.5 1.5
+   Angles 0 0 0
+   LocalTransform 0
+   LodMin 0
+   LodMax 2
+   Material "{77ED367ABC13B69F}Particles/_Materials/Fire/FireBurn_anim_01_Strong_Blurred.emat"
+   SizeMultiplier 0.01
+   RandomRotDir 0
+   RandomAngle 1
+   Velocity 0
+   AnimOnce 0
+   AnimFPS 80
+   LifetimeByAnim 0
+   RandomFrame 1
+   Lifetime 0.5
+   LifetimeRND 0
+   Color {
+    0 1 1 1
+    1 1 1 1
+   }
+   Alpha {
+    0 0
+    0.045 0.5
+    0.703 0.321
+    1 0
+   }
+   Size {
+    0 0.311
+    1 1
+   }
+   EmittingTime 4.5
+   Repeat 0
+   EnableLight 1
+   MaxLV 7
+   RelativeLV 1
+   LightColorMast {
+    0 0.302 0.0902 0.1608
+   }
+   LightIntensityMast {
+    0 0
+    0 1
+    0.013 1
+    0.028 0
+    1 0
+   }
+   LightIntensityResponse 10
+  }
+  EmitterDef Explosion_Flame_c4 {
+   ShapeType Ellipse
+   ShapeSize 2 1 2
+   ConeAngle 360 10 50
+   ConeAngleMinDist 180
+   MaxNum 2
+   BirthRate 2000
+   Offset 0 0.3 0
+   Angles 0 0 0
+   LocalTransform 0
+   Material "{6E033C070B32B17C}Particles/_Materials/Fire/Explosion_Base_03.emat"
+   StretchMultiplier 1
+   StreakFullUV 0
+   SizeMultiplier 1.5
+   SizeRND 2
+   RotMultiplier 4
+   RotRND 2
+   RandomRotDir 1
+   RandomAngle 1
+   FlipU Random
+   Velocity 0
+   AirResistance 1.95
+   WindInfluence 0.2
+   GravityMultiply 0.05
+   GravityMultiplyRND -0.1
+   AnimFPS 300
+   Lifetime 0.01
+   LifetimeRND 0
+   Color {
+    0 0.302 0.0902 0.1608
+    1 0.302 0.0902 0.1608
+   }
+   Emissivity {
+    0 0.777
+   }
+   RotationSpeed {
+    0 1
+    1 0.624
+   }
+   EmittingTime 0.05
+   Repeat 0
+   AlphaMast {
+    0 1
+    0.619 0.707
+    1 0
+   }
+   VelocityMast {
+    0 1
+    0.488 0.959
+    1 0.803
+   }
+  }
+  EmitterDef trigger_Mortar_c4 {
+   ConeAngle 360 0 1
+   MaxNum 1
+   BirthRate 100
+   Offset 0 1 0
+   Angles 180 0 0
+   ParticleType Prefab
+   Prefab "{C67A100000000002}Prefabs/Mortars/Parts/TW_MortarBlastTrigger.et"
+   Velocity 55
+   EnableCollisions 1
+   NormalRestitution 0
+   TagentialRestitution 0
+   Friction 0
+   Lifetime 0.2
+   LifetimeShortening 0
+   EmittingTime 0.1
+   Repeat 0
+  }
+  EmitterDef Light_c5 {
+   ShapeType Sphere
+   ShapeSize 1 1 1
+   MaxNum 1
+   BirthRate 0
+   Offset 0 1.5 1.5
+   Angles 0 0 0
+   LocalTransform 0
+   LodMin 0
+   LodMax 2
+   Material "{77ED367ABC13B69F}Particles/_Materials/Fire/FireBurn_anim_01_Strong_Blurred.emat"
+   SizeMultiplier 0.01
+   RandomRotDir 0
+   RandomAngle 1
+   Velocity 0
+   AnimOnce 0
+   AnimFPS 80
+   LifetimeByAnim 0
+   RandomFrame 1
+   Lifetime 0.5
+   LifetimeRND 0
+   Color {
+    0 1 1 1
+    1 1 1 1
+   }
+   Alpha {
+    0 0
+    0.045 0.5
+    0.703 0.321
+    1 0
+   }
+   Size {
+    0 0.311
+    1 1
+   }
+   EmittingTime 4.5
+   Repeat 0
+   EnableLight 1
+   MaxLV 7
+   RelativeLV 1
+   LightColorMast {
+    0 0.302 0.0902 0.1255
+   }
+   LightIntensityMast {
+    0 0
+    0 1
+    0.013 1
+    0.028 0
+    1 0
+   }
+   LightIntensityResponse 10
+  }
+  EmitterDef Explosion_Flame_c5 {
+   ShapeType Ellipse
+   ShapeSize 2 1 2
+   ConeAngle 360 10 50
+   ConeAngleMinDist 180
+   MaxNum 2
+   BirthRate 2000
+   Offset 0 0.3 0
+   Angles 0 0 0
+   LocalTransform 0
+   Material "{6E033C070B32B17C}Particles/_Materials/Fire/Explosion_Base_03.emat"
+   StretchMultiplier 1
+   StreakFullUV 0
+   SizeMultiplier 1.5
+   SizeRND 2
+   RotMultiplier 4
+   RotRND 2
+   RandomRotDir 1
+   RandomAngle 1
+   FlipU Random
+   Velocity 0
+   AirResistance 1.95
+   WindInfluence 0.2
+   GravityMultiply 0.05
+   GravityMultiplyRND -0.1
+   AnimFPS 300
+   Lifetime 0.01
+   LifetimeRND 0
+   Color {
+    0 0.302 0.0902 0.1255
+    1 0.302 0.0902 0.1255
+   }
+   Emissivity {
+    0 0.777
+   }
+   RotationSpeed {
+    0 1
+    1 0.624
+   }
+   EmittingTime 0.05
+   Repeat 0
+   AlphaMast {
+    0 1
+    0.619 0.707
+    1 0
+   }
+   VelocityMast {
+    0 1
+    0.488 0.959
+    1 0.803
+   }
+  }
+  EmitterDef trigger_Mortar_c5 {
+   ConeAngle 360 0 1
+   MaxNum 1
+   BirthRate 100
+   Offset 0 1 0
+   Angles 180 0 0
+   ParticleType Prefab
+   Prefab "{C67A100000000002}Prefabs/Mortars/Parts/TW_MortarBlastTrigger.et"
+   Velocity 55
+   EnableCollisions 1
+   NormalRestitution 0
+   TagentialRestitution 0
+   Friction 0
+   Lifetime 0.2
+   LifetimeShortening 0
+   EmittingTime 0.1
+   Repeat 0
+  }
+  EmitterDef Light_c6 {
+   ShapeType Sphere
+   ShapeSize 1 1 1
+   MaxNum 1
+   BirthRate 0
+   Offset 0 1.5 1.5
+   Angles 0 0 0
+   LocalTransform 0
+   LodMin 0
+   LodMax 2
+   Material "{77ED367ABC13B69F}Particles/_Materials/Fire/FireBurn_anim_01_Strong_Blurred.emat"
+   SizeMultiplier 0.01
+   RandomRotDir 0
+   RandomAngle 1
+   Velocity 0
+   AnimOnce 0
+   AnimFPS 80
+   LifetimeByAnim 0
+   RandomFrame 1
+   Lifetime 0.5
+   LifetimeRND 0
+   Color {
+    0 1 1 1
+    1 1 1 1
+   }
+   Alpha {
+    0 0
+    0.045 0.5
+    0.703 0.321
+    1 0
+   }
+   Size {
+    0 0.311
+    1 1
+   }
+   EmittingTime 4.5
+   Repeat 0
+   EnableLight 1
+   MaxLV 7
+   RelativeLV 1
+   LightColorMast {
+    0 0.2 0.0588 0.0588
+   }
+   LightIntensityMast {
+    0 0
+    0 1
+    0.013 1
+    0.028 0
+    1 0
+   }
+   LightIntensityResponse 10
+  }
+  EmitterDef Explosion_Flame_c6 {
+   ShapeType Ellipse
+   ShapeSize 2 1 2
+   ConeAngle 360 10 50
+   ConeAngleMinDist 180
+   MaxNum 2
+   BirthRate 2000
+   Offset 0 0.3 0
+   Angles 0 0 0
+   LocalTransform 0
+   Material "{6E033C070B32B17C}Particles/_Materials/Fire/Explosion_Base_03.emat"
+   StretchMultiplier 1
+   StreakFullUV 0
+   SizeMultiplier 1.5
+   SizeRND 2
+   RotMultiplier 4
+   RotRND 2
+   RandomRotDir 1
+   RandomAngle 1
+   FlipU Random
+   Velocity 0
+   AirResistance 1.95
+   WindInfluence 0.2
+   GravityMultiply 0.05
+   GravityMultiplyRND -0.1
+   AnimFPS 300
+   Lifetime 0.01
+   LifetimeRND 0
+   Color {
+    0 0.2 0.0588 0.0588
+    1 0.2 0.0588 0.0588
+   }
+   Emissivity {
+    0 0.777
+   }
+   RotationSpeed {
+    0 1
+    1 0.624
+   }
+   EmittingTime 0.05
+   Repeat 0
+   AlphaMast {
+    0 1
+    0.619 0.707
+    1 0
+   }
+   VelocityMast {
+    0 1
+    0.488 0.959
+    1 0.803
+   }
+  }
+  EmitterDef trigger_Mortar_c6 {
+   ConeAngle 360 0 1
+   MaxNum 1
+   BirthRate 100
+   Offset 0 1 0
+   Angles 180 0 0
+   ParticleType Prefab
+   Prefab "{C67A100000000002}Prefabs/Mortars/Parts/TW_MortarBlastTrigger.et"
+   Velocity 55
+   EnableCollisions 1
+   NormalRestitution 0
+   TagentialRestitution 0
+   Friction 0
+   Lifetime 0.2
+   LifetimeShortening 0
+   EmittingTime 0.1
+   Repeat 0
+  }
+  EmitterDef Light_c7 {
+   ShapeType Sphere
+   ShapeSize 1 1 1
+   MaxNum 1
+   BirthRate 0
+   Offset 0 1.5 1.5
+   Angles 0 0 0
+   LocalTransform 0
+   LodMin 0
+   LodMax 2
+   Material "{77ED367ABC13B69F}Particles/_Materials/Fire/FireBurn_anim_01_Strong_Blurred.emat"
+   SizeMultiplier 0.01
+   RandomRotDir 0
+   RandomAngle 1
+   Velocity 0
+   AnimOnce 0
+   AnimFPS 80
+   LifetimeByAnim 0
+   RandomFrame 1
+   Lifetime 0.5
+   LifetimeRND 0
+   Color {
+    0 1 1 1
+    1 1 1 1
+   }
+   Alpha {
+    0 0
+    0.045 0.5
+    0.703 0.321
+    1 0
+   }
+   Size {
+    0 0.311
+    1 1
+   }
+   EmittingTime 4.5
+   Repeat 0
+   EnableLight 1
+   MaxLV 7
+   RelativeLV 1
+   LightColorMast {
+    0 0.2 0.0941 0.0588
+   }
+   LightIntensityMast {
+    0 0
+    0 1
+    0.013 1
+    0.028 0
+    1 0
+   }
+   LightIntensityResponse 10
+  }
+  EmitterDef Explosion_Flame_c7 {
+   ShapeType Ellipse
+   ShapeSize 2 1 2
+   ConeAngle 360 10 50
+   ConeAngleMinDist 180
+   MaxNum 2
+   BirthRate 2000
+   Offset 0 0.3 0
+   Angles 0 0 0
+   LocalTransform 0
+   Material "{6E033C070B32B17C}Particles/_Materials/Fire/Explosion_Base_03.emat"
+   StretchMultiplier 1
+   StreakFullUV 0
+   SizeMultiplier 1.5
+   SizeRND 2
+   RotMultiplier 4
+   RotRND 2
+   RandomRotDir 1
+   RandomAngle 1
+   FlipU Random
+   Velocity 0
+   AirResistance 1.95
+   WindInfluence 0.2
+   GravityMultiply 0.05
+   GravityMultiplyRND -0.1
+   AnimFPS 300
+   Lifetime 0.01
+   LifetimeRND 0
+   Color {
+    0 0.2 0.0941 0.0588
+    1 0.2 0.0941 0.0588
+   }
+   Emissivity {
+    0 0.777
+   }
+   RotationSpeed {
+    0 1
+    1 0.624
+   }
+   EmittingTime 0.05
+   Repeat 0
+   AlphaMast {
+    0 1
+    0.619 0.707
+    1 0
+   }
+   VelocityMast {
+    0 1
+    0.488 0.959
+    1 0.803
+   }
+  }
+  EmitterDef trigger_Mortar_c7 {
    ConeAngle 360 0 1
    MaxNum 1
    BirthRate 100

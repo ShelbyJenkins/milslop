@@ -11,6 +11,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $altProject = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../ArenaLifecycleTest.gproj'))
 . (Join-Path $PSScriptRoot '../../../../tools/Enfusion-Projects.ps1')
+. (Join-Path $PSScriptRoot '../../../tools/MS-TestEngine.ps1')
 $altRepository = Get-EnfusionWorkspaceRoot
 $altServerExe = Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe'
 $altClientExe = Join-Path $GameDirectory 'ArmaReforgerSteamDiag.exe'
@@ -54,7 +55,7 @@ $altClientCount = 0
 $altJoinAt = $null
 Write-Output "Arena lifecycle diagnostic session: $SessionDirectory"
 try {
-    $altServer = Start-Process -FilePath $altServerExe -ArgumentList $altServerArgs -WorkingDirectory $altRepository -WindowStyle Hidden -PassThru
+    $altServer = Start-MSTestEngine $altServerExe $altServerProfile $altServerArgs Hidden
     $altProcesses.Add($altServer)
     Write-Output "Server PID=$($altServer.Id)"
     Start-Sleep -Seconds 5
@@ -73,7 +74,7 @@ try {
             $altClientArgs = $altShared + @('-addons', 'B93719D4C02E68AF', '-addonsDir', (Quote-ALTArgument $altRoots), '-client', "127.0.0.1:$Port", '-profile', (Quote-ALTArgument $altClientProfile))
             $altWindowStyle = 'Hidden'
             if ($ShowClient) { $altWindowStyle = 'Normal' }
-            $altClient = Start-Process -FilePath $altClientExe -ArgumentList $altClientArgs -WorkingDirectory $GameDirectory -WindowStyle $altWindowStyle -PassThru
+            $altClient = Start-MSTestEngine $altClientExe $altClientProfile $altClientArgs $altWindowStyle
             $altProcesses.Add($altClient)
             Write-Output "Client $altClientCount PID=$($altClient.Id)"
         }
@@ -94,6 +95,7 @@ try {
 }
 finally {
     for ($altIndex = $altProcesses.Count - 1; $altIndex -ge 0; $altIndex--) { Stop-ALTOwnedProcess $altProcesses[$altIndex] }
+    Remove-MSTestEngines
     Write-Output "Stopped only this run's processes. Logs: $SessionDirectory"
 }
 & (Join-Path $PSScriptRoot 'Read-ALT_Result.ps1') -SessionDirectory $SessionDirectory -Clients $Clients

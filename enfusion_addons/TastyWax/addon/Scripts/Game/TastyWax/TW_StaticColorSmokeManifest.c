@@ -3,6 +3,8 @@
 // Other emitters and all settings survive unchanged unless explicitly overridden.
 // Palette templates reserve an eight-hex GUID namespace; the final eight digits
 // encode the catalog index. Ordinary requests keep their authored output GUID.
+// A palette's effects are generated several colors to a file, which SpawnOutput
+// plays one color of; every other output plays as it is.
 // Manifest filenames must contain "StaticColorSmoke" for Workbench discovery.
 
 [BaseContainerProps()]
@@ -137,6 +139,15 @@ class TW_StaticColorSmokeManifest
 	string GetOutputDirectory() { return m_sOutputDirectory; }
 	ResourceName GetPaletteDefinition() { return m_rPaletteDefinition; }
 
+	// Colors held by one generated output: a palette effect's file holds
+	// several, in catalog order, and is named after the first.
+	int GetColorsPerOutput()
+	{
+		if (m_Palette && m_aRequests[0].GetOutputExtension() == "ptc")
+			return TW_ChromaticSmokeGeneratedResources.COLORS_PER_EFFECT;
+		return 1;
+	}
+
 	protected bool LoadPalette(out string reason)
 	{
 		if (m_rPaletteDefinition.IsEmpty())
@@ -187,7 +198,9 @@ class TW_StaticColorSmokeManifest
 	// string from prefabs, so the derivation must stay trivial and stable.
 	ResourceName GetOutputResource(int index)
 	{
-		TW_StaticColorSmokeRequest request = GetRequest(index);
+		if (index < 0 || index >= GetRequestCount())
+			return "";
+		TW_StaticColorSmokeRequest request = GetRequest(index - index % GetColorsPerOutput());
 		if (!request)
 			return "";
 		return "{" + request.GetOutputGuid() + "}" + m_sOutputDirectory + "/"
@@ -203,6 +216,62 @@ class TW_StaticColorSmokeManifest
 		if (!selection || !selection.IsValid())
 			return ResourceName.Empty;
 		return GetOutputResource(selection.GetResourceIndex());
+	}
+
+	// Spawns a request's effect. A palette effect holds several colors that
+	// would all play, so the other colors' emitters are finished before
+	// anything simulates; the requested color plays as authored. Emitters
+	// exist only once an effect plays, so params must keep PlayOnSpawn.
+	ParticleEffectEntity SpawnOutput(int index, notnull ParticleEffectEntitySpawnParams params)
+	{
+		ResourceName output = GetOutputResource(index);
+		if (output.IsEmpty())
+			return null;
+		ParticleEffectEntity effect = ParticleEffectEntity.SpawnParticleEffect(output, params);
+		if (!effect || GetColorsPerOutput() == 1)
+			return effect;
+
+		Particles particles = effect.GetParticles();
+		int colors = TW_ChromaticSmokeGeneratedResources.GetEffectColorCount(index, GetRequestCount());
+		int emitters;
+		if (particles)
+			emitters = particles.GetNumEmitters();
+		if (emitters == 0 || emitters % colors != 0)
+		{
+			PrintFormat(
+				"TW_STATIC_COLOR_SMOKE_MANIFEST event=spawn_failed reason=output_emitters_differ_from_palette output=%1 emitters=%2 colors=%3 action=run_workbench_plugin plugin=\"TastyWax > Generate Static Color Smokes\"",
+				output,
+				emitters,
+				colors,
+				level: LogLevel.ERROR
+			);
+			SCR_EntityHelper.DeleteEntityAndChildren(effect);
+			return null;
+		}
+		int colorEmitters = emitters / colors;
+		int first = TW_ChromaticSmokeGeneratedResources.GetEmitterOffset(index, colorEmitters);
+		for (int emitter = 0; emitter < emitters; emitter++)
+		{
+			if (emitter >= first && emitter < first + colorEmitters)
+				continue;
+			particles.SetParam(emitter, EmitterParam.BIRTH_RATE, 0.0);
+			particles.SetParam(emitter, EmitterParam.BIRTH_RATE_RND, 0.0);
+			particles.SetParam(emitter, EmitterParam.EMITTING_TIME, 0.0);
+			particles.SetParam(emitter, EmitterParam.REPEAT, false);
+		}
+		return effect;
+	}
+
+	// Spawns the palette effect nearest an sRGB color; null without a palette.
+	ParticleEffectEntity SpawnClosestOutput(int red, int green, int blue,
+		notnull ParticleEffectEntitySpawnParams params)
+	{
+		if (!m_Palette)
+			return null;
+		TW_StaticSmokeSelection selection = m_Palette.SelectClosest(red, green, blue);
+		if (!selection || !selection.IsValid())
+			return null;
+		return SpawnOutput(selection.GetResourceIndex(), params);
 	}
 
 	static TW_StaticColorSmokeManifest Load(ResourceName resourceName,

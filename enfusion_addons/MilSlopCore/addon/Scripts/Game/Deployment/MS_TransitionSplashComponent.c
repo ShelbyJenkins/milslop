@@ -5,6 +5,26 @@ enum MS_ESplashBackdrop
 	MATCH_START
 }
 
+modded class SCR_LoadingScreenComponent
+{
+	override void OnMissionDataRetrieved(SCR_MissionHeader header)
+	{
+		if (!header || header.m_sGameMode != "Mil Slop")
+		{
+			super.OnMissionDataRetrieved(header);
+			return;
+		}
+
+		// Keep native progress without loading the mission photo before the round is known.
+		if (m_Widgets.m_wPhotoGroup) m_Widgets.m_wPhotoGroup.SetVisible(false);
+		if (m_Widgets.m_wTextGroup) m_Widgets.m_wTextGroup.SetVisible(false);
+		ImageWidget image = m_Widgets.m_wLoadingImage;
+		m_Widgets.m_wLoadingImage = null;
+		super.OnMissionDataRetrieved(header);
+		m_Widgets.m_wLoadingImage = image;
+	}
+}
+
 // Keep Reforger's loading audio, cursor and enter/exit events for Mil Slop handoffs.
 class MS_TransitionLoadingAnim : ArmaReforgerLoadingAnim
 {
@@ -30,8 +50,6 @@ class MS_TransitionLoadingAnim : ArmaReforgerLoadingAnim
 	void SetBackdrop(MS_ESplashBackdrop backdrop, ResourceName image, float minimumSeconds, float opacity = 1)
 	{
 		if (!m_wRoot || !m_Image) return;
-		if (backdrop == MS_ESplashBackdrop.SERVER_JOIN && image.IsEmpty())
-			image = InitialJoinImage();
 		if (m_eBackdrop != backdrop || m_rImage != image)
 		{
 			// A short warmup can end before the previous results have finished.
@@ -45,17 +63,6 @@ class MS_TransitionLoadingAnim : ArmaReforgerLoadingAnim
 			m_wRoot.SetOpacity(opacity);
 			if (opacity == 1) m_iShownAtMs = System.GetTickCount();
 		}
-	}
-
-	// Direct world launches have no mission header while replication catches up.
-	protected ResourceName InitialJoinImage()
-	{
-		if (m_eBackdrop == MS_ESplashBackdrop.SERVER_JOIN) return m_rImage;
-		array<MS_WorldRootEntity> roots = {};
-		if (MS_WorldRootEntity.CollectRegisteredRoots(GetGame().GetWorld(), roots) != 1) return "";
-		array<ResourceName> images = roots[0].GetServerJoinImages();
-		if (!images || images.IsEmpty()) return "";
-		return images[0];
 	}
 
 	protected void SetImage(MS_ESplashBackdrop backdrop, ResourceName image)
@@ -81,6 +88,7 @@ class MS_TransitionLoadingAnim : ArmaReforgerLoadingAnim
 		return backdrop;
 	}
 
+	bool HasShownBackdrop() { return m_iShownAtMs != -1; }
 	bool IsShowingMatchArt() { return m_eBackdrop == MS_ESplashBackdrop.MATCH_START; }
 	bool MinimumElapsed(float seconds) { return !m_Image || (m_iShownAtMs != -1 && System.GetTickCount(m_iShownAtMs) * 0.001 >= seconds); }
 }
@@ -92,6 +100,7 @@ class MS_TransitionSplashComponentClass : SCR_BaseGameModeComponentClass
 
 class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 {
+	protected static const float WARMUP_JOIN_BUFFER_SECONDS = 2;
 	protected ref MS_TransitionLoadingAnim m_Loading;
 	protected MS_DeploymentStateComponent m_DeploymentState;
 	protected RV_BoundaryCurtainComponent m_Curtain;
@@ -99,12 +108,11 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 	protected IEntity m_OutgoingBody;
 	protected int m_iRevealedAtMs;
 	protected Widget m_wRevealingBackdrop;
-	protected int m_iRevealSequence;
+	protected int m_iRevealSequence = -1;
 	protected bool m_bNativeLoading;
 	protected int m_iSequence = -1;
 	protected int m_iHandoffSequence = -1;
 	protected int m_iPhase = MS_EMatchPhase.MS_MATCH_PHASE_INVALID;
-	protected int m_iMinimumSequence;
 	protected int m_iLastCombatSequence = -1;
 	protected int m_iResultsDismissedThrough = -1;
 	protected ref MS_MatchHUD m_PostRoundHUD;
@@ -134,22 +142,20 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 			return;
 		if (!m_DeploymentState)
 			m_DeploymentState = MS_DeploymentStateComponent.Cast(owner.FindComponent(MS_DeploymentStateComponent));
-		if (m_DeploymentState && m_DeploymentState.HasHostFailed())
-		{
-			ShowHostFailure();
-			return;
-		}
 		if (!m_DeploymentState)
 		{
 			if (m_bLoading) ShowLoading();
-			SetBackdrop(false);
+			return;
+		}
+		if (m_DeploymentState.HasHostFailed())
+		{
+			ShowHostFailure();
 			return;
 		}
 
 		int sequence = m_DeploymentState.GetMatchSequence();
 		int phase = m_DeploymentState.GetMatchPhase();
-		// A client connecting during results is still waiting for its first round.
-		if (phase == MS_EMatchPhase.MS_MATCH_PHASE_COMPLETE && m_bLoading && !m_bCombatHandoff && IsServerJoin())
+		if (phase == MS_EMatchPhase.MS_MATCH_PHASE_COMPLETE && IsServerJoin())
 		{
 			DismissResultsBefore(sequence + 1);
 			phase = MS_EMatchPhase.MS_MATCH_PHASE_INVALID;
@@ -167,28 +173,12 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 		bool complete = phase == MS_EMatchPhase.MS_MATCH_PHASE_COMPLETE;
 		bool enteringCombat = phase == MS_EMatchPhase.MS_MATCH_PHASE_STARTING || phase == MS_EMatchPhase.MS_MATCH_PHASE_LIVE;
 		if (complete) m_iLastCombatSequence = sequence;
-		if (sequence != m_iSequence)
+		if (sequence != m_iSequence || phase == MS_EMatchPhase.MS_MATCH_PHASE_INVALID || (complete && expired))
 		{
-			if (m_iSequence >= 0)
-				BeginLoading();
-			m_iMinimumSequence = sequence;
+			if (!m_bLoading) BeginLoading();
 			m_bCombatHandoff = false;
 		}
-		if (phase == MS_EMatchPhase.MS_MATCH_PHASE_INVALID)
-		{
-			if (m_iPhase != MS_EMatchPhase.MS_MATCH_PHASE_INVALID)
-				BeginLoading();
-			m_iMinimumSequence = sequence + 1;
-			m_bCombatHandoff = false;
-		}
-		else if (complete && expired)
-		{
-			if (m_iMinimumSequence <= sequence)
-				BeginLoading();
-			m_iMinimumSequence = sequence + 1;
-			m_bCombatHandoff = false;
-		}
-		else if (!m_bCombatHandoff && m_iHandoffSequence == sequence && (warmupEnded || enteringCombat))
+		if (!m_bCombatHandoff && (warmupEnded || enteringCombat) && (m_iHandoffSequence == sequence || IsServerJoin()))
 		{
 			BeginLoading();
 			m_bCombatHandoff = true;
@@ -225,14 +215,20 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 		}
 
 		ShowLoading();
-		SetBackdrop(m_bCombatHandoff);
+		float minimumSeconds = m_DeploymentState.GetLoadingScreenMinimumSeconds();
+		if (warmup && IsServerJoin() && m_Loading && !m_Loading.HasShownBackdrop())
+		{
+			if (now < 0) return;
+			if (remaining <= minimumSeconds + WARMUP_JOIN_BUFFER_SECONDS) m_bCombatHandoff = true;
+		}
+		bool hasBackdrop = SetBackdrop(m_bCombatHandoff);
 		if (IsShowingMatchArt()) DismissResultsBefore(sequence);
 		m_fWaitSeconds += timeSlice;
 		string waiting = "match";
-		if (sequence >= m_iMinimumSequence && now >= 0 && !warmupEnded)
-			waiting = GetWaitingReason(controller, body);
-		if (waiting.IsEmpty() && (!m_bNativeLoading || !m_Loading.MinimumElapsed(m_DeploymentState.GetLoadingScreenMinimumSeconds())))
+		if (!hasBackdrop || !m_bNativeLoading || !m_Loading.MinimumElapsed(minimumSeconds))
 			waiting = "loading_screen";
+		else if (now >= 0 && (enteringCombat || (warmup && !warmupEnded && !m_bCombatHandoff)))
+			waiting = GetWaitingReason(controller, body, warmup);
 		if (waiting.IsEmpty())
 		{
 			m_bLoading = false;
@@ -254,31 +250,26 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 		}
 	}
 
-	protected bool IsServerJoin() { return m_iLastCombatSequence < 0 && !Replication.IsServer(); }
+	protected bool IsServerJoin() { return m_iRevealSequence < 0 && !Replication.IsServer(); }
 
-	protected void SetBackdrop(bool matchArt, float opacity = 1)
+	protected bool SetBackdrop(bool matchArt, float opacity = 1)
 	{
-		if (!m_Loading) return;
+		if (!m_Loading) return false;
 		MS_ESplashBackdrop backdrop;
 		ResourceName image;
-		if (matchArt && m_DeploymentState)
-		{
-			backdrop = MS_ESplashBackdrop.MATCH_START;
-			image = m_DeploymentState.GetMatchStartImage(m_iSequence);
-		}
-		else if (!IsServerJoin())
+		if (!matchArt && !IsServerJoin())
 		{
 			backdrop = MS_ESplashBackdrop.POST_MATCH;
-			if (m_DeploymentState) image = m_DeploymentState.GetPostMatchImage(m_iLastCombatSequence);
+			image = m_DeploymentState.GetPostMatchImage(m_iLastCombatSequence);
 		}
 		else
 		{
+			if (!m_DeploymentState.TryGetLoadingImage(matchArt, image)) return false;
 			backdrop = MS_ESplashBackdrop.SERVER_JOIN;
-			if (m_DeploymentState) image = m_DeploymentState.GetServerJoinImage();
+			if (matchArt) backdrop = MS_ESplashBackdrop.MATCH_START;
 		}
-		float minimumSeconds;
-		if (m_DeploymentState) minimumSeconds = m_DeploymentState.GetLoadingScreenMinimumSeconds();
-		m_Loading.SetBackdrop(backdrop, image, minimumSeconds, opacity);
+		m_Loading.SetBackdrop(backdrop, image, m_DeploymentState.GetLoadingScreenMinimumSeconds(), opacity);
+		return true;
 	}
 
 	protected void UpdateReveal(float fadeSeconds)
@@ -317,7 +308,8 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 
 	bool CanHoldResults(int sequence)
 	{
-		return m_DeploymentState && !m_DeploymentState.HasHostFailed() && sequence > m_iResultsDismissedThrough;
+		// Scores can replicate before the deployment phase.
+		return m_DeploymentState && !m_DeploymentState.HasHostFailed() && !IsServerJoin() && sequence > m_iResultsDismissedThrough;
 	}
 
 	bool HoldResults(MS_MatchHUD hud, int sequence)
@@ -399,19 +391,15 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 		m_Loading = null;
 	}
 
-	protected string GetWaitingReason(PlayerController controller, IEntity body)
+	protected string GetWaitingReason(PlayerController controller, IEntity body, bool warmup)
 	{
-		MS_SpectatorComponent spectator = MS_SpectatorComponent.GetInstance();
-		if ((m_iPhase == MS_EMatchPhase.MS_MATCH_PHASE_STARTING || m_iPhase == MS_EMatchPhase.MS_MATCH_PHASE_LIVE)
-			&& spectator && spectator.HasLocalView()) return "";
+		if (!warmup)
+		{
+			MS_SpectatorComponent spectator = MS_SpectatorComponent.GetInstance();
+			if (spectator && spectator.HasLocalView()) return "";
+		}
 		if (controller && m_DeploymentState.IsWaitingForNextMatch(controller.GetPlayerId()))
 			return "next_match";
-		bool warmup = m_iPhase == MS_EMatchPhase.MS_MATCH_PHASE_PREPARING;
-		bool combat = m_iPhase == MS_EMatchPhase.MS_MATCH_PHASE_STARTING
-			|| m_iPhase == MS_EMatchPhase.MS_MATCH_PHASE_LIVE
-			|| m_iPhase == MS_EMatchPhase.MS_MATCH_PHASE_COMPLETE;
-		if (!warmup && !combat)
-			return "phase";
 		if (!body || body.IsDeleted() || body == m_OutgoingBody)
 			return "character";
 		CameraManager cameras = GetGame().GetCameraManager();
@@ -460,7 +448,7 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 		m_iSequence = -1;
 		m_iHandoffSequence = -1;
 		m_iPhase = MS_EMatchPhase.MS_MATCH_PHASE_INVALID;
-		m_iMinimumSequence = 0;
+		m_iRevealSequence = -1;
 		m_iLastCombatSequence = -1;
 		m_iResultsDismissedThrough = -1;
 		m_bCombatHandoff = false;

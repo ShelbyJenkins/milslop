@@ -1,0 +1,486 @@
+//! Mil Slop Website - Arenas
+//! ===========================
+//!
+//! Picking an arena shows its loading screen with the opening text the game
+//! lays over it. Below that are the shared join and post-match images.
+//!
+//! An arena without its own loading screen draws a random join image in game.
+//! Here it always shows the same one.
+//!
+//! The `opening-text` utility in `tailwind.css` places the text box as the
+//! game does. Each arena carries its start message layout's font size,
+//! alignment and width rule.
+
+use std::num::NonZeroU8;
+
+use dioxus::prelude::*;
+
+use crate::systems::CARD_ART;
+
+/// The selected arena's screen is at most 1200 CSS pixels wide.
+const SCREEN_ART: AssetOptions = AssetOptions::image().with_jpg().into_asset_options();
+
+/// Picker thumbnails are about 160 CSS pixels wide.
+const THUMBNAIL_ART: AssetOptions = AssetOptions::image()
+    .with_size(ImageSize::Manual {
+        width: 480,
+        height: 270,
+    })
+    .with_jpg()
+    .into_asset_options();
+
+const UNEXPLAINED_MYSTERIES_ALT: &str = "Painting of a man in glasses beside a lava lamp and a beige computer showing a news page headlined Unexplained mysteries continue around island.";
+const MILITARY_CRISIS_ALT: &str =
+    "Painting of a woman at a computer showing a news page headlined Military crisis on Avalon.";
+const BUBBLES_IN_THE_ARCTIC_ALT: &str = "Painting of a smiling woman in glasses at a home computer showing a news page headlined Bubbles in the Arctic.";
+
+/// One arena in the picker, with the loading screen shown when it's picked.
+struct Arena {
+    name: &'static str,
+    /// Short game mode line under the thumbnail.
+    mode: &'static str,
+    /// Game modes and teams beside the arena's name above the screen.
+    details: &'static str,
+    screen: Asset,
+    thumbnail: Asset,
+    screen_alt: &'static str,
+    opening_text: Option<OpeningText>,
+}
+
+/// The text the game lays over an arena's loading screen.
+struct OpeningText {
+    text: &'static str,
+    /// The layout's font size in pixels of the game's 1920 by 1080 frame.
+    /// Layouts that don't set one use 30.
+    font_size: NonZeroU8,
+    is_centered: bool,
+    /// The box shrinks to the text instead of taking its usual width.
+    fits_text: bool,
+}
+
+impl OpeningText {
+    /// The text box, for the screen figure. The figure is the size container,
+    /// so 100cqw is the game frame's 1920 pixels.
+    fn render(&self) -> Element {
+        // Unless it fits its text, the box takes about half the screen,
+        // widening to nearly all of it on narrow screens.
+        let box_class = if self.fits_text {
+            "opening-text w-max"
+        } else {
+            "opening-text w-[max(52.08cqw,min(100cqw_-_24px,340px))]"
+        };
+        let alignment = if self.is_centered {
+            "text-center"
+        } else {
+            "text-left"
+        };
+        // Scales with the screen as the game's text does. Half the game size
+        // is the floor, so phones can read it.
+        let game_pixels = f32::from(self.font_size.get());
+        let font_size = format!(
+            "font-size: max({}px, {:.4}cqw)",
+            game_pixels / 2.0,
+            game_pixels / 19.2
+        );
+
+        rsx! {
+            div { class: box_class,
+                p { class: alignment, style: font_size, "{self.text}" }
+            }
+        }
+    }
+}
+
+/// A shared join or post-match image, shown as a captioned card.
+struct WorldImage {
+    name: &'static str,
+    image: Asset,
+    alt: &'static str,
+}
+
+static ARENAS: [Arena; 14] = [
+    Arena {
+        name: "Vanilla",
+        mode: "Deathmatch, king of the hill",
+        details: "Team deathmatch · King of the hill · US, USSR, FIA",
+        screen: asset!("/assets/arenas/vanilla.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/vanilla.jpg", THUMBNAIL_ART),
+        screen_alt: "Painting of a soldier pulling another out of a swamp below a water tower.",
+        opening_text: Some(OpeningText {
+            text: "'It's better to have a fort and not need it, than to not have a fort and need it', is what Tom always said. Well, ol' Tom, looks like everyone needs having your fort now.",
+            font_size: NonZeroU8::new(36).unwrap(),
+            is_centered: false,
+            fits_text: false,
+        }),
+    },
+    Arena {
+        name: "Pils",
+        mode: "Deathmatch, king of the hill",
+        details: "Team deathmatch · King of the hill · US, USSR, FIA",
+        screen: asset!("/assets/arenas/pils.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/pils.jpg", THUMBNAIL_ART),
+        screen_alt: "Painting of a yellow speedboat racing toward a landing ship with its stern open, a soldier aboard trading fire with soldiers on a concrete pier beside a red pickup, a small helicopter overhead.",
+        opening_text: None,
+    },
+    Arena {
+        name: "Skau Point",
+        mode: "Team deathmatch",
+        details: "Team deathmatch · US, USSR",
+        screen: asset!("/assets/arenas/skau-point.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/skau-point.jpg", THUMBNAIL_ART),
+        screen_alt: "Painting of a couple on a wooden lookout above a rocky coast, a grey warship offshore and a pale wall rising from the sea.",
+        opening_text: Some(OpeningText {
+            text: "The veil. Anyone who slept next to a radio knew it. The familiar chirp and static dragging you between worlds. This mornings call was not unexpected. The world it dragged them into was.",
+            font_size: NonZeroU8::new(42).unwrap(),
+            is_centered: false,
+            fits_text: false,
+        }),
+    },
+    Arena {
+        name: "Saint-Pierre",
+        mode: "Team deathmatch",
+        details: "Team deathmatch · US, USSR, FIA, Survivors",
+        screen: asset!("/assets/arenas/unexplained-mysteries.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/unexplained-mysteries.jpg", THUMBNAIL_ART),
+        screen_alt: UNEXPLAINED_MYSTERIES_ALT,
+        opening_text: Some(OpeningText {
+            text: "It was a Sunday eve. It came from the water. We could only wonder. It crawled upon the shore. Did it come or did it awaken?",
+            font_size: NonZeroU8::new(42).unwrap(),
+            is_centered: false,
+            fits_text: false,
+        }),
+    },
+    Arena {
+        name: "Argent Artifact Assault",
+        mode: "Team deathmatch",
+        details: "Team deathmatch · Survivors, US",
+        screen: asset!("/assets/arenas/military-crisis-on-avalon.jpg", SCREEN_ART),
+        thumbnail: asset!(
+            "/assets/arenas/military-crisis-on-avalon.jpg",
+            THUMBNAIL_ART
+        ),
+        screen_alt: MILITARY_CRISIS_ALT,
+        opening_text: Some(OpeningText {
+            text: "Join the marines they said. See the world they said. Not, 'Storm the castle' or 'Capture the mystery science briefcase'. I should of been a plumber - Less macguffins and better McBenifits.",
+            font_size: NonZeroU8::new(36).unwrap(),
+            is_centered: false,
+            fits_text: false,
+        }),
+    },
+    Arena {
+        name: "islanded in a stream of stars",
+        mode: "Team survivor",
+        details: "Team survivor · US, USSR, FIA",
+        screen: asset!(
+            "/assets/arenas/islanded-in-a-stream-of-stars.jpg",
+            SCREEN_ART
+        ),
+        thumbnail: asset!(
+            "/assets/arenas/islanded-in-a-stream-of-stars.jpg",
+            THUMBNAIL_ART
+        ),
+        screen_alt: "Painting of a soldier tying an old boat to a pier as others run along it, a towering white wall rising behind the village.",
+        opening_text: Some(OpeningText {
+            text: "\"There are decades where nothing happens and days where decades happen. You and your antiques can have a victory, or a future. Either way, the Adelaide will hold as long as possible for you.\"",
+            font_size: NonZeroU8::new(30).unwrap(),
+            is_centered: false,
+            fits_text: false,
+        }),
+    },
+    Arena {
+        name: "sine qua non",
+        mode: "Survivor",
+        details: "Survivor · Free for all",
+        screen: asset!("/assets/arenas/sine-qua-non.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/sine-qua-non.jpg", THUMBNAIL_ART),
+        screen_alt: "Painting of a man clinging to a motorboat flung into the air above a pier, water pouring from its hull, a glittering white wall rising from the sea beside it.",
+        opening_text: Some(OpeningText {
+            text: "\"That which without. That's why we'll wait until the fourth horn. We won't leave friends at the beach. You shouldn't either.\"",
+            font_size: NonZeroU8::new(30).unwrap(),
+            is_centered: false,
+            fits_text: false,
+        }),
+    },
+    Arena {
+        name: "32 Miles an Hour",
+        mode: "Last survivor race",
+        details: "Last survivor race · Free for all",
+        screen: asset!("/assets/arenas/thirty-two-miles-an-hour.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/thirty-two-miles-an-hour.jpg", THUMBNAIL_ART),
+        screen_alt: "Painting of a lakeside campsite with tents, campers and a barbecue, and a boat at the dock painted with the 37th annual Harvest Fest kart race and BBQ.",
+        opening_text: Some(OpeningText {
+            text: "Ask not for whom the dinner bell rings....",
+            font_size: NonZeroU8::new(40).unwrap(),
+            is_centered: true,
+            fits_text: false,
+        }),
+    },
+    Arena {
+        name: "mount 2 mount",
+        mode: "Race",
+        details: "Race · Free for all",
+        screen: asset!("/assets/arenas/mount-2-mount.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/mount-2-mount.jpg", THUMBNAIL_ART),
+        screen_alt: "Painting of an orange hatchback driving across a wooden bridge toward a hilltop.",
+        opening_text: None,
+    },
+    Arena {
+        name: "The Fast and the Tyrannous",
+        mode: "Race",
+        details: "Race · Free for all",
+        screen: asset!("/assets/arenas/the-fast-and-the-tyrannous.jpg", SCREEN_ART),
+        thumbnail: asset!(
+            "/assets/arenas/the-fast-and-the-tyrannous.jpg",
+            THUMBNAIL_ART
+        ),
+        screen_alt: "Painting of a white sports car drifting on a runway between plumes of pink smoke while a man films it from the grass.",
+        opening_text: Some(OpeningText {
+            text: "\"I asked Sean if the 'D' stood for 'Dinosaur,' and he just looked at me like an idiot. I had nightmares before the big day, OK! It's probably just nerves. Ever since he brought those tapes back from his trip to Japan, half the island has been living and breathing it. Initial D, I thought it was silly, but people have been streaming in over the past week for the event. You know you made it as a place when someone from Dallas wants to judge how you cook meat over the fire!\"",
+            font_size: NonZeroU8::new(30).unwrap(),
+            is_centered: false,
+            fits_text: false,
+        }),
+    },
+    Arena {
+        name: "it's better than i ever even knew",
+        mode: "Race",
+        details: "Race · Free for all",
+        screen: asset!("/assets/arenas/bubbles-in-the-arctic.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/bubbles-in-the-arctic.jpg", THUMBNAIL_ART),
+        screen_alt: BUBBLES_IN_THE_ARCTIC_ALT,
+        opening_text: Some(OpeningText {
+            text: "'WHATEVER ANIMAL OF WAR LANA!'",
+            font_size: NonZeroU8::new(48).unwrap(),
+            is_centered: false,
+            fits_text: true,
+        }),
+    },
+    Arena {
+        name: "it's like i'm living in my favorite movie!",
+        mode: "Race",
+        details: "Race · Free for all",
+        screen: asset!("/assets/arenas/favorite-movie.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/favorite-movie.jpg", THUMBNAIL_ART),
+        screen_alt: "Painting of a landing ship at sea seen from above, a small plane parked on its flight deck.",
+        opening_text: Some(OpeningText {
+            text: "'It's like I'm living in my favorite movie!'",
+            font_size: NonZeroU8::new(42).unwrap(),
+            is_centered: false,
+            fits_text: true,
+        }),
+    },
+    Arena {
+        name: "Duck Down",
+        mode: "Race",
+        details: "Race · Free for all",
+        screen: asset!("/assets/arenas/duck-down.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/duck-down.jpg", THUMBNAIL_ART),
+        screen_alt: "Painting of a young man and woman at a desk at night, holding photos of rubber ducks on a beach, a lit harbor through the window.",
+        opening_text: Some(OpeningText {
+            text: "\"'pip pip' she'd say when saw them walking along the beach. A container ship had lost them in a storm, and they washed up for months. Years ago felt like yesterday, but yesterday feels like a dream. 'pip pi...', she started, but then trailed off. I looked in the mirror to see her transfixed face staring out the window and out into the bay. What is the purpose of a rubber duck? What is the purpose of a parent that can't help their kid? They were no longer little ducks, and it was now me lost in the sea.\"",
+            font_size: NonZeroU8::new(30).unwrap(),
+            is_centered: false,
+            fits_text: false,
+        }),
+    },
+    Arena {
+        name: "Adelaide, Bismarck, Chase",
+        mode: "Team race",
+        details: "Team race · US, USSR",
+        screen: asset!("/assets/arenas/abc.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/abc.jpg", THUMBNAIL_ART),
+        screen_alt: "Painting of a crew member in a headset looking out of an aircraft door at two landing ships at sea.",
+        opening_text: Some(OpeningText {
+            text: "Action stations! Action stations! Set condition one across the ship. Launch alert fighters, prepare for boarding parties, and have damage control ready to handle flooding in all starboard and engine compartments!",
+            font_size: NonZeroU8::new(36).unwrap(),
+            is_centered: false,
+            fits_text: false,
+        }),
+    },
+];
+
+static WORLD: [WorldImage; 9] = [
+    WorldImage {
+        name: "Airfield",
+        image: asset!("/assets/arenas/airfield.jpg", CARD_ART),
+        alt: "Painting of a woman pressing her palm against a towering white wall at the edge of an airfield at dusk.",
+    },
+    WorldImage {
+        name: "Unexplained Mysteries",
+        image: asset!("/assets/arenas/unexplained-mysteries.jpg", CARD_ART),
+        alt: UNEXPLAINED_MYSTERIES_ALT,
+    },
+    WorldImage {
+        name: "AI Breakthrough",
+        image: asset!("/assets/arenas/ai-breakthrough.jpg", CARD_ART),
+        alt: "Painting of a woman at a beige computer showing a news page headlined AI breakthrough.",
+    },
+    WorldImage {
+        name: "Military Crisis on Avalon",
+        image: asset!("/assets/arenas/military-crisis-on-avalon.jpg", CARD_ART),
+        alt: MILITARY_CRISIS_ALT,
+    },
+    WorldImage {
+        name: "Bubbles in the Arctic",
+        image: asset!("/assets/arenas/bubbles-in-the-arctic.jpg", CARD_ART),
+        alt: BUBBLES_IN_THE_ARCTIC_ALT,
+    },
+    WorldImage {
+        name: "Hike the Peaks",
+        image: asset!("/assets/arenas/hike-the-peaks.jpg", CARD_ART),
+        alt: "Travel poster of three hikers looking across forested hills to a bridge at sunset, listing four Everon peaks and their heights.",
+    },
+    WorldImage {
+        name: "Île-aux-Pins",
+        image: asset!("/assets/arenas/ile-aux-pins.jpg", CARD_ART),
+        alt: "Travel poster of a sailboat off a pine-covered beach with stilt cabins, titled Île-aux-Pins, Everon.",
+    },
+    WorldImage {
+        name: "Isle d'Argent",
+        image: asset!("/assets/arenas/isle-d-argent.jpg", CARD_ART),
+        alt: "Travel poster of an island castle across blue water, framed by red geraniums, titled Isle d'Argent, Everon.",
+    },
+    WorldImage {
+        name: "Saint-Pierre",
+        image: asset!("/assets/arenas/saint-pierre.jpg", CARD_ART),
+        alt: "Travel poster of a harbor town seen from castle battlements, titled Saint-Pierre, le port, vu du château de Montfort, Everon.",
+    },
+];
+
+#[component]
+pub fn Arenas() -> Element {
+    let mut selected_index = use_signal(|| 0usize);
+    let selected = &ARENAS[selected_index()];
+
+    rsx! {
+        document::Title { "Arenas | Mil Slop" }
+        section {
+            aria_labelledby: "arenas-title",
+            class: "mx-auto flex max-w-[1248px] flex-col gap-4 px-6 pt-[clamp(48px,5vw,72px)] pb-10",
+            h1 {
+                id: "arenas-title",
+                class: "text-[length:clamp(38px,4.6vw,64px)] font-bold uppercase leading-[1.05] tracking-[.1em]",
+                "Arenas"
+            }
+        }
+        section {
+            aria_labelledby: "screen-title",
+            class: "mx-auto flex max-w-[1248px] flex-col gap-6 px-6 pb-[clamp(64px,8vw,112px)]",
+            // Narrow screens scroll sideways. pt-1.5 keeps the focus outline,
+            // 5px outside a thumbnail, inside the scroller's clip.
+            div { class: "-mx-6 overflow-x-auto px-6 pt-1.5 pb-2",
+                div {
+                    role: "group",
+                    aria_label: "Arenas",
+                    class: "grid min-w-[940px] grid-cols-7 gap-x-3 gap-y-5",
+                    for (index, arena) in ARENAS.iter().enumerate() {
+                        ArenaPick {
+                            key: "{arena.name}",
+                            name: arena.name,
+                            mode: arena.mode,
+                            thumbnail: arena.thumbnail,
+                            is_selected: index == selected_index(),
+                            onpick: move |_| selected_index.set(index),
+                        }
+                    }
+                }
+            }
+            // Announces the newly picked arena, since focus stays on the picker.
+            div {
+                aria_live: "polite",
+                class: "flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5",
+                h2 {
+                    id: "screen-title",
+                    class: "text-[length:clamp(24px,2.4vw,32px)] font-bold leading-[1.15] tracking-[.02em]",
+                    "{selected.name}"
+                }
+                p { class: "text-[13px] font-semibold uppercase tracking-[.18em] text-faint",
+                    "{selected.details}"
+                }
+            }
+            // A text box taller than the screen's 16:9 stretches the figure,
+            // and the image covers the extra height.
+            figure { class: "@container relative grid aspect-video grid-cols-1 rounded-xs bg-black",
+                // Keyed so a pick replaces the element. A reused one keeps the
+                // old painting under the new text until the new image loads.
+                for arena in [selected] {
+                    img {
+                        key: "{arena.name}",
+                        src: arena.screen,
+                        alt: arena.screen_alt,
+                        width: "1920",
+                        height: "1080",
+                        class: "absolute inset-0 block size-full rounded-xs object-cover",
+                    }
+                }
+                if let Some(opening) = &selected.opening_text {
+                    {opening.render()}
+                }
+            }
+        }
+        section {
+            aria_labelledby: "world-title",
+            class: "mx-auto flex max-w-[1248px] flex-col gap-7 px-6 pb-[clamp(80px,9vw,128px)]",
+            h2 { id: "world-title", class: "section-title", "The world" }
+            ul { class: "grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-8",
+                for image in WORLD.iter() {
+                    li { key: "{image.name}",
+                        figure { class: "flex flex-col gap-2.5",
+                            img {
+                                src: image.image,
+                                alt: image.alt,
+                                loading: "lazy",
+                                decoding: "async",
+                                width: "960",
+                                height: "540",
+                                class: "block aspect-video h-auto w-full rounded-xs border border-line object-cover",
+                            }
+                            figcaption { class: "text-base font-semibold text-ink", "{image.name}" }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// One thumbnail in the arena picker. The selected one gets full-strength text
+/// and an amber ring.
+#[component]
+fn ArenaPick(
+    name: &'static str,
+    mode: &'static str,
+    thumbnail: Asset,
+    is_selected: bool,
+    onpick: EventHandler<MouseEvent>,
+) -> Element {
+    let tone = if is_selected {
+        "text-ink"
+    } else {
+        "text-muted hover:text-ink"
+    };
+    let ring = if is_selected {
+        "ring-2 ring-signal ring-offset-2 ring-offset-ground"
+    } else {
+        "ring-1 ring-line"
+    };
+    rsx! {
+        button {
+            r#type: "button",
+            aria_current: is_selected.then_some("true"),
+            onclick: move |event| onpick.call(event),
+            class: "flex min-h-11 min-w-0 cursor-pointer flex-col gap-2 text-left {tone}",
+            img {
+                src: thumbnail,
+                alt: "",
+                width: "480",
+                height: "270",
+                class: "block aspect-video h-auto w-full rounded-xs object-cover {ring}",
+            }
+            span { class: "flex flex-col gap-0.5",
+                span { class: "text-[15px] font-semibold leading-[1.3]", "{name}" }
+                span { class: "text-[13px] leading-[1.3] text-faint", "{mode}" }
+            }
+        }
+    }
+}

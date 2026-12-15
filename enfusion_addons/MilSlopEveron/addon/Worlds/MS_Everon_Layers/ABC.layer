@@ -2,7 +2,7 @@ MS_ArenaEntityClosed ABC {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{1C342B7C981F2669}Prefabs/Generated/MilSlopEveron/Arenas/ABC/ABC_Content.D45A35706EE3CD70.et"
+   m_rSnapshot "{3A2A6CDA83CAC755}Prefabs/Generated/MilSlopEveron/Arenas/ABC/ABC_Content.B59A54D3EB34ACD3.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/ABC"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {

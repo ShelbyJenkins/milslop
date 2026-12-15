@@ -5,12 +5,17 @@
 //! routed page, and the footer. Also holds the parts several pages share: the
 //! icon set and the page for unknown addresses.
 
+use dioxus::html::input_data::MouseButton;
 use dioxus::prelude::*;
 
-use crate::{DISCORD_INVITE_URL, Route, STEAM_STORE_URL, WORKSHOP_AUTHOR_URL};
+use crate::{
+    DISCORD_INVITE_URL, Route, SERVER_LIST_ID, SOCIAL_LINKS, STEAM_STORE_URL, WORKSHOP_AUTHOR_URL,
+};
 
 const FOOTER_HEADING: &str = "mb-1 text-xs font-bold uppercase tracking-[.18em] text-faint";
 const FOOTER_LINK: &str = "inline-flex min-h-11 items-center text-ink no-underline hover:underline";
+const BROWSE_SERVERS_BUTTON: &str = "button-primary min-h-11 gap-2 px-[18px] text-sm";
+const SOCIAL_PILL: &str = "inline-flex min-h-11 items-center rounded-xs border border-line px-4 text-[13px] font-bold uppercase tracking-[.14em] text-ink no-underline";
 
 #[component]
 pub fn SiteLayout() -> Element {
@@ -26,6 +31,8 @@ pub fn SiteLayout() -> Element {
 #[component]
 fn SiteHeader() -> Element {
     let route = use_route::<Route>();
+    let is_home = matches!(route, Route::Home { .. });
+    let navigator = navigator();
 
     rsx! {
         header { class: "border-b border-line",
@@ -33,22 +40,40 @@ fn SiteHeader() -> Element {
                 Link {
                     to: Route::home(),
                     class: "inline-flex min-h-11 items-center text-[19px] font-bold uppercase tracking-[.24em] text-ink no-underline",
-                    aria_current: matches!(route, Route::Home { .. }).then_some("page"),
+                    aria_current: is_home.then_some("page"),
                     "Mil Slop"
                 }
                 nav {
                     aria_label: "Main",
-                    class: "flex flex-wrap items-center gap-1",
+                    class: "ml-auto flex flex-wrap items-center gap-1",
                     NavLink {
                         to: Route::Systems {},
                         label: "Systems",
                         is_current: route == Route::Systems {},
                     }
                     NavLink {
-                        to: Route::About {},
-                        label: "About",
-                        is_current: route == Route::About {},
+                        to: Route::Arenas {},
+                        label: "Arenas",
+                        is_current: route == Route::Arenas {},
                     }
+                }
+                // One element on every page keeps focus across the route change.
+                // On Home the browser follows the fragment, which also scrolls
+                // when the address already ends in #servers.
+                a {
+                    href: "/#{SERVER_LIST_ID}",
+                    class: BROWSE_SERVERS_BUTTON,
+                    onclick: move |event: MouseEvent| {
+                        let is_plain_click = event.modifiers().is_empty()
+                            && event.trigger_button() == Some(MouseButton::Primary);
+                        if is_home || !is_plain_click {
+                            return;
+                        }
+                        event.prevent_default();
+                        navigator.push(Route::server_list());
+                    },
+                    "Browse servers"
+                    {Icon::ArrowRight.render(16)}
                 }
             }
         }
@@ -76,22 +101,41 @@ fn NavLink(to: Route, label: &'static str, is_current: bool) -> Element {
 
 #[component]
 fn SiteFooter() -> Element {
+    // Placeholders aren't links, so it's a landmark only once one is.
+    let has_social_link = SOCIAL_LINKS.iter().any(|(_, address)| address.is_some());
+
     rsx! {
         footer { class: "border-t border-line text-[15px] text-muted",
             div { class: "mx-auto flex max-w-[1248px] flex-col gap-8 px-6 pt-12 pb-10",
                 div { class: "flex flex-wrap justify-between gap-x-16 gap-y-8",
-                    div { class: "flex flex-[1_1_280px] flex-col gap-1.5",
-                        p { class: "text-lg font-bold uppercase tracking-[.24em] text-ink",
-                            "Mil Slop"
+                    div {
+                        role: has_social_link.then_some("navigation"),
+                        aria_label: has_social_link.then_some("Social"),
+                        class: "flex flex-[1_1_280px] flex-col",
+                        p { class: "mb-2 text-xs font-bold uppercase tracking-[.18em] text-faint",
+                            "Social"
                         }
-                        p { "Arma Reforger add-ons and the servers that run them." }
+                        div { class: "flex flex-wrap gap-2",
+                            for (name, address) in SOCIAL_LINKS {
+                                if let Some(address) = address {
+                                    a {
+                                        key: "{name}",
+                                        href: address,
+                                        class: "{SOCIAL_PILL} hover:bg-raised",
+                                        "{name}"
+                                    }
+                                } else {
+                                    span { key: "{name}", class: SOCIAL_PILL, "{name}" }
+                                }
+                            }
+                        }
                     }
                     div { class: "flex flex-wrap gap-x-10 gap-y-6",
                         nav { aria_label: "Site", class: "flex flex-col",
                             p { class: FOOTER_HEADING, "Site" }
                             Link { to: Route::home(), class: FOOTER_LINK, "Home" }
                             Link { to: Route::Systems {}, class: FOOTER_LINK, "Systems" }
-                            Link { to: Route::About {}, class: FOOTER_LINK, "About" }
+                            Link { to: Route::Arenas {}, class: FOOTER_LINK, "Arenas" }
                         }
                         div { class: "flex flex-col",
                             p { class: FOOTER_HEADING, "Elsewhere" }
@@ -138,7 +182,6 @@ pub fn NotFound(segments: Vec<String>) -> Element {
 #[derive(Clone, Copy, PartialEq)]
 pub enum Icon {
     ArrowRight,
-    ArrowUpRight,
     Refresh,
     Copy,
     Check,
@@ -153,7 +196,6 @@ impl Icon {
     pub fn render(self, size: u32) -> Element {
         let (paths, stroke_width): (&[&str], &str) = match self {
             Icon::ArrowRight => (&["M5 12h13M12 6l6 6-6 6"], "2.5"),
-            Icon::ArrowUpRight => (&["M7 17L17 7M9 7h8v8"], "2.5"),
             Icon::Refresh => (&["M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"], "2.5"),
             Icon::Copy => (&["M9 9h11v11H9z", "M5 15V5a1 1 0 0 1 1-1h10"], "2"),
             Icon::Check => (&["M5 12l5 5 9-10"], "2.5"),

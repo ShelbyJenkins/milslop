@@ -71,6 +71,9 @@ The [respawning-pad scene](TestContent/Worlds/Testing/MP_RespawningVehiclePad/RE
 has a hosted runner. The remaining checks in [pad spawning validation](docs/systems/pad-spawning/validation.md)
 are manual.
 
+`Test-MP_DrivenVehicleView.cmd` in `TestContent/tools` checks that network corrections do not stop a
+driver's drawn vehicle, using a dedicated server and a client.
+
 ## Workshop listing
 
 | Workbench field | Draft value |

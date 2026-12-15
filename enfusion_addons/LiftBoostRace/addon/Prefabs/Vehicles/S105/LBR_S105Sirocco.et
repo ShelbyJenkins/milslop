@@ -195,9 +195,7 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
      }
      Axle "{4D8B26DF8CF2F3D8}" {
       Differential Differential Diff_02 {
-       Type LSD
        Ratio 6.3
-       Strength 0.9
       }
       Suspension Suspension "{4D8B26DF2B10AE05}" {
        SpringRate 51

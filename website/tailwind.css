@@ -3,9 +3,7 @@
  *
  * `dx` compiles this file into assets/tailwind.css on every build. The look
  * follows the add-ons' Workshop covers: a dark navy ground, pale steel text
- * and wide-tracked capitals. Signal amber marks joining and the page's one
- * primary action, and Live mint marks online status. Neither color is used
- * for anything else, so each always means the same thing.
+ * and wide-tracked capitals. Live mint marks online status.
  */
 
 @import "tailwindcss" source(none);
@@ -106,4 +104,27 @@
   &:hover {
     background-color: var(--color-raised);
   }
+}
+
+/*
+ * Arena opening text, placed as the game draws it. The screen is the size
+ * container, so 1cqw is 19.2 game pixels. The px floors keep phones readable.
+ */
+@utility opening-text {
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: center;
+  box-sizing: border-box;
+  max-width: calc(100% - 24px);
+  margin: 30.94cqw 0 12px;
+  padding: max(11px, 1.146cqw) max(16px, 1.667cqw) max(12px, 1.25cqw);
+  background-color: rgb(0 0 0 / 0.62);
+  border-radius: max(3px, 0.3125cqw);
+  -webkit-backdrop-filter: blur(max(6px, 0.8cqw));
+  backdrop-filter: blur(max(6px, 0.8cqw));
+  font-family: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+  line-height: 1.333;
+  color: #fff;
+  text-shadow: 0 max(1px, 0.104cqw) max(3px, 0.3125cqw) rgb(0 0 0 / 0.6);
 }

@@ -2,7 +2,7 @@ MS_ArenaEntityClosed SaintPierre {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{24BA850E1DEE0C3B}Prefabs/Generated/MilSlopEveron/Arenas/SaintPierre/SaintPierre_Content.B0217FBAC0F4D7BA.et"
+   m_rSnapshot "{F53DAA8FA85EF5AE}Prefabs/Generated/MilSlopEveron/Arenas/SaintPierre/SaintPierre_Content.5E918D284573A528.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/SaintPierre"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -304,6 +304,7 @@ MS_ArenaEntityClosed SaintPierre {
    m_sMatchupId "saintpierre-ttdm"
    m_rStartMessageLayout "{36FCCDEF34733B6A}UI/layouts/StartMessages/MS_Start_SaintPierre.layout"
    m_sLoadingScreenLocation "Saint-Pierre"
+   m_rLoadingScreenImage "{3D3F5D3A4082F482}UI/Textures/LoadingScreens/MS_SaintPierreTTDM_UI.edds"
    m_eActivation ENABLED
    m_iWarmupAreaId 3
    m_iTimeLimitSeconds 777

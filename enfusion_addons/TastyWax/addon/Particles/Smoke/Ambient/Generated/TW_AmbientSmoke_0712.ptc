@@ -1,7 +1,7 @@
 EffectDef {
  Version 2
  Emitters {
-  EmitterDef smoke_01_long {
+  EmitterDef smoke_01_long_c0 {
    ShapeType Sphere
    ShapeSize 1 1 1
    ConeAngle 360 0 360
@@ -95,7 +95,7 @@ EffectDef {
     1 1
    }
   }
-  EmitterDef smoke_01_long_FAR {
+  EmitterDef smoke_01_long_FAR_c0 {
    ShapeType Sphere
    ShapeSize 1 1 1
    ConeAngle 360 0 360
