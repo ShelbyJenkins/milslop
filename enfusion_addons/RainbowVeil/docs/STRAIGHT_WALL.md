@@ -109,8 +109,9 @@ those cadences move approximately 0.33, 0.67 and 1.33 metres per update. They
 reduce translation work, not particle simulation or rendering frequency.
 Already-emitted physics puffs retain their own world-space movement.
 
-Moving walls resolve their vertical coverage over the authored route once,
-then translate existing resources. The top clears the highest terrain or water
+Moving walls reuse existing resources as they travel. Joining clients use
+the server's cached heights for matching routes and wall offsets. They scan
+other routes once. The top clears the highest terrain or water
 in the swept corridor; the floor extends below its lowest terrain. Large
 sweeps fall back to global terrain bounds. Skybox walls retain their fixed top
 and map-relative floor. Ground effects still refit to terrain. Changed settings,
