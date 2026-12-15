@@ -264,7 +264,7 @@ class MS_MatchupEntity : GenericEntity
 	protected ResourceName m_rStartMessageLayout;
 	ResourceName GetStartMessageLayout() { return m_rStartMessageLayout; }
 
-	[Attribute("", UIWidgets.ResourceNamePicker, "Image shown at match start. Leave blank to use this round's pick from Server Join Images.", params: "edds", category: "Mil Slop/Matchup")]
+	[Attribute("", UIWidgets.ResourceNamePicker, "Image shown at match start and when joining mid-match. Leave blank to use this round's pick from Server Join Images.", params: "edds", category: "Mil Slop/Matchup")]
 	protected ResourceName m_rLoadingScreenImage;
 	ResourceName GetLoadingScreenImage() { return m_rLoadingScreenImage; }
 

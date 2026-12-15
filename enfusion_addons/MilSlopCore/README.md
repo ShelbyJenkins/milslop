@@ -121,10 +121,9 @@ total duration and fade-out. Zero disables playback.
 Pop requires a ScaleWidget.
 
 The bottom-right card shows the arena centre's coordinates and the in-game
-time and date. **Loading Screen Location** adds an optional name. During a
-warmup handoff each card holds over the art and starts its authored fade-out
-when gameplay starts to appear. Players joining a match in progress see only the
-location card. Its duration starts when their loading screen begins revealing gameplay.
+time and date. **Loading Screen Location** adds an optional name. At match
+start and when joining mid-match, the story and location card stay over the
+art and begin their authored fade-outs when gameplay starts to appear.
 [Loading-screen lifecycle](docs/AggressiveLoitering/systems/ui/lifecycle-splash/README.md)
 
 `MS_StandingsResults.layout` provides **MessageRow0** through **MessageRow3**,

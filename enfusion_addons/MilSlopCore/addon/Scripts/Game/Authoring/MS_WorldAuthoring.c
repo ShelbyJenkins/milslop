@@ -59,7 +59,7 @@ class MS_WorldRootEntity : GenericEntity
 	protected int m_iWarmupSeconds;
 	int GetWarmupSeconds() { return m_iWarmupSeconds; }
 
-	[Attribute("", UIWidgets.ResourceNamePicker, "The server picks one image per round for players joining the server. Matchups without a Loading Screen Image use the same pick at match start. Leave empty for Reforger's default image.", "edds", category: "Mil Slop/Transitions")]
+	[Attribute("", UIWidgets.ResourceNamePicker, "The server picks one image per round for players joining during warmup or results. Matchups without a Loading Screen Image use the same pick. Leave empty for Reforger's default image.", "edds", category: "Mil Slop/Transitions")]
 	protected ref array<ResourceName> m_aServerJoinImages;
 	array<ResourceName> GetServerJoinImages() { return m_aServerJoinImages; }
 
