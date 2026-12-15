@@ -56,14 +56,6 @@ race's team selects its racing characters. **32 Miles an Hour** uses the
 gun-free pair. The other individual races use the gold Desert Eagle pair. Both
 loadouts carry two M67 frag grenades and the same utility gear.
 
-`MS_S105ShootingSeats` starts in manual mode. Tap Z in a passenger seat when
-the door check hint appears to test the keyboard binding and adjacent door.
-Enable the car's `MS_S105ShootingSeatTestComponent` for automatic checks of
-free-look seat transfers, the door action, entry, exit, weapon draw and rider placement. Disable Play from
-camera position to use the authored spawn. In TestContent,
-`Test-MS_S105ShootingSeats.cmd` runs the same checks on the stock sedan for the
-host and a connected player. Look for `MS_S105_SHOOTING_TEST` in each peer's log.
-
 The assembly uses Mil Slop Core's OnePointZeroOne identity adapter and
 SaltLine for connector identity authority, and Mil Slop Content for the
 catalog's characters. It inherits the single engine-level OPZO service from
