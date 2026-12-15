@@ -1,6 +1,6 @@
 # Mil Slop website
 
-The public site for the Mil Slop servers. Home has the live server browser, Systems lists the add-ons the servers run, and About covers joining, credits and links. It is a client-side Dioxus app styled with Tailwind and published to GitHub Pages.
+The public site for the Mil Slop servers. It is a client-side Dioxus app styled with Tailwind and published to GitHub Pages.
 
 ## Develop
 
@@ -34,6 +34,10 @@ Each response contains `updatedAt` (Unix seconds) and one row in `servers`. A fa
 
 Join now sends `-client <ip:port>` to Arma Reforger through Steam. Use Direct Join if Steam doesn't connect.
 
+## Arena art
+
+`assets/arenas` holds copies of the add-ons' `UI/Textures/LoadingScreens` images, cropped to 16:9 and at most 1920 wide. `src/arenas.rs` repeats each arena's start message text, font size and alignment. Update both when the game changes them.
+
 ## Deploy
 
 ```powershell
@@ -48,4 +52,6 @@ Pages has no fallback for client-side routes, so the script copies `index.html` 
 
 ## Links
 
-The Discord, Workshop and contact links are constants in `src/main.rs`. A link left as `None` is hidden.
+The Discord and Workshop links are constants in `src/main.rs`. A link left as `None` is hidden.
+
+The footer's social accounts are `SOCIAL_LINKS` in the same file. A `None` address shows the name without a link.
