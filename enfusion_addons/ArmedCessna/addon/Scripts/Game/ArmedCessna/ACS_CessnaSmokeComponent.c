@@ -174,27 +174,27 @@ class ACS_CessnaSmokeComponent : ScriptComponent
 		params.Transform[3] = m_vOutlet;
 		params.UseFrameEvent = true;
 		params.UseParentAsVelocitySource = false;
-		m_Effect = ParticleEffectEntity.SpawnParticleEffect(GetColoredParticle(), params);
+		m_Effect = SpawnColoredParticle(params);
 	}
 
 	// The baked palette color nearest the airplane's color, or the master when it has none.
-	protected ResourceName GetColoredParticle()
+	protected ParticleEffectEntity SpawnColoredParticle(ParticleEffectEntitySpawnParams params)
 	{
 		ACS_CessnaColorComponent vehicleColor = ACS_CessnaColorComponent.Cast(GetOwner().FindComponent(ACS_CessnaColorComponent));
 		if (!vehicleColor || vehicleColor.GetColor() == 0)
-			return m_sParticle;
+			return ParticleEffectEntity.SpawnParticleEffect(m_sParticle, params);
 
 		string reason;
 		if (!m_ColorSmokes)
 			m_ColorSmokes = TW_StaticColorSmokeManifest.Load(m_rColorSmokes, reason);
 		int packedColor = vehicleColor.GetColor();
-		ResourceName swatch;
+		ParticleEffectEntity swatch;
 		if (m_ColorSmokes)
-			swatch = m_ColorSmokes.GetClosestOutput((packedColor >> 16) & 0xFF, (packedColor >> 8) & 0xFF, packedColor & 0xFF);
-		if (swatch.IsEmpty())
+			swatch = m_ColorSmokes.SpawnClosestOutput((packedColor >> 16) & 0xFF, (packedColor >> 8) & 0xFF, packedColor & 0xFF, params);
+		if (!swatch)
 		{
 			PrintFormat("ACS_CESSNA_SMOKE event=color_unavailable reason=palette_missing palette=%1", m_rColorSmokes, level: LogLevel.ERROR);
-			return m_sParticle;
+			return ParticleEffectEntity.SpawnParticleEffect(m_sParticle, params);
 		}
 		return swatch;
 	}

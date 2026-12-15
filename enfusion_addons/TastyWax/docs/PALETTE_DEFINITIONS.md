@@ -21,7 +21,7 @@ Sharing a definition does not merge different particle behaviors into one PTC.
 3. Assign that resource to the consumer's `m_rPaletteDefinition`.
 4. Run **TastyWax > Generate Chromatic Smoke Palettes** and select the consumer
    prefab. The tool reads its masters and assigned definition. The build
-   confirmation lists the pairs and total swatch-file budget before writing.
+   confirmation lists the pairs and total generated-file budget before writing.
 5. Restart Workbench after creating new resources. Restart Play after changing
    a definition; existing selections retain their original catalog snapshot.
 
@@ -75,16 +75,17 @@ it is not a chosen replacement preset for the grenades.
 - The commandline `-master` path accepts `-palette={GUID}path.conf`.
   `-prefab` reads the prefab's assignment, and `-all=1` processes all
   discovered pairs. Hooks and commandline runs refresh existing palettes; the
-  menu, or a commandline run with `-create=1`, also creates missing swatches
+  menu, or a commandline run with `-create=1`, also creates missing PTCs
   after increasing the color count. See
   `milslop/enfusion_addons/TastyWax/tools/Invoke-TastyWaxPaletteGeneration.ps1` in the
   [implementation guide](IMPLEMENTATION_GUIDE.md).
 
 The default remains `Generated/<Member>_C####.ptc`. Custom definitions use
 `Generated/Palette_<definition GUID>/<Member>_C####.ptc` with GUIDs derived from
-the master GUID, definition GUID and index. Definition contents are not part
+the master GUID, definition GUID and index. Each file holds eight consecutive
+colors and carries the index of the first. Definition contents are not part
 of the identity: editing a definition updates its existing numbered files.
-Shrinking reports only that pair's excess indices for manual deletion in
+Shrinking reports only that pair's excess files for manual deletion in
 Resource Manager; it does not flag another definition's files as stale.
 
 All generated PTCs and metadata are tracked. Commit the selected pair's outputs
@@ -129,7 +130,7 @@ consumer assignments when you want preview edits to stay out of generation.
 disposable addon copy. It checks different definitions on one master, catalog
 selection and hue-ring context, stable default identities, custom GUID/path
 separation, discovery deduplication, scoped rebuilds, shrinking/growing, and
-publish/reset. It repairs one M18 Near swatch and checks the hashes and
+publish/reset. It repairs one M18 Near PTC and checks the hashes and
 timestamps of unrelated particle files.
 
 For the separate consumer integration, pass `--rainbow-veil` with the

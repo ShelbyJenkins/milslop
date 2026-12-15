@@ -38,7 +38,7 @@ The mortar test world's HE instances enable it for previewing.
 
 Edit `Particles/Mortars/TW_MortarShellGlow.ptc` for shared size and alpha, and
 `Particles/Mortars/Materials/TW_MortarShellGlow.emat` for emissive brightness.
-**TastyWax > Generate Static Color Smokes** rebuilds its 713 variants through
+**TastyWax > Generate Static Color Smokes** rebuilds its 713 colors through
 `Configs/Mortars/TW_MortarGlowStaticColorSmokes.conf`. Keep this manifest and the
 impact manifest on the same color catalog. The glow has no point light and does
 not change explosion size, timing, emissivity, or audio.
@@ -73,8 +73,8 @@ LV 7, 30 m radius and 3 m offset.
 
 Run **TastyWax > Generate Static Color Smokes** after editing the master or
 palette. `Configs/Mortars/TW_MortarFlashStaticColorSmokes.conf` expands one request
-into the existing 713-color catalog. Generation changes only `Explosion_Flame`'s
-color and `Light`'s light color. Restart Workbench after adding new resources.
+into the existing 713-color catalog, eight colors to a file. Generation changes only
+`Explosion_Flame`'s color and `Light`'s light color. Restart Workbench after adding new resources.
 The impact selects the nearest catalog color in OKLab; the flame and point light
 use that same RGB. Size, timing and emissive settings are never boosted.
 
@@ -98,9 +98,9 @@ collision, not at a scheduled marker. Optional shell glow follows the projectile
 without leaving a trail.
 
 The HE projectile inherits the stock M821 effect-module projectile, including
-damage, sound and flight. At collision, a replicated event selects and plays either the
+damage, sound and flight. At collision, a replicated event plays either its color from a
 generated explosion PTC or the original native PTC. The projectile and warhead's fixed particle references
-are cleared so the orange blast does not play a second time. The generated PTC
+are cleared so the orange blast does not play a second time. Each generated color
 includes the native flame, point light and local contact trigger. The trigger
 retains the native surface choice and redirects five blast resources to copies
 with light-receiving materials. Water and other surface effects retain their

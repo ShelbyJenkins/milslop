@@ -132,11 +132,11 @@ def validate_tasty_wax(args, run, tools):
     assert fingerprint(particles, exclude=(damaged, damaged_meta, small, large)) == unchanged, \
         "Unrelated particle files were touched"
     # Native serialization uses LF; a Windows git checkout may use CRLF.
-    assert damaged.read_bytes().splitlines() == original.splitlines(), "Damaged swatch was not restored"
+    assert damaged.read_bytes().splitlines() == original.splitlines(), "Damaged effect was not restored"
     assert re.search(r'Name "(\{[^}]+\}[^"]+)"', damaged_meta.read_text())[1] == original_identity
-    print("PASS: one M18 Near swatch repaired and unrelated particle files retained their bytes and timestamps.")
-    assert len(list(small.glob("*.ptc"))) == 7
-    assert len(list(large.glob("*.ptc"))) == 51
+    print("PASS: one M18 Near effect repaired and unrelated particle files retained their bytes and timestamps.")
+    assert len(list(small.glob("*.ptc"))) == 1
+    assert len(list(large.glob("*.ptc"))) == 7
     identities = [re.search(r'Name "\{([^}]+)\}', file.read_text()).group(1)
                   for file in generated.rglob("*.ptc.meta")]
     assert len(identities) == len(set(identities)), "Generated GUID collision"

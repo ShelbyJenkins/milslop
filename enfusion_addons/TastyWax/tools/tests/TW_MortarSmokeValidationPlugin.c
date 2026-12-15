@@ -32,7 +32,7 @@ class TW_MortarSmokeValidationPlugin : TW_M18SmokeValidationPlugin
 			string details;
 			Check(GenerateForMasterInternal(member, phase == "generate", details), "generate " + details);
 			if (phase == "converge")
-				Check(details.IndexOf("rebuilt=0 unchanged=713") >= 0, "converged " + details);
+				Check(details.IndexOf("rebuilt=0 unchanged=90") >= 0, "converged " + details);
 		}
 		if (phase == "runtime")
 			CheckRuntime();
@@ -69,14 +69,17 @@ class TW_MortarSmokeValidationPlugin : TW_M18SmokeValidationPlugin
 		Check(emitter.GetSelectedRGB01() == "1 1 1", "white_default");
 		ref array<ParticleEffectEntity> effects = {};
 		Check(emitter.GetActiveEffects(effects) == 3, "three_smoke_layers");
+		int selected = TW_ChromaticSmokeGeneratedResources.GetEmitterOffset(emitter.GetSelectedResourceIndex(), 1);
+		int colors = TW_ChromaticSmokeGeneratedResources.GetEffectColorCount(
+			emitter.GetSelectedResourceIndex(), TW_StaticSmokePalette.GetResourceCount());
 		foreach (int slot, ParticleEffectEntity effect : effects)
 		{
 			int originalIndex = originalNames.Find(smokeNames[slot]);
 			Check(originalIndex >= 0, "vanilla_member_" + slot);
 			if (originalIndex < 0)
 				continue;
-			Check(effect.GetParticles().GetNumEmitters() == 1 && effect.GetParticles().GetNumParticles() == 0, "single_emitter_without_bootstrap_" + slot);
-			CompareParameters(original.GetParticles(), originalIndex, effect.GetParticles());
+			Check(effect.GetParticles().GetNumEmitters() == colors && effect.GetParticles().GetNumParticles() == 0, "emitter_per_color_without_bootstrap_" + slot);
+			CompareParameters(original.GetParticles(), originalIndex, effect.GetParticles(), selected);
 			float duration;
 			float lifetime;
 			float lifetimeRandom;
@@ -84,9 +87,9 @@ class TW_MortarSmokeValidationPlugin : TW_M18SmokeValidationPlugin
 			BaseContainerList authoredEmitters = authored.GetResource().ToBaseContainer().GetObjectArray("Emitters");
 			int capacity;
 			Check(authoredEmitters.Get(0).Get("MaxNum", capacity), "authored_capacity_" + slot);
-			effect.GetParticles().GetParam(0, EmitterParam.EMITTING_TIME, duration);
-			effect.GetParticles().GetParam(0, EmitterParam.LIFETIME, lifetime);
-			effect.GetParticles().GetParam(0, EmitterParam.LIFETIME_RND, lifetimeRandom);
+			effect.GetParticles().GetParam(selected, EmitterParam.EMITTING_TIME, duration);
+			effect.GetParticles().GetParam(selected, EmitterParam.LIFETIME, lifetime);
+			effect.GetParticles().GetParam(selected, EmitterParam.LIFETIME_RND, lifetimeRandom);
 			PrintFormat("TW_MORTAR_VALIDATION profile member=%1 duration=%2 lifetime=%3 random=%4 capacity=%5", smokeNames[slot], duration, lifetime, lifetimeRandom, capacity);
 		}
 		emitter.StopEmission();
@@ -97,7 +100,7 @@ class TW_MortarSmokeValidationPlugin : TW_M18SmokeValidationPlugin
 		{
 			int sourceIndex = originalNames.Find(smokeNames[resumedSlot]);
 			if (sourceIndex >= 0)
-				CompareParameters(original.GetParticles(), sourceIndex, resumed.GetParticles());
+				CompareParameters(original.GetParticles(), sourceIndex, resumed.GetParticles(), selected);
 		}
 		Check(emitter.SetColorRGB(0, 0, 255), "set_color");
 		Check(emitter.GetMaterializedEffectCount() == 6 && emitter.GetSelectedRGB01() == "0 0 1", "color_transition_keeps_draining_group");

@@ -3,6 +3,34 @@
 
 class TW_ChromaticSmokeGeneratedResources
 {
+	// Colors per generated effect. Each color owns a copy of the master's
+	// emitters, in palette order. The effect is named after its first color.
+	static const int COLORS_PER_EFFECT = 8;
+	// A generated emitter is named <master emitter><suffix><color position>.
+	static const string EMITTER_COLOR_SUFFIX = "_c";
+
+	// First emitter of a color inside its generated effect.
+	static int GetEmitterOffset(int resourceIndex, int masterEmitterCount)
+	{
+		return (resourceIndex % COLORS_PER_EFFECT) * masterEmitterCount;
+	}
+
+	// The master emitter a generated emitter is a copy of.
+	static string GetMasterEmitterName(string generatedEmitterName)
+	{
+		int suffix = generatedEmitterName.LastIndexOf(EMITTER_COLOR_SUFFIX);
+		if (suffix < 0)
+			return generatedEmitterName;
+		return generatedEmitterName.Substring(0, suffix);
+	}
+
+	// Colors held by the generated effect that contains this color.
+	static int GetEffectColorCount(int resourceIndex, int paletteColorCount)
+	{
+		int firstColor = resourceIndex - resourceIndex % COLORS_PER_EFFECT;
+		return Math.Min(COLORS_PER_EFFECT, paletteColorCount - firstColor);
+	}
+
 	static bool GetLayout(
 		ResourceName master,
 		out string masterPath,
@@ -80,6 +108,7 @@ class TW_ChromaticSmokeGeneratedResources
 	{
 		if (resourceIndex < 0)
 			return "";
+		resourceIndex -= resourceIndex % COLORS_PER_EFFECT;
 
 		string masterPath;
 		string masterDirectory;

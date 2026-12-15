@@ -95,7 +95,7 @@ def main():
     identities = []
     for label in ('Near', 'Main', 'Far'):
         files = list((clone / generated).glob(f'TW_Smoke_M18_{label}_C*.ptc'))
-        assert len(files) == 713, (label, len(files))
+        assert len(files) == 90, (label, len(files))
         for path in files:
             meta = path.with_suffix('.ptc.meta')
             guid = re.search(r'Name "\{([^}]+)\}', meta.read_text()).group(1)
@@ -103,7 +103,7 @@ def main():
             if meta.name in original_guids:
                 assert original_guids[meta.name] == guid, 'Existing swatch GUID changed'
             text = path.read_text()
-            assert text.count('EmitterDef ') == 1
+            assert text.count('EmitterDef ') == min(8, 713 - int(path.stem[-4:]))
             assert 'BirthRate 0' in text
             assert 'BirthRateVel ' in text
             assert 'BRateMast {' in text and 'AlphaMast {' in text
@@ -113,7 +113,7 @@ def main():
         for path in (clone / generated).iterdir():
             if path.suffix in ('.ptc', '.meta'):
                 shutil.copy2(path, source / generated / path.name)
-        print('Applied 2,139 M18 swatches and their metadata to the source addon.')
+        print('Applied the M18 effects and their metadata to the source addon.')
     print('PASS: requested M18 checks and swatch identities.')
 
 

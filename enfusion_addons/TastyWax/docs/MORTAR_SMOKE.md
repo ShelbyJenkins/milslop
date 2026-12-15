@@ -127,13 +127,15 @@ color transitions, and native stop/drain cleanup use the existing component.
 
 The three masters use the shared generator and a consumer-owned palette
 definition. The default 713-color catalog generates three palettes; a different
-definition scales the resource count to `3 * color count`. See
+definition scales the resource count to `3 * color count / 8`, rounded up
+per palette. See
 [palette definitions](PALETTE_DEFINITIONS.md).
 
 A client creates three live particle-effect entities for the selected color,
 with an authored total capacity of 70 particles across the layers. Capacity
 is a ceiling, not a measured constant count. Prior colors may coexist while
-draining. The 2,139 available swatches are not all live effects.
+draining. The 2,139 available swatches are not all live effects: each live
+effect plays one of the eight in its PTC.
 
 Headless playback is enabled. The dedicated engine omits the visual-only
 Instant member and retains the two occluding members, Dense and After, matching

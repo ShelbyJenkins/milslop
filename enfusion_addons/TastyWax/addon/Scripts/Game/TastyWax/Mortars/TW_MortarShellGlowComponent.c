@@ -63,9 +63,10 @@ class TW_MortarShellGlowComponent : ScriptComponent
 			return;
 		// The master uses the native flame's orange; colored impacts use the shared catalog.
 		ResourceName effect = "{C67F000000000003}Particles/Mortars/TW_MortarShellGlow.ptc";
+		TW_StaticColorSmokeManifest manifest;
 		if (m_iPaletteIndex >= 0)
 		{
-			TW_StaticColorSmokeManifest manifest = GetManifest();
+			manifest = GetManifest();
 			if (!manifest)
 				return;
 			effect = manifest.GetOutputResource(m_iPaletteIndex);
@@ -75,7 +76,10 @@ class TW_MortarShellGlowComponent : ScriptComponent
 		params.Parent = GetOwner();
 		params.UseParentAsVelocitySource = false;
 		params.UseFrameEvent = true;
-		m_Glow = ParticleEffectEntity.SpawnParticleEffect(effect, params);
+		if (manifest)
+			m_Glow = manifest.SpawnOutput(m_iPaletteIndex, params);
+		else
+			m_Glow = ParticleEffectEntity.SpawnParticleEffect(effect, params);
 		if (!m_Glow)
 			Print("TW_MORTAR_GLOW reason=spawn_failed effect=" + effect, LogLevel.ERROR);
 	}

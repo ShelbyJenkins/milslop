@@ -90,10 +90,11 @@ class TW_MortarDropServerValidationComponent : TW_ServerValidationComponent
 		array<ParticleEffectEntity> effects = {};
 		emitter.GetActiveEffects(effects);
 		float age;
+		int selected = TW_ChromaticSmokeGeneratedResources.GetEmitterOffset(emitter.GetSelectedResourceIndex(), 1);
 		foreach (ParticleEffectEntity effect : effects)
 		{
 			float memberAge;
-			effect.GetParticles().GetParam(0, EmitterParam.CURRENT_TIME, memberAge);
+			effect.GetParticles().GetParam(selected, EmitterParam.CURRENT_TIME, memberAge);
 			age = Math.Max(age, memberAge);
 		}
 		Print("TW_MORTAR_DROP replay_age=" + age);

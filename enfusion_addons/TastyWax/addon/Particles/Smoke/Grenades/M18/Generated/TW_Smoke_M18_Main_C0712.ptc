@@ -1,7 +1,7 @@
 EffectDef {
  Version 2
  Emitters {
-  EmitterDef smoke_01_long {
+  EmitterDef smoke_01_long_c0 {
    ShapeType Sphere
    ShapeSize 1 1 1
    ConeAngleMinDist 30
@@ -47,6 +47,8 @@ EffectDef {
     0 0.148
     1 1
    }
+   EmittingTime 0
+   Repeat 0
    ColorMast {
     0 1 1 1
     0.431 1 1 1

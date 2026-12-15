@@ -124,14 +124,16 @@ class TW_SmokeProfileSnapshot
 		return outBirthRates.Count() - initialCount;
 	}
 
-	// Replays onto a target with the master's emitter layout (same indices).
-	void Apply(notnull Particles targetParticles)
+	// Replays onto a target that holds the master's emitter layout, in the
+	// same order, from targetEmitterOffset on.
+	void Apply(notnull Particles targetParticles, int targetEmitterOffset = 0)
 	{
 		int targetEmitterCount = targetParticles.GetNumEmitters();
 		foreach (TW_SmokeEmitterOverride parameter : m_aParameters)
 		{
-			if (parameter.GetEmitterIndex() < targetEmitterCount)
-				parameter.Apply(targetParticles);
+			int targetEmitterIndex = targetEmitterOffset + parameter.GetEmitterIndex();
+			if (targetEmitterIndex < targetEmitterCount)
+				parameter.ApplyTo(targetParticles, targetEmitterIndex);
 		}
 	}
 

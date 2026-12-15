@@ -66,13 +66,16 @@ def validate_baked_fields(addon, native_ptc=None):
             assert expected == properties(native[name]), ('Vanilla master mismatch', label)
         for key in stripped + ['Color']:
             expected.pop(key, None)
-        expected['BirthRate'] = (0.0,)
+        # Every color's copy is baked with no births and already finished.
+        expected.update(BirthRate=(0.0,), EmittingTime=(0.0,), Repeat=(0.0,))
         for path in (directory / 'Generated').glob(f'TW_Smoke_Mortar_{label}_C*.ptc'):
             generated = emitter_blocks(path.read_text())
-            assert list(generated) == [name], path
-            actual = properties(generated[name])
-            actual.pop('Color')
-            assert actual == expected, ('Baked property mismatch', path, actual.keys() ^ expected.keys())
+            colors = min(8, 713 - int(path.stem[-4:]))
+            assert list(generated) == [f'{name}_c{color}' for color in range(colors)], path
+            for block in generated.values():
+                actual = properties(block)
+                actual.pop('Color')
+                assert actual == expected, ('Baked property mismatch', path, actual.keys() ^ expected.keys())
     print('PASS: every baked emitter property retained in all mortar swatches; vanilla masters matched.'
           if native else 'PASS: every baked emitter property retained in all mortar swatches.')
     if native:
@@ -166,12 +169,12 @@ def main():
     identities = []
     for label in ('Instant', 'Dense', 'After'):
         files = list((clone / generated).glob(f'TW_Smoke_Mortar_{label}_C*.ptc'))
-        assert len(files) == 713, (label, len(files))
+        assert len(files) == 90, (label, len(files))
         for path in files:
             meta = path.with_suffix('.ptc.meta')
             identities.append(re.search(r'Name "\{([^}]+)\}', meta.read_text()).group(1))
             text = path.read_text()
-            assert text.count('EmitterDef ') == 1 and 'BirthRate 0' in text, path
+            assert text.count('EmitterDef ') == text.count('BirthRate 0\n') == min(8, 713 - int(path.stem[-4:])), path
             assert 'MinFPS 30' in text and 'CollisionPreset "{5DC8DBF6E2ACBAF5}"' in text, path
     assert len(set(identities)) == len(identities), 'Mortar swatch identity collision'
     other_ids = {re.search(r'Name "\{([^}]+)\}', path.read_text()).group(1)
@@ -186,7 +189,7 @@ def main():
         for path in (clone / generated).iterdir():
             if path.suffix in ('.ptc', '.meta'):
                 shutil.copy2(path, source / generated / path.name)
-        print('Applied 2,139 mortar swatches and their metadata.')
+        print('Applied the mortar effects and their metadata.')
     print('PASS: native smoke profiles, lifecycle controls, unique GUIDs; existing particle assets untouched.')
     if args.workbench and not args.runtime_only:
         print('PASS: palette generation converges without rebuilding unchanged swatches.')

@@ -1,7 +1,7 @@
 EffectDef {
  Version 2
  Emitters {
-  EmitterDef Smoke_After {
+  EmitterDef Smoke_After_c0 {
    ShapeType Ellipse
    ShapeSize 8 3 8
    ConeAngleMinDist 145.059
@@ -48,6 +48,8 @@ EffectDef {
     0.031 0.768
     1 1
    }
+   EmittingTime 0
+   Repeat 0
    ColorMast {
     0 1 1 1
     0.431 1 1 1

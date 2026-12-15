@@ -1,7 +1,7 @@
 EffectDef {
  Version 2
  Emitters {
-  EmitterDef rainbow_master {
+  EmitterDef rainbow_master_c0 {
    ShapeType Box
    ShapeSize 2 2 1
    MaxNum 7
@@ -29,6 +29,8 @@ EffectDef {
     0.6 0.4673
     1 1
    }
+   EmittingTime 0
+   Repeat 0
   }
  }
 }

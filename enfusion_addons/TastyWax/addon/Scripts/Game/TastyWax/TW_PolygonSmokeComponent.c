@@ -119,8 +119,7 @@ class TW_PolygonSmokeBaseComponent : ScriptComponent
 		for (int index = start; index < end; index++)
 		{
 			params.Transform[3] = m_aPositions[index];
-			ResourceName swatch = s_Palette.GetOutputResource(m_Ring.GetResourceIndex(index));
-			ParticleEffectEntity effect = ParticleEffectEntity.SpawnParticleEffect(swatch, params);
+			ParticleEffectEntity effect = s_Palette.SpawnOutput(m_Ring.GetResourceIndex(index), params);
 			if (!effect)
 				continue;
 			Particles particles = effect.GetParticles();

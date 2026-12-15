@@ -11,6 +11,8 @@ class TW_M18SmokeValidationPlugin : TW_StaticSmokePaletteGeneratorPlugin
 	};
 	// The grenades compose Main and Far only (docs/M18_SMOKE.md#near-layer).
 	protected ref array<int> m_GrenadeSlots = {1, 2};
+	// A color that is not the first of its generated effect.
+	protected static const int COLOR = 1;
 
 	override void RunCommandline()
 	{
@@ -42,7 +44,7 @@ class TW_M18SmokeValidationPlugin : TW_StaticSmokePaletteGeneratorPlugin
 			string details;
 			Check(GenerateForMasterInternal(member, phase == "generate", details), "generate " + details);
 			if (phase != "generate")
-				Check(details.IndexOf("rebuilt=0 unchanged=713") >= 0, "converged " + details);
+				Check(details.IndexOf("rebuilt=0 unchanged=90") >= 0, "converged " + details);
 		}
 		Finish();
 	}
@@ -68,27 +70,27 @@ class TW_M18SmokeValidationPlugin : TW_StaticSmokePaletteGeneratorPlugin
 			Check(snapshot && snapshot.GetEmitterCount() == 1, "single_emitter_" + slot);
 			if (!snapshot)
 				continue;
-			ResourceName swatch = TW_ChromaticSmokeGeneratedResources.GetEffectResource(member, 0);
+			ResourceName swatch = TW_ChromaticSmokeGeneratedResources.GetEffectResource(member, COLOR);
 			ParticleEffectEntity effect = Spawn(swatch, world);
 			Check(effect && effect.GetParticles(), "swatch_load_" + slot);
 			if (!effect || !effect.GetParticles())
 				continue;
 			Particles particles = effect.GetParticles();
 			Check(particles.GetNumParticles() == 0, "no_bootstrap_particles_" + slot);
-			snapshot.ApplyEmitter(particles, 0, 0);
-			particles.SetParam(0, EmitterParam.BIRTH_RATE, snapshot.GetBirthRate());
+			snapshot.ApplyEmitter(particles, 0, COLOR);
+			particles.SetParam(COLOR, EmitterParam.BIRTH_RATE, snapshot.GetBirthRate());
 			effect.Play();
-			CompareParameters(original.GetParticles(), slot, particles);
+			CompareParameters(original.GetParticles(), slot, particles, COLOR);
 			effect.StopEmission();
 			Check(effect.GetState() == EParticleEffectState.STOPPING_EMISSION || effect.GetState() == EParticleEffectState.STOPPED,
 				"native_stop_" + slot);
 			effect.Play();
 			effect.Pause();
 			particles = effect.GetParticles();
-			snapshot.ApplyEmitter(particles, 0, 0);
-			particles.SetParam(0, EmitterParam.BIRTH_RATE, snapshot.GetBirthRate());
+			snapshot.ApplyEmitter(particles, 0, COLOR);
+			particles.SetParam(COLOR, EmitterParam.BIRTH_RATE, snapshot.GetBirthRate());
 			effect.Play();
-			CompareParameters(original.GetParticles(), slot, particles);
+			CompareParameters(original.GetParticles(), slot, particles, COLOR);
 			SCR_EntityHelper.DeleteEntityAndChildren(effect);
 		}
 		CheckGrenade(world, original.GetParticles(),
@@ -124,14 +126,15 @@ class TW_M18SmokeValidationPlugin : TW_StaticSmokePaletteGeneratorPlugin
 			Check(emitter.StartEmission(), "grenade_start");
 			ref array<ParticleEffectEntity> effects = {};
 			Check(emitter.GetActiveEffects(effects) == layers, "grenade_active_effects");
+			int selected = TW_ChromaticSmokeGeneratedResources.GetEmitterOffset(emitter.GetSelectedResourceIndex(), 1);
 			foreach (int slot, ParticleEffectEntity effect : effects)
-				CompareParameters(original, m_GrenadeSlots[slot], effect.GetParticles());
+				CompareParameters(original, m_GrenadeSlots[slot], effect.GetParticles(), selected);
 			emitter.StopEmission();
 			foreach (ParticleEffectEntity stopped : effects)
 				Check(stopped.GetState() != EParticleEffectState.PLAYING, "grenade_native_stop");
 			emitter.StartEmission();
 			foreach (int resumedSlot, ParticleEffectEntity resumed : effects)
-				CompareParameters(original, m_GrenadeSlots[resumedSlot], resumed.GetParticles());
+				CompareParameters(original, m_GrenadeSlots[resumedSlot], resumed.GetParticles(), selected);
 			emitter.SetColorRGB(0, 0, 255);
 			Check(emitter.GetMaterializedEffectCount() == 2 * layers, "color_transition_keeps_old_particles");
 			foreach (ParticleEffectEntity previous : effects)
@@ -222,7 +225,7 @@ class TW_M18SmokeValidationPlugin : TW_StaticSmokePaletteGeneratorPlugin
 		return effect;
 	}
 
-	protected void CompareParameters(Particles original, int slot, Particles actual)
+	protected void CompareParameters(Particles original, int slot, Particles actual, int actualEmitter)
 	{
 		foreach (TW_SmokeParameterCapability capability : TW_SmokeParameterRegistry.GetAll())
 		{
@@ -236,21 +239,21 @@ class TW_M18SmokeValidationPlugin : TW_StaticSmokePaletteGeneratorPlugin
 					float expectedFloat;
 					float actualFloat;
 					original.GetParamOrig(slot, param, expectedFloat);
-					actual.GetParam(0, param, actualFloat);
+					actual.GetParam(actualEmitter, param, actualFloat);
 					matches = Math.AbsFloat(expectedFloat - actualFloat) < 0.00001;
 					break;
 				case TW_ESmokeOverrideType.VECTOR:
 					vector expectedVector;
 					vector actualVector;
 					original.GetParamOrig(slot, param, expectedVector);
-					actual.GetParam(0, param, actualVector);
+					actual.GetParam(actualEmitter, param, actualVector);
 					matches = vector.Distance(expectedVector, actualVector) < 0.00001;
 					break;
 				case TW_ESmokeOverrideType.BOOLEAN:
 					bool expectedBool;
 					bool actualBool;
 					original.GetParamOrig(slot, param, expectedBool);
-					actual.GetParam(0, param, actualBool);
+					actual.GetParam(actualEmitter, param, actualBool);
 					matches = expectedBool == actualBool;
 					break;
 			}

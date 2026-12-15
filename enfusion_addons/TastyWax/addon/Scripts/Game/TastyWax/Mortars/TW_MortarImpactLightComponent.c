@@ -85,9 +85,10 @@ class TW_MortarImpactLightComponent : ScriptComponent
 			return;
 		m_bPlayed = true;
 		ResourceName effect = "{318510C6FB1633D9}Particles/Weapon/Explosion_Mortar_Base.ptc";
+		TW_StaticColorSmokeManifest manifest;
 		if (!m_bUseNativeEffects)
 		{
-			TW_StaticColorSmokeManifest manifest = GetManifest();
+			manifest = GetManifest();
 			effect = "";
 			if (manifest)
 				effect = manifest.GetOutputResource(m_iPaletteIndex);
@@ -103,7 +104,10 @@ class TW_MortarImpactLightComponent : ScriptComponent
 		params.Transform[3] = GetOwner().GetOrigin();
 		params.UseFrameEvent = true;
 		// The particle owns its lifetime; deleting the replicated event must not cut it short.
-		m_Flash = ParticleEffectEntity.SpawnParticleEffect(effect, params);
+		if (manifest)
+			m_Flash = manifest.SpawnOutput(m_iPaletteIndex, params);
+		else
+			m_Flash = ParticleEffectEntity.SpawnParticleEffect(effect, params);
 		if (!m_Flash)
 			Print("TW_MORTAR_FLASH reason=spawn_failed effect=" + effect, LogLevel.ERROR);
 	}

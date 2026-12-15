@@ -15,7 +15,7 @@ they rewrite.
 Some consumers need exactly one color that is known at build time (the warm-up
 team-selection smokes, for example) rather than the full canonical palette. A
 `TW_StaticColorSmokeManifest` config declares those bakes: each request names
-a single-emitter source master PTC, one RGB color, an authored 16-hex output
+a source master PTC, one RGB color, an authored 16-hex output
 GUID, and optional serialized EmitterDef setting overrides
 (`TW_StaticColorSmokeSetting`: property name, type, value — e.g. Lifetime,
 EmittingTime, SizeMultiplier, BirthRate). The manifest owns the addon-relative
@@ -27,12 +27,23 @@ the color, converted to linear.
 `TW_StaticColorSmokeGeneratorPlugin` ("TastyWax > Generate Static Color
 Smokes") discovers every manifest in the project — manifest config file names
 must contain `StaticColorSmoke` — and bakes each request. Unlike palette
-swatches, a baked PTC is a complete standalone effect: nothing is stripped for
-runtime replay, the source birth rate is kept, and no TastyWax runtime
-component (or addon dependency) is needed to play it. Saving a manifest also
-regenerates it through the build hook. A commandline run
+swatches, a baked PTC keeps its source whole: nothing is stripped for runtime
+replay and the source birth rate is kept. Outside a palette manifest it is a
+complete standalone effect, and no TastyWax runtime component (or addon
+dependency) is needed to play it. Saving a manifest
+also regenerates it through the build hook. A commandline run
 (`-wbModule=ResourceManager -plugin=TW_StaticColorSmokeGeneratorPlugin
 -autoclose=1`) writes the same files.
+
+A manifest with a palette definition expands its one template request into
+every catalog color, named `<output name>_<index>` under the template GUID's
+first eight hex digits. Its materials stay one file per color. Its PTCs hold
+eight consecutive colors per file and are named after the first; each color is
+a full copy of the source's emitters named `<source emitter>_c<position>`.
+Spawned natively, such a file plays all its colors at once.
+`TW_StaticColorSmokeManifest.SpawnOutput` spawns it and finishes the other
+colors' emitters before they simulate, so the requested color plays exactly as
+the source does, speed-driven births included.
 
 The first consumer is `MilSlopCore/Configs/MS_StaticColorSmokes.conf`,
 which bakes the three team-selection smokes from
@@ -104,11 +115,17 @@ hard-coded dimensions.
    `TW_ChromaticSmokeEmitterComponent` (single reference or composition list)
    down to its compile-time shell — on every emitter of the member, every
    parameter `TW_SmokeParameterRegistry` marks runtime-replayable is stripped,
-   the Color lifecycle is replaced with the fixed RGB, and BirthRate is written
-   as a zero bootstrap value;
+   the Color lifecycle is replaced with the fixed RGB, and the emitter is
+   written with no births and already finished (`BirthRate 0`,
+   `EmittingTime 0`, `Repeat 0`);
 4. writes stable GUID-backed PTCs under the adjacent `Generated/` directory
-   for the default, or `Generated/Palette_<definition GUID>/` for a custom set;
-5. serializes each swatch to a scratch file first and compares it with the
+   for the default, or `Generated/Palette_<definition GUID>/` for a custom set.
+   Each PTC holds eight consecutive swatches
+   (`TW_ChromaticSmokeGeneratedResources.COLORS_PER_EFFECT`) and is named after
+   the first. A swatch's copy of master emitter N is named
+   `<master emitter>_c<position>` and sits at
+   `position * member emitter count + N`;
+5. serializes each PTC to a scratch file first and compares it with the
    existing output, so only content-changed files are written and submitted to
    Workbench as one rebuild batch; runtime-replayable member edits change no
    generated content and rebuild nothing.
@@ -147,8 +164,14 @@ At runtime, `TW_SmokeProfileSnapshot` captures the replayable parameters from
 each member and replays them onto that member's materialized colored shell
 before the requested birth rate is applied.
 
+The Workshop delivers every file as its own download fragment, so one PTC per
+swatch made the add-on thousands of fragments. Eight swatches per PTC cuts the
+file count eightfold. The swatches a live effect does not play stay finished
+and never simulate; each still costs about 1.5 KB of memory per emitter in
+every live effect.
+
 Custom generated GUIDs and paths are namespaced by master GUID, definition
-GUID and swatch index. The default preserves its original master/index identities
+GUID and the PTC's first swatch index. The default preserves its original master/index identities
 and paths for compatibility. Stable
 index filenames let palette edits overwrite the same resource instead of
 creating a second path with the same GUID. Hue, saturation, and value remain
@@ -230,7 +253,8 @@ member master PTCs (the ordered `m_aReferenceParticleEffects` list, or the
 legacy single reference as a one-member composition). For the selected swatch
 a fixed-position source materializes one effect per member slot, all in the
 same color, each replaying its own member's captured runtime profile onto
-every emitter. Slot overrides and the slot birth rate drive emitter 0; the
+the selected swatch's emitters; the PTC's other swatches stay finished. Slot
+overrides and the slot birth rate drive the swatch's first emitter; the
 member's other emitters keep their authored share of that rate. Selecting a new swatch sets every previous effect's
 ordinary birth rate to zero and calls native `StopEmission()` to suppress
 velocity-driven births, lets their live particles drain, starts the new slot
@@ -238,7 +262,7 @@ group, and deletes the old entities when their combined active-particle count
 reaches zero.
 
 A source with physics puffs may use multi-emitter members. Each puff spawns the
-member's whole swatch and replays master emitter N onto swatch emitter N; the
+swatch's PTC and replays master emitter N onto the swatch's emitter N; the
 color-transition drain above applies to fixed-position sources only.
 
 Each member derives its generated PTC identities from its master, definition

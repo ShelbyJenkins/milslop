@@ -25,6 +25,6 @@ FOR SCENARIO MAKERS (WORKBENCH)
 - A colored smoke emitter prefab with a script API for color, birth rate, lifetime, size and wind. Assign its smoke layers first; the M18 smoke layers already come in all 713 colors.
 
 FOR MODDERS
-The Workbench plugin generates one particle file per color for each smoke effect. The default palette has 713 colors. A separate script API assigns distinct colors to players.
+The Workbench plugin generates each smoke effect in every palette color, eight colors to a particle file. The default palette has 713 colors. A separate script API assigns distinct colors to players.
 
 The source repository is private.

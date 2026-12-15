@@ -1,7 +1,7 @@
 EffectDef {
  Version 2
  Emitters {
-  EmitterDef rainbow_lod0 {
+  EmitterDef rainbow_lod0_c0 {
    ShapeType Box
    ShapeSize 10 1 1
    MaxNum 12
@@ -29,8 +29,10 @@ EffectDef {
     0.6046 0.443
     1 1
    }
+   EmittingTime 0
+   Repeat 0
   }
-  EmitterDef rainbow_lod1 {
+  EmitterDef rainbow_lod1_c0 {
    ShapeType Box
    ShapeSize 10 0 1
    MaxNum 24
@@ -59,6 +61,8 @@ EffectDef {
     0.5979 0.7805
     1 1
    }
+   EmittingTime 0
+   Repeat 0
   }
  }
 }

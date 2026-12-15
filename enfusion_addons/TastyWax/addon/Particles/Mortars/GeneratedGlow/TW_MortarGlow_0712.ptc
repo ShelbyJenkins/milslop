@@ -1,7 +1,7 @@
 EffectDef {
  Version 2
  Emitters {
-  EmitterDef Glow {
+  EmitterDef Glow_c0 {
    ShapeType Point
    MaxNum 1
    BirthRate 1000

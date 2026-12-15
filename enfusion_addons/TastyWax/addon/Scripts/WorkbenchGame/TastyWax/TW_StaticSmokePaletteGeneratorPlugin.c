@@ -90,7 +90,7 @@ class TW_StaticSmokePaletteGeneratorPlugin : ResourceManagerPlugin
 			return;
 		}
 
-		int totalColors;
+		int totalFiles;
 		int newPalettes;
 		string prompt = "Requested master / color-definition pairs:\n";
 		foreach (int index, TW_SmokePaletteRequest request : requests)
@@ -101,7 +101,7 @@ class TW_StaticSmokePaletteGeneratorPlugin : ResourceManagerPlugin
 				Workbench.Dialog("Chromatic smoke generation failed", "No files were written.", error);
 				return;
 			}
-			totalColors += manifest.GetResourceCount();
+			totalFiles += GetEffectCount(manifest);
 			if (!OutputsAreComplete(request.Master, manifest, request.Definition))
 				newPalettes++;
 			if (index < PROMPT_MAX_ITEMS)
@@ -111,7 +111,7 @@ class TW_StaticSmokePaletteGeneratorPlugin : ResourceManagerPlugin
 		if (requests.Count() > PROMPT_MAX_ITEMS)
 			prompt += "\nAdditional pairs: " + (requests.Count() - PROMPT_MAX_ITEMS);
 		prompt += "\nPalettes: " + requests.Count() + "; incomplete/new: " + newPalettes
-			+ "; total swatch files: " + totalColors + ". Unchanged files are skipped.";
+			+ "; total effect files: " + totalFiles + ". Unchanged files are skipped.";
 		TW_SmokePaletteConfirmDialog confirmation = new TW_SmokePaletteConfirmDialog();
 		if (Workbench.ScriptDialog("Build chromatic smoke palettes", prompt, confirmation) != 1)
 			return;
@@ -140,7 +140,7 @@ class TW_StaticSmokePaletteGeneratorPlugin : ResourceManagerPlugin
 					cleanupReport += "\n" + cleanup;
 			}
 		}
-		string summary = "palettes=" + requests.Count() + " totalSwatches=" + totalColors;
+		string summary = "palettes=" + requests.Count() + " totalFiles=" + totalFiles;
 		string dialogBody = "Generated palettes are up to date.";
 		if (s_bRestartRequired)
 			dialogBody += " Restart Workbench to register newly created resources.";
@@ -444,7 +444,7 @@ class TW_StaticSmokePaletteGeneratorPlugin : ResourceManagerPlugin
 			details = "reason=palette_contract";
 			return false;
 		}
-		int expectedCount = manifest.GetResourceCount();
+		int expectedCount = GetEffectCount(manifest);
 
 		if (!allowNewPalettes && !OutputsAreComplete(master, manifest, definitionResource))
 		{
@@ -529,95 +529,26 @@ class TW_StaticSmokePaletteGeneratorPlugin : ResourceManagerPlugin
 		generatedCount = 0;
 		unchangedCount = 0;
 		error = "";
-		Resource masterResource = BaseContainerTools.LoadContainer(master);
-		BaseContainer effect;
-		if (masterResource && masterResource.IsValid() && masterResource.GetResource())
-			effect = masterResource.GetResource().ToBaseContainer();
-		if (!effect)
-		{
-			error = "reason=master_load";
-			return false;
-		}
-		BaseContainerList emitters = effect.GetObjectArray("Emitters");
-		if (!emitters || emitters.Count() < 1)
-		{
-			error = "reason=master_emitters";
-			return false;
-		}
-		// A multi-emitter member is projected emitter by emitter in place; the
-		// Emitters list itself is never edited, and swatch emitter N keeps
-		// master emitter N's position so runtime replay can map by index.
-		// Physics puffs use this to carry an attached emitter and a trail in
-		// one member. Fixed-position consumers refuse such members at runtime.
-		int emitterCount = emitters.Count();
 
-		// Project the member down to its compile-time shell: every parameter
-		// the capability registry marks runtime-replayable is restored from
-		// the member's runtime profile instead of being serialized into each
-		// generated PTC.
-		ref array<string> strippedProperties = {};
-		TW_SmokeParameterRegistry.GetGeneratedStrippedProperties(strippedProperties);
-		for (int emitterIndex = 0; emitterIndex < emitterCount; emitterIndex++)
-		{
-			BaseContainer emitter = emitters.Get(emitterIndex);
-			foreach (string strippedProperty : strippedProperties)
-				emitter.ClearVariable(strippedProperty);
-
-			// Zero ordinary bootstrap births. The runtime also initializes and
-			// pauses synchronously before replay, because baked BirthRateVel
-			// cannot be suppressed with this scalar rate alone.
-			if (!emitter.Set("BirthRate", 0.0))
-			{
-				error = "reason=bootstrap_birth_rate emitter=" + emitterIndex.ToString();
-				return false;
-			}
-		}
-
-		// Scratch file outside the addon tree: each swatch is serialized here
-		// first and only copied over the registered output when the content
+		// Scratch file outside the addon tree: each effect is serialized here
+		// first and only written over the registered output when the content
 		// actually differs, so runtime-only member edits rebuild nothing. The
 		// $profile: filesystem path is passed through unresolved because the
 		// container serializer and FileIO both understand it directly.
 		// Finish the pass before retrying failed saves. Immediate retries can
 		// all hit the same temporary file lock within a single millisecond.
 		ref array<int> pendingIndices = {};
-		for (int index = 0; index < manifest.GetResourceCount(); index++)
+		for (int index = 0; index < manifest.GetResourceCount(); index += TW_ChromaticSmokeGeneratedResources.COLORS_PER_EFFECT)
 			pendingIndices.Insert(index);
 		for (int pass = 1; pass <= 3; pass++)
 		{
 			ref array<int> failedIndices = {};
 			foreach (int resourceIndex : pendingIndices)
 			{
-				float hueDegrees;
-				int saturation;
-				int value;
-				if (!manifest.GetResourceHsv(resourceIndex, hueDegrees,
-					saturation, value))
-				{
-					error = "reason=palette_resource index=" + resourceIndex.ToString();
+				ref array<ref Resource> colorSources = {};
+				BaseContainer effect = BuildEffect(master, manifest, resourceIndex, colorSources, error);
+				if (!effect)
 					return false;
-				}
-				int red;
-				int green;
-				int blue;
-				TW_StaticSmokePalette.CalculateRgb255(
-					hueDegrees,
-					saturation,
-					value,
-					red,
-					green,
-					blue
-				);
-				ref array<float> colorCurve = {0.0, red / 255.0, green / 255.0, blue / 255.0, 1.0, red / 255.0, green / 255.0, blue / 255.0};
-				for (int colorEmitterIndex = 0; colorEmitterIndex < emitterCount; colorEmitterIndex++)
-				{
-					if (!emitters.Get(colorEmitterIndex).Set("Color", colorCurve))
-					{
-						error = "reason=color_write index=" + resourceIndex.ToString()
-							+ " emitter=" + colorEmitterIndex.ToString();
-						return false;
-					}
-				}
 
 				ResourceName effectResource = GetEffectResource(master, manifest,
 					resourceIndex, definitionResource);
@@ -660,6 +591,97 @@ class TW_StaticSmokePaletteGeneratorPlugin : ResourceManagerPlugin
 		return false;
 	}
 
+	// The effect for the colors starting at firstColor. Each color is its own
+	// load of the master, held in colorSources until the effect is saved, and
+	// its copy of master emitter E sits at color * emitterCount + E so runtime
+	// replay can map by index. Physics puffs use a multi-emitter member to
+	// carry an attached emitter and a trail; fixed-position consumers refuse
+	// such members at runtime.
+	//
+	// Every emitter is projected down to its compile-time shell: parameters
+	// the capability registry marks runtime-replayable are restored from the
+	// member's runtime profile instead of being serialized. Each is baked with
+	// no births and already finished, so only the color the runtime replays a
+	// profile onto emits and the rest never simulate.
+	protected BaseContainer BuildEffect(ResourceName master,
+		TW_StaticSmokePaletteDefinition manifest, int firstColor,
+		notnull array<ref Resource> colorSources, out string error)
+	{
+		ref array<string> strippedProperties = {};
+		TW_SmokeParameterRegistry.GetGeneratedStrippedProperties(strippedProperties);
+		int colorEnd = Math.Min(firstColor + TW_ChromaticSmokeGeneratedResources.COLORS_PER_EFFECT,
+			manifest.GetResourceCount());
+		BaseContainer effect;
+		BaseContainerList effectEmitters;
+		for (int resourceIndex = firstColor; resourceIndex < colorEnd; resourceIndex++)
+		{
+			Resource colorSource = BaseContainerTools.LoadContainer(master);
+			BaseContainer colorEffect;
+			if (colorSource && colorSource.IsValid() && colorSource.GetResource())
+				colorEffect = colorSource.GetResource().ToBaseContainer();
+			if (!colorEffect)
+			{
+				error = "reason=master_load";
+				return null;
+			}
+			colorSources.Insert(colorSource);
+			BaseContainerList emitters = colorEffect.GetObjectArray("Emitters");
+			if (!emitters || emitters.Count() < 1)
+			{
+				error = "reason=master_emitters";
+				return null;
+			}
+			if (!effect)
+			{
+				effect = colorEffect;
+				// A loaded list refuses inserts; this handle to it accepts them.
+				effectEmitters = effect.SetObjectArray("Emitters");
+				emitters = effectEmitters;
+			}
+
+			float hueDegrees;
+			int saturation;
+			int value;
+			if (!manifest.GetResourceHsv(resourceIndex, hueDegrees,
+				saturation, value))
+			{
+				error = "reason=palette_resource index=" + resourceIndex.ToString();
+				return null;
+			}
+			int red;
+			int green;
+			int blue;
+			TW_StaticSmokePalette.CalculateRgb255(
+				hueDegrees,
+				saturation,
+				value,
+				red,
+				green,
+				blue
+			);
+			ref array<float> colorCurve = {0.0, red / 255.0, green / 255.0, blue / 255.0, 1.0, red / 255.0, green / 255.0, blue / 255.0};
+			int emitterCount = emitters.Count();
+			for (int emitterIndex = 0; emitterIndex < emitterCount; emitterIndex++)
+			{
+				BaseContainer emitter = emitters.Get(emitterIndex);
+				foreach (string strippedProperty : strippedProperties)
+					emitter.ClearVariable(strippedProperty);
+				emitter.SetName(emitter.GetName()
+					+ TW_ChromaticSmokeGeneratedResources.EMITTER_COLOR_SUFFIX
+					+ (resourceIndex - firstColor).ToString());
+				if (!emitter.Set("BirthRate", 0.0) || !emitter.Set("EmittingTime", 0.0)
+					|| !emitter.Set("Repeat", false) || !emitter.Set("Color", colorCurve)
+					|| (emitters != effectEmitters && !effectEmitters.Insert(emitter)))
+				{
+					error = "reason=emitter_write index=" + resourceIndex.ToString()
+						+ " emitter=" + emitterIndex.ToString();
+					return null;
+				}
+			}
+		}
+		return effect;
+	}
+
 	// Report only stale indices owned by this pair, never sibling masters or definitions.
 	protected string BuildCleanupReport(TW_StaticSmokePaletteDefinition manifest,
 		notnull array<ResourceName> masters, ResourceName definitionResource = "")
@@ -689,7 +711,8 @@ class TW_StaticSmokePaletteGeneratorPlugin : ResourceManagerPlugin
 				int swatchIndex = ParseSwatchIndex(normalized, profileName);
 				if (swatchIndex < 0)
 					continue;
-				if (swatchIndex >= 0 && swatchIndex < expectedCount)
+				if (swatchIndex < expectedCount
+					&& swatchIndex % TW_ChromaticSmokeGeneratedResources.COLORS_PER_EFFECT == 0)
 					continue;
 				staleCount++;
 				if (staleExample.IsEmpty())
@@ -709,8 +732,8 @@ class TW_StaticSmokePaletteGeneratorPlugin : ResourceManagerPlugin
 			+ ". Script cannot delete addon files; remove them manually in Resource Manager.";
 	}
 
-	// Returns the color index of a generated swatch file name, or -1 when the
-	// file does not match <profile>_C####.ptc.
+	// Returns the first color index of a generated effect file name, or -1
+	// when the file does not match <profile>_C####.ptc.
 	protected int ParseSwatchIndex(string normalizedPath, string profileName)
 	{
 		int lastSlash = normalizedPath.LastIndexOf("/");
@@ -743,7 +766,7 @@ class TW_StaticSmokePaletteGeneratorPlugin : ResourceManagerPlugin
 		string profileName;
 		if (!ResolveMasterLayout(master, masterAbsolute, outputAbsolute, profileName, definitionResource))
 			return false;
-		for (int index = 0; index < expectedCount; index++)
+		for (int index = 0; index < expectedCount; index += TW_ChromaticSmokeGeneratedResources.COLORS_PER_EFFECT)
 		{
 			ResourceName effectResource = GetEffectResource(master, manifest, index, definitionResource);
 			string effectPath;
@@ -760,6 +783,12 @@ class TW_StaticSmokePaletteGeneratorPlugin : ResourceManagerPlugin
 				return false;
 		}
 		return true;
+	}
+
+	protected int GetEffectCount(TW_StaticSmokePaletteDefinition manifest)
+	{
+		int perEffect = TW_ChromaticSmokeGeneratedResources.COLORS_PER_EFFECT;
+		return (manifest.GetResourceCount() + perEffect - 1) / perEffect;
 	}
 
 	protected ResourceName GetEffectResource(ResourceName master,

@@ -1,7 +1,7 @@
 EffectDef {
  Version 2
  Emitters {
-  EmitterDef cluster {
+  EmitterDef cluster_c0 {
    ShapeSize 3 3 3
    MaxNum 8
    BirthRate 0
@@ -32,8 +32,10 @@ EffectDef {
     0.5005 0.5354
     1 0
    }
+   EmittingTime 0
+   Repeat 0
   }
-  EmitterDef trail {
+  EmitterDef trail_c0 {
    MaxNum 22
    BirthRate 0
    BirthRateVel 4
@@ -64,8 +66,10 @@ EffectDef {
     0.9166 0.3298
     1 1
    }
+   EmittingTime 0
+   Repeat 0
   }
-  EmitterDef trail_glow {
+  EmitterDef trail_glow_c0 {
    MaxNum 55
    BirthRate 0
    BirthRateVel 4
@@ -95,6 +99,8 @@ EffectDef {
     0.3988 0.3929
     1 0.1931
    }
+   EmittingTime 0
+   Repeat 0
   }
  }
  CollisionPreset "{5DC8DBF6E2ACBAF5}"

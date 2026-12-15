@@ -16,8 +16,8 @@ member and color; fading puffs do not count. The optional colored point light
 uses the component's radius and brightness and fades with attached particles.
 Named swatch emitters can be excluded; an empty exclusion list plays all.
 
-Each palette swatch must contain the same emitters in the same order as its
-master. Regenerate the palette after changing the master or a baked particle
+Each palette swatch must contain copies of its master's emitters in the same
+order. Regenerate the palette after changing the master or a baked particle
 property, including local space. A mismatch fails emission with
 `reason=swatch_emitters_differ_from_master`.
 

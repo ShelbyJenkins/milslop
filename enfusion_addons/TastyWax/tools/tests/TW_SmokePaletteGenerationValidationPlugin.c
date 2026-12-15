@@ -83,13 +83,13 @@ class TW_SmokePaletteGenerationValidationPlugin : TW_StaticSmokePaletteGenerator
 			&& dialog.m_rDraft == TW_PaletteEditorDraftFiles.DRAFT, "editor_defaults_preserve_existing_workflow");
 
 		// These are real native serialization passes, not mocked comparisons.
-		CheckGeneration(M18_MAIN, "rebuilt=0 unchanged=713");
-		CheckGeneration(M18_FAR, "rebuilt=0 unchanged=713");
-		// The runner damages one M18 Near swatch before launching.
-		CheckGeneration(M18_NEAR, "rebuilt=1 unchanged=712");
-		CheckGeneration(M18_NEAR, "rebuilt=0 unchanged=713");
-		CheckNewPalette(SMALL, 7);
-		CheckNewPalette(LARGE, 51);
+		CheckGeneration(M18_MAIN, "rebuilt=0 unchanged=90");
+		CheckGeneration(M18_FAR, "rebuilt=0 unchanged=90");
+		// The runner damages one M18 Near effect before launching.
+		CheckGeneration(M18_NEAR, "rebuilt=1 unchanged=89");
+		CheckGeneration(M18_NEAR, "rebuilt=0 unchanged=90");
+		CheckNewPalette(SMALL, 1);
+		CheckNewPalette(LARGE, 7);
 		Finish();
 	}
 
@@ -195,10 +195,9 @@ class TW_SmokePaletteGenerationValidationPlugin : TW_StaticSmokePaletteGenerator
 			// Invoke the production callback with native metadata explicitly.
 			OnBuildResource(absolute, "", resourceManager.GetMetaFile(absolute), null, null);
 			Check(manifest.GetResourceCount() == 4, "shrunken_palette_count");
-			CheckGenerationForDefinition(SMALL, "rebuilt=0 unchanged=4");
+			CheckGenerationForDefinition(SMALL, "rebuilt=0 unchanged=1");
 			ref array<ResourceName> masters = {M18_NEAR};
-			string cleanup = BuildCleanupReport(manifest, masters, SMALL);
-			Check(cleanup.IndexOf("3 files") >= 0, "shrink_reports_only_own_three_stale_swatches");
+			Check(BuildCleanupReport(manifest, masters, SMALL).IsEmpty(), "shrink_within_one_effect_leaves_nothing_stale");
 			Check(LoadManifest(manifest, error, LARGE), "large_manifest_load");
 			Check(BuildCleanupReport(manifest, masters, LARGE).IsEmpty(), "cleanup_leaves_other_definition_alone");
 		}
@@ -211,7 +210,7 @@ class TW_SmokePaletteGenerationValidationPlugin : TW_StaticSmokePaletteGenerator
 			s_bGenerating = true;
 			bool generated = GenerateForMasterInternal(M18_NEAR, true, details, SMALL);
 			s_bGenerating = false;
-			Check(generated && details.IndexOf("registered=3") >= 0, "growth_registers_only_new_indices");
+			Check(generated && details.IndexOf("registered=1") >= 0, "growth_registers_only_the_new_effect");
 		}
 		else
 		{
@@ -223,11 +222,15 @@ class TW_SmokePaletteGenerationValidationPlugin : TW_StaticSmokePaletteGenerator
 			Check(TW_StaticSmokePalette.GetResourceCount(SMALL) == 7
 				&& TW_StaticSmokePalette.GetSaturationPercent(0, SMALL) == 80
 				&& before.GetResourceCount() == 10, "publish_invalidates_only_target_catalog");
-			CheckGenerationForDefinition(SMALL, "rebuilt=0 unchanged=7");
+			CheckGenerationForDefinition(SMALL, "rebuilt=0 unchanged=1");
+			Check(LoadManifest(manifest, error, SMALL), "published_manifest_load");
+			ref array<ResourceName> publishedMasters = {M18_NEAR};
+			Check(BuildCleanupReport(manifest, publishedMasters, SMALL).IndexOf(": 1 files") >= 0,
+				"shrink_reports_only_own_stale_effect");
 			Check(TW_PaletteEditorDraftFiles.Copy(SMALL, DRAFT, details), "reset_chosen_draft " + details);
 			Check(!TW_PaletteEditorDraftFiles.Copy(SMALL, SMALL, details), "editor_rejects_same_source_and_target");
 		}
-		CheckGenerationForDefinition(LARGE, "rebuilt=0 unchanged=51");
+		CheckGenerationForDefinition(LARGE, "rebuilt=0 unchanged=7");
 	}
 
 	protected void CheckGenerationForDefinition(ResourceName definitionResource, string expectedCounts)

@@ -123,7 +123,7 @@ M18** and **Chromatic RDG-2**, with selectable-color descriptions and distinct
 spectrum-marked item icons. Their US/USSR faction labels remain available.
 
 The grenades share the same near, main and far palettes and color definition:
-**three palette families, 2,139 swatches total** with the default 713 colors.
+**three palette families, 270 generated PTCs total** with the default 713 colors.
 RDG-2 adds no generated assets. See [shared grenade smoke](docs/M18_SMOKE.md)
 for behavior and validation.
 
@@ -166,7 +166,7 @@ Set its local transform for the offset; Workbench shows the parent link.
 See [attached smoke lines](docs/MORTAR_SMOKE.md#attached-smoke-line).
 
 Three dedicated particle palettes preserve the mortar's baked shapes and
-curves, with 2,139 swatches at the default 713 colors. The drop shares those
+curves, with 270 generated PTCs at the default 713 colors. The drop shares those
 palettes and adds only one PTC for the native impact effects. See
 [mortar smoke](docs/MORTAR_SMOKE.md) for native timing, asset cost and validation.
 
@@ -189,8 +189,8 @@ Both expose start hue, signed hue sweep, saturation and brightness; creeping
 adds hue shift per row. The native M821 blast retains its damage, sound and
 flight and surface-dependent grey smoke, with matching RGB flame sprites and a
 native point-light flash at collision. There is no in-flight trail. The existing
-static-color generator builds 713 variants from `Particles/Mortars/TW_Explosion_Mortar.ptc`;
-only flame and light colors change. Edit that shared master and run **TastyWax >
+static-color generator builds the 713 colors from `Particles/Mortars/TW_Explosion_Mortar.ptc`,
+eight to a file; only flame and light colors change. Edit that shared master and run **TastyWax >
 Generate Static Color Smokes** to refresh the palette. Native size, timing and
 emissive settings are preserved. Enable **Effects > Use Native Effects** on either
 pattern for the original M821 visuals; both modes retain the explosion audio fix. Local material variants enable light reception
