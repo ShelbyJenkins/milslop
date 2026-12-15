@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{729932C53098B125}Worlds/Testing/LBR_SiroccoSync/LBR_SiroccoSync.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}
