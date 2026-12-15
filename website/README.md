@@ -8,43 +8,31 @@ Needs the `wasm32-unknown-unknown` target and `dx`, the Dioxus CLI.
 
 ```sh
 rustup target add wasm32-unknown-unknown
-cargo binstall dioxus-cli@0.7.12
+cargo binstall dioxus-cli@0.7.10
 dx serve
 ```
 
 `dx` compiles `tailwind.css` into `assets/tailwind.css` on every build and downloads the Tailwind CLI the first time. The generated file is committed so `cargo check` works without `dx`.
 
-Debug builds with no status URL show six sample servers, one for each state a row can be in. Set `MILSLOP_STATUS_URL` before `dx serve` to read a real status document instead.
+Debug builds with an empty roster show sample servers. A debug-only `MILSLOP_STATUS_URL` overrides the roster. That endpoint must allow the development origin.
 
 `index.html` is the page shell, holding the fonts, meta tags and link-preview text. `dx` substitutes its placeholders (`{app_title}`, `{base_path}` and the like) and the first closing head tag as plain text, so keep them out of comments there.
 
 ## Server status
 
-The server browser reads one JSON document from `MILSLOP_STATUS_URL`, fixed at build time. The page reads it on load, every 30 seconds, and on Refresh. Whatever serves it must allow the site's origin through CORS.
+Add one entry per server to [hosts.json](hosts.json). Verify the HTTPS response lists the same public game IPv4 and UDP port before publishing.
 
 ```json
-{
-  "updatedAt": 1797000000,
-  "servers": [
-    {
-      "name": "MIL SLOP | Adelaide at Sea",
-      "scenario": "HMAS Adelaide: the ship at sea",
-      "addons": 7,
-      "players": 41,
-      "maxPlayers": 64,
-      "online": true,
-      "password": false,
-      "address": "203.0.113.24:2001"
-    }
-  ]
-}
+[
+  {"statusUrl": "https://west.example.com:8443/servers.json", "address": "203.0.113.24:2001"}
+]
 ```
 
-`updatedAt` is the Unix time, in seconds, of the service's last update. The page flags status older than two minutes. `address` is the game's `host:port`. A row with any other address, or a `maxPlayers` of zero, is skipped.
+The build rejects invalid or duplicate endpoints and game addresses without contacting the servers. Each page load or manual refresh makes one GET per host. Latency measures time to the HTTPS response headers.
 
-## Joining
+Each response contains `updatedAt` (Unix seconds) and one row in `servers`. A failed read, an address mismatch or data older than two minutes disables joining. **No reply** means the host reported the game offline. Copy address always uses the roster.
 
-Join now opens `steam://run/1874880//-client%20<host:port>/`. Steam starts Arma Reforger with the server's address as the `-client` launch argument, and may ask the player to allow it.
+Join now sends `-client <ip:port>` to Arma Reforger through Steam. Use Direct Join if Steam doesn't connect.
 
 ## Deploy
 
@@ -52,7 +40,7 @@ Join now opens `steam://run/1874880//-client%20<host:port>/`. Steam starts Arma 
 ./tools/Publish-Website.ps1
 ```
 
-The script builds a release bundle and force-pushes it to the `gh-pages` branch as a single commit. GitHub Pages serves that branch, so the live site changes only when the script runs, never on ordinary pushes. Set `MILSLOP_STATUS_URL` in the same shell first, or the published server list shows as unreachable.
+Run from the revision that passed the Website check. The script rebuilds the site and replaces `gh-pages` with one commit. Publish the previous roster to undo a listing.
 
 `dx` copies everything in `public/` to the site root. `public/CNAME` holds the custom domain, and the site is built for the root of that domain. Pages drops the domain from its settings when a publish leaves the file out, so the script refuses to run without it.
 
