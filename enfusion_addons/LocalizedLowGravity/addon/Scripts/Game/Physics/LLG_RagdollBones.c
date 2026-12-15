@@ -329,6 +329,7 @@ modded class GadgetManagersSystem
 		outInfo.AddExecuteBefore(HandleRagdollSystem, WorldSystemPoint.PostSimulatePhysics);
 		outInfo.AddPoint(WorldSystemPoint.SimulatePhysics);
 		outInfo.AddExecuteAfter(HandleRagdollSystem, WorldSystemPoint.SimulatePhysics);
+		outInfo.AddExecuteBefore(VehicleSimulationSystem, WorldSystemPoint.SimulatePhysics);
 	}
 
 	override protected void OnUpdatePoint(WorldUpdatePointArgs args)
@@ -341,6 +342,7 @@ modded class GadgetManagersSystem
 		if (args.GetPoint() == WorldSystemPoint.SimulatePhysics)
 		{
 			LLG_RagdollBones.ShowCarriers();
+			LLG_LowGravityZoneComponent.StepCars(GetWorld(), args.GetTimeSliceSeconds());
 			return;
 		}
 		super.OnUpdatePoint(args);
