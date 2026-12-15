@@ -47,6 +47,28 @@ class MP_PropellerFlightAdapterComponent : MP_AircraftAdapterComponent
 	}
 }
 
+modded class PFC_NwkMovementComponent
+{
+	protected bool m_bMPReceivedMotion;
+
+	protected override void IngestState(vector pos, float q[4], vector vel, vector angVel, int ctrlPacked, int cfgPacked, float senderMs)
+	{
+		// Movement can arrive before the release RPC. Keep the first flying sample and discard only staging history.
+		if (!m_bMPReceivedMotion && vel != vector.Zero && !m_RplComponent.IsOwner())
+		{
+			m_bMPReceivedMotion = true;
+			MP_AirplaneSpawnComponent spawn = MP_AirplaneSpawnComponent.Cast(m_Owner.FindComponent(MP_AirplaneSpawnComponent));
+			if (spawn && spawn.IsAirborneSpawn())
+			{
+				// Blending launch speed with a second-old stationary sample pulls the plane backwards.
+				ClearBuffer();
+				m_fRecvIntervalMs = 0;
+			}
+		}
+		super.IngestState(pos, q, vel, angVel, ctrlPacked, cfgPacked, senderMs);
+	}
+}
+
 modded class PFC_FlightController
 {
 	protected MP_AircraftAdapterComponent m_MPAircraft;
