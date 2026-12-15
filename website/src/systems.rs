@@ -1,16 +1,16 @@
 //! Mil Slop Website - Systems
 //! ===========================
 //!
-//! The add-ons the servers run, grouped the way players meet them: the game
-//! modes, the add-ons that show up in play, and the building blocks that other
-//! add-ons and scenarios use. Home shows a few of the same cards.
+//! The add-ons the servers run, grouped the way players meet them: the add-ons
+//! that show up in play, and the building blocks that other add-ons and
+//! scenarios use.
 //!
 //! Card art is each add-on's Workshop cover, resized for cards at build time.
 
 use dioxus::prelude::*;
 
 /// Cards are at most about 600 CSS pixels wide, so 960 covers 1.5x screens.
-const CARD_ART: AssetOptions = AssetOptions::image()
+pub const CARD_ART: AssetOptions = AssetOptions::image()
     .with_size(ImageSize::Manual {
         width: 960,
         height: 540,
@@ -19,27 +19,12 @@ const CARD_ART: AssetOptions = AssetOptions::image()
     .into_asset_options();
 
 /// An add-on with Workshop art, shown as a card.
-pub struct Addon {
+struct Addon {
     name: &'static str,
     summary: &'static str,
     cover: Asset,
     cover_alt: &'static str,
 }
-
-static GAME_MODES: [Addon; 2] = [
-    Addon {
-        name: "Mil Slop Core",
-        summary: "The match rotation behind the servers: a warm-up, then Aggressive Loitering, Free for All, Survivor or a race.",
-        cover: asset!("/assets/art/mil-slop-core.jpg", CARD_ART),
-        cover_alt: "Mil Slop Core cover: four match panels, warm-up, deathmatch, survivor and race, joined in a loop.",
-    },
-    Addon {
-        name: "Mil Slop: Everon",
-        summary: "The arenas and matchups on Everon that the rotation plays through.",
-        cover: asset!("/assets/art/mil-slop-everon.jpg", CARD_ART),
-        cover_alt: "Painting of three soldiers watching red, green and blue smoke rise over a village church on Everon.",
-    },
-];
 
 static IN_PLAY: [Addon; 12] = [
     Addon {
@@ -163,20 +148,7 @@ static BUILDING_BLOCKS: [Addon; 7] = [
 ];
 
 impl Addon {
-    /// The cards Home shows, in their Systems order.
-    pub fn home_picks() -> impl Iterator<Item = &'static Addon> {
-        let picks = IN_PLAY
-            .iter()
-            .filter(|addon| matches!(addon.name, "HMAS Adelaide" | "Tasty Wax" | "Rainbow Veil"));
-        debug_assert_eq!(
-            picks.clone().count(),
-            3,
-            "each Home pick should name an In play add-on"
-        );
-        picks
-    }
-
-    pub fn card(&self) -> Element {
+    fn card(&self) -> Element {
         rsx! {
             li { class: "flex flex-col gap-3.5",
                 img {
@@ -213,15 +185,7 @@ pub fn Systems() -> Element {
                     "Systems"
                 }
                 p { class: "mt-2 max-w-[60ch] text-[length:clamp(18px,1.6vw,21px)] leading-[1.55] text-lede",
-                    "Everything the servers run that the base game doesn't: the game modes, the add-ons you'll meet in play, and the building blocks underneath."
-                }
-            }
-            section { aria_labelledby: "modes-title", class: "flex flex-col gap-7",
-                h2 { id: "modes-title", class: "section-title", "Game modes" }
-                ul { class: CARD_GRID,
-                    for addon in GAME_MODES.iter() {
-                        {addon.card()}
-                    }
+                    "Everything the servers run that the base game doesn't: the add-ons you'll meet in play and the building blocks underneath."
                 }
             }
             section {
@@ -235,12 +199,7 @@ pub fn Systems() -> Element {
                 }
             }
             section { aria_labelledby: "blocks-title", class: "flex flex-col gap-7",
-                div { class: "flex flex-col gap-4",
-                    h2 { id: "blocks-title", class: "section-title", "Building blocks" }
-                    p { class: "max-w-[60ch] text-muted",
-                        "These don't show up as things to drive or shoot. Other add-ons and scenarios are built with them."
-                    }
-                }
+                h2 { id: "blocks-title", class: "section-title", "Building blocks" }
                 ul { class: CARD_GRID,
                     for addon in BUILDING_BLOCKS.iter() {
                         {addon.card()}

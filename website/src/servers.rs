@@ -7,7 +7,7 @@ use dioxus::logger::tracing::warn;
 use dioxus::prelude::*;
 
 use crate::layout::Icon;
-use crate::{REFORGER_STEAM_APP_ID, Route, SERVER_LIST_ID, STEAM_STORE_URL};
+use crate::{REFORGER_STEAM_APP_ID, SERVER_LIST_ID, STEAM_STORE_URL};
 
 const HOSTS: &[(&str, &str)] = match option_env!("MILSLOP_STATUS_URL") {
     Some(url) if cfg!(debug_assertions) && !url.is_empty() => &[(url, "")],
@@ -52,8 +52,6 @@ type WireServer = (String, String, u32, u8, u8, bool, bool, String);
 #[derive(Clone, Debug, PartialEq)]
 struct Game {
     name: String,
-    scenario: String,
-    addon_count: u32,
     players: u8,
     max_players: NonZeroU8,
     needs_password: bool,
@@ -85,7 +83,7 @@ impl ServerStatus {
     }
 
     fn from_wire(wire: WireServer, updated_at: u64, latency_ms: u32) -> Option<Self> {
-        let (name, scenario, addon_count, players, max_players, online, needs_password, address) =
+        let (name, scenario, _addon_count, players, max_players, online, needs_password, address) =
             wire;
         let max_players = NonZeroU8::new(max_players)?;
         if name.trim().is_empty() || scenario.trim().is_empty() || players > max_players.get() {
@@ -93,8 +91,6 @@ impl ServerStatus {
         }
         let game = Game {
             name,
-            scenario,
-            addon_count,
             players,
             max_players,
             needs_password,
@@ -236,7 +232,7 @@ enum SortOrder {
     Name,
 }
 
-/// The server list with its search, filters and refresh, as the home page's
+/// The server list with its filters and refresh, as the home page's
 /// `#servers` section.
 #[component]
 pub fn ServerBrowser() -> Element {
@@ -292,9 +288,8 @@ pub fn ServerBrowser() -> Element {
         }
     });
 
-    let mut query = use_signal(String::new);
     let mut hide_full = use_signal(|| false);
-    let mut hide_offline = use_signal(|| false);
+    let mut hide_offline = use_signal(|| true);
     let mut sort_order = use_signal(|| SortOrder::MostPlayers);
 
     let mut rows = servers();
@@ -348,15 +343,11 @@ pub fn ServerBrowser() -> Element {
         Some("Status is unavailable for some servers. Player totals include only live reports.")
     };
 
-    let needle = query().trim().to_lowercase();
+    // Hide offline drops only hosts that report the game offline. Rows still
+    // checking or unreadable stay, since their games may be up.
     rows.retain(|server| {
-        !(hide_full() && server.is_full() || hide_offline() && !server.online())
-            && (needle.is_empty()
-                || server.name().to_lowercase().contains(&needle)
-                || server
-                    .game
-                    .as_ref()
-                    .is_some_and(|game| game.scenario.to_lowercase().contains(&needle)))
+        !(hide_full() && server.is_full()
+            || hide_offline() && server.state == Availability::Offline)
     });
     let order = sort_order();
     rows.sort_by(|left, right| {
@@ -373,18 +364,12 @@ pub fn ServerBrowser() -> Element {
         section {
             id: SERVER_LIST_ID,
             aria_labelledby: "servers-title",
-            class: "mx-auto flex max-w-[1248px] scroll-mt-4 flex-col gap-7 px-6 pt-[clamp(64px,8vw,112px)]",
+            class: "mx-auto flex max-w-[1248px] scroll-mt-4 flex-col gap-7 px-6 pt-[clamp(64px,8vw,112px)] pb-[clamp(80px,9vw,128px)]",
             div { class: "flex flex-wrap items-end justify-between gap-x-8 gap-y-5",
-                div { class: "flex flex-[1_1_520px] flex-col gap-2.5",
-                    p { class: "eyebrow", "Server browser" }
-                    h2 {
-                        id: "servers-title",
-                        class: "text-[length:clamp(30px,3.2vw,44px)] font-bold uppercase leading-[1.05] tracking-[.1em]",
-                        "Servers"
-                    }
-                    p { class: "max-w-[60ch] text-muted",
-                        "Join now sends the server address to Arma Reforger through Steam."
-                    }
+                h2 {
+                    id: "servers-title",
+                    class: "flex-[1_1_520px] text-[length:clamp(30px,3.2vw,44px)] font-bold uppercase leading-[1.05] tracking-[.1em]",
+                    "Servers"
                 }
                 div { class: "flex flex-col gap-1",
                     p { class: "flex items-center gap-2.5 font-mono text-[15px]",
@@ -412,18 +397,7 @@ pub fn ServerBrowser() -> Element {
             section {
                 aria_label: "Filter servers",
                 class: "flex flex-wrap items-end gap-x-5 gap-y-3 rounded-xs border border-line bg-surface p-4",
-                div { class: "flex flex-[999_1_280px] flex-col gap-1.5",
-                    label { r#for: "server-search", class: FIELD_LABEL, "Search" }
-                    input {
-                        id: "server-search",
-                        r#type: "search",
-                        placeholder: "Server or map",
-                        value: "{query}",
-                        oninput: move |event| query.set(event.value()),
-                        class: FIELD,
-                    }
-                }
-                div { class: "flex min-h-12 flex-[1_1_auto] flex-wrap items-center gap-x-5 gap-y-1",
+                div { class: "flex min-h-12 flex-[999_1_auto] flex-wrap items-center gap-x-5 gap-y-1",
                     label { class: CHECKBOX_LABEL,
                         input {
                             r#type: "checkbox",
@@ -497,13 +471,12 @@ pub fn ServerBrowser() -> Element {
                     p { class: "text-[15px] text-muted", "Check back later." }
                 }
             }
-            if !loading && total_servers > 0 && rows.is_empty() {
+            if !loading && !nothing_online && total_servers > 0 && rows.is_empty() {
                 div { class: "flex flex-col items-center gap-3.5 rounded-xs border border-dashed border-edge px-6 py-10 text-center",
                     p { class: "text-lg font-semibold", "No servers match these filters." }
                     button {
                         r#type: "button",
                         onclick: move |_| {
-                            query.set(String::new());
                             hide_full.set(false);
                             hide_offline.set(false);
                         },
@@ -515,33 +488,6 @@ pub fn ServerBrowser() -> Element {
                 div { class: "flex flex-col gap-3",
                     for server in rows {
                         ServerRow { key: "{server.address}", server }
-                    }
-                }
-            }
-
-            aside {
-                aria_labelledby: "before-title",
-                class: "flex flex-wrap items-center gap-x-8 gap-y-4 rounded-xs border border-line p-6",
-                div { class: "flex min-w-0 flex-[999_1_420px] flex-col gap-1.5",
-                    h3 {
-                        id: "before-title",
-                        class: "text-[15px] font-bold uppercase tracking-[.16em]",
-                        "Before you join"
-                    }
-                    p { class: "text-muted",
-                        "You need Arma Reforger on Steam, on PC. Join now hands the server's address to Steam, which may ask you to allow the launch options. If nothing opens, copy the address and use Direct Join in the game's server browser."
-                    }
-                }
-                div { class: "flex flex-none flex-wrap gap-2",
-                    Link {
-                        to: Route::About {},
-                        class: "button-secondary min-h-11 px-4",
-                        "How joining works"
-                    }
-                    a {
-                        href: STEAM_STORE_URL,
-                        class: "button-secondary min-h-11 px-4",
-                        "Get the game"
                     }
                 }
             }
@@ -566,13 +512,6 @@ fn ServerRow(server: ServerStatus) -> Element {
         });
     });
 
-    let status_tone = if !server.online() {
-        "text-faint"
-    } else if server.is_full() {
-        "text-ink"
-    } else {
-        "text-live"
-    };
     let dot_tone = if !server.online() {
         "border-faint bg-faint"
     } else if server.is_full() {
@@ -632,20 +571,11 @@ fn ServerRow(server: ServerStatus) -> Element {
                             }
                         }
                     }
-                    p { class: "flex flex-wrap items-baseline gap-x-3.5 gap-y-0.5 text-[15px] text-muted",
-                        span { class: "text-xs font-bold uppercase tracking-[.16em] {status_tone}",
-                            "{server.status_label()}"
-                        }
-                        if let Some(game) = &server.game {
-                            span { "{game.scenario}" }
-                            if game.addon_count == 1 {
-                                span { "1 add-on" }
-                            } else {
-                                span { "{game.addon_count} add-ons" }
-                            }
-                        }
-                        if let Availability::Online { latency_ms } = server.state {
-                            span { class: "font-mono", title: "Approximate HTTPS latency to the server", "≈ {latency_ms} ms" }
+                    if let Availability::Online { latency_ms } = server.state {
+                        p {
+                            class: "font-mono text-[15px] text-muted",
+                            title: "Approximate HTTPS latency to the server",
+                            "≈ {latency_ms} ms"
                         }
                     }
                 }
@@ -669,7 +599,9 @@ fn ServerRow(server: ServerStatus) -> Element {
                 }
                 div { class: "flex min-w-0 flex-[1_0_196px] items-center justify-between gap-2",
                     if server.game.is_some() {
-                        span { class: "whitespace-nowrap font-mono text-sm text-muted", "{server.address}" }
+                        span { class: "whitespace-nowrap font-mono text-sm text-muted",
+                            "{server.address}"
+                        }
                     }
                     if !server.address.is_empty() {
                         button {
