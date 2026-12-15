@@ -86,13 +86,21 @@ function Set-MatchupPopulation([string]$Matchup) {
 }
 
 function Set-QuickMatchup([string]$Matchup, [string]$Class, $Settings) {
+    $duration = [int]$Settings.m_iTimeLimitSeconds
+    if ((Get-BlockField $Matchup 'm_sMatchupId') -eq '"favorite-movie-race"') {
+        # The race draws one aircraft for the whole heat. Exercise the variant that stalled on release.
+        $choices = Get-InstanceBlocks $Matchup 'm_aRaceVehicles'
+        $cessna = [regex]::Match($choices.Text, '"\{[0-9A-F]+\}Prefabs/Vehicles/Cessna172/MS_Cessna172Armed\.et"')
+        if (!$cessna.Success) { throw 'Favorite Movie is missing the base armed Cessna.' }
+        $Matchup = $Matchup.Replace($choices.Text, "m_aRaceVehicles { $($cessna.Value) }")
+        $duration = [Math]::Max($duration, 10)
+    }
     $timelines = @(foreach ($schedule in (Get-InstanceBlocks $Matchup 'MS_MatchWeatherTransition')) {
         $periods = @(Get-InstanceBlocks $schedule.Text 'MS_MatchWeatherPeriod')
         foreach ($period in $periods) { $period.Start += $schedule.Start }
         ,$periods
     })
     $timelines += ,@(Get-InstanceBlocks $Matchup 'MS_MatchSeaPeriod')
-    $duration = [int]$Settings.m_iTimeLimitSeconds
     foreach ($timeline in $timelines) { $duration = [Math]::Max($duration, $timeline.Count) }
     $edits = foreach ($timeline in $timelines) {
         $nextStart = 0

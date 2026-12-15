@@ -8,5 +8,17 @@ Turret : "{4FDE40A58D45F146}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingGuns.et"
     }
    }
   }
+  WeaponSlotComponent "{51ACD09C6BFEEE6A}" {
+   AttachType InventoryStorageSlot "{0AACE7470E421D82}" {
+    Offset -1.873 1.635 1.25
+   }
+   WeaponTemplate "{F0951073B48C43FD}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingKPVT.et"
+  }
+  WeaponSlotComponent "{986C074ADA7BF1B5}" {
+   AttachType InventoryStorageSlot "{FF107719283AC0D7}" {
+    Offset 1.873 1.635 1.25
+   }
+   WeaponTemplate "{F2B8ED7AC2114744}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingKPVTRight.et"
+  }
  }
 }

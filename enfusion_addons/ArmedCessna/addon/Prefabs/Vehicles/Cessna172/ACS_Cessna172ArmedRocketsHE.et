@@ -6,28 +6,11 @@ Vehicle : "{F39D5836929C7684}Prefabs/Vehicles/Cessna172/ACS_Cessna172Armed_Base.
     Name "Cessna 172 (Armed Rockets HE)"
    }
   }
- }
- {
-  $grp GenericEntity : "{586C8F9384B714FC}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingM260.et" {
-   ACS_LeftWingGun {
-    ID "1007605923019860"
-    components {
-     ACS_CessnaGunMountComponent "{DA7FAF31B5D96041}" {
-      m_iWeaponSlot 0
-     }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    SCR_WeaponRackSlotInfo ACS_WingGuns {
+     Prefab "{E4E48BBBB4AB4248}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingPodsHE.et"
     }
-    coords -1.5 2.194 1.528
-    angles -0.177 0.43 180
-   }
-   ACS_RightWingGun {
-    ID "408195CDEA1D8B6F"
-    components {
-     ACS_CessnaGunMountComponent "{DA7FAF31B5D96042}" {
-      m_iWeaponSlot 1
-     }
-    }
-    coords 1.5 2.194 1.528
-    angles -0.177 -0.43 180
    }
   }
  }

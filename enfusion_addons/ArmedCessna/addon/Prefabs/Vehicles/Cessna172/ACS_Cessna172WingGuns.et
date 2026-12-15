@@ -6,6 +6,13 @@ Turret : "{2790BE61055D3318}Prefabs/Vehicles/Core/Aircraft_hardpoint_base.et" {
   }
   RigidBody "{51ACD09C423F175F}" {
    ModelGeometry 0
+   Geometries {
+    PhysicsBoxGeometry Carrier {
+     Offset 0 1.9 1
+     Extents 0.1 0.1 0.1
+     LayerPreset "None"
+    }
+   }
   }
   SCR_FireModeManagerComponent "{3A3C85869A968E01}" {
    m_aWeaponGroups {
@@ -34,12 +41,12 @@ Turret : "{2790BE61055D3318}Prefabs/Vehicles/Core/Aircraft_hardpoint_base.et" {
    useAimingType Weapon
    AttachType InventoryStorageSlot "{0AACE7470E421D82}" {
     PivotID ""
-    Offset 0 0 0
-    Angles 0 0 0
+    Offset -1.873 1.715 0.652
+    Angles 0 0.537 0
     DisablePhysicsInteraction 1
     UpdateReplicationParent 1
    }
-   WeaponTemplate ""
+   WeaponTemplate "{8F4A7A7B664828AE}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingNSV.et"
   }
   WeaponSlotComponent "{986C074ADA7BF1B5}" {
    SignalsSourceAccess SignalsSourceAccessClass "{EC476C624F1246EF}" {
@@ -47,12 +54,12 @@ Turret : "{2790BE61055D3318}Prefabs/Vehicles/Core/Aircraft_hardpoint_base.et" {
    }
    useAimingType Weapon
    AttachType InventoryStorageSlot "{FF107719283AC0D7}" {
-    Offset 0 0 0
-    Angles 0 0 0
+    Offset 1.873 1.715 0.652
+    Angles 0 -0.537 0
     DisablePhysicsInteraction 1
     UpdateReplicationParent 1
    }
-   WeaponTemplate ""
+   WeaponTemplate "{001371EE98CC454F}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingNSVRight.et"
    WeaponSlotIndex 1
   }
  }

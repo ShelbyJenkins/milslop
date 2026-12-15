@@ -119,6 +119,10 @@ class MS_BurnInPerf
 	protected ref MS_BurnInFrame m_Total = new MS_BurnInFrame();
 	protected ref MS_BurnInFrame m_Peak = new MS_BurnInFrame();
 	protected MS_DeploymentStateComponent m_State;
+	protected IEntity m_Cessna;
+	protected int m_iFlightStart;
+	protected vector m_vLaunchDirection;
+	protected float m_fLaunchHeight;
 	protected int m_iFrameStart = -1;
 	protected int m_iPhysicsStart = -1;
 	int StepStart = -1;
@@ -196,9 +200,55 @@ class MS_BurnInPerf
 		}
 		if (m_Total.WallMs >= 5000 || sequence != m_iSequence || phase != m_iPhase || arena != m_sArena)
 			Flush(now);
+		if (sequence != m_iSequence || phase != m_iPhase)
+			m_iFlightStart = 0;
 		m_iSequence = sequence;
 		m_iPhase = phase;
 		m_sArena = arena;
+		if (arena == "favorite-movie" && phase == MS_EMatchPhase.MS_MATCH_PHASE_LIVE && m_iFlightStart >= 0 && System.IsCLIParam("msCheckCessna"))
+			CheckCessna(now);
+	}
+
+	protected void CheckCessna(int now)
+	{
+		ChimeraCharacter pilot = ChimeraCharacter.Cast(SCR_PlayerController.GetLocalControlledEntity());
+		BaseCompartmentSlot seat;
+		if (pilot && pilot.GetCompartmentAccessComponent())
+			seat = pilot.GetCompartmentAccessComponent().GetCompartment();
+		IEntity plane;
+		RplComponent rpl;
+		if (seat && seat.IsPiloting()) plane = seat.GetVehicle();
+		if (plane) rpl = RplComponent.Cast(plane.FindComponent(RplComponent));
+		if (!rpl || !rpl.IsOwner() || !plane.GetPhysics())
+		{
+			if (m_iFlightStart)
+			{
+				PrintFormat("MS_CESSNA_CHECK seq=%1 pass=0 reason=lost_pilot_control", m_iSequence);
+				m_iFlightStart = -1;
+			}
+			return;
+		}
+
+		vector pose[4];
+		plane.GetPhysics().GetWorldTransform(pose);
+		vector velocity = plane.GetPhysics().GetVelocity();
+		if (!m_iFlightStart)
+		{
+			if (!plane.GetPrefabData().GetPrefabName().EndsWith("/MS_Cessna172Armed.et")) return;
+			if (vector.Dot(velocity, pose[2]) < 30) return;
+			m_Cessna = plane;
+			m_iFlightStart = now;
+			m_vLaunchDirection = pose[2];
+			m_fLaunchHeight = pose[3][1];
+		}
+
+		// A dive can restore speed without restoring forward flight.
+		float forward = vector.Dot(velocity, m_vLaunchDirection);
+		float climb = pose[3][1] - m_fLaunchHeight;
+		bool flying = plane == m_Cessna && forward >= 30 && climb >= -10;
+		if (flying && now - m_iFlightStart < 5000) return;
+		PrintFormat("MS_CESSNA_CHECK seq=%1 pass=%2 elapsed_ms=%3 forward_mps=%4 climb_m=%5", m_iSequence, flying, now - m_iFlightStart, forward, climb);
+		m_iFlightStart = -1;
 	}
 
 	void Flush(int now)

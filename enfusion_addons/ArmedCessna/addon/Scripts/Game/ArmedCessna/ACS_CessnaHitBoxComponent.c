@@ -52,48 +52,16 @@ class ACS_CessnaHitBoxComponent : ScriptComponent
 			SetEventMask(owner, EntityEvent.FRAME);
 	}
 
-	// Children attach to their parents after init, and the airplane builds its body
-	// later still. A box under another entity waits for that entity to call Join.
+	// Wait for the native slots to attach and the airplane to build its body.
 	override void EOnFrame(IEntity owner, float timeSlice)
 	{
-		IEntity parent = owner.GetParent();
-		if (!parent)
+		Vehicle root = Vehicle.Cast(owner.GetRootParent());
+		if (!root || !root.GetPhysics())
 			return;
-		if (parent != owner.GetRootParent())
-		{
-			ClearEventMask(owner, EntityEvent.FRAME);
-			return;
-		}
-		if (!parent.GetPhysics())
-			return;
-
 		ClearEventMask(owner, EntityEvent.FRAME);
-		vector local[4];
-		owner.GetLocalTransform(local);
-		Join(local);
-	}
 
-	// Bullets only reach shapes in the airplane's own body, so the box becomes part
-	// of it, placed in the airplane's frame.
-	void Join(vector local[4])
-	{
-		IEntity owner = GetOwner();
-		IEntity root = owner.GetRootParent();
-		// A gun's mount can join its box before the box's first frame.
-		if (m_MountedOn)
-			return;
-		if (!root.GetPhysics())
-		{
-			PrintFormat("Armed Cessna hit box %1: the airplane has no body to join", owner, level: LogLevel.ERROR);
-			return;
-		}
 		m_MountedOn = owner.GetParent();
-		m_MountedOn.RemoveChild(owner);
-		vector rootTransform[4];
-		root.GetWorldTransform(rootTransform);
-		vector transform[4];
-		Math3D.MatrixMultiply4(rootTransform, local, transform);
-		owner.SetWorldTransform(transform);
+		m_MountedOn.RemoveChild(owner, true);
 		ref PhysicsGeomDef geoms[] = {new PhysicsGeomDef("", PhysicsGeom.CreateBox(m_vSize), m_sMaterial, EPhysicsLayerPresets.FireGeo)};
 		Physics.CreateDynamicEx(owner, vector.Zero, 1, geoms);
 		root.AddChild(owner, -1, EAddChildFlags.AUTO_TRANSFORM | EAddChildFlags.RECALC_LOCAL_TRANSFORM | EAddChildFlags.MERGE_PHYSICS);

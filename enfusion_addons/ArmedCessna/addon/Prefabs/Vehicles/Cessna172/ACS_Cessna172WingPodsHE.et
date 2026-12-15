@@ -1,0 +1,19 @@
+Turret : "{4FDE40A58D45F146}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingGuns.et" {
+ ID "4B42E71698F5739C"
+ components {
+  WeaponSlotComponent "{51ACD09C6BFEEE6A}" {
+   AttachType InventoryStorageSlot "{0AACE7470E421D82}" {
+    Offset -1.5 2.194 1.528
+    Angles -0.177 0.43 180
+   }
+   WeaponTemplate "{586C8F9384B714FC}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingM260.et"
+  }
+  WeaponSlotComponent "{986C074ADA7BF1B5}" {
+   AttachType InventoryStorageSlot "{FF107719283AC0D7}" {
+    Offset 1.5 2.194 1.528
+    Angles -0.177 -0.43 180
+   }
+   WeaponTemplate "{586C8F9384B714FC}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingM260.et"
+  }
+ }
+}

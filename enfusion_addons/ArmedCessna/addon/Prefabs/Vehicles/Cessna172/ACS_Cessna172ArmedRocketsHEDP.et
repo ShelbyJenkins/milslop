@@ -6,75 +6,10 @@ Vehicle : "{C6E40907236297A6}Prefabs/Vehicles/Cessna172/ACS_Cessna172ArmedRocket
     Name "Cessna 172 (Armed Rockets HEDP)"
    }
   }
- }
- {
-  GenericEntity ACS_LeftWingGun {
-   ID "1007605923019860"
-   components {
-    WeaponComponent "{CFBAA4B706BA66E8}" {
-     components {
-      SCR_RocketEjectorMuzzleComponent "{61A6977B6DC1FE72}" {
-       ProjectilePositions {
-        InventoryStorageSlot rocket01 {
-         Prefab "{61AF60E0235DC3B1}Prefabs/Weapons/Ammo/Ammo_Rocket_Hydra70_HEDP_M247.et"
-        }
-        InventoryStorageSlot rocket02 {
-         Prefab "{61AF60E0235DC3B1}Prefabs/Weapons/Ammo/Ammo_Rocket_Hydra70_HEDP_M247.et"
-        }
-        InventoryStorageSlot rocket03 {
-         Prefab "{61AF60E0235DC3B1}Prefabs/Weapons/Ammo/Ammo_Rocket_Hydra70_HEDP_M247.et"
-        }
-        InventoryStorageSlot rocket04 {
-         Prefab "{61AF60E0235DC3B1}Prefabs/Weapons/Ammo/Ammo_Rocket_Hydra70_HEDP_M247.et"
-        }
-        InventoryStorageSlot rocket05 {
-         Prefab "{61AF60E0235DC3B1}Prefabs/Weapons/Ammo/Ammo_Rocket_Hydra70_HEDP_M247.et"
-        }
-        InventoryStorageSlot rocket06 {
-         Prefab "{61AF60E0235DC3B1}Prefabs/Weapons/Ammo/Ammo_Rocket_Hydra70_HEDP_M247.et"
-        }
-        InventoryStorageSlot rocket07 {
-         Prefab "{61AF60E0235DC3B1}Prefabs/Weapons/Ammo/Ammo_Rocket_Hydra70_HEDP_M247.et"
-        }
-       }
-       m_sDefaultAmmoPrefab "{61AF60E0235DC3B1}Prefabs/Weapons/Ammo/Ammo_Rocket_Hydra70_HEDP_M247.et"
-      }
-     }
-    }
-   }
-  }
-  GenericEntity ACS_RightWingGun {
-   ID "408195CDEA1D8B6F"
-   components {
-    WeaponComponent "{CFBAA4B706BA66E8}" {
-     components {
-      SCR_RocketEjectorMuzzleComponent "{61A6977B6DC1FE72}" {
-       ProjectilePositions {
-        InventoryStorageSlot rocket01 {
-         Prefab "{61AF60E0235DC3B1}Prefabs/Weapons/Ammo/Ammo_Rocket_Hydra70_HEDP_M247.et"
-        }
-        InventoryStorageSlot rocket02 {
-         Prefab "{61AF60E0235DC3B1}Prefabs/Weapons/Ammo/Ammo_Rocket_Hydra70_HEDP_M247.et"
-        }
-        InventoryStorageSlot rocket03 {
-         Prefab "{61AF60E0235DC3B1}Prefabs/Weapons/Ammo/Ammo_Rocket_Hydra70_HEDP_M247.et"
-        }
-        InventoryStorageSlot rocket04 {
-         Prefab "{61AF60E0235DC3B1}Prefabs/Weapons/Ammo/Ammo_Rocket_Hydra70_HEDP_M247.et"
-        }
-        InventoryStorageSlot rocket05 {
-         Prefab "{61AF60E0235DC3B1}Prefabs/Weapons/Ammo/Ammo_Rocket_Hydra70_HEDP_M247.et"
-        }
-        InventoryStorageSlot rocket06 {
-         Prefab "{61AF60E0235DC3B1}Prefabs/Weapons/Ammo/Ammo_Rocket_Hydra70_HEDP_M247.et"
-        }
-        InventoryStorageSlot rocket07 {
-         Prefab "{61AF60E0235DC3B1}Prefabs/Weapons/Ammo/Ammo_Rocket_Hydra70_HEDP_M247.et"
-        }
-       }
-       m_sDefaultAmmoPrefab "{61AF60E0235DC3B1}Prefabs/Weapons/Ammo/Ammo_Rocket_Hydra70_HEDP_M247.et"
-      }
-     }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    SCR_WeaponRackSlotInfo ACS_WingGuns {
+     Prefab "{FA64AB64998D4DE4}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingPodsHEDP.et"
     }
    }
   }
