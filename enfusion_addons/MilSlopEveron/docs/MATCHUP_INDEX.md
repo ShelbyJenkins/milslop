@@ -30,6 +30,7 @@ seats are listed in faction order. Matchups default to 50% bot share. Each team 
 | [Adelaide, Bismarck, Chase](../addon/Worlds/MS_Everon_Layers/ABC.layer) | Team Race · `abc` | 1 | US / USSR · 50/50% → 15/15 | 8 each | Arena name |
 
 - **Entry splash.** Both Vanilla matchups share the [Vanilla image](../addon/UI/Textures/LoadingScreens/MS_Vanilla_UI.jpg).
+  Both Pils matchups share the [Pils image](../addon/UI/Textures/LoadingScreens/MS_Pils_UI.jpg).
   Skau Point, Islanded in a Stream of Stars, Sine Qua Non, Duck Down, 32 Miles an Hour,
   Mount-2-Mount, The Fast and the Tyrannous, Favorite Movie and
   [ABC](../addon/UI/Textures/LoadingScreens/MS_ABC_UI.jpg) each use their own image.

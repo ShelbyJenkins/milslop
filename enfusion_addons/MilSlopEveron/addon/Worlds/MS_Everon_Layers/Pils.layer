@@ -427,6 +427,7 @@ MS_ArenaEntityClosed Pils {
   $grp AL_MatchupEntity : "{23D37EDD49E3259C}Prefabs/Authoring/AL_Matchup_TimedTeamDeathmatch.et" {
    {
     m_sMatchupId "pils-ttdm"
+    m_rLoadingScreenImage "{E2AB5E5F2D4CA044}UI/Textures/LoadingScreens/MS_Pils_UI.edds"
     m_sLoadingScreenLocation "Pils"
     m_eActivation ENABLED
     m_iWarmupAreaId 1
@@ -710,6 +711,7 @@ MS_ArenaEntityClosed Pils {
    Pils_Dock_KOTH {
     scale 1.667
     m_sMatchupId "pils-dock-koth"
+    m_rLoadingScreenImage "{E2AB5E5F2D4CA044}UI/Textures/LoadingScreens/MS_Pils_UI.edds"
     m_sLoadingScreenLocation "Pils - King of the Ruin"
     m_eActivation ENABLED
     m_iWarmupAreaId 1
