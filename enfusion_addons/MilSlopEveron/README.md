@@ -340,12 +340,15 @@ Edit **MilSlop** in `MS_Everon.ent` for **Maximum Players** (30),
 Each matchup owns **Activation**, **Minimum Players**, **Weight** and
 **Bot Share Percent**.
 
-On the Linux host edit `/etc/milslop/MilSlop.json`, then run `milslop-run`.
-Each deployment keeps its own copy for restarts and rollback. Omitted
-fields inherit Workbench defaults. Use [matchup IDs](docs/MATCHUP_INDEX.md) as keys.
+On Linux, edit `/etc/milslop/MilSlop.json`, then run `milslop-run`.
+Each deployment keeps its settings for restarts and rollback. Use a nonblank
+`serverName` of up to 100 characters on one line. It defaults to
+`Mil Slop: 24/7 mix-tape`. Other settings default to Workbench values.
+Use [matchup IDs](docs/MATCHUP_INDEX.md) as keys.
 
 ```json
 {
+  "serverName": "Mil Slop | Dallas | 24/7 Mix-Tape",
   "maxPlayers": 24,
   "warmupSeconds": 30,
   "matchesBetweenReloads": 8,
@@ -356,10 +359,10 @@ fields inherit Workbench defaults. Use [matchup IDs](docs/MATCHUP_INDEX.md) as k
 }
 ```
 
-`milslop-run` sets Reforger's admission limit before launch. The mission header's
-player count is menu metadata. For manual hosting edit `$profile:MilSlop.json`
-and set `game.maxPlayers` in the native server config. Omit `maxPlayers` in
-the profile or match the native limit. Check `MS_CONFIG` at startup.
+For manual hosting, set `game.name` and `game.maxPlayers` in Reforger's server
+config. Omit `serverName` from `$profile:MilSlop.json`. Omit `maxPlayers` there
+or match the native limit. The mission header's player count is menu metadata.
+Check `MS_CONFIG` at startup.
 
 Capacity is 1–128 with at least one seat per team. Warmup is 0–300 seconds.
 Reload after 1–10,000 completed matches. Minimum players counts humans at
