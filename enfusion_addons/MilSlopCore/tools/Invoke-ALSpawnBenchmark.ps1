@@ -256,14 +256,20 @@ $world = '$profile:ALSpawnBenchmark/MS_EveronBenchmark.ent'
 $configAlias = '$profile:AggressiveLoitering/spawn-benchmark.json'
 # Mil Slop's warm-up character selection requires a resolved player identity.
 # Disabling the backend on a diagnostic connection can leave the UUID null.
-$serverArgs = '-gproj "{0}" -server "{1}" -addonsDir "{2}" -profile "{3}" -logsDir "{4}" -logLevel debug -maxFPS {5} -noThrow -disableCrashReport -msMaxPlayersOverride {7} -alRuntimeConfig "{6}" -vdepSpawnPerf -vdepPlayerSpawn -alSpawnBenchmark' -f $project, $world, $addons, $serverProfile, $serverLogs, $MaxFps, $configAlias, $Capacity
-$clientArgs = '-client 127.0.0.1 -addons {4} -addonsDir "{0}" -profile "{1}" -logsDir "{2}" -logLevel debug -maxFPS {3} -noThrow -disableCrashReport -alSpawnBenchmark -forceUpdate -noSplash' -f $addons, $clientProfile, $clientLogs, $MaxFps, $addonGuid
+$serverArgs = '-gproj "{0}" -server "{1}" -addonsDir "{2}" -profile "{3}" -logsDir "{4}" -logLevel debug -maxFPS {5} -noThrow -disableCrashReporter -msMaxPlayersOverride {7} -alRuntimeConfig "{6}" -vdepSpawnPerf -vdepPlayerSpawn -alSpawnBenchmark' -f $project, $world, $addons, $serverProfile, $serverLogs, $MaxFps, $configAlias, $Capacity
+$clientArgs = '-client 127.0.0.1 -addons {4} -addonsDir "{0}" -profile "{1}" -logsDir "{2}" -logLevel debug -maxFPS {3} -noThrow -disableCrashReporter -alSpawnBenchmark -forceUpdate -noSplash' -f $addons, $clientProfile, $clientLogs, $MaxFps, $addonGuid
 if ($FullPopulation) { $serverArgs += ' -alSpawnBenchmarkFullPopulation' }
 if ($LocalTestIdentity) {
     $serverArgs += ' -noBackend -alSpawnBenchmarkLocalIdentity'
     $clientArgs += ' -noBackend -alSpawnBenchmarkLocalIdentity'
 }
-$clientCommand = 'Start-Process -FilePath ''{0}'' -ArgumentList ''{1}''' -f $ClientExe.Replace("'", "''"), $clientArgs.Replace("'", "''")
+$engineTools = Join-Path $PSScriptRoot 'MS-TestEngine.ps1'
+. $engineTools
+function Get-BenchmarkCommand($Image, $ProfilePath, $Arguments, $Style) {
+    $quoted = @($engineTools, $Image, $ProfilePath, $Arguments, $Style) | ForEach-Object { "'" + $_.Replace("'", "''") + "'" }
+    '. {0}; try {{ (Start-MSTestEngine {1} {2} {3} {4}).WaitForExit() }} finally {{ Remove-MSTestEngines }}' -f $quoted
+}
+$clientCommand = Get-BenchmarkCommand $ClientExe $clientProfile $clientArgs Normal
 [IO.File]::WriteAllText((Join-Path $OutputDirectory 'Join-Client.ps1'), $clientCommand + [Environment]::NewLine, $utf8)
 $summaryScript = Join-Path $repoRoot 'milslop\enfusion_addons\MilSlopCore\tools\Summarize-ALSpawnBenchmark.py'
 $summaryArguments = @($summaryScript, (Join-Path $serverLogs 'console.log'), '--client-log',
@@ -297,13 +303,13 @@ Write-Host "Session files: $OutputDirectory"
 Write-Host "Client join script: $(Join-Path $OutputDirectory 'Join-Client.ps1')"
 Write-Host "Report script: $(Join-Path $OutputDirectory 'Summarize-Run.ps1')"
 if ($PrepareOnly) {
-    Write-Host ('Start-Process -FilePath ''{0}'' -ArgumentList ''{1}'' -WindowStyle Hidden' -f $ServerExe.Replace("'", "''"), $serverArgs.Replace("'", "''"))
+    Write-Host (Get-BenchmarkCommand $ServerExe $serverProfile $serverArgs Hidden)
     return
 }
 $serverProcess = $null
 $clientProcess = $null
 try {
-    $serverProcess = Start-Process -FilePath $ServerExe -ArgumentList $serverArgs -WorkingDirectory (Split-Path -Parent $ServerExe) -PassThru -WindowStyle Hidden
+    $serverProcess = Start-MSTestEngine $ServerExe $serverProfile $serverArgs Hidden
     Write-Host "Server PID $($serverProcess.Id). Waiting for the actual host to start."
     $readyDeadline = (Get-Date).AddSeconds(120)
     $console = Join-Path $serverLogs 'console.log'
@@ -319,7 +325,7 @@ try {
     }
     if (-not $ready) { throw "Host did not become ready: $console" }
     if ($LaunchClient) {
-        $clientProcess = Start-Process -FilePath $ClientExe -ArgumentList $clientArgs -WorkingDirectory (Split-Path -Parent $ClientExe) -PassThru
+        $clientProcess = Start-MSTestEngine $ClientExe $clientProfile $clientArgs Normal
         Write-Host "Diagnostic game client PID $($clientProcess.Id) launched for the reviewer."
     }
     Write-Host "Ready at 127.0.0.1:2001. Observe camera, facing, and input at each handoff. Server log: $console"
@@ -351,4 +357,5 @@ try {
             $null = $ownedProcess.WaitForExit(5000)
         }
     }
+    Remove-MSTestEngines
 }

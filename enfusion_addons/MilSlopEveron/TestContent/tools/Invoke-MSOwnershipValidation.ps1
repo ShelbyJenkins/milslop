@@ -15,8 +15,9 @@ $clientConsole = Join-Path $SessionDirectory 'client/logs/console.log'
 if ((Test-Path -LiteralPath $console) -or (Test-Path -LiteralPath $clientConsole)) { throw 'Use a freshly prepared session directory; existing peer logs cannot validate a new run.' }
 $validationArguments = ' -noSound -noPause -msValidateMatchOwnership -msBurnInWaitForClient'
 if ($ArenaContent) { $validationArguments += ' -msValidateArenaContent' }
+. (Join-Path $PSScriptRoot '../../../MilSlopCore/tools/MS-TestEngine.ps1')
 try {
-    $server = Start-Process -FilePath $serverExe -ArgumentList ($manifest.serverArguments + $validationArguments) -WorkingDirectory (Split-Path -Parent $serverExe) -WindowStyle Hidden -PassThru
+    $server = Start-MSTestEngine $serverExe (Join-Path $SessionDirectory 'server') ($manifest.serverArguments + $validationArguments) Hidden
     $started.Add([pscustomobject]@{ Id=$server.Id; Name=$server.ProcessName; Start=$server.StartTime })
     Write-Output "Dedicated server PID $($server.Id)"
     $deadline = (Get-Date).AddSeconds($DurationSeconds)
@@ -30,7 +31,7 @@ try {
         $log = Get-Content -LiteralPath $console -Raw -Encoding UTF8
         if ($log -match 'MS_HOST event=configuration_failed|MS_PREFAB_CENSUS event=survivor') { throw "Server error. See $console" }
         if (-not $joined -and $log -match 'MS_HOST event=started') {
-            $client = Start-Process -FilePath $clientExe -ArgumentList ($manifest.clientArguments + $validationArguments) -WorkingDirectory (Split-Path -Parent $clientExe) -WindowStyle $clientStyle -PassThru
+            $client = Start-MSTestEngine $clientExe (Join-Path $SessionDirectory 'client') ($manifest.clientArguments + $validationArguments) $clientStyle
             $started.Add([pscustomobject]@{ Id=$client.Id; Name=$client.ProcessName; Start=$client.StartTime })
             $joined = $true
             Write-Output "Single client PID $($client.Id)"
@@ -55,6 +56,7 @@ try {
             Write-Output "Stopped owned process $($entry.Id)"
         }
     }
+    Remove-MSTestEngines
 }
 & (Join-Path $PSScriptRoot 'Read-MSOwnershipValidation.ps1') -SessionDirectory $SessionDirectory
 if ($ArenaContent) { & (Join-Path $PSScriptRoot 'Read-MSArenaContentValidation.ps1') -SessionDirectory $SessionDirectory }

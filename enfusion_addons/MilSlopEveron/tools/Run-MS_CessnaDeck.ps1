@@ -30,10 +30,11 @@ $serverArgs = $common + @('-addonsDir', (Quote-Argument "$ServerDirectory/addons
 $clientArgs = $common + @('-addonsDir', (Quote-Argument "$GameDirectory/addons,$roots,$workshop"),
     '-client', "127.0.0.1:$Port", '-profile', (Quote-Argument $clientProfile), '-forceUpdate')
 if ($ValidationSeconds -gt 0) { $clientArgs += '-noFocus' }
+. (Join-Path $PSScriptRoot '../../MilSlopCore/tools/MS-TestEngine.ps1')
 $server = $null
 $client = $null
 try {
-    $server = Start-Process -FilePath (Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe') -ArgumentList $serverArgs -WorkingDirectory $repository -WindowStyle Hidden -PassThru
+    $server = Start-MSTestEngine (Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe') $serverProfile $serverArgs Hidden
     $deadline = (Get-Date).AddSeconds(90)
     do {
         Start-Sleep -Seconds 1
@@ -43,7 +44,7 @@ try {
         $log = Get-ChildItem -LiteralPath $serverProfile -Recurse -Filter console.log | Select-Object -First 1
         $listening = $log -and (Select-String -LiteralPath $log.FullName -Pattern 'Starting RPL server, listening' -Quiet)
     } while (!$listening)
-    $client = Start-Process -FilePath (Join-Path $GameDirectory 'ArmaReforgerSteamDiag.exe') -ArgumentList $clientArgs -WorkingDirectory $GameDirectory -WindowStyle Normal -PassThru
+    $client = Start-MSTestEngine (Join-Path $GameDirectory 'ArmaReforgerSteamDiag.exe') $clientProfile $clientArgs Normal
     Write-Output "Cessna flight deck. Close the game to stop its server. Logs: $session"
     if ($ValidationSeconds -gt 0) { $client.WaitForExit($ValidationSeconds * 1000) | Out-Null }
     else { $client.WaitForExit() }
@@ -51,4 +52,5 @@ try {
 finally {
     Stop-OwnedProcess $client $session
     Stop-OwnedProcess $server $session
+    Remove-MSTestEngines
 }

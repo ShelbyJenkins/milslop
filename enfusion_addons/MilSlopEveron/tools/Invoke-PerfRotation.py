@@ -19,7 +19,7 @@ import time
 REPO = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO / "tools"))
 from enfusion_projects import addon_roots
-from headless import CLYDE, extra_addon_roots, server_lock, world_arguments
+from headless import CLYDE, extra_addon_roots, server_lock, private_server_runtime, world_arguments
 
 PROJECT = REPO / "milslop/enfusion_addons/MilSlopEveron/addon/MilSlopEveron.gproj"
 FIXTURE = REPO / "EnfusionMods/tools/MilSlop/aggressive-loitering-perf-rotation-120.json"
@@ -236,7 +236,7 @@ def launch(args, server):
     else:
         project_args = world_arguments(PROJECT, world, profile, server, roots=roots)
     cmd = [str(server), *map(str, project_args), "-profile", str(profile), "-logsDir", str(logs), "-logLevel", "debug", "-maxFPS",
-           str(args.max_fps), "-noBackend", "-noThrow", "-disableCrashReport", "-msMaxPlayersOverride",
+           str(args.max_fps), "-noBackend", "-noThrow", "-disableCrashReporter", "-msMaxPlayersOverride",
            str(args.bots), "-alRuntimeConfig", "$profile:AggressiveLoitering/perf-rotation.json", "-vdepSpawnPerf"]
     if args.bot_share:
         cmd.extend(["-msBotShareOverride", args.bot_share])
@@ -244,9 +244,11 @@ def launch(args, server):
         cmd.extend(["-msWarmupSecondsOverride", str(args.warmup_seconds)])
     if os.name == "nt":
         # Preserve the existing Windows -ExtraArgs command-line tail, including quoted arguments.
-        command = subprocess.list2cmdline(cmd) + (" " + args.extra_args if args.extra_args else "")
-        display = "Start-Process -FilePath '{}' -ArgumentList '{}' -WindowStyle Hidden".format(
-            str(server).replace("'", "''"), (subprocess.list2cmdline(cmd[1:]) + " " + args.extra_args).replace("'", "''"))
+        arguments = subprocess.list2cmdline(cmd[1:]) + (" " + args.extra_args if args.extra_args else "")
+        helper = REPO / "milslop/enfusion_addons/MilSlopCore/tools/MS-TestEngine.ps1"
+        display = (". '{}'; try {{ (Start-MSTestEngine '{}' '{}' '{}' Hidden).WaitForExit() }} "
+                   "finally {{ Remove-MSTestEngines }}").format(
+                       *(str(s).replace("'", "''") for s in (helper, server, profile, arguments)))
     else:
         command = cmd + shlex.split(args.extra_args)
         display = shlex.join(command)
@@ -260,8 +262,10 @@ def launch(args, server):
     wanted = args.rotations * 3
     print(f"Waiting for {wanted} COMPLETE phases. Logs under {logs}.", flush=True)
     started = time.monotonic()
-    with (profile / "server-stdout.log").open("wb") as stdout:
-        process = subprocess.Popen(command, cwd=server.parent, stdout=stdout, stderr=subprocess.STDOUT,
+    with private_server_runtime(server, profile) as runtime, (profile / "server-stdout.log").open("wb") as stdout:
+        if os.name == "nt":
+            command = subprocess.list2cmdline([str(runtime)]) + " " + arguments
+        process = subprocess.Popen(command, cwd=runtime.parent, stdout=stdout, stderr=subprocess.STDOUT,
                                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         try:
             while time.monotonic() - started < args.timeout_minutes * 60:

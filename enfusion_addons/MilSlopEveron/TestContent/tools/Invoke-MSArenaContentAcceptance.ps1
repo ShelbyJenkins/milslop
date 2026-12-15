@@ -53,8 +53,9 @@ $serverLog = ''
 $clientLog = ''
 $ready = $false
 $stopped = $false
+. (Join-Path $PSScriptRoot '../../../MilSlopCore/tools/MS-TestEngine.ps1')
 try {
-    $server = Start-Process -FilePath $serverExe -ArgumentList ($manifest.serverArguments + $arguments) -WorkingDirectory (Split-Path -Parent $serverExe) -WindowStyle Hidden -PassThru
+    $server = Start-MSTestEngine $serverExe (Join-Path $SessionDirectory 'server') ($manifest.serverArguments + $arguments) Hidden
     $started.Add([pscustomobject]@{ Id=$server.Id; Name=$server.ProcessName; Start=$server.StartTime })
     Write-Output "Dedicated server PID $($server.Id)"
     $deadline = (Get-Date).AddSeconds($DurationSeconds)
@@ -90,7 +91,7 @@ try {
         if (-not $InvalidAuthoring -and -not $joined -and $serverLog -match $joinEvent) {
             $style = 'Hidden'
             if ($ShowClient) { $style = 'Normal' }
-            $client = Start-Process -FilePath $clientExe -ArgumentList ($manifest.clientArguments + $arguments) -WorkingDirectory (Split-Path -Parent $clientExe) -WindowStyle $style -PassThru
+            $client = Start-MSTestEngine $clientExe (Join-Path $SessionDirectory 'client') ($manifest.clientArguments + $arguments) $style
             $started.Add([pscustomobject]@{ Id=$client.Id; Name=$client.ProcessName; Start=$client.StartTime })
             $joined = $true
             Write-Output "Single client PID $($client.Id)"
@@ -196,4 +197,5 @@ try {
             Write-Output "Stopped owned process $($entry.Id)"
         }
     }
+    Remove-MSTestEngines
 }
