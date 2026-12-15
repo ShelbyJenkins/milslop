@@ -51,6 +51,15 @@ class MS_RaceCheckpointTestSuite
 
 		array<vector> narrowNotch = {"0 0 0", "10 0 0", "10 0 10", "7 0 10", "7 0 3", "3 0 3", "3 0 10", "0 0 10"};
 		outline.Configure(narrowNotch);
+		array<vector> turn = {"1 0 8", "1 0 1", "9 0 1", "9 0 8"};
+		array<float> lengths = {0, 7, 15, 22};
+		MS_RaceCheckpoint gate = new MS_RaceCheckpoint();
+		state.Check(gate.Build("9 0 5", "-1 0 0", turn, lengths, outline, failure)
+			&& gate.IsBeyond("9 700 8") && !gate.IsBeyond("9 0 4")
+			&& !gate.IsBeyond("1 0 8") && !gate.IsBeyond("5 0 8"),
+			"race: a late sample counts only inside the far side of the gate on a hairpin");
+		state.Check(!gate.Build("9 0 1", "1 0 1", turn, lengths, outline, failure),
+			"race: a gate that only touches a corner cannot separate the start from the finish");
 		state.Check(!MS_RaceCheckpoint.BuildOuterBoundary(outline, 3, 0, boundary, failure) && !boundary && !failure.IsEmpty(),
 			"race: a folded outer boundary fails with a reason");
 	}

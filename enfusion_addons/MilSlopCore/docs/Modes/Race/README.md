@@ -44,7 +44,9 @@ Place `MS_RaceCheckpoint.et` children beneath that track. Each is a real marker
 entity: drag it to slide along the course, and rotate it to author its crossing
 angle. The straight crossing line extends from the marker to the arena walls
 on both sides. Course shape is edited separately with the Vector Tool; moving
-a checkpoint never changes the course. Crossing either way counts; height is ignored.
+a checkpoint never changes the course. Checkpoints and finish lines count on
+crossing in either direction or when the server sees the racer inside the
+arena beyond the line. Height is ignored.
 Aircraft checkpoints span the matchup's **Outer Bounds**. Server startup and
 **Validate Server Startup** require a closed boundary and working crossings at both ends.
 

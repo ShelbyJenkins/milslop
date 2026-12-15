@@ -162,7 +162,7 @@ class MS_TeamRaceRules : AL_Ruleset
 			float fraction;
 			bool wasFinished = racer.m_bFinished;
 			// Time each crossing within the poll so the earlier bow wins a shared poll.
-			if (racer.m_bPolled && !racer.m_bFinished && m_Track.Crosses(m_Track.GetLineCount() - 1, racer.m_vBow, bow, fraction))
+			if (racer.m_bPolled && !racer.m_bFinished && m_Track.Reached(m_Track.GetLineCount() - 1, racer.m_vBow, bow, fraction))
 			{
 				float at = m_fPolledAt + fraction * (now - m_fPolledAt);
 				if (at <= deadline)
