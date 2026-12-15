@@ -17,7 +17,10 @@ $repo = Get-EnfusionWorkspaceRoot
 if (!$LauncherPath) {
     $manifest = Join-Path $repo 'enfusion_tools/Cargo.toml'
     if (!(Test-Path -LiteralPath $manifest -PathType Leaf)) { throw "No enfusion_tools workspace in $repo; pass -LauncherPath." }
-    & cargo build --quiet --locked --manifest-path $manifest -p enfusion-logistics --features cli --bin reforger-launcher
+    # rustup takes the workspace's pinned toolchain from the working directory, not from the manifest path.
+    Push-Location (Split-Path -Parent $manifest)
+    try { & cargo build --quiet --locked -p enfusion-logistics --features cli --bin reforger-launcher }
+    finally { Pop-Location }
     if ($LASTEXITCODE) { throw 'Building reforger-launcher failed.' }
     $LauncherPath = Join-Path $repo 'enfusion_tools/target/debug/reforger-launcher.exe'
 }
