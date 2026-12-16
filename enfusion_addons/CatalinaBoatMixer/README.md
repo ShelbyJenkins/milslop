@@ -29,13 +29,7 @@ FOR BOAT AND SCENARIO MAKERS
 - Events: Start engines, sound horns, lower anchors, set fires, damage, repair or flood by time, position or arrival. Randomise water levels or helm orders. Start damaged, burning or anchored.
 - New hulls: Inherit CBM_Boat_Base.et. Sea trial components record roll, pitch, speed, stopping and turning in waves.
 
-REQUIREMENTS
-Arma Reforger, Nobody's Sea, Physics Moorings, Motor Pool and VoroDeploy.
-
 The source repository is private.
 
 CREDITS
 Anchor winch loops adapt chain movement by castlegardener (https://pixabay.com/sound-effects/film-special-effects-chain-movement-371380/) and anchor raising, uploaded by freesound_community (https://pixabay.com/sound-effects/film-special-effects-anchor-raising-67152/), under the Pixabay Content License. Both were trimmed and looped.
-
-LICENSE
-Community Code License

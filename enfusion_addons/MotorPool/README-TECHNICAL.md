@@ -80,11 +80,11 @@ are manual.
 | Workbench field | Draft value |
 | --- | --- |
 | Project name | Motor Pool |
-| Summary | Vehicle pads and AI drivers for game modes. Pads spawn crewed, running cars, boats and airplanes on request, clear abandoned vehicles and wrecks, and lay out race grids. Ground and water pads can also restock uncrewed vehicles automatically. AI pilots drive routes over land and water and fly aircraft. Requires VoroDeploy, Physics Moorings and Propeller Flight Core. |
+| Summary | Spawn cars, boats and aircraft with crews or AI drivers, set routes, lay out race grids, restock vehicles and clear wrecks. |
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |
 | Tags | vehicle vehicles spawn ai driving aircraft boats framework modding gamemode |
 | Visibility | Unlisted |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
-| Change notes | Initial release with vehicle pads, spawn areas, respawning stock and vehicle automation. |
+| Change notes | Improved aircraft spawning, runway staging, automatic takeoff and pilot handoffs. Remote aircraft now discard stale stationary positions when flight begins. |

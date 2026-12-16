@@ -4,8 +4,6 @@ VoroDeploy gives Arma Reforger game modes a server-side service for placing play
 
 In Workbench, place Prefabs/Authoring/VDEP_SpawnArena_Template.et. Draw the arena outline and use its child regions, exclusions, and exact pads to set where actors can appear. Queue teammates together for inward-facing groups and spread large waves across frames.
 
-VoroDeploy requires only Arma Reforger. A game mode must integrate the service in script.
+A game mode must integrate the service in script.
 
 The source repository is private.
-
-Licensed under the Community Code License.

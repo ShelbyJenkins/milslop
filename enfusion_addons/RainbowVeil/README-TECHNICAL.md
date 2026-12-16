@@ -453,11 +453,11 @@ when regenerating them.
 | Workbench field | Draft value |
 | --- | --- |
 | Project name | Rainbow Veil |
-| Summary | A play-area boundary for scenario makers. Draw a polygon zone and it stands up as a rainbow curtain wall, with optional smoke, roaming tornadoes and penalties that grow the farther a player strays outside. Straight walls can sweep across the map. It also restyles TornadoAndEarthquake's tornadoes. Requires Tasty Wax, Localized Low Gravity and TornadoAndEarthquake. |
+| Summary | Mark a play area with a curtain/wall/veil, sweep walls across the map, and add smoke, roaming tornadoes or penalties that increase as players stray farther outside. |
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |
 | Tags | boundary zone playzone wall scenario gamemode framework modding smoke |
 | Visibility | Unlisted |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
-| Change notes | Initial release with play-area curtains, boundary effects and moving straight walls. |
+| Change notes | Improved moving wall synchronization for joining players and vehicle reactions to impacts and boundary drag. Reduced particle file counts with the new Tasty Wax palette layout. |

@@ -199,11 +199,11 @@ suites live in the unpublished [test content project](TestContent/NobodysSeaTest
 
 | Workbench field | Draft value |
 | --- | --- |
-| Project Name | Nobody's Sea |
+| Project Name | Nobodys Sea |
 | Preview Image | [nobodys-sea-workshop-1920x1080.jpg](docs/art/workshop/nobodys-sea-workshop-1920x1080.jpg) |
 | Screenshots | [nobodys-sea-montique-into-waves.jpg](docs/art/workshop/screenshots/nobodys-sea-montique-into-waves.jpg), [nobodys-sea-beach-balls-river.jpg](docs/art/workshop/screenshots/nobodys-sea-beach-balls-river.jpg) |
 | Contributors | None |
-| Summary | Sea states 0 to 9 for the native ocean, changing under a flash of lightning, driven by a schedule, by script or by the world's wind. Adds ocean and river current that carries boats, floating props and swimmers, and a beach ball and a heavy float sphere for Game Master. Requires only the base game. |
+| Summary | Sea states 0 to 9 for the native ocean driven by a schedule, by script or by the world's wind. Adds ocean and river current that carries boats, floating props and swimmers, and a beach ball. |
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |
 | Tags | ocean sea waves weather current river boats water scenario gamemaster |

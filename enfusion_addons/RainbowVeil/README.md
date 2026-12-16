@@ -29,9 +29,6 @@ FOR SCENARIO MAKERS (WORKBENCH)
 - A world can hold many zones; the game mode selects one by its ID and every client follows.
 - Script queries give the signed distance to the boundary for other systems, such as spawn placement.
 
-REQUIREMENTS
-Arma Reforger, Tasty Wax, Localized Low Gravity and TornadoAndEarthquake (https://reforger.armaplatform.com/workshop/69E70AC1B8CCA0CB-TornadoAndEarthquake).
-
 The source repository is private.
 
 CREDITS
@@ -42,6 +39,3 @@ https://www.nasa.gov/nasa-brand-center/images-and-media/
 Tornadoes use TornadoAndEarthquake by Zwanidinho (Arma Public License). Rainbow Veil restyles its funnel particle emitters and adapts its audio graphs for the sound presets.
 https://reforger.armaplatform.com/workshop/69E70AC1B8CCA0CB-TornadoAndEarthquake
 https://www.bohemia.net/community/licenses/arma-public-license
-
-LICENSE
-Community Code License

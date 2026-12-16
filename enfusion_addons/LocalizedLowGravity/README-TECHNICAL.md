@@ -62,6 +62,6 @@ live in separate projects. See [gravity field validation](docs/validation.md).
 | Category | Miscellaneous |
 | Tags | gravity physics scenario environment workbench |
 | Visibility | Unlisted |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
-| Change notes | Initial release with sphere and polygon lift zones, current presets, and gravity-only spheres. |
+| Change notes | Restored vehicle lift after network corrections. Gravity and wind now follow physics steps, and lift acts evenly across ragdolls. |

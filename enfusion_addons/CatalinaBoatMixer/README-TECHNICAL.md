@@ -85,11 +85,11 @@ cover flooding, decks and effects.
 | Preview Image | [catalina-boat-mixer-workshop-1920x1080.jpg](docs/art/workshop/catalina-boat-mixer-workshop-1920x1080.jpg) |
 | Screenshots | None |
 | Contributors | None |
-| Summary | The shared runtime for driveable boats, for boat makers: a helm that holds its settings, outboard and pod motors, compartment flooding and sinking, water effects, anchors, and decks that carry crew and vehicles (requires Nobody's Sea, Physics Moorings, Motor Pool and VoroDeploy). |
+| Summary | Build boats with working helms, outboard and pod motors, anchors, flooding compartments and decks that carry crew and vehicles while underway. |
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |
 | Tags | boat boats ship vehicle water naval flooding anchor framework modding |
 | Visibility | Unlisted |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
-| Change notes | Initial release with the boat helm and propulsion, compartment flooding and sinking, flight decks, anchors, fittings and water effects. |
+| Change notes | Improved Helm Hold input handling for remote captains. Boat owners now receive the server's reserve buoyancy setting. |

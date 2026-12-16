@@ -24,9 +24,6 @@ PLAY
 - Adelaide Demo Deck: walk the moving flight deck and try its vehicles and helicopters.
 - Game Master: place "HMAS Adelaide" from the vehicles. Vehicles placed on its decks settle onto them.
 
-REQUIREMENTS
-Arma Reforger, Catalina Boat Mixer, Surface Text, AutoTurretCore and HMAS Adelaide by Worst Case Scenario. Catalina Boat Mixer brings Nobody's Sea, Physics Moorings, Motor Pool and VoroDeploy.
-
 The source repository is private.
 
 CREDITS
@@ -36,6 +33,3 @@ https://www.bohemia.net/en/licenses/arma-public-license-share-alike
 
 Ferry boat horn © 2011 Jeff Rice and the Western Soundscape Archive at the University of Utah J. Willard Marriott Library, http://westernsoundscape.org, licensed under CC BY-NC-ND 3.0 US (https://creativecommons.org/licenses/by-nc-nd/3.0/us/).
 The horn uses an excerpt from https://acousticatlas.org/item/2476.
-
-LICENSE
-The add-on's original work uses the Community Code License. The adapted files and the horn recording credited above keep their own licenses.

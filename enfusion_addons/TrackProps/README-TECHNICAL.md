@@ -98,5 +98,5 @@ have one owner.
 | Tags | props racing tires barricades ramps |
 | Visibility | Unlisted |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
-| Version | 1.0.0 |
-| Change notes | Adds tire stacks, barricades, ramps and finish flags. |
+| Version | 1.0.1 |
+| Change notes | Synchronized duckboard surfaces across clients. Improved removable ramp entries and how loose tires and weighted stands move and settle around vehicles. |

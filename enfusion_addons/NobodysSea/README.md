@@ -35,10 +35,4 @@ FOR SCENARIO MAKERS (WORKBENCH)
 GOOD TO KNOW
 Nobody's Sea replaces the base game's island ocean simulation material with a 256x256 grid over a 1111 m patch, so its sea states can blend from it. Every world with the base game's default ocean, Everon included, shows the changed ocean even without a sea controller.
 
-REQUIREMENTS
-Arma Reforger only. No other mods are needed.
-
 The GitHub source link is omitted because the repository is private.
-
-LICENSE
-Community Code License

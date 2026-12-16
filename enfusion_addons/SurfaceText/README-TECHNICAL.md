@@ -99,7 +99,7 @@ The M151 shows how labels follow a vehicle.
 | Screenshots | [docs/art/workshop/screenshots/](docs/art/workshop/screenshots/) |
 | Category | Miscellaneous |
 | Tags | `text decals signage graffiti racing` |
-| Visibility | Unlisted |
+| Visibility | Public |
 | Version | `1.0.0` |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with flat and projected lettering, adjustable paint effects, vehicle-mounted labels, and a reusable finish stripe. |

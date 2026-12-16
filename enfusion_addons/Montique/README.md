@@ -20,9 +20,6 @@ UNDER WAY
 PLAY
 Choose Try Montique in the scenario list or place the white, black or navy boat in Game Master.
 
-REQUIREMENTS
-Arma Reforger, Catalina Boat Mixer and Surface Text.
-
 The source repository is private.
 
 CREDITS
@@ -32,6 +29,3 @@ https://www.bohemia.net/community/licenses/arma-public-license
 Dieselpunk Compass by ChickenHatMan, adapted for Montique. Licensed under CC BY 4.0.
 https://www.fab.com/listings/ec41d19c-1618-4b79-81da-ea355649e015
 https://creativecommons.org/licenses/by/4.0/
-
-LICENSE
-Montique's original work uses the Community Code License. The adapted assets credited above keep their own licenses.

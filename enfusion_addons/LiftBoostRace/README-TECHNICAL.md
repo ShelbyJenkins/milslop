@@ -139,7 +139,7 @@ with a client connected, and verify charge, recharge, and the kart launch.
 
 | Workbench field | Draft value |
 | --- | --- |
-| Project name | Lift, Boost, Race |
+| Project name | Lift Boost Race |
 | Summary | Give wheeled vehicles adjustable lift and rechargeable boost, or drive the included S105 Sirocco. |
 | Description | [Workshop description](README.md) |
 | Preview Image | [lift-boost-sirocco.jpg](docs/art/workshop/lift-boost-sirocco.jpg) |
@@ -147,6 +147,6 @@ with a client connected, and verify charge, recharge, and the kart launch.
 | Category | Vehicles |
 | Tags | vehicles racing boost suspension sirocco |
 | Visibility | Unlisted |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
-| Change notes | Initial release with wheel lift, rechargeable boost, the S105 Sirocco, and the M151A2 kart. |
+| Change notes | Improved Sirocco boost timing and driving on uneven roads. Boost now follows the physics simulation, and righting an overturned kart is less likely to eject its driver. |

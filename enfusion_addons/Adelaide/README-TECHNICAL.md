@@ -416,11 +416,11 @@ anchored world.
 
 | Workbench field | Draft value |
 | --- | --- |
-| Project Name | CBM: HMAS Adelaide |
+| Project Name | CBM HMAS Adelaide |
 | Preview Image | [adelaide-workshop-1920x1080.jpg](docs/art/workshop/adelaide-workshop-1920x1080.jpg) |
 | Screenshots | None |
 | Contributors | None |
-| Summary | Makes Worst Case Scenario's HMAS Adelaide driveable. Crew walk its decks under way, vehicles and helicopters ride the moving flight deck, and the captain works four anchors from the bridge. Its compartments flood and the wreck sinks to the seabed. Requires Catalina Boat Mixer, Surface Text, AutoTurretCore and HMAS Adelaide. |
+| Summary | Pilot Worst Case Scenario's HMAS Adelaide, operate four anchors from the bridge and carry crew, vehicles and helicopters on deck. Damaged compartments flood and the ship can sink. |
 | Description | [Workshop description](README.md) |
 | Category | Vehicles |
 | Tags | boat boats ship vehicle water naval navy carrier helicopter |

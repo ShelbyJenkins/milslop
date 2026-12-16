@@ -10,5 +10,3 @@ Place Prefabs/RL_RopeLadder.et in Workbench. Draw the polyline from the top
 and orient the front away from the surface the ladder hangs against.
 
 The source repository is private.
-
-Licensed under the Community Code License.

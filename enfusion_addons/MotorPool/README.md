@@ -19,12 +19,6 @@ FOR MODDERS
 - Pads are VoroDeploy spawn pads. Place them in Workbench and set them up there; a game mode requests a vehicle by pad and team from script.
 - Every new vehicle and its crew are handed to the game mode, so it can remove them when its match ends.
 
-REQUIREMENTS
-Arma Reforger, VoroDeploy, Physics Moorings, and Propeller Flight Core (https://reforger.armaplatform.com/workshop/69A8A34027DA65C5).
-
 Loading Motor Pool stops scripted rebuilds from changing the AI road network in every world, not only Motor Pool's; navmeshes still rebuild. On Reforger 1.9 a road-network rebuild can crash the server while AI cars are driving.
 
 The source repository is private.
-
-LICENSE
-Community Code License

@@ -9,12 +9,14 @@ Mil Slop Core
 ## Summary
 
 ```text
-The match framework and built-in modes behind Mil Slop. The server runs a rotating playlist of short matches with a shared warm-up between them, fills the teams with bots and rebuilds each arena fresh. Includes Aggressive Loitering, Survivor, Free for All and a race mode. It adds no playable scenario: a world such as Mil Slop: Everon places the arenas. Requires Rainbow Veil, VoroDeploy, Motor Pool, Nobody's Sea, Tasty Wax and Modest AI Radio.
+Build a rotating playlist of short matches with shared warm-ups, bots and four game modes. Mil Slop Core runs the matches. Your scenario supplies the arenas.
 ```
 
 ## Description
 
 ```text
+Mil Slop Core supplies the game modes and match rotation for scenario makers. To play, install Mil Slop Everon and choose "Mil Slop - Everon" from the scenario list. Core has no standalone scenario.
+
 MATCH ROTATION
 - The server picks each match from its playlist by player count, spaces out repeats and moves on by itself when a match ends.
 - Everyone waits out the countdown together in a warm-up area, where teams can be picked by where players stand.
@@ -24,10 +26,10 @@ MATCH ROTATION
 - In Survivor and race, players who are out follow another player in an orbiting third-person camera.
 
 MODES
-- Aggressive Loitering: timed team deathmatch where damage to enemies scores, plus a bonus for the final hit, with optional zones that score for standing in them.
-- Survivor: be alive outside the wall's dangerous side when the round ends, as a team or alone, with or without respawns.
-- Free for All: every player and bot for themselves. The most kills wins.
-- Race: checkpoints and a finish line, where a late joiner takes over a free bot racer.
+- Aggressive Loitering awards points for damage and a bonus for the final hit. Add scoring zones for king of the hill.
+- In Survivor, stay on the safe side of the moving wall until time runs out. Play solo or in teams, with or without respawns.
+- In Free for All, the player or bot with the most kills wins.
+- Race through checkpoints solo or in teams, or give everyone one life and see who survives until the timer runs out.
 
 TEAMS AND WEATHER
 - US, USSR, FIA and Survivors teams, and a free-for-all pool.
@@ -40,18 +42,21 @@ FOR SCENARIO MAKERS (WORKBENCH)
 - Start messages, results and the match clock are ordinary layouts you can restyle.
 - In Survivor and Aggressive Loitering, a marker sends bots to board nearby vehicles of a chosen type.
 
+The source repository is private.
+
 CREDITS
-- The Cloudy with Tall Clouds preset's cloud settings are adapted from New Volumetric Clouds by EO, under the Arma Public License.
+Both adaptations retain the Arma Public License.
+https://www.bohemia.net/en/licenses/arma-public-license
+
+- The Cloudy with Tall Clouds preset's cloud settings are adapted from New Volumetric Clouds by EO.
   https://reforger.armaplatform.com/workshop/64E566A088A001D7
-- The Party Radio and the radios' multiplayer timing are adapted from Modest AI Radio by Modest23, under the Arma Public License.
+- The Party Radio and the radios' multiplayer timing are adapted from Modest AI Radio by Modest23.
   https://reforger.armaplatform.com/workshop/61A6B4C21F6FCF22
-
-REQUIREMENTS
-Arma Reforger, Rainbow Veil, VoroDeploy, Motor Pool, Nobody's Sea, Tasty Wax and Modest AI Radio.
-
-LICENSE
-Arma Public License https://www.bohemia.net/community/licenses/arma-public-license
 ```
+
+## License
+
+Select **Custom** in Workbench. The [Community Code License](../addon/license.txt) covers original work.
 
 ## Tags
 

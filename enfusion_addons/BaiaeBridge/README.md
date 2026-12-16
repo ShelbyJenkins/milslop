@@ -27,11 +27,4 @@ FOR SCENARIO MAKERS (WORKBENCH)
 - One configurator sets mooring, hinge and flooding values for every dock, and any dock can override them.
 - A demo world on Everon has a four-dock shore chain, its bridge and a separate offshore dock.
 
-REQUIREMENTS
-Arma Reforger, Physics Moorings (https://reforger.armaplatform.com/workshop/DFEBE2D19F584025) and Physics Rope (https://reforger.armaplatform.com/workshop/69156B5B321244C9).
-
 The source repository is private.
-
-
-LICENSE
-Community Code License

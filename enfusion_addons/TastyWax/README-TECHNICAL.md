@@ -327,5 +327,5 @@ for rendered effects and audio.
 | Category | Miscellaneous |
 | Tags | smoke grenade flare mortar color effects gamemaster scenario |
 | Visibility | Unlisted |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |

@@ -124,7 +124,7 @@ and re-entry, immediate exits, and destruction with both seats occupied.
 
 | Workbench field | Draft value |
 | --- | --- |
-| Project name | Shootin' Seats |
+| Project name | Shootin Seats |
 | Summary | Vehicle seats where players use their own weapons, set up per vehicle and per seat in Workbench. |
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |

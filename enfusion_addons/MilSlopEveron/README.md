@@ -236,14 +236,14 @@ Pursuer child.
 **Last Contenders** stays zero. `Run-MS_LastSurvivor.cmd` selects this arena;
 [Race](../MilSlopCore/docs/Modes/Race/README.md) describes the shared rules.
 
-`DownDuck.layer` adds **Duck Down** (`duck-down`) with eight bots in
-`MS_DuckmobileRace`, four required checkpoints and a water finish. Its start
-and checkpoint respawn areas use MotorPool's amphibious area type: reshape each
-child polygon over land, water or both. Their **Water Depth** is 0.25 m for the
-shallow river. Bots use Direct navigation for the course and all five spawn
-connectors to avoid a native road-network pathfinder crash. The matchup stays
-disabled in the playlist pending crash verification. It uses warm-up area 4,
-a fifteen-minute limit and three-second respawns.
+`DownDuck.layer` adds **Duck Down** (`duck-down`) to the regular rotation.
+Racers drive `MS_DuckmobileRace` through four required checkpoints to a water
+finish. The race uses warm-up area 4 and has a 13-minute, 20-second time limit.
+Bots use Direct navigation for the course and all five spawn connectors.
+
+The start and checkpoint respawn areas use MotorPool's amphibious area type.
+Reshape each child polygon over land, water or both. Their **Water Depth** is
+0.25 m for the shallow river.
 See [Jumping Duckmobile](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_addons/JumpingDuckmobile/README.md) for the
 duck's paint and damage.
 The harbor beside the finish has a 10.4-times floating decorative duck.

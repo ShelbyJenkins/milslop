@@ -20,7 +20,7 @@ Build `addon/Montique.gproj` for the Workshop. Catalina Boat Mixer's
 | Preview Image | [montique-workshop-1920x1080.jpg](docs/art/workshop/montique-workshop-1920x1080.jpg) |
 | Screenshots | None |
 | Contributors | None |
-| Summary | A driveable 14 m steel fishing boat with a wheelhouse and lower cabin you can walk through. The captain runs working gauges, a depth sounder, searchlights and the bow anchor from the dash; the crew sits on the couch or lies in the bunk. Requires Catalina Boat Mixer and Surface Text. |
+| Summary | Pilot a 14 m steel fishing boat with a walkable wheelhouse and cabin. Use the depth sounder, searchlights and bow anchor from the dash, or rest in the bunk. |
 | Description | [Workshop description](README.md) |
 | Category | Vehicles |
 | Tags | boat boats ship vehicle water naval fishing interior |

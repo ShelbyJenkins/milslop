@@ -451,6 +451,7 @@ and its clients run on.
 
 ## Release gate
 
-Publish under the Arma Public License to match the adapted New Volumetric Clouds and Modest AI Radio. `enfusion_addons/MilSlopCore/tools/Assert-MilSlopRelease.cmd` must exit 0.
+Use the [Workshop license settings](docs/WORKSHOP.md#license).
+`enfusion_addons/MilSlopCore/tools/Assert-MilSlopRelease.cmd` must exit 0.
 The other checks are in the
 [release gates](docs/product/TEST_STRATEGY.md).
