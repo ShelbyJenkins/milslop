@@ -19,7 +19,7 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 
 	//! The settled plane may move this fast against the deck where it is tied down, in m/s.
 	static const float TIE_DOWN_SPEED = 0.3;
-	// Suspension speed crosses zero even at peak compression. Let the landing gear settle.
+	// Suspension speed also crosses zero at peak compression.
 	static const float TIE_DOWN_SETTLE_SECONDS = 2;
 
 	[Attribute("", UIWidgets.EditBox, "Runway or deck marker entity name. Its +Z is the takeoff heading. Empty uses the physical surface under the wheels.")]
@@ -126,6 +126,7 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 			m_vRunway = m_Surface.CoordToLocal(m_Plane.GetOrigin());
 			m_bRolling = true;
 			m_Controls.m_bBrake = false;
+			m_Plane.GetPhysics().SetActive(ActiveState.ACTIVE);
 		}
 		Fly(timeSlice);
 	}
@@ -139,11 +140,12 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 		m_Controls.m_bGroundControls = true;
 		m_Controls.m_bBrake = true;
 		m_bEngaged = true;
-		SetEventMask(m_Plane, EntityEvent.POSTSIMULATE);
+		// Per-body simulation callbacks stop when the aircraft sleeps.
+		SetEventMask(m_Plane, EntityEvent.POSTFIXEDFRAME);
 		return true;
 	}
 
-	override void EOnPostSimulate(IEntity owner, float timeSlice)
+	override void EOnPostFixedFrame(IEntity owner, float timeSlice)
 	{
 		if (!WheelsOnSurface() || MP_VehiclePlatform.RelativeVelocity(m_Plane, m_Surface).Length() > TIE_DOWN_SPEED)
 			m_fSettledTime = 0;
@@ -210,14 +212,14 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 		else
 			m_TieDown = PhysicsJoint.Create6DOF(m_Plane, null, planeFrame, planeTransform, false);
 		if (!m_TieDown) return;
-		ClearEventMask(m_Plane, EntityEvent.POSTSIMULATE);
+		ClearEventMask(m_Plane, EntityEvent.POSTFIXEDFRAME);
 		m_TieDown.SetLinearLimits(vector.Zero, vector.Zero);
 		m_TieDown.SetAngularLimits(vector.Zero, vector.Zero);
 	}
 
 	protected void ReleaseTieDown()
 	{
-		if (m_Plane) ClearEventMask(m_Plane, EntityEvent.POSTSIMULATE);
+		if (m_Plane) ClearEventMask(m_Plane, EntityEvent.POSTFIXEDFRAME);
 		if (m_TieDown)
 			m_TieDown.Destroy();
 		m_TieDown = null;
