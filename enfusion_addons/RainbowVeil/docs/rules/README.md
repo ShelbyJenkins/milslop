@@ -21,9 +21,9 @@ still decide whether it runs. See [Shared defaults](../SHARED_DEFAULTS.md).
   enabled by default.
 - [Bleed](BLEED.md) - `RV_RuleBleedComponent`, server, enabled by default.
 - [Vehicle effects](VEHICLE_EFFECTS.md) - `RV_RuleVehicleEffectsComponent`,
-  server, disabled by default. One rule owning impairment, damage and
-  feedback behind a shared tick, window and strength curve, with an enable
-  flag per effect under one master flag.
+  disabled by default. The server owns damage and feedback. The server and
+  driver apply impairment each physics step. All three share one window and
+  strength curve, with an enable flag per effect under one master flag.
 - [Outer-wall death](#outer-wall-death) - `RV_RuleOuterWallDeathComponent`,
   server, active whenever the outer wall is enabled.
 

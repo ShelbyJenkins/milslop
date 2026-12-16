@@ -3,16 +3,10 @@
 [Rules module](README.md)
 
 - **Class:** `RV_RuleVehicleEffectsComponent`
-- **Authority:** server
-- **Configuration default:** master disabled; `250 ms` evaluation, `0%..100%`
-  exterior window, strength exponent `0.5`; impairment on with drag coefficient
-  `4`, maximum deceleration `8 m/s^2`, climb resistance on with a `2.5 m/s^2`
-  ceiling and inbound scale `0.5`; damage off with a `0.05` health fraction per
-  second; feedback on
+- **Authority:** server, with impairment also predicted by the driver
 
-One rule owns every vehicle effect. A vehicle is sampled **once** per
-evaluation, one strength is computed from its position, and three independent
-effects consume that single value:
+Vehicle effects share one percentage window and strength curve. Each has
+its own switch under the vehicle effects master switch.
 
 | Effect | What it does | Destroys the vehicle? |
 | --- | --- | --- |
@@ -20,78 +14,24 @@ effects consume that single value:
 | **Damage** | TRUE damage-over-time on the default hit zone | Yes |
 | **Feedback** | A replicated blue/teal corona and a positional static bed | No |
 
-Each has its own enable flag under one master flag, so a zone can run any
-combination. They cannot disagree about where a vehicle is or how deep it has
-gone, because there is only one answer.
-
-## Why one system
-
-The three effects were previously two rules with a third nested inside one of
-them. That meant two membership registrations, two boundary samples per vehicle
-per tick, two percentage windows that could silently drift apart, and a visual
-cue that could not exist without health loss. Merging removes all four
-problems and makes "the same tick rate and bounds" a structural property rather
-than an authoring convention.
-
-The merge also frees feedback from damage. The corona is now driven by the
-shared strength, so a zone that only impairs still shows the veil working on
-the vehicle — the cue is about the boundary, not about health.
-
 ## Shared percentage window and its shape
-
-Position in the window is the standard exterior mapping:
 
 ```text
 linear   = clamp((percentage - start) / (end - start), 0, 1)
 strength = linear ^ exponent
 ```
 
-An exponent of `1` is a straight line. Below `1` the effect arrives earlier and
-then flattens — at `0.5`, a quarter of the way out already gives half strength,
-and half way out gives `0.707`. Above `1` it is delayed. The shaping is applied
-after the zero test, so `Math.Pow(0, 0) = 1` is unreachable, and an exponent at
-or below zero is rejected at startup because it would turn the ramp into a step
-at the start percentage.
-
-**The exponent shapes all three effects.** It moved out of impairment and into
-the shared group during the merge; a zone that wants damage on a straight ramp
-must now set the exponent to `1` for everything.
-
-**Shaping interacts with the impairment ceiling.** Because that ceiling is also
-scaled by strength, lowering the exponent brings the whole force curve forward,
-including the point at which a vehicle can no longer make headway. A car with
-roughly `3 m/s^2` of drive acceleration stalls where `maximum * strength = 3`.
-At the default maximum of `8` that is `strength = 0.375`, which is `37.5%` of
-the way out on a linear ramp but only `14%` with the `0.5` exponent. If a long
-graded ramp matters more than early onset, raise the exponent toward `1` or
-lower the maximum deceleration alongside it.
+An exponent of `1` produces a linear ramp. Smaller positive values bring
+all three effects in earlier. At `0.5`, a quarter of the way through the
+window gives half strength. Higher exponents delay the effects.
 
 ## Impairment
 
-Impairment cannot share a zone with
-[soft contact](../PRESENTATION.md#soft-contact): its climb resistance and
-inbound drag cancel the wall's lift and shove, and zone validation rejects the
-pair.
-
-### Why a force and not an engine setting
-
-The rule opposes the vehicle's own motion with a deceleration that has no mass
-term. The impulse is `acceleration * mass * dt` and the resulting velocity step
-is `impulse / mass`, so mass cancels and one authored value produces the same
-deceleration on a 1,200 kg jeep, a 2,400 kg helicopter and a 5,000 kg boat.
-
-That property is the whole reason this effect exists. Every engine-power setter
-in the engine is locked to one vehicle category: `EngineSetPeakTorqueState` and
-`EngineSetPeakPowerState` need `VehicleWheeledSimulation` or
-`VehicleTrackedSimulation`, `RotorSetForceScaleState` needs
-`VehicleHelicopterSimulation`, and wheel friction needs wheeled hardware.
-Applying an impulse to the root rigid body needs only `IEntity.GetPhysics()`,
-which every dynamic vehicle has. There is no downcast, no category test and no
-per-prefab authoring: the effect reaches every vehicle the census already finds.
+Zone validation rejects impairment alongside [soft contact](../PRESENTATION.md#soft-contact)
+because drag and climb resistance would oppose the wall's shove and lift.
+Root-body impulses work across vehicle types and apply with the engine off.
 
 ### Deceleration
-
-Horizontal and vertical are **separate budgets**, each with its own ceiling:
 
 ```text
 horizontal    = (vx, 0, vz)
@@ -110,96 +50,30 @@ impulse       = mass * dt * ( -horizontal/|horizontal| * aHorizontal
                               + (0,-1,0) * aClimb )
 ```
 
-**Why two budgets and not one.** A single impulse opposing the whole velocity
-vector splits one budget along the direction of travel. A helicopter at 30 m/s
-forward and 5 m/s up puts only `5/30.4 = 16%` of the force on climb, while the
-same helicopter hovering and climbing puts `100%` of it there. That is not a
-weak vertical effect, it is an inconsistent one — the vertical bite swings by
-six times purely with airspeed. Decomposing the axes removes the coupling.
+Separate limits keep airspeed from reducing climb resistance. Both limits
+scale with strength. The speed clamps prevent the impulse from reversing
+horizontal motion or pushing a climbing vehicle into descent.
 
-**Every term is scaled by strength, including both ceilings.** Scaling only the
-speed-proportional term lets a ceiling bind a few metres past the boundary,
-after which every deeper position produces the same force and the percentage
-window stops reading as a ramp.
-
-The `speed / dt` clamps mean the rule can never remove more speed than an axis
-has in the current frame, so it cannot push a vehicle backwards through zero or
-downwards through zero climb. The frame time itself is clamped to `50 ms`:
-without that, a server hitch makes `speed / dt` tiny and one step deletes the
-vehicle's entire velocity, so server load would silently change how hard the
-effect bites.
-
-### Vertical motion
-
-Descent is never opposed, at any strength, whatever **Resist Climb** is set to.
-Slowing a fall would read as the veil holding an aircraft up, which is the
-opposite of impairment — an impaired aircraft should come down at its normal
-rate, not float.
-
-The climb axis resists a **low-pass filtered** climb rate, not the instantaneous
-one, with a 1.5 s time constant. This is load-bearing, not a refinement:
-
-- Resisting instantaneous upward motion is a **ratchet, not a damper**. Because
-  descent is never opposed, on any oscillating vertical signal every upward
-  half-cycle is deleted while every downward half survives, so integrated mean
-  vertical velocity goes strictly negative. That sinks boats on waves and drives
-  cars down on their suspension — from an effect that is supposed to be
-  non-damaging.
-- A sustained climb is a DC signal and passes the filter intact. Bumps, wave
-  motion, suspension travel, hill crests and jump arcs are several Hz and are
-  attenuated to nothing.
-- It removes the force discontinuity at `vy = 0`, which is exactly where a car
-  on undulating ground lives.
-
-This is the generic instrument that separates "an aircraft climbing" from "a
-wheel hitting a rock" without any vehicle-category test, which a downcast to
-`VehicleWheeledSimulation` would have cost.
-
-The filtered value drives the force but the **instantaneous** climb both gates
-it and bounds it, so filter lag can never push an already-descending vehicle
-further down.
-
-**Size the climb ceiling against rotor authority.** A helicopter has roughly
-`2 m/s^2` of acceleration above hover. A ceiling near that makes climbing
-clearly harder while still possible; a much larger one makes it impossible and
-the aircraft descends rather than climbing slowly. The `2.5 m/s^2` default is
-deliberately close to that margin. Note this is a ceiling in m/s^2, not a
-multiplier on the horizontal one — the two quantities have unrelated natural
-scales.
+The climb filter has a 1.5 s time constant. It reduces the response to
+suspension travel and waves while retaining sustained climb. Only positive
+vertical velocity can trigger that force. Changing drivers resets the filter
+and the directional scale.
 
 ### Directional strength
-
-Travelling **outward**, away from the play area, keeps full strength. Travelling
-back **inward** is scaled by the inbound scale, `0.5` by default. Pushing deeper
-into the veil is the hard direction; turning around and getting out is the easy
-one.
 
 ```text
 alignment = dot(normalize(horizontal velocity), outwardNormal)   // -1 .. +1
 direction = inboundScale + (1 - inboundScale) * (alignment/2 + 0.5)
 ```
 
-`+1` is heading straight out (full strength), `-1` straight back in (the inbound
-scale), and `0` running parallel to the boundary (midway). The result is clamped
-at zero, because a negative scale would flip the impulse into **thrust** and
-accelerate a fleeing vehicle. The scale applies to both axes, so an aircraft
-returning over the wall is not punished on the climb it needs to get home.
+Outward travel receives full resistance. Inward travel receives the authored
+inbound scale, and tangential travel falls halfway between them. The scale
+applies to both axes and changes by at most two units per second to smooth
+abrupt normal changes near concave corners.
 
-The outward normal is `-GetBoundaryInwardNormal`, which central-differences the
-signed-distance field. That costs four extra signed-distance evaluations per
-vehicle, so it is refreshed on its **own fixed 250 ms cadence**, independent of
-the authored evaluation interval — that interval is authorable up to five
-seconds, at which point a cached normal would be 150 m stale at road speed. The
-per-frame work is then just a dot product. A zone with the inbound scale at `1`,
-or with impairment disabled, never acquires the query at all.
-
-Two edge cases are handled explicitly. The gradient is discontinuous across the
-medial axis outside a **concave** vertex, where two edges compete for nearest,
-so the resulting scale is slew-limited to two units per second rather than
-allowed to step. And exactly on that axis the central differences cancel and
-`GetBoundaryInwardNormal` returns false; that is treated as **no discount**
-rather than as a zero vector, whose dot product would silently read as
-tangential.
+Each physics step samples the outward normal at the same position as the
+strength. An undefined normal gives full resistance. An inbound scale of
+`1` skips the four extra distance evaluations.
 
 ## Damage
 
@@ -249,12 +123,9 @@ wins:
 appliedDPS = max(baselineTrueDPS, zoneDPS)
 ```
 
-**The damage contract is attached lazily and independently of tracking.** A
-vehicle with no damage manager, a destroyed manager, or a proxy default hit zone
-is still tracked for impairment and feedback; it simply takes no damage. Before
-the merge, any of those conditions dropped the vehicle from the rule entirely.
-When the contract is swapped underneath the rule, the old hit zone gets its
-baseline back before the new one is adopted.
+A missing or destroyed damage manager or proxy hit zone only disables damage.
+When a vehicle changes damage contracts, the rule restores the previous hit
+zone's baseline before using the new one.
 
 Cleanup stops the zone DOT but never repairs health already lost.
 
@@ -401,14 +272,9 @@ Swapping beds means authoring a variant prefab and selecting it with the
 configurator's feedback-prefab field; the configurator carries only the **event
 name prefix**, which must match the project's `<prefix>N` events.
 
-The anchor carries no cadence of its own. Both the bed and the corona are
-sustained and loop in the engine, so the rule replicates state rather than
-events: strength, and with it the effect, footprint, anchor position and random
-birth-rate ceiling. An emitter or a stage is touched only when a replicated
-change actually moves it. The native `SetDamageOverTime()` API applies damage
-internally and exposes no per-health-decrement callback, so the local cue
-follows the authored cadence rather than sending a network event for each
-internal DOT update. That was always true, and is now simply the shared cadence.
+Audio and particles loop locally. The server replicates changes in strength,
+effect, footprint, anchor position and random birth-rate ceiling at the
+vehicle effects interval.
 
 ### Universal attachment position
 
@@ -470,52 +336,21 @@ feedback: native vehicle fire can add smoke, occupant damage, fuel consumption,
 secondary fire damage, and destruction behavior beyond this rule's authored
 `TRUE` DPS.
 
-## Evaluation and application are separate
-
-The evaluation interval paces boundary sampling only, and is clamped to at least
-`100 ms`. Impairment force is applied **every frame** from the cached strength,
-because a 250 ms force step is a visible lurch while the same deceleration
-spread across frames reads as an engine losing power. Strength is a function of
-position and changes slowly, so re-using it between samples is accurate.
-
-That argument holds for strength but **not** for direction, which is why the
-outward normal has its own cadence above rather than riding the authored
-interval.
-
-The component takes `EntityEvent.FRAME` on the runtime host and sets
-`EntityFlags.ACTIVE`. `EOnFrame` exits immediately when impairment is disabled,
-so a damage-only or feedback-only zone pays a null check per frame. Otherwise
-per-frame work is one physics read, one dot product and at most one impulse per
-tracked vehicle; vehicles below the start percentage are not tracked at all.
-
 ## Discovery and cleanup
 
-The affected entity is any world-discovered root carrying a
-`BaseVehicleControllerComponent`, supplied by the shared membership vehicle
-lane. Membership is **required**: with no `RV_ZoneMembershipComponent` the rule
-defers startup and retries rather than running its own census. The shared
-runtime prefab installs membership alongside the rules, so any correctly
-installed zone has it. Occupied,
-parked and abandoned vehicles are all affected. The membership service refreshes
-the dynamic drivable-vehicle set once per second and supplies complete
-observations of retained live roots at the configured cadence; the census
-deadline remains independent of the evaluation interval. The discovery callback
-walks queried entities to their drivable parent and deduplicates those roots, so
-each vehicle is handled exactly once regardless of occupant count.
+The server uses `RV_ZoneMembershipComponent` to find drivable roots once per
+second. At the authored interval (minimum `100 ms`) it updates damage and
+feedback and selects vehicles for impairment. This includes parked vehicles.
+Newly spawned vehicles can wait one census interval for discovery.
 
-A vehicle drops out of tracking when it re-enters the zone, falls below the
-start percentage, leaves the membership batch, is deleted, or when the boundary
-query becomes unavailable. A destroyed vehicle stays tracked, but its feedback
-anchor is deleted on the next evaluation and never respawns. Cleanup destroys
-the feedback anchor and restores the TRUE-DPS baseline; impairment owns no
-persistent native state, so its force
-simply stops on the next frame. A zone swap restores baselines, destroys old
-anchors, clears the rule-owned feedback-resource cache, then applies the new
-host.
+The server and driver evaluate impairment every physics step from the
+current physics pose and velocity. A client applies drag only while it
+owns the vehicle, including the interval between leaving the seat and
+transferring ownership.
 
-A newly spawned or newly moved untracked vehicle can take up to the one-second
-discovery interval to enter state; after that, evaluation follows the configured
-tick.
+Leaving the effect window ends drag on the next physics step. The server's
+next evaluation restores baseline damage and removes the feedback anchor.
+Deleting the vehicle or changing zones also clears tracking.
 
 ## Configuration
 
@@ -525,7 +360,7 @@ sub-groups. Everything in the shared group applies to all three effects.
 | Property | Default | Group | Notes |
 | --- | --- | --- | --- |
 | Enabled | off | Vehicle Effects | Master switch for all three effects |
-| Evaluation interval | `250 ms` | Vehicle Effects | Boundary sampling only, clamped to `100 ms` |
+| Evaluation interval | `250 ms` | Vehicle Effects | Server membership, damage and feedback, clamped to `100 ms` |
 | Start / End percentage | `0` / `100` | Vehicle Effects | Exterior Outer Bounds window |
 | Strength exponent | `0.5` | Vehicle Effects | Below 1 arrives earlier; 1 is linear |
 | Enabled | on | Impairment | Non-damaging motion resistance |
@@ -569,17 +404,13 @@ Configuration is copied when the rule starts and after every accepted play-zone
 provider revision. Editing the active component without publishing a new
 provider revision still requires restarting the preview or game mode.
 
-The former **Re-entry Depth** setting is removed. At or below Start Percentage,
-the rule restores the baseline immediately.
-
 ## Log markers
 
 Run with `-logLevel debug` and enable **Debug Logging** on the runtime
 `RV_RuleVehicleEffectsComponent` for detailed event markers. `event=ready` and
 `event=startup_deferred` need only the log level; errors print by default.
 
-All markers share the `RV_VEHICLE_EFFECTS` prefix; the pre-merge
-`RV_VEHICLE_DAMAGE` and `RV_VEHICLE_IMPAIRMENT` prefixes are gone.
+All markers share the `RV_VEHICLE_EFFECTS` prefix.
 
 - `event=ready` — startup, with the tick, window, exponent and which of the
   three effects are on. If a setting you changed is not reflected here, it did
@@ -632,12 +463,9 @@ implemented hardening now:
 
 ## Validation requirements
 
-**Shared.** Verify that changing the evaluation interval, window or exponent
-moves all three effects together, and that `event=ready` reports what you
-authored. Verify the master flag suppresses all three while retaining their
-individual values, and that each effect's own flag works independently — in
-particular that feedback runs with damage off, which is the behaviour the merge
-introduced.
+**Shared.** The window and exponent affect all three effects. The evaluation
+interval controls discovery passes, damage and feedback. Verify the master
+and individual switches independently, including feedback with damage off.
 
 **Impairment.** Confirm mass independence across a car, a helicopter and a boat;
 that both ceilings scale with strength so the window reads as a ramp; that the

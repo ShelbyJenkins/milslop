@@ -33,8 +33,9 @@ The ship's MotorPool sequence starts its engine at idle. CBM Boat Events lowers
 the port bow and stern anchors at 40 seconds and sets whole-boat compartment
 health to 10% at 55 seconds. No movement rule is authored on this sequence.
 The deck carries a parked UH-1H and
-`Prefabs/Vehicles/Cessna172/MS_Cessna172DeckTakeoff.et`, whose
-`MS_CessnaDeckTakeoffComponent` connects MotorPool's takeoff to the CBM deck.
+`Prefabs/Vehicles/Cessna172/MS_Cessna172DeckTakeoff.et`. The Cessna's scripted
+takeoff is a one-off Saint-Pierre prop. It needs no dedicated feature work or
+regression tests.
 Edit their settings on the ship's children in Workbench.
 
 All teams use `Authored Zones`, with one round-start/standard zone and one

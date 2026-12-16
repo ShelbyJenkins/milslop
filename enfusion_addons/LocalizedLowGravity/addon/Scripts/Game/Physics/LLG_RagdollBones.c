@@ -17,8 +17,6 @@ class LLG_RagdollBones
 	protected static const int FEEL_TRIES = 8;
 	protected static const float FEEL_MS = 100;
 	protected static const float TRUST_MS = 150;
-	// Each bone's share of a change of gravity varies by up to this much of it.
-	protected static const float GRAVITY_SPREAD = 1;
 
 	protected static ref map<IEntity, ref LLG_RagdollBones> s_mRagdolls = new map<IEntity, ref LLG_RagdollBones>();
 
@@ -102,27 +100,6 @@ class LLG_RagdollBones
 		foreach (Physics bone : m_aBones)
 		{
 			bone.SetVelocity(bone.GetVelocity() + change);
-		}
-	}
-
-	// A field's change of gravity, shared unevenly among the bones each physics
-	// step so that a floating body's parts move apart. Weighted by bone mass, the
-	// shares add up to the whole change.
-	void AddGravity(vector change)
-	{
-		array<float> shares = {};
-		float mean, mass;
-		foreach (Physics bone : m_aBones)
-		{
-			float share = Math.RandomFloat(-GRAVITY_SPREAD, GRAVITY_SPREAD);
-			shares.Insert(share);
-			mean += share * bone.GetMass();
-			mass += bone.GetMass();
-		}
-		mean = mean / mass;
-		foreach (int index, Physics moved : m_aBones)
-		{
-			moved.SetVelocity(moved.GetVelocity() + change * (1 + shares[index] - mean));
 		}
 	}
 
@@ -343,6 +320,7 @@ modded class GadgetManagersSystem
 		{
 			LLG_RagdollBones.ShowCarriers();
 			LLG_LowGravityZoneComponent.StepCars(GetWorld(), args.GetTimeSliceSeconds());
+			LLG_LowGravityVolumeComponent.StepVolumes(GetWorld(), args.GetTimeSliceSeconds());
 			return;
 		}
 		super.OnUpdatePoint(args);

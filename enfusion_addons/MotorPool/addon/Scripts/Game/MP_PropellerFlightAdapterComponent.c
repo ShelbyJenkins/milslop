@@ -3,6 +3,21 @@ class MP_PropellerFlightAdapterComponentClass : MP_AircraftAdapterComponentClass
 
 class MP_PropellerFlightAdapterComponent : MP_AircraftAdapterComponent
 {
+	protected PFC_NwkMovementComponent m_PilotMotion;
+
+	override void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+		if (Replication.IsServer() && m_Replication)
+			m_PilotMotion = PFC_NwkMovementComponent.Cast(owner.FindComponent(PFC_NwkMovementComponent));
+	}
+
+	protected override void UpdatePhysics(float timeSlice)
+	{
+		super.UpdatePhysics(timeSlice);
+		if (m_PilotMotion) m_PilotMotion.MP_ApplyPilotState();
+	}
+
 	override bool SupportsControls()
 	{
 		return GetOwner().FindComponent(PFC_FlightController) && GetOwner().FindComponent(PFC_FlightModel);
@@ -50,11 +65,33 @@ class MP_PropellerFlightAdapterComponent : MP_AircraftAdapterComponent
 modded class PFC_NwkMovementComponent
 {
 	protected bool m_bMPReceivedMotion;
+	protected RplIdentity m_MPPilot = RplIdentity.Invalid();
+	protected float m_fMPAppliedMs;
+
+	protected void MP_SetPilot(RplIdentity pilot)
+	{
+		if (pilot == m_MPPilot) return;
+		// Different pilots timestamp samples from different local clocks.
+		m_MPPilot = pilot;
+		ClearBuffer();
+		m_bDelayInit = false;
+		m_bCtrlStateValid = false;
+		m_fMPAppliedMs = -1;
+	}
 
 	protected override void IngestState(vector pos, float q[4], vector vel, vector angVel, int ctrlPacked, int cfgPacked, float senderMs)
 	{
+		if (Replication.IsServer() && !m_RplComponent.IsOwner() && m_bInterpolate && m_Owner.FindComponent(MP_PropellerFlightAdapterComponent))
+		{
+			Physics body = m_Owner.GetPhysics();
+			if (body && body.IsDynamic() && !body.IsKinematic())
+			{
+				MP_SetPilot(Replication.FindOwner(m_RplComponent.Id()));
+				if (!m_MPPilot.IsValid() || (!m_aSnapT.IsEmpty() && senderMs <= m_aSnapT[m_aSnapT.Count() - 1])) return;
+			}
+		}
 		// Movement can arrive before the release RPC. Keep the first flying sample and discard only staging history.
-		if (!m_bMPReceivedMotion && vel != vector.Zero && !m_RplComponent.IsOwner())
+		else if (!m_bMPReceivedMotion && vel != vector.Zero && !m_RplComponent.IsOwner())
 		{
 			m_bMPReceivedMotion = true;
 			MP_AirplaneSpawnComponent spawn = MP_AirplaneSpawnComponent.Cast(m_Owner.FindComponent(MP_AirplaneSpawnComponent));
@@ -66,6 +103,34 @@ modded class PFC_NwkMovementComponent
 			}
 		}
 		super.IngestState(pos, q, vel, angVel, ctrlPacked, cfgPacked, senderMs);
+	}
+
+	protected override void ApplyFromBuffer(Physics physics, float timeSlice)
+	{
+		if (!m_MPPilot.IsValid() || !physics.IsDynamic() || physics.IsKinematic())
+			super.ApplyFromBuffer(physics, timeSlice);
+	}
+
+	// Leave contacts and motion between pilot reports to the native vehicle step.
+	void MP_ApplyPilotState()
+	{
+		if (!m_MPPilot.IsValid()) return;
+		if (m_RplComponent.IsOwner() || Replication.FindOwner(m_RplComponent.Id()) != m_MPPilot)
+		{
+			MP_SetPilot(RplIdentity.Invalid());
+			return;
+		}
+		int last = m_aSnapT.Count() - 1;
+		if (last < 0 || m_aSnapT[last] <= m_fMPAppliedMs) return;
+		Physics body = m_Owner.GetPhysics();
+		if (!body || !body.IsDynamic() || body.IsKinematic()) return;
+		m_fMPAppliedMs = m_aSnapT[last];
+		m_vCtrlState = m_aSnapCtrl[last];
+		m_vCfgState = m_aSnapCfg[last];
+		m_bCtrlStateValid = true;
+		float q[4];
+		GetSnapQuat(last, q);
+		ApplyPose(body, m_aSnapPos[last], q, m_aSnapVel[last], m_aSnapAngVel[last]);
 	}
 }
 

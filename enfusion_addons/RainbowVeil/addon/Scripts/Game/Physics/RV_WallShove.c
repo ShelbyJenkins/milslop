@@ -4,13 +4,13 @@ class RV_WallShove
 	// Base-game characters take fall damage from a landing at 8.85 m/s.
 	static const float HARMLESS_LANDING_SPEED = 8.5;
 
-	static vector RandomizeDirection(vector impulse, float horizontalRandomness, float verticalRandomness)
+	static vector RandomizeDirection(vector impulse, float horizontalRandomness, float verticalRandomness, RandomGenerator random = null)
 	{
 		float magnitude = impulse.Length();
 		if (magnitude == 0 || (horizontalRandomness == 0 && verticalRandomness == 0)) return impulse;
 		float heading = Math.Atan2(impulse[0], impulse[2]);
 		if (horizontalRandomness > 0)
-			heading += Math.RandomFloatInclusive(-Math.PI, Math.PI) * horizontalRandomness;
+			heading += RV_WallLift.Draw(random, -Math.PI, Math.PI) * horizontalRandomness;
 		float horizontal = Vector(impulse[0], 0, impulse[2]).Length();
 		float elevation = Math.Atan2(impulse[1], horizontal);
 		if (verticalRandomness > 0)
@@ -18,7 +18,7 @@ class RV_WallShove
 			// Widen toward both poles without changing the horizontal heading.
 			float low = Math.Lerp(elevation, -Math.PI * 0.5, verticalRandomness);
 			float high = Math.Lerp(elevation, Math.PI * 0.5, verticalRandomness);
-			elevation = Math.RandomFloatInclusive(low, high);
+			elevation = RV_WallLift.Draw(random, low, high);
 		}
 		horizontal = Math.Cos(elevation) * magnitude;
 		return Vector(Math.Sin(heading) * horizontal, Math.Sin(elevation) * magnitude,

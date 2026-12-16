@@ -100,6 +100,20 @@ RadioManagerEntity RV_PhysicsRadioManager {
  coords 128 1 128
 }
 
+GenericEntity RV_PlayerLiftRunout {
+ components {
+  MeshObject "{39D90CC766D32F13}" {
+   Object "{B185028A18B33874}Assets/Editor/Plane_01/Plane_01_100x100.xob"
+  }
+  RigidBody "{AF6908B8DCCD472A}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+ coords 128 1.01 455
+ scale 2
+}
+
 SCR_ChimeraCharacter RV_LiftTestPlayer : "{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et" {
  components {
   SCR_EditableCharacterComponent "{520EA1D2F659C85C}" {
