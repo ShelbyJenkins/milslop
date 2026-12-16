@@ -1,9 +1,9 @@
 [ComponentEditorProps(category: "GameScripted/TrackProps", description: "Fits the low edge of the jump's entry deck to solid ground.")]
-class MS_JumpRampEntryComponentClass : MS_DuckboardRampComponentClass
+class MS_JumpRampEntryComponentClass : MS_FittedRampComponentClass
 {
 }
 
-class MS_JumpRampEntryComponent : MS_DuckboardRampComponent
+class MS_JumpRampEntryComponent : MS_FittedRampComponent
 {
 	[Attribute("0", desc: "Maximum ground extension in metres at prefab scale. Zero disables the extension.", params: "0 inf")]
 	protected float m_fGroundFitDistance;
