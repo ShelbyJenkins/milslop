@@ -428,5 +428,3 @@ anchored world.
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release of the driveable HMAS Adelaide with crew and vehicles on its moving decks, four anchors, flooding compartments, sinking, and the Try HMAS Adelaide and Adelaide Demo Deck scenarios. |
-
-Follow the shared publishing procedure (`docs/development/publishing.md`).

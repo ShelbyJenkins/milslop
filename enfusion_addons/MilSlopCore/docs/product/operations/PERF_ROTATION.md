@@ -28,7 +28,7 @@ The harness passes:
 
 - `-msMaxPlayersOverride` to select the total human capacity;
 - `-alRuntimeConfig` to load the checked-in
-  [performance timings](../../../../../../EnfusionMods/tools/MilSlop/aggressive-loitering-perf-rotation-120.json)
+  [performance timings](../../../tools/aggressive-loitering-perf-rotation-120.json)
   from the run profile; and
 - `-vdepSpawnPerf` for frame, queue, and materialization telemetry.
 

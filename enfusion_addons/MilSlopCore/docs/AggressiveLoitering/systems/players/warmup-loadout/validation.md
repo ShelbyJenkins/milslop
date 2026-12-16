@@ -1,6 +1,6 @@
 # Warm-up Loadout Validation
 
-[Design](README.md) | [Validation rule](../../../../../../../../docs/development/validation.md)
+[Design](README.md)
 
 Staged bodies spawn from an authored Mil Slop staging character prefab.
 

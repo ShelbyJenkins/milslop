@@ -1,6 +1,6 @@
 # Curtain smoke integration validation
 
-In the private repository, `Run-CurtainSmokeValidation.cmd` explicitly runs this
+`Run-CurtainSmokeValidation.cmd` explicitly runs this
 Rainbow Veil and Tasty Wax integration in an `MpTest_Basic` world on a dedicated
 server and one connected graphical client. Both peers must log
 `RV_CURTAIN_SMOKE_IT event=complete result=pass`. The runner records their

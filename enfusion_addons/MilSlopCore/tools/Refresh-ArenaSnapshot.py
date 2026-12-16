@@ -1,7 +1,7 @@
 """Refresh Mil Slop arena content snapshots in the running Workbench, then save the world.
 
-    python milslop/enfusion_addons/MilSlopCore/tools/Refresh-ArenaSnapshot.py SkauPoint [--sweep] [--no-save] [--port 5775]
-    python milslop/enfusion_addons/MilSlopCore/tools/Refresh-ArenaSnapshot.py --all [--sweep] [--no-save] [--port 5775]
+    python enfusion_addons/MilSlopCore/tools/Refresh-ArenaSnapshot.py SkauPoint [--sweep] [--no-save] [--port 5775]
+    python enfusion_addons/MilSlopCore/tools/Refresh-ArenaSnapshot.py --all [--sweep] [--no-save] [--port 5775]
 
 Workbench must have the world open in edit mode with Mil Slop Core loaded. The
 MS_ArenaSnapshotApi Net API handler runs the World Editor's Refresh Arena Snapshot on the named

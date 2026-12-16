@@ -133,5 +133,3 @@ and re-entry, immediate exits, and destruction with both seats occupied.
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release. |
-
-Follow the shared publishing procedure (`docs/development/publishing.md`).

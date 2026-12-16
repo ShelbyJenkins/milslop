@@ -1,7 +1,7 @@
 # RainbowVeil Everon benchmark
 
 This is how RainbowVeil's RV-PERF-001 check is measured.
-`milslop/enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSEveronWallBenchmark.ps1` loads the actual `MS_Everon.ent`
+`enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSEveronWallBenchmark.ps1` loads the actual `MS_Everon.ent`
 through TestContent, with the normal host, authored arena content, teams,
 spawns, rules and bot population, and times RainbowVeil's three variants in
 it.
@@ -32,7 +32,7 @@ never edited.
 
 ## Running
 
-Run `milslop/enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSEveronWallBenchmark.ps1` from the repository root. With no
+Run `enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSEveronWallBenchmark.ps1` from the repository root. With no
 arguments it runs every scenario three times, interleaved round-robin so a
 change in machine state spreads across all of them. `-Scenario` selects one or
 more scenarios, `-Repeats` sets the runs per scenario, `-LedgerDir` moves the
@@ -46,7 +46,7 @@ It is a client benchmark: `ArmaReforgerSteamDiag.exe` under
 rendering and smoke, so a server run would time a different workload.
 
 Every run starts from a fresh temporary profile in full screen, with
-`milslop/enfusion_addons/RainbowVeil/tools/RVStraightWallBenchmark.conf` graphics (1920x1080, native detail, vsync
+`enfusion_addons/RainbowVeil/tools/RVStraightWallBenchmark.conf` graphics (1920x1080, native detail, vsync
 off) and a 240 FPS cap. A diagnostic local identity lets the offline player
 spawn through the normal path; this is not an authentication or multiplayer
 test.

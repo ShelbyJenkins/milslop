@@ -3,9 +3,7 @@
 Open straight-wall checks are [RV-WALL-001 through RV-WALL-004](STRAIGHT_WALL.md).
 
 The checks RainbowVeil must pass. Each item states what must be true and how a
-reviewer establishes it. See the repository
-validation rule (`docs/development/validation.md`) for why a fixture
-or build result is a regression guard and never the proof.
+reviewer establishes it.
 
 Engine-facing mesh, physics, audio, UI, damage, and replication paths need a new
 run after a relevant change; static inspection looking reasonable is not a
@@ -899,10 +897,10 @@ its correctness gate holds: the match stays live in the scenario's arena with
 no script or configuration error, and the moving straight wall moves without
 wall or smoke rebuilds. A faster capture that fails its gate is not a result.
 
-Run `milslop/enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSEveronWallBenchmark.ps1` from the repository root.
+Run `enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSEveronWallBenchmark.ps1` from the repository root.
 `-Scenario` selects `straight-moving`, `straight-stationary` or
 `closed-stationary`, and the default runs all three. The
-Everon benchmark runbook (`milslop/enfusion_addons/MilSlopEveron/TestContent/docs/RV_EVERON_BENCHMARK.md`)
+Everon benchmark runbook (`enfusion_addons/MilSlopEveron/TestContent/docs/RV_EVERON_BENCHMARK.md`)
 owns the arenas, cameras, capture timing, repeat count, baseline promotion and
 comparison. Results and baselines stay in the ledger outside the checkout and
 are never committed.

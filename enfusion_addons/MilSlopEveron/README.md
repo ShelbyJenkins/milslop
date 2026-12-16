@@ -6,9 +6,9 @@ loading screens, rosters and remaining release checks.
 The separate [test-content project](TestContent/README.md) owns integration
 worlds and runners and is not a shipping dependency.
 
-Develop and run tests from the enclosing private checkout. Everon and its
-test project resolve Mil Slop Content and CBM: '79 Catalina from `ArmaAssets`
-there.
+Everon and its test project load Mil Slop Content and CBM: '79 Catalina from
+the Workshop. Inside the private repository they resolve from `ArmaAssets`
+instead.
 
 Everon owns the [custom weapons crate](docs/custom-weapons-crate/README.md).
 During warm-up, Tasty Wax applies the player's saved color to the men's
@@ -720,7 +720,6 @@ For live validation, host Everon and connect a client. Place ducks at several
 uniform sizes, including a giant instance, and observe their waterline and
 bobbing on both peers. Reconnect and confirm that their sizes and positions
 persist. Confirm that no interaction actions or vehicle controls appear.
-Follow the shared [validation rule](../../../docs/development/validation.md).
 
 ## T-Rex
 
@@ -856,8 +855,7 @@ preview integration; the integration has no dependency on this world.
 There is no legacy AL-owned scenario, schema-1 translation, duplicate selector,
 or compatibility path. Static consistency, PC compilation, and target-bound
 Workbench loading are structural gates that catch breakage; the assembly is
-established by hosting it and connecting a client. See the shared
-[validation rule](../../../docs/development/validation.md).
+established by hosting it and connecting a client.
 
 See [Add an Everon arena](docs/ADD_ARENA.md) and the
 [Everon assembly notes](docs/arenas/Everon/README.md).

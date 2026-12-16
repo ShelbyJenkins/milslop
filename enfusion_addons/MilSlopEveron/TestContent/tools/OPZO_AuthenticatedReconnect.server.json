@@ -1,0 +1,38 @@
+{
+  "bindAddress": "0.0.0.0",
+  "bindPort": 2001,
+  "publicAddress": "local",
+  "publicPort": 2001,
+  "a2s": {
+    "address": "127.0.0.1",
+    "port": 27021
+  },
+  "game": {
+    "name": "OPZO Authenticated Reconnect Validation",
+    "password": "",
+    "scenarioId": "{C7160D38CE0C412C}Missions/OPZO_AuthenticatedReconnectValidation.conf",
+    "maxPlayers": 2,
+    "visible": false,
+    "crossPlatform": false,
+    "supportedPlatforms": [
+      "PLATFORM_PC"
+    ],
+    "gameProperties": {
+      "serverMaxViewDistance": 500,
+      "serverMinGrassDistance": 50,
+      "networkViewDistance": 500,
+      "fastValidation": false,
+      "battlEye": false
+    },
+    "mods": [
+      {
+        "modId": "8B5098845F376FFD",
+        "name": "MilSlopCore"
+      },
+      {
+        "modId": "64F1C87A11DAC001",
+        "name": "MilSlopTestContent"
+      }
+    ]
+  }
+}

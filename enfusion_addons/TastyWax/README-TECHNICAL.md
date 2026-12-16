@@ -300,11 +300,12 @@ world with `Open-World-TW_PaletteEditor.cmd`.
 ## Release gate
 
 The validators under `tools/` copy fixtures into disposable add-ons in the
-system temporary directory. Run the shared headless suite from the private repository.
+system temporary directory. Run the validator in each section below.
 
 - [Palette generation](docs/PALETTE_DEFINITIONS.md#validation)
 - [Grenade smoke](docs/M18_SMOKE.md#validation)
-- [Mortar smoke and drops](docs/MORTAR_SMOKE.md#validation-and-authoring)
+- [Mortar smoke and drops](docs/MORTAR_SMOKE.md#validation-and-authoring):
+  `tools/Validate-TastyWaxMortar.py`, and again with `--drop`
 - [Flares](docs/FLARES.md#implementation-and-validation)
 
 `Run-MultiplayerValidation.cmd` runs the M18, mortar, drop, and flare cases on
@@ -313,8 +314,6 @@ normal input. The second joins after the effects are active. All runtime cases
 and all three peers must pass. Leave input idle during a manual run.
 See [mortar pattern live checks](addon/Worlds/Testing/TW_MortarPatterns/README.md#live-checks)
 for rendered effects and audio.
-
-Follow the shared publishing procedure (`docs/development/publishing.md`).
 
 ## Workshop listing
 

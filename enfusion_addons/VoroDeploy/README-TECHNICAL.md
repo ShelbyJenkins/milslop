@@ -641,7 +641,7 @@ Build `addon/VoroDeploy.gproj` for the Workshop. The four development worlds
 belong to `TestContent/VoroDeployTestContent.gproj`, which depends on the
 shipping project.
 
-From the VoroDeploy directory in the private repository, `python tools/run_headless.py`
+From the VoroDeploy directory, `python tools/run_headless.py`
 runs the three validation worlds on a headless dedicated server. The other
 [release checks](docs/validation.md#release-gate) cover integration and wave performance.
 

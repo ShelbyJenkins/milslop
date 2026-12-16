@@ -1,6 +1,6 @@
 # Nobody's Sea validation
 
-Rules: validation (`docs/development/validation.md`). Worlds and settings: [test
+Worlds and settings: [test
 configuration](testing.md).
 
 ## NS-SEA-001 — Template transitions
@@ -243,7 +243,7 @@ setting must stop the game at load with a FATAL log naming it.
 
 ## NS-CURRENT-008 — Turning on a line
 
-In a world that also loads Baiae Bridge and Catalina Boat Mixer, turn the sea state
+In a world that also loads Baiae Bridge and CBM: '79 Catalina, turn the sea state
 controller's **Wind Drives Current** off, set **Independent Current X/Z** to a
 0.5 m/s current and keep the wind at 6 m/s or less. Moor a `BB_FloatingDock` by one line
 and lower an empty Catalina 79's bow anchor, each across the current. Each must turn

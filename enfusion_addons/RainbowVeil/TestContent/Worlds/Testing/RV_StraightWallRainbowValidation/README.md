@@ -3,7 +3,7 @@
 This graphical world exercises production wall authoring, smoke emitters and
 the triggered straight movement path. It collects no performance measurements.
 
-Run `./milslop/enfusion_addons/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_StraightWallRainbowValidation`
+Run `./enfusion_addons/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_StraightWallRainbowValidation`
 from the repository root.
 
 The native runner selects these authored cases:

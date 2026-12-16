@@ -1,7 +1,6 @@
 # Localized Low Gravity Validation
 
 These checks cover the gravity-only spheres in `Prefabs/GravityAreas`.
-Follow the shared validation rule in the private repository's `docs/development/validation.md`.
 
 The reusable runtime lives here; the four test worlds and their fixtures belong
 to `LocalizedLowGravityTestContent`, and the world launchers target them there.

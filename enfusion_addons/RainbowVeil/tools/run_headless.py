@@ -35,7 +35,7 @@ def main():
     for name in variants:
         if name not in selected:
             parser.error(f"{variants[name]} requires {name}")
-    sys.path.insert(0, str(PROJECT.parents[4] / "tools"))
+    sys.path.insert(0, str(PROJECT.parents[2] / "tools"))
     from headless import run_world
 
     failures = []

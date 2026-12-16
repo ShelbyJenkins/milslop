@@ -5,7 +5,7 @@ steps. Boat records in `docs/boats` own hull decisions and reference sources;
 [authoring](authoring.md) covers prefab construction.
 
 Commands below run from the CatalinaBoatMixer add-on directory. Local tuning
-utilities live in the private repository.
+utilities and the Catalina 79 config live in the private repository.
 
 ## Solve the initial tune
 

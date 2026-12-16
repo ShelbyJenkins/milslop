@@ -24,7 +24,7 @@ polygon.
 From the repository root:
 
 ```powershell
-./milslop/enfusion_addons/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_GeometryValidation
+./enfusion_addons/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_GeometryValidation
 ```
 
 The runner uses the dedicated server. The world passes only when all six

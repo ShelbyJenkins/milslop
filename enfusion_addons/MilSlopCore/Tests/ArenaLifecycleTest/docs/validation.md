@@ -8,8 +8,7 @@ session alongside the live behavior. A single-client run cannot cover
 join-in-progress replication.
 
 These checks bound this experiment. They do not qualify a production match
-system; apply the repository's [validation rule](../../../../../../docs/development/validation.md)
-when integrating one.
+system.
 
 ## ALT-OBS-MOVEMENT — Logical membership preserves locomotion
 

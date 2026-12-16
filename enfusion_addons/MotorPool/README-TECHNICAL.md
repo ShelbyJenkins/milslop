@@ -35,7 +35,7 @@ including individual requests in an area; every entry must fit its slot.
 The consuming mode decides when a pad needs a vehicle and for which team, and
 takes each new vehicle into its own ownership so it can remove it when its
 match ends; Mil Slop does that through Core's
-match ownership (`milslop/enfusion_addons/MilSlopCore/docs/systems/match-ownership/README.md`).
+match ownership.
 
 MotorPool depends on Arma Reforger, [VoroDeploy](../VoroDeploy/README.md),
 [Propeller Flight Core](https://reforger.armaplatform.com/workshop/69A8A34027DA65C5), and
@@ -87,5 +87,3 @@ driver's drawn vehicle, using a dedicated server and a client.
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with vehicle pads, spawn areas, respawning stock and vehicle automation. |
-
-Follow the shared publishing procedure (`docs/development/publishing.md`).

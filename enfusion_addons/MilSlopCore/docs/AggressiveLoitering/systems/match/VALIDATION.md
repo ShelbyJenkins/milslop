@@ -1,6 +1,6 @@
 # Match Lifecycle Validation
 
-[Design](README.md) | [Validation rule](../../../../../../../docs/development/validation.md)
+[Design](README.md)
 
 ## AL-OBS-MATCH-LIFECYCLE
 
@@ -138,7 +138,7 @@ garbage policy application, and coordinator configuration.
 ## MS-OBS-EDITOR-STARTUP
 
 In Workbench Edit mode, run **Plugins > Mil Slop > Validate Server Startup**
-and `milslop/enfusion_addons/MilSlopCore/tools/Validate-MilSlop.py`. Require matching verdicts without entering
+and `enfusion_addons/MilSlopCore/tools/Validate-MilSlop.py`. Require matching verdicts without entering
 Play, saving or changing the world. CLI exits: `0` pass, `1` invalid authoring,
 `2` unavailable editor/API/scripts.
 

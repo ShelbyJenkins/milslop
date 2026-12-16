@@ -179,9 +179,7 @@ anywhere but directly beneath a path arena stops the world from loading
 
 Build `MilSlopEveron` for both `PC` and `HEADLESS`, then host
 `$MilSlopEveron:Worlds/MS_Everon.ent` with a live client before calling the
-arena complete. Compilation proves only that the world loads; the
-[validation rule](../../../../docs/development/validation.md) owns what counts as
-proven.
+arena complete. Compilation proves only that the world loads.
 
 Host `MS_EveronRuntimeValidation` in `MilSlopTestContent`, which inherits
 Everon, to check that the loaded world compiles, that every compiled arena

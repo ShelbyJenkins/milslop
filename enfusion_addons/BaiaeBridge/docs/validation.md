@@ -1,6 +1,5 @@
 # Baiae Bridge validation
 
-Follow the shared validation rule (`docs/development/validation.md`).
 Compilation checks code and resource structure; it does not establish game behavior.
 Run these checks in fresh `BB_MooringDemo` sessions with a host and connected client.
 Change settings in Workbench before Play. Restart between destructive cases.

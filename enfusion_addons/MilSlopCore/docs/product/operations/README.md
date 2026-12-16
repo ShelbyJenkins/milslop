@@ -5,11 +5,9 @@
 
 ## Release and deployment boundary
 
-Complete the [module release gate](../../../../../../docs/development/publishing.md#run-the-module-release-gate)
-and [publishing procedure](../../../../../../docs/development/publishing.md) for the exact
+Complete the module release gate and publishing procedure for the exact
 source revision. Confirm the requested Workshop versions are available before
-updating the hosted service. The shared
-[validation rule](../../../../../../docs/development/validation.md) owns feature acceptance.
+updating the hosted service.
 
 Keep server configuration separate from deployment logic. Preserve add-on IDs,
 include all scenario and cosmetic dependencies, and record the requested source

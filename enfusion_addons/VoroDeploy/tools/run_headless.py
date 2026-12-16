@@ -7,7 +7,7 @@ import sys
 import tempfile
 
 ADDON = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ADDON.parents[2] / "tools"))
+sys.path.insert(0, str(ADDON.parent / "tools"))
 from headless import run_world
 
 

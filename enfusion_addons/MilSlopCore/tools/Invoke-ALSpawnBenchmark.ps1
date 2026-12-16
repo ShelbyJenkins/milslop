@@ -109,6 +109,7 @@ function Set-InstanceProperties([string]$Layer, [string]$ClassName, [hashtable]$
 
 . (Join-Path $PSScriptRoot '../../tools/Enfusion-Projects.ps1')
 $repoRoot = Get-EnfusionWorkspaceRoot
+$addonsRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 if (-not $WorkshopAddonsDir) {
     $candidates = @(
         (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\ArmaReforger\addons')
@@ -145,23 +146,23 @@ $serverLogs = Join-Path $serverProfile 'logs'
 $clientLogs = Join-Path $clientProfile 'logs'
 $configurationDirectory = Join-Path $serverProfile 'profile\AggressiveLoitering'
 New-Item -ItemType Directory -Path $configurationDirectory, $serverLogs, $clientLogs -Force | Out-Null
-$configuration = Get-Content -LiteralPath (Join-Path $repoRoot 'EnfusionMods/tools/MilSlop/aggressive-loitering-perf-rotation-120.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$configuration = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'aggressive-loitering-perf-rotation-120.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $configuration.configId = 'al-spawn-timing-local'
 if ($FullPopulation) { $configuration.configId = 'al-spawn-timing-full-' + $Capacity }
 $configuration.match.timeLimitSeconds = $LiveSeconds
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 [IO.File]::WriteAllText((Join-Path $configurationDirectory 'spawn-benchmark.json'),
     ($configuration | ConvertTo-Json -Depth 8), $utf8)
-$project = Join-Path $repoRoot 'milslop\enfusion_addons\MilSlopEveron\addon\MilSlopEveron.gproj'
+$project = Join-Path $addonsRoot 'MilSlopEveron\addon\MilSlopEveron.gproj'
 $addonGuid = '2B1C8E0B26D77770'
 if ($LocalTestIdentity) {
-    $project = Join-Path $repoRoot 'milslop\enfusion_addons\MilSlopEveron\TestContent\MilSlopTestContent.gproj'
+    $project = Join-Path $addonsRoot 'MilSlopEveron\TestContent\MilSlopTestContent.gproj'
     $addonGuid = '64F1C87A11DAC001'
 }
 $addons = $addonRoots -join ','
 $world = '$MilSlopEveron:Worlds/MS_Everon.ent'
 # Warm-up is authored on the world root, so every benchmark uses a temporary copy.
-$sourceWorld = Join-Path $repoRoot 'milslop\enfusion_addons\MilSlopEveron\addon\Worlds\MS_Everon.ent'
+$sourceWorld = Join-Path $addonsRoot 'MilSlopEveron\addon\Worlds\MS_Everon.ent'
 & (Join-Path $PSScriptRoot 'Prepare-ArenaSnapshotCache.ps1') -WorldPath $sourceWorld -IfMissing
 $sourceLayers = $sourceWorld.Replace('.ent', '_Layers')
 $layers = [ordered]@{}
@@ -179,7 +180,7 @@ $updatedRoot = $updatedRoot.Insert($rootOpen, [char]10 + ' m_iWarmupSeconds ' + 
 $layers['default.layer'] = $layers['default.layer'].Remove($worldRoot.Start, $worldRoot.Text.Length).Insert($worldRoot.Start, $updatedRoot)
 
 if ($ExerciseRespawn) {
-    $runtimePrefab = Get-Content -LiteralPath (Join-Path $repoRoot 'milslop\enfusion_addons\MilSlopEveron\addon\Prefabs\Runtime\MS_EveronRuntime.et') -Raw -Encoding UTF8
+    $runtimePrefab = Get-Content -LiteralPath (Join-Path $addonsRoot 'MilSlopEveron\addon\Prefabs\Runtime\MS_EveronRuntime.et') -Raw -Encoding UTF8
     $gameModeId = [regex]::Match($runtimePrefab, '(?s)SCR_BaseGameMode MS_GameMode[^\r\n]*\{\s*ID "([^"]+)"')
     if (-not $gameModeId.Success) { throw 'Cannot resolve the inherited runtime game-mode ID.' }
     $runtimeInstances = @(Get-EntityInstanceBlocks $layers['default.layer'] 'MS_RuntimeRootEntity')
@@ -271,7 +272,7 @@ function Get-BenchmarkCommand($Image, $ProfilePath, $Arguments, $Style) {
 }
 $clientCommand = Get-BenchmarkCommand $ClientExe $clientProfile $clientArgs Normal
 [IO.File]::WriteAllText((Join-Path $OutputDirectory 'Join-Client.ps1'), $clientCommand + [Environment]::NewLine, $utf8)
-$summaryScript = Join-Path $repoRoot 'milslop\enfusion_addons\MilSlopCore\tools\Summarize-ALSpawnBenchmark.py'
+$summaryScript = Join-Path $PSScriptRoot 'Summarize-ALSpawnBenchmark.py'
 $summaryArguments = @($summaryScript, (Join-Path $serverLogs 'console.log'), '--client-log',
     (Join-Path $clientLogs 'console.log'), '--same-machine', '--output-dir', (Join-Path $OutputDirectory 'report'))
 $summaryCommand = 'param([string]$ReviewerNote = '''')' + [Environment]::NewLine +

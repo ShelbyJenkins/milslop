@@ -7,7 +7,7 @@ import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[4] / "tools"))
+sys.path.insert(0, str(HERE.parents[2] / "tools"))
 from headless import run_world
 
 

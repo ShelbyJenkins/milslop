@@ -7,8 +7,7 @@ signatures and data fields live in the [source](#api-reference).
 
 ## Prerequisites
 
-Install the targeted Arma Reforger Tools version, check out the repository, and
-follow the shared [Workbench setup](../../../../../../docs/development/setup.md).
+Install the targeted Arma Reforger Tools version and check out the repository.
 
 ## Sandbox development
 
@@ -17,8 +16,7 @@ Open [MilSlopCore.gproj](../../../addon/MilSlopCore.gproj) in Workbench. The
 selection component to the base game mode without Mil Slop's game-mode setup.
 
 [Validation](VALIDATION.md) owns the acceptance cases and the live observation
-each one requires, under the shared
-[validation rule](../../../../../../docs/development/validation.md).
+each one requires.
 
 ## Consuming Salt Line
 

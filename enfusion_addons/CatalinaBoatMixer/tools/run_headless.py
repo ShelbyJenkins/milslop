@@ -13,11 +13,8 @@ import tempfile
 from cbm_resources import WORKSPACE, config_path, load_config
 
 TOOLS = Path(__file__).resolve().parent
-ARCADE_TOOLS = WORKSPACE / "tools"
-if not (ARCADE_TOOLS / "headless.py").is_file():
-    raise SystemExit("Run this suite through the private repository with Mil Slop initialized.")
-sys.path.insert(0, str(ARCADE_TOOLS))
-from enfusion_projects import REPO, addon_roots, project_graph, projects, world_addon_guids
+sys.path.insert(0, str(TOOLS.parents[1] / "tools"))
+from enfusion_projects import addon_roots, project_graph, projects, world_addon_guids
 from headless import run_world, server_executable
 
 AUTHORED = {"deck-drive", "deck-lock", "deck-world"}
@@ -191,18 +188,18 @@ def trial(boat, name, step=None, **options):
     roots.update([TOOLS, TOOLS.parents[1] / "tools"])
     extensions = {".c", ".et", ".ent", ".layer", ".gproj", ".emat", ".conf", ".ct", ".gamemat",
                   ".physmat", ".xob", ".meta", ".json", ".py", ".ps1"}
-    hashes = {p.relative_to(REPO).as_posix(): digest(p) for root in roots for p in root.rglob("*")
+    hashes = {p.relative_to(WORKSPACE).as_posix(): digest(p) for root in roots for p in root.rglob("*")
               if p.suffix.lower() in extensions and p.is_file()}
     engine = server_executable()
     manifest = dict(runId=run_id, boat=boat, boatConfig=str(source), boatConfigSha256=digest(source),
                     trial=name, world=resource, step=step, maxFps=60, engineExecutable=str(engine),
                     engineSha256=digest(engine), sourceRoot="repository", sourceHashes=hashes, **options)
-    manifest["revision"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
+    manifest["revision"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=WORKSPACE, text=True).strip()
     if "seas" in manifest:
         manifest["seaStates"] = manifest.pop("seas")
     manifest["sourceChanges"] = subprocess.check_output(
-        ["git", "status", "--short", "--", "EnfusionMods/tools", "ArmaAssets", "milslop"],
-        cwd=REPO, text=True).splitlines()
+        ["git", "status", "--short", "--", "EnfusionMods/tools", "ArmaAssets", "milslop", "enfusion_addons"],
+        cwd=WORKSPACE, text=True).splitlines()
     (session / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
     def verdict(log):
@@ -293,7 +290,7 @@ def main():
     elif options.check:
         check(options.boat or ("Montique" if options.check == "sequence" else "HMAS_Adelaide"), options.check, options.fixture)
     else:
-        for boat in [options.boat] if options.boat else ["HMAS_Adelaide", "Montique", "Catalina_79"]:
+        for boat in [options.boat] if options.boat else ["HMAS_Adelaide", "Montique"]:
             check(boat, "route-preview")
         if not options.boat:
             check("Montique", "sequence")

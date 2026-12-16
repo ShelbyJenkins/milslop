@@ -2,8 +2,7 @@
 
 Mil Slop runs reusable match modules inside one long-lived scenario per
 world. Everon hosts Aggressive Loitering, Free for All, Survivor and race.
-This page describes product boundaries; the
-[add-on catalog](../../../../../EnfusionMods/README.md) routes to each implementation.
+This page describes product boundaries.
 
 ## Ownership
 
@@ -91,5 +90,3 @@ owns ordering, reconnect, and appearance behavior.
   owns current AL priorities.
 - [Test strategy](TEST_STRATEGY.md) owns whole-product release gates and links
   to the module-owned cases.
-- [Shared development guidance](../../../../../docs/development/setup.md) owns setup,
-  validation, documentation, and publication procedures.

@@ -14,8 +14,6 @@ validation pages. The module overview lives in the
 - [Arena and matchup authoring rules](../product/AUTHORING.md)
 - [Add an arena to Everon](../../../MilSlopEveron/docs/ADD_ARENA.md)
 - [Pending validation](PROJECT.md)
-- [Shared development setup](../../../../../docs/development/setup.md)
-- [Validation rule](../../../../../docs/development/validation.md)
 
 Every rule below is established by observing a hosted session with a live
 client. Suites, fixtures, and builds guard that behavior against later

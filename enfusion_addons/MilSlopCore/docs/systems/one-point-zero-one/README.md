@@ -560,7 +560,3 @@ the same opaque OPZO binding API as a production integration. The local
 fixture supplies an explicit `00bbbddd-*` local-session UUID and does not claim
 backend authentication. The backend fixture requires a non-placeholder engine
 identity before it claims backend reconnect coverage.
-
-Shared repository setup and documentation conventions are in
-[the addon setup guide](../../../../../../docs/development/setup.md) and
-[the documentation rules](../../../../../../docs/development/documentation.md).

@@ -3,8 +3,7 @@
 Use a temporary multiplayer test world in Everon, with the native inventory
 and static arsenals enabled. Place the crate in that
 test world, host it, and connect a live client. Keep temporary placements and
-temporary contents out of shipping worlds and configs. Follow the shared
-[validation rule](../../../../../docs/development/validation.md).
+temporary contents out of shipping worlds and configs.
 
 ## MS-CRATE-EMPTY - Empty list stays empty
 

@@ -16,13 +16,13 @@ import tempfile
 import time
 
 
-REPO = Path(__file__).resolve().parents[4]
-sys.path.insert(0, str(REPO / "tools"))
-from enfusion_projects import addon_roots
+ADDONS = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ADDONS / "tools"))
+from enfusion_projects import WORKSPACE as REPO, addon_roots
 from headless import CLYDE, extra_addon_roots, server_lock, private_server_runtime, world_arguments
 
-PROJECT = REPO / "milslop/enfusion_addons/MilSlopEveron/addon/MilSlopEveron.gproj"
-FIXTURE = REPO / "EnfusionMods/tools/MilSlop/aggressive-loitering-perf-rotation-120.json"
+PROJECT = ADDONS / "MilSlopEveron/addon/MilSlopEveron.gproj"
+FIXTURE = ADDONS / "MilSlopCore/tools/aggressive-loitering-perf-rotation-120.json"
 COUNTERS = ("over16_7", "over33_3", "over50", "over100")
 STAMP = re.compile(r"^(\d\d):(\d\d):(\d\d)\.(\d{3})")
 FIELDS = re.compile(r"(?:^|\s)(\w+)=([^\s']*)")
@@ -245,7 +245,7 @@ def launch(args, server):
     if os.name == "nt":
         # Preserve the existing Windows -ExtraArgs command-line tail, including quoted arguments.
         arguments = subprocess.list2cmdline(cmd[1:]) + (" " + args.extra_args if args.extra_args else "")
-        helper = REPO / "milslop/enfusion_addons/MilSlopCore/tools/MS-TestEngine.ps1"
+        helper = ADDONS / "MilSlopCore/tools/MS-TestEngine.ps1"
         display = (". '{}'; try {{ (Start-MSTestEngine '{}' '{}' '{}' Hidden).WaitForExit() }} "
                    "finally {{ Remove-MSTestEngines }}").format(
                        *(str(s).replace("'", "''") for s in (helper, server, profile, arguments)))

@@ -64,6 +64,5 @@ together. Preserve project IDs, resource GUIDs, and Workshop identities.
 
 Use the existing authoring and host regression gates, then the hosted rotation
 procedure from [arena validation](../../../MilSlopEveron/docs/ADD_ARENA.md#verify).
-The [validation rule](../../../../../docs/development/validation.md) defines what that review
-establishes. The [architecture](ARCHITECTURE.md) owns the product boundaries;
+The [architecture](ARCHITECTURE.md) owns the product boundaries;
 this page does not schedule new gameplay features.

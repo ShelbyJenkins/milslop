@@ -7,8 +7,7 @@ generalized backend. Current loadout, bot, and scoring behavior must be
 preserved. Compilation and static checks cannot establish any case here; a
 local development session cannot establish replication.
 
-Use unpublished TestContent compositions while developing. See the
-[repository validation rule](../../../../docs/development/validation.md).
+Use unpublished TestContent compositions while developing.
 
 Two failure modes found while building this: a missing bot mapping and an
 inherited stock-affiliated random loadout variant both rejected preparation

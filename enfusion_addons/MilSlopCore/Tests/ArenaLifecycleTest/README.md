@@ -6,9 +6,7 @@ parenting, then checks whether a retained ownership registry can clean up
 objects after deaths, group changes, inventory drops, and vehicle use.
 
 This is a diagnostic concept with only the vanilla game as a dependency. It is
-not integrated with Mil Slop's match flow. Follow the shared
-[setup](../../../../../docs/development/setup.md) and
-[validation rules](../../../../../docs/development/validation.md); this module's
+not integrated with Mil Slop's match flow. This module's
 [validation procedure](docs/validation.md) describes the live review.
 
 ## Run the experiment
@@ -22,7 +20,7 @@ Workbench can still be absent from the index used by a new game process.
 With Steam running, launch from the repository root:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\milslop\enfusion_addons\MilSlopCore\Tests\ArenaLifecycleTest\tools\Run-ALT_Lifecycle.ps1 -ShowClient
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\enfusion_addons\MilSlopCore\Tests\ArenaLifecycleTest\tools\Run-ALT_Lifecycle.ps1 -ShowClient
 ```
 
 The runner starts one dedicated server and two clients. The second client joins
@@ -45,7 +43,7 @@ telemetry result still requires the live observations in the validation page.
 To read an existing session again:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\milslop\enfusion_addons\MilSlopCore\Tests\ArenaLifecycleTest\tools\Read-ALT_Result.ps1 -SessionDirectory "C:\path\to\session"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\enfusion_addons\MilSlopCore\Tests\ArenaLifecycleTest\tools\Read-ALT_Result.ps1 -SessionDirectory "C:\path\to\session"
 ```
 
 ## What the experiment distinguishes

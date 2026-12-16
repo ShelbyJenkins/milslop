@@ -34,7 +34,6 @@ World compositions select AL and its runtime components; Everon uses
 - [Current work and validation queue](PROJECT.md)
 - [Arena and matchup authoring](../product/AUTHORING.md)
 - [Add an arena to Everon](../../../MilSlopEveron/docs/ADD_ARENA.md)
-- [Shared development setup](../../../../../docs/development/setup.md)
 
 Configuration defaults live in the runtime configuration and authored world.
 The configuration guide explains precedence; the system pages own gameplay
@@ -42,7 +41,6 @@ rules. This README intentionally keeps no second copy of those settings.
 
 ## Validation
 
-Follow the shared [validation rule](../../../../../docs/development/validation.md).
 Host the Everon scenario with a connected client and observe the changed
 behavior. The [match lifecycle procedure](systems/match/VALIDATION.md)
 covers the accelerated three-match acceptance run; the

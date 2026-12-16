@@ -8,11 +8,12 @@ import sys
 import tempfile
 import time
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools"))
-from enfusion_projects import REPO, addon_roots, projects, project_files, project_graph
+ADDONS = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ADDONS / "tools"))
+from enfusion_projects import WORKSPACE, addon_roots, projects, project_files, project_graph
 
 
-VALIDATION = REPO / "milslop/enfusion_addons/MilSlopEveron/TestContent/MilSlopTestContent.gproj"
+VALIDATION = ADDONS / "MilSlopEveron/TestContent/MilSlopTestContent.gproj"
 CONTROL = "MS_RaceVehicles"
 BROKEN = "MS_StartupValidation"
 BLOCKED = "MS_RaceVehiclesBlocked"
@@ -56,7 +57,7 @@ REJECTIONS = {
 
 
 def shipping_worlds():
-    for project in projects(REPO / "milslop/enfusion_addons"):
+    for project in projects(ADDONS):
         if not project.stem.startswith("MilSlop") or TEST_PROJECT.search(project.stem):
             continue
         for header in sorted((project.parent / "Missions").glob("*.conf")):
@@ -93,7 +94,7 @@ def test_switches(world, closure):
         visited.add(file)
         if file.suffix == ".ent":
             pending.extend(file.with_name(file.stem + "_Layers").rglob("*.layer"))
-        location = file.relative_to(REPO)
+        location = file.relative_to(WORKSPACE)
         depth, evacuation = 0, None
         for number, line in enumerate(file.read_text(encoding="utf-8-sig").splitlines(), 1):
             # An object's ID may have the same value as an unrelated resource GUID.

@@ -14,15 +14,17 @@ param(
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../../tools/Enfusion-Projects.ps1')
 $repo = Get-EnfusionWorkspaceRoot
-if (!$LauncherPath) {
-    $manifest = Join-Path $repo 'enfusion_tools/Cargo.toml'
-    if (!(Test-Path -LiteralPath $manifest -PathType Leaf)) { throw "No enfusion_tools workspace in $repo; pass -LauncherPath." }
+$manifest = Join-Path $repo 'enfusion_tools/Cargo.toml'
+if (!$LauncherPath -and !$ClientExecutable -and (Test-Path -LiteralPath $manifest -PathType Leaf)) {
     # rustup takes the workspace's pinned toolchain from the working directory, not from the manifest path.
     Push-Location (Split-Path -Parent $manifest)
     try { & cargo build --quiet --locked -p enfusion-logistics --features cli --bin reforger-launcher }
     finally { Pop-Location }
     if ($LASTEXITCODE) { throw 'Building reforger-launcher failed.' }
     $LauncherPath = Join-Path $repo 'enfusion_tools/target/debug/reforger-launcher.exe'
+}
+if (!$LauncherPath -and !$ClientExecutable) {
+    $ClientExecutable = Join-Path (Split-Path -Parent $ServerDirectory) 'Arma Reforger/ArmaReforgerSteamDiag.exe'
 }
 if (!$Case) {
     $project = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../addon'))
@@ -49,13 +51,12 @@ foreach ($path in @($case.Project, $case.Target)) {
         throw "Regression project and staging target must be inside the checkout: $path"
     }
 }
-if ($ClientExecutable -and $case.LateJoin) { throw "-ClientExecutable starts only one client; the $Suite suite also needs a late-join client." }
 if ($case.TimeoutSeconds -and !$PSBoundParameters.ContainsKey('TimeoutSeconds')) {
     $TimeoutSeconds = $case.TimeoutSeconds
 }
 $serverExe = Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe'
 $repoRoots = @(Get-RepositoryAddonSearchRoots $repo)
-foreach ($path in @($case.Project) + @($case.Source) + @($serverExe, $LauncherPath, $WorkshopDirectory)) {
+foreach ($path in @($case.Project) + @($case.Source) + @($serverExe, $WorkshopDirectory) + @($LauncherPath, $ClientExecutable | Where-Object { $_ })) {
     if (!(Test-Path -LiteralPath $path)) { throw "Required path missing: $path" }
 }
 if (!$ServerPort) {
@@ -123,18 +124,6 @@ function Find-OwnedClients($Launcher, [string]$Profile, [int]$ClientId = 0) {
 function Start-Client([string]$Profile) {
     $fps = if ($case.ClientMaxFps) { $case.ClientMaxFps } else { 60 }
     if ($ClientMaxFps) { $fps = $ClientMaxFps }
-    if ($ClientExecutable) {
-        if (!(Test-Path -LiteralPath $ClientExecutable -PathType Leaf)) { throw "Client executable missing: $ClientExecutable" }
-        [void](New-Item -ItemType Directory -Path $clientProfile -Force)
-        $roots = @((Join-Path (Split-Path -Parent $ClientExecutable) 'addons')) + $localRoots
-        $engineArgs = @('-addons', $case.Addons, '-addonsDir', (Quote-Argument ($roots -join ',')),
-            '-gproj', (Quote-Argument $case.Project), '-client', $serverAddress,
-            '-profile', (Quote-Argument $clientProfile), '-logsDir', 'run', '-maxFPS', "$fps",
-            '-noBackend', '-noThrow', '-disableCrashReporter', '-forceUpdate', '-noSplash', '-noSound')
-        $script:client = Start-Process -FilePath $ClientExecutable -ArgumentList $engineArgs -WorkingDirectory $repo -PassThru
-        $ownedClients.Add($script:client)
-        return @{ Process = $script:client; Log = $clientLog }
-    }
     if ($case.UncappedVideoProfile) {
         $saveRoot = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games/ArmaReforger/profile/.save'
         $accounts = @(Get-ChildItem -LiteralPath $saveRoot -Directory | Where-Object { $_.Name -match '^app\d+_user\d+$' })
@@ -144,6 +133,18 @@ function Start-Client([string]$Profile) {
             [void](New-Item -ItemType Directory -Path $settings -Force)
             [IO.File]::WriteAllText((Join-Path $settings 'ReforgerEngineSettings.conf'), "EngineUserSettings {`n VideoUserSettings VideoUserSettings {`n  Vsync 0`n  MaxFps 0`n }`n}`n")
         }
+    }
+    if ($ClientExecutable) {
+        if (!(Test-Path -LiteralPath $ClientExecutable -PathType Leaf)) { throw "Client executable missing: $ClientExecutable" }
+        [void](New-Item -ItemType Directory -Path $Profile -Force)
+        $roots = @((Join-Path (Split-Path -Parent $ClientExecutable) 'addons')) + $localRoots
+        $engineArgs = @('-addons', $case.Addons, '-addonsDir', (Quote-Argument ($roots -join ',')),
+            '-gproj', (Quote-Argument $case.Project), '-client', $serverAddress,
+            '-profile', (Quote-Argument $Profile), '-logsDir', 'run', '-maxFPS', "$fps",
+            '-noBackend', '-noThrow', '-disableCrashReporter', '-forceUpdate', '-noSplash', '-noSound', '-noFocus')
+        $process = Start-Process -FilePath $ClientExecutable -ArgumentList $engineArgs -WorkingDirectory $repo -PassThru
+        $ownedClients.Add($process)
+        return @{ Process = $process; Log = Join-Path $Profile 'logs/run/console.log' }
     }
     $args = @('join', $serverAddress, '--gproj', $case.Project) + @($repoRoots | ForEach-Object { '--source'; $_ }) + @(
         '--profile', $Profile, '--max-fps', "$fps",

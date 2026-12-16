@@ -3,15 +3,13 @@
 This page owns release-check ordering, requirements that cross add-on
 boundaries, and performance targets. Individual case definitions belong to the
 linked add-on validation pages. Run these gates against one candidate revision.
-The shared [validation rule](../../../../../docs/development/validation.md) owns how features
-are established during development; this checklist does not replace that work.
 
 ## Layer 0: Static preflight
 
 - Verify the [architecture](ARCHITECTURE.md) dependency directions against each
   project's `.gproj` and exclude unpublished TestContent from production
   dependencies.
-- Run `milslop/enfusion_addons/MilSlopCore/tools/Assert-MilSlopRelease.cmd` before a production build or
+- Run `enfusion_addons/MilSlopCore/tools/Assert-MilSlopRelease.cmd` before a production build or
   publication. It rejects test projects in a shipping world's dependency closure.
   The data a shipping world loads, its
   layers and every prefab or config they or its scripts reference, must not
@@ -78,7 +76,7 @@ world's verdict and failure lines; other diagnostics stay in `console.log` for
 review.
 
 Run AggressiveLoitering's `AL_ArenaGeometryValidation` with
-`./milslop/enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-ALArenaGeometryObservation.ps1`. Its
+`./enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-ALArenaGeometryObservation.ps1`. Its
 [README](../../../MilSlopEveron/TestContent/Worlds/Testing/AL_ArenaGeometryValidation/README.md)
 owns the pass line.
 
@@ -90,7 +88,7 @@ loaded-world checks, with connected clients. Use
 The [AL match lifecycle page](../AggressiveLoitering/systems/match/VALIDATION.md)
 owns the three-cycle sequence, wraparound, and every Core-phase join/leave row.
 Require the [Everon runtime regression gate](../../../MilSlopEveron/docs/RUNTIME_VALIDATION.md)
-on that same authority log: run `./milslop/enfusion_addons/MilSlopEveron/tools/Assert-EveronRuntime.ps1` with
+on that same authority log: run `./enfusion_addons/MilSlopEveron/tools/Assert-EveronRuntime.ps1` with
 `-RequiredLiveMatches 4 -RequiredArenas 3` as minimum coverage; review the
 current playlist separately for complete rotation coverage. A world load,
 shared RV startup, or absent completion marker is not a passing host
@@ -222,7 +220,7 @@ rotations at production timings:
 
 ### RainbowVeil wall variants
 
-Run `./milslop/enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSEveronWallBenchmark.ps1` for RainbowVeil's three wall
+Run `./enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSEveronWallBenchmark.ps1` for RainbowVeil's three wall
 variants on Everon: moving straight, static straight and static closed. Each
 must pass its correctness gate and show no regression against its pinned
 baseline. RV-PERF-001 in

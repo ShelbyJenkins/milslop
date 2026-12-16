@@ -129,5 +129,3 @@ the APL. Propeller Flight Core by PandaMods is a dependency only.
 | Version | 1.0.0 |
 | License | [Arma Public License](https://www.bohemia.net/community/licenses/arma-public-license) |
 | Change notes | Initial release with one unarmed variant, four armed variants, quieter engine audio and revised flight handling. |
-
-Follow the shared publishing procedure (`docs/development/publishing.md`).

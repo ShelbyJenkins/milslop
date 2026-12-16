@@ -1,0 +1,19 @@
+{
+  "version": "8",
+  "configId": "aggressive-loitering-perf-rotation-120",
+  "match": {
+    "startDelaySeconds": 9,
+    "timeLimitSeconds": 60,
+    "eliminationBonus": 25,
+    "respawnDelaySeconds": 0,
+    "respawnBatchWindowMs": 3000
+  },
+  "bots": {
+    "refillDelayMs": 10000,
+    "spawnIntervalMs": 100,
+    "reconcileIntervalMs": 500,
+    "diagnosticIntervalMs": 30000,
+    "waypointRadius": 20.0,
+    "combatWaypointSpread": 10.0
+  }
+}

@@ -5,14 +5,10 @@ launchers. Depend on the base game, CBM Core and the source asset's add-ons.
 Core supplies Physics Moorings transitively. Set `addon` and `prefab` in
 a [boat config](../README-TECHNICAL.md#projects) to the owning add-on and production prefab.
 Run `tools/Sync-EnfusionWorldLaunchers.ps1` from the private repository after adding worlds to either repository.
-See setup and the
-asset pipeline for shared procedures.
 
 Commands below run from the CatalinaBoatMixer add-on directory; `<boat-config>` is the
 path to the boat's config. Asset exports need
 Workbench open on the owning project with its Net API enabled.
-For rebuild recipes that import shared Python modules, see the
-Python setup.
 
 ## Source model and collision
 

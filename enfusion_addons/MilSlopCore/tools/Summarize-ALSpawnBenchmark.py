@@ -252,7 +252,7 @@ def main():
         if not args.reviewer_note:
             args.reviewer_note = manifest.get("reviewerObservation", "")
     output = args.output_dir.resolve()
-    checkout = Path(__file__).resolve().parents[4]
+    checkout = Path(__file__).resolve().parents[3]
     if output == checkout or checkout in output.parents or output.exists():
         raise ValueError("Choose a new output directory outside the checkout.")
     server = read_events(args.server_log, "server")

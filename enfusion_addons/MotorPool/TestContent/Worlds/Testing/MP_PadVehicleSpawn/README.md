@@ -15,5 +15,5 @@ alpha leaves the prefab appearance. Alpha's `MP_M151A2_Color.et` derives from
 the vanilla M151A2 MERDC and adds only
 `MP_VehicleColorComponent`. The harness logs `event=vehicle_color` with the
 requested and stored values at handover. The M998s have no color component
-and ignore the parameter. The M151A2's paint does not change; the
-`MS_AirplanePads` world in the private repository shows a repainted Cessna.
+and ignore the parameter. The M151A2's paint does not change; Everon's
+`MS_AirplanePads` world shows a repainted Cessna.

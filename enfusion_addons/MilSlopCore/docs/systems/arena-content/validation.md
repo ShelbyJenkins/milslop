@@ -10,8 +10,6 @@ resource deletion rules in
 touching a similarly named area's resources. Check refresh and Play in the same
 editor session.
 
-Follow the shared [validation rule](../../../../../../docs/development/validation.md).
-
 ## MS-SNAPSHOT-RUNTIME-SCENERY
 
 Refresh Skau Point and Islanded with their ordinary authored scenery, then
@@ -125,8 +123,8 @@ session directories with the same preparation command, using
 acceptance runner from the repository root:
 
 ```powershell
-& ./milslop/enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSArenaContentAcceptance.ps1 -SessionDirectory C:/Temp/ms-content-invalid -InvalidAuthoring -DurationSeconds 120
-& ./milslop/enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSArenaContentAcceptance.ps1 -SessionDirectory C:/Temp/ms-content-play -ShowClient -DurationSeconds 1200
+& ./enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSArenaContentAcceptance.ps1 -SessionDirectory C:/Temp/ms-content-invalid -InvalidAuthoring -DurationSeconds 120
+& ./enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSArenaContentAcceptance.ps1 -SessionDirectory C:/Temp/ms-content-play -ShowClient -DurationSeconds 1200
 ```
 
 The invalid-authoring session enables the sample's incomplete placement and

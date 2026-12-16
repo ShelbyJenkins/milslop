@@ -1,6 +1,6 @@
 # Team Assignment Validation
 
-[Design](README.md) | [Validation rule](../../../../../../../../docs/development/validation.md)
+[Design](README.md)
 
 Assignment, replacement, rejoin, collision, and roster-lock behavior are
 established by the SaltLine and Aggressive Loitering authority diagnostics of a
