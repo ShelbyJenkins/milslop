@@ -25,10 +25,16 @@ modded class SCR_PlayerController
 		if (GetGame().GetInputManager().GetActionTriggered("LBR_Jump") && !GetGame().GetMenuManager().IsAnyMenuOpen())
 		{
 			LBR_JumpComponent jump = LBR_JumpComponent.FindForDriver(driver);
-			if (jump)
+			if (jump && jump.GetOwner().GetPhysics())
 			{
 				RplId target = Replication.FindItemId(jump);
-				if (Replication.IsClient() && target.IsValid()) Rpc(LBR_RpcJump, target);
+				if (Replication.IsClient() && target.IsValid())
+				{
+					vector pose[4];
+					jump.GetOwner().GetPhysics().GetWorldTransform(pose);
+					bool predicted = jump.Jump();
+					Rpc(LBR_RpcJump, target, pose[3], predicted);
+				}
 				else jump.Jump();
 			}
 		}
@@ -86,10 +92,11 @@ modded class SCR_PlayerController
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
-	protected void LBR_RpcJump(RplId target)
+	protected void LBR_RpcJump(RplId target, vector position, bool predicted)
 	{
-		LBR_JumpComponent jump = LBR_JumpComponent.FindForDriver(GetControlledEntity());
-		if (jump && Replication.FindItemId(jump) == target) jump.Jump();
+		IEntity driver = GetControlledEntity();
+		LBR_JumpComponent jump = LBR_JumpComponent.FindForDriver(driver);
+		if (jump && Replication.FindItemId(jump) == target) jump.RequestJump(driver, position, predicted);
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]

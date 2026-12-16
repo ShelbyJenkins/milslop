@@ -1,3 +1,11 @@
+class LBR_JumpInput
+{
+	IEntity Driver;
+	vector Position;
+	bool Predicted;
+	float Deadline;
+}
+
 [ComponentEditorProps(category: "GameScripted/Lift, Boost, Race", description: "Ground or water takeoff with one airborne follow-up.")]
 class LBR_JumpComponentClass : ScriptComponentClass {}
 
@@ -12,6 +20,7 @@ class LBR_JumpComponent : ScriptComponent
 	[Attribute("3", UIWidgets.EditBox, "Recharge time per jump.\n[s]", "0.1 30 0.1")]
 	protected float m_fJumpCooldown;
 
+	protected ref array<ref LBR_JumpInput> m_aInputs = {};
 	protected int m_iPendingJumps;
 	protected bool m_bLimitingAscent;
 	protected bool m_bAirJumpAvailable;
@@ -41,20 +50,63 @@ class LBR_JumpComponent : ScriptComponent
 		m_RplComponent = RplComponent.Cast(owner.FindComponent(RplComponent));
 		m_Wheels = VehicleWheeledSimulation.Cast(owner.FindComponent(VehicleWheeledSimulation));
 		m_Buoyancy = BuoyancyComponent.Cast(owner.FindComponent(BuoyancyComponent));
-		if (!m_RplComponent || !m_RplComponent.IsProxy())
-			SetEventMask(owner, EntityEvent.CONTACT);
+		SetEventMask(owner, EntityEvent.CONTACT);
 	}
 
-	void Jump()
+	void RequestJump(IEntity driver, vector position, bool predicted)
 	{
-		if (m_RplComponent && m_RplComponent.IsProxy()) return;
+		Physics body = GetOwner().GetPhysics();
+		if (!body) return;
+		if (m_aInputs.IsEmpty() && !body.IsActive())
+		{
+			Jump(predicted);
+			return;
+		}
+		if (m_aInputs.Count() >= 2) return;
+		LBR_JumpInput input = new LBR_JumpInput();
+		input.Driver = driver;
+		input.Position = position;
+		input.Predicted = predicted;
+		input.Deadline = GetOwner().GetWorld().GetWorldTime() + 100;
+		m_aInputs.Insert(input);
+		SetEventMask(GetOwner(), EntityEvent.SIMULATE | EntityEvent.FRAME);
+	}
+
+	override void EOnFrame(IEntity owner, float timeSlice)
+	{
+		// Physics callbacks can stop while a request is waiting.
+		while (!m_aInputs.IsEmpty() && owner.GetWorld().GetWorldTime() >= m_aInputs[0].Deadline)
+			ApplyNextInput(owner, 0);
+	}
+
+	protected void ApplyNextInput(IEntity owner, float timeSlice)
+	{
+		LBR_JumpInput input = m_aInputs[0];
+		Physics body = owner.GetPhysics();
+		// The RPC can arrive before the server simulates the driver's takeoff pose.
+		if (body && timeSlice > 0 && owner.GetWorld().GetWorldTime() < input.Deadline)
+		{
+			vector pose[4];
+			body.GetWorldTransform(pose);
+			vector velocity = body.GetVelocity();
+			float speedSq = velocity.LengthSq();
+			if (speedSq >= 1 && vector.Dot(input.Position - pose[3], velocity) > 0.5 * timeSlice * speedSq) return;
+		}
+		m_aInputs.RemoveOrdered(0);
+		if (m_aInputs.IsEmpty()) ClearEventMask(owner, EntityEvent.FRAME);
+		if (FindForDriver(input.Driver) == this) Jump(input.Predicted);
+	}
+
+	bool Jump(bool predicted = false)
+	{
+		if (m_RplComponent && m_RplComponent.IsProxy() && !m_RplComponent.IsOwner()) return false;
 		IEntity owner = GetOwner();
 		Physics body = owner.GetPhysics();
 		BaseVehicleControllerComponent controller = BaseVehicleControllerComponent.Cast(owner.FindComponent(BaseVehicleControllerComponent));
-		if (!body || !body.IsDynamic() || (controller && controller.ArePilotControlsLocked())) return;
+		if (!body || !body.IsDynamic() || (controller && controller.ArePilotControlsLocked())) return false;
 		ChimeraWorld world = owner.GetWorld();
 		WorldTimestamp now = world.GetServerTimestamp();
-		if (now.Less(m_TakeoffReadyAt) && now.Less(m_FollowupReadyAt)) return;
+		if (now.Less(m_TakeoffReadyAt) && now.Less(m_FollowupReadyAt)) return false;
 		bool supported = TouchesGroundOrWater();
 		WorldTimestamp ready = now.PlusSeconds(m_fJumpCooldown);
 		if (supported && now.GreaterEqual(m_TakeoffReadyAt))
@@ -68,12 +120,14 @@ class LBR_JumpComponent : ScriptComponent
 			m_bAirJumpAvailable = false;
 		}
 		else
-			return;
+			return false;
 
 		float apexY;
 		if (m_fJumpHeight > 0)
 		{
-			vector position = owner.GetOrigin();
+			vector pose[4];
+			body.GetWorldTransform(pose);
+			vector position = pose[3];
 			float launchY = position[1];
 			float waterY;
 			if (m_iPendingJumps > 0 || (m_bLimitingAscent && body.GetVelocity()[1] > 0))
@@ -83,7 +137,9 @@ class LBR_JumpComponent : ScriptComponent
 			apexY = launchY + m_fJumpHeight;
 		}
 		QueueJump(apexY);
-		if (m_RplComponent && !m_RplComponent.IsOwner()) Rpc(QueueJump, apexY);
+		// Only relay a launch the driver could not predict locally.
+		if (!predicted && m_RplComponent && !m_RplComponent.IsOwner()) Rpc(QueueJump, apexY);
+		return true;
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
@@ -116,6 +172,7 @@ class LBR_JumpComponent : ScriptComponent
 
 	override void EOnSimulate(IEntity owner, float timeSlice)
 	{
+		if (!m_aInputs.IsEmpty()) ApplyNextInput(owner, timeSlice);
 		Physics body = owner.GetPhysics();
 		if ((!m_RplComponent || !m_RplComponent.IsProxy() || m_RplComponent.IsOwner()) && body && body.IsDynamic())
 		{
@@ -140,7 +197,7 @@ class LBR_JumpComponent : ScriptComponent
 			m_bLimitingAscent = false;
 			m_bAirJumpAvailable = false;
 		}
-		if (!m_bAirJumpAvailable && !m_bLimitingAscent && m_iPendingJumps == 0) ClearEventMask(owner, EntityEvent.SIMULATE);
+		if (m_aInputs.IsEmpty() && !m_bAirJumpAvailable && !m_bLimitingAscent && m_iPendingJumps == 0) ClearEventMask(owner, EntityEvent.SIMULATE);
 	}
 
 	protected void LimitJumpHeight(IEntity owner, Physics physics)
@@ -160,7 +217,9 @@ class LBR_JumpComponent : ScriptComponent
 
 	protected float GetJumpSpeedLimit(IEntity owner)
 	{
-		float remaining = Math.Max(0, m_fJumpApexY - owner.GetOrigin()[1]);
+		vector pose[4];
+		owner.GetPhysics().GetWorldTransform(pose);
+		float remaining = Math.Max(0, m_fJumpApexY - pose[3][1]);
 		return Math.Sqrt(-2 * Physics.VGravity[1] * remaining);
 	}
 

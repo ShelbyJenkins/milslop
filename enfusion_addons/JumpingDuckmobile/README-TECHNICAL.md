@@ -46,9 +46,11 @@ when overturned. Press again during ascent for a second jump. Each jump
 recharges on its own. See
 [Lift, Boost, Race](../LiftBoostRace/README-TECHNICAL.md#boost) for boost controls and tuning.
 
-At 26.5 mph the server applied the jump impulse 6–7 moves before the client.
-The 38 cm takeoff correction cost the driver 0.75 mph. Ten physics steps
-later the speed difference was 0.015 mph.
+The driver predicts each jump immediately. The server waits up to 100 ms
+for the corresponding vehicle position and checks jump eligibility there.
+At 26.5 mph on land, both peers launched on the same move, eliminating a
+six-move lead and a 33 cm takeoff correction. A correction during takeoff
+can still remove the predicted jump until the next server update.
 
 On water entry near 20 mph with boost held for 30 s, the peers disagreed on
 `IsInWater()` for 3–8 physics steps. Using the physics body's heading cut
