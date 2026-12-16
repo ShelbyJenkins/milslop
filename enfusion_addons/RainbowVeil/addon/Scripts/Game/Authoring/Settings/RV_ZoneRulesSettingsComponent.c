@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/RainbowVeil/Settings", description: "Zone rules and player effects: bleed, vehicle effects, radio range, vision darkening and chromatic aberration. Vehicle impairment, damage and feedback share one tick, window and strength curve under one master flag. Each feature keeps its own controls and authored overrides.")]
+[ComponentEditorProps(category: "GameScripted/RainbowVeil/Settings", description: "Zone rules and player effects: bleed, vehicle effects, radio range, vision darkening and chromatic aberration. Vehicle impairment, damage and feedback share one window and strength curve under one master flag. Each feature keeps its own controls and authored overrides.")]
 class RV_ZoneRulesSettingsComponentClass : RV_SettingsComponentClass
 {
 }
@@ -20,10 +20,10 @@ class RV_ZoneRulesSettingsComponent : RV_SettingsComponent
 	[Attribute("Chest", UIWidgets.EditBox, "Central torso hit zone used as the zone bleed source.", category: "Bleed")]
 	protected string m_sBleedTorsoHitZone;
 
-	[Attribute("0", UIWidgets.CheckBox, "Master switch for every vehicle effect in this zone: impairment, damage and feedback. All three share the evaluation interval, percentage window and strength curve below. Individual enable flags and tuning are retained while this is off.", category: "Vehicle Effects")]
+	[Attribute("0", UIWidgets.CheckBox, "Master switch for vehicle impairment, damage and feedback. All three share the percentage window and strength curve below. Individual enable flags and tuning are retained while this is off.", category: "Vehicle Effects")]
 	protected bool m_bVehicleEffectsEnabled;
 
-	[Attribute("250", UIWidgets.EditBox, "Server evaluation interval in milliseconds, shared by every vehicle effect. This paces boundary sampling only; impairment force is still applied every frame so it stays smooth at any interval.", "100 5000 50", category: "Vehicle Effects")]
+	[Attribute("250", UIWidgets.EditBox, "Server interval in milliseconds for vehicle discovery, damage and feedback. Impairment samples the boundary and resists motion each physics step.", "100 5000 50", category: "Vehicle Effects")]
 	protected int m_iVehicleEffectsTickIntervalMs;
 
 	[Attribute("0", UIWidgets.EditBox, "Outer Bounds percentage at which every vehicle effect begins. Raise this to leave a grace band past the boundary where nothing happens.", "0 99.9 0.1", category: "Vehicle Effects")]

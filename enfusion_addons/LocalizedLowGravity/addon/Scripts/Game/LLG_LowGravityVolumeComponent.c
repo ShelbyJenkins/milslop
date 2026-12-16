@@ -23,8 +23,6 @@ class LLG_LowGravityVolumeComponent : ScriptComponent
 	protected vector m_vWindVelocity;
 	[Attribute("0.15", UIWidgets.EditBox, "Horizontal drag toward authored wind, 1/s. Zero disables coupling including drag.", category: "04 Wind")]
 	protected float m_fWindCoupling;
-	[Attribute("0.02", UIWidgets.EditBox, "Fallback force-update interval, seconds (0.01..0.1). Registered bodies with LLG_GravityBodyComponent instead use their native physics step. Does not discover objects.", category: "05 Performance")]
-	protected float m_fUpdateInterval;
 	[Attribute("0.1", UIWidgets.EditBox, "Native trigger discovery interval, seconds (0.02..1). Independent of force updates; fast complete crossings can be missed.", category: "05 Performance")]
 	protected float m_fDiscoveryInterval;
 	[Attribute("128", UIWidgets.EditBox, "Maximum registered rigid bodies.", category: "05 Performance")]
@@ -48,7 +46,6 @@ class LLG_LowGravityVolumeComponent : ScriptComponent
 	protected int m_iForceUpdates;
 	protected int m_iAppliedBodySteps;
 	protected ref Shape m_DebugSphere;
-	protected float m_fAccumulator;
 
 #ifdef WORKBENCH
 	override int _WB_GetAfterWorldUpdateSpecs(IEntity owner, IEntitySource src)
@@ -216,7 +213,6 @@ class LLG_LowGravityVolumeComponent : ScriptComponent
 		m_Targets.Clear();
 		m_Overlaps.Clear();
 		m_DesiredBodies.Clear();
-		m_fAccumulator = 0;
 	}
 
 	protected void UpdateDiscovery(IEntity owner)
@@ -314,8 +310,7 @@ class LLG_LowGravityVolumeComponent : ScriptComponent
 		if (!m_Targets.Contains(target) && m_Targets.Count() < Math.Max(1, m_iMaximumTargets))
 		{
 			m_Targets.Insert(target);
-			// A physics-step handler receives no simulation callbacks while its
-			// body sleeps. Wake new occupants without waiting for the fallback.
+			// Sleeping bodies receive no simulation callbacks.
 			if (LLG_PhysicsAuthority.CanSimulate(target) && target.GetPhysics())
 				target.GetPhysics().SetActive(ActiveState.ACTIVE);
 			LogMembership("ENTER body", target);
@@ -377,25 +372,22 @@ class LLG_LowGravityVolumeComponent : ScriptComponent
 			RegisterTarget(desiredBody);
 	}
 
-	// Shared force path. The optional body handler supplies the native physics
-	// timeslice and pose; unmodified props retain the generic registered loop.
-	void ApplyBodyCorrection(IEntity body, float dt, bool nativePose = false)
+	void ApplyBodyCorrection(IEntity body, float dt)
 	{
 		if (dt <= 0 || !LLG_PhysicsAuthority.CanSimulate(body))
 			return;
 		Physics physics = body.GetPhysics();
 		if (!physics || !physics.IsDynamic() || physics.GetMass() <= 0)
 			return;
-		vector center = body.CoordToParent(physics.GetCenterOfMass());
-		if (nativePose)
-			center = LLG_GravityBodyComponent.GetPhysicalCenter(physics);
+		vector center = LLG_GravityBodyComponent.GetPhysicalCenter(physics);
 		// A lift zone's hover already sets this body's gravity.
 		if (FindVolume(body, center) != this || LLG_LowGravityZoneComponent.Lifts(body, center))
 			return;
 		physics.SetActive(ActiveState.ACTIVE);
 		physics.ApplyImpulse(GetBodyCorrection(center) * physics.GetMass() * dt);
 		// Approach the wind without overshooting it in one update.
-		vector windChange = (m_vWindVelocity - physics.GetVelocity()) * Math.Min(Math.Max(0, m_fWindCoupling) * GetBlend(center) * dt, 1);
+		float blend = GetBlend(center);
+		vector windChange = (m_vWindVelocity - physics.GetVelocity()) * Math.Min(Math.Max(0, m_fWindCoupling) * blend * dt, 1);
 		windChange[1] = 0;
 		physics.ApplyImpulse(windChange * physics.GetMass());
 		m_iAppliedBodySteps++;
@@ -406,13 +398,21 @@ class LLG_LowGravityVolumeComponent : ScriptComponent
 		if (SCR_Global.IsEditMode() || m_bShuttingDown)
 			return;
 		UpdateDiscovery(owner);
-		if (!m_bEnabled || !m_bDiscoveryRunning)
+	}
+
+	static void StepVolumes(BaseWorld world, float dt)
+	{
+		foreach (LLG_LowGravityVolumeComponent field : s_Volumes)
+		{
+			if (field && field.GetOwner() && field.GetOwner().GetWorld() == world)
+				field.StepBodies(dt);
+		}
+	}
+
+	protected void StepBodies(float dt)
+	{
+		if (!m_bEnabled || !m_bDiscoveryRunning || dt <= 0)
 			return;
-		m_fAccumulator += timeSlice;
-		if (m_fAccumulator < Math.Clamp(m_fUpdateInterval, 0.01, 0.1))
-			return;
-		float dt = Math.Min(m_fAccumulator, 0.1);
-		m_fAccumulator = 0;
 		m_iForceUpdates++;
 		for (int index = m_Targets.Count() - 1; index >= 0; index--)
 		{

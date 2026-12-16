@@ -51,8 +51,9 @@ Startup is idle unless requested by a pad or takeoff component.
 Ordinary ground startup runs on the physics-owning peer after seating. The adapter starts the Cessna
 battery/engine, sets PropFlightCore throttle, and seeds the engine RPM array
 to the model's target for that throttle. The default air start is 75% throttle,
-2,225 RPM and 50 m/s. Incoming physics owners read the current replicated
-throttle and engine RPM signals before publishing their own controls.
+2,300 RPM and 112 mph. Incoming client pilots read throttle and engine RPM
+signals before publishing controls. The server keeps the throttle and RPM
+it tracked during remote flight.
 See [aircraft automation](https://github.com/ShelbyJenkins/milslop/blob/a411f6e516c8d91df876911c34ff46839e10b490/enfusion_addons/MotorPool/docs/systems/aircraft-automation/README.md)
 for shared guidance, adapter integration and Workbench tuning.
 

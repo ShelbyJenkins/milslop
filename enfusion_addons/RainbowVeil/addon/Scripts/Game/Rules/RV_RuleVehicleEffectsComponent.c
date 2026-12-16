@@ -1,13 +1,3 @@
-// Server-authoritative vehicle impairment, damage and feedback across one
-// boundary-percentage window. The three effects share one tick, one strength
-// curve and one per-vehicle state, so they never disagree about how deep a
-// vehicle is. Impairment is a deceleration with no mass term (mass cancels out
-// of impulse / mass), so one authored value covers every vehicle type, and it
-// keeps separate horizontal and vertical budgets so a fast aircraft cannot
-// spend the whole budget on airspeed and keep its climb rate. Every
-// Vehicle*Simulation power setter is locked to one vehicle category, so this
-// impulse is the only lever that spans all of them.
-
 class RV_RuleVehicleEffectsState
 {
 	IEntity m_Vehicle;
@@ -37,11 +27,9 @@ class RV_RuleVehicleEffectsState
 
 	float LastAppliedDeceleration;
 
-	// Low-pass filtered climb rate. Opposing instantaneous upward motion is a
-	// ratchet: descent is never opposed, so waves and suspension travel lose
-	// every upward half-cycle and the vehicle sinks. A sustained climb survives
-	// the filter; several-Hz motion does not.
+	// Filter out short upward swings from waves and suspension travel.
 	float ClimbFiltered;
+	IEntity Driver;
 
 	// Horizontal unit vector away from the play area, valid while HasOutward.
 	vector Outward = vector.Zero;
@@ -52,6 +40,14 @@ class RV_RuleVehicleEffectsState
 	{
 		m_Vehicle = vehicle;
 		VehicleID = vehicle.GetID();
+	}
+
+	void ResetImpairment()
+	{
+		ClimbFiltered = 0;
+		DirectionScale = 1;
+		LastAppliedDeceleration = 0;
+		HasOutward = false;
 	}
 
 	bool HasDamageContract()
@@ -93,19 +89,13 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 	protected static const int RV_VEHICLE_EFFECTS_FEEDBACK_STAGES = 10;
 	protected static const float RV_VEHICLE_EFFECTS_MINIMUM_SPEED = 0.05;
 	protected static const int RV_VEHICLE_EFFECTS_MIN_TICK_MS = 100;
-	// A longer frame is a hitch, not simulation. Without the clamp a stall makes
-	// speed / timeSlice tiny and one step deletes the vehicle's whole velocity.
-	protected static const float RV_VEHICLE_EFFECTS_MAX_TIME_SLICE = 0.05;
 	protected static const float RV_VEHICLE_EFFECTS_CLIMB_FILTER_SECONDS = 1.5;
 	protected static const float RV_VEHICLE_EFFECTS_MIN_EXPONENT = 0.01;
-	// The outward normal costs four signed-distance evaluations per vehicle, so
-	// it has its own cadence: the authored tick may be five seconds, which at
-	// 30 m/s would leave the normal 150 m stale.
-	protected static const int RV_VEHICLE_EFFECTS_DIRECTION_INTERVAL_MS = 250;
 	protected static const float RV_VEHICLE_EFFECTS_DIRECTION_SLEW_PER_SECOND = 2;
 
 	protected ref RV_VehicleEffectsSettings m_Settings;
-	protected bool m_bDirectionTracking;
+	protected ref array<IEntity> m_aCandidates = {};
+	protected ref RV_BoundaryPositionSample m_Sample = new RV_BoundaryPositionSample();
 	protected ref Resource m_FeedbackResource;
 	protected bool m_bFeedbackResourceFailureLogged;
 	// With a path zone's moving wall a vehicle can be in two zones: the first to
@@ -115,7 +105,7 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 	protected ref map<IEntity, ref RV_RuleVehicleEffectsState> m_mVehicleStates =
 		new map<IEntity, ref RV_RuleVehicleEffectsState>();
 
-	override protected bool ShouldRunOnThisMachine() { return Replication.IsServer(); }
+	override protected bool ShouldRunOnThisMachine() { return true; }
 
 	override protected string GetRuleLogTag() { return "RV_VEHICLE_EFFECTS"; }
 
@@ -126,8 +116,8 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 		// outcome: nothing to run, and no reason to hold a membership slot.
 		if (!m_Settings || !configuration.GetRulesEnabled() || !m_Settings.m_bVehicleEffectsEnabled)
 			return false;
-		if (!m_Settings.m_bVehicleImpairmentEnabled && !m_Settings.m_bVehicleDamageEnabled
-			&& !m_Settings.m_bVehicleFeedbackEnabled)
+		if (!m_Settings.m_bVehicleImpairmentEnabled && (!Replication.IsServer()
+			|| (!m_Settings.m_bVehicleDamageEnabled && !m_Settings.m_bVehicleFeedbackEnabled)))
 			return false;
 
 		return ValidateConfiguration();
@@ -187,29 +177,27 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 	override protected bool StartRule(out string retryReason)
 	{
 		int interval = Math.Max(m_Settings.m_iVehicleEffectsTickIntervalMs, RV_VEHICLE_EFFECTS_MIN_TICK_MS);
-		if (!ResolveMembership(retryReason))
-			return false;
-
-		if (!RegisterMembershipConsumer(RV_ERuleMembershipLane.SERVER_VEHICLE, interval))
+		if (Replication.IsServer())
 		{
-			retryReason = "membership_registration_refused";
-			return false;
+			if (!ResolveMembership(retryReason))
+				return false;
+			if (!RegisterMembershipConsumer(RV_ERuleMembershipLane.SERVER_VEHICLE, interval))
+			{
+				retryReason = "membership_registration_refused";
+				return false;
+			}
 		}
 
-		StartDirectionTracking();
 		if (m_Settings.m_bVehicleImpairmentEnabled)
-		{
-			SetEventMask(m_Owner, EntityEvent.FRAME);
-			m_Owner.SetFlags(EntityFlags.ACTIVE);
-		}
+			GetGame().OnWorldSimulatePhysicsInvoker().Insert(StepVehicles);
 		LogReady(interval);
 		return true;
 	}
 
 	override protected void StopRule(string reason)
 	{
-		StopDirectionTracking();
-		ClearEventMask(m_Owner, EntityEvent.FRAME);
+		if (GetGame()) GetGame().OnWorldSimulatePhysicsInvoker().Remove(StepVehicles);
+		m_aCandidates.Clear();
 		ClearAllVehicleStates(reason);
 		m_FeedbackResource = null;
 		m_bFeedbackResourceFailureLogged = false;
@@ -228,7 +216,7 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 					m_Settings.m_fVehicleImpairmentDragCoefficient, m_Settings.m_fVehicleImpairmentMaximumDeceleration,
 					m_Settings.m_bVehicleImpairmentResistClimb, m_Settings.m_fVehicleImpairmentMaximumClimbDeceleration,
 					m_Settings.m_fVehicleImpairmentInboundScale, RV_VEHICLE_EFFECTS_CLIMB_FILTER_SECONDS,
-					m_bDirectionTracking, level: LogLevel.DEBUG);
+					m_Settings.m_fVehicleImpairmentInboundScale != 1, level: LogLevel.DEBUG);
 		}
 		if (m_Settings.m_bVehicleDamageEnabled || m_Settings.m_bVehicleFeedbackEnabled)
 		{
@@ -238,73 +226,15 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 		}
 	}
 
-	// Directional strength is the only consumer of the outward normal, so a
-	// zone that does not use it pays nothing.
-	protected void StartDirectionTracking()
+	protected void ResolveDirection(RV_RuleVehicleEffectsState state, RV_ZoneShape shape, vector position)
 	{
-		if (m_bDirectionTracking || !GetGame())
-			return;
-		if (!m_Settings.m_bVehicleImpairmentEnabled || m_Settings.m_fVehicleImpairmentInboundScale == 1)
-			return;
-
-		m_bDirectionTracking = true;
-		GetGame().GetCallqueue().Remove(RefreshDirections);
-		GetGame().GetCallqueue().CallLater(RefreshDirections, RV_VEHICLE_EFFECTS_DIRECTION_INTERVAL_MS, true);
-	}
-
-	protected void StopDirectionTracking()
-	{
-		m_bDirectionTracking = false;
-		if (GetGame())
-			GetGame().GetCallqueue().Remove(RefreshDirections);
-	}
-
-	protected void RefreshDirections()
-	{
-		if (!m_bRunning || !m_Owner || m_mVehicleStates.Count() == 0)
-			return;
-
-		RV_BoundaryQuery query;
-		if (!RV_BoundaryRuntime.AcquireBoundaryQuery(m_Owner, query))
-			return;
-
-		RV_ZoneShape shape = query.GetShape();
-		if (!shape)
-			return;
-
-		foreach (IEntity vehicle, RV_RuleVehicleEffectsState state : m_mVehicleStates)
-		{
-			if (!vehicle || vehicle.IsDeleted())
-				continue;
-
-			vector inward;
-			if (!shape.GetBoundaryInwardNormal(vehicle.GetOrigin(), inward))
-			{
-				// No usable gradient, as on the medial axis outside a concave
-				// vertex. No discount beats a zero vector, whose dot product
-				// would read as tangential.
-				state.HasOutward = false;
-				continue;
-			}
-
-			vector outward = -inward;
-			outward[1] = 0;
-			float length = outward.Length();
-			if (length <= RV_VEHICLE_EFFECTS_MINIMUM_SPEED)
-			{
-				state.HasOutward = false;
-				continue;
-			}
-
-			bool firstResolve = !state.HasOutward;
-			state.Outward = outward * (1 / length);
-			state.HasOutward = true;
-
-			// Once per acquisition, to check the geometry against the direction
-			// the rule believes is out.
-			if (m_bDebugLogging && firstResolve)
-				PrintFormat("RV_VEHICLE_EFFECTS event=outward vehicle=%1 outward=%2", state.VehicleID, state.Outward, level: LogLevel.DEBUG);
-		}
+		vector inward;
+		bool firstResolve = !state.HasOutward;
+		state.HasOutward = shape.GetBoundaryInwardNormal(position, inward);
+		if (!state.HasOutward) return;
+		state.Outward = -inward;
+		if (m_bDebugLogging && firstResolve)
+			PrintFormat("RV_VEHICLE_EFFECTS event=outward vehicle=%1 outward=%2", state.VehicleID, state.Outward, level: LogLevel.DEBUG);
 	}
 
 	override void OnServerVehicleBoundaryPass(RV_VehicleBoundaryPass pass)
@@ -312,6 +242,7 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 		if (!m_bMembershipRegistered || !m_bRunning)
 			return;
 
+		m_aCandidates.Clear();
 		if (!pass || !pass.IsAvailable())
 		{
 			ClearAllVehicleStates("boundary_unavailable");
@@ -359,6 +290,16 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 			return;
 		}
 
+		// A driver can cross the boundary between membership passes. Also keep
+		// unoccupied bodies close enough to coast into the band before the next pass.
+		if (m_Settings.m_bVehicleImpairmentEnabled && vehicle.GetPhysics())
+		{
+			float interval = Math.Max(m_Settings.m_iVehicleEffectsTickIntervalMs, RV_VEHICLE_EFFECTS_MIN_TICK_MS) * 0.001;
+			RplComponent replication = RplComponent.Cast(vehicle.FindComponent(RplComponent));
+			if ((replication && !replication.IsMaster()) || observation.GetSignedDistance() >= -2 - vehicle.GetPhysics().GetVelocity().Length() * interval)
+				m_aCandidates.Insert(vehicle);
+		}
+
 		if (!observation.IsOutside())
 		{
 			ClearVehicleState(vehicle, "zone_reentered");
@@ -377,22 +318,26 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 		UpdateVehicle(vehicle, linear, observation.GetOutsideDistance(), percentage, observation.GetSnapshotSerial());
 	}
 
+	protected RV_RuleVehicleEffectsState TrackVehicle(IEntity vehicle)
+	{
+		RV_RuleVehicleEffectsState state = m_mVehicleStates.Get(vehicle);
+		if (state) return state;
+		RV_RuleVehicleEffectsComponent owner = s_mVehicleOwners.Get(vehicle);
+		if (owner && owner != this)
+			return null;
+		s_mVehicleOwners.Set(vehicle, this);
+		state = new RV_RuleVehicleEffectsState(vehicle);
+		m_mVehicleStates.Set(vehicle, state);
+		return state;
+	}
+
 	protected void UpdateVehicle(IEntity vehicle, float linear, float outsideDistance, float percentage,
 		int snapshotSerial)
 	{
-		RV_RuleVehicleEffectsComponent owner = s_mVehicleOwners.Get(vehicle);
-		if (owner && owner != this)
-			return;
-		s_mVehicleOwners.Set(vehicle, this);
+		RV_RuleVehicleEffectsState state = TrackVehicle(vehicle);
+		if (!state) return;
+		bool created = state.Strength == 0;
 		float strength = ShapeStrength(linear, m_Settings.m_fVehicleEffectsStrengthExponent);
-		RV_RuleVehicleEffectsState state = m_mVehicleStates.Get(vehicle);
-		bool created = !state;
-		if (created)
-		{
-			state = new RV_RuleVehicleEffectsState(vehicle);
-			m_mVehicleStates.Set(vehicle, state);
-		}
-
 		state.Strength = strength;
 
 		float appliedDPS = -1;
@@ -681,38 +626,70 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 		return false;
 	}
 
-	// Sampling follows the membership cadence, but the force is applied every
-	// frame from the cached strength: a 250 ms force step is a visible lurch.
-	// The frame event is only registered while impairment runs.
-	override void EOnFrame(IEntity owner, float timeSlice)
+	protected void StepVehicles(float timeSlice)
 	{
-		if (timeSlice <= 0 || m_mVehicleStates.Count() == 0)
-			return;
-
-		float step = Math.Min(timeSlice, RV_VEHICLE_EFFECTS_MAX_TIME_SLICE);
-
-		bool deleted;
-		foreach (IEntity vehicle, RV_RuleVehicleEffectsState state : m_mVehicleStates)
+		if (!m_bRunning || timeSlice <= 0) return;
+		if (Replication.IsClient())
 		{
-			if (!vehicle || vehicle.IsDeleted())
+			PlayerController controller = GetGame().GetPlayerController();
+			IEntity local;
+			if (controller && controller.GetControlledEntity())
+				local = CompartmentAccessComponent.GetVehicleIn(controller.GetControlledEntity());
+			// The seat can empty several steps before ownership transfers.
+			if (!local && !m_aCandidates.IsEmpty()) local = m_aCandidates[0];
+			RplComponent replication;
+			if (local && !local.IsDeleted()) replication = RplComponent.Cast(local.FindComponent(RplComponent));
+			if (!replication || !replication.IsOwnerProxy()) local = null;
+			if (!m_aCandidates.IsEmpty() && (!local || local != m_aCandidates[0]))
 			{
-				deleted = true;
+				m_aCandidates.Clear();
+				ClearAllVehicleStates("ownership_changed");
+			}
+			if (local && m_aCandidates.IsEmpty()) m_aCandidates.Insert(local);
+		}
+
+		RV_BoundaryQuery query;
+		if (m_aCandidates.IsEmpty() || !RV_BoundaryRuntime.AcquireBoundaryQueryForProvider(m_Owner, m_PlayZone, query)) return;
+		foreach (IEntity vehicle : m_aCandidates)
+		{
+			if (!vehicle || vehicle.IsDeleted()) continue;
+			Physics physics = vehicle.GetPhysics();
+			if (!physics || !physics.IsDynamic() || physics.IsKinematic() || physics.GetSimulationState() != SimulationState.SIMULATION) continue;
+			vector pose[4];
+			physics.GetWorldTransform(pose);
+			if (!query.SamplePositionInto(pose[3], m_Sample)) continue;
+			float linear = ResolveStrength(m_Sample.GetOuterBoundsPercentage(), m_Settings.m_fVehicleEffectsStartPercentage,
+				m_Settings.m_fVehicleEffectsEndPercentage);
+			RV_RuleVehicleEffectsState state;
+			if (linear <= 0)
+			{
+				if (Replication.IsClient()) ClearVehicleState(vehicle, "zone_reentered");
+				else
+				{
+					state = m_mVehicleStates.Get(vehicle);
+					if (state) state.ResetImpairment();
+				}
 				continue;
 			}
 
-			ApplyImpairment(vehicle, state, step);
+			state = TrackVehicle(vehicle);
+			if (!state) continue;
+			BaseVehicleControllerComponent controls = BaseVehicleControllerComponent.Cast(vehicle.FindComponent(BaseVehicleControllerComponent));
+			IEntity driver;
+			if (controls && controls.GetPilotCompartmentSlot()) driver = controls.GetPilotCompartmentSlot().GetOccupant();
+			if (state.Driver != driver)
+			{
+				state.ResetImpairment();
+				state.Driver = driver;
+			}
+			if (m_Settings.m_fVehicleImpairmentInboundScale != 1)
+				ResolveDirection(state, query.GetShape(), pose[3]);
+			ApplyImpairment(physics, state, ShapeStrength(linear, m_Settings.m_fVehicleEffectsStrengthExponent), timeSlice);
 		}
-		if (deleted)
-			PruneDeletedVehicleStates();
 	}
 
-	protected void ApplyImpairment(IEntity vehicle, RV_RuleVehicleEffectsState state, float timeSlice)
+	protected void ApplyImpairment(Physics physics, RV_RuleVehicleEffectsState state, float strength, float timeSlice)
 	{
-		// Physics handles are stack-only, so this is resolved per application.
-		Physics physics = vehicle.GetPhysics();
-		if (!physics || !physics.IsDynamic())
-			return;
-
 		float mass = physics.GetMass();
 		if (mass <= 0)
 			return;
@@ -720,7 +697,6 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 		vector velocity = physics.GetVelocity();
 		vector horizontal = Vector(velocity[0], 0, velocity[2]);
 		float horizontalSpeed = horizontal.Length();
-		float strength = Math.Clamp(state.Strength, 0, 1);
 		float directionScale = AdvanceDirectionScale(state, horizontal, horizontalSpeed, timeSlice);
 		float drag = m_Settings.m_fVehicleImpairmentDragCoefficient * strength * directionScale;
 
@@ -767,8 +743,7 @@ class RV_RuleVehicleEffectsComponent : RV_RuntimeRuleComponent
 
 	// Moves the direction scale toward its target at a bounded rate. The
 	// exterior gradient is discontinuous across the medial axis outside a
-	// concave vertex and the cached normal is up to one refresh stale, so an
-	// unslewed value would step the force.
+	// concave vertex.
 	protected float AdvanceDirectionScale(RV_RuleVehicleEffectsState state, vector horizontal, float horizontalSpeed,
 		float timeSlice)
 	{

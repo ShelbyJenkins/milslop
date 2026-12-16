@@ -103,10 +103,12 @@ Multiple independent points on a boat can hold separate lines to limit swing.
 
 The moving end running the cable supplies **Stiffness**, **Damping** and break
 limits. The three-dimensional cable applies opposite forces to moving mates.
-Fixed endpoints support prediction on the client owning the boat; moving
-endpoint forces currently use server simulation. Fitting damage, cable breaks
-and rope presentation use the shared mooring system. Anchor counts and group
-commands exclude these mooring points.
+The boat owner's client can predict pulls against fixed endpoints. Only
+the server applies pulls against moving endpoints. We accept that the
+captain may see a position correction as the line tightens.
+
+Fitting damage, cable breaks and rope presentation use the shared mooring
+system. Anchor counts and group commands exclude these mooring points.
 
 In Mil Slop, put boat points in the boat prefab so arena snapshots preserve
 native ancestry. Spawn Pair does not depend on scene entity names, including
