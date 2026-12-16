@@ -47,13 +47,14 @@ then travel direction, defaulting forward at rest. In Direct with driving
 assistance set to None, the selected gear takes precedence and neutral prevents
 boost.
 
-The race Catalina's `MS_BoatBoostComponent` checks the previous physics step's
-helm push share. Both runs kept the boat's correction settings enabled and
-used five 3 s presses near 40 mph. At 1× torque, speed peaked at 45.37 mph and
-peer separation at 1.687 m. At 30× torque, speed peaked at 47.87 mph and
-separation at 2.053 m. All 2,077 native driving moves matched at 30×.
-Boost changes reached the server 2–5 moves early. The torque change
-prevents isolating the effect of press timing on acceleration.
+The race Catalina's `MS_BoatBoostComponent` uses the previous physics step's
+helm push share. It keeps boost input immediate because the server boat can
+already be ahead of the driver's position. In two local runs with five 3 s
+presses at 30× torque, that lead reached 1.2–1.5 m before the first press.
+Immediate presses and releases ran 0–3 steps early on the server (49.8 mph
+peak, 1.70 m maximum separation). Waiting for the driver's physics position
+left them 1–4 steps early (49.0 mph, 1.84 m). Neither run showed a lurch
+in the driver's frame-by-frame travel.
 
 Everon owns the Mil Slop cast: the OnePointZeroOne catalog
 `Configs/OPZO_BodyIdentityCatalog.conf`, the warm-up characters and their

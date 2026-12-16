@@ -76,7 +76,6 @@ class MP_VehicleSpawnAreaEntity : MP_VehiclePadEntity
 	protected string m_sPreviewFailure;
 	protected int m_iSearchSequence;
 
-	bool UsesWaterAt(vector position) { return SpawnsOnWater(); }
 	bool OutlineContains(vector position) { return m_Outline && m_Outline.Contains(position.InvMultiply4(m_vPlanFrame)); }
 
 	override bool IsExactPadSource()

@@ -22,6 +22,8 @@ enum MP_EVehicleSpawnMode
 
 class MP_VehiclePadEntity : VDEP_SpawnPadEntity
 {
+	static const float PAD_GROUNDING_TOLERANCE_M = 0.5;
+
 	[Attribute("{450515CA8B7B05BC}Prefabs/Systems/Compositions/EntitySpawnerSlot/EntitySpawnerSlot_Vehicle_Medium.et", UIWidgets.ResourceNamePicker, "Vehicle slot prefab whose box this pad checks for clearance. Choose bounds large enough for the vehicle, including wings or rotors.", "et", category: "MotorPool/Pad")]
 	protected ResourceName m_rSlotPrefab;
 
@@ -40,6 +42,7 @@ class MP_VehiclePadEntity : VDEP_SpawnPadEntity
 	// Startup and surface are chosen by pad class, so a pad shows only its own settings.
 	MP_EVehicleSpawnMode GetSpawnMode() { return MP_EVehicleSpawnMode.GROUND; }
 	bool SpawnsOnWater() { return false; }
+	bool UsesWaterAt(vector position) { return SpawnsOnWater(); }
 	bool CanSpawnOnWater() { return SpawnsOnWater(); }
 	float GetWaterDepth() { return 0; }
 	float GetVehicleLifetimeSeconds() { return m_fVehicleLifetimeSeconds; }
@@ -71,6 +74,33 @@ class MP_VehiclePadEntity : VDEP_SpawnPadEntity
 	protected void GetSlotOffsets(notnull array<vector> offsets)
 	{
 		offsets.Insert(vector.Zero);
+	}
+
+	void BuildGroundTransform(vector position, vector facing, bool water, out vector transform[4])
+	{
+		vector up = vector.Up;
+		if (!water)
+		{
+			// Probe only near the pad. Between raised ramp tracks retain the authored tilt.
+			TraceParam trace = new TraceParam();
+			trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
+			trace.TargetLayers = EPhysicsLayerDefs.Terrain | EPhysicsLayerDefs.Static;
+			trace.Start = position + vector.Up * PAD_GROUNDING_TOLERANCE_M;
+			trace.End = position - vector.Up * PAD_GROUNDING_TOLERANCE_M;
+			up = VectorToParent(vector.Up);
+			if (GetWorld().TraceMove(trace, null) < 1 && trace.TraceNorm[1] > 0.001)
+				up = trace.TraceNorm;
+			if (up[1] <= 0.001)
+				up = vector.Up;
+		}
+
+		// Solve for pitch without changing the horizontal heading on a cross-slope.
+		facing[1] = 0;
+		if (facing.LengthSq() <= 0.000001)
+			facing = vector.Forward;
+		facing[1] = -vector.Dot(facing, up) / up[1];
+		Math3D.DirectionAndUpMatrix(facing, up, transform);
+		transform[3] = position;
 	}
 
 	bool SupportsWater(Resource vehicleResource, ResourceName vehiclePrefab = ResourceName.Empty)
@@ -160,6 +190,8 @@ class MP_VehiclePadEntity : VDEP_SpawnPadEntity
 			foreach (vector offset : offsets)
 			{
 				transform[3] = CoordToParent(offset);
+				if (GetSpawnMode() != MP_EVehicleSpawnMode.AIRBORNE_AIRPLANE && !CaptureSpawnSurface())
+					BuildGroundTransform(transform[3], transform[2], UsesWaterAt(transform[3]), transform);
 				DrawWorkbenchClearanceBox(localCentre.Multiply4(transform), transform, (maxs - mins) * 0.5, Color.ORANGE);
 				Shape.CreateArrow(transform[3], transform[3] + transform[2] * 4, 0.35, Color.GREEN, ShapeFlags.ONCE | ShapeFlags.NOZBUFFER);
 			}

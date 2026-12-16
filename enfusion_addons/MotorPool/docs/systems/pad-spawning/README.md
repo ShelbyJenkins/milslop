@@ -23,9 +23,10 @@ Keys are unique across groups, so a prefab with pads can stand in a world once.
 A request names one pad and the team the vehicle is for, or takes the
 spawner's faction key as its team. VoroDeploy admits it, checks the pad's
 access, arena containment, no-spawn areas, ground, water and slope, and then
-calls MotorPool. MotorPool traces the clearance box, creates the vehicle at the pad's
-transform, seats its occupants and starts its engine. A pad never moves its
-vehicle to another spot.
+calls MotorPool to check clearance, spawn the vehicle and seat its occupants.
+Fixed ground pads keep their heading and align the vehicle and clearance box
+to the surface under the pad centre. If the centre spans a gap between ramp
+tracks, set pitch and roll on the pad.
 
 Enable **MotorPool / Pad / Spawn In Third Person** on a pad or area to switch
 its seated players to third person once boarding completes, including respawns.
