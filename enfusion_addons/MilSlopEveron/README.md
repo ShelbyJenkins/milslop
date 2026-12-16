@@ -345,7 +345,7 @@ SkauPoint.layer
 ### Server settings
 
 Edit **MilSlop** in `MS_Everon.ent` for **Maximum Players** (30),
-**Warmup Seconds** (90) and **Matches Between Reloads** (10).
+**Warmup Seconds** (60) and **Matches Between Reloads** (10).
 Each matchup owns **Activation**, **Minimum Players**, **Weight** and
 **Bot Share Percent**.
 

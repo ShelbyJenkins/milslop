@@ -9,7 +9,7 @@ MS_ScenarioWorldRootEntity MilSlop {
  coords 0 0 0
  m_sWorldId "everon"
  m_iMaximumPlayers 30
- m_iWarmupSeconds 90
+ m_iWarmupSeconds 60
  m_aServerJoinImages {
   "{0CB3A614092E324D}UI/Textures/LoadingScreens/MS_Airfield_UI.edds"
   "{829480DCD561735E}UI/Textures/LoadingScreens/MS_UnexplainedMysteries_UI.edds"

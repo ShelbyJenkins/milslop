@@ -7,7 +7,7 @@ class MS_PlaySettingsDialog : WorkbenchDialog_OKCancel
 	[Attribute("0", UIWidgets.CheckBox, "Use the test duration for every Play Matchup launch.")]
 	bool m_bOverrideWarmupSeconds;
 
-	[Attribute("90", UIWidgets.Slider, "Warm-up countdown in seconds. Zero skips the countdown.", "0 300 1")]
+	[Attribute("60", UIWidgets.Slider, "Warm-up countdown in seconds. Zero skips the countdown.", "0 300 1")]
 	int m_iWarmupSeconds;
 
 	[Attribute("1", UIWidgets.CheckBox, "Open Game Master for Base World Only, Preview Arena and Preview Matchup.")]
@@ -41,7 +41,7 @@ class MS_PlaySettingsPlugin : WorldEditorPlugin
 {
 	[Attribute("0")] bool m_bIncludeWarmup;
 	[Attribute("0")] bool m_bOverrideWarmupSeconds;
-	[Attribute("90")] int m_iWarmupSeconds = 90;
+	[Attribute("60")] int m_iWarmupSeconds = 60;
 	[Attribute("1")] bool m_bStartInGameMaster = true;
 	[Attribute("0")] bool m_bOverrideMaximumPlayers;
 	[Attribute("30")] int m_iMaximumPlayers = 30;

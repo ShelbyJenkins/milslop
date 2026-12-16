@@ -55,7 +55,7 @@ class MS_WorldRootEntity : GenericEntity
 	[Attribute("30", UIWidgets.EditBox, "Default server capacity across all teams. A hosted server uses its configured player limit.", "1 128 1", category: "Mil Slop/World")]
 	protected int m_iMaximumPlayers;
 
-	[Attribute("33", UIWidgets.EditBox, "Warm-up countdown in seconds for every matchup. Zero skips the countdown.", "0 300 1", category: "Mil Slop/Warm-up")]
+	[Attribute("60", UIWidgets.EditBox, "Warm-up countdown in seconds for every matchup. Zero skips the countdown.", "0 300 1", category: "Mil Slop/Warm-up")]
 	protected int m_iWarmupSeconds;
 	int GetWarmupSeconds() { return m_iWarmupSeconds; }
 
