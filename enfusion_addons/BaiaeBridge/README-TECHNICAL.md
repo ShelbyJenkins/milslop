@@ -141,8 +141,8 @@ Startup seating clears terrain, rocks and solid support boxes before fastening.
 A bridge end's support box is off until its bolts let go or find nothing to
 fasten to, so seating leaves it out.
 
-We accept occasional position corrections when a vehicle's wheels straddle
-two independently moving docks at a seam.
+We accept occasional position corrections when a vehicle has wheels on
+two independently moving docks.
 
 Support boxes give dynamic hulls terrain and hull contact. Fitting hit bodies
 merge into their dynamic parent; keep fitting entities unscaled. A mesh child

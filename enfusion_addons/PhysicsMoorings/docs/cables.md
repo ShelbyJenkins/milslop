@@ -103,10 +103,9 @@ Multiple independent points on a boat can hold separate lines to limit swing.
 
 The moving end running the cable supplies **Stiffness**, **Damping** and break
 limits. The three-dimensional cable applies opposite forces to moving mates.
-The boat owner's client can predict pulls against fixed endpoints. The
-server alone applies pulls against moving endpoints. We accept position
-corrections when a line goes taut at different times on the server and
-the captain's client.
+The boat owner's client can predict pulls against fixed endpoints. Only
+the server applies pulls against moving endpoints. We accept that the
+captain may see a position correction as the line tightens.
 
 Fitting damage, cable breaks and rope presentation use the shared mooring
 system. Anchor counts and group commands exclude these mooring points.
