@@ -88,10 +88,19 @@ Edit suspension on each axle in `LBR_S105Sirocco.et`. The boost prefab adds
 rear-wheel push, nose-up pitch and a drivetrain slip limit. Game Master lists
 a randomized prefab for each version.
 
-With boost starts synchronized, the physics pose and clutch timing changes
-improved velocity agreement from 4 of 153 steps to 169 of 169. At 22–54 mph
-ordinary boost requests reached the server 2–4 driving moves early. A timing
-marker in the brake input conflicted with normal controls.
+With synchronized boost starts, the physics pose and clutch timing fixes
+improved velocity agreement from 4 of 153 steps to 169 of 169. In ordinary
+driving the server received boost inputs 2–4 moves early. The Sirocco
+boosts immediately for the driver. The server uses the driver's physics
+position to time each input against buffered movement, with a 100 ms
+deadline. Encoding timing in the brake input interfered with braking.
+
+At 60 Hz on a Windows client and Linux server, corrections in the first
+0.5 s fell from 2 / 2 to 0 / 0 / 1. Over 6.1 s from 36 mph the counts were
+6 / 4 before, 4 / 0 / 4 after and 2 / 2 / 2 without boost. Boosted 36–60 mph
+took 1.53–1.58 s after the fix. A 1.18 mph loss recovered in four steps.
+A separate 1.79 m forward correction remains unexplained. The normal RPM
+limit returns on release and speed can drop 5 mph even without corrections.
 
 ## M151A2 Kart
 
