@@ -19,6 +19,8 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 
 	//! The settled plane may move this fast against the deck where it is tied down, in m/s.
 	static const float TIE_DOWN_SPEED = 0.3;
+	// Suspension speed crosses zero even at peak compression. Let the landing gear settle.
+	static const float TIE_DOWN_SETTLE_SECONDS = 2;
 
 	[Attribute("", UIWidgets.EditBox, "Runway or deck marker entity name. Its +Z is the takeoff heading. Empty uses the physical surface under the wheels.")]
 	protected string m_sRunwayEntity;
@@ -28,6 +30,7 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 	protected IEntity m_Surface;
 	protected bool m_bSurfaceFound;
 	protected Physics6DOFJoint m_TieDown;
+	protected float m_fSettledTime;
 	protected float m_fSpawnTime;
 	protected float m_fNextEngineStart;
 	protected bool m_bEnginePending;
@@ -111,7 +114,7 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 		}
 		if (elapsed < m_fStartTime)
 		{
-			if (!m_TieDown)
+			if (!m_TieDown && m_fSettledTime >= TIE_DOWN_SETTLE_SECONDS)
 				TieDown();
 			return;
 		}
@@ -136,7 +139,16 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 		m_Controls.m_bGroundControls = true;
 		m_Controls.m_bBrake = true;
 		m_bEngaged = true;
+		SetEventMask(m_Plane, EntityEvent.POSTSIMULATE);
 		return true;
+	}
+
+	override void EOnPostSimulate(IEntity owner, float timeSlice)
+	{
+		if (!WheelsOnSurface() || MP_VehiclePlatform.RelativeVelocity(m_Plane, m_Surface).Length() > TIE_DOWN_SPEED)
+			m_fSettledTime = 0;
+		else
+			m_fSettledTime += timeSlice;
 	}
 
 	protected IEntity FindSurface()
@@ -181,10 +193,8 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 
 	protected void TieDown()
 	{
-		if (!WheelsOnSurface()) return;
 		IEntity surface = m_Surface.GetRootParent();
 		Physics surfacePhysics = surface.GetPhysics();
-		if (MP_VehiclePlatform.RelativeVelocity(m_Plane, surface).Length() > TIE_DOWN_SPEED) return;
 		vector planeTransform[4];
 		vector planeFrame[4];
 		m_Plane.GetPhysics().GetDirectWorldTransform(planeTransform);
@@ -200,12 +210,14 @@ class MP_AircraftTakeoffComponent : ScriptComponent
 		else
 			m_TieDown = PhysicsJoint.Create6DOF(m_Plane, null, planeFrame, planeTransform, false);
 		if (!m_TieDown) return;
+		ClearEventMask(m_Plane, EntityEvent.POSTSIMULATE);
 		m_TieDown.SetLinearLimits(vector.Zero, vector.Zero);
 		m_TieDown.SetAngularLimits(vector.Zero, vector.Zero);
 	}
 
 	protected void ReleaseTieDown()
 	{
+		if (m_Plane) ClearEventMask(m_Plane, EntityEvent.POSTSIMULATE);
 		if (m_TieDown)
 			m_TieDown.Destroy();
 		m_TieDown = null;
