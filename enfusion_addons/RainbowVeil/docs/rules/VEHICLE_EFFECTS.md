@@ -3,16 +3,14 @@
 [Rules module](README.md)
 
 - **Class:** `RV_RuleVehicleEffectsComponent`
-- **Authority:** server
+- **Authority:** server, with impairment also predicted by the driver
 - **Configuration default:** master disabled; `250 ms` evaluation, `0%..100%`
   exterior window, strength exponent `0.5`; impairment on with drag coefficient
   `4`, maximum deceleration `8 m/s^2`, climb resistance on with a `2.5 m/s^2`
   ceiling and inbound scale `0.5`; damage off with a `0.05` health fraction per
   second; feedback on
 
-One rule owns every vehicle effect. A vehicle is sampled **once** per
-evaluation, one strength is computed from its position, and three independent
-effects consume that single value:
+One rule maps a vehicle's position to the strength of all three effects.
 
 | Effect | What it does | Destroys the vehicle? |
 | --- | --- | --- |
@@ -20,22 +18,8 @@ effects consume that single value:
 | **Damage** | TRUE damage-over-time on the default hit zone | Yes |
 | **Feedback** | A replicated blue/teal corona and a positional static bed | No |
 
-Each has its own enable flag under one master flag, so a zone can run any
-combination. They cannot disagree about where a vehicle is or how deep it has
-gone, because there is only one answer.
-
-## Why one system
-
-The three effects were previously two rules with a third nested inside one of
-them. That meant two membership registrations, two boundary samples per vehicle
-per tick, two percentage windows that could silently drift apart, and a visual
-cue that could not exist without health loss. Merging removes all four
-problems and makes "the same tick rate and bounds" a structural property rather
-than an authoring convention.
-
-The merge also frees feedback from damage. The corona is now driven by the
-shared strength, so a zone that only impairs still shows the veil working on
-the vehicle — the cue is about the boundary, not about health.
+Each has its own enable flag under one master flag. The corona can show
+the strength of the veil even when damage is disabled.
 
 ## Shared percentage window and its shape
 
@@ -123,11 +107,8 @@ after which every deeper position produces the same force and the percentage
 window stops reading as a ramp.
 
 The `speed / dt` clamps mean the rule can never remove more speed than an axis
-has in the current frame, so it cannot push a vehicle backwards through zero or
-downwards through zero climb. The frame time itself is clamped to `50 ms`:
-without that, a server hitch makes `speed / dt` tiny and one step deletes the
-vehicle's entire velocity, so server load would silently change how hard the
-effect bites.
+has in the current physics step, so it cannot push a vehicle backwards through
+zero or downwards through zero climb.
 
 ### Vertical motion
 
@@ -185,13 +166,9 @@ at zero, because a negative scale would flip the impulse into **thrust** and
 accelerate a fleeing vehicle. The scale applies to both axes, so an aircraft
 returning over the wall is not punished on the climb it needs to get home.
 
-The outward normal is `-GetBoundaryInwardNormal`, which central-differences the
-signed-distance field. That costs four extra signed-distance evaluations per
-vehicle, so it is refreshed on its **own fixed 250 ms cadence**, independent of
-the authored evaluation interval — that interval is authorable up to five
-seconds, at which point a cached normal would be 150 m stale at road speed. The
-per-frame work is then just a dot product. A zone with the inbound scale at `1`,
-or with impairment disabled, never acquires the query at all.
+Each physics step samples the outward normal at the same position as the
+strength. An inbound scale of `1` skips the four extra distance evaluations
+for the normal.
 
 Two edge cases are handled explicitly. The gradient is discontinuous across the
 medial axis outside a **concave** vertex, where two edges compete for nearest,
@@ -472,25 +449,14 @@ secondary fire damage, and destruction behavior beyond this rule's authored
 
 ## Evaluation and application are separate
 
-The evaluation interval paces boundary sampling only, and is clamped to at least
-`100 ms`. Impairment force is applied **every frame** from the cached strength,
-because a 250 ms force step is a visible lurch while the same deceleration
-spread across frames reads as an engine losing power. Strength is a function of
-position and changes slowly, so re-using it between samples is accurate.
-
-That argument holds for strength but **not** for direction, which is why the
-outward normal has its own cadence above rather than riding the authored
-interval.
-
-The component takes `EntityEvent.FRAME` on the runtime host and sets
-`EntityFlags.ACTIVE`. `EOnFrame` exits immediately when impairment is disabled,
-so a damage-only or feedback-only zone pays a null check per frame. Otherwise
-per-frame work is one physics read, one dot product and at most one impulse per
-tracked vehicle; vehicles below the start percentage are not tracked at all.
+The server membership pass selects vehicles and updates damage and feedback
+at the authored interval, at least `100 ms`. Impairment uses the current
+physics pose and velocity each physics step. The driver predicts only the
+vehicle the client owns. Remote copies receive no local drag impulse.
 
 ## Discovery and cleanup
 
-The affected entity is any world-discovered root carrying a
+The server tracks any world-discovered root carrying a
 `BaseVehicleControllerComponent`, supplied by the shared membership vehicle
 lane. Membership is **required**: with no `RV_ZoneMembershipComponent` the rule
 defers startup and retries rather than running its own census. The shared
@@ -509,7 +475,7 @@ query becomes unavailable. A destroyed vehicle stays tracked, but its feedback
 anchor is deleted on the next evaluation and never respawns. Cleanup destroys
 the feedback anchor and restores the TRUE-DPS baseline; impairment owns no
 persistent native state, so its force
-simply stops on the next frame. A zone swap restores baselines, destroys old
+simply stops on the next physics step. A zone swap restores baselines, destroys old
 anchors, clears the rule-owned feedback-resource cache, then applies the new
 host.
 
@@ -525,7 +491,7 @@ sub-groups. Everything in the shared group applies to all three effects.
 | Property | Default | Group | Notes |
 | --- | --- | --- | --- |
 | Enabled | off | Vehicle Effects | Master switch for all three effects |
-| Evaluation interval | `250 ms` | Vehicle Effects | Boundary sampling only, clamped to `100 ms` |
+| Evaluation interval | `250 ms` | Vehicle Effects | Server membership, damage and feedback, clamped to `100 ms` |
 | Start / End percentage | `0` / `100` | Vehicle Effects | Exterior Outer Bounds window |
 | Strength exponent | `0.5` | Vehicle Effects | Below 1 arrives earlier; 1 is linear |
 | Enabled | on | Impairment | Non-damaging motion resistance |

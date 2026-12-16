@@ -9,12 +9,18 @@ class RV_WallLiftPoint
 
 class RV_WallLift
 {
+	static float Draw(RandomGenerator random, float low, float high)
+	{
+		if (random) return random.RandFloatXY(low, high);
+		return Math.RandomFloatInclusive(low, high);
+	}
+
 	// Signed offsets deflect even zero axes; preserve the force's magnitude.
-	static vector RandomizeDirection(vector force)
+	static vector RandomizeDirection(vector force, RandomGenerator random = null)
 	{
 		float magnitude = force.Length();
 		if (magnitude == 0) return force;
-		vector offset = Vector(Math.RandomFloatInclusive(-0.1, 0.1), Math.RandomFloatInclusive(-0.1, 0.1), Math.RandomFloatInclusive(-0.1, 0.1));
+		vector offset = Vector(Draw(random, -0.1, 0.1), Draw(random, -0.1, 0.1), Draw(random, -0.1, 0.1));
 		return (force + offset * magnitude).Normalized() * magnitude;
 	}
 

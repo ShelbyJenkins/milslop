@@ -30,6 +30,7 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 	protected float m_fTravelDistance;
 	protected ref RV_StraightWallSchedule m_TravelSchedule;
 	protected float m_fLastTravelElapsed;
+	protected float m_fProxyElapsed;
 	protected bool m_bTravelComplete;
 	protected bool m_bFrameMotion;
 	protected int m_iVisualFramesUntilUpdate;
@@ -365,6 +366,7 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 		m_bRunning = true;
 		m_fLastPhase = 0;
 		m_fTravelDistance = 0;
+		m_fProxyElapsed = 0;
 		if (m_bIsProxy)
 			m_fTravelDistance = m_fReplicatedTravelDistance;
 		m_fLastTravelElapsed = Math.Max(0, GetServerTimestamp().DiffSeconds(m_StartTimestamp) - descriptor.m_Motion.m_fStartDelaySeconds);
@@ -494,7 +496,16 @@ class RV_VeilMotionComponent : SCR_BaseGameModeComponent
 		if (!m_bRunning || !m_PlayZone || !m_Descriptor || !m_TravelSchedule)
 			return;
 
-		AdvanceStraightWall(GetServerTimestamp().DiffSeconds(m_StartTimestamp));
+		float elapsed = GetServerTimestamp().DiffSeconds(m_StartTimestamp);
+		if (m_bFrameMotion && m_bIsProxy)
+		{
+			// A server timestamp can repeat across several frames. Advance
+			// between samples, keeping the lead within one physics step.
+			m_fProxyElapsed = Math.Clamp(m_fProxyElapsed + m_Owner.GetWorld().GetTimeSlice(),
+				elapsed, elapsed + PhysicsWorld.GetTimeSlice(m_Owner));
+			elapsed = m_fProxyElapsed;
+		}
+		AdvanceStraightWall(elapsed);
 		float phase = m_fTravelDistance / m_TravelSchedule.m_fLength;
 		if (m_fLastPhase >= 0 && phase == m_fLastPhase)
 			return;
