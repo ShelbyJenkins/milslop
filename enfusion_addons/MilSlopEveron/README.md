@@ -47,6 +47,13 @@ then travel direction, defaulting forward at rest. In Direct with driving
 assistance set to None, the selected gear takes precedence and neutral prevents
 boost.
 
+On the race Catalina, `MS_BoatBoostComponent` checks the previous physics
+step's helm push share. Before reserve lift gain replication, five 3 s presses
+near 40 mph produced 45.37 mph at 1× torque and 47.87 mph at 30×. Peak
+separation reached 2.05 m and 1.69 m respectively. At 30× all 2,077 native
+driving moves matched. Boost changes reached the server 2–5 moves early.
+The torque change prevents isolating the effect of timing on acceleration.
+
 Everon owns the Mil Slop cast: the OnePointZeroOne catalog
 `Configs/OPZO_BodyIdentityCatalog.conf`, the warm-up characters and their
 identity garments, and the equipped racing characters in
@@ -695,10 +702,12 @@ and vanilla beer and soda bottles on a recreation table, three beach blankets,
 and a beach ball. Move or ground-snap the named children in Workbench; chairs
 carry their guests, the red blanket carries the lying guest, and the table
 carries its radio and drinks. Selecting the root moves the whole party.
-At runtime the furniture, radio, bottles and firepit separate into dynamic
-bodies with native destruction and physics replication, so vehicle impacts can
-scatter and break them. The towels stay fixed. **RigidBody** and **Destruction**
-hold the physical settings.
+The furniture, radio, bottles and firepit detach on startup. The server
+simulates them with native destruction and physics replication so impacts
+can scatter and break them. Clients keep character collision and let locally
+driven vehicles through. The client copies cannot yield to a car and would
+stop it while the server scatters the props. The towels stay fixed.
+**RigidBody** and **Destruction** hold the physical settings.
 
 ## Floating decorative duck
 

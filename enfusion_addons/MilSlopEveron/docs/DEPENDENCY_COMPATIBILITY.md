@@ -118,6 +118,11 @@ material.
 
 The ships in `MS_Everon` are `Prefabs/Vehicles/Boats/HMAS_Adelaide/MS_HMASAdelaide.et`
 or a match variant of it, such as `MS_HMASAdelaide_Cargo.et` with its deck cargo.
+`MS_AdelaideLoadoutComponent` gives the arena time to adopt the ship before
+detaching nested vehicles and crew for independent motion. Keep this release
+on both peers. In `MS_ShipSpawns` the server and client had detached all 36
+matching members by ten seconds.
+
 `MS_HMASAdelaide.et` inherits `CBM_HMASAdelaide.et` from the repository project CBM: HMAS Adelaide,
 GUID `ADE1A1DE00000002`, one of the
 [Catalina Boat Mixer](../../CatalinaBoatMixer/README-TECHNICAL.md) projects.

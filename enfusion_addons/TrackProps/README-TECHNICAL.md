@@ -32,6 +32,16 @@ Arma Reforger and [Surface Text](../SurfaceText/README.md).
   `Materials/Tires/MS_TireRubber.physmat`. Keep the surface reference in
   `MS_TireRubber.emat` so the engine loads the physics material.
 
+In four loose-stack impacts the driver's speed fell below 2 mph while the
+server still measured over 5 mph. Keep vehicle support on released tires.
+A tire lying flat supported a car for 1.58 s and an upright one for 3.73 s.
+
+In `TP_TireHill` a driver joined 49 s after impact. The weighted stand and
+four tires matched the server within 9 mm and 0.15° on both clients. The new
+driver and server recorded contact with the same tire 17 ms apart. The parts
+still moved slightly and the ground supported both cars. This leaves support
+on a tire after joining unverified.
+
 ## Game Master
 
 `Configs/Editor/PlaceableEntities/TrackProps.conf` lists the
@@ -40,7 +50,10 @@ override registers the list. Each entry adds a replicated root where the
 product prefab has none. A Game Master move resets the root's transform on
 every machine. Barricades and stacks carry their detached frame pieces and tires.
 The server refits duckboard ramps and sends clients the hidden boxes' positions,
-orientations and sizes.
+orientations and sizes. All six boxes matched after loading and moving the ramp.
+The wooden jump fits its entry locally. Keep the entry outside the parent's
+replication node so it can be removed independently. The roughly 28 mm
+difference in entry geometry had no observed effect on driving.
 
 ## AI navigation
 

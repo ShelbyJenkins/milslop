@@ -710,6 +710,12 @@ before separation. Vehicle crash damage uses the vehicle's own closing speed
 and rearms only after separation.
 The wall deals its configured contact damage at the face.
 
+A correction can send a car back into the wall before it separates. At
+33 mph the largest change in the car's physical position on the driver's
+machine fell from 5.47 m to 0.89 m and the car no longer reset. A deliberate
+12 cm server shift still produced a 2.29 m correction. The car rebounded
+on the next step without crossing the wall or registering a second crash.
+
 The shove targets **Lift Height** at liftoff. Its direction varies
 with **Shove Horizontal Randomness** and **Shove Vertical
 Randomness**, preserving impulse strength. Both sliders run from `0` (keep the

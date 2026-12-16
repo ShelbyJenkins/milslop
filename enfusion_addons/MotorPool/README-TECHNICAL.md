@@ -44,6 +44,27 @@ Everon depends on the [Armed Cessna](../ArmedCessna/README.md) add-on and owns
 the Cessna's adapter, race, CBM deck integration and the worlds that exercise
 MotorPool with it.
 
+### Driver view
+
+MotorPool leaves vehicle rendering to the engine at every frame rate.
+Drawing the car at its physics pose can repeat frames between physics steps.
+Shootin' Seats updates rider mounts on vehicle movement and each frame.
+
+These owner correction counts predate removal of the custom view. Each pair
+covers two 15 s drives in run order on the same Everon road at about 36 mph
+and 90 FPS, without boost or forced displacements.
+
+| Source car | Source alone | Same car with Everon's add-ons | Race variant with add-ons |
+| --- | --- | --- | --- |
+| Vanilla S105 | 2 / 4 | 4 / 2 | Sirocco 3 / 4 |
+| White Workshop Kozan | 1 / 3 | 2 / 2 | Touge 2 / 3 |
+
+Both variants stayed within the ranges of their source cars. The pairs
+differed without showing a clear gameplay regression. Two vanilla S105 runs
+diverged before the first pedal input. The server sometimes held an input
+one step longer on both stock and tuned cars. Compare input timing on both
+peers before attributing a hitch to vehicle tuning.
+
 ## Documentation
 
 - [Project](docs/PROJECT.md) lists the remaining v1 work and what is deferred.

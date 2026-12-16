@@ -36,6 +36,11 @@ For an amphibious car, use `LBR_AmphibiousBoostComponent`. In water its
 **Water Forward Pitch** angles the forward push up or down. Water thrust
 uses the same charge and forward boost curve.
 
+Boost takes its direction from the physics body. The same transform places
+wheel impulses when there is no ground contact. The slip limiter counts down
+clutch settling time in physics steps even after boost release. A 0.37 ms
+difference in that timer was enough to change torque between peers.
+
 ## Jump
 
 Add `LBR_JumpComponent` to a vehicle using the car input context. Left Ctrl
@@ -75,6 +80,11 @@ Edit suspension on each axle in `LBR_S105Sirocco.et`. The boost prefab adds
 rear-wheel push, nose-up pitch and a drivetrain slip limit. Game Master lists
 a randomized prefab for each version.
 
+With boost starts synchronized, using the physics pose and clutch timing
+raised the number of steps with matching velocity from 4 of 153 to 169 of
+169. That comparison excludes press timing. At 22–54 mph ordinary boost
+presses reached the server 2–4 driving moves early.
+
 ## M151A2 Kart
 
 `LBR_M151Kart.et` is the topless M151A2 on S105 wheels. Its low centre of mass
@@ -84,6 +94,10 @@ briefly lifts the front wheels and raises the level-ground speed limit from
 are both halved so the same impacts can eject them. **Paint Color** on
 `LBR_PaintComponent` sets the body and detail colours. Game Master lists it as
 M151A2 Kart.
+
+Keep both unflip actions at 30 Hz during recovery. Using the mapped action
+at 5 Hz ejected the driver after 1.1 s. At 30 Hz with the same force, one
+player righted the kart in 0.5 s and the seated driver drove away.
 
 ## Test worlds
 
