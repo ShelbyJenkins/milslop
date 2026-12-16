@@ -90,6 +90,11 @@ class MP_PadCrewRecord
 	vector m_vSlotMins;
 	vector m_vSlotMaxs;
 
+	bool IsFixedGroundPad()
+	{
+		return !m_bAreaPlacement && !m_bWaterPad && !m_Surface && m_PadEntity.GetSpawnMode() != MP_EVehicleSpawnMode.AIRBORNE_AIRPLANE;
+	}
+
 	void MP_PadCrewRecord(string padKey, VDEP_SpawnPadEntity padEntity)
 	{
 		m_sPadKey = padKey;
@@ -221,8 +226,6 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 	// A blocked slot is looked at again after one pad check, then after twice
 	// as many each time it is still blocked, up to this many.
 	protected static const int BLOCKED_CHECK_MAX_PASSES = 8;
-	// How far an authored pad may sit from its ground before it is called out.
-	protected static const float PAD_GROUNDING_TOLERANCE_M = 0.5;
 	// The slot's floor is the spawn height; a parked vehicle settles a few
 	// centimetres below it and still counts as standing in the slot.
 	protected static const float PAD_SETTLE_TOLERANCE_M = 0.5;
@@ -441,7 +444,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		string duplicate;
 		foreach (MP_PadCrewRecord built : pads)
 		{
-			if (!built.m_Surface && !built.m_bWaterPad && built.m_PadEntity.GetSpawnMode() != MP_EVehicleSpawnMode.AIRBORNE_AIRPLANE)
+			if (built.IsFixedGroundPad())
 				ReportPadGrounding(built.m_Binding, world);
 			bindings.Insert(built.m_Binding);
 			if (FindRecord(built.m_sPadKey))
@@ -732,7 +735,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 	{
 		float surfaceY = GetPadGroundY(world, binding.m_vPosition);
 		float delta = binding.m_vPosition[1] - surfaceY;
-		if (Math.AbsFloat(delta) <= PAD_GROUNDING_TOLERANCE_M)
+		if (Math.AbsFloat(delta) <= MP_VehiclePadEntity.PAD_GROUNDING_TOLERANCE_M)
 			return;
 
 		PrintFormat(
@@ -755,7 +758,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		trace.Radius = m_fVehicleRadius;
 		trace.Height = 0.01;
 		trace.Flags = TraceFlags.ENTS;
-		trace.Start = position + vector.Up * PAD_GROUNDING_TOLERANCE_M;
+		trace.Start = position + vector.Up * MP_VehiclePadEntity.PAD_GROUNDING_TOLERANCE_M;
 		trace.End = Vector(position[0], groundY, position[2]);
 		if (trace.Start[1] > groundY)
 			groundY = Math.Lerp(trace.Start[1], groundY, world.TraceMove(trace, VDEP_GroundValidator.WaterClearanceTraceCallback));
@@ -769,8 +772,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		if (!pad.GetSlot(slotType, record.m_vSlotMins, record.m_vSlotMaxs))
 			return "slot_invalid";
 		record.m_bWaterPad = pad.SpawnsOnWater();
-		MP_VehicleSpawnAreaEntity area = MP_VehicleSpawnAreaEntity.Cast(pad);
-		if (area && pad.IsExactPadSource() && !record.m_Surface) record.m_bWaterPad = area.UsesWaterAt(record.m_Binding.m_vPosition);
+		if (pad.IsExactPadSource() && !record.m_Surface) record.m_bWaterPad = pad.UsesWaterAt(record.m_Binding.m_vPosition);
 		if (record.m_Surface && pad.GetSpawnMode() != MP_EVehicleSpawnMode.GROUND)
 			return "moving_surface_requires_ground_or_water_pad";
 		// An area checks the surface under each slot it plans.
@@ -952,7 +954,7 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		}
 		if (!checkSlot) return true;
 		vector transform[4];
-		BuildSpawnTransform(source, result, transform);
+		GetPadTransform(source, transform, result);
 		IEntity blocker;
 		if (!IsPadClearanceBlocked(source, transform, blocker, null, true)) return true;
 		reason = "fixed pad slot is obstructed or lacks water depth";
@@ -1552,7 +1554,11 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 					continue;
 				}
 				if (!record.m_bAreaPlacement)
-					record.m_Blocker = RemoveBlockingVehicle(record);
+				{
+					vector transform[4];
+					GetPadTransform(record, transform);
+					record.m_Blocker = RemoveBlockingVehicle(record, transform);
+				}
 				if (record.m_HeldRequest)
 					ResubmitHeldRequest(record);
 				continue;
@@ -1596,18 +1602,14 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 	{
 		if (record.m_bTerminallyInvalid)
 			return;
-		RemoveBlockingVehicle(record);
+		vector transform[4];
+		GetPadTransform(record, transform);
+		RemoveBlockingVehicle(record, transform);
 		bool present = record.m_Vehicle && !record.m_Vehicle.IsDeleted();
 		if (!present && record.m_eState == MP_EPadCrewState.ACTIVE)
 			ClearPadSet(record, false);
 		bool onPad = present && IsVehicleOnPad(record);
-		bool blocked = onPad;
-		if (!blocked)
-		{
-			vector transform[4];
-			GetPadTransform(record, transform);
-			blocked = IsRespawnSlotOccupied(record, transform);
-		}
+		bool blocked = onPad || IsRespawnSlotOccupied(record, transform);
 		if (record.m_eState == MP_EPadCrewState.REQUESTED)
 		{
 			// Wait outside VoroDeploy's bounded materializer retry window.
@@ -1739,14 +1741,12 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 	// Ordinary requests reclaim inactive blockers; respawning pads only clear
 	// unoccupied wrecks. Characters on foot never qualify for this cleanup.
 	// Returns the vehicle left blocking the pad, if any.
-	protected IEntity RemoveBlockingVehicle(MP_PadCrewRecord record)
+	protected IEntity RemoveBlockingVehicle(MP_PadCrewRecord record, vector transform[4])
 	{
 		BaseWorld world = GetGame().GetWorld();
 		if (!world || !record.m_PadEntity)
 			return null;
 
-		vector transform[4];
-		GetPadTransform(record, transform);
 		TraceOBB trace = CreateClearanceTrace(record, transform);
 		if (record.m_Surface) m_TraceCarrier = record.m_Surface.m_Vehicle;
 		if (record.m_Respawn)
@@ -1813,15 +1813,30 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		record.m_eState = MP_EPadCrewState.IDLE;
 	}
 
-	protected void GetPadTransform(MP_PadCrewRecord record, out vector transform[4])
+	protected void GetPadTransform(MP_PadCrewRecord record, out vector transform[4], VDEP_SpawnResult result = null)
 	{
-		record.m_PadEntity.GetWorldTransform(transform);
-		transform[3] = record.m_Binding.GetCurrentPosition();
-		if (record.m_PadEntity.GetSpawnMode() == MP_EVehicleSpawnMode.GROUND && (!record.m_Surface || record.m_bWaterPad))
-			BuildGroundTransform(transform[3], transform[2], transform);
-		vector waterPosition;
-		if (record.m_bWaterPad && VDEP_GroundValidator.TryGetWaterPosition(record.m_PadEntity.GetWorld(), transform[3], waterPosition))
-			transform[3] = waterPosition;
+		MP_VehiclePadEntity pad = record.m_PadEntity;
+		if (record.IsFixedGroundPad() || record.m_bWaterPad)
+		{
+			if (result)
+			{
+				pad.BuildGroundTransform(result.m_vPosition, result.m_vFacingDirection, record.m_bWaterPad, transform);
+				return;
+			}
+			vector position = record.m_Binding.GetCurrentPosition();
+			vector waterPosition;
+			if (record.m_bWaterPad && VDEP_GroundValidator.TryGetWaterPosition(pad.GetWorld(), position, waterPosition))
+				position = waterPosition;
+			pad.BuildGroundTransform(position, record.m_Binding.GetCurrentFacingDirection(), record.m_bWaterPad, transform);
+			return;
+		}
+		if (result && result.m_Surface)
+			Math3D.MatrixCopy(result.m_Surface.m_Transform, transform);
+		else
+			pad.GetWorldTransform(transform);
+		for (int axis = 0; axis < 3; axis++) transform[axis].Normalize();
+		if (result) transform[3] = result.m_vPosition;
+		else transform[3] = record.m_Binding.GetCurrentPosition();
 	}
 
 	protected bool CleanupTraceCallback(IEntity ent)
@@ -2146,21 +2161,6 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		return true;
 	}
 
-	protected void BuildSpawnTransform(MP_PadCrewRecord record, VDEP_SpawnResult result, out vector transform[4])
-	{
-		if (record.m_PadEntity.GetSpawnMode() == MP_EVehicleSpawnMode.AIRBORNE_AIRPLANE)
-			record.m_PadEntity.GetWorldTransform(transform);
-		else if (result.m_Surface && !record.m_bWaterPad)
-			Math3D.MatrixCopy(result.m_Surface.m_Transform, transform);
-		else
-		{
-			BuildGroundTransform(result.m_vPosition, result.m_vFacingDirection, transform);
-			return;
-		}
-		for (int axis = 0; axis < 3; axis++) transform[axis].Normalize();
-		transform[3] = result.m_vPosition;
-	}
-
 	// Called by VoroDeploy once a destination has passed every check. Everything
 	// here is vehicle-specific work; the position and facing are already decided.
 	VDEP_ESpawnMaterializeOutcome Materialize(
@@ -2201,21 +2201,25 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		if (record.m_bAreaPlacement)
 			Math3D.MatrixCopy(context.m_Placement.m_vTransform, vehicleParams.Transform);
 		else
-			BuildSpawnTransform(record, result, vehicleParams.Transform);
+			GetPadTransform(record, vehicleParams.Transform, result);
 
 		IEntity blocker;
-		bool clearanceBlocked;
-		bool respawnReady = true;
 		if (!record.m_bAreaPlacement)
 		{
-			clearanceBlocked = IsPadClearanceBlocked(record, vehicleParams.Transform, blocker);
+			bool blocked = IsPadClearanceBlocked(record, vehicleParams.Transform, blocker);
+			bool delay;
 			if (record.m_Respawn)
-				respawnReady = !record.m_Respawn.NeedsEmptyDelay(IsRespawnSlotOccupied(record, vehicleParams.Transform));
+			{
+				bool occupied = blocked;
+				if (record.m_Surface)
+					occupied = IsRespawnSlotOccupied(record, vehicleParams.Transform);
+				delay = record.m_Respawn.NeedsEmptyDelay(occupied);
+			}
+			if (blocked)
+				return HoldBlockedRequest(record, request, blocker);
+			if (delay)
+				return VDEP_ESpawnMaterializeOutcome.RETRY;
 		}
-		if (clearanceBlocked)
-			return HoldBlockedRequest(record, request, blocker);
-		if (!respawnReady)
-			return VDEP_ESpawnMaterializeOutcome.RETRY;
 
 		IEntity vehicle = GetGame().SpawnEntityPrefab(record.m_VehicleResource, world, vehicleParams);
 		if (!vehicle)
@@ -2249,6 +2253,13 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 					return VDEP_ESpawnMaterializeOutcome.RETRY;
 				return HoldBlockedRequest(record, request, blocker);
 			}
+		}
+		else if (record.IsFixedGroundPad())
+		{
+			// Empty vehicles can sleep with no wheel contacts. Match SCR_CatalogEntitySpawnerComponent.
+			Physics physics = vehicle.GetPhysics();
+			if (physics)
+				physics.SetVelocity("0 -0.1 0");
 		}
 
 		record.m_iSerial = ++m_iSerialCounter;
@@ -2412,20 +2423,6 @@ class MP_PadVehicleSpawnComponent : SCR_BaseGameModeComponent
 		vehicle.SetWorldTransform(transform);
 		vehicle.Update();
 		return true;
-	}
-
-	protected void BuildGroundTransform(vector position, vector facing, out vector transform[4])
-	{
-		vector angles = vector.Zero;
-		facing[1] = 0;
-		if (facing.LengthSq() > 0.000001)
-		{
-			facing.Normalize();
-			angles[0] = Math.Atan2(facing[0], facing[2]) * Math.RAD2DEG;
-		}
-
-		Math3D.AnglesToMatrix(angles, transform);
-		transform[3] = position;
 	}
 
 	// VoroDeploy validates a standing-actor cylinder; it cannot answer whether a
