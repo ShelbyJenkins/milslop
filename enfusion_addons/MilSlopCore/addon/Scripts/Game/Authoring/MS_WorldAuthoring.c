@@ -71,7 +71,7 @@ class MS_WorldRootEntity : GenericEntity
 	protected float m_fLoadingScreenFadeSeconds;
 	float GetLoadingScreenFadeSeconds() { return m_fLoadingScreenFadeSeconds; }
 
-	[Attribute("3", UIWidgets.EditBox, "Minimum seconds each loading screen stays fully opaque before revealing a ready destination. Zero reveals it as soon as it is ready.", category: "Mil Slop/Transitions")]
+	[Attribute("5", UIWidgets.EditBox, "Minimum seconds each loading screen stays fully opaque before revealing a ready destination. Zero reveals it as soon as it is ready.", category: "Mil Slop/Transitions")]
 	protected float m_fLoadingScreenMinimumSeconds;
 	float GetLoadingScreenMinimumSeconds() { return m_fLoadingScreenMinimumSeconds; }
 

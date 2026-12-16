@@ -15,7 +15,7 @@ If warmup has at most the loading minimum plus 2 seconds left, a new client
 goes straight to matchup art and waits for combat.
 
 **Loading Screen Fade Seconds** controls both fades (default 0.75, zero for cuts).
-**Loading Screen Minimum Seconds** starts at full opacity on each client (default 3).
+**Loading Screen Minimum Seconds** starts at full opacity on each client (default 5).
 Reveal also waits for possession, camera and curtain readiness. Spectators need
 only a spectator view.
 
