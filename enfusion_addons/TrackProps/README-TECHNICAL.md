@@ -38,8 +38,9 @@ Arma Reforger and [Surface Text](../SurfaceText/README.md).
 `PrefabsEditable/Props` entries, and this add-on's `EditorModeEdit.et`
 override registers the list. Each entry adds a replicated root where the
 product prefab has none. A Game Master move resets the root's transform on
-every machine. Barricades and stacks carry their detached frame pieces and tires,
-and ramps refit their hidden wedges.
+every machine. Barricades and stacks carry their detached frame pieces and tires.
+The server refits duckboard ramps and sends clients the hidden boxes' positions,
+orientations and sizes.
 
 ## AI navigation
 
