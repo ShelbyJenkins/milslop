@@ -82,7 +82,6 @@ class LBR_BoostComponent : ScriptComponent
 	protected float m_fGuardMultiplier = 1;
 	protected float m_fGuardGap;
 	protected float m_fGuardSettle;
-	protected float m_fLastGuardStepMs;
 	protected int m_iGuardGear = -1;
 	[RplProp()] protected float m_fServerSupply;
 	[RplProp()] protected float m_fServerBoostAge;
@@ -174,7 +173,6 @@ class LBR_BoostComponent : ScriptComponent
 		{
 			m_Driver = null;
 			RestoreEngine();
-			ClearEventMask(GetOwner(), EntityEvent.SIMULATE);
 		}
 		PublishBoostState();
 	}
@@ -324,7 +322,6 @@ class LBR_BoostComponent : ScriptComponent
 			m_fGuardGap = m_vServerGuard[1];
 			m_fGuardSettle = m_vServerGuard[2];
 			m_iGuardGear = m_iServerGuardGear;
-			if (m_bServerRunning) m_fLastGuardStepMs = GetOwner().GetWorld().GetWorldTime();
 		}
 		return true;
 	}
@@ -361,20 +358,34 @@ class LBR_BoostComponent : ScriptComponent
 
 	override void EOnSimulate(IEntity owner, float timeSlice)
 	{
-		if (timeSlice <= 0 || !CanSimulateBoost()) return;
+		if (timeSlice <= 0) return;
+		// A shift can finish settling while the driver has released boost.
+		m_fGuardSettle = Math.Max(0, m_fGuardSettle - timeSlice);
+		if (!m_bHeld)
+		{
+			if (m_fGuardSettle == 0)
+			{
+				m_iGuardGear = -1;
+				PublishBoostState();
+				ClearEventMask(owner, EntityEvent.SIMULATE);
+			}
+			return;
+		}
+		if (!CanSimulateBoost()) return;
 		bool requested = HasChargedBoostRequest();
 		if (!requested && !m_bRunning && !m_bEngineBoosted) return;
 		VehicleWheeledSimulation simulation = m_Controller.GetSimulation();
-		if (!simulation || !simulation.IsValid())
+		Physics body = owner.GetPhysics();
+		if (!simulation || !simulation.IsValid() || !body)
 		{
+			RestoreEngine();
 			AdvanceBoost(timeSlice, false);
 			return;
 		}
 
-		Physics body = owner.GetPhysics();
 		float efficiency = 1;
 		if (m_Damage) efficiency = m_Damage.GetEngineEfficiency();
-		requested = requested && body && body.IsDynamic() && simulation.EngineIsOn() && efficiency > 0;
+		requested = requested && body.IsDynamic() && simulation.EngineIsOn() && efficiency > 0;
 		SimulateDriveBoost(simulation, body, timeSlice, efficiency, requested);
 	}
 
@@ -397,9 +408,10 @@ class LBR_BoostComponent : ScriptComponent
 			&& !m_Controller.GetHandBrake() && simulation.GetThrottle() == 0)
 			simulation.SetThrottle(1);
 		StepGuard(simulation, timeSlice, requested);
-		vector forward = GetOwner().GetTransformAxis(2);
-		vector up = GetOwner().GetTransformAxis(1);
-		bool onSide = Math.AbsFloat(GetOwner().GetTransformAxis(0)[1]) > Math.AbsFloat(up[1]);
+		vector pose[4];
+		body.GetWorldTransform(pose);
+		vector forward = pose[2];
+		bool onSide = Math.AbsFloat(pose[0][1]) > Math.AbsFloat(pose[1][1]);
 		bool bodyBoost = m_bAirborneBoostAndTwist && m_aBoostWheels && !m_aBoostWheels.IsEmpty() && (!contact || onSide);
 		if (!bodyBoost) forward[1] = 0;
 		float acceleration = m_fAcceleration;
@@ -424,7 +436,7 @@ class LBR_BoostComponent : ScriptComponent
 		if (assisted)
 		{
 			forward.Normalize();
-			ApplyWheelBoost(simulation, body, forward, acceleration * activeTime * efficiency, envelope, bodyBoost);
+			ApplyWheelBoost(simulation, body, pose, forward, acceleration * activeTime * efficiency, envelope, bodyBoost);
 		}
 	}
 
@@ -500,14 +512,10 @@ class LBR_BoostComponent : ScriptComponent
 		int gear = simulation.GetGear();
 		if (gear != m_iGuardGear)
 		{
+			if (m_iGuardGear != -1) m_fGuardSettle = 0.25;
 			m_iGuardGear = gear;
-			m_fGuardSettle = 0.25;
 			m_fGuardGap = 0;
 		}
-		// Include time spent driving with boost off when waiting for the clutch to settle.
-		float now = GetOwner().GetWorld().GetWorldTime();
-		m_fGuardSettle = Math.Max(0, m_fGuardSettle - (now - m_fLastGuardStepMs) * 0.001);
-		m_fLastGuardStepMs = now;
 		float feedbackRpm = Math.AbsFloat(simulation.EngineGetRPMFeedback());
 		// A disconnected clutch, a shift or missing feedback cannot identify bad coupling.
 		if (!boosting || gear == EVehicleGearboxGear.NEUTRAL || simulation.GetClutch() < 0.98 || simulation.GetThrottle() < 0.8 || feedbackRpm < Math.Max(1, simulation.EngineGetRPMIdle()))
@@ -778,7 +786,7 @@ class LBR_BoostComponent : ScriptComponent
 		}
 	}
 
-	protected void ApplyWheelBoost(VehicleWheeledSimulation simulation, Physics physics, vector forward, float deltaSpeed, float fraction, bool bodyBoost)
+	protected void ApplyWheelBoost(VehicleWheeledSimulation simulation, Physics physics, vector pose[4], vector forward, float deltaSpeed, float fraction, bool bodyBoost)
 	{
 		float magnitude = physics.GetMass() * deltaSpeed;
 		float pushScale = Math.Clamp((90 - Math.AbsFloat(m_fForwardPitch)) / 45, 0, 1);
@@ -800,7 +808,7 @@ class LBR_BoostComponent : ScriptComponent
 			twist *= 1 - Math.Clamp(m_SteeringTwistDampingCurve.Compute(Math.AbsFloat(simulation.GetSteering())), 0, 1);
 		float pitchImpulse = (magnitude / wheelCount) * twist * Math.Sin(m_fForwardPitch * Math.DEG2RAD);
 		if (impulse.LengthSq() == 0 && pitchImpulse == 0) return;
-		vector up = GetOwner().GetTransformAxis(1);
+		vector up = pose[1];
 		vector pitchAxis = vector.Up;
 		if (bodyBoost) pitchAxis = up;
 		float verticalImpulse;
@@ -812,7 +820,7 @@ class LBR_BoostComponent : ScriptComponent
 			else if (!bodyBoost && m_bRequireWheelContact)
 				continue;
 			else
-				point = GetOwner().CoordToParent(simulation.WheelGetPosition(wheel));
+				point = simulation.WheelGetPosition(wheel).Multiply4(pose);
 			float wheelPitch = pitchImpulse;
 			if (pitchImpulse != 0 && simulation.WheelGetPosition(wheel)[2] < 0) wheelPitch = -pitchImpulse;
 			physics.ApplyImpulseAt(point, impulse + pitchAxis * wheelPitch);

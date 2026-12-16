@@ -26,7 +26,9 @@ class LBR_AmphibiousBoostComponent : LBR_BoostComponent
 		}
 
 		RestoreEngine();
-		vector forward = GetOwner().GetTransformAxis(2);
+		vector pose[4];
+		body.GetWorldTransform(pose);
+		vector forward = pose[2];
 		forward[1] = 0;
 		int gear = simulation.GetGear();
 		bool inGear = m_eAssistance != EVehicleDrivingAssistanceMode.NONE || (gear >= EVehicleGearboxGear.REVERSE && gear != EVehicleGearboxGear.NEUTRAL);

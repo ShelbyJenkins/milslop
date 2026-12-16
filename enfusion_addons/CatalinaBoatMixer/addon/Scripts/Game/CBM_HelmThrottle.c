@@ -95,10 +95,8 @@ modded class CBM_HelmComponent
 	}
 
 	//! Whether the engine is running and its propellers are asked to push: with the throttle open, ahead or
-	//! astern, or with the helm over on a boat whose pods pivot it. The throttle and helm are whichever
-	//! ContributeMotion would apply: the Helm Hold levers', a script's, or the native controls', whose brake
-	//! pushes astern. It reads the controls and not the propeller, whose push is only worked out while the
-	//! hull's physics steps.
+	//! astern, or with the helm over on a boat whose pods pivot it. The retained levers can wake a
+	//! sleeping hull before the next physics step.
 	bool IsUnderPower()
 	{
 		if (!m_Controller || !m_Controller.IsEngineOn()) return false;
@@ -228,10 +226,13 @@ modded class CBM_HelmComponent
 
 	override void PrepareNavigation(float timeSlice)
 	{
-		BaseCompartmentSlot seat = MP_VehicleCrew.PilotSeat(GetOwner());
-		if (m_bScripted && seat && MP_VehicleCrew.IsPlayer(seat.GetOccupant()))
-			HoldControls(m_fThrottle, m_fRudder);
+		if (m_bScripted)
+		{
+			BaseCompartmentSlot seat = MP_VehicleCrew.PilotSeat(GetOwner());
+			if (seat && MP_VehicleCrew.IsPlayer(seat.GetOccupant())) HoldControls(m_fThrottle, m_fRudder);
+		}
 		super.PrepareNavigation(timeSlice);
+		if (m_Controller && m_Controller.IsEngineOn()) ApplyHeldControls(true);
 	}
 
 	bool CanTakePilotSeat(IEntity character, int doorIndex)
@@ -501,37 +502,42 @@ modded class CBM_HelmComponent
 		if (held != m_fLastSentThrottle || GetHeldRudder() != m_fLastSentRudder) SendHeldControls(player);
 	}
 
-	override void ContributeMotion(CBM_VesselStep step)
+	protected void ApplyHeldControls(bool engineOn)
 	{
 		m_bHeldThrottle = false;
-		if (m_Controller && m_Simulation)
+		if (!m_Simulation) return;
+		PilotCompartmentSlot pilot = m_Controller.GetPilotCompartmentSlot();
+		IEntity occupant;
+		if (pilot) occupant = pilot.GetOccupant();
+		bool playerPilot = MP_VehicleCrew.IsPlayer(occupant);
+		if (playerPilot) m_bScripted = false;
+		else if (occupant || m_bScripted) return;
+		if (!IsHelmHoldEnabled()) return;
+		// Use the remote captain's native move. Resume the retained levers as soon as the seat empties.
+		if (m_Rpl && !m_Rpl.IsOwner() && (playerPilot || m_Rpl.IsProxy())) return;
+
+		m_bHeldThrottle = playerPilot;
+		float throttle;
+		float rudder;
+		if (engineOn)
 		{
-			PilotCompartmentSlot pilot = m_Controller.GetPilotCompartmentSlot();
-			IEntity occupant;
-			if (pilot) occupant = pilot.GetOccupant();
-			bool playerPilot = occupant && GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(occupant) > 0;
-			if (playerPilot) m_bScripted = false;
-			m_bHeldThrottle = IsHelmHoldEnabled() && playerPilot;
-			if (IsHelmHoldEnabled() && (playerPilot || (!occupant && !m_bScripted)))
-			{
-				float throttle = GetPlayerThrottle();
-				float rudder = GetHeldRudder();
-				if (!m_Controller.IsEngineOn())
-				{
-					throttle = 0;
-					rudder = 0;
-				}
-				int neutral = m_Simulation.GearboxGearsCount() - m_Simulation.GearboxForwardGearsCount() - 1;
-				int gear = neutral;
-				if (throttle > 0) gear++;
-				else if (throttle < 0) gear--;
-				if (m_Simulation.GetGear() != gear) m_Simulation.SetGear(gear);
-				m_Simulation.SetBreak(0, false);
-				m_bBrakeThrottle = false;
-				m_Simulation.SetThrottle(Math.AbsFloat(throttle));
-				m_Simulation.SetSteering(rudder);
-			}
+			throttle = GetPlayerThrottle();
+			rudder = GetHeldRudder();
 		}
+		int gear = m_Simulation.GearboxGearsCount() - m_Simulation.GearboxForwardGearsCount() - 1;
+		if (throttle > 0) gear++;
+		else if (throttle < 0) gear--;
+		if (m_Simulation.GetGear() != gear) m_Simulation.SetGear(gear);
+		m_Simulation.SetBreak(0, false);
+		m_bBrakeThrottle = false;
+		m_Simulation.SetThrottle(Math.AbsFloat(throttle));
+		m_Simulation.SetSteering(rudder);
+	}
+
+	override void ContributeMotion(CBM_VesselStep step)
+	{
+		// Leave the starter its native W/S input before centering the stopped helm.
+		if (m_Controller && !m_Controller.IsEngineOn()) ApplyHeldControls(false);
 		super.ContributeMotion(step);
 	}
 }
