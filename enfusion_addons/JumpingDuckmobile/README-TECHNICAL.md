@@ -51,6 +51,9 @@ for the matching vehicle position, checks support and tracks both cooldowns.
 At 26.5 mph on land, both peers launched on the same move, eliminating a
 six-move lead and a 33 cm correction. Near 40 mph, forced corrections
 sometimes erased part or most of the driver's jump while the server completed it.
+In paired water launches near 9 mph, the upward correction was 14 cm
+against 48 cm previously. Another launch corrected 58 cm horizontally and
+49 cm upward. The driver reached the server's apex in all three.
 
 On water entry near 20 mph with boost held for 30 s, the peers disagreed on
 `IsInWater()` for 3–8 physics steps. Using the physics body's heading cut
