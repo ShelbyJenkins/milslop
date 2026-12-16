@@ -355,7 +355,7 @@ MS_ScenarioWorldRootEntity MilSlop {
       components {
        MS_ArenaAutoContentComponent "{AAB4000000000006}" {
         m_bEnabled 1
-        m_rSnapshot "{4667D9644CB1BAA9}Prefabs/Generated/MilSlopEveron/Warmup/WarmUpArea_4_FFA_Content.C3C6FCA0713974A0.et"
+        m_rSnapshot "{9EBC5AEDD0ECB06B}Prefabs/Generated/MilSlopEveron/Warmup/WarmUpArea_4_FFA_Content.4734AAF8F4A722F8.et"
         m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Warmup"
        }
        Hierarchy "{AAB4400000000001}" {
