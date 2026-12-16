@@ -72,7 +72,16 @@ modded class SCR_PlayerController
 		m_bLBR_BoostDown = down;
 		m_iLBR_BoostDirection = direction;
 		boost.SetHeld(m_LBR_BoostDriver, down, direction, m_eLBR_Assistance);
-		if (Replication.IsClient())
+		if (!Replication.IsClient()) return;
+		Physics body;
+		if (LBR_SiroccoBoostComponent.Cast(boost)) body = boost.GetOwner().GetPhysics();
+		if (body)
+		{
+			vector pose[4];
+			body.GetWorldTransform(pose);
+			Rpc(LBR_RpcSiroccoBoost, Replication.FindItemId(boost), down, direction, m_eLBR_Assistance, pose[3]);
+		}
+		else
 			Rpc(LBR_RpcSetBoost, Replication.FindItemId(boost), down, direction, m_eLBR_Assistance);
 	}
 
@@ -90,5 +99,14 @@ modded class SCR_PlayerController
 		LBR_BoostComponent boost = LBR_BoostComponent.FindForDriver(driver);
 		if (boost && Replication.FindItemId(boost) == target)
 			boost.SetHeld(driver, down, direction, assistance);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void LBR_RpcSiroccoBoost(RplId target, bool down, int direction, EVehicleDrivingAssistanceMode assistance, vector position)
+	{
+		IEntity driver = GetControlledEntity();
+		LBR_SiroccoBoostComponent boost = LBR_SiroccoBoostComponent.Cast(LBR_BoostComponent.FindForDriver(driver));
+		if (boost && Replication.FindItemId(boost) == target)
+			boost.QueueInput(driver, down, direction, assistance, position);
 	}
 }
