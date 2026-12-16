@@ -46,7 +46,7 @@ class CBM_ReserveBuoyancyComponent : ScriptComponent
 	[Attribute("0", UIWidgets.EditBox, "Volume the hull displaces afloat at its calm waterline, m3, below the stations' waterline points. A station lifts by the boat's weight times its added volume over this, the hull's own reserve whatever the rigid body's mass. 0 turns the lift off.", params: "0 1000000 0.001", precision: 3)]
 	protected float m_fDisplacement;
 
-	[Attribute("0", UIWidgets.EditBox, "Optional scripted lift. 0 uses native buoyancy alone; 1 adds the hull stations' reserve. Enable only after native-only trials establish a need.", params: "0 10 0.01")]
+	[Attribute("0", UIWidgets.EditBox, "Optional scripted lift. 0 uses native buoyancy alone; 1 adds the hull stations' reserve. Enable only after native-only trials establish a need.", params: "0 10 0.01"), RplProp()]
 	protected float m_fGain;
 
 	[Attribute("0.5", UIWidgets.EditBox, "Vertical damping, s/m. Scales an immersed station's lift by its speed relative to the water: more lift the faster the hull enters, less the faster it rises out, down to none. Water never pulls the hull down. The lift is limited by the station cap.", params: "0 10 0.01")]
