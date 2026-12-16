@@ -29,6 +29,10 @@ class MS_DuckboardRampComponent : MS_RampPreviewComponent
 
 	protected ref array<IEntity> m_aPieces = {};
 
+	// Streamed boards lose placement precision. Each fitted box carries its four world transform vectors and size.
+	[RplProp(onRplName: "ApplyFit")]
+	protected ref array<vector> m_aFit = {};
+
 	override void OnPostInit(IEntity owner)
 	{
 		if (SCR_Global.IsEditMode())
@@ -39,10 +43,38 @@ class MS_DuckboardRampComponent : MS_RampPreviewComponent
 
 	override void EOnInit(IEntity owner)
 	{
+		RplComponent rpl = RplComponent.Cast(owner.FindComponent(RplComponent));
+		if (rpl && rpl.IsProxy())
+			return;
+
+		DeletePieces();
 		array<ref MS_DuckboardRampPiece> pieces = {};
 		FitRamp(owner, pieces);
+		m_aFit.Clear();
 		foreach (MS_DuckboardRampPiece piece : pieces)
+		{
 			SpawnPiece(owner, piece);
+			if (!rpl)
+				continue;
+
+			for (int row = 0; row < 4; row++)
+				m_aFit.Insert(piece.m_aTransform[row]);
+			m_aFit.Insert(piece.m_vSize);
+		}
+		if (rpl)
+			Replication.BumpMe();
+	}
+
+	protected void ApplyFit()
+	{
+		DeletePieces();
+		for (int i = 0; i < m_aFit.Count(); i += 5)
+		{
+			vector transform[4];
+			for (int row = 0; row < 4; row++)
+				transform[row] = m_aFit[i + row];
+			SpawnPiece(GetOwner(), new MS_DuckboardRampPiece(transform, m_aFit[i + 4]));
+		}
 	}
 
 	//! Game Master moves a ramp by resetting its transform on every machine.
@@ -52,7 +84,6 @@ class MS_DuckboardRampComponent : MS_RampPreviewComponent
 		if (params.IsCorrection() || SCR_Global.IsEditMode())
 			return;
 
-		DeletePieces();
 		EOnInit(GetOwner());
 	}
 
