@@ -34,6 +34,24 @@ Arma Reforger and [Surface Text](../SurfaceText/README.md).
   `Materials/Tires/MS_TireRubber.physmat`. Keep the surface reference in
   `MS_TireRubber.emat` so the engine loads the physics material.
 
+## Loose stacks in multiplayer
+
+Clients keep packed barricades and parked stacks collision-only. Loose piles
+and weighted stands follow the server's wake and sleep state so they can
+yield to a car and still support it. A part that streams in asleep needs
+simulation immediately. On a transition to sleep, allow up to four 250 ms
+intervals for motion and vehicle contact to settle. An idling car could
+otherwise keep the tire rigid indefinitely.
+
+A false stop means the driver drops below 2 mph while the server still
+measures over 5 mph. The table compares collision-only copies with local simulation.
+A late joiner received all nine parts asleep within 1 cm of the server.
+
+| Impact | False stop | Peak correction | Last correction over 2 mm |
+|---|---|---|---|
+| Pile at 13 mph | 0.30 → 0 s | 1.36 → 0.47 m | 1.12 → 2.47 s |
+| Stand at 22 mph | 0.58 → 0 s | 2.49 → 1.08 m | 4.73 → 5.67 s |
+
 ## Game Master
 
 `Configs/Editor/PlaceableEntities/TrackProps.conf` lists the
