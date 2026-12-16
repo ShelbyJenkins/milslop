@@ -84,6 +84,14 @@
   }
 }
 
+.server-tip:is(:hover, :focus-visible)::after {
+  content: attr(aria-description);
+  @apply pointer-events-none absolute bottom-full z-10 mb-1 w-64 max-w-[calc(100vw-5rem)] rounded-xs border border-edge bg-raised px-3 py-2 text-left font-sans text-sm font-medium tracking-normal text-ink normal-case shadow-lg;
+}
+
+button.server-tip::after { left: 0; }
+a.server-tip::after { right: 0; }
+
 /* Outlined action. Height and padding come from the markup. */
 @utility button-secondary {
   display: inline-flex;

@@ -30,9 +30,11 @@ Add one entry per server to [hosts.json](hosts.json). Verify the HTTPS response 
 
 The build rejects invalid or duplicate endpoints and game addresses without contacting the servers. Each page load or manual refresh makes one GET per host. Latency measures time to the HTTPS response headers.
 
-Each response contains `updatedAt` (Unix seconds) and one row in `servers`. A failed read, an address mismatch or data older than two minutes disables joining. **No reply** means the host reported the game offline. Copy address always uses the roster.
+Each response contains `updatedAt` (Unix seconds) and one row in `servers`. A failed read, an address mismatch or data older than two minutes disables joining. **No reply** means the host reported the game offline. The copy icons put the server name or IP on the clipboard. Direct Join takes the port separately.
 
-Join now sends `-client <ip:port>` to Arma Reforger through Steam. Use Direct Join if Steam doesn't connect.
+For **Join via Steam**, add `"lobbyId": "<public lobby UUID>"` to that server's entry. Match the UUID to its current public IP and port. Recheck it after re-registration. Without it, **Open game** launches Reforger for manual Direct Join.
+
+**Retry join** resends the same Steam invitation if loading stalls before Workshop downloads start. Enter passwords only in Reforger.
 
 ## Arena art
 

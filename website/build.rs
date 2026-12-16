@@ -19,6 +19,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let roster: Vec<serde_json::Value> = serde_json::from_slice(&fs::read("hosts.json")?)?;
     let mut endpoints = HashSet::new();
     let mut addresses = HashSet::new();
+    let mut lobbies = HashSet::new();
     let mut hosts = Vec::new();
     for row in roster {
         let raw = row["statusUrl"].as_str().ok_or("Missing statusUrl")?;
@@ -40,7 +41,27 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         if game.port() == 0 || address != game.to_string() || !addresses.insert(game) {
             return Err(format!("Invalid or duplicate game IPv4 and port: {address}").into());
         }
-        hosts.push((url.to_string(), address.to_owned()));
+        let lobby_id = match row.get("lobbyId") {
+            None => None,
+            Some(value) => {
+                let id = value
+                    .as_str()
+                    .ok_or("Expected a lobbyId string")?
+                    .to_ascii_lowercase();
+                if id.len() != 36
+                    || !id.bytes().enumerate().all(|(i, b)| match i {
+                        8 | 13 | 18 | 23 => b == b'-',
+                        _ => b.is_ascii_hexdigit(),
+                    })
+                    || id == "00000000-0000-0000-0000-000000000000"
+                    || !lobbies.insert(id.clone())
+                {
+                    return Err(format!("Invalid or duplicate lobbyId for {address}").into());
+                }
+                Some(id)
+            }
+        };
+        hosts.push((url.to_string(), address.to_owned(), lobby_id));
     }
     let output = PathBuf::from(env::var_os("OUT_DIR").ok_or("Missing Cargo output directory")?);
     fs::write(output.join("hosts.rs"), format!("&{hosts:?}"))?;

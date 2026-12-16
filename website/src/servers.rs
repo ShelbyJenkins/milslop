@@ -1,5 +1,4 @@
-//! The server browser fetches each listed host independently. Steam and Direct
-//! Join always use the game's address, while latency measures HTTPS to the VDS.
+//! The server browser measures HTTPS latency to each host independently.
 
 use std::{net::SocketAddrV4, num::NonZeroU8};
 
@@ -9,15 +8,15 @@ use dioxus::prelude::*;
 use crate::layout::Icon;
 use crate::{REFORGER_STEAM_APP_ID, SERVER_LIST_ID, STEAM_STORE_URL};
 
-const HOSTS: &[(&str, &str)] = match option_env!("MILSLOP_STATUS_URL") {
-    Some(url) if cfg!(debug_assertions) && !url.is_empty() => &[(url, "")],
+const HOSTS: &[(&str, &str, Option<&str>)] = match option_env!("MILSLOP_STATUS_URL") {
+    Some(url) if cfg!(debug_assertions) && !url.is_empty() => &[(url, "", None)],
     _ => include!(concat!(env!("OUT_DIR"), "/hosts.rs")),
 };
 const STALE_AFTER_SECONDS: u64 = 120;
 const COPIED_FEEDBACK_MS: u32 = 2_000;
 
 const FETCH_STATUS_SCRIPT: &str = r#"
-const url = await dioxus.recv();
+const [url, id] = await dioxus.recv();
 const signal = AbortSignal.timeout(5000);
 const start = performance.now();
 const response = await fetch(url, {
@@ -28,10 +27,11 @@ if (!response.ok) return null;
 const {updatedAt, servers} = await response.json();
 if (!Array.isArray(servers) || servers.length !== 1 || !servers[0]) return null;
 const server = servers[0];
+const invite = id ? btoa(JSON.stringify({id, inviteToken: ""})).replace(/=+$/, "") : null;
 return [Math.floor(Date.now() / 1000), updatedAt, latency, [
     server.name, server.scenario, server.addons, server.players,
     server.maxPlayers, server.online, server.password, server.address
-]];
+], invite];
 "#;
 
 const COPY_TO_CLIPBOARD_SCRIPT: &str = r#"
@@ -52,10 +52,12 @@ type WireServer = (String, String, u32, u8, u8, bool, bool, String);
 #[derive(Clone, Debug, PartialEq)]
 struct Game {
     name: String,
+    scenario: String,
     players: u8,
     max_players: NonZeroU8,
     needs_password: bool,
     updated_at: u64,
+    invite: Option<String>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -82,7 +84,12 @@ impl ServerStatus {
         }
     }
 
-    fn from_wire(wire: WireServer, updated_at: u64, latency_ms: u32) -> Option<Self> {
+    fn from_wire(
+        wire: WireServer,
+        updated_at: u64,
+        latency_ms: u32,
+        invite: Option<String>,
+    ) -> Option<Self> {
         let (name, scenario, _addon_count, players, max_players, online, needs_password, address) =
             wire;
         let max_players = NonZeroU8::new(max_players)?;
@@ -91,10 +98,12 @@ impl ServerStatus {
         }
         let game = Game {
             name,
+            scenario,
             players,
             max_players,
             needs_password,
             updated_at,
+            invite,
         };
         let state = if online {
             Availability::Online { latency_ms }
@@ -108,17 +117,17 @@ impl ServerStatus {
         })
     }
 
-    async fn fetch(url: &str, expected: &str) -> Option<Self> {
+    async fn fetch(url: &str, expected: &str, lobby_id: Option<&str>) -> Option<Self> {
         let script = document::eval(FETCH_STATUS_SCRIPT);
-        script.send(url).ok()?;
-        let (now, updated_at, latency_ms, wire) = script
-            .join::<Option<(u64, u64, u32, WireServer)>>()
+        script.send((url, lobby_id)).ok()?;
+        let (now, updated_at, latency_ms, wire, invite) = script
+            .join::<Option<(u64, u64, u32, WireServer, Option<String>)>>()
             .await
             .ok()??;
         if now.abs_diff(updated_at) > STALE_AFTER_SECONDS {
             return None;
         }
-        let server = Self::from_wire(wire, updated_at, latency_ms)?;
+        let server = Self::from_wire(wire, updated_at, latency_ms, invite)?;
         if expected.is_empty() {
             // Only a debug URL override lacks a build-validated address.
             let address = server.address.parse::<SocketAddrV4>().ok()?;
@@ -180,13 +189,6 @@ impl ServerStatus {
         })
     }
 
-    fn steam_join_url(&self) -> String {
-        format!(
-            "steam://run/{REFORGER_STEAM_APP_ID}//-client%20{}/",
-            self.address
-        )
-    }
-
     #[rustfmt::skip]
     fn sample() -> Vec<Self> {
         let wire: [WireServer; 6] = [
@@ -198,7 +200,7 @@ impl ServerStatus {
             ("MIL SLOP | Test".into(), "Game Master, Everon".into(), 9, 0, 16, false, false, "203.0.113.40:2002".into()),
         ];
         wire.into_iter().zip([23, 34, 45, 56, 67, 78])
-            .filter_map(|(row, latency)| Self::from_wire(row, 0, latency)).collect()
+            .filter_map(|(row, latency)| Self::from_wire(row, 0, latency, None)).collect()
     }
 }
 
@@ -242,15 +244,15 @@ pub fn ServerBrowser() -> Element {
         }
         HOSTS
             .iter()
-            .map(|(_, address)| ServerStatus::pending(address))
+            .map(|(_, address, _)| ServerStatus::pending(address))
             .collect()
     });
     let mut generation = use_signal(|| 0u64);
     use_effect(move || {
         let cycle = generation();
-        for (index, &(url, address)) in HOSTS.iter().enumerate() {
+        for (index, &(url, address, lobby_id)) in HOSTS.iter().enumerate() {
             spawn(async move {
-                let fresh = ServerStatus::fetch(url, address).await;
+                let fresh = ServerStatus::fetch(url, address, lobby_id).await;
                 if *generation.peek() != cycle {
                     return;
                 }
@@ -496,22 +498,39 @@ pub fn ServerBrowser() -> Element {
 }
 
 #[component]
+fn CopyButton(label: &'static str, value: String, hint: String) -> Element {
+    let mut copied = use_signal(|| false);
+    let action = if copied() { "Copied" } else { "Copy" };
+
+    rsx! {
+        button {
+            r#type: "button",
+            aria_label: "{action} {label} {value}",
+            "aria-description": hint,
+            class: "server-tip -my-1 inline-flex size-8 flex-none cursor-pointer items-center justify-center text-muted hover:text-ink",
+            onclick: move |_| {
+                let value = value.clone();
+                async move {
+                    if Browser::copy_to_clipboard(&value).await {
+                        copied.set(true);
+                        Browser::sleep(COPIED_FEEDBACK_MS).await;
+                        copied.set(false);
+                    }
+                }
+            },
+            if copied() {
+                span { class: "text-live", {Icon::Check.render(16)} }
+            } else {
+                {Icon::Copy.render(16)}
+            }
+        }
+    }
+}
+
+#[component]
 fn ServerRow(server: ServerStatus) -> Element {
     let mut launching = use_signal(|| false);
-    let mut copied = use_signal(|| false);
-
-    let address = server.address.clone();
-    let copy_address = use_callback(move |_: MouseEvent| {
-        let address = address.clone();
-        spawn(async move {
-            if Browser::copy_to_clipboard(&address).await {
-                copied.set(true);
-                Browser::sleep(COPIED_FEEDBACK_MS).await;
-                copied.set(false);
-            }
-        });
-    });
-
+    let endpoint = server.address.split_once(':');
     let dot_tone = if !server.online() {
         "border-faint bg-faint"
     } else if server.is_full() {
@@ -538,31 +557,45 @@ fn ServerRow(server: ServerStatus) -> Element {
     } else {
         "text-faint"
     };
-    let needs_password = server.game.as_ref().is_some_and(|game| game.needs_password);
-    let copy_label = if copied() {
-        "Address copied".to_string()
-    } else {
-        format!("Copy address {}", server.address)
+    let invite = server.game.as_ref().and_then(|game| game.invite.as_deref());
+    let steam_url = match invite {
+        Some(payload) => format!("steam://run/{REFORGER_STEAM_APP_ID}//{payload}/"),
+        None => format!("steam://run/{REFORGER_STEAM_APP_ID}"),
     };
-    let copy_tone = if copied() {
-        "text-live"
+    let join_label = match invite {
+        Some(_) if launching() => "Retry join",
+        Some(_) => "Join via Steam",
+        None => "Open game",
+    };
+    let needs_password = server.game.as_ref().is_some_and(|game| game.needs_password);
+    let steam_hint = if invite.is_some() {
+        "Steam opens Arma Reforger with an invitation to this server. The encoded link contains its lobby ID."
     } else {
-        "text-muted hover:text-ink"
+        "Open Arma Reforger in Steam, then use Direct Join to connect."
     };
 
     rsx! {
         article {
             aria_label: "{name}",
             class: "rounded-xs border border-line bg-surface text-base leading-normal",
-            div { class: "flex flex-wrap items-center gap-x-5 gap-y-3.5 px-5 py-4",
-                div { class: "flex min-w-0 flex-[999_1_300px] flex-col gap-1",
+            div { class: "grid items-center gap-x-5 gap-y-3.5 px-3 py-4 sm:grid-cols-[minmax(0,1fr)_224px] sm:px-5 lg:grid-cols-[minmax(0,1fr)_160px_224px_224px]",
+                div { class: "flex min-w-0 flex-col gap-1",
                     div { class: "flex flex-wrap items-center gap-x-2.5 gap-y-1.5",
-                        span {
-                            "aria-hidden": "true",
-                            class: "size-2.5 flex-none rounded-full border-2 {dot_tone}",
-                        }
-                        h3 { class: "text-[19px] font-semibold leading-[1.3] tracking-[.02em] wrap-anywhere",
-                            "{name}"
+                        div { class: "relative flex min-w-0 items-center",
+                            span {
+                                "aria-hidden": "true",
+                                class: "mr-2.5 size-2.5 flex-none rounded-full border-2 {dot_tone}",
+                            }
+                            h3 { class: "text-[19px] font-semibold leading-[1.3] tracking-[.02em] wrap-anywhere",
+                                if server.game.is_some() { "{name}" } else { "Server status" }
+                            }
+                            if server.game.is_some() {
+                                CopyButton {
+                                    label: "server name",
+                                    value: "{name}",
+                                    hint: "Copy the server name. In Reforger, open Multiplayer and paste it into the server browser's name filter.",
+                                }
+                            }
                         }
                         if needs_password {
                             span { class: "inline-flex flex-none items-center gap-1.5 rounded-xs border border-edge px-2 py-px text-xs font-bold uppercase tracking-[.14em] text-muted",
@@ -571,15 +604,20 @@ fn ServerRow(server: ServerStatus) -> Element {
                             }
                         }
                     }
-                    if let Availability::Online { latency_ms } = server.state {
-                        p {
-                            class: "font-mono text-[15px] text-muted",
-                            title: "Approximate HTTPS latency to the server",
-                            "≈ {latency_ms} ms"
+                    if let Some(game) = &server.game {
+                        p { class: "flex flex-wrap items-baseline gap-x-3 text-[15px] text-muted",
+                            span { class: "wrap-anywhere", "{game.scenario}" }
+                            if let Availability::Online { latency_ms } = server.state {
+                                span {
+                                    class: "font-mono",
+                                    title: "Approximate HTTPS latency to the server",
+                                    "≈ {latency_ms} ms"
+                                }
+                            }
                         }
                     }
                 }
-                div { class: "flex flex-[1_0_148px] flex-col gap-1.5",
+                div { class: "flex flex-col gap-1.5",
                     div { class: "flex items-baseline justify-between gap-2",
                         span { class: "whitespace-nowrap font-mono text-[15px] {players_tone}",
                             "{players_text}"
@@ -597,76 +635,62 @@ fn ServerRow(server: ServerStatus) -> Element {
                         }
                     }
                 }
-                div { class: "flex min-w-0 flex-[1_0_196px] items-center justify-between gap-2",
-                    if server.game.is_some() {
-                        span { class: "whitespace-nowrap font-mono text-sm text-muted",
+                div { class: "relative flex items-center",
+                    if let Some((ip, port)) = endpoint {
+                        span { class: "font-mono text-sm whitespace-nowrap text-muted select-all",
                             "{server.address}"
                         }
-                    }
-                    if !server.address.is_empty() {
-                        button {
-                            r#type: "button",
-                            onclick: copy_address,
-                            aria_label: "{copy_label}",
-                            title: "Copy address",
-                            class: "inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-xs border border-line {copy_tone}",
-                            if copied() {
-                                {Icon::Check.render(18)}
-                            } else {
-                                {Icon::Copy.render(18)}
-                            }
+                        CopyButton {
+                            label: "IP",
+                            value: "{ip}",
+                            hint: "Copy the IP. In Reforger, open Multiplayer → Direct Join, paste the IP and set the port to {port}.",
                         }
                     }
                 }
-                div { class: "flex flex-[1_0_160px]",
-                    if server.can_join() {
-                        a {
-                            href: server.steam_join_url(),
-                            onclick: move |_| launching.set(true),
-                            aria_label: "Join {name}",
-                            class: "button-primary min-h-12 flex-auto px-5",
-                            "Join now"
-                            {Icon::ArrowRight.render(18)}
-                        }
-                    } else {
-                        button {
-                            r#type: "button",
-                            disabled: true,
-                            class: "inline-flex min-h-12 flex-auto cursor-not-allowed items-center justify-center rounded-xs border border-line px-5 text-[15px] font-bold uppercase tracking-[.14em] text-faint",
-                            "{server.status_label()}"
-                        }
+                if server.can_join() {
+                    a {
+                        href: steam_url,
+                        onclick: move |_| launching.set(true),
+                        aria_label: "{join_label} {name}",
+                        "aria-description": steam_hint,
+                        class: "server-tip button-primary relative min-h-12 px-4",
+                        "{join_label}"
+                        {Icon::ArrowRight.render(18)}
+                    }
+                } else {
+                    button {
+                        r#type: "button",
+                        disabled: true,
+                        class: "inline-flex min-h-12 cursor-not-allowed items-center justify-center rounded-xs border border-line px-5 text-[15px] font-bold uppercase tracking-[.14em] text-faint",
+                        "{server.status_label()}"
                     }
                 }
             }
-            if launching() && server.can_join() {
+            if launching() && server.can_join() && let Some((ip, port)) = endpoint {
                 section {
                     aria_label: "Launching the game",
                     class: "flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-line bg-raised px-5 py-4",
                     div { class: "flex min-w-0 flex-[999_1_320px] flex-col gap-1",
                         p { class: "text-[17px] font-semibold", "Opening Arma Reforger through Steam" }
+                        if invite.is_some() {
+                            p { class: "text-[15px] text-muted",
+                                "If loading stalls before downloads start, return here and click Retry join once."
+                            }
+                        }
                         p { class: "text-[15px] text-muted",
-                            "If Steam asks, allow the launch options for {name}."
+                            "For manual entry, choose Multiplayer → Direct Join. Enter "
+                            strong { class: "select-all", "{ip}" }
+                            " as the IP address and "
+                            strong { class: "select-all", "{port}" }
+                            " as the port."
                         }
                         if needs_password {
                             p { class: "text-[15px] text-muted",
-                                "This server asks for a password when you connect."
+                                "Enter the server password in the game when prompted."
                             }
-                        }
-                        p { class: "text-[15px] text-muted",
-                            "Nothing opened? Copy the address and paste it into Direct Join in the game's server browser."
                         }
                     }
-                    div { class: "flex flex-none flex-wrap items-center gap-2",
-                        button {
-                            r#type: "button",
-                            onclick: copy_address,
-                            class: "button-secondary min-h-11 px-4",
-                            if copied() {
-                                "Copied"
-                            } else {
-                                "Copy address"
-                            }
-                        }
+                    div { class: "flex flex-wrap items-center gap-2",
                         a {
                             href: STEAM_STORE_URL,
                             class: "button-secondary min-h-11 px-4",
