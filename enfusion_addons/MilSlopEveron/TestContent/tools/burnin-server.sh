@@ -26,7 +26,6 @@ addon_name() {
 require_idle() {
   exec 8>"$LOCK"
   flock -n 8 || fail "a burn-in server is running on $(hostname)"
-  exec 8>&-
 }
 
 # Servers started from this installation, whoever started them.
