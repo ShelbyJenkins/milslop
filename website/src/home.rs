@@ -1,7 +1,7 @@
 //! Mil Slop Website - Home
 //! ===========================
 //!
-//! The landing page: the live server browser.
+//! The landing page and server list.
 
 use dioxus::logger::tracing::warn;
 use dioxus::prelude::*;

@@ -14,27 +14,21 @@ dx serve
 
 `dx` compiles `tailwind.css` into `assets/tailwind.css` on every build and downloads the Tailwind CLI the first time. The generated file is committed so `cargo check` works without `dx`.
 
-Debug builds with an empty roster show sample servers. A debug-only `MILSLOP_STATUS_URL` overrides the roster. That endpoint must allow the development origin.
-
 `index.html` is the page shell, holding the fonts, meta tags and link-preview text. `dx` substitutes its placeholders (`{app_title}`, `{base_path}` and the like) and the first closing head tag as plain text, so keep them out of comments there.
 
-## Server status
+## Servers
 
-Add one entry per server to [hosts.json](hosts.json). Verify the HTTPS response lists the same public game IPv4 and UDP port before publishing.
+Edit [public/hosts.json](public/hosts.json) in display order. Use the exact in-game name and public IPv4 with its game port. Remove a row to unlist it. Run `tools/Publish-Servers.cmd` to publish just that file after the first full website deployment.
 
 ```json
 [
-  {"statusUrl": "https://west.example.com:8443/servers.json", "address": "203.0.113.24:2001"}
+  {"name": "Example", "address": "203.0.113.24:2001", "lobbyId": "d8305481-800e-4515-bd34-4b7ef6bc2454"}
 ]
 ```
 
-The build rejects invalid or duplicate endpoints and game addresses without contacting the servers. Each page load or manual refresh makes one GET per host. Latency measures time to the HTTPS response headers.
+`lobbyId` is the public lobby UUID for **Join via Steam**. Recheck it after re-registration. Omit it for **Open game** and manual Direct Join. For a locked server add `"password": true`. Never put a password in this public file.
 
-Each response contains `updatedAt` (Unix seconds) and one row in `servers`. A failed read, an address mismatch or data older than two minutes disables joining. **No reply** means the host reported the game offline. The copy icons put the server name or IP on the clipboard. Direct Join takes the port separately.
-
-For **Join via Steam**, add `"lobbyId": "<public lobby UUID>"` to that server's entry. Match the UUID to its current public IP and port. Recheck it after re-registration. Without it, **Open game** launches Reforger for manual Direct Join.
-
-**Retry join** resends the same Steam invitation if loading stalls before Workshop downloads start. Enter passwords only in Reforger.
+The page reads the list once on load. It does not check game availability.
 
 ## Arena art
 
@@ -46,7 +40,7 @@ For **Join via Steam**, add `"lobbyId": "<public lobby UUID>"` to that server's 
 ./tools/Publish-Website.ps1
 ```
 
-Run from the revision that passed the Website check. The script rebuilds the site and replaces `gh-pages` with one commit. Publish the previous roster to undo a listing.
+Run from the revision that passed the Website check. The script rebuilds the site and replaces `gh-pages` with one commit.
 
 `dx` copies everything in `public/` to the site root. `public/CNAME` holds the custom domain, and the site is built for the root of that domain. Pages drops the domain from its settings when a publish leaves the file out, so the script refuses to run without it.
 

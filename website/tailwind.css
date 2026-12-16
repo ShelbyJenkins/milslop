@@ -3,7 +3,7 @@
  *
  * `dx` compiles this file into assets/tailwind.css on every build. The look
  * follows the add-ons' Workshop covers: a dark navy ground, pale steel text
- * and wide-tracked capitals. Live mint marks online status.
+ * and wide-tracked capitals.
  */
 
 @import "tailwindcss" source(none);
@@ -22,7 +22,6 @@
   --color-signal: #ffb547;
   --color-signal-hover: #ffc870;
   --color-live: #74e0a6;
-  --color-alert: #ff8f80;
 
   --font-sans: "Barlow", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;

@@ -182,12 +182,10 @@ pub fn NotFound(segments: Vec<String>) -> Element {
 #[derive(Clone, Copy, PartialEq)]
 pub enum Icon {
     ArrowRight,
-    Refresh,
     Copy,
     Check,
     Lock,
     Close,
-    Warning,
 }
 
 impl Icon {
@@ -196,12 +194,10 @@ impl Icon {
     pub fn render(self, size: u32) -> Element {
         let (paths, stroke_width): (&[&str], &str) = match self {
             Icon::ArrowRight => (&["M5 12h13M12 6l6 6-6 6"], "2.5"),
-            Icon::Refresh => (&["M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"], "2.5"),
             Icon::Copy => (&["M9 9h11v11H9z", "M5 15V5a1 1 0 0 1 1-1h10"], "2"),
             Icon::Check => (&["M5 12l5 5 9-10"], "2.5"),
             Icon::Lock => (&["M5 11h14v9H5z", "M8 11V8a4 4 0 0 1 8 0v3"], "2.5"),
             Icon::Close => (&["M6 6l12 12M18 6L6 18"], "2.5"),
-            Icon::Warning => (&["M12 4l9 16H3z", "M12 10v4M12 17v.5"], "2.5"),
         };
 
         rsx! {

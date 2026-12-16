@@ -85,6 +85,7 @@ fn main() {
 
 #[component]
 fn App() -> Element {
+    servers::use_server_list();
     rsx! {
         document::Link { rel: "icon", href: FAVICON }
         Router::<Route> {}
