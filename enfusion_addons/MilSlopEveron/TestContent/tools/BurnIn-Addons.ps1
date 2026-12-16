@@ -28,7 +28,7 @@ function Invoke-Limited([string]$Program, [string[]]$Arguments) {
 }
 
 function Invoke-Server([string]$Command) {
-    $output = Invoke-Limited $ssh ($sshOptions + $ServerHost + $Command)
+    $output = Invoke-Limited $ssh (@('-n') + $sshOptions + $ServerHost + $Command)
     if ($LASTEXITCODE -ne 0) { throw "${ServerHost}: '$Command' failed with exit code $LASTEXITCODE." }
     return @($output)
 }
