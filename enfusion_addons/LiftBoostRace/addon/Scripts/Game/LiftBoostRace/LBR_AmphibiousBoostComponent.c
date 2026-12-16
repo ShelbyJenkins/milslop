@@ -10,6 +10,7 @@ class LBR_AmphibiousBoostComponent : LBR_SiroccoBoostComponent
 	protected float m_fWaterForwardPitch;
 
 	protected BuoyancyComponent m_Buoyancy;
+	protected bool m_bHeldThroughRecharge;
 
 	override void OnPostInit(IEntity owner)
 	{
@@ -17,11 +18,19 @@ class LBR_AmphibiousBoostComponent : LBR_SiroccoBoostComponent
 		m_Buoyancy = BuoyancyComponent.Cast(owner.FindComponent(BuoyancyComponent));
 	}
 
+	override void SetHeld(IEntity driver, bool held, int driveDirection = 0, EVehicleDrivingAssistanceMode assistance = EVehicleDrivingAssistanceMode.FULL)
+	{
+		if (!held || driver != m_Driver) m_bHeldThroughRecharge = false;
+		super.SetHeld(driver, held, driveDirection, assistance);
+	}
+
 	override protected void OnBoostStateReplicated()
 	{
-		// The first snapshot after recharge has already spent charge. Resume its curve instead of starting a partial boost.
-		if (m_bHeld && m_bServerRunning && m_fBoostAge == 0)
+		// Local charge can fill before the first running snapshot, which has already spent charge.
+		if (m_bHeldThroughRecharge && m_bServerRunning && m_fBoostAge == 0)
 			m_fBoostAge = m_fServerBoostAge;
+		if (m_bServerRunning || m_bServerWaitingForRecharge)
+			m_bHeldThroughRecharge = m_bHeld && m_bServerWaitingForRecharge;
 		super.OnBoostStateReplicated();
 	}
 
