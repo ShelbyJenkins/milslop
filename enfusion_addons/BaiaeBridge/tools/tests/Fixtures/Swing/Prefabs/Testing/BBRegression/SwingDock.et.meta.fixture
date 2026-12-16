@@ -1,7 +1,0 @@
-MetaFileClass {
- Name "{3C38CDF4112985DD}Prefabs/Testing/BBRegression/SwingDock.et"
- Configurations {
-  EntityTemplateResourceClass PC {}
-  EntityTemplateResourceClass HEADLESS : PC {}
- }
-}

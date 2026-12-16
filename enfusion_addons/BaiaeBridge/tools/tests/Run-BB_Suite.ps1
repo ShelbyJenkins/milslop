@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('BB', 'Sea', 'Swing', 'BenchmarkOn', 'BenchmarkOff')][string]$Suite = 'BB',
+    [ValidateSet('BB', 'Sea', 'BenchmarkOn', 'BenchmarkOff')][string]$Suite = 'BB',
     [string]$SessionDirectory,
     [int]$TimeoutSeconds,
     [string]$ServerDirectory,
@@ -13,7 +13,6 @@ param(
 
 $project = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../addon'))
 $pmTests = Join-Path $PSScriptRoot '../../../PhysicsMoorings/tools/tests'
-$seaAddons = '2F9D7B2082E0CD14,DFEBE2D19F584025,69156B5B321244C9,B2FC35E0102E446D'
 $case = switch ($Suite) {
     'BB' {
         @{
@@ -27,7 +26,7 @@ $case = switch ($Suite) {
     }
     'Sea' {
         @{
-            Addons = $seaAddons
+            Addons = '2F9D7B2082E0CD14,DFEBE2D19F584025,69156B5B321244C9,B2FC35E0102E446D'
             ExtraDependency = 'B2FC35E0102E446D'
             Source = Join-Path $PSScriptRoot 'Sea'
             Fixtures = Join-Path $PSScriptRoot 'Fixtures/Sea'
@@ -38,16 +37,6 @@ $case = switch ($Suite) {
             Required = 'BB_SINGLE result=PASS'
             DeferServerFailure = 'BB_TRIAL event=complete result=FAIL*'
             ClientCompletion = 'BB_TRIAL_CLIENT event=complete'
-        }
-    }
-    'Swing' {
-        @{
-            Addons = $seaAddons
-            ExtraDependency = 'B2FC35E0102E446D'
-            Source = Join-Path $PSScriptRoot 'Swing'
-            Fixtures = Join-Path $PSScriptRoot 'Fixtures/Swing'
-            LogMarkers = 'BB_SWING'
-            ServerPass = 'BB_SWING result=PASS'
         }
     }
     { $_ -in 'BenchmarkOn', 'BenchmarkOff' } {

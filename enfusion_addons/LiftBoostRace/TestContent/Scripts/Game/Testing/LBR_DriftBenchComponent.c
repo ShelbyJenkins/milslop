@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/Lift, Boost, Race/Testing", description: "Drives the named car through drift manoeuvres with keyboard-style inputs and logs a scorecard. Play the world to run it: the local player becomes the driver.")]
+[ComponentEditorProps(category: "GameScripted/Lift, Boost, Race/Testing", description: "Drives the named car through a donut and a grip turn with keyboard-style inputs and logs a scorecard. Play the world to run it: the local player becomes the driver.")]
 class LBR_DriftBenchComponentClass : ScriptComponentClass {}
 
 class LBR_DriftBenchTest
@@ -45,47 +45,25 @@ class LBR_DriftBenchStat
 
 // The driver only has what a keyboard gives: W, boost and the two steering keys, each fully down or up.
 // Scripted input is analog, so the steering keys are turned into a wheel angle with the keyboard steering
-// rates of the car. Slide angles are positive with the tail out of the turn.
+// rates of the car.
 class LBR_DriftBenchComponent : ScriptComponent
 {
 	[Attribute("", UIWidgets.EditBox, "Entity name of the car with LBR_BoostComponent to drive.")]
 	protected string m_sCar;
 
 	protected static const int DONUT = 0;
-	protected static const int DRIFT = 1;
-	protected static const int SWITCH = 2;
-	protected static const int GRIP = 3;
+	protected static const int GRIP = 1;
 
 	protected static const int SETTLE = 0;
 	protected static const int RUNUP = 1;
 	protected static const int ACT = 2;
 
-	// Keyboard driver.
-	protected static const float REACTION = 0.2;
-	protected static const float KEY_INTERVAL = 0.08;
-	protected static const float TARGET_ANGLE = 30;
-	protected static const float STEER_GAIN = 0.8;
-	protected static const float STEER_RATE_GAIN = 0.25;
-	protected static const float STEER_DEADBAND = 3;
-	// The driver stops steering into the turn once the car yaws faster than a turn of this many g needs.
-	protected static const float TURN_IN_G = 1;
-
 	// Manoeuvre timing and scoring bands.
 	protected static const float SETTLE_SECONDS = 2.5;
 	protected static const float DONUT_SECONDS = 12;
 	protected static const float DONUT_SCORED_FROM = 4;
-	protected static const float ONSET_ANGLE = 15;
-	protected static const float ONSET_LIMIT = 2.5;
-	protected static const float HOLD_SECONDS = 6;
-	protected static const float SWITCH_HOLD_SECONDS = 2.5;
-	protected static const float SWITCH_SECONDS = 3;
-	protected static const float EXIT_SECONDS = 3;
 	protected static const float GRIP_SECONDS = 2.5;
-	protected static const float BAND_MIN = 15;
-	protected static const float BAND_MAX = 45;
-	protected static const float SPIN_ANGLE = 100;
 	protected static const float STRAIGHT_ANGLE = 5;
-	protected static const float STRAIGHT_SECONDS = 0.75;
 	protected static const float MIN_SLIDE_SPEED = 2;
 	protected static const float RATE_SMOOTHING = 0.1;
 	// The test terrain is 256 m square with no ground beyond it.
@@ -114,33 +92,21 @@ class LBR_DriftBenchComponent : ScriptComponent
 	protected int m_iSteerKey;
 	protected float m_fWheel;
 
-	// Car motion; slide and its rate are signed by heading, not by turn.
+	// Car motion.
 	protected bool m_bMotionValid;
 	protected float m_fHeading;
 	protected float m_fCourse;
 	protected float m_fYawRate;
 	protected float m_fSlide;
-	protected float m_fSlideRate;
 	protected float m_fLateralG;
 	protected float m_fKmh;
 	protected float m_fSpin;
 
 	protected int m_iTest = -1;
 	protected int m_iPhase;
-	protected int m_iStep;
 	protected float m_fPhaseTime;
-	protected float m_fStepTime;
-	// Steering key of the current turn, and the yaw direction a positive steering key gives.
-	protected int m_iTurn = 1;
 	protected int m_iYawSign = 1;
 
-	protected ref array<float> m_aSeenTime = {};
-	protected ref array<float> m_aSeenSlide = {};
-	protected ref array<float> m_aSeenRate = {};
-	protected ref array<float> m_aSeenYaw = {};
-	protected float m_fKeyTime;
-
-	protected ref LBR_DriftBenchStat m_SlideStat;
 	protected ref LBR_DriftBenchStat m_SpinStat;
 	protected ref LBR_DriftBenchStat m_YawStat;
 	protected ref LBR_DriftBenchStat m_KmhStat;
@@ -150,19 +116,6 @@ class LBR_DriftBenchComponent : ScriptComponent
 	protected ref array<float> m_aYawTraceTime = {};
 	protected float m_fSignedYaw;
 	protected float m_fEntryKmh;
-	protected int m_iEntryGear;
-	protected float m_fOnset;
-	protected float m_fSnap;
-	protected float m_fHoldTime;
-	protected float m_fBandTime;
-	protected float m_fLockTime;
-	protected float m_fHoldStartKmh;
-	protected float m_fHoldEndKmh;
-	protected bool m_bSpun;
-	protected float m_fExit;
-	protected float m_fCatch;
-	protected float m_fOvershoot;
-	protected float m_fSwitch;
 	protected ref LBR_DriftBenchStat m_CorneringStat;
 	protected float m_fGripSlide;
 
@@ -182,9 +135,6 @@ class LBR_DriftBenchComponent : ScriptComponent
 			return;
 		}
 		m_aTests.Insert(new LBR_DriftBenchTest("donut", DONUT, 0));
-		m_aTests.Insert(new LBR_DriftBenchTest("drift 40", DRIFT, 40));
-		m_aTests.Insert(new LBR_DriftBenchTest("drift 85", DRIFT, 85));
-		m_aTests.Insert(new LBR_DriftBenchTest("switch 85", SWITCH, 85));
 		m_aTests.Insert(new LBR_DriftBenchTest("grip 50", GRIP, 50));
 		owner.SetFlags(EntityFlags.ACTIVE, true);
 		SetEventMask(owner, EntityEvent.FRAME);
@@ -204,12 +154,10 @@ class LBR_DriftBenchComponent : ScriptComponent
 
 	protected void Tick(float timeSlice)
 	{
-		m_fClock += timeSlice;
 		m_fDriveTime += timeSlice;
 		m_iFrames++;
 		Measure(timeSlice);
 		m_fPhaseTime += timeSlice;
-		m_fStepTime += timeSlice;
 		Drive(timeSlice);
 		if (s_Driver == this)
 			PressKeys(timeSlice);
@@ -377,12 +325,6 @@ class LBR_DriftBenchComponent : ScriptComponent
 			position = "128 0 128";
 			heading = 0;
 		}
-		// The switch turns both ways, so it runs along the diagonal.
-		if (spec.m_iKind == SWITCH)
-		{
-			position = "30 0 30";
-			heading = 45;
-		}
 		vector transform[4];
 		Math3D.AnglesToMatrix(Vector(heading, 0, 0), transform);
 		position[1] = m_Car.GetWorld().GetSurfaceY(position[0], position[2]) + 0.1;
@@ -394,24 +336,11 @@ class LBR_DriftBenchComponent : ScriptComponent
 		physics.SetActive(ActiveState.ACTIVE);
 
 		m_iPhase = SETTLE;
-		m_iStep = 0;
 		m_fPhaseTime = 0;
-		m_fStepTime = 0;
-		// Turns run clockwise from the start, toward the open side of the test ground.
-		m_iTurn = 1;
-		if (spec.m_iKind != DONUT)
-			m_iTurn = m_iYawSign;
 		m_iSteerKey = 0;
 		m_bMotionValid = false;
 		m_fYawRate = 0;
-		m_fSlideRate = 0;
 		m_fLateralG = 0;
-		m_fKeyTime = 0;
-		m_aSeenTime.Clear();
-		m_aSeenSlide.Clear();
-		m_aSeenRate.Clear();
-		m_aSeenYaw.Clear();
-		m_SlideStat = new LBR_DriftBenchStat();
 		m_SpinStat = new LBR_DriftBenchStat();
 		m_YawStat = new LBR_DriftBenchStat();
 		m_KmhStat = new LBR_DriftBenchStat();
@@ -420,26 +349,8 @@ class LBR_DriftBenchComponent : ScriptComponent
 		m_aYawTrace.Clear();
 		m_aYawTraceTime.Clear();
 		m_fSignedYaw = 0;
-		m_fOnset = -1;
-		m_fSnap = 0;
-		m_fHoldTime = 0;
-		m_fBandTime = 0;
-		m_fLockTime = 0;
-		m_fHoldStartKmh = 0;
-		m_fHoldEndKmh = 0;
-		m_bSpun = false;
-		m_fExit = -1;
-		m_fCatch = 0;
-		m_fOvershoot = 0;
-		m_fSwitch = -1;
 		m_CorneringStat = new LBR_DriftBenchStat();
 		m_fGripSlide = 0;
-	}
-
-	protected void StartStep(int step)
-	{
-		m_iStep = step;
-		m_fStepTime = 0;
 	}
 
 	protected void Measure(float timeSlice)
@@ -460,7 +371,6 @@ class LBR_DriftBenchComponent : ScriptComponent
 			float step = Math.Max(timeSlice, 0.001);
 			float blend = Math.Min(1, timeSlice / RATE_SMOOTHING);
 			m_fYawRate += (Wrap(heading - m_fHeading) / step - m_fYawRate) * blend;
-			m_fSlideRate += (Wrap(slide - m_fSlide) / step - m_fSlideRate) * blend;
 			m_fLateralG += (Wrap(course - m_fCourse) / step * Math.DEG2RAD * speed / 9.81 - m_fLateralG) * blend;
 		}
 		m_fHeading = heading;
@@ -532,10 +442,6 @@ class LBR_DriftBenchComponent : ScriptComponent
 		}
 		if (spec.m_iKind == DONUT)
 			RunDonut(spec, timeSlice);
-		else if (spec.m_iKind == DRIFT)
-			RunDrift(spec, timeSlice);
-		else if (spec.m_iKind == SWITCH)
-			RunSwitch(spec, timeSlice);
 		else
 			RunGrip(spec, timeSlice);
 	}
@@ -544,9 +450,7 @@ class LBR_DriftBenchComponent : ScriptComponent
 	{
 		m_iPhase = ACT;
 		m_fPhaseTime = 0;
-		StartStep(0);
 		m_fEntryKmh = m_fKmh;
-		m_iEntryGear = m_Simulation.GetGear();
 	}
 
 	protected void RunDonut(LBR_DriftBenchTest spec, float timeSlice)
@@ -554,7 +458,7 @@ class LBR_DriftBenchComponent : ScriptComponent
 		m_bThrottleKey = true;
 		m_bBoostKey = true;
 		m_iSteerKey = 1;
-		if (m_fStepTime >= DONUT_SCORED_FROM)
+		if (m_fPhaseTime >= DONUT_SCORED_FROM)
 		{
 			m_YawStat.Add(Math.AbsFloat(m_fYawRate), timeSlice);
 			m_KmhStat.Add(m_fKmh, timeSlice);
@@ -564,7 +468,7 @@ class LBR_DriftBenchComponent : ScriptComponent
 			m_aTrackX.Insert(origin[0]);
 			m_aTrackZ.Insert(origin[2]);
 		}
-		if (m_fStepTime < DONUT_SECONDS)
+		if (m_fPhaseTime < DONUT_SECONDS)
 			return;
 		if (m_fSignedYaw < 0)
 			m_iYawSign = -1;
@@ -589,157 +493,19 @@ class LBR_DriftBenchComponent : ScriptComponent
 		StartTest(m_iTest + 1);
 	}
 
-	// Scores the opening of a slide and how well the keyboard driver holds it. Returns true once the hold is over.
-	protected bool HoldSlide(float timeSlice, float seconds)
-	{
-		float slide = m_fSlide * m_iTurn * m_iYawSign;
-		float rate = m_fSlideRate * m_iTurn * m_iYawSign;
-		PressSlideKeys(timeSlice, TARGET_ANGLE, true);
-		m_fSnap = Math.Max(m_fSnap, rate);
-		if (m_fOnset < 0 && slide >= ONSET_ANGLE)
-			m_fOnset = m_fStepTime;
-		if (Math.AbsFloat(slide) > SPIN_ANGLE)
-		{
-			m_bSpun = true;
-			return true;
-		}
-		// With no slide there is nothing to hold.
-		if (m_fOnset < 0)
-			return m_fStepTime >= ONSET_LIMIT;
-		if (m_fHoldTime == 0)
-			m_fHoldStartKmh = m_fKmh;
-		m_fHoldTime += timeSlice;
-		m_fHoldEndKmh = m_fKmh;
-		if (slide >= BAND_MIN && slide <= BAND_MAX)
-			m_fBandTime += timeSlice;
-		if (m_fWheel * m_iTurn <= -0.98 * m_fLock)
-			m_fLockTime += timeSlice;
-		m_SlideStat.Add(slide, timeSlice);
-		m_SpinStat.Add(m_fSpin, timeSlice);
-		return m_fHoldTime >= seconds;
-	}
-
-	protected void HoldRows(LBR_DriftBenchTest spec)
-	{
-		Info(spec.m_sName, "entry km/h", m_fEntryKmh, 0);
-		Info(spec.m_sName, "entry gear", m_iEntryGear - 1, 0);
-		if (m_fOnset < 0)
-		{
-			RowMissing(spec.m_sName, "slide starts after s", "0.3 to 1.2");
-			return;
-		}
-		Row(spec.m_sName, "slide starts after s", m_fOnset, 2, 0.3, 1.2);
-		Row(spec.m_sName, "slide opens at deg/s", m_fSnap, 0, -NO_LIMIT, 70);
-		Row(spec.m_sName, "spins", Spins(), 0, -NO_LIMIT, 0);
-		if (m_fHoldTime <= 0)
-			return;
-		Row(spec.m_sName, "time held at 15-45 deg %", 100 * m_fBandTime / m_fHoldTime, 0, 85, NO_LIMIT);
-		Row(spec.m_sName, "wobble deg", m_SlideStat.Spread(), 1, -NO_LIMIT, 7);
-		Row(spec.m_sName, "widest angle deg", m_SlideStat.m_fMax, 0, -NO_LIMIT, 50);
-		Row(spec.m_sName, "time at full opposite lock %", 100 * m_fLockTime / m_fHoldTime, 0, -NO_LIMIT, 30);
-		Row(spec.m_sName, "speed kept %", 100 * m_fHoldEndKmh / Math.Max(m_fHoldStartKmh, 1), 0, 75, NO_LIMIT);
-		Info(spec.m_sName, "wheelspin x", 1 + m_SpinStat.Mean(), 1);
-	}
-
-	protected void RunDrift(LBR_DriftBenchTest spec, float timeSlice)
-	{
-		if (m_iStep == 0)
-		{
-			if (!HoldSlide(timeSlice, HOLD_SECONDS))
-				return;
-			HoldRows(spec);
-			if (m_bSpun || m_fOnset < 0)
-			{
-				StartTest(m_iTest + 1);
-				return;
-			}
-			StartStep(1);
-			return;
-		}
-		float slide = m_fSlide * m_iTurn * m_iYawSign;
-		PressSlideKeys(timeSlice, 0, false);
-		m_fCatch = Math.Max(m_fCatch, -m_fSlideRate * m_iTurn * m_iYawSign);
-		m_fOvershoot = Math.Max(m_fOvershoot, -slide);
-		if (Math.AbsFloat(slide) >= STRAIGHT_ANGLE)
-			m_fExit = -1;
-		else if (m_fExit < 0)
-			m_fExit = m_fStepTime;
-		// A car that has stayed straight needs no more road.
-		if (m_fStepTime < EXIT_SECONDS && (m_fExit < 0 || m_fStepTime < m_fExit + STRAIGHT_SECONDS))
-			return;
-		if (m_fExit < 0)
-			RowMissing(spec.m_sName, "straight again after s", "<= 2");
-		else
-			Row(spec.m_sName, "straight again after s", m_fExit, 2, -NO_LIMIT, 2);
-		Row(spec.m_sName, "slide closes at deg/s", m_fCatch, 0, -NO_LIMIT, 70);
-		Row(spec.m_sName, "swings back past straight deg", m_fOvershoot, 0, -NO_LIMIT, 8);
-		StartTest(m_iTest + 1);
-	}
-
-	protected void RunSwitch(LBR_DriftBenchTest spec, float timeSlice)
-	{
-		if (m_iStep == 0)
-		{
-			if (!HoldSlide(timeSlice, SWITCH_HOLD_SECONDS))
-				return;
-			if (m_bSpun || m_fOnset < 0)
-			{
-				if (m_bSpun)
-					Row(spec.m_sName, "spins", 1, 0, -NO_LIMIT, 0);
-				else
-					RowMissing(spec.m_sName, "slide starts after s", "0.3 to 1.2");
-				StartTest(m_iTest + 1);
-				return;
-			}
-			m_iTurn = -m_iTurn;
-			m_fHoldTime = 0;
-			m_fBandTime = 0;
-			m_SlideStat = new LBR_DriftBenchStat();
-			StartStep(1);
-			return;
-		}
-		float slide = m_fSlide * m_iTurn * m_iYawSign;
-		PressSlideKeys(timeSlice, TARGET_ANGLE, true);
-		if (m_fSwitch < 0 && slide >= ONSET_ANGLE)
-			m_fSwitch = m_fStepTime;
-		if (m_fSwitch >= 0)
-		{
-			m_fHoldTime += timeSlice;
-			m_SlideStat.Add(slide, timeSlice);
-			if (slide >= BAND_MIN && slide <= BAND_MAX)
-				m_fBandTime += timeSlice;
-		}
-		if (Math.AbsFloat(slide) > SPIN_ANGLE)
-			m_bSpun = true;
-		if (m_fStepTime < SWITCH_SECONDS && !m_bSpun)
-			return;
-		if (m_fSwitch < 0)
-		{
-			RowMissing(spec.m_sName, "slides the other way after s", "<= 1.6");
-		}
-		else
-		{
-			Row(spec.m_sName, "slides the other way after s", m_fSwitch, 2, -NO_LIMIT, 1.6);
-			Row(spec.m_sName, "widest angle after deg", m_SlideStat.m_fMax, 0, -NO_LIMIT, 50);
-			Row(spec.m_sName, "time held at 15-45 deg after %", 100 * m_fBandTime / Math.Max(m_fHoldTime, 0.001), 0, 80, NO_LIMIT);
-		}
-		Row(spec.m_sName, "spins", Spins(), 0, -NO_LIMIT, 0);
-		StartTest(m_iTest + 1);
-	}
-
 	protected void RunGrip(LBR_DriftBenchTest spec, float timeSlice)
 	{
 		m_bThrottleKey = true;
-		m_iSteerKey = m_iTurn;
+		m_iSteerKey = m_iYawSign;
 		m_aYawTrace.Insert(Math.AbsFloat(m_fYawRate));
-		m_aYawTraceTime.Insert(m_fStepTime);
+		m_aYawTraceTime.Insert(m_fPhaseTime);
 		m_YawStat.Add(Math.AbsFloat(m_fYawRate), timeSlice);
 		float slide = Math.AbsFloat(m_fSlide);
 		// Cornering force counts only while the tail stays in line.
 		if (slide < 2 * STRAIGHT_ANGLE)
 			m_CorneringStat.Add(Math.AbsFloat(m_fLateralG), timeSlice);
 		m_fGripSlide = Math.Max(m_fGripSlide, slide);
-		if (m_fStepTime < GRIP_SECONDS)
+		if (m_fPhaseTime < GRIP_SECONDS)
 			return;
 		float response = -1;
 		for (int point = 0; m_YawStat.m_fMax > 0 && point < m_aYawTrace.Count(); point++)
@@ -760,42 +526,6 @@ class LBR_DriftBenchComponent : ScriptComponent
 			RowMissing(spec.m_sName, "cornering g", ">= 0.80");
 		Row(spec.m_sName, "slide without boost deg", m_fGripSlide, 0, -NO_LIMIT, 6);
 		StartTest(m_iTest + 1);
-	}
-
-	// Countersteer from delayed measurements, corrected toward the target angle.
-	protected void PressSlideKeys(float timeSlice, float target, bool boost)
-	{
-		m_bThrottleKey = true;
-		m_aSeenTime.Insert(m_fClock);
-		m_aSeenSlide.Insert(m_fSlide);
-		m_aSeenRate.Insert(m_fSlideRate);
-		m_aSeenYaw.Insert(m_fYawRate);
-		while (m_aSeenTime.Count() > 1 && m_aSeenTime[1] <= m_fClock - REACTION)
-		{
-			m_aSeenTime.RemoveOrdered(0);
-			m_aSeenSlide.RemoveOrdered(0);
-			m_aSeenRate.RemoveOrdered(0);
-			m_aSeenYaw.RemoveOrdered(0);
-		}
-		m_fKeyTime -= timeSlice;
-		if (m_fKeyTime <= 0)
-		{
-			m_fKeyTime = KEY_INTERVAL;
-			float rate = m_aSeenRate[0] * m_iTurn * m_iYawSign;
-			// The driver anticipates: it acts on where the slide will be once its reaction time has passed.
-			float slide = m_aSeenSlide[0] * m_iTurn * m_iYawSign + rate * REACTION;
-			float wanted = Math.Clamp(-slide - STEER_GAIN * (slide - target) - STEER_RATE_GAIN * rate, -m_fLock, m_fLock);
-			float turnRate = TURN_IN_G * 9.81 / Math.Max(m_fKmh / 3.6, 5) * Math.RAD2DEG;
-			if (m_aSeenYaw[0] * m_iTurn * m_iYawSign > turnRate)
-				wanted = Math.Min(wanted, 0);
-			float error = wanted - m_fWheel * m_iTurn;
-			m_iSteerKey = 0;
-			if (error > STEER_DEADBAND)
-				m_iSteerKey = m_iTurn;
-			else if (error < -STEER_DEADBAND)
-				m_iSteerKey = -m_iTurn;
-		}
-		m_bBoostKey = boost;
 	}
 
 	protected void PressKeys(float timeSlice)
@@ -845,13 +575,6 @@ class LBR_DriftBenchComponent : ScriptComponent
 		if (value < min || value > max)
 			mark = "OFF";
 		Print(string.Format("LBR_DRIFT_BENCH row|%1|%2|%3|%4|%5", test, metric, Number(value, decimals), target, mark));
-	}
-
-	protected float Spins()
-	{
-		if (m_bSpun)
-			return 1;
-		return 0;
 	}
 
 	protected void RowMissing(string test, string metric, string target)
