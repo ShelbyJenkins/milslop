@@ -14,7 +14,9 @@ Arma Reforger and [Surface Text](../SurfaceText/README.md).
   by up to one base width.
 - The base carries the packed tires’ mass and collision and replicates release.
   A direct hit at 8 m/s normal speed and 140 N·s or a 45° tilt frees the top three.
-  Frame failure or a 90° tilt frees the rest. Released tires stay loose.
+  Frame failure or a 90° tilt frees the rest. Released tires stay loose and
+  must still support vehicles. A tire lying flat supported a car for 1.58 s
+  and an upright one for 3.73 s.
 - Keep the lower and top tire boxes in slots 5 and 6 of `MS_BarricadeBase.et`.
   Start both on FireView to avoid contact with the tires during assembly.
 - End caps attach rigidly to the base. Each board attaches to the base and
@@ -32,6 +34,24 @@ Arma Reforger and [Surface Text](../SurfaceText/README.md).
   `Materials/Tires/MS_TireRubber.physmat`. Keep the surface reference in
   `MS_TireRubber.emat` so the engine loads the physics material.
 
+## Loose stacks in multiplayer
+
+Clients keep packed barricades and parked stacks collision-only. Loose piles
+and weighted stands follow the server's wake and sleep state so they can
+yield to a car and still support it. A part that streams in asleep needs
+simulation immediately. On a transition to sleep, allow up to four 250 ms
+intervals for motion and vehicle contact to settle. An idling car could
+otherwise keep the tire rigid indefinitely.
+
+A false stop means the driver drops below 2 mph while the server still
+measures over 5 mph. The table compares collision-only copies with local simulation.
+A late joiner received all nine parts asleep within 1 cm of the server.
+
+| Impact | False stop | Peak correction | Last correction over 2 mm |
+|---|---|---|---|
+| Pile at 13 mph | 0.30 → 0 s | 1.36 → 0.47 m | 1.12 → 2.47 s |
+| Stand at 22 mph | 0.58 → 0 s | 2.49 → 1.08 m | 4.73 → 5.67 s |
+
 ## Game Master
 
 `Configs/Editor/PlaceableEntities/TrackProps.conf` lists the
@@ -40,7 +60,9 @@ override registers the list. Each entry adds a replicated root where the
 product prefab has none. A Game Master move resets the root's transform on
 every machine. Barricades and stacks carry their detached frame pieces and tires.
 The server refits duckboard ramps and sends clients the hidden boxes' positions,
-orientations and sizes.
+orientations and sizes. All six boxes matched after loading and moving the ramp.
+The wooden jump's entry fits locally and stays outside the parent's replication
+node so it can be removed independently.
 
 ## AI navigation
 

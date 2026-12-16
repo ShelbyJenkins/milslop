@@ -298,7 +298,7 @@
       "heavy_max_roll_degrees": 20,
       "heavy_max_pitch_degrees": 15,
       "heavy_max_angular_degrees": 30,
-      "hold_seconds": 45,
+      "hold_seconds": 55,
       "late_join_hold_seconds": 90,
       "sink_seconds": 150,
       "keel_y": -8.0678,

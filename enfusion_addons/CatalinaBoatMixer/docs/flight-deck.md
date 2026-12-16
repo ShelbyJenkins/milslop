@@ -247,6 +247,10 @@ never a jump. A body joins the track when it touches the deck and blends off it 
 second when it loses support, even while it stays near the ship. **Send Seconds**,
 **Exact** and **Deck Pose Tolerance** on the ship prefab tune it.
 
+On Adelaide a Cessna hit cargo on the pilot's client and missed it on the
+server. This is an accepted limit of deck playback. Keep the shared timing
+without an aircraft-specific offset.
+
 **A pilot's own vehicle.** This is the fix for the mismatch described in the summary.
 Script cannot give the engine's correction a frame, so Core keeps the two copies from
 being compared wherever they cannot agree.
@@ -254,6 +258,8 @@ being compared wherever they cannot agree.
 - **On the deck.** While a deck supports a car or helicopter, and for a second after,
   the server raises that vehicle's allowances so no correction is sent. The deck track
   already places the pilot's copy. The stock allowances return afterwards.
+  Keep this behaviour on Adelaide. A diagnostic run with stock corrections
+  enabled on deck recorded jumps of 3.23–3.80 m at about 23 mph.
 - **Leaving.** When the track lets go, the last placement gives the body the motion the
   track was drawing, adjusted for the one-step draw lag, and the client's own simulation
   carries on. After 0.15 s without deck or ground contact the vehicle counts as flying.

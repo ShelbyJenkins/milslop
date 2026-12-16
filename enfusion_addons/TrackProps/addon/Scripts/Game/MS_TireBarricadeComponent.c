@@ -410,7 +410,14 @@ class MS_TireFastener
 	}
 }
 
-[ComponentEditorProps(category: "GameScripted/TrackProps", description: "Leaves tire and frame physics to the server.")]
+enum MS_ETireProxyState
+{
+	HELD,
+	AWAKE,
+	ASLEEP
+}
+
+[ComponentEditorProps(category: "GameScripted/TrackProps", description: "Handles impacts and sleep for tire stacks and barricades.")]
 class MS_TireBarricadePartComponentClass : ScriptComponentClass {}
 
 class MS_TireBarricadePartComponent : ScriptComponent
@@ -423,6 +430,9 @@ class MS_TireBarricadePartComponent : ScriptComponent
 	protected IEntity m_FrameBase;
 	protected float m_fPanelLimit;
 
+	[RplProp(onRplName: "ApplyProxyState")]
+	protected MS_ETireProxyState m_eProxyState;
+
 	void Watch(MS_LooseTirePileComponent assembly, IEntity base)
 	{
 		m_Assembly = assembly;
@@ -433,6 +443,7 @@ class MS_TireBarricadePartComponent : ScriptComponent
 		SetEventMask(GetOwner(), EntityEvent.PHYSICSACTIVE | EntityEvent.JOINTBREAK);
 		if (m_FrameBase || MS_TireBarricadeBaseComponent.Cast(this))
 			SetEventMask(GetOwner(), EntityEvent.CONTACT | EntityEvent.PHYSICSMOVE);
+		SyncProxyState(GetOwner().GetPhysics().IsActive());
 	}
 
 	override void EOnPhysicsMove(IEntity owner)
@@ -450,6 +461,7 @@ class MS_TireBarricadePartComponent : ScriptComponent
 	void Park()
 	{
 		GetOwner().GetPhysics().ChangeSimulationState(SimulationState.COLLISION);
+		SyncProxyState(false);
 		SetEventMask(GetOwner(), EntityEvent.CONTACT);
 	}
 
@@ -458,12 +470,31 @@ class MS_TireBarricadePartComponent : ScriptComponent
 		if (!m_FrameBase && !MS_TireBarricadeBaseComponent.Cast(this))
 			ClearEventMask(GetOwner(), EntityEvent.CONTACT);
 		GetOwner().GetPhysics().ChangeSimulationState(SimulationState.SIMULATION);
+		SyncProxyState(GetOwner().GetPhysics().IsActive());
 	}
 
 	override void EOnPhysicsActive(IEntity owner, bool activeState)
 	{
+		SyncProxyState(activeState);
 		if (!activeState && m_Assembly)
 			m_Assembly.OnSleep();
+	}
+
+	protected void SyncProxyState(bool active)
+	{
+		// Only the server simulates barricade joints and decides when to release the load.
+		if (!m_Assembly || MS_TireBarricadeComponent.Cast(m_Assembly))
+			return;
+
+		MS_ETireProxyState state = MS_ETireProxyState.ASLEEP;
+		if (GetOwner().GetPhysics().GetSimulationState() != SimulationState.SIMULATION)
+			state = MS_ETireProxyState.HELD;
+		else if (active)
+			state = MS_ETireProxyState.AWAKE;
+		if (state == m_eProxyState)
+			return;
+		m_eProxyState = state;
+		Replication.BumpMe();
 	}
 
 	override void EOnContact(IEntity owner, IEntity other, Contact contact)
@@ -531,7 +562,11 @@ class MS_TireBarricadePartComponent : ScriptComponent
 
 	override void OnDelete(IEntity owner)
 	{
-		if (!GetGame() || owner.GetWorld().IsDestroying())
+		if (!GetGame())
+			return;
+		if (m_eProxyState == MS_ETireProxyState.ASLEEP && !m_Assembly)
+			GetGame().GetCallqueue().Remove(FinishSleep);
+		if (owner.GetWorld().IsDestroying())
 			return;
 		if (m_vImpulse != vector.Zero)
 			GetGame().GetCallqueue().Remove(Strike);
@@ -555,10 +590,56 @@ class MS_TireBarricadePartComponent : ScriptComponent
 
 	override void EOnInit(IEntity owner)
 	{
-		// A proxy can arrive detached. Only the server simulates the parts.
+		// A proxy can arrive detached, without its assembly.
 		RplComponent rpl = RplComponent.Cast(owner.FindComponent(RplComponent));
-		if (rpl && rpl.IsProxy() && owner.GetPhysics())
-			owner.GetPhysics().ChangeSimulationState(SimulationState.COLLISION);
+		if (rpl && rpl.IsProxy())
+			ApplyProxyState();
+	}
+
+	protected void ApplyProxyState()
+	{
+		GetGame().GetCallqueue().Remove(FinishSleep);
+		Physics body = GetOwner().GetPhysics();
+		if (!body)
+			return;
+		if (m_eProxyState == MS_ETireProxyState.HELD)
+			body.ChangeSimulationState(SimulationState.COLLISION);
+		else if (m_eProxyState == MS_ETireProxyState.AWAKE)
+			body.ChangeSimulationState(SimulationState.SIMULATION);
+		else if (body.GetSimulationState() == SimulationState.SIMULATION)
+			FinishSleep(4);
+		else
+			FinishSleep(0); // Deferring initial simulation can leave streamed tires alive on disconnect.
+	}
+
+	protected void FinishSleep(int retries)
+	{
+		IEntity owner = GetOwner();
+		if (!owner || owner.IsDeleted() || owner.GetParent() || !owner.GetPhysics())
+			return;
+		Physics body = owner.GetPhysics();
+
+		// Let the car settle on the last replicated pose. An idling vehicle can stay active indefinitely.
+		if (retries > 0)
+		{
+			NwkMovementComponent movement = NwkMovementComponent.Cast(owner.FindComponent(NwkMovementComponent));
+			vector mins, maxs;
+			owner.GetWorldBounds(mins, maxs);
+			if ((movement && movement.IsInterpolating()) || !owner.GetWorld().QueryEntitiesByAABB(mins, maxs, NoActiveVehicle, null, EQueryEntitiesFlags.DYNAMIC))
+			{
+				body.ChangeSimulationState(SimulationState.COLLISION);
+				GetGame().GetCallqueue().CallLater(FinishSleep, 250, false, retries - 1);
+				return;
+			}
+		}
+
+		body.ChangeSimulationState(SimulationState.SIMULATION);
+		body.SetActive(ActiveState.INACTIVE);
+	}
+
+	protected bool NoActiveVehicle(IEntity entity)
+	{
+		return !Vehicle.Cast(entity) || !entity.GetPhysics() || !entity.GetPhysics().IsActive();
 	}
 }
 

@@ -15,6 +15,11 @@ and multi-engine RPM arrays. Extend it for custom power, flaps or trim, as
 Everon's Cessna adapter does. Aircraft that bypass PFC's input poll need an
 explicit input hook.
 
+For a pilot-owned dynamic aircraft the server applies the newest PFC motion
+sample once before vehicle simulation. Native physics handles taxiing and
+contacts between reports. Changing pilots clears the old samples because
+each pilot timestamps them on a different clock.
+
 Select the aircraft prefab and a slot box that contains it on the MotorPool pad.
 Pads supply engine startup; guidance starts after crew and aircraft are ready.
 Control requires authority and physics ownership. It rejects player pilots,
@@ -106,7 +111,10 @@ go-around planner. Mil Slop owns its deck settling, exit and finish rules.
 `MP_AircraftTakeoffComponent` handles uncrewed runway/deck takeoff. Author
 **Runway Entity**, **Start Time**, **Stop Time**, **Rotate Speed** and **Climb
 Pitch** in Workbench. A named marker sets the heading; otherwise it finds the
-surface under the wheels. It restrains the aircraft, rolls, rotates and climbs.
+surface under the wheels. The tie-down requires two seconds of wheel contact
+at no more than 0.3 m/s relative to the surface because the suspension also
+stops briefly at peak compression. The controller releases the restraint and
+wakes the plane as the takeoff roll begins.
 A seated pilot ends automation. Mil Slop's subclass locates the CBM flight deck.
 
 ## Other flight systems

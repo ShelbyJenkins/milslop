@@ -81,6 +81,10 @@ simulation callback. An unchanged normal-gravity field does not repeatedly
 wake it. The trigger, exact boundary check, overlap
 selection, authority check and character exclusions are shared.
 
+On a client-driven vehicle the handler ran on all 1,752 eligible owner
+steps. At 30 mph with a 22 mph crosswind, zero coupling gave no horizontal
+impulse and 0.15 produced the expected change in velocity.
+
 See [physics-step validation](validation.md#llg-11-authored-body-physics-step).
 
 The direct physics transform is centred on the rigid body's centre of mass,
