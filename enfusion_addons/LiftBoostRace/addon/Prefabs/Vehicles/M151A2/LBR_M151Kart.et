@@ -265,10 +265,12 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
     SCR_UnflipVehicleAction "{5C96333D28423C46}" {
      m_fMassToForce 9
      m_fForceLimit 18000
+     m_iForceApplicationFrequency 30
     }
     SCR_UnflipVehicleAction "{5D5F64CA576C1D07}" {
      m_fMassToForce 9
      m_fForceLimit 18000
+     m_iForceApplicationFrequency 30
     }
    }
   }
