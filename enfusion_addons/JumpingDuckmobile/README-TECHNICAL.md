@@ -60,6 +60,8 @@ splashdown in three of four local runs. Timing boost to buffered movement
 avoided that loss in three repeats, with entry at 22.2–22.3 mph. Pressing
 at immersion instead produced a 45 cm correction when `IsInWater()` differed
 for three steps. Held boost resumes the server's curve after recharge.
+The driver got 99.8% initial thrust on three restarts. A partial re-press
+gave 22.7%, the level previously seen even after a full recharge.
 Peak driver corrections in open water fell from 2.96–3.03 m to 1.98–2.04 m
 in two 30 s runs per setup.
 
