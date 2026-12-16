@@ -48,8 +48,8 @@ assistance set to None, the selected gear takes precedence and neutral prevents
 boost.
 
 The race Catalina's `MS_BoatBoostComponent` checks the previous physics step's
-helm push share. Before reserve lift gain replication, each run used five
-3 s presses near 40 mph. At 1× torque, speed peaked at 45.37 mph and
+helm push share. Both runs kept the boat's correction settings enabled and
+used five 3 s presses near 40 mph. At 1× torque, speed peaked at 45.37 mph and
 peer separation at 1.687 m. At 30× torque, speed peaked at 47.87 mph and
 separation at 2.053 m. All 2,077 native driving moves matched at 30×.
 Boost changes reached the server 2–5 moves early. The torque change
