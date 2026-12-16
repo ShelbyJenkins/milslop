@@ -50,11 +50,13 @@ At 26.5 mph the server applied the jump impulse 6–7 moves before the client.
 The 38 cm takeoff correction cost the driver 0.75 mph. Ten physics steps
 later the speed difference was 0.015 mph.
 
-On water entry near 20 mph with boost held for 30 s, the peers disagreed on
-`IsInWater()` for 3–8 physics steps. Using the physics body's heading cut
-mean thrust direction error from 0.31–0.62° to below 0.00003°. Peak separation
-still reached 1.72–2.04 m against 1.84–2.18 m previously, with no clear
-reduction in the entry lurch.
+Near 20 mph, the driver lost 1.13–1.18 m/s just before splashdown in three
+of four local runs. Timing boost to the driver's buffered movement avoided
+that loss in three repeat runs. Held boost resumes on the server's
+curve after recharge. In two 30 s runs, all six restarts delivered over 99%
+of initial thrust. The peers still disagree on `IsInWater()` for several
+steps. Pressing boost at immersion produced a 45 cm driver correction,
+and corrections in open water still reached 2 m.
 
 In a standalone checkout, add `JumpingDuckmobile.gproj` in Workbench and
 open `Worlds/Testing/DKM_DuckmobileTest/DKM_DuckmobileTest.ent`.

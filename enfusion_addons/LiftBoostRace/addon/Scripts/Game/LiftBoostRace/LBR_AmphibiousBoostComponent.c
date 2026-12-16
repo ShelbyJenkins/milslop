@@ -1,7 +1,7 @@
 [ComponentEditorProps(category: "GameScripted/Lift, Boost, Race", description: "Wheel boost with separate body thrust in water.")]
-class LBR_AmphibiousBoostComponentClass : LBR_BoostComponentClass {}
+class LBR_AmphibiousBoostComponentClass : LBR_SiroccoBoostComponentClass {}
 
-class LBR_AmphibiousBoostComponent : LBR_BoostComponent
+class LBR_AmphibiousBoostComponent : LBR_SiroccoBoostComponent
 {
 	[Attribute("4", UIWidgets.EditBox, "Acceleration in water at full boost, forward or reverse.\n[m/s2]", "0 100 0.1")]
 	protected float m_fWaterAcceleration;
@@ -15,6 +15,14 @@ class LBR_AmphibiousBoostComponent : LBR_BoostComponent
 	{
 		super.OnPostInit(owner);
 		m_Buoyancy = BuoyancyComponent.Cast(owner.FindComponent(BuoyancyComponent));
+	}
+
+	override protected void OnBoostStateReplicated()
+	{
+		// The first snapshot after recharge has already spent charge. Resume its curve instead of starting a partial boost.
+		if (m_bHeld && m_bServerRunning && m_fBoostAge == 0)
+			m_fBoostAge = m_fServerBoostAge;
+		super.OnBoostStateReplicated();
 	}
 
 	override protected void SimulateDriveBoost(VehicleWheeledSimulation simulation, Physics body, float timeSlice, float efficiency, bool requested)
