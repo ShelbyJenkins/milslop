@@ -6,8 +6,7 @@ removes the staged resources. Configure fixture options in Workbench.
 Staging strips the `.fixture` suffix from Enforce scripts and fixtures. The
 suffix keeps test scripts out of the PAK and fixture GUIDs out of the loose
 project's resource database.
-Keep profiles, logs and captures outside the checkout under the
-[validation rule](../../../../../docs/development/validation.md).
+Keep profiles, logs and captures outside the checkout.
 
 ## PM-IT01: light-body restraint and point deletion
 

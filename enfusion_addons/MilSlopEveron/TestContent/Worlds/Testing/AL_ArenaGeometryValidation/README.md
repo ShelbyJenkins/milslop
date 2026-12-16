@@ -1,7 +1,7 @@
 # Arena geometry observation
 
 Refresh the AggressiveLoitering resource database in Workbench, then launch the
-world with the local diagnostic game. `milslop/enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-ALArenaGeometryObservation.ps1`
+world with the local diagnostic game. `enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-ALArenaGeometryObservation.ps1`
 uses a fresh profile and stops only the process it launches. Supply local executable
 and addon paths where needed.
 

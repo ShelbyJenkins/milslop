@@ -75,7 +75,7 @@ This project depends on Mil Slop Everon, Shootin' Seats tests and the base game.
   scores. Its scores are synthetic; it does not validate the backend.
 - [Everon runtime validation](../docs/RUNTIME_VALIDATION.md#ms-rv-runtime-001---shared-curtain-lookup-and-host-rotation)
   is Everon plus the loaded-world scenario checks that
-  `milslop/enfusion_addons/MilSlopEveron/tools/Assert-EveronRuntime.ps1` requires.
+  `enfusion_addons/MilSlopEveron/tools/Assert-EveronRuntime.ps1` requires.
 
 `tools/Run-MS_MatchCheck.cmd` checks each enabled matchup once in a shuffled
 cycle, with clyde hosting and this PC connected. It waits for
@@ -176,7 +176,7 @@ Use an unused session directory outside the repository and leave UDP port 2001
 free; the runner stops only the processes it starts:
 
 ```powershell
-& ./milslop/enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSArenaIsolationValidation.ps1 -SessionDirectory C:/Temp/ms-arena-isolation
+& ./enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSArenaIsolationValidation.ps1 -SessionDirectory C:/Temp/ms-arena-isolation
 ```
 
 `-PrepareOnly` creates the temporary world copies without launching either

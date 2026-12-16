@@ -76,8 +76,7 @@ The runtime is data-driven and server-authoritative:
   aid. The fixtures are regression guards on host behavior already observed
   working in a hosted session; a world-free fixture cannot establish that the
   host works. Nothing in `Tests` is authored on a shipping composition, and the
-  transition aid stays inert unless its CLI parameter is passed. See the shared
-  [validation rule](../../../docs/development/validation.md).
+  transition aid stays inert unless its CLI parameter is passed.
   `tools/Run-MS_CoreTests.cmd` runs these fixtures on a local headless server
   with an empty world, including the reload interval, persistence and stop/resume.
   The optional `MS_DeploymentValidationComponent` exposes respawn and faction
@@ -175,13 +174,13 @@ readiness, inland water surfaces, the mission header, and the server's player li
 spawn areas also run the vehicle placement search against the authored boundary
 and loaded world geometry, without spawning vehicles or opening a session.
 Errors appear in the dialog and `MS_STARTUP_VALIDATION` log. Compiler failures
-stop dependent checks; correct them and rerun. `milslop/enfusion_addons/MilSlopCore/tools/Assert-MilSlopRelease.cmd`
+stop dependent checks; correct them and rerun. `enfusion_addons/MilSlopCore/tools/Assert-MilSlopRelease.cmd`
 starts every shipping world on a dedicated server before publishing; see the
 [release gates](docs/product/TEST_STRATEGY.md).
 
 Agents can call the same action through Workbench's local Net API with
 `{"APIFunc":"MS_ValidateStartup"}`, or run
-`python milslop/enfusion_addons/MilSlopCore/tools/Validate-MilSlop.py --port 5775` from the repository root.
+`python enfusion_addons/MilSlopCore/tools/Validate-MilSlop.py --port 5775` from the repository root.
 Enable Workbench's Net API first. The wrapper returns JSON and exits `0` for a
 pass, `1` for invalid authoring, or `2` for unavailable editor/API/scripts.
 Server profile overrides, spawning, networking and resource allocation still
@@ -452,6 +451,6 @@ and its clients run on.
 
 ## Release gate
 
-Publish under the Arma Public License to match the adapted New Volumetric Clouds and Modest AI Radio. `milslop/enfusion_addons/MilSlopCore/tools/Assert-MilSlopRelease.cmd` must exit 0.
+Publish under the Arma Public License to match the adapted New Volumetric Clouds and Modest AI Radio. `enfusion_addons/MilSlopCore/tools/Assert-MilSlopRelease.cmd` must exit 0.
 The other checks are in the
 [release gates](docs/product/TEST_STRATEGY.md).

@@ -1,6 +1,5 @@
 # Match ownership validation
 
-Follow the shared [validation rule](../../../../../../docs/development/validation.md).
 Use Mil Slop TestContent with the normal Everon world, one dedicated server,
 and one connected diagnostic client. Its observer is inert unless
 `-msValidateMatchOwnership` is supplied on both peers. Visual review and normal
@@ -15,8 +14,8 @@ From the repository root, prepare a new directory outside the checkout, then
 run the ownership observer:
 
 ```powershell
-& ./milslop/enfusion_addons/MilSlopCore/tools/Invoke-ALSpawnBenchmark.ps1 -PrepareOnly -LocalTestIdentity -ExerciseRespawn -WarmupSeconds 25 -LiveSeconds 45 -OutputDirectory C:/Temp/ms-ownership
-& ./milslop/enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSOwnershipValidation.ps1 -SessionDirectory C:/Temp/ms-ownership -ShowClient
+& ./enfusion_addons/MilSlopCore/tools/Invoke-ALSpawnBenchmark.ps1 -PrepareOnly -LocalTestIdentity -ExerciseRespawn -WarmupSeconds 25 -LiveSeconds 45 -OutputDirectory C:/Temp/ms-ownership
+& ./enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSOwnershipValidation.ps1 -SessionDirectory C:/Temp/ms-ownership -ShowClient
 ```
 
 After three normal disposals, the observer holds the fourth arena halfway

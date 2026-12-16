@@ -14,8 +14,7 @@ observed working with a live client. They run after a feature works, not while
 it is being written, and a green matrix never qualifies new behavior. Rendered
 identity - running-world rendering, exact forced selection, respawn
 application, reconnect restoration, and lifecycle-boundary
-reapplication - is judged by a reviewer watching it. See the shared
-[validation rule](../../../../../../docs/development/validation.md).
+reapplication - is judged by a reviewer watching it.
 
 A fixture can encode the bug. `MigrateRuntimeIdentity` once kept the interim
 local-session profile and discarded a profile already retained under the
@@ -265,7 +264,7 @@ synthetic and reports `nonPlaceholder=0`. The distribution-realistic dedicated
 `-config` flow resolves add-ons from Workshop and does not support locally
 loaded unpublished add-ons, so it needs a published Mil Slop Core and a
 private Workshop upload of Test Content, which carries the scenario. Run it with
-[its server config](../../../../../../EnfusionMods/tools/MilSlop/OPZO_AuthenticatedReconnect.server.json). A local pass claims no backend-authenticated scope and
+[its server config](../../../../MilSlopEveron/TestContent/tools/OPZO_AuthenticatedReconnect.server.json). A local pass claims no backend-authenticated scope and
 no Workshop delivery. The
 backend gate closes only when the authority reports `backendRequired=1`,
 `nonPlaceholder=1`, and the same opaque backend identity before and after

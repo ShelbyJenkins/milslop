@@ -26,7 +26,6 @@ Each project has its own `.gproj` and launchers:
 Boat configs name their fixtures and live in [`tools/boats`](tools/boats) and
 `ArmaAssets/tools/boats` in the private repository. The
 [trial launchers](Trials/tools) load the boats their worlds place.
-The Linux headless runner uses the shared tools in the private repository.
 
 Core requires VoroDeploy for ship spawning. Standalone demos and Mil Slop share its
 placement service and CBM's deck handover; see [spawn authoring](docs/boat-runtime.md#crew-and-deck-behavior).
@@ -53,8 +52,6 @@ placement service and CBM's deck handover; see [spawn authoring](docs/boat-runti
 - [Hull effects validation](docs/hull-effects-validation.md) and
   [foam validation](docs/foam-validation.md): visual acceptance procedures.
 
-Use the private repository's `docs/development/setup.md`, `validation.md` and
-`publishing.md` for shared procedures.
 Open Workbench through the owning project's `tools/Open-*.cmd` launcher.
 
 The bundled trial components run only on their authored entities. Recording and
@@ -96,5 +93,3 @@ cover flooding, decks and effects.
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with the boat helm and propulsion, compartment flooding and sinking, flight decks, anchors, fittings and water effects. |
-
-Follow the shared publishing procedure (`docs/development/publishing.md`).

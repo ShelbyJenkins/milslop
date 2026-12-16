@@ -63,7 +63,7 @@ teardown. Component startup alone could not detect it.
 3. From the repository root, check that session's authority log:
 
    ```powershell
-   & ./milslop/enfusion_addons/MilSlopEveron/tools/Assert-EveronRuntime.ps1 `
+   & ./enfusion_addons/MilSlopEveron/tools/Assert-EveronRuntime.ps1 `
      -LogPath 'C:\path\to\this-session\script.log'
    ```
 
@@ -75,7 +75,7 @@ For the authored-arena content check, let Vanilla, islanded in a stream of stars
 Skau Point finish and the returning match reach LIVE, then require:
 
 ```powershell
-& ./milslop/enfusion_addons/MilSlopEveron/tools/Assert-EveronRuntime.ps1 `
+& ./enfusion_addons/MilSlopEveron/tools/Assert-EveronRuntime.ps1 `
   -LogPath 'C:\path\to\this-session\script.log' `
   -RequiredLiveMatches 5 -RequiredArenas 4 `
   -RequiredArenaNames vanilla,islanded-in-a-stream-of-stars,pils,skaupoint

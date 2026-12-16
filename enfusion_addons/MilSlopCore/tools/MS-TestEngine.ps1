@@ -1,5 +1,6 @@
 # -disableCrashReporter alone can still start the uploader. Run only the
 # engine and its runtime dependencies, with stock data supplied by -addonsDir.
+. (Join-Path $PSScriptRoot '../../tools/Enfusion-Projects.ps1')
 $msTestEngines = @{}
 
 function New-MSTestEngine([string]$Executable, [string]$Profile) {
@@ -38,8 +39,10 @@ function Remove-MSTestEngines {
         try {
             if ([IO.File]::GetAttributes($directory) -band [IO.FileAttributes]::ReparsePoint) { throw "Unexpected link: $directory" }
             $image = Join-Path $directory $msTestEngines[$directory][0]
-            if (Test-Path -LiteralPath $image) {
-                try { & (Join-Path $PSScriptRoot '../../../../tools/Save-ReforgerCrash.ps1') -Image $image }
+            # An enclosing private checkout archives crash evidence; a standalone run leaves it in the profile.
+            $save = Join-Path (Get-EnfusionWorkspaceRoot) 'tools/Save-ReforgerCrash.ps1'
+            if ((Test-Path -LiteralPath $image) -and (Test-Path -LiteralPath $save -PathType Leaf)) {
+                try { & $save -Image $image }
                 catch { Write-Warning "Test crash capture failed: $_" }
             }
             foreach ($file in $msTestEngines[$directory]) { [IO.File]::Delete((Join-Path $directory $file)) }

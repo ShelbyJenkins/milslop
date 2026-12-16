@@ -20,8 +20,7 @@ a strand visibly connecting separated objects.
 
 ## Asset review
 
-Use the asset pipeline for
-model preparation and import. The [review script](../../tools/render_review.py)
+The [review script](../../tools/render_review.py)
 renders the model's LODs, collision and rope exit. Check scale, orientation,
 LODs and attachment origin in Workbench. Review ground collision and ensure
 body-mounted fittings follow the host. Check both rope ends under slack and

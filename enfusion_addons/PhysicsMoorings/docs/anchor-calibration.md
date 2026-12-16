@@ -4,8 +4,7 @@ Choose grip from delivered boat thrust, response from sustained holds and
 moving catches, then strength from the measured safe/break interval. Configure
 in Workbench. [Authoring](anchors.md) owns placement, controls and presentation;
 [validation](validation.md) owns the live checks. Keep temporary sources,
-profiles and captures outside the checkout under the
-repository validation rule (`docs/development/validation.md`).
+profiles and captures outside the checkout.
 
 ## 1. Establish geometry and physics authority
 

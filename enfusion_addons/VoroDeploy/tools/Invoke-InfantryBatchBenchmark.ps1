@@ -28,7 +28,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../../..'))
+. (Join-Path $PSScriptRoot '../../tools/Enfusion-Projects.ps1')
+$repoRoot = Get-EnfusionWorkspaceRoot
 foreach ($batchSize in ($BatchSizes -split ' ')) {
     $size = [int]$batchSize
     if ($size -lt 1 -or $size -gt 32 -or $WaveSize % $size -ne 0) {
@@ -37,7 +38,6 @@ foreach ($batchSize in ($BatchSizes -split ' ')) {
 }
 if (-not (Test-Path -LiteralPath $ServerExe -PathType Leaf)) { throw "Missing server: $ServerExe" }
 if (-not (Test-Path -LiteralPath $GameAddonsDir -PathType Container)) { throw "Missing game addons: $GameAddonsDir" }
-. (Join-Path $repoRoot 'EnfusionMods/tools/Enfusion-Projects.ps1')
 $addons = (@($GameAddonsDir) + @(Get-RepositoryAddonSearchRoots $repoRoot)) -join ','
 $project = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../TestContent/VoroDeployTestContent.gproj')).ProviderPath
 if (-not $OutputDirectory) {

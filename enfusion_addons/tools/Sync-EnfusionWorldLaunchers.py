@@ -10,6 +10,7 @@ import sys
 MIL_SLOP = Path(__file__).resolve().parents[2]
 HANDWRITTEN = {
     "enfusion_addons/MilSlopEveron/tools/Open-Build-MS_Everon.cmd",
+    "enfusion_addons/MilSlopEveron/tools/Open-World-MS_DuckDownHUDTrace.cmd",
     "enfusion_addons/MilSlopEveron/TestContent/tools/Open-Build-MS_TestContent.cmd",
     "enfusion_addons/Montique/tools/Open-Project-Montique-NetAPI.cmd",
 }

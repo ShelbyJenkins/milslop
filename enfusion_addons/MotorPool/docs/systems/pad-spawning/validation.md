@@ -1,6 +1,5 @@
 # Pad spawning validation
 
-Follow the shared validation rule (`docs/development/validation.md`).
 Open the test project's [MP_PadVehicleSpawn](../../../TestContent/Worlds/Testing/MP_PadVehicleSpawn/README.md)
 with its launcher and play it as a server.
 Its `MP_PadSpawnTestHarnessComponent` asks for every pad when a round starts,
@@ -228,7 +227,7 @@ teardown still work.
 
 ## MP-PAD-AIRPLANE-GROUND
 
-Open Everon's MS_AirplanePads world (`milslop/enfusion_addons/MilSlopEveron/addon/Worlds/Testing/MS_AirplanePads/README.md`).
+Open Everon's MS_AirplanePads world (`enfusion_addons/MilSlopEveron/addon/Worlds/Testing/MS_AirplanePads/README.md`).
 Its hosted launcher covers ground, air and network cases in one attended
 session. Both the host and connected pilot use the controls beside the spawn
 point to request each start; record each case separately on both peers.

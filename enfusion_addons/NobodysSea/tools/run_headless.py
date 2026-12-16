@@ -58,10 +58,7 @@ def main():
     parser.add_argument("--probe", action="store_true", help="Short two-phase CurrentPerformance measurement.")
     parser.add_argument("--baseline", type=Path, help="Stable Linux baseline for a CurrentPerformance tune run.")
     options = parser.parse_args()
-    shared_tools = ADDON.parents[3] / "tools"
-    if not (shared_tools / "headless.py").is_file():
-        parser.error("Run this suite through the private repository with Mil Slop initialized.")
-    sys.path.insert(0, str(shared_tools))
+    sys.path.insert(0, str(ADDON.parents[1] / "tools"))
     from headless import run_world
     import current_performance
 

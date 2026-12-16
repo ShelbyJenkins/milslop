@@ -1,6 +1,5 @@
 # Physics Moorings validation
 
-Follow the repository validation rule (`docs/development/validation.md`).
 Compilation checks loading; live rendered sessions establish behavior.
 The [integration suite](../tools/tests/README.md) covers line state and
 teardown. Use Workbench to change fixture settings.

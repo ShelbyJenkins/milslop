@@ -77,7 +77,7 @@ it is not a chosen replacement preset for the grenades.
   discovered pairs. Hooks and commandline runs refresh existing palettes; the
   menu, or a commandline run with `-create=1`, also creates missing PTCs
   after increasing the color count. See
-  `milslop/enfusion_addons/TastyWax/tools/Invoke-TastyWaxPaletteGeneration.ps1` in the
+  `enfusion_addons/TastyWax/tools/Invoke-TastyWaxPaletteGeneration.ps1` in the
   [implementation guide](IMPLEMENTATION_GUIDE.md).
 
 The default remains `Generated/<Member>_C####.ptc`. Custom definitions use
@@ -126,7 +126,7 @@ consumer assignments when you want preview edits to stay out of generation.
 
 ## Validation
 
-`milslop/enfusion_addons/TastyWax/tools/Validate-TastyWaxSmokeGeneration.py` runs native Workbench checks in a
+`enfusion_addons/TastyWax/tools/Validate-TastyWaxSmokeGeneration.py` runs native Workbench checks in a
 disposable addon copy. It checks different definitions on one master, catalog
 selection and hue-ring context, stable default identities, custom GUID/path
 separation, discovery deduplication, scoped rebuilds, shrinking/growing, and

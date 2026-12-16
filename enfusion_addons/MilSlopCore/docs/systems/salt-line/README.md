@@ -44,8 +44,6 @@ preset unchanged or select `Custom` and author their own definitions.
 - [Validation](VALIDATION.md) owns the acceptance cases and the live
   observation each requires.
 - [Status](STATUS.md) tracks the remaining work.
-- [Repository setup](../../../../../../docs/development/setup.md) explains the shared
-  development environment.
 
 ## Workbench
 

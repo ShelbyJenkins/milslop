@@ -1,6 +1,6 @@
 # Vanilla Validation
 
-[Design](README.md) | [Validation rule](../../../../../../docs/development/validation.md)
+[Design](README.md)
 
 ## AL-OBS-MAP-VANILLA
 

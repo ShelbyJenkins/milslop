@@ -1,6 +1,6 @@
 # Endless Respawn Validation
 
-[Design](README.md) | [Validation rule](../../../../../../../../docs/development/validation.md)
+[Design](README.md)
 
 Transitions silently retire old bodies, restore RainbowVeil, create the
 replacement at VoroDeploy's final transform, and possess it afterward. A retail
@@ -209,7 +209,7 @@ This fixture exercises infantry matchups. Vehicle races place their own drivers.
 Prepare without starting either process:
 
 ```powershell
-.\milslop\enfusion_addons\MilSlopCore\tools\Invoke-ALSpawnBenchmark.ps1 -FullPopulation -LaunchClient -LocalTestIdentity -ExerciseRespawn -PrepareOnly
+.\enfusion_addons\MilSlopCore\tools\Invoke-ALSpawnBenchmark.ps1 -FullPopulation -LaunchClient -LocalTestIdentity -ExerciseRespawn -PrepareOnly
 ```
 
 Apply the timing check's `-ExcludeDraftArena` option when disabled unfinished

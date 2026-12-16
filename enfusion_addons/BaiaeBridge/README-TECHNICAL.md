@@ -14,9 +14,7 @@ GUID `2F9D7B2082E0CD14`. It depends on Arma Reforger and
 Use the Baiae Bridge launchers in [tools](tools). Opening the project builds its local,
 unversioned `resourceDatabase.rdb`.
 
-Follow the repository's setup (`docs/development/setup.md`) and
-validation rules (`docs/development/validation.md`). Resource paths in
-prefabs and `.meta` files are relative to this project.
+Resource paths in prefabs and `.meta` files are relative to this project.
 
 ## Placing docks and bridges
 
@@ -213,5 +211,3 @@ The [regression suite](tools/tests/README.md) describes the staged fixtures and 
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with hinged floating docks, shore bridges, flooding and repairable fittings. |
-
-Follow the shared publishing procedure (`docs/development/publishing.md`).

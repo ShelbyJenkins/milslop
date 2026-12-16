@@ -78,5 +78,3 @@ Its success marker is `PM result=PASS`. See the
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Contributors | None |
 | Change notes | Initial release with cable restraints, operated boat anchors and repairable mooring fittings. |
-
-Follow the shared publishing procedure (`docs/development/publishing.md`).

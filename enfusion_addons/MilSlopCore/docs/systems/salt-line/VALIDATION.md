@@ -5,8 +5,7 @@ Salt Line's acceptance cases. Use
 
 Assignment decisions, targets, tie-breaks, reservations, identity transitions,
 and bot-slot deltas are established by observing them against real connections
-in a hosted session. See the shared
-[validation rule](../../../../../../docs/development/validation.md).
+in a hosted session.
 
 ## Reading a case
 

@@ -13,9 +13,7 @@ param(
     [switch]$ShowClient = $true
 )
 $ErrorActionPreference = 'Stop'
-. (Join-Path $PSScriptRoot '../../../tools/Enfusion-Projects.ps1')
-$repo = Get-EnfusionWorkspaceRoot
-$prepare = Join-Path $repo 'milslop/enfusion_addons/MilSlopCore/tools/Invoke-ALSpawnBenchmark.ps1'
+$prepare = Join-Path $PSScriptRoot '../../../MilSlopCore/tools/Invoke-ALSpawnBenchmark.ps1'
 & $prepare -PrepareOnly -LocalTestIdentity -WarmupSeconds 35 -LiveSeconds 30 -OutputDirectory $SessionDirectory
 if (-not $?) { throw 'Could not prepare the native session.' }
 $SessionDirectory = [IO.Path]::GetFullPath($SessionDirectory)

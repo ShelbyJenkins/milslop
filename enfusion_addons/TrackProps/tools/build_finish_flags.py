@@ -23,9 +23,7 @@ asset_dir = project / 'Assets/Props/FinishFlags'
 data_dir = asset_dir / 'Data'
 data_dir.mkdir(parents=True, exist_ok=True)
 
-temporary_root = project.parents[3] / 'tmp'
-temporary_root.mkdir(exist_ok=True)
-with tempfile.TemporaryDirectory(prefix='ms-finish-flags-', dir=temporary_root) as temp_dir:
+with tempfile.TemporaryDirectory(prefix='ms-finish-flags-') as temp_dir:
     source_blend = Path(temp_dir) / 'flags.blend'
     with zipfile.ZipFile(source_zip) as archive:
         source_blend.write_bytes(archive.read('source/flags.blend'))

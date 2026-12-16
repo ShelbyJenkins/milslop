@@ -107,7 +107,7 @@ the radius.
 From the repository root:
 
 ```powershell
-./milslop/enfusion_addons/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_TornadoTest
+./enfusion_addons/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_TornadoTest
 ```
 
 The runner starts the dedicated server on this world. The validator observes

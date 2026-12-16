@@ -9,7 +9,7 @@ $repository = Get-EnfusionWorkspaceRoot
 $profile = Join-Path $env:TEMP ('al-arena-geometry-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 New-Item -ItemType Directory -Path $profile | Out-Null
 $roots = @(Get-RepositoryAddonSearchRoots $repository) + $AdditionalAddonsDir
-$arguments = '-gproj "' + $repository + '\milslop\enfusion_addons\MilSlopEveron\TestContent\MilSlopTestContent.gproj" -addonsDir "' + ($roots -join ',') + '" -profile "' + $profile + '" -noBackend -noThrow -disableCrashReporter -maxFPS 60 -world "$MilSlopTestContent:Worlds/Testing/AL_ArenaGeometryValidation/AL_ArenaGeometryValidation.ent" -forceUpdate -noFocus'
+$arguments = '-gproj "' + [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\MilSlopTestContent.gproj')) + '" -addonsDir "' + ($roots -join ',') + '" -profile "' + $profile + '" -noBackend -noThrow -disableCrashReporter -maxFPS 60 -world "$MilSlopTestContent:Worlds/Testing/AL_ArenaGeometryValidation/AL_ArenaGeometryValidation.ent" -forceUpdate -noFocus'
 . (Join-Path $PSScriptRoot '../../../MilSlopCore/tools/MS-TestEngine.ps1')
 $process = $null
 try {

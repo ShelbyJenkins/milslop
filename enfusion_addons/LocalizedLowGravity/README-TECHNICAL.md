@@ -69,5 +69,3 @@ live in separate projects. See [gravity field validation](docs/validation.md).
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with sphere and polygon lift zones, current presets, and gravity-only spheres. |
-
-Follow the shared publishing procedure (`docs/development/publishing.md`).

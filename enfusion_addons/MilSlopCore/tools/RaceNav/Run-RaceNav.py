@@ -12,8 +12,8 @@ import time
 from racenav import parse, walk
 
 TOOLS = Path(__file__).resolve().parent
-sys.path.insert(0, str(TOOLS.parents[4] / "tools"))
-from enfusion_projects import REPO, owning_project
+sys.path.insert(0, str(TOOLS.parents[2] / "tools"))
+from enfusion_projects import owning_project
 from headless import run_world
 
 
@@ -68,7 +68,7 @@ def prepare_world(source, run, matchup, marker):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("matchup", nargs="?", default="thirty-two-miles-an-hour-survival")
-    parser.add_argument("--world", type=Path, default=REPO / "milslop/enfusion_addons/MilSlopEveron/addon/Worlds/MS_Everon.ent")
+    parser.add_argument("--world", type=Path, default=TOOLS.parents[2] / "MilSlopEveron/addon/Worlds/MS_Everon.ent")
     parser.add_argument("--test-start", help="marker name or AI marker number")
     parser.add_argument("--bots", type=int, default=1)
     parser.add_argument("--grid", action="store_true")

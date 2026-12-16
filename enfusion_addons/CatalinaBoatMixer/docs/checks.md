@@ -37,9 +37,9 @@ Argument-free launchers in `tools/` select these existing fixtures:
 
 | Launcher | Boat / world |
 | --- | --- |
-| `Check-CBM-FloodOverride.cmd` | Catalina 79 flooding |
-| `Check-CBM-Overtopping.cmd` | Catalina 79 flooding |
-| `Check-CBM-EngineFlood.cmd` | Catalina 79 flooding |
+| `Check-CBM-FloodOverride.cmd` | Montique flooding |
+| `Check-CBM-Overtopping.cmd` | Montique flooding |
+| `Check-CBM-EngineFlood.cmd` | Montique flooding |
 | `Check-CBM-HeldWreck.cmd` | Adelaide flooding |
 | `Check-CBM-Flooding.cmd` | Adelaide free drive |
 
@@ -47,7 +47,7 @@ Useful hosted variants:
 
 ```powershell
 ./tools/Run-CBM_Checks.ps1 -Boat HMAS_Adelaide -Check deck -Underway -Game -Waves
-./tools/Run-CBM_Checks.ps1 -Boat Catalina_79 -Check movement -Player helm
+./tools/Run-CBM_Checks.ps1 -Boat Montique -Check movement -Player helm
 ./tools/Run-CBM_Checks.ps1 -Boat HMAS_Adelaide -Check spawnpoint -Respawn
 ./tools/Run-CBM_Checks.ps1 -Boat HMAS_Adelaide -Check fuel -Observer -Captain
 ```
@@ -207,8 +207,8 @@ These checks supply
 their own inputs and finish
 without waiting for the boats to travel their authored routes or run their timers.
 
-`Check-CBM-RoutePreview.cmd` runs the model regressions on Adelaide, Montique
-and Catalina in their existing free-drive worlds. Pod cases start across the
+`Check-CBM-RoutePreview.cmd` runs the model regressions on Adelaide and Montique
+in their existing free-drive worlds. Pod cases start across the
 route so the finer step must sustain a pivot. These are numerical regressions;
 physical accuracy still requires comparing the Workbench line with a live run.
 
@@ -221,20 +221,20 @@ checks and reachable deck points for characters. Extend observation windows to
 cover the hull's fill, drain and settling times. An invalid setup is a failed
 setup, not passing coverage.
 
-### Catalina 79 flooding checks
+### Montique and Catalina 79 flooding checks
 
-Use the Catalina's flooding world for its Hull and Engine regions:
+Use Montique's flooding world for its Hull and Engine regions:
 
 ```powershell
-./tools/Run-CBM_Checks.ps1 -Boat Catalina_79 -Check flood-override
-./tools/Run-CBM_Checks.ps1 -Boat Catalina_79 -Check overtopping
-./tools/Run-CBM_Checks.ps1 -Boat Catalina_79 -Check engine-flood
-./tools/Run-CBM_Checks.ps1 -Boat Catalina_79 -Check hull-flood -TimeoutSeconds 360
+./tools/Run-CBM_Checks.ps1 -Boat Montique -Check flood-override
+./tools/Run-CBM_Checks.ps1 -Boat Montique -Check overtopping
+./tools/Run-CBM_Checks.ps1 -Boat Montique -Check engine-flood
+./tools/Run-CBM_Checks.ps1 -Boat Montique -Check hull-flood -TimeoutSeconds 360
 ```
 
-Montique's flooding world serves the same four checks with `-Boat Montique`.
 Its Bow and Stern regions are both Hull regions; `hull-flood` damages every Hull
-region to half its capacity.
+region to half its capacity. Inside the private repository, the Catalina's flooding
+world serves the same four checks with `-Boat Catalina_79`.
 
 Observe damage, progressive filling, draft change, native repair and drainage.
 Verify the authored repair contexts and at-sea ceiling through real held wrench
@@ -312,7 +312,7 @@ character contacts and gunfire as well as the server's collision records.
 ## Projectile and grenade damage
 
 ```powershell
-./tools/Run-CBM_Checks.ps1 -Boat Catalina_79 -Check damage
+./tools/Run-CBM_Checks.ps1 -Boat Montique -Check damage
 ```
 
 The check uses native projectiles and grenades against fresh boats. Configure

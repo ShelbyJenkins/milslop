@@ -62,7 +62,7 @@ clean rule is simple:
 
 ## Prefabs
 
-Mil Slop Core (`milslop/enfusion_addons/MilSlopCore/addon/Prefabs/Authoring`):
+Mil Slop Core:
 
 - `MS_SpawnAreaStraight.et` bounds a straight arena's random spawn searches.
 - `MS_MatchupTeam.et` selects one faction and its population, warm-up marker
@@ -83,7 +83,7 @@ Aggressive Loitering supplies `AL_Matchup_TimedTeamDeathmatch.et`: an
 `AL_MatchupEntity` subclass of `MS_MatchupEntity` with its match rules, warm-up
 area `1`, and a bot convene marker. It ships Disabled with no teams.
 
-RainbowVeil (`milslop/enfusion_addons/RainbowVeil/addon/Prefabs/Authoring`):
+RainbowVeil:
 
 - `RV_PlayZonePolygon.et` is the bare zone for worlds that use RainbowVeil
   without Mil Slop. `RV_StraightWall.et` is the standalone straight zone;
@@ -95,10 +95,9 @@ RainbowVeil (`milslop/enfusion_addons/RainbowVeil/addon/Prefabs/Authoring`):
 - `RV_PathBay.et` adds ground beside a path zone's line: drag it beneath the
   zone and move it to where the space is wanted.
 - `RV_LineVeil.et` is the veil modifier: drag it beneath the arena for a
-  straight-line veil. The arena polygon stays the rules boundary. See
-  `milslop/enfusion_addons/RainbowVeil/docs/VEIL_MODIFIERS.md`.
+  straight-line veil. The arena polygon stays the rules boundary.
 
-Mil Slop Core (`milslop/enfusion_addons/MilSlopCore/addon/Prefabs/Authoring`):
+Mil Slop Core:
 
 - `MS_WorldRoot.et` is the world root a concrete assembly derives from.
 - `Teams/MS_DefaultTeams.et` and `Teams/MS_FactionConfigurator.et` are the
@@ -233,5 +232,4 @@ geo markers per enabled area. See
 Every failure code is logged at server start and by the Everon runtime
 validator, and the world-free contract suites in RainbowVeil, Aggressive
 Loitering, and Core prove each rule without a world. None of that establishes
-that an arena plays well; the [validation rule](../../../../../docs/development/validation.md)
-still applies.
+that an arena plays well.

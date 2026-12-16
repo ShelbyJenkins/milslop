@@ -12,8 +12,8 @@ spawn. Edit the adapter's **Flight Profile** in Workbench to tune control
 response, speed, pitch limits and flare; defaults match the Cessna. The adapter
 supports the standard `PFC_FlightController` input path, native engine startup
 and multi-engine RPM arrays. Extend it for custom power, flaps or trim, as
-Everon's Cessna adapter (`milslop/enfusion_addons/MilSlopEveron/docs/DEPENDENCY_COMPATIBILITY.md`)
-does. Aircraft that bypass PFC's input poll need an explicit input hook.
+Everon's Cessna adapter does. Aircraft that bypass PFC's input poll need an
+explicit input hook.
 
 Select the aircraft prefab and a slot box that contains it on the MotorPool pad.
 Pads supply engine startup; guidance starts after crew and aircraft are ready.

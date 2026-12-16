@@ -349,8 +349,7 @@ provider revision for consumers.
 
 MilSlopEveron's arenas are `MS_ArenaEntity` polygons, a subclass of
 `RV_ZonePolygonEntity`, and each matchup beneath an arena is the override host
-for its own matches. See
-arena and matchup authoring (`milslop/enfusion_addons/MilSlopCore/docs/product/AUTHORING.md`).
+for its own matches.
 
 For other consumers, start from `RV_PlayZonePolygon.et` (circle zones are
 `RV_ZoneCircleEntity` placed from the Create tab; no starter prefab ships).

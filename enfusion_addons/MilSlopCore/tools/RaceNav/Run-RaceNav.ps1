@@ -9,7 +9,7 @@ racenav.py summary. The procedure is in docs/Modes/Race/README.md.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Matchup,
-    [string]$World = 'milslop/enfusion_addons/MilSlopEveron/addon/Worlds/MS_Everon.ent',
+    [string]$World = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../../MilSlopEveron/addon/Worlds/MS_Everon.ent')),
     # Marker name, or its number for a <track>_AI## marker.
     [string]$TestStart,
     [ValidateRange(0,128)][int]$Bots = 1,
@@ -104,7 +104,7 @@ try {
     }
     $start = Get-Date
     $worldSource = if ([IO.Path]::IsPathRooted($World)) { $World } else { Join-Path $repo $World }
-    & (Join-Path $repo 'milslop/enfusion_addons/MilSlopCore/tools/Prepare-ArenaSnapshotCache.ps1') -WorldPath $worldSource -IfMissing
+    & (Join-Path $PSScriptRoot '../Prepare-ArenaSnapshotCache.ps1') -WorldPath $worldSource -IfMissing
     $layers = Join-Path (Split-Path $worldSource) ([IO.Path]::GetFileNameWithoutExtension($worldSource) + '_Layers')
     $scenario = Join-Path $RunDirectory 'world'
     New-Item -ItemType Directory -Force -Path $scenario | Out-Null

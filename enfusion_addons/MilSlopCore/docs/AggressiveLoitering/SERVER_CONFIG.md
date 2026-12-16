@@ -28,9 +28,7 @@ Schema version `8` contains AL combat and bot settings only. The Mil Slop world
 root sets warm-up duration. The shared SaltLine component sets assignment
 randomization. The version check rejects older schemas.
 
-The [example](../../../../../EnfusionMods/tools/MilSlop/runtime-config.example.json) shows the built-in defaults and
-schema, not the values authored in Everon. Inspect the matchups and the world
-root in Workbench for the world's settings.
+Inspect the matchups and the world root in Workbench for the world's settings.
 
 Each matchup sets its teams in Workbench. Player ratios must sum to one and
 give each team at least one seat. [Server settings](../../../MilSlopEveron/README.md#server-settings)

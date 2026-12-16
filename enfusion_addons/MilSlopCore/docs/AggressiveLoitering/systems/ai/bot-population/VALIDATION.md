@@ -1,6 +1,6 @@
 # Bot Population Validation
 
-[Design](README.md) | [Validation rule](../../../../../../../../docs/development/validation.md)
+[Design](README.md)
 
 Population counts, phase gating, clear and refill ordering, and slot lifecycle
 are established by the authoritative diagnostics of a live hosted session with a
