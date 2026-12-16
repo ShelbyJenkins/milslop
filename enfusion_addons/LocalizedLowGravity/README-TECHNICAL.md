@@ -16,11 +16,9 @@ bodies rise to their lift height and hover. Upward momentum adds to lift and
 can carry them higher. Flow pushes only below its configured horizontal speed
 and preserves sideways momentum. Unequal hull-point lift uses the native
 physics pose; flow acts through the centre of mass.
-A ragdoll floats too: every machine simulates its own copy and lifts that
-copy's bones. Each physics step rolls every bone's share of the lift, and the
-shares add up to the whole, so a floating body's parts keep moving. Flow does
-not carry a ragdoll; the zone slows it to rest, because the engine ends a
-ragdoll only once it is still.
+Each machine simulates its own copy of a ragdoll and applies the same lift
+to every bone. The zone slows the ragdoll to rest even in a current so
+the engine can end the ragdoll once it is still.
 A quiet base-game electrical hum plays locally inside these zones, including
 their blend. Its volume follows the strongest blend at the listener;
 overlapping fields share one loop, and leaving the field stops it.
@@ -34,11 +32,9 @@ and runtime debug drawing off.
 
 These gravity-only spheres sample each rigid body's centre of mass and change
 acceleration as objects move, without hull-point buoyancy, a target altitude,
-boat leveling or world-global gravity changes. Native trigger queries discover occupants;
-callbacks maintain membership, and the force loop updates registered bodies.
+boat leveling or world-global gravity changes. Native triggers track occupants.
+The field applies gravity and wind to registered bodies each physics step.
 See [physics and wind](docs/physics.md).
-An optional body component synchronizes gravity correction to native physics
-steps for authored props; ordinary bodies retain the generic field path.
 
 Players, AI and equipment attached beneath them are excluded from these
 gravity-only spheres. See [native character gravity](docs/player-gravity-research.md).

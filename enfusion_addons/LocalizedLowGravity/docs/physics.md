@@ -47,12 +47,9 @@ trigger at runtime. It has no rigid body, TouchComponent or tornado dependency.
 Entry adds eligible roots to the affected list. Exit removes them; several
 overlapping children still represent one vehicle or loose body.
 
-The native trigger performs periodic discovery. The force loop does not
-search the world; it updates only registered bodies. Engine callbacks maintain
-membership; they are not polled. Position-dependent gravity is still evaluated
-during motion, not frozen at entry. The two intervals under
-`05 Performance` can be tuned independently; fallback force timing is frame-quantized.
-This is an event-driven interface over native queries, not query-free physics.
+Tune the trigger's discovery interval under `05 Performance`. Each physics
+step, the field samples registered bodies at their current centre of mass and
+applies gravity and wind before vehicle simulation.
 
 After each completed query, cached occupants reconcile the list without another
 spatial search. This covers deletion without exit events and attachment changes.
@@ -73,24 +70,17 @@ Ordinary affected objects need no extra prefab component. Membership is local
 runtime state; the per-target physics-authority check determines which peer
 may apply forces. See the [hosted check](validation.md#llg-06-trigger-driven-gravity).
 
-## Optional native physics-step updates
+## Optional body handler
 
-Authored dynamic bodies can carry `LLG_GravityBodyComponent`. It evaluates the
-same registered field at the body's physical centre of mass on each native
-simulation step. Enabled handlers are skipped by the area's ordinary force
-loop, so the two paths do not stack. Entry wakes a sleeping body so its native
+Authored dynamic bodies can carry `LLG_GravityBodyComponent`. It applies the
+same field during the body's own simulation callback. The area skips bodies
+with enabled handlers. Entry wakes a sleeping body so its native
 simulation callbacks can start. A handler also checks its cached membership
 when asleep, so an ownership change cannot leave it waiting forever for a
 simulation callback. An unchanged normal-gravity field does not repeatedly
 wake it. The trigger, exact boundary check, overlap
 selection, authority check and character exclusions are shared.
 
-This addresses temporal jitter: rendering and fixed-frame callbacks need not
-run at the body's physics frequency. Cancelling several gravity steps with
-one larger impulse can produce an alternating velocity even though the average
-acceleration is correct. The handler still uses centre counter-impulses and
-leaves native/world gravity unchanged; it is not a buoyancy implementation.
-Unmodified objects retain the generic path and are not silently converted.
 See [physics-step validation](validation.md#llg-11-authored-body-physics-step).
 
 The direct physics transform is centred on the rigid body's centre of mass,

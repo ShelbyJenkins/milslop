@@ -59,11 +59,8 @@ dynamic props and vehicles need no special gravity handler attached to them.
 The centre of mass determines the effective boundary, so a long hull can stick
 outside the sphere while its single rigid body remains affected.
 
-For an authored body that needs smoother correction, such as a tethered hull,
-add `LLG_GravityBodyComponent` to that body's prefab. It uses the body's actual
-simulation step instead of the area's fallback force timer. Do not add it to
-characters. See [physics-step behavior](physics.md#optional-native-physics-step-updates)
-for shared exclusions and limits.
+To apply the field in an authored body's own simulation callback, add
+[`LLG_GravityBodyComponent`](physics.md#optional-body-handler) to its prefab.
 
 For the spatial field, place `LLG_GravityArea_Sphere_Modulated.et` or edit
 `03 Spatial Field` on a uniform sphere. Variation is measured in percentage

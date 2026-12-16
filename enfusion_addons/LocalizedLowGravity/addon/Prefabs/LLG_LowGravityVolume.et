@@ -9,7 +9,6 @@ GenericEntity {
    m_bAffectLooseBodies 1
    m_bAffectVehicles 1
    m_fGravityVariation 0.05
-   m_fUpdateInterval 0.02
    m_fDiscoveryInterval 0.1
    m_iMaximumTargets 128
    m_bDrawDebugSphere 0

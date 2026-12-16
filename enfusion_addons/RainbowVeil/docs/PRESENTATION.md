@@ -696,9 +696,8 @@ vehicle. Standing riders remain subject to the field and native deck contact.
 Every machine simulates its own copy of an active ragdoll, so each applies the
 field's gravity, lift and shove to the bones of its own copy. The varied lift
 direction and the shove's rolled direction are left out: chance would part the
-copies. Each bone's share of the field's gravity is rolled every physics step,
-and the shares add up to the whole, so a floating body's parts keep moving
-while the body moves as before. Boundary death still applies to ragdolls.
+copies. Gravity changes every bone's velocity by the same amount.
+Boundary death still applies to ragdolls.
 
 Characters and vehicles use the fastest planned shove speed that allows a
 harmless landing from **Lift Height**. A moving wall can exceed it to allow
