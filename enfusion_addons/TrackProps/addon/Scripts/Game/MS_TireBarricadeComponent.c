@@ -486,13 +486,11 @@ class MS_TireBarricadePartComponent : ScriptComponent
 		if (!m_Assembly || MS_TireBarricadeComponent.Cast(m_Assembly))
 			return;
 
-		MS_ETireProxyState state = MS_ETireProxyState.HELD;
-		if (GetOwner().GetPhysics().GetSimulationState() == SimulationState.SIMULATION)
-		{
-			state = MS_ETireProxyState.ASLEEP;
-			if (active)
-				state = MS_ETireProxyState.AWAKE;
-		}
+		MS_ETireProxyState state = MS_ETireProxyState.ASLEEP;
+		if (GetOwner().GetPhysics().GetSimulationState() != SimulationState.SIMULATION)
+			state = MS_ETireProxyState.HELD;
+		else if (active)
+			state = MS_ETireProxyState.AWAKE;
 		if (state == m_eProxyState)
 			return;
 		m_eProxyState = state;
@@ -564,9 +562,12 @@ class MS_TireBarricadePartComponent : ScriptComponent
 
 	override void OnDelete(IEntity owner)
 	{
-		if (!GetGame() || owner.GetWorld().IsDestroying())
+		if (!GetGame())
 			return;
-		GetGame().GetCallqueue().Remove(FinishSleep);
+		if (m_eProxyState == MS_ETireProxyState.ASLEEP && !m_Assembly)
+			GetGame().GetCallqueue().Remove(FinishSleep);
+		if (owner.GetWorld().IsDestroying())
+			return;
 		if (m_vImpulse != vector.Zero)
 			GetGame().GetCallqueue().Remove(Strike);
 		// A parked frame has no live joints to signal the loss of a panel.
@@ -597,29 +598,29 @@ class MS_TireBarricadePartComponent : ScriptComponent
 
 	protected void ApplyProxyState()
 	{
-		IEntity owner = GetOwner();
-		if (!owner || owner.IsDeleted() || !owner.GetPhysics())
-			return;
 		GetGame().GetCallqueue().Remove(FinishSleep);
-
-		Physics body = owner.GetPhysics();
+		Physics body = GetOwner().GetPhysics();
+		if (!body)
+			return;
 		if (m_eProxyState == MS_ETireProxyState.HELD)
 			body.ChangeSimulationState(SimulationState.COLLISION);
 		else if (m_eProxyState == MS_ETireProxyState.AWAKE)
 			body.ChangeSimulationState(SimulationState.SIMULATION);
+		else if (body.GetSimulationState() == SimulationState.SIMULATION)
+			FinishSleep(4);
 		else
-			FinishSleep(body.GetSimulationState() == SimulationState.SIMULATION);
+			FinishSleep(0); // Deferring initial simulation can leave streamed tires alive on disconnect.
 	}
 
-	protected void FinishSleep(bool settling)
+	protected void FinishSleep(int retries)
 	{
 		IEntity owner = GetOwner();
-		if (!owner || owner.IsDeleted() || !owner.GetPhysics())
+		if (!owner || owner.IsDeleted() || owner.GetParent() || !owner.GetPhysics())
 			return;
 		Physics body = owner.GetPhysics();
 
-		// A settling car can wake the stack again after its last replicated pose.
-		if (settling)
+		// Let the car settle on the last replicated pose. An idling vehicle can stay active indefinitely.
+		if (retries > 0)
 		{
 			NwkMovementComponent movement = NwkMovementComponent.Cast(owner.FindComponent(NwkMovementComponent));
 			vector mins, maxs;
@@ -627,12 +628,11 @@ class MS_TireBarricadePartComponent : ScriptComponent
 			if ((movement && movement.IsInterpolating()) || !owner.GetWorld().QueryEntitiesByAABB(mins, maxs, NoActiveVehicle, null, EQueryEntitiesFlags.DYNAMIC))
 			{
 				body.ChangeSimulationState(SimulationState.COLLISION);
-				GetGame().GetCallqueue().CallLater(FinishSleep, 250, false, true);
+				GetGame().GetCallqueue().CallLater(FinishSleep, 250, false, retries - 1);
 				return;
 			}
 		}
 
-		// Deferring the first simulation update can leave streamed tires alive on disconnect.
 		body.ChangeSimulationState(SimulationState.SIMULATION);
 		body.SetActive(ActiveState.INACTIVE);
 	}
