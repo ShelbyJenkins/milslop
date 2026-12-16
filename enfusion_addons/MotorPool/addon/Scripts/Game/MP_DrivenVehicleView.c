@@ -1,7 +1,7 @@
 //! A native movement correction leaves the local driver's vehicle drawn one more physics step
 //! behind its body, then lets it catch up over the next second: the vehicle and its camera lose
-//! a frame of travel however small the correction. While corrections smaller than that keep
-//! arriving, draw the vehicle on its body. A larger one keeps the engine's catch-up.
+//! a frame of travel however small the correction. Draw on the body for small corrections
+//! unless rendering outpaces physics and needs the engine's interpolation between steps.
 class MP_DrivenVehicleView
 {
 	// Corrections came up to 3 s apart while driving. Each return to the engine's drawing shifts the vehicle.
@@ -46,8 +46,10 @@ class MP_DrivenVehicleView
 		// A correction moves the body between the frame's last physics step and this point.
 		float corrected = vector.Distance(body[3], s_vStepPosition);
 		if (corrected < 0.001) return;
-		if (corrected < s_fStepTravel) s_fHold = HOLD_SECONDS;
-		else s_fHold = 0;
+		if (corrected < s_fStepTravel && Math.Floor(System.GetFPS()) <= PhysicsWorld.GetUpdateRate(s_Vehicle))
+			s_fHold = HOLD_SECONDS;
+		else
+			s_fHold = 0;
 	}
 
 	//! The engine places the drawn vehicle after AfterPhysics.
