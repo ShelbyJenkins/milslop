@@ -17,6 +17,17 @@ modded class SCR_PlayerController
 		return seat.GetVehicle();
 	}
 
+	// A reliable input can precede its buffered vehicle move. Use the nearest physics step.
+	static bool LBR_IsAheadOfMove(Physics body, vector position, float timeSlice)
+	{
+		vector velocity = body.GetVelocity();
+		float speedSq = velocity.LengthSq();
+		if (speedSq < 1) return false;
+		vector pose[4];
+		body.GetWorldTransform(pose);
+		return vector.Dot(position - pose[3], velocity) > 0.5 * timeSlice * speedSq;
+	}
+
 	override void OnUpdate(float timeSlice)
 	{
 		super.OnUpdate(timeSlice);

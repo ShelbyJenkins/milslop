@@ -32,8 +32,10 @@ class LBR_JumpComponent : ScriptComponent
 	protected VehicleWheeledSimulation m_Wheels;
 	protected BuoyancyComponent m_Buoyancy;
 
-	protected WorldTimestamp m_TakeoffReadyAt;
-	protected WorldTimestamp m_FollowupReadyAt;
+	[RplProp()] protected WorldTimestamp m_TakeoffReadyAt;
+	[RplProp()] protected WorldTimestamp m_FollowupReadyAt;
+	protected WorldTimestamp m_PredictedTakeoff;
+	protected WorldTimestamp m_PredictedFollowup;
 
 	static LBR_JumpComponent FindForDriver(IEntity driver)
 	{
@@ -50,7 +52,8 @@ class LBR_JumpComponent : ScriptComponent
 		m_RplComponent = RplComponent.Cast(owner.FindComponent(RplComponent));
 		m_Wheels = VehicleWheeledSimulation.Cast(owner.FindComponent(VehicleWheeledSimulation));
 		m_Buoyancy = BuoyancyComponent.Cast(owner.FindComponent(BuoyancyComponent));
-		SetEventMask(owner, EntityEvent.CONTACT);
+		if (!m_RplComponent || !m_RplComponent.IsProxy())
+			SetEventMask(owner, EntityEvent.CONTACT);
 	}
 
 	void RequestJump(IEntity driver, vector position, bool predicted)
@@ -62,6 +65,7 @@ class LBR_JumpComponent : ScriptComponent
 			Jump(predicted);
 			return;
 		}
+		if (!m_aInputs.IsEmpty() && m_aInputs[0].Driver != driver) m_aInputs.Clear();
 		if (m_aInputs.Count() >= 2) return;
 		LBR_JumpInput input = new LBR_JumpInput();
 		input.Driver = driver;
@@ -83,15 +87,8 @@ class LBR_JumpComponent : ScriptComponent
 	{
 		LBR_JumpInput input = m_aInputs[0];
 		Physics body = owner.GetPhysics();
-		// The RPC can arrive before the server simulates the driver's takeoff pose.
-		if (body && timeSlice > 0 && owner.GetWorld().GetWorldTime() < input.Deadline)
-		{
-			vector pose[4];
-			body.GetWorldTransform(pose);
-			vector velocity = body.GetVelocity();
-			float speedSq = velocity.LengthSq();
-			if (speedSq >= 1 && vector.Dot(input.Position - pose[3], velocity) > 0.5 * timeSlice * speedSq) return;
-		}
+		if (timeSlice > 0 && body && owner.GetWorld().GetWorldTime() < input.Deadline
+			&& SCR_PlayerController.LBR_IsAheadOfMove(body, input.Position, timeSlice)) return;
 		m_aInputs.RemoveOrdered(0);
 		if (m_aInputs.IsEmpty()) ClearEventMask(owner, EntityEvent.FRAME);
 		if (FindForDriver(input.Driver) == this) Jump(input.Predicted);
@@ -106,21 +103,26 @@ class LBR_JumpComponent : ScriptComponent
 		if (!body || !body.IsDynamic() || (controller && controller.ArePilotControlsLocked())) return false;
 		ChimeraWorld world = owner.GetWorld();
 		WorldTimestamp now = world.GetServerTimestamp();
-		if (now.Less(m_TakeoffReadyAt) && now.Less(m_FollowupReadyAt)) return false;
+		bool takeoff = now.GreaterEqual(m_TakeoffReadyAt) && now.GreaterEqual(m_PredictedTakeoff);
+		bool followup = now.GreaterEqual(m_FollowupReadyAt) && now.GreaterEqual(m_PredictedFollowup);
+		if (!takeoff && !followup) return false;
 		bool supported = TouchesGroundOrWater();
+		takeoff = takeoff && supported;
+		followup = followup && (supported || m_bAirJumpAvailable);
+		if (!takeoff && !followup) return false;
+
 		WorldTimestamp ready = now.PlusSeconds(m_fJumpCooldown);
-		if (supported && now.GreaterEqual(m_TakeoffReadyAt))
+		if (m_RplComponent && m_RplComponent.IsProxy())
 		{
-			m_TakeoffReadyAt = ready;
-			m_bAirJumpAvailable = true;
-		}
-		else if ((supported || m_bAirJumpAvailable) && now.GreaterEqual(m_FollowupReadyAt))
-		{
-			m_FollowupReadyAt = ready;
-			m_bAirJumpAvailable = false;
+			SpendPredictedCharge(takeoff, ready);
 		}
 		else
-			return false;
+		{
+			if (takeoff) m_TakeoffReadyAt = ready;
+			else m_FollowupReadyAt = ready;
+			Replication.BumpMe();
+		}
+		m_bAirJumpAvailable = takeoff;
 
 		float apexY;
 		if (m_fJumpHeight > 0)
@@ -137,12 +139,29 @@ class LBR_JumpComponent : ScriptComponent
 			apexY = launchY + m_fJumpHeight;
 		}
 		QueueJump(apexY);
-		// Only relay a launch the driver could not predict locally.
-		if (!predicted && m_RplComponent && !m_RplComponent.IsOwner()) Rpc(QueueJump, apexY);
+		if (!predicted && m_RplComponent && !m_RplComponent.IsOwner())
+			Rpc(ConfirmJump, apexY, takeoff, ready);
 		return true;
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
+	protected void ConfirmJump(float apexY, bool takeoff, WorldTimestamp ready)
+	{
+		// A later press may already have predicted this charge before the reply.
+		ChimeraWorld world = GetOwner().GetWorld();
+		WorldTimestamp now = world.GetServerTimestamp();
+		if ((takeoff && now.Less(m_PredictedTakeoff)) || (!takeoff && now.Less(m_PredictedFollowup))) return;
+		SpendPredictedCharge(takeoff, ready);
+		m_bAirJumpAvailable = takeoff;
+		QueueJump(apexY);
+	}
+
+	protected void SpendPredictedCharge(bool takeoff, WorldTimestamp ready)
+	{
+		if (takeoff) m_PredictedTakeoff = ready;
+		else m_PredictedFollowup = ready;
+	}
+
 	protected void QueueJump(float apexY)
 	{
 		IEntity owner = GetOwner();
@@ -276,7 +295,7 @@ class LBR_JumpContactComponent : ScriptComponent
 	override void OnPostInit(IEntity owner)
 	{
 		super.OnPostInit(owner);
-		if (!SCR_Global.IsEditMode())
+		if (!SCR_Global.IsEditMode() && !Replication.IsClient())
 			SetEventMask(owner, EntityEvent.CONTACT);
 	}
 
