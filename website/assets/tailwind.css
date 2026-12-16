@@ -185,24 +185,6 @@
   .\@container {
     container-type: inline-size;
   }
-  .opening-text {
-    position: relative;
-    grid-area: 1 / 1;
-    align-self: center;
-    justify-self: center;
-    box-sizing: border-box;
-    max-width: calc(100% - 24px);
-    margin: 12px 0;
-    padding: max(11px, 1.146cqw) max(16px, 1.667cqw) max(12px, 1.25cqw);
-    background-color: rgb(0 0 0 / 0.3);
-    border-radius: max(3px, 0.3125cqw);
-    -webkit-backdrop-filter: blur(max(2px, 0.2cqw));
-    backdrop-filter: blur(max(2px, 0.2cqw));
-    font-family: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
-    line-height: 1.333;
-    color: #fff;
-    text-shadow: 0 max(1px, 0.104cqw) max(3px, 0.3125cqw) rgb(0 0 0 / 0.6);
-  }
   .absolute {
     position: absolute;
   }
@@ -214,6 +196,12 @@
   }
   .inset-0 {
     inset: calc(var(--spacing) * 0);
+  }
+  .col-start-2 {
+    grid-column-start: 2;
+  }
+  .row-start-2 {
+    grid-row-start: 2;
   }
   .container {
     width: 100%;
@@ -253,6 +241,19 @@
   }
   .ml-auto {
     margin-left: auto;
+  }
+  .opening-text {
+    box-sizing: border-box;
+    max-width: calc(100cqw - 24px);
+    padding: max(11px, 1.146cqw) max(16px, 1.667cqw) max(12px, 1.25cqw);
+    background-color: rgb(0 0 0 / 0.3);
+    border-radius: max(3px, 0.3125cqw);
+    -webkit-backdrop-filter: blur(max(2px, 0.2cqw));
+    backdrop-filter: blur(max(2px, 0.2cqw));
+    font-family: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+    line-height: 1.333;
+    color: #fff;
+    text-shadow: 0 max(1px, 0.104cqw) max(3px, 0.3125cqw) rgb(0 0 0 / 0.6);
   }
   .button-secondary {
     display: inline-flex;
@@ -345,14 +346,8 @@
   .min-h-screen {
     min-height: 100vh;
   }
-  .w-\[max\(52\.08cqw\,min\(100cqw_-_24px\,340px\)\)\] {
-    width: max(52.08cqw, min(100cqw - 24px, 340px));
-  }
   .w-full {
     width: 100%;
-  }
-  .w-max {
-    width: max-content;
   }
   .max-w-\[60ch\] {
     max-width: 60ch;
@@ -533,6 +528,9 @@
   }
   .object-\[50\%_55\%\] {
     object-position: 50% 55%;
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
   }
   .px-2 {
     padding-inline: calc(var(--spacing) * 2);

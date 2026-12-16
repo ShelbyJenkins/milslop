@@ -20,6 +20,7 @@ FrameWidgetClass "{D343242C0AC267DB}" {
      Slot AlignableSlot "{23736B747B300B9B}" {
       HorizontalAlign 3
       VerticalAlign 3
+      Padding 12 12 12 12
      }
      Clipping False
      {

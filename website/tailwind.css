@@ -114,17 +114,12 @@ a.server-tip::after { right: 0; }
 }
 
 /*
- * Arena opening text, placed as the game draws it. The screen is the size
+ * Arena opening text, drawn as the game draws it. The screen is the size
  * container, so 1cqw is 19.2 game pixels. The px floors keep phones readable.
  */
 @utility opening-text {
-  position: relative;
-  grid-area: 1 / 1;
-  align-self: center;
-  justify-self: center;
   box-sizing: border-box;
-  max-width: calc(100% - 24px);
-  margin: 12px 0;
+  max-width: calc(100cqw - 24px);
   padding: max(11px, 1.146cqw) max(16px, 1.667cqw) max(12px, 1.25cqw);
   background-color: rgb(0 0 0 / 0.3);
   border-radius: max(3px, 0.3125cqw);

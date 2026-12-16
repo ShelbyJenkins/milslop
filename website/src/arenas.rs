@@ -9,11 +9,11 @@
 //! An arena without its own loading screen draws a random join image in game.
 //! Here it always shows the same one.
 //!
-//! The `opening-text` utility in `tailwind.css` places the text box as the
-//! game does. Each arena carries its start message layout's font size,
-//! alignment and width rule.
+//! The `opening-text` utility in `tailwind.css` draws the text box as the
+//! game does. Each arena carries its start message layout's font size, text
+//! alignment, box width and anchor.
 
-use std::num::NonZeroU8;
+use std::num::{NonZeroU8, NonZeroU16};
 
 use dioxus::prelude::*;
 
@@ -57,20 +57,33 @@ struct OpeningText {
     /// Layouts that don't set one use 30.
     font_size: NonZeroU8,
     is_centered: bool,
-    /// The box shrinks to the text instead of taking its usual width.
-    fits_text: bool,
+    /// The box's width in game pixels, or `None` when it shrinks to the text.
+    width: Option<NonZeroU16>,
+    /// The layout's anchor, which is also its alignment, inside the screen's
+    /// 12 pixel margin: 0 puts the box against the left or top, 1 against the
+    /// right or bottom.
+    anchor: (f32, f32),
 }
 
 impl OpeningText {
     /// The text box, for the screen figure. The figure is the size container,
     /// so 100cqw is the game frame's 1920 pixels.
     fn render(&self) -> Element {
-        // Unless it fits its text, the box takes about half the screen,
-        // widening to nearly all of it on narrow screens.
-        let box_class = if self.fits_text {
-            "opening-text w-max"
-        } else {
-            "opening-text w-[max(52.08cqw,min(100cqw_-_24px,340px))]"
+        let (x, y) = self.anchor;
+        debug_assert!((0.0..=1.0).contains(&x) && (0.0..=1.0).contains(&y));
+        // The free space splits around the box as the anchor splits it.
+        let tracks = format!(
+            "grid-template-columns: {x}fr auto {}fr; grid-template-rows: {y}fr auto {}fr",
+            1.0 - x,
+            1.0 - y
+        );
+        // Narrow screens widen the box to nearly all of the screen.
+        let width = match self.width {
+            Some(width) => format!(
+                "width: max({:.4}cqw, min(100cqw - 24px, 340px))",
+                f32::from(width.get()) / 19.2
+            ),
+            None => "width: max-content".to_string(),
         };
         let alignment = if self.is_centered {
             "text-center"
@@ -87,8 +100,10 @@ impl OpeningText {
         );
 
         rsx! {
-            div { class: box_class,
-                p { class: alignment, style: font_size, "{self.text}" }
+            div { class: "relative grid p-3", style: tracks,
+                div { class: "opening-text col-start-2 row-start-2", style: width,
+                    p { class: alignment, style: font_size, "{self.text}" }
+                }
             }
         }
     }
@@ -114,7 +129,8 @@ static ARENAS: [Arena; 14] = [
             text: "'It's better to have a fort and not need it, than to not have a fort and need it', is what Tom always said. Well, ol' Tom, looks like everyone needs having your fort now.",
             font_size: NonZeroU8::new(36).unwrap(),
             is_centered: false,
-            fits_text: false,
+            width: Some(NonZeroU16::new(740).unwrap()),
+            anchor: (0.0, 0.0),
         }),
     },
     Arena {
@@ -137,7 +153,8 @@ static ARENAS: [Arena; 14] = [
             text: "The veil. Anyone who slept next to a radio knew it. The familiar chirp and static dragging you between worlds. This mornings call was not unexpected. The world it dragged them into was.",
             font_size: NonZeroU8::new(42).unwrap(),
             is_centered: false,
-            fits_text: false,
+            width: Some(NonZeroU16::new(960).unwrap()),
+            anchor: (0.5, 1.0),
         }),
     },
     Arena {
@@ -151,7 +168,8 @@ static ARENAS: [Arena; 14] = [
             text: "It was a Sunday eve. It came from the water. We could only wonder. It crawled upon the shore. Did it come or did it awaken?",
             font_size: NonZeroU8::new(42).unwrap(),
             is_centered: false,
-            fits_text: false,
+            width: Some(NonZeroU16::new(900).unwrap()),
+            anchor: (0.0, 0.0),
         }),
     },
     Arena {
@@ -165,7 +183,8 @@ static ARENAS: [Arena; 14] = [
             text: "Join the marines they said. See the world they said. Not, 'Storm the castle' or 'Capture the mystery science briefcase'. I should of been a plumber - Less macguffins and better McBenifits.",
             font_size: NonZeroU8::new(36).unwrap(),
             is_centered: false,
-            fits_text: false,
+            width: Some(NonZeroU16::new(1100).unwrap()),
+            anchor: (1.0, 0.0),
         }),
     },
     Arena {
@@ -185,7 +204,8 @@ static ARENAS: [Arena; 14] = [
             text: "\"There are decades where nothing happens and days where decades happen. You and your antiques can have a victory, or a future. Either way, the Adelaide will hold as long as possible for you.\"",
             font_size: NonZeroU8::new(30).unwrap(),
             is_centered: false,
-            fits_text: false,
+            width: Some(NonZeroU16::new(1896).unwrap()),
+            anchor: (0.5, 0.0),
         }),
     },
     Arena {
@@ -199,7 +219,8 @@ static ARENAS: [Arena; 14] = [
             text: "\"That which without. That's why we'll wait until the fourth horn. We won't leave friends at the beach. You shouldn't either.\"",
             font_size: NonZeroU8::new(30).unwrap(),
             is_centered: false,
-            fits_text: false,
+            width: Some(NonZeroU16::new(1000).unwrap()),
+            anchor: (0.5, 0.0),
         }),
     },
     Arena {
@@ -213,7 +234,8 @@ static ARENAS: [Arena; 14] = [
             text: "Ask not for whom the dinner bell rings....",
             font_size: NonZeroU8::new(40).unwrap(),
             is_centered: true,
-            fits_text: false,
+            width: None,
+            anchor: (0.5, 0.0),
         }),
     },
     Arena {
@@ -239,7 +261,8 @@ static ARENAS: [Arena; 14] = [
             text: "\"I asked Sean if the 'D' stood for 'Dinosaur,' and he just looked at me like an idiot. I had nightmares before the big day, OK! It's probably just nerves. Ever since he brought those tapes back from his trip to Japan, half the island has been living and breathing it. Initial D, I thought it was silly, but people have been streaming in over the past week for the event. You know you made it as a place when someone from Dallas wants to judge how you cook meat over the fire!\"",
             font_size: NonZeroU8::new(30).unwrap(),
             is_centered: false,
-            fits_text: false,
+            width: Some(NonZeroU16::new(1300).unwrap()),
+            anchor: (0.0, 1.0),
         }),
     },
     Arena {
@@ -253,7 +276,8 @@ static ARENAS: [Arena; 14] = [
             text: "'WHATEVER ANIMAL OF WAR LANA!'",
             font_size: NonZeroU8::new(48).unwrap(),
             is_centered: false,
-            fits_text: true,
+            width: None,
+            anchor: (0.0, 1.0),
         }),
     },
     Arena {
@@ -267,7 +291,8 @@ static ARENAS: [Arena; 14] = [
             text: "'It's like I'm living in my favorite movie!'",
             font_size: NonZeroU8::new(42).unwrap(),
             is_centered: false,
-            fits_text: true,
+            width: None,
+            anchor: (1.0, 0.0),
         }),
     },
     Arena {
@@ -281,7 +306,8 @@ static ARENAS: [Arena; 14] = [
             text: "\"'pip pip' she'd say when saw them walking along the beach. A container ship had lost them in a storm, and they washed up for months. Years ago felt like yesterday, but yesterday feels like a dream. 'pip pi...', she started, but then trailed off. I looked in the mirror to see her transfixed face staring out the window and out into the bay. What is the purpose of a rubber duck? What is the purpose of a parent that can't help their kid? They were no longer little ducks, and it was now me lost in the sea.\"",
             font_size: NonZeroU8::new(30).unwrap(),
             is_centered: false,
-            fits_text: false,
+            width: Some(NonZeroU16::new(1896).unwrap()),
+            anchor: (0.5, 0.0),
         }),
     },
     Arena {
@@ -295,7 +321,8 @@ static ARENAS: [Arena; 14] = [
             text: "Action stations! Action stations! Set condition one across the ship. Launch alert fighters, prepare for boarding parties, and have damage control ready to handle flooding in all starboard and engine compartments!",
             font_size: NonZeroU8::new(36).unwrap(),
             is_centered: false,
-            fits_text: false,
+            width: Some(NonZeroU16::new(1085).unwrap()),
+            anchor: (1.0, 0.0),
         }),
     },
 ];
