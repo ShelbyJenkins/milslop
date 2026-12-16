@@ -742,6 +742,9 @@ tree when it has no waypoint. Bacon Zombies' licence forbids adapting its
 files, so the tree only references them. Its paths avoid water the navmesh
 marks, so it stops at the shore instead of swimming.
 
+T-Rex impacts on vehicles are low priority. Do not add or run tests for
+vehicle knockback or stomp damage.
+
 ## Native garbage cleanup
 
 The world-level `MS_ScenarioWorldRootEntity` owns one shared garbage policy
