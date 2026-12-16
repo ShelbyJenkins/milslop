@@ -3,6 +3,8 @@ class MS_CessnaAircraftAdapterComponentClass : MP_PropellerFlightAdapterComponen
 
 class MS_CessnaAircraftAdapterComponent : MP_PropellerFlightAdapterComponent
 {
+	protected bool m_bPilotSeeded;
+
 	override void OnPostInit(IEntity owner)
 	{
 		super.OnPostInit(owner);
@@ -21,6 +23,21 @@ class MS_CessnaAircraftAdapterComponent : MP_PropellerFlightAdapterComponent
 		return engine && engine.IsEngineOn() && (!OwnsPhysics() || super.IsPrepared());
 	}
 
+	protected override void UpdatePhysics(float timeSlice)
+	{
+		super.UpdatePhysics(timeSlice);
+		// PFC skips PollInput on clients while another pilot owns the plane.
+		if (m_bPilotSeeded && !OwnsPhysics())
+			m_bPilotSeeded = false;
+	}
+
+	bool BeginPilotInput()
+	{
+		if (m_bPilotSeeded || !m_Replication || !m_Replication.IsOwnerProxy()) return false;
+		m_bPilotSeeded = true;
+		return true;
+	}
+
 	override void SetLandingConfiguration()
 	{
 		C172_FlapsController flaps = C172_FlapsController.Cast(GetOwner().FindComponent(C172_FlapsController));
@@ -37,6 +54,7 @@ class MS_CessnaAircraftAdapterComponent : MP_PropellerFlightAdapterComponent
 			return false;
 		engine.MS_StartForMotorPool();
 		flight.MP_SetThrottle(throttle);
+		m_bPilotSeeded = m_Replication && m_Replication.IsOwnerProxy();
 		return engine.IsEngineOn() && m_Controller && m_Controller.IsEngineOn();
 	}
 
@@ -51,7 +69,6 @@ class MS_CessnaAircraftAdapterComponent : MP_PropellerFlightAdapterComponent
 modded class C172_FlightController
 {
 	protected MS_CessnaAircraftAdapterComponent m_MSCessna;
-	protected bool m_bMSCessnaOwner;
 
 	override void OnPostInit(IEntity owner)
 	{
@@ -61,18 +78,14 @@ modded class C172_FlightController
 
 	override void PollInput(float timeSlice)
 	{
-		bool owns = !m_RplComponent || m_RplComponent.IsOwner();
-		if (owns && !m_bMSCessnaOwner && m_MSCessna && m_MSCessna.IsMotorPoolAircraft() && m_SignalsMgr)
+		if (m_MSCessna && m_MSCessna.IsMotorPoolAircraft() && m_SignalsMgr && m_MSCessna.BeginPilotInput())
 		{
-			// Seed the incoming pilot from the live replicated state, never from the
-			// original pad settings. Do this before input publishes its first value.
 			if (m_iSigThrottle >= 0)
 				SetThrottleLocal(m_SignalsMgr.GetSignalValue(m_iSigThrottle));
 			C172_FlightModel model = C172_FlightModel.Cast(GetOwner().FindComponent(C172_FlightModel));
 			if (model)
 				model.MP_RestoreRPM();
 		}
-		m_bMSCessnaOwner = owns;
 		super.PollInput(timeSlice);
 	}
 
@@ -91,7 +104,6 @@ modded class C172_FlightController
 	override void MP_SetThrottle(float throttle)
 	{
 		SetThrottleLocal(throttle);
-		m_bMSCessnaOwner = !m_RplComponent || m_RplComponent.IsOwner();
 		if (m_SignalsMgr && m_iSigThrottle >= 0)
 			m_SignalsMgr.SetSignalValue(m_iSigThrottle, throttle);
 	}

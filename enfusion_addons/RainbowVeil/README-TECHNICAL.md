@@ -24,7 +24,7 @@ itself with roaming tornadoes that stay inside its outer wall; see
 [Open straight walls](docs/STRAIGHT_WALL.md) use the same Settings configurator
 and can travel one triggered line at a fixed heading. Either shape can replace
 its outer collider with [soft contact](docs/PRESENTATION.md#soft-contact):
-collider-free lift, one shove per impact and contact damage. A closed zone must
+collider-free lift, rebounds and contact damage. A closed zone must
 be static for it. Leaving any outer wall, straight or closed, kills players and
 destroys vehicles with their occupants.
 

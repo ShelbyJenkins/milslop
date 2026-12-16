@@ -1,5 +1,7 @@
+class MS_FittedRampComponentClass : MS_RampPreviewComponentClass {}
+
 [ComponentEditorProps(category: "GameScripted/TrackProps", description: "Fits hidden wheel ramps over the duckboard's edges.")]
-class MS_DuckboardRampComponentClass : MS_RampPreviewComponentClass
+class MS_DuckboardRampComponentClass : MS_FittedRampComponentClass
 {
 }
 
@@ -16,7 +18,47 @@ class MS_DuckboardRampPiece
 }
 
 //! Raycast wheels stop at a lip of about 10 cm, so a board leaned on a curb still catches them at its ends.
-class MS_DuckboardRampComponent : MS_RampPreviewComponent
+class MS_DuckboardRampComponent : MS_FittedRampComponent
+{
+	// Streamed boards lose placement precision. Each fitted box carries its four world transform vectors and size.
+	[RplProp(onRplName: "ApplyFit")]
+	protected ref array<vector> m_aFit = {};
+
+	override void EOnInit(IEntity owner)
+	{
+		RplComponent rpl = RplComponent.Cast(owner.FindComponent(RplComponent));
+		if (rpl && rpl.IsProxy())
+			return;
+
+		array<ref MS_DuckboardRampPiece> pieces = Refit(owner);
+		if (!rpl)
+			return;
+
+		m_aFit.Clear();
+		foreach (MS_DuckboardRampPiece piece : pieces)
+		{
+			for (int row = 0; row < 4; row++)
+				m_aFit.Insert(piece.m_aTransform[row]);
+			m_aFit.Insert(piece.m_vSize);
+		}
+		Replication.BumpMe();
+	}
+
+	protected void ApplyFit()
+	{
+		DeletePieces();
+		for (int i = 0; i < m_aFit.Count(); i += 5)
+		{
+			vector transform[4];
+			for (int row = 0; row < 4; row++)
+				transform[row] = m_aFit[i + row];
+			SpawnPiece(GetOwner(), new MS_DuckboardRampPiece(transform, m_aFit[i + 4]));
+		}
+	}
+}
+
+// The jump's removable entry shares the fit but must stay out of its parent's replication node.
+class MS_FittedRampComponent : MS_RampPreviewComponent
 {
 	static const string MATERIAL = "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat";
 	static const float LIFT = 0.01;
@@ -39,10 +81,17 @@ class MS_DuckboardRampComponent : MS_RampPreviewComponent
 
 	override void EOnInit(IEntity owner)
 	{
+		Refit(owner);
+	}
+
+	protected array<ref MS_DuckboardRampPiece> Refit(IEntity owner)
+	{
+		DeletePieces();
 		array<ref MS_DuckboardRampPiece> pieces = {};
 		FitRamp(owner, pieces);
 		foreach (MS_DuckboardRampPiece piece : pieces)
 			SpawnPiece(owner, piece);
+		return pieces;
 	}
 
 	//! Game Master moves a ramp by resetting its transform on every machine.
@@ -52,7 +101,6 @@ class MS_DuckboardRampComponent : MS_RampPreviewComponent
 		if (params.IsCorrection() || SCR_Global.IsEditMode())
 			return;
 
-		DeletePieces();
 		EOnInit(GetOwner());
 	}
 

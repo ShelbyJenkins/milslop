@@ -121,8 +121,8 @@ limits and the native collision proximity gate.
 
 ## Soft contact
 
-Soft contact replaces the outer collider with a lift field and one shove per
-impact. It is shared with closed zones and documented under
+Soft contact replaces the outer collider with a lift field and rebounds.
+It is shared with closed zones and documented under
 [soft contact](PRESENTATION.md#soft-contact). On a straight wall the field
 also reads the wall's own travel speed, so an advancing wall lifts and
 rebounds a stationary body; it is what lets a wall exceed the native
