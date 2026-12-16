@@ -53,7 +53,10 @@ class MS_BeachPartyComponent : ScriptComponent
 				// A client copy left simulating keeps its own velocity, so it jitters
 				// against the server's replicated pose and shoves its neighbours.
 				else if (body && Replication.IsClient())
+				{
 					body.ChangeSimulationState(SimulationState.COLLISION);
+					SCR_PhysicsHelper.RemapInteractionLayer(body, EPhysicsLayerDefs.Dynamic, EPhysicsLayerDefs.CharCollide);
+				}
 				else if (body)
 					body.SetActive(ActiveState.ACTIVE);
 			}
