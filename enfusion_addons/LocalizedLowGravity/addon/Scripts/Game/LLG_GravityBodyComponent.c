@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/Localized Low Gravity", description: "Optional native-physics-step gravity handler for authored dynamic props and vehicles. Prevents render-frame counter-gravity kicks. Never affects characters or changes world gravity.")]
+[ComponentEditorProps(category: "GameScripted/Localized Low Gravity", description: "Apply gravity and wind in this body's own simulation callback.")]
 class LLG_GravityBodyComponentClass : ScriptComponentClass {}
 
 class LLG_GravityBodyComponent : ScriptComponent
@@ -48,6 +48,6 @@ class LLG_GravityBodyComponent : ScriptComponent
 		// character/held-equipment exclusions. No new discovery query is made.
 		LLG_LowGravityVolumeComponent field = LLG_LowGravityVolumeComponent.FindVolume(owner, GetPhysicalCenter(physics));
 		if (field)
-			field.ApplyBodyCorrection(owner, timeSlice, true);
+			field.ApplyBodyCorrection(owner, timeSlice);
 	}
 }

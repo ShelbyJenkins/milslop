@@ -497,7 +497,7 @@ class RV_WallContact : RV_WallWake
 				if (grounded && state.Lifting) acceleration[1] = acceleration[1] - m_Field.Gravity;
 				if (bones)
 				{
-					bones.AddGravity(vector.Up * (correction * dt));
+					bones.AddVelocity(vector.Up * (correction * dt));
 					acceleration[1] = acceleration[1] - correction;
 				}
 				ApplyVelocityDelta(physics, character, acceleration * dt, bones);
