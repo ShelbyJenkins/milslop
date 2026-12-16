@@ -89,10 +89,10 @@ pub fn ServerBrowser() -> Element {
     }
 }
 
-struct Browser;
+pub struct Browser;
 
 impl Browser {
-    async fn sleep(milliseconds: u32) {
+    pub async fn sleep(milliseconds: u32) {
         let timer = document::eval(&format!(
             "await new Promise((resolve) => setTimeout(resolve, {milliseconds})); return true;"
         ));

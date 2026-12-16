@@ -2,7 +2,9 @@
 //! ===========================
 //!
 //! Picking an arena shows its loading screen with the opening text the game
-//! lays over it. Below that are the shared join and post-match images.
+//! lays over it. Below that, the shared join and post-match images have a
+//! picker of their own. A thumbnail is picked by resting the pointer on it or
+//! by clicking it.
 //!
 //! An arena without its own loading screen draws a random join image in game.
 //! Here it always shows the same one.
@@ -15,9 +17,9 @@ use std::num::NonZeroU8;
 
 use dioxus::prelude::*;
 
-use crate::systems::CARD_ART;
+use crate::servers::Browser;
 
-/// The selected arena's screen is at most 1200 CSS pixels wide.
+/// The selected screen is at most 1200 CSS pixels wide.
 const SCREEN_ART: AssetOptions = AssetOptions::image().with_jpg().into_asset_options();
 
 /// Picker thumbnails are about 160 CSS pixels wide.
@@ -29,9 +31,10 @@ const THUMBNAIL_ART: AssetOptions = AssetOptions::image()
     .with_jpg()
     .into_asset_options();
 
-const UNEXPLAINED_MYSTERIES_ALT: &str = "Painting of a man in glasses beside a lava lamp and a beige computer showing a news page headlined Unexplained mysteries continue around island.";
-const MILITARY_CRISIS_ALT: &str =
-    "Painting of a woman at a computer showing a news page headlined Military crisis on Avalon.";
+/// How long the pointer rests on a thumbnail before it's picked, so a pointer
+/// crossing other thumbnails on its way to the screen leaves the pick alone.
+const HOVER_PICK_MS: u32 = 150;
+
 const BUBBLES_IN_THE_ARCTIC_ALT: &str = "Painting of a smiling woman in glasses at a home computer showing a news page headlined Bubbles in the Arctic.";
 
 /// One arena in the picker, with the loading screen shown when it's picked.
@@ -91,10 +94,11 @@ impl OpeningText {
     }
 }
 
-/// A shared join or post-match image, shown as a captioned card.
+/// A shared join or post-match image in the world picker.
 struct WorldImage {
     name: &'static str,
-    image: Asset,
+    screen: Asset,
+    thumbnail: Asset,
     alt: &'static str,
 }
 
@@ -140,9 +144,9 @@ static ARENAS: [Arena; 14] = [
         name: "Saint-Pierre",
         mode: "Team deathmatch",
         details: "Team deathmatch · US, USSR, FIA, Survivors",
-        screen: asset!("/assets/arenas/unexplained-mysteries.jpg", SCREEN_ART),
-        thumbnail: asset!("/assets/arenas/unexplained-mysteries.jpg", THUMBNAIL_ART),
-        screen_alt: UNEXPLAINED_MYSTERIES_ALT,
+        screen: asset!("/assets/arenas/saint-pierre-ttdm.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/saint-pierre-ttdm.jpg", THUMBNAIL_ART),
+        screen_alt: "Painting of a woman at a phone booth on a wet harbor quay at dusk, watching a ship trail smoke through the fog.",
         opening_text: Some(OpeningText {
             text: "It was a Sunday eve. It came from the water. We could only wonder. It crawled upon the shore. Did it come or did it awaken?",
             font_size: NonZeroU8::new(42).unwrap(),
@@ -154,12 +158,9 @@ static ARENAS: [Arena; 14] = [
         name: "Argent Artifact Assault",
         mode: "Team deathmatch",
         details: "Team deathmatch · Survivors, US",
-        screen: asset!("/assets/arenas/military-crisis-on-avalon.jpg", SCREEN_ART),
-        thumbnail: asset!(
-            "/assets/arenas/military-crisis-on-avalon.jpg",
-            THUMBNAIL_ART
-        ),
-        screen_alt: MILITARY_CRISIS_ALT,
+        screen: asset!("/assets/arenas/argent.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/argent.jpg", THUMBNAIL_ART),
+        screen_alt: "Painting of two soldiers in camouflage crouching with rifles below a battlemented wall painted with GO AWAY in red, flares falling through the night sky.",
         opening_text: Some(OpeningText {
             text: "Join the marines they said. See the world they said. Not, 'Storm the castle' or 'Capture the mystery science briefcase'. I should of been a plumber - Less macguffins and better McBenifits.",
             font_size: NonZeroU8::new(36).unwrap(),
@@ -302,55 +303,76 @@ static ARENAS: [Arena; 14] = [
 static WORLD: [WorldImage; 9] = [
     WorldImage {
         name: "Airfield",
-        image: asset!("/assets/arenas/airfield.jpg", CARD_ART),
+        screen: asset!("/assets/arenas/airfield.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/airfield.jpg", THUMBNAIL_ART),
         alt: "Painting of a woman pressing her palm against a towering white wall at the edge of an airfield at dusk.",
     },
     WorldImage {
         name: "Unexplained Mysteries",
-        image: asset!("/assets/arenas/unexplained-mysteries.jpg", CARD_ART),
-        alt: UNEXPLAINED_MYSTERIES_ALT,
+        screen: asset!("/assets/arenas/unexplained-mysteries.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/unexplained-mysteries.jpg", THUMBNAIL_ART),
+        alt: "Painting of a man in glasses beside a lava lamp and a beige computer showing a news page headlined Unexplained mysteries continue around island.",
     },
     WorldImage {
         name: "AI Breakthrough",
-        image: asset!("/assets/arenas/ai-breakthrough.jpg", CARD_ART),
+        screen: asset!("/assets/arenas/ai-breakthrough.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/ai-breakthrough.jpg", THUMBNAIL_ART),
         alt: "Painting of a woman at a beige computer showing a news page headlined AI breakthrough.",
     },
     WorldImage {
         name: "Military Crisis on Avalon",
-        image: asset!("/assets/arenas/military-crisis-on-avalon.jpg", CARD_ART),
-        alt: MILITARY_CRISIS_ALT,
+        screen: asset!("/assets/arenas/military-crisis-on-avalon.jpg", SCREEN_ART),
+        thumbnail: asset!(
+            "/assets/arenas/military-crisis-on-avalon.jpg",
+            THUMBNAIL_ART
+        ),
+        alt: "Painting of a woman at a computer showing a news page headlined Military crisis on Avalon.",
     },
     WorldImage {
         name: "Bubbles in the Arctic",
-        image: asset!("/assets/arenas/bubbles-in-the-arctic.jpg", CARD_ART),
+        screen: asset!("/assets/arenas/bubbles-in-the-arctic.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/bubbles-in-the-arctic.jpg", THUMBNAIL_ART),
         alt: BUBBLES_IN_THE_ARCTIC_ALT,
     },
     WorldImage {
         name: "Hike the Peaks",
-        image: asset!("/assets/arenas/hike-the-peaks.jpg", CARD_ART),
+        screen: asset!("/assets/arenas/hike-the-peaks.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/hike-the-peaks.jpg", THUMBNAIL_ART),
         alt: "Travel poster of three hikers looking across forested hills to a bridge at sunset, listing four Everon peaks and their heights.",
     },
     WorldImage {
         name: "Île-aux-Pins",
-        image: asset!("/assets/arenas/ile-aux-pins.jpg", CARD_ART),
+        screen: asset!("/assets/arenas/ile-aux-pins.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/ile-aux-pins.jpg", THUMBNAIL_ART),
         alt: "Travel poster of a sailboat off a pine-covered beach with stilt cabins, titled Île-aux-Pins, Everon.",
     },
     WorldImage {
         name: "Isle d'Argent",
-        image: asset!("/assets/arenas/isle-d-argent.jpg", CARD_ART),
+        screen: asset!("/assets/arenas/isle-d-argent.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/isle-d-argent.jpg", THUMBNAIL_ART),
         alt: "Travel poster of an island castle across blue water, framed by red geraniums, titled Isle d'Argent, Everon.",
     },
     WorldImage {
         name: "Saint-Pierre",
-        image: asset!("/assets/arenas/saint-pierre.jpg", CARD_ART),
+        screen: asset!("/assets/arenas/saint-pierre.jpg", SCREEN_ART),
+        thumbnail: asset!("/assets/arenas/saint-pierre.jpg", THUMBNAIL_ART),
         alt: "Travel poster of a harbor town seen from castle battlements, titled Saint-Pierre, le port, vu du château de Montfort, Everon.",
     },
 ];
 
+/// Narrow screens scroll a picker sideways. pt-1.5 keeps the focus outline,
+/// 5px outside a thumbnail, inside the scroller's clip.
+const PICKER_SCROLLER: &str = "-mx-6 overflow-x-auto px-6 pt-1.5 pb-2";
+const PICKER_GRID: &str = "grid min-w-[940px] grid-cols-7 gap-x-3 gap-y-5";
+const SCREEN_NAME: &str =
+    "text-[length:clamp(24px,2.4vw,32px)] font-bold leading-[1.15] tracking-[.02em]";
+
 #[component]
 pub fn Arenas() -> Element {
-    let mut selected_index = use_signal(|| 0usize);
-    let selected = &ARENAS[selected_index()];
+    let mut arena_index = use_signal(|| 0usize);
+    let mut world_index = use_signal(|| 0usize);
+    let selected = &ARENAS[arena_index()];
+    let world = &WORLD[world_index()];
 
     rsx! {
         document::Title { "Arenas | Mil Slop" }
@@ -366,21 +388,16 @@ pub fn Arenas() -> Element {
         section {
             aria_labelledby: "screen-title",
             class: "mx-auto flex max-w-[1248px] flex-col gap-6 px-6 pb-[clamp(64px,8vw,112px)]",
-            // Narrow screens scroll sideways. pt-1.5 keeps the focus outline,
-            // 5px outside a thumbnail, inside the scroller's clip.
-            div { class: "-mx-6 overflow-x-auto px-6 pt-1.5 pb-2",
-                div {
-                    role: "group",
-                    aria_label: "Arenas",
-                    class: "grid min-w-[940px] grid-cols-7 gap-x-3 gap-y-5",
+            div { class: PICKER_SCROLLER,
+                div { role: "group", aria_label: "Arenas", class: PICKER_GRID,
                     for (index, arena) in ARENAS.iter().enumerate() {
-                        ArenaPick {
+                        ScreenPick {
                             key: "{arena.name}",
                             name: arena.name,
-                            mode: arena.mode,
+                            detail: Some(arena.mode),
                             thumbnail: arena.thumbnail,
-                            is_selected: index == selected_index(),
-                            onpick: move |_| selected_index.set(index),
+                            is_selected: index == arena_index(),
+                            onpick: move |_| arena_index.set(index),
                         }
                     }
                 }
@@ -389,11 +406,7 @@ pub fn Arenas() -> Element {
             div {
                 aria_live: "polite",
                 class: "flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5",
-                h2 {
-                    id: "screen-title",
-                    class: "text-[length:clamp(24px,2.4vw,32px)] font-bold leading-[1.15] tracking-[.02em]",
-                    "{selected.name}"
-                }
+                h2 { id: "screen-title", class: SCREEN_NAME, "{selected.name}" }
                 p { class: "text-[13px] font-semibold uppercase tracking-[.18em] text-faint",
                     "{selected.details}"
                 }
@@ -420,40 +433,55 @@ pub fn Arenas() -> Element {
         }
         section {
             aria_labelledby: "world-title",
-            class: "mx-auto flex max-w-[1248px] flex-col gap-7 px-6 pb-[clamp(80px,9vw,128px)]",
+            class: "mx-auto flex max-w-[1248px] flex-col gap-6 px-6 pb-[clamp(80px,9vw,128px)]",
             h2 { id: "world-title", class: "section-title", "The world" }
-            ul { class: "grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-8",
-                for image in WORLD.iter() {
-                    li { key: "{image.name}",
-                        figure { class: "flex flex-col gap-2.5",
-                            img {
-                                src: image.image,
-                                alt: image.alt,
-                                loading: "lazy",
-                                decoding: "async",
-                                width: "960",
-                                height: "540",
-                                class: "block aspect-video h-auto w-full rounded-xs border border-line object-cover",
-                            }
-                            figcaption { class: "text-base font-semibold text-ink", "{image.name}" }
+            div { class: PICKER_SCROLLER,
+                div {
+                    role: "group",
+                    aria_label: "Join and post-match images",
+                    class: PICKER_GRID,
+                    for (index, image) in WORLD.iter().enumerate() {
+                        ScreenPick {
+                            key: "{image.name}",
+                            name: image.name,
+                            detail: None,
+                            thumbnail: image.thumbnail,
+                            is_selected: index == world_index(),
+                            onpick: move |_| world_index.set(index),
                         }
                     }
+                }
+            }
+            div { aria_live: "polite",
+                h3 { class: SCREEN_NAME, "{world.name}" }
+            }
+            figure { class: "relative aspect-video rounded-xs bg-black",
+                img {
+                    src: world.screen,
+                    alt: world.alt,
+                    loading: "lazy",
+                    decoding: "async",
+                    width: "1920",
+                    height: "1080",
+                    class: "absolute inset-0 block size-full rounded-xs object-cover",
                 }
             }
         }
     }
 }
 
-/// One thumbnail in the arena picker. The selected one gets full-strength text
-/// and an amber ring.
+/// One thumbnail in a picker, picked by a click or by the pointer resting on
+/// it. The selected one gets full-strength text and an amber ring.
 #[component]
-fn ArenaPick(
+fn ScreenPick(
     name: &'static str,
-    mode: &'static str,
+    /// A short line under the name.
+    detail: Option<&'static str>,
     thumbnail: Asset,
     is_selected: bool,
-    onpick: EventHandler<MouseEvent>,
+    onpick: EventHandler<()>,
 ) -> Element {
+    let mut is_hovered = use_signal(|| false);
     let tone = if is_selected {
         "text-ink"
     } else {
@@ -468,7 +496,17 @@ fn ArenaPick(
         button {
             r#type: "button",
             aria_current: is_selected.then_some("true"),
-            onclick: move |event| onpick.call(event),
+            onclick: move |_| onpick.call(()),
+            onmouseenter: move |_| {
+                is_hovered.set(true);
+                async move {
+                    Browser::sleep(HOVER_PICK_MS).await;
+                    if is_hovered() {
+                        onpick.call(());
+                    }
+                }
+            },
+            onmouseleave: move |_| is_hovered.set(false),
             class: "flex min-h-11 min-w-0 cursor-pointer flex-col gap-2 text-left {tone}",
             img {
                 src: thumbnail,
@@ -479,7 +517,9 @@ fn ArenaPick(
             }
             span { class: "flex flex-col gap-0.5",
                 span { class: "text-[15px] font-semibold leading-[1.3]", "{name}" }
-                span { class: "text-[13px] leading-[1.3] text-faint", "{mode}" }
+                if let Some(detail) = detail {
+                    span { class: "text-[13px] leading-[1.3] text-faint", "{detail}" }
+                }
             }
         }
     }

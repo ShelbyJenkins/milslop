@@ -188,16 +188,16 @@
   .opening-text {
     position: relative;
     grid-area: 1 / 1;
-    align-self: start;
+    align-self: center;
     justify-self: center;
     box-sizing: border-box;
     max-width: calc(100% - 24px);
-    margin: 30.94cqw 0 12px;
+    margin: 12px 0;
     padding: max(11px, 1.146cqw) max(16px, 1.667cqw) max(12px, 1.25cqw);
-    background-color: rgb(0 0 0 / 0.62);
+    background-color: rgb(0 0 0 / 0.3);
     border-radius: max(3px, 0.3125cqw);
-    -webkit-backdrop-filter: blur(max(6px, 0.8cqw));
-    backdrop-filter: blur(max(6px, 0.8cqw));
+    -webkit-backdrop-filter: blur(max(2px, 0.2cqw));
+    backdrop-filter: blur(max(2px, 0.2cqw));
     font-family: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
     line-height: 1.333;
     color: #fff;
@@ -390,9 +390,6 @@
   .grid-cols-7 {
     grid-template-columns: repeat(7, minmax(0, 1fr));
   }
-  .grid-cols-\[repeat\(auto-fit\,minmax\(min\(300px\,100\%\)\,1fr\)\)\] {
-    grid-template-columns: repeat(auto-fit,minmax(min(300px, 100%),1fr));
-  }
   .grid-cols-\[repeat\(auto-fit\,minmax\(min\(340px\,100\%\)\,1fr\)\)\] {
     grid-template-columns: repeat(auto-fit,minmax(min(340px, 100%),1fr));
   }
@@ -428,9 +425,6 @@
   }
   .gap-2 {
     gap: calc(var(--spacing) * 2);
-  }
-  .gap-2\.5 {
-    gap: calc(var(--spacing) * 2.5);
   }
   .gap-3 {
     gap: calc(var(--spacing) * 3);

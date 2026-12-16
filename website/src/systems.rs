@@ -10,7 +10,7 @@
 use dioxus::prelude::*;
 
 /// Cards are at most about 600 CSS pixels wide, so 960 covers 1.5x screens.
-pub const CARD_ART: AssetOptions = AssetOptions::image()
+const CARD_ART: AssetOptions = AssetOptions::image()
     .with_size(ImageSize::Manual {
         width: 960,
         height: 540,

@@ -26,8 +26,8 @@ FrameWidgetClass "{D343242C0AC267DB}" {
       SizeLayoutWidgetClass "{4B48EEC062E650DB}" {
        Name "MessageRow1"
        Slot FrameWidgetSlot "{865AD7001D90B60E}" {
-        Anchor 0.5 0.55 0.5 0.55
-        Alignment 0.5 0
+        Anchor 0.5 0.5 0.5 0.5
+        Alignment 0.5 0.5
         SizeToContent 1
        }
        AllowWidthOverride 1
@@ -64,7 +64,7 @@ FrameWidgetClass "{D343242C0AC267DB}" {
               HorizontalAlign 3
               VerticalAlign 3
              }
-             Intensity 0.8
+             Intensity 0.2
              Mask "{00EDDE6C731F9337}UI/Textures/Editor/Effects/Effect_Rounding_64x64_Blur.edds"
             }
             SmartPanelWidgetClass "{ABC731B680AA00D5}" {
@@ -73,7 +73,7 @@ FrameWidgetClass "{D343242C0AC267DB}" {
               HorizontalAlign 3
               VerticalAlign 3
              }
-             Color 0 0 0 0.62
+             Color 0 0 0 0.3
              style rounded_6px
              "no focus" 1
             }
