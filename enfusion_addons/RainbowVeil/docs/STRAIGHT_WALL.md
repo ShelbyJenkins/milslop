@@ -97,8 +97,7 @@ takes each effect from the zone that applied it first.
 ## Movement and presentation cost
 
 Collider-free peers evaluate the same replicated start time on the server
-clock every frame. Between clock samples a client advances along the
-schedule by at most one physics step. **Visual Cadence** controls wall-surface movement and
+clock every frame. **Visual Cadence** controls wall-surface movement and
 **Effects Cadence** independently controls smoke, plasma, shadow roof,
 occluders, probes and particle containment. Either can update every frame,
 every second frame or every fourth frame. The contact plane follows every

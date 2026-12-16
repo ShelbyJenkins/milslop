@@ -1,11 +1,3 @@
-// Vehicle impairment, damage and feedback share a boundary window and strength
-// curve. Impairment is a deceleration with no mass term (mass cancels out
-// of impulse / mass), so one authored value covers every vehicle type, and it
-// keeps separate horizontal and vertical budgets so a fast aircraft cannot
-// spend the whole budget on airspeed and keep its climb rate. Every
-// Vehicle*Simulation power setter is locked to one vehicle category, so this
-// impulse is the only lever that spans all of them.
-
 class RV_RuleVehicleEffectsState
 {
 	IEntity m_Vehicle;
@@ -35,10 +27,7 @@ class RV_RuleVehicleEffectsState
 
 	float LastAppliedDeceleration;
 
-	// Low-pass filtered climb rate. Opposing instantaneous upward motion is a
-	// ratchet: descent is never opposed, so waves and suspension travel lose
-	// every upward half-cycle and the vehicle sinks. A sustained climb survives
-	// the filter; several-Hz motion does not.
+	// Filter out short upward swings from waves and suspension travel.
 	float ClimbFiltered;
 	IEntity Driver;
 

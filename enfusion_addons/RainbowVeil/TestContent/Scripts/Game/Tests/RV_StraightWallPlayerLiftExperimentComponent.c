@@ -175,7 +175,10 @@ class RV_StraightWallPlayerLiftExperimentComponent : RV_StraightWallExperimentCo
 	protected void ObserveProductionPlayer(float gap, float height, vector velocity, float dt)
 	{
 		float contactDistance = m_FieldSettings.GetContactDistance(m_Provider.GetZoneShape());
-		if (!m_bLaunched && gap < contactDistance + 1 && vector.Dot(velocity, m_Inward) > m_fWallSpeed)
+		// A fast launch can clear the contact band before the next drawn frame.
+		float departure = vector.Dot(velocity, m_Inward) - m_fWallSpeed;
+		float travel = departure * Math.Max(dt, PhysicsWorld.GetTimeSlice(m_Player));
+		if (!m_bLaunched && departure > 0 && gap - travel < contactDistance + 1)
 		{
 			m_bLaunched = true;
 			m_sPhase = "Shove / free flight";
