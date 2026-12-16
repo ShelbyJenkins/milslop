@@ -16,9 +16,6 @@
   water outlines.
 - [Respawning pads](Worlds/Testing/MP_RespawningVehiclePad/README.md): uncrewed
   fixed/random vehicles, vacancy, wrecks, abandonment and host/client assertions.
-- **Driven vehicle view**: `Test-MP_DrivenVehicleView.cmd` connects a driver to a dedicated server on
-  this PC, where the two never disagree. The server therefore shifts the S105 sideways once a second,
-  and the run fails if any of the resulting native corrections stops the drawn car for a frame.
 - **Airplane pads**:
   Everon's hosted ground/parked/air review uses this project's request controls
   and shared pad harness, including host, remote pilot and late observer cases.
