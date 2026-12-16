@@ -44,6 +44,10 @@ Everon depends on the [Armed Cessna](../ArmedCessna/README.md) add-on and owns
 the Cessna's adapter, race, CBM deck integration and the worlds that exercise
 MotorPool with it.
 
+MotorPool leaves vehicle rendering to the engine at every frame rate.
+Drawing the car at its physics pose can repeat frames between physics steps.
+Shootin' Seats updates rider mounts on vehicle movement and each frame.
+
 ## Documentation
 
 - [Project](docs/PROJECT.md) lists the remaining v1 work and what is deferred.

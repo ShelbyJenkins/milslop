@@ -275,6 +275,10 @@ progressively, matching starboard damage must reduce it, repair must drain and
 recover attitude, and destruction must sink the hull without a teleport or
 violent spin. Inspect both machines' state alongside the visible motion.
 
+Each client capture requires five seconds after Adelaide settles. Increasing
+the hold from 45 s to 55 s gave the port capture 14.3 s (up from 4.3 s)
+and the paired capture 11.4 s (up from 2.8 s).
+
 ### CBM-OBS-FLOODING-REPLICATION — Joining and piloting an already damaged ship
 
 Damage a quarter, connect another client after list develops, and compare

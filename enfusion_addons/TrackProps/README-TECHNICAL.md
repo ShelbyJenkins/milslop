@@ -14,7 +14,9 @@ Arma Reforger and [Surface Text](../SurfaceText/README.md).
   by up to one base width.
 - The base carries the packed tires’ mass and collision and replicates release.
   A direct hit at 8 m/s normal speed and 140 N·s or a 45° tilt frees the top three.
-  Frame failure or a 90° tilt frees the rest. Released tires stay loose.
+  Frame failure or a 90° tilt frees the rest. Released tires stay loose and
+  must still support vehicles. A tire lying flat supported a car for 1.58 s
+  and an upright one for 3.73 s.
 - Keep the lower and top tire boxes in slots 5 and 6 of `MS_BarricadeBase.et`.
   Start both on FireView to avoid contact with the tires during assembly.
 - End caps attach rigidly to the base. Each board attaches to the base and
@@ -40,7 +42,9 @@ override registers the list. Each entry adds a replicated root where the
 product prefab has none. A Game Master move resets the root's transform on
 every machine. Barricades and stacks carry their detached frame pieces and tires.
 The server refits duckboard ramps and sends clients the hidden boxes' positions,
-orientations and sizes.
+orientations and sizes. All six boxes matched after loading and moving the ramp.
+The wooden jump's entry fits locally and stays outside the parent's replication
+node so it can be removed independently.
 
 ## AI navigation
 

@@ -104,6 +104,11 @@ the mode remains selected. Entering the helm or returning from menus with direct
 controls held requires releasing them before adjustment. AI uses native controls;
 scripted empty-seat orders retain priority over held positions.
 
+In Helm Hold the server uses the remote captain's native driving inputs and
+resumes the retained levers when the seat empties. Applying the stored levers
+while the captain was seated overwrote 327 of 485 moves in a Montique reverse
+manoeuvre. The native inputs preserved all 271 control changes in order.
+
 Every phantom axle requires a tyre and differential. Missing tyres can prevent simulation
 and engine startup. Phantom wheels provide drivetrain load and water contact without ground
 raycasts, friction or brake torque. In the original control mode, the brake/reverse
@@ -158,6 +163,9 @@ geometry with `fit_reserve_stations.py` after changing the hull. Displacement se
 volume reference; Gain scales lift, Damping controls entry response, and Station Cap
 bounds each section's force. Dry sections add no force, rising sections never pull down,
 and flooding reduces reserve lift to zero.
+
+The server replicates **Gain** so the captain predicts reserve lift with the
+value authored on the placed boat, including any override of the prefab.
 
 When enabled, the same component can correct native vertical damping to follow water motion.
 Water Motion controls its share. Water Plane averages sampled water across the hull and requires Water
