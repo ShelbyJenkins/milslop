@@ -46,9 +46,14 @@ when overturned. Press again during ascent for a second jump. Each jump
 recharges on its own. See
 [Lift, Boost, Race](../LiftBoostRace/README-TECHNICAL.md#boost) for boost controls and tuning.
 
-At 26.5 mph the server applied the jump impulse 6–7 moves before the client.
-The 38 cm takeoff correction cost the driver 0.75 mph. Ten physics steps
-later the speed difference was 0.015 mph.
+The driver predicts wheel and water launches. The server waits up to 100 ms
+for the matching vehicle position, checks support and tracks both cooldowns.
+At 26.5 mph on land, both peers launched on the same move, eliminating a
+six-move lead and a 33 cm correction. Near 40 mph, forced corrections
+sometimes erased part or most of the driver's jump while the server completed it.
+In paired water launches near 9 mph, the upward correction was 14 cm
+against 48 cm previously. Another launch corrected 58 cm horizontally and
+49 cm upward. The driver reached the server's apex in all three.
 
 With boost pressed at 17.3 mph, the driver lost 2.5–2.6 mph just before
 splashdown in three of four local runs. Timing boost to buffered movement

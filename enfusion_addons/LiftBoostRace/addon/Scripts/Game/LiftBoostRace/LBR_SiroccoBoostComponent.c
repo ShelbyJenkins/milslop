@@ -95,18 +95,12 @@ class LBR_SiroccoBoostComponent : LBR_BoostComponent
 		return m_RplComponent && !m_RplComponent.IsOwner() && body && body.IsDynamic() && body.IsActive();
 	}
 
-	// The reliable input can precede the driver's buffered moves. Use the nearest physics step.
 	protected bool WaitForMove(IEntity owner, LBR_SiroccoBoostInput input, float timeSlice)
 	{
 		if (owner.GetWorld().GetWorldTime() >= input.Deadline) return false;
 		if (timeSlice <= 0) return true;
 		Physics body = owner.GetPhysics();
 		if (!HasBufferedMoves(body)) return false;
-		vector velocity = body.GetVelocity();
-		float speedSq = velocity.LengthSq();
-		if (speedSq < 1) return false;
-		vector pose[4];
-		body.GetWorldTransform(pose);
-		return vector.Dot(input.Position - pose[3], velocity) > 0.5 * timeSlice * speedSq;
+		return SCR_PlayerController.LBR_IsAheadOfMove(body, input.Position, timeSlice);
 	}
 }
