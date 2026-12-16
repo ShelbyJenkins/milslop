@@ -247,9 +247,9 @@ never a jump. A body joins the track when it touches the deck and blends off it 
 second when it loses support, even while it stays near the ship. **Send Seconds**,
 **Exact** and **Deck Pose Tolerance** on the ship prefab tune it.
 
-On Adelaide the pilot and server can register a Cessna's contact with cargo
-at different times. This is an accepted consequence of deck playback.
-Keep the shared timing without an aircraft-specific offset.
+On Adelaide a Cessna hit cargo on the pilot's client and missed it on the
+server. This is an accepted limit of deck playback. Keep the shared timing
+without an aircraft-specific offset.
 
 **A pilot's own vehicle.** This is the fix for the mismatch described in the summary.
 Script cannot give the engine's correction a frame, so Core keeps the two copies from

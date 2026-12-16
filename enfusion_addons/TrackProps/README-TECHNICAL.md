@@ -14,7 +14,9 @@ Arma Reforger and [Surface Text](../SurfaceText/README.md).
   by up to one base width.
 - The base carries the packed tires’ mass and collision and replicates release.
   A direct hit at 8 m/s normal speed and 140 N·s or a 45° tilt frees the top three.
-  Frame failure or a 90° tilt frees the rest. Released tires stay loose.
+  Frame failure or a 90° tilt frees the rest. Released tires stay loose and
+  must still support vehicles. A tire lying flat supported a car for 1.58 s
+  and an upright one for 3.73 s.
 - Keep the lower and top tire boxes in slots 5 and 6 of `MS_BarricadeBase.et`.
   Start both on FireView to avoid contact with the tires during assembly.
 - End caps attach rigidly to the base. Each board attaches to the base and
@@ -32,16 +34,6 @@ Arma Reforger and [Surface Text](../SurfaceText/README.md).
   `Materials/Tires/MS_TireRubber.physmat`. Keep the surface reference in
   `MS_TireRubber.emat` so the engine loads the physics material.
 
-In four loose-stack impacts the driver's speed fell below 2 mph while the
-server still measured over 5 mph. Keep vehicle support on released tires.
-A tire lying flat supported a car for 1.58 s and an upright one for 3.73 s.
-
-In `TP_TireHill` a driver joined 49 s after impact. The weighted stand and
-four tires matched the server within 9 mm and 0.15° on both clients. The new
-driver and server recorded contact with the same tire 17 ms apart. The parts
-still moved slightly and the ground supported both cars. This leaves support
-on a tire after joining unverified.
-
 ## Game Master
 
 `Configs/Editor/PlaceableEntities/TrackProps.conf` lists the
@@ -51,9 +43,8 @@ product prefab has none. A Game Master move resets the root's transform on
 every machine. Barricades and stacks carry their detached frame pieces and tires.
 The server refits duckboard ramps and sends clients the hidden boxes' positions,
 orientations and sizes. All six boxes matched after loading and moving the ramp.
-The wooden jump fits its entry locally. Keep the entry outside the parent's
-replication node so it can be removed independently. The roughly 28 mm
-difference in entry geometry had no observed effect on driving.
+The wooden jump's entry fits locally and stays outside the parent's replication
+node so it can be removed independently.
 
 ## AI navigation
 

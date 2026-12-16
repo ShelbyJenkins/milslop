@@ -47,12 +47,13 @@ then travel direction, defaulting forward at rest. In Direct with driving
 assistance set to None, the selected gear takes precedence and neutral prevents
 boost.
 
-On the race Catalina, `MS_BoatBoostComponent` checks the previous physics
-step's helm push share. Before reserve lift gain replication, five 3 s presses
-near 40 mph produced 45.37 mph at 1× torque and 47.87 mph at 30×. Peak
-separation reached 2.05 m and 1.69 m respectively. At 30× all 2,077 native
-driving moves matched. Boost changes reached the server 2–5 moves early.
-The torque change prevents isolating the effect of timing on acceleration.
+The race Catalina's `MS_BoatBoostComponent` checks the previous physics step's
+helm push share. Before reserve lift gain replication, each run used five
+3 s presses near 40 mph. At 1× torque, speed peaked at 45.37 mph and
+peer separation at 1.687 m. At 30× torque, speed peaked at 47.87 mph and
+separation at 2.053 m. All 2,077 native driving moves matched at 30×.
+Boost changes reached the server 2–5 moves early. The torque change
+prevents isolating the effect of press timing on acceleration.
 
 Everon owns the Mil Slop cast: the OnePointZeroOne catalog
 `Configs/OPZO_BodyIdentityCatalog.conf`, the warm-up characters and their
@@ -704,9 +705,9 @@ carry their guests, the red blanket carries the lying guest, and the table
 carries its radio and drinks. Selecting the root moves the whole party.
 The furniture, radio, bottles and firepit detach on startup. The server
 simulates them with native destruction and physics replication so impacts
-can scatter and break them. Clients keep character collision and let locally
-driven vehicles through. The client copies cannot yield to a car and would
-stop it while the server scatters the props. The towels stay fixed.
+can scatter and break them. Client copies cannot yield to a moving car.
+They retain character collision and let locally driven vehicles pass through.
+The towels stay fixed.
 **RigidBody** and **Destruction** hold the physical settings.
 
 ## Floating decorative duck

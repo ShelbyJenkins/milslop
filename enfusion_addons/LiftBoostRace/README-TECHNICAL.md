@@ -75,15 +75,23 @@ server disagree on wheel speeds over rough ground and the car pauses during
 corrections. `Test-LBR_SiroccoSync.cmd` in `TestContent/tools` checks for these
 pauses on a dedicated server with a connected driver.
 
+Before MotorPool removed its custom view, the vanilla S105 recorded 2 / 4
+owner corrections, the same car with Everon's add-ons 4 / 2 and the race
+Sirocco 3 / 4. Each pair covers two 15 s drives on a paved Everon road at
+about 36 mph without boost or forced displacements. The Windows client ran
+at 90 FPS with 60 Hz physics and 51–55 ms median ping to the Linux server.
+The Sirocco stayed within the vanilla range. The two vanilla approaches
+already differed before the first pedal input.
+
 `LBR_PaintComponent.SetPaintColors` takes the body and stripe colors in linear RGB.
 Edit suspension on each axle in `LBR_S105Sirocco.et`. The boost prefab adds
 rear-wheel push, nose-up pitch and a drivetrain slip limit. Game Master lists
 a randomized prefab for each version.
 
-With boost starts synchronized, using the physics pose and clutch timing
-raised the number of steps with matching velocity from 4 of 153 to 169 of
-169. That comparison excludes press timing. At 22–54 mph ordinary boost
-presses reached the server 2–4 driving moves early.
+With boost starts synchronized, the physics pose and clutch timing changes
+improved velocity agreement from 4 of 153 steps to 169 of 169. At 22–54 mph
+ordinary boost requests reached the server 2–4 driving moves early. A timing
+marker in the brake input conflicted with normal controls.
 
 ## M151A2 Kart
 
