@@ -1,17 +1,8 @@
-[ComponentEditorProps(category: "GameScripted/ArmedCessna", description: "Identifies an independently placed wing gun for the pilot's shared trigger.")]
+[ComponentEditorProps(category: "GameScripted/ArmedCessna", description: "Tracks damage and effects on a wing gun or pod.")]
 class ACS_CessnaGunMountComponentClass : ScriptComponentClass {}
 
 class ACS_CessnaGunMountComponent : ScriptComponent
 {
-	[Attribute("0", UIWidgets.EditBox, "Weapon slot: 0 for the left gun, 1 for the right gun.", "0 1 1")]
-	int m_iWeaponSlot;
-
-	[RplProp()]
-	protected vector m_vMountPosition;
-	[RplProp()]
-	protected vector m_vMountAngles;
-	[RplProp()]
-	protected bool m_bMountReady;
 	// The damage state of this gun's hit box, which only the server tracks.
 	[RplProp(onRplName: "ApplyHitBoxState")]
 	protected int m_iHitBoxState;
@@ -30,10 +21,7 @@ class ACS_CessnaGunMountComponent : ScriptComponent
 	{
 		if (SCR_Global.IsEditMode(owner))
 			return;
-		if (Replication.IsClient())
-			GetGame().GetCallqueue().CallLater(ApplyMount, 100, true);
-		else
-			GetGame().GetCallqueue().CallLater(WatchHitBox);
+		GetGame().GetCallqueue().CallLater(InitMount);
 		SCR_MuzzleEffectComponent muzzleEffect = SCR_MuzzleEffectComponent.Cast(owner.FindComponent(SCR_MuzzleEffectComponent));
 		if (muzzleEffect && !System.IsConsoleApp())
 			muzzleEffect.GetOnWeaponFired().Insert(OnWeaponFired);
@@ -80,9 +68,16 @@ class ACS_CessnaGunMountComponent : ScriptComponent
 		}
 	}
 
-	// Server only, a frame after spawn: the hit box child exists once the whole airplane has spawned.
-	protected void WatchHitBox()
+	// The slot's muzzle and hit box are ready the frame after spawn.
+	protected void InitMount()
 	{
+		// A rocket pod raises no fired event, so it watches its tubes.
+		BaseWeaponComponent weapon = BaseWeaponComponent.Cast(GetOwner().FindComponent(BaseWeaponComponent));
+		if (!System.IsConsoleApp() && RocketEjectorMuzzleComponent.Cast(weapon.GetCurrentMuzzle()))
+			SetEventMask(GetOwner(), EntityEvent.FRAME);
+		if (Replication.IsClient())
+			return;
+
 		m_HitBox = ACS_CessnaHitBoxComponent.Find(GetOwner());
 		SCR_HitZone zone;
 		if (m_HitBox)
@@ -225,60 +220,10 @@ class ACS_CessnaGunMountComponent : ScriptComponent
 		return true;
 	}
 
-	void ConfigureMount(vector transform[4])
-	{
-		m_vMountPosition = transform[3];
-		m_vMountAngles = Math3D.MatrixToAngles(transform);
-		m_bMountReady = true;
-		Replication.BumpMe();
-		ApplyMount();
-	}
-
-	protected void ApplyMount()
-	{
-		if (!m_bMountReady)
-			return;
-		EntitySlotInfo slot = EntitySlotInfo.GetSlotInfo(GetOwner());
-		if (!slot)
-			return;
-		vector transform[4];
-		Math3D.AnglesToMatrix(m_vMountAngles, transform);
-		transform[3] = m_vMountPosition;
-		slot.OverrideTransformLS(transform);
-		GetGame().GetCallqueue().Remove(ApplyMount);
-		if (!Replication.IsClient())
-			JoinHitBox(transform);
-		// A rocket pod raises no fired event, so it watches its tubes.
-		BaseWeaponComponent weapon = BaseWeaponComponent.Cast(GetOwner().FindComponent(BaseWeaponComponent));
-		if (!System.IsConsoleApp() && RocketEjectorMuzzleComponent.Cast(weapon.GetCurrentMuzzle()))
-			SetEventMask(GetOwner(), EntityEvent.FRAME);
-	}
-
-	// The hit box rides on the airplane's body where this mount puts the gun.
-	protected void JoinHitBox(vector mount[4])
-	{
-		ACS_CessnaHitBoxComponent box = ACS_CessnaHitBoxComponent.Find(GetOwner());
-		if (!box || box.GetOwner().GetParent() != GetOwner())
-			return;
-
-		vector hardpoint[4];
-		GetOwner().GetParent().GetLocalTransform(hardpoint);
-		vector gun[4];
-		Math3D.MatrixMultiply4(hardpoint, mount, gun);
-		vector boxOnGun[4];
-		box.GetOwner().GetLocalTransform(boxOnGun);
-		vector local[4];
-		Math3D.MatrixMultiply4(gun, boxOnGun, local);
-		box.Join(local);
-	}
-
 	override void OnDelete(IEntity owner)
 	{
 		if (GetGame())
-		{
-			GetGame().GetCallqueue().Remove(ApplyMount);
-			GetGame().GetCallqueue().Remove(WatchHitBox);
-		}
+			GetGame().GetCallqueue().Remove(InitMount);
 		if (m_HitBox && m_HitBox.GetHitZone())
 			m_HitBox.GetHitZone().GetOnDamageStateChanged().Remove(OnHitBoxDamageState);
 		SCR_MuzzleEffectComponent muzzleEffect = SCR_MuzzleEffectComponent.Cast(owner.FindComponent(SCR_MuzzleEffectComponent));
@@ -287,7 +232,7 @@ class ACS_CessnaGunMountComponent : ScriptComponent
 	}
 }
 
-[ComponentEditorProps(category: "GameScripted/ArmedCessna", description: "Connects child entities with ACS_CessnaGunMountComponent to the pilot's shared trigger. Move and rotate the gun children to edit their mounts.")]
+[ComponentEditorProps(category: "GameScripted/ArmedCessna", description: "Sets the initial belt size and effect colors for the wing slots.")]
 class ACS_CessnaGunMountsComponentClass : ScriptComponentClass {}
 
 class ACS_CessnaGunMountsComponent : ScriptComponent
@@ -369,44 +314,18 @@ class ACS_CessnaGunMountsComponent : ScriptComponent
 		if (!hardpointSlot || !hardpointSlot.GetAttachedEntity())
 			return;
 		IEntity hardpoint = hardpointSlot.GetAttachedEntity();
-		TurretControllerComponent turret = TurretControllerComponent.Cast(hardpoint.FindComponent(TurretControllerComponent));
-		if (!turret)
-			return;
 		ClearEventMask(owner, EntityEvent.FRAME);
-
-		vector hardpointTransform[4];
-		hardpoint.GetTransform(hardpointTransform);
 
 		array<Managed> slots = {};
 		hardpoint.FindComponents(WeaponSlotComponent, slots);
 		foreach (Managed component : slots)
 		{
 			WeaponSlotComponent slot = WeaponSlotComponent.Cast(component);
-			IEntity gun = owner.GetChildren();
-			while (gun)
-			{
-				ACS_CessnaGunMountComponent mountInfo = ACS_CessnaGunMountComponent.Cast(gun.FindComponent(ACS_CessnaGunMountComponent));
-				if (mountInfo && mountInfo.m_iWeaponSlot == slot.GetWeaponSlotIndex())
-					break;
-				gun = gun.GetSibling();
-			}
-			if (!gun)
-			{
-				PrintFormat("Armed Cessna gun mounts: missing child for slot %1", slot.GetWeaponSlotIndex(), level: LogLevel.ERROR);
-				continue;
-			}
-
-			vector mount[4];
-			vector gunTransform[4];
-			gun.GetTransform(gunTransform);
-			Math3D.MatrixInvMultiply4(hardpointTransform, gunTransform, mount);
-			if (!turret.AddWeapon(null, slot.GetWeaponSlotIndex(), gun))
-			{
-				PrintFormat("Armed Cessna gun mounts: failed to register slot %1", slot.GetWeaponSlotIndex(), level: LogLevel.ERROR);
-				continue;
-			}
-			ACS_CessnaGunMountComponent.Cast(gun.FindComponent(ACS_CessnaGunMountComponent)).ConfigureMount(mount);
-			LoadBelt(gun);
+			IEntity gun = slot.GetWeaponEntity();
+			if (gun)
+				LoadBelt(gun);
+			else
+				PrintFormat("Armed Cessna gun mounts: empty slot %1", slot.GetWeaponSlotIndex(), level: LogLevel.ERROR);
 		}
 	}
 

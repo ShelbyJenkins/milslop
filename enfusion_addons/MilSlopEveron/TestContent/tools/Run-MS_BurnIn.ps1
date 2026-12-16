@@ -285,7 +285,7 @@ foreach ($profileDirectory in @((Join-Path $stage 'server'), $clientProfile)) {
 $world = '$profile:MSBurnIn/MS_EveronBurnIn.ent'
 $matchTarget = $Rotations * $matchupCount
 Write-Output "Burn-in ${runId}: $matchupCount matchups x $Rotations, up to $plannedMatches matches, with $Bots bots on $ServerHost. Session: $session"
-if ($QuickCheck) { Write-Output "Match check: one turn per matchup, $($quickSettings.m_iWarmupSeconds)s warm-up, $($quickSettings.m_iTimeLimitSeconds)s rounds." }
+if ($QuickCheck) { Write-Output "Match check: one turn per matchup, $($quickSettings.m_iWarmupSeconds)s warm-up, $($quickSettings.m_iTimeLimitSeconds)s minimum rounds." }
 Write-Output "Layers: $($selectedLayers -join ', ')"
 if ($Preflight) { Write-Output 'Preflight only: nothing was sent to the server.'; return }
 
@@ -371,6 +371,7 @@ function Restart-Client([string]$Why) {
     $script:completedEntry = ''
     $script:clientRelaunchAt = (Get-Date).AddSeconds(30)
 }
+if ($QuickCheck) { $clientArgs += '-msCheckCessna' }
 if ($ReloadScenario) { $clientArgs += '-msValidateScenarioReload' }
 if ($Visuals) { $clientArgs += '-msBurnInCamera' }
 # A second checkout can replace the shared helper while checking whether Clyde is busy.
@@ -515,8 +516,8 @@ try {
                 if ($phase -eq 'LIVE') {
                     $live = $true
                     if (!$pcConnected -or $peerLoss) { Write-Stamped "match $sequence $entry live without this PC; not counted"; continue }
+                    $console = Join-Path $clientProfile "logs/burnin-$clientLaunches/console.log"
                     if (!$clientJoinVerified) {
-                        $console = Join-Path $clientProfile "logs/burnin-$clientLaunches/console.log"
                         $clientJoinVerified = (Test-Path -LiteralPath $console) -and (Select-String -LiteralPath $console -Quiet -Pattern 'RPL +: Client event Connected\s*$')
                         if (!$clientJoinVerified) { $peerLoss = "This PC's console did not confirm the game connection before live play."; continue }
                     }
@@ -536,6 +537,12 @@ try {
                 if ($phase -eq 'SELECTING' -and $sequence -eq $activeSequence) {
                     if ($completedEntry -and $sequence -eq $liveSequence) {
                         if (!$client -or $client.HasExited) { $activeEntry = $activeSequence = $liveSequence = $completedEntry = ''; continue }
+                        if ($QuickCheck -and $completedEntry -eq 'favorite-movie-race') {
+                            $flight = Select-String -LiteralPath $console -Pattern "MS_CESSNA_CHECK seq=$sequence " | Select-Object -Last 1
+                            if (!$flight) { throw "Match $sequence ended without a flight result from the base Cessna pilot." }
+                            if ($flight.Line -notmatch ' pass=1 ') { throw "Favorite Movie flight failed. $($flight.Line)" }
+                            Write-Stamped $flight.Line
+                        }
                         $completes[$completedEntry] = [int]$completes[$completedEntry] + 1
                         Write-Stamped "match $sequence $completedEntry retired with this PC connected ($($completes[$completedEntry]) of $Rotations)"
                         $rotationCovered = $completes.Count -ge $matchupCount -and !@($completes.Values | Where-Object { $_ -lt $Rotations }).Count

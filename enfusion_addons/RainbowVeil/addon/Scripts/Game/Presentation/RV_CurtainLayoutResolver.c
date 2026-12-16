@@ -76,7 +76,6 @@ class RV_CurtainTravelHeight
 	float MinimumOffset;
 	float MaximumOffset;
 	float BottomY;
-	float TerrainMinimumY;
 	float TerrainMaximumY;
 	// Lakes and rivers only: the ocean datum is read on every resolve.
 	bool HasWater;
@@ -133,6 +132,8 @@ class RV_CurtainLayoutResolver
 	// author, but excluded from the strict nesting check that would reject a
 	// loop for failing to contain a copy of itself.
 	protected static const float RV_COINCIDENT_WALL_EPSILON = 0.001;
+	// Keep the initial height snapshot under 1 KiB. Unsent routes resolve locally.
+	protected static const int RV_MAX_REPLICATED_TRAVELS = 15;
 	protected static BaseWorld s_TravelHeightWorld;
 	protected static ref array<ref RV_CurtainTravelHeight> s_aTravelHeights = {};
 	// The last successful layout and the provider revision it was resolved for.
@@ -689,6 +690,54 @@ class RV_CurtainLayoutResolver
 		return true;
 	}
 
+	static void WriteTravelHeights(ScriptBitWriter writer, BaseWorld world)
+	{
+		int count;
+		if (world && s_TravelHeightWorld == world)
+			count = Math.Min(s_aTravelHeights.Count(), RV_MAX_REPLICATED_TRAVELS);
+		writer.WriteIntRange(count, 0, RV_MAX_REPLICATED_TRAVELS);
+		for (int i = 0; i < count; i++)
+		{
+			RV_CurtainTravelHeight heights = s_aTravelHeights[i];
+			writer.WriteVector(heights.Travel.GetStart());
+			writer.WriteVector(heights.Travel.GetDestination());
+			writer.WriteVector(heights.Travel.GetInward());
+			writer.WriteFloat(heights.MinimumOffset);
+			writer.WriteFloat(heights.MaximumOffset);
+			writer.WriteFloat(heights.BottomY);
+			writer.WriteFloat(heights.TerrainMaximumY);
+			writer.WriteBool(heights.HasWater);
+			writer.WriteFloat(heights.WaterMaximumY);
+			writer.WriteFloat(heights.CellSizeX);
+			writer.WriteFloat(heights.CellSizeZ);
+		}
+	}
+
+	static bool ReadTravelHeights(ScriptBitReader reader, BaseWorld world)
+	{
+		int count;
+		if (!reader.ReadIntRange(count, 0, RV_MAX_REPLICATED_TRAVELS))
+			return false;
+
+		array<ref RV_CurtainTravelHeight> received = {};
+		for (int i = 0; i < count; i++)
+		{
+			vector start, destination, inward;
+			RV_CurtainTravelHeight heights = new RV_CurtainTravelHeight();
+			if (!reader.ReadVector(start) || !reader.ReadVector(destination) || !reader.ReadVector(inward)
+				|| !reader.ReadFloat(heights.MinimumOffset) || !reader.ReadFloat(heights.MaximumOffset)
+				|| !reader.ReadFloat(heights.BottomY) || !reader.ReadFloat(heights.TerrainMaximumY)
+				|| !reader.ReadBool(heights.HasWater) || !reader.ReadFloat(heights.WaterMaximumY)
+				|| !reader.ReadFloat(heights.CellSizeX) || !reader.ReadFloat(heights.CellSizeZ))
+				return false;
+			heights.Travel = new RV_StraightWallTravel(start, destination, inward);
+			received.Insert(heights);
+		}
+		s_TravelHeightWorld = world;
+		s_aTravelHeights = received;
+		return true;
+	}
+
 	protected static bool ResolveTravelHeights(RV_StraightWallTravel travel, BaseWorld world,
 		float innerOffset, float outerOffset, RV_CurtainLayoutResult next)
 	{
@@ -712,11 +761,12 @@ class RV_CurtainLayoutResolver
 			heights.Travel = travel;
 			heights.MinimumOffset = minimumOffset;
 			heights.MaximumOffset = maximumOffset;
+			float terrainMinimumY;
 			bool usedTerrainBounds;
 			if (!resolver.ResolveTravelStrip(travel, minimumOffset, maximumOffset,
-				heights.TerrainMinimumY, heights.TerrainMaximumY, heights.HasWater, heights.WaterMaximumY, usedTerrainBounds))
+				terrainMinimumY, heights.TerrainMaximumY, heights.HasWater, heights.WaterMaximumY, usedTerrainBounds))
 				return false;
-			heights.BottomY = resolver.ResolveTravelBottomY(heights.TerrainMinimumY);
+			heights.BottomY = resolver.ResolveTravelBottomY(terrainMinimumY);
 			heights.CellSizeX = resolver.GetCellSizeX();
 			heights.CellSizeZ = resolver.GetCellSizeZ();
 			next.TerrainSampleCount = resolver.GetEdgeSampleCount();
@@ -724,7 +774,7 @@ class RV_CurtainLayoutResolver
 			if (usedTerrainBounds)
 				PrintFormat("RV_CURTAIN event=travel_height_resolved samples=%1 terrainMaximumY=%2 waterMaximumY=%3 terrainBoundsFallback=1 terrainMinimumY=%4 bottomY=%5",
 					next.TerrainSampleCount, heights.TerrainMaximumY, heights.WaterMaximumY,
-					heights.TerrainMinimumY, heights.BottomY, level: LogLevel.DEBUG);
+					terrainMinimumY, heights.BottomY, level: LogLevel.DEBUG);
 		}
 		bool hasWater = heights.HasWater;
 		float waterMaximumY = heights.WaterMaximumY;

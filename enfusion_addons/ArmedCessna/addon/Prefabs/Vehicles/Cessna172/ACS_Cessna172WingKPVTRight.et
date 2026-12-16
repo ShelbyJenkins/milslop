@@ -1,0 +1,12 @@
+GenericEntity : "{F0951073B48C43FD}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingKPVT.et" {
+ ID "51C2A741CB6EE505"
+ components {
+  WeaponComponent "{CFBAA4B706BA66E8}" {
+   components {
+    MuzzleComponent "{50F64C4591CD7AA6}" {
+     MagazineTemplate "{85A1A541BBE5D084}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingKPVTBeltRight.et"
+    }
+   }
+  }
+ }
+}

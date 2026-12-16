@@ -1,0 +1,11 @@
+Turret : "{E4E48BBBB4AB4248}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingPodsHE.et" {
+ ID "4B42E71698F5739C"
+ components {
+  WeaponSlotComponent "{51ACD09C6BFEEE6A}" {
+   WeaponTemplate "{F5A554BCA66D4A1C}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingM260HEDP.et"
+  }
+  WeaponSlotComponent "{986C074ADA7BF1B5}" {
+   WeaponTemplate "{F5A554BCA66D4A1C}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingM260HEDP.et"
+  }
+ }
+}

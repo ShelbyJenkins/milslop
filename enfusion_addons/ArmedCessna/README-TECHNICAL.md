@@ -71,10 +71,15 @@ colourway in `Variants/` sets only this color. The beacon's glow is capped so
 it keeps that color at night, and a color darker than **Minimum Beacon
 Brightness** is brightened on it.
 
-The armed pilot fires the wing guns with the turret fire binding (left
-mouse): the NSVs and the pods in turn, the KPVTs together. The pods sit on top
-of the wings, clear of the flaps. The guns and pods have no collision shapes:
-on the pilot's client the plane's own body struck them. With a color, the tracers and rocket flames
+The pilot uses the turret fire binding (left mouse). The NSVs and pods fire
+in turn and the KPVTs fire together. The pods sit above the wings, clear of
+the flaps. The two weapon slots on the `ACS_WingGuns` hardpoint spawn and
+position the models. The invisible hardpoint needs a physics body merged
+with the airplane so **Disable Physics Interaction** on each slot excludes
+the airframe. Its `Carrier` shape uses the **None** layer to leave player
+collision to the models.
+
+With a color, the tracers and rocket flames
 take the nearest color in `ACS_CessnaTracerPalette.conf`, whose colors are all
 at half value or brighter; a darker color glows at half value in its own hue
 and saturation. **Color Tracers** and **Color Flames** bake them from
@@ -85,8 +90,7 @@ rearms the turrets; its rocket pod rearm reloads the pods. The gunship HUD names
 the gun and its ammunition or next rocket, shows both counts, amber below
 **Low Ammo Fraction** on `ACS_CessnaWeaponInfo` and red when empty, and marks
 where the rounds cross (**Gun Cross First Person**, **Gun Cross Third
-Person**). Move the `ACS_LeftWingGun` and `ACS_RightWingGun` children with the
-gizmos to set where the rounds meet. A gun whose box is destroyed (**Size** on
+Person**). A gun whose box is destroyed (**Size** on
 `ACS_CessnaHitBoxComponent`, health in `ACS_CessnaHitBox.et`) loses its belt,
 so the other gun fires every cycle; a pod whose box is destroyed loses its
 rockets.

@@ -14,35 +14,4 @@ Vehicle : "{F39D5836929C7684}Prefabs/Vehicles/Cessna172/ACS_Cessna172Armed_Base.
    }
   }
  }
- {
-  $grp GenericEntity : "{F0951073B48C43FD}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingKPVT.et" {
-   ACS_LeftWingGun {
-    ID "37010084AE56D9D6"
-    components {
-     ACS_CessnaGunMountComponent "{DA7FAF31B5D96041}" {
-      m_iWeaponSlot 0
-     }
-    }
-    coords -1.873 1.635 1.25
-    angles 0 0.537 0
-   }
-   ACS_RightWingGun {
-    ID "1A99A7CB1DEBE01C"
-    components {
-     ACS_CessnaGunMountComponent "{DA7FAF31B5D96042}" {
-      m_iWeaponSlot 1
-     }
-     WeaponComponent "{CFBAA4B706BA66E8}" {
-      components {
-       MuzzleComponent "{50F64C4591CD7AA6}" {
-        MagazineTemplate "{85A1A541BBE5D084}Prefabs/Vehicles/Cessna172/ACS_Cessna172WingKPVTBeltRight.et"
-       }
-      }
-     }
-    }
-    coords 1.873 1.635 1.25
-    angles 0 -0.537 0
-   }
-  }
- }
 }

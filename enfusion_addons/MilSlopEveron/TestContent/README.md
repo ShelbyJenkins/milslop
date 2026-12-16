@@ -82,7 +82,11 @@ cycle, with clyde hosting and this PC connected. It waits for
 the client before selecting the first match and stops at the first host failure.
 Edit `Prefabs/Testing/MS_BurnInSettings.et` in Workbench to tune its timings:
 a 10-second warm-up, long enough to stage the client; zero start, splash,
-result and race-finish waits; and one-second live rounds by default. Weather
+result and race-finish waits, and one-second live rounds by default.
+Favorite Movie gets at least ten seconds and uses the base armed Cessna.
+The connected pilot must maintain at least 30 m/s along the launch heading
+and stay within 10 m of launch altitude or higher for the first five seconds.
+A missing client result fails the check. Weather
 and sea transitions are immediate and their periods are shortened to fit;
 multiple periods require at least one second each.
 These changes affect only the temporary test world. Survivor uses the live

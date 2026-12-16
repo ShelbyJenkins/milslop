@@ -12,14 +12,25 @@ class MP_DrivenVehicleView
 	protected static float s_fStepTravel;
 	protected static float s_fHold;
 
+	protected static IEntity GetDrivenVehicle()
+	{
+		ChimeraCharacter driver = ChimeraCharacter.Cast(SCR_PlayerController.GetLocalControlledEntity());
+		if (!driver) return null;
+		PilotCompartmentSlot seat = PilotCompartmentSlot.Cast(MP_VehicleCrew.GetOccupiedSeat(driver));
+		if (!seat || !seat.IsPiloting()) return null;
+		IEntity vehicle = seat.GetVehicle();
+		if (!vehicle || !vehicle.GetPhysics()) return null;
+		RplComponent replication = RplComponent.Cast(vehicle.FindComponent(RplComponent));
+		if (!replication || !replication.IsOwner()) return null;
+		return vehicle;
+	}
+
 	static void AfterStep(float timeSlice)
 	{
-		s_Vehicle = null;
-		ChimeraCharacter driver = ChimeraCharacter.Cast(SCR_PlayerController.GetLocalControlledEntity());
-		if (!driver || !driver.GetCompartmentAccessComponent()) return;
-		PilotCompartmentSlot seat = PilotCompartmentSlot.Cast(driver.GetCompartmentAccessComponent().GetCompartment());
-		if (!seat || !seat.GetVehicle() || !seat.GetVehicle().GetPhysics()) return;
-		s_Vehicle = seat.GetVehicle();
+		IEntity vehicle = GetDrivenVehicle();
+		if (vehicle != s_Vehicle) s_fHold = 0;
+		s_Vehicle = vehicle;
+		if (!s_Vehicle) return;
 		Physics physics = s_Vehicle.GetPhysics();
 		vector body[4];
 		physics.GetWorldTransform(body);
@@ -43,8 +54,13 @@ class MP_DrivenVehicleView
 	static void AfterFrame(float timeSlice)
 	{
 		if (s_fHold <= 0) return;
+		if (!s_Vehicle || s_Vehicle != GetDrivenVehicle())
+		{
+			s_Vehicle = null;
+			s_fHold = 0;
+			return;
+		}
 		s_fHold -= timeSlice;
-		if (!s_Vehicle || !s_Vehicle.GetPhysics()) return;
 		vector body[4];
 		s_Vehicle.GetPhysics().GetWorldTransform(body);
 		s_Vehicle.SetWorldTransform(body);
