@@ -34,11 +34,13 @@ const WORKSHOP_AUTHOR_URL: Option<&str> = None;
 
 /// Footer social accounts as name and address. A `None` address shows the
 /// name without a link.
-const SOCIAL_LINKS: [(&str, Option<&str>); 4] = [
+const SOCIAL_LINKS: [(&str, Option<&str>); 6] = [
     ("GitHub", None),
-    ("Instagram", None),
-    ("YouTube", None),
-    ("X", None),
+    ("Instagram", Some("https://www.instagram.com/milslop_gaming/")),
+    ("Reddit profile", Some("https://old.reddit.com/user/milslop/")),
+    ("r/milslop", Some("https://www.reddit.com/r/milslop/")),
+    ("YouTube", Some("https://www.youtube.com/@milslop")),
+    ("X", Some("https://x.com/milslop_gaming")),
 ];
 
 // Linked from the page shell by dx, so the app never references it.
