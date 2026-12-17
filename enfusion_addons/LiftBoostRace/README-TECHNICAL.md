@@ -4,7 +4,7 @@ Reusable wheel lift, boost and jump components for wheeled vehicles. Includes th
 S105 Sirocco and the M151A2 kart and depends only on Arma Reforger.
 
 Launch the project and its test worlds from [tools](tools). The rally benchmark
-launchers live in [TestContent/tools](TestContent/tools).
+and multiplayer test launchers live in [TestContent/tools](TestContent/tools).
 
 ## Wheel lift
 
@@ -83,6 +83,14 @@ driving assistance: from a stop in first gear, again after a release, and from
 21 mph forward. Each time the car must back up 15 m with at most one change
 between forward and reverse gear.
 
+`Test-LBR_BoostRegression.cmd` runs the dedicated server on clyde. On Arland's
+terrain-only world the driver takes the boost Sirocco through turns and over
+rocks before, during and after boost, then holds boost through a recharge. The
+run fails on large position corrections during boost. With **Acceleration** 4,
+clyde gave 12 corrections of 10 cm or more per boosted minute. The
+**BoostRegression** entity holds the legs and limits; open its world with
+`Open-World-LBR_BoostRegression.cmd`.
+
 Before MotorPool removed its custom view, the vanilla S105 recorded 2 / 4
 owner corrections, the same car with Everon's add-ons 4 / 2 and the race
 Sirocco 3 / 4. Each pair covers two 15 s drives on a paved Everon road at
@@ -93,8 +101,10 @@ already differed before the first pedal input.
 
 `LBR_PaintComponent.SetPaintColors` takes the body and stripe colors in linear RGB.
 Edit suspension on each axle in `LBR_S105Sirocco.et`. The boost prefab adds
-rear-wheel push, nose-up pitch and a drivetrain slip limit. Game Master lists
-a randomized prefab for each version.
+a drivetrain slip limit. Its **Acceleration** and **Reverse Acceleration** are
+0 while the corrections on remote servers are investigated, which turns off
+rear-wheel push and nose-up pitch. Game Master lists a randomized prefab for
+each version.
 
 With synchronized boost starts, the physics pose and clutch timing fixes
 improved velocity agreement from 4 of 153 steps to 169 of 169. In ordinary
@@ -140,6 +150,7 @@ an 18 m rise. Continue over the crest for the descent.
 
 Build the production project and its TestContent project. Run the rally
 benchmark on the Sirocco and check its boost and non-boost measurements.
+Run `Test-LBR_BoostRegression.cmd`.
 In a hosted Game Master session, place both Sirocco entries and the kart, drive them
 with a client connected, and verify charge, recharge, and the kart launch.
 

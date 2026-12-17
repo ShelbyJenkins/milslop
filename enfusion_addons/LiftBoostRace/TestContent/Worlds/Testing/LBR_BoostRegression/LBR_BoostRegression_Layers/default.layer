@@ -1,0 +1,187 @@
+SCR_AIWorld BoostRegression_AI {
+}
+RadioManagerEntity BoostRegression_Radio {
+}
+SCR_BaseGameMode BoostRegression_GameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  LBR_DriverSeatSpawnComponent "{892ED931BF0A458E}" {
+   m_sVehicle "BoostRegression_Car"
+  }
+  SCR_PerceivedFactionManagerComponent "{61AA7E6E0C6A76F9}" {
+   m_sAIFallbackFaction "FFA"
+  }
+ }
+}
+SCR_FactionManager BoostRegression_Factions : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ Factions {
+  SCR_FreeForAllFaction "{C211100D6E604CB0}" : "{FD79075CFB4C9161}Configs/Factions/FreeForAll.conf" {
+  }
+ }
+}
+ScriptedChatEntity BoostRegression_Chat : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" {
+ coords 0 0 0
+}
+$grp SCR_IndestructibleEnvironmentalEntity : "{038844285FEE0D7A}Prefabs/Rocks/Granite/GraniteStone_01.et" {
+ BoostRegression_RockNorth {
+  coords 1400 -0.72 2751.05
+ }
+ BoostRegression_RockSouth {
+  coords 1460 -0.72 2748.95
+  angles 0 180 0
+ }
+}
+GenericEntity BoostRegression {
+ components {
+  LBR_BoostRegressionComponent "{D131A2BCE97F41DE}" {
+   m_sCar "BoostRegression_Car"
+   m_aLegs {
+    LBR_BoostRegressionLeg "{8314D27427784D00}" {
+     m_sName "launch"
+     m_fEndX 1060
+    }
+    LBR_BoostRegressionLeg "{CF24BE76AB524183}" {
+     m_sName "slalom left"
+     m_fEndX 1090
+     m_fNorth 3.5
+    }
+    LBR_BoostRegressionLeg "{3BA3DF0839624DA4}" {
+     m_sName "slalom right"
+     m_fEndX 1130
+     m_fNorth -3.5
+    }
+    LBR_BoostRegressionLeg "{6EB05EE4EFA24E5B}" {
+     m_sName "slalom left again"
+     m_fEndX 1170
+     m_fNorth 3.5
+    }
+    LBR_BoostRegressionLeg "{9ACDCFE32A43438E}" {
+     m_sName "slalom back"
+     m_fEndX 1210
+    }
+    LBR_BoostRegressionLeg "{C8F73E40B06B427B}" {
+     m_sName "line up"
+     m_fEndX 1380
+    }
+    LBR_BoostRegressionLeg "{C43B97A399CB4411}" {
+     m_sName "rock"
+     m_fEndX 1420
+     m_bObstacle 1
+    }
+    LBR_BoostRegressionLeg "{52C8645F2D6343A2}" {
+     m_sName "rock before boost"
+     m_fEndX 1470
+     m_bObstacle 1
+    }
+    LBR_BoostRegressionLeg "{F7BAB1BE3C9D48FD}" {
+     m_sName "boost after rock"
+     m_fEndX 1520
+     m_bBoost 1
+    }
+    LBR_BoostRegressionLeg "{D82E1E01C376448A}" {
+     m_sName "stop"
+     m_fEndX 1560
+     m_fMph 0
+    }
+    LBR_BoostRegressionLeg "{91E2B94E75CE4915}" {
+     m_sName "boost from rest"
+     m_fEndX 1000
+     m_bBoost 1
+    }
+    LBR_BoostRegressionLeg "{53B4DFFD801D49A6}" {
+     m_sName "slow down"
+     m_fEndX 1040
+    }
+    LBR_BoostRegressionLeg "{7EEF42234A364930}" {
+     m_sName "straight boost"
+     m_fEndX 1070
+     m_bBoost 1
+    }
+    LBR_BoostRegressionLeg "{5D844A96AECF4B45}" {
+     m_sName "slow down again"
+     m_fEndX 1100
+    }
+    LBR_BoostRegressionLeg "{290052B63FB440DA}" {
+     m_sName "turn before boost"
+     m_fEndX 1125
+     m_fNorth 3.5
+    }
+    LBR_BoostRegressionLeg "{E201631A72DE4840}" {
+     m_sName "boost after turn"
+     m_fEndX 1155
+     m_fNorth 3.5
+     m_bBoost 1
+    }
+    LBR_BoostRegressionLeg "{55AEFBD036F94691}" {
+     m_sName "slow down after boost"
+     m_fEndX 1185
+     m_fNorth 3.5
+    }
+    LBR_BoostRegressionLeg "{19D780CD52E547B6}" {
+     m_sName "boost before turn"
+     m_fEndX 1210
+     m_fNorth 3.5
+     m_bBoost 1
+    }
+    LBR_BoostRegressionLeg "{85A61362122A4747}" {
+     m_sName "turn after boost"
+     m_fEndX 1240
+    }
+    LBR_BoostRegressionLeg "{E94BE03079F54202}" {
+     m_sName "boost into turn"
+     m_fEndX 1265
+     m_fNorth -3
+     m_bBoost 1
+    }
+    LBR_BoostRegressionLeg "{8DB6AE1C3C8C45F1}" {
+     m_sName "boost out of turn"
+     m_fEndX 1290
+     m_bBoost 1
+    }
+    LBR_BoostRegressionLeg "{82D979635FCC4D9B}" {
+     m_sName "line up for rocks"
+     m_fEndX 1385
+    }
+    LBR_BoostRegressionLeg "{6418B117C21246CC}" {
+     m_sName "boost over rock"
+     m_fEndX 1430
+     m_bBoost 1
+     m_bObstacle 1
+    }
+    LBR_BoostRegressionLeg "{80D9115DE8F941C3}" {
+     m_sName "rock after boost"
+     m_fEndX 1470
+     m_fMph 60
+     m_bObstacle 1
+    }
+    LBR_BoostRegressionLeg "{364C208157B9439F}" {
+     m_sName "stop after boosts"
+     m_fEndX 1580
+     m_fMph 0
+    }
+    LBR_BoostRegressionLeg "{7428A67B7B8C48E9}" {
+     m_sName "boost held through recharge"
+     m_fEndX 1350
+     m_fNorth -3
+     m_bThroughRecharge 1
+    }
+    LBR_BoostRegressionLeg "{0B69BA70968C4927}" {
+     m_sName "stop after recharge"
+     m_fEndX 1500
+     m_fNorth -3
+     m_fMph 0
+    }
+   }
+  }
+ }
+}
+Vehicle BoostRegression_Car : "{3FC55060F3EE2425}Prefabs/Vehicles/S105/LBR_S105SiroccoBoost.et" {
+ coords 950 39 2750
+ angles 0 90 0
+}
+SCR_SpawnPoint BoostRegression_Spawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 944 39 2746
+ angles 0 90 0
+ m_bForcedPosition 1
+}
+SCR_LoadoutManager BoostRegression_Loadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {
+}

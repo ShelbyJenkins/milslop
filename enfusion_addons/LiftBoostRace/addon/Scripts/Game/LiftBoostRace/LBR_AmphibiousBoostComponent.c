@@ -10,28 +10,11 @@ class LBR_AmphibiousBoostComponent : LBR_SiroccoBoostComponent
 	protected float m_fWaterForwardPitch;
 
 	protected BuoyancyComponent m_Buoyancy;
-	protected bool m_bHeldThroughRecharge;
 
 	override void OnPostInit(IEntity owner)
 	{
 		super.OnPostInit(owner);
 		m_Buoyancy = BuoyancyComponent.Cast(owner.FindComponent(BuoyancyComponent));
-	}
-
-	override void SetHeld(IEntity driver, bool held, int driveDirection = 0, EVehicleDrivingAssistanceMode assistance = EVehicleDrivingAssistanceMode.FULL)
-	{
-		if (!held || driver != m_Driver) m_bHeldThroughRecharge = false;
-		super.SetHeld(driver, held, driveDirection, assistance);
-	}
-
-	override protected void OnBoostStateReplicated()
-	{
-		// Local charge can fill before the first running snapshot, which has already spent charge.
-		if (m_bHeldThroughRecharge && m_bServerRunning && m_fBoostAge == 0)
-			m_fBoostAge = m_fServerBoostAge;
-		if (m_bServerRunning || m_bServerWaitingForRecharge)
-			m_bHeldThroughRecharge = m_bHeld && m_bServerWaitingForRecharge;
-		super.OnBoostStateReplicated();
 	}
 
 	override protected void SimulateDriveBoost(VehicleWheeledSimulation simulation, Physics body, float timeSlice, float efficiency, bool requested)

@@ -58,7 +58,7 @@ if ($case.TimeoutSeconds -and !$PSBoundParameters.ContainsKey('TimeoutSeconds'))
 }
 $serverExe = Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe'
 $repoRoots = @(Get-RepositoryAddonSearchRoots $repo)
-foreach ($path in @($case.Project) + @($case.Source) + @($serverExe | Where-Object { !$ServerHost }) + @($WorkshopDirectory) + @($LauncherPath, $ClientExecutable | Where-Object { $_ })) {
+foreach ($path in @($case.Project) + @($case.Source | Where-Object { $_ }) + @($serverExe | Where-Object { !$ServerHost }) + @($WorkshopDirectory) + @($LauncherPath, $ClientExecutable | Where-Object { $_ })) {
     if (!(Test-Path -LiteralPath $path)) { throw "Required path missing: $path" }
 }
 if ($ServerHost) {
@@ -305,7 +305,7 @@ $logPrefix = '(?:' + $case.LogMarkers + ')[^\r\n]*'
 $failure = $logPrefix + '(?:\bFAIL\b|event=aborted|event=failed|failures=[1-9]|failed=[1-9])'
 [void](New-Item -ItemType Directory -Path $injection)
 try {
-    $sources = foreach ($source in @($case.Source)) {
+    $sources = foreach ($source in @($case.Source | Where-Object { $_ })) {
         if (Test-Path -LiteralPath $source -PathType Container) {
             Get-ChildItem -LiteralPath $source -Filter '*.c.fixture' -File
         }
@@ -376,7 +376,7 @@ try {
         if ($pendingFailure -and ($clientText -match $case.ClientCompletion -or (Get-Date) -ge $clientFinishDeadline)) {
             throw $pendingFailure
         }
-        if ($serverText -match $case.ServerPass -and $clientText -match $case.ClientPass -and (!$case.Required -or $serverText -match $case.Required) -and (!$case.LateJoin -or $lateText -match $case.ClientPass)) {
+        if ((!$case.ServerPass -or $serverText -match $case.ServerPass) -and $clientText -match $case.ClientPass -and (!$case.Required -or $serverText -match $case.Required) -and (!$case.LateJoin -or $lateText -match $case.ClientPass)) {
             $passed = $true
             break
         }

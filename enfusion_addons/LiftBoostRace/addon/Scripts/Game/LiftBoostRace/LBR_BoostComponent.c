@@ -78,6 +78,7 @@ class LBR_BoostComponent : ScriptComponent
 	protected float m_fSupply;
 	protected float m_fBoostAge;
 	protected bool m_bWaitingForRecharge;
+	protected bool m_bHeldThroughRecharge;
 	protected bool m_bWasOwner;
 	protected float m_fSnapshotTime;
 	protected float m_fGuardMultiplier = 1;
@@ -154,6 +155,8 @@ class LBR_BoostComponent : ScriptComponent
 
 	void SetHeld(IEntity driver, bool held, int driveDirection = 0, EVehicleDrivingAssistanceMode assistance = EVehicleDrivingAssistanceMode.FULL)
 	{
+		if (!held || driver != m_Driver)
+			m_bHeldThroughRecharge = false;
 		if (!m_Controller || (!held && driver != m_Driver))
 			return;
 		int direction = Math.ClampInt(driveDirection, -1, 1);
@@ -352,6 +355,11 @@ class LBR_BoostComponent : ScriptComponent
 	protected void OnBoostStateReplicated()
 	{
 		if (!Replication.IsClient() || m_iBoostStateRevision == 0) return;
+		// Local charge can fill before the first running snapshot, which has already spent charge.
+		if (m_bHeldThroughRecharge && m_bServerRunning && m_fBoostAge == 0)
+			m_fBoostAge = m_fServerBoostAge;
+		if (m_bServerRunning || m_bServerWaitingForRecharge)
+			m_bHeldThroughRecharge = m_bHeld && m_bServerWaitingForRecharge;
 		ChimeraWorld world = GetOwner().GetWorld();
 		float elapsed = Math.Max(0, world.GetServerTimestamp().DiffSeconds(m_SupplyTimestamp));
 		float rate = m_fCapacity / m_fRechargeTime;

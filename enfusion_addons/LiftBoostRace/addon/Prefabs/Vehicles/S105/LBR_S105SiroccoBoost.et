@@ -3,8 +3,8 @@ Vehicle : "{FED705374DCD4B81}Prefabs/Vehicles/S105/LBR_S105Sirocco.et" {
  components {
   LBR_SiroccoBoostComponent "{F1F647DCE16643B8}" {
    m_fCapacity 10
-   m_fAcceleration 4
-   m_fReverseAcceleration 2
+   m_fAcceleration 0
+   m_fReverseAcceleration 0
    m_fEngineTorqueMultiplier 6
    m_fBoostRpmMultiplier 1.1
    m_aBoostWheels {

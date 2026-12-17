@@ -93,7 +93,7 @@ function Get-BurnInAddons($Graph, $RepositoryPrefix, $Workshop) {
         if ($missing.Count) { $stale += "$name lacks $($missing.Count), such as $($missing[0].FullName.Substring($directory.Length + 1))" }
     }
     if ($incomplete.Count) { throw "Tracked files are missing from this checkout; restore them before a burn-in. No add-ons were uploaded: $($incomplete -join '; ')." }
-    if ($stale.Count) { throw "Open MilSlopTestContent in Workbench so it refreshes the resource databases: $($stale -join '; ')." }
+    if ($stale.Count) { throw "Open $([IO.Path]::GetFileNameWithoutExtension($graph.RepositoryProjects[$graph.ProjectGuid])) in Workbench so it refreshes the resource databases: $($stale -join '; ')." }
     return $addons
 }
 
