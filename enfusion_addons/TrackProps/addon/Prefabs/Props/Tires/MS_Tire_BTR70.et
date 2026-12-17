@@ -1,6 +1,6 @@
 GenericEntity : "{C8806310DC354E8B}Prefabs/Props/VehicleParts/Tires/Tire_BTR70.et" {
  components {
-  MS_TireBarricadePartComponent "{BF42D2955C574AEC}" {
+  DynamicPhysicsObstacleComponent "{BF42D2955C574AEC}" {
   }
   MeshObject "{5872F0EB7FA40561}" {
    Materials {

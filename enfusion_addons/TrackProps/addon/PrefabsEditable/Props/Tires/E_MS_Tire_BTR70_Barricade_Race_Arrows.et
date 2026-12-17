@@ -10,7 +10,5 @@ GenericEntity : "{808FF3CEDB9BA970}Prefabs/Props/Tires/MS_Tire_BTR70_Barricade_R
     }
    }
   }
-  RplComponent "{FC494528FC96C33F}" {
-  }
  }
 }

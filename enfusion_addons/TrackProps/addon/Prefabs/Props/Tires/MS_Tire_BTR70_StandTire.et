@@ -1,75 +1,14 @@
-GenericEntity : "{400726A96697417B}Prefabs/Props/Tires/MS_Tire_BTR70.et" {
+GenericEntity {
  components {
-  RigidBody "{5872F0EB7DFB5A9D}" {
-   ModelGeometry 0
-   Geometries {
-    PhysicsBoxGeometry Tread1 {
-     Offset 0 0.1706 0.370596
-     Extents 0.332193 0.3412 0.281193
-     LayerPreset "PropFireView"
-     SurfaceProperties "{4930C9513BE24DC6}Materials/Tires/MS_TireRubber.gamemat"
-    }
-    PhysicsBoxGeometry Tread2 {
-     Offset 0.217831 0.1706 0.299819
-     Orientation 0 36 0
-     Extents 0.332193 0.3412 0.281193
-     LayerPreset "PropFireView"
-     SurfaceProperties "{4930C9513BE24DC6}Materials/Tires/MS_TireRubber.gamemat"
-    }
-    PhysicsBoxGeometry Tread3 {
-     Offset 0.352458 0.1706 0.114521
-     Orientation 0 72 0
-     Extents 0.332193 0.3412 0.281193
-     LayerPreset "PropFireView"
-     SurfaceProperties "{4930C9513BE24DC6}Materials/Tires/MS_TireRubber.gamemat"
-    }
-    PhysicsBoxGeometry Tread4 {
-     Offset 0.352458 0.1706 -0.114521
-     Orientation 0 -72 0
-     Extents 0.332193 0.3412 0.281193
-     LayerPreset "PropFireView"
-     SurfaceProperties "{4930C9513BE24DC6}Materials/Tires/MS_TireRubber.gamemat"
-    }
-    PhysicsBoxGeometry Tread5 {
-     Offset 0.217831 0.1706 -0.299819
-     Orientation 0 -36 0
-     Extents 0.332193 0.3412 0.281193
-     LayerPreset "PropFireView"
-     SurfaceProperties "{4930C9513BE24DC6}Materials/Tires/MS_TireRubber.gamemat"
-    }
-    PhysicsBoxGeometry Tread6 {
-     Offset 0 0.1706 -0.370596
-     Extents 0.332193 0.3412 0.281193
-     LayerPreset "PropFireView"
-     SurfaceProperties "{4930C9513BE24DC6}Materials/Tires/MS_TireRubber.gamemat"
-    }
-    PhysicsBoxGeometry Tread7 {
-     Offset -0.217831 0.1706 -0.299819
-     Orientation 0 36 0
-     Extents 0.332193 0.3412 0.281193
-     LayerPreset "PropFireView"
-     SurfaceProperties "{4930C9513BE24DC6}Materials/Tires/MS_TireRubber.gamemat"
-    }
-    PhysicsBoxGeometry Tread8 {
-     Offset -0.352458 0.1706 -0.114521
-     Orientation 0 72 0
-     Extents 0.332193 0.3412 0.281193
-     LayerPreset "PropFireView"
-     SurfaceProperties "{4930C9513BE24DC6}Materials/Tires/MS_TireRubber.gamemat"
-    }
-    PhysicsBoxGeometry Tread9 {
-     Offset -0.352458 0.1706 0.114521
-     Orientation 0 -72 0
-     Extents 0.332193 0.3412 0.281193
-     LayerPreset "PropFireView"
-     SurfaceProperties "{4930C9513BE24DC6}Materials/Tires/MS_TireRubber.gamemat"
-    }
-    PhysicsBoxGeometry Tread10 {
-     Offset -0.217831 0.1706 0.299819
-     Orientation 0 -36 0
-     Extents 0.332193 0.3412 0.281193
-     LayerPreset "PropFireView"
-     SurfaceProperties "{4930C9513BE24DC6}Materials/Tires/MS_TireRubber.gamemat"
+  Hierarchy "{F06EBF0BC0BD43EC}" {
+   AutoTransform 1
+  }
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{AE0059A8C878A6A5}Assets/Props/VehicleParts/Wheel_BTR70/Tire_BTR70.xob"
+   Materials {
+    MaterialAssignClass "{151D2C08392FF028}" {
+     SourceMaterial "Tire_BTR70"
+     AssignedMaterial "{BC3A20CAA537A78C}Materials/Tires/MS_TireRubber.emat"
     }
    }
   }

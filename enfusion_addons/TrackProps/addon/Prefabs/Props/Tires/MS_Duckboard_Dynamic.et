@@ -1,33 +1,16 @@
-GenericEntity : "{CC66836BF4E211F9}Prefabs/Props/Military/Camps/Duckboard_01.et" {
+GenericEntity {
  components {
-  RigidBody "{5872F0EB7DFB5A9D}" {
-   Static 0
-   Mass 59
-   Active Active
-   Gravity 1
-   SimState Simulation
-   ResponseIndex "Normal"
-   ModelGeometry 0
-   Geometries {
-    PhysicsBoxGeometry Face {
-     Offset 0 0.05 -0.01055
-     Extents 1.25 0.10 3.98
-     LayerPreset "PropFireView"
-     SurfaceProperties "{9F7025692DCA72B1}Materials/Tires/MS_BarricadeSlide.gamemat"
-    }
-   }
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{F356AC5D838DB36F}Assets/Props/Military/Camps/Duckboard_01/Duckboard_01.xob"
   }
-  SCR_DestructionMultiPhaseComponent "{5EAEA75B0523F392}" {
-   m_fBaseHealth 200
-   m_fMomentumToDamageScale 1
-   m_fRelativeContactForceThresholdMinimum 12
-  }
-  MS_TireBarricadeBoardComponent "{80272D4404811427}" {
-  }
-  NwkPhysicsMovementComponent "{6AC8C9138E1FD274}" {
+  RigidBody "{0E5CB2BD70609F45}" {
+   Static 1
+   SimState None
+   LayerPreset "PropFireViewNoNavmesh"
+   ModelGeometry 1
   }
   Hierarchy "{6AC8C9138E1FD275}" {
+   AutoTransform 1
   }
  }
- Flags 0x3 0x400
 }

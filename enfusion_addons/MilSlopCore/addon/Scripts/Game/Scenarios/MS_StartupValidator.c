@@ -107,6 +107,11 @@ class MS_StartupContext
 		ValidateAssetTree(owner + ": " + prefab.GetResource().GetResourceName(), prefab.GetResource().ToEntitySource());
 	}
 
+	// Placement checks use the authored transforms before the authority retires the originals.
+	void ValidateContentPlacements(string owner, MS_ArenaContentDefinition content)
+	{
+	}
+
 	protected void ValidateAssetTree(string owner, IEntitySource source)
 	{
 		if (!source) return;
@@ -324,6 +329,7 @@ class MS_StartupValidator
 			else
 				context.ValidatePrefab(owner, resource);
 		}
+		context.ValidateContentPlacements(owner, content);
 	}
 
 	// A VoroDeploy arena among an arena's props is a MotorPool pad root. Matches

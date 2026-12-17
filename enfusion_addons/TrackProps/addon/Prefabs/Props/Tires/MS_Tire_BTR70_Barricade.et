@@ -1,14 +1,73 @@
 GenericEntity {
  components {
+  TP_TirePlacementPreviewComponent "{0E5CB2BD70609F47}" {
+  }
   MS_TireBarricadeComponent "{6AC8C9138E1FD277}" {
+  }
+  TP_TireNavigationComponent "{0E5CB2BD70609F41}" {
   }
   Hierarchy "{6AC8C9138E1FD278}" {
   }
+  MeshObject "{E98872E70CA19B23}" {
+   Object "{414219FFCE14A190}Assets/Props/Tires/MS_BarricadeBase.xob"
+  }
+  RigidBody "{E98872E70CA19B24}" {
+   Static 0
+   Mass 2698
+   Active Active
+   CenterOfMass 0 0.354 0
+   LinearDamping 0.5
+   AngularDamping 0.5
+   Gravity 1
+   SimState Simulation
+   ResponseIndex "Normal"
+   ModelGeometry 0
+   Geometries {
+    PhysicsBoxGeometry Floor {
+     Offset 0 0.06 0
+     Extents 1.24 0.12 3.46
+     LayerPreset "PropFireViewNoNavmesh"
+     SurfaceProperties "{190BFA4030F5BC98}Materials/Tires/MS_BarricadeGrip.gamemat"
+    }
+    PhysicsBoxGeometry FrontBoard {
+     Offset 0.605 0.786 0
+     Extents 0.0853 1.066 3.395
+     LayerPreset "PropFireViewNoNavmesh"
+     SurfaceProperties "{9F7025692DCA72B1}Materials/Tires/MS_BarricadeSlide.gamemat"
+    }
+    PhysicsBoxGeometry BackBoard {
+     Offset -0.605 0.786 0
+     Extents 0.0853 1.066 3.395
+     LayerPreset "PropFireViewNoNavmesh"
+     SurfaceProperties "{9F7025692DCA72B1}Materials/Tires/MS_BarricadeSlide.gamemat"
+    }
+    PhysicsBoxGeometry LeftEnd {
+     Offset 0 0.786 -1.709
+     Extents 1.22 1.066 0.048
+     LayerPreset "PropFireViewNoNavmesh"
+     SurfaceProperties "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+    }
+    PhysicsBoxGeometry RightEnd {
+     Offset 0 0.786 1.709
+     Extents 1.22 1.066 0.048
+     LayerPreset "PropFireViewNoNavmesh"
+     SurfaceProperties "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+    }
+    PhysicsBoxGeometry Tires {
+     Offset 0 0.6318 0
+     Extents 0.76 1.0236 2.99
+     LayerPreset "PropFireView"
+     SurfaceProperties "{4930C9513BE24DC6}Materials/Tires/MS_TireRubber.gamemat"
+    }
+   }
+  }
+  NwkPhysicsMovementComponent "{E98872E70CA19B25}" {
+  }
+  RplComponent "{E98872E70CA19B26}" {
+   Enabled 1
+  }
  }
  {
-  GenericEntity Base : "{E98872E70CA19B20}Prefabs/Props/Tires/MS_BarricadeBase.et" {
-   ID "D7478BFEB91DAF25"
-  }
   GenericEntity LeftEnd : "{5C471DAFC63B9510}Prefabs/Props/Tires/MS_BarricadeEnd.et" {
    ID "D7478BFEB91DAF26"
    coords 0 0.253 -1.709

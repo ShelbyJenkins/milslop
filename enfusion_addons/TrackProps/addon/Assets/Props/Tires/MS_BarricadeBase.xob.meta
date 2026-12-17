@@ -20,6 +20,16 @@ MetaFileClass {
     MeshParam MS_BarricadeBase {
     }
    }
+   GeometryParams {
+    GeometryParam UBX_TrackPropsNav {
+     LayerPreset "PropFireView"
+     SurfaceProperties {
+      "{190BFA4030F5BC98}Materials/Tires/MS_BarricadeGrip.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
    Common TXOCommonClass "{414219FFCE14A194}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
    ApplicationVendor "Blender Foundation"

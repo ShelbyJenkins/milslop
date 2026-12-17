@@ -10,7 +10,5 @@ GenericEntity : "{E2E3EB6B23894482}Prefabs/Props/Tires/MS_Tire_BTR70_pile.et" {
     }
    }
   }
-  RplComponent "{B8C212D90ACBBB8A}" {
-  }
  }
 }

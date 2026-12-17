@@ -24,24 +24,9 @@ SCR_SpawnPoint TP_HillSpawn : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_
  angles 0 17 0
  m_bForcedPosition 1
 }
-GenericEntity TP_ImpactTest {
- components {
-  TP_ImpactComponent "{4C6900000000FE11}" {
-  }
-  RigidBody "{4C6900000000FE12}" {
-   Static 1
-   ModelGeometry 0
-   ResponseIndex "HugeDestructible"
-   Geometries {
-    PhysicsBoxGeometry TestTrack {
-     Offset 0 -0.5 0
-     Extents 200 1 180
-     LayerPreset "Terrain"
-    }
-   }
-  }
- }
- coords 5010 200 6840
+Vehicle TP_HillCar : "{9C3269FB43F989A3}Prefabs/Vehicles/Wheeled/S105/S105_darkblue.et" {
+ coords 4974 142.5 6763
+ angles 0 -20 0
 }
 GenericEntity TP_Separated_1 : "{6AC8C9138E1FD27E}Prefabs/Props/Tires/MS_Tire_BTR70_Barricade.et" {
  coords 4968.93506 144.74564 6778.03857
