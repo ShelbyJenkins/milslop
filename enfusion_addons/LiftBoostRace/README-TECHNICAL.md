@@ -75,6 +75,14 @@ server disagree on wheel speeds over rough ground and the car pauses during
 corrections. `Test-LBR_SiroccoSync.cmd` in `TestContent/tools` checks for these
 pauses on a dedicated server with a connected driver.
 
+`Test-LBR_ReverseBoost.cmd` runs the dedicated server on your SSH alias
+`remote-test`. Point the alias at a Linux host with a player's ping, because a
+server on this PC never corrects the car and clyde's LAN ping is far below a
+player's. The driver holds S and boost with full
+driving assistance: from a stop in first gear, again after a release, and from
+21 mph forward. Each time the car must back up 15 m with at most one change
+between forward and reverse gear.
+
 Before MotorPool removed its custom view, the vanilla S105 recorded 2 / 4
 owner corrections, the same car with Everon's add-ons 4 / 2 and the race
 Sirocco 3 / 4. Each pair covers two 15 s drives on a paved Everon road at

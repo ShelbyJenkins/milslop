@@ -8,7 +8,9 @@ param(
     [string]$ClientExecutable,
     [ValidateRange(15, 240)][int]$ClientMaxFps,
     [ValidateRange(0, 65535)][int]$ServerPort,
-    [string]$WorkshopDirectory = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games/ArmaReforger/addons')
+    [string]$WorkshopDirectory = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games/ArmaReforger/addons'),
+    # Runs the dedicated server on this SSH host with the burn-in's server script; the clients stay on this PC.
+    [string]$ServerHost
 )
 
 $ErrorActionPreference = 'Stop'
@@ -56,10 +58,24 @@ if ($case.TimeoutSeconds -and !$PSBoundParameters.ContainsKey('TimeoutSeconds'))
 }
 $serverExe = Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe'
 $repoRoots = @(Get-RepositoryAddonSearchRoots $repo)
-foreach ($path in @($case.Project) + @($case.Source) + @($serverExe, $WorkshopDirectory) + @($LauncherPath, $ClientExecutable | Where-Object { $_ })) {
+foreach ($path in @($case.Project) + @($case.Source) + @($serverExe | Where-Object { !$ServerHost }) + @($WorkshopDirectory) + @($LauncherPath, $ClientExecutable | Where-Object { $_ })) {
     if (!(Test-Path -LiteralPath $path)) { throw "Required path missing: $path" }
 }
-if (!$ServerPort) {
+if ($ServerHost) {
+    $burnInTools = Join-Path $PSScriptRoot '../../../MilSlopEveron/TestContent/tools'
+    . (Join-Path $burnInTools 'BurnIn-World.ps1')
+    . (Join-Path $burnInTools 'BurnIn-Addons.ps1')
+    $ssh = Join-Path $env:SystemRoot 'System32\OpenSSH\ssh.exe'
+    $scp = Join-Path $env:SystemRoot 'System32\OpenSSH\scp.exe'
+    $sshOptions = @('-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15')
+    $runId = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 6)
+    $remoteRun = "reforger/burnin/runs/$runId"
+    $remoteScript = "$remoteRun/bin/burnin-server.sh"
+    $remoteSent = $false
+    $remoteLines = 0
+    $remoteStatus = @{}
+}
+elseif (!$ServerPort) {
     $ServerPort = 2001
     while (@(Get-NetUDPEndpoint -LocalPort $ServerPort -ErrorAction SilentlyContinue).Count) {
         if ($ServerPort -eq 65535) { throw 'No free local test port found.' }
@@ -78,9 +94,10 @@ if ($SessionDirectory.TrimEnd('\') -eq $repo -or $SessionDirectory.StartsWith($r
     throw 'Keep regression profiles and logs outside the checkout.'
 }
 if (Test-Path -LiteralPath $SessionDirectory) { throw "Use a new session directory: $SessionDirectory" }
-if (!$case.Addons) {
+if ($ServerHost -or !$case.Addons) {
     $extraGuids = @(if ($case.ExtraDependency) { $case.ExtraDependency })
-    $case.Addons = (Get-EnfusionProjectGraph $case.Project $repoRoots $extraGuids).LoadedGuids -join ','
+    $graph = Get-EnfusionProjectGraph $case.Project $repoRoots $extraGuids
+    if (!$case.Addons) { $case.Addons = $graph.LoadedGuids -join ',' }
 }
 [void](New-Item -ItemType Directory -Path $SessionDirectory)
 $injection = Join-Path $case.Target 'Scripts/Game/__MooringRegression'
@@ -107,6 +124,67 @@ function Start-Server([string]$Profile) {
         '-addr', $serverAddress, '-noBackend', '-noPause', '-noSound')
     return Start-Process -FilePath $serverExe -ArgumentList $engineArgs -WorkingDirectory $repo -WindowStyle Hidden -PassThru `
         -RedirectStandardOutput (Join-Path $Profile 'stdout.log') -RedirectStandardError (Join-Path $Profile 'stderr.log')
+}
+# The server runs from its own run directory, so the burn-in's shared add-on cache stays untouched.
+function Start-RemoteServer {
+    $upload = Join-Path $SessionDirectory "upload/$runId"
+    $utf8 = New-Object Text.UTF8Encoding($false)
+    [void](New-Item -ItemType Directory -Path (Join-Path $upload 'bin'), (Join-Path $upload 'server'))
+    # A checkout with CRLF endings must not reach bash.
+    [IO.File]::WriteAllText((Join-Path $upload 'bin/burnin-server.sh'),
+        ([IO.File]::ReadAllText((Join-Path $burnInTools 'burnin-server.sh')) -replace "`r`n", "`n"), $utf8)
+    [void](Invoke-Server 'mkdir -p reforger/burnin/runs')
+    $script:remoteSent = $true
+    Send-Directory $upload 'reforger/burnin/runs/'
+    $check = Read-Values (Invoke-BurnIn 'check')
+    if ($check.busy -eq '1') { throw "A burn-in server is already running on $ServerHost." }
+    $manifest = Join-Path $ServerDirectory '../../appmanifest_1874900.acf'
+    $build = ''
+    if (Test-Path -LiteralPath $manifest) { $build = [regex]::Match([IO.File]::ReadAllText($manifest), '"buildid"\s+"(\d+)"').Groups[1].Value }
+    if ($check.build -ne $build) {
+        if ($check.servers -ne '0') { throw "$ServerHost's server build $($check.build) differs from this PC's '$build', and another server is running from that installation." }
+        Write-Output "Updating the dedicated server on $ServerHost (build $($check.build); this PC has '$build')."
+        & $ssh @sshOptions $ServerHost "bash $remoteScript update"
+        if ($LASTEXITCODE) { throw "Updating the server on $ServerHost failed." }
+        $check = Read-Values (Invoke-BurnIn 'check')
+    }
+    if (!$check.address -or !$check.port) { throw "$ServerHost reported no address or free port." }
+    $addons = Get-BurnInAddons $graph $repoPrefix $WorkshopDirectory
+    foreach ($name in $addons.Keys) {
+        $prefix = $addons[$name].TrimEnd('\') + '\'
+        foreach ($file in Get-EnfusionProjectFiles $addons[$name]) {
+            $destination = Join-Path $upload "addons/$name/$($file.FullName.Substring($prefix.Length))"
+            [void][IO.Directory]::CreateDirectory((Split-Path -Parent $destination))
+            Copy-Item -LiteralPath $file.FullName -Destination $destination
+        }
+    }
+    $projectName = @($addons.Keys | Where-Object { $addons[$_] -eq (Split-Path -Parent $case.Project) })[0]
+    $script:serverAddress = "$($check.address):$($check.port)"
+    $serverArgs = @('-addons', $case.Addons, '-addonsDir', '@SERVER@/addons,@RUN@/addons', '-profile', '@RUN@/server', '-logsDir', 'run',
+        '-noThrow', '-disableCrashReporter', '-maxFPS', '60', '-gproj', "@RUN@/addons/$projectName/$(Split-Path -Leaf $case.Project)",
+        '-server', $case.World, '-addr', $serverAddress, '-noBackend', '-noPause', '-noSound')
+    [IO.File]::WriteAllText((Join-Path $upload 'server-args.txt'), ($serverArgs -join "`n") + "`n", $utf8)
+    Send-Directory $upload 'reforger/burnin/runs/'
+    [void](Invoke-BurnIn "start $runId $($TimeoutSeconds + 300)")
+    [void](New-Item -ItemType Directory -Path (Split-Path -Parent $serverLog) -Force)
+}
+# Mirrors the remote console.log into the server profile here, so the checks below read one file either way.
+function Sync-RemoteServer {
+    $script:remoteStatus = Read-Values (Invoke-BurnIn "status $runId $remoteLines")
+    $output = @(Invoke-BurnIn "log $runId $remoteLines")
+    if ($output.Count -gt 1) { [IO.File]::AppendAllLines($serverLog, [string[]]$output[0..($output.Count - 2)]) }
+    $script:remoteLines = [int]($output[-1] -replace '^lines=', '')
+}
+function Stop-RemoteServer {
+    if (!$remoteSent) { return }
+    try { [void](Invoke-BurnIn "stop $runId") }
+    finally {
+        Push-Location -LiteralPath $SessionDirectory
+        try { & $scp @sshOptions -r -q "${ServerHost}:$remoteRun" . }
+        finally { Pop-Location }
+    }
+    if ($LASTEXITCODE) { throw "Server files stay on $ServerHost in $remoteRun." }
+    [void](Invoke-BurnIn "clean $runId")
 }
 function Find-OwnedClients($Launcher, [string]$Profile, [int]$ClientId = 0) {
     foreach ($child in Get-CimInstance Win32_Process -Filter "ParentProcessId=$($Launcher.Id)") {
@@ -254,10 +332,17 @@ try {
         }
         if ($workbench.ExitCode -ne 0) { throw "Workbench validation failed (code $($workbench.ExitCode))." }
     }
-    $server = Start-Server $serverProfile
-    Write-Output "$Suite server=$($server.Id) address=$serverAddress session=$SessionDirectory"
+    if ($ServerHost) {
+        Start-RemoteServer
+        Write-Output "$Suite server=${ServerHost}:$remoteRun address=$serverAddress session=$SessionDirectory"
+    }
+    else {
+        $server = Start-Server $serverProfile
+        Write-Output "$Suite server=$($server.Id) address=$serverAddress session=$SessionDirectory"
+    }
     $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
     while ((Get-Date) -lt $deadline) {
+        if ($ServerHost) { Sync-RemoteServer }
         $serverText = Read-Log $serverLog
         if (!$client -and $serverText -match 'Starting RPL server, listening') {
             $clientSession = Start-Client $clientProfile
@@ -300,6 +385,7 @@ try {
             $process.Refresh()
             if ($process.HasExited) { throw "Engine PID $($process.Id) exited before completing the regression (code $($process.ExitCode))." }
         }
+        if ($ServerHost -and $remoteStatus.alive -ne '1') { throw "The server on $ServerHost exited before completing the regression (code $($remoteStatus.exit))." }
         Start-Sleep -Seconds 2
     }
     if (!$passed) { throw "Regression did not complete in $TimeoutSeconds seconds." }
@@ -313,7 +399,7 @@ finally {
     try {
         foreach ($ownedClient in $ownedClients) { Invoke-Cleanup "client $($ownedClient.Id) stop" { Stop-OwnedProcess $ownedClient $clientProfile } }
         foreach ($ownedClient in $ownedClients) { Invoke-Cleanup "late client $($ownedClient.Id) stop" { Stop-OwnedProcess $ownedClient $lateProfile } }
-        Invoke-Cleanup 'server stop' { Stop-OwnedProcess $server $serverProfile }
+        Invoke-Cleanup 'server stop' { if ($ServerHost) { Stop-RemoteServer } else { Stop-OwnedProcess $server $serverProfile } }
         foreach ($launcher in $launchers) {
             Invoke-Cleanup "client launcher $($launcher.Id) stop" { Stop-OwnedProcess $launcher }
             Invoke-Cleanup 'client launcher disposal' { $launcher.Dispose() }
