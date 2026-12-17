@@ -168,7 +168,8 @@ reaches it; a floating ball stays awake.
 
 A client's copy of either sphere collides with characters but not vehicles, because a
 vehicle driven from that client would stop dead against a copy only the server moves.
-The server resolves the hit, so the driver briefly sees the sphere inside the vehicle.
+The server resolves the hit. For beach balls, the driver sees a local mesh bounce
+away at contact and blend back to the replicated position over 0.3 seconds.
 
 [NS_BeachBallGenerator](addon/Prefabs/Props/NS_BeachBallGenerator.et) launches
 [NS_GeneratedBeachBall](addon/Prefabs/Props/NS_GeneratedBeachBall.et) from its origin like a
