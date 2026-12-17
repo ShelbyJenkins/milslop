@@ -41,13 +41,10 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
   }
   LBR_BoostComponent "{806DA138E7ABC468}" {
    m_fRechargeTime 5.55
-   m_fAcceleration 0
    m_fEngineTorqueMultiplier 4
    m_aBoostWheels {
     "Wheel_L02" "Wheel_R02"
    }
-   m_bRequireWheelContact 1
-   m_bAirborneBoostAndTwist 0
    m_fPartialChargeStartTime 0.25
    m_ForwardBoostCurve CurveCubicSplineFloat {
     SplineType Custom

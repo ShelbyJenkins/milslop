@@ -125,16 +125,6 @@ class LBR_BoostRegressionComponent : ScriptComponent
 	protected bool m_bTurbo;
 	protected bool m_bSlipping;
 	protected float m_fPeakSlip;
-	protected float m_fPushMph;
-	protected int m_iPushSteps;
-	protected int m_iLoggedPushSteps;
-	protected float m_fStepPushMph;
-	protected int m_iPushBucket;
-	protected int m_iCarSteps;
-	protected int m_iStepBucket;
-	protected bool m_bStepMoving;
-	protected vector m_vLastStepPosition;
-	protected int m_iRestSteps;
 
 	override void OnPostInit(IEntity owner)
 	{
@@ -267,7 +257,7 @@ class LBR_BoostRegressionComponent : ScriptComponent
 
 	protected void LogBoost(string peer)
 	{
-		bool running = m_Boost.LBR_IsRunning();
+		bool running = m_Boost.LBR_IsEngineBoosted();
 		if (running == m_bBoostRunning)
 			return;
 		m_bBoostRunning = running;
@@ -384,7 +374,7 @@ class LBR_BoostRegressionComponent : ScriptComponent
 			return position[0] >= leg.m_fEndX;
 		if (m_iRechargeStage == 0 && m_Boost.LBR_IsWaitingForRecharge())
 			m_iRechargeStage = 1;
-		else if (m_iRechargeStage == 1 && m_Boost.LBR_IsRunning() && !m_Boost.LBR_IsWaitingForRecharge())
+		else if (m_iRechargeStage == 1 && m_Boost.LBR_IsEngineBoosted() && !m_Boost.LBR_IsWaitingForRecharge())
 		{
 			m_iRechargeStage = 2;
 			m_fRestarted = 0;
@@ -524,69 +514,6 @@ class LBR_BoostRegressionComponent : ScriptComponent
 			m_fPeakSlip = 0;
 	}
 
-	void AddPush(float mph)
-	{
-		m_fPushMph += mph;
-		m_iPushSteps++;
-		m_fStepPushMph = mph;
-	}
-
-	// Both peers log the push they have applied every 5 m, so their totals can be matched by position.
-	void LogPush(IEntity car)
-	{
-		m_fStepPushMph = 0;
-		float x = car.GetOrigin()[0];
-		int bucket = Math.Floor(x / 5);
-		if (bucket == m_iPushBucket || m_iPushSteps == m_iLoggedPushSteps)
-			return;
-		m_iPushBucket = bucket;
-		m_iLoggedPushSteps = m_iPushSteps;
-		string peer = "server";
-		if (Replication.IsClient())
-			peer = "client";
-		PrintFormat("LBR_BOOST_REGRESSION %1 push x=%2 total_mph=%3 steps=%4", peer, x.ToString(-1, 2), m_fPushMph.ToString(-1, 3), m_iPushSteps);
-	}
-
-	// Both peers count the car's steps and log the count every 5 m, when the car starts, stops or jumps, and every 30 steps at rest.
-	void CountStep(IEntity car)
-	{
-		m_iCarSteps++;
-		Physics physics = car.GetPhysics();
-		float speed = physics.GetVelocity().Length();
-		bool moving = speed >= 1;
-		float x = car.GetOrigin()[0];
-		int bucket = Math.Floor(x / 5);
-		vector position = car.GetOrigin();
-		bool jumped = vector.Distance(position, m_vLastStepPosition) > 5;
-		m_vLastStepPosition = position;
-		m_iRestSteps++;
-		if (moving)
-			m_iRestSteps = 0;
-		string change;
-		if (jumped)
-			change = "jump";
-		else if (moving != m_bStepMoving)
-		{
-			change = "stop";
-			if (moving)
-				change = "start";
-		}
-		else if (bucket != m_iStepBucket && moving)
-			change = "distance";
-		else if (!moving && m_iRestSteps % 30 == 0)
-			change = "rest";
-		m_bStepMoving = moving;
-		m_iStepBucket = bucket;
-		if (change.IsEmpty())
-			return;
-		string peer = "server";
-		if (Replication.IsClient())
-			peer = "client";
-		float mph = speed / MPH;
-		bool awake = physics.IsActive();
-		PrintFormat("LBR_BOOST_REGRESSION %1 car_step=%2 event=%3 x=%4 mph=%5 time_ms=%6 active=%7", peer, m_iCarSteps, change, x.ToString(-1, 2), mph.ToString(-1, 2), car.GetWorld().GetWorldTime(), awake);
-	}
-
 	void LogShiftInput(IEntity car, float shift)
 	{
 		float x = car.GetOrigin()[0];
@@ -684,9 +611,9 @@ class LBR_BoostRegressionComponent : ScriptComponent
 			return;
 		vector local = car.VectorToLocal(shift);
 		float dvMph = velocityShift / MPH;
-		string boost = string.Format("boost_key=%1 since_key_s=%2 boost_running=%3 since_obstacle_s=%4", m_bBoostKey, m_fSinceBoostKey.ToString(-1, 2), m_bBoostRunning, m_fSinceObstacle.ToString(-1, 2));
 		float forwardMph = car.VectorToLocal(velocityChange)[2] / MPH;
-		boost += string.Format(" dv_forward_mph=%1 push_step_mph=%2 push_total_mph=%3 push_steps=%4", forwardMph.ToString(-1, 3), m_fStepPushMph.ToString(-1, 3), m_fPushMph.ToString(-1, 3), m_iPushSteps);
+		string boost = string.Format("boost_key=%1 since_key_s=%2 boost_running=%3 since_obstacle_s=%4 dv_forward_mph=%5",
+			m_bBoostKey, m_fSinceBoostKey.ToString(-1, 2), m_bBoostRunning, m_fSinceObstacle.ToString(-1, 2), forwardMph.ToString(-1, 3));
 		PrintFormat("LBR_BOOST_REGRESSION correction_m=%1 local=%2 dv_mph=%3 pass=%4 leg=\"%5\" x=%6 mph=%7 steering=%8 steps=%9 " + boost,
 			distance.ToString(-1, 3), local, dvMph.ToString(-1, 2), m_iPass, leg.m_sName, x.ToString(-1, 1), mph.ToString(-1, 1), m_fSteering.ToString(-1, 2), steps);
 	}
@@ -753,8 +680,6 @@ modded class LBR_BoostComponent
 		{
 			m_LBR_GearTest.LogGear(owner);
 			m_LBR_GearTest.LogSlip(owner);
-			m_LBR_GearTest.LogPush(owner);
-			m_LBR_GearTest.CountStep(owner);
 		}
 		if (m_LBR_RegressionTest)
 			m_LBR_RegressionTest.OnCarSimulate(owner);
@@ -773,37 +698,15 @@ modded class LBR_BoostComponent
 			m_LBR_GearTest.LogShiftInput(GetOwner(), shift);
 	}
 
-	// The speed the push adds this step, as ApplyWheelBoost spreads it over the drive wheels.
-	override protected void ApplyWheelBoost(VehicleWheeledSimulation simulation, Physics physics, vector pose[4], vector forward, float deltaSpeed, float fraction, bool bodyBoost)
-	{
-		super.ApplyWheelBoost(simulation, physics, pose, forward, deltaSpeed, fraction, bodyBoost);
-		if (!m_LBR_GearTest)
-			return;
-		float push = deltaSpeed * fraction;
-		if (!bodyBoost)
-			push *= Math.Clamp((90 - Math.AbsFloat(m_fForwardPitch)) / 45, 0, 1);
-		if (!bodyBoost && (m_bRequireWheelContact || simulation.HasAnyGroundContact()))
-		{
-			float pushed;
-			foreach (int wheel : m_aDriveWheels)
-			{
-				if (!m_bRequireWheelContact || simulation.WheelHasContact(wheel))
-					pushed++;
-			}
-			push *= pushed / Math.Max(m_aDriveWheels.Count(), 1);
-		}
-		m_LBR_GearTest.AddPush(push / LBR_BoostRegressionComponent.MPH);
-	}
-
 	override void EOnPostFrame(IEntity owner, float timeSlice)
 	{
 		if (m_LBR_RegressionTest)
 			m_LBR_RegressionTest.OnCarPostFrame(owner, timeSlice);
 	}
 
-	bool LBR_IsRunning()
+	bool LBR_IsEngineBoosted()
 	{
-		return m_bRunning;
+		return m_bEngineBoosted;
 	}
 
 	bool LBR_IsWaitingForRecharge()

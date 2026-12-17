@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/Lift, Boost, Race", description: "Wheel boost with separate body thrust in water.")]
+[ComponentEditorProps(category: "GameScripted/Lift, Boost, Race", description: "Engine boost with separate body thrust in water.")]
 class LBR_AmphibiousBoostComponentClass : LBR_BoostComponentClass {}
 
 class LBR_AmphibiousBoostComponent : LBR_BoostComponent
@@ -42,7 +42,7 @@ class LBR_AmphibiousBoostComponent : LBR_BoostComponent
 			float pitch = m_fWaterForwardPitch * Math.DEG2RAD;
 			direction = forward * Math.Cos(pitch) + vector.Up * Math.Sin(pitch);
 		}
-		float deltaSpeed = m_fWaterAcceleration * efficiency * GetBoostEnvelope(m_ForwardBoostCurve) * activeTime;
+		float deltaSpeed = m_fWaterAcceleration * efficiency * GetBoostEnvelope() * activeTime;
 		body.ApplyImpulse(direction * (body.GetMass() * deltaSpeed));
 	}
 }

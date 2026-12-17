@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/Lift, Boost, Race", description: "Rechargeable engine boost with optional wheel thrust, pitch and slide damping.")]
+[ComponentEditorProps(category: "GameScripted/Lift, Boost, Race", description: "Rechargeable engine boost with optional slide damping.")]
 class LBR_BoostComponentClass : ScriptComponentClass {}
 
 class LBR_BoostInput
@@ -15,44 +15,23 @@ class LBR_BoostInput
 
 class LBR_BoostComponent : ScriptComponent
 {
-	[Attribute("3", UIWidgets.EditBox, "Seconds of extra engine torque, wheel push and pitch available at full charge.", "0.1 60 0.1")]
+	[Attribute("3", UIWidgets.EditBox, "Seconds of boost available at full charge.", "0.1 60 0.1")]
 	protected float m_fCapacity;
 
 	[Attribute("10", UIWidgets.EditBox, "Seconds to refill an empty boost bar.", "1 600 1")]
 	protected float m_fRechargeTime;
 
-	[Attribute("0", UIWidgets.EditBox, "Strength of wheel push and pitch in forward gear.\n[m/s2]", "0 50 0.1")]
-	protected float m_fAcceleration;
-
-	[Attribute("0", UIWidgets.EditBox, "Strength of wheel push and pitch in reverse gear.\n[m/s2]", "0 50 0.1")]
-	protected float m_fReverseAcceleration;
-
 	[Attribute("1.5", UIWidgets.EditBox, "Multiplies peak engine torque and power.", "1 30 0.05")]
 	protected float m_fEngineTorqueMultiplier;
 
-	[Attribute("", UIWidgets.Auto, "Simulation wheel names used for direction checks, push and slide damping. Empty checks direction at every wheel and disables push and slide damping.")]
+	[Attribute("", UIWidgets.Auto, "Simulation wheels for direction checks and slide damping. Empty checks every wheel and disables slide damping.")]
 	protected ref array<string> m_aBoostWheels;
 
-	[Attribute("1", UIWidgets.CheckBox, "Require contact at each boost wheel. Clear to allow airborne thrust. Boost pitch requires at least one grounded wheel.")]
-	protected bool m_bRequireWheelContact;
-
-	[Attribute("0", UIWidgets.CheckBox, "Apply boost thrust and pitch along the vehicle axes when the boost wheels are off the ground or the vehicle is on its side. Overrides Require Wheel Contact in those cases.")]
-	protected bool m_bAirborneBoostAndTwist;
-
-	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Engine boost and wheel push. X is active boost time and Y is the boost fraction. An empty curve applies full strength immediately.", params: "type=Custom, ends=Flat, default=1, paramRange=0 3 fixed, valueRange=0 1 fixed")]
+	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Boost strength. X is active boost time and Y is the boost fraction. An empty curve applies full strength immediately.", params: "type=Custom, ends=Flat, default=1, paramRange=0 3 fixed, valueRange=0 1 fixed")]
 	protected ref CurveFloat m_ForwardBoostCurve;
 
-	[Attribute("1", UIWidgets.EditBox, "Starting time on the boost curves when a new activation has less than full charge. Full charge always starts at zero. Skipped curve time costs no charge. Zero always plays the full curve.\n[s]", "0 3 0.05")]
+	[Attribute("1", UIWidgets.EditBox, "Start time on the boost curve for a partial charge. Full charge starts at zero. Skipped time costs no charge.\n[s]", "0 3 0.05")]
 	protected float m_fPartialChargeStartTime;
-
-	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Pitch torque over active boost time. Y scales Forward Pitch. An empty curve applies full strength immediately.", params: "type=Custom, ends=Flat, default=1, paramRange=0 3 fixed, valueRange=0 1 fixed")]
-	protected ref CurveFloat m_TwistBoostCurve;
-
-	[Attribute("0", UIWidgets.EditBox, "Positive tips the nose up and negative tips it down. Wheel push tapers from full at 45 degrees to zero at 90.\n[deg]", "-90 90 1")]
-	protected float m_fForwardPitch;
-
-	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Boost twist removed while steering. X is steering in either direction from straight to full lock and Y is the fraction of twist removed. An empty curve removes none.", params: "type=Custom, ends=OpenFlat, default=0, paramRange=0 1 fixed, valueRange=0 1 fixed")]
-	protected ref CurveFloat m_SteeringTwistDampingCurve;
 
 	[Attribute("1", UIWidgets.EditBox, "Throttle removed while boost is held and the tail swings out, per 100 deg/s of drift angle change. Zero disables it.", "0 2 0.05")]
 	protected float m_fSlideDampingThrottle;
@@ -82,6 +61,7 @@ class LBR_BoostComponent : ScriptComponent
 	protected float m_fSupply;
 	protected float m_fBoostAge;
 	protected bool m_bWaitingForRecharge;
+	protected bool m_bFinalBoostStep;
 	protected bool m_bHeldThroughRecharge;
 	protected bool m_bWasOwner;
 	protected float m_fSnapshotTime;
@@ -108,8 +88,6 @@ class LBR_BoostComponent : ScriptComponent
 	protected float m_fUpshiftSpeedFraction;
 	protected EventHandlerManagerComponent m_VehicleEvents;
 	protected ref array<ref LBR_BoostInput> m_aInputs = {};
-	protected float m_fStepSupply;
-	protected vector m_vStepPosition;
 
 	static LBR_BoostComponent FindForDriver(IEntity entity)
 	{
@@ -126,7 +104,6 @@ class LBR_BoostComponent : ScriptComponent
 		m_fCapacity = Math.Max(0.1, m_fCapacity);
 		m_fRechargeTime = Math.Max(1, m_fRechargeTime);
 		m_fEngineTorqueMultiplier = Math.Max(1, m_fEngineTorqueMultiplier);
-		m_fForwardPitch = Math.Clamp(m_fForwardPitch, -90, 90);
 		if (m_fShiftDownSpeed <= 0)
 			m_fShiftDownSpeed = 0.8 * m_fShiftUpSpeed;
 		m_fShiftDownSpeed = Math.Min(m_fShiftDownSpeed, m_fShiftUpSpeed - 0.01);
@@ -230,6 +207,8 @@ class LBR_BoostComponent : ScriptComponent
 	protected void ApplyCharge(LBR_BoostInput input)
 	{
 		m_fSupply = input.Supply;
+		m_bFinalBoostStep = m_fSupply < m_fCapacity;
+		if (!m_bFinalBoostStep) m_fBoostAge = 0;
 		m_bWaitingForRecharge = false;
 	}
 
@@ -270,6 +249,7 @@ class LBR_BoostComponent : ScriptComponent
 			return;
 		m_bHeld = held;
 		m_bRunning = false;
+		m_bFinalBoostStep = false;
 		m_bWaitingForRecharge = held && m_fSupply <= 0 && m_iBoostStateRevision > 0;
 		m_fBoostAge = 0;
 		if (held)
@@ -355,7 +335,7 @@ class LBR_BoostComponent : ScriptComponent
 	{
 		if (m_bHeld && FindForDriver(m_Driver) != this)
 			SetHeld(m_Driver, false);
-		if (!m_bRunning)
+		if (!m_bRunning && !m_bFinalBoostStep)
 			m_fSupply = Math.Min(m_fSupply + timeSlice * m_fCapacity / m_fRechargeTime, m_fCapacity);
 		if (m_fSupply >= m_fCapacity)
 		{
@@ -454,11 +434,7 @@ class LBR_BoostComponent : ScriptComponent
 		if (!waiting && m_RplComponent && !m_RplComponent.IsOwner()) return;
 		m_bWaitingForRecharge = waiting;
 		if (!m_LocalPlayer || !m_bWasOwner) return;
-		// The step that runs out starts from its remaining charge, so the server spends it on the same step.
-		if (waiting)
-			m_LocalPlayer.LBR_SendCharge(this, m_fStepSupply, m_vStepPosition);
-		else
-			m_LocalPlayer.LBR_SendCharge(this, m_fSupply, GetBodyPosition());
+		m_LocalPlayer.LBR_SendCharge(this, m_fSupply, GetBodyPosition());
 	}
 
 	// The driver's client keeps its own charge while it simulates the car.
@@ -481,8 +457,6 @@ class LBR_BoostComponent : ScriptComponent
 	override void EOnSimulate(IEntity owner, float timeSlice)
 	{
 		if (!m_aInputs.IsEmpty()) ApplyInputs(owner, timeSlice);
-		m_fStepSupply = m_fSupply;
-		m_vStepPosition = GetBodyPosition();
 		if (timeSlice <= 0) return;
 		if (!m_bHeld)
 		{
@@ -491,7 +465,7 @@ class LBR_BoostComponent : ScriptComponent
 		}
 		if (!CanSimulateBoost()) return;
 		bool requested = HasChargedBoostRequest();
-		if (!requested && !m_bRunning && !m_bEngineBoosted) return;
+		if (!requested && !m_bRunning && !m_bEngineBoosted && !m_bFinalBoostStep) return;
 		VehicleWheeledSimulation simulation = m_Controller.GetSimulation();
 		Physics body = owner.GetPhysics();
 		if (!simulation || !simulation.IsValid() || !body)
@@ -526,42 +500,22 @@ class LBR_BoostComponent : ScriptComponent
 				m_iPressShifts++;
 			}
 		}
-		bool contact;
-		requested = requested && HasBoostDrive(simulation, contact, pedal);
+		requested = requested && HasBoostDrive(simulation, pedal);
 		// Native pedal input can drop out while the server owns a remote driver's car.
 		if (requested && pedal && !m_LocalPlayer && m_RplComponent && m_RplComponent.IsOwner()
 			&& !m_Controller.GetHandBrake() && simulation.GetThrottle() == 0)
 			simulation.SetThrottle(1);
-		vector pose[4];
-		body.GetWorldTransform(pose);
-		vector forward = pose[2];
-		bool onSide = Math.AbsFloat(pose[0][1]) > Math.AbsFloat(pose[1][1]);
-		bool bodyBoost = m_bAirborneBoostAndTwist && m_aBoostWheels && !m_aBoostWheels.IsEmpty() && (!contact || onSide);
-		if (!bodyBoost) forward[1] = 0;
-		float acceleration = m_fAcceleration;
-		if (simulation.GetGear() == EVehicleGearboxGear.REVERSE)
-		{
-			acceleration = m_fReverseAcceleration;
-			forward = -forward;
-		}
-		bool canPush = bodyBoost || contact || (!m_bRequireWheelContact && m_aBoostWheels && !m_aBoostWheels.IsEmpty());
-		bool assisted = requested && canPush && acceleration > 0 && forward.LengthSq() > 0.01;
-		bool engine = simulation.GetThrottle() > 0 && simulation.GetClutch() > 0 && m_fEngineTorqueMultiplier > 1;
-		float activeTime = AdvanceBoost(timeSlice, requested && (assisted || engine));
+		bool running = requested && m_fEngineTorqueMultiplier > 1 && simulation.GetThrottle() > 0 && simulation.GetClutch() > 0;
+		float activeTime = AdvanceBoost(timeSlice, running);
 		if (activeTime <= 0)
 		{
 			RestoreEngine();
 			return;
 		}
-		float envelope = GetBoostEnvelope(m_ForwardBoostCurve);
+		float envelope = GetBoostEnvelope();
 		float multiplier = 1 + (m_fEngineTorqueMultiplier - 1) * envelope * (activeTime / timeSlice);
 		if (multiplier > 1 || m_bEngineBoosted)
 			SetEngineBoost(simulation, multiplier, efficiency);
-		if (assisted)
-		{
-			forward.Normalize();
-			ApplyWheelBoost(simulation, body, pose, forward, acceleration * activeTime * efficiency, envelope, bodyBoost);
-		}
 	}
 
 	protected void SetEngineBoost(VehicleWheeledSimulation simulation, float multiplier, float efficiency)
@@ -593,11 +547,19 @@ class LBR_BoostComponent : ScriptComponent
 			// Decide before spending charge; interruptions retain the curve position.
 			if (m_fBoostAge == 0 && m_fSupply < m_fCapacity) m_fBoostAge = m_fPartialChargeStartTime;
 			activeTime = Math.Min(timeSlice, m_fSupply);
-			m_fSupply = Math.Max(0, m_fSupply - activeTime);
+			// Send the last step's starting charge so the server can spend the same fraction.
+			if (m_fSupply <= timeSlice) SetWaitingForRecharge(true);
+			m_fSupply -= activeTime;
 			m_fBoostAge += activeTime;
-			if (m_fSupply <= 0) SetWaitingForRecharge(true);
 		}
-		else if (!m_bHeld || m_bWaitingForRecharge) m_fBoostAge = 0;
+		// Honour the driver's run-out even if the server's clutch disengaged on that step.
+		if (m_bFinalBoostStep)
+		{
+			m_bFinalBoostStep = false;
+			m_fSupply = 0;
+			m_bWaitingForRecharge = true;
+		}
+		if (!running && m_bWaitingForRecharge) m_fBoostAge = 0;
 		if (wasRunning != m_bRunning) PublishBoostState();
 		return activeTime;
 	}
@@ -636,26 +598,26 @@ class LBR_BoostComponent : ScriptComponent
 		}
 	}
 
-	protected bool HasBoostDrive(VehicleWheeledSimulation simulation, out bool contact, bool allowCounterRotation)
+	protected bool HasBoostDrive(VehicleWheeledSimulation simulation, bool allowCounterRotation)
 	{
 		int gear = simulation.GetGear();
 		int direction = GetDriveDirection(simulation);
 		if (gear < EVehicleGearboxGear.REVERSE || gear == EVehicleGearboxGear.NEUTRAL || (gear == EVehicleGearboxGear.REVERSE) != (direction < 0)) return false;
 		if (!m_aDriveWheels) ReadDriveWheels(simulation);
-		bool named = m_aBoostWheels && !m_aBoostWheels.IsEmpty();
+		if (m_aDriveWheels.IsEmpty()) return false;
+		if (allowCounterRotation) return true;
 		foreach (int index, int wheel : m_aDriveWheels)
 		{
 			// RPM follows the mirrored wheel mount. Ignore settling noise below 1 RPM.
-			if (!allowCounterRotation && simulation.WheelGetRPM(wheel) * m_aWheelRpmSigns[index] * direction < -1) return false;
-			if (named && !contact) contact = simulation.WheelHasContact(wheel);
+			if (simulation.WheelGetRPM(wheel) * m_aWheelRpmSigns[index] * direction < -1) return false;
 		}
-		return !m_aDriveWheels.IsEmpty();
+		return true;
 	}
 
-	protected float GetBoostEnvelope(CurveFloat curve)
+	protected float GetBoostEnvelope()
 	{
-		if (!curve || curve.IsEmpty()) return 1;
-		return Math.Clamp(curve.Compute(m_fBoostAge), 0, 1);
+		if (!m_ForwardBoostCurve || m_ForwardBoostCurve.IsEmpty()) return 1;
+		return Math.Clamp(m_ForwardBoostCurve.Compute(m_fBoostAge), 0, 1);
 	}
 
 	protected void UpdateDriverControls(VehicleWheeledSimulation simulation, Physics body, float timeSlice)
@@ -671,11 +633,10 @@ class LBR_BoostComponent : ScriptComponent
 		InputManager input = GetGame().GetInputManager();
 		if (m_iDriveDirection == 0)
 			SupplyThrottle(input, forward);
-		bool contact;
-		bool drive = HasBoostDrive(simulation, contact, HasChargedBoostRequest() && HasBoostDirectionInput());
+		bool drive = HasBoostDrive(simulation, HasChargedBoostRequest() && HasBoostDirectionInput());
 		if (drive) input.SetActionValue("CarTurbo", 1);
 
-		bool damp = m_fSlideDampingThrottle > 0 && drive && simulation.EngineIsOn();
+		bool damp = drive && m_fSlideDampingThrottle > 0 && m_aBoostWheels && !m_aBoostWheels.IsEmpty() && simulation.EngineIsOn();
 		if (!damp && !m_bAssistanceSuspended)
 		{
 			m_bSlideTracked = false;
@@ -701,8 +662,13 @@ class LBR_BoostComponent : ScriptComponent
 		// Fade the sign near straight ahead and trim only an opening slide.
 		float trim = 0.01 * m_fSlideDampingThrottle * m_fSlideRate * angle / Math.Max(Math.AbsFloat(angle), SLIDE_SIGN_ANGLE);
 		float thrust = input.GetActionValue("CarThrust");
-		if (trim > 0 && thrust > 0 && contact)
+		if (trim <= 0 || thrust <= 0) return;
+		foreach (int wheel : m_aDriveWheels)
+		{
+			if (!simulation.WheelHasContact(wheel)) continue;
 			input.SetActionValue("CarThrust", Math.Max(thrust - trim, 0));
+			break;
+		}
 	}
 
 	protected void SupplyThrottle(InputManager input, bool forward)
@@ -850,49 +816,5 @@ class LBR_BoostComponent : ScriptComponent
 			}
 			m_aGearSpeeds.Insert(speed / gearRatio);
 		}
-	}
-
-	protected void ApplyWheelBoost(VehicleWheeledSimulation simulation, Physics physics, vector pose[4], vector forward, float deltaSpeed, float fraction, bool bodyBoost)
-	{
-		float magnitude = physics.GetMass() * deltaSpeed;
-		float pushScale = Math.Clamp((90 - Math.AbsFloat(m_fForwardPitch)) / 45, 0, 1);
-		vector impulse = forward * (magnitude * fraction * pushScale);
-		if (bodyBoost)
-		{
-			physics.ApplyImpulse(forward * (magnitude * fraction));
-			impulse = vector.Zero;
-		}
-		else if (!m_bRequireWheelContact && !simulation.HasAnyGroundContact())
-		{
-			physics.ApplyImpulse(impulse);
-			return;
-		}
-		float wheelCount = m_aDriveWheels.Count();
-		impulse = impulse / wheelCount;
-		float twist = GetBoostEnvelope(m_TwistBoostCurve);
-		if (m_SteeringTwistDampingCurve && !m_SteeringTwistDampingCurve.IsEmpty())
-			twist *= 1 - Math.Clamp(m_SteeringTwistDampingCurve.Compute(Math.AbsFloat(simulation.GetSteering())), 0, 1);
-		float pitchImpulse = (magnitude / wheelCount) * twist * Math.Sin(m_fForwardPitch * Math.DEG2RAD);
-		if (impulse.LengthSq() == 0 && pitchImpulse == 0) return;
-		vector up = pose[1];
-		vector pitchAxis = vector.Up;
-		if (bodyBoost) pitchAxis = up;
-		float verticalImpulse;
-		foreach (int wheel : m_aDriveWheels)
-		{
-			vector point;
-			if (!bodyBoost && simulation.WheelHasContact(wheel))
-				point = simulation.WheelGetContactPosition(wheel) + up * simulation.WheelGetRadiusState(wheel);
-			else if (!bodyBoost && m_bRequireWheelContact)
-				continue;
-			else
-				point = simulation.WheelGetPosition(wheel).Multiply4(pose);
-			float wheelPitch = pitchImpulse;
-			if (pitchImpulse != 0 && simulation.WheelGetPosition(wheel)[2] < 0) wheelPitch = -pitchImpulse;
-			physics.ApplyImpulseAt(point, impulse + pitchAxis * wheelPitch);
-			verticalImpulse += wheelPitch;
-		}
-		// Balance any remaining vertical impulse at the centre of mass.
-		if (verticalImpulse != 0) physics.ApplyImpulse(pitchAxis * -verticalImpulse);
 	}
 }

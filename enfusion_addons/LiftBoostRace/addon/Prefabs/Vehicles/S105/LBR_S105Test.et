@@ -18,9 +18,6 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
    m_aBoostWheels {
     "Wheel_L02" "Wheel_R02"
    }
-   m_fAcceleration 4
-   m_fReverseAcceleration 2
-   m_fForwardPitch 12
   }
   VehicleWheeledSimulation "{731B26FCA2F19855}" {
    Animation VehicleAnimation "{5EFCE8533939DA6B}" {

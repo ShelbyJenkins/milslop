@@ -3,7 +3,6 @@ Vehicle : "{C3FC1A1B85BA3B1A}Prefabs/Vehicles/KozanGT3000Touge/DRC_KozanGT3000To
  components {
   LBR_BoostComponent "{E5B853A91CD71EFE}" {
    m_fCapacity 22
-   m_fReverseAcceleration 1
    m_fEngineTorqueMultiplier 3
    m_aBoostWheels {
     "Wheel_L02" "Wheel_R02"

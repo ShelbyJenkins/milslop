@@ -154,7 +154,7 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
      RpmMax 9000
     }
     Clutch Clutch Clutch {
-     MaxClutchTorque 250
+     MaxClutchTorque 2000
     }
     Gearbox Gearbox Gearbox {
      Forward {

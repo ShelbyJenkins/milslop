@@ -39,9 +39,9 @@ Workshop's collision damage thresholds are out of reach. Paint Color on its pain
 colors the duck, the dashboard ducks, the body and the roof frame; the door window
 frames keep the Workshop yellow.
 
-Hold left mouse with the engine running to boost. On the ground, boost pushes
-at the wheels and pitches the nose up. In midair and in water, boost pushes
-through the centre of mass. Left Ctrl jumps from ground or water, including
+Hold left mouse with the engine running to boost. On land, boost increases
+engine torque and power. Water thrust acts through the centre of mass.
+Left Ctrl jumps from ground or water, including
 when overturned. Press again during ascent for a second jump. Each jump
 recharges on its own. See
 [Lift, Boost, Race](../LiftBoostRace/README-TECHNICAL.md#boost) for boost controls and tuning.
