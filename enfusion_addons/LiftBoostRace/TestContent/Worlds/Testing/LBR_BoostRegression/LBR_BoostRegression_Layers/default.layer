@@ -153,6 +153,17 @@ GenericEntity BoostRegression {
      m_fMph 60
      m_bObstacle 1
     }
+    LBR_BoostRegressionLeg "{A3E51C7F2B9D4E60}" {
+     m_sName "stop and wait"
+     m_fEndX 1500
+     m_fMph 0
+     m_bDriveOn 1
+    }
+    LBR_BoostRegressionLeg "{5C0F8E2A7D134B91}" {
+     m_sName "boost from a stop"
+     m_fEndX 1540
+     m_bBoost 1
+    }
     LBR_BoostRegressionLeg "{364C208157B9439F}" {
      m_sName "stop after boosts"
      m_fEndX 1580

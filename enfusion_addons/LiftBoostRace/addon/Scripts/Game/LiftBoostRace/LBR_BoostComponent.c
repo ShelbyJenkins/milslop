@@ -1,6 +1,18 @@
 [ComponentEditorProps(category: "GameScripted/Lift, Boost, Race", description: "Rechargeable engine boost with optional wheel thrust, pitch and slide damping.")]
 class LBR_BoostComponentClass : ScriptComponentClass {}
 
+class LBR_BoostInput
+{
+	IEntity Driver;
+	bool Held;
+	int Direction;
+	EVehicleDrivingAssistanceMode Assistance;
+	vector Position;
+	float Deadline;
+	float Supply;
+	bool Charge;
+}
+
 class LBR_BoostComponent : ScriptComponent
 {
 	[Attribute("3", UIWidgets.EditBox, "Seconds of extra engine torque, wheel push and pitch available at full charge.", "0.1 60 0.1")]
@@ -57,6 +69,7 @@ class LBR_BoostComponent : ScriptComponent
 	protected static const float SLIDE_RATE_SMOOTHING = 0.05;
 	protected static const float SLIDE_SIGN_ANGLE = 2;
 	protected static const float SHIFT_INTERVAL_MS = 500;
+	protected static const int MAX_PENDING_INPUTS = 16;
 
 	protected IEntity m_Driver;
 	protected SCR_PlayerController m_LocalPlayer;
@@ -93,6 +106,10 @@ class LBR_BoostComponent : ScriptComponent
 	protected float m_fRpmShiftReadyTime;
 	protected float m_fPeakGearSpeedFraction;
 	protected float m_fUpshiftSpeedFraction;
+	protected EventHandlerManagerComponent m_VehicleEvents;
+	protected ref array<ref LBR_BoostInput> m_aInputs = {};
+	protected float m_fStepSupply;
+	protected vector m_vStepPosition;
 
 	static LBR_BoostComponent FindForDriver(IEntity entity)
 	{
@@ -125,16 +142,120 @@ class LBR_BoostComponent : ScriptComponent
 			return;
 		}
 		PublishBoostState();
+		if (Replication.IsClient()) return;
+		m_VehicleEvents = EventHandlerManagerComponent.Cast(owner.FindComponent(EventHandlerManagerComponent));
+		if (m_VehicleEvents) m_VehicleEvents.RegisterScriptHandler("OnCompartmentLeft", this, OnCompartmentLeft, false);
 	}
 
 	override void OnDelete(IEntity owner)
 	{
+		if (m_VehicleEvents) m_VehicleEvents.RemoveScriptHandler("OnCompartmentLeft", this, OnCompartmentLeft);
 		RestoreEngine();
 		ReleaseDriverControls();
 		super.OnDelete(owner);
 	}
 
+	protected void OnCompartmentLeft(IEntity vehicle, BaseCompartmentManagerComponent manager, IEntity occupant, int managerId, int slotId)
+	{
+		if (!m_aInputs.IsEmpty() && m_aInputs[0].Driver == occupant) m_aInputs.Clear();
+		if (m_Driver == occupant) ApplyHeld(occupant, false);
+	}
+
 	void SetHeld(IEntity driver, bool held, int driveDirection = 0, EVehicleDrivingAssistanceMode assistance = EVehicleDrivingAssistanceMode.FULL)
+	{
+		// An immediate input (including a release without a physics body) supersedes pending moves.
+		m_aInputs.Clear();
+		ApplyHeld(driver, held, driveDirection, assistance);
+	}
+
+	// The driver's charge comes with each press, so both machines start the same boost curve.
+	void QueueInput(IEntity driver, bool held, int direction, EVehicleDrivingAssistanceMode assistance, float supplyFraction, vector position)
+	{
+		if (!m_aInputs.IsEmpty() && m_aInputs[0].Driver != driver) m_aInputs.Clear();
+		LBR_BoostInput input = new LBR_BoostInput();
+		input.Held = held;
+		input.Direction = direction;
+		input.Assistance = assistance;
+		input.Supply = Math.Clamp(supplyFraction, 0, 1) * m_fCapacity;
+		if (HasBufferedMoves(GetOwner().GetPhysics()) && m_aInputs.Count() < MAX_PENDING_INPUTS)
+			QueueAt(driver, input, position);
+		else
+		{
+			if (held) m_fSupply = input.Supply;
+			SetHeld(driver, held, direction, assistance);
+		}
+	}
+
+	// The driver's run-out and recharge, timed like its presses.
+	void QueueCharge(IEntity driver, float supply, vector position)
+	{
+		if (!m_aInputs.IsEmpty() && m_aInputs[0].Driver != driver) m_aInputs.Clear();
+		LBR_BoostInput input = new LBR_BoostInput();
+		input.Supply = Math.Clamp(supply, 0, m_fCapacity);
+		input.Charge = true;
+		if (HasBufferedMoves(GetOwner().GetPhysics()) && m_aInputs.Count() < MAX_PENDING_INPUTS)
+			QueueAt(driver, input, position);
+		else if (driver == m_Driver)
+			ApplyCharge(input);
+	}
+
+	protected void QueueAt(IEntity driver, LBR_BoostInput input, vector position)
+	{
+		input.Driver = driver;
+		input.Position = position;
+		input.Deadline = GetOwner().GetWorld().GetWorldTime() + 100;
+		m_aInputs.Insert(input);
+		SetEventMask(GetOwner(), EntityEvent.FRAME | EntityEvent.SIMULATE);
+	}
+
+	protected void ApplyInputs(IEntity owner, float timeSlice)
+	{
+		while (!m_aInputs.IsEmpty())
+		{
+			LBR_BoostInput input = m_aInputs[0];
+			if (WaitForMove(owner, input, timeSlice)) break;
+			m_aInputs.RemoveOrdered(0);
+			if (input.Charge)
+			{
+				if (input.Driver == m_Driver) ApplyCharge(input);
+			}
+			else if (FindForDriver(input.Driver) == this)
+			{
+				if (input.Held) m_fSupply = input.Supply;
+				ApplyHeld(input.Driver, input.Held, input.Direction, input.Assistance);
+			}
+		}
+	}
+
+	protected void ApplyCharge(LBR_BoostInput input)
+	{
+		m_fSupply = input.Supply;
+		m_bWaitingForRecharge = false;
+	}
+
+	protected vector GetBodyPosition()
+	{
+		vector pose[4];
+		Physics body = GetOwner().GetPhysics();
+		if (body) body.GetWorldTransform(pose);
+		return pose[3];
+	}
+
+	protected bool HasBufferedMoves(Physics body)
+	{
+		return m_RplComponent && !m_RplComponent.IsOwner() && body && body.IsDynamic() && body.IsActive();
+	}
+
+	protected bool WaitForMove(IEntity owner, LBR_BoostInput input, float timeSlice)
+	{
+		if (owner.GetWorld().GetWorldTime() >= input.Deadline) return false;
+		if (timeSlice <= 0) return true;
+		Physics body = owner.GetPhysics();
+		if (!HasBufferedMoves(body)) return false;
+		return SCR_PlayerController.LBR_IsAheadOfMove(body, input.Position, timeSlice);
+	}
+
+	protected void ApplyHeld(IEntity driver, bool held, int driveDirection = 0, EVehicleDrivingAssistanceMode assistance = EVehicleDrivingAssistanceMode.FULL)
 	{
 		if (!held || driver != m_Driver)
 			m_bHeldThroughRecharge = false;
@@ -217,6 +338,8 @@ class LBR_BoostComponent : ScriptComponent
 
 	override void EOnFrame(IEntity owner, float timeSlice)
 	{
+		// A suspended body can miss physics callbacks, including the input deadline.
+		if (!m_aInputs.IsEmpty()) ApplyInputs(owner, 0);
 		// Scripted throttle and shift actions are consumed in the vehicle's frame.
 		if (m_LocalPlayer && (!m_RplComponent || m_RplComponent.IsOwner()))
 			m_LocalPlayer.LBR_UpdateBoostInput(this, timeSlice);
@@ -224,7 +347,7 @@ class LBR_BoostComponent : ScriptComponent
 			UpdateSupply(owner, timeSlice);
 		if (m_LocalPlayer)
 			UpdateLocalControls(timeSlice);
-		else if (!m_bHeld && (m_fSupply >= m_fCapacity || Replication.IsClient()))
+		else if (!m_bHeld && m_aInputs.IsEmpty() && (m_fSupply >= m_fCapacity || Replication.IsClient()))
 			ClearEventMask(owner, EntityEvent.FRAME);
 	}
 
@@ -324,20 +447,24 @@ class LBR_BoostComponent : ScriptComponent
 		Replication.BumpMe();
 	}
 
-	// A component that sends its own charge timing keeps its charge while this client simulates the car.
-	protected bool SendsChargeTiming()
-	{
-		return false;
-	}
-
 	protected void SetWaitingForRecharge(bool waiting)
 	{
+		if (waiting == m_bWaitingForRecharge || !m_bHeld) return;
+		// While the driver's client simulates the car, only its recharge restarts boost here.
+		if (!waiting && m_RplComponent && !m_RplComponent.IsOwner()) return;
 		m_bWaitingForRecharge = waiting;
+		if (!m_LocalPlayer || !m_bWasOwner) return;
+		// The step that runs out starts from its remaining charge, so the server spends it on the same step.
+		if (waiting)
+			m_LocalPlayer.LBR_SendCharge(this, m_fStepSupply, m_vStepPosition);
+		else
+			m_LocalPlayer.LBR_SendCharge(this, m_fSupply, GetBodyPosition());
 	}
 
+	// The driver's client keeps its own charge while it simulates the car.
 	protected void OnBoostStateReplicated()
 	{
-		if (!Replication.IsClient() || m_iBoostStateRevision == 0 || (m_bWasOwner && SendsChargeTiming())) return;
+		if (!Replication.IsClient() || m_iBoostStateRevision == 0 || m_bWasOwner) return;
 		// Local charge can fill before the first running snapshot, which has already spent charge.
 		if (m_bHeldThroughRecharge && m_bServerRunning && m_fBoostAge == 0)
 			m_fBoostAge = m_fServerBoostAge;
@@ -353,10 +480,13 @@ class LBR_BoostComponent : ScriptComponent
 
 	override void EOnSimulate(IEntity owner, float timeSlice)
 	{
+		if (!m_aInputs.IsEmpty()) ApplyInputs(owner, timeSlice);
+		m_fStepSupply = m_fSupply;
+		m_vStepPosition = GetBodyPosition();
 		if (timeSlice <= 0) return;
 		if (!m_bHeld)
 		{
-			ClearEventMask(owner, EntityEvent.SIMULATE);
+			if (m_aInputs.IsEmpty()) ClearEventMask(owner, EntityEvent.SIMULATE);
 			return;
 		}
 		if (!CanSimulateBoost()) return;

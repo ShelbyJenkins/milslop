@@ -1,7 +1,7 @@
 Vehicle : "{FED705374DCD4B81}Prefabs/Vehicles/S105/LBR_S105Sirocco.et" {
  ID "BBCBA43A9778AE21"
  components {
-  LBR_SiroccoBoostComponent "{F1F647DCE16643B8}" {
+  LBR_BoostComponent "{F1F647DCE16643B8}" {
    m_fCapacity 10
    m_fAcceleration 0
    m_fReverseAcceleration 0

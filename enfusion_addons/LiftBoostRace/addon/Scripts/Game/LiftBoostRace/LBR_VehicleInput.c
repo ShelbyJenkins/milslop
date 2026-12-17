@@ -90,21 +90,15 @@ modded class SCR_PlayerController
 		m_iLBR_BoostDirection = direction;
 		boost.SetHeld(m_LBR_BoostDriver, down, direction, m_eLBR_Assistance);
 		if (!Replication.IsClient()) return;
-		Physics body;
-		if (LBR_SiroccoBoostComponent.Cast(boost)) body = boost.GetOwner().GetPhysics();
-		if (body)
-		{
-			vector pose[4];
-			body.GetWorldTransform(pose);
-			Rpc(LBR_RpcSiroccoBoost, Replication.FindItemId(boost), down, direction, m_eLBR_Assistance, boost.GetSupplyFraction(), pose[3]);
-		}
-		else
-			Rpc(LBR_RpcSetBoost, Replication.FindItemId(boost), down, direction, m_eLBR_Assistance);
+		vector pose[4];
+		Physics body = boost.GetOwner().GetPhysics();
+		if (body) body.GetWorldTransform(pose);
+		Rpc(LBR_RpcBoost, Replication.FindItemId(boost), down, direction, m_eLBR_Assistance, boost.GetSupplyFraction(), pose[3]);
 	}
 
-	void LBR_SendSiroccoCharge(LBR_SiroccoBoostComponent boost, float supply, vector position)
+	void LBR_SendCharge(LBR_BoostComponent boost, float supply, vector position)
 	{
-		Rpc(LBR_RpcSiroccoCharge, Replication.FindItemId(boost), supply, position);
+		Rpc(LBR_RpcCharge, Replication.FindItemId(boost), supply, position);
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
@@ -116,28 +110,19 @@ modded class SCR_PlayerController
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
-	protected void LBR_RpcSetBoost(RplId target, bool down, int direction, EVehicleDrivingAssistanceMode assistance)
+	protected void LBR_RpcBoost(RplId target, bool down, int direction, EVehicleDrivingAssistanceMode assistance, float supplyFraction, vector position)
 	{
 		IEntity driver = GetControlledEntity();
 		LBR_BoostComponent boost = LBR_BoostComponent.FindForDriver(driver);
-		if (boost && Replication.FindItemId(boost) == target)
-			boost.SetHeld(driver, down, direction, assistance);
-	}
-
-	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
-	protected void LBR_RpcSiroccoBoost(RplId target, bool down, int direction, EVehicleDrivingAssistanceMode assistance, float supplyFraction, vector position)
-	{
-		IEntity driver = GetControlledEntity();
-		LBR_SiroccoBoostComponent boost = LBR_SiroccoBoostComponent.Cast(LBR_BoostComponent.FindForDriver(driver));
 		if (boost && Replication.FindItemId(boost) == target)
 			boost.QueueInput(driver, down, direction, assistance, supplyFraction, position);
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
-	protected void LBR_RpcSiroccoCharge(RplId target, float supply, vector position)
+	protected void LBR_RpcCharge(RplId target, float supply, vector position)
 	{
 		IEntity driver = GetControlledEntity();
-		LBR_SiroccoBoostComponent boost = LBR_SiroccoBoostComponent.Cast(LBR_BoostComponent.FindForDriver(driver));
+		LBR_BoostComponent boost = LBR_BoostComponent.FindForDriver(driver);
 		if (boost && Replication.FindItemId(boost) == target)
 			boost.QueueCharge(driver, supply, position);
 	}

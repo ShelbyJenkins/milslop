@@ -106,7 +106,7 @@ each version.
 
 With synchronized boost starts, the physics pose and clutch timing fixes
 improved velocity agreement from 4 of 153 steps to 169 of 169. In ordinary
-driving the server received boost inputs 2–4 moves early. The Sirocco
+driving the server received boost inputs 2–4 moves early. Every boost vehicle
 boosts immediately for the driver. The server uses the driver's physics
 position to time each input against buffered movement, with a 100 ms
 deadline. When boost is held, the driver's client times when the charge runs

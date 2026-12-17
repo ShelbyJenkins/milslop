@@ -1,7 +1,7 @@
 [ComponentEditorProps(category: "GameScripted/Lift, Boost, Race", description: "Wheel boost with separate body thrust in water.")]
-class LBR_AmphibiousBoostComponentClass : LBR_SiroccoBoostComponentClass {}
+class LBR_AmphibiousBoostComponentClass : LBR_BoostComponentClass {}
 
-class LBR_AmphibiousBoostComponent : LBR_SiroccoBoostComponent
+class LBR_AmphibiousBoostComponent : LBR_BoostComponent
 {
 	[Attribute("4", UIWidgets.EditBox, "Acceleration in water at full boost, forward or reverse.\n[m/s2]", "0 100 0.1")]
 	protected float m_fWaterAcceleration;
