@@ -18,7 +18,9 @@ lie along it no more than 45 degrees apart, their outer sides on that surface.
 
 collision.keel_boxes are boxes by centre and size. Coordinates are boat-local Workbench metres.
 Every piece takes collision.keel_preset and collision.keel_material, and together they replace the lines
-and boxes of an earlier run. Reimport the FBX in Workbench to rebuild its XOB before running the boat.
+and boxes of an earlier run. collision.boxes are boxes by name, centre, size, preset and material,
+built as UBX_box_<name> in place of an earlier run's. Reimport the FBX in Workbench to rebuild its XOB
+before running the boat.
 
 A body pushed past a single-skinned side of the hull collider is held on its far side. Each of
 collision.side_blocks is the convex hull of what the hull collider encloses within its x, y and z ranges:
@@ -40,6 +42,8 @@ from mathutils import Vector
 
 KEEL_COLLIDER = r"U(BX|CS)_keel_\w+"
 SIDE_COLLIDER = r"UCX_side_\w+"
+BOX_COLLIDER = r"UBX_box_\w+"
+OWNED = f"{KEEL_COLLIDER}|{SIDE_COLLIDER}|{BOX_COLLIDER}"
 SIDE_SKIN_PRESET = "FireView"
 # Corner indices of a block's region's faces; a corner's index is 1 for its high x, 2 for its high z, 4 for its top.
 REGION_FACES = ((0, 2, 6, 4), (1, 5, 7, 3), (0, 4, 5, 1), (2, 3, 7, 6), (0, 1, 3, 2), (4, 6, 7, 5))
@@ -232,7 +236,7 @@ def main():
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
     bpy.ops.import_scene.fbx(filepath=str(source))
-    for obj in [obj for obj in bpy.data.objects if re.fullmatch(f"{KEEL_COLLIDER}|{SIDE_COLLIDER}", obj.name)]:
+    for obj in [obj for obj in bpy.data.objects if re.fullmatch(OWNED, obj.name)]:
         bpy.data.objects.remove(obj, do_unlink=True)
     hull = bpy.data.objects[collision["collider_names"][collision["hull_collider"]]]
     skin = bpy.data.objects.get(f"{hull.name}_side")
@@ -242,13 +246,11 @@ def main():
             obj.select_set(obj in (hull, skin))
         bpy.context.view_layer.objects.active = hull
         bpy.ops.object.join()
-    resource = collision["keel_material"]
-    material_name = f"{Path(resource).stem}_{resource[1:17]}"
-    material = bpy.data.materials.get(material_name) or bpy.data.materials.new(material_name)
 
-    def add(name, mesh, centre, preset):
-        assert re.fullmatch(f"{KEEL_COLLIDER}|{SIDE_COLLIDER}", name), f"{name} is not a keel or side collider name"
-        mesh.materials.append(material)
+    def add(name, mesh, centre, preset, resource=collision["keel_material"]):
+        assert re.fullmatch(OWNED, name), f"{name} is not a keel, side or box collider name"
+        material_name = f"{Path(resource).stem}_{resource[1:17]}"
+        mesh.materials.append(bpy.data.materials.get(material_name) or bpy.data.materials.new(material_name))
         obj = bpy.data.objects.new(name, mesh)
         obj.location = centre
         obj["usage"] = preset
@@ -271,6 +273,9 @@ def main():
     for box in boxes:
         name = f"UBX_keel_{box['name']}"
         add(name, box_mesh(name, box["size"]), to_blender(box["centre"]), collision["keel_preset"])
+    for box in collision.get("boxes", []):
+        name = f"UBX_box_{box['name']}"
+        add(name, box_mesh(name, box["size"]), to_blender(box["centre"]), box["preset"], box["material"])
     corner_sets = []
     for name, corners in regions(collision.get("side_blocks", [])):
         mesh = side_block_mesh(hull, f"UCX_side_{name}", corners)
@@ -291,7 +296,7 @@ def main():
 
     # Workbench keeps a collider's entry, with its preset and material, until the entry is removed.
     meta = source.with_suffix(".xob.meta")
-    entry = rf"    GeometryParam (?:{KEEL_COLLIDER}|{SIDE_COLLIDER}|{hull.name}_side) \{{.*?\n    \}}\n"
+    entry = rf"    GeometryParam (?:{OWNED}|{hull.name}_side) \{{.*?\n    \}}\n"
     meta.write_text(re.sub(entry, "", meta.read_text(encoding="utf-8"), flags=re.S), encoding="utf-8")
     print(f"CBM_KEEL_COLLIDERS lines={len(collision['keel_lines'])} capsules={pieces} boxes={len(boxes)} side_blocks={len(corner_sets)} side_skin_faces={skin_faces} fbx={source}")
 

@@ -58,8 +58,8 @@ aft to wet the dock.
 
 Deck nets need a separate walkable collision part because the Workshop fence's FireView
 geometry does not support characters. Its slot supplies the hull-trim transform;
-keeping it separate preserves root buoyancy bounds. `SternRailCollision` closes the stern
-rail gaps with a solid box on the Building layer.
+keeping it separate preserves root buoyancy bounds. The collision model's `UBX_box_stern_rail`,
+from `collision.boxes` in the boat config, closes the stern rail gaps.
 The [netting builder](tools/build_netting_collision.py) takes collision geometry in
 the fence's model frame. Keep the existing resource GUID and BuildingFireView preset
 when reimporting the result.

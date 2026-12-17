@@ -74,10 +74,10 @@ Brightness** is brightened on it.
 The pilot uses the turret fire binding (left mouse). The NSVs and pods fire
 in turn and the KPVTs fire together. The pods sit above the wings, clear of
 the flaps. The two weapon slots on the `ACS_WingGuns` hardpoint spawn and
-position the models. The invisible hardpoint needs a physics body merged
-with the airplane so **Disable Physics Interaction** on each slot excludes
-the airframe. Its `Carrier` shape uses the **None** layer to leave player
-collision to the models.
+position the models. The guns and pods have no collision shapes: on the
+pilot's client the plane's own body struck them. A shape defined in the
+hardpoint prefab and merged into the airplane crashes the game when the
+wreck model is swapped in.
 
 With a color, the tracers and rocket flames
 take the nearest color in `ACS_CessnaTracerPalette.conf`, whose colors are all

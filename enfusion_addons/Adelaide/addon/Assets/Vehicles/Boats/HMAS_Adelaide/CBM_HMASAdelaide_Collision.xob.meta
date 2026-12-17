@@ -21,6 +21,14 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
+    GeometryParam UBX_box_stern_rail {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1950188BB10D20EA}Common/Materials/Game/Metal/metal_5mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
     GeometryParam UTM_glass {
      LayerPreset "VehicleFireView"
      SurfaceProperties {

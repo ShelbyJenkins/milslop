@@ -1,6 +1,9 @@
 GenericEntity : "{34061D40BE3AC345}Prefabs/Weapons/AircraftWeapons/RocketPods/Pod_M260_Loaded_HE_M229.et" {
  ID "5102FE5B14D4181C"
  components {
+  RigidBody "{61628D840CBF74ED}" {
+   ModelGeometry 0
+  }
   ACS_CessnaGunMountComponent "{DA7FAF31B5D96041}" {
   }
   WeaponComponent "{CFBAA4B706BA66E8}" {

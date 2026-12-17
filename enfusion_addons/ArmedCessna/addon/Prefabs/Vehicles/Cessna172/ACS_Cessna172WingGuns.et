@@ -6,13 +6,6 @@ Turret : "{2790BE61055D3318}Prefabs/Vehicles/Core/Aircraft_hardpoint_base.et" {
   }
   RigidBody "{51ACD09C423F175F}" {
    ModelGeometry 0
-   Geometries {
-    PhysicsBoxGeometry Carrier {
-     Offset 0 1.9 1
-     Extents 0.1 0.1 0.1
-     LayerPreset "None"
-    }
-   }
   }
   SCR_FireModeManagerComponent "{3A3C85869A968E01}" {
    m_aWeaponGroups {

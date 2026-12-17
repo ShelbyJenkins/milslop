@@ -58,6 +58,9 @@
       { "name": "island_bridge", "centre": [12.6, 27.45, 15.5], "size": [6.2, 0.5, 20.2] },
       { "name": "island_bridge_top", "centre": [12.5, 33.45, 14.3], "size": [3.2, 0.5, 4.0] }
     ],
+    "boxes": [
+      { "name": "stern_rail", "centre": [-0.4, 9.482, -115.757], "size": [32.8, 1.2, 0.3], "preset": "Building", "material": "{1950188BB10D20EA}Common/Materials/Game/Metal/metal_5mm.gamemat" }
+    ],
     "side_preset": "BuildingNoNavmesh",
     "side_blocks": [
       { "name": "starboard_stern", "x": [10.5, 16.45], "y": [-10.0, 8.8], "z": [-117.0, -101.8], "split": [4, 4] },

@@ -1,6 +1,9 @@
 GenericEntity : "{85FA621B61AA5BD9}Prefabs/Weapons/HeavyWeapons/HMG_KPVT.et" {
  ID "51C2A741CB6EE505"
  components {
+  RigidBody "{5E30F060882788C2}" {
+   ModelGeometry 0
+  }
   ACS_CessnaGunMountComponent "{DA7FAF31B5D96041}" {
   }
   WeaponComponent "{CFBAA4B706BA66E8}" {

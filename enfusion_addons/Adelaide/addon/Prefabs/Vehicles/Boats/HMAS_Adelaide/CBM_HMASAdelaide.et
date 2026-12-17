@@ -869,13 +869,6 @@ Vehicle : "{ADE1A1DE00000030}Prefabs/Vehicles/Boats/CBM_Boat_Base.et" {
      Prefab "{ADE1A1DE00000028}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_NettingCollision.et"
      DisablePhysicsInteraction 1
     }
-    EntitySlotInfo SternRailCollision {
-     Offset 0 -0.1611 0.0054
-     Angles -0.2292 0 0
-     MergePhysics 1
-     Prefab "{C7A2049D4E1B7F01}Prefabs/Vehicles/Boats/HMAS_Adelaide/Parts/CBM_HMASAdelaide_SternRailCollision.et"
-     DisablePhysicsInteraction 1
-    }
     EntitySlotInfo Fittings_01 {
      Offset 0 -0.1611 0.0054
      Angles -0.2292 0 0
