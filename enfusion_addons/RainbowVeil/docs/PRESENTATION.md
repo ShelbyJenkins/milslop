@@ -710,11 +710,15 @@ before separation. Vehicle crash damage uses the vehicle's own closing speed
 and rearms only after separation.
 The wall deals its configured contact damage at the face.
 
-A correction can send a car back into the wall before it separates. At
-33 mph the largest change in the car's physical position on the driver's
-machine fell from 5.47 m to 0.89 m and the car no longer reset. A deliberate
-12 cm server shift still produced a 2.29 m correction. The car rebounded
-on the next step without crossing the wall or registering a second crash.
+A native correction replays the driver's moves without the wall's push, so it
+misses again and repeats once a second: a client's car parked against the wall
+was corrected by 0.3-0.5 m every second, and one driven through the field at
+18 mph by up to 3.7 m. Within the wall's reach the server holds native
+corrections for a client's car and replays the driver's reported motion
+instead (see [Localized Low Gravity](../../LocalizedLowGravity/README-TECHNICAL.md)).
+With the client 27 ms each way from the server, both cases then had none. The
+[vehicle corrections test](../TestContent/Worlds/Testing/RV_VehicleCorrections/README.md)
+checks this.
 
 The shove targets **Lift Height** at liftoff. Its direction varies
 with **Shove Horizontal Randomness** and **Shove Vertical

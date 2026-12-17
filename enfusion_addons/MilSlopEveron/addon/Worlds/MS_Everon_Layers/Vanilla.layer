@@ -1366,47 +1366,54 @@ MS_ArenaEntityClosed Vanilla {
         m_eContestPolicy UNCONTESTED_ONLY
        }
        AL_ScoreZoneSmokeComponent "{A50B6C643006123F}" {
-        m_fDistance 14
-        m_fSaturation 0.5
-        m_fSizeMultiplier 9
-        m_fGravityMultiply -0.002
+        m_fDistance 3.5
+        m_fSaturation 0.3
+        m_fSizeMultiplier 2
+        m_fSizeRnd 1
         m_fGravityMultiplyRnd -0.002
-        m_fVelocity 0.6
-        m_fCaptureZoneOffset 12.6
+        m_fVelocity 0
+        m_fCaptureZoneOffset 0.5
+        m_fVerticalOffset 0.5
        }
       }
       coords 53.557 -8.7 -0.271
       angles 2.836 -40.756 4.629
       Points {
        ShapePoint "{FB48A16746CE4029}" {
-        Position -11.121 0.289 -7.751
+        Position -11.735 0.307 -7.669
        }
        ShapePoint "{6B0C4780F3899EF1}" {
-        Position -10.91 0.322 -14.22
+        Position -12.78 0.394 -20.068
+       }
+       ShapePoint "{6B2262D88F1B30C5}" {
+        Position -10.203 0.004 -22.472
        }
        ShapePoint "{6B0C4780F0C3AD2F}" {
-        Position -7.234 0.151 -14.245
+        Position -7.124 0.116 -20.394
        }
        ShapePoint "{6B0C4780F017E0C0}" {
-        Position -6.567 0.127 -7.906
+        Position -5.915 0.114 -9.049
        }
        ShapePoint "{9A13F60B8A244E7C}" {
-        Position 23.182 0.293 -10.563
+        Position 31.061 1.644 -12.643
        }
        ShapePoint "{7CC8B73D50834EF0}" {
-        Position 24.446 0.284 3.358
+        Position 32.52 0.692 7.15
        }
        ShapePoint "{6B0C478005C67A2A}" {
-        Position -5.973 -0.012 5.604
+        Position -5.186 -0.1 7.32
        }
        ShapePoint "{6B0C47800488303C}" {
-        Position -5.645 -0.436 11.79
+        Position -4.574 -0.905 20.411
+       }
+       ShapePoint "{6B2262D893485419}" {
+        Position -7.693 -0.619 22.386
        }
        ShapePoint "{6B0C478006015C5B}" {
-        Position -9.119 -0.344 12.066
+        Position -9.928 -0.189 21.146
        }
        ShapePoint "{E2413D9A16BE482D}" {
-        Position -10.348 -0.041 8.727
+        Position -10.912 -0.032 8.773
        }
       }
      }

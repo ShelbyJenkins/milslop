@@ -52,6 +52,16 @@ A late joiner received all nine parts asleep within 1 cm of the server.
 | Pile at 13 mph | 0.30 → 0 s | 1.36 → 0.47 m | 1.12 → 2.47 s |
 | Stand at 22 mph | 0.58 → 0 s | 2.49 → 1.08 m | 4.73 → 5.67 s |
 
+**Open issue.** A car a client drives gets a native correction about once a
+second while it presses against an awake barricade: 4–15 mm at a 54 ms round
+trip, and 1.7 a second while it is stuck on top. The server simulates awake
+parts and released tires, but the client has collision-only copies drawn a
+moment late. The car's two copies stay a few millimetres apart, and a nearly
+stopped car has almost no allowance, so each correction replays against the
+same copies and misses again. Turning corrections off on the server while the
+car touched the barricade removed the twitch in a scratch probe. The car
+stopped in the same place either way.
+
 ## Game Master
 
 `Configs/Editor/PlaceableEntities/TrackProps.conf` lists the

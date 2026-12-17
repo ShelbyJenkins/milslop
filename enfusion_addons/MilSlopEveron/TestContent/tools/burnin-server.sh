@@ -241,6 +241,7 @@ cmd_status() {
     /NETWORK +: Player (connected|disconnected): connectionID=|RPL +: Server (event Disconnected|L2 recv Disconnect) \(/ { print "peer " $0 }
     /FPS: [0-9.]+, frame time/ { print "stats " $0 }
     /MS_BURNIN_PERF |VDEP_SPAWN event=slow_candidate_build |RV_CURTAIN_SMOKE event=wall_layout_resolved / { print "perf " $0 }
+    /RV_VEHICLE_CORRECTIONS / { print "test " $0 }
     /SCRIPT +\(E\)/ { count["script_error"]++ }
     /SCRIPT +\(F\)|ENGINE +\(F\)/ { count["fatal"]++ }
     /Virtual Machine Exception/ { count["vm_exception"]++ }
