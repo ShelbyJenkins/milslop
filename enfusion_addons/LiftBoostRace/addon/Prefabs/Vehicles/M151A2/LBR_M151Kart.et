@@ -41,55 +41,33 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
   }
   LBR_BoostComponent "{806DA138E7ABC468}" {
    m_fRechargeTime 5.55
-   m_fAcceleration 15
-   m_fEngineTorqueMultiplier 6
+   m_fAcceleration 0
+   m_fEngineTorqueMultiplier 4
    m_aBoostWheels {
     "Wheel_L02" "Wheel_R02"
    }
    m_bRequireWheelContact 1
    m_bAirborneBoostAndTwist 0
    m_fPartialChargeStartTime 0.25
-   m_TwistBoostCurve CurveCubicSplineFloat {
+   m_ForwardBoostCurve CurveCubicSplineFloat {
     SplineType Custom
     EndCondition Flat
     Knots {
-     0 0.80391 1
+     0 0.65 1.15
     }
     ParamMin 0
-    ParamMax 1
+    ParamMax 3
     ValueMin 0
     ValueMax 1
     UnrestrictedFlags 0
     Values {
-     1 0.50001 0.2524
+     1 1 0.31
     }
     LeftTangents {
-     0 -1.98757 0
+     0 0 0
     }
     RightTangents {
-     0 -0.04794 0
-    }
-   }
-   m_fForwardPitch 90
-   m_SteeringTwistDampingCurve CurveCubicSplineFloat "{6B14758C78592457}" {
-    SplineType Custom
-    EndCondition OpenFlat
-    Knots {
-     0 1
-    }
-    ParamMin 0
-    ParamMax 1
-    ValueMin 0
-    ValueMax 1
-    UnrestrictedFlags 0
-    Values {
-     0 1
-    }
-    LeftTangents {
-     0 0
-    }
-    RightTangents {
-     5.96574 0
+     0 0 0
     }
    }
   }
@@ -117,8 +95,7 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
    }
   }
   RigidBody "{51DAA09FECF52BBF}" {
-   Mass 1752.8
-   CenterOfMass 0 0.16 -0.25
+   CenterOfMass 0 0.85 -0.74
    AngularDamping 0.05
   }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
@@ -158,15 +135,15 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
     Engine Engine Engine {
      MaxPower 111
      MaxTorque 222
-     RpmRedline 4663
-     RpmMax 4889
+     RpmRedline 4620
+     RpmMax 4810
     }
     Clutch Clutch Clutch {
-     MaxClutchTorque 250
+     MaxClutchTorque 2000
     }
     Gearbox Gearbox Gearbox {
      Forward {
-      3.06 2.21
+      3.4 2.21
      }
      Reverse 2.21
      Output "Diff_02"
@@ -186,7 +163,7 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
        Radius 0.295
       }
       Tyre Tyre "{4D8B26DFFD85E58F}" {
-       LateralFriction 1.125
+       LateralFriction 0.62
       }
      }
      Axle "{4D8B26DF8CF2F3D8}" {
@@ -202,6 +179,7 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
        Radius 0.334
       }
       Tyre Tyre "{4D8B26DFFD85E58F}" {
+       LateralFriction 0.65
        LongitudinalFriction 4.5
       }
      }
@@ -213,6 +191,7 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
       PEY1 -0.5
      }
     }
+    InertiaOverride 850 1700 720
     RoughnessSensitivity 0.1
    }
   }
