@@ -107,6 +107,11 @@ class NS_BeachBallComponent : ScriptComponent
 	protected float m_fHitStraightUpPitch;
 
 	protected RplComponent m_Rpl;
+	protected static ref TraceSphere s_Bumper = new TraceSphere();
+	protected IEntity m_HitVisual;
+	protected vector m_vHitOrigin;
+	protected vector m_vHitVelocity;
+	protected float m_fHitAge;
 	protected vector m_vBoundsCentre;
 	protected float m_fRadius;
 	// Farthest buoyancy point from the centre in any orientation.
@@ -216,6 +221,7 @@ class NS_BeachBallComponent : ScriptComponent
 
 	override void OnDelete(IEntity owner)
 	{
+		delete m_HitVisual;
 		s_aBalls.RemoveItem(this);
 		if (s_aBalls.IsEmpty() && s_bWakingSleepers)
 		{
@@ -247,6 +253,76 @@ class NS_BeachBallComponent : ScriptComponent
 		if (!s_bWakingSleepers)
 			GetGame().GetCallqueue().CallLater(WakeSleepers, SLEEP_CHECK_MS, true);
 		s_bWakingSleepers = true;
+	}
+
+	// Move only a local mesh while the server's collision travels back to the driver.
+	static void DrawVehicleHits(float timeSlice)
+	{
+		if (s_aBalls.IsEmpty() || !Replication.IsClient())
+			return;
+		IEntity driver = SCR_PlayerController.GetLocalControlledEntity();
+		Vehicle car;
+		vector velocity;
+		if (driver)
+			car = Vehicle.Cast(driver.GetParent());
+		if (car && car.GetPilot() == driver && car.GetPhysics())
+			velocity = car.GetPhysics().GetVelocity();
+		bool moving = velocity.LengthSq() >= 1;
+		vector position;
+		if (moving)
+		{
+			position = car.GetOrigin();
+			s_Bumper.Include = car;
+			s_Bumper.Flags = TraceFlags.ENTS;
+		}
+		foreach (NS_BeachBallComponent ball : s_aBalls)
+		{
+			if (ball.m_HitVisual || (moving && vector.DistanceSq(position, ball.GetOwner().GetOrigin()) < 100))
+				ball.DrawHit(ball.GetOwner(), velocity, timeSlice);
+		}
+	}
+
+	protected void DrawHit(IEntity owner, vector velocity, float timeSlice)
+	{
+		if (m_HitVisual)
+		{
+			m_fHitAge += timeSlice;
+			if (m_fHitAge >= 0.3)
+			{
+				owner.SetFlags(EntityFlags.VISIBLE, false);
+				delete m_HitVisual;
+				return;
+			}
+			vector predicted = m_vHitOrigin + m_vHitVelocity * m_fHitAge;
+			float blend = Math.Clamp((m_fHitAge - 0.12) / 0.18, 0, 1);
+			m_HitVisual.SetOrigin(vector.Lerp(predicted, owner.GetOrigin(), blend));
+			return;
+		}
+
+		if (!(owner.GetFlags() & EntityFlags.VISIBLE))
+			return;
+
+		// Cover uneven physics steps. Starting inside the car is not another impact.
+		TraceSphere trace = s_Bumper;
+		trace.Radius = m_fRadius;
+		trace.End = owner.CoordToParent(m_vBoundsCentre);
+		trace.Start = trace.End + velocity * Math.Max(timeSlice, 0.05);
+		float fraction = owner.GetWorld().TraceMove(trace, null);
+		if (fraction <= 0 || fraction >= 1 || vector.Dot(velocity, trace.TraceNorm) <= 0)
+			return;
+
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		owner.GetWorldTransform(params.Transform);
+		m_HitVisual = GetGame().SpawnEntity(GenericEntity, owner.GetWorld(), params);
+		if (!m_HitVisual)
+			return;
+		m_HitVisual.SetObject(owner.GetVObject(), "");
+		m_HitVisual.SetFlags(EntityFlags.VISIBLE | EntityFlags.UPDATE_LINK);
+		owner.ClearFlags(EntityFlags.VISIBLE, false);
+		m_vHitOrigin = owner.GetOrigin();
+		m_vHitVelocity = velocity + trace.TraceNorm * velocity.Length() * 0.4 + "0 2 0";
+		m_fHitAge = 0;
 	}
 
 	// A sleeping ball runs no steps, so it would miss scripted character
