@@ -58,7 +58,6 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
   SCR_VehicleCameraDataComponent "{216DA82C75CDD94B}" {
    m_3rdPersonPitchFactor 1
    m_HorizontalSpringLag 0
-   m_fLBRMaxFollowYawSpeed 75
   }
   SCR_WheeledDamageManagerComponent "{141326E9FD94FE40}" {
    "Additional hit zones" {

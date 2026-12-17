@@ -15,11 +15,8 @@ class LBR_BoostComponent : ScriptComponent
 	[Attribute("0", UIWidgets.EditBox, "Strength of wheel push and pitch in reverse gear.\n[m/s2]", "0 50 0.1")]
 	protected float m_fReverseAcceleration;
 
-	[Attribute("1.5", UIWidgets.EditBox, "Multiplies peak engine torque and power. Boost raises clutch capacity as needed and restores it on release.", "1 30 0.05")]
+	[Attribute("1.5", UIWidgets.EditBox, "Multiplies peak engine torque and power.", "1 30 0.05")]
 	protected float m_fEngineTorqueMultiplier;
-
-	[Attribute("1", UIWidgets.EditBox, "Multiplies the engine redline and maximum RPM while engine boost is active.", "1 2 0.01")]
-	protected float m_fBoostRpmMultiplier;
 
 	[Attribute("", UIWidgets.Auto, "Simulation wheel names used for direction checks, push and slide damping. Empty checks direction at every wheel and disables push and slide damping.")]
 	protected ref array<string> m_aBoostWheels;
@@ -35,9 +32,6 @@ class LBR_BoostComponent : ScriptComponent
 
 	[Attribute("1", UIWidgets.EditBox, "Starting time on the boost curves when a new activation has less than full charge. Full charge always starts at zero. Skipped curve time costs no charge. Zero always plays the full curve.\n[s]", "0 3 0.05")]
 	protected float m_fPartialChargeStartTime;
-
-	[Attribute("0", UIWidgets.EditBox, "Allowed sustained engine RPM excess over drivetrain feedback during boost, as a fraction of feedback RPM. Backs off and recovers automatically; ignores wheel slip. Zero disables the guard.", "0 0.5 0.01")]
-	protected float m_fDrivetrainSlipLimit;
 
 	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Pitch torque over active boost time. Y scales Forward Pitch. An empty curve applies full strength immediately.", params: "type=Custom, ends=Flat, default=1, paramRange=0 3 fixed, valueRange=0 1 fixed")]
 	protected ref CurveFloat m_TwistBoostCurve;
@@ -72,27 +66,18 @@ class LBR_BoostComponent : ScriptComponent
 	protected EVehicleDrivingAssistanceMode m_eAssistance;
 	protected bool m_bRunning;
 	protected bool m_bEngineBoosted;
-	protected float m_fBaseClutchTorque;
-	protected float m_fBaseRedline;
-	protected float m_fBaseMaxRpm;
 	protected float m_fSupply;
 	protected float m_fBoostAge;
 	protected bool m_bWaitingForRecharge;
 	protected bool m_bHeldThroughRecharge;
 	protected bool m_bWasOwner;
 	protected float m_fSnapshotTime;
-	protected float m_fGuardMultiplier = 1;
-	protected float m_fGuardGap;
-	protected float m_fGuardSettle;
-	protected int m_iGuardGear = -1;
 	[RplProp()] protected float m_fServerSupply;
 	[RplProp()] protected float m_fServerBoostAge;
 	[RplProp()] protected bool m_bServerRunning;
 	[RplProp()] protected bool m_bServerWaitingForRecharge;
 	[RplProp()] protected WorldTimestamp m_SupplyTimestamp;
 	[RplProp(onRplName: "OnBoostStateReplicated")] protected int m_iBoostStateRevision;
-	[RplProp()] protected vector m_vServerGuard;
-	[RplProp()] protected int m_iServerGuardGear;
 	protected RplComponent m_RplComponent;
 	protected CarControllerComponent m_Controller;
 	protected SCR_VehicleDamageManagerComponent m_Damage;
@@ -139,10 +124,6 @@ class LBR_BoostComponent : ScriptComponent
 			PrintFormat("LBR Boost requires a car controller and wheeled simulation on %1.", owner, level: LogLevel.ERROR);
 			return;
 		}
-		BaseContainer source = simulation.GetComponentSource(owner);
-		if (source) source = source.GetObject("Simulation");
-		if (source) source = source.GetObject("Clutch");
-		if (source) source.Get("MaxClutchTorque", m_fBaseClutchTorque);
 		PublishBoostState();
 	}
 
@@ -170,7 +151,6 @@ class LBR_BoostComponent : ScriptComponent
 		m_bRunning = false;
 		m_bWaitingForRecharge = held && m_fSupply <= 0 && m_iBoostStateRevision > 0;
 		m_fBoostAge = 0;
-		m_fGuardGap = 0;
 		if (held)
 		{
 			m_Driver = driver;
@@ -256,7 +236,7 @@ class LBR_BoostComponent : ScriptComponent
 			m_fSupply = Math.Min(m_fSupply + timeSlice * m_fCapacity / m_fRechargeTime, m_fCapacity);
 		if (m_fSupply >= m_fCapacity)
 		{
-			m_bWaitingForRecharge = false;
+			SetWaitingForRecharge(false);
 			if (!m_bHeld)
 			{
 				PublishBoostState();
@@ -320,15 +300,11 @@ class LBR_BoostComponent : ScriptComponent
 		if (!CheckDriverOwnership() || m_iBoostStateRevision == 0) return false;
 		if (!m_bWasOwner)
 		{
-			m_bWasOwner = true;
 			m_bRunning = m_bHeld && m_bServerRunning;
 			OnBoostStateReplicated();
+			m_bWasOwner = true;
 			m_fBoostAge = m_fServerBoostAge;
 			if (m_bRunning) m_fBoostAge += m_fServerSupply - m_fSupply;
-			m_fGuardMultiplier = Math.Max(1, m_vServerGuard[0]);
-			m_fGuardGap = m_vServerGuard[1];
-			m_fGuardSettle = m_vServerGuard[2];
-			m_iGuardGear = m_iServerGuardGear;
 		}
 		return true;
 	}
@@ -336,11 +312,7 @@ class LBR_BoostComponent : ScriptComponent
 	protected void PublishBoostState()
 	{
 		if (Replication.IsClient()) return;
-		vector guard = Vector(m_fGuardMultiplier, m_fGuardGap, m_fGuardSettle);
-		bool guardChanged = m_vServerGuard != guard || m_iServerGuardGear != m_iGuardGear;
-		m_vServerGuard = guard;
-		m_iServerGuardGear = m_iGuardGear;
-		if (m_iBoostStateRevision > 0 && !guardChanged && m_fServerSupply == m_fSupply && m_fServerBoostAge == m_fBoostAge
+		if (m_iBoostStateRevision > 0 && m_fServerSupply == m_fSupply && m_fServerBoostAge == m_fBoostAge
 			&& m_bServerRunning == m_bRunning && m_bServerWaitingForRecharge == m_bWaitingForRecharge) return;
 		m_fServerSupply = m_fSupply;
 		m_fServerBoostAge = m_fBoostAge;
@@ -352,9 +324,20 @@ class LBR_BoostComponent : ScriptComponent
 		Replication.BumpMe();
 	}
 
+	// A component that sends its own charge timing keeps its charge while this client simulates the car.
+	protected bool SendsChargeTiming()
+	{
+		return false;
+	}
+
+	protected void SetWaitingForRecharge(bool waiting)
+	{
+		m_bWaitingForRecharge = waiting;
+	}
+
 	protected void OnBoostStateReplicated()
 	{
-		if (!Replication.IsClient() || m_iBoostStateRevision == 0) return;
+		if (!Replication.IsClient() || m_iBoostStateRevision == 0 || (m_bWasOwner && SendsChargeTiming())) return;
 		// Local charge can fill before the first running snapshot, which has already spent charge.
 		if (m_bHeldThroughRecharge && m_bServerRunning && m_fBoostAge == 0)
 			m_fBoostAge = m_fServerBoostAge;
@@ -371,16 +354,9 @@ class LBR_BoostComponent : ScriptComponent
 	override void EOnSimulate(IEntity owner, float timeSlice)
 	{
 		if (timeSlice <= 0) return;
-		// A shift can finish settling while the driver has released boost.
-		m_fGuardSettle = Math.Max(0, m_fGuardSettle - timeSlice);
 		if (!m_bHeld)
 		{
-			if (m_fGuardSettle == 0)
-			{
-				m_iGuardGear = -1;
-				PublishBoostState();
-				ClearEventMask(owner, EntityEvent.SIMULATE);
-			}
+			ClearEventMask(owner, EntityEvent.SIMULATE);
 			return;
 		}
 		if (!CanSimulateBoost()) return;
@@ -426,7 +402,6 @@ class LBR_BoostComponent : ScriptComponent
 		if (requested && pedal && !m_LocalPlayer && m_RplComponent && m_RplComponent.IsOwner()
 			&& !m_Controller.GetHandBrake() && simulation.GetThrottle() == 0)
 			simulation.SetThrottle(1);
-		StepGuard(simulation, timeSlice, requested);
 		vector pose[4];
 		body.GetWorldTransform(pose);
 		vector forward = pose[2];
@@ -441,7 +416,7 @@ class LBR_BoostComponent : ScriptComponent
 		}
 		bool canPush = bodyBoost || contact || (!m_bRequireWheelContact && m_aBoostWheels && !m_aBoostWheels.IsEmpty());
 		bool assisted = requested && canPush && acceleration > 0 && forward.LengthSq() > 0.01;
-		bool engine = simulation.GetThrottle() > 0 && simulation.GetClutch() > 0 && m_fGuardMultiplier > 1;
+		bool engine = simulation.GetThrottle() > 0 && simulation.GetClutch() > 0 && m_fEngineTorqueMultiplier > 1;
 		float activeTime = AdvanceBoost(timeSlice, requested && (assisted || engine));
 		if (activeTime <= 0)
 		{
@@ -449,7 +424,7 @@ class LBR_BoostComponent : ScriptComponent
 			return;
 		}
 		float envelope = GetBoostEnvelope(m_ForwardBoostCurve);
-		float multiplier = 1 + (m_fGuardMultiplier - 1) * envelope * (activeTime / timeSlice);
+		float multiplier = 1 + (m_fEngineTorqueMultiplier - 1) * envelope * (activeTime / timeSlice);
 		if (multiplier > 1 || m_bEngineBoosted)
 			SetEngineBoost(simulation, multiplier, efficiency);
 		if (assisted)
@@ -462,34 +437,10 @@ class LBR_BoostComponent : ScriptComponent
 	protected void SetEngineBoost(VehicleWheeledSimulation simulation, float multiplier, float efficiency)
 	{
 		float peakTorque = simulation.EngineGetPeakTorque();
-		bool boosted = multiplier > 1;
-		if (boosted != m_bEngineBoosted && m_fBoostRpmMultiplier > 1)
-		{
-			float rpmScale = 1;
-			if (boosted)
-			{
-				m_fBaseRedline = simulation.EngineGetRPMRedline();
-				m_fBaseMaxRpm = simulation.EngineGetRPMMax();
-				rpmScale = m_fBoostRpmMultiplier;
-			}
-			map<string, float> engine = new map<string, float>();
-			engine.Set("RpmRedline", m_fBaseRedline * rpmScale);
-			engine.Set("RpmMax", m_fBaseMaxRpm * rpmScale);
-			simulation.UpdateEngineConfiguration(engine);
-			m_aGearSpeeds = null;
-		}
-		if (boosted != m_bEngineBoosted && m_fBaseClutchTorque > 0 && m_fBaseClutchTorque < peakTorque * m_fEngineTorqueMultiplier)
-		{
-			float capacity = m_fBaseClutchTorque;
-			if (boosted) capacity = peakTorque * m_fEngineTorqueMultiplier;
-			map<string, float> clutch = new map<string, float>();
-			clutch.Set("MaxClutchTorque", capacity);
-			simulation.UpdateClutchConfiguration(clutch);
-		}
 		float scale = efficiency * multiplier;
 		simulation.EngineSetPeakTorqueState(peakTorque * scale);
 		simulation.EngineSetPeakPowerState(simulation.EngineGetPeakPower() * scale);
-		m_bEngineBoosted = boosted;
+		m_bEngineBoosted = multiplier > 1;
 	}
 
 	protected void RestoreEngine()
@@ -514,45 +465,11 @@ class LBR_BoostComponent : ScriptComponent
 			activeTime = Math.Min(timeSlice, m_fSupply);
 			m_fSupply = Math.Max(0, m_fSupply - activeTime);
 			m_fBoostAge += activeTime;
-			if (m_fSupply <= 0) m_bWaitingForRecharge = true;
+			if (m_fSupply <= 0) SetWaitingForRecharge(true);
 		}
 		else if (!m_bHeld || m_bWaitingForRecharge) m_fBoostAge = 0;
 		if (wasRunning != m_bRunning) PublishBoostState();
 		return activeTime;
-	}
-
-	protected void StepGuard(VehicleWheeledSimulation simulation, float timeSlice, bool boosting)
-	{
-		if (m_fDrivetrainSlipLimit <= 0)
-		{
-			m_fGuardMultiplier = m_fEngineTorqueMultiplier;
-			return;
-		}
-		int gear = simulation.GetGear();
-		if (gear != m_iGuardGear)
-		{
-			if (m_iGuardGear != -1) m_fGuardSettle = 0.25;
-			m_iGuardGear = gear;
-			m_fGuardGap = 0;
-		}
-		float feedbackRpm = Math.AbsFloat(simulation.EngineGetRPMFeedback());
-		// A disconnected clutch, a shift or missing feedback cannot identify bad coupling.
-		if (!boosting || gear == EVehicleGearboxGear.NEUTRAL || simulation.GetClutch() < 0.98 || simulation.GetThrottle() < 0.8 || feedbackRpm < Math.Max(1, simulation.EngineGetRPMIdle()))
-		{
-			m_fGuardGap = 0;
-			if (boosting) m_fGuardSettle = 0.25;
-			return;
-		}
-		if (m_fGuardSettle > 0) return;
-		float gap = Math.Max(0, simulation.EngineGetRPM() - feedbackRpm);
-		m_fGuardGap += (gap - m_fGuardGap) * timeSlice / (0.08 + timeSlice);
-		float allowance = Math.Max(100, feedbackRpm * m_fDrivetrainSlipLimit);
-		// Integrate both signs of the error so small excursions cannot ratchet boost down.
-		float error = (allowance - m_fGuardGap) / feedbackRpm;
-		float rate = 20 * error;
-		if (error < 0) rate = 40 * error;
-		else if (m_fGuardGap < allowance * 0.25) rate = 6 * (allowance - m_fGuardGap) / allowance;
-		m_fGuardMultiplier = Math.Clamp(m_fGuardMultiplier + rate * timeSlice, 1, m_fEngineTorqueMultiplier);
 	}
 
 	protected int GetDriveDirection(VehicleWheeledSimulation simulation)

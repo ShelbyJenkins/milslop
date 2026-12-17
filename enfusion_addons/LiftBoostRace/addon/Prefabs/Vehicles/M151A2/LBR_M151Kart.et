@@ -43,7 +43,6 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
    m_fRechargeTime 5.55
    m_fAcceleration 15
    m_fEngineTorqueMultiplier 6
-   m_fBoostRpmMultiplier 1.067
    m_aBoostWheels {
     "Wheel_L02" "Wheel_R02"
    }

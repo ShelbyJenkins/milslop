@@ -117,6 +117,11 @@ class LBR_BoostRegressionComponent : ScriptComponent
 	protected vector m_vStepped;
 	protected vector m_vStepAcceleration;
 	protected int m_iFrameSteps;
+	protected int m_iGear = -2;
+	protected int m_iFutureGear = -2;
+	protected bool m_bTurbo;
+	protected bool m_bSlipping;
+	protected float m_fPeakSlip;
 
 	override void OnPostInit(IEntity owner)
 	{
@@ -198,6 +203,7 @@ class LBR_BoostRegressionComponent : ScriptComponent
 		if (!m_bEngineStarted)
 		{
 			m_bEngineStarted = true;
+			m_Boost.LBR_WatchGears(this);
 			PrintFormat("LBR_BOOST_REGRESSION server event=seated attempts=%1", m_iSeatAttempts);
 			m_Controller.SetPersistentHandBrake(false);
 			m_Controller.ForceStartEngine();
@@ -449,6 +455,66 @@ class LBR_BoostRegressionComponent : ScriptComponent
 		m_bInStep = true;
 	}
 
+	// Both peers log each gear or turbo change at the start of a step, so their shifts can be matched by position.
+	void LogGear(IEntity car)
+	{
+		VehicleWheeledSimulation simulation = m_Controller.GetSimulation();
+		if (!simulation || !simulation.IsValid())
+			return;
+		int gear = simulation.GetGear();
+		int futureGear = m_Controller.GetFutureGear();
+		bool turbo = m_Controller.IsThrottleTurbo();
+		if (gear == m_iGear && futureGear == m_iFutureGear && turbo == m_bTurbo)
+			return;
+		m_iGear = gear;
+		m_iFutureGear = futureGear;
+		m_bTurbo = turbo;
+		string peer = "server";
+		if (Replication.IsClient())
+			peer = "client";
+		float x = car.GetOrigin()[0];
+		float mph = car.GetPhysics().GetVelocity().Length() / MPH;
+		float noseMph = simulation.GetVelocityLocal()[2] / MPH;
+		string drive = string.Format("clutch=%1 throttle=%2 rpm=%3 assistance=%4 turbo=%5", simulation.GetClutch().ToString(-1, 2), simulation.GetThrottle().ToString(-1, 2), simulation.EngineGetRPM().ToString(-1, 0), BaseVehicleControllerComponent.GetDrivingAssistanceMode(), turbo);
+		PrintFormat("LBR_BOOST_REGRESSION %1 gear=%2 future=%3 x=%4 mph=%5 nose_mph=%6 %7 %8", peer, gear, futureGear, x.ToString(-1, 2), mph.ToString(-1, 1), noseMph.ToString(-1, 1), drive, m_Boost.LBR_DescribeBoost());
+	}
+
+	// With the clutch engaged in a settled gear, engine RPM above the wheels' RPM through the gearbox is clutch slip.
+	void LogSlip(IEntity car)
+	{
+		VehicleWheeledSimulation simulation = m_Controller.GetSimulation();
+		if (!simulation || !simulation.IsValid())
+			return;
+		float rpm = simulation.EngineGetRPM();
+		float feedback = Math.AbsFloat(simulation.EngineGetRPMFeedback());
+		float slip;
+		if (simulation.GetClutch() >= 0.98 && simulation.GetGear() == m_Controller.GetFutureGear() && feedback > 0)
+			slip = (rpm - feedback) / feedback;
+		bool slipping = slip > 0.03;
+		if (slipping)
+			m_fPeakSlip = Math.Max(m_fPeakSlip, slip);
+		if (slipping == m_bSlipping)
+			return;
+		m_bSlipping = slipping;
+		string peer = "server";
+		if (Replication.IsClient())
+			peer = "client";
+		string state = "end";
+		if (slipping)
+			state = "start";
+		float x = car.GetOrigin()[0];
+		float peak = m_fPeakSlip * 100;
+		PrintFormat("LBR_BOOST_REGRESSION %1 clutch_slip=%2 x=%3 gear=%4 rpm=%5 wheel_rpm=%6 peak_percent=%7 %8", peer, state, x.ToString(-1, 2), simulation.GetGear(), rpm.ToString(-1, 0), feedback.ToString(-1, 0), peak.ToString(-1, 1), m_Boost.LBR_DescribeBoost());
+		if (!slipping)
+			m_fPeakSlip = 0;
+	}
+
+	void LogShiftInput(IEntity car, float shift)
+	{
+		float x = car.GetOrigin()[0];
+		PrintFormat("LBR_BOOST_REGRESSION client shift_input=%1 x=%2", shift, x.ToString(-1, 2));
+	}
+
 	// VehiclePostSimulationSystem corrects the car after the step and before the car's own post-step event.
 	static void ReadStep()
 	{
@@ -585,21 +651,43 @@ class LBR_BoostRegressionComponent : ScriptComponent
 modded class LBR_BoostComponent
 {
 	protected LBR_BoostRegressionComponent m_LBR_RegressionTest;
+	protected LBR_BoostRegressionComponent m_LBR_GearTest;
 
 	void LBR_WatchSteps(LBR_BoostRegressionComponent test)
 	{
 		m_LBR_RegressionTest = test;
-		SetEventMask(GetOwner(), EntityEvent.SIMULATE | EntityEvent.POSTFRAME);
+		LBR_WatchGears(test);
+		SetEventMask(GetOwner(), EntityEvent.POSTFRAME);
+	}
+
+	void LBR_WatchGears(LBR_BoostRegressionComponent test)
+	{
+		m_LBR_GearTest = test;
+		SetEventMask(GetOwner(), EntityEvent.SIMULATE);
 	}
 
 	override void EOnSimulate(IEntity owner, float timeSlice)
 	{
+		if (m_LBR_GearTest)
+		{
+			m_LBR_GearTest.LogGear(owner);
+			m_LBR_GearTest.LogSlip(owner);
+		}
 		if (m_LBR_RegressionTest)
 			m_LBR_RegressionTest.OnCarSimulate(owner);
 		super.EOnSimulate(owner, timeSlice);
 		// Released boost turns this event off; its release step does nothing more when repeated.
-		if (m_LBR_RegressionTest)
+		if (m_LBR_GearTest)
 			SetEventMask(owner, EntityEvent.SIMULATE);
+	}
+
+	override protected void ShiftGears(InputManager input, VehicleWheeledSimulation simulation, int gear, vector velocity)
+	{
+		float before = input.GetActionValue("CarShift");
+		super.ShiftGears(input, simulation, gear, velocity);
+		float shift = input.GetActionValue("CarShift");
+		if (m_LBR_GearTest && shift != 0 && shift != before)
+			m_LBR_GearTest.LogShiftInput(GetOwner(), shift);
 	}
 
 	override void EOnPostFrame(IEntity owner, float timeSlice)
@@ -620,7 +708,7 @@ modded class LBR_BoostComponent
 
 	string LBR_DescribeBoost()
 	{
-		return string.Format("held=%1 age=%2 supply=%3 waiting=%4 guard=%5 engine=%6", m_bHeld, m_fBoostAge.ToString(-1, 2), m_fSupply.ToString(-1, 2), m_bWaitingForRecharge, m_fGuardMultiplier.ToString(-1, 2), m_bEngineBoosted);
+		return string.Format("held=%1 age=%2 supply=%3 waiting=%4 engine=%5", m_bHeld, m_fBoostAge.ToString(-1, 2), m_fSupply.ToString(-1, 2), m_bWaitingForRecharge, m_bEngineBoosted);
 	}
 }
 

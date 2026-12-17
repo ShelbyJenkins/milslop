@@ -6,7 +6,6 @@ Vehicle : "{FED705374DCD4B81}Prefabs/Vehicles/S105/LBR_S105Sirocco.et" {
    m_fAcceleration 0
    m_fReverseAcceleration 0
    m_fEngineTorqueMultiplier 6
-   m_fBoostRpmMultiplier 1.1
    m_aBoostWheels {
     "Wheel_L02" "Wheel_R02"
    }
@@ -32,7 +31,6 @@ Vehicle : "{FED705374DCD4B81}Prefabs/Vehicles/S105/LBR_S105Sirocco.et" {
     }
    }
    m_fPartialChargeStartTime 1.5
-   m_fDrivetrainSlipLimit 0.03
    m_TwistBoostCurve CurveCubicSplineFloat {
     SplineType Custom
     EndCondition Flat

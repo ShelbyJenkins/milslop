@@ -37,9 +37,7 @@ For an amphibious car, use `LBR_AmphibiousBoostComponent`. In water its
 uses the same charge and forward boost curve.
 
 Boost takes its direction from the physics body. The same transform places
-wheel impulses when there is no ground contact. The slip limiter counts down
-clutch settling time in physics steps even after boost release. A 0.37 ms
-difference in that timer was enough to change torque between peers.
+wheel impulses when there is no ground contact.
 
 ## Jump
 
@@ -100,10 +98,10 @@ The Sirocco stayed within the vanilla range. The two vanilla approaches
 already differed before the first pedal input.
 
 `LBR_PaintComponent.SetPaintColors` takes the body and stripe colors in linear RGB.
-Edit suspension on each axle in `LBR_S105Sirocco.et`. The boost prefab adds
-a drivetrain slip limit. Its **Acceleration** and **Reverse Acceleration** are
-0 while the corrections on remote servers are investigated, which turns off
-rear-wheel push and nose-up pitch. Game Master lists a randomized prefab for
+Edit suspension on each axle in `LBR_S105Sirocco.et`. The boost prefab's
+**Acceleration** and **Reverse Acceleration** are 0 while the corrections on
+remote servers are investigated, which turns off rear-wheel push and nose-up
+pitch. Game Master lists a randomized prefab for
 each version.
 
 With synchronized boost starts, the physics pose and clutch timing fixes
@@ -111,7 +109,9 @@ improved velocity agreement from 4 of 153 steps to 169 of 169. In ordinary
 driving the server received boost inputs 2–4 moves early. The Sirocco
 boosts immediately for the driver. The server uses the driver's physics
 position to time each input against buffered movement, with a 100 ms
-deadline. Encoding timing in the brake input interfered with braking.
+deadline. When boost is held, the driver's client times when the charge runs
+out and when it restarts after recharging, and sends both the same way.
+Encoding timing in the brake input interfered with braking.
 
 At 60 Hz on a Windows client and Linux server, corrections in the first
 0.5 s fell from 2 / 2 to 0 / 0 / 1. Over 6.1 s from 36 mph the counts were
