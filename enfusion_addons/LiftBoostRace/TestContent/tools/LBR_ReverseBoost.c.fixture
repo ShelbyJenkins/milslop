@@ -1,0 +1,258 @@
+// Only injected for the remote reverse-boost run. The driving client holds S and boost through the normal
+// driver input with full driving assistance. Each time the car must back up 15 m and change between
+// forward and reverse gear at most once: from a stop in first gear, again after a release, and from 21 mph.
+modded class FuelConsumptionSystem
+{
+	protected static const float MPH = 0.44704;
+
+	protected Vehicle m_Car;
+	protected VehicleWheeledSimulation m_Simulation;
+	protected CarControllerComponent m_Controller;
+	protected LBR_BoostComponent m_Boost;
+	protected int m_iNextBoard;
+	protected int m_iSeated;
+	protected int m_iStage;
+	protected int m_iStageStart;
+	protected int m_iStill;
+	protected string m_sPhase;
+	protected int m_iStartGear;
+	protected vector m_vStart;
+	protected vector m_vForward;
+	protected float m_fFurthest;
+	protected float m_fBack;
+	protected int m_iDirection;
+	protected int m_iTargetDirection;
+	protected int m_iShifts;
+	protected int m_iTargetShifts;
+	protected int m_iFailures;
+	protected int m_iReversals;
+	protected bool m_bReversing;
+	protected bool m_bDone;
+
+	override static void InitInfo(WorldSystemInfo outInfo)
+	{
+		super.InitInfo(outInfo);
+		outInfo.AddPoint(WorldSystemPoint.FrameStartBegin);
+		outInfo.AddPoint(WorldSystemPoint.PostSimulatePhysics);
+	}
+
+	override protected void OnUpdatePoint(WorldUpdatePointArgs args)
+	{
+		switch (args.GetPoint())
+		{
+			case WorldSystemPoint.FrameStartBegin:
+				if (!m_bDone) Advance();
+				break;
+			case WorldSystemPoint.PostSimulatePhysics:
+				if (!m_bDone && !m_sPhase.IsEmpty()) CountShifts();
+				break;
+			default:
+				super.OnUpdatePoint(args);
+		}
+	}
+
+	protected void Advance()
+	{
+		if (!m_Car && !FindCar()) return;
+		if (!m_Car.GetPilotCompartmentSlot().GetOccupant())
+		{
+			Finish(false, "driver left");
+			return;
+		}
+		if (System.GetTickCount(m_iSeated) > 90000)
+		{
+			Finish(false, "timeout");
+			return;
+		}
+		if (Replication.IsServer())
+		{
+			WatchReversals();
+			return;
+		}
+		if (System.GetTickCount(m_iSeated) < 3000) return;
+		if (m_iStageStart == 0) SetStage(0);
+		Drive();
+	}
+
+	protected bool FindCar()
+	{
+		PlayerManager players = GetGame().GetPlayerManager();
+		array<int> ids = {};
+		players.GetPlayers(ids);
+		if (ids.Count() != 1) return false;
+		ChimeraCharacter driver = ChimeraCharacter.Cast(players.GetPlayerControlledEntity(ids[0]));
+		if (!driver) return false;
+		SCR_CompartmentAccessComponent access = SCR_CompartmentAccessComponent.Cast(driver.GetCompartmentAccessComponent());
+		BaseCompartmentSlot seat = access.GetCompartment();
+		if (!seat)
+		{
+			if (Replication.IsServer() && System.GetTickCount() >= m_iNextBoard)
+			{
+				access.MoveInVehicle(GetWorld().FindEntityByName("Offroad_Sirocco"), ECompartmentType.PILOT);
+				m_iNextBoard = System.GetTickCount() + 1000;
+			}
+			return false;
+		}
+		m_Car = Vehicle.Cast(seat.GetOwner());
+		m_Simulation = VehicleWheeledSimulation.Cast(m_Car.FindComponent(VehicleWheeledSimulation));
+		m_Controller = CarControllerComponent.Cast(m_Car.FindComponent(CarControllerComponent));
+		m_Boost = LBR_BoostComponent.Cast(m_Car.FindComponent(LBR_BoostComponent));
+		m_iSeated = System.GetTickCount();
+		if (Replication.IsServer())
+		{
+			m_Controller.SetPersistentHandBrake(false);
+			m_Controller.ForceStartEngine();
+		}
+		return true;
+	}
+
+	// Stages: 0 roll forward into first gear, 1 stop with a full boost bar, 2 "rest", 3 release, 4 "again",
+	// 5 stop with a full boost bar, 6 boost forward to 21 mph, 7 "rolling".
+	protected void Drive()
+	{
+		float speed = ForwardSpeed();
+		int inStage = System.GetTickCount(m_iStageStart);
+		if (!m_sPhase.IsEmpty()) Track();
+		if (m_iStage == 0)
+		{
+			if (m_Simulation.GetGear() >= EVehicleGearboxGear.FORWARD && speed > 1) SetStage(1);
+			else if (inStage > 5000) Finish(false, "never rolled forward in gear");
+		}
+		else if (m_iStage == 1 || m_iStage == 5)
+		{
+			if (Math.AbsFloat(speed) > 0.05 || m_Boost.GetSupplyFraction() < 0.99) m_iStill = System.GetTickCount();
+			if (System.GetTickCount(m_iStill) > 750)
+			{
+				if (m_iStage == 1) StartPhase("rest");
+				SetStage(m_iStage + 1);
+			}
+			else if (inStage > 20000) Finish(false, "never stopped with a full boost bar");
+		}
+		else if (m_iStage == 2 || m_iStage == 4)
+		{
+			if (inStage > 3000)
+			{
+				Judge();
+				SetStage(m_iStage + 1);
+			}
+		}
+		else if (m_iStage == 3)
+		{
+			if (inStage > 1000)
+			{
+				StartPhase("again");
+				SetStage(4);
+			}
+		}
+		else if (m_iStage == 6)
+		{
+			if (speed >= 21 * MPH)
+			{
+				StartPhase("rolling");
+				SetStage(7);
+			}
+			else if (inStage > 8000) Finish(false, "never reached 21 mph");
+		}
+		else if (inStage > 5000)
+		{
+			Judge();
+			Finish(m_iFailures == 0, string.Format("failures=%1", m_iFailures));
+		}
+		if (m_bDone) return;
+
+		// Press only the held keys, as a keyboard does; an action set here lasts until the next input update.
+		InputManager input = GetGame().GetInputManager();
+		input.ActivateContext("CarContext");
+		if (m_iStage == 0 || m_iStage == 6) input.SetActionValue("CarThrust", 1);
+		if (m_iStage == 2 || m_iStage == 4 || m_iStage == 7) input.SetActionValue("CarBrake", 1);
+		if (m_iStage == 1 || m_iStage == 5) input.SetActionValue("CarHandBrake", 1);
+		if (m_iStage == 2 || m_iStage == 4 || m_iStage >= 6) input.SetActionValue("LBR_Boost", 1);
+	}
+
+	protected void SetStage(int stage)
+	{
+		m_iStage = stage;
+		m_iStageStart = System.GetTickCount();
+		m_iStill = m_iStageStart;
+	}
+
+	protected void StartPhase(string phase)
+	{
+		m_sPhase = phase;
+		m_iStartGear = m_Simulation.GetGear();
+		m_vStart = m_Car.GetOrigin();
+		m_vForward = m_Car.GetTransformAxis(2);
+		m_fFurthest = 0;
+		m_fBack = 0;
+		m_iDirection = GearDirection(m_iStartGear);
+		m_iTargetDirection = GearDirection(m_Controller.GetFutureGear());
+		m_iShifts = 0;
+		m_iTargetShifts = 0;
+	}
+
+	protected void Track()
+	{
+		float along = vector.Dot(m_Car.GetOrigin() - m_vStart, m_vForward);
+		m_fFurthest = Math.Max(m_fFurthest, along);
+		m_fBack = Math.Max(m_fBack, m_fFurthest - along);
+	}
+
+	// Each change between forward and reverse plays the gear-change sound; neutral in between does not count.
+	protected void CountShifts()
+	{
+		int direction = GearDirection(m_Simulation.GetGear());
+		if (direction != 0 && m_iDirection != 0 && direction != m_iDirection) m_iShifts++;
+		if (direction != 0) m_iDirection = direction;
+		int target = GearDirection(m_Controller.GetFutureGear());
+		if (target != 0 && m_iTargetDirection != 0 && target != m_iTargetDirection) m_iTargetShifts++;
+		if (target != 0) m_iTargetDirection = target;
+	}
+
+	protected static int GearDirection(int gear)
+	{
+		if (gear == EVehicleGearboxGear.REVERSE) return -1;
+		if (gear >= EVehicleGearboxGear.FORWARD) return 1;
+		return 0;
+	}
+
+	protected void Judge()
+	{
+		bool owner = RplComponent.Cast(m_Car.FindComponent(RplComponent)).IsOwner();
+		EVehicleDrivingAssistanceMode assistance = LBR_BoostComponent.GetConfiguredDrivingAssistance();
+		bool ok = owner && assistance == EVehicleDrivingAssistanceMode.FULL && m_fBack >= 15 && m_iShifts <= 1;
+		if (!ok) m_iFailures++;
+		string head = string.Format("LBR_REVERSE client=1 phase=%1 ok=%2 back_m=%3 shifts=%4 target_shifts=%5",
+			m_sPhase, ok, m_fBack.ToString(-1, 1), m_iShifts, m_iTargetShifts);
+		string tail = string.Format(" start_gear=%1 gear=%2 mph=%3 owner=%4 assistance=%5", m_iStartGear, m_Simulation.GetGear(),
+			(ForwardSpeed() / MPH).ToString(-1, 1), owner, typename.EnumToString(EVehicleDrivingAssistanceMode, assistance));
+		Print(head + tail);
+		m_sPhase = "";
+	}
+
+	// "rest" runs straight into "again", so the server sees the car reverse twice.
+	protected void WatchReversals()
+	{
+		float speed = ForwardSpeed();
+		if (!m_bReversing && speed < -5 * MPH)
+		{
+			m_bReversing = true;
+			m_iReversals++;
+		}
+		else if (m_bReversing && speed > -1 * MPH)
+			m_bReversing = false;
+		if (m_iReversals >= 2) Finish(true, "");
+	}
+
+	protected float ForwardSpeed()
+	{
+		return vector.Dot(m_Car.GetPhysics().GetVelocity(), m_Car.GetTransformAxis(2));
+	}
+
+	protected void Finish(bool passed, string detail)
+	{
+		m_bDone = true;
+		string result = "FAIL";
+		if (passed) result = "PASS";
+		PrintFormat("LBR_REVERSE result=%1 client=%2 reversals=%3 %4", result, Replication.IsClient(), m_iReversals, detail);
+	}
+}

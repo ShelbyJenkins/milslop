@@ -68,6 +68,7 @@ class LBR_BoostComponent : ScriptComponent
 	protected SCR_PlayerController m_LocalPlayer;
 	protected bool m_bHeld;
 	protected int m_iDriveDirection;
+	protected int m_iPressShifts;
 	protected EVehicleDrivingAssistanceMode m_eAssistance;
 	protected bool m_bRunning;
 	protected bool m_bEngineBoosted;
@@ -155,7 +156,10 @@ class LBR_BoostComponent : ScriptComponent
 	{
 		if (!m_Controller || (!held && driver != m_Driver))
 			return;
-		m_iDriveDirection = Math.ClampInt(driveDirection, -1, 1);
+		int direction = Math.ClampInt(driveDirection, -1, 1);
+		if (held != m_bHeld || direction != m_iDriveDirection)
+			m_iPressShifts = 0;
+		m_iDriveDirection = direction;
 		m_eAssistance = assistance;
 		if (held == m_bHeld && (!held || driver == m_Driver))
 			return;
@@ -391,15 +395,22 @@ class LBR_BoostComponent : ScriptComponent
 
 	protected void SimulateDriveBoost(VehicleWheeledSimulation simulation, Physics body, float timeSlice, float efficiency, bool requested)
 	{
-		// The server can receive the pedal before the replicated gear, or still own the car.
+		// Each press shifts once, on the machine that simulates the car. A gearbox that
+		// shifts back keeps its choice, so a correction cannot start a shift loop.
 		bool pedal = requested && HasBoostDirectionInput();
-		if (pedal)
+		if (pedal && m_iPressShifts < 2 && (!m_RplComponent || m_RplComponent.IsOwner()))
 		{
 			int gear = simulation.GetGear();
-			if (m_iDriveDirection < 0 && gear >= EVehicleGearboxGear.FORWARD)
-				simulation.SetGear(EVehicleGearboxGear.REVERSE);
-			else if (m_iDriveDirection > 0 && gear == EVehicleGearboxGear.REVERSE)
-				simulation.SetGear(EVehicleGearboxGear.FORWARD);
+			if ((m_iDriveDirection < 0 && gear >= EVehicleGearboxGear.FORWARD) || (m_iDriveDirection > 0 && gear == EVehicleGearboxGear.REVERSE))
+			{
+				if (m_iPressShifts > 0)
+					PrintFormat("LBR Boost on %1: the gearbox undid the boost shift; it keeps gear %2 until the next press.", GetOwner(), gear, level: LogLevel.WARNING);
+				else if (m_iDriveDirection < 0)
+					simulation.SetGear(EVehicleGearboxGear.REVERSE);
+				else
+					simulation.SetGear(EVehicleGearboxGear.FORWARD);
+				m_iPressShifts++;
+			}
 		}
 		bool contact;
 		requested = requested && HasBoostDrive(simulation, contact, pedal);

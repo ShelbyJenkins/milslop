@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
-# Clyde side of Run-MS_BurnIn.ps1. The PC copies this file to
-# ~/reforger/burnin/bin before every run and calls one verb per SSH command.
+# Server-host side of Run-MS_BurnIn.ps1 and of Invoke-MooringRegression.ps1 -ServerHost. The PC copies
+# this file to the host before every run and calls one verb per SSH command.
 set -euo pipefail
 
 BURNIN="$HOME/reforger/burnin"
 SERVER="$HOME/reforger/server"
+# A private playtest host keeps its only install for the runtime container.
+PRIVATE_SERVER="$HOME/.cache/milslop/server"
+if [[ ! -x "$SERVER/ArmaReforgerServerDiag" && -x "$PRIVATE_SERVER/ArmaReforgerServerDiag" ]]; then SERVER=$PRIVATE_SERVER; fi
 CACHE="$BURNIN/addons"
 SHARE="$BURNIN/share"
 SHARE_PORT=2080
@@ -107,25 +110,45 @@ cmd_prune() {
 }
 
 cmd_start() {
-  local run max line args=()
+  local run max line root server=$SERVER args=()
   run=$(run_dir "${1:-}")
+  root=$run
   max=${2:-}
   [[ "$max" =~ ^[0-9]+$ ]] || fail "invalid time limit: $max"
   [[ -f "$run/server-args.txt" ]] || fail "missing $run/server-args.txt"
+  if [[ "$SERVER" == "$PRIVATE_SERVER" ]]; then
+    root=/opt/reforger/run
+    server=/opt/reforger/server
+  fi
   while IFS= read -r line || [[ -n "$line" ]]; do
     line=${line%$'\r'}
     line=${line//@CACHE@/$CACHE}
-    line=${line//@RUN@/$run}
-    line=${line//@SERVER@/$SERVER}
+    line=${line//@RUN@/$root}
+    line=${line//@SERVER@/$server}
     args+=("$line")
   done < "$run/server-args.txt"
   exec 9>"$LOCK"
   flock -n 9 || fail "another burn-in server is running on $(hostname)"
-  rm -f "$run/server.pid" "$run/exit-code"
-  cd "$SERVER"
-  # The server inherits the lock. timeout caps a run whose PC side never returns.
-  setsid bash -c 'timeout --kill-after=60 "$2" "${@:3}" & echo $! > "$1/server.pid"; wait $!; echo $? > "$1/exit-code"' \
-    _ "$run" "$max" ./ArmaReforgerServerDiag "${args[@]}" > "$run/server-stdout.log" 2>&1 < /dev/null &
+  rm -f "$run/server.pid" "$run/exit-code" "$run/container.id"
+  # The server inherits the locks. timeout caps a run whose PC side never returns.
+  if [[ "$SERVER" == "$PRIVATE_SERVER" ]]; then
+    [[ "${args[*]}" != *"$CACHE"* ]] || fail "the runtime container does not mount the add-on cache"
+    exec 8>/run/lock/milslop-private.lock
+    flock -n 8 || fail "the private server install is in use on $(hostname)"
+    # The container runs as uid 1000, and Windows SCP creates root-only directories.
+    mkdir -p "$run/server"
+    chgrp -R 1000 "$run"
+    chmod -R g+rX "$run"
+    chown 1000 "$run/server"
+    setsid bash -c 'docker run --rm --init --pull never --cidfile "$1/container.id" --network host --user 1000:1000 \
+        --workdir /opt/reforger/server -v "$3:/opt/reforger/server:ro" -v "$1:/opt/reforger/run" milslop-private-runtime \
+        timeout --kill-after=60 "$2" ./ArmaReforgerServerDiag "${@:4}" & echo $! > "$1/server.pid"; wait $!; echo $? > "$1/exit-code"' \
+      _ "$run" "$max" "$SERVER" "${args[@]}" > "$run/server-stdout.log" 2>&1 < /dev/null &
+  else
+    cd "$SERVER"
+    setsid bash -c 'timeout --kill-after=60 "$2" "${@:3}" & echo $! > "$1/server.pid"; wait $!; echo $? > "$1/exit-code"' \
+      _ "$run" "$max" ./ArmaReforgerServerDiag "${args[@]}" > "$run/server-stdout.log" 2>&1 < /dev/null &
+  fi
   for _ in $(seq 50); do
     if [[ -s "$run/server.pid" ]]; then cat "$run/server.pid"; return 0; fi
     sleep 0.1
@@ -227,6 +250,20 @@ cmd_status() {
     END { for (key in count) print "count." key "=" count[key] }'
 }
 
+# Prints the run's console.log lines after the first $2, then their total.
+cmd_log() {
+  local run from log total=0
+  run=$(run_dir "${1:-}")
+  from=${2:-0}
+  [[ "$from" =~ ^[0-9]+$ ]] || fail "invalid line offset: $from"
+  log=$(find "$run/server" -name console.log -print -quit 2>/dev/null || true)
+  if [[ -n "$log" ]]; then
+    total=$(wc -l < "$log")
+    if (( total > from )); then sed -n "$((from + 1)),${total}p;${total}q" "$log"; fi
+  fi
+  echo "lines=$total"
+}
+
 cmd_stop() {
   local run pid command log
   run=$(run_dir "${1:-}")
@@ -243,6 +280,10 @@ cmd_stop() {
   [[ "$command" == *"$run/"* ]] || fail "process $pid is not this run's server"
   log=$(find "$run/server" -name console.log -print -quit 2>/dev/null || true)
   if [[ -n "$log" ]]; then wc -l < "$log" > "$run/stop-log-line"; fi
+  if [[ -s "$run/container.id" ]]; then
+    docker stop -t 75 "$(cat "$run/container.id")" > /dev/null
+    return 0
+  fi
   kill -TERM "$pid"
   for _ in $(seq 75); do
     kill -0 "$pid" 2>/dev/null || return 0
@@ -272,7 +313,8 @@ case "$verb" in
   start) cmd_start "$@" ;;
   share) cmd_share "$@" ;;
   status) cmd_status "$@" ;;
+  log) cmd_log "$@" ;;
   stop) cmd_stop "$@" ;;
   clean) cmd_clean "$@" ;;
-  *) fail "usage: burnin-server.sh check|update|fingerprints|receive|commit|prune|start|share|status|stop|clean" ;;
+  *) fail "usage: burnin-server.sh check|update|fingerprints|receive|commit|prune|start|share|status|log|stop|clean" ;;
 esac

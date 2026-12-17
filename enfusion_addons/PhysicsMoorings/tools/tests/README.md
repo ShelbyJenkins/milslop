@@ -7,6 +7,9 @@ Staging strips the `.fixture` suffix from Enforce scripts and fixtures. The
 suffix keeps test scripts out of the PAK and fixture GUIDs out of the loose
 project's resource database.
 Keep profiles, logs and captures outside the checkout.
+With `-ServerHost`, the dedicated server runs on that SSH host through the
+burn-in's `burnin-server.sh`, from its own run directory, and the clients stay
+on this PC. A host prepared for private playtests runs it in the runtime container.
 
 ## PM-IT01: light-body restraint and point deletion
 
