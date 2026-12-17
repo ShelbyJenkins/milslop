@@ -6,6 +6,7 @@
 use dioxus::logger::tracing::warn;
 use dioxus::prelude::*;
 
+use crate::layout::PageHead;
 use crate::servers::ServerBrowser;
 
 const STORM_PAINTING: Asset = asset!("/assets/art/storm.jpg", AssetOptions::image().with_jpg());
@@ -40,7 +41,10 @@ pub fn Home(section: String) -> Element {
     }));
 
     rsx! {
-        document::Title { "Mil Slop | Arma Reforger servers" }
+        PageHead {
+            title: "Mil Slop | Arma Reforger servers",
+            description: "Arma Reforger servers running Mil Slop: landing ships, boats that flood, smoke in any color. Find a server and join via Steam.",
+        }
         section {
             aria_labelledby: "hero-title",
             class: "flex flex-col items-center gap-5 px-6 pt-[clamp(56px,7vw,112px)] pb-[clamp(36px,4vw,56px)] text-center",

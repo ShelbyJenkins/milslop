@@ -1,14 +1,15 @@
 //! Mil Slop Website - Entry
 //! ===========================
 //!
-//! The Mil Slop website: a client-side Dioxus app published to GitHub Pages.
+//! The Mil Slop website: a Dioxus app pre-rendered to static pages for GitHub
+//! Pages. The server build runs only while `dx build --ssg` renders them.
 //!
 //! Styling is Tailwind v4. `dx` compiles `tailwind.css` at the crate root into
 //! `assets/tailwind.css` on every build, and the theme tokens live there.
 //!
-//! `index.html` is the page shell. The stylesheet, fonts and meta tags are in
-//! it rather than added by the app, so the page is styled from its first paint
-//! and link previews can read it.
+//! `index.html` is the page shell. The stylesheet, fonts and site-wide meta
+//! tags are in it rather than added by the app, so the page is styled from its
+//! first paint. Each page adds its own title and description with `PageHead`.
 
 mod arenas;
 mod home;
@@ -55,10 +56,11 @@ enum Route {
     #[layout(SiteLayout)]
         #[route("/#:section")]
         Home { section: String },
-        #[route("/systems")]
+        // Pages serves each page from its folder, at the address with the slash.
+        #[route("/systems/")]
         Systems {},
         #[redirect("/about", || Route::Arenas {})]
-        #[route("/arenas")]
+        #[route("/arenas/")]
         Arenas {},
         #[route("/:..segments")]
         NotFound { segments: Vec<String> },
@@ -80,7 +82,24 @@ impl Route {
 }
 
 fn main() {
-    dioxus::launch(App);
+    dioxus::LaunchBuilder::new()
+        .with_cfg(server_only! {
+            ServeConfig::builder().incremental(
+                dioxus::server::IncrementalRendererConfig::new()
+                    .static_dir(std::env::current_exe().unwrap().parent().unwrap().join("public"))
+                    .clear_cache(false),
+            )
+        })
+        .launch(App);
+}
+
+/// The pages `dx build --ssg` renders to HTML.
+#[server(endpoint = "static_routes")]
+async fn static_routes() -> ServerFnResult<Vec<String>> {
+    Ok(Route::static_routes()
+        .iter()
+        .map(ToString::to_string)
+        .collect())
 }
 
 #[component]

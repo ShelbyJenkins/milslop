@@ -1,6 +1,6 @@
 # Mil Slop website
 
-The public site for the Mil Slop servers. It is a client-side Dioxus app styled with Tailwind and published to GitHub Pages.
+The public site for the Mil Slop servers. It is a Dioxus app styled with Tailwind, pre-rendered to static pages and published to GitHub Pages.
 
 ## Develop
 
@@ -8,13 +8,13 @@ Needs the `wasm32-unknown-unknown` target and `dx`, the Dioxus CLI.
 
 ```sh
 rustup target add wasm32-unknown-unknown
-cargo binstall dioxus-cli@0.7.10
+cargo binstall dioxus-cli@0.7.12
 dx serve
 ```
 
 `dx` compiles `tailwind.css` into `assets/tailwind.css` on every build and downloads the Tailwind CLI the first time. The generated file is committed so `cargo check` works without `dx`.
 
-`index.html` is the page shell, holding the fonts, meta tags and link-preview text. `dx` substitutes its placeholders (`{app_title}`, `{base_path}` and the like) and the first closing head tag as plain text, so keep them out of comments there.
+`index.html` is the page shell, holding the fonts and site-wide meta tags. Each page sets its own title and link-preview text with `PageHead`. `dx` substitutes its placeholders (`{app_title}`, `{base_path}` and the like) and the first closing head tag as plain text, so keep them out of comments there.
 
 ## Servers
 
@@ -44,7 +44,7 @@ Run from the revision that passed the Website check. The script rebuilds the sit
 
 `dx` copies everything in `public/` to the site root. `public/CNAME` holds the custom domain, and the site is built for the root of that domain. Pages drops the domain from its settings when a publish leaves the file out, so the script refuses to run without it.
 
-Pages has no fallback for client-side routes, so the script copies `index.html` to `404.html`. A direct visit to `/systems` gets the app with a 404 status, and the app routes from there.
+`dx build --ssg` renders every static route in `Route` to `<route>/index.html`, so `/systems` answers with its own page. Pages serves `404.html` for any other address, and the script makes it a copy of the rendered home page, which routes to Not Found once loaded.
 
 ## Links
 

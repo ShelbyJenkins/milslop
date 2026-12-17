@@ -17,6 +17,7 @@ use std::num::{NonZeroU8, NonZeroU16};
 
 use dioxus::prelude::*;
 
+use crate::layout::PageHead;
 use crate::servers::Browser;
 
 /// The selected screen is at most 1200 CSS pixels wide.
@@ -402,7 +403,10 @@ pub fn Arenas() -> Element {
     let world = &WORLD[world_index()];
 
     rsx! {
-        document::Title { "Arenas | Mil Slop" }
+        PageHead {
+            title: "Arenas | Mil Slop",
+            description: "Every arena on the Mil Slop Arma Reforger servers, from deathmatch and king of the hill to survivor and races, each with its loading screen.",
+        }
         section {
             aria_labelledby: "arenas-title",
             class: "mx-auto flex max-w-[1248px] flex-col gap-4 px-6 pt-[clamp(48px,5vw,72px)] pb-10",

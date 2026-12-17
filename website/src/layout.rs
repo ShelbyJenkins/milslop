@@ -40,7 +40,6 @@ fn SiteHeader() -> Element {
                 Link {
                     to: Route::home(),
                     class: "inline-flex min-h-11 items-center text-[19px] font-bold uppercase tracking-[.24em] text-ink no-underline",
-                    aria_current: is_home.then_some("page"),
                     "Mil Slop"
                 }
                 nav {
@@ -81,6 +80,7 @@ fn SiteHeader() -> Element {
 }
 
 /// A header link. The current page gets full-strength text and an amber rule.
+/// `Link` marks it as the current page for screen readers.
 #[component]
 fn NavLink(to: Route, label: &'static str, is_current: bool) -> Element {
     let tone = if is_current {
@@ -93,7 +93,6 @@ fn NavLink(to: Route, label: &'static str, is_current: bool) -> Element {
         Link {
             to,
             class: "relative inline-flex min-h-11 items-center px-3 text-sm font-semibold uppercase tracking-[.16em] no-underline after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 {tone}",
-            aria_current: is_current.then_some("page"),
             "{label}"
         }
     }
@@ -154,6 +153,17 @@ fn SiteFooter() -> Element {
                 }
             }
         }
+    }
+}
+
+/// A page's title and the text search results and link previews show for it.
+#[component]
+pub fn PageHead(title: &'static str, description: &'static str) -> Element {
+    rsx! {
+        document::Title { "{title}" }
+        document::Meta { name: "description", content: description }
+        document::Meta { property: "og:title", content: title }
+        document::Meta { property: "og:description", content: description }
     }
 }
 

@@ -9,6 +9,8 @@
 
 use dioxus::prelude::*;
 
+use crate::layout::PageHead;
+
 /// Cards are at most about 600 CSS pixels wide, so 960 covers 1.5x screens.
 const CARD_ART: AssetOptions = AssetOptions::image()
     .with_size(ImageSize::Manual {
@@ -177,7 +179,10 @@ const CARD_GRID: &str =
 #[component]
 pub fn Systems() -> Element {
     rsx! {
-        document::Title { "Systems | Mil Slop" }
+        PageHead {
+            title: "Systems | Mil Slop",
+            description: "The add-ons the Mil Slop Arma Reforger servers run: the ones you'll meet in play and the building blocks underneath.",
+        }
         div { class: "mx-auto flex max-w-[1248px] flex-col gap-[clamp(56px,6vw,88px)] px-6 pt-[clamp(48px,5vw,72px)] pb-[clamp(80px,9vw,128px)]",
             header { class: "flex flex-col gap-4",
                 p { class: "eyebrow", "Add-ons" }

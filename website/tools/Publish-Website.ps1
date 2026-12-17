@@ -7,8 +7,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $websitePath = Split-Path -Parent $PSScriptRoot
-$bundlePath = Join-Path $websitePath 'dist'
-$sitePath = Join-Path $bundlePath 'public'
+$sitePath = Join-Path $websitePath 'target\dx\milslop-website\release\web\public'
 
 function Invoke-Native([scriptblock]$Command) {
     # Windows PowerShell turns redirected native stderr, such as the remote
@@ -84,21 +83,21 @@ $sourceCommit = Invoke-Native { git -C $websitePath rev-parse --short HEAD }
 $authorName = Invoke-Native { git -C $websitePath config user.name }
 $authorEmail = Invoke-Native { git -C $websitePath config user.email }
 
-# dx stages release bundles under target\dx and keeps every earlier build's
-# hashed files there, so empty the staging area and the bundle first.
+# dx keeps every earlier build's hashed files in its release output, so empty it first.
 $stagingPattern = Join-Path $websitePath 'target\dx\*\release\web'
 if (Test-Path $stagingPattern) { Remove-Item $stagingPattern -Recurse -Force }
-if (Test-Path -LiteralPath $bundlePath) { Remove-Item -LiteralPath $bundlePath -Recurse -Force }
 Push-Location $websitePath
 try {
-    Invoke-Native { dx bundle --web --release --out-dir dist }
+    # dx bundle skips pre-rendering in 0.7. A parallel build lets the client
+    # overwrite the rendered index.html.
+    Invoke-Native { dx build --web --release --ssg --force-sequential }
 } finally { Pop-Location }
 
 # dx minifies JSON. Keep the same bytes as a roster-only publish.
 Copy-Item -LiteralPath $roster -Destination (Join-Path $sitePath 'hosts.json')
 
-# Pages has no fallback for client-side routes. Serving the app as the 404 page
-# lets addresses like /systems load and route in the browser.
+# Pages serves 404.html for unknown addresses. The app needs a rendered page to
+# hydrate from, and routes to Not Found or a redirect once loaded.
 Copy-Item -LiteralPath (Join-Path $sitePath 'index.html') -Destination (Join-Path $sitePath '404.html')
 
 # Without .nojekyll, Pages runs Jekyll over the branch. dx skips dotfiles in
