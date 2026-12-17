@@ -26,6 +26,19 @@ overlapping fields share one loop, and leaving the field stops it.
 RainbowVeil uses the shared `RV_` geometry, subject roster and lift helpers
 through its dependency. See [placement and tuning](docs/authoring.md).
 
+A native car or helicopter correction replays the driver's moves without a
+wall field's push, so it misses again and repeats about once a second. A field
+calls `Vehicle.LLG_FieldNear()` for each vehicle within its reach before it
+pushes. While a client drives such a vehicle, the server widens its native
+correction limits and the driver reports its state after every physics step.
+The server replays one of the driver's moves per step and gives its copy the
+state reported for that move; a change of steering, throttle or brake shows
+which move it is. It ignores a report more than 10 m from its own copy and
+restores the limits 1 s after the vehicle leaves the field's reach, or after
+0.5 s without a usable report. Script cannot read the engine's move, so
+over a long stretch of unchanged inputs the count can drift a few moves and
+one correction follows when the limits return.
+
 The sphere prefabs in `Prefabs/GravityAreas` provide a gravity-only field with a
 uniform preset and a spatially modulated variant, with selected editor previews
 and runtime debug drawing off.

@@ -466,6 +466,11 @@ class RV_WallContact : RV_WallWake
 			bool shove = impact;
 			if (!character)
 				shove = touching && !state.StillClosing && vector.Dot(physics.GetVelocity(), m_Sample.Inward) < speed;
+			// The server's copy of a client's car trails the driver's: contact reach starts
+			// holding its corrections before the field pushes either copy.
+			Vehicle vehicle = Vehicle.Cast(subject);
+			if (vehicle)
+				vehicle.LLG_FieldNear();
 			ApplyLift(subject, character, physics, gap, speed, step, shove, bones);
 			// At wide authored angles the shove itself can point back into the wall.
 			if (!character)
