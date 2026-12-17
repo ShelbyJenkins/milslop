@@ -2,7 +2,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
  components {
   MS_ArenaAutoContentComponent "{6ADED1227D3EED49}" {
    m_bEnabled 1
-   m_rSnapshot "{693A0861447C8DA9}Prefabs/Generated/MilSlopEveron/Arenas/TheFastAndTheTyrannous/TheFastAndTheTyrannous_Content.C88880DCFA1138DC.et"
+   m_rSnapshot "{2EAFFD66863B6ED6}Prefabs/Generated/MilSlopEveron/Arenas/TheFastAndTheTyrannous/TheFastAndTheTyrannous_Content.28C19387A02A0B87.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/TheFastAndTheTyrannous"
   }
   RV_PathZoneConfigurationComponent "{2E3775B379A1D206}" {
@@ -888,7 +888,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
     }
     $grp GenericEntity : "{808FF3CEDB9BA970}Prefabs/Props/Tires/MS_Tire_BTR70_Barricade_Race_Arrows.et" {
      Tyrannous_Tires_041_1 {
-      coords -314.394 -16.19 -778.82
+      coords -314.405 -15.954 -778.812
       angles 1.982 71.589 -2.544
      }
      Tyrannous_Tires_041_2 {
@@ -896,7 +896,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles 3.971 44.54 -1.269
      }
      Tyrannous_Tires_041_3 {
-      coords -308.85 -16.148 -774.1
+      coords -309.303 -16.153 -773.656
       angles 3.922 17.38 -2.545
      }
      Tyrannous_Tires_045_1 {
@@ -908,7 +908,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles 1.819 73.629 -3.328
      }
      Tyrannous_Tires_045_3 {
-      coords -363.036 -17.375 -844.126
+      coords -362.784 -17.142 -843.869
       angles -1.143 46.845 -3.83
      }
      Tyrannous_Tires_064_1 {
@@ -1056,15 +1056,15 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       }
      }
      Tyrannous_Tires_089_1 {
-      coords -232.565 -11.466 -1015.4
-      angles 5.135 -102.831 -3.02
+      coords -232.13 -11.569 -1015.302
+      angles 4.356 -102.817 -0.99
      }
      Tyrannous_Tires_089_2 {
-      coords -235.65 -11.224 -1017.4
-      angles 9.288 -130.446 -6.663
+      coords -235.147 -11.006 -1017.599
+      angles 2.283 -129.922 -4.235
      }
      Tyrannous_Tires_089_3 {
-      coords -237.771 -10.934 -1020.23
+      coords -237.754 -10.775 -1020.226
       angles 4.078 -157.198 -4.821
      }
      Tyrannous_Tires_099_1 {
@@ -1156,7 +1156,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       }
      }
      Tyrannous_Tires_099_3 {
-      coords -201.694 -9.765 -819.473
+      coords -201.698 -9.499 -819.465
       angles 1.846 176.125 0.772
       {
        GenericEntity {
@@ -1205,11 +1205,21 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 187.993 0.312 428.687
+      coords 187.935 0.312 428.424
       angles 0 12.446 0
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.562 0.786 0.009
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.562 0.786 0.009
+       }
+      }
      }
      Tyrannous_Tires_045_4 {
-      coords -361.223 -17.309 -840.742
+      coords -361.025 -17.285 -840.189
       angles 2.352 19.715 -3.902
      }
      Tyrannous_Tires_083_4 {
@@ -1831,11 +1841,11 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       }
      }
      {
-      coords -318.994 -18.623 -721.484
+      coords -318.939 -18.305 -721.085
       angles -2.123 3.594 5.231
      }
      {
-      coords -328.672 -18.75 -722.78
+      coords -328.535 -18.59 -722.669
       angles -9.77 -30.291 -9.557
      }
      {
@@ -1843,7 +1853,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles 0.887 -0.083 -5.357
      }
      {
-      coords -528.389 -21.834 -899.11
+      coords -528.24 -21.829 -899.163
       angles -5.052 19.457 -1.782
      }
      {
@@ -1855,7 +1865,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles -7.276 6.298 0.986
      }
      Tyrannous_Tires_041_4 {
-      coords -313.693 -16.12 -780.137
+      coords -313.696 -15.922 -780.131
       angles 0.285 71.629 -1.981
      }
      Tyrannous_Tires_041_5 {
@@ -1863,7 +1873,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles -0.008 44.628 -1.266
      }
      Tyrannous_Tires_041_6 {
-      coords -307.006 -16.205 -774.684
+      coords -307.01 -15.958 -774.672
       angles -2.289 17.56 -1.662
      }
      Tyrannous_Tires_064_4 {
@@ -1875,7 +1885,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles 0.364 -61.71 1.212
      }
      Tyrannous_Tires_064_6 {
-      coords -312.283 -15.666 -789.952
+      coords -312.274 -15.475 -789.946
       angles 2.565 -86.357 1.955
      }
      {
@@ -2354,8 +2364,24 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 159.931 -0.188 41.756
+      coords 159.929 -0.025 41.759
       angles -1.037 -10.012 -0.726
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords -0.012 0 -0.001
+           }
+          }
+         }
+        }
+       }
+      }
      }
      {
       components {
@@ -2363,7 +2389,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 160.148 -0.219 45.614
+      coords 160.148 -0.017 45.614
      }
      {
       components {
@@ -2389,7 +2415,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 156.033 -0.219 56.664
+      coords 156.033 -0.061 56.664
       angles 0 -58.68 0
      }
      {
@@ -2453,15 +2479,15 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles 4.903 83.273 -4.163
      }
      Tyrannous_Tires_041_9 {
-      coords -321.378 -16.719 -780.59
+      coords -321.953 -16.563 -780.726
       angles 7.032 77.872 3.034
      }
      Tyrannous_Tires_041_7 {
-      coords -317.927 -16.392 -779.428
+      coords -318.227 -16.189 -779.441
       angles 3.514 86.45 -1.113
      }
      Tyrannous_Tires_045_5 {
-      coords -373.866 -17.916 -845.777
+      coords -373.874 -17.755 -845.772
       angles 2.859 96.133 -1.491
      }
      {
@@ -2588,8 +2614,8 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -356.375 -21.998 -571.69
-      angles 1.949 -135.926 3.129
+      coords -356.139 -21.644 -571.903
+      angles 1.136 -121.971 3.507
       {
        GenericEntity {
         ID "6AC8C9138E1FD27C"
@@ -2637,7 +2663,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -359.099 -21.972 -574.207
+      coords -359.105 -21.787 -574.201
       angles 0.238 -140.397 2.519
       {
        GenericEntity {
@@ -2686,8 +2712,8 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -366.573 -18.08 -789.585
-      angles 6.488 -110.896 -0.959
+      coords -365.876 -17.985 -789.737
+      angles 0.205 -110.677 -1.99
      }
      Tyrannous_Tires_043_2 {
       components {
@@ -2695,8 +2721,8 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -369.333 -18.04 -791.821
-      angles 5.77 -143.157 -0.898
+      coords -368.816 -17.813 -792.021
+      angles 5.642 -149.275 -1.507
      }
      Tyrannous_Tires_043_3 {
       components {
@@ -2704,8 +2730,124 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -370.322 -18.001 -795.126
+      coords -370.26 -17.998 -795.455
       angles 4.052 -175.443 -0.895
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.562 0.786 0.009
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.003 0.104 -0.011
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 -0.001 0.001
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 -0.001 0.001
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.562 0.786 0.009
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.002 0.101 -0.01
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords -0.001 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords -0.001 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF26"
+        coords 0 0.253 -1.709
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF27"
+        coords 0 0.253 1.709
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords 0 0.12 -1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0.001 0 -0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 -0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0.001 0.341 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0.001 0.683 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords 0 0.12 0
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords -0.001 0 -0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords -0.001 1.024 -0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords -0.001 0.341 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords -0.001 0.683 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords 0.001 0.12 1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords -0.001 1.024 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords -0.001 0.341 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords -0.001 0.683 0
+         }
+        }
+       }
+      }
      }
      Tyrannous_Tires_054_1 {
       components {
@@ -2767,7 +2909,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -329.41 -11.112 -923.893
+      coords -329.213 -11.106 -923.997
       angles 0.835 27.813 -1.583
      }
      Tyrannous_Tires_061_1 {
@@ -2776,7 +2918,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -350.629 -15.111 -810.514
+      coords -350.633 -14.987 -810.518
       angles 2.265 19.144 -1.066
      }
      Tyrannous_Tires_061_2 {
@@ -2787,15 +2929,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       }
       coords -349.02 -15.056 -806.604
       angles 0.734 34.932 0.513
-     }
-     Tyrannous_Tires_107_1 {
-      components {
-       MS_TireBarricadeComponent "{6AC8C9138E1FD277}" {
-        m_bFlipArrows 1
-       }
-      }
-      coords 199 1.169 -922.6
-      angles 2.19 -0.062 -0.895
      }
      Tyrannous_Tires_107_2 {
       components {
@@ -2857,7 +2990,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 187.903 0.312 432.234
+      coords 187.934 0.312 432.1
       angles 0 -12.979 0
      }
      Tyrannous_Tires_135_3 {
@@ -2866,7 +2999,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 186.352 0.312 435.401
+      coords 186.377 0.312 435.369
       angles 0 -38.404 0
      }
      Tyrannous_Tires_037_4 {
@@ -2973,8 +3106,124 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -370.595 -17.994 -798.822
+      coords -370.534 -17.991 -799.151
       angles 0.904 -179.712 -1.785
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.562 0.786 0.008
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.003 0.101 -0.009
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.563 0.786 0.009
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.002 0.101 -0.012
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0.002 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0.002 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF26"
+        coords 0 0.253 -1.71
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF27"
+        coords 0 0.253 1.709
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords 0 0.12 -1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords -0.001 0 0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.341 0.002
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords -0.001 0.683 0.002
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords 0 0.12 0
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.341 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.683 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords 0 0.12 1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords -0.002 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords -0.002 1.024 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords -0.001 0.341 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords -0.003 0.683 0
+         }
+        }
+       }
+      }
      }
      Tyrannous_Tires_054_5 {
       components {
@@ -3018,7 +3267,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -329.657 -11.099 -920.655
+      coords -329.686 -11.102 -920.809
       angles 1.205 10.443 -1.598
      }
      Tyrannous_Tires_058_5 {
@@ -3099,7 +3348,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 183.623 0.312 437.635
+      coords 183.646 0.312 437.624
       angles 0 -63.829 0
      }
      Tyrannous_Tires_135_5 {
@@ -3249,7 +3498,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -346.459 -15.166 -803.718
+      coords -346.47 -14.971 -803.729
       angles 4.683 44.798 0
      }
      {
@@ -3283,7 +3532,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -226.629 -12.015 -1081.576
+      coords -226.589 -12.015 -1081.622
       angles 0 -41.187 0
      }
      {
@@ -3346,7 +3595,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -181.196 -10.047 -911
+      coords -180.073 -10.052 -911.323
       angles 0.86 16.076 0.248
      }
      {
@@ -3416,7 +3665,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 158.501 0.593 177.437
+      coords 158.501 0.762 177.437
       angles 0 47.634 0
      }
      {
@@ -3764,7 +4013,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 64.942 -0.028 378.042
+      coords 65.014 -0.037 378.863
       angles -0.89 0.069 -4.468
       {
        GenericEntity {
@@ -3819,7 +4068,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 64.942 -0.159 383.164
+      coords 64.998 -0.179 383.908
       angles -0.89 0.069 -4.468
       {
        GenericEntity {
@@ -3929,7 +4178,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 65.602 0.164 370.291
+      coords 65.439 0.162 370.082
       angles -2.752 -16.894 -2.9
       {
        GenericEntity {
@@ -3984,7 +4233,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 67.435 0.271 367.093
+      coords 67.039 0.263 366.756
       angles -3.575 -36.821 -1.789
       {
        GenericEntity {
@@ -4026,61 +4275,6 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
             ID "ED5843451C101324"
             coords -0.001 0.001 -0.001
             angles 0 0 46.848
-           }
-          }
-         }
-        }
-       }
-      }
-     }
-     {
-      components {
-       MS_TireBarricadeComponent "{6AC8C9138E1FD277}" {
-        m_bFlipArrows 1
-       }
-      }
-      coords 64.946 -0.437 392.065
-      angles -0.89 0.069 -4.468
-      {
-       GenericEntity {
-        ID "6AC8C9138E1FD27C"
-        {
-         GenericEntity {
-          ID "E4B2BD26EA65AFBC"
-          coords 0.002 0.103 -0.014
-          angles -89.972 -90.082 -0.143
-          {
-           GenericEntity {
-            ID "1392470CB3B50237"
-            coords 0.001 0 0.003
-            angles -0.028 0 0.225
-           }
-           GenericEntity {
-            ID "ED5843451C101324"
-            coords 0.001 0 0.003
-            angles -0.028 0 0.225
-           }
-          }
-         }
-        }
-       }
-       GenericEntity {
-        ID "6AC8C9138E1FD27D"
-        {
-         GenericEntity {
-          ID "580CC2AC58A84C15"
-          coords -0.002 0.102 -0.017
-          angles -90 90.314 -179.29
-          {
-           GenericEntity {
-            ID "1392470CB3B50237"
-            coords 0.002 0 0.001
-            angles 0 0 -1.024
-           }
-           GenericEntity {
-            ID "ED5843451C101324"
-            coords 0.002 0 0.001
-            angles 0 0 -1.024
            }
           }
          }
@@ -4242,7 +4436,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -510.373 -15.548 -953.528
+      coords -510.375 -15.379 -953.525
       angles 1.017 98.443 -0.754
      }
      Tyrannous_Tires_054_12 {
@@ -4251,7 +4445,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -510.606 -15.527 -955.092
+      coords -510.609 -15.347 -955.089
       angles 1.017 98.443 -0.754
      }
      Tyrannous_Tires_058_6 {
@@ -4296,7 +4490,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -331.121 -11.167 -923.94
+      coords -331.382 -11.175 -924.071
       angles 0.909 30.523 -1.542
      }
      Tyrannous_Tires_058_11 {
@@ -4314,7 +4508,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -328.367 -11 -916.802
+      coords -328.367 -10.775 -916.802
       angles 0 -19.676 0
      }
      {
@@ -5450,8 +5644,8 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles 0 101.008 0
      }
      {
-      coords 187.774 0.593 264.117
-      angles 0 134.439 0
+      coords 188.041 0.762 264.04
+      angles 1.762 134.439 0
      }
      {
       coords 185.15 0.593 266.37
@@ -5521,23 +5715,487 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles 0 -148.896 0
      }
      {
-      coords -331.012 -11.352 -906.403
+      coords -331.052 -11.169 -906.364
       angles 17.264 172.352 0
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.562 0.786 0.01
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.002 0.1 -0.014
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0.001 0 -0.001
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0.001 0 -0.001
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.562 0.786 0.009
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.003 0.103 -0.011
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF26"
+        coords 0 0.253 -1.709
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF27"
+        coords 0 0.253 1.709
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords 0.001 0.12 -1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords -0.001 0 0.002
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords -0.001 1.023 0.002
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords -0.001 0.341 0.001
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords -0.002 0.682 0.002
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords 0 0.12 0
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords -0.001 -0.001 0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords -0.001 1.023 0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords -0.001 0.341 0.001
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords -0.001 0.682 0.001
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords 0.001 0.12 1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords -0.002 0 0.002
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords -0.002 1.023 0.002
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords -0.003 0.341 0.001
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords -0.002 0.682 0.001
+         }
+        }
+       }
+      }
      }
      {
-      coords -331.508 -12.292 -903.238
+      coords -331.561 -12.335 -903.096
       angles 17.231 168.699 -1.084
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.562 0.786 0.009
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.002 0.102 -0.012
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.563 0.786 0.008
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.003 0.101 -0.01
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 -0.001 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 -0.001 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF26"
+        coords 0 0.252 -1.709
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF27"
+        coords -0.001 0.252 1.709
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords -0.001 0.12 -1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0.001 1.023 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.341 -0.001
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.682 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords 0 0.119 0
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0.001 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0.001 1.024 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.342 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.683 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords -0.001 0.12 1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0.001 0 -0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.023 -0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0.001 0.341 -0.001
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.682 -0.001
+         }
+        }
+       }
+      }
      }
      {
-      coords -332.034 -13.312 -900.104
+      coords -332.112 -13.328 -899.801
       angles 16.32 171.09 -0.375
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.562 0.785 0.01
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.003 0.102 -0.013
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0.003 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0.003 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.562 0.785 0.009
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.001 0.101 -0.012
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF26"
+        coords 0 0.252 -1.708
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF27"
+        coords 0 0.252 1.709
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords 0 0.119 -1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0.001 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0.001 1.024 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0.002 0.342 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0.001 0.683 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords 0 0.119 0.001
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords -0.001 0.001 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 -0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords -0.001 0.342 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords -0.001 0.683 -0.001
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords 0 0.12 1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords -0.001 0 -0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords -0.001 1.023 -0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords -0.001 0.341 -0.001
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords -0.001 0.682 -0.001
+         }
+        }
+       }
+      }
      }
      {
-      coords -332.54 -14.269 -896.875
+      coords -332.628 -14.379 -896.508
       angles 16.32 171.09 -0.375
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.562 0.785 0.009
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.003 0.102 -0.011
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0.002 0 0.001
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0.002 0 0.001
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.562 0.785 0.009
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.001 0.103 -0.012
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF26"
+        coords 0 0.252 -1.708
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF27"
+        coords 0 0.252 1.709
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords 0 0.119 -1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0.001 0.342 0.001
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.683 0.001
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords 0 0.119 0.001
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords -0.002 0.001 0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords -0.001 1.024 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords -0.002 0.342 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords -0.002 0.683 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords 0 0.12 1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords -0.001 -0.001 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords -0.001 1.023 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords -0.001 0.341 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords -0.001 0.682 0
+         }
+        }
+       }
+      }
      }
      {
-      coords -373.241 -16.094 -866.205
+      coords -373.199 -16.094 -866.597
       angles 0 -96.193 0
      }
      {
@@ -6255,7 +6913,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 100.671 0.254 404.222
+      coords 100.585 0.254 404.165
       angles -0.254 -123.445 1.24
       {
        GenericEntity {
@@ -6310,7 +6968,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords 97.546 0.236 403.112
+      coords 97.186 0.234 402.992
       angles -0.283 -108.447 1.981
       {
        GenericEntity {
@@ -6837,7 +7495,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
         m_bFlipArrows 1
        }
       }
-      coords -30.807 -0.156 -325.87
+      coords -30.61 -0.156 -325.872
       angles 0 0.56 0
      }
      {
@@ -6956,7 +7614,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles -3.166 -67.272 0.613
      }
      {
-      coords -246.165 -11.915 -1111.454
+      coords -246.093 -11.935 -1111.313
       angles 6.199 -62.003 7.282
      }
      {
@@ -6964,24 +7622,484 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles -0.205 -75.715 -2.821
      }
      {
-      coords 210.827 1.405 -692.209
+      coords 210.899 1.394 -692.236
       angles 7.999 -69.212 3.969
      }
      {
-      coords 213.931 0.984 -693.437
+      coords 214.209 0.969 -693.415
       angles 6.834 -63.979 6.271
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.562 0.786 0.009
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.002 0.104 -0.011
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0.001 0 0.002
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0.001 0 0.002
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.562 0.786 0.009
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.003 0.103 -0.009
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords -0.002 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords -0.002 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF26"
+        coords 0.001 0.253 -1.709
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords 0 0.12 -1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords -0.001 1.023 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords -0.001 0.341 -0.001
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.682 -0.001
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords 0 0.12 0
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords -0.001 1.023 0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.341 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.682 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords 0 0.12 1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0.001 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0.001 1.023 0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0.001 0.341 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0.001 0.682 0
+         }
+        }
+       }
+      }
      }
      {
-      coords 217.094 0.602 -694.678
+      coords 217.403 0.58 -694.678
       angles 5.603 -68.018 9.847
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.562 0.786 0.009
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.002 0.104 -0.011
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.562 0.786 0.009
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.003 0.104 -0.011
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF26"
+        coords 0 0.253 -1.709
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF27"
+        coords 0 0.253 1.709
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords -0.001 0.12 -1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords -0.001 0 -0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords -0.001 1.023 -0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.341 -0.001
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords -0.001 0.682 -0.001
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords -0.001 0.12 0
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 -0.002
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.023 -0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0.001 0.341 -0.002
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0.001 0.682 -0.002
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords -0.001 0.12 1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 -0.001 -0.003
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.023 -0.003
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.34 -0.003
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.682 -0.003
+         }
+        }
+       }
+      }
      }
      {
-      coords 220.344 0.451 -695.701
+      coords 220.799 0.418 -695.751
       angles 2.405 -74.546 8.036
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.562 0.786 0.009
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.002 0.101 -0.012
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 0 -0.001
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 0 -0.001
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.562 0.786 0.009
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.002 0.103 -0.011
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 0 0.001
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 0 0.001
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF26"
+        coords 0.001 0.253 -1.709
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF27"
+        coords 0 0.253 1.708
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords 0 0.12 -1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords -0.002 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords -0.001 1.023 -0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords -0.002 0.341 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords -0.002 0.682 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords 0 0.12 0
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 -0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.023 -0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.341 -0.001
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.682 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords 0 0.12 1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords -0.001 0 -0.002
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords -0.001 1.023 -0.002
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords -0.001 0.341 -0.002
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords -0.001 0.682 -0.002
+         }
+        }
+       }
+      }
      }
      {
-      coords 223.784 0.22 -696.468
+      coords 224.172 0.19 -696.499
       angles 4.305 -74.506 1.192
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.562 0.786 0.01
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.002 0.101 -0.012
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0.001 0 -0.002
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0.001 0 -0.002
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.562 0.786 0.009
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.002 0.102 -0.01
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords -0.001 0 -0.001
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords -0.001 0 -0.001
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF26"
+        coords 0 0.253 -1.709
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF27"
+        coords 0 0.253 1.709
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords 0 0.12 -1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.023 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.341 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.682 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords 0 0.12 0
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0.001 1.023 0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.341 0.001
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.682 0.001
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords 0 0.12 1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.023 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.341 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.682 -0.001
+         }
+        }
+       }
+      }
      }
     }
     $grp GenericEntity : "{88A64A32F78CFB77}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_20ft_blue.et" {
@@ -7071,7 +8189,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles 0 -24.699 0
      }
      {
-      coords -340.678 -15.653 -828.29
+      coords -340.683 -15.404 -828.302
       angles 2.61 -4.262 -1.091
      }
      {
@@ -7079,7 +8197,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles 2.023 -25.943 -1.978
      }
      {
-      coords -336.839 -15.683 -841.107
+      coords -336.839 -15.565 -841.107
       angles 0 -19.717 0
      }
      {
@@ -7107,20 +8225,415 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles 0.067 -85.717 -0.893
      }
      {
-      coords 13.704 -5.782 684.562
+      coords 11.752 -5.782 684.764
       angles 0 -87.983 0
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.562 0.786 0.009
+        angles 0 0 90
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.002 0.102 -0.011
+          angles -90 90 -180
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0.001 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0.001 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.562 0.786 0.009
+        angles 0 0 -90
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.002 0.101 -0.011
+          angles -90 90 -180
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords -0.001 0 -0.003
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords -0.001 0 -0.003
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF26"
+        coords 0 0.272 -1.709
+        angles 0 -180 0
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF27"
+        coords 0.001 0.254 1.709
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords 0 0.13 -1.114
+        angles 0 -57.873 0
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0.001 0 0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0.001 1.024 0.001
+          angles 0 -50.627 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0.001 0.341 0.001
+          angles 0 51.777 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0.001 0.682 0.001
+          angles 0 -132.985 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords 0 0.12 0
+        angles 0 -57.873 0
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 0
+          angles 0 -50.627 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.341 0
+          angles 0 51.777 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.682 0
+          angles 0 -132.985 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords 0 0.12 1.114
+        angles 0 -57.873 0
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 0
+          angles 0 -50.627 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.341 0
+          angles 0 51.777 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.682 0
+          angles 0 -132.985 0
+         }
+        }
+       }
+      }
      }
      {
-      coords 9.766 -5.782 684.7
+      coords 7.813 -5.782 684.901
       angles 0 -87.983 0
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.562 0.786 0.009
+        angles 0 0 90
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.002 0.1 -0.01
+          angles -90 90 -180
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.562 0.786 0.009
+        angles 0 0 -90
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.002 0.102 -0.011
+          angles -90 90 -180
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0.001 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0.001 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF26"
+        coords 0 0.254 -1.709
+        angles 0 -180 0
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF27"
+        coords 0.001 0.254 1.709
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords 0 0.12 -1.114
+        angles 0 -57.873 0
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0.001 0 0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0.001 1.024 0.001
+          angles 0 -50.627 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0.001 0.341 0.001
+          angles 0 51.777 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0.001 0.682 0.001
+          angles 0 -132.985 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords 0 0.12 0
+        angles 0 -57.873 0
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 0
+          angles 0 -50.627 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.341 0
+          angles 0 51.777 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.682 0
+          angles 0 -132.985 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords 0 0.12 1.113
+        angles 0 -57.873 0
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0.001 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0.001 1.024 0
+          angles 0 -50.627 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0.001 0.341 0
+          angles 0 51.777 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0.001 0.682 0
+          angles 0 -132.985 0
+         }
+        }
+       }
+      }
      }
      {
-      coords 5.606 -5.782 684.847
+      coords 3.653 -5.79 685.048
       angles 0 -87.983 0
-     }
-     {
-      coords 1.834 -5.848 684.979
-      angles -8.03 -88.07 0.617
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.562 0.786 0.009
+        angles 0 0 90
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.003 0.104 -0.012
+          angles -90 90 -180
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 0 0.002
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 0 0.002
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.562 0.788 0.009
+        angles 0 0 -90
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.001 0.101 -0.011
+          angles -90 90 -180
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords -0.001 0 -0.001
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords -0.001 0 -0.001
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF26"
+        coords 0 0.262 -1.709
+        angles 0 -180 0
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF27"
+        coords 0.001 0.213 1.709
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords 0 0.128 -1.114
+        angles 0 -57.873 0
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0.001 0 0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0.001 1.024 0.001
+          angles 0 -50.627 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0.001 0.341 0.001
+          angles 0 51.777 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0.001 0.682 0.001
+          angles 0 -132.985 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords 0 0.12 0
+        angles 0 -57.873 0
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 0
+          angles 0 -50.627 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.341 0
+          angles 0 51.777 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.682 0
+          angles 0 -132.985 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords 0 0.113 1.114
+        angles 0 -57.873 0
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.023 0
+          angles 0 -50.627 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.341 0
+          angles 0 51.777 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.681 0
+          angles 0 -132.985 0
+         }
+        }
+       }
+      }
      }
      {
       coords -370.758 -12.342 -924.811
@@ -7143,7 +8656,7 @@ MS_ArenaEntityPath TheFastAndTheTyrannous {
       angles 0 -91.519 0
      }
      {
-      coords 151.116 0.593 126.389
+      coords 151.116 0.763 126.389
       angles 0 -89.329 0
      }
     }

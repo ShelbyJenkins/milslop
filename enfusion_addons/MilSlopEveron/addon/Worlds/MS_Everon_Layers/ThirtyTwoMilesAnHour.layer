@@ -2,7 +2,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
  components {
   MS_ArenaAutoContentComponent "{7EB732468D635C91}" {
    m_bEnabled 1
-   m_rSnapshot "{EE15F04850C52F48}Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour/ThirtyTwoMilesAnHour_Content.AC39EF44646DE744.et"
+   m_rSnapshot "{27BF26CF95BB176D}Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour/ThirtyTwoMilesAnHour_Content.40CD186A50EEF06A.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour"
   }
   RV_PathZoneConfigurationComponent "{2E3775B379A1D206}" {
@@ -497,7 +497,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles 2.721 8.321 1.731
      }
      {
-      coords 49.831 1.252 -266.978
+      coords 49.672 1.238 -267.221
       angles 1.007 2.522 -3.657
      }
      {
@@ -509,23 +509,19 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles -1.188 5.892 -2.407
      }
      {
-      coords 50.219 1.257 -263.543
+      coords 50.181 1.255 -263.683
       angles 0.934 15.271 -3.086
      }
      {
-      coords 51.273 1.32 -260.3
-      angles 1.41 24.357 -2.9
+      coords 51.26 1.319 -260.335
+      angles 1.246 21.163 -2.974
      }
      {
-      coords 52.826 1.381 -257.339
+      coords 52.916 1.387 -257.191
       angles 1.757 31.45 -2.704
      }
      {
-      coords 54.706 1.481 -254.419
-      angles 1.373 42.73 -2.473
-     }
-     {
-      coords 50.68 -3.521 -371.025
+      coords 50.709 -3.52 -370.955
       angles -0.149 -67.433 -0.883
      }
      {
@@ -549,11 +545,11 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles 4.467 -21.231 -0.019
      }
      {
-      coords 103.112 -2.016 -390.034
+      coords 103.108 -1.89 -390.036
       angles -1.265 -172.084 1.55
      }
      {
-      coords 103.97 -1.989 -386.634
+      coords 104.011 -1.99 -386.465
       angles 0.285 -166.453 0.848
      }
      {
@@ -569,11 +565,11 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles -4.364 -174.986 3.234
      }
      {
-      coords 116.959 -0.843 -352.15
-      angles -2.317 153.344 3.82
+      coords 116.8 -0.844 -352.076
+      angles -2.383 154.339 3.779
      }
      {
-      coords 115.125 -0.686 -348.933
+      coords 114.465 -0.667 -348.159
       angles -1.484 146.639 3.254
      }
      {
@@ -593,36 +589,500 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles -2.738 -82.262 -1.704
      }
      {
-      coords 141.968 6.48 -259.786
+      coords 142.041 6.527 -259.797
       angles -2.738 -82.262 -1.704
      }
      {
-      coords 145.384 6.614 -260.073
+      coords 145.528 6.682 -260.094
       angles -2.738 -82.262 -1.703
      }
      {
-      coords 148.798 6.676 -260.473
+      coords 148.975 6.781 -260.502
       angles -1.113 -82.332 -2.442
      }
      {
-      coords 152.109 6.792 -260.866
+      coords 152.48 6.885 -260.92
       angles -2.294 -82.272 -2.886
      }
      {
-      coords 170.045 6.868 -261.674
+      coords 169.35 6.869 -261.793
       angles -1.261 172.131 -0.11
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.563 0.786 0.01
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.003 0.103 -0.012
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0.002 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0.002 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.561 0.786 0.011
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.002 0.102 -0.013
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 0 0.001
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 0 0.001
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF26"
+        coords 0.001 0.253 -1.707
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF27"
+        coords 0.001 0.253 1.71
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords 0.001 0.12 -1.112
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords -0.001 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords -0.001 1.024 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords -0.001 0.341 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords -0.001 0.683 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords 0.001 0.12 0.001
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0.001 1.024 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.342 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.683 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords 0.001 0.12 1.115
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.342 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.683 0
+         }
+        }
+       }
+      }
      }
      {
-      coords 169.784 6.929 -258.323
+      coords 169.067 6.936 -258.283
       angles -0.686 172.137 0.576
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.562 0.786 0.01
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.003 0.104 -0.012
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 0 0.001
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 0 0.001
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.562 0.786 0.01
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.002 0.1 -0.011
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF26"
+        coords 0 0.253 -1.708
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF27"
+        coords 0.001 0.253 1.71
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords 0 0.12 -1.113
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 -0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 -0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.342 -0.001
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.683 -0.001
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords 0.001 0.12 0.002
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords -0.001 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.342 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.683 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords 0 0.12 1.115
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.342 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.683 0
+         }
+        }
+       }
+      }
      }
      {
-      coords 169.512 6.983 -255.02
+      coords 168.769 6.991 -254.806
       angles -1.251 176.068 -0.196
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.563 0.786 0.011
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.003 0.102 -0.013
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0.002 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0.002 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.562 0.786 0.01
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.002 0.101 -0.012
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 0 0
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 0 0
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF26"
+        coords 0 0.253 -1.708
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF27"
+        coords 0 0.253 1.709
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords 0 0.12 -1.113
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 -0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 -0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.342 -0.001
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.683 -0.001
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords 0 0.12 0.001
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 -0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0.001 0.342 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0.001 0.683 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords 0.001 0.12 1.114
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.342 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.683 0
+         }
+        }
+       }
+      }
      }
      {
-      coords 169.216 7.056 -251.672
+      coords 168.47 7.065 -251.426
       angles -1.261 172.264 -0.113
+      {
+       GenericEntity {
+        ID "6AC8C9138E1FD27C"
+        coords 0.562 0.786 0.01
+        {
+         GenericEntity {
+          ID "E4B2BD26EA65AFBC"
+          coords -0.003 0.103 -0.009
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords -0.001 0 0.001
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords -0.001 0 0.001
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27D"
+        coords -0.562 0.786 0.01
+        {
+         GenericEntity {
+          ID "580CC2AC58A84C15"
+          coords -0.002 0.104 -0.011
+          {
+           GenericEntity {
+            ID "1392470CB3B50237"
+            coords 0 0 0.001
+           }
+           GenericEntity {
+            ID "ED5843451C101324"
+            coords 0 0 0.001
+           }
+          }
+         }
+        }
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF26"
+        coords 0 0.253 -1.708
+       }
+       GenericEntity {
+        ID "D7478BFEB91DAF27"
+        coords 0 0.253 1.71
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD279"
+        coords 0 0.12 -1.112
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0.001 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.342 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.683 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27A"
+        coords 0 0.12 0.001
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0.001
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 0.001
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.342 0.001
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.683 0
+         }
+        }
+       }
+       GenericEntity {
+        ID "6AC8C9138E1FD27B"
+        coords 0 0.12 1.115
+        {
+         GenericEntity {
+          ID "0AAB6447EF484A84"
+          coords 0 0 0
+         }
+         GenericEntity {
+          ID "B284592931FF45CE"
+          coords 0 1.024 0
+         }
+         GenericEntity {
+          ID "C1A32DC9B20D414C"
+          coords 0 0.342 0
+         }
+         GenericEntity {
+          ID "A5F8180A64DD4BAD"
+          coords 0 0.683 0
+         }
+        }
+       }
+      }
      }
      {
       coords 147.289 7.832 -171.186
@@ -717,11 +1177,11 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles 3.485 -107.285 -12.127
      }
      {
-      coords 429.814 -34.58 -517.514
+      coords 429.594 -34.58 -517.058
       angles 0 -25.757 0
      }
      {
-      coords 431.409 -34.663 -520.49
+      coords 431.344 -34.654 -520.353
       angles 3.574 -25.484 4.371
      }
      {
@@ -729,7 +1189,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles 0.192 -25.865 6.426
      }
      {
-      coords 434.807 -35.416 -526.65
+      coords 434.732 -35.405 -526.686
       angles 4.849 -25.27 7.291
      }
      {
@@ -801,7 +1261,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles 0.624 -3.389 3.948
      }
      {
-      coords 667.649 -101.229 -780.123
+      coords 667.597 -101.242 -780.299
       angles 4.163 16.243 14.294
      }
      {
@@ -813,7 +1273,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles 9.866 -47.1 -4.411
      }
      {
-      coords 155.868 -4.904 -535.131
+      coords 156.133 -4.894 -534.654
       angles 1.739 -60.949 -0.99
      }
      {
@@ -825,7 +1285,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles -0.133 173.166 1.259
      }
      {
-      coords 223.126 9.14 -172.12
+      coords 222.841 9.133 -172.155
       angles -5.838 172.885 1.313
      }
      {
@@ -837,11 +1297,11 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles -1.79 -58.308 0.014
      }
      {
-      coords -17.063 -2.133 -256.06
+      coords -17.066 -2.026 -256.058
       angles -1.786 -61.737 0.121
      }
      {
-      coords -12.015 -1.962 -258.425
+      coords -12.019 -1.825 -258.422
       angles -1.772 -65.992 0.253
      }
     }
@@ -1122,7 +1582,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
     }
     $grp GenericEntity : "{B0F99C836D392103}Prefabs/Props/Tires/MS_Tire_BTR70_Barricade_Race.et" {
      {
-      coords 739.228 -106.961 -820.08
+      coords 739.061 -106.948 -819.693
       angles -1.532 -134.373 -1.287
      }
      {
@@ -1182,7 +1642,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles 4.659 -98.278 -2.79
      }
      {
-      coords 651.972 -96.553 -670.23
+      coords 651.885 -96.547 -670.291
       angles 3.371 -125.232 -3.433
      }
      {
@@ -1190,7 +1650,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles 3.76 -103.589 -2.573
      }
      {
-      coords 658.542 -97.028 -668.838
+      coords 658.776 -97.046 -668.864
       angles 4.411 -83.625 -1.137
      }
      {
