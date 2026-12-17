@@ -41,12 +41,13 @@ class MS_RaceSpawnConnectorEntity : MS_RaceTrackMarkerEntity
 		return area && area.UsesWaterAt(destination);
 	}
 
-	static bool Validate(IEntity area, out string reason)
+	static bool Validate(IEntity area, int checkpoint, out string reason)
 	{
 		if (!MP_VehicleSpawnAreaEntity.Cast(area)) return true;
 		int count;
 		for (IEntity child = area.GetChildren(); child; child = child.GetSibling())
 			if (MS_RaceSpawnConnectorEntity.Cast(child)) count++;
+		if (checkpoint == 0 && count == 0) return true;
 		vector point;
 		float distance;
 		if (count == 1 && Find(area).Resolve(point, distance)) return true;

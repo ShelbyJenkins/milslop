@@ -214,7 +214,7 @@ Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
       Tyre Tyre "{4D8B26DF33F76974}" : "{23BE5725A6E5F97D}Prefabs/Vehicles/Core/Configs/VehicleSimulationTire_Racing.conf" {
        Roughness 0.25
        LongitudinalFriction 1.25
-       LateralFriction 1.4
+       LateralFriction 1.6
        Tread 0.55
       }
       WheelPositions {

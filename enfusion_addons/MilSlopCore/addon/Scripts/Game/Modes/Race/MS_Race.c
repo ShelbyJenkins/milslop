@@ -187,11 +187,11 @@ class MS_RaceModeFactory : MS_AuthoredModeFactory
 		MS_RaceVehicleClearance connectorVehicles;
 		foreach (MP_PadCrewRecord record : records)
 		{
-			if (!flown && !MS_RaceSpawnConnectorEntity.Validate(record.m_PadEntity, reason))
-				context.Fail(owner + ": " + reason);
 			int checkpoint;
 			if (!MS_RaceModeModule.ResolvePadCheckpoint(record.m_PadEntity, race, track.GetCheckpointCount(), checkpoint))
 				context.Fail(owner + ": race pad must be beneath a checkpoint or a starting group: " + record.m_sPadKey);
+			if (!flown && !MS_RaceSpawnConnectorEntity.Validate(record.m_PadEntity, checkpoint, reason))
+				context.Fail(owner + ": " + reason);
 			checkpoints.Insert(checkpoint);
 			if (checkpoint == race.GetStartCheckpoint())
 			{
@@ -848,12 +848,12 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 				entity = area.m_PadEntity;
 			}
 			int checkpoint;
-			if (m_Race.GetAircraftRoute().IsEmpty() && !MS_RaceSpawnConnectorEntity.Validate(entity, failureReason)) return false;
 			if (!ResolvePadCheckpoint(entity, m_Race, m_Track.GetCheckpointCount(), checkpoint))
 			{
 				failureReason = "race pad must be beneath a checkpoint or a starting group: " + padKey;
 				return false;
 			}
+			if (m_Race.GetAircraftRoute().IsEmpty() && !MS_RaceSpawnConnectorEntity.Validate(entity, checkpoint, failureReason)) return false;
 			m_aPadCheckpoints.Insert(checkpoint);
 			if (checkpoint == m_Race.GetStartCheckpoint())
 				hasStart = true;
@@ -1901,6 +1901,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 		// A stand-in is the pad's crew too, still racing for the departed player.
 		bool crewed = bot || racer.m_bStandIn;
 		racer.m_SpawnConnector = null;
+		racer.m_fConnectionDistance = 0;
 		if (!m_AircraftRoute && (crewed || m_Track.GetNavigation().HasTestStart()))
 			racer.m_SpawnConnector = MS_RaceSpawnConnectorEntity.Find(racer.m_SourcePad);
 		if (racer.m_SpawnConnector)
@@ -2218,7 +2219,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 				if (!racer.m_Sequence) NavigationFailed(racer, "could not start water spawn connection");
 				else racer.m_Sequence.Update(0);
 			}
-			else SetNativeDestination(racer, racer.m_vConnectionPoint);
+			else SetNativeDestination(racer, racer.m_vConnectionPoint, MP_VehicleAI.DEFAULT_CRUISE_SPEED_KMH);
 			return;
 		}
 		int next = route.Next(racer.m_iNavigationOrder, progress);
@@ -2275,7 +2276,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 				return;
 			}
 		}
-		else if (!SetNativeDestination(racer, order.m_vTarget)) return;
+		else if (!SetNativeDestination(racer, order.m_vTarget, order.m_fNativeCruiseSpeedKmh)) return;
 		racer.m_iNavigationOrder = next;
 	}
 
@@ -2289,11 +2290,13 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 		return true;
 	}
 
-	protected bool SetNativeDestination(MS_Racer racer, vector target)
+	protected bool SetNativeDestination(MS_Racer racer, vector target, float cruiseSpeedKmh)
 	{
 		MP_VehicleNavigationComponent navigation = MP_VehicleNavigationComponent.FindNavigation(racer.m_Vehicle);
 		if (!navigation) { NavigationFailed(racer, "race vehicle navigation unavailable"); return false; }
 		bool newDestination = racer.m_NavigationWaypoint && racer.m_NavigationWaypoint.GetOrigin() != target;
+		AICarMovementComponent movement = AICarMovementComponent.Cast(racer.m_Vehicle.FindComponent(AICarMovementComponent));
+		if (movement) movement.SetCruiseSpeed(cruiseSpeedKmh);
 		bool following = racer.m_Group && racer.m_Group.IsAIActivated() && MP_VehicleAI.RetargetWaypoint(racer.m_Group, racer.m_NavigationWaypoint, target);
 		navigation.Stop(pauseDriver: !following);
 		if (following)

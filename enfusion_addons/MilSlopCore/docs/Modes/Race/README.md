@@ -175,7 +175,8 @@ Place `MS_RaceNavigationGroup.et` beneath the track, then put
 `MS_RaceNavigation.et` inside that group.
 Drag each marker to snap it onto the course. A marker's
 **Navigation** type controls the incoming leg: **Native** leaves steering,
-obstacle avoidance and speed to the engine; **Direct** takes over steering and
+and obstacle avoidance to the engine. **Native Cruise Speed Kmh** sets the
+incoming vehicle's cruise target (default 100 km/h). **Direct** takes over steering and
 throttle to follow the race track to the marker. The author must ensure the course
 is passable; a bot stuck on a Direct leg backs off and retries, then
 continues on foot. On each marker, **Direct Control** selects **Throttle** (the default,
@@ -233,7 +234,7 @@ driver searches locally at 10 Hz; paths are rebuilt only when orders change.
 A conscious driver in a drivable vehicle retries a stuck or unreachable Native
 waypoint twice, waiting one second before each retry. A new destination or
 2 m of forward progress restores both retries. After a third consecutive
-failure the driver can continue on foot. Spawn areas first send bots
+failure the driver can continue on foot. Spawn areas with a connector first send bots
 to their course connector. Enable **Direct Connection** on that connector if
 vehicles can drive straight from the spawn area to it. The approach uses the
 next Direct marker's throttle or speed. Other respawns and stand-ins resume
@@ -316,8 +317,10 @@ The marker supplies the checkpoint number, including after renumbering, and
 moving or rotating it carries its pads with it. The finish cannot own pads.
 Give every pad a key unique within the matchup. Place fixed pads near their
 checkpoint, aimed along the course with a clear route to the next line.
-Race spawn areas create a child course connector automatically. Drag that
-connector along the track to choose where AI drivers rejoin. Its line shows the
+Race spawn areas create a child course connector automatically. Delete it on a
+starting grid to have AI drivers follow course orders immediately. Checkpoint
+spawn areas require a connector. Drag it along the track to choose where AI
+drivers rejoin. Its line shows the
 connection back to the area. Selecting the area, its outline, or its connector
 also shows the course. The connector stays within the area's checkpoint leg.
 Keep the area on safe spawning ground with a passable drive to its connector.
