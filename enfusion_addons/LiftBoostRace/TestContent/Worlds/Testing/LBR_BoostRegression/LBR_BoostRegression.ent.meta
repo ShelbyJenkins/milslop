@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B17EE9C437874313}Worlds/Testing/LBR_BoostRegression/LBR_BoostRegression.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass XBOX_ONE : PC {
+  }
+  ENTResourceClass XBOX_SERIES : PC {
+  }
+  ENTResourceClass PS4 : PC {
+  }
+  ENTResourceClass PS5 : PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

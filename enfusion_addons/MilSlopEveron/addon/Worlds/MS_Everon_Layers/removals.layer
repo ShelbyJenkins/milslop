@@ -847,4 +847,8 @@ $grp MS_RemovalEntity : "{7A576725538FE020}Prefabs/Authoring/MS_Removal.et" {
   coords 7827.058 340.868 3375.171
   m_sTarget "{38CC50480D29CCFD}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Boulder_01/Granite_Boulder_01.et"
  }
+ Remove_BarGate_01 {
+  coords 9377.297 251.345 3274.732
+  m_sTarget "{07F043DD6AACCD0B}Prefabs/Structures/Infrastructure/Barriers/BarGate_01/BarGate_01.et"
+ }
 }

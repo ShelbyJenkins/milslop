@@ -33,7 +33,8 @@ seats are listed in faction order. Matchups default to 50% bot share. Each team 
 
 - **Entry splash.** Both Vanilla matchups share the [Vanilla image](../addon/UI/Textures/LoadingScreens/MS_Vanilla_UI.jpg).
   Both Pils matchups share the [Pils image](../addon/UI/Textures/LoadingScreens/MS_Pils_UI.jpg).
-  Skau Point, Saint-Pierre, Islanded in a Stream of Stars, Sine Qua Non, Duck Down, 32 Miles an Hour,
+  Skau Point, Saint-Pierre, [Argent Artifact Assault](../addon/UI/Textures/LoadingScreens/MS_Argent_UI.jpg),
+  Islanded in a Stream of Stars, Sine Qua Non, Duck Down, 32 Miles an Hour,
   Mount-2-Mount, The Fast and the Tyrannous, Favorite Movie and
   [ABC](../addon/UI/Textures/LoadingScreens/MS_ABC_UI.jpg) each use their own image.
   Other matchups use the round's pick from **Server Join Images** on the world root.

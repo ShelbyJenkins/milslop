@@ -4,7 +4,7 @@ Reusable wheel lift, boost and jump components for wheeled vehicles. Includes th
 S105 Sirocco and the M151A2 kart and depends only on Arma Reforger.
 
 Launch the project and its test worlds from [tools](tools). The rally benchmark
-launchers live in [TestContent/tools](TestContent/tools).
+and multiplayer test launchers live in [TestContent/tools](TestContent/tools).
 
 ## Wheel lift
 
@@ -20,10 +20,9 @@ graph updates when the vehicle sleeps.
 
 Add `LBR_BoostComponent` to a car with wheeled simulation. For a charge bar, add
 `Configs/UI/LBR_BoostInfo.conf` to the vehicle HUD's **Info Displays**.
-**Boost Wheels** lists the simulation wheels that receive push and slide
-damping. An empty list gives engine boost only. Clear **Require Wheel Contact**
-to allow thrust in the air. Enable **Airborne Boost And Twist** for body-relative
-thrust and pitch when the boost wheels lose contact or the vehicle is on its side.
+Ground boost scales engine torque and power while the throttle and clutch
+are engaged. **Boost Wheels** selects wheels for direction checks and slide
+damping. An empty list checks all wheels and disables slide damping.
 
 Hold left mouse to boost with the engine running. During boost with full
 driving assistance, W selects forward and S selects reverse even while moving.
@@ -31,15 +30,14 @@ Without pedal input, boost follows travel direction or starts forward at rest.
 Manual gears set direction directly. Held boost resumes at full charge.
 Press again to use partial charge.
 
+The driver predicts boost. The server matches presses, releases, direction
+changes, run-out and recharge to buffered moves using the driver's physics
+position, with a 100 ms deadline. The driver reports remaining charge.
+
 For an amphibious car, use `LBR_AmphibiousBoostComponent`. In water its
 **Water Acceleration** pushes the vehicle body in either direction.
 **Water Forward Pitch** angles the forward push up or down. Water thrust
 uses the same charge and forward boost curve.
-
-Boost takes its direction from the physics body. The same transform places
-wheel impulses when there is no ground contact. The slip limiter counts down
-clutch settling time in physics steps even after boost release. A 0.37 ms
-difference in that timer was enough to change torque between peers.
 
 ## Jump
 
@@ -83,39 +81,20 @@ driving assistance: from a stop in first gear, again after a release, and from
 21 mph forward. Each time the car must back up 15 m with at most one change
 between forward and reverse gear.
 
-Before MotorPool removed its custom view, the vanilla S105 recorded 2 / 4
-owner corrections, the same car with Everon's add-ons 4 / 2 and the race
-Sirocco 3 / 4. Each pair covers two 15 s drives on a paved Everon road at
-about 36 mph without boost or forced displacements. The Windows client ran
-at 90 FPS with 60 Hz physics and 51–55 ms median ping to the Linux server.
-The Sirocco stayed within the vanilla range. The two vanilla approaches
-already differed before the first pedal input.
+`Test-LBR_BoostRegression.cmd` checks launches, turns, rocks and held boost
+through recharge on clyde. The client measures large corrections per minute
+while holding boost and for two seconds after release. Edit the legs and
+limits on **BoostRegression** in `Open-World-LBR_BoostRegression.cmd`.
 
 `LBR_PaintComponent.SetPaintColors` takes the body and stripe colors in linear RGB.
-Edit suspension on each axle in `LBR_S105Sirocco.et`. The boost prefab adds
-rear-wheel push, nose-up pitch and a drivetrain slip limit. Game Master lists
-a randomized prefab for each version.
-
-With synchronized boost starts, the physics pose and clutch timing fixes
-improved velocity agreement from 4 of 153 steps to 169 of 169. In ordinary
-driving the server received boost inputs 2–4 moves early. The Sirocco
-boosts immediately for the driver. The server uses the driver's physics
-position to time each input against buffered movement, with a 100 ms
-deadline. Encoding timing in the brake input interfered with braking.
-
-At 60 Hz on a Windows client and Linux server, corrections in the first
-0.5 s fell from 2 / 2 to 0 / 0 / 1. Over 6.1 s from 36 mph the counts were
-6 / 4 before, 4 / 0 / 4 after and 2 / 2 / 2 without boost. Boosted 36–60 mph
-took 1.53–1.58 s after the fix. A 1.18 mph loss recovered in four steps.
-A separate 1.79 m forward correction remains unexplained. The normal RPM
-limit returns on release and speed can drop 5 mph even without corrections.
+Edit suspension on each axle in `LBR_S105Sirocco.et`. Game Master lists a
+randomized prefab for each version.
 
 ## M151A2 Kart
 
-`LBR_M151Kart.et` is the topless M151A2 on S105 wheels. Its low centre of mass
-and firm suspension resist rollovers. One player can right it. Forward boost
-briefly lifts the front wheels and raises the level-ground speed limit from
-30 to 32 mph. Crash damage to occupants and the damage threshold for ejection
+`LBR_M151Kart.et` is the topless M151A2 on S105 wheels. One player can right it.
+Boost briefly lifts the front wheels on launch. The kart reaches about 32 mph
+on level ground. Crash damage to occupants and the damage threshold for ejection
 are both halved so the same impacts can eject them. **Paint Color** on
 `LBR_PaintComponent` sets the body and detail colours. Game Master lists it as
 M151A2 Kart.
@@ -140,6 +119,7 @@ an 18 m rise. Continue over the crest for the descent.
 
 Build the production project and its TestContent project. Run the rally
 benchmark on the Sirocco and check its boost and non-boost measurements.
+Run `Test-LBR_BoostRegression.cmd`.
 In a hosted Game Master session, place both Sirocco entries and the kart, drive them
 with a client connected, and verify charge, recharge, and the kart launch.
 

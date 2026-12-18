@@ -9,18 +9,15 @@ Vehicle : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
   LBR_AmphibiousBoostComponent "{6C698504C3E994A6}" {
    m_fCapacity 3.333
    m_fRechargeTime 5.555
-   m_fAcceleration 17.3
-   m_fReverseAcceleration 6
-   m_fEngineTorqueMultiplier 4
+   m_fEngineTorqueMultiplier 24
    m_aBoostWheels {
     "Wheel_L01" "Wheel_R01" "Wheel_L02" "Wheel_R02"
    }
-   m_bRequireWheelContact 0
    m_ForwardBoostCurve CurveCubicSplineFloat {
     SplineType Custom
     EndCondition Flat
     Knots {
-     0 1.19689
+     0 0.35 1.09
     }
     ParamMin 0
     ParamMax 3
@@ -28,56 +25,44 @@ Vehicle : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
     ValueMax 1
     UnrestrictedFlags 0
     Values {
-     1 0.17653
+     1 1 0.108
     }
     LeftTangents {
-     0 0
+     0 0 0
     }
     RightTangents {
-     0 0
-    }
-   }
-   m_TwistBoostCurve CurveCubicSplineFloat "{6B0426B479D76C18}" {
-    SplineType Custom
-    EndCondition Flat
-    Knots {
-     0 3
-    }
-    ParamMin 0
-    ParamMax 3
-    ValueMin 0
-    ValueMax 1
-    UnrestrictedFlags 0
-    Values {
-     1 0
-    }
-    LeftTangents {
-     0 0
-    }
-    RightTangents {
-     0 0
-    }
-   }
-   m_fForwardPitch 16
-   m_SteeringTwistDampingCurve CurveCubicSplineFloat {
-    SplineType Custom
-    EndCondition OpenFlat
-    Knots {
-     0 1
-    }
-    Values {
-     0 0.75
-    }
-    LeftTangents {
-     2.25 0
-    }
-    RightTangents {
-     2.25 0
+     0 0 0
     }
    }
    m_fSlideDampingThrottle 1
+   m_fShiftUpSpeed 0.72
+   m_fShiftDownSpeed 0.35
    m_fWaterAcceleration 16
    m_fWaterForwardPitch 23
+  }
+  RigidBody "{51DAA09FECF52BBF}" {
+   Mass 2100
+   CenterOfMass 0 0.88 -0.405
+  }
+  VehicleWheeledSimulation "{731B26FCA2F19855}" {
+   Simulation Wheeled "{4D8B26DEA5F25978}" {
+    InertiaOverride 2600 3270 2400
+    Clutch Clutch Clutch {
+     MaxClutchTorque 3400
+    }
+    Gearbox Gearbox Gearbox {
+     Forward {
+      3.2 1.95 1.35 1
+     }
+    }
+    Axles {
+     Axle "{4D8B26DF8CF2F3D8}" {
+      Tyre Tyre "{4D8B26DF33F76974}" {
+       LongitudinalFriction 4.5
+      }
+     }
+    }
+   }
   }
   LBR_JumpComponent "{48613C5FD9794598}" {
    m_fJumpSpeed 64

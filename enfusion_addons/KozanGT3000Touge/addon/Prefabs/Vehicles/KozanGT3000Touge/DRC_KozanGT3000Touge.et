@@ -66,7 +66,6 @@ Vehicle : "{4FB22CC502EE0723}Prefabs/Vehicles/Variants/Car80s_Vehicle_White.et" 
   SCR_VehicleCameraDataComponent "{216DA82C75CDD94B}" {
    m_3rdPersonPitchFactor 1
    m_HorizontalSpringLag 0
-   m_fLBRMaxFollowYawSpeed 75
   }
   VehicleWheeledSimulation "{731B26FCA2F19855}" {
    Animation VehicleAnimation "{5EFCE8533939DA6B}" {

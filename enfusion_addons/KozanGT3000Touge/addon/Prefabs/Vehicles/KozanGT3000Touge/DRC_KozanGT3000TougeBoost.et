@@ -3,7 +3,6 @@ Vehicle : "{C3FC1A1B85BA3B1A}Prefabs/Vehicles/KozanGT3000Touge/DRC_KozanGT3000To
  components {
   LBR_BoostComponent "{E5B853A91CD71EFE}" {
    m_fCapacity 22
-   m_fReverseAcceleration 1
    m_fEngineTorqueMultiplier 3
    m_aBoostWheels {
     "Wheel_L02" "Wheel_R02"
@@ -29,7 +28,6 @@ Vehicle : "{C3FC1A1B85BA3B1A}Prefabs/Vehicles/KozanGT3000Touge/DRC_KozanGT3000To
      0 0 0.18108 0
     }
    }
-   m_fDrivetrainSlipLimit 0.03
    m_fSlideDampingThrottle 0.5
    m_fShiftUpSpeed 0.98
    m_fShiftDownSpeed 0.9

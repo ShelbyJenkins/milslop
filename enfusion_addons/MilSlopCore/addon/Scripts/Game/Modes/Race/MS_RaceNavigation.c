@@ -40,6 +40,8 @@ class MS_RaceNavigationEntity : MS_RaceNavigationMarkerEntity
 	MS_ERaceNavigation m_eNavigation;
 	[Attribute("20", UIWidgets.EditBox, "Native only: target this many metres AFTER the marker along the track, and issue the next order this many metres BEFORE it. Leave room on the course for both points. No extra orders are generated between markers.", "1 500 1", category: "Race/AI Navigation")]
 	float m_fOverlap;
+	[Attribute("100", UIWidgets.EditBox, "Native only. Ground vehicle cruise speed in km/h on the drive TO this marker. The engine can slow down for turns and obstacles.", "1 300 1", category: "Race/AI Navigation")]
+	float m_fNativeCruiseSpeedKmh;
 	[Attribute("0", UIWidgets.ComboBox, "Direct only: hold a fixed throttle percentage or regulate throttle and braking to hold a speed on the drive TO this marker.", "", ParamEnumArray.FromEnum(MS_ERaceDirectControl), category: "Race/AI Navigation")]
 	MS_ERaceDirectControl m_eDirectControl;
 	[Attribute("20", UIWidgets.EditBox, "Direct speed in km/h. Speed control holds this target; throttle control uses it only to estimate steering look-ahead.", "1 300 1", category: "Race/AI Navigation")]
@@ -51,7 +53,7 @@ class MS_RaceNavigationEntity : MS_RaceNavigationMarkerEntity
 
 	override void AppendPreviewInputs(array<vector> inputs)
 	{
-		inputs.Insert(Vector(m_eNavigation, m_fOverlap, 0));
+		inputs.Insert(Vector(m_eNavigation, m_fOverlap, m_fNativeCruiseSpeedKmh));
 		inputs.Insert(Vector(m_eDirectControl, m_fDirectSpeedKmh, m_fDirectThrottlePercent));
 	}
 
@@ -77,8 +79,8 @@ class MS_RaceNavigationEntity : MS_RaceNavigationMarkerEntity
 		MS_RacePreviewGeometry geometry = track.GetPreviewGeometry();
 		vector local;
 		source.Get("coords", local);
-		array<vector> inputs = {GetParent().CoordToParent(local), Vector(geometry.m_iRevision, m_eNavigation, m_fOverlap),
-			Vector(m_eDirectControl, m_fDirectSpeedKmh, m_fDirectThrottlePercent)};
+		array<vector> inputs = {GetParent().CoordToParent(local), Vector(geometry.m_iRevision, 0, 0)};
+		AppendPreviewInputs(inputs);
 		if (MS_RacePreviewGeometry.ReplaceChanged(m_PreviewInputs, inputs))
 		{
 			m_Preview = new MS_RaceNavigationOrder();
@@ -124,6 +126,7 @@ class MS_RaceNavigationEntity : MS_RaceNavigationMarkerEntity
 class MS_RaceNavigationOrder
 {
 	MS_ERaceNavigation m_eNavigation;
+	float m_fNativeCruiseSpeedKmh;
 	float m_fDirectSpeedKmh;
 	float m_fDirectThrottle = -1;
 	float m_fDistance;
@@ -195,6 +198,12 @@ class MS_RaceNavigationOrder
 			else if (overlap >= 1) reason = "AI overlap extends beyond course end";
 			return false;
 		}
+		if (marker.m_fNativeCruiseSpeedKmh < 1 || marker.m_fNativeCruiseSpeedKmh > 300)
+		{
+			reason = "Native cruise speed must be between 1 and 300 km/h";
+			return false;
+		}
+		m_fNativeCruiseSpeedKmh = marker.m_fNativeCruiseSpeedKmh;
 		m_fReleaseDistance -= overlap;
 		m_vRelease = MS_RacePathGeometry.PointAt(points, distances, m_fReleaseDistance);
 		m_vTarget = MS_RacePathGeometry.PointAt(points, distances, m_fDistance + overlap);

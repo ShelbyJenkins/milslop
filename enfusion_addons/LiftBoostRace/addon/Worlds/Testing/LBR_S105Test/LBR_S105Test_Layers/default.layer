@@ -20,11 +20,6 @@ Vehicle LBR_StockS105 : "{A6B0D2923262E755}Prefabs/Vehicles/Wheeled/S105/S105_ye
  coords 134 0.98 18
 }
 Vehicle LBR_LiftedS105 : "{ADE5466F33434EE6}Prefabs/Vehicles/S105/LBR_S105Test.et" {
- components {
-  LBR_BoostComponent "{0F3D457789664FFE}" {
-   m_fAcceleration 6
-  }
- }
  coords 129 1.06 18
 }
 SCR_LoadoutManager LBR_Loadouts : "{B7E5D7F4864D81C0}Prefabs/MP/Managers/Loadouts/LoadoutManager_FFA.et" {

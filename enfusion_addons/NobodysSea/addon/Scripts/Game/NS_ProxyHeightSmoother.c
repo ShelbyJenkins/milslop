@@ -272,6 +272,7 @@ modded class MotorExhaustSystem
 		if (args.GetPoint() == WorldSystemPoint.FrameStart)
 		{
 			NS_ProxyHeightSmoother.Apply(GetWorld(), args.GetTimeSliceSeconds());
+			NS_BeachBallComponent.DrawVehicleHits(args.GetTimeSliceSeconds());
 			return;
 		}
 		super.OnUpdatePoint(args);

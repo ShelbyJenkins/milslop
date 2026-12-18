@@ -807,6 +807,7 @@ MS_ArenaEntityClosed Argent {
    m_sMatchupId "argent-ttdm"
    m_rStartMessageLayout "{21A9839545F5C8DD}UI/layouts/StartMessages/MS_Start_Argent.layout"
    m_sLoadingScreenLocation "Argent Artifact Assault"
+   m_rLoadingScreenImage "{CF3C3AA17A24B8D2}UI/Textures/LoadingScreens/MS_Argent_UI.edds"
    m_eActivation ENABLED
    m_iWarmupAreaId 1
    m_eTimeOverride RANDOM_TIME
