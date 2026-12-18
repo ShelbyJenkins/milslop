@@ -334,9 +334,10 @@ class ACS_CessnaGunMountsComponent : ScriptComponent
 	{
 		BaseWeaponComponent weapon = BaseWeaponComponent.Cast(gun.FindComponent(BaseWeaponComponent));
 		// A rocket pod spawns with its own rockets in its tubes.
-		if (RocketEjectorMuzzleComponent.Cast(weapon.GetCurrentMuzzle()))
+		BaseMuzzleComponent muzzle = weapon.GetCurrentMuzzle();
+		if (RocketEjectorMuzzleComponent.Cast(muzzle))
 			return;
-		BaseMagazineComponent belt = weapon.GetCurrentMuzzle().GetMagazine();
+		BaseMagazineComponent belt = muzzle.GetMagazine();
 		if (!belt)
 		{
 			PrintFormat("Armed Cessna gun mounts: %1 has no belt", gun, level: LogLevel.ERROR);
@@ -344,6 +345,7 @@ class ACS_CessnaGunMountsComponent : ScriptComponent
 		}
 		if (m_iRoundsPerGun > belt.GetMaxAmmoCount())
 			PrintFormat("Armed Cessna gun mounts: %1 rounds per gun exceed the belt's %2", m_iRoundsPerGun, belt.GetMaxAmmoCount(), level: LogLevel.ERROR);
-		belt.SetAmmoCount(Math.Min(m_iRoundsPerGun, belt.GetMaxAmmoCount()));
+		int chambered = muzzle.GetAmmoCount() - belt.GetAmmoCount();
+		belt.SetAmmoCount(Math.Min(m_iRoundsPerGun, belt.GetMaxAmmoCount()) - chambered);
 	}
 }

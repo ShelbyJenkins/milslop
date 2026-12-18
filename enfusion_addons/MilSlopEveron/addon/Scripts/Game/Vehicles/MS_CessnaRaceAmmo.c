@@ -7,7 +7,7 @@ modded class ACS_CessnaGunMountsComponent
 	{
 		super.LoadBelt(gun);
 		if (m_MSRaceAmmo)
-			m_MSRaceAmmo.VisitWeapon(BaseWeaponComponent.Cast(gun.FindComponent(BaseWeaponComponent)), true);
+			m_MSRaceAmmo.CaptureLoadedGun(gun);
 	}
 }
 
@@ -17,6 +17,14 @@ modded class MS_RaceVehicleAmmo
 	{
 		ACS_CessnaGunMountsComponent mounts = ACS_CessnaGunMountsComponent.Cast(vehicle.FindComponent(ACS_CessnaGunMountsComponent));
 		if (mounts) mounts.m_MSRaceAmmo = this;
+	}
+
+	// The race may have captured the full prefab belt before LoadBelt ran.
+	void CaptureLoadedGun(IEntity gun)
+	{
+		BaseMuzzleComponent muzzle = BaseWeaponComponent.Cast(gun.FindComponent(BaseWeaponComponent)).GetCurrentMuzzle();
+		if (muzzle && (muzzle.GetMagazine() || RocketEjectorMuzzleComponent.Cast(muzzle)))
+			m_mAmmo.Set(muzzle, new MS_RaceMuzzleAmmo(muzzle));
 	}
 
 	override protected bool IsDamaged(IEntity mount)
