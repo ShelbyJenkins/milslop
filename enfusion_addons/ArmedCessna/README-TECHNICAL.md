@@ -111,8 +111,10 @@ zboq0 under the [Arma Public License](https://www.bohemia.net/community/licenses
 `ACS_Cessna172_Base.et` removes obsolete wheel data and an unused sound
 reference for Reforger 1.9. `ACS_Cessna172_CockpitPanel.et` updates the
 animation bindings and shows the combined fuel level of both tanks.
-`ACS_Cessna172_Engine.acp` lowers propeller gain with distance and gives the
-local pilot's engine loops higher priority. The revised control-surface animation
+`ACS_Cessna172_Engine.acp` lowers propeller gain with distance and routes the
+pilot's propeller and motor through `VEH_Animations` to keep them out of the
+five voices shared by nearby engines on `VEH_Engine`.
+The revised control-surface animation
 and `ACS_Cessna172_Stripe_Mask.edds` also derive from the Workshop aircraft
 and its burgundy livery. This add-on is published under
 the APL. Propeller Flight Core by PandaMods is a dependency only.
