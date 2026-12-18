@@ -3,12 +3,23 @@ class TP_TirePlacementValidator
 	// Native contact margins and small floor seating adjustments are normal at spawn.
 	protected static const float PENETRATION_TOLERANCE = 0.02;
 
-	static string FindProblem(BaseWorld world, IEntitySource prefab, vector frame[4], array<IEntity> exclusions)
+	protected ref map<IEntity, bool> m_ExcludedRoots;
+	protected IEntity m_Owner;
+
+	void ExcludeRoot(IEntity root)
+	{
+		if (!root) return;
+		if (!m_ExcludedRoots) m_ExcludedRoots = new map<IEntity, bool>();
+		m_ExcludedRoots.Set(root, true);
+	}
+
+	string FindProblem(BaseWorld world, IEntitySource prefab, vector frame[4], IEntity owner)
 	{
 		if (!world || !prefab)
 			return "";
 
-		return FindInTree(world, prefab, frame, exclusions);
+		m_Owner = owner;
+		return FindInTree(world, prefab, frame);
 	}
 
 	static bool IsTireBarrier(IEntitySource prefab)
@@ -24,7 +35,7 @@ class TP_TirePlacementValidator
 		return false;
 	}
 
-	protected static string FindInTree(BaseWorld world, IEntitySource source, vector frame[4], array<IEntity> exclusions)
+	protected string FindInTree(BaseWorld world, IEntitySource source, vector frame[4])
 	{
 		IEntityComponentSource body = SCR_BaseContainerTools.FindComponentSource(source, "RigidBody");
 		BaseContainerList shapes;
@@ -33,7 +44,7 @@ class TP_TirePlacementValidator
 
 		for (int index = 0; shapes && index < shapes.Count(); index++)
 		{
-			string problem = FindOverlap(world, shapes.Get(index), frame, exclusions);
+			string problem = FindOverlap(world, shapes.Get(index), frame);
 			if (!problem.IsEmpty())
 				return problem;
 		}
@@ -53,14 +64,14 @@ class TP_TirePlacementValidator
 				relativeFrame[axis] = relativeFrame[axis] * scale;
 			relativeFrame[3] = position;
 			Math3D.MatrixMultiply4(frame, relativeFrame, childFrame);
-			string problem = FindInTree(world, child, childFrame, exclusions);
+			string problem = FindInTree(world, child, childFrame);
 			if (!problem.IsEmpty())
 				return problem;
 		}
 		return "";
 	}
 
-	protected static string FindOverlap(BaseWorld world, BaseContainer shape, vector frame[4], array<IEntity> exclusions)
+	protected string FindOverlap(BaseWorld world, BaseContainer shape, vector frame[4])
 	{
 		vector offset, orientation;
 		shape.Get("Offset", offset);
@@ -101,7 +112,6 @@ class TP_TirePlacementValidator
 		trace.LayerMask = EPhysicsLayerPresets.Prop;
 		trace.Start = shapeFrame[3];
 		trace.End = trace.Start;
-		trace.ExcludeArray = exclusions;
 		float penetration = -world.TracePosition(trace, IsFixedObstacle);
 		if (penetration <= PENETRATION_TOLERANCE || !trace.TraceEnt)
 			return "";
@@ -118,12 +128,20 @@ class TP_TirePlacementValidator
 			shape.GetName(), name, blocker.GetOrigin(), Math.Round(penetration * 100));
 	}
 
-	protected static bool IsFixedObstacle(IEntity entity)
+	protected bool IsFixedObstacle(IEntity entity)
 	{
 		if (TP_TireNavigationObstacle.Cast(entity))
 			return false;
 
 		Physics body = entity.GetPhysics();
-		return !body || (!body.IsDynamic() && !body.IsKinematic());
+		if (body && (body.IsDynamic() || body.IsKinematic()))
+			return false;
+
+		for (IEntity root = entity; root; root = root.GetParent())
+		{
+			if (root == m_Owner || (m_ExcludedRoots && m_ExcludedRoots.Contains(root)))
+				return false;
+		}
+		return true;
 	}
 }

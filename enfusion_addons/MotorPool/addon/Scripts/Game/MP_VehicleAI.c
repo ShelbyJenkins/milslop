@@ -268,9 +268,8 @@ modded class SCR_AIProcessFailedMovementResult
 	}
 }
 
-// Scripted rebuilds, destruction's included, rebuild only the navmeshes; the road network keeps the state the world
-// loaded with. In 1.9, a road network rebuild that lands between an AI car's route request and its first use of that
-// route can crash the server.
+// In 1.9, rebuilding roads between an AI car's route request and first use can crash the server.
+// Automatic updates from placement and destruction must only rebuild navmeshes.
 modded class SCR_AIWorld
 {
 	override void RequestNavmeshRebuildAreas(notnull array<ref Tuple2<vector, vector>> areas, notnull array<bool> redoRoads)

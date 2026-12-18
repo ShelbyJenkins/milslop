@@ -4,8 +4,7 @@ modded class MS_StartupContext
 	{
 		super.ValidateContentPlacements(owner, content);
 
-		array<IEntity> exclusions = {};
-		int otherEntities = -1;
+		TP_TirePlacementValidator validator;
 		foreach (MS_ArenaPrefabPlacement placement : content.m_aPlacements)
 		{
 			Resource resource = Resource.Load(placement.m_rPrefab);
@@ -15,17 +14,15 @@ modded class MS_StartupContext
 			if (!TP_TirePlacementValidator.IsTireBarrier(source))
 				continue;
 
-			if (otherEntities < 0)
+			if (!validator)
 			{
+				validator = new TP_TirePlacementValidator();
 				foreach (string arenaId, MS_ArenaContentDefinition arena : m_Compiled.m_mArenaContent)
-					ExcludeOtherTirePlacementContent(content, arena, exclusions);
+					ExcludeOtherTirePlacementContent(content, arena, validator);
 				foreach (int areaId, MS_ArenaContentDefinition warmup : m_Compiled.m_mWarmupContent)
-					ExcludeOtherTirePlacementContent(content, warmup, exclusions);
-				otherEntities = exclusions.Count();
+					ExcludeOtherTirePlacementContent(content, warmup, validator);
 			}
-			exclusions.Resize(otherEntities);
-			ExcludeTirePlacementEntity(placement.m_SourceEntityId, exclusions);
-			string problem = TP_TirePlacementValidator.FindProblem(m_World, source, placement.m_aTransform, exclusions);
+			string problem = validator.FindProblem(m_World, source, placement.m_aTransform, m_World.FindEntityByID(placement.m_SourceEntityId));
 			if (problem.IsEmpty())
 				continue;
 
@@ -37,20 +34,11 @@ modded class MS_StartupContext
 	}
 
 	protected void ExcludeOtherTirePlacementContent(MS_ArenaContentDefinition current,
-		MS_ArenaContentDefinition other, array<IEntity> exclusions)
+		MS_ArenaContentDefinition other, TP_TirePlacementValidator validator)
 	{
 		if (other == current)
 			return;
 		foreach (MS_ArenaPrefabPlacement placement : other.m_aPlacements)
-			ExcludeTirePlacementEntity(placement.m_SourceEntityId, exclusions);
-	}
-
-	protected void ExcludeTirePlacementEntity(EntityID id, array<IEntity> exclusions)
-	{
-		IEntity entity = m_World.FindEntityByID(id);
-		if (!entity)
-			return;
-		exclusions.Insert(entity);
-		SCR_EntityHelper.GetHierarchyEntityList(entity, exclusions);
+			validator.ExcludeRoot(m_World.FindEntityByID(placement.m_SourceEntityId));
 	}
 }

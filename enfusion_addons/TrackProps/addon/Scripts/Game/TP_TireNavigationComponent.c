@@ -57,12 +57,16 @@ class TP_TireNavigationComponent : ScriptComponent
 		if (!obstacle)
 			return null;
 
-		// Keep the model collider in the navmesh layers while the prop uses its authored contact shapes.
 		obstacle.SetObject(model, "");
 		obstacle.ClearFlags(EntityFlags.VISIBLE);
 		int navLayers = EPhysicsLayerDefs.Navmesh | EPhysicsLayerDefs.NavmeshVehicle;
-		if (Physics.CreateStatic(obstacle, navLayers))
+		Physics body = Physics.CreateStatic(obstacle, navLayers);
+		if (body)
+		{
+			// Ordinary props also use the navmesh layers and can collide with their own footprint.
+			body.SetResponseIndex(SCR_EPhysicsResponseIndex.NO_COLLISION);
 			return obstacle;
+		}
 
 		delete obstacle;
 		return null;

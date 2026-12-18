@@ -712,6 +712,7 @@ class MS_ScenarioHostComponent : MS_HostComponent
 			m_ReloadState = null;
 			m_iScenarioEpoch = 1;
 		}
+		BeforeOriginalsRetire(compiled);
 		// During a reload clients must register their new worlds before the
 		// authority deletes originals, or their new proxies can miss deletion.
 		if (m_ReloadState)
@@ -727,4 +728,6 @@ class MS_ScenarioHostComponent : MS_HostComponent
 		Replication.BumpMe();
 		return true;
 	}
+
+	protected void BeforeOriginalsRetire(MS_ScenarioCompiledAuthoring compiled) {}
 }

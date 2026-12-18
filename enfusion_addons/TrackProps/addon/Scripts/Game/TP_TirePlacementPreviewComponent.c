@@ -23,7 +23,7 @@ class TP_TirePlacementPreviewComponentClass : ScriptComponentClass
 class TP_TirePlacementPreviewComponent : ScriptComponent
 {
 #ifdef WORKBENCH
-	protected static const int BACKGROUND_CHECKS_PER_BATCH = 12;
+	protected static const int BACKGROUND_CHECKS_PER_BATCH = 4;
 	protected static const int BACKGROUND_BATCH_INTERVAL_MS = 16;
 	protected static int s_iBatchStart;
 	protected static int s_iBackgroundChecks;
@@ -31,13 +31,6 @@ class TP_TirePlacementPreviewComponent : ScriptComponent
 	protected vector m_aCheckedTransform[4];
 	protected bool m_bChecked;
 	protected bool m_bBadPlacement;
-	protected bool m_bJustPlaced;
-
-	override void _WB_OnCreate(IEntity owner, IEntitySource src)
-	{
-		m_bJustPlaced = true;
-		m_bChecked = false;
-	}
 
 	override int _WB_GetAfterWorldUpdateSpecs(IEntity owner, IEntitySource src)
 	{
@@ -73,7 +66,17 @@ class TP_TirePlacementPreviewComponent : ScriptComponent
 			return;
 
 		if (needsCheck)
-			CheckPlacement(owner, frame, api, source);
+		{
+			// A paste or group drag can change hundreds of props in one update.
+			if (!TakeBackgroundCheck() && !api.IsEntitySelectedAsMain(source))
+				return;
+
+			TP_TirePlacementValidator validator = new TP_TirePlacementValidator();
+			m_bBadPlacement = !validator.FindProblem(world, source, frame, owner).IsEmpty();
+			for (int axis = 0; axis < 4; axis++)
+				m_aCheckedTransform[axis] = frame[axis];
+			m_bChecked = true;
+		}
 
 		if (!m_bBadPlacement)
 			return;
@@ -97,21 +100,6 @@ class TP_TirePlacementPreviewComponent : ScriptComponent
 				return true;
 		}
 		return false;
-	}
-
-	protected void CheckPlacement(IEntity owner, vector frame[4], WorldEditorAPI api, IEntitySource source)
-	{
-		BaseWorld world = owner.GetWorld();
-		if (!m_bChecked && !m_bJustPlaced && !TakeBackgroundCheck() && !api.IsEntitySelected(source))
-			return;
-
-		array<IEntity> exclusions = {owner};
-		SCR_EntityHelper.GetHierarchyEntityList(owner, exclusions);
-		m_bBadPlacement = !TP_TirePlacementValidator.FindProblem(world, source, frame, exclusions).IsEmpty();
-		for (int axis = 0; axis < 4; axis++)
-			m_aCheckedTransform[axis] = frame[axis];
-		m_bChecked = true;
-		m_bJustPlaced = false;
 	}
 
 	protected static bool TakeBackgroundCheck()

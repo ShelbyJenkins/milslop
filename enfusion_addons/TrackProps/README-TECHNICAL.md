@@ -11,13 +11,12 @@ Arma Reforger and [Surface Text](../SurfaceText/README.md).
   lower tires share one native rigid body. The top tire of each stack has its
   own native body and a hollow collider that fits around a post.
 - Use **Flip Arrows** on an arrow barricade to reverse its direction.
-- In World Editor, a red **Bad placement** marker appears above a barricade or
-  stack if its colliders overlap a fixed object. The marker updates as you move it.
-- In Mil Slop Everon, **Validate Server Startup** rejects a barricade or stack
-  whose authored colliders penetrate a fixed object by more than 2 cm. Server
-  startup runs the same check. The error identifies the placement and the
-  obstruction. Clear the overlap and refresh the area's snapshot after moving
-  an authored prop.
+- World Editor marks barricades and stacks that penetrate a fixed object by
+  more than 2 cm. Moving the prop updates the marker. Moving only the obstacle
+  can leave the marker stale.
+- In Mil Slop Everon, refresh the area's snapshot after edits. **Validate
+  Server Startup** and server startup check saved placements independently
+  of the markers and report the obstruction.
 - `Prefabs/Props/Ramps` contains terrain-fitting duckboard ramps and wooden
   car and boat jump ramps.
 
@@ -33,17 +32,15 @@ node so it can be removed independently.
 
 ## AI navigation
 
-In worlds with native vehicle navigation enabled, dedicated model colliders
-define the navmesh footprints of barricade boxes and weighted stack poles.
-Tires use ordinary prop collision layers. A nearby navmesh rebuild can pick
-them up the same way it picks up stock props.
-The authority refreshes each obstacle's footprint when it spawns, settles
-in a new position for half a second, or is removed. Nearby changes merge,
-and the queue submits at most one area every 50 ms.
+The authority updates vehicle navmesh footprints for barricade boxes and
+stack poles on spawn, removal and after 500 ms asleep if either bounds corner
+moved at least 20 cm. Nearby requests merge and run at most once per 50 ms.
+Loose tires use ordinary prop collision.
 
-Native drivers can still follow a mapped road through a tire prop. Rebuilding
-the loaded road network can crash the server when a driver starts a route.
-Direct race steering follows the course line.
+Everon requests one road rebuild per world load before retiring arena originals.
+Active vehicle AI or seated drivers skip the rebuild. The host keeps temporary
+footprints for 60 seconds before match selection because the engine has no
+completion event. Match setup and teardown update only the navmesh.
 
 ## Release checks
 

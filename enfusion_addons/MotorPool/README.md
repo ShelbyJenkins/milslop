@@ -19,6 +19,6 @@ FOR MODDERS
 - Pads are VoroDeploy spawn pads. Place them in Workbench and set them up there; a game mode requests a vehicle by pad and team from script.
 - Every new vehicle and its crew are handed to the game mode, so it can remove them when its match ends.
 
-Loading Motor Pool stops scripted rebuilds from changing the AI road network in every world, not only Motor Pool's; navmeshes still rebuild. On Reforger 1.9 a road-network rebuild can crash the server while AI cars are driving.
+Motor Pool limits automatic rebuilds after placement, deletion or destruction to navmeshes in every world. On Reforger 1.9, rebuilding roads while an AI car starts a route can crash the server.
 
 The source repository is private.
