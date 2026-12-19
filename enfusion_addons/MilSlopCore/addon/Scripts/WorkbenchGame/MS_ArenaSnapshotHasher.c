@@ -117,18 +117,18 @@ class MS_ArenaSnapshotHasher
 		return true;
 	}
 
-	static string HashOf(string text, out string normalized)
+	static string HashOf(string text, bool addedReplication, out string normalized)
 	{
 		// Grouped child order is canonicalized before assigning content identity.
-		normalized = Normalize(text);
+		normalized = Normalize(text, addedReplication);
 		return HashText("arena-placement-v3\n" + normalized);
 	}
 
 	// Container declarations remain significant even without properties:
 	// default components, added children and empty array overrides have behavior.
-	// Entity IDs, the live root transform, forced root replication IDs and fresh
+	// Entity IDs, the live root transform, synthesized root replication IDs and fresh
 	// container IDs inside fully materialized scenery are excluded.
-	static string Normalize(string text)
+	static string Normalize(string text, bool addedReplication)
 	{
 		text.Replace("\r", "");
 		array<string> raw = {};
@@ -152,7 +152,8 @@ class MS_ArenaSnapshotHasher
 			if (opens && line.Contains(MS_ArenaSceneryConverter.PREFAB)) sceneryDepth = depth;
 			// Converted scenery owns fully resolved blocks. Their new native
 			// container IDs vary between clones; their values define identity.
-			if (opens && sceneryDepth >= 0)
+			bool rootReplication = opens && depth == 2 && line.StartsWith("RplComponent \"{");
+			if (opens && sceneryDepth >= 0 && !rootReplication)
 			{
 				int idStart = line.IndexOf("\"{");
 				if (idStart >= 0 && line.Length() >= idStart + 20 && line.Substring(idStart + 18, 2) == "}\"")
@@ -160,10 +161,9 @@ class MS_ArenaSnapshotHasher
 			}
 			if (!opens && depth == 1 && (line.StartsWith("coords ") || line.StartsWith("angles ") || line.StartsWith("scale ")))
 				continue;
-			// The export forces one RplComponent. A prop without one gets it
-			// created on the clone with a fresh container id, so only its body
-			// counts.
-			if (opens && depth == 2 && line.StartsWith("RplComponent \"{"))
+			// An inherited override must match its prefab component ID.
+			// Only a component created on the export clone has a disposable ID.
+			if (rootReplication && addedReplication)
 				line = "RplComponent {";
 			if (opens && line.StartsWith("MS_PrefabOwnershipComponent \"{"))
 				line = "MS_PrefabOwnershipComponent {";

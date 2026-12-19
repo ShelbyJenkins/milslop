@@ -167,7 +167,7 @@ MS_ArenaEntityClosed Argent {
  components {
   MS_ArenaAutoContentComponent "{E5D85437E0EF4986}" {
    m_bEnabled 1
-   m_rSnapshot "{ED88C18FF6243183}Prefabs/Generated/MilSlopEveron/Arenas/Argent/Argent_Content.E89F593E1FB7113E.et"
+   m_rSnapshot "{4BC2F5A076C3F744}Prefabs/Generated/MilSlopEveron/Arenas/Argent/Argent_Content.D8581DC00F6FD5C0.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Argent"
   }
   RV_ZoneConfigurationComponent "{A3780EB10789460C}" {

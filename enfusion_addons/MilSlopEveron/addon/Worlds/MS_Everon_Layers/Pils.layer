@@ -2,7 +2,7 @@ MS_ArenaEntityClosed Pils {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{7D162111FB779ED5}Prefabs/Generated/MilSlopEveron/Arenas/Pils/Pils_Content.B3BFDD334F895533.et"
+   m_rSnapshot "{B2C2DD9066CDB46D}Prefabs/Generated/MilSlopEveron/Arenas/Pils/Pils_Content.826C2E181E35A618.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Pils"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {

@@ -2,7 +2,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
  components {
   MS_ArenaAutoContentComponent "{7EB732468D635C91}" {
    m_bEnabled 1
-   m_rSnapshot "{27BF26CF95BB176D}Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour/ThirtyTwoMilesAnHour_Content.40CD186A50EEF06A.et"
+   m_rSnapshot "{44BD465FDA88B863}Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour/ThirtyTwoMilesAnHour_Content.D7E3D5EEE805ADEE.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour"
   }
   RV_PathZoneConfigurationComponent "{2E3775B379A1D206}" {

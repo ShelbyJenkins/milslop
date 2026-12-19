@@ -2,7 +2,7 @@ MS_ArenaEntityStraight SineQuaNon {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{44FD8089055543BD}Prefabs/Generated/MilSlopEveron/Arenas/SineQuaNon/SineQuaNon_Content.311F4AC5F34642C5.et"
+   m_rSnapshot "{C360FF1FBA3EF55B}Prefabs/Generated/MilSlopEveron/Arenas/SineQuaNon/SineQuaNon_Content.40420F0E0269070E.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/SineQuaNon"
   }
   RV_StraightWallConfigurationComponent "{A8A920017A514D42}" {

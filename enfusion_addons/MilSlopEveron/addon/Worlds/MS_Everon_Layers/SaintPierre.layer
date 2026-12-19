@@ -2,7 +2,7 @@ MS_ArenaEntityClosed SaintPierre {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{F53DAA8FA85EF5AE}Prefabs/Generated/MilSlopEveron/Arenas/SaintPierre/SaintPierre_Content.5E918D284573A528.et"
+   m_rSnapshot "{D8861EEDF7B49DF3}Prefabs/Generated/MilSlopEveron/Arenas/SaintPierre/SaintPierre_Content.2E4C9D40152EB540.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/SaintPierre"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {

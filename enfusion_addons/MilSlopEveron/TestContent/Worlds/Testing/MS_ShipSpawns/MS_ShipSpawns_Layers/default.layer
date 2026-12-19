@@ -4,7 +4,7 @@ MS_ArenaEntityClosed ShipArena {
  components {
   MS_ArenaAutoContentComponent "{6E44E1A0C3B4D602}" {
    m_bEnabled 1
-   m_rSnapshot "{382F9A5C4F5160A5}Prefabs/Generated/MilSlopTestContent/ShipSpawns/ShipArena_Content.D5BC54E6C6110CE6.et"
+   m_rSnapshot "{4BC052BB6B2E614C}Prefabs/Generated/MilSlopTestContent/ShipSpawns/ShipArena_Content.DE8432B7CED8EAB7.et"
    m_sOutputDirectory "$MilSlopTestContent:Prefabs/Generated/MilSlopTestContent/ShipSpawns"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {

@@ -330,7 +330,7 @@ class MS_ArenaContentBaker
 	// authored child names separately for serialization. Both the hash and the
 	// generated prefab come from clones made this way.
 	static IEntitySource CreatePlacementClone(WorldEditorAPI api, MS_ArenaContentSource source, int i,
-		IEntitySource scratch, map<IEntitySource, string> names, out string reason)
+		IEntitySource scratch, map<IEntitySource, string> names, out bool addedReplication, out string reason)
 	{
 		MS_ArenaContentSourceEntry entry = source.m_aEntries[i];
 		IEntitySource clone = api.CreateClonedEntity(entry.m_Source, "", scratch, true);
@@ -380,7 +380,7 @@ class MS_ArenaContentBaker
 		if (valid)
 			valid = PrepareOwnership(api, clone, reason);
 		if (valid)
-			valid = PrepareRoot(api, clone, reason);
+			valid = PrepareRoot(api, clone, addedReplication, reason);
 		if (valid)
 			return clone;
 		api.DeleteEntity(clone);
@@ -401,7 +401,7 @@ class MS_ArenaContentBaker
 		return source;
 	}
 
-	protected static bool PrepareRoot(WorldEditorAPI api, IEntitySource source, out string reason)
+	protected static bool PrepareRoot(WorldEditorAPI api, IEntitySource source, out bool addedReplication, out string reason)
 	{
 		if (!api.SetVariableValue(source, null, "coords", "0 0 0")
 			|| !api.SetVariableValue(source, null, "angles", "0 0 0")
@@ -428,7 +428,8 @@ class MS_ArenaContentBaker
 		for (int i; i < source.GetComponentCount(); i++)
 			if (source.GetComponent(i).GetClassName() == "RplComponent")
 				replication = source.GetComponent(i);
-		if (!replication)
+		addedReplication = !replication;
+		if (addedReplication)
 			replication = api.CreateComponent(source, "RplComponent");
 		for (int component; replication && component < source.GetComponentCount(); component++)
 		{

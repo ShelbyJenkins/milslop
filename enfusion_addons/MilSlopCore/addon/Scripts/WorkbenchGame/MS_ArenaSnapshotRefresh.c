@@ -225,7 +225,8 @@ class MS_ArenaSnapshotRefresh
 					continue;
 				create.RemoveItem(file);
 				map<IEntitySource, string> names = new map<IEntitySource, string>();
-				IEntitySource clone = MS_ArenaContentBaker.CreatePlacementClone(api, captured, i, workspace, names, reason);
+				bool addedReplication;
+				IEntitySource clone = MS_ArenaContentBaker.CreatePlacementClone(api, captured, i, workspace, names, addedReplication, reason);
 				valid = clone && MS_ArenaPrefabSynchronizer.CreateTemplate(api, clone, names, file, reason);
 				if (clone && !api.DeleteEntity(clone))
 					valid = false;
@@ -336,6 +337,7 @@ class MS_ArenaSnapshotRefresh
 		array<ref map<IEntitySource, string>> names = {};
 		map<IEntitySource, int> unmodified = new map<IEntitySource, int>();
 		array<int> representatives = {}, cloneEntries = {};
+		array<bool> addedRoots = {};
 		for (int c; valid && c < captured.m_aEntries.Count(); c++)
 		{
 			IEntitySource source = captured.m_aEntries[c].m_Source;
@@ -352,13 +354,15 @@ class MS_ArenaSnapshotRefresh
 			representatives.Insert(clones.Count());
 			if (prefab) unmodified.Insert(prefab, clones.Count());
 			map<IEntitySource, string> cloneNames = new map<IEntitySource, string>();
-			IEntitySource clone = MS_ArenaContentBaker.CreatePlacementClone(api, captured, c, workspace, cloneNames, reason);
+			bool addedReplication;
+			IEntitySource clone = MS_ArenaContentBaker.CreatePlacementClone(api, captured, c, workspace, cloneNames, addedReplication, reason);
 			valid = clone != null;
 			if (valid)
 			{
 				clones.Insert(clone);
 				names.Insert(cloneNames);
 				cloneEntries.Insert(c);
+				addedRoots.Insert(addedReplication);
 			}
 		}
 		array<string> texts = {};
@@ -376,7 +380,7 @@ class MS_ArenaSnapshotRefresh
 		for (int i; valid && i < texts.Count(); i++)
 		{
 			string normalized;
-			string file = prefix + "_" + MS_ArenaSnapshotHasher.HashOf(texts[i], normalized) + ".et";
+			string file = prefix + "_" + MS_ArenaSnapshotHasher.HashOf(texts[i], addedRoots[i], normalized) + ".et";
 			string previous;
 			// A hash is a lookup key, not proof of equality. Reject a collision
 			// between new placements or an externally modified generated file.
@@ -385,7 +389,7 @@ class MS_ArenaSnapshotRefresh
 			string comparison = "same_pass";
 			if (!compared && MS_ArenaContentBaker.FileExists(file))
 			{
-				previous = MS_ArenaSnapshotHasher.Normalize(MS_ArenaSnapshotHasher.ReadGeneratedText(file));
+				previous = MS_ArenaSnapshotHasher.Normalize(MS_ArenaSnapshotHasher.ReadGeneratedText(file), addedRoots[i]);
 				mismatch = previous != normalized;
 				comparison = "saved_prefab";
 			}

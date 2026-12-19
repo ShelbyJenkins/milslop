@@ -2,7 +2,7 @@ MS_ArenaEntityStraight IslandedInAStreamOfStars {
  components {
   MS_ArenaAutoContentComponent "{8BDA625F5EEAD063}" {
    m_bEnabled 1
-   m_rSnapshot "{76DF572285B5A29F}Prefabs/Generated/MilSlopEveron/Arenas/IslandedInAStreamOfStars/IslandedInAStreamOfStars_Content.F1186B48C655C348.et"
+   m_rSnapshot "{FB1F5C961EBEE8FC}Prefabs/Generated/MilSlopEveron/Arenas/IslandedInAStreamOfStars/IslandedInAStreamOfStars_Content.158355B7EAC0ADB7.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/IslandedInAStreamOfStars"
   }
   RV_StraightWallConfigurationComponent "{A8A920017A514D42}" {
