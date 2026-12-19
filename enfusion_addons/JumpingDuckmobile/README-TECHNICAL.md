@@ -20,7 +20,9 @@ gearing. Brake torque scales with wheel radius and chassis mass, retaining
 the UAZ's front-to-rear brake balance. The Duckmobile has more engine torque
 and more tyre grip on both axles than the UAZ. Its
 sound list leaves out the Workshop dampers sound, whose signals and samples no
-longer exist; the wheels and suspension sound like the base UAZ. The `Parts`
+longer exist; the wheels and suspension sound like the base UAZ. Its horn is a
+copy of the base UAZ horn playing the Workshop quack, because the Workshop horn
+was built on older signal versions. The `Parts`
 prefabs are the Workshop decorations with the Hierarchy component an attached
 part needs. The bread and the rear right door drop Workshop material
 assignments their meshes do not use, and the flowerpot is a base-game multiphase
