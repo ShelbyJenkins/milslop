@@ -35,10 +35,10 @@ clients. Put reusable content in authored prefabs.
 
 ## Identity and publication
 
-Refresh hashes the native export of each placement after normalizing its root
-transform and replication. Unedited copies share an export. Instance values,
-children and empty components or containers affect identity. Ordinary props
-retain prefab inheritance. Converted scenery saves its inherited settings.
+Placement hashes ignore the root transform and replication IDs created by the baker.
+Existing root replication IDs must match. Unedited copies share an export.
+Instance values, children and empty components or containers affect identity.
+Ordinary props retain prefab inheritance. Converted scenery saves inherited settings.
 
 Placement files and receipts are immutable. Refresh checks normalized content
 before reusing a placement file. Receipts store sorted placement keys, prefab
