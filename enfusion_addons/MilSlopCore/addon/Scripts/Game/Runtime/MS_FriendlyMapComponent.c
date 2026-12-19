@@ -88,7 +88,7 @@ class MS_FriendlyMapComponent : SCR_BaseGameModeComponent
 		MS_FriendlyMapSnapshot snapshot = new MS_FriendlyMapSnapshot();
 		foreach (IEntity entity : m_Tracked)
 		{
-			if (!SharesPosition(viewer, SCR_FactionManager.SGetFaction(entity)) || !IsLive(entity))
+			if (!SharesPosition(viewer, SCR_AIFactionHandling.GetEntityPerceivedFaction(entity)) || !IsLive(entity))
 				continue;
 			int playerId = players.GetPlayerIdFromControlledEntity(entity);
 			if (playerId > 0 && !SharesPosition(viewer, SCR_FactionManager.SGetPlayerFaction(playerId)))

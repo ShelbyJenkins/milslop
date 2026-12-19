@@ -410,8 +410,6 @@ class MS_RaceModeFactory : MS_AuthoredModeFactory
 			context.Fail(owner + ": aircraft requires an Aircraft Route");
 		if (survival && !MP_VehicleNavigationComponent.FindNavigationSource(vehicle))
 			context.Fail(owner + ": last-survivor vehicles need MotorPool navigation");
-		if (!SCR_BaseContainerTools.FindComponentSource(vehicle, FactionAffiliationComponent))
-			context.Fail(owner + ": needs FactionAffiliationComponent");
 		if (!SCR_BaseContainerTools.FindComponentSource(vehicle, SCR_AIVehicleUsageComponent))
 			context.Fail(owner + ": needs SCR_AIVehicleUsageComponent for its AI driver");
 		if (!SCR_BaseContainerTools.FindComponentSource(vehicle, SCR_EditableVehicleComponent))
@@ -1927,9 +1925,6 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 					RemoveBody(occupant);
 				racer.m_Group = null;
 				racer.m_fSeatDeadline = GetGame().GetWorld().GetWorldTime() + STAND_IN_SEAT_MS;
-				FactionAffiliationComponent vehicleFaction = FactionAffiliationComponent.Cast(vehicle.FindComponent(FactionAffiliationComponent));
-				if (vehicleFaction)
-					vehicleFaction.SetAffiliatedFaction(GetGame().GetFactionManager().GetFactionByKey("FFA"));
 				return true;
 			}
 			if (crew.Count() != 1 || !crew[0] || !racer.m_Group)
@@ -1969,13 +1964,15 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 		}
 		Faction faction = GetGame().GetFactionManager().GetFactionByKey("FFA");
 		FactionAffiliationComponent affiliation = FactionAffiliationComponent.Cast(racer.m_Driver.FindComponent(FactionAffiliationComponent));
-		FactionAffiliationComponent vehicleFaction = FactionAffiliationComponent.Cast(vehicle.FindComponent(FactionAffiliationComponent));
-		if (!affiliation || affiliation.GetAffiliatedFaction() != faction || !vehicleFaction)
+		if (!affiliation || affiliation.GetAffiliatedFaction() != faction)
 		{
-			reason = "race driver must use FFA affiliation and vehicle must support faction affiliation";
+			reason = "race driver must use FFA affiliation";
 			return false;
 		}
-		vehicleFaction.SetAffiliatedFaction(faction);
+		// The pad seats its driver before giving it FFA, and the car took the driver's earlier faction.
+		PerceivableComponent perceivable = PerceivableComponent.Cast(vehicle.FindComponent(PerceivableComponent));
+		if (perceivable)
+			perceivable.SetPerceivedFactionOverride(faction);
 		if (!crewed)
 		{
 			ApplyRacerAppearance(racer, racer.m_iPlayerId);

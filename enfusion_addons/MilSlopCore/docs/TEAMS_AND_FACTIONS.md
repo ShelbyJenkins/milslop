@@ -333,3 +333,10 @@ bot left starts in a new vehicle. Shared deployment retains the entry reason
 through placement and possession, and records gameplay admission only after
 possession succeeds.
 AL retains its own two-to-six-team authoring limits.
+
+## Vehicles
+
+Anyone may board any vehicle. Reforger refuses a seat in a vehicle whose
+affiliated faction is hostile to the character, so a vehicle never holds one;
+its crew's faction is its perceived faction instead. Read a vehicle's faction
+with `SCR_AIFactionHandling.GetEntityPerceivedFaction`, not its affiliation.
