@@ -508,16 +508,6 @@ class MS_SurvivorComponent : MS_BotSpawnProviderComponent
 		m_bActive = false;
 		CancelTakeovers();
 		array<MS_Participant> participants = m_Roster.GetParticipants();
-		// Close respawns before killing. A native death callback cannot enqueue a replacement.
-		foreach (MS_Participant subject : participants)
-		{
-			if (!IsCurrentParticipant(subject) || !IsAlive(subject.m_Actor)) continue;
-			if (expired && !m_SafeSide.Contains(subject.m_Actor.GetOrigin()))
-			{
-				SCR_DamageManagerComponent damage = SCR_DamageManagerComponent.GetDamageManager(subject.m_Actor);
-				if (damage) damage.Kill(Instigator.CreateInstigator(GetGame().GetGameMode()));
-			}
-		}
 		MS_SurvivalOutcome outcome = CollectSurvivors();
 		MS_MatchResult result = outcome.CreateResult(m_Context, expired);
 		string caption = "NO SURVIVORS";
