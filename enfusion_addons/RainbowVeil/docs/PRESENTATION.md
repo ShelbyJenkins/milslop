@@ -713,9 +713,11 @@ The wall deals its configured contact damage at the face.
 A native correction replays the driver's moves without the wall's push, so it
 misses again and repeats once a second: a client's car parked against the wall
 was corrected by 0.3-0.5 m every second, and one driven through the field at
-18 mph by up to 3.7 m. Within the wall's reach the server holds native
+18 mph by up to 3.7 m. Inside the field the server holds native
 corrections for a client's car and replays the driver's reported motion
 instead (see [Localized Low Gravity](../../LocalizedLowGravity/README-TECHNICAL.md)).
+Outside it corrections stay native, so a hit between two cars there still
+reaches the server.
 With the client 27 ms each way from the server, both cases then had none. The
 [vehicle corrections test](../TestContent/Worlds/Testing/RV_VehicleCorrections/README.md)
 checks this.

@@ -29,8 +29,8 @@ modded class Vehicle
 	protected vector m_vLLGInputs;
 	protected ref array<float> m_aLLGReports;
 
-	//! Server and driver: a field may push this vehicle soon.
-	void LLG_FieldNear()
+	//! Server and driver: a field may push this vehicle soon. The hold outlasts the last call by followMs.
+	void LLG_FieldNear(float followMs = LLG_FOLLOW_MS)
 	{
 		RplComponent rpl = RplComponent.Cast(FindComponent(RplComponent));
 		// Only a vehicle that a client simulates receives corrections.
@@ -47,7 +47,7 @@ modded class Vehicle
 				s_aLLGFollowed = {};
 			s_aLLGFollowed.Insert(this);
 		}
-		m_fLLGFollowUntil = now + LLG_FOLLOW_MS;
+		m_fLLGFollowUntil = Math.Max(m_fLLGFollowUntil, now + followMs);
 		// The server can check the driver's next move before the next step.
 		LLG_StepFollow(now);
 	}
