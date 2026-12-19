@@ -1036,6 +1036,7 @@ MS_ArenaEntityClosed Vanilla {
    {
     coords 0 0 0
     m_sMatchupId "vanilla-ttdm"
+    m_iBotSharePercent 13
     m_rStartMessageLayout "{ADB1354DE6C3F4F3}UI/layouts/StartMessages/MS_Start_Vanilla.layout"
     m_rLoadingScreenImage "{69D7289920A089D7}UI/Textures/LoadingScreens/MS_Vanilla_UI.edds"
     m_sLoadingScreenLocation "Vanilla TDM"
@@ -1290,6 +1291,7 @@ MS_ArenaEntityClosed Vanilla {
    Vanilla_Fort_KOTH {
     coords 0 0 0
     m_sMatchupId "vanilla-fort-koth"
+    m_iBotSharePercent 13
     m_rStartMessageLayout "{ADB1354DE6C3F4F3}UI/layouts/StartMessages/MS_Start_Vanilla.layout"
     m_rLoadingScreenImage "{69D7289920A089D7}UI/Textures/LoadingScreens/MS_Vanilla_UI.edds"
     m_sLoadingScreenLocation "Vanilla KoTH"

@@ -129,7 +129,7 @@ def check(boat, selected, overrides=()):
     project, relative = world_project(resource)
     project_id = re.search(r'\bID\s+"([^"]+)"', project.read_text(encoding="utf-8-sig")).group(1)
     dependencies = ["ADE1A1DE00000006", *world_addon_guids(project, relative)]
-    fps = {"deck-lock": 240, "deck-bench": 1000}.get(name, 60)
+    fps = {"deck-lock": 240, "deck-bench": 1000}.get(name, 120)
     args += ["-maxFPS", str(fps)]
     session = Path(tempfile.mkdtemp(prefix=f"cbmc-{boat}-{selected}-"))
     if selected in OBSERVER:
@@ -178,7 +178,7 @@ def trial(boat, name, step=None, **options):
     project, _ = world_project(resource)
     session = Path(tempfile.mkdtemp(prefix=f"cbm-{boat}-{name}-"))
     run_id = session.name
-    args = ["-cbmRunId", run_id, "-maxFPS", "60"]
+    args = ["-cbmRunId", run_id]
     for key, value in options.items():
         args += ["-cbm" + key[0].upper() + key[1:], str(value)]
     source = config_path(boat)
@@ -192,7 +192,7 @@ def trial(boat, name, step=None, **options):
               if p.suffix.lower() in extensions and p.is_file()}
     engine = server_executable()
     manifest = dict(runId=run_id, boat=boat, boatConfig=str(source), boatConfigSha256=digest(source),
-                    trial=name, world=resource, step=step, maxFps=60, engineExecutable=str(engine),
+                    trial=name, world=resource, step=step, maxFps=120, engineExecutable=str(engine),
                     engineSha256=digest(engine), sourceRoot="repository", sourceHashes=hashes, **options)
     manifest["revision"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=WORKSPACE, text=True).strip()
     if "seas" in manifest:

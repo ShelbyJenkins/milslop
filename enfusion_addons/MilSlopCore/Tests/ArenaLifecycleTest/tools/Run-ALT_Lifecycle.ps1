@@ -45,9 +45,9 @@ $SessionDirectory = [IO.Path]::GetFullPath($SessionDirectory)
 if (Test-Path -LiteralPath $SessionDirectory) { throw "Session directory already exists: $SessionDirectory" }
 [void](New-Item -ItemType Directory -Path $SessionDirectory)
 $altRoots = (@("$GameDirectory/addons") + @(Get-RepositoryAddonSearchRoots $altRepository)) -join ','
-$altShared = @('-gproj', (Quote-ALTArgument $altProject), '-altLifecycleTest', '-logsDir', 'run', '-noThrow', '-disableCrashReporter', '-noPause', '-maxFPS', '30', '-noBackend', '-noSound')
+$altShared = @('-gproj', (Quote-ALTArgument $altProject), '-altLifecycleTest', '-logsDir', 'run', '-noThrow', '-disableCrashReporter', '-noPause', '-noBackend', '-noSound')
 $altServerProfile = Join-Path $SessionDirectory 'server'
-$altServerArgs = $altShared + @('-addons', 'B93719D4C02E68AF', '-addonsDir', (Quote-ALTArgument "$ServerDirectory/addons,$altRoots"), '-server', '$ArenaLifecycleTest:Worlds/ALT_Lifecycle.ent', '-profile', (Quote-ALTArgument $altServerProfile))
+$altServerArgs = $altShared + @('-maxFPS', '120', '-addons', 'B93719D4C02E68AF', '-addonsDir', (Quote-ALTArgument "$ServerDirectory/addons,$altRoots"), '-server', '$ArenaLifecycleTest:Worlds/ALT_Lifecycle.ent', '-profile', (Quote-ALTArgument $altServerProfile))
 $altProcesses = New-Object 'System.Collections.Generic.List[object]'
 $altServerLog = Join-Path $altServerProfile 'logs/run/script.log'
 $altResult = $null
@@ -71,7 +71,7 @@ try {
             # GameMode_Plain's auto spawn logic deploys the client, which is not given -autodeployFaction: a
             # diagnostics client answers each death with a diagnostics-only spawn request that the server,
             # built without diagnostics, cannot decode, and the server crashes.
-            $altClientArgs = $altShared + @('-addons', 'B93719D4C02E68AF', '-addonsDir', (Quote-ALTArgument $altRoots), '-client', "127.0.0.1:$Port", '-profile', (Quote-ALTArgument $altClientProfile))
+            $altClientArgs = $altShared + @('-maxFPS', '30', '-addons', 'B93719D4C02E68AF', '-addonsDir', (Quote-ALTArgument $altRoots), '-client', "127.0.0.1:$Port", '-profile', (Quote-ALTArgument $altClientProfile))
             $altWindowStyle = 'Hidden'
             if ($ShowClient) { $altWindowStyle = 'Normal' }
             $altClient = Start-MSTestEngine $altClientExe $altClientProfile $altClientArgs $altWindowStyle

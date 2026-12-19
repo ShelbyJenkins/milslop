@@ -107,7 +107,7 @@ def main():
                 raise ValueError(f"Race did not start; see {profile}")
 
         run_world(project, world, profile=profile, timeout=args.cap_seconds, decide=verdict, additional_guids=additional,
-                  args=["-raceNavBots", str(args.bots), "-noPause", "-maxFPS", "60", "-logLevel", "debug"], logs_dir="racenav")
+                  args=["-raceNavBots", str(args.bots), "-noPause", "-logLevel", "debug"], logs_dir="racenav")
         result = "done"
     finally:
         console = profile / "logs/racenav/console.log"

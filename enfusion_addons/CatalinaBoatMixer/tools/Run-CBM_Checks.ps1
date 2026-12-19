@@ -379,11 +379,12 @@ if ($DeckVelocityMatch -ge 0) { $checkArguments += "-cbmcDeckVelocityMatchHook=$
 if ($DeckVelocityMatch -ge 0) { $checkArguments += "-cbmcDeckVelocityMatchTarget=$DeckVelocityMatchTarget" }
 if ($DeckHolding) { $checkArguments += '-cbmcDeckHolding=1' }
 $quotedCheckArguments = @($checkArguments | ForEach-Object { if ($_ -match '\s') { Quote-Argument $_ } else { $_ } })
+$serverFps = if ($PSBoundParameters.ContainsKey('MaxFps') -or $Check -in 'deck-lock','deck-bench') { $MaxFps } else { 120 }
 $serverArgs = @('-gproj', (Quote-Argument $project), '-addons', $addonGuids,
     '-addonsDir', (Quote-Argument $addonsDir),
     '-server', (Quote-Argument $serverWorld), '-addr', "127.0.0.1:$Port",
     '-profile', (Quote-Argument $serverProfile), '-logsDir', 'cbmc',
-    '-maxFPS', "$MaxFps", '-noBackend', '-noThrow', '-disableCrashReporter', '-noPause', '-noSound') + $quotedCheckArguments
+    '-maxFPS', "$serverFps", '-noBackend', '-noThrow', '-disableCrashReporter', '-noPause', '-noSound') + $quotedCheckArguments
 if ($Check -eq 'heli-load' -or ($Check -eq 'wheel-frame' -and $WheelFrameHook -eq 'system')) {
     # The passive force recorder and the wheel-frame shift need ordered world systems, each
     # selected only for its own run.
@@ -424,7 +425,7 @@ if ($Play) {
         '-addonsDir', (Quote-Argument $addonsDir),
         '-server', $serverWorld, '-addr', "127.0.0.1:$Port",
         '-profile', (Quote-Argument $serverProfile), '-logsDir', 'play',
-        '-maxFPS', "$MaxFps", '-noBackend', '-noThrow', '-disableCrashReporter', '-noPause', '-noSound') + $deckScenarioArguments
+        '-maxFPS', "$serverFps", '-noBackend', '-noThrow', '-disableCrashReporter', '-noPause', '-noSound') + $deckScenarioArguments
     $playClientArgs = @('-gproj', (Quote-Argument $project), '-addons', $addonGuids,
         '-addonsDir', (Quote-Argument "$GameDirectory/addons,$repositoryAddonRoots,$workshopDir"),
         '-client', "127.0.0.1:$Port",

@@ -314,7 +314,7 @@ if __name__ == "__main__":
     parser.add_argument("--bot-share", help="comma-separated matchupId:percent overrides")
     parser.add_argument("--warmup-seconds", type=int, help="global warm-up countdown (0-300)")
     parser.add_argument("--rotations", type=int, default=1)
-    parser.add_argument("--max-fps", type=int, default=60)
+    parser.add_argument("--max-fps", type=int, default=120)
     parser.add_argument("--timeout-minutes", type=int, default=30)
     parser.add_argument("--profile-dir", type=Path)
     parser.add_argument("--extra-args", default="")

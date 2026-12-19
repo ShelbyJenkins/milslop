@@ -3,7 +3,7 @@ class MS_MatchupSettings
 	bool m_bEnabled;
 	int m_iMinimumPlayers;
 	float m_fWeight;
-	int m_iBotSharePercent;
+	float m_iBotSharePercent;
 
 	void MS_MatchupSettings(MS_MatchupEntity matchup, bool enabled)
 	{

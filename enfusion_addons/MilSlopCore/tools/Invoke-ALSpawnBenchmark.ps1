@@ -20,7 +20,7 @@ param(
     [ValidateRange(60, 3600)][int]$DurationSeconds = 600,
     [ValidateRange(0, 300)][int]$WarmupSeconds = 45,
     [ValidateRange(30, 7200)][int]$LiveSeconds = 60,
-    [ValidateRange(1, 240)][int]$MaxFps = 60,
+    [ValidateRange(1, 240)][int]$MaxFps = 120,
     [ValidateRange(3, 128)][int]$Capacity = 30,
     [switch]$FullPopulation,
     [string]$OutputDirectory = '',
@@ -258,7 +258,8 @@ $configAlias = '$profile:AggressiveLoitering/spawn-benchmark.json'
 # Mil Slop's warm-up character selection requires a resolved player identity.
 # Disabling the backend on a diagnostic connection can leave the UUID null.
 $serverArgs = '-gproj "{0}" -server "{1}" -addonsDir "{2}" -profile "{3}" -logsDir "{4}" -logLevel debug -maxFPS {5} -noThrow -disableCrashReporter -msMaxPlayersOverride {7} -alRuntimeConfig "{6}" -vdepSpawnPerf -vdepPlayerSpawn -alSpawnBenchmark' -f $project, $world, $addons, $serverProfile, $serverLogs, $MaxFps, $configAlias, $Capacity
-$clientArgs = '-client 127.0.0.1 -addons {4} -addonsDir "{0}" -profile "{1}" -logsDir "{2}" -logLevel debug -maxFPS {3} -noThrow -disableCrashReporter -alSpawnBenchmark -forceUpdate -noSplash' -f $addons, $clientProfile, $clientLogs, $MaxFps, $addonGuid
+$clientFps = if ($PSBoundParameters.ContainsKey('MaxFps')) { $MaxFps } else { 60 }
+$clientArgs = '-client 127.0.0.1 -addons {4} -addonsDir "{0}" -profile "{1}" -logsDir "{2}" -logLevel debug -maxFPS {3} -noThrow -disableCrashReporter -alSpawnBenchmark -forceUpdate -noSplash' -f $addons, $clientProfile, $clientLogs, $clientFps, $addonGuid
 if ($FullPopulation) { $serverArgs += ' -alSpawnBenchmarkFullPopulation' }
 if ($LocalTestIdentity) {
     $serverArgs += ' -noBackend -alSpawnBenchmarkLocalIdentity'

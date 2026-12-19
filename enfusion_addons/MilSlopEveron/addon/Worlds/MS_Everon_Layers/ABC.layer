@@ -728,6 +728,7 @@ MS_ArenaEntityClosed ABC {
     }
    }
    m_sMatchupId "abc"
+   m_iBotSharePercent 6
    m_rStartMessageLayout "{0D4C6D5B575CAACF}UI/layouts/StartMessages/MS_Start_ABC.layout"
    m_rLoadingScreenImage "{58F3BE54627A6941}UI/Textures/LoadingScreens/MS_ABC_UI.edds"
    m_sLoadingScreenLocation "Adelaide. Bismarck. Chase!"

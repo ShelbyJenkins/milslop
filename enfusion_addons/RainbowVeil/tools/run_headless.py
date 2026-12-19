@@ -52,7 +52,7 @@ def main():
             return all(re.search(pattern, log) for pattern in markers)
 
         profile = Path(tempfile.mkdtemp(prefix=name + "-"))
-        args = ["-maxFPS", "120", "-logLevel", "debug"]
+        args = ["-logLevel", "debug"]
         if name in variants:
             args.append(variants[name])
         try:

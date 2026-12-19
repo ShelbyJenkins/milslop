@@ -202,10 +202,17 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 				MS_PlayerTransitionValidator.CreateIfRequested();
 	}
 
+	protected void ApplyPhysicsRate()
+	{
+		if (m_bRunning) PhysicsWorld.SetUpdateRate(m_Owner, 90);
+	}
+
 	override void OnGameModeStart()
 	{
 		super.OnGameModeStart();
 		m_bRunning = true;
+		// Enfusion resets the world rate during startup on both peers.
+		GetGame().GetCallqueue().CallLater(ApplyPhysicsRate, 500, false);
 		OnRetirementReplicated();
 		if (!System.IsConsoleApp())
 		{

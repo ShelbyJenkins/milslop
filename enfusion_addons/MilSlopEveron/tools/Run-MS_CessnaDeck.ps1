@@ -24,10 +24,10 @@ $serverProfile = Join-Path $session 'server'
 $clientProfile = Join-Path $session 'client'
 New-Item -ItemType Directory -Force -Path $serverProfile, $clientProfile | Out-Null
 $common = @('-gproj', (Quote-Argument $project), '-addons', ($graph.LoadedGuids -join ','),
-    '-noBackend', '-noThrow', '-disableCrashReporter', '-noPause', '-maxFPS', '60', '-logsDir', 'flight')
-$serverArgs = $common + @('-addonsDir', (Quote-Argument "$ServerDirectory/addons,$roots,$workshop"),
+    '-noBackend', '-noThrow', '-disableCrashReporter', '-noPause', '-logsDir', 'flight')
+$serverArgs = $common + @('-maxFPS', '120', '-addonsDir', (Quote-Argument "$ServerDirectory/addons,$roots,$workshop"),
     '-server', $world, '-addr', "127.0.0.1:$Port", '-profile', (Quote-Argument $serverProfile), '-noSound')
-$clientArgs = $common + @('-addonsDir', (Quote-Argument "$GameDirectory/addons,$roots,$workshop"),
+$clientArgs = $common + @('-maxFPS', '60', '-addonsDir', (Quote-Argument "$GameDirectory/addons,$roots,$workshop"),
     '-client', "127.0.0.1:$Port", '-profile', (Quote-Argument $clientProfile), '-forceUpdate')
 if ($ValidationSeconds -gt 0) { $clientArgs += '-noFocus' }
 . (Join-Path $PSScriptRoot '../../MilSlopCore/tools/MS-TestEngine.ps1')

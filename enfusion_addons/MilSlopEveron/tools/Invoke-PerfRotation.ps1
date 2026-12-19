@@ -25,7 +25,7 @@ param(
     [string]$BotShare,
     [ValidateRange(0,300)][int]$WarmupSeconds,
     [int]$Rotations = 1,
-    [int]$MaxFps = 60,
+    [int]$MaxFps = 120,
     [int]$TimeoutMinutes = 30,
     [string]$ProfileDir = '',
     [string]$ExtraArgs = '',

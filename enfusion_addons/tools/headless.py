@@ -152,6 +152,8 @@ def run_world(project, world, *, profile, timeout, decide, args=(), additional_g
         with socket.socket(type=socket.SOCK_DGRAM) as udp:
             udp.bind(("127.0.0.1", 0))
             port = udp.getsockname()[1]
+        if "-maxFPS" not in args:
+            args = ["-maxFPS", "120", *args]
         command = [runtime, *launch, "-addr", f"127.0.0.1:{port}",
                    "-profile", profile, "-logsDir", logs_dir, "-noBackend", "-noSound",
                    "-noThrow", "-disableCrashReporter", *args]

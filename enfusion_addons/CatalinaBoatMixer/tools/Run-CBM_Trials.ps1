@@ -40,7 +40,7 @@ param(
     # The first server binds this loopback port through -addr and the second the next one, so
     # the run neither needs nor disturbs UDP 2001, which Workbench Play and other servers use.
     [ValidateRange(1024,65534)][int]$Port = 22079,
-    [ValidateRange(20,240)][int]$MaxFps = 60,
+    [ValidateRange(20,240)][int]$MaxFps = 120,
     [ValidateRange(120,3600)][int]$TimeoutSeconds = 2400,
     # Physical memory, in GB, that must be free before each server starts: a server started into
     # less dies with Out of memory mid-run when other work on the machine grows.

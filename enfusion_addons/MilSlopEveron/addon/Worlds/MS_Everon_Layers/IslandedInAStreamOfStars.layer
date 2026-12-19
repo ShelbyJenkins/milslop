@@ -458,6 +458,7 @@ MS_ArenaEntityStraight IslandedInAStreamOfStars {
   }
   MS_SurvivorMatchupEntity : "{C79DD2FD0E2A4919}Prefabs/Authoring/MS_Matchup_Survivor.et" {
    m_sMatchupId "islanded-in-a-stream-of-stars-survivor"
+   m_iBotSharePercent 13
    m_rStartMessageLayout "{0B38CCF8324C4276}UI/layouts/StartMessages/MS_Start_IslandedInAStreamOfStars.layout"
    m_rLoadingScreenImage "{A38A3994203330B9}UI/Textures/LoadingScreens/MS_IslandedInAStreamOfStars_UI.edds"
    m_sLoadingScreenLocation "Islanded in a Stream of Stars"

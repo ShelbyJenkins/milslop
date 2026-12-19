@@ -51,7 +51,7 @@ def main():
         profile = session / f"landing{number}"
         profile.mkdir()
         log = run_world(project, f"${project.stem}:{world}", profile=profile, timeout=240,
-                        decide=verdict, args=["-msBeachLanding", str(number), "-noPause", "-maxFPS", "60"], logs_dir="beach")
+                        decide=verdict, args=["-msBeachLanding", str(number), "-noPause"], logs_dir="beach")
         table.append([f"{number} {name}", *summary(samples(log.read_text(encoding="utf-8-sig", errors="replace"), number))])
     for row in [["Landing", "Awake ms/step", "Worst 2 s", "Held ms/step", "Held after", "Moved m"], *table]:
         print("\t".join(row))

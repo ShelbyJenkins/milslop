@@ -134,7 +134,7 @@ try {
     if ($Grid) { Set-Content -LiteralPath (Join-Path $profile 'profile/racenav-grid.txt') -Value 'grid' }
     $serverArgs = @('-gproj', (Quote-Argument $project), '-addons', ($graph.LoadedGuids -join ','),
         '-addonsDir', (Quote-Argument ((@("$ServerDirectory/addons") + $roots) -join ',')),
-        '-raceNavBots', $Bots, '-noBackend', '-noThrow', '-disableCrashReporter', '-noPause', '-maxFPS', '60', '-logsDir', 'racenav', '-logLevel', 'debug', '-noSound',
+        '-raceNavBots', $Bots, '-noBackend', '-noThrow', '-disableCrashReporter', '-noPause', '-maxFPS', '120', '-logsDir', 'racenav', '-logLevel', 'debug', '-noSound',
         '-server', (Quote-Argument (Join-Path $scenario (Split-Path $worldSource -Leaf))), '-addr', "127.0.0.1:$Port", '-profile', (Quote-Argument $profile))
     . (Join-Path $PSScriptRoot '../MS-TestEngine.ps1')
     $process = $null

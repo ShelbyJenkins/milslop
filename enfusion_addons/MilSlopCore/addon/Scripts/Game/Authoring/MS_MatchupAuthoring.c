@@ -284,8 +284,8 @@ class MS_MatchupEntity : GenericEntity
 	[Attribute("1", UIWidgets.EditBox, "Core warm-up area (MS_WarmUpArea id) this matchup stages in. Required: zero or an unauthored id fails compilation.", "0 100000 1", category: "Mil Slop/Matchup")]
 	protected int m_iWarmupAreaId;
 
-	[Attribute("50", UIWidgets.Slider, "Percentage of each team's seats filled by bots when empty. Humans replace bots.", "0 100 1", category: "Mil Slop/Matchup")]
-	protected int m_iBotSharePercent;
+	[Attribute("50", UIWidgets.Slider, "Percentage of each team's seats filled by bots when empty. Humans replace bots.", "0 100 0.5", category: "Mil Slop/Matchup")]
+	protected float m_iBotSharePercent;
 
 	[Attribute("-1", UIWidgets.EditBox, "Live match length in seconds. -1 uses the mode's standard length; otherwise use 1 to 7200.", "-1 7200 1", category: "Mil Slop/Matchup/Timing")]
 	protected int m_iTimeLimitSeconds;
@@ -379,7 +379,7 @@ class MS_MatchupEntity : GenericEntity
 	float GetWeight() { return m_fWeight; }
 	int GetMinimumPlayers() { return m_iMinimumPlayers; }
 	int GetWarmupAreaId() { return m_iWarmupAreaId; }
-	int GetBotSharePercent() { return m_iBotSharePercent; }
+	float GetBotSharePercent() { return m_iBotSharePercent; }
 	int ResolveTimeLimitSeconds(int globalSeconds)
 	{
 		if (m_iTimeLimitSeconds == -1)
@@ -692,7 +692,7 @@ class MS_CompiledMatchupTeamAuthoring
 // otherwise.
 class MS_CompiledMatchupAuthoring
 {
-	int m_iBotSharePercent;
+	float m_iBotSharePercent;
 	MS_MatchupEntity m_Matchup;
 	// The effective id: explicit, or <zoneId>-<rulesetId>.
 	string m_sMatchupId;
@@ -712,7 +712,7 @@ class MS_CompiledMatchupAuthoring
 			reason = "Bot Share Percent must be between 0 and 100";
 			return false;
 		}
-		bots = (seats * m_iBotSharePercent + 50) / 100;
+		bots = Math.Round(seats * m_iBotSharePercent / 100.0);
 		return true;
 	}
 

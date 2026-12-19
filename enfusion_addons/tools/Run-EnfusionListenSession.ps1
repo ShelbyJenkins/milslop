@@ -135,7 +135,7 @@ $clientProfile = Join-Path $session 'client'
 New-Item -ItemType Directory -Force -Path $hostProfile, $clientProfile | Out-Null
 $common = @('-gproj', (Quote-Argument $project), '-addons', ($graph.LoadedGuids -join ','),
     '-addonsDir', (Quote-Argument ((@("$gameDirectory/addons") + $roots + @($workshop)) -join ',')),
-    '-logLevel', 'debug', '-noThrow', '-disableCrashReporter', '-noPause', '-maxFPS', '60', '-forceUpdate', '-logsDir', 'session')
+    '-logLevel', 'debug', '-noThrow', '-disableCrashReporter', '-noPause', '-forceUpdate', '-logsDir', 'session')
 if ($NoSound) { $common += '-noSound' }
 if ($LowestGraphics -or $EnclosedSeatValidation -or $WindowMeleeValidation) {
     # The game reads graphics settings from the profile's per-account save folder, so reuse the folder names of the real profile.
@@ -163,7 +163,7 @@ $lateProfile = $null
 $clientWindowStyle = if ($ShowClient) { 'Normal' } else { 'Hidden' }
 try {
     Write-Output "Starting $World. Host only: $HostOnly. Logs: $session"
-    $hostArgs = $common + @('-server', (Quote-Argument $World), '-addr', "127.0.0.1:$Port", '-profile', (Quote-Argument $hostProfile))
+    $hostArgs = $common + @('-maxFPS', '120', '-server', (Quote-Argument $World), '-addr', "127.0.0.1:$Port", '-profile', (Quote-Argument $hostProfile))
     if ($Matchup) { $hostArgs += @('-msMatchupOverride', (Quote-Argument $Matchup)) }
     if ($MaxPlayers) { $hostArgs += @('-msMaxPlayersOverride', $MaxPlayers) }
     if ($PSBoundParameters.ContainsKey('WarmupSeconds')) { $hostArgs += @('-msWarmupSecondsOverride', $WarmupSeconds) }
@@ -196,7 +196,7 @@ try {
         else { $hostProcess.WaitForExit() }
     }
     else {
-        $clientArgs = $common + @('-client', "127.0.0.1:$Port", '-profile', (Quote-Argument $clientProfile), '-userName', 'Observer')
+        $clientArgs = $common + @('-maxFPS', '60', '-client', "127.0.0.1:$Port", '-profile', (Quote-Argument $clientProfile), '-userName', 'Observer')
         $clientProcess = Start-Process -FilePath (Join-Path $gameDirectory 'ArmaReforgerSteamDiag.exe') -ArgumentList $clientArgs -WorkingDirectory $gameDirectory -WindowStyle $clientWindowStyle -PassThru
         if ($validation) {
             Write-Output "Waiting for $validation results from both peers. Host PID $($hostProcess.Id); client PID $($clientProcess.Id)."
@@ -232,7 +232,7 @@ try {
             if ($hostProcess.HasExited -or $clientProcess.HasExited) { throw 'An initial peer exited before the late-join stage.' }
             $lateProfile = Join-Path $session 'late-client'
             New-Item -ItemType Directory -Path $lateProfile | Out-Null
-            $lateArgs = $common + @('-client', "127.0.0.1:$Port", '-profile', (Quote-Argument $lateProfile), '-userName', 'LateObserver')
+            $lateArgs = $common + @('-maxFPS', '60', '-client', "127.0.0.1:$Port", '-profile', (Quote-Argument $lateProfile), '-userName', 'LateObserver')
             $lateProcess = Start-Process -FilePath (Join-Path $gameDirectory 'ArmaReforgerSteamDiag.exe') -ArgumentList $lateArgs -WorkingDirectory $gameDirectory -WindowStyle $clientWindowStyle -PassThru
             Write-Output "Late observer PID $($lateProcess.Id). Review all three peers; closing the initial observer stops the session. This attended run does not produce an automatic pass."
         }

@@ -230,7 +230,7 @@ $guids = $graph.LoadedGuids -join ','
 $serverArgs = @('-gproj', "@CACHE@/$(Split-Path -Leaf (Split-Path -Parent $project))/$(Split-Path -Leaf $project)",
     '-addons', $guids, '-addonsDir', '@SERVER@/addons,@CACHE@', '-server', $world, '-addr', "${address}:$port",
     '-profile', '@RUN@/server', '-logsDir', 'burnin', '-msBurnInPerf', '-noBackend', '-alSpawnBenchmark', '-alSpawnBenchmarkLocalIdentity', '-logLevel', 'debug', '-logStats', '10000',
-    '-maxFPS', '60', '-noThrow', '-disableCrashReporter', '-noSound')
+    '-maxFPS', '120', '-noThrow', '-disableCrashReporter', '-noSound')
 $serverArgs += '-msBurnInWaitForClient'
 if ($QuickCheck -or $ReloadScenario -or $RetrySession) { $serverArgs += @('-msBurnInMatchLimit', "$matchTarget") }
 if ($ReloadScenario) { $serverArgs += '-msValidateScenarioReload' }

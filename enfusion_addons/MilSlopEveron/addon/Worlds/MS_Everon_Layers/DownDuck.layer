@@ -662,6 +662,7 @@ MS_ArenaEntityClosed DuckDown {
     }
    }
    m_sMatchupId "duck-down"
+   m_iBotSharePercent 6
    m_rStartMessageLayout "{117C8F2A5A35C7AE}UI/layouts/StartMessages/MS_Start_DuckDown.layout"
    m_rLoadingScreenImage "{55A2098F6A30D546}UI/Textures/LoadingScreens/MS_DuckDown_UI.edds"
    m_sLoadingScreenLocation "Duck Down"

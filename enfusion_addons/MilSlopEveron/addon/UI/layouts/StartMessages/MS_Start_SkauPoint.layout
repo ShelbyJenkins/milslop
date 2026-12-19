@@ -10,9 +10,11 @@ FrameWidgetClass : "{95D334EC0AB48046}UI/Layouts/MS_ScreenTextParagraph.layout" 
        Prefab "{4B48EEC062E650DB}"
        Slot FrameWidgetSlot "{865AD7001D90B60E}" {
         Anchor 0.5 1 0.5 1
+        PositionX -66
+        OffsetLeft -66
         Alignment 0.5 1
        }
-       WidthOverride 960
+       WidthOverride 828
        {
         ScaleWidgetClass "{D26BB881F1A68B99}" {
          Prefab "{D26BB881F1A68B99}"
