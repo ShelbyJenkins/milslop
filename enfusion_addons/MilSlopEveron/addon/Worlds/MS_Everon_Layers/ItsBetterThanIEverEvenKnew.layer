@@ -370,12 +370,13 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
     }
    }
    m_sMatchupId "its-better-than-i-ever-even-knew-race"
-   m_iBotSharePercent 12.5
+   m_iBotSharePercent 0
    m_rStartMessageLayout "{8613C6C6892B7BD9}UI/layouts/StartMessages/MS_Start_ItsBetterThanIEverEvenKnew.layout"
    m_sLoadingScreenLocation "It's Not an Airboat"
    m_eActivation ENABLED
    m_iMinimumPlayers 1
    m_iWarmupAreaId 4
+   m_iTimeLimitSeconds 900
    m_iBotRespawnSeconds 60
    {
     MS_RaceTrackEntity ItsBetter_Track : "{7CA515E1E66190DF}Prefabs/Authoring/MS_RaceTrack.et" {

@@ -26,7 +26,7 @@ seats are listed in faction order. Matchups default to 50% bot share. Each team 
 | [32 Miles an Hour](../addon/Worlds/MS_Everon_Layers/ThirtyTwoMilesAnHour.layer) | Last Survivor Race · `thirty-two-miles-an-hour-survival` | 4 | FFA · 100% → 30 | 15 | The 37th Annual Harvest Fest Kart Race and BBQ |
 | [mount 2 mount](../addon/Worlds/MS_Everon_Layers/Mount2Mount.layer) | Race · `mount-2-mount` | 4 | FFA · 100% → 30 | 15 | Mount-2-Mount |
 | [The Fast and the Tyrannous](../addon/Worlds/MS_Everon_Layers/TheFastAndTheTyrannous.layer) | Race · `the-fast-and-the-tyrannous-race` | 4 | FFA · 100% → 30 | 15 | The Fast and the Tyrannous |
-| [it's better than i ever even knew](../addon/Worlds/MS_Everon_Layers/ItsBetterThanIEverEvenKnew.layer) | Race · `its-better-than-i-ever-even-knew-race` | 4 | FFA · 100% → 30 | 15 | It's Not an Airboat |
+| [it's better than i ever even knew](../addon/Worlds/MS_Everon_Layers/ItsBetterThanIEverEvenKnew.layer) | Race · `its-better-than-i-ever-even-knew-race` | 4 | FFA · 100% → 30 | 0 | It's Not an Airboat |
 | [it's like i'm living in my favorite movie!](../addon/Worlds/MS_Everon_Layers/FavoriteMovie.layer) | Race · `favorite-movie-race` | 4 | FFA · 100% → 30 | 15 | Somewhere over the sea |
 | [Duck Down](../addon/Worlds/MS_Everon_Layers/DownDuck.layer) | Race · `duck-down` | 4 | FFA · 100% → 30 | 15 | Duck Down |
 | [Adelaide, Bismarck, Chase](../addon/Worlds/MS_Everon_Layers/ABC.layer) | Team Race · `abc` | 1 | US / USSR · 50/50% → 15/15 | 8 each | Adelaide. Bismarck. Chase! |
