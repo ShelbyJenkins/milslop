@@ -30,6 +30,12 @@ orientations and sizes.
 The wooden jump's entry fits locally and stays outside the parent's replication
 node so it can be removed independently.
 
+## Tire physics
+
+Each peer checks nearby characters and vehicles every 250 ms and on spawn.
+Barricades and loose top tires switch independently to full simulation before
+contact. After three seconds clear, sleeping bodies return to collision only.
+
 ## AI navigation
 
 The authority updates vehicle navmesh footprints for barricade boxes and

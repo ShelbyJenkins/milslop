@@ -5,12 +5,14 @@ class MS_StackTopTireComponent : ScriptComponent
 {
 	override void OnPostInit(IEntity owner)
 	{
-		if (!SCR_Global.IsEditMode(owner))
-			GetGame().GetCallqueue().CallLater(ReleaseTransform);
+		if (SCR_Global.IsEditMode(owner)) return;
+		TP_TireActivity.Register(owner);
+		GetGame().GetCallqueue().CallLater(ReleaseTransform);
 	}
 
 	override void OnDelete(IEntity owner)
 	{
+		TP_TireActivity.Unregister(owner);
 		if (GetGame())
 			GetGame().GetCallqueue().Remove(ReleaseTransform);
 	}

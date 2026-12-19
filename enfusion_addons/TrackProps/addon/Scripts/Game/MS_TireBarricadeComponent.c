@@ -8,12 +8,15 @@ class MS_TireBarricadeComponent : ScriptComponent
 
 	override void OnPostInit(IEntity owner)
 	{
-		if (m_bFlipArrows && !SCR_Global.IsEditMode(owner))
+		if (SCR_Global.IsEditMode(owner)) return;
+		TP_TireActivity.Register(owner);
+		if (m_bFlipArrows)
 			GetGame().GetCallqueue().CallLater(InitArrows);
 	}
 
 	override void OnDelete(IEntity owner)
 	{
+		TP_TireActivity.Unregister(owner);
 		if (GetGame())
 			GetGame().GetCallqueue().Remove(InitArrows);
 	}
