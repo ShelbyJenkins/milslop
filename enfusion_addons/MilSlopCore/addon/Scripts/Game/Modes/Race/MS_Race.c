@@ -1538,7 +1538,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 	}
 
 	// A player who joined after the warm-up takes over a seated driver through
-	// native possession, keeping its vehicle, seat, race position and color: a
+	// native possession, keeping its vehicle, seat and race position: a
 	// player coming back takes over their stand-in; anyone else prefers the closest
 	// bot behind the last human, then the closest bot, then that human's checkpoint.
 	protected void TakeOverBots()
@@ -1809,7 +1809,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 		}
 		else
 		{
-			m_Teams.SetBotActorPresent(racer.m_sBotKey, false);
+			m_Teams.DisplaceBot(racer.m_sBotKey);
 			racer.m_Participant = m_Roster.TransferBotToPlayer(racer.m_sBotKey, playerId, racer.m_Driver,
 				racer.m_FinishedParticipant != null);
 		}
@@ -1823,10 +1823,8 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 			return;
 		}
 		m_State.m_RiflemanKits.RememberTakeover(takeover.m_sIdentity, racer.m_Driver);
-		// The player races on in the color of the driver they took over.
-		m_Progress.InheritColor(previous, racer.m_Participant);
 		racer.m_sCharacterIdentity = takeover.m_sIdentity;
-		ApplyRacerAppearance(racer);
+		ApplyRacerAppearance(racer, paintVehicle: false);
 		racer.m_iPlayerId = playerId;
 		racer.m_iJoiningPlayerId = 0;
 		racer.m_PlayerController = takeover.m_Controller;
@@ -2016,8 +2014,9 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 		else racer.m_fPreviousTrackDistance = racer.m_fTrackDistance;
 	}
 
-	// Vehicles without a MotorPool color component keep their own paint.
-	protected void ApplyRacerAppearance(MS_Racer racer, int spawningPlayerId = 0)
+	// Vehicles without a MotorPool color component keep their own paint, as
+	// does a vehicle a player takes over.
+	protected void ApplyRacerAppearance(MS_Racer racer, int spawningPlayerId = 0, bool paintVehicle = true)
 	{
 		if (!racer.m_Participant)
 			return;
@@ -2030,7 +2029,7 @@ class MS_RaceModeModule : MS_EnvironmentModeModule
 			identityAdapter.ApplyLoadoutCharacterColor(racer.m_Driver, packedColor);
 		}
 		MP_VehicleColorComponent paint;
-		if (racer.m_Vehicle)
+		if (paintVehicle && racer.m_Vehicle)
 			paint = MP_VehicleColorComponent.Cast(racer.m_Vehicle.FindComponent(MP_VehicleColorComponent));
 		if (paint)
 			paint.SetColor(packedColor);

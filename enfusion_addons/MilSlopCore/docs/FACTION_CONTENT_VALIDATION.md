@@ -111,10 +111,11 @@ and the original clothing meshes must remain intact.
 
 Observe both male and female race drivers, including a replacement
 after death. Join a live race with a compatible bot and verify takeover retains
-a fitted outfit, the vehicle and the competitor color. Repeat without a compatible
-bot: the joining player gets a new vehicle and their profile's equipped body from
-a free pad. Disconnect and reconnect a human racer; the stand-in keeps that
-outfit and competitor color. Require self-hostility and normal round cleanup.
+a fitted outfit in the player's color and the vehicle with its paint. Repeat
+without a compatible bot: the joining player gets a new vehicle and their
+profile's equipped body from a free pad. Disconnect and reconnect a human racer;
+the stand-in keeps that outfit and competitor color. Require self-hostility and
+normal round cleanup.
 
 ## Structural gates
 

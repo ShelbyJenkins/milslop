@@ -379,10 +379,13 @@ stand-in is alive; the returned competitor keeps its checkpoint.
 
 Host with two humans, one bot just ahead of the last human and two farther
 behind. A third client must receive the closest bot behind, retaining its vehicle,
-progress and color. Repeat with all bots ahead, requiring the closest; then
-include a level bot, which must take priority. Repeat with an incompatible beach
-outfit: the selected vehicle must remain the same. Simultaneous joiners must receive
-different drivers, and neither may take another player's stand-in.
+paint and progress, with the player's identity and clothing color; their standings
+color and next vehicle must be their own. The taken bot must not return while
+that player stays. Repeat with all bots ahead, requiring the closest; then
+include a level bot, which must take priority. Repeat with an incompatible
+beach outfit: the selected vehicle must remain the same.
+Simultaneous joiners must receive different drivers, and neither may take
+another player's stand-in.
 
 ## RACE-LATE-JOIN-CHECKPOINT
 

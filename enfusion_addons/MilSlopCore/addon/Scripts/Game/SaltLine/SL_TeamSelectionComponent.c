@@ -1422,6 +1422,28 @@ class SL_TeamSelectionComponent : SCR_BaseGameModeComponent
 		return true;
 	}
 
+	// A human took over this bot's actor. Its slot moves behind its team's
+	// others, so it is the dormant one and the last to return.
+	void DisplaceBot(string botKey)
+	{
+		if (m_bIsProxy || !m_mBotSlots.Contains(botKey))
+			return;
+
+		SL_BotSlot displaced = m_mBotSlots.Get(botKey);
+		displaced.actorPresent = false;
+		int lastIndex = displaced.slotIndex;
+		foreach (SL_BotSlot slot : m_mBotSlots)
+		{
+			if (slot.teamKey != displaced.teamKey || slot.slotIndex <= displaced.slotIndex)
+				continue;
+
+			slot.slotIndex--;
+			lastIndex++;
+		}
+		displaced.slotIndex = lastIndex;
+		RefreshBotSlotTargets();
+	}
+
 	int GetActiveRejoinReservationCount()
 	{
 		return m_mActiveRejoinReservations.Count();

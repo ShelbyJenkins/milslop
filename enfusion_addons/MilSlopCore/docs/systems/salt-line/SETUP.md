@@ -148,7 +148,8 @@ Read desired logical slots and reconcile consumer-owned actors:
 1. Use `GetDesiredBotSlots` or `GetMissingDesiredBotActorCount` to find refill
    demand, then materialize an actor with the slot's stable key and team.
 2. Report successful binding through `SetBotActorPresent(botKey, true)` and
-   report death or removal with `false`.
+   report death or removal with `false`. When a human takes over the actor,
+   call `DisplaceBot(botKey)` instead, so that slot is the dormant one.
 3. When the desired target falls, keep living actors reported present. Let
    `GetBotRetirementDebt` drain through gameplay; refill only slots still
    desired afterward.

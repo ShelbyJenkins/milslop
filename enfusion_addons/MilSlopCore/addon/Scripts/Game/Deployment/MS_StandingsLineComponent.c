@@ -140,15 +140,6 @@ class MS_StandingsLineComponent : SCR_BaseGameModeComponent
 		OnStandingsReplicated();
 	}
 
-	// Authority only. A competitor who takes over another's place, such as a
-	// player taking over a bot's driver, keeps that place's color.
-	int InheritColor(notnull MS_Participant previous, notnull MS_Participant current)
-	{
-		int packedColor = GetParticipantColor(previous);
-		m_mColors.Set(current.m_sId, packedColor);
-		return packedColor;
-	}
-
 	int GetParticipantColor(notnull MS_Participant competitor)
 	{
 		int packedColor;
