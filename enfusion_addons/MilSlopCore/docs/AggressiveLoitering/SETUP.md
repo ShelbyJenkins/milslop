@@ -99,7 +99,7 @@ matchup carries a `Warmup Geo Marker Id` naming a marker of the matchup's
 area, distinct within the matchup. Markers may be placed anywhere reachable from staging.
 SaltLine ranks each player's committed and subsequently sampled position by
 horizontal distance to those exact points. Staying in the staging area is
-valid input and leaves SaltLine to resolve the balanced capacity fallthrough;
+valid input and leaves SaltLine to resolve the capacity fallthrough;
 moving nearer a marker raises that team in the player's geographic ranking.
 
 Each match stages in the area its matchup names through the matchup's

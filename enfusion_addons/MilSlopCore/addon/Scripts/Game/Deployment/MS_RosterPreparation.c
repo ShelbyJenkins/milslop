@@ -571,15 +571,27 @@ class MS_RosterPreparation
 			);
 		}
 
+		map<string, int> seatLimits = GetRoundSeatLimits(m_RoundRosterDiagnostics);
 		int resolvedSeatCount;
 		foreach (string teamKey, int target : m_RoundRosterDiagnostics.resolvedTargets)
 		{
-			if (actualCounts.Get(teamKey) != target)
+			if (actualCounts.Get(teamKey) > seatLimits.Get(teamKey))
 				return false;
 			resolvedSeatCount += target;
 		}
 
-		return resolvedSeatCount == m_RoundRosterDiagnostics.eligibleCount;
+		return resolvedSeatCount == m_RoundRosterDiagnostics.eligibleCount
+			&& m_RoundRosterDiagnostics.entries.Count() == resolvedSeatCount;
+	}
+
+	// With every player seated, no team above its limit puts an auto-assign
+	// roster exactly on target.
+	protected map<string, int> GetRoundSeatLimits(SL_TeamRoster roster)
+	{
+		SL_TeamSelectionComponent saltLine = SL_TeamSelectionComponent.GetInstance();
+		if (roster.mode != SL_SelectionMode.SL_MODE_GEOGRAPHIC || !saltLine)
+			return roster.resolvedTargets;
+		return SL_TeamMath.BuildGeographicSeatLimits(saltLine.GetActiveTeamConfig(), roster.resolvedTargets);
 	}
 
 	protected bool RegisterConnectedSaltLinePlayers(
@@ -733,15 +745,15 @@ class MS_RosterPreparation
 			}
 		}
 
-		foreach (string teamKey, int target : roster.resolvedTargets)
+		foreach (string teamKey, int seatLimit : GetRoundSeatLimits(roster))
 		{
-			if (actualCounts.Get(teamKey) != target)
+			if (actualCounts.Get(teamKey) > seatLimit)
 			{
 				rejectionReason = string.Format(
-					"team %1 count=%2 target=%3",
+					"team %1 count=%2 limit=%3",
 					teamKey,
 					actualCounts.Get(teamKey),
-					target
+					seatLimit
 				);
 				return false;
 			}

@@ -12,6 +12,8 @@ FrameWidgetClass : "{95D334EC0AB48046}UI/Layouts/MS_ScreenTextParagraph.layout" 
        Prefab "{4B48EEC062E650DB}"
        Slot FrameWidgetSlot "{865AD7001D90B60E}" {
         Anchor 0 1 0 1
+        PositionY -361
+        OffsetTop -361
         Alignment 0 1
        }
        AllowWidthOverride 0
@@ -24,7 +26,7 @@ FrameWidgetClass : "{95D334EC0AB48046}UI/Layouts/MS_ScreenTextParagraph.layout" 
            {
             TextWidgetClass "{23581CA070F41D35}" {
              Prefab "{23581CA070F41D35}"
-             Text "'WHATEVER ANIMAL OF WAR LANA!'"
+             Text "\"WHATEVER ANIMAL OF WAR LANA!\""
              "Font Size" 48
             }
            }

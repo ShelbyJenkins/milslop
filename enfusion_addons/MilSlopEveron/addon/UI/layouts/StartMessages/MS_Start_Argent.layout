@@ -22,7 +22,7 @@ FrameWidgetClass : "{95D334EC0AB48046}UI/Layouts/MS_ScreenTextParagraph.layout" 
            {
             TextWidgetClass "{23581CA070F41D35}" {
              Prefab "{23581CA070F41D35}"
-             Text "Join the marines they said. See the world they said. Not, 'Storm the castle' or 'Capture the mystery science briefcase'. I should of been a plumber - Less macguffins and better McBenifits."
+             Text "\"Join the Marines,\" they said. \"See the world,\" they said. Not, \"Storm the castle\" or \"Capture the mystery science briefcase.\" I should have been a plumber - fewer MacGuffins and better MacBenefits."
              "Font Size" 36
             }
            }

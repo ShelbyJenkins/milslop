@@ -22,7 +22,7 @@ FrameWidgetClass : "{95D334EC0AB48046}UI/Layouts/MS_ScreenTextParagraph.layout" 
            {
             TextWidgetClass "{23581CA070F41D35}" {
              Prefab "{23581CA070F41D35}"
-             Text "It was a Sunday eve. It came from the water. We could only wonder. It crawled upon the shore. Did it come or did it awaken?"
+             Text "It was a Sunday eve. It came from the water. It crawled upon the shore. We could only wonder: Did it just arrive or did it awaken?"
              "Font Size" 42
             }
            }

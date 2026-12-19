@@ -400,7 +400,7 @@ Targets are adjusted against hard limits:
    connectors receive no-capacity results.
 
 A soft limit does not change a target. It is the bot-backed fill line described
-above.
+above; a geographic batch may seat humans up to it.
 
 ### Assignment resolution
 
@@ -417,7 +417,7 @@ For each connector:
 
 Exact deficit ties use declaration index and then lexical team-key order.
 
-A batch realizes its assignable targets.
+An automatic batch realizes its assignable targets.
 
 An incremental join recomputes targets for the current eligible population but
 never moves an existing player. Largest-remainder targets are not
@@ -487,12 +487,20 @@ For each valid request:
    than one signal, use its smallest signal distance.
 3. Order connectors by their shortest team distance, nearest first. Break an
    exact distance tie by lower numeric player ID.
-4. For each connector, rank target-open teams by signal distance. Break an
-   exact team-distance tie by declaration index and then team key.
-5. Assign the nearest target-open team. If a nearer team has already reached
-   its exact target, continue through the geographic ranking and record
+4. For each connector, rank open teams by signal distance. A team is open
+   below its hard limit and its seat limit. Break an exact team-distance tie
+   by declaration index and then team key.
+5. Assign the nearest open team. If a nearer team has reached its seat limit,
+   continue through the geographic ranking and record
    `"geographic-target-fallthrough"`.
-6. Return `"no-capacity"` only when capacity-adjusted targets expose no seat.
+6. Return `"no-capacity"` only when no team is open.
+
+A seat limit is the team's target. A batch raises it to the soft limit when
+`replacementBotCount >= softLimit`: those humans only take bot seats, so a
+group can share a team while team sizes stay even. With soft limits of 4, six
+players at one of two signals produce four humans against two humans and two
+bots. A late join keeps the target because a bot whose seat it takes stays
+alive until it dies.
 
 `SL_RosterEntry.score` is the negative selected signal distance.
 `lockPosition`, `hasGeographicPosition`, and `geographicChoiceRank` retain the

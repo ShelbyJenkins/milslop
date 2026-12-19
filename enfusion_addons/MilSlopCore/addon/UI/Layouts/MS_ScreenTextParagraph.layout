@@ -13,6 +13,10 @@ FrameWidgetClass "{D343242C0AC267DB}" {
    Name "MessageSize"
    Slot FrameWidgetSlot "{C94D16BC6AC40B23}" {
     Anchor 0 0 1 1
+    SizeX 0
+    OffsetRight 0
+    SizeY 0
+    OffsetBottom 0
    }
    {
     FrameWidgetClass "{5EDD63B077C8D4CA}" {
@@ -21,7 +25,7 @@ FrameWidgetClass "{D343242C0AC267DB}" {
      Slot AlignableSlot "{23736B747B300B9B}" {
       HorizontalAlign 3
       VerticalAlign 3
-      Padding 12 92 12 12
+      Padding 48 92 48 48
      }
      Clipping False
      {

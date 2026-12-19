@@ -37,8 +37,10 @@ Check art and start messages against the UI drawn over them at 16:9:
 - The start message stays up after the fade into gameplay, so it must also
   clear the timer and race standings in
   [MS_MatchHUD](../../../../../addon/UI/layouts/MS_MatchHUD.layout), Everon's
-  ship status and the base game's weapon info, which can fill 600 × 250 of
-  the bottom-right corner at 1920 × 1080.
+  ship status, the base game's weapon info, which can fill 600 × 250 of
+  the bottom-right corner at 1920 × 1080, and the vehicle gauges and the
+  control hints that briefly appear above them, which fill up to 680 × 361
+  of the bottom-left corner in the race cars and boats.
   [MS_ScreenTextParagraph](../../../../../addon/UI/Layouts/MS_ScreenTextParagraph.layout)'s
   top padding keeps top-anchored messages below the top-centre HUD.
 

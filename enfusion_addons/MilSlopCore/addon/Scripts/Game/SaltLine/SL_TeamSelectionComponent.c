@@ -940,11 +940,13 @@ class SL_TeamSelectionComponent : SCR_BaseGameModeComponent
 			return roster;
 		}
 		roster.resolvedTargets = targets;
+		map<string, int> seatLimits;
 		if (mode == SL_SelectionMode.SL_MODE_GEOGRAPHIC)
 		{
 			roster.geographicPoints = CopyTeamPoints(geographicPoints);
 			CaptureGeographicLockPositions(eligiblePlayerIds);
 			SortConnectorsByGeographicAffinity(eligiblePlayerIds, geographicPoints);
+			seatLimits = SL_TeamMath.BuildGeographicSeatLimits(m_aActiveTeams, targets);
 		}
 		else if (mode == SL_SelectionMode.SL_MODE_AUTO_ASSIGN
 			&& RandomizeAutoAssignmentOrder)
@@ -968,7 +970,7 @@ class SL_TeamSelectionComponent : SCR_BaseGameModeComponent
 			SL_Connector connector = m_mConnectors.Get(playerId);
 			SL_RosterEntry entry;
 			if (mode == SL_SelectionMode.SL_MODE_GEOGRAPHIC)
-				entry = ResolveGeographicAssignment(connector, geographicPoints, plannedCounts, targets);
+				entry = ResolveGeographicAssignment(connector, geographicPoints, plannedCounts, seatLimits);
 			else
 			{
 				entry = ResolveAutoAssignment(
@@ -1420,6 +1422,28 @@ class SL_TeamSelectionComponent : SCR_BaseGameModeComponent
 		slot.actorPresent = actorPresent;
 		RefreshBotPopulationDiagnosticsInSnapshots();
 		return true;
+	}
+
+	// A human took over this bot's actor. Its slot moves behind its team's
+	// others, so it is the dormant one and the last to return.
+	void DisplaceBot(string botKey)
+	{
+		if (m_bIsProxy || !m_mBotSlots.Contains(botKey))
+			return;
+
+		SL_BotSlot displaced = m_mBotSlots.Get(botKey);
+		displaced.actorPresent = false;
+		int lastIndex = displaced.slotIndex;
+		foreach (SL_BotSlot slot : m_mBotSlots)
+		{
+			if (slot.teamKey != displaced.teamKey || slot.slotIndex <= displaced.slotIndex)
+				continue;
+
+			slot.slotIndex--;
+			lastIndex++;
+		}
+		displaced.slotIndex = lastIndex;
+		RefreshBotSlotTargets();
 	}
 
 	int GetActiveRejoinReservationCount()

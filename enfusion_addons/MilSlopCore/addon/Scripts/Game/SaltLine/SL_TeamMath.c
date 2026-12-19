@@ -68,6 +68,25 @@ class SL_TeamMath
 		return Math.Min(replacementBotCount, availableReplacementSlots);
 	}
 
+	// A geographic batch may stack a team past its target up to its soft limit
+	// when replacement bots back every soft-limit seat: those humans only take
+	// bot seats, so team sizes stay even.
+	static map<string, int> BuildGeographicSeatLimits(
+		array<ref SL_TeamDefinition> teams,
+		map<string, int> targets)
+	{
+		map<string, int> limits = new map<string, int>();
+		foreach (string teamKey, int target : targets)
+		{
+			int limit = target;
+			SL_TeamDefinition team = FindTeam(teams, teamKey);
+			if (team && team.replacementBotCount >= team.softLimit)
+				limit = Math.Max(target, team.softLimit);
+			limits.Set(teamKey, limit);
+		}
+		return limits;
+	}
+
 	// Generates uncapped largest-remainder targets first. Any target over a hard
 	// limit is then redistributed as a separate largest-remainder operation over
 	// only the teams that still have capacity.

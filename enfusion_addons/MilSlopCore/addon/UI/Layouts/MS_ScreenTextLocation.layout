@@ -12,8 +12,8 @@ FrameWidgetClass "{6A836C08D6E44033}" {
    Name "LocationSize"
    Slot FrameWidgetSlot "{CD2FF911D9354F89}" {
     Anchor 1 0.825 1 0.825
-    PositionX -8
-    OffsetLeft -8
+    PositionX -48
+    OffsetLeft -48
     Alignment 1 1
     SizeToContent 1
    }

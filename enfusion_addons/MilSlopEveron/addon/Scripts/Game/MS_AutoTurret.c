@@ -31,6 +31,15 @@ modded class BON_AutoTurretTargetingComponent
 		return null;
 	}
 
+	// Mil Slop vehicles keep their crew's faction as their perceived faction.
+	override bool IsEnemy(BON_AutoTurretTarget target)
+	{
+		if (!BaseVehicle.Cast(target.m_Ent))
+			return super.IsEnemy(target);
+		Faction faction = SCR_AIFactionHandling.GetEntityPerceivedFaction(target.m_Ent);
+		return faction && faction.IsFactionEnemy(m_FactionComp.GetAffiliatedFaction());
+	}
+
 	// Keep AutoTurretCore's target selection without its debug spheres.
 	override BON_AutoTurretTarget FindTarget()
 	{

@@ -254,8 +254,10 @@ human along the track, falling back to the closest available bot. With no human,
 they take the leading bot. Other players' stand-ins remain reserved. An
 incompatible beach outfit causes a driver replacement in the selected vehicle;
 it never changes the bot selection. The bot races until native possession
-succeeds, preserving its vehicle, seat, progress and color under the player's
-identity. Death, disconnect or match retirement cancels an unfinished handoff.
+succeeds, preserving its vehicle, paint, seat and progress. The driver takes
+the player's identity and clothing color; their next vehicle is their color.
+That bot returns only when a departure raises the bot target. Death, disconnect
+or match retirement cancels an unfinished handoff.
 
 With no free seated bot, the joiner inherits the last human's required and
 recovery checkpoints. With no human, they use **Start Checkpoint**. The race
