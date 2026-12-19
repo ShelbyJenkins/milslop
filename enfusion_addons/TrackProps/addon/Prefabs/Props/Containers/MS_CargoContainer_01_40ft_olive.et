@@ -1,0 +1,7 @@
+GenericEntity : "{FF7C0A161F852119}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_40ft_olive.et" {
+ ID "95D4BCB5512F56A4"
+ components {
+  TP_TireNavigationComponent "{193C35AE51986B17}" {
+  }
+ }
+}

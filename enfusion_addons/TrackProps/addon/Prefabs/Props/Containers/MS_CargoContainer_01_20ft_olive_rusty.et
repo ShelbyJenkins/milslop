@@ -1,0 +1,7 @@
+GenericEntity : "{24F6E5FFFC6FF4DC}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_20ft_olive_rusty.et" {
+ ID "B4EC29EB4771139B"
+ components {
+  TP_TireNavigationComponent "{F527177D9826603C}" {
+  }
+ }
+}

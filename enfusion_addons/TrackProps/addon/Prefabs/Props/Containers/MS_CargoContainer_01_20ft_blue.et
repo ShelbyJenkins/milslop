@@ -1,0 +1,7 @@
+GenericEntity : "{88A64A32F78CFB77}Prefabs/Props/Industrial/CargoContainers/CargoContainer_01/CargoContainer_01_20ft_blue.et" {
+ ID "F7EA730C19A10EDD"
+ components {
+  TP_TireNavigationComponent "{7568124A26FB1B64}" {
+  }
+ }
+}
