@@ -17,10 +17,11 @@ FrameWidgetClass "{D343242C0AC267DB}" {
    {
     FrameWidgetClass "{5EDD63B077C8D4CA}" {
      Name "MessageRows"
+     // The top padding keeps text below MS_MatchHUD's timer and standings line (offset 56, height 24).
      Slot AlignableSlot "{23736B747B300B9B}" {
       HorizontalAlign 3
       VerticalAlign 3
-      Padding 12 12 12 12
+      Padding 12 92 12 12
      }
      Clipping False
      {

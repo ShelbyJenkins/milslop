@@ -19,4 +19,24 @@ goes straight to matchup art and waits for combat.
 Reveal also waits for possession, camera and curtain readiness. Spectators need
 only a spectator view.
 
+## Placement checklist
+
+Check art and start messages against the UI drawn over them at 16:9:
+
+- **Post Match Images** carry the standings and winner text
+  ([MS_StandingsResults](../../../../../addon/UI/layouts/MS_StandingsResults.layout),
+  [MS_ScreenText](../../../../../addon/UI/layouts/MS_ScreenText.layout))
+  centred on the art. People may sit under the table. Keep the space below
+  it open for more rows.
+- A **Loading Screen Image** carries the matchup's start message and the
+  bottom-right location card. Place the message clear of faces, painted text
+  and the card.
+- The start message stays up after the fade into gameplay, so it must also
+  clear the timer and race standings in
+  [MS_MatchHUD](../../../../../addon/UI/layouts/MS_MatchHUD.layout), Everon's
+  ship status and the base game's weapon info, which can fill 600 × 250 of
+  the bottom-right corner at 1920 × 1080.
+  [MS_ScreenTextParagraph](../../../../../addon/UI/Layouts/MS_ScreenTextParagraph.layout)'s
+  top padding keeps top-anchored messages below the top-centre HUD.
+
 [Acceptance checks](validation.md)
