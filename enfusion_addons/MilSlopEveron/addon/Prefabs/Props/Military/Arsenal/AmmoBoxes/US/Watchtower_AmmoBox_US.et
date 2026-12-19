@@ -1,6 +1,12 @@
 GenericEntity : "{5FFD91CF507BFFFB}Prefabs/Props/Military/Arsenal/AmmoBoxes/US/AmmoBoxArsenal_Ammunition_US.et" {
  ID "F0DBA538AC2A0552"
  components {
+  SCR_ArsenalComponent "{589F01C9C8D4A475}" {
+   m_eSupportedArsenalItemTypes 2097150
+   m_eSupportedArsenalItemModes 254
+   m_OverwriteArsenalConfig SCR_ArsenalItemListConfig "{1F1BDF26AB2EA3F6}" : "{A75752A46C8E49CD}Configs/Arsenal/MS_CustomWeaponsCrate.conf" {
+   }
+  }
   SCR_ResourceComponent "{5E5ABDF371AE8B21}" {
    m_aDisabledResourceTypes {
     0

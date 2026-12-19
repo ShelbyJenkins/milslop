@@ -1,6 +1,14 @@
 SCR_DestructibleBuildingEntity : "{A6CCEBBD4B24A35F}Prefabs/Structures/Agriculture/WaterTowers/WaterTower_01/WaterTower_01.et" {
  ID "F0DBA538AC2A0552"
  components {
+  SCR_DestructionMultiPhaseComponent "{65B6A2B4FF05E3C0}" {
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     "Kinetic multiplier" 0.8
+    }
+   }
+   m_fBaseHealth 65000
+  }
   SlotManagerComponent "{69EF18749D6E4B7D}" {
    Slots {
     EntitySlotInfo ammunation_box {

@@ -70,7 +70,8 @@ interactions are enabled. Other native arsenal behavior is inherited.
    the list so both host and clients load the same resource.
 
 For multiple crate variants, inherit the prefab and assign each variant its own standalone contents config. Editing the shared
-config changes every crate that references it. Fixed stock counts require a
+config changes every crate that references it, including the watchtower's two
+ammo boxes. Fixed stock counts require a
 regular storage-crate variant instead of this unlimited arsenal.
 
 Reforger's [crate authoring guide](https://community.bistudio.com/wiki/Arma_Reforger:Weapon_Creation/Prefab_Configuration#Creating_new_faction-less_crates)

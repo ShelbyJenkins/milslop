@@ -100,7 +100,7 @@ into and through water, which native AI waypoints cannot. Its
 `MS_DuckmobileColorComponent` passes the MotorPool vehicle color to the add-on's
 paint; zero restores the yellow.
 
-## Watchtower surface material
+## Watchtower
 
 Planet Arma Watchtower's compiled `Assets/watchtower.xob` requests
 `{E682C77119633B71}watchtower.gamemat`, which its package omits. The local
@@ -109,10 +109,15 @@ inherits vanilla `Common/Materials/Game/wood.gamemat`.
 
 This is a wood-surface fallback, not a reconstruction of the author's missing
 material. It supplies the engine's wood friction, impact effects, sounds, and
-ballistic properties. The tower's render materials, collision geometry,
-destruction setup, and placements are unchanged. If the publisher restores the
-missing resource, review and remove this fallback in favour of the author's
-material.
+ballistic properties. The tower's render materials, collision geometry, and
+placements are unchanged. If the publisher restores the missing resource,
+review and remove this fallback in favour of the author's material.
+
+The local override of `E_WatchTower_S_US_01.et` gives the tower 65,000 base
+health and a kinetic multiplier of 0.8, so it falls to about eight PG-7VM hits
+on the cabin or a leg. Nearly all of a rocket's damage is kinetic, from the
+warhead's penetrator. Health alone cannot reach eight hits: the engine caps hit
+zone health at 65,535.
 
 ## HMAS Adelaide
 
