@@ -13,7 +13,7 @@ modded class TP_TireNavigationComponent
 		if (!obstacle) return null;
 
 		vector minimum, maximum;
-		obstacle.GetPhysics().GetGeomWorldBounds(0, minimum, maximum);
+		GetFootprint(obstacle.GetPhysics(), minimum, maximum);
 		BaseRoad road;
 		float distance;
 		ai.GetRoadNetworkManager().GetClosestRoad((minimum + maximum) * 0.5, road, distance, true);
@@ -35,7 +35,7 @@ modded class TP_TireNavigationComponent
 		if (refresh && body)
 		{
 			vector minimum, maximum;
-			body.GetGeomWorldBounds(0, minimum, maximum);
+			GetFootprint(body, minimum, maximum);
 			QueueRefresh(GetGame().GetAIWorld(), minimum, maximum);
 		}
 		delete obstacle;
