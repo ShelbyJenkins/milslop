@@ -53,8 +53,8 @@ back to another area; authored zones must use the wait-for-capacity behavior. A 
 respawn, including one whose respawn delay would end after the round clock,
 spectates a surviving teammate, including a bot, then an enemy when no
 teammate remains. Individual rounds have no teammate preference. Failed bot
-placements retry while the slot is eligible. An eligible human whose placement
-retries run out spectates and still counts as a contender until the route closes
+placements retry while the slot is eligible. An eligible human whose round-start
+placement retries run out spectates and still counts as a contender until the route closes
 or the round ends. Only confirmed loss of spawn space closes a team's route.
 
 For individual rounds, set the FFA child's **Spawn Mode** to **Authored Zones**
