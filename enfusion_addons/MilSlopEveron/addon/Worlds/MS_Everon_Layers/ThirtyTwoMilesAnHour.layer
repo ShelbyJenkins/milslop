@@ -2124,37 +2124,49 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
           coords 83.465 -2.509 -378.702
           angles 0 -57.854 0
           m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 26
          }
          {
           coords 122.415 4.67 -281.643
           angles 0 -57.854 0
           m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 26
          }
          {
           coords 233.015 10.607 -146.779
           angles 0 -57.854 0
+          m_fNativeCruiseSpeedKmh 26
          }
          {
           coords 262.741 1.183 -293.757
           angles 0 -57.854 0
+          m_fNativeCruiseSpeedKmh 26
          }
          {
           coords 166.618 6.48 -294.92
           angles 0 -57.854 0
+          m_fNativeCruiseSpeedKmh 26
          }
          {
           coords 162.717 6.986 -256.287
           angles 0 -115.708 0
           m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 26
          }
          {
           coords 181.736 8.972 -160.885
           angles 0 -173.562 0
           m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 26
          }
          {
           coords 171.701 -5.511 -548.507
           angles 0 -57.854 0
+          m_fNativeCruiseSpeedKmh 26
          }
         }
        }
