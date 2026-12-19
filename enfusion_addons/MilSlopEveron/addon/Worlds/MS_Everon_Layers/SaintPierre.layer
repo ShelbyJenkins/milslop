@@ -302,6 +302,7 @@ MS_ArenaEntityClosed SaintPierre {
   }
   AL_MatchupEntity : "{23D37EDD49E3259C}Prefabs/Authoring/AL_Matchup_TimedTeamDeathmatch.et" {
    m_sMatchupId "saintpierre-ttdm"
+   m_iBotSharePercent 12.5
    m_rStartMessageLayout "{36FCCDEF34733B6A}UI/layouts/StartMessages/MS_Start_SaintPierre.layout"
    m_sLoadingScreenLocation "Saint-Pierre"
    m_rLoadingScreenImage "{3D3F5D3A4082F482}UI/Textures/LoadingScreens/MS_SaintPierreTTDM_UI.edds"

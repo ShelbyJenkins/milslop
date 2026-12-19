@@ -370,6 +370,7 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
     }
    }
    m_sMatchupId "its-better-than-i-ever-even-knew-race"
+   m_iBotSharePercent 12.5
    m_rStartMessageLayout "{8613C6C6892B7BD9}UI/layouts/StartMessages/MS_Start_ItsBetterThanIEverEvenKnew.layout"
    m_sLoadingScreenLocation "It's Not an Airboat"
    m_eActivation ENABLED
