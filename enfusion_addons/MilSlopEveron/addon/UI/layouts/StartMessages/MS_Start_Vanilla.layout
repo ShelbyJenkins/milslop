@@ -22,7 +22,7 @@ FrameWidgetClass : "{95D334EC0AB48046}UI/Layouts/MS_ScreenTextParagraph.layout" 
            {
             TextWidgetClass "{23581CA070F41D35}" {
              Prefab "{23581CA070F41D35}"
-             Text "'It's better to have a fort and not need it, than to not have a fort and need it', is what Tom always said. Well, ol' Tom, looks like everyone needs having your fort now."
+             Text "\"It's better to have a fort and not need it, than to not have a fort and need it,\" is what Tom always said. Well, ole' Tom, looks like everyone needs having a fort now."
              "Font Size" 36
             }
            }

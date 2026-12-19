@@ -25,6 +25,8 @@ class MS_TeamScoreHUD : MS_MatchHUDContent
 	protected static const float MS_SCORE_HUD_TEAM_CELL_MIN_WIDTH = 80;
 	protected static const float MS_SCORE_HUD_HORIZONTAL_CHROME = 2;
 	protected static const float MS_SCORE_HUD_BORDER_GROWTH = 4;
+	// The leader outline's stroke in pixels at a UI scale of 1.
+	protected static const float MS_SCORE_HUD_OUTLINE_STROKE = 2;
 	protected ref MS_TeamScoreHUDSource m_Source;
 	protected Widget m_wHUDRoot;
 	protected SizeLayoutWidget m_wLeaderBorderSize;
@@ -188,6 +190,7 @@ class MS_TeamScoreHUD : MS_MatchHUDContent
 		m_wLeaderBorder.SetVisible(!preparing && hasRows);
 		// A slot is shown only when a row occupies it, so surplus slots stay
 		// hidden and a teamless round hides the whole set.
+		float edgeInset = GetOuterEdgeInset();
 		for (int slot = 0; slot < m_aScoreCells.Count(); slot++)
 		{
 			bool occupied = slot < renderedRowCount;
@@ -198,18 +201,35 @@ class MS_TeamScoreHUD : MS_MatchHUDContent
 			float leftInset = 0;
 			float rightInset = 0;
 			if (slot == 0)
-				leftInset = 1;
+				leftInset = edgeInset;
 			if (slot == renderedRowCount - 1)
-				rightInset = 1;
+				rightInset = edgeInset;
 			AlignableSlot.SetPadding(
 				m_aScoreBackgrounds[slot],
 				leftInset,
 				0,
 				rightInset,
-				1
+				edgeInset
 			);
 		}
 		m_wLeaderBorderSize.Update();
+	}
+
+	// The outline scales its stroke by the UI scale rounded half to even, not
+	// by design units. Outer card edges meet the stroke's inner edge to the
+	// pixel so their square corners stay under the outline's arcs.
+	static float GetOuterEdgeInset()
+	{
+		WorkspaceWidget workspace = GetGame().GetWorkspace();
+		float pixelsPerUnit = workspace.DPIScale(1);
+		float sliceScale = Math.Round(pixelsPerUnit);
+		// Math.Round takes halves away from zero.
+		if (sliceScale - pixelsPerUnit == 0.5 && Math.Mod(sliceScale, 2) == 1)
+			sliceScale -= 1;
+		sliceScale = Math.Max(sliceScale, 1);
+		// MatchCardContent's padding is the first unit of the inset.
+		return workspace.DPIUnscale(MS_SCORE_HUD_OUTLINE_STROKE * sliceScale)
+			- MS_SCORE_HUD_HORIZONTAL_CHROME / 2;
 	}
 
 	protected int GetRenderedRowCount(notnull array<ref MS_ScoreboardRow> rows)

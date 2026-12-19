@@ -264,6 +264,7 @@ class MS_ScoreHUDFitValidationComponent : SCR_BaseGameModeComponent
 		m_wTimerBackdropSize.EnableHeightOverride(true);
 		m_wTimerBackdropSize.SetHeightOverride(TIMER_BACKDROP_HEIGHT);
 
+		float edgeInset = MS_TeamScoreHUD.GetOuterEdgeInset();
 		for (int slot = 0; slot < SCORE_SLOT_COUNT; slot++)
 		{
 			bool occupied = slot < m_iTeamCount;
@@ -280,15 +281,15 @@ class MS_ScoreHUDFitValidationComponent : SCR_BaseGameModeComponent
 			float leftInset = 0;
 			float rightInset = 0;
 			if (slot == 0)
-				leftInset = 1;
+				leftInset = edgeInset;
 			if (slot == m_iTeamCount - 1)
-				rightInset = 1;
+				rightInset = edgeInset;
 			AlignableSlot.SetPadding(
 				m_aScoreBackgrounds[slot],
 				leftInset,
 				0,
 				rightInset,
-				1
+				edgeInset
 			);
 		}
 

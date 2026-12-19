@@ -24,7 +24,7 @@ FrameWidgetClass : "{95D334EC0AB48046}UI/Layouts/MS_ScreenTextParagraph.layout" 
            {
             TextWidgetClass "{23581CA070F41D35}" {
              Prefab "{23581CA070F41D35}"
-             Text "The veil. Anyone who slept next to a radio knew it. The familiar chirp and static dragging you between worlds. This mornings call was not unexpected. The world it dragged them into was."
+             Text "The veil. Anyone who slept next to a radio knew it. The familiar chirp and static dragging you between worlds. This morning's call was not unexpected. The world it dragged them into was."
              "Font Size" 42
             }
            }

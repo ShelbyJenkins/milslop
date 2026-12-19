@@ -22,7 +22,7 @@ FrameWidgetClass : "{95D334EC0AB48046}UI/Layouts/MS_ScreenTextParagraph.layout" 
            {
             TextWidgetClass "{23581CA070F41D35}" {
              Prefab "{23581CA070F41D35}"
-             Text "Ask not for whom the dinner bell rings.... "
+             Text "Ask not for whom the dinner bell tolls...."
              "Font Size" 40
              "Horizontal Alignment" Center
             }
