@@ -61,6 +61,8 @@ on Reforger 1.9 unless a line says otherwise. Check a fact again before building
 - `SetAllowance` on the car and helicopter movement components is the only control over
   this, and it has no getter. Wide allowances stop corrections without bringing the
   copies together: a helicopter flown that way ended 6 m apart between machines.
+- The deck sets the native defaults when it stops overriding a vehicle's allowances. A
+  script that wants other allowances sets them again every physics step.
 - A script component on a vehicle or ship that another machine simulates gets no
   simulate events. World-system update points run on every machine.
 - A client's copy of the ship is about 0.2 s behind the server, and its rotation arrives
