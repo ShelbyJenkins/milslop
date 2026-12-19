@@ -154,7 +154,7 @@ a real client and verify resolved native player identities before testing
 admission. Unpublished local content needs a listen server for this check.
 
 Observe checkpoint respawns, the ridge climb, and the transition from route
-flight to the moving landing target. Let the full fourteen-minute limit
+flight to the moving landing target. Let the full seventeen-minute limit
 expire without a captain-seat finish. Require timeout standings on both
 peers, retirement of the ship and aircraft, a fresh ship at its authored
 position, and successful human and bot admission into the next race. Check
