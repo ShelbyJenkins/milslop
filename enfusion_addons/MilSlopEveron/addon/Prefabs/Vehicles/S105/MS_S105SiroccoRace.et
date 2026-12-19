@@ -1,12 +1,14 @@
 Vehicle : "{3FC55060F3EE2425}Prefabs/Vehicles/S105/LBR_S105SiroccoBoost.et" {
  ID "BBCBA43A9778AE21"
  components {
-  ChimeraAIPathfindingComponent "{5676B7807269CA5B}" {
-   "Turn radius" 0
+ChimeraAIPathfindingComponent "{5676B7807269CA5B}" {
+   "Turn radius" 2
   }
   ChimeraAIVehicleControlComponent "{61C2E46781A66E82}" {
    components {
     AICarMovementComponent "{61C2E46796C28D80}" {
+     "Min Prediction Distance" 2
+     "Max Prediction Distance" 18
      "Max Distance to Path" 6
      FrictionCoefficient 0.26
      CruiseVehicleSpeedKmh 100

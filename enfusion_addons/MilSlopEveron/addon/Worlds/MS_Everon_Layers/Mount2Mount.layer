@@ -4741,11 +4741,11 @@ MS_ArenaEntityClosed Mount2Mount {
     }
    }
    m_sMatchupId "mount-2-mount"
-   m_iBotSharePercent 6
    m_rLoadingScreenImage "{54ADDB6DDBA63037}UI/Textures/LoadingScreens/MS_Mount2Mount_UI.edds"
    m_sLoadingScreenLocation "Mount-2-Mount"
    m_eActivation ENABLED
    m_iWarmupAreaId 4
+   m_iBotSharePercent 6
    m_iTimeLimitSeconds 1200
    m_eTimeOverride RANDOM_TIME
    m_sRandomEarliestStart "05:00"
@@ -4883,40 +4883,25 @@ MS_ArenaEntityClosed Mount2Mount {
        coords 0 0 0
        Points {
         ShapePoint "{6AB77973DCFCAAFB}" {
-         Position 95.915 -25.078 -229.272
+         Position 94.524 -16.161 -122.303
         }
-        ShapePoint "{6ACA55E63C9BED4D}" {
-         Position 113.571 -27.568 -311.714
+        ShapePoint "{6B2290516B553B3D}" {
+         Position 118.199 -19.113 -174.377
         }
-        ShapePoint "{6ACA55E75B92B66A}" {
-         Position 42.436 -39.216 -398.292
+        ShapePoint "{6B2290509D7B0399}" {
+         Position 130.627 -20.245 -210.539
         }
-        ShapePoint "{6B2274E0F83A4089}" {
-         Position 21.016 -41.284 -415.506
+        ShapePoint "{6B22905098AE27CD}" {
+         Position 138.854 -22.556 -258.733
         }
-        ShapePoint "{6B22825C0A8CB4C5}" {
-         Position -10.205 -41.831 -428.228
-        }
-        ShapePoint "{6B22825C0B64C2B2}" {
-         Position -34.048 -42.047 -432.891
-        }
-        ShapePoint "{6B22825C3C31D835}" {
-         Position -61.774 -43.847 -429.175
-        }
-        ShapePoint "{6B22825F1E56B1DB}" {
-         Position -94.927 -46.736 -437.806
-        }
-        ShapePoint "{6B22825C26192DD7}" {
-         Position -110.837 -48.637 -446.773
-        }
-        ShapePoint "{6B22825C21E94ED4}" {
-         Position -126.775 -50.967 -458.67
+        ShapePoint "{6B2290509986BFB5}" {
+         Position 124.937 -24.453 -285.974
         }
         ShapePoint "{6B22825D502A9E76}" {
-         Position -133.427 -52.467 -469.62
+         Position -99.42 -48.771 -416.939
         }
-        ShapePoint "{6B22825C80292653}" {
-         Position -130.539 -52.708 -482.704
+        ShapePoint "{6B22905020555458}" {
+         Position -148.552 -55.188 -461.135
         }
         ShapePoint "{6B22825C81025DF1}" {
          Position -124.426 -51.347 -495.104
@@ -5621,12 +5606,6 @@ MS_ArenaEntityClosed Mount2Mount {
           m_eNavigation DIRECT
           m_fDirectThrottlePercent 100
          }
-         Mount2Mount_StartExit {
-          coords 111.215 -27.974 -314.634
-          angles 0 14.422 0
-          m_fOverlap 5.5
-          m_fNativeCruiseSpeedKmh 44.2
-         }
          Mount2Mount_CliffApproach {
           coords 478.208 14.529 -1496.45
           m_fOverlap 10
@@ -5654,19 +5633,22 @@ MS_ArenaEntityClosed Mount2Mount {
           m_fDirectSpeedKmh 33.3
          }
          {
-          coords -71.043 -44.692 -431.071
+          coords -54.008 -43.875 -392.274
           angles 0 45.976 0
           m_eNavigation DIRECT
-          m_fDirectSpeedKmh 35
+          m_fOverlap 22
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 100.3
           m_fDirectThrottlePercent 75
          }
-         {
-          coords -116.583 -50.225 -504.118
-          angles 0 45.976 0
+         Mount2Mount_StartExit2 {
+          coords 115.209 -25.508 -291.652
+          angles 0 14.422 0
           m_eNavigation DIRECT
+          m_fOverlap 22
+          m_fNativeCruiseSpeedKmh 53.4
           m_eDirectControl SPEED
-          m_fDirectSpeedKmh 47.3
-          m_fDirectThrottlePercent 75
+          m_fDirectSpeedKmh 69.3
          }
         }
        }

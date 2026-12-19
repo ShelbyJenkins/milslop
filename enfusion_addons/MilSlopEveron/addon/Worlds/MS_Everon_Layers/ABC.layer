@@ -728,12 +728,12 @@ MS_ArenaEntityClosed ABC {
     }
    }
    m_sMatchupId "abc"
-   m_iBotSharePercent 6
    m_rStartMessageLayout "{0D4C6D5B575CAACF}UI/layouts/StartMessages/MS_Start_ABC.layout"
    m_rLoadingScreenImage "{58F3BE54627A6941}UI/Textures/LoadingScreens/MS_ABC_UI.edds"
    m_sLoadingScreenLocation "Adelaide. Bismarck. Chase!"
    m_eActivation ENABLED
    m_iWarmupAreaId 1
+   m_iBotSharePercent 6
    m_iTimeLimitSeconds 1200
    m_eTimeOverride RANDOM_TIME
    m_sRandomEarliestStart "05:00"
@@ -741,7 +741,7 @@ MS_ArenaEntityClosed ABC {
    m_iTimeMonth 8
    m_iTimeDay 14
    m_bOverrideTimeScale 1
-   m_fTimeScale 6
+   m_fTimeScale 4
    m_eWeatherOverride RANDOM_TRANSITIONS
    m_aWeatherTransitions {
     MS_MatchWeatherTransition "{6B0D59D097E6F0C4}" {

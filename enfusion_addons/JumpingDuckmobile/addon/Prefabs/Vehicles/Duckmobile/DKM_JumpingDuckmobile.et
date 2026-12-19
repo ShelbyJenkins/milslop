@@ -40,13 +40,8 @@ Vehicle : "{94F189231875A53F}Prefabs/Vehicles/Duckmobile/DKM_Duckmobile.et" {
    m_fWaterAcceleration 16
    m_fWaterForwardPitch 23
   }
-  RigidBody "{51DAA09FECF52BBF}" {
-   Mass 2100
-   CenterOfMass 0 0.88 -0.405
-  }
   VehicleWheeledSimulation "{731B26FCA2F19855}" {
    Simulation Wheeled "{4D8B26DEA5F25978}" {
-    InertiaOverride 2600 3270 2400
     Clutch Clutch Clutch {
      MaxClutchTorque 3400
     }
