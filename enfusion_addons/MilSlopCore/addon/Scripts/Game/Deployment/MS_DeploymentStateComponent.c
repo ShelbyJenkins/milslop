@@ -15,6 +15,8 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 	[RplProp()] protected int m_iLoadingScreenSequence;
 	[RplProp()] protected ResourceName m_rMatchupLoadingScreenImage;
 	[RplProp()] protected ResourceName m_rServerJoinImage;
+	[RplProp()] protected bool m_bServerJoinImagePicked;
+	protected bool m_bKeepServerJoinImage;
 	[RplProp()] protected float m_fLoadingScreenFadeSeconds;
 	[RplProp()] protected float m_fLoadingScreenMinimumSeconds;
 	[RplProp()] protected int m_iCompletedSequence = -1;
@@ -78,6 +80,15 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 		if (Replication.IsServer() && teams)
 			teams.GetOnConnectorIdentityChanged().Insert(m_RiflemanKits.OnIdentityChanged);
 		if (m_iAudibleCountdownSeconds > 0) EnableCountdownAudioUpdates();
+		array<MS_WorldRootEntity> roots = {};
+		if (Replication.IsServer() && MS_WorldRootEntity.CollectRegisteredRoots(GetOwner().GetWorld(), roots) == 1)
+		{
+			// Joining clients show the first round's image while the host prepares it, including after a scenario reload.
+			m_rServerJoinImage = PickImage(roots[0].GetServerJoinImages());
+			m_bServerJoinImagePicked = true;
+			m_bKeepServerJoinImage = true;
+			Replication.BumpMe();
+		}
 	}
 
 	override void OnGameEnd()
@@ -231,7 +242,8 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 	{
 		m_iLoadingScreenSequence = sequence;
 		m_rMatchupLoadingScreenImage = matchupImage;
-		m_rServerJoinImage = PickImage(root.GetServerJoinImages());
+		if (!m_bKeepServerJoinImage) m_rServerJoinImage = PickImage(root.GetServerJoinImages());
+		m_bKeepServerJoinImage = false;
 		m_fLoadingScreenFadeSeconds = root.GetLoadingScreenFadeSeconds();
 		m_fLoadingScreenMinimumSeconds = root.GetLoadingScreenMinimumSeconds();
 		Replication.BumpMe();
@@ -242,8 +254,9 @@ class MS_DeploymentStateComponent : SCR_BaseGameModeComponent
 
 	bool TryGetLoadingImage(bool matchArt, out ResourceName image)
 	{
-		if (!IsInitialized() || m_iLoadingScreenSequence != m_iSequence) return false;
 		image = m_rServerJoinImage;
+		if (!IsInitialized()) return !matchArt && m_bServerJoinImagePicked;
+		if (m_iLoadingScreenSequence != m_iSequence) return false;
 		if (matchArt && !m_rMatchupLoadingScreenImage.IsEmpty()) image = m_rMatchupLoadingScreenImage;
 		return true;
 	}

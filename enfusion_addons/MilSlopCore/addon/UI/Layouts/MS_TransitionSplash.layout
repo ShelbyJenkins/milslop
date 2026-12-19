@@ -17,6 +17,21 @@ FrameWidgetClass "{23C207D641BD4ECB}" {
    }
    Color 0 0 0 1
   }
+  FrameWidgetClass "{B9754021D3508B92}" : "{C54928B94095E403}UI/layouts/Menus/LoadingScreen/LoadingSpinner.layout" {
+   Name "LoadingSpinner"
+   Slot FrameWidgetSlot "{525E5EA21DF3E3A9}" {
+    Anchor 1 1 1 1
+    PositionX -60
+    OffsetLeft -60
+    PositionY -60
+    OffsetTop -60
+    SizeX 80
+    OffsetRight -20
+    SizeY 80
+    OffsetBottom -20
+    Alignment 1 1
+   }
+  }
   ScaleWidgetClass "{BB5AA1E14F356B3F}" {
    Name "Scale"
    Slot FrameWidgetSlot "{F79BF47F95030B19}" {

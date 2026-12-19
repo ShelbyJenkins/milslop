@@ -32,6 +32,7 @@ class MS_TransitionLoadingAnim : ArmaReforgerLoadingAnim
 	protected static const ResourceName DEFAULT_IMAGE = "{C58FCC06AF13075B}UI/Textures/MissionLoadingScreens/placeholder_1.edds";
 	protected int m_iShownAtMs = -1;
 	protected ImageWidget m_Image;
+	protected SCR_LoadingSpinner m_Spinner;
 	protected ResourceName m_rImage;
 	protected MS_ESplashBackdrop m_eBackdrop;
 
@@ -42,10 +43,17 @@ class MS_TransitionLoadingAnim : ArmaReforgerLoadingAnim
 		m_wRoot.SetZOrder(Z_ORDER);
 		m_Image = ImageWidget.Cast(m_wRoot.FindAnyWidget("LoadingScreenImage"));
 		if (m_Image) m_Image.SetVisible(false);
+		Widget spinner = m_wRoot.FindAnyWidget("Spinner");
+		if (spinner) m_Spinner = SCR_LoadingSpinner.Cast(spinner.FindHandler(SCR_LoadingSpinner));
 	}
 
 	// The native progress updater requires the vanilla loading layout's handler.
 	override void Update(float timeSlice, float progress, float minDurationRatio) {}
+
+	void Spin(float timeSlice)
+	{
+		if (m_Spinner) m_Spinner.Update(timeSlice);
+	}
 
 	void SetBackdrop(MS_ESplashBackdrop backdrop, ResourceName image, float minimumSeconds, float opacity = 1)
 	{
@@ -140,6 +148,7 @@ class MS_TransitionSplashComponent : SCR_BaseGameModeComponent
 	{
 		if (!GetGame() || !GetGame().InPlayMode())
 			return;
+		if (m_Loading) m_Loading.Spin(timeSlice);
 		if (!m_DeploymentState)
 			m_DeploymentState = MS_DeploymentStateComponent.Cast(owner.FindComponent(MS_DeploymentStateComponent));
 		if (!m_DeploymentState)

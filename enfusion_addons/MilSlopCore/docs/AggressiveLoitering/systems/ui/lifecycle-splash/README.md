@@ -10,7 +10,10 @@ from **Mil Slop / Transitions** on the world root.
 | Results | **Post Match Images** | Black |
 
 Reforger shows connection progress without the mission photo or title.
-Clients wait for the round before showing art. Joining during results skips the scoreboard.
+The server picks the first round's join image when the world starts, so
+joining clients show it while the host prepares that round, including after a
+scenario reload. Reforger's loading spinner
+turns in the corner whenever no art covers the black. Joining during results skips the scoreboard.
 If warmup has at most the loading minimum plus 2 seconds left, a new client
 goes straight to matchup art and waits for combat.
 
