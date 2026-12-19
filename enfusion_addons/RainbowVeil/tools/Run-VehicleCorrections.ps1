@@ -42,7 +42,7 @@ $runId = Get-Date -Format 'yyyyMMdd-HHmmss'
 $session = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) "Mil Slop/rv-vehicle-corrections/$runId"
 New-Item -ItemType Directory -Force -Path $session | Out-Null
 $serverArgs = @('-addons', $guids, '-server', '$RainbowVeilTestContent:Worlds/Testing/RV_VehicleCorrections/RV_VehicleCorrections.ent',
-    '-noBackend', '-maxFPS', '60', '-logLevel', 'debug', '-noThrow', '-disableCrashReporter', '-noSound')
+    '-noBackend', '-maxFPS', '120', '-logLevel', 'debug', '-noThrow', '-disableCrashReporter', '-noSound')
 $serverLog = Join-Path $session 'server-logs/console.log'
 $clientLog = Join-Path $session 'client-logs/console.log'
 $where = 'this PC'

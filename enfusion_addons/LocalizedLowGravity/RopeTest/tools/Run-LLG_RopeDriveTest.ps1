@@ -3,7 +3,7 @@ param(
     [string]$GameDirectory = 'D:/SteamLibrary/steamapps/common/Arma Reforger',
     [string]$ServerDirectory = 'D:/SteamLibrary/steamapps/common/Arma Reforger Server',
     [string]$WorkshopAddonsDirectory = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games/ArmaReforger/addons'),
-    [ValidateRange(10,120)][int]$ServerFPS = 60,
+    [ValidateRange(10,180)][int]$ServerFPS = 120,
     [ValidateRange(10,120)][int]$ClientFPS = 60,
     [ValidateRange(60,240)][int]$DurationSeconds = 200,
     [switch]$NoRopeForce,

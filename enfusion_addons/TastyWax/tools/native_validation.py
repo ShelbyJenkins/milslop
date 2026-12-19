@@ -38,7 +38,7 @@ def run_offline(args, clone, world, marker, timeout):
     command = [server, "-gproj", clone / "TastyWax.gproj", "-addonsDir",
                f"{args.game_addons.resolve()},{clone.parent}", "-world", f"Worlds/{world}.ent",
                "-createDB", "-noBackend", "-logsDir", logs, "-profile", profile,
-               "-maxFPS", "60", "-noThrow", "-disableCrashReporter"]
+               "-maxFPS", "120", "-noThrow", "-disableCrashReporter"]
     with server_lock(server), (clone.parent / "stdout-server.log").open("w") as output:
         result = subprocess.run(command, cwd=server.parent, stdout=output, stderr=subprocess.STDOUT,
                                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), timeout=timeout)

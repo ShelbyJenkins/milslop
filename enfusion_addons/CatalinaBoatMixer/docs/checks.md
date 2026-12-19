@@ -912,7 +912,7 @@ verdict against the same server. Automated behavior checks use `CBM_TestGraphics
 full screen with 50% resolution scale, low textures, geometry and shadows, and reduced
 post-processing. Headless servers run at Below Normal priority so other applications
 get CPU time first; render clients keep normal priority to avoid background starvation.
-The usual 60 FPS cap and physics cadence are preserved for motion checks.
+Motion checks default to 120 FPS on dedicated servers and 60 FPS on clients.
 The same defaults cover the bot, helicopter and player interaction checks. Manual Play,
 screenshots and throughput benchmarks keep their normal rendering settings.
 `ClientSettings` can supply an engine config saved through Video Settings; the runner

@@ -23,7 +23,7 @@ param(
     [ValidateRange(1, 200)][int]$Samples = 20,
     [ValidateRange(5, 120)][int]$TrialTimeoutSeconds = 20,
     [ValidateRange(30, 86400)][int]$RunTimeoutSeconds = 3600,
-    [ValidateRange(1, 240)][int]$MaxFps = 60,
+    [ValidateRange(1, 240)][int]$MaxFps = 120,
     [string]$OutputDirectory = ''
 )
 

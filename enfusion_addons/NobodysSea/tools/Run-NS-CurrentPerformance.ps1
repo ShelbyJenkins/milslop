@@ -7,7 +7,7 @@ param(
     [ValidateRange(0,65535)][int]$Port = 0,
     [ValidateRange(60,600)][int]$TimeoutSeconds = 360,
     [ValidateRange(60,1000)][int]$MaxFps = 240,
-    [ValidateRange(30,1000)][int]$ServerMaxFps = 60,
+    [ValidateRange(30,1000)][int]$ServerMaxFps = 120,
     [long]$ServerAffinityMask = 0,
     [long]$ClientAffinityMask = 0,
     [switch]$AboveNormalPriority,

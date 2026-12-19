@@ -24,7 +24,7 @@ $rows = for ($landing = 1; $landing -le $names.Count; $landing++) {
     $serverProfile = Join-Path $session "landing$landing"
     New-Item -ItemType Directory -Force -Path $serverProfile | Out-Null
     $arguments = @('-gproj', (Quote-Argument $project), '-addons', ($graph.LoadedGuids -join ','),
-        '-noBackend', '-noThrow', '-disableCrashReporter', '-noPause', '-maxFPS', '60', '-logsDir', 'beach', '-noSound',
+        '-noBackend', '-noThrow', '-disableCrashReporter', '-noPause', '-maxFPS', '120', '-logsDir', 'beach', '-noSound',
         '-addonsDir', (Quote-Argument "$ServerDirectory/addons,$roots,$workshop"),
         '-server', $world, '-addr', "127.0.0.1:$Port", '-profile', (Quote-Argument $serverProfile), '-msBeachLanding', "$landing")
     $server = $null

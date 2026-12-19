@@ -120,7 +120,7 @@ function Start-Server([string]$Profile) {
     $roots = @("$ServerDirectory/addons") + $localRoots
     $engineArgs = @('-addons', $case.Addons, '-addonsDir', (Quote-Argument ($roots -join ',')),
         '-profile', (Quote-Argument $Profile), '-logsDir', 'run', '-noThrow', '-disableCrashReporter',
-        '-maxFPS', '60', '-gproj', (Quote-Argument $case.Project), '-server', $case.World,
+        '-maxFPS', '120', '-gproj', (Quote-Argument $case.Project), '-server', $case.World,
         '-addr', $serverAddress, '-noBackend', '-noPause', '-noSound')
     return Start-Process -FilePath $serverExe -ArgumentList $engineArgs -WorkingDirectory $repo -WindowStyle Hidden -PassThru `
         -RedirectStandardOutput (Join-Path $Profile 'stdout.log') -RedirectStandardError (Join-Path $Profile 'stderr.log')
@@ -161,7 +161,7 @@ function Start-RemoteServer {
     $projectName = @($addons.Keys | Where-Object { $addons[$_] -eq (Split-Path -Parent $case.Project) })[0]
     $script:serverAddress = "$($check.address):$($check.port)"
     $serverArgs = @('-addons', $case.Addons, '-addonsDir', '@SERVER@/addons,@RUN@/addons', '-profile', '@RUN@/server', '-logsDir', 'run',
-        '-noThrow', '-disableCrashReporter', '-maxFPS', '60', '-gproj', "@RUN@/addons/$projectName/$(Split-Path -Leaf $case.Project)",
+        '-noThrow', '-disableCrashReporter', '-maxFPS', '120', '-gproj', "@RUN@/addons/$projectName/$(Split-Path -Leaf $case.Project)",
         '-server', $case.World, '-addr', $serverAddress, '-noBackend', '-noPause', '-noSound')
     [IO.File]::WriteAllText((Join-Path $upload 'server-args.txt'), ($serverArgs -join "`n") + "`n", $utf8)
     Send-Directory $upload 'reforger/burnin/runs/'

@@ -80,9 +80,10 @@ $serverProfile = Join-Path $session 'server'
 $clientProfile = Join-Path $session 'client'
 Write-NSProfileSettings $serverProfile $settings.Text
 if ($connected) { Write-NSProfileSettings $clientProfile $settings.Text }
-$common = @('-gproj', (Quote-NSArgument $project), '-addons', 'CA781211D766934D,B2FC35E0102E446D', '-logsDir', 'ns-test', '-maxFPS', "$MaxFps", '-noBackend', '-noThrow', '-disableCrashReporter', '-noPause', '-noSound')
-$serverArgs = $common + @('-addonsDir', (Quote-NSArgument "$ServerDirectory/addons,$modsRoot"), '-server', $world, '-addr', "127.0.0.1:$Port", '-profile', (Quote-NSArgument $serverProfile))
-$clientArgs = $common + @('-addonsDir', (Quote-NSArgument "$GameDirectory/addons,$modsRoot"), '-client', "127.0.0.1:$Port", '-profile', (Quote-NSArgument $clientProfile), '-forceUpdate', '-noFocus')
+$common = @('-gproj', (Quote-NSArgument $project), '-addons', 'CA781211D766934D,B2FC35E0102E446D', '-logsDir', 'ns-test', '-noBackend', '-noThrow', '-disableCrashReporter', '-noPause', '-noSound')
+$serverFps = if ($PSBoundParameters.ContainsKey('MaxFps')) { $MaxFps } else { 120 }
+$serverArgs = $common + @('-maxFPS', "$serverFps", '-addonsDir', (Quote-NSArgument "$ServerDirectory/addons,$modsRoot"), '-server', $world, '-addr', "127.0.0.1:$Port", '-profile', (Quote-NSArgument $serverProfile))
+$clientArgs = $common + @('-maxFPS', "$MaxFps", '-addonsDir', (Quote-NSArgument "$GameDirectory/addons,$modsRoot"), '-client', "127.0.0.1:$Port", '-profile', (Quote-NSArgument $clientProfile), '-forceUpdate', '-noFocus')
 $fatal = 'NS_\w+ event=(error|play_failed)|NS_SEA .*?(rejected|material write failure|leaving sea as authored|could not write a flash step|could not apply replicated materials)'
 $server = $null; $client = $null
 $parityFailureAt = $null

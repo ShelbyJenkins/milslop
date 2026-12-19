@@ -93,7 +93,7 @@ def main():
                 raise ValueError(failed.group())
             return all(marker in log for marker in SUITES[suite])
 
-        args = ["-maxFPS", "60"]
+        args = []
         if suite == "CurrentPerformance":
             args += ["-nds", "2", "-nwkResolution", "400"]
         log = run_world(TEST_CONTENT / "NobodysSeaTestContent.gproj", f"$NobodysSea:Worlds/Testing/{name}/{name}.ent",

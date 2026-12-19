@@ -95,7 +95,7 @@ def main():
 
     addons = str(game.parent / "addons") + "," + str(run)
     common = ["-gproj", str(clone / "TastyWax.gproj"), "-addonsDir", addons, "-noBackend",
-              "-noThrow", "-disableCrashReporter", "-maxFPS", "60"]
+              "-noThrow", "-disableCrashReporter"]
     peers = {}
 
     def launch(name, executable, extra):
@@ -106,12 +106,12 @@ def main():
         print(f"Started {name}: PID {peers[name][0].pid}", flush=True)
 
     print("Multiplayer validation copy:", run, flush=True)
-    client = ["-client", f"127.0.0.1:{PORT}", "-noFocus", "-forceUpdate", "-nosound"]
+    client = ["-maxFPS", "60", "-client", f"127.0.0.1:{PORT}", "-noFocus", "-forceUpdate", "-nosound"]
     complete = False
     try:
         # Only the server rebuilds the copy's resource database; clients start
         # once its world runs and then read the same database.
-        launch("server", server_exe, ["-server", "$TastyWax:" + WORLD, "-addr", f"127.0.0.1:{PORT}", "-createDB"])
+        launch("server", server_exe, ["-maxFPS", "120", "-server", "$TastyWax:" + WORLD, "-addr", f"127.0.0.1:{PORT}", "-createDB"])
         deadline = time.time() + args.timeout
         printed = 0
         while time.time() < deadline and not complete:

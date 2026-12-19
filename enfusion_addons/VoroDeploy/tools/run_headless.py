@@ -50,7 +50,7 @@ def main():
         name = f"VDEP_{suite}"
         bench = suite == "InfantryBatchBenchmark"
         profile = Path(tempfile.mkdtemp(prefix=name + "-"))
-        args = ["-maxFPS", "60"]
+        args = []
         if bench:
             args += ["-logLevel", "debug"]
         try:

@@ -244,7 +244,7 @@ def main():
         record("broken_world_rejected" if expected else "world_starts", f"world={alias}",
                lambda: run_world(project, alias, profile=profile, timeout=300, server=args.server,
                                  decide=lambda text: server_verdict(text, expected),
-                                 args=["-maxFPS", "60"], require_exit=bool(expected), check_exit_code=not expected))
+                                 require_exit=bool(expected), check_exit_code=not expected))
     if args.workbench:
         for project, world in fixtures:
             name = Path(world).stem

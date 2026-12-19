@@ -52,7 +52,7 @@ def main():
     ]:
         world = f"${PROJECT.stem}:Worlds/Testing/{name}/{name}.ent"
         run_world(PROJECT, world, profile=session / name, timeout=180,
-                  decide=lambda text: verdict(text, event, success), args=["-maxFPS", "60"])
+                  decide=lambda text: verdict(text, event, success))
 
     directory = PROJECT.parent / "Worlds/Testing/OPZO_StartupFailures"
     worlds = sorted(directory.glob("*.ent"))
