@@ -127,7 +127,7 @@ static ARENAS: [Arena; 14] = [
         thumbnail: asset!("/assets/arenas/vanilla.jpg", THUMBNAIL_ART),
         screen_alt: "Painting of a soldier pulling another out of a swamp below a water tower.",
         opening_text: Some(OpeningText {
-            text: "'It's better to have a fort and not need it, than to not have a fort and need it', is what Tom always said. Well, ol' Tom, looks like everyone needs having your fort now.",
+            text: "\"It's better to have a fort and not need it, than to not have a fort and need it,\" is what Tom always said. Well, ole' Tom, looks like everyone needs having a fort now.",
             font_size: NonZeroU8::new(36).unwrap(),
             is_centered: false,
             width: Some(NonZeroU16::new(740).unwrap()),
@@ -151,7 +151,7 @@ static ARENAS: [Arena; 14] = [
         thumbnail: asset!("/assets/arenas/skau-point.jpg", THUMBNAIL_ART),
         screen_alt: "Painting of a couple on a wooden lookout above a rocky coast, a grey warship offshore and a pale wall rising from the sea.",
         opening_text: Some(OpeningText {
-            text: "The veil. Anyone who slept next to a radio knew it. The familiar chirp and static dragging you between worlds. This mornings call was not unexpected. The world it dragged them into was.",
+            text: "The veil. Anyone who slept next to a radio knew it. The familiar chirp and static dragging you between worlds. This morning's call was not unexpected. The world it dragged them into was.",
             font_size: NonZeroU8::new(42).unwrap(),
             is_centered: false,
             width: Some(NonZeroU16::new(960).unwrap()),
@@ -166,7 +166,7 @@ static ARENAS: [Arena; 14] = [
         thumbnail: asset!("/assets/arenas/saint-pierre-ttdm.jpg", THUMBNAIL_ART),
         screen_alt: "Painting of a woman at a phone booth on a wet harbor quay at dusk, watching a ship trail smoke through the fog.",
         opening_text: Some(OpeningText {
-            text: "It was a Sunday eve. It came from the water. We could only wonder. It crawled upon the shore. Did it come or did it awaken?",
+            text: "It was a Sunday eve. It came from the water. It crawled upon the shore. We could only wonder: Did it just arrive or did it awaken?",
             font_size: NonZeroU8::new(42).unwrap(),
             is_centered: false,
             width: Some(NonZeroU16::new(900).unwrap()),
@@ -181,7 +181,7 @@ static ARENAS: [Arena; 14] = [
         thumbnail: asset!("/assets/arenas/argent.jpg", THUMBNAIL_ART),
         screen_alt: "Painting of two soldiers in camouflage crouching with rifles below a battlemented wall painted with GO AWAY in red, flares falling through the night sky.",
         opening_text: Some(OpeningText {
-            text: "Join the marines they said. See the world they said. Not, 'Storm the castle' or 'Capture the mystery science briefcase'. I should of been a plumber - Less macguffins and better McBenifits.",
+            text: "\"Join the Marines,\" they said. \"See the world,\" they said. Not, \"Storm the castle\" or \"Capture the mystery science briefcase.\" I should have been a plumber - fewer MacGuffins and better MacBenefits.",
             font_size: NonZeroU8::new(36).unwrap(),
             is_centered: false,
             width: Some(NonZeroU16::new(1100).unwrap()),
@@ -189,7 +189,7 @@ static ARENAS: [Arena; 14] = [
         }),
     },
     Arena {
-        name: "islanded in a stream of stars",
+        name: "Islanded in a stream of stars",
         mode: "Team survivor",
         details: "Team survivor · US, USSR, FIA",
         screen: asset!(
@@ -202,7 +202,7 @@ static ARENAS: [Arena; 14] = [
         ),
         screen_alt: "Painting of a soldier tying an old boat to a pier as others run along it, a towering white wall rising behind the village.",
         opening_text: Some(OpeningText {
-            text: "\"There are decades where nothing happens and days where decades happen. You and your antiques can have a victory, or a future. Either way, the Adelaide will hold as long as possible for you.\"",
+            text: "There are decades where nothing happens and days where decades happen. You and your antiques can have a victory, or a future. Either way, the Adelaide will hold as long as possible for you.",
             font_size: NonZeroU8::new(30).unwrap(),
             is_centered: false,
             width: Some(NonZeroU16::new(1896).unwrap()),
@@ -210,14 +210,14 @@ static ARENAS: [Arena; 14] = [
         }),
     },
     Arena {
-        name: "sine qua non",
+        name: "Sine qua non",
         mode: "Survivor",
         details: "Survivor · Free for all",
         screen: asset!("/assets/arenas/sine-qua-non.jpg", SCREEN_ART),
         thumbnail: asset!("/assets/arenas/sine-qua-non.jpg", THUMBNAIL_ART),
         screen_alt: "Painting of a man clinging to a motorboat flung into the air above a pier, water pouring from its hull, a glittering white wall rising from the sea beside it.",
         opening_text: Some(OpeningText {
-            text: "\"That which without. That's why we'll wait until the fourth horn. We won't leave friends at the beach. You shouldn't either.\"",
+            text: "That which without. That's why we'll wait until the fourth horn. We won't leave friends at the beach. You shouldn't either.",
             font_size: NonZeroU8::new(30).unwrap(),
             is_centered: false,
             width: Some(NonZeroU16::new(1000).unwrap()),
@@ -232,7 +232,7 @@ static ARENAS: [Arena; 14] = [
         thumbnail: asset!("/assets/arenas/thirty-two-miles-an-hour.jpg", THUMBNAIL_ART),
         screen_alt: "Painting of a lakeside campsite with tents, campers and a barbecue, and a boat at the dock painted with the 37th annual Harvest Fest kart race and BBQ.",
         opening_text: Some(OpeningText {
-            text: "Ask not for whom the dinner bell rings....",
+            text: "Ask not for whom the dinner bell tolls....",
             font_size: NonZeroU8::new(40).unwrap(),
             is_centered: true,
             width: None,
@@ -240,7 +240,7 @@ static ARENAS: [Arena; 14] = [
         }),
     },
     Arena {
-        name: "mount 2 mount",
+        name: "Mount 2 Mount",
         mode: "Race",
         details: "Race · Free for all",
         screen: asset!("/assets/arenas/mount-2-mount.jpg", SCREEN_ART),
@@ -259,7 +259,7 @@ static ARENAS: [Arena; 14] = [
         ),
         screen_alt: "Painting of a white sports car drifting on a runway between plumes of pink smoke while a man films it from the grass.",
         opening_text: Some(OpeningText {
-            text: "\"I asked Sean if the 'D' stood for 'Dinosaur,' and he just looked at me like an idiot. I had nightmares before the big day, OK! It's probably just nerves. Ever since he brought those tapes back from his trip to Japan, half the island has been living and breathing it. Initial D, I thought it was silly, but people have been streaming in over the past week for the event. You know you made it as a place when someone from Dallas wants to judge how you cook meat over the fire!\"",
+            text: "I asked Sean if the 'D' stood for 'Dinosaur,' and he just looked at me like an idiot. I had nightmares before the big day, OK! It's probably just nerves. Ever since he brought those tapes back from his trip to Japan, half the island has been living and breathing it. Initial D, I thought it was silly, but people have been streaming in over the past week for the event. You know you made it as a place when someone from Dallas wants to judge how you cook meat over the fire!",
             font_size: NonZeroU8::new(30).unwrap(),
             is_centered: false,
             width: Some(NonZeroU16::new(1300).unwrap()),
@@ -267,14 +267,14 @@ static ARENAS: [Arena; 14] = [
         }),
     },
     Arena {
-        name: "it's better than i ever even knew",
+        name: "It's better than I ever even knew",
         mode: "Race",
         details: "Race · Free for all",
         screen: asset!("/assets/arenas/bubbles-in-the-arctic.jpg", SCREEN_ART),
         thumbnail: asset!("/assets/arenas/bubbles-in-the-arctic.jpg", THUMBNAIL_ART),
         screen_alt: BUBBLES_IN_THE_ARCTIC_ALT,
         opening_text: Some(OpeningText {
-            text: "'WHATEVER ANIMAL OF WAR LANA!'",
+            text: "\"WHATEVER ANIMAL OF WAR LANA!\"",
             font_size: NonZeroU8::new(48).unwrap(),
             is_centered: false,
             width: None,
@@ -282,7 +282,7 @@ static ARENAS: [Arena; 14] = [
         }),
     },
     Arena {
-        name: "it's like i'm living in my favorite movie!",
+        name: "It's like i'm living in my favorite movie!",
         mode: "Race",
         details: "Race · Free for all",
         screen: asset!("/assets/arenas/favorite-movie.jpg", SCREEN_ART),
@@ -304,7 +304,7 @@ static ARENAS: [Arena; 14] = [
         thumbnail: asset!("/assets/arenas/duck-down.jpg", THUMBNAIL_ART),
         screen_alt: "Painting of a young man and woman at a desk at night, holding photos of rubber ducks on a beach, a lit harbor through the window.",
         opening_text: Some(OpeningText {
-            text: "\"'pip pip' she'd say when saw them walking along the beach. A container ship had lost them in a storm, and they washed up for months. Years ago felt like yesterday, but yesterday feels like a dream. 'pip pi...', she started, but then trailed off. I looked in the mirror to see her transfixed face staring out the window and out into the bay. What is the purpose of a rubber duck? What is the purpose of a parent that can't help their kid? They were no longer little ducks, and it was now me lost in the sea.\"",
+            text: "\"Pip pip,\" she'd say when saw them walking along the beach. A container ship had lost them in a storm, and they washed up for months. Years ago felt like yesterday, but yesterday feels like a dream. \"Pip pi...,\" she started, but then trailed off. I looked in the mirror to see her transfixed face staring out the window and out into the bay. What is the purpose of a rubber duck? What is the purpose of a parent that can't help their kid? They were no longer little ducks, and it was now me lost in the sea.",
             font_size: NonZeroU8::new(30).unwrap(),
             is_centered: false,
             width: Some(NonZeroU16::new(1896).unwrap()),
