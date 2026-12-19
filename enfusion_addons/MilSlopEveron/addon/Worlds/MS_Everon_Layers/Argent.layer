@@ -810,7 +810,7 @@ MS_ArenaEntityClosed Argent {
    m_sLoadingScreenLocation "Argent Artifact Assault"
    m_rLoadingScreenImage "{CF3C3AA17A24B8D2}UI/Textures/LoadingScreens/MS_Argent_UI.edds"
    m_eActivation ENABLED
-   m_iWarmupAreaId 1
+   m_iWarmupAreaId 2
    m_eTimeOverride RANDOM_TIME
    m_sRandomEarliestStart "05:00"
    m_sRandomLatestStart "19:00"

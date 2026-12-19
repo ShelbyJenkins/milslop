@@ -716,7 +716,7 @@ MS_ArenaEntityClosed Pils {
     m_rLoadingScreenImage "{E2AB5E5F2D4CA044}UI/Textures/LoadingScreens/MS_Pils_UI.edds"
     m_sLoadingScreenLocation "Pils - King of the Ruin"
     m_eActivation ENABLED
-    m_iWarmupAreaId 1
+    m_iWarmupAreaId 2
     m_iTimeLimitSeconds 660
     m_eTimeOverride RANDOM_TIME
     m_sFixedTime "7:11"

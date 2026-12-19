@@ -732,7 +732,7 @@ MS_ArenaEntityClosed ABC {
    m_rLoadingScreenImage "{58F3BE54627A6941}UI/Textures/LoadingScreens/MS_ABC_UI.edds"
    m_sLoadingScreenLocation "Adelaide. Bismarck. Chase!"
    m_eActivation ENABLED
-   m_iWarmupAreaId 1
+   m_iWarmupAreaId 2
    m_iBotSharePercent 6
    m_iTimeLimitSeconds 1200
    m_eTimeOverride RANDOM_TIME
