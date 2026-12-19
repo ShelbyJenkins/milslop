@@ -1863,10 +1863,13 @@ class CBM_HelmComponent : ScriptComponent
 			return;
 		}
 
-		if (m_fLastSeconds > 0 && Math.AbsFloat(m_fLastSurge) >= DRAG_MIN_SPEED)
+		// The step's mean speed, not its starting speed: that shares its jitter with the change in
+		// speed, which would read as drag that grows with the physics rate.
+		float middle = (surge + m_fLastSurge) * 0.5;
+		if (m_fLastSeconds > 0 && Math.AbsFloat(middle) >= DRAG_MIN_SPEED)
 		{
 			float drag = m_fLastThrust - (surge - m_fLastSurge) / m_fLastSeconds;
-			float square = m_fLastSurge * Math.AbsFloat(m_fLastSurge);
+			float square = middle * Math.AbsFloat(middle);
 			m_fDragFit = m_fDragFit * keep + drag * square * step.Seconds;
 			m_fDragWeight = m_fDragWeight * keep + square * square * step.Seconds;
 		}
