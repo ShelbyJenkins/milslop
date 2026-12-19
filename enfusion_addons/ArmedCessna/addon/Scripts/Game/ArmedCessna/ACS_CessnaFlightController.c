@@ -76,14 +76,5 @@ class ACS_CessnaFlightController : C172_FlightController
 			else
 				m_fKeySpringPitch = m_fPitchInput;
 		}
-
-		SCR_PopUpNotification popup = SCR_PopUpNotification.GetInstance();
-		if (popup)
-		{
-			if (sticky)
-				popup.PopupMsg("Sticky pitch", duration: 2);
-			else
-				popup.PopupMsg("Normal pitch", duration: 2);
-		}
 	}
 }

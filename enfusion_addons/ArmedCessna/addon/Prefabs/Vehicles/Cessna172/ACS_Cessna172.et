@@ -34,7 +34,6 @@ Vehicle : "{951C7732B5124D98}Prefabs/Vehicles/Cessna172/ACS_Cessna172_Base.et" {
    components {
     ACS_CessnaFlightController "{69DAE4197B8A375C}" {
      m_fControlRate 5.5
-     m_bPersistentPitch 1
      m_fPersistentPitchSeconds 0.9
      m_fMouseStickSlewRate 5.5
     }
