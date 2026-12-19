@@ -2,7 +2,7 @@ MS_ArenaEntityClosed Mount2Mount {
  components {
   MS_ArenaAutoContentComponent "{D51F6E8059B74E6E}" {
    m_bEnabled 1
-   m_rSnapshot "{8684F0054B69BF6B}Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount/Mount2Mount_Content.00F26F1F018D471F.et"
+   m_rSnapshot "{62B82E7806F6CB87}Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount/Mount2Mount_Content.19EFDE2F1A8AB62F.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/Mount2Mount"
   }
   RV_ZoneConfigurationComponent "{4BC72AC4D0BA6A48}" {
@@ -3958,7 +3958,7 @@ MS_ArenaEntityClosed Mount2Mount {
         m_fRadius 125
        }
       }
-      coords -1124.529 -51.323 -1372.956
+      coords -1124.529 70.088 -1372.956
       angles 0 41.425 0
      }
      {

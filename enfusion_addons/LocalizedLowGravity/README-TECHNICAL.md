@@ -27,7 +27,7 @@ RainbowVeil uses the shared `RV_` geometry, subject roster and lift helpers
 through its dependency. See [placement and tuning](docs/authoring.md).
 
 A native car or helicopter correction replays the driver's moves without a
-wall field's push, so it misses again and repeats about once a second. A field
+field's push, so it misses again and repeats about once a second. A field
 calls `Vehicle.LLG_FieldNear()` for each vehicle within its reach before it
 pushes. While a client drives such a vehicle, the server widens its native
 correction limits and the driver reports its state after every physics step.
@@ -77,4 +77,4 @@ live in separate projects. See [gravity field validation](docs/validation.md).
 | Visibility | Unlisted |
 | Version | 1.0.1 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
-| Change notes | Restored vehicle lift after network corrections. Gravity and wind now follow physics steps, and lift acts evenly across ragdolls. |
+| Change notes | Client-driven vehicles no longer take repeated network corrections in gravity zones. Gravity and wind now follow physics steps, and lift acts evenly across ragdolls. |

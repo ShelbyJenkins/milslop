@@ -326,6 +326,9 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 			}
 			if (!Simulates(subject))
 				continue;
+			Vehicle vehicle = Vehicle.Cast(subject);
+			if (vehicle)
+				vehicle.LLG_FieldNear();
 			Physics physics = subject.GetPhysics();
 			vector transform[4];
 			physics.GetWorldTransform(transform);
@@ -350,12 +353,6 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 			if (points.Count() > 1)
 				body.LiftPoints = points;
 			body.Measured = true;
-		}
-		if (body.Wheels && depth >= m_fBlendDistance && body.Wheels.IsValid() && !body.Wheels.HasAnyGroundContact())
-		{
-			Vehicle car = Vehicle.Cast(subject);
-			if (car)
-				car.LLG_TrackLift(body, physics, centre, m_iCarStep, dt);
 		}
 		float target = m_fLiftHeight;
 		if (body.IsVehicle)
