@@ -38,7 +38,7 @@ is a separate live check.
 Geographic assignment resolves from enabled team signals and current connector
 positions, rejects missing prerequisites, and preserves a locked roster.
 
-With four teams and multiple real clients, require exact targets, deterministic
+With four teams and multiple real clients, require seat limits, deterministic
 tie behavior, target fallthrough, locked positions, missing-sample rejection,
 and missing-signal rejection in the artifact.
 

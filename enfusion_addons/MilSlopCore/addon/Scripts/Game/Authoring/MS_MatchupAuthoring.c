@@ -284,7 +284,7 @@ class MS_MatchupEntity : GenericEntity
 	[Attribute("1", UIWidgets.EditBox, "Core warm-up area (MS_WarmUpArea id) this matchup stages in. Required: zero or an unauthored id fails compilation.", "0 100000 1", category: "Mil Slop/Matchup")]
 	protected int m_iWarmupAreaId;
 
-	[Attribute("50", UIWidgets.Slider, "Percentage of each team's seats filled by bots when empty. Humans replace bots.", "0 100 0.5", category: "Mil Slop/Matchup")]
+	[Attribute("50", UIWidgets.Slider, "Percentage of each team's seats filled by bots when empty. Humans replace bots, so warm-up players may stack a team up to its bot seats.", "0 100 0.5", category: "Mil Slop/Matchup")]
 	protected float m_iBotSharePercent;
 
 	[Attribute("-1", UIWidgets.EditBox, "Live match length in seconds. -1 uses the mode's standard length; otherwise use 1 to 7200.", "-1 7200 1", category: "Mil Slop/Matchup/Timing")]

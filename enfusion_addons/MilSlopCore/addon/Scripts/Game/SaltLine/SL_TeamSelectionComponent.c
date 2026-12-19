@@ -940,11 +940,13 @@ class SL_TeamSelectionComponent : SCR_BaseGameModeComponent
 			return roster;
 		}
 		roster.resolvedTargets = targets;
+		map<string, int> seatLimits;
 		if (mode == SL_SelectionMode.SL_MODE_GEOGRAPHIC)
 		{
 			roster.geographicPoints = CopyTeamPoints(geographicPoints);
 			CaptureGeographicLockPositions(eligiblePlayerIds);
 			SortConnectorsByGeographicAffinity(eligiblePlayerIds, geographicPoints);
+			seatLimits = SL_TeamMath.BuildGeographicSeatLimits(m_aActiveTeams, targets);
 		}
 		else if (mode == SL_SelectionMode.SL_MODE_AUTO_ASSIGN
 			&& RandomizeAutoAssignmentOrder)
@@ -968,7 +970,7 @@ class SL_TeamSelectionComponent : SCR_BaseGameModeComponent
 			SL_Connector connector = m_mConnectors.Get(playerId);
 			SL_RosterEntry entry;
 			if (mode == SL_SelectionMode.SL_MODE_GEOGRAPHIC)
-				entry = ResolveGeographicAssignment(connector, geographicPoints, plannedCounts, targets);
+				entry = ResolveGeographicAssignment(connector, geographicPoints, plannedCounts, seatLimits);
 			else
 			{
 				entry = ResolveAutoAssignment(
