@@ -141,6 +141,10 @@ Startup seating clears terrain, rocks and solid support boxes before fastening.
 A bridge end's support box is off until its bolts let go or find nothing to
 fasten to, so seating leaves it out.
 
+Client copies are collision-only, so contact alone does not carry characters.
+`Prefabs/Characters/Core/Character_Base.et` links standing characters to docks
+and the bridge with the base truck-cargo limits.
+
 We accept occasional position corrections when a vehicle has wheels on
 two independently moving docks.
 
