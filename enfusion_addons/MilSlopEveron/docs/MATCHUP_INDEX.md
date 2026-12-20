@@ -9,7 +9,7 @@ See the [Workshop listing](WORKSHOP.md) for the player-facing rotation and the
 ## Matchups
 
 Arena names below are the authored display names. Ratios and derived human
-seats are listed in faction order. Matchups default to 50% bot share. Each team rounds half seats up.
+seats are listed in faction order. Each team rounds half seats up.
 [Team capacity rules](../../MilSlopCore/addon/Scripts/Game/Teams/MS_TeamPopulationPolicy.c)
 
 | Arena | Matchup | Warm-up area | Factions · ratio → seats | Bots per empty team | Loading location |

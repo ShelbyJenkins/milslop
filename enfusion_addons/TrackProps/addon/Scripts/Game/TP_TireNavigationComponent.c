@@ -1,7 +1,7 @@
 class TP_TireNavigationObstacleClass : GenericEntityClass {}
 class TP_TireNavigationObstacle : GenericEntity {}
 
-[ComponentEditorProps(category: "GameScripted/TrackProps", description: "Refreshes native navigation when a barricade box or stack pole is placed, settles, or is removed.")]
+[ComponentEditorProps(category: "GameScripted/TrackProps", description: "Refreshes native navigation when a barricade box, stack pole or cargo container is placed, settles, or is removed.")]
 class TP_TireNavigationComponentClass : ScriptComponentClass {}
 
 class TP_TireNavigationComponent : ScriptComponent
@@ -103,7 +103,7 @@ class TP_TireNavigationComponent : ScriptComponent
 			return;
 
 		vector minimum, maximum;
-		body.GetGeomWorldBounds(0, minimum, maximum);
+		GetFootprint(body, minimum, maximum);
 
 		if (m_bHasFootprint)
 		{
@@ -117,6 +117,18 @@ class TP_TireNavigationComponent : ScriptComponent
 		m_vLastMax = maximum;
 		m_bHasFootprint = true;
 		QueueRefresh(m_AIWorld, minimum, maximum);
+	}
+
+	protected static void GetFootprint(Physics body, out vector minimum, out vector maximum)
+	{
+		body.GetGeomWorldBounds(0, minimum, maximum);
+		for (int i = body.GetNumGeoms() - 1; i > 0; i--)
+		{
+			vector shapeMin, shapeMax;
+			body.GetGeomWorldBounds(i, shapeMin, shapeMax);
+			minimum = SCR_Math3D.Min(minimum, shapeMin);
+			maximum = SCR_Math3D.Max(maximum, shapeMax);
+		}
 	}
 
 	protected bool FootprintMatches(vector minimum, vector maximum)
@@ -139,7 +151,7 @@ class TP_TireNavigationComponent : ScriptComponent
 			if (body && m_bHasFootprint)
 			{
 				vector currentMin, currentMax;
-				body.GetGeomWorldBounds(0, currentMin, currentMax);
+				GetFootprint(body, currentMin, currentMax);
 				minimum = SCR_Math3D.Min(minimum, currentMin);
 				maximum = SCR_Math3D.Max(maximum, currentMax);
 			}

@@ -92,8 +92,8 @@ possession callbacks must also match its body. A transition wave waits for all
 of its bodies to receive VoroDeploy's commit notification before requesting
 possession. Repeated possession callbacks complete the transaction only once.
 
-An ordinary failed placement or rejected possession retries at most three
-times, after 250, 500, and 750 milliseconds. The waiting transaction blocks
+An ordinary failed placement or rejected possession retries until the player
+is placed, after 250, 500, 750 milliseconds and so on. The waiting transaction blocks
 other spawn submissions until its own retry runs. Transition placement keeps
 its existing single-retry policy. Scope closure or disconnection cancels the
 transaction and deletes an unpossessed pending body; it never deletes a body

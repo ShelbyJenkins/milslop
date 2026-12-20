@@ -4,7 +4,7 @@ class LLG_LowGravityZoneComponentClass : ScriptComponentClass {}
 class LLG_LowGravityZoneBody
 {
 	bool IsVehicle;
-	VehicleWheeledSimulation Wheels;
+	bool NetworkedCar;
 	bool Measured;
 	bool Lifting;
 	bool ReleasePending;
@@ -206,8 +206,7 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 			return;
 		LLG_LowGravityZoneBody body = new LLG_LowGravityZoneBody();
 		body.IsVehicle = vehicle;
-		if (vehicle && Replication.IsRunning() && subject.FindComponent(NwkCarMovementComponent))
-			body.Wheels = VehicleWheeledSimulation.Cast(subject.FindComponent(VehicleWheeledSimulation));
+		body.NetworkedCar = vehicle && Replication.IsRunning() && subject.FindComponent(NwkCarMovementComponent) != null;
 		m_mBodies.Set(subject, body);
 	}
 
@@ -310,7 +309,7 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 		{
 			IEntity subject = m_mBodies.GetKey(index);
 			LLG_LowGravityZoneBody body = m_mBodies.GetElement(index);
-			if ((body.Wheels != null) != cars)
+			if (body.NetworkedCar != cars)
 				continue;
 			body.Lifting = false;
 			// Discovery removes bodies that left; this only skips what it has not yet.
@@ -326,6 +325,9 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 			}
 			if (!Simulates(subject))
 				continue;
+			Vehicle vehicle = Vehicle.Cast(subject);
+			if (vehicle)
+				vehicle.LLG_FieldNear();
 			Physics physics = subject.GetPhysics();
 			vector transform[4];
 			physics.GetWorldTransform(transform);
@@ -350,12 +352,6 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 			if (points.Count() > 1)
 				body.LiftPoints = points;
 			body.Measured = true;
-		}
-		if (body.Wheels && depth >= m_fBlendDistance && body.Wheels.IsValid() && !body.Wheels.HasAnyGroundContact())
-		{
-			Vehicle car = Vehicle.Cast(subject);
-			if (car)
-				car.LLG_TrackLift(body, physics, centre, m_iCarStep, dt);
 		}
 		float target = m_fLiftHeight;
 		if (body.IsVehicle)
@@ -439,7 +435,7 @@ class LLG_LowGravityZoneComponent : ScriptComponent
 			return 0;
 		float interval;
 		int frame = m_iFixedFrame;
-		if (body.Wheels)
+		if (body.NetworkedCar)
 			frame = m_iCarStep;
 		if (body.LastHoverFrame == frame - 1 && body.SampledRagdoll == ragdoll)
 			interval = m_fSampleInterval;

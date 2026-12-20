@@ -27,15 +27,17 @@ RainbowVeil uses the shared `RV_` geometry, subject roster and lift helpers
 through its dependency. See [placement and tuning](docs/authoring.md).
 
 A native car or helicopter correction replays the driver's moves without a
-wall field's push, so it misses again and repeats about once a second. A field
-calls `Vehicle.LLG_FieldNear()` for each vehicle within its reach before it
-pushes. While a client drives such a vehicle, the server widens its native
-correction limits and the driver reports its state after every physics step.
+field's push, so it misses again and repeats about once a second. A gravity
+zone calls `Vehicle.LLG_FieldNear()` for each vehicle within its reach, and a
+RainbowVeil wall for each vehicle inside its field, so that cars beside the
+wall still hit each other on the server. While a client drives such a
+vehicle, the server widens its native correction limits and the driver
+reports its state after every physics step.
 The server replays one of the driver's moves per step and gives its copy the
 state reported for that move; a change of steering, throttle or brake shows
 which move it is. It ignores a report more than 10 m from its own copy and
-restores the limits 1 s after the vehicle leaves the field's reach, or after
-0.5 s without a usable report. Script cannot read the engine's move, so
+restores the limits 1 s after a zone's last call, 0.1 s after a wall's, or
+after 0.5 s without a usable report. Script cannot read the engine's move, so
 over a long stretch of unchanged inputs the count can drift a few moves and
 one correction follows when the limits return.
 
@@ -77,4 +79,4 @@ live in separate projects. See [gravity field validation](docs/validation.md).
 | Visibility | Unlisted |
 | Version | 1.0.1 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
-| Change notes | Restored vehicle lift after network corrections. Gravity and wind now follow physics steps, and lift acts evenly across ragdolls. |
+| Change notes | Client-driven vehicles no longer take repeated network corrections in gravity zones. Gravity and wind now follow physics steps, and lift acts evenly across ragdolls. |

@@ -2,7 +2,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
  components {
   MS_ArenaAutoContentComponent "{7EB732468D635C91}" {
    m_bEnabled 1
-   m_rSnapshot "{44BD465FDA88B863}Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour/ThirtyTwoMilesAnHour_Content.D7E3D5EEE805ADEE.et"
+   m_rSnapshot "{B7EA8FEA80C35E95}Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour/ThirtyTwoMilesAnHour_Content.B2961C7512389475.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/ThirtyTwoMilesAnHour"
   }
   RV_PathZoneConfigurationComponent "{2E3775B379A1D206}" {
@@ -1815,7 +1815,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
       angles 7.657 80.441 0.21
      }
     }
-    $grp GenericEntity : "{E8AD23C4B23D9826}PrefabLibrary/DefaultLibrary/Props/Industrial/CargoContainer_01_40ft/CargoContainer_01_40ft_red.et" {
+    $grp GenericEntity : "{DF887F5B05EC214F}Prefabs/Props/Containers/MS_CargoContainer_01_40ft_red.et" {
      {
       coords -36.047 1.867 -102.987
       angles 0.605 -15.326 -0.66
@@ -1941,12 +1941,12 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
   }
   MS_LastSurvivorRaceMatchupEntity ThirtyTwoMilesAnHour_Survival : "{3E5A0D2F85EAF101}Prefabs/Authoring/MS_Matchup_LastSurvivorRace.et" {
    m_sMatchupId "thirty-two-miles-an-hour-survival"
-   m_iBotSharePercent 6
    m_rStartMessageLayout "{D299B144EEC940D0}UI/layouts/StartMessages/MS_Start_ThirtyTwoMilesAnHour.layout"
    m_rLoadingScreenImage "{293ABF540A8C4C28}UI/Textures/LoadingScreens/MS_ThirtyTwoMilesAnHour_UI.edds"
    m_sLoadingScreenLocation "The 37th Annual Harvest Fest Kart Race and BBQ"
    m_eActivation ENABLED
    m_iWarmupAreaId 4
+   m_iBotSharePercent 6
    m_iTimeLimitSeconds 343
    m_eTimeOverride RANDOM_TIME
    m_sRandomEarliestStart "19:15"
@@ -2124,37 +2124,49 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
           coords 83.465 -2.509 -378.702
           angles 0 -57.854 0
           m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 26
          }
          {
           coords 122.415 4.67 -281.643
           angles 0 -57.854 0
           m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 26
          }
          {
           coords 233.015 10.607 -146.779
           angles 0 -57.854 0
+          m_fNativeCruiseSpeedKmh 26
          }
          {
           coords 262.741 1.183 -293.757
           angles 0 -57.854 0
+          m_fNativeCruiseSpeedKmh 26
          }
          {
           coords 166.618 6.48 -294.92
           angles 0 -57.854 0
+          m_fNativeCruiseSpeedKmh 26
          }
          {
           coords 162.717 6.986 -256.287
           angles 0 -115.708 0
           m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 26
          }
          {
           coords 181.736 8.972 -160.885
           angles 0 -173.562 0
           m_eNavigation DIRECT
+          m_eDirectControl SPEED
+          m_fDirectSpeedKmh 26
          }
          {
           coords 171.701 -5.511 -548.507
           angles 0 -57.854 0
+          m_fNativeCruiseSpeedKmh 26
          }
         }
        }

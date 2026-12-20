@@ -1456,8 +1456,8 @@ class MS_SpawnLogic : SCR_AutoSpawnLogic
 		}
 
 		vector expectedPosition = result.m_vPosition;
-		bool surfaceAvailable = !result.m_Surface || result.m_Surface.TryGetCurrentPosition(
-			result.m_vSurfaceLocalPosition, expectedPosition);
+		bool surfaceAvailable = !result.m_Surface || result.m_Surface.TryGetBodyPosition(
+			entity, result.m_vSurfaceLocalPosition, expectedPosition);
 		vector actualPosition = entity.GetOrigin();
 		float horizontalError = vector.DistanceXZ(
 			actualPosition,

@@ -36,6 +36,8 @@ class RV_WallContact : RV_WallWake
 	protected static const int ROSTER_REFRESH_MS = 1000;
 	// Share of its speed against the wall a carried ragdoll loses each second.
 	protected static const float RAGDOLL_DRAG = 2;
+	// How long the server keeps holding a car's corrections after it leaves the field.
+	protected static const float FIELD_FOLLOW_MS = 100;
 	protected RV_BoundaryCurtainGeneration m_Generation;
 	protected IEntity m_Owner;
 	protected ref RV_OuterCurtainSettings m_Settings;
@@ -466,11 +468,11 @@ class RV_WallContact : RV_WallWake
 			bool shove = impact;
 			if (!character)
 				shove = touching && !state.StillClosing && vector.Dot(physics.GetVelocity(), m_Sample.Inward) < speed;
-			// The server's copy of a client's car trails the driver's: contact reach starts
-			// holding its corrections before the field pushes either copy.
+			// Outside the field the server keeps its native corrections, so cars there
+			// still hit each other on the server.
 			Vehicle vehicle = Vehicle.Cast(subject);
-			if (vehicle)
-				vehicle.LLG_FieldNear();
+			if (vehicle && gap <= m_Settings.m_fGravityStartDistance)
+				vehicle.LLG_FieldNear(FIELD_FOLLOW_MS);
 			ApplyLift(subject, character, physics, gap, speed, step, shove, bones);
 			// At wide authored angles the shove itself can point back into the wall.
 			if (!character)

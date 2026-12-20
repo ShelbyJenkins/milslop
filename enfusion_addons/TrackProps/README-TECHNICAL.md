@@ -38,9 +38,10 @@ contact. After three seconds clear, sleeping bodies return to collision only.
 
 ## AI navigation
 
-The authority updates vehicle navmesh footprints for barricade boxes and
-stack poles on spawn, removal and after 500 ms asleep if either bounds corner
-moved at least 20 cm. Nearby requests merge and run at most once per 50 ms.
+The authority updates navmesh footprints for barricade boxes, stack poles and
+cargo containers on spawn, removal and after 500 ms asleep if either bounds
+corner moved at least 20 cm. Nearby requests merge and run at most once per
+50 ms.
 Loose tires use ordinary prop collision.
 
 Everon requests one road rebuild per world load before retiring arena originals.

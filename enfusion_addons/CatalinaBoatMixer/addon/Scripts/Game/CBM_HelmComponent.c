@@ -952,10 +952,8 @@ class CBM_HelmComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Carries a character the server has just given over to a player. From then until the player's
-	//! machine reports where the character is, nothing moves them on the server, linked or not, so
-	//! they stay where they are in the world while the boat runs on, 2.6 m in that time at 20 m/s,
-	//! and the player's machine takes them over wherever that has left them. For HANDOVER_SECONDS
+	//! Carries a character the server has just given over to a player. The player's machine moves a
+	//! character it takes over on a moving deck, and the server follows. For HANDOVER_SECONDS
 	//! the boat puts the character back at their place, where it put them or else where they stand
 	//! now, whenever they are more than HANDOVER_SLACK off it. The deck link has them by then, so
 	//! it moves them by the engine's teleport, which moves them on the player's machine too.
@@ -1414,7 +1412,7 @@ class CBM_HelmComponent : ScriptComponent
 
 	//------------------------------------------------------------------------------------------------
 	//! Puts each character the boat has in hand where their place will be once the physics step is
-	//! done: one the deck link has not taken, and one given over who has strayed.
+	//! done: one the deck link has not taken or has just taken, and one given over who has strayed.
 	protected void CarryBoarding(IEntity owner, float timeSlice)
 	{
 		if (!m_aBoarding || m_aBoarding.IsEmpty())
@@ -1451,18 +1449,28 @@ class CBM_HelmComponent : ScriptComponent
 			vector place = boarding.m_vPlace;
 			place[1] = Math.Min(place[1], boarding.m_Character.GetOrigin().InvMultiply4(transform)[1]);
 			vector position = place.Multiply4(transform);
-			position += physics.GetVelocityAt(position) * timeSlice;
+			vector step = physics.GetVelocityAt(position) * timeSlice;
 			if (!boarding.m_bHandedOver)
 			{
 				// SetOrigin throws a linked character far off the boat; the link carries them now.
 				if (!boarding.IsLinked())
-					boarding.m_Character.SetOrigin(position);
-
-				continue;
+				{
+					boarding.m_Character.SetOrigin(position + step);
+					continue;
+				}
+				// The link holds the character against its own trailing copy of the boat, ahead of their place.
+				// Put them back once, less the step a teleport lands a linked character ahead.
+				if (boarding.m_bPutBack)
+					continue;
+				boarding.m_bPutBack = true;
+				position += VDEP_SpawnSurface.GetLinkLag(boarding.m_Character, owner) - step;
 			}
-
-			if (vector.Distance(boarding.m_Character.GetOrigin(), position) <= HANDOVER_SLACK)
-				continue;
+			else
+			{
+				position += step;
+				if (vector.Distance(boarding.m_Character.GetOrigin(), position) <= HANDOVER_SLACK)
+					continue;
+			}
 
 			vector target[4];
 			boarding.m_Character.GetWorldTransform(target);
@@ -1863,10 +1871,13 @@ class CBM_HelmComponent : ScriptComponent
 			return;
 		}
 
-		if (m_fLastSeconds > 0 && Math.AbsFloat(m_fLastSurge) >= DRAG_MIN_SPEED)
+		// The step's mean speed, not its starting speed: that shares its jitter with the change in
+		// speed, which would read as drag that grows with the physics rate.
+		float middle = (surge + m_fLastSurge) * 0.5;
+		if (m_fLastSeconds > 0 && Math.AbsFloat(middle) >= DRAG_MIN_SPEED)
 		{
 			float drag = m_fLastThrust - (surge - m_fLastSurge) / m_fLastSeconds;
-			float square = m_fLastSurge * Math.AbsFloat(m_fLastSurge);
+			float square = middle * Math.AbsFloat(middle);
 			m_fDragFit = m_fDragFit * keep + drag * square * step.Seconds;
 			m_fDragWeight = m_fDragWeight * keep + square * square * step.Seconds;
 		}
@@ -2438,6 +2449,8 @@ class CBM_Boarding
 	bool m_bSettled;
 	//! World time in milliseconds at which the deck link took the character; 0 while it has not.
 	float m_fLinked;
+	//! Whether the boat has put the character back on their place since the deck link took them.
+	bool m_bPutBack;
 	//! Whether the server has given the character over to a player.
 	bool m_bHandedOver;
 	bool m_bSeatExit;
@@ -2491,6 +2504,7 @@ class CBM_Boarding
 		if (!IsLinked())
 		{
 			m_fLinked = 0;
+			m_bPutBack = false;
 			return true;
 		}
 

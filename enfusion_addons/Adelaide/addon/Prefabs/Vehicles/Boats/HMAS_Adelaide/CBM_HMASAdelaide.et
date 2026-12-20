@@ -555,6 +555,7 @@ Vehicle : "{ADE1A1DE00000030}Prefabs/Vehicles/Boats/CBM_Boat_Base.et" {
       "UBX_FG_Engine_01"
      }
      MaxHealth 75000
+     CriticalDamage 1
      DamageReduction 0
      DamageThreshold 0
      "Kinetic multiplier" 1

@@ -7,7 +7,7 @@ while a team's zones have space on the safe side of the wall.
 
 The round ends at the wall's destination, or when everyone is dead with no
 remaining respawn. Every team with a living member outside the dangerous inner
-area at expiry wins; remaining characters inside that area die before results.
+area at expiry wins.
 
 ## Wall and escape route
 

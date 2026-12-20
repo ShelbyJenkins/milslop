@@ -31,8 +31,8 @@ excluded. Takeover, evacuation and round end cancel pending boarding orders.
 
 Last-contender completion requires at least one living participant on the safe
 side. Pending respawns alone cannot win. The round also ends when nobody is
-alive or eligible to respawn. Expiry closes respawns, kills living participants
-inside the dangerous area, and collects only living survivors outside it.
+alive or eligible to respawn. Expiry closes respawns and collects only living
+survivors outside the dangerous area.
 Team results contain team keys. Individual results contain participant IDs.
 If the wall stops or its publisher becomes unavailable, Survivor scores against
 the last valid boundary for this matchup. A wall-timed round keeps its last
@@ -53,8 +53,8 @@ back to another area; authored zones must use the wait-for-capacity behavior. A 
 respawn, including one whose respawn delay would end after the round clock,
 spectates a surviving teammate, including a bot, then an enemy when no
 teammate remains. Individual rounds have no teammate preference. Failed bot
-placements retry while the slot is eligible. An eligible human whose placement
-retries run out spectates and still counts as a contender until the route closes
+placements retry while the slot is eligible. An eligible human whose round-start
+placement retries run out spectates and still counts as a contender until the route closes
 or the round ends. Only confirmed loss of spawn space closes a team's route.
 
 For individual rounds, set the FFA child's **Spawn Mode** to **Authored Zones**
@@ -93,7 +93,7 @@ teams and bot backfill enabled. In a temporary world copy, enable only its match
 
 - **SURV-WINNERS:** Leave a member of two teams beyond the final inner boundary
   and one living character inside the danger area. At wall completion the
-  inside character dies, only the two surviving teams appear, and each appears
+  inside character stays alive, only the two safe teams appear, and each appears
   once. Repeat with no safe survivors and observe `NO SURVIVORS` on both clients.
   In an individual matchup, a safe client sees `YOU AND N OUT OF M MADE IT`
   and the other client `N OUT OF M MADE IT`.
