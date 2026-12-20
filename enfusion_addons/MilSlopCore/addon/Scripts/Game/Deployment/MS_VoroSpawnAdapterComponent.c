@@ -170,7 +170,6 @@ class MS_VoroSpawnAdapterComponent : SCR_BaseGameModeComponent
 	protected ref map<int, ref MS_HumanSpawnTransaction> m_mHumanSpawns =
 		new map<int, ref MS_HumanSpawnTransaction>();
 	protected ref map<string, int> m_mBotHandles = new map<string, int>();
-	protected static const int MS_ORDINARY_SPAWN_MAX_RETRIES = 3;
 	protected static const int MS_ORDINARY_SPAWN_RETRY_MS = 250;
 
 	override void OnPostInit(IEntity owner)
@@ -869,8 +868,7 @@ class MS_VoroSpawnAdapterComponent : SCR_BaseGameModeComponent
 			);
 			return;
 		}
-		if (spawn.m_iFailureRetryCount >= MS_ORDINARY_SPAWN_MAX_RETRIES
-			|| IsHumanBodyControlled(spawn))
+		if (IsHumanBodyControlled(spawn))
 		{
 			PrintFormat(
 				"MS_SPAWN_COORDINATION event=human_retry_stopped playerId=%1 sequence=%2 attempts=%3 reason=%4",
@@ -900,8 +898,7 @@ class MS_VoroSpawnAdapterComponent : SCR_BaseGameModeComponent
 	{
 		MS_HumanSpawnTransaction spawn = FindHumanSpawn(playerId);
 		return IsCurrentHumanSpawn(spawn) && spawn.m_eState == MS_EHumanSpawnState.FAILED
-			&& (spawn.IsTransition() || spawn.m_iFailureRetryCount >= MS_ORDINARY_SPAWN_MAX_RETRIES
-				|| IsHumanBodyControlled(spawn));
+			&& (spawn.IsTransition() || IsHumanBodyControlled(spawn));
 	}
 
 	protected bool RequestPendingHumanPossession(MS_HumanSpawnTransaction spawn, bool recheck = false)
@@ -1045,8 +1042,8 @@ class MS_VoroSpawnAdapterComponent : SCR_BaseGameModeComponent
 		}
 		VDEP_SpawnResult result = spawn.m_Result;
 		vector expectedPosition = result.m_vPosition;
-		bool surfaceAvailable = !result.m_Surface || result.m_Surface.TryGetCurrentPosition(
-			result.m_vSurfaceLocalPosition, expectedPosition);
+		bool surfaceAvailable = !result.m_Surface || result.m_Surface.TryGetBodyPosition(
+			entity, result.m_vSurfaceLocalPosition, expectedPosition);
 		vector actualPosition = entity.GetOrigin();
 		bool valid = surfaceAvailable && vector.DistanceXZ(actualPosition, expectedPosition) <= 0.25
 			&& Math.AbsFloat(actualPosition[1] - expectedPosition[1]) <= 1;

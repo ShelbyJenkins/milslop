@@ -87,6 +87,32 @@ class VDEP_SpawnSurface
 		return true;
 	}
 
+	//! TryGetCurrentPosition plus GetLinkLag: localPosition as the deck link holding body sees it.
+	bool TryGetBodyPosition(IEntity body, vector localPosition, out vector position)
+	{
+		if (!TryGetCurrentPosition(localPosition, position))
+			return false;
+		position += GetLinkLag(body, m_Vehicle);
+		return true;
+	}
+
+	//! Offset of the deck link's trailing copy of vehicle, which carries body until a player takes it over.
+	static vector GetLinkLag(IEntity body, IEntity vehicle)
+	{
+		ChimeraCharacter character = ChimeraCharacter.Cast(body);
+		if (!character || !vehicle)
+			return vector.Zero;
+		CharacterAnimationComponent animation = character.GetAnimationComponent();
+		if (!animation || !animation.PhysicsIsLinked())
+			return vector.Zero;
+		IEntity linked = animation.GetLinkedEntity();
+		if (!linked || FindParentVehicle(linked) != vehicle)
+			return vector.Zero;
+		vector parent[4];
+		animation.PhysicsGetParentTransform(parent);
+		return parent[3] - linked.GetOrigin();
+	}
+
 	void InheritVelocity(IEntity body)
 	{
 		if (!IsAvailable() || !body || !body.GetPhysics() || !m_Vehicle || !m_Vehicle.GetPhysics())
