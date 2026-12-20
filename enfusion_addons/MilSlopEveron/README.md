@@ -377,6 +377,9 @@ Capacity is 1–128 with at least one seat per team. Warmup is 0–300 seconds.
 Reload after 1–10,000 completed matches. Minimum players counts humans at
 selection only. Weight is 0.01–100 turns per shuffled cycle. Bot share is
 0–100% of each team's seats, rounded half up. Humans replace bots.
+`seaStates` overrides the world's **Sea States** checkbox, which is off.
+Turn it on only on Windows hosts: Linux servers make different waves from
+Windows clients.
 
 ### Arena authoring
 
