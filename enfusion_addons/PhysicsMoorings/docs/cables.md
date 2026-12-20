@@ -76,7 +76,9 @@ point accepts one mate; same-body and fixed-to-fixed connections are excluded.
 The server rechecks range, relative horizontal speed, fitting health and
 availability when the hold completes. A static end delegates the one cable
 solve to its moving mate. Untying immediately releases both points and permits
-another nearby mate; it does not repair damaged fittings.
+another nearby mate; it does not repair damaged fittings. A pair whose lines
+have all snapped holds neither point: a new tie, including Start Tied, may
+claim either end and releases the broken pair.
 
 To start tied, select the main boat point and dock point (not their `LinePoint`
 children), enter the same **Spawn Pair** on both, and enable **Start Tied** on
