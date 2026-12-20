@@ -1,0 +1,27 @@
+SCR_ChimeraCharacter {
+ ID "520EC961A090B1EE"
+ components {
+  SCR_CharacterAnimationComponent "{520EA1D2F659C994}" {
+   LinkingObjects LinkingObjectArray "{649C9A0C1A1B1AFF}" {
+    LinkingObjects {
+     LinkingObject "{2918D113AEF203C5}" {
+      Prefab "{4872D8CF4AD0BC6C}Prefabs/Props/BB_FloatingDock.et"
+      LinkingColliderConfig {
+       LinkingColliderConfig "{2D2F21087BB4792A}" {
+        LinkingConfig "{20D6C9A48069F770}Configs/CharacterLinking/TruckCargo.conf"
+       }
+      }
+     }
+     LinkingObject "{094D7BF1462CB59D}" {
+      Prefab "{E2AD60EF18699709}Prefabs/Props/BB_FloatingDockBridge.et"
+      LinkingColliderConfig {
+       LinkingColliderConfig "{646DAE3FE681D0BC}" {
+        LinkingConfig "{20D6C9A48069F770}Configs/CharacterLinking/TruckCargo.conf"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
