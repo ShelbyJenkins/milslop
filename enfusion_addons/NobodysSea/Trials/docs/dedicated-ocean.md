@@ -16,7 +16,27 @@ real clients, original floats, an AI swimmer, Montique and Adelaide; the compone
 stays disabled during ordinary use. Normal ocean defaults remain State 1.
 
 Each run retains profiles, logs and CSV captures under
-`%LOCALAPPDATA%/MilSlop/ocean-trials`. The analyzer writes `analysis.json`,
+`%LOCALAPPDATA%/Mil Slop/ocean-trials`. The analyzer writes `analysis.json`,
 `water-comparison.png` and, for matching paired runs, `comparison.json`. Recorded
 motion is entity placement at named hooks, not separate native physics-body poses.
 Capture completion is not a gameplay-usability verdict.
+
+## State 7 wave agreement
+
+Two Windows clients joined each dedicated server simultaneously. Each comparison
+covered about 299 seconds of settled `GetOceanHeight` readings at 64 fixed points.
+Values are mean probe correlation and mean probe RMS height difference at the
+same server timestamp, before fitting a time offset.
+
+| Dedicated server | Reforger | Client 1 | Client 2 |
+| --- | --- | --- | --- |
+| Linux, 2026-11-05 | 1.9.0.37 | 0.212 / 3.44 m | 0.218 / 3.43 m |
+| Local Windows, i5-13600K, 2026-12-20 | 1.9.0.42 | 0.9983 / 0.153 m | 0.9983 / 0.155 m |
+| Windows Server 2025, Ryzen 9 7950X, QEMU, 4 vCPUs, 2026-12-20 | 1.9.0.42 | 0.9983 / 0.149 m | 0.9983 / 0.149 m |
+
+Both Windows runs used the same server executable (Steam build 26634883),
+add-ons and Intel client PC. Shifting client timestamps by −100 ms reduced RMS
+to about 3 cm locally and 2.5 cm on the VM. Probe 42 had one isolated spike on
+the local server and one on the first client during the VM run. The VM showed
+no sustained wave mismatch. These CPU queries do not establish rendered surface
+agreement or whether Linux changed in 1.9.0.42.
