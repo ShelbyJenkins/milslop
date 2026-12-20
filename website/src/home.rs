@@ -63,6 +63,6 @@ pub fn Home(section: String) -> Element {
                 class: "block h-[clamp(240px,40vw,620px)] w-full object-cover object-[50%_55%]",
             }
         }
-        ServerBrowser {}
+        ServerBrowser { open: section }
     }
 }
