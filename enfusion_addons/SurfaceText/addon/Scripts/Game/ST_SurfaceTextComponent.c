@@ -225,7 +225,12 @@ class ST_SurfaceTextComponent : ScriptComponent
 			old.Clear(world);
 			m_Receivers.RemoveElement(i);
 		}
-		world.QueryEntitiesByOBB(-half, half, transform, CollectNewReceiver);
+		// QueryEntitiesByOBB misses receivers placed at a scale other than 1, so query the label box's world AABB.
+		vector extent;
+		for (int worldAxis = 0; worldAxis < 3; worldAxis++)
+			for (int labelAxis = 0; labelAxis < 3; labelAxis++)
+				extent[worldAxis] = extent[worldAxis] + Math.AbsFloat(transform[labelAxis][worldAxis]) * half[labelAxis];
+		world.QueryEntitiesByAABB(transform[3] - extent, transform[3] + extent, CollectNewReceiver);
 		// Some collision meshes are available to traces only.
 		TraceOBB trace = new TraceOBB();
 		trace.Start = transform[3];
