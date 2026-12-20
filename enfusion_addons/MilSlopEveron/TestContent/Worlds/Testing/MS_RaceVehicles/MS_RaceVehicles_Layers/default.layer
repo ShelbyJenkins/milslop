@@ -99,7 +99,7 @@ MS_ArenaEntityClosed RaceVehiclesArena {
       MS_RaceRespawnPadsEntity : "{7379513A68104D50}Prefabs/Authoring/MS_RaceRespawnPads.et" {
        {
         MP_VehiclePadEntity ControlStart : "{107E1ED284C74C98}Prefabs/Authoring/MotorPool/MP_MotorPoolPad.et" {
-         coords 0 7 0
+         coords 0 0.12 0
          angles 0 180 0
          m_bEnabled 1
          m_sPadKey "control-start"
