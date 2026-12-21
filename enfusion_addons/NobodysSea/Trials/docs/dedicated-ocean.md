@@ -3,12 +3,12 @@
 These are the recorder, Windows/Linux runners and analyzer used for the dedicated
 ocean investigation, retained for reuse.
 
-Machine paths and host details belong in ignored `tools/ocean-hosts.local.json`;
-the first launcher run creates it from the blank example and stops for configuration.
+Host details belong in ignored `tools/ocean-hosts.local.json`; the first Linux or
+remote Windows run creates it from the blank example and stops for configuration.
 Use absolute Linux paths and a reachable game address/UDP port. The workstation
-needs retail Windows client/server installations, Python with NumPy and Matplotlib,
-tar and OpenSSH. The Linux host needs the same retail server build and the shell
-utilities used by `ns-ocean-server.sh`.
+needs retail Windows client/server installations, Rust, Python with NumPy and
+Matplotlib, tar and OpenSSH. The Linux host needs the same retail server build and
+the shell utilities used by `ns-ocean-server.sh`.
 
 For a remote Windows dedicated server, use `Run-NS_DedicatedOceanRemoteWindows.cmd`.
 Copy `WindowsHost` (user@IPv4) and `WindowsHostFingerprint` (SHA256) from the

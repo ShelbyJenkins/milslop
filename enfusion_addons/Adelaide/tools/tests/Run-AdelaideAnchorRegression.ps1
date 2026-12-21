@@ -2,7 +2,6 @@
 param(
     [string]$SessionDirectory,
     [int]$TimeoutSeconds,
-    [string]$ServerDirectory,
     [string]$LauncherPath,
     [string]$ClientExecutable,
     [int]$ClientMaxFps,

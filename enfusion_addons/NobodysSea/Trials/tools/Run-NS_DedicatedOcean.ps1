@@ -1,17 +1,14 @@
 [CmdletBinding()]
 param([Parameter(Mandatory)][ValidateSet('Windows','Linux','RemoteWindows')][string]$Target)
 $ErrorActionPreference = 'Stop'
-$localSettings = Join-Path $PSScriptRoot 'ocean-hosts.local.json'
-if (!(Test-Path -LiteralPath $localSettings)) {
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ocean-hosts.example.json') -Destination $localSettings
-    throw "Fill the machine paths and host details in $localSettings, then run the launcher again."
+if ($Target -ne 'Windows') {
+    $localSettings = Join-Path $PSScriptRoot 'ocean-hosts.local.json'
+    if (!(Test-Path -LiteralPath $localSettings)) {
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ocean-hosts.example.json') -Destination $localSettings
+        throw "Fill the host details in $localSettings, then run the launcher again."
+    }
+    $local = Get-Content -LiteralPath $localSettings -Raw | ConvertFrom-Json
 }
-$local = Get-Content -LiteralPath $localSettings -Raw | ConvertFrom-Json
-foreach ($name in @('GameDirectory','ServerDirectory')) {
-    if (![string]$local.$name) { throw "Missing $name in $localSettings." }
-}
-$GameDirectory = [IO.Path]::GetFullPath($local.GameDirectory)
-$ServerDirectory = [IO.Path]::GetFullPath($local.ServerDirectory)
 if ($Target -eq 'RemoteWindows') {
     if ($local.WindowsHost -notmatch '^[\w.-]+@(\d+\.\d+\.\d+\.\d+)$' -or
         $local.WindowsHostFingerprint -cnotmatch '^SHA256:[A-Za-z0-9+/]{43}$' -or
@@ -30,6 +27,9 @@ if ($Target -eq 'RemoteWindows') {
 if ($LASTEXITCODE) { throw 'The ocean analyzer requires the existing NumPy and Matplotlib environment.' }
 . (Join-Path $PSScriptRoot '../../tools/NS-TestRunner.ps1')
 . (Join-Path $PSScriptRoot '../../../tools/Enfusion-Projects.ps1')
+$GameDirectory = (Get-ReforgerInstallation game).install_dir
+$serverInstallation = Get-ReforgerInstallation server
+$ServerDirectory = $serverInstallation.install_dir
 $repository = Get-EnfusionWorkspaceRoot
 $repositoryAddonRoots = @(Get-RepositoryAddonSearchRoots $repository)
 $trial = Split-Path -Parent $PSScriptRoot
@@ -92,15 +92,6 @@ function Send([string]$Source, [string]$Destination) {
 function Write-Utf8([string]$Path, [string]$Text) {
     [IO.Directory]::CreateDirectory((Split-Path -Parent $Path)) | Out-Null
     [IO.File]::WriteAllText($Path, $Text, [Text.UTF8Encoding]::new($false))
-}
-function Server-Build([string]$Directory) {
-    foreach ($path in @((Join-Path $Directory 'steamapps/appmanifest_1874900.acf'), (Join-Path (Split-Path (Split-Path $Directory -Parent) -Parent) 'appmanifest_1874900.acf'))) {
-        if (Test-Path -LiteralPath $path) {
-            $build = [regex]::Match([IO.File]::ReadAllText($path), '"buildid"\s+"(\d+)"').Groups[1].Value
-            if ($build) { return $build }
-        }
-    }
-    throw 'Cannot establish the installed dedicated-server Steam build.'
 }
 function Remove-LayerEntity([string]$Text, [string]$Type, [string]$Name) {
     $match = [regex]::Match($Text, '(?m)^' + $Type + ' ' + $Name + '\b[^\r\n]*\{')
@@ -205,7 +196,7 @@ try {
         $check = Remote "$remoteHelper check $remoteArgs $($local.LinuxPort)"
         $manifest.remote = $check
         $build = [regex]::Match(($check -join "`n"), '(?m)^build=(\d+)').Groups[1].Value
-        $localBuild = Server-Build $ServerDirectory
+        $localBuild = [regex]::Match($serverInstallation.build.value, 'buildid=(\d+)').Groups[1].Value
         if (!$build -or $build -ne $localBuild) { throw "Server app builds differ: Windows $localBuild, Linux $build. Update deliberately before this comparison." }
         $port = [int]$local.LinuxPort
         $address = "$($local.LinuxGameHost):$port"
