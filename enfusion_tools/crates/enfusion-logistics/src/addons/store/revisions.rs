@@ -331,32 +331,14 @@ impl<'a> RevisionSources<'a> {
             Acquire::Exact(pins) => pins.get(&id),
             Acquire::Refuse | Acquire::Update => None,
         };
-        let fixed: Vec<_> = self
-            .inventory
-            .locate_any(id)
-            .filter(|loc| {
-                let updating_client = self.selection == Acquire::Update
-                    && self.workshop.as_deref() == Some(loc.root());
-                (pin.is_none() && matches!(loc, AddonLocation::Gproj(_)))
-                    || (!updating_client
-                        && matches!(
-                            RootClass::of(self.classes, loc.root()),
-                            RootClass::Project | RootClass::Implicit
-                        ))
-            })
-            .collect();
-        let selected = if fixed.is_empty() {
-            let mut installed = Self::installed_revision(
-                &self.inventory,
-                self.classes,
-                self.workshop.as_deref(),
-                id,
-                pin,
-            );
+        let selected = if self.fixed(id, pin).is_empty() {
             let request = match self.selection {
                 Acquire::Update => Some(AddonRequest::latest(id)),
                 Acquire::Exact(_)
-                    if matches!(installed, Err(DependencyFinding::Missing { .. })) =>
+                    if matches!(
+                        self.installed_revision(id, pin),
+                        Err(DependencyFinding::Missing { .. })
+                    ) =>
                 {
                     pin.map(|version| AddonRequest::pinned(id, version.clone()))
                 }
@@ -369,20 +351,14 @@ impl<'a> RevisionSources<'a> {
                 }
                 self.roots.extend(acquired);
                 self.inventory = Inventory::scan_with(&self.store.root, &self.roots);
-                installed = Self::installed_revision(
-                    &self.inventory,
-                    self.classes,
-                    self.workshop.as_deref(),
-                    id,
-                    pin,
-                );
             }
-            installed.map(AddonLocation::Installed)
+            self.installed_revision(id, pin)
+                .map(AddonLocation::Installed)
         } else {
             LaunchChooser {
                 classes: self.classes,
             }
-            .choose_ranked(id, &fixed)
+            .choose_ranked(id, &self.fixed(id, pin))
         };
         match selected {
             Ok(loc) => {
@@ -403,22 +379,38 @@ impl<'a> RevisionSources<'a> {
         }
     }
 
-    fn installed_revision<'i>(
-        inventory: &'i Inventory,
-        classes: &BTreeMap<PathBuf, RootClass>,
-        workshop: Option<&Path>,
+    /// Locations that an acquired revision cannot replace.
+    fn fixed(&self, id: ModId, pin: Option<&AddonVersion>) -> Vec<AddonLocation<'_>> {
+        self.inventory
+            .locate_any(id)
+            .filter(|loc| {
+                let updating_client = self.selection == Acquire::Update
+                    && self.workshop.as_deref() == Some(loc.root());
+                (pin.is_none() && matches!(loc, AddonLocation::Gproj(_)))
+                    || (!updating_client
+                        && matches!(
+                            RootClass::of(self.classes, loc.root()),
+                            RootClass::Project | RootClass::Implicit
+                        ))
+            })
+            .collect()
+    }
+
+    fn installed_revision(
+        &self,
         id: ModId,
         pin: Option<&AddonVersion>,
-    ) -> Result<&'i InstalledAddon, DependencyFinding> {
+    ) -> Result<&InstalledAddon, DependencyFinding> {
         let mut choices = BTreeMap::<u8, Vec<_>>::new();
-        for addon in inventory
+        for addon in self
+            .inventory
             .locations(id)
             .filter(|addon| !addon.is_corrupted() && pin.is_none_or(|v| addon.version() == v))
         {
-            let rank = if workshop == Some(addon.root()) {
+            let rank = if self.workshop.as_deref() == Some(addon.root()) {
                 0
             } else {
-                match classes.get(addon.root()) {
+                match self.classes.get(addon.root()) {
                     Some(RootClass::Source) => 1,
                     Some(RootClass::Store(_)) => 2,
                     _ => 3,

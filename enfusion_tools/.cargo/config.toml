@@ -1,9 +1,6 @@
 # Link the C runtime into Windows executables so they run on a machine
-# without the Visual C++ runtime DLL.
+# without the Visual C++ runtime DLL. Build paths in .claude/worktrees pass the
+# 259 characters that link.exe can open, but Rust's own linker opens them.
 [target.'cfg(all(windows, target_env = "msvc"))']
+linker = "rust-lld"
 rustflags = ["-C", "target-feature=+crt-static"]
-
-# Cargo's newer folder layout adds about 45 characters to each build path. In
-# .claude/worktrees that passes the 259 characters link.exe can open.
-[unstable]
-build-dir-new-layout = false
