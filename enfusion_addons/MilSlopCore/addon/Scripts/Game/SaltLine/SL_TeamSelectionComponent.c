@@ -2164,6 +2164,16 @@ class SL_TeamSelectionComponent : SCR_BaseGameModeComponent
 		int attempts = m_mIdentityResolutionAttempts.Get(playerId) + 1;
 		if (attempts >= SL_MAX_IDENTITY_RETRY_ATTEMPTS)
 		{
+			// Spawning needs an identity, and a dedicated server without
+			// backend access never gets one. A later backend one replaces this.
+			if (connector.identityScope == SL_ConnectorIdentityScope.UNRESOLVED)
+			{
+				CommitConnectorIdentity(
+					playerId,
+					"00bbbddd-0000-4000-8001-" + connectionGeneration.ToString(12, true),
+					SL_ConnectorIdentityScope.LOCAL_SESSION
+				);
+			}
 			PrintFormat(
 				"SaltLine: identity resolution window ended playerId=%1 generation=%2 scope=%3",
 				playerId,
