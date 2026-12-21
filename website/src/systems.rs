@@ -133,7 +133,7 @@ static BUILDING_BLOCKS: [Addon; 7] = [
         name: "Track Props",
         summary: "Tire barricades that scatter when hit hard, plus ramps and finish flags for race tracks.",
         cover: asset!("/assets/art/track-props.jpg", CARD_ART),
-        cover_alt: "Stacks of tires and tire barricades with red and white chevron boards, a wooden ramp behind them.",
+        cover_alt: "Two stacks of tires beside three tire barricades, one painted with red and white chevrons and one with stripes, and checkered finish flags behind them.",
     },
     Addon {
         name: "VoroDeploy",
