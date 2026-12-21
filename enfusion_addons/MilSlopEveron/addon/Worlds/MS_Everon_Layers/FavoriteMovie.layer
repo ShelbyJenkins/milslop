@@ -569,16 +569,16 @@ MS_ArenaEntityClosed FavoriteMovie {
     }
    }
    m_sMatchupId "favorite-movie-race"
-   m_iBotSharePercent 12.5
    m_rStartMessageLayout "{CC918EE028FD091B}UI/layouts/StartMessages/MS_Start_FavoriteMovie.layout"
    m_rLoadingScreenImage "{904F3C94BFD6CBE6}UI/Textures/LoadingScreens/MS_FavoriteMovie_UI.edds"
    m_sLoadingScreenLocation "Somewhere over the sea"
    m_eActivation ENABLED
    m_iWarmupAreaId 4
+   m_iBotSharePercent 12.5
    m_iTimeLimitSeconds 1020
-   m_eTimeOverride FIXED_TIME
+   m_eTimeOverride RANDOM_TIME
    m_sFixedTime "4:54"
-   m_sRandomEarliestStart "3:54"
+   m_sRandomEarliestStart "2:54"
    m_iTimeMonth 8
    m_iTimeDay 14
    m_bOverrideTimeScale 1

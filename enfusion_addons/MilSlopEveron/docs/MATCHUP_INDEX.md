@@ -8,28 +8,28 @@ See the [Workshop listing](WORKSHOP.md) for the player-facing rotation and the
 
 ## Matchups
 
-Arena names below are the authored display names. Ratios and derived human
-seats are listed in faction order. Each team rounds half seats up.
+Arena names below are the authored display names. Ratios are listed in
+faction order.
 [Team capacity rules](../../MilSlopCore/addon/Scripts/Game/Teams/MS_TeamPopulationPolicy.c)
 
-| Arena | Matchup | Warm-up area | Factions · ratio → seats | Bots per empty team | Loading location |
-| --- | --- | ---: | --- | --- | --- |
-| [Vanilla](../addon/Worlds/MS_Everon_Layers/Vanilla.layer) | TTDM · `vanilla-ttdm` | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Vanilla TDM |
-| Vanilla | Fort KOTH · `vanilla-fort-koth` | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Vanilla KoTH |
-| [Pils](../addon/Worlds/MS_Everon_Layers/Pils.layer) | TTDM · `pils-ttdm` | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Pils |
-| Pils | Dock KOTH · `pils-dock-koth` | 2 | US / USSR · 50/50% → 15/15 | 8 each | Pils - King of the Ruin |
-| [Skau Point](../addon/Worlds/MS_Everon_Layers/SkauPoint.layer) | TTDM · `skaupoint-timed-team-deathmatch` | 2 | US / USSR · 50/50% → 15/15 | 8 each | Skau Point Recreation Area |
-| [Saint-Pierre](../addon/Worlds/MS_Everon_Layers/SaintPierre.layer) | TTDM · `saintpierre-ttdm` | 3 | US / USSR / FIA / Survivors · 25% each → 8/8/7/7 | 4 each | Saint-Pierre |
-| [Argent Artifact Assault](../addon/Worlds/MS_Everon_Layers/Argent.layer) | TTDM · `argent-ttdm` | 2 | Survivors / US · 50/50% → 15/15 | 8 each | Argent Artifact Assault |
-| [islanded in a stream of stars](../addon/Worlds/MS_Everon_Layers/IslandedInAStreamOfStars.layer) | Team Survivor · `islanded-in-a-stream-of-stars-survivor` | 1 | US / USSR / FIA · 34/33/33% → 10/10/10 | 5 each | Islanded in a Stream of Stars |
-| [sine qua non](../addon/Worlds/MS_Everon_Layers/SineQuaNon.layer) | Individual Survivor · `sine-qua-non-survival` | 4 | FFA · 100% → 30 | 15 | Sine Qua Non |
-| [32 Miles an Hour](../addon/Worlds/MS_Everon_Layers/ThirtyTwoMilesAnHour.layer) | Last Survivor Race · `thirty-two-miles-an-hour-survival` | 4 | FFA · 100% → 30 | 15 | The 37th Annual Harvest Fest Kart Race and BBQ |
-| [mount 2 mount](../addon/Worlds/MS_Everon_Layers/Mount2Mount.layer) | Race · `mount-2-mount` | 4 | FFA · 100% → 30 | 15 | Mount-2-Mount |
-| [The Fast and the Tyrannous](../addon/Worlds/MS_Everon_Layers/TheFastAndTheTyrannous.layer) | Race · `the-fast-and-the-tyrannous-race` | 4 | FFA · 100% → 30 | 15 | The Fast and the Tyrannous |
-| [it's better than i ever even knew](../addon/Worlds/MS_Everon_Layers/ItsBetterThanIEverEvenKnew.layer) | Race · `its-better-than-i-ever-even-knew-race` | 4 | FFA · 100% → 30 | 0 | It's Not an Airboat |
-| [it's like i'm living in my favorite movie!](../addon/Worlds/MS_Everon_Layers/FavoriteMovie.layer) | Race · `favorite-movie-race` | 4 | FFA · 100% → 30 | 15 | Somewhere over the sea |
-| [Duck Down](../addon/Worlds/MS_Everon_Layers/DownDuck.layer) | Race · `duck-down` | 4 | FFA · 100% → 30 | 15 | Duck Down |
-| [Adelaide, Bismarck, Chase](../addon/Worlds/MS_Everon_Layers/ABC.layer) | Team Race · `abc` | 2 | US / USSR · 50/50% → 15/15 | 8 each | Adelaide. Bismarck. Chase! |
+| Arena | Matchup | Warm-up area | Factions · ratio | Loading location |
+| --- | --- | ---: | --- | --- |
+| [Vanilla](../addon/Worlds/MS_Everon_Layers/Vanilla.layer) | TTDM · `vanilla-ttdm` | 1 | US / USSR / FIA · 34/33/33% | Vanilla TDM |
+| Vanilla | Fort KOTH · `vanilla-fort-koth` | 1 | US / USSR / FIA · 34/33/33% | Vanilla KoTH |
+| [Pils](../addon/Worlds/MS_Everon_Layers/Pils.layer) | TTDM · `pils-ttdm` | 1 | US / USSR / FIA · 34/33/33% | Pils |
+| Pils | Dock KOTH · `pils-dock-koth` | 2 | US / USSR · 50/50% | Pils - King of the Ruin |
+| [Skau Point](../addon/Worlds/MS_Everon_Layers/SkauPoint.layer) | TTDM · `skaupoint-timed-team-deathmatch` | 2 | US / USSR · 50/50% | Skau Point Recreation Area |
+| [Saint-Pierre](../addon/Worlds/MS_Everon_Layers/SaintPierre.layer) | TTDM · `saintpierre-ttdm` | 3 | US / USSR / FIA / Survivors · 25% each | Saint-Pierre |
+| [Argent Artifact Assault](../addon/Worlds/MS_Everon_Layers/Argent.layer) | TTDM · `argent-ttdm` | 2 | Survivors / US · 50/50% | Argent Artifact Assault |
+| [islanded in a stream of stars](../addon/Worlds/MS_Everon_Layers/IslandedInAStreamOfStars.layer) | Team Survivor · `islanded-in-a-stream-of-stars-survivor` | 1 | US / USSR / FIA · 34/33/33% | Islanded in a Stream of Stars |
+| [sine qua non](../addon/Worlds/MS_Everon_Layers/SineQuaNon.layer) | Individual Survivor · `sine-qua-non-survival` | 4 | FFA · 100% | Sine Qua Non |
+| [32 Miles an Hour](../addon/Worlds/MS_Everon_Layers/ThirtyTwoMilesAnHour.layer) | Last Survivor Race · `thirty-two-miles-an-hour-survival` | 4 | FFA · 100% | The 37th Annual Harvest Fest Kart Race and BBQ |
+| [mount 2 mount](../addon/Worlds/MS_Everon_Layers/Mount2Mount.layer) | Race · `mount-2-mount` | 4 | FFA · 100% | Mount-2-Mount |
+| [The Fast and the Tyrannous](../addon/Worlds/MS_Everon_Layers/TheFastAndTheTyrannous.layer) | Race · `the-fast-and-the-tyrannous-race` | 4 | FFA · 100% | The Fast and the Tyrannous |
+| [it's better than i ever even knew](../addon/Worlds/MS_Everon_Layers/ItsBetterThanIEverEvenKnew.layer) | Race · `its-better-than-i-ever-even-knew-race` | 4 | FFA · 100% | It's Not an Airboat |
+| [it's like i'm living in my favorite movie!](../addon/Worlds/MS_Everon_Layers/FavoriteMovie.layer) | Race · `favorite-movie-race` | 4 | FFA · 100% | Somewhere over the sea |
+| [Duck Down](../addon/Worlds/MS_Everon_Layers/DownDuck.layer) | Race · `duck-down` | 4 | FFA · 100% | Duck Down |
+| [Adelaide, Bismarck, Chase](../addon/Worlds/MS_Everon_Layers/ABC.layer) | Team Race · `abc` | 2 | US / USSR · 50/50% | Adelaide. Bismarck. Chase! |
 
 - **Entry splash.** Both Vanilla matchups share the [Vanilla image](../addon/UI/Textures/LoadingScreens/MS_Vanilla_UI.jpg).
   Both Pils matchups share the [Pils image](../addon/UI/Textures/LoadingScreens/MS_Pils_UI.jpg).

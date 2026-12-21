@@ -208,11 +208,18 @@ class MS_ScenarioWorldRootEntity : MS_WorldRootEntity
 
 		weather.m_rFixedWeatherConfig = m_rDefaultFixed;
 		spec = MS_MatchEnvironmentSpec.Create(time, weather);
-		if (m_Sea && !m_Sea.Compile(spec.m_Sea, rejectionReason))
+		if (m_Sea && !m_Sea.Compile(m_Sea.m_bSeaStates, spec.m_Sea, rejectionReason))
 			return false;
 		if (!spec.IsValid(rejectionReason))
 			return false;
 		return true;
+	}
+
+	// The server's MilSlop.json overrides the world's Sea States checkbox.
+	bool CompileSea(bool seaStates, out MS_MatchSeaSpec sea, out string reason)
+	{
+		reason = "world has no sea settings";
+		return m_Sea && m_Sea.Compile(seaStates, sea, reason);
 	}
 
 	int GetOPZOWomenPercentage()
