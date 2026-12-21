@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.89"
 description = "Arma Reforger installation, PAK, game data, Workshop, launch planning, and runtime control"
+license-file.workspace = true
 readme = "README.md"
 documentation = "https://docs.rs/enfusion-logistics"
 exclude = ["DESIGN.md", "tests/pages"]

@@ -3,6 +3,7 @@ name = "enfusion-connector"
 version = "0.1.0"
 edition = "2024"
 description = "Loopback HTTP exchange between an Arma Reforger game or server and a local Rust sidecar"
+license-file.workspace = true
 readme = "README.md"
 exclude = ["DESIGN.md"]
 

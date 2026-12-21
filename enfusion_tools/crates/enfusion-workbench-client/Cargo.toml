@@ -5,6 +5,7 @@ edition = "2024"
 build = "build.rs"
 autobins = false
 description = "Rust library for the Arma Reforger Workbench NET API and DuctWorkbenchHelper add-on"
+license-file.workspace = true
 
 [lib]
 name = "enfusion_workbench_client"

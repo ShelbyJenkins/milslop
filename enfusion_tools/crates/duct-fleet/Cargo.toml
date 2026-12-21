@@ -3,6 +3,7 @@ name = "duct-fleet"
 version = "0.1.0"
 edition = "2024"
 description = "Product-neutral fleet coordination: sessions, admission, reservations, and retained-process ownership over opaque keys."
+license-file.workspace = true
 
 [dependencies]
 thiserror.workspace = true

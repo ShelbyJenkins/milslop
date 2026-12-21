@@ -3,6 +3,7 @@ name = "duct-ops-enfusion"
 version = "0.1.0"
 edition = "2024"
 description = "Start and stop Arma Reforger games, inspect host status and logs, manage add-ons and prepare game sources"
+license-file.workspace = true
 
 [[bin]]
 name = "duct-ops"
