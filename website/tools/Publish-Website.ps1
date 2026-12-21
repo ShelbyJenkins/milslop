@@ -24,12 +24,13 @@ if ($json -notmatch '^\s*\[') { throw 'hosts.json must be an array.' }
 $rows = ConvertFrom-Json -InputObject $json
 $addresses = @{}
 $lobbies = @{}
+$slugs = @{}
 foreach ($row in $rows) {
     $keys = $row.PSObject.Properties.Name
     if (($keys | Where-Object { $_ -cnotin 'name','address','lobbyId','password' }) -or
         $row.name -isnot [string] -or [string]::IsNullOrWhiteSpace($row.name) -or
         ($keys -contains 'password' -and $row.password -isnot [bool])) {
-        throw 'Use a server name, address, optional lobbyId and optional boolean password flag. Never publish a password.'
+        throw 'Use a server name, address, lobbyId and optional boolean password flag. Never publish a password.'
     }
     if ($row.address -isnot [string] -or $row.address -notmatch '^([0-9.]+):([1-9][0-9]{0,4})\z' -or
         [int]$Matches[2] -gt 65535 -or $Matches[1] -ne ($Matches[1] -as [ipaddress]).IPAddressToString -or
@@ -37,13 +38,17 @@ foreach ($row in $rows) {
         throw 'Invalid or duplicate game IPv4 and port in hosts.json.'
     }
     $addresses[$row.address] = $true
-    if ($keys -contains 'lobbyId') {
-        $id = $row.lobbyId -as [guid]
-        if ($row.lobbyId -isnot [string] -or -not $id -or $id -eq [guid]::Empty -or $row.lobbyId -ne $id.ToString() -or $lobbies.ContainsKey($row.lobbyId)) {
-            throw 'Invalid or duplicate lobbyId in hosts.json.'
-        }
-        $lobbies[$row.lobbyId] = $true
+    $id = $row.lobbyId -as [guid]
+    if ($row.lobbyId -isnot [string] -or !$id -or $id -eq [guid]::Empty -or
+        $row.lobbyId -ne $id.ToString() -or $lobbies.ContainsKey($id)) {
+        throw 'Missing, invalid or duplicate lobbyId in hosts.json.'
     }
+    $lobbies[$id] = $true
+    $slug = ($row.name -creplace '[^a-zA-Z0-9]+', '-').Trim('-').ToLowerInvariant()
+    if (!$slug -or $slug -eq 'servers' -or $slugs.ContainsKey($slug)) {
+        throw 'Empty, reserved or duplicate server link in hosts.json.'
+    }
+    $slugs[$slug] = $true
 }
 
 if (-not $Remote) { $Remote = Invoke-Native { git -C $websitePath remote get-url origin } }
