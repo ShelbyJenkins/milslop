@@ -10,7 +10,16 @@ needs retail Windows client/server installations, Python with NumPy and Matplotl
 tar and OpenSSH. The Linux host needs the same retail server build and the shell
 utilities used by `ns-ocean-server.sh`.
 
-The Windows and Linux `.cmd` launchers take no arguments. Trial settings remain on
+For a remote Windows dedicated server, use `Run-NS_DedicatedOceanRemoteWindows.cmd`.
+Copy `WindowsHost` (user@IPv4) and `WindowsHostFingerprint` (SHA256) from the
+server's setup output in Remote Desktop. Set `WindowsServerDirectory` to the
+installation folder. The launcher uses the workstation's default OpenSSH key
+and requires the same server executable as the local Windows installation.
+Use an idle host with UDP 2001 free. The helper allows the SSH peer on that
+port for the trial, stops the server and removes its firewall rule on exit.
+The launcher retrieves the server profile before deleting the remote run.
+
+All three launchers take no arguments. Trial settings remain on
 `Prefabs/NS_EveronSeaPlayground.et` in Workbench. The saved State 7 screen uses two
 real clients, original floats, an AI swimmer, Montique and Adelaide; the component
 stays disabled during ordinary use. Normal ocean defaults remain State 1.

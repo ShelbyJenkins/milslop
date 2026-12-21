@@ -87,9 +87,14 @@ def water_comparison(server, client, phase):
     scans = [(r, lag) for lag in range(-3000, 3001, 50) if (r := at_lag(lag)[0]) is not None]
     best = max(scans) if scans else (None, None)
     delta = hs - hc
+
+    def mean_probe_rms(difference):
+        return float(np.mean(np.sqrt(np.mean(difference ** 2, axis=0))))
+
     result = {"overlap_s": float((hi - lo) / 1000), "valid_paired_s": covered_seconds, "samples": len(times),
               "mean_correlation": corr, "best_correlation": best[0], "best_lag_ms": best[1],
-              "mean_probe_rms_m": float(np.mean(np.sqrt(np.mean(delta ** 2, axis=0)))),
+              "mean_probe_rms_m": mean_probe_rms(delta),
+              "best_lag_mean_probe_rms_m": mean_probe_rms(hs - at_lag(best[1])[1]) if scans else None,
               "absolute_delta_p95_m": float(np.percentile(np.abs(delta), 95)),
               "absolute_delta_max_m": float(np.max(np.abs(delta))),
               "server_base_height_fraction": float(np.mean(hs == 0)),
@@ -174,7 +179,7 @@ def paired_report(session, run, report):
         if other_run["target"] == run["target"] or identity(other_run) != identity(run) or other["verdict"] != "REVIEW_REQUIRED":
             continue
         comparison = {"sessions": [str(candidate), str(session)], "verdict": "REVIEW_REQUIRED",
-                      "note": "Identical content/settings/client. Compare server calm-to-rough changes within each host; hardware differs.",
+                      "note": "Identical content, settings and client. Compare performance within each host.",
                       "phases": []}
         for name, rows in report["clients"].items():
             prior = {r["phase"]: r for r in other["clients"].get(name, [])}
@@ -203,7 +208,7 @@ def main(session):
                   "Water samples are CPU queries; rendered surface agreement requires in-game observation.",
                   "Positions at the raw/physics/post hooks are entity transforms. Separate native physics-body poses were not captured.",
                   "A smooth server pose can still disagree with local water. Body clearance includes draft and real hull response.",
-                  "Compare performance within each host; the Windows and Linux servers use different hardware.",
+                  "Server hardware can differ between runs.",
                   "Native-copy lag fitting is diagnostic and cannot prove player prediction or correction quality."], "clients": {}}
     plots = []
     for name, directory in sorted(peers.items()):

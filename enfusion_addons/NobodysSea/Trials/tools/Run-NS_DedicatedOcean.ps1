@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([Parameter(Mandatory)][ValidateSet('Windows','Linux')][string]$Target)
+param([Parameter(Mandatory)][ValidateSet('Windows','Linux','RemoteWindows')][string]$Target)
 $ErrorActionPreference = 'Stop'
 $localSettings = Join-Path $PSScriptRoot 'ocean-hosts.local.json'
 if (!(Test-Path -LiteralPath $localSettings)) {
@@ -12,7 +12,14 @@ foreach ($name in @('GameDirectory','ServerDirectory')) {
 }
 $GameDirectory = [IO.Path]::GetFullPath($local.GameDirectory)
 $ServerDirectory = [IO.Path]::GetFullPath($local.ServerDirectory)
-if ($Target -eq 'Linux') {
+if ($Target -eq 'RemoteWindows') {
+    if ($local.WindowsHost -notmatch '^[\w.-]+@(\d+\.\d+\.\d+\.\d+)$' -or
+        $local.WindowsHostFingerprint -cnotmatch '^SHA256:[A-Za-z0-9+/]{43}$' -or
+        $local.WindowsServerDirectory -notmatch '^[A-Za-z]:\\[^",\r\n]+$') {
+        throw "Set WindowsHost (user@IPv4), WindowsHostFingerprint and WindowsServerDirectory in $localSettings."
+    }
+    $windowsIp = [ipaddress]::Parse($local.WindowsHost.Split('@')[1]).ToString()
+} elseif ($Target -eq 'Linux') {
     foreach ($name in @('LinuxHost','LinuxServerDirectory','LinuxWorkspace','LinuxGameHost')) {
         if (![string]$local.$name -or [string]$local.$name -match '[\r\n]') { throw "Invalid $name in $localSettings." }
     }
@@ -51,6 +58,18 @@ $ssh = Join-Path $env:SystemRoot 'System32/OpenSSH/ssh.exe'
 $scp = Join-Path $env:SystemRoot 'System32/OpenSSH/scp.exe'
 $sshOptions = @('-o','BatchMode=yes','-o','ConnectTimeout=10')
 $ServerHost = $local.LinuxHost
+if ($Target -eq 'RemoteWindows') {
+    $ServerHost = $local.WindowsHost
+    $hostKey = @(& "$env:SystemRoot\System32\OpenSSH\ssh-keyscan.exe" -T 10 -t ed25519 $windowsIp |
+        Where-Object { $_.StartsWith("$windowsIp ssh-ed25519 ") })
+    if ($hostKey.Count -ne 1) { throw 'Expected one Windows SSH host key.' }
+    $known = Join-Path $session 'known_hosts'
+    $hostKey | Set-Content -LiteralPath $known -Encoding ASCII
+    $fingerprint = & "$env:SystemRoot\System32\OpenSSH\ssh-keygen.exe" -lf $known
+    if ($LASTEXITCODE -or ($fingerprint -split '\s+')[1] -cne $local.WindowsHostFingerprint) { throw 'Windows SSH fingerprint mismatch.' }
+    $sshOptions += @('-F','none','-o','StrictHostKeyChecking=yes','-o','GlobalKnownHostsFile=none',
+        '-o',"UserKnownHostsFile='$($known.Replace('\','/'))'")
+}
 $remote = "$($local.LinuxWorkspace)/runs/$runId"
 function Ssh-Argument([string]$Value) {
     if ($Value -match '[\r\n]') { throw 'Remote arguments cannot contain line breaks.' }
@@ -60,8 +79,8 @@ function Ssh-Argument([string]$Value) {
 $remoteHelper = 'bash ' + (Ssh-Argument "$remote/ns-ocean-server.sh")
 $remoteArgs = (Ssh-Argument ([string]$local.LinuxWorkspace)) + ' ' + (Ssh-Argument ([string]$local.LinuxServerDirectory)) + ' ' + $runId
 function Remote([string]$Command) {
-    $output = & $ssh @sshOptions $ServerHost $Command
-    if ($LASTEXITCODE) { throw "Linux command failed: $Command" }
+    $output = & $ssh -nT @sshOptions $ServerHost $Command
+    if ($LASTEXITCODE) { throw "Remote command failed: $Command" }
     return @($output)
 }
 function Send([string]$Source, [string]$Destination) {
@@ -153,12 +172,34 @@ foreach ($profile in $profiles) {
 }
 $common = @('-addons', ($graph.LoadedGuids -join ','), '-logsDir','ocean-trial','-maxFPS',"$maxFps",'-logStats','1000','-noBackend','-noPause','-disableCrashReporter')
 $server = $null; $clients = @(); $remoteStarted = $false
+$windowsSsh = $null
 $worldReady = $false; $listenerReady = $false
 $outcome = 'INCOMPLETE'
 $failure = 'NS_OCEAN event=error'
 Write-Output "session: $session"
 try {
-    if ($Target -eq 'Linux') {
+    if ($Target -eq 'RemoteWindows') {
+        $address = "$($windowsIp):2001"
+        $archive = Join-Path $session 'trial.tar.gz'
+        & tar -czf $archive -C $session addons server
+        if ($LASTEXITCODE) { throw 'Packing the Windows trial failed.' }
+        $plan = Join-Path $session 'server.json'
+        Write-Utf8 $plan (@{
+            directory=$local.WindowsServerDirectory; executable=$manifest['ArmaReforgerServer.exe'].sha256
+            archive=(Get-FileHash -LiteralPath $archive).Hash; project="$($graph.ProjectGuid)/$(Split-Path -Leaf $project)"
+            world=$world; common=$common; timeout=$timeout
+        } | ConvertTo-Json)
+        $powershell = 'powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass'
+        Remote "$powershell -Command New-Item -ItemType Directory -Path $runId" | Out-Null
+        Send $archive "$runId/trial.tar.gz"
+        Send $plan "$runId/server.json"
+        Send (Join-Path $PSScriptRoot 'ns-ocean-server.ps1') "$runId/ns-ocean-server.ps1"
+        $helper = "$powershell -File $runId\ns-ocean-server.ps1"
+        $statusLog = Join-Path $session 'windows-ssh.log'
+        $sshArgs = @($sshOptions + @('-nT',$ServerHost,$helper) | ForEach-Object { Quote-Argument $_ })
+        $windowsSsh = Start-Process -FilePath $ssh -ArgumentList $sshArgs -WindowStyle Hidden -PassThru -RedirectStandardOutput $statusLog -RedirectStandardError "$statusLog.err"
+        $null = $windowsSsh.Handle
+    } elseif ($Target -eq 'Linux') {
         Remote ('mkdir -p -- ' + (Ssh-Argument $remote)) | Out-Null
         Send (Join-Path $PSScriptRoot 'ns-ocean-server.sh') "$remote/ns-ocean-server.sh"
         $check = Remote "$remoteHelper check $remoteArgs $($local.LinuxPort)"
@@ -202,7 +243,10 @@ try {
     Write-Utf8 (Join-Path $session 'run.json') ($manifest | ConvertTo-Json -Depth 8)
     $deadline = (Get-Date).AddSeconds($timeout)
     while ((Get-Date) -lt $deadline) {
-        $serverText = if ($Target -eq 'Linux') { (Remote "$remoteHelper status $remoteArgs") -join "`n" } else { (Get-NSLogs $serverProfile ('NS_|Starting RPL server, listening|' + $failure)) -join "`n" }
+        $serverText = if ($windowsSsh) {
+            if ($windowsSsh.HasExited) { throw "Windows server exited early. Check $statusLog.err." }
+            Get-Content -LiteralPath $statusLog -Raw
+        } elseif ($Target -eq 'Linux') { (Remote "$remoteHelper status $remoteArgs") -join "`n" } else { (Get-NSLogs $serverProfile ('NS_|Starting RPL server, listening|' + $failure)) -join "`n" }
         if ($serverText -match $failure -or $serverText -match '(?m)^exit=') { throw 'Server exited or logged an error; review the retained logs.' }
         $worldReady = $worldReady -or $serverText -match 'NS_OCEAN event=ready client=0'
         $listenerReady = $listenerReady -or $serverText -match 'Starting RPL server, listening'
@@ -235,6 +279,18 @@ finally {
     if ($server) {
         try { Stop-NSOwnedProcess $server @($session) }
         catch { $outcome += '; server cleanup: ' + $_.Exception.Message }
+    }
+    if ($windowsSsh) {
+        try {
+            if (!$windowsSsh.HasExited) { Remote "$powershell -Command New-Item -ItemType File -Path $runId\stop" | Out-Null }
+            if (!$windowsSsh.WaitForExit(60000)) { throw "Stop timed out. Check $runId on Windows." }
+            Push-Location -LiteralPath $session
+            try { & $scp @sshOptions -C -r -q "${ServerHost}:$runId/server" '.' }
+            finally { Pop-Location }
+            if ($LASTEXITCODE) { throw "Capture download failed. Files retained in $runId on Windows." }
+            if ($windowsSsh.ExitCode -ne 0) { throw "Check $statusLog.err and $runId on Windows." }
+            Remote "$helper -Cleanup" | Out-Null
+        } catch { $outcome += '; Windows cleanup: ' + $_.Exception.Message }
     }
     if ($remoteStarted) {
         try { Remote "$remoteHelper stop $remoteArgs" | Out-Null }

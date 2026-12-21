@@ -1,6 +1,9 @@
 {
   "GameDirectory": "",
   "ServerDirectory": "",
+  "WindowsHost": "",
+  "WindowsHostFingerprint": "",
+  "WindowsServerDirectory": "C:\\ArmaReforgerServer",
   "LinuxHost": "",
   "LinuxServerDirectory": "",
   "LinuxWorkspace": "",
