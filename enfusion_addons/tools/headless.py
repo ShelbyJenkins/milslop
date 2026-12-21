@@ -17,17 +17,18 @@ from enfusion_projects import WORKSPACE, addon_roots, project_graph
 CLYDE = Path.home() / "reforger"
 
 
-def installed_server():
-    if os.name != "nt":
-        return CLYDE / "server/ArmaReforgerServerDiag"
-    command = ". ./Enfusion-Projects.ps1; (Get-ReforgerInstallation server).path"
+def installed_executable(product):
+    command = f". ./Enfusion-Projects.ps1; (Get-ReforgerInstallation {product}).path"
     output = subprocess.check_output(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", command],
                                      cwd=Path(__file__).parent, text=True)
-    return output.splitlines()[-1]
+    return Path(output.splitlines()[-1])
 
 
 def server_executable(server=None):
-    path = Path(server or os.environ.get("REFORGER_SERVER") or installed_server()).expanduser()
+    path = server or os.environ.get("REFORGER_SERVER")
+    if not path:
+        path = installed_executable("server") if os.name == "nt" else CLYDE / "server/ArmaReforgerServerDiag"
+    path = Path(path).expanduser()
     if not path.is_file():
         raise FileNotFoundError(f"Missing dedicated server: {path}")
     return path.resolve()

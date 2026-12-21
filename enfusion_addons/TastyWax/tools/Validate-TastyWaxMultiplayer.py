@@ -11,10 +11,13 @@ import argparse
 import re
 import shutil
 import subprocess
+import sys
 import time
 import tempfile
-import winreg
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+from headless import installed_executable
 
 PORT = 2001
 WORLD = "Worlds/MultiplayerValidation.ent"
@@ -46,17 +49,6 @@ SplineShapeEntity TW_MPLine : "{993A73A423FB43BF}Prefabs/Mortars/TW_MortarLine.e
 RUNTIME_LABELS = ("TW_M18_SERVER", "TW_MORTAR_SERVER", "TW_MORTAR_DROP", "TW_FLARE")
 
 
-def steam_executable(app, exe):
-    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam") as key:
-        steam = Path(winreg.QueryValueEx(key, "SteamPath")[0])
-    folders = (steam / "steamapps/libraryfolders.vdf").read_text(errors="replace")
-    for library in [steam] + [Path(p.replace("\\\\", "\\")) for p in re.findall(r'"path"\s+"([^"]+)"', folders)]:
-        candidate = library / "steamapps/common" / app / exe
-        if candidate.exists():
-            return candidate
-    raise SystemExit(f"{app} is not installed in any Steam library")
-
-
 def console_log(directory):
     logs = sorted(directory.rglob("console.log"))
     return logs[0].read_text(errors="replace") if logs else ""
@@ -68,8 +60,8 @@ def main():
     parser.add_argument("--server", type=Path, help="ArmaReforgerServerDiag.exe; found through Steam by default.")
     parser.add_argument("--timeout", type=int, default=900)
     args = parser.parse_args()
-    game = args.game or steam_executable("Arma Reforger", "ArmaReforgerSteamDiag.exe")
-    server_exe = args.server or steam_executable("Arma Reforger Server", "ArmaReforgerServerDiag.exe")
+    game = args.game or installed_executable("game")
+    server_exe = args.server or installed_executable("server")
     # Clients must never join another session's server.
     udp = subprocess.run(["netstat", "-ano", "-p", "UDP"], capture_output=True, text=True).stdout
     if re.search(rf":{PORT}\s", udp):
