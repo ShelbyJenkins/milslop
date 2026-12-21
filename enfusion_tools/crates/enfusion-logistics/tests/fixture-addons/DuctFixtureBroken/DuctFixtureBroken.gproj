@@ -1,0 +1,14 @@
+GameProject {
+ ID "DuctFixtureBroken"
+ GUID "2013EDB8DF824D19"
+ TITLE "Duct Tale Fixture Broken"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

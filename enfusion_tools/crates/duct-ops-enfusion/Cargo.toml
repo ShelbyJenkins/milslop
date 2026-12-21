@@ -1,0 +1,78 @@
+[package]
+name = "duct-ops-enfusion"
+version = "0.1.0"
+edition = "2024"
+description = "Start and stop Arma Reforger games, inspect host status and logs, manage add-ons and prepare game sources"
+
+[[bin]]
+name = "duct-ops"
+path = "src/bin/duct-ops.rs"
+required-features = ["cli"]
+
+[[test]]
+name = "live_cli"
+required-features = ["cli"]
+
+[features]
+cli = ["dep:clap", "dep:windows-sys"]
+
+[dependencies]
+clap = { workspace = true, optional = true, features = ["unstable-ext"] }
+enfusion-logistics = { workspace = true, features = ["pak", "workshop", "game-data"] }
+jiff.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+enfusion-logistics = { workspace = true, features = ["testkit"] }
+tempfile.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, optional = true, features = ["Win32_Foundation"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { workspace = true, features = ["Win32_System_StationsAndDesktops"] }
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+struct_excessive_bools = "allow"
+wildcard_imports = "allow"
+
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+panic_in_result_fn = "warn"
+indexing_slicing = "warn"
+string_slice = "warn"
+unchecked_time_subtraction = "warn"
+unreachable = "warn"
+unimplemented = "warn"
+todo = "warn"
+exit = "warn"
+arithmetic_side_effects = "warn"
+as_conversions = "warn"
+dbg_macro = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+should_panic_without_expect = "warn"
+
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+missing_safety_doc = "warn"
+undocumented_unsafe_blocks = "warn"
+multiple_unsafe_ops_per_block = "warn"
+fallible_impl_from = "warn"
+wildcard_enum_match_arm = "warn"
+unneeded_field_pattern = "warn"
+fn_params_excessive_bools = "warn"
+must_use_candidate = "warn"

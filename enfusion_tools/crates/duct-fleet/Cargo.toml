@@ -1,0 +1,61 @@
+[package]
+name = "duct-fleet"
+version = "0.1.0"
+edition = "2024"
+description = "Product-neutral fleet coordination: sessions, admission, reservations, and retained-process ownership over opaque keys."
+
+[dependencies]
+thiserror.workspace = true
+tokio = { workspace = true, features = ["sync", "time"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt"] }
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+# Scheduling policy spans session, admission, and retained-lifecycle
+# boundaries. The code was written under duct-ops-enfusion's strict review
+# gates; the extraction keeps that policy rather than falling back to the
+# lighter workspace defaults.
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+
+# Accepted noise, by decision rather than by drift.
+missing_errors_doc = "allow"     # error semantics live on the error enums
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+struct_excessive_bools = "allow" # AdmissionRule resolves typed modifiers into independent flags
+wildcard_imports = "allow"       # use super::*; is an accepted internal pattern
+
+# Panic and unchecked-operation review gates.
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+panic_in_result_fn = "warn"
+indexing_slicing = "warn"
+string_slice = "warn"
+unchecked_time_subtraction = "warn"
+unreachable = "warn"
+unimplemented = "warn"
+todo = "warn"
+exit = "warn"
+arithmetic_side_effects = "warn"
+as_conversions = "warn"
+dbg_macro = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+should_panic_without_expect = "warn"
+
+# Keep suppressions, unsafe assumptions, and API hazards reviewable.
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+missing_safety_doc = "warn"
+undocumented_unsafe_blocks = "warn"
+multiple_unsafe_ops_per_block = "warn"
+fallible_impl_from = "warn"
+wildcard_enum_match_arm = "warn"
+unneeded_field_pattern = "warn"
+fn_params_excessive_bools = "warn"
+must_use_candidate = "warn"

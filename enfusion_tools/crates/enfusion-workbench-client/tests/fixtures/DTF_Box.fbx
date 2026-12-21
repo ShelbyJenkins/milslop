@@ -1,0 +1,116 @@
+; FBX 7.4.0 project file
+FBXHeaderExtension:  {
+    FBXHeaderVersion: 1003
+    FBXVersion: 7400
+}
+GlobalSettings:  {
+    Version: 1000
+    Properties70:  {
+        P: "UpAxis", "int", "Integer", "",1
+        P: "UpAxisSign", "int", "Integer", "",1
+        P: "FrontAxis", "int", "Integer", "",2
+        P: "FrontAxisSign", "int", "Integer", "",-1
+        P: "CoordAxis", "int", "Integer", "",0
+        P: "CoordAxisSign", "int", "Integer", "",1
+        P: "UnitScaleFactor", "double", "Number", "",1
+    }
+}
+Documents:  {
+    Count: 1
+    Document: 100, "", "Scene" {
+        RootNode: 0
+    }
+}
+Definitions:  {
+    Version: 100
+    Count: 4
+    ObjectType: "GlobalSettings" {
+        Count: 1
+    }
+    ObjectType: "Geometry" {
+        Count: 1
+    }
+    ObjectType: "Model" {
+        Count: 1
+    }
+    ObjectType: "Material" {
+        Count: 1
+    }
+}
+Objects:  {
+    Geometry: 101, "Geometry::Box", "Mesh" {
+        GeometryVersion: 124
+        Vertices: *24 {
+            a: -50,-50,-50,50,-50,-50,50,50,-50,-50,50,-50,-50,-50,50,50,-50,50,50,50,50,-50,50,50
+        }
+        PolygonVertexIndex: *36 {
+            a: 0,3,-3,0,2,-2,4,5,-7,4,6,-8,0,4,-8,0,7,-4,1,2,-7,1,6,-6,0,1,-6,0,5,-5,3,7,-7,3,6,-3
+        }
+        LayerElementNormal: 0 {
+            Version: 101
+            Name: ""
+            MappingInformationType: "ByPolygonVertex"
+            ReferenceInformationType: "Direct"
+            Normals: *108 {
+                a: 0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,-1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0
+            }
+        }
+        LayerElementUV: 0 {
+            Version: 101
+            Name: "UVMap"
+            MappingInformationType: "ByPolygonVertex"
+            ReferenceInformationType: "IndexToDirect"
+            UV: *8 {
+                a: 0,0,1,0,1,1,0,1
+            }
+            UVIndex: *36 {
+                a: 0,1,2,0,2,3,0,1,2,0,2,3,0,1,2,0,2,3,0,1,2,0,2,3,0,1,2,0,2,3,0,1,2,0,2,3
+            }
+        }
+        LayerElementMaterial: 0 {
+            Version: 101
+            Name: ""
+            MappingInformationType: "AllSame"
+            ReferenceInformationType: "IndexToDirect"
+            Materials: *1 {
+                a: 0
+            }
+        }
+        Layer: 0 {
+            Version: 100
+            LayerElement:  {
+                Type: "LayerElementNormal"
+                TypedIndex: 0
+            }
+            LayerElement:  {
+                Type: "LayerElementUV"
+                TypedIndex: 0
+            }
+            LayerElement:  {
+                Type: "LayerElementMaterial"
+                TypedIndex: 0
+            }
+        }
+    }
+    Model: 102, "Model::Box_LOD0", "Mesh" {
+        Version: 232
+        Properties70:  {
+            P: "Lcl Translation", "Lcl Translation", "", "A",0,0,0
+            P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+            P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+            P: "DefaultAttributeIndex","int","Integer","",0
+            P: "Visibility","Visibility","","A",1
+        }
+        Shading: T
+        Culling: "CullingOff"
+    }
+    Material: 103, "Material::DTF_Box", "" {
+        Version: 102
+        ShadingModel: "lambert"
+    }
+}
+Connections:  {
+    C: "OO",102,0
+    C: "OO",101,102
+    C: "OO",103,102
+}

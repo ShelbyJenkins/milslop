@@ -1,0 +1,93 @@
+Community Code License
+Copyright (c) 2026 Shelby Jenkins
+
+In short
+
+- Use this add-on and its code however you like. Play it, host it, change
+  it and build on it, or take the code straight from our repository.
+- Contributions are welcome. Send us your changes. You keep your copyright
+  and let us use them freely.
+- Commercial use is fine wherever it is allowed. Bohemia's rules decide
+  that for Workshop copies and monetized servers.
+- Keep this license and our copyright notice with anything you share.
+- Our names, characters and stories stay ours. Name your server after the
+  project and stream it freely, but publish your own work under your own
+  names.
+- If your group made US$1 million or more in the past year, keep reading.
+  Some uses need our permission.
+
+This is a summary. The full terms below are the license, and they govern
+where the two differ.
+
+Full terms
+
+This license covers our original work in this add-on. Copies downloaded
+from the Arma Reforger Workshop also come under the addendum at the end.
+
+If your group's gross revenue from all sources over the past 12 months is
+below US$1 million (the revenue threshold), you may use, copy, modify,
+sell and distribute this work for any commercial purpose, including in
+closed-source products and paid services. Count parents, subsidiaries and
+other entities under common control. At or above the revenue threshold,
+get our written permission to start or continue commercial use.
+
+Anyone may use, copy, modify and share the work for noncommercial purposes,
+including in closed-source add-ons. Get our written permission before
+including any part, even modified, in products made by or on behalf of
+Bohemia Interactive, its affiliates or a group at or above the revenue
+threshold. This includes free releases, updates and DLC. Nothing in this
+license overrides Bohemia's own license terms where they apply.
+
+Include this license, copyright notices and disclaimers with any part you
+share, even if modified. You may set separate terms for your additions
+only. Third-party material and its adaptations keep their licenses.
+
+Brand and world
+
+Our brand and world are the names we create for this work, including the
+project name, along with its logos and branding, characters, stories and
+worldbuilding. The permissions above cover everything in this work except
+them. We keep ownership of this work, and this license transfers no
+ownership to anyone.
+
+- You may use our brand and world unchanged as part of this work when you
+  run, host or share it. You may show them in videos, streams and
+  screenshots of play, and use the names to say truthfully what you run or
+  what your work is made for. A server that runs this work may carry its
+  name.
+- Beyond that, get our written permission before publishing a product,
+  add-on, DLC or other release of your own that uses our brand and world,
+  or presenting any part of this work as your own. This applies to
+  everyone, including Bohemia Interactive, and to free releases as well
+  as paid ones.
+
+Other terms
+
+- If you send us changes to include in this project, you keep your
+  copyright and give us permanent permission to use them and license them
+  to others on any terms.
+- Get the name holder's written permission before using author or
+  contributor names to promote or endorse a product based on this work.
+- Do not knowingly use this work to cause or materially aid real-world
+  violations of the Universal Declaration of Human Rights.
+
+Where the law allows, we and our contributors provide this work as is,
+without warranty or liability for damage from use or distribution.
+
+Arma Reforger Workshop addendum
+
+Bohemia's Workshop Terms of Use (reforger.armaplatform.com/workshop-terms)
+require the limits in this addendum. The addendum applies only to copies
+downloaded from the Arma Reforger Workshop and works made from them, where
+it replaces the commercial permission above. Any other copy, wherever you
+got it, comes under the main license alone.
+
+- You may not use a Workshop copy commercially, monetize it directly or
+  indirectly, or use it outside Bohemia products.
+- As the one exception, a group below the revenue threshold has our
+  permission to monetize an Arma Reforger server running it. At or above
+  the revenue threshold, get our written permission first. Bohemia's
+  server monetization rules (bohemia.net/monetization) apply to every
+  operator and require Bohemia's approval.
+- Bohemia and its providers may host and distribute Workshop copies
+  through the Workshop.

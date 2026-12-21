@@ -1,0 +1,48 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.dependencies]
+bytesize = "2"
+clap = { version = "4.6.6", default-features = false, features = [
+    "derive",
+    "error-context",
+    "help",
+    "std",
+    "suggestions",
+    "usage",
+] }
+duct-fleet = { path = "crates/duct-fleet" }
+duct-ops-enfusion = { path = "crates/duct-ops-enfusion" }
+enfusion-connector = { path = "crates/enfusion-connector" }
+enfusion-logistics = { path = "crates/enfusion-logistics", default-features = false }
+enfusion-workbench-client = { path = "crates/enfusion-workbench-client" }
+enfusion_pak = { version = "0.2.0", default-features = false, features = ["vfs"] }
+jiff = { version = "1", default-features = false, features = ["std"] }
+memmap2 = "0.9"
+non-empty-string = "0.2"
+nonempty = "0.12"
+reqwest = { version = "0.13.2", default-features = false, features = ["blocking", "rustls"] }
+rmcp = { version = "=3.12.1", default-features = false, features = ["server"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+steamapps-scan = "0.1.0"
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", default-features = false }
+tracing = { version = "0.1.44", default-features = false, features = ["std"] }
+tracing-appender = "0.2"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "json"] }
+typed-path = "0.13"
+uiautomation = { version = "0.25.0", default-features = false, features = [
+    "dialog",
+    # Unused here, but uiautomation's core module does not compile without it.
+    "input",
+    "log",
+    "pattern",
+    "process",
+] }
+uuid = { version = "1", features = ["v4"] }
+# tokio, mio, socket2 and winreg use 0.61; a newer version would build a second copy.
+windows-sys = "0.61"

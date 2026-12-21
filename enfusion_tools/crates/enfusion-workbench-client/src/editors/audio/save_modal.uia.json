@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "editor": "Audio Editor",
+  "moduleName": "AudioEditor",
+  "workbenchPid": 35688,
+  "trigger": {
+    "openHandler": "EWC_WbModOpen",
+    "registerHandler": "RegisterResource",
+    "bindHandler": "EWC_ModBind",
+    "newHandler": null,
+    "newMenuPath": null,
+    "closeHandler": "EWC_ModClose",
+    "discardButton": "No"
+  },
+  "captureBasis": "new visible top-level HWND owned by the captured editor HWND, with the qualified disabled-owner fallback for ownerless Qt modals",
+  "windowOpenedEvent": {
+    "title": "Save changes to 'test_audio_project.acp'?",
+    "runtimeId": [
+      42,
+      43911572
+    ],
+    "nativeWindowHandle": 43911572
+  },
+  "treeStable": true,
+  "nodeCount": 11,
+  "modal": {
+    "name": "Save changes to 'test_audio_project.acp'?",
+    "automationId": "Arma4WorkbenchApp.QMessageBox",
+    "className": "QMessageBox",
+    "frameworkId": "Qt",
+    "controlType": "Window",
+    "controlTypeId": 50032,
+    "localizedControlType": "window",
+    "processId": 35688,
+    "runtimeId": [
+      42,
+      43911572
+    ],
+    "nativeWindowHandle": 43911572,
+    "boundingRectangle": {
+      "left": 688,
+      "top": 407,
+      "right": 998,
+      "bottom": 505
+    },
+    "isEnabled": true,
+    "isOffscreen": false,
+    "isKeyboardFocusable": true,
+    "hasKeyboardFocus": true,
+    "isModal": true,
+    "propertyErrors": {},
+    "children": [
+      {
+        "name": "",
+        "automationId": "",
+        "className": "",
+        "frameworkId": "",
+        "controlType": "TitleBar",
+        "controlTypeId": 50037,
+        "localizedControlType": "title bar",
+        "processId": 35688,
+        "runtimeId": [
+          42,
+          43911572,
+          3,
+          -2147483647,
+          43911572,
+          -2,
+          0
+        ],
+        "nativeWindowHandle": 0,
+        "boundingRectangle": {
+          "left": 704,
+          "top": 380,
+          "right": 998,
+          "bottom": 408
+        },
+        "isEnabled": true,
+        "isOffscreen": false,
+        "isKeyboardFocusable": true,
+        "hasKeyboardFocus": false,
+        "isModal": null,
+        "propertyErrors": {},
+        "children": [
+          {
+            "name": "System",
+            "automationId": "MenuBar",
+            "className": "",
+            "frameworkId": "",
+            "controlType": "MenuBar",
+            "controlTypeId": 50010,
+            "localizedControlType": "menu bar",
+            "processId": 35688,
+            "runtimeId": [
+              42,
+              43911572,
+              3,
+              -2147483646,
+              35688,
+              170133905,
+              0
+            ],
+            "nativeWindowHandle": 0,
+            "boundingRectangle": {
+              "left": 688,
+              "top": 384,
+              "right": 710,
+              "bottom": 406
+            },
+            "isEnabled": true,
+            "isOffscreen": false,
+            "isKeyboardFocusable": true,
+            "hasKeyboardFocus": false,
+            "isModal": null,
+            "propertyErrors": {},
+            "children": [
+              {
+                "name": "System",
+                "automationId": "",
+                "className": "",
+                "frameworkId": "",
+                "controlType": "MenuItem",
+                "controlTypeId": 50011,
+                "localizedControlType": "menu item",
+                "processId": 35688,
+                "runtimeId": [
+                  42,
+                  43911572,
+                  3,
+                  -2147483646,
+                  9856,
+                  170133905,
+                  1
+                ],
+                "nativeWindowHandle": 0,
+                "boundingRectangle": {
+                  "left": 688,
+                  "top": 384,
+                  "right": 710,
+                  "bottom": 406
+                },
+                "isEnabled": true,
+                "isOffscreen": false,
+                "isKeyboardFocusable": true,
+                "hasKeyboardFocus": false,
+                "isModal": null,
+                "propertyErrors": {},
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Close",
+            "automationId": "",
+            "className": "",
+            "frameworkId": "",
+            "controlType": "Button",
+            "controlTypeId": 50000,
+            "localizedControlType": "button",
+            "processId": 35688,
+            "runtimeId": [
+              42,
+              43911572,
+              3,
+              -2147483647,
+              43911572,
+              -2,
+              5
+            ],
+            "nativeWindowHandle": 0,
+            "boundingRectangle": {
+              "left": 964,
+              "top": 379,
+              "right": 999,
+              "bottom": 407
+            },
+            "isEnabled": true,
+            "isOffscreen": false,
+            "isKeyboardFocusable": false,
+            "hasKeyboardFocus": false,
+            "isModal": null,
+            "propertyErrors": {},
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "",
+        "automationId": "Arma4WorkbenchApp.QMessageBox.qt_msgboxex_icon_label",
+        "className": "QLabel",
+        "frameworkId": "Qt",
+        "controlType": "Image",
+        "controlTypeId": 50006,
+        "localizedControlType": "image",
+        "processId": 35688,
+        "runtimeId": [
+          42,
+          43911572,
+          4,
+          -2147481641
+        ],
+        "nativeWindowHandle": 0,
+        "boundingRectangle": {
+          "left": 699,
+          "top": 418,
+          "right": 747,
+          "bottom": 466
+        },
+        "isEnabled": true,
+        "isOffscreen": false,
+        "isKeyboardFocusable": false,
+        "hasKeyboardFocus": false,
+        "isModal": null,
+        "propertyErrors": {},
+        "children": []
+      },
+      {
+        "name": "Save changes to 'test_audio_project.acp'?",
+        "automationId": "Arma4WorkbenchApp.QMessageBox.qt_msgbox_label",
+        "className": "QLabel",
+        "frameworkId": "Qt",
+        "controlType": "Text",
+        "controlTypeId": 50020,
+        "localizedControlType": "text",
+        "processId": 35688,
+        "runtimeId": [
+          42,
+          43911572,
+          4,
+          -2147481645
+        ],
+        "nativeWindowHandle": 0,
+        "boundingRectangle": {
+          "left": 766,
+          "top": 418,
+          "right": 987,
+          "bottom": 439
+        },
+        "isEnabled": true,
+        "isOffscreen": false,
+        "isKeyboardFocusable": true,
+        "hasKeyboardFocus": false,
+        "isModal": null,
+        "propertyErrors": {},
+        "children": []
+      },
+      {
+        "name": "",
+        "automationId": "Arma4WorkbenchApp.QMessageBox.qt_msgbox_buttonbox",
+        "className": "QDialogButtonBox",
+        "frameworkId": "Qt",
+        "controlType": "Group",
+        "controlTypeId": 50026,
+        "localizedControlType": "group",
+        "processId": 35688,
+        "runtimeId": [
+          42,
+          43911572,
+          4,
+          -2147481640
+        ],
+        "nativeWindowHandle": 0,
+        "boundingRectangle": {
+          "left": 699,
+          "top": 472,
+          "right": 987,
+          "bottom": 494
+        },
+        "isEnabled": true,
+        "isOffscreen": false,
+        "isKeyboardFocusable": false,
+        "hasKeyboardFocus": false,
+        "isModal": null,
+        "propertyErrors": {},
+        "children": [
+          {
+            "name": "Yes",
+            "automationId": "Arma4WorkbenchApp.QMessageBox.qt_msgbox_buttonbox.QPushButton",
+            "className": "QPushButton",
+            "frameworkId": "Qt",
+            "controlType": "Button",
+            "controlTypeId": 50000,
+            "localizedControlType": "button",
+            "processId": 35688,
+            "runtimeId": [
+              42,
+              43911572,
+              4,
+              -2147481644
+            ],
+            "nativeWindowHandle": 0,
+            "boundingRectangle": {
+              "left": 699,
+              "top": 472,
+              "right": 791,
+              "bottom": 494
+            },
+            "isEnabled": true,
+            "isOffscreen": false,
+            "isKeyboardFocusable": true,
+            "hasKeyboardFocus": true,
+            "isModal": null,
+            "propertyErrors": {},
+            "children": []
+          },
+          {
+            "name": "No",
+            "automationId": "Arma4WorkbenchApp.QMessageBox.qt_msgbox_buttonbox.QPushButton",
+            "className": "QPushButton",
+            "frameworkId": "Qt",
+            "controlType": "Button",
+            "controlTypeId": 50000,
+            "localizedControlType": "button",
+            "processId": 35688,
+            "runtimeId": [
+              42,
+              43911572,
+              4,
+              -2147481643
+            ],
+            "nativeWindowHandle": 0,
+            "boundingRectangle": {
+              "left": 797,
+              "top": 472,
+              "right": 889,
+              "bottom": 494
+            },
+            "isEnabled": true,
+            "isOffscreen": false,
+            "isKeyboardFocusable": true,
+            "hasKeyboardFocus": false,
+            "isModal": null,
+            "propertyErrors": {},
+            "children": []
+          },
+          {
+            "name": "Cancel",
+            "automationId": "Arma4WorkbenchApp.QMessageBox.qt_msgbox_buttonbox.QPushButton",
+            "className": "QPushButton",
+            "frameworkId": "Qt",
+            "controlType": "Button",
+            "controlTypeId": 50000,
+            "localizedControlType": "button",
+            "processId": 35688,
+            "runtimeId": [
+              42,
+              43911572,
+              4,
+              -2147481642
+            ],
+            "nativeWindowHandle": 0,
+            "boundingRectangle": {
+              "left": 895,
+              "top": 472,
+              "right": 987,
+              "bottom": 494
+            },
+            "isEnabled": true,
+            "isOffscreen": false,
+            "isKeyboardFocusable": true,
+            "hasKeyboardFocus": false,
+            "isModal": null,
+            "propertyErrors": {},
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

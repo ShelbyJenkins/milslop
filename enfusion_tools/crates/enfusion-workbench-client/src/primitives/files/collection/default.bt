@@ -1,0 +1,9 @@
+BehaviorTree {
+ Name "test_behavior_tree_1.bt"
+ Nodes {
+  RootNode Root {
+   Name "Root"
+   EditorPos -48 -48
+  }
+ }
+}

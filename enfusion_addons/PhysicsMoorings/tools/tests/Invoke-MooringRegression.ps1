@@ -16,14 +16,14 @@ param(
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../../tools/Enfusion-Projects.ps1')
 $repo = Get-EnfusionWorkspaceRoot
-$manifest = Join-Path $repo 'enfusion_tools/Cargo.toml'
-if (!$LauncherPath -and !$ClientExecutable -and (Test-Path -LiteralPath $manifest -PathType Leaf)) {
+$tools = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../../../enfusion_tools'))
+if (!$LauncherPath -and !$ClientExecutable -and (Get-Command cargo -ErrorAction Ignore)) {
     # rustup takes the workspace's pinned toolchain from the working directory, not from the manifest path.
-    Push-Location (Split-Path -Parent $manifest)
+    Push-Location $tools
     try { & cargo build --quiet --locked -p enfusion-logistics --features cli --bin reforger-launcher }
     finally { Pop-Location }
     if ($LASTEXITCODE) { throw 'Building reforger-launcher failed.' }
-    $LauncherPath = Join-Path $repo 'enfusion_tools/target/debug/reforger-launcher.exe'
+    $LauncherPath = Join-Path $tools 'target/debug/reforger-launcher.exe'
 }
 if (!$LauncherPath -and !$ClientExecutable) {
     $ClientExecutable = Join-Path (Split-Path -Parent $ServerDirectory) 'Arma Reforger/ArmaReforgerSteamDiag.exe'

@@ -1,0 +1,15 @@
+GenericEntity : "{F209D4AEB2E93C50}Prefabs/Fixtures/DTF_MarkerBase.et" {
+ components {
+  DTF_PropertyFixtureComponent "{652B791EE9252201}" {
+   m_Nested DTF_FixtureNested "{652B791EE9252202}" {
+    m_sNestedLabel "fixture ancestor"
+   }
+   m_aItems {
+    DTF_FixtureItem "{652B791EE9252203}" {
+     m_sItemName "inherited item"
+    }
+   }
+  }
+ }
+ coords 0 1 0
+}

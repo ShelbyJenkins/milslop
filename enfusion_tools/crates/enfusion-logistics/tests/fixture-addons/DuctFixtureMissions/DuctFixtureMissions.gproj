@@ -1,0 +1,15 @@
+GameProject {
+ ID "DuctFixtureMissions"
+ GUID "02D18D8BA93F3771"
+ TITLE "Duct Tale Fixture Missions"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "48026598C27F915E"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

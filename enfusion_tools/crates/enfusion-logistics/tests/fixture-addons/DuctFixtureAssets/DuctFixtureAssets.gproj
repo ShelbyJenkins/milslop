@@ -1,0 +1,15 @@
+GameProject {
+ ID "DuctFixtureAssets"
+ GUID "48026598C27F915E"
+ TITLE "Duct Tale Fixture Assets"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "AEF5CA82948186C8"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

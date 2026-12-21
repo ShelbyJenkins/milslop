@@ -1,0 +1,13 @@
+GenericEntity DTF_ParentMarker : "{B061EA33C97C515B}Prefabs/Fixtures/DTF_MarkerChild.et" {
+ components {
+  DTF_PropertyFixtureComponent "{652B791EE9252201}" {
+   m_sLabel "DTF clone override"
+  }
+ }
+ coords 9 1 7
+ {
+  GenericEntity DTF_ParentPeer : "{F209D4AEB2E93C50}Prefabs/Fixtures/DTF_MarkerBase.et" {
+   coords 4 5 6
+  }
+ }
+}

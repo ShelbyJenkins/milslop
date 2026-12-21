@@ -1,0 +1,4 @@
+# The payload is embedded byte-for-byte (include_str!) and installed
+# byte-for-byte; line-ending normalization would silently change the
+# bytes the binary carries. Everything in this tree is exact.
+* -text

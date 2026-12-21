@@ -1,0 +1,12 @@
+GameProject {
+ ID DuctReforgerConnector
+ GUID "D0C7C0A4EC70BEEF"
+ TITLE "Duct Reforger Connector"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+ Configurations {
+  GameProjectConfig PC {}
+  GameProjectConfig HEADLESS {}
+ }
+}

@@ -1,0 +1,54 @@
+[package]
+name = "enfusion-connector"
+version = "0.1.0"
+edition = "2024"
+description = "Loopback HTTP exchange between an Arma Reforger game or server and a local Rust sidecar"
+readme = "README.md"
+exclude = ["DESIGN.md"]
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+# The sidecar parses untrusted HTTP and JSON from another process, so
+# panic-prone operations and undocumented assumptions stay visible here.
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+wildcard_imports = "allow"
+
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+panic_in_result_fn = "warn"
+indexing_slicing = "warn"
+string_slice = "warn"
+unchecked_time_subtraction = "warn"
+unreachable = "warn"
+unimplemented = "warn"
+todo = "warn"
+exit = "warn"
+arithmetic_side_effects = "warn"
+as_conversions = "warn"
+dbg_macro = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+should_panic_without_expect = "warn"
+
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+missing_safety_doc = "warn"
+undocumented_unsafe_blocks = "warn"
+multiple_unsafe_ops_per_block = "warn"
+fallible_impl_from = "warn"
+wildcard_enum_match_arm = "warn"
+unneeded_field_pattern = "warn"
+fn_params_excessive_bools = "warn"
+must_use_candidate = "warn"

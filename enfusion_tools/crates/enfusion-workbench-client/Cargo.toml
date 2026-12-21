@@ -1,0 +1,107 @@
+[package]
+name = "enfusion-workbench-client"
+version = "0.1.0"
+edition = "2024"
+build = "build.rs"
+autobins = false
+description = "Rust library for the Arma Reforger Workbench NET API and DuctWorkbenchHelper add-on"
+
+[lib]
+name = "enfusion_workbench_client"
+path = "src/lib.rs"
+
+[[bin]]
+name = "enfusion-workbench"
+path = "src/bin/enfusion-workbench.rs"
+required-features = ["cli"]
+
+[[test]]
+name = "live_cli"
+required-features = ["cli", "test-fixtures"]
+
+[features]
+cli = ["dep:clap"]
+
+test-fixtures = ["enfusion-logistics/testkit"]
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+# Workbench replies and host configuration cross protocol, filesystem, and
+# registry trust boundaries. Keep panic-prone operations and undocumented
+# assumptions visible here without imposing the policy on unrelated members.
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+
+# Accepted noise, by decision rather than by drift.
+missing_errors_doc = "allow"     # error semantics live on the error enums
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+struct_excessive_bools = "allow" # launch config models CLI flags 1:1
+wildcard_imports = "allow"       # use super::*; is an accepted internal pattern, not a hazard
+
+# Panic and unchecked-operation review gates.
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+panic_in_result_fn = "warn"
+indexing_slicing = "warn"
+string_slice = "warn"
+unchecked_time_subtraction = "warn"
+unreachable = "warn"
+unimplemented = "warn"
+todo = "warn"
+exit = "warn"
+arithmetic_side_effects = "warn"
+as_conversions = "warn"
+dbg_macro = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+should_panic_without_expect = "warn"
+
+# Keep suppressions, unsafe assumptions, and API hazards reviewable.
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+missing_safety_doc = "warn"
+undocumented_unsafe_blocks = "warn"
+multiple_unsafe_ops_per_block = "warn"
+fallible_impl_from = "warn"
+wildcard_enum_match_arm = "warn"
+unneeded_field_pattern = "warn"
+fn_params_excessive_bools = "warn"
+must_use_candidate = "warn"
+
+[dependencies]
+enfusion-connector.workspace = true
+clap = { workspace = true, optional = true }
+# The launch backend: spawning and binary-tier readiness belong to
+# `enfusion-logistics`; the script-tier ladder here takes its held run.
+enfusion-logistics = { workspace = true, features = ["pak"] }
+sha2.workspace = true
+tokio = { workspace = true, features = ["net", "io-util", "time", "fs", "sync", "rt"] }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+uiautomation.workspace = true
+
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_StationsAndDesktops",
+    "Win32_System_Threading",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+uuid.workspace = true

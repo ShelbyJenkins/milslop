@@ -1,0 +1,5 @@
+MatPBRMulti {
+ CavityFromAO 1
+ DirtOpacity 0.5
+ DirtRoughness 1
+}

@@ -1,0 +1,7 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef Emitter_01 {
+  }
+ }
+}
