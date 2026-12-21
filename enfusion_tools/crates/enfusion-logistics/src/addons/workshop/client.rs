@@ -128,7 +128,7 @@ impl WorkshopClient {
             .user_agent(concat!(
                 "reforger/",
                 env!("CARGO_PKG_VERSION"),
-                " (+https://github.com/ShelbyJenkins/duct-tale)"
+                " (+https://github.com/ShelbyJenkins/milslop)"
             ))
             .build()
             .map_err(MetadataErr::Client)?;
