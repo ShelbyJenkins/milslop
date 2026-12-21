@@ -3,8 +3,8 @@ param(
     [string]$Suite,
     [string]$SettingsPath,
     [ValidateRange(0,14400)][int]$TimeoutSeconds = 0,
-    [string]$ServerDirectory = 'D:/SteamLibrary/steamapps/common/Arma Reforger Server',
-    [string]$GameDirectory = 'D:/SteamLibrary/steamapps/common/Arma Reforger',
+    [string]$ServerDirectory,
+    [string]$GameDirectory,
     [ValidateRange(0,65535)][int]$Port = 0,
     [ValidateRange(30,1000)][int]$MaxFps = 60,
     [string]$SessionDirectory,
@@ -15,6 +15,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'NS-TestRunner.ps1')
+. (Join-Path $PSScriptRoot '../../tools/Enfusion-Projects.ps1')
 $settings = New-NSTestSettings $SettingsPath $Suite
 $Suite = $settings.Suite
 $river = $Suite -in @('RiverNetwork', 'RiverMotion', 'RiverSwimmerParity', 'RiverElevation', 'RiverRapidMotion', 'CurrentWetRoster')
@@ -57,6 +58,8 @@ $repository = [IO.Path]::GetFullPath((Join-Path $nsAddon '../../..'))
 $modsRoot = Split-Path $nsAddon
 $project = Join-Path $nsTestContent 'NobodysSeaTestContent.gproj'
 $world = '$NobodysSea:' + $worldPath
+if (!$ServerDirectory) { $ServerDirectory = (Get-ReforgerInstallation server).install_dir }
+if (!$GameDirectory) { $GameDirectory = (Get-ReforgerInstallation game).install_dir }
 $serverExe = Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe'
 $clientExe = Join-Path $GameDirectory 'ArmaReforgerSteamDiag.exe'
 $required = @($project, (Join-Path $nsAddon $worldPath), $serverExe, (Join-Path $nsAddon 'resourceDatabase.rdb'), (Join-Path $nsTestContent 'resourceDatabase.rdb'))

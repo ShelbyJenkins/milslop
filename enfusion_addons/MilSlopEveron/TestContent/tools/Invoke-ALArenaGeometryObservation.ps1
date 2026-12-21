@@ -1,10 +1,12 @@
 [CmdletBinding()]
 param(
-    [string]$Executable = 'D:\SteamLibrary\steamapps\common\Arma Reforger\ArmaReforgerSteamDiag.exe',
-    [string[]]$AdditionalAddonsDir = @('D:\SteamLibrary\steamapps\common\Arma Reforger\addons', (Join-Path $env:USERPROFILE 'OneDrive\Documents\My Games\ArmaReforger\addons'))
+    [string]$Executable,
+    [string[]]$AdditionalAddonsDir
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../../tools/Enfusion-Projects.ps1')
+if (!$Executable) { $Executable = (Get-ReforgerInstallation game).path }
+if (!$AdditionalAddonsDir) { $AdditionalAddonsDir = @((Get-ReforgerInstallation game).addons_dir, (Join-Path $env:USERPROFILE 'OneDrive\Documents\My Games\ArmaReforger\addons')) }
 $repository = Get-EnfusionWorkspaceRoot
 $profile = Join-Path $env:TEMP ('al-arena-geometry-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 New-Item -ItemType Directory -Path $profile | Out-Null

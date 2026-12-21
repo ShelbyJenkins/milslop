@@ -24,7 +24,7 @@ Workbench process ran.
 #>
 [CmdletBinding()]
 param(
-    [string]$Executable = 'D:\SteamLibrary\steamapps\common\Arma Reforger\ArmaReforgerSteamDiag.exe',
+    [string]$Executable,
     [ValidateSet('closed-stationary', 'straight-stationary', 'straight-moving')]
     [string[]]$Scenario = @('closed-stationary', 'straight-stationary', 'straight-moving'),
     [ValidateRange(1, 99)][int]$Repeats = 3,
@@ -33,6 +33,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../../tools/Enfusion-Projects.ps1')
+if (!$Executable) { $Executable = (Get-ReforgerInstallation game).path }
 $repository = Get-EnfusionWorkspaceRoot
 $addonsRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
 $utf8 = New-Object Text.UTF8Encoding($false)

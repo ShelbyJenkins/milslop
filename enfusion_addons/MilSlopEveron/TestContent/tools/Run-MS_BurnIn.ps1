@@ -29,7 +29,7 @@ param(
     [switch]$Visuals,
     [switch]$ReloadScenario,
     [switch]$ReloadRecovery,
-    [string]$GameDirectory = 'D:/SteamLibrary/steamapps/common/Arma Reforger',
+    [string]$GameDirectory,
     [string]$SessionDirectory,
     [switch]$Stop,
     [string]$RetrySession,
@@ -63,6 +63,7 @@ if ($Stop) {
 if ($ReloadScenario -and $Rotations -lt 2) { throw 'Scenario reload validation needs at least two rotations.' }
 if ($ReloadRecovery -and !$ReloadScenario) { throw 'ReloadRecovery requires ReloadScenario.' }
 . (Join-Path $PSScriptRoot '../../../tools/Enfusion-Projects.ps1')
+if (!$GameDirectory) { $GameDirectory = (Get-ReforgerInstallation game).install_dir }
 
 . (Join-Path $PSScriptRoot 'BurnIn-World.ps1')
 . (Join-Path $PSScriptRoot 'BurnIn-Addons.ps1')

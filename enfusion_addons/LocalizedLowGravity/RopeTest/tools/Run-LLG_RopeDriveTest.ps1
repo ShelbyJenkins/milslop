@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
-    [string]$GameDirectory = 'D:/SteamLibrary/steamapps/common/Arma Reforger',
-    [string]$ServerDirectory = 'D:/SteamLibrary/steamapps/common/Arma Reforger Server',
+    [string]$GameDirectory,
+    [string]$ServerDirectory,
     [string]$WorkshopAddonsDirectory = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games/ArmaReforger/addons'),
     [ValidateRange(10,180)][int]$ServerFPS = 120,
     [ValidateRange(10,120)][int]$ClientFPS = 60,
@@ -19,6 +19,8 @@ $ErrorActionPreference = 'Stop'
 $llgRepository = Get-EnfusionWorkspaceRoot
 $llgAddonRoots = @(Get-RepositoryAddonSearchRoots $llgRepository)
 $llgProject = Join-Path $PSScriptRoot '../LocalizedLowGravityRopeTest.gproj'
+if (!$ServerDirectory) { $ServerDirectory = (Get-ReforgerInstallation server).install_dir }
+if (!$GameDirectory) { $GameDirectory = (Get-ReforgerInstallation game).install_dir }
 $llgServerExe = Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe'
 $llgClientExe = Join-Path $GameDirectory 'ArmaReforgerSteamDiag.exe'
 foreach ($llgRequired in @($llgProject, $llgServerExe, $llgClientExe, $WorkshopAddonsDirectory)) {

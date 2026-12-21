@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$LauncherPath,
-    [string]$ServerDirectory = 'D:/SteamLibrary/steamapps/common/Arma Reforger Server',
+    [string]$ServerDirectory,
     [string]$WorkshopDirectory = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games/ArmaReforger/addons'),
     [string]$SessionDirectory
 )
@@ -14,7 +14,8 @@ $SessionDirectory = [IO.Path]::GetFullPath($SessionDirectory)
 if (Test-Path -LiteralPath $SessionDirectory) { throw "Use a new session directory: $SessionDirectory" }
 [void](New-Item -ItemType Directory -Path $SessionDirectory)
 $runner = Join-Path $PSScriptRoot 'Run-BB_Suite.ps1'
-$paths = @('-ServerDirectory', $ServerDirectory, '-WorkshopDirectory', $WorkshopDirectory)
+$paths = @('-WorkshopDirectory', $WorkshopDirectory)
+if ($PSBoundParameters.ContainsKey('ServerDirectory')) { $paths += @('-ServerDirectory', $ServerDirectory) }
 if ($PSBoundParameters.ContainsKey('LauncherPath')) { $paths += @('-LauncherPath', $LauncherPath) }
 $logs = @{}
 foreach ($mode in @('On', 'Off')) {

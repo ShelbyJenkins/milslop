@@ -70,8 +70,6 @@ $manifest | Add-Member -NotePropertyName arenaIsolation -NotePropertyValue @{
 if ($PrepareOnly) { return }
 
 if (Get-NetUDPEndpoint -LocalPort 2001 -ErrorAction SilentlyContinue) { throw 'Port 2001 belongs to another session.' }
-$serverExe = 'D:/SteamLibrary/steamapps/common/Arma Reforger Server/ArmaReforgerServerDiag.exe'
-$clientExe = 'D:/SteamLibrary/steamapps/common/Arma Reforger/ArmaReforgerSteamDiag.exe'
 $style = 'Hidden'
 if ($ShowClient) { $style = 'Normal' }
 $arguments = ' -noSound -noPause -msValidateMatchOwnership -msValidateArenaIsolation'
@@ -79,6 +77,8 @@ $started = New-Object System.Collections.Generic.List[object]
 $serverLog = Join-Path $SessionDirectory 'server/logs/console.log'
 $clientLog = Join-Path $SessionDirectory 'client/logs/console.log'
 . (Join-Path $PSScriptRoot '../../../MilSlopCore/tools/MS-TestEngine.ps1')
+$serverExe = (Get-ReforgerInstallation server).path
+$clientExe = (Get-ReforgerInstallation game).path
 try {
     $server = Start-MSTestEngine $serverExe (Join-Path $SessionDirectory 'server') ($manifest.serverArguments + $arguments) Hidden
     $started.Add([pscustomobject]@{ Id=$server.Id; Name=$server.ProcessName; Start=$server.StartTime })

@@ -17,10 +17,17 @@ from enfusion_projects import WORKSPACE, addon_roots, project_graph
 CLYDE = Path.home() / "reforger"
 
 
+def installed_server():
+    if os.name != "nt":
+        return CLYDE / "server/ArmaReforgerServerDiag"
+    command = ". ./Enfusion-Projects.ps1; (Get-ReforgerInstallation server).path"
+    output = subprocess.check_output(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", command],
+                                     cwd=Path(__file__).parent, text=True)
+    return output.splitlines()[-1]
+
+
 def server_executable(server=None):
-    default = (Path("D:/SteamLibrary/steamapps/common/Arma Reforger Server/ArmaReforgerServerDiag.exe")
-               if os.name == "nt" else CLYDE / "server/ArmaReforgerServerDiag")
-    path = Path(server or os.environ.get("REFORGER_SERVER", default)).expanduser()
+    path = Path(server or os.environ.get("REFORGER_SERVER") or installed_server()).expanduser()
     if not path.is_file():
         raise FileNotFoundError(f"Missing dedicated server: {path}")
     return path.resolve()

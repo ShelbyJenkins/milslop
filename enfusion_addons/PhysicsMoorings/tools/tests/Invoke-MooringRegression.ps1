@@ -3,7 +3,7 @@ param(
     [hashtable]$Case,
     [string]$SessionDirectory,
     [ValidateRange(120, 7200)][int]$TimeoutSeconds = 420,
-    [string]$ServerDirectory = 'D:/SteamLibrary/steamapps/common/Arma Reforger Server',
+    [string]$ServerDirectory,
     [string]$LauncherPath,
     [string]$ClientExecutable,
     [ValidateRange(15, 240)][int]$ClientMaxFps,
@@ -15,6 +15,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../../tools/Enfusion-Projects.ps1')
+if (!$ServerDirectory) { $ServerDirectory = (Get-ReforgerInstallation server).install_dir }
 $repo = Get-EnfusionWorkspaceRoot
 $tools = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../../../enfusion_tools'))
 if (!$LauncherPath -and !$ClientExecutable -and (Get-Command cargo -ErrorAction Ignore)) {

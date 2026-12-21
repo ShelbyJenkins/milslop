@@ -25,13 +25,16 @@ Profiles and logs stay in the temporary folder.
 #>
 [CmdletBinding()]
 param(
-    [string]$ServerExecutable = 'D:\SteamLibrary\steamapps\common\Arma Reforger Server\ArmaReforgerServerDiag.exe',
-    [string]$WorkbenchExecutable = 'D:\SteamLibrary\steamapps\common\Arma Reforger Tools\Workbench\ArmaReforgerWorkbenchSteamDiag.exe',
-    [string]$GameAddonsDir = 'D:\SteamLibrary\steamapps\common\Arma Reforger\addons'
+    [string]$ServerExecutable,
+    [string]$WorkbenchExecutable,
+    [string]$GameAddonsDir
 )
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../tools/Enfusion-Projects.ps1')
+if (!$ServerExecutable) { $ServerExecutable = (Get-ReforgerInstallation server).path }
+if (!$WorkbenchExecutable) { $WorkbenchExecutable = (Get-ReforgerInstallation workbench).path }
+if (!$GameAddonsDir) { $GameAddonsDir = (Get-ReforgerInstallation game).addons_dir }
 $repository = Get-EnfusionWorkspaceRoot
 
 $roots = @(Get-RepositoryAddonSearchRoots $repository)

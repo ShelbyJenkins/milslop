@@ -3,10 +3,11 @@
 param(
     [int]$Port = 22139,
     [string]$SessionDirectory,
-    [string]$ServerDirectory = 'D:/SteamLibrary/steamapps/common/Arma Reforger Server'
+    [string]$ServerDirectory
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../../tools/Enfusion-Projects.ps1')
+if (!$ServerDirectory) { $ServerDirectory = (Get-ReforgerInstallation server).install_dir }
 $repository = Get-EnfusionWorkspaceRoot
 $project = Join-Path $PSScriptRoot '../MilSlopTestContent.gproj'
 $workshop = Join-Path (Get-EnfusionDocumentsDirectory) 'My Games/ArmaReforger/addons'

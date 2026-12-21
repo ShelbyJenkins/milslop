@@ -19,7 +19,7 @@ Summarize an existing console.log without launching.
 #>
 [CmdletBinding()]
 param(
-    [string]$ServerExe = 'D:\SteamLibrary\steamapps\common\Arma Reforger Server\ArmaReforgerServerDiag.exe',
+    [string]$ServerExe,
     [string]$AddonsDir = '',
     [int]$Bots = 120,
     [string]$BotShare,
@@ -39,9 +39,10 @@ param(
 $ErrorActionPreference = 'Stop'
 
 . (Join-Path $PSScriptRoot '../../tools/Enfusion-Projects.ps1')
+if (!$ServerExe) { $ServerExe = (Get-ReforgerInstallation server).path }
 $repoRoot = Get-EnfusionWorkspaceRoot
 if (-not $AddonsDir -and -not $SummarizeLog) {
-    $AddonsDir = (@('D:\SteamLibrary\steamapps\common\Arma Reforger\addons') +
+    $AddonsDir = (@((Get-ReforgerInstallation game).addons_dir) +
         @(Get-RepositoryAddonSearchRoots $repoRoot) +
         @(Join-Path (Get-EnfusionDocumentsDirectory) 'My Games\ArmaReforger\addons')) -join ','
 }

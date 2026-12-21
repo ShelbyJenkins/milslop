@@ -5,8 +5,6 @@ $serverPort = 2001
 $endpoint = [regex]::Match($manifest.serverArguments, '(?:^|\s)-addr\s+"?[^"\s]*:(?<port>\d+)"?(?:\s|$)')
 if ($endpoint.Success) { $serverPort = [int]$endpoint.Groups['port'].Value }
 if (Get-NetUDPEndpoint -LocalPort $serverPort -ErrorAction SilentlyContinue) { throw "Port $serverPort belongs to another session." }
-$serverExe = 'D:\SteamLibrary\steamapps\common\Arma Reforger Server\ArmaReforgerServerDiag.exe'
-$clientExe = 'D:\SteamLibrary\steamapps\common\Arma Reforger\ArmaReforgerSteamDiag.exe'
 $clientStyle = 'Hidden'
 if ($ShowClient) { $clientStyle = 'Normal' }
 $started = New-Object System.Collections.Generic.List[object]
@@ -16,6 +14,8 @@ if ((Test-Path -LiteralPath $console) -or (Test-Path -LiteralPath $clientConsole
 $validationArguments = ' -noSound -noPause -msValidateMatchOwnership -msBurnInWaitForClient'
 if ($ArenaContent) { $validationArguments += ' -msValidateArenaContent' }
 . (Join-Path $PSScriptRoot '../../../MilSlopCore/tools/MS-TestEngine.ps1')
+$serverExe = (Get-ReforgerInstallation server).path
+$clientExe = (Get-ReforgerInstallation game).path
 try {
     $server = Start-MSTestEngine $serverExe (Join-Path $SessionDirectory 'server') ($manifest.serverArguments + $validationArguments) Hidden
     $started.Add([pscustomobject]@{ Id=$server.Id; Name=$server.ProcessName; Start=$server.StartTime })

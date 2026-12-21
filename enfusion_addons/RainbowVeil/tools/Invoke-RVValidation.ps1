@@ -71,12 +71,13 @@ param(
     [ValidateSet('driver', 'passenger')][string]$Seat,
     [switch]$WreckLifecycle,
     [switch]$Quick,
-    [string]$ClientExecutable = 'D:\SteamLibrary\steamapps\common\Arma Reforger\ArmaReforgerSteamDiag.exe',
-    [string]$ServerExecutable = 'D:\SteamLibrary\steamapps\common\Arma Reforger Server\ArmaReforgerServerDiag.exe',
+    [string]$ClientExecutable,
+    [string]$ServerExecutable,
     [string]$WorkshopAddonsDir = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\ArmaReforger\addons')
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot '../../tools/Enfusion-Projects.ps1')
 $gameProject = Join-Path (Split-Path -Parent $PSScriptRoot) 'TestContent\RainbowVeilTestContent.gproj'
 $graphicsSettings = Join-Path $PSScriptRoot 'RVStraightWallBenchmark.conf'
 $serverPorts = @(2001, 22017)
@@ -161,12 +162,14 @@ if (-not (Test-Path -LiteralPath $WorkshopAddonsDir -PathType Container)) {
 $WorkshopAddonsDir = (Resolve-Path -LiteralPath $WorkshopAddonsDir).Path
 $clientAddonRoots = @()
 if (@($selectedRuns | Where-Object { -not $_.OnServer -or $_.ConnectedClient }).Count -gt 0) {
+    if (!$ClientExecutable) { $ClientExecutable = (Get-ReforgerInstallation game).path }
     $ClientExecutable = (Resolve-Path -LiteralPath $ClientExecutable).Path
     $clientRetailAddons = (Resolve-Path -LiteralPath (Join-Path (Split-Path -Parent $ClientExecutable) 'addons')).Path
     $clientAddonRoots = $localAddons + @($clientRetailAddons, $WorkshopAddonsDir)
 }
 $serverAddonRoots = @()
 if (@($selectedRuns | Where-Object { $_.OnServer }).Count -gt 0) {
+    if (!$ServerExecutable) { $ServerExecutable = (Get-ReforgerInstallation server).path }
     $ServerExecutable = (Resolve-Path -LiteralPath $ServerExecutable).Path
     $serverRetailAddons = (Resolve-Path -LiteralPath (Join-Path (Split-Path -Parent $ServerExecutable) 'addons')).Path
     $serverAddonRoots = $localAddons + @($serverRetailAddons, $WorkshopAddonsDir)

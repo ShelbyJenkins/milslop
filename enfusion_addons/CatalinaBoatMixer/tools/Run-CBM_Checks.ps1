@@ -57,9 +57,9 @@ param(
     # Spawn a connected game client's player through the deck spawn point instead of bots: at rest
     # as the player connects, and under way by a respawn.
     [switch]$Respawn,
-    [string]$ServerDirectory = 'D:/SteamLibrary/steamapps/common/Arma Reforger Server',
+    [string]$ServerDirectory,
     # The game whose client the helicopter or flooding check starts.
-    [string]$GameDirectory = 'D:/SteamLibrary/steamapps/common/Arma Reforger',
+    [string]$GameDirectory,
     # The server binds this loopback port through -addr, so the run neither needs nor disturbs
     # UDP 2001, which Workbench Play and other servers use.
     [ValidateRange(1024,65535)][int]$Port = 22090,
@@ -187,6 +187,8 @@ if ($Check -eq 'deck-frame' -and !$config.checks.deck_frame) { throw "$boatConfi
 # frame cap would pad to its own interval.
 if ($Check -eq 'deck-lock' -and !$PSBoundParameters.ContainsKey('MaxFps')) { $MaxFps = 240 }
 if ($Check -eq 'deck-bench' -and !$PSBoundParameters.ContainsKey('MaxFps')) { $MaxFps = 1000 }
+if (!$ServerDirectory) { $ServerDirectory = (Get-ReforgerInstallation server).install_dir }
+if (!$GameDirectory) { $GameDirectory = (Get-ReforgerInstallation game).install_dir }
 $serverExe = Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe'
 $clientExe = Join-Path $GameDirectory 'ArmaReforgerSteamDiag.exe'
 if ($LocalPilot) { $serverExe = $clientExe }

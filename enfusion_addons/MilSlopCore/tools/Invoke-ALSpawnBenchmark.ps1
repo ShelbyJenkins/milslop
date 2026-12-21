@@ -13,9 +13,9 @@ the fallback is provided only by MilSlopTestContent.
 #>
 [CmdletBinding()]
 param(
-    [string]$ServerExe = 'D:\SteamLibrary\steamapps\common\Arma Reforger Server\ArmaReforgerServerDiag.exe',
-    [string]$ClientExe = 'D:\SteamLibrary\steamapps\common\Arma Reforger\ArmaReforgerSteamDiag.exe',
-    [string]$GameAddonsDir = 'D:\SteamLibrary\steamapps\common\Arma Reforger\addons',
+    [string]$ServerExe,
+    [string]$ClientExe,
+    [string]$GameAddonsDir,
     [string]$WorkshopAddonsDir = '',
     [ValidateRange(60, 3600)][int]$DurationSeconds = 600,
     [ValidateRange(0, 300)][int]$WarmupSeconds = 45,
@@ -108,6 +108,9 @@ function Set-InstanceProperties([string]$Layer, [string]$ClassName, [hashtable]$
 }
 
 . (Join-Path $PSScriptRoot '../../tools/Enfusion-Projects.ps1')
+if (!$ServerExe) { $ServerExe = (Get-ReforgerInstallation server).path }
+if (!$ClientExe) { $ClientExe = (Get-ReforgerInstallation game).path }
+if (!$GameAddonsDir) { $GameAddonsDir = (Get-ReforgerInstallation game).addons_dir }
 $repoRoot = Get-EnfusionWorkspaceRoot
 $addonsRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 if (-not $WorkshopAddonsDir) {

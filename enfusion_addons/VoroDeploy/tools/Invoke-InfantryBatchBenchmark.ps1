@@ -7,8 +7,8 @@ process it starts. Raw logs remain in OutputDirectory for the summary tool.
 #>
 [CmdletBinding()]
 param(
-    [string]$ServerExe = 'D:\SteamLibrary\steamapps\common\Arma Reforger Server\ArmaReforgerServerDiag.exe',
-    [string]$GameAddonsDir = 'D:\SteamLibrary\steamapps\common\Arma Reforger\addons',
+    [string]$ServerExe,
+    [string]$GameAddonsDir,
     [ValidatePattern('^\d+( \d+)*$')][string]$BatchSizes = '1 2 4 8 16 32',
     [ValidateRange(1, 128)][int]$WaveSize = 32,
     [ValidateSet('frame', 'ordinary')][string]$Pacing = 'frame',
@@ -29,6 +29,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../tools/Enfusion-Projects.ps1')
+if (!$ServerExe) { $ServerExe = (Get-ReforgerInstallation server).path }
+if (!$GameAddonsDir) { $GameAddonsDir = (Get-ReforgerInstallation game).addons_dir }
 $repoRoot = Get-EnfusionWorkspaceRoot
 foreach ($batchSize in ($BatchSizes -split ' ')) {
     $size = [int]$batchSize

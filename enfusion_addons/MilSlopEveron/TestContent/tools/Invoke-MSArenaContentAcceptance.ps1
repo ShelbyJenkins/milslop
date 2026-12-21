@@ -36,8 +36,6 @@ if ($RotationLateJoin) {
 $manifest = Get-Content -LiteralPath (Join-Path $SessionDirectory 'manifest.json') -Raw | ConvertFrom-Json
 if (Get-Process -Name ArmaReforgerServerDiag,ArmaReforgerServer,ArmaReforgerSteamDiag,ArmaReforgerSteam -ErrorAction SilentlyContinue) { throw 'An existing server or client is running. Finish that session first.' }
 if (Get-NetUDPEndpoint -LocalPort 2001 -ErrorAction SilentlyContinue) { throw 'Port 2001 belongs to another session.' }
-$serverExe = 'D:\SteamLibrary\steamapps\common\Arma Reforger Server\ArmaReforgerServerDiag.exe'
-$clientExe = 'D:\SteamLibrary\steamapps\common\Arma Reforger\ArmaReforgerSteamDiag.exe'
 $control = Join-Path $SessionDirectory 'server/profile/MSContentValidation'
 New-Item -ItemType Directory -Path $control -Force | Out-Null
 $serverConsole = Join-Path $SessionDirectory 'server/logs/console.log'
@@ -54,6 +52,8 @@ $clientLog = ''
 $ready = $false
 $stopped = $false
 . (Join-Path $PSScriptRoot '../../../MilSlopCore/tools/MS-TestEngine.ps1')
+$serverExe = (Get-ReforgerInstallation server).path
+$clientExe = (Get-ReforgerInstallation game).path
 try {
     $server = Start-MSTestEngine $serverExe (Join-Path $SessionDirectory 'server') ($manifest.serverArguments + $arguments) Hidden
     $started.Add([pscustomobject]@{ Id=$server.Id; Name=$server.ProcessName; Start=$server.StartTime })

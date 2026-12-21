@@ -119,7 +119,7 @@ $workspace = Get-EnfusionWorkspaceRoot
 $roots = @(Get-RepositoryAddonSearchRoots $workspace)
 $project = (Resolve-Path -LiteralPath $Project).Path
 if (!(Test-Path -LiteralPath (Join-Path (Split-Path $project) 'resourceDatabase.rdb'))) { throw 'Missing resourceDatabase.rdb. Open and close the owning project in Workbench to regenerate it.' }
-$gameDirectory = 'D:/SteamLibrary/steamapps/common/Arma Reforger'
+$gameDirectory = (Get-ReforgerInstallation game).install_dir
 $workshop = Join-Path (Get-EnfusionDocumentsDirectory) 'My Games/ArmaReforger/addons'
 $sourceWorld = $World
 if (![IO.Path]::IsPathRooted($sourceWorld)) {

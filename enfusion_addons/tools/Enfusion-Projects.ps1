@@ -12,6 +12,25 @@ function Get-EnfusionDocumentsDirectory {
     return $documents
 }
 
+# Where Steam installed the game, server or Workbench, as the enfusion-logistics crate finds it. duct-ops
+# prints its report; the first use on a PC installs that program for every checkout to share.
+function Get-ReforgerInstallation([ValidateSet('game', 'server', 'workbench')][string]$Product) {
+    if (!(Get-Command duct-ops -ErrorAction Ignore)) {
+        if (!(Get-Command cargo -ErrorAction Ignore)) {
+            throw "Pass the $Product's path, or install Rust from https://rustup.rs to have it found."
+        }
+        Write-Host 'Installing duct-ops, which finds the game. This takes a minute or two, once per PC.'
+        Push-Location (Join-Path $PSScriptRoot '../../enfusion_tools')
+        try { & cargo install --quiet --locked --path crates/duct-ops-enfusion --features cli }
+        finally { Pop-Location }
+        if ($LASTEXITCODE) { throw 'Installing duct-ops failed.' }
+    }
+    $report = duct-ops status installation | ConvertFrom-Json
+    $installation = $report.$Product
+    if (!$installation.path) { throw "Could not find the ${Product}: $($report.message)$($installation.message)" }
+    return $installation
+}
+
 function Get-EnfusionWorkspaceRoot {
     $milSlopRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
     $parent = Split-Path -Parent $milSlopRoot

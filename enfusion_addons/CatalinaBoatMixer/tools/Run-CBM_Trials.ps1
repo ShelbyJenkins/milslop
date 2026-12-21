@@ -36,7 +36,7 @@ param(
     [ValidateRange(0,90)][int]$LockSearch,
     # Metres between the survey's points.
     [ValidateRange(1,1000)][double]$SurveySpacing = 100,
-    [string]$ServerDirectory = 'D:/SteamLibrary/steamapps/common/Arma Reforger Server',
+    [string]$ServerDirectory,
     # The first server binds this loopback port through -addr and the second the next one, so
     # the run neither needs nor disturbs UDP 2001, which Workbench Play and other servers use.
     [ValidateRange(1024,65534)][int]$Port = 22079,
@@ -63,6 +63,7 @@ $sharedTools = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../tools'))
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $repository = Get-EnfusionWorkspaceRoot
 $boatConfig = Find-BoatConfig $Boat
+if (!$ServerDirectory) { $ServerDirectory = (Get-ReforgerInstallation server).install_dir }
 $serverExe = Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe'
 # The Workshop download dir holds the Workshop mods the boats' models come from.
 $workshopDir = Join-Path (Get-EnfusionDocumentsDirectory) 'My Games/ArmaReforger/addons'
