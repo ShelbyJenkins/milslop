@@ -463,7 +463,7 @@ MS_ArenaEntityStraight IslandedInAStreamOfStars {
    m_sLoadingScreenLocation "Islanded in a Stream of Stars"
    m_eActivation ENABLED
    m_iWarmupAreaId 1
-   m_iBotSharePercent 13
+   m_iBotSharePercent 10
    m_eTimeOverride FIXED_TIME
    m_sFixedTime "11:45"
    m_iTimeMonth 8

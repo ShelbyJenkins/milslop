@@ -1945,6 +1945,7 @@ MS_ArenaEntityPath ThirtyTwoMilesAnHour {
    m_rLoadingScreenImage "{293ABF540A8C4C28}UI/Textures/LoadingScreens/MS_ThirtyTwoMilesAnHour_UI.edds"
    m_sLoadingScreenLocation "The 37th Annual Harvest Fest Kart Race and BBQ"
    m_eActivation ENABLED
+   m_fWeight 0.75
    m_iWarmupAreaId 4
    m_iBotSharePercent 6
    m_iTimeLimitSeconds 343

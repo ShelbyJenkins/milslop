@@ -1036,17 +1036,72 @@ MS_ArenaEntityClosed Vanilla {
    {
     coords 0 0 0
     m_sMatchupId "vanilla-ttdm"
-    m_iBotSharePercent 13
     m_rStartMessageLayout "{ADB1354DE6C3F4F3}UI/layouts/StartMessages/MS_Start_Vanilla.layout"
     m_rLoadingScreenImage "{69D7289920A089D7}UI/Textures/LoadingScreens/MS_Vanilla_UI.edds"
     m_sLoadingScreenLocation "Vanilla TDM"
     m_eActivation ENABLED
+    m_fWeight 0.1
     m_iWarmupAreaId 1
+    m_iBotSharePercent 10
     m_iTimeLimitSeconds 900
     m_eTimeOverride RANDOM_TIME
     m_sFixedTime "16:45"
-    m_sRandomEarliestStart "6:00"
-    m_sRandomLatestStart "16:45"
+    m_sRandomEarliestStart "4:00"
+    m_sRandomLatestStart "17:45"
+    m_eWeatherOverride RANDOM_TRANSITIONS
+    m_aWeatherTransitions {
+     MS_MatchWeatherTransition "{7EC04B43EC0B430F}" {
+      m_rStartingWeatherConfig "{244C47675482BC6E}Configs/Weather/MS_Thunderstorm.conf"
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B297CCC30193385}" {
+        m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+        m_iTransitionSeconds 602
+       }
+      }
+     }
+     MS_MatchWeatherTransition "{6B297CCC18414BCC}" {
+      m_rStartingWeatherConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B297CCC15AC46E3}" {
+        m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+        m_iTransitionSeconds 602
+       }
+      }
+     }
+     MS_MatchWeatherTransition "{6B297CCC0FB63072}" {
+      m_rStartingWeatherConfig "{5CB5FE49BDFE1C49}Configs/Weather/MS_OvercastWithLightRainAndFog.conf"
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B297CCC08444BB0}" {
+        m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+        m_iTransitionSeconds 602
+       }
+      }
+     }
+     MS_MatchWeatherTransition "{6B297CCC0595262F}" {
+      m_rStartingWeatherConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B297CCCFA199A1D}" {
+        m_iTransitionSeconds 602
+       }
+      }
+     }
+     MS_MatchWeatherTransition "{6B297CCCF5AD3B9B}" {
+      m_rStartingWeatherConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B297CCCE8336169}" {
+        m_rConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+       }
+      }
+     }
+     MS_MatchWeatherTransition "{6B297CCCDD39DAD2}" {
+      m_aPeriods {
+       MS_MatchWeatherPeriod "{6B297CCCD2F14CB3}" {
+        m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+        m_iTransitionSeconds 602
+       }
+      }
+     }
+    }
     {
      MS_BotConveneMarkerEntity {
       ID "A1B7C3D9E5F60217"
@@ -1291,12 +1346,13 @@ MS_ArenaEntityClosed Vanilla {
    Vanilla_Fort_KOTH {
     coords 0 0 0
     m_sMatchupId "vanilla-fort-koth"
-    m_iBotSharePercent 13
     m_rStartMessageLayout "{ADB1354DE6C3F4F3}UI/layouts/StartMessages/MS_Start_Vanilla.layout"
     m_rLoadingScreenImage "{69D7289920A089D7}UI/Textures/LoadingScreens/MS_Vanilla_UI.edds"
     m_sLoadingScreenLocation "Vanilla KoTH"
     m_eActivation ENABLED
+    m_fWeight 0.1
     m_iWarmupAreaId 1
+    m_iBotSharePercent 10
     m_iTimeLimitSeconds 900
     m_eTimeOverride RANDOM_TIME
     m_sFixedTime "16:45"
