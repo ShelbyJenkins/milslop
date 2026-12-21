@@ -18,14 +18,13 @@ param(
     [string]$Name = 'race',
     [string]$Out = (Join-Path $env:TEMP 'MS_RaceNav'),
     [int]$CapSeconds = 1100,
-    [string]$ServerDirectory,
     [int]$Port = 22191,
     # Set by the script itself when it relaunches on the hidden desktop.
     [string]$RunDirectory
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../../tools/Enfusion-Projects.ps1')
-if (!$ServerDirectory) { $ServerDirectory = (Get-ReforgerInstallation server).install_dir }
+$ServerDirectory = (Get-ReforgerInstallation server).install_dir
 $repo = Get-EnfusionWorkspaceRoot
 
 # Runs a command line on a hidden desktop and returns its exit code. The Win32 calls are declared with

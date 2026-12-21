@@ -29,7 +29,6 @@ param(
     [switch]$Visuals,
     [switch]$ReloadScenario,
     [switch]$ReloadRecovery,
-    [string]$GameDirectory,
     [string]$SessionDirectory,
     [switch]$Stop,
     [string]$RetrySession,
@@ -46,7 +45,6 @@ if ($RetrySession) {
     $retry = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $RetrySession 'retry.json') | ConvertFrom-Json
     if (!$retry.Matchup) { throw 'The interrupted session does not identify a matchup.' }
     $ServerHost = $retry.ServerHost
-    $GameDirectory = $retry.GameDirectory
     $Bots = $retry.Bots
     $QuickCheck = $retry.QuickCheck
     $Visuals = [bool]$retry.Visuals
@@ -63,7 +61,7 @@ if ($Stop) {
 if ($ReloadScenario -and $Rotations -lt 2) { throw 'Scenario reload validation needs at least two rotations.' }
 if ($ReloadRecovery -and !$ReloadScenario) { throw 'ReloadRecovery requires ReloadScenario.' }
 . (Join-Path $PSScriptRoot '../../../tools/Enfusion-Projects.ps1')
-if (!$GameDirectory) { $GameDirectory = (Get-ReforgerInstallation game).install_dir }
+$GameDirectory = (Get-ReforgerInstallation game).install_dir
 
 . (Join-Path $PSScriptRoot 'BurnIn-World.ps1')
 . (Join-Path $PSScriptRoot 'BurnIn-Addons.ps1')
@@ -602,7 +600,7 @@ try {
     if (!$perMatchup) { $perMatchup = 'none' }
     $summary.Add("Completed matches ($matchupCount matchups x $Rotations): $perMatchup")
     if ($activeEntry -and $outcome -ne 'PASSED') {
-        $retry = @{ Runner = $PSCommandPath; Matchup = $activeEntry; ServerHost = $ServerHost; GameDirectory = $GameDirectory; Bots = $Bots; QuickCheck = [bool]$QuickCheck; Visuals = [bool]$Visuals }
+        $retry = @{ Runner = $PSCommandPath; Matchup = $activeEntry; ServerHost = $ServerHost; Bots = $Bots; QuickCheck = [bool]$QuickCheck; Visuals = [bool]$Visuals }
         [IO.File]::WriteAllText((Join-Path $session 'retry.json'), ($retry | ConvertTo-Json), $utf8)
         $retryCommand = @(
             '@echo off'

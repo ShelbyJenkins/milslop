@@ -1,9 +1,7 @@
 # Launch Surface — Command Line
 
-How library consumers should spawn, sequence, and supervise a Workbench
-process (§1-7), and what is known about launching the game client and the
-dedicated server (§8) — evidence for the latter mostly lives outside this
-crate; §8 states exactly where each claim comes from.
+How to spawn, sequence and supervise a Workbench process (§1-7), the game
+client (§8) and the dedicated server (§9).
 Evidence tags: see [README.md](README.md).
 
 ## 1. Verified working launch recipe [LIVE]
@@ -49,9 +47,8 @@ an engine-level dependency-initialization refusal at boot (Workbench can see
 `data` but not resolve `core`), not a silent load failure. With both roots
 present, `-wbModule=WorldEditor -run` reaches game creation and opens the
 current built-in MP Test Area at
-`{96A8AF57260A7392}worlds/MP/MpTest/MpTest.ent` — the `MpTest_Basic.ent`
-spelling recorded by an earlier pass is absent from the current corpus.
-Confirmed entering Play from there with no modal.
+`{96A8AF57260A7392}worlds/MP/MpTest/MpTest.ent`, from where Play starts with
+no modal.
 
 ## 2. Readiness sequencing [LIVE]
 
@@ -97,9 +94,7 @@ One more tag, stronger than `[WIKI]` because someone actually ran it:
 
 - **[PRIOR-VERIFIED]** — exercised by recorded automation against a *real* installed
   Workbench (**1.7.0.54, characterized 2026-08-03**) with recorded exit codes
-  and behavior. Sources: `reforger-forge-mcp/docs/workbench-check-characterization.md`,
-  `src/workbench/launch-plan.ts`, `src/workbench/runner.ts`. This is the
-  closest thing to `[LIVE]` for flags this pass never ran.
+  and behavior.
 
 ### Load / module control
 
@@ -134,8 +129,8 @@ One more tag, stronger than `[WIKI]` because someone actually ran it:
 | `-exitAfterInit` | [LIVE] + [WIKI] | Exit once **completely initialised and all startup parameters have executed**. The live "~5 s, exit 0" measurement was a *bare* launch with nothing to do; combined with a `-buildData`/`-validate` job it becomes a real completion signal, not the premature exit it looked like alone. |
 | `-rebuild-database-only` | [LIVE] + [WIKI] | Read at Workbench startup, not by a module. Loads the `-gproj` dependency graph, rescans it, saves `resourceDatabase.rdb` beside every loose project it loaded, plus the profile and logs databases, then exits 0 without compiling scripts. Packed add-on databases are only read. |
 | `-wbsilent` | [PRIOR-VERIFIED] + [WIKI] | **The real headless smoke test**, and now with caveats from a real run. Wiki: init engine + modules, exit without windows, "to validate engine/game initialisation and script compilation." **Verified on WB 1.7.0.54:** a valid compile ran fully headless and exited 0; a *broken* fixture still **briefly popped one Qt window** titled `Arma Reforger Workbench` despite `-wbsilent -noThrow`. So "no windows" holds for the success path only. **Ordering constraint: `-wbsilent` must come before `-wbModule`** — anything after the module selector is parsed as that module's own argument. |
-| `-clearSettings` | [WIKI] | Clears Workbench **user preferences** — window positions, preview settings, last-opened files. (Correction: this is *not* the NetAPI/LSP registry values from `docs/HOST_STATE.md`; those are separate keys. My earlier "resets registry settings" guess was misleading.) v0.9.7+. |
-| `-forcesettings <?>` | [WIKI] | Use Workbench settings **from a file** instead of the registry, which is then "entirely ignored" — for both reading and writing. Compatible with the `wbSettingsDump.ini` files attached to crash reports. Confirms the earlier `.ini`-import guess. |
+| `-clearSettings` | [WIKI] | Clears Workbench **user preferences** — window positions, preview settings, last-opened files. The NetAPI and LSP registry values in `docs/HOST_STATE.md` are separate keys. v0.9.7+. |
+| `-forcesettings <?>` | [WIKI] | Use Workbench settings **from a file** instead of the registry, which is then "entirely ignored" — for both reading and writing. Compatible with the `wbSettingsDump.ini` files attached to crash reports. |
 | `-forceUpdate` | [WIKI] | Render/update even when the window is **out of focus** (the old Arma `-noPause`). General scope. Relevant to screenshots: an unfocused Workbench otherwise stops rendering, which is likely why a background capture came out tiny/stale. |
 | `-diagMenu <file>` | [WIKI] | Overrides where the diagnostic menu stores its settings. Diag-exe only. |
 
@@ -257,7 +252,7 @@ launched" without relying on PID alone: it passed a **custom, unique**
 argument and then matched on it. Two independently useful facts fall out:
 
 1. **The engine echoes its full argv to the log** (`ENGINE : CLI Params: …`,
-   confirmed [LIVE] this pass), and it tolerates unknown `-xxx`/`-xxx=value`
+   confirmed [LIVE]), and it tolerates unknown `-xxx`/`-xxx=value`
    tokens rather than rejecting them.
 2. So passing e.g. `-ductLaunchId=<uuid>` and then scanning the
    new run's log-directory `.log` files for that exact string
@@ -329,165 +324,6 @@ Because these are read from *loaded script*, the exact set depends on the
 loaded addons — a project's own scripts can define more. The grep above is the
 way to re-enumerate for any given project.
 
-> [!WARNING]
-> Deprecated preliminary survey retained for its predecessor evidence. The
-> live-qualified game-client and dedicated-server sections that follow are
-> authoritative where the two accounts differ.
-
-## 8. Game client and dedicated server launch surface
-
-[LIVE] Duct's script console loads `DuctScriptConsole` from the private
-profile with `-addons`. On first use the engine warns about the missing
-helper cache and builds it. With `-VMErrorMode log_only`, exceptions appear
-in `script.log` and later calls still run. A loopback client missing the
-server's helper fails the add-on checksum. With matching add-ons, the client
-observed the server's time-of-day change.
-
-Executable roles for both binaries are typed values (`GameBinary`,
-`ServerBinary`) resolved by `enfusion_logistics::Installation`; see that
-crate's [DESIGN.md](../DESIGN.md). This section
-covers only their launch arguments.
-
-### 8a. Game client modes [PRIOR-VERIFIED]
-
-Three different things, not variations of one flag — do not treat them as
-interchangeable:
-
-| Flag | What it does |
-|---|---|
-| `-world <resourceRef>` | Standalone local world, no replication. Emitted for `client` mode below. |
-| `-server <resourceRef>` | Listen server: hosts and plays in one process. Emitted for `listenServer` mode below. |
-| `-client <ip:port>` | [LIVE] Starts a replication client for the specified server. |
-
-Baseline argv, promoted in the predecessor project from what it calls "the
-repository's already accepted CLI mapping"
-(`reforger-forge-mcp/src/observer/launch-policy.ts`,
-`src/launch/game-runtime-arguments.ts`):
-
-```
--noSplash
--noThrow
--disableCrashReporter
-<-server|-world>  <worldResourceRef>
--addonsDir <roots>
--addons <targetAddonGuid>
-...extra
-```
-
-- No `-scenarioId`. It is a server-config JSON field (Bohemia's *Arma
-  Reforger: Server Config* wiki page), not a documented CLI argument.
-- Only the target project's own add-on GUID goes on `-addons` at startup;
-  transitive dependencies resolve through `-addonsDir` roots, the same
-  division of labor as the Workbench (§3, "Addons & profile").
-- **Evidence.** `reforger-forge-mcp`'s commit 7, "owned game launch
-  composite" — the tool that builds this exact argv and spawns it — is
-  recorded as **implementation complete, live validated, 2026-08-05**:
-  "Fresh-root listen-server and client cycles proved capture, restoration,
-  exact-owned stop, cleanup, and final process vacancy"
-  (`docs/plans/2026-08-04-launch-ergonomics/README.md`). That run exercised
-  both `-world` and `-server` end to end against a real installed game
-  client. Commit 5, which owns the mapping itself, is recorded as
-  *non-live validated* on its own — treat the mapping as proven by the
-  composite that consumed it live, not by its own commit.
-- [LIVE] `-client <IP>:<port>` joined a dedicated server on loopback and a
-  listen server on the same PC's LAN address. Existing players appeared
-  before `GAME` and the joining player after it.
-  A duplicate identity caused `Client event Disconnected` just after `GAME`.
-  The dedicated checkout's `-noBackend` logged a possible unauthorized
-  client and assigned a zero backend identity. This verifies local replication only.
-- [LIVE] A hosted server timed out authenticating `-client`. On the interactive desktop,
-  `ArmaReforger_BE.exe` with the local `DuctJoin` menu project authenticated
-  through Direct Join. The project consumes `-ductJoin IP:PORT` once.
-  The client logged player creation before `GAME` and controller initialization after it.
-
-### 8b. Reserved arguments for a caller-facing composite [PRIOR-VERIFIED]
-
-A tool that accepts caller-supplied extra arguments alongside a derived argv
-must not let a caller override what the composite itself owns. The
-predecessor's reserved set (`launch-policy.ts`,
-`COMPOSITE_RESERVED_ARGUMENTS`), matched case-insensitively in both split
-and `-flag=value` form:
-
-```
--profile  -logsDir  -addonsDir  -addons  -addonDownloadDir
--world  -server  -client  -config  -worldSystemsConfig
--forceUpdate  -noFocus  -noSplash  -noThrow  -disableCrashReporter
--window  -screenWidth  -screenHeight
-```
-
-Plus every prefix of that project's own owner-token argument
-(`-reforgerForgeOwnerToken`, its equivalent of this doc's `-ductLaunchId`
-technique, §5) — a duct-tale composite would reserve its own equivalent
-token name, not this literal string.
-
-### 8c. Dedicated server flags [LIVE]
-
-Proven in this repo. `enfusion-logistics`'s Workshop acquisition path spawns
-the real dedicated-server binary with:
-
-```
--config <path-to-throwaway-server.json>
--profile <scratch-profile-dir>
--addonDownloadDir <download-dir>
--maxFPS 30
--noThrow
--disableCrashReporter
-```
-
-— `Command::creation_flags(CREATE_NO_WINDOW)` (`0x0800_0000`) on Windows, no
-stdin, captured stdout/stderr, and a `ChildGuard` RAII wrapper that kills and
-reaps the child on every exit path including `Drop`
-(`src/addons/workshop/acquisition/run.rs`, `Downloader::acquire`).
-
-Live-verified 2026-08-12, 9.2 s, against a Steam-resolved server binary end
-to end: process spawned, `data.pak` (17,433,387 bytes) plus
-`ServerData.json` arrived, the ownership guard reaped the child, no
-`ArmaReforgerServer` process remained afterward
-(`docs/SERVER_DOWNLOADER.md`).
-
-**Scope of what this proves.** The recipe is proven for *acquisition only* —
-a throwaway single-player config built solely to make the server download
-mods, torn down the moment `"Required addons are ready to use."` appears in
-its stdout. It does **not** prove a held-open hosting session: a real
-`scenarioId`, a real `maxPlayers`, a readiness signal other than the
-download marker, or any lifecycle beyond "kill unconditionally when
-acquisition ends" are all unproven. It does confirm one structural fact
-useful either way: `-config` is never combined with an `-addons` argument —
-mods travel entirely inside the JSON `mods` array.
-
-The acquisition feature's live-proven `ServerConfig` uses
-`bindAddress`/`bindPort`/`publicAddress`/`publicPort`. Trust that shape,
-since it is the one actually exercised.
-
-### 8d. Dedicated server project flags [LIVE]
-
-- `-gproj <dev.gproj> -addons <GUID> -addonsDir <roots> -server
-  <world.ent>` loads an unpublished checkout and runs its scripts.
-- With `-config`, the server loads the `-gproj` project, then reloads
-  with only the config's mod list after `Required addons are ready to
-  use.`, dropping the checkout. The config route cannot run unpublished
-  content.
-- `-noBackend` also turns off the engine's REST API: `Backend Services
-  are disabled.`, then `[RestApi] Context Request "…" - Failed!` when a
-  script asks for a context.
-- With backend services on, the server registers with Bohemia's backend
-  (`Server registered with address: …` and a direct-join code). A config
-  with `visible: false` keeps it off the public list; whether a `-server`
-  launch is listed is untested.
-
-### 8e. What neither source answers
-
-- **Readiness for a held-open game or listen-server process.** The
-  acquisition recipe's readiness signal — a log marker meaning "downloads
-  satisfied, now exit" — does not generalize to "now hosting and
-  render-ready." The Workbench has `IsWorkbenchRunning`/`ScriptsCompiled`
-  (§2); nothing equivalent is recorded here for the game engine.
-- **Steam re-exec on the game client.** §5 confirms the *Workbench* prints
-  Steam init lines and needs no launch wrapper when spawned directly.
-  Whether the *game client* behaves the same, or re-execs itself through
-  Steam — which would break pid ownership and any stop verb built on it —
-  is unverified by either source above and is the highest-risk open
-  question for a supervised game launch.
 ## 8. Game client launch surface [LIVE]
 
 Live pass, 2026-08-12, against the base-game install
@@ -554,7 +390,7 @@ Steam's launcher UI, not a `steam://run/` URI:
 ### 8.3 Readiness signal and log location [LIVE]
 
 - `DEFAULT : Entered main menu.` fired reliably in `console.log` on every
-  successful default-path boot this pass, consistently ~4 s after process
+  successful default-path boot, consistently ~4 s after process
   start. A loaded mission is slower and has its own, stronger signal — see
   §8.5.
 - Logs land under the game's own profile dir, one fresh timestamped
@@ -627,7 +463,7 @@ enum LaunchTarget {
 ```
 
 **Outcome enum**, parsed from the log after launch — four buckets, every
-line below is a real line seen this pass, not a guess:
+line below was seen in a log:
 
 ```rust
 enum LaunchOutcome {
@@ -667,7 +503,7 @@ enum LaunchOutcome {
 
 ### 8.6 Recurring baseline noise in `(E)`-tagged lines [LIVE]
 
-Every clean, successful run this pass — menu boot and mission load alike —
+Every clean, successful run — menu boot and mission load alike —
 logged `(E)`-tagged lines that are **not** symptoms of anything:
 
 - `GUI (E): Unknown class 'SCR_WidgetExportRuleRoot' at offset ...`
@@ -683,7 +519,7 @@ bare severity tag.
 ### 8.7 Log-triage signature gaps for a `crash_logs`-style feature [LIVE]
 
 Checked `workbench_client_enfusion::host::triage_log`'s existing signature
-table against this pass's real game-client logs:
+table against real game-client logs:
 
 - `CliParams`, `WorldLoaded` (`Entities load '`), and `ScriptError`
   (`SCRIPT    (E):`) fire correctly, unchanged.
@@ -706,7 +542,7 @@ table against this pass's real game-client logs:
 ### 8.8 Implementation hazards observed while testing [LIVE]
 
 - **Argv-as-string is the actual bug, not PowerShell specifically.** Every
-  truncation this pass traced back to building a single interpolated
+  truncation traced back to building a single interpolated
   command-line string and letting something else (PowerShell's
   `-ArgumentList` array-to-string join, in this case) re-split it on
   whitespace — silently, no error, just a wrong path. The install dir being
@@ -716,6 +552,31 @@ table against this pass's real game-client logs:
   interpolated string.
 - **OneDrive Known Folder redirection** — see §8.3. Applies to profile
   resolution, log-directory discovery, and any future `-profile` handling.
+
+### 8.9 Server, join and script console launches [LIVE]
+
+| Flag | What it does |
+|---|---|
+| `-world <resourceRef>` | Standalone local world, no replication. |
+| `-server <resourceRef>` | Listen server: hosts and plays in one process. |
+| `-client <ip:port>` | Replication client for the specified server. |
+
+- `-client <IP>:<port>` joined a dedicated server on loopback and a
+  listen server on the same PC's LAN address. Existing players appeared
+  before `GAME` and the joining player after it.
+  A duplicate identity caused `Client event Disconnected` just after `GAME`.
+  The dedicated checkout's `-noBackend` logged a possible unauthorized
+  client and assigned a zero backend identity. This verifies local replication only.
+- A hosted server timed out authenticating `-client`. On the interactive desktop,
+  `ArmaReforger_BE.exe` with the local `DuctJoin` menu project authenticated
+  through Direct Join. The project consumes `-ductJoin IP:PORT` once.
+  The client logged player creation before `GAME` and controller initialization after it.
+- Duct's script console loads `DuctScriptConsole` from the private
+  profile with `-addons`. On first use the engine warns about the missing
+  helper cache and builds it. With `-VMErrorMode log_only`, exceptions appear
+  in `script.log` and later calls still run. A loopback client missing the
+  server's helper fails the add-on checksum. With matching add-ons, the client
+  observed the server's time-of-day change.
 
 ## 9. Dedicated server launch surface [LIVE]
 
@@ -738,6 +599,15 @@ the plan's `-addonsDir`, `-createDB`, `-profile`, `-noBackend` and
 endpoint. With only `-bindIP` and `-bindPort` it listened on
 `0.0.0.0:2001`. A config reload drops unpublished projects even when
 the offline config lists them. Online verification rejects their IDs.
+`-gproj <dev.gproj>` with `-server <world.ent>` runs an unpublished
+checkout's scripts too.
+
+`-noBackend` also turns off the engine's REST API: `Backend Services are
+disabled.`, then `[RestApi] Context Request "…" - Failed!` when a script
+asks for a context. With backend services on, the server registers with
+Bohemia's backend (`Server registered with address: …` and a direct-join
+code). A config with `visible: false` keeps it off the public list; whether
+a `-server` launch is listed is untested.
 
 Check the launch's `console.log`. Add-on preparation can precede a
 mission-header failure. The usual hosting signal is
@@ -812,7 +682,7 @@ findable. The server's profile root is caller-chosen and mandatory, so a
 server this process did not launch can only be traced by recovering its
 `-profile` value from the running process's command line.
 
-**The full chain was verified end to end this pass**: foreign pid →
+**The full chain was verified end to end**: foreign pid →
 command line → extracted `-profile` root → `<root>/logs/logs_<ts>/console.log`
 → `CLI Params:`. So the approach works; the question is only what it costs.
 
@@ -886,30 +756,3 @@ process-name search misses it; match the command line instead.
 - **In a container** with the launcher as entrypoint, `--init`, and
   `--network host`, `docker stop` reaches the server as SIGTERM through
   the launcher and the container exits 0.
-
-## Sources surveyed for this doc
-
-So the next reader knows what's already been surveyed, and what hasn't:
-
-| Source | Yield |
-|---|---|
-| Live Workbench (this pass) | `[LIVE]` rows: the working recipe, readiness, `-exitAfterInit`, `-uri` |
-| Bohemia community wiki, *Arma Reforger: Startup Parameters* | `[WIKI]` rows — authoritative intent for nearly every flag |
-| `reforger-forge-mcp` git history (`docs/workbench-check-characterization.md`, `launch-plan.ts`, `runner.ts`) | `[PRIOR-VERIFIED]` — real WB 1.7.0.54 validate/build runs, exit codes, the launch-ID technique |
-| Enfusion script sources (`System.GetCLIParam`/`IsCLIParam`) | §7 — the script-consumed parameter category |
-| Arma Reforger **Tools** install (`Docs/`, `Readme.txt`) | Nothing new — just redirect URLs to the same community wiki and the `BohemiaInteractive/Arma-Reforger-Samples` GitHub repo |
-| `src/addons/workshop/acquisition/run.rs`, `docs/SERVER_DOWNLOADER.md` (this repo) | §8c — the dedicated-server acquisition argv, `[LIVE]` 2026-08-12 against a real Steam-resolved install. |
-| `reforger-forge-mcp/docs/plans/2026-08-04-launch-ergonomics/`, `src/observer/launch-policy.ts` (predecessor project, present on disk beside this repo) | §8a-8b — the game client `-world`/`-server` mapping and the composite-reserved argument set, `[PRIOR-VERIFIED]` via a commit recorded live validated 2026-08-05. |
-| Live game client (2026-08-12, this pass) | §8 — the working recipe, Steam coupling, readiness, launch-ID tolerance, and the full `-world` accepted-shape/outcome-parsing characterization. |
-| Live dedicated server (2026-08-10 acquisition pass; 2026-08-12 argv pass) | §9 — the working invocation, the mandatory working directory, `-config`/`-addons` exclusivity, `CLI Params:` echo, `-ductLaunchId` tolerance, and the `<ROOT>\{profile,logs}` layout. Cross-reference: `docs/SERVER_DOWNLOADER.md`. |
-
-**Key structural takeaway.** The **engine** (game, server, and the module jobs
-inside the Workbench) matches the raw command line against whatever string a
-`GetCLIParam`/`IsCLIParam` caller passes — an open set, enumerable only from
-the callers (§7 grep) or the wiki. The live sections show that this open set
-is still characterizable behaviorally by running the executable and reading
-what its log echoes back.
-
-**Not yet surveyed** (lower-yield candidates): the `Arma-Reforger-Samples` GitHub
-repo (may have launch/build scripts with real flag usage), and the live
-`-help`/`-?` output of the exe itself (untested — may open a window).

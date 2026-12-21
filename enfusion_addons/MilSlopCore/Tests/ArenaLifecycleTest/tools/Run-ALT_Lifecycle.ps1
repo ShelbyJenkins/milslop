@@ -1,7 +1,5 @@
 [CmdletBinding()]
 param(
-    [string]$GameDirectory,
-    [string]$ServerDirectory,
     [ValidateRange(1,2)][int]$Clients = 2,
     [ValidateRange(60,300)][int]$DurationSeconds = 190,
     [string]$SessionDirectory,
@@ -13,8 +11,8 @@ $altProject = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../ArenaLifecycle
 . (Join-Path $PSScriptRoot '../../../../tools/Enfusion-Projects.ps1')
 . (Join-Path $PSScriptRoot '../../../tools/MS-TestEngine.ps1')
 $altRepository = Get-EnfusionWorkspaceRoot
-if (!$ServerDirectory) { $ServerDirectory = (Get-ReforgerInstallation server).install_dir }
-if (!$GameDirectory) { $GameDirectory = (Get-ReforgerInstallation game).install_dir }
+$ServerDirectory = (Get-ReforgerInstallation server).install_dir
+$GameDirectory = (Get-ReforgerInstallation game).install_dir
 $altServerExe = Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe'
 $altClientExe = Join-Path $GameDirectory 'ArmaReforgerSteamDiag.exe'
 $Port = 2001

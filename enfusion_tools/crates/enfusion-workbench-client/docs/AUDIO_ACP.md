@@ -5,14 +5,6 @@ manual Audio Editor GUI work. No implementation exists in any repo — this
 document is the complete research record, evidence-tagged per the
 [doc-set convention](README.md#evidence-policy).
 
-*Original research and plan: 2026-08-05, `reforger-forge-mcp` (the
-pre-duct-tale JS/TS server), filed there as
-`docs/plans/2026-08-05-wb-audio-acp-tool.md`. Reevaluated: 2026-08-11,
-against the full unpacked Enforce Script source (~6,400 `.c` files) and this
-crate's current shape. Both passes are folded into one document below rather
-than kept as separate dated files, since the second pass revises rather than
-replaces the first.*
-
 ## Why this matters
 
 RainbowVeil (`enfusion_addons/RainbowVeil` in this repository) is a
@@ -49,9 +41,8 @@ scheduler or environmental trigger logic themselves.
 sealed class AudioEditor: WBModuleDef {}
 ```
 
-(`EnfusionScriptAPI/GameLib/generated/WorkbenchAPI/Modules/AudioEditor.c`)
-— confirmed identically by both the original `data/api/enfusion-classes.json`
-extract and the full unpacked source. Every method comes from `WBModuleDef`:
+(`EnfusionScriptAPI/GameLib/generated/WorkbenchAPI/Modules/AudioEditor.c`).
+Every method comes from `WBModuleDef`:
 
 ```
 proto external bool            SetOpenedResource (string filename)
@@ -87,11 +78,9 @@ external text generator working from a guessed schema.
 
 ## What's genuinely unknowable from any script source [SRC]
 
-Neither the original `data/api/enfusion-classes.json` extract nor the full
-unpacked script source names a single Bank/Sound/Shader/
-Selector/Bus/Signal container class or var. This isn't a gap that more
-source-reading closes — game logic never references sound content
-structurally at all. The one config surface that touches ACPs,
+The full unpacked script source doesn't name a single
+Bank/Sound/Shader/Selector/Bus/Signal container class or var. Game logic
+never references sound content structurally at all. The one config surface that touches ACPs,
 `SCR_AudioSourceConfiguration`
 (`scripts/Game/Systems/Sound/SCR_AudioSourceConfiguration.c`), holds
 only an opaque `ResourceName m_sSoundProject` plus a freeform
@@ -103,13 +92,9 @@ Consequence: the schema can only be learned by building a real `.acp` and
 running a live `describe` walk against it. **As of 2026-08-11, no project of
 ours had an `.acp` file.** This is still the hard gate.
 
-## Resolved since the original plan [SRC]
+## Variable types [SRC]
 
-`DataVarType`'s members were absent from the original JSON extract — the
-2026-08-05 plan had to design the `describe` walker around blind-probing raw
-ints against typed locals in a fixed order. The full source
-(`EnfusionScriptAPI/Core/generated/Containers/DataVarType.c`) has the whole
-named enum:
+`EnfusionScriptAPI/Core/generated/Containers/DataVarType.c`:
 
 ```
 ARRAY=0, NULL=1, SCALAR=2, VECTOR2=3, VECTOR3=4, VECTOR4=5, MATRIX=6,
@@ -120,12 +105,11 @@ INTEGER_ARRAY=22, TEXTURE_ARRAY=23, BOOLEAN_ARRAY=24, OBJECT_ARRAY=25,
 RESOURCE_NAME_ARRAY=26
 ```
 
-A `describe` walker can switch on named constants from the first run instead
-of probing `string`/`int`/`float`/`bool`/`vector` blind.
+A `describe` walker can switch on these named constants.
 
-## New evidence on the ACP text-grammar question [SRC], still open
+## Open: the ACP text grammar [SRC]
 
-The original plan flagged an open question: is `.acp` the same Enfusion text
+Is `.acp` the same Enfusion text
 grammar as `.gproj`/`.et`/`.ct`/`.conf`/`.layer` (which would let a
 text-format parser generate ACP structure offline, not just read it live)?
 The Logistics source corpus groups `.acp` with `.conf`, `.ct`, `.et` and
@@ -144,11 +128,6 @@ types without opening an editor. [Automation routes](AUTOMATION_TARGETS.md)
   container children by index path and returns the reached node as JSON
   without opening any editor.
 
-The original 2026-08-05 plan assumed every `wb_audio` action, including
-read-only `describe`, would call `AudioEditor.SetOpenedResource` — opening
-the live editor document and requiring the same document-switch guard as a
-mutation.
-
 [LIVE] Neither stock call reads a registered `.acp`. With the Audio Editor
 closed, `GetResourceInfo` refused it as an unsupported
 `AudioProjectResourceClass` and `GetPrefabChildInfo` found no node. Script
@@ -161,11 +140,9 @@ of the three opened the Audio Editor.
 `syncBankSamples` almost certainly still needs a helper handler regardless —
 mutating a `BaseContainer` and calling `Save()` has no native route. If so,
 bind the handler to its target (identity verified before *and* after
-opening, native-modal watchdog)
-rather than the old JS/TS server's string-matching `documentSwitch`
-allowlist — that pattern doesn't exist in this codebase's session model.
+opening, native-modal watchdog).
 
-## The plan (mechanics still valid, carried forward from 2026-08-05) [PRIOR]
+## The plan [PRIOR]
 
 ### 1. Build the specimen ACP by hand
 
@@ -196,8 +173,7 @@ specimen:
   template-file copying is a safe preset mechanism. Rejected/renumbered copy
   ⇒ IDs are global ⇒ that mechanism is dead.
 - The real sound resource class name, via whatever the `GetResourceInfo`
-  equivalent reports for a `.ogg` in `noise_long/` (replaces the unverified
-  `SNDResourceClass` guess from the original proposal).
+  equivalent reports for a `.ogg` in `noise_long/`.
 
 **Do not write mutation code before this run's output names the Bank
 container class, the samples var, and the sample-entry container class.**
@@ -228,8 +204,7 @@ happens before the call; the handler never enumerates directories).
 ### Preset graph structures — template-file copying is the primary path
 
 Authoring new graph *structure* (a new Bank+Sound pair) through the live
-reflection API is a dead end — confirmed 2026-08-11 by reading full class
-definitions instead of trusting the original incomplete extract:
+reflection API is a dead end, from the full class definitions:
 `BaseContainer` has no `Clone()`; `BaseContainerList.Insert()` requires an
 already-existing container; `Managed.Clone()` (what `BaseContainerList`
 inherits) is explicitly documented as a **shallow** copy, so cloning a list
@@ -244,9 +219,7 @@ One narrower live avenue remains technically open, not closed:
 `ExecuteAction` on a specific, pre-vetted Audio-Editor menu path (e.g. a
 canvas context-menu "Add Bank" action), using the allowlisted module primitive
 [`EWC_ModExecuteAction.c`](../src/primitives/enforce/installed/scripts/EWC_ModExecuteAction.c).
-This crate does not carry the old JS/TS server's blanket refusal of
-`ExecuteAction` — only
-of exposing it as an arbitrary caller-supplied passthrough. But the exact
+This crate refuses only an arbitrary caller-supplied path. But the exact
 menu path isn't in any script source (UI-only), and it's unverified whether
 a canvas right-click context menu even goes through the same native menu
 system `ExecuteAction` walks for a File/Edit dropdown. **Not required** —
@@ -275,31 +248,23 @@ question ever needing an answer:
 ### Deferred / ruled out
 
 - **`.snd` conversion** via `ExecuteAction` — unvetted, not ruled out by
-  policy. This crate doesn't blanket-refuse `ExecuteAction` the way the old
-  JS/TS server did; it already uses specific, hardcoded, pre-vetted paths
+  policy: this crate already uses specific, hardcoded, pre-vetted paths
   live (see above). Deferred because nobody has found and vetted the actual
   conversion menu item yet — the same bar every existing `ExecuteAction` use
   already cleared — not because the mechanism is off-limits.
 - **Connection topology editing** — node/port IDs and connection containers
   are undocumented internals; read them if `describe` surfaces them, don't
   write them.
-- **In-engine node construction via the live reflection API** — ruled out;
-  confirmed against the full source, not just the original incomplete
-  extract (see *Preset graph structures* above). The narrower
+- **In-engine node construction via the live reflection API** — ruled out
+  (see *Preset graph structures* above). The narrower
   `ExecuteAction`-on-a-specific-menu-path avenue is unresolved but not
   needed — template-file copying is the primary path and doesn't require it.
   Revisit only if template-copying proves insufficient.
 
-## What's unresolved for *this* codebase specifically
+## Unresolved routing
 
-The 2026-08-05 plan's wiring step (tool registration, session-controller
-allowlist entry, manifest regeneration) named `reforger-forge-mcp` JS/TS
-files that don't exist here. This crate split's actual routing —
-`workbench-client-enfusion` method, `duct-ops-enfusion` admission class,
-whether `describe`/`inspect`/`validate` end up native or helper tier — is
-undesigned. Don't guess it before Step 2's live run answers the
-native-first question above; a helper-tier design written against the wrong
-answer is wasted work.
+The `enfusion-workbench-client` method and the `duct-ops-enfusion` admission
+class are undesigned.
 
 ## Next concrete action
 
@@ -314,8 +279,6 @@ answer is wasted work.
 
 - Prior art for editor-free container reads: `GetPrefabChildInfo` and
   `GetResourceInfo` in [`NET_API.md`](NET_API.md)
-- Original plan (separate repo):
-  `reforger-forge-mcp/docs/plans/2026-08-05-wb-audio-acp-tool.md`
 - RainbowVeil motivation:
   `enfusion_addons/RainbowVeil/docs/rules/NOISE_ENV.md`,
   `enfusion_addons/RainbowVeil/docs/rules/RADIO_VOICES.md`

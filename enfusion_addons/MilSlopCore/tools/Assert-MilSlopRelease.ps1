@@ -24,24 +24,17 @@ Workbench Play is unaffected. Each run stops only the process it started.
 Profiles and logs stay in the temporary folder.
 #>
 [CmdletBinding()]
-param(
-    [string]$ServerExecutable,
-    [string]$WorkbenchExecutable,
-    [string]$GameAddonsDir
-)
+param()
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../tools/Enfusion-Projects.ps1')
-if (!$ServerExecutable) { $ServerExecutable = (Get-ReforgerInstallation server).path }
-if (!$WorkbenchExecutable) { $WorkbenchExecutable = (Get-ReforgerInstallation workbench).path }
-if (!$GameAddonsDir) { $GameAddonsDir = (Get-ReforgerInstallation game).addons_dir }
 $repository = Get-EnfusionWorkspaceRoot
 
 $roots = @(Get-RepositoryAddonSearchRoots $repository)
 $documents = Get-EnfusionDocumentsDirectory
 $workshop = Join-Path $documents 'My Games/ArmaReforger/addons'
 if (!$env:REFORGER_ADDONS) { $env:REFORGER_ADDONS = $workshop }
-$wbRoots = ($roots + @($GameAddonsDir, $workshop)) -join ','
+$wbRoots = ($roots + @((Get-ReforgerInstallation game).addons_dir, $workshop)) -join ','
 $wbLogs = Join-Path $documents 'My Games/ArmaReforgerWorkbench/logs'
-& python (Join-Path $PSScriptRoot 'Assert-MilSlopRelease.py') --server $ServerExecutable --workbench $WorkbenchExecutable --workbench-addons $wbRoots --workbench-logs $wbLogs
+& python (Join-Path $PSScriptRoot 'Assert-MilSlopRelease.py') --server (Get-ReforgerInstallation server).path --workbench (Get-ReforgerInstallation workbench).path --workbench-addons $wbRoots --workbench-logs $wbLogs
 exit $LASTEXITCODE

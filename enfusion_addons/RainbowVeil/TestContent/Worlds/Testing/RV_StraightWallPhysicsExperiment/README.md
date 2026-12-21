@@ -43,10 +43,9 @@ captures or run outcomes. The run fails if movement starts before the
 five-second delay, travel does not complete, or the pushed free car or rifleman
 dies.
 
-The runner always runs this world on the game client; its `-ServerExecutable`
-applies only to the dedicated-server worlds. The fixture itself still runs on a
-dedicated server when launched by hand. A headless run has no locally controlled
-character and does not qualify player prediction or replication.
+The runner always runs this world on the game client. The fixture itself still
+runs on a dedicated server when launched by hand. A headless run has no locally
+controlled character and does not qualify player prediction or replication.
 
 Add `-Seat driver` or `-Seat passenger` to seat the possessed rifleman in the
 free S105. The run fails unless possession and seating last until death.

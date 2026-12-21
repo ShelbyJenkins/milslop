@@ -7,8 +7,6 @@ process it starts. Raw logs remain in OutputDirectory for the summary tool.
 #>
 [CmdletBinding()]
 param(
-    [string]$ServerExe,
-    [string]$GameAddonsDir,
     [ValidatePattern('^\d+( \d+)*$')][string]$BatchSizes = '1 2 4 8 16 32',
     [ValidateRange(1, 128)][int]$WaveSize = 32,
     [ValidateSet('frame', 'ordinary')][string]$Pacing = 'frame',
@@ -29,8 +27,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../tools/Enfusion-Projects.ps1')
-if (!$ServerExe) { $ServerExe = (Get-ReforgerInstallation server).path }
-if (!$GameAddonsDir) { $GameAddonsDir = (Get-ReforgerInstallation game).addons_dir }
+$ServerExe = (Get-ReforgerInstallation server).path
 $repoRoot = Get-EnfusionWorkspaceRoot
 foreach ($batchSize in ($BatchSizes -split ' ')) {
     $size = [int]$batchSize
@@ -38,9 +35,7 @@ foreach ($batchSize in ($BatchSizes -split ' ')) {
         throw 'Every batch size must be between 1 and 32 and divide WaveSize exactly.'
     }
 }
-if (-not (Test-Path -LiteralPath $ServerExe -PathType Leaf)) { throw "Missing server: $ServerExe" }
-if (-not (Test-Path -LiteralPath $GameAddonsDir -PathType Container)) { throw "Missing game addons: $GameAddonsDir" }
-$addons = (@($GameAddonsDir) + @(Get-RepositoryAddonSearchRoots $repoRoot)) -join ','
+$addons = (@((Get-ReforgerInstallation game).addons_dir) + @(Get-RepositoryAddonSearchRoots $repoRoot)) -join ','
 $project = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../TestContent/VoroDeployTestContent.gproj')).ProviderPath
 if (-not $OutputDirectory) {
     $OutputDirectory = Join-Path $env:TEMP ('vdep-batch-benchmark-' + [Guid]::NewGuid().ToString('N'))

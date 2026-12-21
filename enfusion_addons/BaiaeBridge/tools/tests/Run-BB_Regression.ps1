@@ -1,14 +1,12 @@
 [CmdletBinding()]
 param(
     [string]$LauncherPath,
-    [string]$ServerDirectory,
     [string]$WorkshopDirectory = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games/ArmaReforger/addons')
 )
 
 $ErrorActionPreference = 'Stop'
 $runner = Join-Path $PSScriptRoot 'Run-BB_Suite.ps1'
 $paths = @('-WorkshopDirectory', $WorkshopDirectory)
-if ($PSBoundParameters.ContainsKey('ServerDirectory')) { $paths += @('-ServerDirectory', $ServerDirectory) }
 if ($PSBoundParameters.ContainsKey('LauncherPath')) { $paths += @('-LauncherPath', $LauncherPath) }
 $failed = @()
 foreach ($suite in @('BB', 'Sea')) {

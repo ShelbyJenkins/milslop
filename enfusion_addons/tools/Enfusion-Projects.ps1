@@ -17,7 +17,7 @@ function Get-EnfusionDocumentsDirectory {
 function Get-ReforgerInstallation([ValidateSet('game', 'server', 'workbench')][string]$Product) {
     if (!(Get-Command duct-ops -ErrorAction Ignore)) {
         if (!(Get-Command cargo -ErrorAction Ignore)) {
-            throw "Pass the $Product's path, or install Rust from https://rustup.rs to have it found."
+            throw "Install Rust from https://rustup.rs to have the $Product found."
         }
         Write-Host 'Installing duct-ops, which finds the game. This takes a minute or two, once per PC.'
         Push-Location (Join-Path $PSScriptRoot '../../enfusion_tools')

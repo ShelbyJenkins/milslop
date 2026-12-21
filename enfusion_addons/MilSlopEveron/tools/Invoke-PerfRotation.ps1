@@ -19,7 +19,6 @@ Summarize an existing console.log without launching.
 #>
 [CmdletBinding()]
 param(
-    [string]$ServerExe,
     [string]$AddonsDir = '',
     [int]$Bots = 120,
     [string]$BotShare,
@@ -39,7 +38,6 @@ param(
 $ErrorActionPreference = 'Stop'
 
 . (Join-Path $PSScriptRoot '../../tools/Enfusion-Projects.ps1')
-if (!$ServerExe) { $ServerExe = (Get-ReforgerInstallation server).path }
 $repoRoot = Get-EnfusionWorkspaceRoot
 if (-not $AddonsDir -and -not $SummarizeLog) {
     $AddonsDir = (@((Get-ReforgerInstallation game).addons_dir) +
@@ -49,7 +47,7 @@ if (-not $AddonsDir -and -not $SummarizeLog) {
 if (!$CommandOnly -and !$SummarizeLog) {
     & (Join-Path $repoRoot 'milslop/enfusion_addons/MilSlopCore/tools/Prepare-ArenaSnapshotCache.ps1') -WorldPath (Join-Path $repoRoot 'milslop/enfusion_addons/MilSlopEveron/addon/Worlds/MS_Everon.ent') -IfMissing
 }
-$arguments = @('--server-exe', $ServerExe, '--bots', $Bots, '--rotations', $Rotations, '--max-fps', $MaxFps, '--timeout-minutes', $TimeoutMinutes)
+$arguments = @('--server-exe', (Get-ReforgerInstallation server).path, '--bots', $Bots, '--rotations', $Rotations, '--max-fps', $MaxFps, '--timeout-minutes', $TimeoutMinutes)
 if ($AddonsDir) { $arguments += @('--addons-dir', $AddonsDir) }
 if ($BotShare) { $arguments += @('--bot-share', $BotShare) }
 if ($PSBoundParameters.ContainsKey('WarmupSeconds')) { $arguments += @('--warmup-seconds', $WarmupSeconds) }

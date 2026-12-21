@@ -85,8 +85,8 @@ Useful experiments:
   speed or complete turns.
 - `-ReleaseAfter` observes drivetrain rundown and is excluded from tune selection.
 - `-MaxConcurrentServers` limits simultaneous simulations; startup spacing and
-  the `-MinFreeGB` memory gate still apply. `-TimeoutSeconds`, `-Port` and
-  `-ServerDirectory` control execution.
+  the `-MinFreeGB` memory gate still apply. `-TimeoutSeconds` and `-Port`
+  control execution.
 
 For the authored head-seas protocol:
 

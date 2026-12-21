@@ -3,12 +3,9 @@ param(
     [string]$Suite,
     [string]$SettingsPath,
     [ValidateRange(0,14400)][int]$TimeoutSeconds = 0,
-    [string]$ServerDirectory,
-    [string]$GameDirectory,
     [ValidateRange(0,65535)][int]$Port = 0,
     [ValidateRange(30,1000)][int]$MaxFps = 60,
     [string]$SessionDirectory,
-    [string]$WorkbenchPath,
     [string]$BaselineFile,
     [switch]$ShowClient = $true,
     [switch]$WhatIf
@@ -25,12 +22,11 @@ if ($Suite -eq 'SeaState') {
     $capture = @{ SettingsPath = $SettingsPath; WhatIf = $WhatIf }
     if ($TimeoutSeconds) { $capture.TimeoutSeconds = $TimeoutSeconds }
     if ($SessionDirectory) { $capture.SessionDirectory = $SessionDirectory }
-    if ($WorkbenchPath) { $capture.WorkbenchPath = $WorkbenchPath }
     & (Join-Path $PSScriptRoot 'Run-NS-SeaStateTrial.ps1') @capture
     exit $LASTEXITCODE
 }
 if ($Suite -in @('CurrentPerformance','CurrentPopulationPerformance','CurrentSpherePerformance')) {
-    $benchmark = @{ SettingsPath=$SettingsPath; Suite=$Suite; ServerDirectory=$ServerDirectory; GameDirectory=$GameDirectory; Port=$Port; ShowClient=$ShowClient; WhatIf=$WhatIf }
+    $benchmark = @{ SettingsPath=$SettingsPath; Suite=$Suite; Port=$Port; ShowClient=$ShowClient; WhatIf=$WhatIf }
     if ($TimeoutSeconds) { $benchmark.TimeoutSeconds=$TimeoutSeconds }
     if ($PSBoundParameters.ContainsKey('MaxFps')) { $benchmark.MaxFps=$MaxFps }
     if ($BaselineFile) { $benchmark.BaselineFile=$BaselineFile }
@@ -58,8 +54,8 @@ $repository = [IO.Path]::GetFullPath((Join-Path $nsAddon '../../..'))
 $modsRoot = Split-Path $nsAddon
 $project = Join-Path $nsTestContent 'NobodysSeaTestContent.gproj'
 $world = '$NobodysSea:' + $worldPath
-if (!$ServerDirectory) { $ServerDirectory = (Get-ReforgerInstallation server).install_dir }
-if (!$GameDirectory) { $GameDirectory = (Get-ReforgerInstallation game).install_dir }
+$ServerDirectory = (Get-ReforgerInstallation server).install_dir
+$GameDirectory = (Get-ReforgerInstallation game).install_dir
 $serverExe = Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe'
 $clientExe = Join-Path $GameDirectory 'ArmaReforgerSteamDiag.exe'
 $required = @($project, (Join-Path $nsAddon $worldPath), $serverExe, (Join-Path $nsAddon 'resourceDatabase.rdb'), (Join-Path $nsTestContent 'resourceDatabase.rdb'))

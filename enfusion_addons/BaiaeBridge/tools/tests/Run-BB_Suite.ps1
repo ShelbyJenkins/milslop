@@ -3,7 +3,6 @@ param(
     [ValidateSet('BB', 'Sea', 'BenchmarkOn', 'BenchmarkOff')][string]$Suite = 'BB',
     [string]$SessionDirectory,
     [int]$TimeoutSeconds,
-    [string]$ServerDirectory,
     [string]$LauncherPath,
     [string]$ClientExecutable,
     [int]$ClientMaxFps,

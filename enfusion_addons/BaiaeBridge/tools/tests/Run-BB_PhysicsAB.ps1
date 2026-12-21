@@ -1,7 +1,6 @@
 [CmdletBinding()]
 param(
     [string]$LauncherPath,
-    [string]$ServerDirectory,
     [string]$WorkshopDirectory = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games/ArmaReforger/addons'),
     [string]$SessionDirectory
 )
@@ -15,7 +14,6 @@ if (Test-Path -LiteralPath $SessionDirectory) { throw "Use a new session directo
 [void](New-Item -ItemType Directory -Path $SessionDirectory)
 $runner = Join-Path $PSScriptRoot 'Run-BB_Suite.ps1'
 $paths = @('-WorkshopDirectory', $WorkshopDirectory)
-if ($PSBoundParameters.ContainsKey('ServerDirectory')) { $paths += @('-ServerDirectory', $ServerDirectory) }
 if ($PSBoundParameters.ContainsKey('LauncherPath')) { $paths += @('-LauncherPath', $LauncherPath) }
 $logs = @{}
 foreach ($mode in @('On', 'Off')) {

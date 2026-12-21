@@ -46,10 +46,7 @@ if ([string]::IsNullOrWhiteSpace($WorkbenchPath)) {
     }
 }
 
-if ([string]::IsNullOrWhiteSpace($WorkbenchPath) -or
-    -not (Test-Path -LiteralPath $WorkbenchPath -PathType Leaf)) {
-    throw 'Arma Reforger Workbench was not found. Pass its executable path with -WorkbenchPath.'
-}
+if (-not (Test-Path -LiteralPath $WorkbenchPath -PathType Leaf)) { throw "Workbench was not found: $WorkbenchPath" }
 $WorkbenchPath = [IO.Path]::GetFullPath($WorkbenchPath)
 
 $toolsRoot = Split-Path -Parent (Split-Path -Parent $WorkbenchPath)

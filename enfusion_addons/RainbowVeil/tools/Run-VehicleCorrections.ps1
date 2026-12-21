@@ -10,13 +10,11 @@ The run passes when the client reports every case passed and neither peer logged
 #>
 [CmdletBinding()]
 param(
-    [string]$ServerHost,
-    [string]$GameDirectory,
-    [string]$ServerDirectory
+    [string]$ServerHost
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../tools/Enfusion-Projects.ps1')
-if (!$GameDirectory) { $GameDirectory = (Get-ReforgerInstallation game).install_dir }
+$GameDirectory = (Get-ReforgerInstallation game).install_dir
 
 # The engine keeps console.log open for writing.
 function Read-Log([string]$Path) {
@@ -97,7 +95,7 @@ try {
     } else {
         $address = '127.0.0.1'
         $port = Get-FreeUdpPort 2101
-        if (!$ServerDirectory) { $ServerDirectory = (Get-ReforgerInstallation server).install_dir }
+        $ServerDirectory = (Get-ReforgerInstallation server).install_dir
         $serverExe = [IO.Path]::GetFullPath((Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe'))
         $localArgs = @('-gproj', (Quote-Argument $project), '-addonsDir', (Quote-Argument "$ServerDirectory/addons,$($roots -join ','),$workshop"),
             '-addr', "${address}:$port", '-profile', (Quote-Argument (Join-Path $session 'server')),

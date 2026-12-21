@@ -18,8 +18,8 @@ the crash sound alone, at the volume its collision momentum gives.
 
 Tune layer frequency constants and crossfades against the actual engine range. Keep road
 wheel, suspension and gearbox cues silent. The sound points and ACP assets own placement
-and gain; Catalina provenance
-owns recording sources.
+and gain; `ArmaAssets/Catalina79/PROVENANCE.md` in the private repository owns recording
+sources.
 
 ## The HMAS Adelaide's horn
 

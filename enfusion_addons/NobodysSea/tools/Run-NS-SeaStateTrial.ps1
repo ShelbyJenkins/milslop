@@ -4,7 +4,6 @@ param(
     [ValidateRange(30,1800)][int]$StartupTimeoutSeconds = 120,
     [ValidateRange(0,14400)][int]$TimeoutSeconds = 0,
     [string]$SessionDirectory,
-    [string]$WorkbenchPath,
     [switch]$WhatIf
 )
 
@@ -106,7 +105,6 @@ Write-NSProfileSettings $workbenchProfile $testSettings.Text
 $engineArgs = @('-addons', 'CA781211D766934D,B2FC35E0102E446D', '-wbModule=WorldEditor', '-run', '-load', $world,
     '-profile', $workbenchProfile, '-logsDir', $logs, '-plugin=NS_PlayOnLoadPlugin', '-noPause', '-forceUpdate')
 $launcherArgs = @{ ProjectPath = $project; EngineArgs = $engineArgs; PassThru = $true; Hidden = $true }
-if ($WorkbenchPath) { $launcherArgs.WorkbenchPath = $WorkbenchPath }
 
 Write-Output "Nobody's Sea trial: $session"
 Write-Output "States $From-$To; $holdSeconds simulated seconds per state. Startup limit: $StartupTimeoutSeconds s."

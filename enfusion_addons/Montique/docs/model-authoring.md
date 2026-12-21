@@ -492,4 +492,4 @@ ArmAToolbox 4.2.3.
 
 ## Workshop
 
-See the publishing checklist.
+The publishing checklist is in `ADDON_INDEX.md` in the private repository.

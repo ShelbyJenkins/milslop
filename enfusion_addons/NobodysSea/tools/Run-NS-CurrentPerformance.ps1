@@ -2,8 +2,6 @@
 param(
     [string]$SettingsPath,
     [ValidateSet("CurrentPerformance","CurrentPopulationPerformance","CurrentSpherePerformance")][string]$Suite = "CurrentPerformance",
-    [string]$ServerDirectory,
-    [string]$GameDirectory,
     [ValidateRange(0,65535)][int]$Port = 0,
     [ValidateRange(60,600)][int]$TimeoutSeconds = 360,
     [ValidateRange(60,1000)][int]$MaxFps = 240,
@@ -93,8 +91,8 @@ $nativeProxyHarnessFile = Join-Path $nsTestContent 'Scripts/Game/Testing/NS_Curr
 $nativeProxyAnalyzerFile = Join-Path $PSScriptRoot 'Measure-NS-CurrentNativeProxy.ps1'
 $populationHarnessFile = Join-Path $nsTestContent 'Scripts/Game/Testing/NS_CurrentPopulationPerformance.c'
 $populationAnalyzerFile = Join-Path $PSScriptRoot 'Measure-NS-CurrentPopulation.ps1'
-if (!$ServerDirectory) { $ServerDirectory = (Get-ReforgerInstallation server).install_dir }
-if (!$GameDirectory) { $GameDirectory = (Get-ReforgerInstallation game).install_dir }
+$ServerDirectory = (Get-ReforgerInstallation server).install_dir
+$GameDirectory = (Get-ReforgerInstallation game).install_dir
 $serverExe = Join-Path $ServerDirectory 'ArmaReforgerServerDiag.exe'
 $clientExe = Join-Path $GameDirectory 'ArmaReforgerSteamDiag.exe'
 foreach ($required in @($project, $worldFile, $worldLayerFile, $floaterFile, $harnessFile, $cadenceHarnessFile, $rangeHarnessFile, $rangeAnalyzerFile, $clientScriptHarnessFile, $clientScriptAnalyzerFile, $nativeProxyHarnessFile, $nativeProxyAnalyzerFile, $populationHarnessFile, $populationAnalyzerFile, $serverExe, (Join-Path $addon 'resourceDatabase.rdb'))) {

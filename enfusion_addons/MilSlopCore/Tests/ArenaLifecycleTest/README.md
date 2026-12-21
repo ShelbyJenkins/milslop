@@ -29,10 +29,9 @@ client. Workbench play mode is not part of this configuration. Use `-Clients 1`
 for a single-client inspection; that omits the join-in-progress check.
 
 The runner requires the installed game and dedicated-server diagnostic
-executables. Override their installation folders with `-GameDirectory` and
-`-ServerDirectory` when needed. Run it in the normal desktop session so that
-the clients can reach Steam. UDP port 2001 must be free; the runner refuses to
-take it from an existing server. The local session disables backend access.
+executables. Run it in the normal desktop session so that the clients can
+reach Steam. UDP port 2001 must be free; the runner refuses to take it from an
+existing server. The local session disables backend access.
 
 Logs go into a new temporary directory printed at launch, or a new directory
 supplied through `-SessionDirectory`. The runner stops only its own processes

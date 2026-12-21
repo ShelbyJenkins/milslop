@@ -54,13 +54,6 @@ RV_StraightWallPhysicsExperiment.
 Uses the short warm-up and sample windows in
 RV_StraightWallTerrainValidation.
 
-.PARAMETER ClientExecutable
-Diagnostic game client. Its sibling addons directory supplies the retail data.
-
-.PARAMETER ServerExecutable
-Diagnostic dedicated server. Its sibling addons directory supplies the retail
-data.
-
 .PARAMETER WorkshopAddonsDir
 Workshop download directory. RainbowVeil depends on the TornadoAndEarthquake
 workshop mod.
@@ -71,8 +64,6 @@ param(
     [ValidateSet('driver', 'passenger')][string]$Seat,
     [switch]$WreckLifecycle,
     [switch]$Quick,
-    [string]$ClientExecutable,
-    [string]$ServerExecutable,
     [string]$WorkshopAddonsDir = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\ArmaReforger\addons')
 )
 
@@ -162,17 +153,13 @@ if (-not (Test-Path -LiteralPath $WorkshopAddonsDir -PathType Container)) {
 $WorkshopAddonsDir = (Resolve-Path -LiteralPath $WorkshopAddonsDir).Path
 $clientAddonRoots = @()
 if (@($selectedRuns | Where-Object { -not $_.OnServer -or $_.ConnectedClient }).Count -gt 0) {
-    if (!$ClientExecutable) { $ClientExecutable = (Get-ReforgerInstallation game).path }
-    $ClientExecutable = (Resolve-Path -LiteralPath $ClientExecutable).Path
-    $clientRetailAddons = (Resolve-Path -LiteralPath (Join-Path (Split-Path -Parent $ClientExecutable) 'addons')).Path
-    $clientAddonRoots = $localAddons + @($clientRetailAddons, $WorkshopAddonsDir)
+    $ClientExecutable = (Get-ReforgerInstallation game).path
+    $clientAddonRoots = $localAddons + @((Join-Path (Split-Path -Parent $ClientExecutable) 'addons'), $WorkshopAddonsDir)
 }
 $serverAddonRoots = @()
 if (@($selectedRuns | Where-Object { $_.OnServer }).Count -gt 0) {
-    if (!$ServerExecutable) { $ServerExecutable = (Get-ReforgerInstallation server).path }
-    $ServerExecutable = (Resolve-Path -LiteralPath $ServerExecutable).Path
-    $serverRetailAddons = (Resolve-Path -LiteralPath (Join-Path (Split-Path -Parent $ServerExecutable) 'addons')).Path
-    $serverAddonRoots = $localAddons + @($serverRetailAddons, $WorkshopAddonsDir)
+    $ServerExecutable = (Get-ReforgerInstallation server).path
+    $serverAddonRoots = $localAddons + @((Join-Path (Split-Path -Parent $ServerExecutable) 'addons'), $WorkshopAddonsDir)
 }
 
 $sessionDirectory = Join-Path ([IO.Path]::GetTempPath()) ('rv-validation-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))

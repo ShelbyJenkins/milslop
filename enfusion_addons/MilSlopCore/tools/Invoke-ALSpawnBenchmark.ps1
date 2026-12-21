@@ -13,9 +13,6 @@ the fallback is provided only by MilSlopTestContent.
 #>
 [CmdletBinding()]
 param(
-    [string]$ServerExe,
-    [string]$ClientExe,
-    [string]$GameAddonsDir,
     [string]$WorkshopAddonsDir = '',
     [ValidateRange(60, 3600)][int]$DurationSeconds = 600,
     [ValidateRange(0, 300)][int]$WarmupSeconds = 45,
@@ -108,9 +105,9 @@ function Set-InstanceProperties([string]$Layer, [string]$ClassName, [hashtable]$
 }
 
 . (Join-Path $PSScriptRoot '../../tools/Enfusion-Projects.ps1')
-if (!$ServerExe) { $ServerExe = (Get-ReforgerInstallation server).path }
-if (!$ClientExe) { $ClientExe = (Get-ReforgerInstallation game).path }
-if (!$GameAddonsDir) { $GameAddonsDir = (Get-ReforgerInstallation game).addons_dir }
+$ServerExe = (Get-ReforgerInstallation server).path
+$ClientExe = (Get-ReforgerInstallation game).path
+$GameAddonsDir = (Get-ReforgerInstallation game).addons_dir
 $repoRoot = Get-EnfusionWorkspaceRoot
 $addonsRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 if (-not $WorkshopAddonsDir) {
@@ -119,9 +116,6 @@ if (-not $WorkshopAddonsDir) {
         (Join-Path $env:USERPROFILE 'OneDrive\Documents\My Games\ArmaReforger\addons')
     )
     $WorkshopAddonsDir = $candidates | Where-Object { Test-Path -LiteralPath $_ -PathType Container } | Select-Object -First 1
-}
-foreach ($file in @($ServerExe, $ClientExe)) {
-    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing executable: $file" }
 }
 $addonRoots = @($GameAddonsDir) + @(Get-RepositoryAddonSearchRoots $repoRoot) + @($WorkshopAddonsDir)
 foreach ($directory in $addonRoots) {
