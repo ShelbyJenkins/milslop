@@ -756,7 +756,7 @@ class MS_VoroSpawnAdapterComponent : SCR_BaseGameModeComponent
 	// A transition creates every replacement at its final VoroDeploy transform
 	// before any player is handed a body. Existing committed players only count as
 	// ready for a late join into an already completed transition.
-	protected void TryReleaseTransitionPossessionWave()
+	void TryReleaseTransitionPossessionWave()
 	{
 		if (!IsHumanReady() || !GetGame())
 			return;
@@ -772,6 +772,8 @@ class MS_VoroSpawnAdapterComponent : SCR_BaseGameModeComponent
 			if (playerId <= 0 || !playerManager.GetPlayerController(playerId))
 				continue;
 			if (!m_SaltLine || !m_SaltLine.IsPlayerTeamDisplayMetadataReady(playerId))
+				continue;
+			if (m_SpawnLogic.IsSpawnBlocked(playerId))
 				continue;
 			MS_HumanSpawnTransaction spawn = FindHumanSpawn(playerId);
 			IEntity controlledEntity = playerManager.GetPlayerControlledEntity(playerId);
@@ -1004,6 +1006,8 @@ class MS_VoroSpawnAdapterComponent : SCR_BaseGameModeComponent
 			{
 				continue;
 			}
+			if (m_SpawnLogic.IsSpawnBlocked(playerId))
+				continue;
 			// A terminally failed player has been excluded from the transition
 			// wave (see BeginTransitionFailureRetry) and must not hold the round
 			// phases; they recover at the next round's placement reset.

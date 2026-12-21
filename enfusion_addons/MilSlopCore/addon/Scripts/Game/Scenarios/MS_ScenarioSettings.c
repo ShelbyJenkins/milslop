@@ -116,6 +116,11 @@ class MS_ScenarioSettings
 				case "matchesBetweenReloads":
 					if (!json.ReadValue(key, scenario.m_Policy.m_iMatchesBetweenReloads)) return false;
 					break;
+				case "seaStates":
+					bool seaStates;
+					if (!json.ReadValue(key, seaStates)
+						|| !scenario.m_Root.CompileSea(seaStates, scenario.m_Policy.m_DefaultEnvironment.m_Sea, reason)) return false;
+					break;
 				case "matchups":
 					if (!ReadMatchups(json, scenario, reason)) return false;
 					break;
@@ -204,8 +209,10 @@ class MS_ScenarioSettings
 
 	static void Log(MS_ScenarioCompiledAuthoring scenario)
 	{
-		PrintFormat("MS_CONFIG maxPlayers=%1 warmupSeconds=%2 matchesBetweenReloads=%3 worldMaxPlayers=%4",
-			scenario.m_iMaximumPlayers, scenario.m_Policy.m_iWarmupSeconds, scenario.m_Policy.m_iMatchesBetweenReloads, scenario.m_Root.GetMaximumPlayers());
+		MS_MatchSeaSpec sea = scenario.m_Policy.m_DefaultEnvironment.m_Sea;
+		PrintFormat("MS_CONFIG maxPlayers=%1 warmupSeconds=%2 matchesBetweenReloads=%3 worldMaxPlayers=%4 seaStates=%5",
+			scenario.m_iMaximumPlayers, scenario.m_Policy.m_iWarmupSeconds, scenario.m_Policy.m_iMatchesBetweenReloads, scenario.m_Root.GetMaximumPlayers(),
+			sea && sea.m_eBehavior != MS_EMatchSeaBehavior.SEA_STATES_OFF);
 		foreach (string id, MS_MatchupSettings settings : scenario.m_mSettings)
 			PrintFormat("MS_CONFIG matchup=%1 enabled=%2 minimumPlayers=%3 weight=%4 botShare=%5",
 				id, settings.m_bEnabled, settings.m_iMinimumPlayers, settings.m_fWeight, settings.m_iBotSharePercent);

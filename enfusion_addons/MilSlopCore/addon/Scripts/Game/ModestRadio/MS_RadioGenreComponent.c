@@ -14,9 +14,15 @@ class MS_RadioAudioSource : SCR_AudioSource
 
 modded class MOD_RadioGenreComponent
 {
+	// Modest AI Radio 1.0.35 declares lengths for these tracks that crash the game
+	// when one plays to its end.
+	static const ref array<string> MS_CRASHING_TRACKS = {"Echoes", "New Beginnings", "demo", "Pleasejuststay", "CallerConfesions5", "Competition",
+		"Jokeoftheday1", "Jokeoftheday2", "Jokeoftheday6", "Jokeoftheday11", "Jokeoftheday16", "Jokeoftheday18", "Jokeoftheday32", "Jokeoftheday33"};
+
 	protected WorldTimestamp m_MS_TrackStart;
 	protected int m_MS_TrackOffsetMs;
 	protected WorldTimestamp m_MS_BroadcastEnd;
+	protected bool m_MS_StepBack;
 
 	// The base component never registers for EOnInit, so its starting station and
 	// volume never applied.
@@ -101,6 +107,16 @@ modded class MOD_RadioGenreComponent
 		if (genre.m_aSoundEvents[track].IsEmpty())
 			return false;
 
+		// Steps over the crashing tracks in the direction the listener moved.
+		int count = GetGenreTrackCount(index);
+		int step = 1;
+		if (m_MS_StepBack)
+			step = count - 1;
+		for (int i = 0; i < count && MS_CRASHING_TRACKS.Contains(GetGenreTrackName(index, m_iCurrentBankIndex)); i++)
+			m_iCurrentBankIndex = (m_iCurrentBankIndex + step) % count;
+		if (MS_CRASHING_TRACKS.Contains(GetGenreTrackName(index, m_iCurrentBankIndex)))
+			return false;
+
 		WorldTimestamp start = ChimeraWorld.CastFrom(GetOwner().GetWorld()).GetServerTimestamp();
 		int offset = Math.Max(0, resumeOffsetMs);
 		MS_RpcDoPlayGenre(index, m_iCurrentBankIndex, track, start, offset, m_fVolumePercent);
@@ -110,6 +126,14 @@ modded class MOD_RadioGenreComponent
 		m_iLastStartOffsetMs = offset;
 		ScheduleTrackAdvanceFromCurrent();
 		return true;
+	}
+
+	override bool PreviousTrack()
+	{
+		m_MS_StepBack = true;
+		bool played = super.PreviousTrack();
+		m_MS_StepBack = false;
+		return played;
 	}
 
 	override bool SetVolumePercent(float newVolume, bool restartPlayback = true)

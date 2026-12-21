@@ -46,17 +46,8 @@ modded class MOD_RadioBroadcastSystem
 		{
 			radio.FillBroadcastMusicList(m_aMusicGenre, m_aMusicTrack, m_aMusicDur);
 			radio.FillBroadcastDjList(m_aDjGenre, m_aDjTrack, m_aDjDur);
-			// Drops the Joke of the day clips and the station jingle, named in Modest AI Radio's DJ.conf.
-			for (int i = m_aDjDur.Count() - 1; i >= 0; i--)
-			{
-				string trackName = radio.GetGenreTrackName(m_aDjGenre[i], m_aDjTrack[i]);
-				if (trackName.StartsWith("Jokeoftheday") || trackName == "ModestAIRadio")
-				{
-					m_aDjGenre.Remove(i);
-					m_aDjTrack.Remove(i);
-					m_aDjDur.Remove(i);
-				}
-			}
+			MS_DropTracks(radio, m_aMusicGenre, m_aMusicTrack, m_aMusicDur);
+			MS_DropTracks(radio, m_aDjGenre, m_aDjTrack, m_aDjDur);
 			m_iCurKind = 1;
 			MS_PickSegment(true);
 		}
@@ -65,6 +56,22 @@ modded class MOD_RadioBroadcastSystem
 		{
 			m_mListeners.Set(owner.GetID(), radio);
 			radio.MS_PushBroadcastSegment(m_iCurKind, m_iCurA, m_iCurB, m_MS_SegmentEnd, m_iSegLengthMs);
+		}
+	}
+
+	// Drops the crashing tracks, and the Joke of the day clips and station jingle
+	// named in Modest AI Radio's DJ.conf.
+	protected void MS_DropTracks(MOD_RadioGenreComponent radio, array<int> genres, array<int> tracks, array<int> durations)
+	{
+		for (int i = durations.Count() - 1; i >= 0; i--)
+		{
+			string trackName = radio.GetGenreTrackName(genres[i], tracks[i]);
+			if (trackName.StartsWith("Jokeoftheday") || trackName == "ModestAIRadio" || MOD_RadioGenreComponent.MS_CRASHING_TRACKS.Contains(trackName))
+			{
+				genres.Remove(i);
+				tracks.Remove(i);
+				durations.Remove(i);
+			}
 		}
 	}
 

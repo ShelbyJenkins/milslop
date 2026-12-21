@@ -34,7 +34,8 @@ Uncheck **Enabled** to disable all shooting seats on a vehicle.
 - On a compartment, set `STS_Seat` under **Shootin' Seats**. It overrides
   the profile for that compartment only.
 - Without a compartment, set the seat on an `STS_TakeSeatAction` in the
-  vehicle's Actions Manager. Players standing on a deck cannot use it.
+  vehicle's Actions Manager. Players standing on a ship deck or dock cannot
+  use it.
 
 ## Vehicles and seat settings
 

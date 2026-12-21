@@ -26,7 +26,9 @@ Edit [public/hosts.json](public/hosts.json) in display order. Use the exact in-g
 ]
 ```
 
-`lobbyId` is the public lobby UUID for **Join via Steam**. Recheck it after re-registration. Omit it for **Open game** and manual Direct Join. For a locked server add `"password": true`. Never put a password in this public file.
+`lobbyId` is the public lobby UUID for **Join server**. Recheck it after re-registration. Omit it to show manual Direct Join steps instead. For a locked server add `"password": true`. Never put a password in this public file.
+
+Each server has its own address, which opens its join steps: `/#` and its name in lowercase with a dash for each run of other characters, so `/#example` here. Renaming a server changes its address. Two names that give the same address, or `servers`, stop the list from loading.
 
 The page reads the list once on load. It does not check game availability.
 

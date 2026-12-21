@@ -49,7 +49,7 @@ pub fn Home(section: String) -> Element {
         }
         h1 { class: "sr-only", "Mil Slop" }
         Carousel {}
-        ServerBrowser {}
+        ServerBrowser { open: section }
         nav {
             aria_label: "Explore",
             class: "mx-auto grid max-w-[1248px] gap-3 px-6 pb-[clamp(80px,9vw,128px)] sm:grid-cols-2",

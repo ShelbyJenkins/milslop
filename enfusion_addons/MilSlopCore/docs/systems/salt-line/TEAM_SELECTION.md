@@ -134,7 +134,9 @@ the authoritative server and retries during a bounded asynchronous window.
 It normalizes valid UUIDs to lowercase and classifies them as:
 
 - `UNRESOLVED` before a usable value exists;
-- `LOCAL_SESSION` for the Workbench `00bbbddd-*` placeholder family; or
+- `LOCAL_SESSION` for the `00bbbddd-*` placeholder family. Workbench and listen
+  servers supply one. When a dedicated server's window ends without an identity,
+  SaltLine issues one that lasts for that connection; or
 - `BACKEND_GAME_IDENTITY` for any other usable Game Identity UUID.
 
 The same non-empty identity cannot be bound to two live connectors.

@@ -53,6 +53,9 @@ class MS_SpawnLogic : SCR_AutoSpawnLogic
 		m_WarmupEntities = warmupEntities;
 	}
 
+	protected static const int MS_SPAWN_RETRY_MS = 100;
+	protected static const int MS_SPAWN_SLOW_RETRY_MS = 1000;
+	protected static const int MS_SPAWN_SLOW_RETRY_ATTEMPTS = 100;
 	protected static const int MS_DISPLAY_METADATA_RETRY_MS = 250;
 	protected static const int MS_DISPLAY_METADATA_SLOW_RETRY_MS = 1000;
 	protected static const int MS_DISPLAY_METADATA_SLOW_RETRY_ATTEMPTS = 80;
@@ -942,17 +945,13 @@ class MS_SpawnLogic : SCR_AutoSpawnLogic
 				&& factionIntegration.IsConfigurationReady();
 			if (!saltLineReady)
 			{
-				QueueSpawnRetry(playerId);
+				QueueSpawnRetry(playerId, "integration_services_not_ready");
 				return;
 			}
 
 			if (!m_RosterPreparation.AssignPlayerWithSaltLine(playerId))
 			{
-				PrintFormat(
-					"MS_ASSIGNMENT event=spawn_blocked playerId=%1 reason=team_assignment_failed",
-					playerId,
-					level: LogLevel.ERROR
-				);
+				QueueSpawnRetry(playerId, "team_assignment_failed");
 				return;
 			}
 		}
@@ -970,7 +969,7 @@ class MS_SpawnLogic : SCR_AutoSpawnLogic
 		);
 		if (!adapter || !adapter.IsHumanReady() || !deploymentState)
 		{
-			QueueSpawnRetry(playerId);
+			QueueSpawnRetry(playerId, "deployment_services_not_ready");
 			return;
 		}
 		if (adapter.IsHumanPlacementPending(playerId)
@@ -1028,7 +1027,7 @@ class MS_SpawnLogic : SCR_AutoSpawnLogic
 		}
 		if (!submitted)
 		{
-			QueueSpawnRetry(playerId);
+			QueueSpawnRetry(playerId, "submission_refused");
 			return;
 		}
 		m_mAdmissionRetries.Remove(playerId);
@@ -1574,28 +1573,43 @@ class MS_SpawnLogic : SCR_AutoSpawnLogic
 		retry.m_iMetadataTicket++;
 	}
 
-	protected void QueueSpawnRetry(int playerId)
+	protected void QueueSpawnRetry(int playerId, string reason)
 	{
 		MS_PlayerSpawnRetry retry = GetAdmissionRetry(playerId);
-		if (!retry || retry.m_bSpawnScheduled || retry.m_iSpawnAttempts >= 100)
+		if (!retry || retry.m_bSpawnScheduled)
 			return;
 		retry.m_iSpawnAttempts++;
-		if (retry.m_iSpawnAttempts >= 100)
-		{
-			PrintFormat(
-				"MS_ASSIGNMENT event=spawn_blocked playerId=%1 reason=integration_services_not_ready attempts=%2",
-				playerId,
-				retry.m_iSpawnAttempts,
-				level: LogLevel.ERROR
-			);
-			return;
-		}
-
+		int retryDelay = MS_SPAWN_RETRY_MS;
+		if (retry.m_iSpawnAttempts >= MS_SPAWN_SLOW_RETRY_ATTEMPTS)
+			retryDelay = MS_SPAWN_SLOW_RETRY_MS;
 		retry.m_bSpawnScheduled = true;
 		retry.m_iSpawnTicket++;
 		GetGame().GetCallqueue().CallLater(
-			RetrySpawn, 100, false, retry, retry.m_iSpawnTicket
+			RetrySpawn, retryDelay, false, retry, retry.m_iSpawnTicket
 		);
+		if (retry.m_iSpawnAttempts != MS_SPAWN_SLOW_RETRY_ATTEMPTS)
+			return;
+
+		PrintFormat(
+			"MS_ASSIGNMENT event=spawn_blocked playerId=%1 reason=%2 attempts=%3",
+			playerId,
+			reason,
+			retry.m_iSpawnAttempts,
+			level: LogLevel.ERROR
+		);
+		MS_VoroSpawnAdapterComponent adapter = MS_VoroSpawnAdapterComponent.Cast(
+			GetGame().GetGameMode().FindComponent(MS_VoroSpawnAdapterComponent)
+		);
+		if (adapter)
+			adapter.TryReleaseTransitionPossessionWave();
+	}
+
+	// Still retried, but nobody else waits for this player.
+	bool IsSpawnBlocked(int playerId)
+	{
+		MS_PlayerSpawnRetry retry;
+		return m_mAdmissionRetries.Find(playerId, retry) && retry
+			&& retry.m_iSpawnAttempts >= MS_SPAWN_SLOW_RETRY_ATTEMPTS;
 	}
 
 	protected void QueueDisplayMetadataSpawnRetry(int playerId)

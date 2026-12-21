@@ -1,5 +1,5 @@
 // The direct -server/-client diagnostic path has no authenticated game UUID.
-// Keep the fallback in TestContent and behind a separate explicit switch.
+// This switch skips the wait for SaltLine's own local identity.
 // This permits spawn/possession timing, not identity or reconnect validation.
 modded class SL_TeamSelectionComponent
 {

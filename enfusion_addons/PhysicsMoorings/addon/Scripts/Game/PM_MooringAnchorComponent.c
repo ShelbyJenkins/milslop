@@ -72,6 +72,26 @@ class PM_MooringAnchorComponent : PM_BoatMooringComponent
 
 	bool IsPaired() { return m_MateId.IsValid() || m_Mate != null; }
 
+	//! A pair whose every line has snapped holds nothing, so a new tie may claim either end.
+	bool IsHeld()
+	{
+		if (!IsPaired())
+			return false;
+		PM_MooringAnchorComponent controller = GetController();
+		if (!controller || !controller.IsDeployed())
+			return true;
+		int line;
+		for (IEntity child = controller.GetOwner().GetChildren(); child; child = child.GetSibling())
+		{
+			if (!child.FindComponent(PM_CableFittingComponent))
+				continue;
+			if (!controller.IsLineSnapped(line))
+				return true;
+			line++;
+		}
+		return false;
+	}
+
 	void SetHeldByManualLine(bool held)
 	{
 		if (Replication.IsClient() || held == m_bHeldByManualLine)
@@ -106,7 +126,7 @@ class PM_MooringAnchorComponent : PM_BoatMooringComponent
 			return false;
 		if (!editor)
 		{
-			if (IsPaired() || other.IsPaired() || m_bHeldByManualLine || other.m_bHeldByManualLine || HasBrokenLine() || other.HasBrokenLine() || IsBodyDestroyed(body) || IsBodyDestroyed(otherBody))
+			if (IsHeld() || other.IsHeld() || m_bHeldByManualLine || other.m_bHeldByManualLine || HasBrokenLine() || other.HasBrokenLine() || IsBodyDestroyed(body) || IsBodyDestroyed(otherBody))
 				return false;
 			if ((body && !IsReady()) || (otherBody && !other.IsReady()))
 				return false;
@@ -281,6 +301,8 @@ class PM_MooringAnchorComponent : PM_BoatMooringComponent
 	{
 		if (!CanPairWith(mate) || !Replication.FindItemId(this).IsValid() || !Replication.FindItemId(mate).IsValid())
 			return false;
+		Untie();
+		mate.Untie();
 		SetMate(mate);
 		mate.SetMate(this);
 		if (!DeployMooring())

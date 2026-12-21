@@ -53,7 +53,8 @@ calls the mode contract; AL never advances Core directly.
 Core runs shared warm-up, configures and locks the selected teams, retires its
 bodies, restores arena availability, and waits for authority/client disposal.
 Only then does it prepare AL. AL validates its resources and initializes scores;
-it never runs the warm-up countdown or its presentation.
+it never runs the warm-up countdown or its presentation. An ended countdown waits
+at most five seconds for players without a body; they spawn at round start.
 
 After arena construction, AL opens its combat placement scope through Core's
 VoroDeploy adapter. Shared spawn logic constructs fresh bodies at resolved

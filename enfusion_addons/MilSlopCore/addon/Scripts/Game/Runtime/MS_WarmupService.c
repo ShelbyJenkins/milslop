@@ -13,6 +13,9 @@ class MS_WarmupService : MS_WarmupLifecycle
 	// A spawn adapter still waiting on its dependencies this long after
 	// warm-up begins fails the match with their names.
 	protected static const float ADAPTER_TIMEOUT_MS = 60000;
+	// How long an ended warm-up waits for players without a body; they spawn at
+	// round start instead.
+	protected static const float PLAYER_GRACE_SECONDS = 5;
 	protected float m_fAdapterDeadlineMs;
 	protected ref MS_MatchContext m_Context;
 	protected ref MS_CompiledMatchupAuthoring m_Entry;
@@ -132,9 +135,15 @@ class MS_WarmupService : MS_WarmupLifecycle
 		}
 		if (m_bSkipWarmup) return MS_EOperationStatus.SUCCEEDED;
 		m_Spawn.UpdateWarmupPlayers(m_Context.m_iMatchSequence);
-		if (m_State.GetSynchronizedTimeSeconds() < m_fDeadline
-			|| !m_Spawn.UpdateWarmupPlayers(m_Context.m_iMatchSequence, true))
+		float overtime = m_State.GetSynchronizedTimeSeconds() - m_fDeadline;
+		if (overtime < 0)
 			return MS_EOperationStatus.PENDING;
+		if (!m_Spawn.UpdateWarmupPlayers(m_Context.m_iMatchSequence, true))
+		{
+			if (overtime < PLAYER_GRACE_SECONDS)
+				return MS_EOperationStatus.PENDING;
+			PrintFormat("MS_WARMUP event=ended_without_all_players sequence=%1", m_Context.m_iMatchSequence, level: LogLevel.WARNING);
+		}
 		return MS_EOperationStatus.SUCCEEDED;
 	}
 

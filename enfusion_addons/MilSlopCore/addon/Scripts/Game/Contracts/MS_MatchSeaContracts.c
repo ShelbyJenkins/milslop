@@ -29,12 +29,12 @@ class MS_GlobalSeaSpec
 	[Attribute("1", UIWidgets.EditBox, "Sea state held by Authored static condition and while Sea States is off, from glassy 0 to very high 8.", "0 8 1")]
 	int m_iInitialState;
 
-	bool Compile(out MS_MatchSeaSpec resolved, out string reason)
+	bool Compile(bool seaStates, out MS_MatchSeaSpec resolved, out string reason)
 	{
 		resolved = new MS_MatchSeaSpec();
 		resolved.m_fOceanWindDirection = -1;
 		resolved.m_iInitialState = m_iInitialState;
-		if (!m_bSeaStates)
+		if (!seaStates)
 			resolved.m_eBehavior = MS_EMatchSeaBehavior.SEA_STATES_OFF;
 		else if (m_eGlobalBehavior == MS_EGlobalSeaBehavior.WEATHER_DRIVEN)
 			resolved.m_eBehavior = MS_EMatchSeaBehavior.WEATHER_DRIVEN;

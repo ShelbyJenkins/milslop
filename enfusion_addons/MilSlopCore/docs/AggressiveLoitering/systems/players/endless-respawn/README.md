@@ -24,6 +24,9 @@ warm-up roster and transition possession wave, and retries indefinitely at a
 bounded rate. Ready players and the match continue normally. Once acknowledged,
 the player joins through the same incremental assignment and VoroDeploy spawn
 path used by an ordinary late join.
+A player whose spawn requests keep being refused is treated the same way: after
+100 attempts the server logs `spawn_blocked`, stops holding the others for them
+and retries once a second.
 Admission retries are coalesced per connected controller. Each scheduled call
 also carries its own ticket, so a disconnected player or an older retry cannot
 consume a newer connection's work. A recorded warm-up intent resumes submission
