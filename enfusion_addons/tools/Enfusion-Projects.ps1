@@ -16,7 +16,7 @@ function Get-EnfusionWorkspaceRoot {
     $milSlopRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
     $parent = Split-Path -Parent $milSlopRoot
     if ((Split-Path -Leaf $milSlopRoot) -eq 'milslop' -and
-        (Test-Path -LiteralPath (Join-Path $parent 'EnfusionMods/tools/ArmaArcade-Projects.ps1') -PathType Leaf)) {
+        (Test-Path -LiteralPath (Join-Path $parent 'EnfusionMods/tools/Workspace-Projects.ps1') -PathType Leaf)) {
         return $parent
     }
     return $milSlopRoot
@@ -155,5 +155,5 @@ function Stop-OwnedProcess($Process, [string]$CommandLineMark) {
     Stop-Process -Id $Process.Id
 }
 
-$arcadeProjects = Join-Path (Get-EnfusionWorkspaceRoot) 'EnfusionMods/tools/ArmaArcade-Projects.ps1'
-if (Test-Path -LiteralPath $arcadeProjects -PathType Leaf) { . $arcadeProjects }
+$workspaceProjects = Join-Path (Get-EnfusionWorkspaceRoot) 'EnfusionMods/tools/Workspace-Projects.ps1'
+if (Test-Path -LiteralPath $workspaceProjects -PathType Leaf) { . $workspaceProjects }

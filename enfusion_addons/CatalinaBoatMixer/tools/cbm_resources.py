@@ -11,7 +11,7 @@ from pathlib import Path
 SUITE = Path(__file__).resolve().parent.parent
 _milslop = SUITE.parent.parent
 WORKSPACE = (_milslop.parent if _milslop.name == "milslop"
-             and (_milslop.parent / "EnfusionMods/tools/ArmaArcade-Projects.ps1").is_file()
+             and (_milslop.parent / "EnfusionMods/tools/Workspace-Projects.ps1").is_file()
              else _milslop)
 ADDONS = sorted({project.parent for project in WORKSPACE.rglob("*.gproj")
                  if not {"vendor", ".git", ".claude", ".codex-build", "tools", "docs", "enfusion_tools"}

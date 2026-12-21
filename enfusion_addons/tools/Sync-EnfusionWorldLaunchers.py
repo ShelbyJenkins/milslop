@@ -111,8 +111,8 @@ if __name__ == "__main__":
     try:
         status = sync(MIL_SLOP, addons / "tools/Open-EnfusionWorld.ps1", args.check)
         if args.workspace is not None:
-            arcade = args.workspace.resolve()
-            status |= sync(arcade, arcade / "EnfusionMods/tools/Open-EnfusionWorld.ps1", args.check)
+            workspace = args.workspace.resolve()
+            status |= sync(workspace, workspace / "EnfusionMods/tools/Open-EnfusionWorld.ps1", args.check)
         sys.exit(status)
     except (ValueError, OSError) as error:
         sys.exit(str(error))

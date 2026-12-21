@@ -10,7 +10,7 @@ import stat
 def workspace_root():
     """Match Get-EnfusionWorkspaceRoot: an enclosing private checkout adds its own projects."""
     milslop = Path(__file__).resolve().parents[2]
-    if milslop.name.lower() == "milslop" and (milslop.parent / "EnfusionMods/tools/ArmaArcade-Projects.ps1").is_file():
+    if milslop.name.lower() == "milslop" and (milslop.parent / "EnfusionMods/tools/Workspace-Projects.ps1").is_file():
         return milslop.parent
     return milslop
 
