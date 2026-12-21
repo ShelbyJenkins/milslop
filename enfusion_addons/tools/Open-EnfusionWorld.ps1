@@ -38,14 +38,12 @@ else {
 }
 
 if ([string]::IsNullOrWhiteSpace($WorkbenchPath)) {
+    # Checking Steam's default library first lets people who use it open worlds without Rust.
     $programFilesX86 = [Environment]::GetFolderPath('ProgramFilesX86')
-    $candidates = @(
-        (Join-Path $programFilesX86 'Steam\steamapps\common\Arma Reforger Tools\Workbench\ArmaReforgerWorkbenchSteamDiag.exe'),
-        'D:\SteamLibrary\steamapps\common\Arma Reforger Tools\Workbench\ArmaReforgerWorkbenchSteamDiag.exe'
-    )
-    $WorkbenchPath = $candidates |
-        Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
-        Select-Object -First 1
+    $WorkbenchPath = Join-Path $programFilesX86 'Steam\steamapps\common\Arma Reforger Tools\Workbench\ArmaReforgerWorkbenchSteamDiag.exe'
+    if (-not (Test-Path -LiteralPath $WorkbenchPath -PathType Leaf)) {
+        $WorkbenchPath = (Get-ReforgerInstallation workbench).path
+    }
 }
 
 if ([string]::IsNullOrWhiteSpace($WorkbenchPath) -or
