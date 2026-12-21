@@ -67,7 +67,7 @@ pub fn ServerBrowser() -> Element {
         section {
             id: SERVER_LIST_ID,
             aria_labelledby: "servers-title",
-            class: "mx-auto flex max-w-[1248px] scroll-mt-4 flex-col gap-7 px-6 pt-[clamp(64px,8vw,112px)] pb-[clamp(80px,9vw,128px)]",
+            class: "mx-auto flex max-w-[1248px] scroll-mt-4 flex-col gap-7 px-6 pt-[clamp(64px,8vw,112px)] pb-[clamp(40px,4vw,56px)]",
             h2 {
                 id: "servers-title",
                 class: "text-[length:clamp(30px,3.2vw,44px)] font-bold uppercase leading-[1.05] tracking-[.1em]",

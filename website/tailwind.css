@@ -45,6 +45,11 @@
   }
 }
 
+@keyframes carousel-dwell {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 /* Small tracked label above a heading. */
 @utility eyebrow {
   font-size: 13px;

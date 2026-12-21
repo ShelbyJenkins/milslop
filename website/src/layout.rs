@@ -156,7 +156,85 @@ fn SiteFooter() -> Element {
     }
 }
 
-/// A page's title and the text search results and link previews show for it.
+/// The round buttons on and beside pictures.
+pub const ROUND_BUTTON: &str = "inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-edge bg-ground/80 text-ink hover:bg-raised";
+
+/// A drag this many pixels sideways turns to the next picture.
+const SWIPE_PX: f64 = 40.0;
+
+/// The index `by` places on in a list of `count`, wrapping at either end.
+pub fn stepped(index: usize, by: isize, count: usize) -> usize {
+    (index as isize + by).rem_euclid(count as isize) as usize
+}
+
+/// The step a left or right arrow key asks for.
+pub fn arrow_step(event: &KeyboardEvent) -> Option<isize> {
+    match event.key() {
+        Key::ArrowLeft => Some(-1),
+        Key::ArrowRight => Some(1),
+        _ => None,
+    }
+}
+
+/// The button that steps back or on, by -1 or 1. `noun` is what it steps
+/// through, for screen readers.
+#[component]
+pub fn StepButton(by: isize, noun: &'static str, onstep: EventHandler<isize>) -> Element {
+    let (label, icon) = if by < 0 {
+        ("Previous", Icon::ArrowLeft)
+    } else {
+        ("Next", Icon::ArrowRight)
+    };
+    rsx! {
+        button {
+            r#type: "button",
+            aria_label: "{label} {noun}",
+            class: ROUND_BUTTON,
+            onclick: move |_| onstep.call(by),
+            {icon.render(18)}
+        }
+    }
+}
+
+/// Holds a picture that a sideways swipe steps on from.
+#[component]
+pub fn SwipeArea(
+    #[props(default)] class: &'static str,
+    onstep: EventHandler<isize>,
+    children: Element,
+) -> Element {
+    let mut drag_start = use_signal(|| None::<f64>);
+    rsx! {
+        div {
+            class: "touch-pan-y select-none {class}",
+            onpointerdown: move |event: PointerEvent| drag_start.set(Some(event.client_coordinates().x)),
+            onpointerup: move |event: PointerEvent| {
+                if let Some(start) = drag_start.take() {
+                    let moved = event.client_coordinates().x - start;
+                    if moved.abs() > SWIPE_PX {
+                        onstep.call(if moved < 0.0 { 1 } else { -1 });
+                    }
+                }
+            },
+            onpointercancel: move |_| drag_start.set(None),
+            {children}
+        }
+    }
+}
+
+/// The picture link previews show for every page.
+const SHARE_IMAGE: Asset = asset!(
+    "/assets/arenas/the-fast-and-the-tyrannous.jpg",
+    AssetOptions::image()
+        .with_size(ImageSize::Manual {
+            width: 1200,
+            height: 675
+        })
+        .with_jpg()
+);
+
+/// A page's title and the text and picture search results and link previews
+/// show for it.
 #[component]
 pub fn PageHead(title: &'static str, description: &'static str) -> Element {
     rsx! {
@@ -164,6 +242,8 @@ pub fn PageHead(title: &'static str, description: &'static str) -> Element {
         document::Meta { name: "description", content: description }
         document::Meta { property: "og:title", content: title }
         document::Meta { property: "og:description", content: description }
+        // Link previews only load a full address.
+        document::Meta { property: "og:image", content: "https://milslop.com{SHARE_IMAGE}" }
     }
 }
 
@@ -191,11 +271,13 @@ pub fn NotFound(segments: Vec<String>) -> Element {
 /// The stroke icons the site uses, drawn inline so they take the text color.
 #[derive(Clone, Copy, PartialEq)]
 pub enum Icon {
+    ArrowLeft,
     ArrowRight,
     Copy,
     Check,
     Lock,
     Close,
+    Play,
 }
 
 impl Icon {
@@ -203,11 +285,13 @@ impl Icon {
     /// readers. The control holding it carries the accessible name.
     pub fn render(self, size: u32) -> Element {
         let (paths, stroke_width): (&[&str], &str) = match self {
+            Icon::ArrowLeft => (&["M19 12H6M12 6l-6 6 6 6"], "2.5"),
             Icon::ArrowRight => (&["M5 12h13M12 6l6 6-6 6"], "2.5"),
             Icon::Copy => (&["M9 9h11v11H9z", "M5 15V5a1 1 0 0 1 1-1h10"], "2"),
             Icon::Check => (&["M5 12l5 5 9-10"], "2.5"),
             Icon::Lock => (&["M5 11h14v9H5z", "M8 11V8a4 4 0 0 1 8 0v3"], "2.5"),
             Icon::Close => (&["M6 6l12 12M18 6L6 18"], "2.5"),
+            Icon::Play => (&["M9 6l9 6-9 6z"], "2.5"),
         };
 
         rsx! {
