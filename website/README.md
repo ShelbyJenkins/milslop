@@ -44,7 +44,7 @@ The page reads the list once on load. It does not check game availability.
 ./tools/Publish-Website.ps1
 ```
 
-Run from the revision that passed the Website check. The script rebuilds the site and replaces `gh-pages` with one commit.
+The script rebuilds the site and replaces `gh-pages` with one commit.
 
 `dx` copies everything in `public/` to the site root. `public/CNAME` holds the custom domain, and the site is built for the root of that domain. Pages drops the domain from its settings when a publish leaves the file out, so the script refuses to run without it.
 
