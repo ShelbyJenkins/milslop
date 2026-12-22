@@ -105,11 +105,11 @@ impl OpeningText {
 }
 
 /// A shared join or post-match image in the world picker.
-struct WorldImage {
+pub struct WorldImage {
     name: &'static str,
-    screen: Asset,
+    pub screen: Asset,
     thumbnail: Asset,
-    alt: &'static str,
+    pub alt: &'static str,
 }
 
 pub static ARENAS: [Arena; 13] = [
@@ -307,26 +307,35 @@ pub static ARENAS: [Arena; 13] = [
     },
 ];
 
-static WORLD: [WorldImage; 9] = [
-    WorldImage {
+/// The main picture of Mil Slop. It opens the home page as well.
+pub static MAIN_IMAGE: WorldImage = WorldImage {
+    name: "Mil Slop",
+    screen: asset!("/assets/arenas/mil-slop.jpg", SCREEN_ART),
+    thumbnail: asset!("/assets/arenas/mil-slop.jpg", THUMBNAIL_ART),
+    alt: "Painting of three soldiers in mismatched uniforms, seen from behind, watching red, green and blue smoke rise over a village in front of a towering white wall.",
+};
+
+static WORLD: [&WorldImage; 10] = [
+    &MAIN_IMAGE,
+    &WorldImage {
         name: "Airfield",
         screen: asset!("/assets/arenas/airfield.jpg", SCREEN_ART),
         thumbnail: asset!("/assets/arenas/airfield.jpg", THUMBNAIL_ART),
         alt: "Painting of a woman pressing her palm against a towering white wall at the edge of an airfield at dusk.",
     },
-    WorldImage {
+    &WorldImage {
         name: "Unexplained Mysteries",
         screen: asset!("/assets/arenas/unexplained-mysteries.jpg", SCREEN_ART),
         thumbnail: asset!("/assets/arenas/unexplained-mysteries.jpg", THUMBNAIL_ART),
         alt: "Painting of a man in glasses beside a lava lamp and a beige computer showing a news page headlined Unexplained mysteries continue around island.",
     },
-    WorldImage {
+    &WorldImage {
         name: "AI Breakthrough",
         screen: asset!("/assets/arenas/ai-breakthrough.jpg", SCREEN_ART),
         thumbnail: asset!("/assets/arenas/ai-breakthrough.jpg", THUMBNAIL_ART),
         alt: "Painting of a woman at a beige computer showing a news page headlined AI breakthrough.",
     },
-    WorldImage {
+    &WorldImage {
         name: "Military Crisis on Avalon",
         screen: asset!("/assets/arenas/military-crisis-on-avalon.jpg", SCREEN_ART),
         thumbnail: asset!(
@@ -335,31 +344,31 @@ static WORLD: [WorldImage; 9] = [
         ),
         alt: "Painting of a woman at a computer showing a news page headlined Military crisis on Avalon.",
     },
-    WorldImage {
+    &WorldImage {
         name: "Bubbles in the Arctic",
         screen: asset!("/assets/arenas/bubbles-in-the-arctic.jpg", SCREEN_ART),
         thumbnail: asset!("/assets/arenas/bubbles-in-the-arctic.jpg", THUMBNAIL_ART),
         alt: "Painting of a smiling woman in glasses at a home computer showing a news page headlined Bubbles in the Arctic.",
     },
-    WorldImage {
+    &WorldImage {
         name: "Hike the Peaks",
         screen: asset!("/assets/arenas/hike-the-peaks.jpg", SCREEN_ART),
         thumbnail: asset!("/assets/arenas/hike-the-peaks.jpg", THUMBNAIL_ART),
         alt: "Travel poster of three hikers looking across forested hills to a bridge at sunset, listing four Everon peaks and their heights.",
     },
-    WorldImage {
+    &WorldImage {
         name: "Île-aux-Pins",
         screen: asset!("/assets/arenas/ile-aux-pins.jpg", SCREEN_ART),
         thumbnail: asset!("/assets/arenas/ile-aux-pins.jpg", THUMBNAIL_ART),
         alt: "Travel poster of a sailboat off a pine-covered beach with stilt cabins, titled Île-aux-Pins, Everon.",
     },
-    WorldImage {
+    &WorldImage {
         name: "Isle d'Argent",
         screen: asset!("/assets/arenas/isle-d-argent.jpg", SCREEN_ART),
         thumbnail: asset!("/assets/arenas/isle-d-argent.jpg", THUMBNAIL_ART),
         alt: "Travel poster of an island castle across blue water, framed by red geraniums, titled Isle d'Argent, Everon.",
     },
-    WorldImage {
+    &WorldImage {
         name: "Saint-Pierre",
         screen: asset!("/assets/arenas/saint-pierre.jpg", SCREEN_ART),
         thumbnail: asset!("/assets/arenas/saint-pierre.jpg", THUMBNAIL_ART),
@@ -381,7 +390,7 @@ pub fn Arenas() -> Element {
     let mut arena_index = use_signal(|| 0usize);
     let mut world_index = use_signal(|| 0usize);
     let selected = &ARENAS[arena_index()];
-    let world = &WORLD[world_index()];
+    let world = WORLD[world_index()];
     let mut step_arena = move |by: isize| arena_index.set(stepped(arena_index(), by, ARENAS.len()));
     let mut step_world = move |by: isize| world_index.set(stepped(world_index(), by, WORLD.len()));
 

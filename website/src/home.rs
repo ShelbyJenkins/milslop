@@ -9,7 +9,7 @@ use dioxus::logger::tracing::warn;
 use dioxus::prelude::*;
 
 use crate::Route;
-use crate::arenas::{ARENAS, Arena};
+use crate::arenas::{ARENAS, Arena, MAIN_IMAGE};
 use crate::layout::{Icon, PageHead, ROUND_BUTTON, StepButton, SwipeArea, arrow_step, stepped};
 use crate::servers::ServerBrowser;
 
@@ -93,7 +93,7 @@ struct Video {
     height: NonZeroU8,
 }
 
-/// The videos that open the carousel, ahead of the arenas.
+/// The videos the carousel shows after the main image, ahead of the arenas.
 static VIDEOS: [Video; 1] = [Video {
     youtube_id: "JIa8C5kQtHk",
     title: "On and around the Adelaide",
@@ -142,6 +142,7 @@ impl Video {
 /// One screen of the carousel.
 #[derive(Clone, Copy)]
 enum Slide {
+    Main,
     Video(&'static Video),
     Arena(&'static Arena),
 }
@@ -149,11 +150,15 @@ enum Slide {
 impl Slide {
     fn all() -> Vec<Self> {
         let videos = VIDEOS.iter().map(Self::Video);
-        videos.chain(ARENAS.iter().map(Self::Arena)).collect()
+        std::iter::once(Self::Main)
+            .chain(videos)
+            .chain(ARENAS.iter().map(Self::Arena))
+            .collect()
     }
 
     fn name(self) -> &'static str {
         match self {
+            Self::Main => "Mil Slop",
             Self::Video(video) => video.title,
             Self::Arena(arena) => arena.name,
         }
@@ -162,16 +167,32 @@ impl Slide {
     /// The short line above the name.
     fn kind(self) -> &'static str {
         match self {
+            Self::Main => "Friend slop with bullet drop",
             Self::Video(_) => "Gameplay",
             Self::Arena(arena) => arena.mode,
         }
     }
 }
 
-/// The videos and the arenas' loading screens, the picked one in front and its
-/// neighbours tilted away on either side. It turns itself while the active dot
-/// fills, and stops for good once someone picks a slide or plays a video. Hover
-/// or focus holds it.
+/// A painting that fills its slide.
+fn screen(src: Asset, alt: &'static str) -> Element {
+    rsx! {
+        img {
+            src,
+            alt,
+            draggable: "false",
+            width: "1920",
+            height: "1080",
+            decoding: "async",
+            class: "block size-full object-cover",
+        }
+    }
+}
+
+/// The main image, the videos and the arenas' loading screens, the picked one
+/// in front and its neighbours tilted away on either side. It turns itself
+/// while the active dot fills, and stops for good once someone picks a slide or
+/// plays a video. Hover or focus holds it.
 #[component]
 fn Carousel() -> Element {
     let slides = Slide::all();
@@ -250,17 +271,8 @@ fn Carousel() -> Element {
                                                     }
                                                 }
                                             },
-                                            Slide::Arena(arena) => rsx! {
-                                                img {
-                                                    src: arena.screen,
-                                                    alt: arena.screen_alt,
-                                                    draggable: "false",
-                                                    width: "1920",
-                                                    height: "1080",
-                                                    decoding: "async",
-                                                    class: "block size-full object-cover",
-                                                }
-                                            },
+                                            Slide::Main => screen(MAIN_IMAGE.screen, MAIN_IMAGE.alt),
+                                            Slide::Arena(arena) => screen(arena.screen, arena.screen_alt),
                                         }
                                     }
                                 }
