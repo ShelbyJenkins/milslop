@@ -48,13 +48,12 @@ assistance set to None, the selected gear takes precedence and neutral prevents
 boost.
 
 The race Catalina's `MS_BoatBoostComponent` uses the previous physics step's
-helm push share. It keeps boost input immediate because the server boat can
-already be ahead of the driver's position. In two local runs with five 3 s
-presses at 30× torque, that lead reached 1.2–1.5 m before the first press.
-Immediate presses and releases ran 0–3 steps early on the server (49.8 mph
-peak, 1.70 m maximum separation). Waiting for the driver's physics position
-left them 1–4 steps early (49.0 mph, 1.84 m). Neither run showed a lurch
-in the driver's frame-by-frame travel.
+helm push share. Boost input applies immediately: waiting for the driver's
+physics position put the server 1–4 steps early, against 0–3.
+
+Boost raises the engine's redline. Judge curve changes in waves: a kick that
+holds on flat water can flip the boat backwards in sea state 2. Hull water forces
+and motor angle also act without boost, so keep the standard Catalina's values.
 
 Everon owns the Mil Slop cast: the OnePointZeroOne catalog
 `Configs/OPZO_BodyIdentityCatalog.conf`, the warm-up characters and their

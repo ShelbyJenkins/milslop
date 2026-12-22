@@ -13,7 +13,7 @@ class MS_BoatBoostComponent : ScriptComponent
 	[Attribute("6", UIWidgets.EditBox, "Multiplies peak engine torque and power while boost runs. Engine damage still scales them. A Catalina 79 pushed past about 29 m/s can pitch up and flip backwards.", "1 30 0.5")]
 	protected float m_fEngineTorqueMultiplier;
 
-	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Boost onset. X is seconds of boost; Y is the share of the extra torque and power. Full supply starts at zero; otherwise uses Partial Charge Start Time. Empty keeps instant boost.", params: "type=Custom, ends=Flat, default=1, paramRange=0 3 fixed, valueRange=0 1 fixed")]
+	[Attribute(uiwidget: UIWidgets.CurveDialog, desc: "Boost onset. X is seconds of boost; Y is the share of the extra torque and power, and of the engine's revs between RpmRedline and RpmMax. Full supply starts at zero; otherwise uses Partial Charge Start Time. Empty keeps instant boost.", params: "type=Custom, ends=Flat, default=1, paramRange=0 3 fixed, valueRange=0 1 fixed")]
 	protected ref CurveFloat m_BoostCurve;
 
 	[Attribute("1", UIWidgets.EditBox, "Starting time on the boost curve when a new activation has less than full charge. Full charge always starts at zero. Skipped curve time costs no charge. Zero always plays the full curve.\n[s]", "0 3 0.05")]
@@ -30,6 +30,8 @@ class MS_BoatBoostComponent : ScriptComponent
 	protected float m_fBoostAge;
 	protected float m_fSnapshotTime;
 	protected bool m_bEngineBoosted;
+	protected float m_fRedline;
+	protected ref map<string, float> m_mEngineConfig = new map<string, float>();
 	[RplProp()] protected float m_fServerSupply;
 	[RplProp()] protected bool m_bServerRunning;
 	[RplProp()] protected WorldTimestamp m_SupplyTimestamp;
@@ -191,7 +193,7 @@ class MS_BoatBoostComponent : ScriptComponent
 		// The helm's push share is from its last step, so boost follows the push one step behind.
 		m_bRunning = HasBoostRequest() && IsDriver(m_Driver) && m_Simulation.EngineIsOn()
 			&& m_Helm.GetPushShare() * GetDriveDirection() > 0 && GetEngineEfficiency() > 0 && m_Buoyancy.IsInWater();
-		float multiplier = 1;
+		float share;
 		if (m_bRunning)
 		{
 			// Decide before spending charge; interruptions retain the curve position.
@@ -200,18 +202,30 @@ class MS_BoatBoostComponent : ScriptComponent
 			m_fSupply = Math.Max(0, m_fSupply - activeTime);
 			m_fBoostAge += activeTime;
 			if (m_fSupply <= 0) m_bWaitingForRecharge = true;
-			multiplier = 1 + (m_fEngineTorqueMultiplier - 1) * GetBoostEnvelope() * activeTime / timeSlice;
+			share = GetBoostEnvelope() * activeTime / timeSlice;
 		}
 		else if (!m_bHeld || m_bWaitingForRecharge) m_fBoostAge = 0;
 		// Release restores the native damage efficiency once; otherwise the damage manager owns the engine.
-		if (multiplier > 1 || m_bEngineBoosted)
+		if (share > 0 || m_bEngineBoosted)
 		{
-			float scale = GetEngineEfficiency() * multiplier;
+			SetRedlineShare(share);
+			float scale = GetEngineEfficiency() * (1 + (m_fEngineTorqueMultiplier - 1) * share);
 			m_Simulation.EngineSetPeakTorqueState(m_Simulation.EngineGetPeakTorque() * scale);
 			m_Simulation.EngineSetPeakPowerState(m_Simulation.EngineGetPeakPower() * scale);
-			m_bEngineBoosted = multiplier > 1;
+			m_bEngineBoosted = share > 0;
 		}
 		if (wasRunning != m_bRunning) PublishBoostState();
+	}
+
+	//! The native limiter holds the revs at the redline however much torque the engine has, and the helm's
+	//! extra push comes from revs past the boat's full revs.
+	protected void SetRedlineShare(float share)
+	{
+		if (m_fRedline <= 0) m_fRedline = m_Simulation.EngineGetRPMRedline();
+		float redline = m_fRedline + Math.Max(0, m_Simulation.EngineGetRPMMax() - m_fRedline) * share;
+		if (redline == m_Simulation.EngineGetRPMRedline()) return;
+		m_mEngineConfig.Set("RpmRedline", redline);
+		m_Simulation.UpdateEngineConfiguration(m_mEngineConfig);
 	}
 
 	protected bool CanSimulateBoost()
