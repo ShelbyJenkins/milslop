@@ -36,7 +36,7 @@ const WORKSHOP_AUTHOR_URL: Option<&str> = None;
 /// name without a link.
 const SOCIAL_LINKS: [(&str, Option<&str>); 6] = [
     ("GitHub", None),
-    ("Instagram", Some("https://www.instagram.com/milslop_gaming/")),
+    ("Instagram", Some("https://www.instagram.com/milslop_official/")),
     ("Reddit profile", Some("https://old.reddit.com/user/milslop/")),
     ("r/milslop", Some("https://www.reddit.com/r/milslop/")),
     ("YouTube", Some("https://www.youtube.com/@milslop")),
