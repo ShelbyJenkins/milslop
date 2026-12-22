@@ -27,4 +27,4 @@ FOR SCENARIO MAKERS (WORKBENCH)
 FOR MODDERS
 The Workbench plugin generates each smoke effect in every palette color, eight colors to a particle file. The default palette has 713 colors. A separate script API assigns distinct colors to players.
 
-The source repository is private.
+Source: https://github.com/ShelbyJenkins/milslop

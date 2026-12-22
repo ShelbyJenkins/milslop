@@ -6,4 +6,4 @@ Place sphere or polygon lift zones in Workbench and tune gravity, hover height, 
 
 Find the lift prefabs under Prefabs/Gravity and the gravity-only spheres under Prefabs/GravityAreas. Scenario projects can use Localized Low Gravity as a dependency.
 
-The source repository is private.
+Source: https://github.com/ShelbyJenkins/milslop

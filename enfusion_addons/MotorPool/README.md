@@ -21,4 +21,4 @@ FOR MODDERS
 
 Motor Pool limits automatic rebuilds after placement, deletion or destruction to navmeshes in every world. On Reforger 1.9, rebuilding roads while an AI car starts a route can crash the server.
 
-The source repository is private.
+Source: https://github.com/ShelbyJenkins/milslop

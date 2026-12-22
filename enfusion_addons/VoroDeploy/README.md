@@ -6,4 +6,4 @@ In Workbench, place Prefabs/Authoring/VDEP_SpawnArena_Template.et. Draw the aren
 
 A game mode must integrate the service in script.
 
-The source repository is private.
+Source: https://github.com/ShelbyJenkins/milslop

@@ -12,7 +12,7 @@ In Game Master, look for Kozan GT 3000 Touge (Randomized) and Kozan GT
 
 Requires Kozan GT 3000 and Lift, Boost, Race.
 
-The source repository is private.
+Source: https://github.com/ShelbyJenkins/milslop
 
 
 

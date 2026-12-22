@@ -24,7 +24,7 @@ PLAY
 - Adelaide Demo Deck: walk the moving flight deck and try its vehicles and helicopters.
 - Game Master: place "HMAS Adelaide" from the vehicles. Vehicles placed on its decks settle onto them.
 
-The source repository is private.
+Source: https://github.com/ShelbyJenkins/milslop
 
 CREDITS
 The collision, fence, netting and water-erase models, the fittings material and the Game Master picture are adapted from HMAS Adelaide by Worst Case Scenario and stay under the Arma Public License Share Alike (APL-SA).

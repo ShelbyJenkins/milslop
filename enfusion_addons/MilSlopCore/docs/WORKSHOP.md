@@ -42,7 +42,7 @@ FOR SCENARIO MAKERS (WORKBENCH)
 - Start messages, results and the match clock are ordinary layouts you can restyle.
 - In Survivor and Aggressive Loitering, a marker sends bots to board nearby vehicles of a chosen type.
 
-The source repository is private.
+Source: https://github.com/ShelbyJenkins/milslop
 
 CREDITS
 Both adaptations retain the Arma Public License.

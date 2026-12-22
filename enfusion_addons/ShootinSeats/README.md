@@ -10,4 +10,4 @@ The rider's hips and legs follow the vehicle's passenger animation while the upp
 
 Built-in profiles activate when the supported vehicle is loaded. Vehicle authors can also depend on Shootin' Seats and define seats in their own prefabs. Each local seat overrides its profile entry.
 
-The source repository is private.
+Source: https://github.com/ShelbyJenkins/milslop

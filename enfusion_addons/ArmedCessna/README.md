@@ -8,7 +8,7 @@ Game Master lists each variant with randomized stripe colors.
 The pilot fires the guns or rockets with the turret fire binding (left mouse)
 and turns the smoke trail on and off with the horn (middle mouse).
 
-The source repository is private.
+Source: https://github.com/ShelbyJenkins/milslop
 
 CREDITS
 Adapted from Cessna 172 by zboq0 under the Arma Public License.

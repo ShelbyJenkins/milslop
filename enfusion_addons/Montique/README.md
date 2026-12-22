@@ -20,7 +20,7 @@ UNDER WAY
 PLAY
 Choose Try Montique in the scenario list or place the white, black or navy boat in Game Master.
 
-The source repository is private.
+Source: https://github.com/ShelbyJenkins/milslop
 
 CREDITS
 Fishing Boat model and textures © Bohemia Interactive a.s., adapted for Montique under the Arma Public License.

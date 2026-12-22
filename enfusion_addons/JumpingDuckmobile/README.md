@@ -10,7 +10,7 @@ the color variants.
 
 Requires The Duckmobile MANW_2025 and Lift, Boost, Race.
 
-The source repository is private.
+Source: https://github.com/ShelbyJenkins/milslop
 
 
 

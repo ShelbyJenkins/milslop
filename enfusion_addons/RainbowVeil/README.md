@@ -29,7 +29,7 @@ FOR SCENARIO MAKERS (WORKBENCH)
 - A world can hold many zones; the game mode selects one by its ID and every client follows.
 - Script queries give the signed distance to the boundary for other systems, such as spawn placement.
 
-The source repository is private.
+Source: https://github.com/ShelbyJenkins/milslop
 
 CREDITS
 Vehicle static uses NASA's Stardust: Passing Comet Tempel 1 recording, edited into a loop.

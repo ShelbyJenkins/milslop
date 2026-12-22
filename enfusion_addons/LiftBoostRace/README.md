@@ -9,6 +9,6 @@ In Game Master, place S105 Sirocco (Randomized), S105 Sirocco (Boost,
 Randomized) or M151A2 Kart. Hold the left mouse button to boost in the boost
 Sirocco and the kart.
 
-The source repository is private.
+Source: https://github.com/ShelbyJenkins/milslop
 
 Licensed under the Community Code License.

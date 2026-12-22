@@ -36,7 +36,7 @@ RACES
 REJOINING
 If you leave while alive, a bot takes over your character. Rejoin during the same match to take control again.
 
-The source repository is private.
+Source: https://github.com/ShelbyJenkins/milslop
 
 CREDITS
 Both adaptations retain the Arma Public License.

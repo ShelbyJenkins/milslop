@@ -28,7 +28,7 @@ FOR SCENARIO MAKERS AND MODDERS (WORKBENCH)
 LIMITS
 Cables are elastic restraints, not chains. They do not collide and can pass through terrain.
 
-The source repository is private.
+Source: https://github.com/ShelbyJenkins/milslop
 
 
 
