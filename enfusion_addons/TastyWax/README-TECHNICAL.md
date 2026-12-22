@@ -326,6 +326,6 @@ for rendered effects and audio.
 | Screenshots | [tasty-wax-m18-smoke-ring.jpg](docs/art/workshop/screenshots/tasty-wax-m18-smoke-ring.jpg) |
 | Category | Miscellaneous |
 | Tags | smoke grenade flare mortar color effects gamemaster scenario |
-| Visibility | Unlisted |
+| Visibility | Public |
 | Version | 1.0.1 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |

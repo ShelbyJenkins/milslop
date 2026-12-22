@@ -658,6 +658,6 @@ runs the three validation worlds on a headless dedicated server. The other
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Version | 1.0.0 |
 | Change notes | Initial release. Game modes can place players, AI, and vehicles inside authored regions or on exact pads, and queue teammates to spawn together. |
-| Visibility | Unlisted |
+| Visibility | Public |
 | Summary | Place players, AI, and vehicles in authored spawn regions using a server-side library for game modes. |
 | Description | [Workshop description](README.md) |

@@ -73,7 +73,7 @@ Its success marker is `PM result=PASS`. See the
 | Screenshots | None |
 | Category | Miscellaneous |
 | Tags | mooring rope cable anchor boats docks physics scenario |
-| Visibility | Unlisted |
+| Visibility | Public |
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Contributors | None |

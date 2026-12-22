@@ -102,7 +102,7 @@ and damage on both peers.
 | Screenshots | [docs/art/workshop/screenshots/](docs/art/workshop/screenshots/) |
 | Category | Vehicles |
 | Tags | vehicles duckmobile amphibious boost jump |
-| Visibility | Unlisted |
+| Visibility | Public |
 | Version | 1.0.0 |
 | License | Arma Public License (APL) |
 | Change notes | Initial release with Duckmobile fixes and a paintable variant with boost, jumps, and vehicle damage. |

@@ -424,7 +424,7 @@ anchored world.
 | Description | [Workshop description](README.md) |
 | Category | Vehicles |
 | Tags | boat boats ship vehicle water naval navy carrier helicopter |
-| Visibility | Unlisted |
+| Visibility | Public |
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release of the driveable HMAS Adelaide with crew and vehicles on its moving decks, four anchors, flooding compartments, sinking, and the Try HMAS Adelaide and Adelaide Demo Deck scenarios. |

@@ -130,7 +130,7 @@ and re-entry, immediate exits, and destruction with both seats occupied.
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |
 | Tags | vehicles seats weapons workbench |
-| Visibility | Unlisted |
+| Visibility | Public |
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release. |
