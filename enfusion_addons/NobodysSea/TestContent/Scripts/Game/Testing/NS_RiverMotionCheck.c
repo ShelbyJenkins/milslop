@@ -51,7 +51,8 @@ modded class NS_RiverPlaygroundComponent
 		{
 			m_bPlacedSwimmer = true;
 			character.GetCharacterController().SetInThirdPersonView(true);
-			player.SetOrigin(Vector(9382, 42.6, 1900));
+			// As deep as a swimmer floats.
+			player.SetOrigin(SWIM_POINT - Vector(0, 1.4, 0));
 			if (player.GetPhysics())
 				player.GetPhysics().SetVelocity(vector.Zero);
 		}

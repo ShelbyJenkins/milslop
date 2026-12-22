@@ -3,6 +3,8 @@ class NS_RiverPlaygroundComponentClass : ScriptComponentClass {}
 
 class NS_RiverPlaygroundComponent : ScriptComponent
 {
+	// In mid-creek, at the surface. RiverMotion puts its swimmer here.
+	protected static const vector SWIM_POINT = "9374 44.25 1904.5";
 	protected NS_RiverCurrentComponent m_Current;
 	protected IEntity m_Floater;
 	protected bool m_bReady;
@@ -42,7 +44,8 @@ class NS_RiverPlaygroundComponent : ScriptComponent
 		if (!m_bReady)
 		{
 			m_bReady = true;
-			vector probe = m_Floater.GetOrigin();
+			// The sphere is already drifting, over a bed that varies by a few centimetres.
+			vector probe = SWIM_POINT;
 			vector surface;
 			EWaterSurfaceType waterType;
 			bool waterFound = NS_CurrentComponent.QueryWaterSurface(owner.GetWorld(), probe, surface, waterType);

@@ -21,7 +21,7 @@ GenericEntity {
     NS_RiverElevationTrialComponent "{4B23233600634EDB}" {
      m_vSlowSite 9057.46 0 2317.18
      m_vFastSite 9464.08 0 1801.52
-     m_vSwimmerSite 9071.27 0 2340.82
+     m_vSwimmerSite 9066 0 2379
     }
    }
    coords 9382 300 1900

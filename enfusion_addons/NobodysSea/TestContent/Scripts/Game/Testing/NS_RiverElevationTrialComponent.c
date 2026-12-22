@@ -8,11 +8,13 @@ class NS_RiverElevationTrialComponent : ScriptComponent
 	protected static const float SPEED_ERROR = 0.002;
 	protected static const float MINIMUM_COVERAGE = 0.9;
 	protected static const int MINIMUM_SAMPLES = 100;
+	protected static const int SAMPLES_PER_SPAN = 2;
 	// Each prop starts this far off the centreline, clear of the bushes and rocks along the banks.
 	protected static const float PROP_SPACING = 1.5;
 	protected static const float MINIMUM_PROP_DEPTH = 1.2;
 	protected static const float MINIMUM_SWIM_DEPTH = 2;
-	protected static const float SWIMMER_START_DEPTH = 1.2;
+	// As deep as a swimmer floats, so it does not sink into Everon's own creek under this one.
+	protected static const float SWIMMER_START_DEPTH = 1.4;
 	protected static const float SETTLE_SECONDS = 3;
 	protected static const float CLIENT_WAIT_SECONDS = 30;
 	protected static const int PHASE_SAMPLE = -1;
@@ -155,6 +157,15 @@ class NS_RiverElevationTrialComponent : ScriptComponent
 		return surface;
 	}
 
+	// A quarter and three quarters of the way along its span.
+	protected vector SamplePoint(int sample)
+	{
+		int span = sample / SAMPLES_PER_SPAN;
+		int step = sample % SAMPLES_PER_SPAN;
+		float along = (step + 0.5) / SAMPLES_PER_SPAN;
+		return vector.Lerp(m_aPoints[span], m_aPoints[span + 1], along);
+	}
+
 	protected bool CheckSpans(string pass, float riverSpeed, float minimum, float maximum, bool record, bool reversed, bool rangeEnds)
 	{
 		bool reverse = m_River.IsFlowReversed();
@@ -169,20 +180,19 @@ class NS_RiverElevationTrialComponent : ScriptComponent
 		float weightedRatio;
 		float worstAlignment = 1;
 		float worstReversal = -1;
-		int worstSpan = -1;
+		int worstSample = -1;
 		if (record)
 		{
 			m_aAuthoredFlow.Clear();
 			m_aAuthoredSampled.Clear();
 		}
-		for (int span = 0; span < last; span++)
+		for (int sample = 0; sample < last * SAMPLES_PER_SPAN; sample++)
 		{
-			vector start = m_aPoints[span];
-			vector finish = m_aPoints[span + 1];
-			float length = m_aAlong[span + 1] - m_aAlong[span];
-			vector midpoint = vector.Lerp(start, finish, 0.5);
+			int span = sample / SAMPLES_PER_SPAN;
+			float length = (m_aAlong[span + 1] - m_aAlong[span]) / SAMPLES_PER_SPAN;
+			vector point = SamplePoint(sample);
 			vector velocity = vector.Zero;
-			bool sampled = length >= 0.01 && m_River.SampleRiverVelocity(midpoint, velocity);
+			bool sampled = length >= 0.01 && m_River.SampleRiverVelocity(point, velocity);
 			if (record)
 			{
 				m_aAuthoredFlow.Insert(velocity);
@@ -193,11 +203,11 @@ class NS_RiverElevationTrialComponent : ScriptComponent
 			samples++;
 			sampledLength += length;
 			float speed = velocity.Length();
-			float sampleError = Math.AbsFloat(speed - ExpectedSpeed(span, WaterPoint(midpoint), riverSpeed, minimum, maximum));
+			float sampleError = Math.AbsFloat(speed - ExpectedSpeed(span, WaterPoint(point), riverSpeed, minimum, maximum));
 			if (sampleError > largestError)
 			{
 				largestError = sampleError;
-				worstSpan = span;
+				worstSample = sample;
 			}
 			slowest = Math.Min(slowest, speed);
 			fastest = Math.Max(fastest, speed);
@@ -208,14 +218,14 @@ class NS_RiverElevationTrialComponent : ScriptComponent
 			if (riverSpeed < 0.001)
 				continue;
 			weightedRatio += length * (speed / riverSpeed) * (speed / riverSpeed);
-			vector tangent = finish - start;
+			vector tangent = m_aPoints[span + 1] - m_aPoints[span];
 			tangent[1] = 0;
 			if (reverse)
 				tangent = -tangent;
 			worstAlignment = Math.Min(worstAlignment, vector.Dot(velocity.Normalized(), tangent.Normalized()));
-			if (reversed && m_aAuthoredSampled[span])
+			if (reversed && m_aAuthoredSampled[sample])
 			{
-				vector authored = m_aAuthoredFlow[span];
+				vector authored = m_aAuthoredFlow[sample];
 				largestError = Math.Max(largestError, Math.AbsFloat(speed - authored.Length()));
 				worstReversal = Math.Max(worstReversal, vector.Dot(velocity.Normalized(), authored.Normalized()));
 			}
@@ -225,8 +235,8 @@ class NS_RiverElevationTrialComponent : ScriptComponent
 		if (sampledLength > 0)
 			meanRatio = weightedRatio / sampledLength;
 		Print(string.Format("NS_NET event=elevation_samples client=%1 pass=%2 river_speed=%3 range=%4-%5 samples=%6 coverage=%7 error=%8 mean_ratio=%9", Replication.IsClient(), pass, riverSpeed, minimum, maximum, samples, coverage.ToString(-1, 3), largestError.ToString(-1, 5), meanRatio.ToString(-1, 3)) + string.Format(" slowest=%1 fastest=%2 at_minimum=%3 at_maximum=%4 alignment=%5 reversal=%6", slowest.ToString(-1, 3), fastest.ToString(-1, 3), atMinimum, atMaximum, worstAlignment.ToString(-1, 3), worstReversal.ToString(-1, 3)), LogLevel.NORMAL);
-		if (worstSpan >= 0 && largestError > SPEED_ERROR)
-			PrintSpanDetail(pass, worstSpan, riverSpeed, minimum, maximum);
+		if (worstSample >= 0 && largestError > SPEED_ERROR)
+			PrintSampleDetail(pass, worstSample, riverSpeed, minimum, maximum);
 		bool valid = samples >= MINIMUM_SAMPLES && coverage >= MINIMUM_COVERAGE && largestError <= SPEED_ERROR;
 		if (riverSpeed >= 0.001)
 			valid = valid && worstAlignment >= 0.3;
@@ -242,15 +252,14 @@ class NS_RiverElevationTrialComponent : ScriptComponent
 		return true;
 	}
 
-	protected void PrintSpanDetail(string pass, int span, float riverSpeed, float minimum, float maximum)
+	protected void PrintSampleDetail(string pass, int sample, float riverSpeed, float minimum, float maximum)
 	{
-		vector start = m_aPoints[span];
-		vector finish = m_aPoints[span + 1];
-		vector midpoint = vector.Lerp(start, finish, 0.5);
+		int span = sample / SAMPLES_PER_SPAN;
+		vector point = SamplePoint(sample);
 		vector velocity;
-		m_River.SampleRiverVelocity(midpoint, velocity);
-		vector surface = WaterPoint(midpoint);
-		Print(string.Format("NS_NET event=elevation_span_detail client=%1 pass=%2 span=%3 along=%4 length=%5 sampled=%6 expected=%7 start_speed=%8 end_speed=%9", Replication.IsClient(), pass, span, m_aAlong[span], m_aAlong[span + 1] - m_aAlong[span], velocity.Length(), ExpectedSpeed(span, surface, riverSpeed, minimum, maximum), PointSpeed(span, riverSpeed, minimum, maximum), PointSpeed(span + 1, riverSpeed, minimum, maximum)) + string.Format(" midpoint=%1 surface_offset=%2", midpoint, surface - midpoint), LogLevel.NORMAL);
+		m_River.SampleRiverVelocity(point, velocity);
+		vector surface = WaterPoint(point);
+		Print(string.Format("NS_NET event=elevation_span_detail client=%1 pass=%2 span=%3 along=%4 length=%5 sampled=%6 expected=%7 start_speed=%8 end_speed=%9", Replication.IsClient(), pass, span, m_aAlong[span], m_aAlong[span + 1] - m_aAlong[span], velocity.Length(), ExpectedSpeed(span, surface, riverSpeed, minimum, maximum), PointSpeed(span, riverSpeed, minimum, maximum), PointSpeed(span + 1, riverSpeed, minimum, maximum)) + string.Format(" point=%1 surface_offset=%2", point, surface - point), LogLevel.NORMAL);
 	}
 
 	protected float PointSpeed(int point, float riverSpeed, float minimum, float maximum)

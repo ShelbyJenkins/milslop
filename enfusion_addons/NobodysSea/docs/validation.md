@@ -181,7 +181,7 @@ drift on their simulation owner. Compare movement with, across, and against the 
 ## NS-RIVER-003 — River speed from elevation
 
 Run **RiverElevation** with both peers on NS_RiverTest; its controller has **Scale With
-Elevation** on. On the server, the current at the midpoint of every creek span must
+Elevation** on. On the server, the current at two points of every creek span must
 equal River Speed times the square root of that span's fall multiple, within 0.002 m/s,
 over at least 90% of the creek's length. It must still match with River Speed halved
 and be zero at River Speed 0. Reversing the flow must keep every speed and reverse every

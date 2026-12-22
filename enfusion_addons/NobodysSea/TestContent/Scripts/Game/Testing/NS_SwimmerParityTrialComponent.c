@@ -9,7 +9,9 @@ class NS_SwimmerParityTrialComponent : ScriptComponent
 	protected static const int OCEAN_CALM_CODE = 0;
 	protected static const int OCEAN_CURRENT_CODE = 6;
 	protected static const float MINIMUM_DEPTH = 2;
-	protected static const float CHARACTER_START_DEPTH = 1.2;
+	protected static const float AI_START_DEPTH = 1.2;
+	// As deep as a swimmer floats, so the player does not sink into Everon's own creek under the test creek and stand there.
+	protected static const float PLAYER_START_DEPTH = 1.4;
 	protected static const float PLAYER_PLACEMENT_RADIUS = 3;
 	protected static const float MINIMUM_MEAN_SPEED = 0.2;
 	protected static const float CLIENT_OFF_WAIT_SECONDS = 10;
@@ -136,7 +138,7 @@ class NS_SwimmerParityTrialComponent : ScriptComponent
 				int slot = index + 1;
 				float below;
 				if (slot == 1)
-					below = CHARACTER_START_DEPTH;
+					below = AI_START_DEPTH;
 				vector start;
 				if (!PlaceInWater(slot, below, start))
 					return;
@@ -203,7 +205,7 @@ class NS_SwimmerParityTrialComponent : ScriptComponent
 			}
 			// Only the physics owner can move the player; the server waits for it.
 			vector start;
-			if (!PlaceInWater(0, CHARACTER_START_DEPTH, start))
+			if (!PlaceInWater(0, PLAYER_START_DEPTH, start))
 				return;
 			if (!NS_TrialUtils.Teleport(player, start))
 			{
