@@ -29,8 +29,14 @@ modded class MS_HostCoordinator
 	{
 		if (!super.Configure(worldId, policy, playlist, arenas, rejectionReason)) return false;
 		// The two-arena fixtures start after a known matchup and use normal repeat prevention.
-		if (System.IsCLIParam("msArenaContentRotation")) m_History.Record("vanilla-ttdm");
-		if (System.IsCLIParam("msValidateArenaIsolation")) m_History.Record("pils-ttdm");
+		// One turn each per cycle keeps the arenas alternating whatever weights they ship with.
+		string previous;
+		if (System.IsCLIParam("msArenaContentRotation")) previous = "vanilla-ttdm";
+		if (System.IsCLIParam("msValidateArenaIsolation")) previous = "pils-ttdm";
+		if (previous.IsEmpty()) return true;
+		m_History.Record(previous);
+		foreach (MS_PlaylistEntry entry : playlist.GetEntries())
+			entry.m_fWeight = 1;
 		return true;
 	}
 

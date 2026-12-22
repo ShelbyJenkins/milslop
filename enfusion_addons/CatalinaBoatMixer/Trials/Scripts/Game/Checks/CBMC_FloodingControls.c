@@ -15,8 +15,9 @@ class CBMC_FloodingControls
 		if (!manager || !manager.IsEnabled() || !flooding || !flooding.IsReady() || !damage)
 			return Result(false, "missing_ready_components");
 		HitZone hull = damage.GetDefaultHitZone();
-		if (!hull || Math.AbsFloat(hull.GetHealth() - 10000) > 0.01 || flooding.GetTotalFlooding() > 0.001)
-			return Result(false, "requires_fresh_10000hp_adelaide");
+		if (!hull || Math.AbsFloat(hull.GetHealth() - hull.GetMaxHealth()) > 0.01 || flooding.GetTotalFlooding() > 0.001)
+			return Result(false, "requires_fresh_adelaide");
+		float damagedHealth = hull.GetMaxHealth() - 40625;
 		if (!manager.GetContext("helm_door") || !manager.GetContext("helm_seat"))
 			return Result(false, "missing_helm_contexts");
 
@@ -40,9 +41,9 @@ class CBMC_FloodingControls
 			if (damageAction)
 			{
 				damageCount++;
-				if (name.Contains("Fore port") && name.Contains("625"))
+				if (name.Contains("Fore port") && name.Contains("40625"))
 					selectedDamage = damageAction;
-				if (name.Contains("Fore starboard") && name.Contains("625"))
+				if (name.Contains("Fore starboard") && name.Contains("40625"))
 					starboardDamage = damageAction;
 			}
 			if (CBM_FloodRepairUserAction.Cast(action))
@@ -61,7 +62,7 @@ class CBMC_FloodingControls
 		string before = selectedDamage.GetActionName();
 		selectedDamage.PerformAction(boat, null);
 		string after = selectedDamage.GetActionName();
-		bool applied = Math.AbsFloat(hull.GetHealth() - 9375) < 0.01 && Math.AbsFloat(flooding.GetDamage(0) - 0.25) < 0.001;
+		bool applied = Math.AbsFloat(hull.GetHealth() - damagedHealth) < 0.01 && Math.AbsFloat(flooding.GetDamage(0) - 0.25) < 0.001;
 		for (int i = 1; i < flooding.GetCompartmentCount(); i++)
 			applied = applied && flooding.GetDamage(i) < 0.001;
 		bool renamed = before != after && after.Contains("damage 25 pct");
@@ -72,16 +73,16 @@ class CBMC_FloodingControls
 		// leaves the ordinary flooding schedule a fresh hull. Target reconciliation may occur on
 		// the next fixed frame; the runner's following baseline observes that recovery.
 		repair.PerformAction(boat, null);
-		bool repaired = Math.AbsFloat(hull.GetHealth() - 10000) < 0.01;
+		bool repaired = Math.AbsFloat(hull.GetHealth() - hull.GetMaxHealth()) < 0.01;
 		// No frame passes between repair and a hit to a different region. The pre-damage health
 		// reconciliation must clear the old target before routing this new hit.
 		starboardDamage.PerformAction(boat, null);
-		bool repairThenHit = Math.AbsFloat(hull.GetHealth() - 9375) < 0.01 && flooding.GetDamage(0) < 0.001 && Math.AbsFloat(flooding.GetDamage(1) - 0.25) < 0.001;
+		bool repairThenHit = Math.AbsFloat(hull.GetHealth() - damagedHealth) < 0.01 && flooding.GetDamage(0) < 0.001 && Math.AbsFloat(flooding.GetDamage(1) - 0.25) < 0.001;
 		for (int checkIndex = 2; checkIndex < flooding.GetCompartmentCount(); checkIndex++)
 			repairThenHit = repairThenHit && flooding.GetDamage(checkIndex) < 0.001;
 		Print(string.Format("CBM_FLOOD_CONTROLS event=repair_hit same_frame=1 pass=%1 health=%2 port=%3 starboard=%4", repairThenHit, hull.GetHealth(), flooding.GetDamage(0), flooding.GetDamage(1)), LogLevel.NORMAL);
 		repair.PerformAction(boat, null);
-		repaired = repaired && Math.AbsFloat(hull.GetHealth() - 10000) < 0.01;
+		repaired = repaired && Math.AbsFloat(hull.GetHealth() - hull.GetMaxHealth()) < 0.01;
 		return Result(applied && renamed && repairAvailable && repaired && repairThenHit, string.Format("damage_actions=%1 repair_actions=%2 report_actions=%3 repaired=%4 health=%5 target_after_repair=%6", damageCount, repairCount, reportCount, repaired, hull.GetHealth(), flooding.GetDamage(1)));
 	}
 

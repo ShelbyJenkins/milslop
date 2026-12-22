@@ -98,9 +98,11 @@ class CBMC_FuelCheck : CBMC_Check
 			m_aOriginalFuel.Insert(tank.GetFuel());
 			m_aOriginalTankHealth.Insert(scriptedTank.GetHealth());
 			m_aOriginalTankSimulation.Insert(tank.ShouldSimulate());
-			m_aOriginalTransferFlags.Insert(TransferFlags(scriptedTank));
 		}
 		m_Helm.SetInfiniteFuelEnabled(false);
+		// Infinite fuel clears these flags, so read them in finite mode.
+		foreach (BaseFuelNode finiteTank : m_aTanks)
+			m_aOriginalTransferFlags.Insert(TransferFlags(SCR_FuelNode.Cast(finiteTank)));
 		m_Controller.StopEngine(false);
 		SetFuel(1);
 		m_Helm.CBMC_SetFuelStage(0);
@@ -205,7 +207,7 @@ class CBMC_FuelCheck : CBMC_Check
 				Case("finite_mode_restores_empty_quantity_and_exhaustion", !m_Helm.IsInfiniteFuelEnabled() && !m_Fuel.HasFuel() && !m_Controller.IsEngineOn(), Describe());
 				bool transferRestored = true;
 				for (int restoredTank = 0; restoredTank < m_aTanks.Count(); restoredTank++)
-					transferRestored = transferRestored && TransferFlags(SCR_FuelNode.Cast(m_aTanks[restoredTank])) == m_aOriginalTransferFlags[restoredTank];
+					transferRestored = transferRestored && m_aOriginalTransferFlags[restoredTank] != 0 && TransferFlags(SCR_FuelNode.Cast(m_aTanks[restoredTank])) == m_aOriginalTransferFlags[restoredTank];
 				Case("finite_mode_restores_native_transfer_eligibility", transferRestored, Describe());
 				Stage(13, t);
 				break;

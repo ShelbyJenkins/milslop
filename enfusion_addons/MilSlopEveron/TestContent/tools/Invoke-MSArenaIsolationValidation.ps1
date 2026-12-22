@@ -72,7 +72,7 @@ if ($PrepareOnly) { return }
 if (Get-NetUDPEndpoint -LocalPort 2001 -ErrorAction SilentlyContinue) { throw 'Port 2001 belongs to another session.' }
 $style = 'Hidden'
 if ($ShowClient) { $style = 'Normal' }
-$arguments = ' -noSound -noPause -msValidateMatchOwnership -msValidateArenaIsolation'
+$arguments = ' -noSound -noPause -msValidateMatchOwnership -msValidateArenaIsolation -msBurnInWaitForClient'
 $started = New-Object System.Collections.Generic.List[object]
 $serverLog = Join-Path $SessionDirectory 'server/logs/console.log'
 $clientLog = Join-Path $SessionDirectory 'client/logs/console.log'

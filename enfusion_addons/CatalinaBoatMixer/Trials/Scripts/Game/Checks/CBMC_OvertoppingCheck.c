@@ -80,6 +80,8 @@ class CBMC_OvertoppingCheck : CBMC_Check
 				return;
 			}
 			m_aTests.Insert(test);
+			// Enabling seeds the water, so switch off a control the world saved as enabled first.
+			test.Configure(false, 0, 0, false);
 			test.Configure(true, 0, 0, false);
 		}
 		m_Boat.GetWorldTransform(m_aOriginal);

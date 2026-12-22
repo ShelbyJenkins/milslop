@@ -100,8 +100,8 @@ server and one connected client. Add `-ArenaContent` to the
 [ownership runner](../match-ownership/validation.md)'s invocation. It adds
 `-msValidateArenaContent` on both peers and installs a real authored Content
 prefab before the ordinary world compiler runs. In this marker-only check,
-TestContent omits automatic snapshot placements from the compiled definitions;
-props added to the host venue must not alter the thirteen-placement fixture.
+TestContent omits the host venue's automatic snapshot placements from the
+compiled definitions; props added there must not alter the thirteen-placement fixture.
 The authored-arena checks below exercise automatic snapshots separately.
 
 The opt-in setup repeats the first authored playlist entry. Its content

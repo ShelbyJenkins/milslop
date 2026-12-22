@@ -118,7 +118,7 @@ try {
             $arena = 'skaupoint'
             $placementCount = $skauCount
             if ($rotationStep -eq 1) { $placementCount = $skauCount - 1 }
-            $passThroughWalls = 2
+            $passThroughWalls = 4
             if ($rotationStep -eq 2) { $arena = 'vanilla'; $placementCount = $vanillaCount }
             $clientReady = 'MS_ROTATION event=client_ready generation=' + $rotationStep + ' arena=' + $arena + ' placements=' + $placementCount + ' roots=' + $ownershipRootCount + ' passThroughWalls=' + $passThroughWalls + ' outerMeshes=[1-9]'
             $humanReady = 'MS_CONTENT_ACCEPTANCE event=ready generation=' + $rotationStep + ' '

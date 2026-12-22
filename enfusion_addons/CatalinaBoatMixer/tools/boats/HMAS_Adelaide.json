@@ -297,7 +297,7 @@
       "port": 0,
       "starboard": 1,
       "aft_port": 2,
-      "heavy_hold_seconds": 90,
+      "heavy_hold_seconds": 100,
       "heavy_max_roll_degrees": 20,
       "heavy_max_pitch_degrees": 15,
       "heavy_max_angular_degrees": 30,

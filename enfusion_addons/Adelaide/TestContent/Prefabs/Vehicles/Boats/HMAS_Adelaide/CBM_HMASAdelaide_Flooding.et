@@ -11,7 +11,7 @@ Vehicle : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelai
       Name "Test: compartment damage"
      }
      m_iCompartment 0
-     m_fDamage 250
+     m_fDamage 16250
     }
     CBM_FloodDamageUserAction "{ADE1A1DEF1000201}" {
      ParentContextList {
@@ -21,7 +21,7 @@ Vehicle : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelai
       Name "Test: compartment damage"
      }
      m_iCompartment 1
-     m_fDamage 250
+     m_fDamage 16250
     }
     CBM_FloodDamageUserAction "{ADE1A1DEF1000202}" {
      ParentContextList {
@@ -31,7 +31,7 @@ Vehicle : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelai
       Name "Test: compartment damage"
      }
      m_iCompartment 2
-     m_fDamage 250
+     m_fDamage 16250
     }
     CBM_FloodDamageUserAction "{ADE1A1DEF1000203}" {
      ParentContextList {
@@ -41,7 +41,7 @@ Vehicle : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelai
       Name "Test: compartment damage"
      }
      m_iCompartment 3
-     m_fDamage 250
+     m_fDamage 16250
     }
     CBM_FloodDamageUserAction "{ADE1A1DEF1000204}" {
      ParentContextList {
@@ -51,7 +51,7 @@ Vehicle : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelai
       Name "Test: compartment damage"
      }
      m_iCompartment 0
-     m_fDamage 625
+     m_fDamage 40625
     }
     CBM_FloodDamageUserAction "{ADE1A1DEF1000205}" {
      ParentContextList {
@@ -61,7 +61,7 @@ Vehicle : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelai
       Name "Test: compartment damage"
      }
      m_iCompartment 1
-     m_fDamage 625
+     m_fDamage 40625
     }
     CBM_FloodDamageUserAction "{ADE1A1DEF1000206}" {
      ParentContextList {
@@ -71,7 +71,7 @@ Vehicle : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelai
       Name "Test: compartment damage"
      }
      m_iCompartment 2
-     m_fDamage 625
+     m_fDamage 40625
     }
     CBM_FloodDamageUserAction "{ADE1A1DEF1000207}" {
      ParentContextList {
@@ -81,7 +81,7 @@ Vehicle : "{ADE1A1DE00000020}Prefabs/Vehicles/Boats/HMAS_Adelaide/CBM_HMASAdelai
       Name "Test: compartment damage"
      }
      m_iCompartment 3
-     m_fDamage 625
+     m_fDamage 40625
     }
     CBM_FloodRepairUserAction "{ADE1A1DEF1000208}" {
      ParentContextList {

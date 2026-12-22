@@ -91,8 +91,29 @@ class CBMC_FloodingCheck : CBMC_Check
 	protected float m_fShotConditionSince = -1;
 	protected float m_fFinalShotAt = -1;
 	protected ref array<string> m_aShots = {"baseline", "port", "paired", "flooded"};
+	protected ref array<CBM_FloodCompartmentTestComponent> m_aSavedControls = {};
 
 	override bool RunsOnClients() { return true; }
+
+	//! Holds compartments whose controls the world saved as enabled dry until Begin releases them,
+	//! so the check starts on an undamaged, upright boat.
+	override protected bool FindBoat()
+	{
+		if (!super.FindBoat())
+			return false;
+
+		array<Managed> controls = {};
+		m_Boat.FindComponents(CBM_FloodCompartmentTestComponent, controls);
+		foreach (Managed control : controls)
+		{
+			CBM_FloodCompartmentTestComponent test = CBM_FloodCompartmentTestComponent.Cast(control);
+			if (!test.IsEnabled())
+				continue;
+			test.Configure(true, 0, 0, true);
+			m_aSavedControls.Insert(test);
+		}
+		return true;
+	}
 
 	override protected float GetCalmSeconds()
 	{
@@ -215,6 +236,8 @@ class CBMC_FloodingCheck : CBMC_Check
 		}
 
 		m_Helm.ReleaseHelm();
+		foreach (CBM_FloodCompartmentTestComponent test : m_aSavedControls)
+			test.Configure(false, 0, 0, false);
 		if (m_bControls)
 			Case("manual_controls", CBMC_FloodingControls.Run(m_Boat), "actual_testing_prefab_user_actions_exercised=1");
 		s_Active = this;

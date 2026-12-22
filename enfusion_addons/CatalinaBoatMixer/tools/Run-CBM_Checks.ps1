@@ -309,7 +309,7 @@ function Start-Machine($Machine) {
                     if ($_ -eq (Quote-Argument $clientProfile)) { Quote-Argument (Join-Path $session $Machine.Name) } else { $_ }
                 })
             }
-            $arguments += @(Get-ClientSettingsArguments (Join-Path $session $Machine.Name))
+            $arguments += @('-userName', $Machine.Name) + @(Get-ClientSettingsArguments (Join-Path $session $Machine.Name))
             $Machine.Process = Start-Process -FilePath $clientExe -ArgumentList $arguments -WorkingDirectory $GameDirectory -WindowStyle $clientWindowStyle -PassThru
         }
         'game' {
@@ -499,7 +499,7 @@ if ($Play) {
                 else { $_ }
             }) + @('-maxFPS', "$MaxFps")
             if ($PlayClients -gt 1 -or $PlayManeuver -eq 'multiplayer') { $arguments += '-noFocus' }
-            $arguments += @(Get-ClientSettingsArguments $profile)
+            $arguments += @('-userName', $name) + @(Get-ClientSettingsArguments $profile)
             $style = if ($ShowClient) { 'Normal' } else { 'Hidden' }
             $process = Start-Process -FilePath $clientExe -ArgumentList $arguments -WorkingDirectory $GameDirectory -WindowStyle $style -PassThru
             $clients += [pscustomobject]@{ Name = $name; Profile = $profile; Process = $process; Console = $null; PlayerId = $null }

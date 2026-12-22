@@ -65,19 +65,13 @@ class MS_ScenarioAuthoringIntegrationValidationEntity : GenericEntity
 	{
 		GetGame().GetCallqueue().CallLater(CheckWarmupTeardown, TEARDOWN_POLL_MS, true);
 		CheckSharedRainbowVeilRuntime();
-		MS_ScenarioCompiledAuthoring compiled;
-		string failureReason;
-		BaseWorld world;
-		if (GetGame())
-			world = GetGame().GetWorld();
-		Check(
-			MS_ScenarioAssemblyCompiler.Compile(
-				world,
-				compiled,
-				failureReason
-			),
-			"typed scenario assembly compiles: " + failureReason
+		MS_ScenarioHostComponent host = MS_ScenarioHostComponent.Cast(
+			GetGame().GetGameMode().FindComponent(MS_ScenarioHostComponent)
 		);
+		MS_ScenarioCompiledAuthoring compiled;
+		if (host)
+			compiled = host.m_MS_CompiledAuthoring;
+		Check(compiled != null, "host compiles the typed scenario assembly");
 		if (!compiled)
 		{
 			Finish();
@@ -450,6 +444,19 @@ class MS_ScenarioAuthoringIntegrationValidationEntity : GenericEntity
 			m_iFailed,
 			level: level
 		);
+	}
+}
+
+// Retiring the originals removes entities the compiler looks up, such as a race
+// finish point on a ship, so the checks read the assembly the host compiled.
+modded class MS_ScenarioHostComponent
+{
+	ref MS_ScenarioCompiledAuthoring m_MS_CompiledAuthoring;
+
+	override protected void BeforeOriginalsRetire(MS_ScenarioCompiledAuthoring compiled)
+	{
+		super.BeforeOriginalsRetire(compiled);
+		m_MS_CompiledAuthoring = compiled;
 	}
 }
 

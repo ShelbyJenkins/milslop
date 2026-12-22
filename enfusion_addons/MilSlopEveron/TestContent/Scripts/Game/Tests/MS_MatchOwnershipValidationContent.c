@@ -16,7 +16,8 @@ modded class MS_ArenaEntity
 	{
 		// Keep the thirteen-marker fixture independent of props added to its
 		// host venue. Automatic capture has its own authored-arena runs.
-		if (System.IsCLIParam("msValidateArenaContent") && !System.IsCLIParam("msValidateAutoArena"))
+		if (System.IsCLIParam("msValidateArenaContent") && !System.IsCLIParam("msValidateAutoArena")
+			&& GetZoneId() == "vanilla")
 		{
 			reason = "";
 			return true;

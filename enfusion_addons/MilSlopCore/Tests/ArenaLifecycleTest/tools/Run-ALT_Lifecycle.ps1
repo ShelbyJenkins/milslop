@@ -71,7 +71,7 @@ try {
             # GameMode_Plain's auto spawn logic deploys the client, which is not given -autodeployFaction: a
             # diagnostics client answers each death with a diagnostics-only spawn request that the server,
             # built without diagnostics, cannot decode, and the server crashes.
-            $altClientArgs = $altShared + @('-maxFPS', '30', '-addons', 'B93719D4C02E68AF', '-addonsDir', (Quote-ALTArgument $altRoots), '-client', "127.0.0.1:$Port", '-profile', (Quote-ALTArgument $altClientProfile))
+            $altClientArgs = $altShared + @('-maxFPS', '30', '-addons', 'B93719D4C02E68AF', '-addonsDir', (Quote-ALTArgument $altRoots), '-client', "127.0.0.1:$Port", '-userName', "client$altClientCount", '-profile', (Quote-ALTArgument $altClientProfile))
             $altWindowStyle = 'Hidden'
             if ($ShowClient) { $altWindowStyle = 'Normal' }
             $altClient = Start-MSTestEngine $altClientExe $altClientProfile $altClientArgs $altWindowStyle
