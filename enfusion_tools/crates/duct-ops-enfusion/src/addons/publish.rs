@@ -36,6 +36,12 @@ pub struct Publish {
     /// Nonblank release notes of up to 30000 characters.
     #[cfg_attr(feature = "cli", arg(long))]
     pub change_note: String,
+    /// JPG or PNG file for the listing's cover. Omitting it keeps the current cover.
+    #[cfg_attr(feature = "cli", arg(long, value_name = "FILE"))]
+    pub preview_image: Option<AbsolutePath>,
+    /// Folder of JPG or PNG files that replace the listing's screenshots. Omitting it keeps them.
+    #[cfg_attr(feature = "cli", arg(long, value_name = "DIR"))]
+    pub screenshots: Option<AbsolutePath>,
     /// Stop after validation and packing. Omitting this flag requests an upload.
     #[cfg_attr(feature = "cli", arg(long))]
     pub dry_run: bool,
@@ -76,6 +82,10 @@ impl Publish {
                 "Provide nonblank change notes of at most 30000 characters without NULs",
             ));
         }
+        let preview_image: Option<wb::PublishAddonPreviewImage> =
+            Self::media(self.preview_image.as_ref())?;
+        let screenshots: Option<wb::PublishAddonScreenshots> =
+            Self::media(self.screenshots.as_ref())?;
         let (plan, profile, game_addons) = self.plan()?;
         let project = plan
             .target()
@@ -123,7 +133,7 @@ impl Publish {
         let (package_bytes, package_sha256) = Staging::inspect(&dir).map_err(Self::refuse)?;
         let note = stage.0.join("change-note.txt");
         fs::write(&note, &self.change_note).map_err(Self::refuse)?;
-        let job = PublishJob::new(&plan)
+        let mut job = PublishJob::new(&plan)
             .map_err(Self::refuse)?
             .with_dir(wb::PublishAddonDir(output.0))
             .with_version(wb::PublishAddonVersion(self.version.clone()))
@@ -131,6 +141,12 @@ impl Publish {
                 wb::PublishAddonChangeNoteFile::try_from(path_text(&note)?)
                     .map_err(Self::refuse)?,
             );
+        if let Some(image) = preview_image {
+            job = job.with_preview_image(image);
+        }
+        if let Some(dir) = screenshots {
+            job = job.with_screenshots(dir);
+        }
         if Self::listing(&workshop, mod_id)?.current_version != previous {
             return Err(Self::refuse(
                 "Workshop version changed during packing. Review the latest revision before retrying.",
@@ -156,6 +172,19 @@ impl Publish {
             package_sha256,
             profile,
         })
+    }
+
+    fn media<T: TryFrom<String, Error: Display>>(
+        path: Option<&AbsolutePath>,
+    ) -> Result<Option<T>, Refusal> {
+        path.map(|path| {
+            let path = path.as_ref();
+            let found = path
+                .canonicalize()
+                .map_err(|error| Self::refuse(format!("{}: {error}", EnginePath::plain(path))))?;
+            T::try_from(path_text(&found)?).map_err(Self::refuse)
+        })
+        .transpose()
     }
 
     fn plan(&self) -> Result<(LaunchPlan, String, PathBuf), Refusal> {
