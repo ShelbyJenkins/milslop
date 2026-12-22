@@ -18,7 +18,7 @@ with authored pitch/heading, 50 m/s speed and 75% throttle. Edit **Parking Hold*
 **Air Throttle** and **Air Speed** on the pads. The air pad's full transform
 sets launch pose; it does not enable autonomous flight.
 
-Use the [pad checks](https://github.com/ShelbyJenkins/milslop/blob/a411f6e516c8d91df876911c34ff46839e10b490/enfusion_addons/MotorPool/docs/systems/pad-spawning/validation.md#mp-pad-airplane-ground)
+Use the [pad checks](../../../../../MotorPool/docs/systems/pad-spawning/validation.md#mp-pad-airplane-ground)
 as separately recorded cases in this one session:
 
 1. Request all three starts as the host, then as the connected pilot. Review

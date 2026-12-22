@@ -1,5 +1,6 @@
 # Arma Reforger Server Deployment
 
+To start a server, follow [Host a server](../../../../../enfusion_tools/README.md#host-a-server).
 [Logging](LOGGING.md) covers production log levels and server diagnostics.
 [performance rotation](PERF_ROTATION.md) owns the local load-measurement harness.
 

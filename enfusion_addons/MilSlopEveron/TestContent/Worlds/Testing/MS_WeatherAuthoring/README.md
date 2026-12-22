@@ -111,23 +111,3 @@ The prefab's timeline starts with Light Showers, Overcast with Light Rain and Fo
 then Clear with Light Fog and the three snow conditions. Select a snow config in Resource Manager to edit its Snow Density
 and Snow Speed alongside the native cloud, fog and wind settings. Snow is rendered
 by the engine on clients; the dedicated server replicates its current intensity.
-
-Rain verification on 2026-10-17 (game build 1.8.0.13): engine screenshots confirmed
-rain streaks and ground splashes for Overcast with Light Rain and Fog (intensity range 0.50–0.55) and
-Light Showers (0.55–0.65), with vanilla Rainy and rain-disabled controls. A late
-joining standalone client rendered Overcast with Light Rain and Fog at the server's intensity 0.524599,
-followed the timed transition to Light Showers at 0.633450, and stopped rendering
-rain when authority switched to Clear (0). These checks cover precipitation;
-they do not establish fog visibility or every automatic-weather exit.
-Immediate editor switches held both wet states without an active state transition;
-the separate 10-second blend completed in 10.003 seconds. Restoring after each
-preview and entering Play succeeded, with native Overcast with Light Rain and Fog rain and no rain override.
-
-Automatic snow verification on 2026-10-17 (game build 1.8.0.13): a local game
-used a temporary deterministic native cycle with accelerated holds and blends:
-Clear -> Clear Day Flurries -> Overcast Snow -> Blizzard -> Rainy -> Clear.
-Screenshots confirmed all three snow effects. Runtime sampling confirmed smooth
-density/speed blends to 0.055/0.55, 0.35/1.1 and 0.9/2.5 respectively, zero rain
-in settled snow conditions, and zero snow after returning to rain and clear.
-The production snow controller ran unchanged; the temporary catalog and probe
-were removed. This run did not test multiplayer or late-join snow replication.

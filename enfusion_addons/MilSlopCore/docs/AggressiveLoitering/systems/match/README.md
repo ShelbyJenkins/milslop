@@ -1,6 +1,6 @@
 # Match Lifecycle and Win Conditions
 
-Aggressive Loitering implements a timed, three-team damage-scoring match under
+Aggressive Loitering implements a timed damage-scoring match under
 the Mil Slop host. Mil Slop Core owns outer match sequencing and arena
 rotation; `AL_MatchController` owns AL gameplay preparation, countdowns, result
 construction, and cleanup. `AL_TeamScoreComponent` owns damage and modifier
@@ -22,8 +22,8 @@ There is no AL-owned automatic restart and no AL-owned arena rotation.
 ## Defaults and test configuration
 
 The [server configuration guide](../../SERVER_CONFIG.md) owns mode settings
-and precedence. Read current defaults from the configuration example and the
-authored world instead of maintaining a second timing table here.
+and precedence. Read current defaults from the authored world
+instead of maintaining a second timing table here.
 
 The host policy supplies the result interval, currently `10 seconds` in the
 Everon assembly. That value is not part of the AL configuration.
@@ -174,4 +174,4 @@ transition out of Pils.
 [Match validation](VALIDATION.md) owns lifecycle and join/leave cases.
 [Respawn validation](../players/endless-respawn/validation.md) owns body
 retirement, placement ordering, and playable handoff checks. Use those procedures
-and their latest results instead of maintaining another acceptance list here.
+instead of maintaining another acceptance list here.

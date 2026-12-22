@@ -234,12 +234,9 @@ reads each loop corner once and reuses its terrain height for both adjacent
 edges. Each straight edge is then read from the heightmap at every point where
 it crosses a heightmap grid line or a cell diagonal, which is where a
 triangulated heightfield peaks along a straight line, so a hill between two
-corners raises the top exactly. Nothing depends on collision traces. The
-earlier horizontal `TraceFlags.WORLD` ray search gave the same answer within
-its 0.1 m bracket on Skau Point (2026-09-12); it was replaced so the top does
-not depend on terrain collision being loaded along a loop that can run
-kilometres from any player, and so the log can show the corner-only maximum
-beside the true one. Only the query is clipped to the actual terrain bounds;
+corners raises the top exactly. Nothing depends on collision traces,
+which would need terrain collision loaded along a loop that can run kilometres
+from any player. Only the query is clipped to the actual terrain bounds;
 the wall geometry retains its full authored length.
 
 Water does not require point sampling. A native along-edge spatial query finds
@@ -897,7 +894,8 @@ A built caster logs `RV_CURTAIN event=shadow_caster_tiles spans=<n> rows=<n>
 tiles=<n> tileSize=50 casterY=<y> material=<emat>`.
 `RV_CURTAIN event=build_auxiliary shadowCasterTiles=<n>
 probeVolumes=<n>` reports the committed tile count beside the probe count.
-Measured builds are in [validation](validation.md).
+The checks are in
+[validation](validation.md#rv-shadow-caster-001---static-shadow-caster-tiles).
 
 ### RGB ground line
 

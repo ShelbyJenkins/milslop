@@ -1,7 +1,6 @@
 # Pils
 
-Pils is the third arena in the initial Mil Slop Everon playlist and the
-authored acceptance arena for mixed team-spawn policies.
+Pils is the authored acceptance arena for mixed team-spawn policies.
 
 It is the arena entity in `Pils.layer`, which owns the canonical RV Zone ID
 `pils`. The border, team-region, and no-spawn

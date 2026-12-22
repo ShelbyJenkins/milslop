@@ -12,13 +12,8 @@ handbrake, locking rear differential, clutch, steering, shifting and lift.
 shifts and a first-drive hint. Game Master lists a Randomized prefab for each
 version in `Variants/`.
 
-Before MotorPool removed its custom view, the white Workshop Kozan recorded
-1 / 3 owner corrections, the same car with Everon's add-ons 2 / 2 and the
-race Touge 2 / 3. Each pair covers two 15 s drives on a paved Everon road at
-about 36 mph without boost or forced displacements. The Windows client ran
-at 90 FPS with 60 Hz physics and 51–55 ms median ping to the Linux server.
-The Touge stayed within the Workshop car's range. The server sometimes held
-an input for an extra step on both stock and tuned cars. Compare input timing
+The server sometimes holds an input for an extra step on both the Workshop
+car and the tuned cars. Compare input timing
 on both peers before attributing a hitch to the drift tune.
 
 The [test world](addon/Worlds/Testing/MS_SportsCoupeTest/README.md) seats the driver

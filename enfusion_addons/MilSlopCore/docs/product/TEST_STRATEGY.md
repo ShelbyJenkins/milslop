@@ -49,7 +49,7 @@ Run the maintained deterministic suites from their owners:
 RainbowVeil runs its four world-free suites (geometry, authoring compiler, veil
 modifier and zone membership) inside its `RV_GeometryValidation` world, so the
 Layer 2 RainbowVeil runner covers them. The
-[RainbowVeil test worlds](https://github.com/ShelbyJenkins/milslop/blob/fc52dd6c69c6f6db6a43467c4f28d95fd8557705/enfusion_addons/RainbowVeil/README-TECHNICAL.md#test-worlds)
+[RainbowVeil test worlds](../../../RainbowVeil/README-TECHNICAL.md#test-worlds)
 list owns their pass lines.
 
 Source and test output own suite names, counts, and pass signatures. This page
@@ -64,7 +64,7 @@ nondeterministic failure blocks progression until attributed and resolved.
 
 Run `Run-Validation.cmd` for RainbowVeil's seven regular worlds and
 `Run-CurtainSmokeValidation.cmd` for the Tasty Wax curtain smoke integration. The
-[RainbowVeil test worlds](https://github.com/ShelbyJenkins/milslop/blob/fc52dd6c69c6f6db6a43467c4f28d95fd8557705/enfusion_addons/RainbowVeil/README-TECHNICAL.md#test-worlds)
+[RainbowVeil test worlds](../../../RainbowVeil/README-TECHNICAL.md#test-worlds)
 list owns each world's executable and pass line. Some fixtures deliberately
 log `SCRIPT (E)` lines through production code: `RV_ZoneMembershipRegression`
 logs two `RV_PLAY_ZONE event=snapshot_rejected reason=source_invalid` lines
@@ -224,7 +224,7 @@ Run `./enfusion_addons/MilSlopEveron/TestContent/tools/Invoke-MSEveronWallBenchm
 variants on Everon: moving straight, static straight and static closed. Each
 must pass its correctness gate and show no regression against its pinned
 baseline. RV-PERF-001 in
-[RainbowVeil validation](https://github.com/ShelbyJenkins/milslop/blob/fc52dd6c69c6f6db6a43467c4f28d95fd8557705/enfusion_addons/RainbowVeil/docs/validation.md)
+[RainbowVeil validation](../../../RainbowVeil/docs/validation.md)
 owns the check, and the
 [Everon benchmark runbook](../../../MilSlopEveron/TestContent/docs/RV_EVERON_BENCHMARK.md)
 owns running it, baselines and comparison.

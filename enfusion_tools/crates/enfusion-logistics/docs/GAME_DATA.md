@@ -172,17 +172,9 @@ The sorted, case-insensitive extension filter is `.acp`, `.ae`, `.aex`, `.afm`,
 
 ## Qualification
 
-[LIVE] Reforger `1.8.0.10`, Steam build `24548213`, produced 6,568 tracked
-upstream script files and 36,469 generated PAK files totaling 120,725,137
-bytes. An ordinal virtual-path audit found zero duplicates. The two `.conf`
-files below PAK `scripts/` paths remained generated because Bohemia does not
-track them. Both repositories were clean, the generated commit message was
-`Import Reforger 1.8.0.10 corpus`, and its HEAD carried tag `1.8.0.10`.
-
-[LIVE] A second release preparation fetched the upstream repository, matched
-the manifest version, and returned `Reused` without PAK discovery or
-extraction. Searchable-handoff qualification is recorded in
-[`CORPUS_REFRESH.md`](CORPUS_REFRESH.md).
+[LIVE] A full preparation left both repositories clean, and an ordinal
+virtual-path audit found no duplicates. Reuse and the searchable handoff are
+recorded in [`CORPUS_REFRESH.md`](CORPUS_REFRESH.md).
 
 ## Design decision to make
 

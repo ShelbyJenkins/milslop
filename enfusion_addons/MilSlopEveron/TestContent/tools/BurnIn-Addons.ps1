@@ -62,7 +62,7 @@ function Get-BurnInAddons($Graph, $RepositoryPrefix, $Workshop) {
         $addons[$name] = $directory
         if (!$directory.StartsWith($repositoryPrefix, [StringComparison]::OrdinalIgnoreCase)) { continue }
         $files = @(Get-EnfusionProjectFiles $directory)
-        # An incomplete checkout would replace clyde's shared copy, which every later run mounts.
+        # An incomplete checkout would replace the host's shared copy, which every later run mounts.
         $tracked = @(& git -C $directory -c core.quotePath=false ls-files -- .)
         if ($LASTEXITCODE -ne 0) { throw "Listing the tracked files of $name failed; no add-ons were uploaded." }
         $nested = @($tracked | Where-Object { $_ -match '/[^/]+\.gproj$' } | ForEach-Object { $_.Substring(0, $_.LastIndexOf('/') + 1) })

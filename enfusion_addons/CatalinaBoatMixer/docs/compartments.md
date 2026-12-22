@@ -143,11 +143,6 @@ settings. Flooding trial prefabs add manual-control components on the boat, each
 compartment **Slot**; production boats contain none. Disable manual overrides
 before testing ordinary damage or repair.
 
-Moving Montique 12 cm on the server produced no confirmed correction.
-A shift of 1.2 m horizontally and 0.6 m vertically triggered corrections
-with the hull dry and half flooded. In both cases the captain kept control
-and the two hull heights converged to within 1 mm.
-
 Check one-sided partial flooding, opposing loads, a fully flooded side, repair/drainage,
 overtopping, engine-only water, mechanical engine failure and intake starvation separately.
 Compare a connected pilot and observer, late join and helm transfer. Check full sinking

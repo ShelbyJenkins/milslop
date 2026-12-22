@@ -382,8 +382,8 @@ ran out: there a stop request ends the readiness wait and stops the
 server the settle's way. The `ProfileOccupied`/`PortOccupied` preflights are
 not fleet admission and do not become it: they defend the run's own
 evidence (two runs in one profile corrupt the log a verdict is read
-from) and hold for CLI use where no fleet exists. The fleet-side half
-of the contract is recorded in `duct-ops-enfusion/docs/FLEET.md` §7.
+from) and hold for CLI use where no fleet exists. Fleet admission belongs
+to `duct-fleet`; see its [crate documentation](../../duct-fleet/src/lib.rs).
 
 ## The Workbench job family and its evidence tiers
 
@@ -410,9 +410,10 @@ and each type's doc states its own tier:
   the `Password` type and every diagnostic command-line view redact it,
   independent of what a particular engine build echoes.
 
-The package is library-first. The two focused CLIs expose the same planning
-and runtime APIs, while MCP consumers retain process handles and add their own
-admission and orchestration above this layer.
+The package is library-first. `reforger-launcher` and
+`reforger-quartermaster` expose the same planning and runtime APIs, while
+MCP consumers retain process handles and add their own admission and
+orchestration above this layer.
 
 ## Runtime ownership
 
@@ -430,17 +431,18 @@ admission and orchestration above this layer.
 Local mission enumeration is the planning layer's mechanism; choosing is
 the runtime layer's policy: an explicit reference wins, otherwise auto-select
 demands exactly one enumerated mission and refuses on none or several.
-A constructed reference uses the target's GUID-braced resource form,
-which is only meaningful for content the engine reaches through the
-emitted roots. Published scenarios are different: their resource GUID is
+A client gets the mission's project-relative path. A dedicated server gets
+the resource GUID form, read from the mission's `.conf.meta`. Both are only
+meaningful for content the engine reaches through the emitted roots.
+Published scenarios are different: their resource GUID is
 not derivable locally, so a published scenario reference must arrive as
 an explicit argument.
 
 ## Command line
 
-The two binaries sit behind the existing non-default `cli` feature with
-`required-features`, consume only the crate's public API, and keep parser
-types local to each binary. The launcher writes structured JSON to standard
+`reforger-launcher` and `reforger-quartermaster` sit behind the non-default
+`cli` feature with `required-features`, consume only the crate's public API,
+and keep parser types local to each binary. The launcher writes structured JSON to standard
 output. Quartermaster writes human-readable diagnostic text and deliberately
 makes no stable output-format commitment; structured consumers use the
 library API. The launcher stops the child after

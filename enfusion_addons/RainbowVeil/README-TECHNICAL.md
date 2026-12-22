@@ -395,10 +395,6 @@ per-query latching, and snapshot serials;
 Neither adapter contains a second arena boundary, and VoroDeploy does not depend
 on RainbowVeil.
 
-Roadblock Runners remains useful prior art for polygon coordinate conversion
-and recovery search, but its capture, objective, spawn, and bot-drive regions
-are mode-owned gameplay geometry rather than RainbowVeil play zones.
-
 ## Remaining work
 
 For the current bounded implementation ledger, including deliberately deferred

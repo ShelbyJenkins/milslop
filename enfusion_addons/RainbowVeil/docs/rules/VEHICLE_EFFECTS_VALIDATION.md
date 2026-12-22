@@ -10,7 +10,7 @@ became that fixture on 2026-09-23 when the addon was removed. The `VDT_*`
 entity names, the `VDT_Drag*` wrapper prefabs and the
 `VDT_VehicleDragComponent`, `VDT_LinearFactorComponent`, `VDT_KickComponent`,
 `VDT_StrengthSweepComponent` and `VDT_DragTelemetryComponent` scripts they
-mention were deleted with it; Git history up to that commit still holds them.
+mention were deleted with it, so these runs cannot be repeated.
 The water measurements come from the original boat lane. The current fixture
 contains the car and helicopter.
 
@@ -289,7 +289,7 @@ speed in m/s:
 | 2.00 | 5.42 | 5.09 | 4.77 |
 
 Deficit against the control at T+2.00 is 0.33 m/s at strength 0.5 and 0.65 m/s
-at strength 1.0 — a ratio of 1:1.97 against an intended 1:2. VDT-02 passes.
+at strength 1.0 — a ratio of 1:1.97 against an intended 1:2.
 
 **Water works.** The boats settle from the y=2 spawn and bob around y = -0.3,
 so they are floating, not beached. The dragged boat carried 0.39 m/s less
@@ -297,7 +297,7 @@ residual speed than the control at every one of five re-kicks (21.07 against
 21.46), and reached 7.30 m/s against the control's 8.87 at T+2.00. One rigid-body
 call path does reach a hull driven by native buoyancy thrust.
 
-**`SetLinearFactor` is a no-op on a vehicle root body — VDT-06 fails.** Driven
+**`SetLinearFactor` is a no-op on a vehicle root body.** Driven
 to an extreme `<0.1, 1, 0.1>`, a 20 m/s kick still produced exactly 20.00 m/s,
 and the coast-down was identical to the control at every sample to two decimal
 places (17.97/16.12/14.26/12.45/10.66/8.89/7.15/5.42 against
@@ -313,189 +313,16 @@ direct proof that reusing the prefab's component GUID was the correct fix.
 ### What this run did NOT test
 
 **Air.** The helicopter never flew. It scraped along the ground and stopped in
-about 1.25 s, so VDT-05 is untouched — the numbers it produced measure ground
+about 1.25 s, so drag in the air is untested — the numbers it produced measure ground
 friction, not airspeed.
 
-**Peer agreement.** Single peer, so VDT-03 is untouched. The residual metric
+**Peer agreement.** Single peer, so this is untested. The residual metric
 also needs the kicks disabled before it can be read: an instantaneous 20 m/s
 delta-v is a genuine velocity step, and the trapezoidal predictor correctly
 reports it as a residual. This run peaked at 0.331 with six samples over the
 0.25 threshold on the server alone, which is the harness, not a correction pop.
 
 **Driving feel.** No driver. The drag was measured against rolling resistance on
-a coasting vehicle, not against engine power on a driven one, so VDT-01's
+a coasting vehicle, not against engine power on a driven one, so the
 qualitative question — does it read as an engine bogging down — is still open.
 That one needs a person in the seat.
-
-## The scene
-
-`Worlds/Testing/VDT_VehicleDragTest` is a `SubScene` of `MpTest_Basic`, matching
-the low-gravity harness. Flat and featureless is the point: no terrain gradient,
-no water, nothing that could be mistaken for the effect under test.
-
-The terrain is a 256 m square and the world carries an ocean —
-`MpTest.ent` declares `OceanMaterial` and `OceanSimulation` — so the island is
-surrounded by open water. That is why the rope harness had to build a static
-runout from x=250 out to x=1050: past the terrain edge there is sea, not ground.
-
-`VDT_DriveRunout` is the same trick, copied from that harness. Without it a
-12-second drive leaves the terrain and the resulting free-fall produces a large
-centre-of-mass residual on every peer, reading exactly like the correction-pop
-signature VDT-03 exists to detect.
-
-The water is what makes the third vehicle category testable in the same scene.
-
-The scene now holds one vehicle of each type — `VDT_Car`, `VDT_Heli` and
-`VDT_Boat` — each configured by hand in the World Editor. The control/half/full
-variants below existed for the unattended measurement run recorded above and
-have been removed.
-
-The car is the M151A2 the rope harness used, so residual numbers are directly
-comparable with the low-gravity runs. The helicopter is deliberately the UH1H
-rather than the Mi8: at 2365 kg it has the thinner thrust margin, so if a given
-coefficient is going to be dangerous in the air it will show there first.
-
-## VDT-01: does drag read as power loss
-
-Drive `VDT_Car_DragFull` and `VDT_Car_Control` over the same stretch. The
-question is qualitative and it is the one that decides the mechanism: does the
-drag read as an engine bogging down, or does it read as sticky and wrong?
-
-Pass: reduced top speed and lazier acceleration, with steering, braking and
-contact behaviour unchanged. Fail: the car feels like it is being pulled, fights
-the wheel, or the effect is imperceptible at `k = 0.033` and a 1 m/s² cap.
-
-`k` is set so the cap is a ceiling rather than the operating point. Deceleration
-is `k * strength * speed`, so the cap binds above `cap / (k * strength)` — at
-`k = 0.033` that is about 30 m/s at full strength, i.e. only at the top of the
-speed range. The earlier value of 0.35 put that crossover at 2.86 m/s, which
-would have made every speed above walking pace decelerate identically and turned
-the mechanism into a constant-force handbrake.
-
-`[VDT-DRAG]` reports applications, last applied acceleration and speed once per
-second on each peer. Note the ceiling is invisible at rest and only bites with
-speed, which suits a boundary mechanic but means a stationary driver feels
-nothing.
-
-## VDT-02: strength linearity
-
-Compare `VDT_Car_DragHalf` against `VDT_Car_DragFull` at the same throttle over
-the same distance. Terminal speed should differ in a way that tracks strength
-monotonically. This is what makes the mechanism drivable from the RainbowVeil
-0..1 rather than a switch.
-
-Watch for the cap masking the difference: if both vehicles are clamped at the
-deceleration ceiling, strength stops mattering and the two read identically.
-That is an artefact of the parameter pair, not a property of the mechanism — at
-`k = 0.033` the half-strength car should not reach the cap at all. If the two
-read identically anyway, lower the coefficient before concluding strength does
-not scale.
-
-## VDT-03: peer agreement
-
-The reason the mechanism could fail for reasons unrelated to feel. Run a host
-and a real connected client, drive from the client, and compare `[VDT-RESIDUAL]`
-on both peers.
-
-The residual is the low-gravity harness's metric, reused unchanged: measured
-centre-of-mass movement against a trapezoidal velocity prediction over elapsed
-world time, with samples 0.25 s or further apart discarded. It is an estimate,
-not an engine reconciliation notification, and a small residual does not prove
-visual smoothness.
-
-Pass: client and server peak residuals stay in the same range. Fail: the client
-peaks near 1 m while the server stays near 0.1 m, which is the correction-pop
-signature the rope harness recorded under load.
-
-The rope case failed here, but under a load that does not resemble this one: an
-off-centre tether saturating at 9,432 N on the same jeep, with extensions of
-19–22 m against a 13 m rest length. This drag is centred, velocity-opposing and
-capped near 1 m/s², roughly an eighth of that. The empty-vehicle probe with
-centre impulses did not reproduce the snap at all. So the expectation is that
-this passes where the rope failed — and if it does not, that is the finding.
-
-## VDT-04: application phase
-
-`VDT_VehicleDragComponent` exposes SIMULATE, FIXEDFRAME and FRAME because the
-low-gravity force-timing probe found the phase mattered. Run the same case in
-each and compare residuals and felt smoothness. The control run records 720
-native simulation callbacks per 12-second drive, so SIMULATE is 60 Hz.
-
-Cancelling several physics steps with one larger impulse can produce an
-alternating velocity even when the average acceleration is correct. That points
-at the LOW application rate, not the per-frame phase: the per-application
-velocity step is cap * interval, so the 5 Hz default gives a 0.2 m/s jump five
-times a second at a 1 m/s^2 cap, against 0.017 m/s at 60 Hz. `m_iApplicationsPerSecond`
-is clamped to 1..60 independently of frame rate, so 5 Hz is always the coarsest
-step and the strongest snap candidate. Run `m_iApplicationsPerSecond` 5 against
-60 at a fixed phase, then vary the phase separately.
-
-## VDT-05: air
-
-Drive `VDT_Heli_DragFull` and compare with `VDT_Heli_Control`. Two things are
-being checked at once: whether the drag is felt in the air at all, and whether
-horizontal-only opposition is the right default.
-
-`m_bHorizontalOnly` is on by default because linear opposition to full velocity
-also opposes vertical motion, which slows a helicopter's descent rather than
-only its airspeed — an impairment that makes the aircraft safer is the wrong
-outcome. Turn it off deliberately to confirm that reasoning rather than assuming
-it.
-
-Helicopters were explicitly unaccepted in the low-gravity work, so there is no
-prior result to lean on here.
-
-## VDT-06: linear factor characterisation
-
-`VDT_Car_LinearFactor` writes `Vector(0.6, 1, 0.6)` at full strength. Three
-questions, none answerable from the corpus:
-
-1. Is the factor world space or body space? The header does not say and the one
-   shipped call passes `vector.Zero`, which is frame-agnostic. `X == Z` keeps
-   the response heading-independent either way, which is why it is written that
-   way.
-2. Does a driven vehicle's motion route through the root body's scaled
-   integrator at all? The vehicle simulation runs in native systems whose
-   exposed API never touches `Physics`, so it may simply have no effect.
-3. It scales contact and friction impulses too. Drive into a kerb and watch
-   contact behaviour, not only top speed — penetration resolution and grip may
-   degrade as jitter or sinking into geometry alongside the intended effect.
-
-Y stays at 1. Y is vertical in Enfusion and the factor scales gravity with
-everything else, so anything below 1 there changes effective weight.
-
-## VDT-07: water
-
-`VDT_Boat_Control` and `VDT_Boat_DragFull` sit off the southern shore at z=-20,
-clear of the runout plane's footprint.
-
-This is the case that decides whether "one code path for every vehicle" is
-actually true. The boat is a wheeled simulation with a hull floated and pushed
-by `SCR_VehicleBuoyancyComponent`, so its thrust comes from a native component
-whose attributes have no script accessors at all. The drag acts on the root
-rigid body, downstream of whatever produces that thrust, so it should apply —
-but "should" is the reason the case exists.
-
-Pass: the boat decelerates like the car did, and `[VDT-DRAG]` shows applications
-accumulating. Fail: applications accumulate but speed is unaffected, which would
-mean buoyancy thrust is re-establishing velocity faster than the capped impulse
-removes it, and the 1 m/s² ceiling is simply too low for a hull.
-
-The y=2 spawn height is deliberate — a buoyant hull settles down onto the
-surface, and the exact sea level is the one number here not read from a file.
-Confirm both boats are floating, not sunk or beached, before reading anything
-else.
-
-## Not covered
-
-Occupied-vehicle behaviour beyond VDT-01 and VDT-03, latency, join-in-progress,
-ownership handoff mid-effect, and interaction with a vehicle that is already
-damaged are all open.
-
-## Before any of this runs
-
-The addon has never been opened in Workbench. Prefab, world and component GUIDs
-were authored by hand, so the first Workbench pass has to register the resources
-and confirm nothing collides. Compile the scripts before the first Play session;
-a hand-authored component GUID that Workbench rejects will present as a missing
-component rather than as a file error.

@@ -343,51 +343,16 @@ mod they have also published means their working copy.
 ## Composition into `duct-ops-enfusion`
 
 The standalone library and CLI remain independent of the Workbench core.
-Composition lands as separate work.
 
-**Landed.** The dependency resolver has two consumers: the launch
-preflight refuses a start whose graph does not resolve, and the
-`workshop` tool's `project` action reports the same resolution as a
-read. The executable roles moved here, so `REFORGER_APP_ID` and the
-`Reforger*` targets are declared once. `documents_folder` and
-`documents_candidates` are the workspace's only Documents resolution.
-The reads — host inventory, project publish identity, remote metadata —
-are registered as the `workshop` tool, which retires the deferred
-`workshop_info` spec and gives it the remote backend it never had.
-
-Two shape decisions changed on the way here, and both were deliberate:
-
-- **Not one tool over all four capabilities.** This section previously
-  planned a single tool with an internally tagged parameter enum
-  covering metadata, inventory, acquisition, and removal. The surface
-  rules refuse that: a read-only tool must not hide a mutating action
-  behind an enum value. Acquisition fetches over the network and writes
-  into a directory the user's own game reads; removal deletes. The three
-  reads ship as `workshop`; the two mutations are not reachable from its
-  parameter type at all.
-- **A flat parameter struct with an `action` field**, not an internally
-  tagged enum. It matches `game_launch`, the tool it most resembles, and
-  the per-action field ownership it needs is enforced by an explicit
-  refusal that names the offending fields — which an untagged enum would
-  report as a deserialization failure instead.
-
-**Outstanding.**
-
-- Acquisition and removal endpoints, if they ship, ship as their own
-  tools with their own admission rather than as actions on `workshop`.
-- Auto-download of unresolved dependencies stays opt-in, never a
-  default, with an optional target root defaulting to the game client's
-  Workshop download directory. Nothing implements it today, and the
-  `workshop` tool deliberately does not: its `project` action names the
-  missing GUID and reports whether it is acquirable, which closes the
-  caller's retry loop without taking the action unilaterally.
+- The launch preflight refuses a start whose dependency graph does not
+  resolve, and `addons for-project` reports the project's resolution as
+  a read.
+- Project starts resolve installed content offline by default.
+  Downloading dependencies stays opt-in.
 - Install-provided GUIDs must be excluded from any acquisition path.
   Every project declares the base game (`58D0FB3206B6F859`), which is
   not Workshop-downloadable, so a path that treats an unresolved GUID as
   an acquisition target will try to fetch the base game.
-- The `workshop` tool is registered but not yet driven live. Its pass is
-  host tier — the singleton, the real installed game, and the real
-  Workshop endpoint — so it needs no Workbench.
 
 ## Two version identifiers, one comparable
 
@@ -403,15 +368,6 @@ A role reports both, and they answer different questions.
   are unrelated, so this is the identifier that detects Workbench/game
   skew. It is also the format installed add-ons record as the game
   version they target, making the two directly comparable.
-
-Verified live 2026-08-12: game, server, and Workbench all report
-`1.7.0.54` under build IDs `23758462`, `23728491`, and `23728520`, and
-the engine's own startup banner in both the game and Workbench logs
-reports `1.7.0.54` — so the statically read value is what the engine
-would tell you at runtime.
-
-The workspace-level composition remainder — auto-download policy, the
-acquisition and removal endpoints — is separate work.
 
 ## The vendored store and launch preflight
 

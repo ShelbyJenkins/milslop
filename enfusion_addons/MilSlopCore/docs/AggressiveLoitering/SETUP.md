@@ -60,8 +60,8 @@ Preparation retries neither reapply the team set nor repeat SaltLine's reset.
 
 SaltLine owns logical slots only. `AL_BotPopulationComponent` realizes desired
 slots as the configured character actors and reports presence through `SetBotActorPresent`.
-With `H` assigned players, the desired count is `max(7 - H, 0)`. A lower
-target never deletes a living actor: SaltLine reports the difference as
+The matchup's **Bot Share Percent** sets the desired count, reduced when assigned
+players leave fewer free seats than that. A lower target never deletes a living actor: SaltLine reports the difference as
 retirement debt, and deaths go unrefilled until that debt reaches zero.
 
 ## Shared geographic deployment authoring
@@ -91,7 +91,7 @@ staging zone. It is not a combat-arena boundary and does not assign a player
 to any named team. VoroDeploy chooses each point and performs containment,
 ground, clearance, spacing, and final placement.
 
-Geo markers (`MS_WarmUpAreaTeamGeoMarkerEntity`) carry no team identity â€”
+Geo markers (`MS_WarmUpAreaTeamGeoMarkerEntity`) carry no team identity —
 only a positive `Warmup Area Team Geo Id`, unique within their area (ids may
 repeat across areas, since each area's marker set is independent). Which team
 stands at which marker is the matchup's decision: every team beneath a
@@ -253,9 +253,9 @@ bot key without putting cosmetic policy in AL's gameplay code.
 ## Aggressive Loitering physical population
 
 `AL_BotPopulationComponent` authors only its resource references (group,
-per-faction characters, waypoint). Its six numeric policy values â€” refill
+per-faction characters, waypoint). Its six numeric policy values — refill
 delay, spawn interval, reconcile interval, diagnostic cadence, waypoint
-radius, and combat-waypoint spread â€” come exclusively from the Aggressive
+radius, and combat-waypoint spread — come exclusively from the Aggressive
 Loitering server configuration (the world root's pacing and the matchup's
 rules, or their JSON/CLI override) and are applied before population starts.
 
@@ -271,18 +271,15 @@ world host owns the shared corpse, loose-item, and vehicle lifetimes.
 
 | Field | Current value | Meaning |
 | --- | --- | --- |
-| scenario world / mission | `MS_Everon` in `MilSlopEveron` | The world assembly owns scenario and arena content. |
-| `Vanilla.layer` arena | Zone ID `vanilla` | First Everon arena in the initial Mil Slop playlist. |
-| arena origins and transforms | authored per arena in the world | Applied to each arena's local polygon anchors and its center-default bot-convene marker. Read them from `MS_Everon_Layers/default.layer`; they move when someone drags an arena. |
+| scenario world / mission | `MS_Everon` in `MilSlopEveron` | The world assembly owns scenario and arena content. The [matchup index](../../../MilSlopEveron/docs/MATCHUP_INDEX.md) lists its arenas. |
+| arena origins and transforms | authored per arena in the world | Applied to each arena's local polygon anchors and its center-default bot-convene marker. Read them from the arena's own layer in `MS_Everon_Layers/`; they move when someone drags an arena. |
 | typed `Bot Convene` or `MS_BotBoardVehicle.et` child | One movable marker beneath each matchup | Belongs to the nearest matchup and supplies that matchup's combat center, so two matchups in one arena may centre differently. The [Board Vehicle variant](../../README.md#bot-boarding-objective) approaches the exact marker and boards a configured vehicle; it must lie inside the playable area. The entity name is only a label. Near-edge scatter and accidentally exterior markers are projected back into the playable interior. |
-| `IslandedInAStreamOfStars.layer` arena | Zone ID `islanded-in-a-stream-of-stars` | Second Everon arena in the initial Mil Slop playlist. |
-| `Pils.layer` arena | Zone ID `pils` | Third production arena and mixed-team-spawn acceptance venue. |
 | `RV_PlayZoneComponent` | host-selected arena binding | The single provider activates the arena selected by MilSlopCore. |
 | matchups | weighted rotation | Matchups inherit world, mode, and arena IDs. |
 | `VDEP_SpawnGeometryComponent.m_PlayArea` | `MS_VoroRainbowVeilPlayArea` | AL-owned adapter over the provider snapshot; contains no geometry of its own. |
-| per-matchup spawn authoring | Pils and islanded in a stream of stars teams bind authored zones; FIA is explicit random-in-arena everywhere; overall boundary buffer `3 m` by default | `MS_VoroRainbowVeilArenaAuthoringSource` publishes one VoroDeploy arena per effective playlist entry, keyed `ms_entry:entryId`, from the entry's compiled team bindings and no-spawn shapes; no authored VoroDeploy arena ID or Mil Slop arena record is required. |
+| per-matchup spawn authoring | each team binds authored zones or explicit random-in-arena placement; overall boundary buffer `3 m` by default | `MS_VoroRainbowVeilArenaAuthoringSource` publishes one VoroDeploy arena per effective playlist entry, keyed `ms_entry:entryId`, from the entry's compiled team bindings and no-spawn shapes; no authored VoroDeploy arena ID or Mil Slop arena record is required. |
 | `Curtain / Boundary / Outer Bounds` | `100 m` | Defines the logical 100% point and the distance at which every arena's outer wall is generated. |
-| `RV_ZoneConfigurationComponent` on each arena | zone identity | The arena entity is the RV zone; a matchup overrides presentation through its Settings child. See [shared settings authoring](https://github.com/ShelbyJenkins/milslop/blob/fc52dd6c69c6f6db6a43467c4f28d95fd8557705/enfusion_addons/RainbowVeil/docs/SHARED_DEFAULTS.md). |
+| `RV_ZoneConfigurationComponent` on each arena | zone identity | The arena entity is the RV zone; a matchup overrides presentation through its Settings child. See [shared settings authoring](../../../RainbowVeil/docs/SHARED_DEFAULTS.md). |
 | `Chromatic Aberration / Enabled` | `true` | Enables client-local chromatic aberration. |
 | `Chromatic Aberration / Start / End` | `-14% / 100%` | Begins inside the boundary and reaches full power at Outer Bounds. |
 | `Chromatic Aberration / Maximum Power` | `0.012` | Zone power composes with native morphine using `max`. |
@@ -319,8 +316,7 @@ and the Everon procedure in
 ## Required dependencies and validation
 
 `MilSlopCore.gproj` packages AL, OnePointZeroOne, and the shared services,
-including SaltLine and their Base Game, RainbowVeil, VoroDeploy, and
-Mil Slop Content dependencies.
+including SaltLine, and lists their dependencies.
 The Everon project depends on Core and supplies terrain-specific content.
 
 After changing a setting, run the guarded Workbench build and follow the

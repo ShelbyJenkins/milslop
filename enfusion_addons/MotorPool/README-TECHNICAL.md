@@ -13,7 +13,7 @@ fresh positions inside an editable outline, with an approximate capacity
 preview in Workbench and queued overflow when space is occupied.
 Respawning ground and water pads keep an uncrewed vehicle available, using
 one prefab or a random list, and replace it after vacancy, wrecking or abandonment.
-Remaining work is in the [project](docs/PROJECT.md).
+Deferred work is in the [project](docs/PROJECT.md).
 
 Anti-camping is deferred: damaging players and vehicles that block a pad, the
 exit corridor and buffer around it, and spawn protection. Its design is kept in
@@ -50,10 +50,10 @@ Shootin' Seats updates rider mounts on vehicle movement and each frame.
 
 ## Documentation
 
-- [Project](docs/PROJECT.md) lists the remaining v1 work and what is deferred.
-- [Pad spawning](docs/systems/pad-spawning/README.md) is the v1 design and
+- [Project](docs/PROJECT.md) lists what is deferred.
+- [Pad spawning](docs/systems/pad-spawning/README.md) is the design and
   authoring guide; its [validation](docs/systems/pad-spawning/validation.md)
-  holds the v1 checks.
+  holds the checks.
 - [Pad enforcement](docs/systems/pad-enforcement/README.md) is the deferred
   anti-camping design.
 - [Vehicle automation](docs/systems/vehicle-automation/README.md): native AI

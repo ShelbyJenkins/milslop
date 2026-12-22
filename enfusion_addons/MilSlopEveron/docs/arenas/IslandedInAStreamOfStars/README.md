@@ -17,7 +17,7 @@ clears the northern land escape. Swimming estimates must include travel from
 a valid spawn to the shore as well as the swim; shoreline clearance alone does
 not establish an escape.
 
-The arena's Settings child enables [soft contact](https://github.com/ShelbyJenkins/milslop/blob/fc52dd6c69c6f6db6a43467c4f28d95fd8557705/enfusion_addons/RainbowVeil/docs/PRESENTATION.md#soft-contact)
+The arena's Settings child enables [soft contact](../../../../RainbowVeil/docs/PRESENTATION.md#soft-contact)
 across the curtain. The straight path sets travel direction and distance; its four
 point components set the approach and two acceleration segments. Visual Cadence
 and Effects Cadence can be tuned independently on the path.

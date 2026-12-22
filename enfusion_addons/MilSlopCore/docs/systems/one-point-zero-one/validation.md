@@ -33,11 +33,11 @@ references an OPZO test catalog, component, or world.
 
 **Method:**
 
-1. Build `ArmaAssets/MilSlopContent/MilSlopContent.gproj`, requiring a
+1. Build the Mil Slop Content project, requiring a
    fresh resource database and no reference to a Mil Slop script class.
-2. Build `milslop/enfusion_addons/MilSlopCore/addon/MilSlopCore.gproj` without Content
+2. Build `enfusion_addons/MilSlopCore/addon/MilSlopCore.gproj` without Content
    mounted, requiring no script/compiler error and no Content resource.
-3. Build `milslop/enfusion_addons/MilSlopEveron/addon/MilSlopEveron.gproj`, requiring
+3. Build `enfusion_addons/MilSlopEveron/addon/MilSlopEveron.gproj`, requiring
    every catalog resource to resolve.
 4. Run static validation against each project and reject unexpected
    dependencies, cross-project implementation references, missing metadata,

@@ -85,39 +85,6 @@ Do not accept a base-game hard end screen or world reload. Players remain in
 the same engine scenario while Core presents the result, tears the match down,
 and selects the next entry.
 
-## Required multi-match run
-
-Complete all three accelerated entries and reach the fourth preparation in one
-continuous authority session:
-
-1. Vanilla: deal no valid damage; require a zero-score draw.
-2. Wait through Core's ten-second result interval. Require one AL teardown, one
-   arena deactivation, and islanded in a stream of stars activation with fresh zero scores.
-3. islanded in a stream of stars: produce a clear nonzero leader, continue scoring past 100,
-   and require the match to remain live until timeout.
-4. Continue damage after completion and require no mutation.
-5. Wait for one clean teardown and Pils activation. Require no duplicate HUD,
-   callbacks, health audit, spawn scope, bot work, or match tick.
-6. Pils: complete the mixed spawn-policy checks and timed result.
-7. Wait through teardown and require Vanilla to activate with a new sequence
-   and generation, proving wraparound without a scenario restart.
-
-The authoritative outline is:
-
-```text
-MS_SCENARIO event=arena_activated arenaId=vanilla ...
-AL_MATCH event=complete reason=timeout ...
-MS_SCENARIO event=arena_deactivated arenaId=vanilla
-MS_SCENARIO event=arena_activated arenaId=islanded-in-a-stream-of-stars ...
-AL_MATCH event=complete reason=timeout ...
-MS_SCENARIO event=arena_deactivated arenaId=islanded-in-a-stream-of-stars
-MS_SCENARIO event=arena_activated arenaId=pils ...
-AL_MATCH event=complete reason=timeout ...
-MS_SCENARIO event=arena_deactivated arenaId=pils
-MS_SCENARIO event=arena_activated arenaId=vanilla ...
-AL_LIFECYCLE_VALIDATION event=summary result=PASS cycles=3 ... failures=0
-```
-
 ## HUD and replication
 
 - The top-center card displays the heat's active supported teams in supplied

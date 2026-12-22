@@ -50,22 +50,13 @@ recharges on its own. See
 
 The driver predicts wheel and water launches. The server waits up to 100 ms
 for the matching vehicle position, checks support and tracks both cooldowns.
-At 26.5 mph on land, both peers launched on the same move, eliminating a
-six-move lead and a 33 cm correction. Near 40 mph, forced corrections
-sometimes erased part or most of the driver's jump while the server completed it.
-In paired water launches near 9 mph, the upward correction was 14 cm
-against 48 cm previously. Another launch corrected 58 cm horizontally and
-49 cm upward. The driver reached the server's apex in all three.
+Near 40 mph, a forced correction can still erase part of the driver's jump
+while the server completes it.
 
-With boost pressed at 17.3 mph, the driver lost 2.5–2.6 mph just before
-splashdown in three of four local runs. Timing boost to buffered movement
-avoided that loss in three repeats, with entry at 22.2–22.3 mph. Pressing
-at immersion instead produced a 45 cm correction when `IsInWater()` differed
-for three steps. Held boost resumes the server's curve after recharge.
-The driver got 99.8% initial thrust on three restarts. A partial re-press
-gave 22.7%, the level previously seen even after a full recharge.
-Peak driver corrections in open water fell from 2.96–3.03 m to 1.98–2.04 m
-in two 30 s runs per setup.
+Boost is timed to buffered movement so the driver keeps speed into splashdown.
+Pressing it at immersion can still cause a correction, because `IsInWater()`
+can differ between peers for a few steps. Held boost resumes the server's
+curve after recharge.
 
 In a standalone checkout, add `JumpingDuckmobile.gproj` in Workbench and
 open `Worlds/Testing/DKM_DuckmobileTest/DKM_DuckmobileTest.ent`.

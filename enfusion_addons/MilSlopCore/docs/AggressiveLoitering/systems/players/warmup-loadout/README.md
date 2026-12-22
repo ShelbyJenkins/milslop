@@ -88,7 +88,7 @@ their team's faction, so a mis-authored staging prefab fails the placement
 loudly instead of staging a faction body.
 
 Combat bodies are never touched by this service. The
-[round-start transition](../../match/README.md#starting) retires staged bodies
+[round-start transition](../../match/README.md#preparing-and-starting) retires staged bodies
 and creates combat replacements from their faction loadouts, so the faction
 kit returns untouched. That lifecycle owner defines retirement and cleanup;
 the loadout service does not keep its own corpse or transition policy.

@@ -125,7 +125,7 @@ and seats new ones.
 `Seat Players` does the same for the players in a Workbench session, one pad
 each and again after each respawn, with each player's faction as the `team`.
 
-## MP-PAD-RESPAWN
+## MP-PAD-CREW-DEATH
 
 Set `Auto Kill Delay Ms` long enough for the crews to drive off. Each pad
 serves a replacement after its crew dies, while the first vehicle stays where

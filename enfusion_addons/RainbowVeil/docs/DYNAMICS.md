@@ -181,12 +181,11 @@ is authoritative and must reach clients through replicated state.
   evaluation intervals range from roughly 50 ms for local effects to 250 ms for
   several server rules. Fast motion can therefore move the boundary across an
   entity between evaluations; semantics are “where is the entity now,” not
-  “did the boundary cross it.” Add a speed limit, hysteresis/grace, or a central
-  membership sampler if crossing events matter.
+  “did the boundary cross it.” Add a speed limit, hysteresis/grace, or a
+  swept-boundary test if crossing events matter.
 - Each rule pass is coherent, but separate rule callqueues can observe adjacent
   revisions if the driver publishes between them. Update at one stable schedule
-  point, or add the planned central sampler when cross-rule same-tick ordering is
-  required.
+  point when cross-rule same-tick ordering is required.
 - Moving the Workbench `RV_ZoneCircleEntity` itself is not a runtime driver; its
   origin and sphere radius are copied only when `BuildShape` runs.
 - A constant-radius visual ring could eventually keep pooled markers and move
@@ -291,10 +290,11 @@ behaves.
 
 ### 5. Sampling semantics
 
-There is no central membership record, swept-boundary crossing test,
-hysteresis, or grace period. Existing per-rule sampling is enough for a slow
-first prototype, but game design must explicitly accept its cadence or fund the
-central sampler before faster motion.
+The [shared membership layer](rules/README.md#shared-membership-layer) samples
+each subject once per pass but keeps no history between passes. There is no
+swept-boundary crossing test, hysteresis, or grace period. That is enough for a
+slow first prototype, but game design must explicitly accept its cadence before
+faster motion.
 
 ### 6. Dynamic validation
 

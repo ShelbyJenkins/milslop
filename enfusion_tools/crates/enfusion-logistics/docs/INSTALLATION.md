@@ -52,11 +52,7 @@ defect survived a working live acquisition.
 
 ### Confirmed: all three roles resolve, with distinct Steam builds
 
-Driven through the three-role binaries report — `examples/binaries.rs`
-at the time, `reforger-quartermaster binaries` since the examples were
-folded into the command line — and then end to end through
-`duct-tale-enfusion doctor`, which reaches the roles through the MCP
-singleton:
+Reported by `reforger-quartermaster binaries`:
 
 | Role | App | Steam build | Product version |
 |---|---|---|---|
@@ -123,46 +119,6 @@ Parsing would fail on real binaries regardless — BattlEye writes
 `battleye/BEService_x64.exe` carries no version resource at all. Reading
 it reports absence rather than failing.
 
-## 2026-08-12 — `wb_doctor` through the singleton
-
-Driven with `duct-tale-enfusion doctor` against a host built from this
-branch, after confirming no other host held the machine-wide singleton.
-
-```json
-"selected_server": {
-  "build": {
-    "scheme": "steam-app-manifest-v1",
-    "value": "appid=1874900;buildid=23728491;depots=1874901:1137834693087579481,1874903:5558725977293484930"
-  },
-  "executable": "D:\\SteamLibrary\\steamapps\\common\\Arma Reforger Server\\ArmaReforgerServerDiag.exe",
-  "install_dir": "D:\\SteamLibrary\\steamapps\\common\\Arma Reforger Server",
-  "version": {
-    "company_name": "Bohemia Interactive Studio",
-    "file_version": "1.7.0.54",
-    "product_name": "Arma Reforger",
-    "product_version": "1.7.0.54"
-  }
-}
-```
-
-The `selected_server` block could not previously exist, and
-`selected_game` previously reported `"server_executable": null` on this
-machine despite the server being installed.
-
-### Method note: the machine-wide singleton falsifies results
-
-The first attempt returned the old output shape. The cause was another
-worktree's host holding the singleton, which the CLI attached to
-silently:
-
-```
-PID 14012  ...\worktrees\github-issue-8-implications-d4efea\target\debug\duct-tale-enfusion-host.exe
-```
-
-Any live pass driven through a frontend must first confirm which binary
-owns the singleton. This is the failure described in issue #4, observed
-in ordinary development rather than theorized.
-
 ## 2026-08-12 — acquisition through a Steam-resolved server
 
 The path the app-ID refutation above made reachable for the first time.
@@ -193,8 +149,3 @@ reforger-quartermaster acquire 5AB301290317994A --target <scratch>
 matches the behavior already recorded in [ON_DISK.md](ON_DISK.md): a
 dedicated-server download leaves that field and the dependency list
 empty, so neither can be used as a completion signal.
-
-## Remaining
-
-- `wb_connect` against the typed `WorkbenchBinary` launch API and the
-  cache-then-refresh path, which needs a real Workbench launch.

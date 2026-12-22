@@ -225,8 +225,7 @@ To add a new RV feature:
    Existing explicitly configured outer-wall collision is a separate channel.
 
 The shipped installation contains curtain, marker and TastyWax-backed smoke
-presentation plus the six existing rule adapters. This change does not add a
-new gameplay rule or alter their sampling/authority algorithms.
+presentation plus the six existing rule adapters.
 
 ## Compatibility
 
@@ -239,5 +238,5 @@ never activated. Presentation components may still be authored on a zone entity,
 and those stay dormant when a runtime hub is also installed so a channel is not
 rendered twice. Adding settings alone does not install runtime behavior.
 
-Current native observations and untested deployment cases are recorded in
+The checks are in
 [validation](validation.md#rv-shared-defaults-001--shared-authoring-and-runtime).

@@ -1,7 +1,7 @@
 # Pad spawning
 
 MotorPool serves fixed VoroDeploy pads and searches outlined areas for fresh
-vehicle placements, using base-game vehicle slot sizes. Remaining v1 work is
+vehicle placements, using base-game vehicle slot sizes. Deferred work is
 in the [project](../../PROJECT.md).
 
 ## Behavior
@@ -154,7 +154,7 @@ native deletion and match teardown automatically remove their queue entries.
 
 A request carries the characters to seat, such as player bodies, in order, and
 can name prefabs of characters for the pad to create in the seats after them,
-such as a player's next body. Following Roadblock Runners, the first takes the
+such as a player's next body. The first takes the
 pilot seat and the rest fill weapon stations before passenger seats. A request
 the vehicle cannot seat is refused before anyone is created or moved. Each
 character is moved in with `MoveInVehicle`, which seats it on the machine that
@@ -339,9 +339,8 @@ boat with no free point within tie range, logs `event=tie_off_failed`.
 
 ### Helicopter startup
 
-Roadblock Runners solved aircraft startup; its vehicle spawner can be recovered
-from Git history. Its aircraft prefabs set the helicopter engine's
-`StartUpTime` to 0. The
+Set the helicopter engine's `StartUpTime` to 0 on the pad's aircraft prefab;
+the base game's 20 to 25 seconds uses up most of the startup limit below. The
 occupants are seated first; when startup is requested, the vehicle's own controller then
 starts the engine, and the spawn completes once every rotor has a positive
 target RPM and has reached 95 percent of it, which the spawner allows 30

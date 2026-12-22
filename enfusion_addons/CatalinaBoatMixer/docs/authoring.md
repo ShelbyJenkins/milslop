@@ -4,19 +4,18 @@ Create an independent add-on with its own `.gproj`, resource catalog, assets and
 launchers. Depend on the base game, CBM Core and the source asset's add-ons.
 Core supplies Physics Moorings transitively. Set `addon` and `prefab` in
 a [boat config](../README-TECHNICAL.md#projects) to the owning add-on and production prefab.
-Run `tools/Sync-EnfusionWorldLaunchers.ps1` from the private repository after adding worlds to either repository.
 
 Commands below run from the CatalinaBoatMixer add-on directory; `<boat-config>` is the
 path to the boat's config. Asset exports need
-Workbench open on the owning project with its Net API enabled.
+Workbench open on the owning project with its Net API enabled. After adding worlds,
+run `python ../tools/Sync-EnfusionWorldLaunchers.py` to write their launchers.
 
 ## Source model and collision
 
 Author the collision geometry in the source model.
 
-For bought models, configure `visual` and `collision.source_colliders`, then
-follow `docs/bought-models.md` in the shared authoring workspace to import the
-model and derive its source colliders.
+For bought models, import the model, then configure `visual` and
+`collision.source_colliders` in the boat config.
 
 A collider's `passages` can clear narrow walkways. Inspect the resulting visual
 overlap; collider clearance alone does not establish that players fit through
@@ -82,7 +81,7 @@ on the exported FBX and reimport it.
 
 ## Boat prefab and registrations
 
-Inherit `Core/Prefabs/Vehicles/Boats/CBM_Boat_Base.et`. Patch inherited blocks
+Inherit `Prefabs/Vehicles/Boats/CBM_Boat_Base.et`. Patch inherited blocks
 under their existing IDs. Author the physics model, mass and centre of mass,
 buoyancy, propulsion, part slots, helm compartment and door, camera, repair
 contexts and Game Master name. Keep Trials probes and movement markers out of
@@ -234,7 +233,7 @@ Adjust model placement on DeploymentPoint's Anchor Presentation component.
 Inspect stowed clearance, cable joins, lowering, retrieval and water entry on the
 actual hull. Visual depth does not change physical holding or breaking behavior.
 Use [anchor checks](checks.md#cbm-anchor-model---shared-anchor-models-and-water-entry)
-for hosted acceptance and the boat record for hull-specific decisions.
+for hosted acceptance and the boat's `README-TECHNICAL.md` for hull-specific decisions.
 
 ## Reference data, buoyancy and trials
 

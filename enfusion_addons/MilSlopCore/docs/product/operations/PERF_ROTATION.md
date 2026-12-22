@@ -40,7 +40,7 @@ set team sizes. Configure hosted servers in [MilSlop.json](../../../../MilSlopEv
 From the repository root, run:
 
 ```powershell
-.\milslop\enfusion_addons\MilSlopEveron\tools\Invoke-PerfRotation.ps1 -Bots 120 -Rotations 2 -NoLedger
+.\enfusion_addons\MilSlopEveron\tools\Invoke-PerfRotation.ps1 -Bots 120 -Rotations 2 -NoLedger
 ```
 
 Use `-CommandOnly` to prepare a profile and inspect the launch command.

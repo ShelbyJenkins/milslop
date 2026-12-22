@@ -6,7 +6,7 @@ Boat prefabs own tuning; boat JSON files own reference bands and tool settings.
 
 ## What ships
 
-Boats inherit `Core/Prefabs/Vehicles/Boats/CBM_Boat_Base.et`. Native components provide
+Boats inherit `Prefabs/Vehicles/Boats/CBM_Boat_Base.et`. Native components provide
 vehicle simulation, buoyancy, seats, damage and network movement. Core adds helm control,
 motor forces, water-motion correction and local presentation. Boat projects supply models,
 collision, part slots and tuning.
@@ -106,8 +106,7 @@ scripted empty-seat orders retain priority over held positions.
 
 In Helm Hold the server uses the remote captain's native driving inputs and
 resumes the retained levers when the seat empties. Applying the stored levers
-while the captain was seated overwrote 327 of 485 moves in a Montique reverse
-manoeuvre. The native inputs preserved all 271 control changes in order.
+while the captain is seated overwrites the captain's moves.
 
 Every phantom axle requires a tyre and differential. Missing tyres can prevent simulation
 and engine startup. Phantom wheels provide drivetrain load and water contact without ground
@@ -400,13 +399,13 @@ and AI piloting. Script orders use the same propulsion and handling as player in
 
 ### Boat sequences
 
-Parent `Core/Prefabs/Components/Sequence/CBM_BoatSequence.et` to the boat.
+Parent `Prefabs/Components/Sequence/CBM_BoatSequence.et` to the boat.
 Its **CBM Boat Navigation** component owns navigation, timers and all actions.
 The prefab is the route; Boat Navigation owns its internal driver. Drag waypoint and
 event-marker prefabs directly beneath it. Set departure and default throttle here; disable **Navigate**
 to use timers independently. The ship keeps its handling components and needs
 no navigation component.
-See [vehicle sequences](https://github.com/ShelbyJenkins/milslop/blob/a411f6e516c8d91df876911c34ff46839e10b490/enfusion_addons/MotorPool/docs/systems/vehicle-sequence/README.md)
+See [vehicle sequences](../../MotorPool/docs/systems/vehicle-sequence/README.md)
 for rule timing, player takeover and waypoint authoring.
 
 Add these action types to **Events**, **Arrival Events**, or a route marker:

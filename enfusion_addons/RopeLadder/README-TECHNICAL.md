@@ -56,6 +56,8 @@ remain aligned with the ladder.
 | Workbench field | Draft value |
 | --- | --- |
 | Project name | Rope Ladder |
+| Preview Image | [rope-ladder-pair.jpg](docs/art/workshop/rope-ladder-pair.jpg) |
+| Screenshots | [docs/art/workshop/screenshots/](docs/art/workshop/screenshots/) |
 | Summary | Draw climbable straight or bent rope ladders for structures and ships in Workbench. |
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |

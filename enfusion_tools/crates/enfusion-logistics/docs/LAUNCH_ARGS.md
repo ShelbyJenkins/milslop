@@ -444,42 +444,27 @@ For a local dedicated start, auto-selection reads the sole mission's
 Clients can auto-select a bare path. Published scenarios require an
 explicit reference.
 
-**Recommended accepted-input enum is narrower than what the engine actually
-accepts.** A caller-supplied arbitrary `.ent` world path works (both forms
-above), but pointing at a gamemode-less world produces the exact same
-observable result (`Entered main menu.`) as explicitly requesting the main
-menu — pure redundancy for "test a mission/mod," and a footgun (a mistyped
-mission path silently "succeeds" at the menu instead of erroring). The
-recommended shape:
-
-```rust
-enum LaunchTarget {
-    /// {GUID}Missions/Name.conf or Missions/Name.conf
-    Mission { path: String },
-    /// Explicit request to boot to the main menu. Resolves internally to the
-    /// known MainMenuWorld resource — never a caller-supplied .ent path.
-    Menu,
-}
-```
+A caller-supplied arbitrary `.ent` world path works (both forms above), but
+pointing at a gamemode-less world produces the exact same observable result
+(`Entered main menu.`) as explicitly requesting the main menu.
 
 **Outcome enum**, parsed from the log after launch — four buckets, every
 line below was seen in a log:
 
 ```rust
-enum LaunchOutcome {
+enum GameOutcome {
     /// [SaveGameManager] Starting new playthrough...for mission '<path>'
     /// -> GetResourceObject @"...GameMode_*.et"
     /// -> SCR_BaseGameMode::OnGameStateChanged = GAME
-    /// Expected for LaunchTarget::Mission. Full readiness took ~15 s
+    /// Expected for a mission. Full readiness took ~15 s
     /// (measured: CLI echo at 17:13:43.156, OnGameStateChanged at
-    /// 17:13:58.332) — noticeably slower than a menu boot; timeout budgets
-    /// need separate defaults per LaunchTarget variant.
+    /// 17:13:58.332) — noticeably slower than a menu boot.
     MissionLoaded,
     /// Entities load '<path>'
     /// -> (W): No GameMode present in the world, using fallback logic!
     /// -> Entered main menu.
-    /// Expected for LaunchTarget::Menu. An anomaly (not an error) if it
-    /// shows up after a Mission target instead — means the mission's own
+    /// Expected for a menu boot. An anomaly (not an error) if it
+    /// shows up after a mission was requested — means the mission's own
     /// world file has no gamemode wired, a real content bug worth
     /// surfacing distinctly.
     WorldLoadedNoGameMode,
@@ -516,22 +501,10 @@ will false-positive on every single run. Any signature table for this exe
 needs to match specific needles (as §8.5's outcome enum does), never the
 bare severity tag.
 
-### 8.7 Log-triage signature gaps for a `crash_logs`-style feature [LIVE]
+### 8.7 Stops and crashes in the log [LIVE]
 
-Checked `workbench_client_enfusion::host::triage_log`'s existing signature
-table against real game-client logs:
-
-- `CliParams`, `WorldLoaded` (`Entities load '`), and `ScriptError`
-  (`SCRIPT    (E):`) fire correctly, unchanged.
-- `AddonDependencyFailure` (needle `can't be added`) does **not** match —
-  the game client's actual fatal addon sequence is the three-line
-  `AddonMissingFatal` shape in §8.5, none of which contains that needle.
-- No signature exists yet for `Entered main menu.` (readiness) or for
-  `WorldNotFound` (§8.5) — both are new needles, not present in the current
-  table at all.
-- **Still open:** distinguishing "crashed" from "we just stopped it" can't
-  be read from log shape alone — a clean stop and a force-kill both leave
-  the log mid-line with no closing marker.
+- A clean stop and a force-kill both leave the log mid-line with no closing
+  marker, so log shape alone can't tell them apart.
 - [LIVE] A crashed game client starts `CrashReporter.exe` as its child, as
   the Workbench does, and `-disableCrashReporter` does not stop it. An MCP
   join client launched with the flag crashed with `0xC0000005` on
@@ -684,31 +657,10 @@ server this process did not launch can only be traced by recovering its
 
 **The full chain was verified end to end**: foreign pid →
 command line → extracted `-profile` root → `<root>/logs/logs_<ts>/console.log`
-→ `CLI Params:`. So the approach works; the question is only what it costs.
+→ `CLI Params:`.
 
-**Cost, and why it is deferred.** Reading another process's command line has
-no cheap Rust route:
-
-- **WMI** (`Win32_Process.CommandLine`) is what the live probe used. From a
-  library this means COM, and a WMI crate is a heavier dependency than the
-  thing it would buy.
-- **Native** means a cross-process PEB walk: `OpenProcess` with
-  `PROCESS_QUERY_INFORMATION | PROCESS_VM_READ`, `NtQueryInformationProcess`
-  for the PEB address, then chained `ReadProcessMemory` calls through
-  `PEB` → `RTL_USER_PROCESS_PARAMETERS` → the command-line `UNICODE_STRING`.
-  Confirmed available in `windows-sys` 0.61 (`NtQueryInformationProcess` under
-  `Wdk_System_Threading`, `ReadProcessMemory` under
-  `Win32_System_Diagnostics_Debug`, both structs under
-  `Win32_System_Threading`) — two added features, no new crate.
-
-Neither is warranted yet. `src/launch/runtime/host.rs` currently reads only the process table
-and the TCP listener table; adding cross-process memory reads is a real
-escalation in invasiveness, it is a shape antivirus heuristics flag, and it
-buys visibility into exactly one case — a dedicated server someone else
-started. Status enumeration should instead report that case as pid + image
-kind with unknown attribution, the same graceful degradation already used
-for ambiguous game clients. This section exists so the next reader knows the
-route is viable and costed, not unexplored.
+`src/launch/runtime/host.rs` reads the command line on Windows. See
+[host reads](LAUNCH_DESIGN.md#host-reads-and-the-stop-policy).
 
 ### 9.5 Linux server [LIVE]
 

@@ -1,6 +1,6 @@
 # Vehicle spawn areas
 
-`MP_VehicleSpawnArea` exercises [complete-batch area spawning](https://github.com/ShelbyJenkins/milslop/blob/a411f6e516c8d91df876911c34ff46839e10b490/enfusion_addons/MotorPool/docs/systems/pad-spawning/README.md#spawn-areas).
+`MP_VehicleSpawnArea` exercises [complete-batch area spawning](../../../../docs/systems/pad-spawning/README.md#spawn-areas).
 Select an area under `MP_VehicleSpawnAreaRoot` for vehicle and placement settings;
 select its polygon child for the outline, search and capacity settings.
 
@@ -26,5 +26,5 @@ stay streamed in.
 Both logs must contain `MP_VALIDATION suite=area` with their own `peer=host` or
 `peer=client` and `event=complete result=PASS`. Missing reports and mismatches fail.
 The deliberate invalid-occupant error is allowed only inside the rollback stage.
-The [MP-PAD-AREA check](https://github.com/ShelbyJenkins/milslop/blob/a411f6e516c8d91df876911c34ff46839e10b490/enfusion_addons/MotorPool/docs/systems/pad-spawning/validation.md#mp-pad-area)
+The [MP-PAD-AREA check](../../../../docs/systems/pad-spawning/validation.md#mp-pad-area)
 also covers the editor previews and visual placement checks, which remain manual.

@@ -111,8 +111,7 @@ self-intersection validation. This is the shape a designer draws, and it is the
 one that makes hand-authored arenas practical.
 
 Polygon vertices come from the authoring entity in world space.
-`RV_PolygonFootprint` implements the proven Roadblock Runners conversion: it
-transforms a `PolylineShapeEntity`'s local anchors through its live parent
+`RV_PolygonFootprint` transforms a `PolylineShapeEntity`'s local anchors through its live parent
 transform, ignores a duplicated synthetic closing anchor, and produces the same
 coordinate space as `IEntity.GetOrigin()`.
 
@@ -184,8 +183,7 @@ cheapest thing to evaluate.
 
 **Terrain relative.** A band from `terrainY - depthBelow` to
 `terrainY + heightAbove`, following the ground. This is the mode that is right
-for a play zone that spans a hillside, and it is what Roadblock Runners' capture
-areas and objective bounds already use. Note that it is the only mode that
+for a play zone that spans a hillside. Note that it is the only mode that
 breaks the "no world access" rule, because `GetSurfaceY` is a world query. Keep
 it behind an interface the tests can stub so the horizontal maths stays pure.
 Its sign is exact for the terrain column sampled at the query X/Z. On sloped
@@ -203,8 +201,7 @@ membership and distance consumers need no special case — a player 200 m above
 the footprint is simply outside, with a signed distance that says how far.
 Combining horizontal and vertical distance as
 `sqrt(horizontal² + vertical²)` is exact for an absolute extrusion when the
-horizontal operand is exact, and matches what `RR_MacGuffinBoundsEntity`
-already does for its outside distance.
+horizontal operand is exact.
 
 Current markers, ground lines, and curtains project the horizontal footprint;
 they do not render bounded vertical caps. The terrain curtain is therefore a

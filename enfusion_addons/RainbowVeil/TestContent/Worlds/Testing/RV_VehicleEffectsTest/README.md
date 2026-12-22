@@ -63,7 +63,7 @@ Everything is on the zone. Select `RV_VehicleEffectsZone` and open
 `RV_ZoneRulesSettingsComponent`. It is the real RainbowVeil zone configurator,
 carried directly on the polygon rather than on a Settings child, so the
 fixture's tuning is explicit in its own layer. The shared defaults in
-`Prefabs/Authoring/RV_DefaultSettings.et` author the same tuning for every zone
+`Prefabs/Authoring/RV_DefaultSettings.et` author the same impairment tuning for every zone
 that inherits them. Try a value here first; promoting it to the prefab is a
 hand edit, because a component carried directly on the polygon has no prefab
 to apply to.
@@ -76,9 +76,9 @@ Category **Vehicle Effects**, shared by impairment, damage and feedback:
 
 - **Enabled** - on. Master switch. Turning this off suppresses all three
   effects while keeping their individual values.
-- **Evaluation Interval** - `250 ms`. Boundary sampling only; impairment force
-  is applied every frame, so this does not affect smoothness. The directional
-  normal is refreshed on its own fixed 250 ms cadence and ignores this value.
+- **Evaluation Interval** - `250 ms`. Paces vehicle discovery, damage and
+  feedback. Impairment samples the boundary and its direction every physics
+  step, so this does not affect smoothness.
 - **Start / End Percentage** - `5` / `100`. Where in the 100 m ramp the effects
   begin and reach full. The `5` leaves a short grace band past the line.
 - **Strength Exponent** - `1`, a straight line. Below 1 the effect arrives

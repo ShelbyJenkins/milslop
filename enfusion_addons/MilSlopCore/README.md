@@ -202,7 +202,7 @@ native Mil Slop faction authoring and converts its reusable definitions at start
 Concrete mode factories are supplied by consuming projects, and world catalogs
 are supplied by scenario assemblies.
 
-[Localized Low Gravity](https://github.com/ShelbyJenkins/milslop/blob/9c357a4b7d69d9967b8a9d81fd7f901cb7c64a29/enfusion_addons/LocalizedLowGravity/README-TECHNICAL.md) supplies the placeable
+[Localized Low Gravity](../LocalizedLowGravity/README-TECHNICAL.md) supplies the placeable
 `LLG_LowGravity*` zones through Core's dependency. Their Mil Slop integration
 sandbox is `Worlds/Testing/MS_LowGravityTest` in Everon's
 [test project](../MilSlopEveron/TestContent/README.md).
@@ -256,8 +256,8 @@ maximum without imposing equal team sizes or divisibility.
 Core validates warm-up polygons, their fallback samples, and team geo markers
 during compilation. See [warm-up authoring](docs/WARM_UP_AREAS.md).
 
-A host policy carries one world-wide match environment â€” a time of day and a
-weather state â€” and each playlist entry may carry its own. The environment axes
+A host policy carries one world-wide match environment — a time of day and a
+weather state — and each playlist entry may carry its own. The environment axes
 inherit separately, so an entry that pins weather still takes the world's
 time of day. Core owns only the precedence and the arithmetic: an entry
 override wins, an inheriting axis takes the world value, and an axis that no
@@ -283,7 +283,7 @@ materials; they add no runtime event scripts or Workshop dependencies.
 | `MS_OvercastWithLightRainAndFog.conf` | Overcast drizzle with reduced visibility |
 | `MS_Thunderstorm.conf` | Heavy rain, strong wind, native lightning every 25 seconds |
 | `MS_DryThunderstorm.conf` | Broken tall clouds and native lightning every 35 seconds, no rain |
-| `MS_Gale.conf` | Broken clouds, 12â€“15 m/s wind, no rain |
+| `MS_Gale.conf` | Broken clouds, 12–15 m/s wind, no rain |
 | `MS_Squall.conf` | Light rain and medium fog beneath tall clouds, 16–19 m/s wind that raises sea state 5–6 where the sea follows the weather |
 | `MS_Blizzard.conf` | Dense native snowfall, overcast sky, strong wind and reduced visibility |
 | `MS_OvercastSnow.conf` | Medium native snowfall, thick overcast, gentle wind |

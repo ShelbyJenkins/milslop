@@ -10,8 +10,10 @@ local. The sidecar binds an operating-system-selected port on
 `127.0.0.1`; the launcher passes only that port to the game, and the
 Enforce add-on fixes the host to `127.0.0.1`. There is no remote bind,
 remote coordinator, sidecarless transport, discovery file, or fallback.
-Without the launch argument and local sidecar, or under `-noBackend`,
-which disables the engine's REST API, the connector remains offline.
+The game must load the add-on in `addon/` and start with
+`-ductConnectorPort <port>`. Without that argument and a local sidecar, or
+under `-noBackend`, which disables the engine's REST API, the connector
+remains offline.
 
 Sessions and queues exist only in memory. Registration creates a fresh
 session with independent sequence spaces in each direction. Lost HTTP

@@ -75,15 +75,16 @@ pauses on a dedicated server with a connected driver.
 
 `Test-LBR_ReverseBoost.cmd` runs the dedicated server on your SSH alias
 `remote-test`. Point the alias at a Linux host with a player's ping, because a
-server on this PC never corrects the car and clyde's LAN ping is far below a
+server on this PC never corrects the car and a LAN host's ping is far below a
 player's. The driver holds S and boost with full
 driving assistance: from a stop in first gear, again after a release, and from
 21 mph forward. Each time the car must back up 15 m with at most one change
 between forward and reverse gear.
 
 `Test-LBR_BoostRegression.cmd` checks launches, turns, rocks and held boost
-through recharge on clyde. The client measures large corrections per minute
-while holding boost and for two seconds after release. Edit the legs and
+through recharge on your SSH alias `linux-test`, a Linux host on your network.
+The client measures large
+corrections per minute while holding boost and for two seconds after release. Edit the legs and
 limits on **BoostRegression** in `Open-World-LBR_BoostRegression.cmd`.
 
 `LBR_PaintComponent.SetPaintColors` takes the body and stripe colors in linear RGB.
@@ -99,9 +100,8 @@ are both halved so the same impacts can eject them. **Paint Color** on
 `LBR_PaintComponent` sets the body and detail colours. Game Master lists it as
 M151A2 Kart.
 
-Keep both unflip actions at 30 Hz during recovery. Using the mapped action
-at 5 Hz ejected the driver after 1.1 s. At 30 Hz with the same force, one
-player righted the kart in 0.5 s and the seated driver drove away.
+Keep both unflip actions at 30 Hz during recovery. At 5 Hz with the same
+force, the driver is ejected.
 
 ## Test worlds
 

@@ -39,8 +39,8 @@ Consequences for library consumers:
 - `enfusion://` is a *cold-start* surface: use it to open a session at a
   file/line.
 - For an already-running instance, the equivalents are NET API calls
-  (`OpenResource` for files; the helper's `openWorld` action for worlds —
-  `OpenResource` cannot open a closed World Editor module, disproven live
-  2026-08-11; nothing for camera).
+  (`OpenResource` for files; the helper's `EWC_WbModOpen` then `EWC_ModBind`
+  for worlds, because `OpenResource` cannot open a closed World Editor
+  module; the helper's `EWC_Camera` for the camera).
 - Never fire a URI as "focus this in the running editor" — you will spawn a
   second 4-GB process that fights over port 5775.

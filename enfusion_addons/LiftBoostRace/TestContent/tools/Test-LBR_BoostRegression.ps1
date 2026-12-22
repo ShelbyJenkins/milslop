@@ -8,4 +8,4 @@ $case = @{
     LogMarkers = 'LBR_BOOST_REGRESSION'
     ClientPass = 'LBR_BOOST_REGRESSION result=PASS'
 }
-& (Join-Path $PSScriptRoot '../../../PhysicsMoorings/tools/tests/Invoke-MooringRegression.ps1') -Case $case -ServerHost clyde
+& (Join-Path $PSScriptRoot '../../../PhysicsMoorings/tools/tests/Invoke-MooringRegression.ps1') -Case $case -ServerHost linux-test

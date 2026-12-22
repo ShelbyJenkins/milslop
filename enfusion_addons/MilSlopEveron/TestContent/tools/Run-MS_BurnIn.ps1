@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Burns in the MS_Everon rotation: a dedicated server on clyde, the game on this PC.
+Burns in the MS_Everon rotation: a dedicated server on a Linux host, the game on this PC.
 
 .DESCRIPTION
 Plays every enabled matchup Rotations times with Bots bots beside this PC's
@@ -10,10 +10,10 @@ throughout the run unless ReloadScenario is set. QuickCheck uses the Workbench
 MS_BurnInSettings prefab and gives each matchup one turn per shuffled cycle.
 
 Copies burnin-server.sh and the changed add-ons of the TestContent closure to
-clyde, updates clyde's server when its build differs from this PC's, starts the
+the host, updates its server when its build differs from this PC's, starts the
 server, joins it, and stops both once each matchup has completed Rotations
 times. Use Stop-MS_BurnIn.cmd to end early. Logs and summary.txt stay in the session
-directory under %LOCALAPPDATA%\Mil Slop\burn-in, with server-feed.log: clyde's
+directory under %LOCALAPPDATA%\Mil Slop\burn-in, with server-feed.log: the server's
 status lines stamped with this PC's clock, and processes.log: this PC's busy CPU
 cores between polls, its busiest programs' cores with how many of their processes
 used CPU, and the cores of processes that ended in between.
@@ -21,7 +21,8 @@ A client that drops or fails to connect is relaunched, up to MaxClientLaunches t
 #>
 [CmdletBinding()]
 param(
-    [string]$ServerHost = 'clyde',
+    # An SSH alias.
+    [string]$ServerHost = 'linux-test',
     [ValidateRange(1, 127)][int]$Bots = 31,
     [ValidateRange(1, 10)][int]$Rotations = 2,
     [switch]$QuickCheck,
@@ -261,7 +262,7 @@ function Restart-Client([string]$Why) {
 if ($QuickCheck) { $clientArgs += '-msCheckCessna' }
 if ($ReloadScenario) { $clientArgs += '-msValidateScenarioReload' }
 if ($Visuals) { $clientArgs += '-msBurnInCamera' }
-# A second checkout can replace the shared helper while checking whether Clyde is busy.
+# A second checkout can replace the shared helper while checking whether the host is busy.
 Copy-Item -LiteralPath (Join-Path $binDirectory 'burnin-server.sh') -Destination $stage
 Send-Directory $stage 'reforger/burnin/runs/'
 $remoteScript = "reforger/burnin/runs/$runId/burnin-server.sh"

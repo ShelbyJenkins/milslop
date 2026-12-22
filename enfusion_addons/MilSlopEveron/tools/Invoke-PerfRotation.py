@@ -19,7 +19,7 @@ import time
 ADDONS = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ADDONS / "tools"))
 from enfusion_projects import WORKSPACE as REPO, addon_roots
-from headless import CLYDE, extra_addon_roots, server_lock, private_server_runtime, world_arguments
+from headless import REFORGER_HOME, extra_addon_roots, server_lock, private_server_runtime, world_arguments
 
 PROJECT = ADDONS / "MilSlopEveron/addon/MilSlopEveron.gproj"
 FIXTURE = ADDONS / "MilSlopCore/tools/aggressive-loitering-perf-rotation-120.json"
@@ -308,7 +308,7 @@ def launch(args, server):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--server-exe", type=Path, default=Path(os.environ.get("REFORGER_SERVER", CLYDE / "server/ArmaReforgerServerDiag")))
+    parser.add_argument("--server-exe", type=Path, default=Path(os.environ.get("REFORGER_SERVER", REFORGER_HOME / "server/ArmaReforgerServerDiag")))
     parser.add_argument("--addons-dir", help="comma-separated add-on search roots")
     parser.add_argument("--bots", type=int, default=120, help="connection capacity override")
     parser.add_argument("--bot-share", help="comma-separated matchupId:percent overrides")

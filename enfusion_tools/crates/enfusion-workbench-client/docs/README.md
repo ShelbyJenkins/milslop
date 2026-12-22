@@ -15,6 +15,7 @@ sessions carry the `[PRIOR]` tag and must be re-verified before use.
 | [HELPER_HANDLERS.md](HELPER_HANDLERS.md) | The helper add-on's `EWC_*` scene-CRUD handlers (the script route) | same socket/framing; requires the add-on loaded via `-addons` |
 | [URI_SCHEME.md](URI_SCHEME.md) | `enfusion://` deep links | Windows URL protocol / `-uri` flag |
 | [HOST_STATE.md](HOST_STATE.md) | Registry settings, profile dir, logs, temp mirrors — everything readable/writable on disk | filesystem + registry |
+| [AUDIO_ACP.md](AUDIO_ACP.md) | What scripts can read and change in `.acp` audio projects | Workbench script |
 | [AUTOMATION_TARGETS.md](AUTOMATION_TARGETS.md) | Behavior catalog: every operation worth exposing through the library, routed native-first | (all of the above) |
 
 The launch-domain references moved to the launch backend with the spawn
@@ -58,16 +59,3 @@ refuses, hangs, or is hazardous.
 carries **positive signals only** — it answers "what do I call to do X". A
 behavior with no working route earns no row there; the surface doc is where
 that absence is explained.
-
-## Environment facts (this machine)
-
-| | |
-|---|---|
-| Workbench exe | `D:\SteamLibrary\steamapps\common\Arma Reforger Tools\Workbench\ArmaReforgerWorkbenchSteamDiag.exe` |
-| Base game addons root | `D:\SteamLibrary\steamapps\common\Arma Reforger\addons` |
-| Base game gproj | `…\Arma Reforger\addons\data\ArmaReforger.gproj` |
-| Default profile | `%USERPROFILE%\OneDrive\Documents\My Games\ArmaReforgerWorkbench\profile` |
-| Logs | `…\My Games\ArmaReforgerWorkbench\logs\logs_<YYYY-MM-DD_HH-MM-SS>\console.log` |
-| Temp mirror | `%LOCALAPPDATA%\Temp\Arma Reforger Workbench\Projects\<ProjectId>\` |
-| NET API | `127.0.0.1:5775` (enabled on this machine) |
-| LSP | `127.0.0.1:5776` (enabled on this machine, 2026-08-08) |

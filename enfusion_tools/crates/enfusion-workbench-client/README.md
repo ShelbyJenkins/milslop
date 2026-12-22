@@ -34,8 +34,13 @@ flag that the binary uses.
 
 ## CLI API
 
-Build `enfusion-workbench` with the `cli` feature on Windows. Each command
-requires the PID, private loopback NET API port, add-on ID and `.gproj` of an
+On Windows, install `enfusion-workbench` from the `enfusion_tools` folder:
+
+```powershell
+cargo install --locked --path crates/enfusion-workbench-client --features cli
+```
+
+Each command requires the PID, private loopback NET API port, add-on ID and `.gproj` of an
 already running Workbench. The CLI checks the process and project before
 dispatch and verifies the attribution before reporting the result.
 

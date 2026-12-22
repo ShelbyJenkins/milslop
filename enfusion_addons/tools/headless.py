@@ -1,4 +1,4 @@
-"""Run a fixture on Clyde's dedicated server until its own console verdict."""
+"""Run a fixture on a dedicated server until its own console verdict."""
 
 from contextlib import ExitStack, contextmanager
 import os
@@ -14,7 +14,7 @@ import time
 from enfusion_projects import WORKSPACE, addon_roots, project_graph
 
 
-CLYDE = Path.home() / "reforger"
+REFORGER_HOME = Path.home() / "reforger"
 
 
 def installed_executable(product):
@@ -27,7 +27,7 @@ def installed_executable(product):
 def server_executable(server=None):
     path = server or os.environ.get("REFORGER_SERVER")
     if not path:
-        path = installed_executable("server") if os.name == "nt" else CLYDE / "server/ArmaReforgerServerDiag"
+        path = installed_executable("server") if os.name == "nt" else REFORGER_HOME / "server/ArmaReforgerServerDiag"
     path = Path(path).expanduser()
     if not path.is_file():
         raise FileNotFoundError(f"Missing dedicated server: {path}")
@@ -38,7 +38,7 @@ def extra_addon_roots():
     configured = os.environ.get("REFORGER_ADDONS")
     if configured is not None:
         return [Path(entry).expanduser() for entry in configured.split(os.pathsep) if entry]
-    default = CLYDE / "burnin/addons"
+    default = REFORGER_HOME / "burnin/addons"
     if os.name == "nt":
         import winreg
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER,
@@ -60,8 +60,8 @@ def server_lock(executable):
         # Unwind the owning runner's child-process cleanup when a job is cancelled.
         old_handler = signal.signal(signal.SIGTERM, stop)
         cleanup.callback(signal.signal, signal.SIGTERM, old_handler)
-        if executable.parent == (CLYDE / "server").resolve():
-            lock = CLYDE / "burnin/lock"
+        if executable.parent == (REFORGER_HOME / "server").resolve():
+            lock = REFORGER_HOME / "burnin/lock"
             lock.parent.mkdir(parents=True, exist_ok=True)
             handle = cleanup.enter_context(lock.open("a"))
             try:

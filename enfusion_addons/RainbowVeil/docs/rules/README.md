@@ -27,7 +27,9 @@ still decide whether it runs. See [Shared defaults](../SHARED_DEFAULTS.md).
 - [Outer-wall death](#outer-wall-death) - `RV_RuleOuterWallDeathComponent`,
   server, active whenever the outer wall is enabled.
 
-The shared Settings prefab contains these groups with the defaults above. A
+The defaults above are the script defaults. The shared `RV_DefaultSettings.et`
+turns off the Rules master, bleed, vision darkening and chromatic aberration,
+and turns on vehicle effects, including damage. A
 missing property on an override host inherits the arena value, including properties
 in the same component. Explicitly disabling an inherited rule preserves its
 other tuning.
@@ -81,8 +83,8 @@ character when on foot.
 
 ## Boundary percentage
 
-`RV_ZoneConfigurationComponent` owns canonical **Outer Bounds**, `40 m` by
-default. Exterior progress is:
+`RV_ZoneConfigurationComponent` owns canonical **Outer Bounds**, `100 m` in
+`RV_DefaultSettings.et`. Exterior progress is:
 
 ```text
 outside progress = clamp(max(signed distance, 0) / Outer Bounds, 0, 1)
@@ -105,8 +107,9 @@ Curtain trims and shadow/probe placement never change these values.
 
 ## Authority and lifecycle
 
-`RV_RuleBleedComponent`, `RV_RuleVehicleEffectsComponent`, and
-`RV_RuleRadioRangeComponent` exit immediately on non-server peers.
+`RV_RuleBleedComponent` and `RV_RuleRadioRangeComponent` exit immediately on
+non-server peers. `RV_RuleVehicleEffectsComponent` runs on clients only to
+predict impairment for the driver.
 `RV_RuleChromaticAberrationComponent` and `RV_RuleVisionDarkeningComponent`
 skip console-app/headless processes and affect only the local player.
 
@@ -177,10 +180,10 @@ lethal space between the old and new locations.
 
 ## Shared membership layer
 
-The shared runtime prefab now starts `RV_ZoneMembershipComponent` before its
+The shared runtime prefab starts `RV_ZoneMembershipComponent` before its
 rules. The component is local and non-replicated: `RV_PlayZoneComponent` owns
 the immutable geometry snapshot, while membership owns subject resolution,
-one-pass sampling, transition history, and demand-driven callbacks.
+one-pass sampling, and demand-driven callbacks.
 
 There are three independent lanes:
 
@@ -206,10 +209,9 @@ pass is still being built, its new registration stays due for that completed
 pass instead of building a nested pass.
 
 Observations include the player ID where applicable, character and effective
-entity, life/availability status, snapshot serial, position, signed distance,
-inside/outside state, normalized exterior progress, signed percentage,
-previous-state and enter/exit flags, elapsed outside, deepest excursion, and
-last known interior position. Status records are explicit (`READY`,
+entity, life/availability status, snapshot serial, signed distance,
+inside/outside state, normalized exterior progress, and signed percentage.
+They carry no history from earlier passes. Status records are explicit (`READY`,
 `NO_CONTROLLER`, `NO_CHARACTER`, `CHARACTER_DEAD`,
 `BOUNDARY_UNAVAILABLE`, and `DISCONNECTED`), so rules can restore their own
 native state when a subject disappears.
@@ -220,13 +222,11 @@ disconnect again while a slower consumer is pending; cleanup is idempotent.
 Reconnection supersedes the pending record for that player ID. Bleed also
 reconciles its tracked IDs against every complete batch as a cleanup backstop.
 
-A provider revision resets membership history rather than producing a spatial
-enter/exit. The exception is a motion step, straight or closed: membership keeps
-each subject's history, so a wall crossing a stationary subject reports an exit
-or entry and outside duration continues, and rules keep their registrations and
-native state. Restoring the authored veil after motion stops is a reset. On a
-reset the service invalidates all registered lanes immediately, then rebuilds
-from the new snapshot when it becomes ready. Each rule still owns its
+A provider revision resets membership. The exception is a motion step, straight
+or closed: rules keep their registrations, sampling cadence and native state.
+Restoring the authored veil after motion stops is a reset. On a reset the service
+invalidates all registered lanes immediately, then rebuilds from the new
+snapshot when it becomes ready. Each rule still owns its
 configuration lifecycle and provider subscription so zone changes reload the
 rule-specific settings; rules unregister before clearing component references.
 Active lanes refresh an unavailable provider's public snapshot state so a

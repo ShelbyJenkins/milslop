@@ -49,77 +49,6 @@ faction order.
   the shore objective. See the [Pils setup](arenas/Pils/README.md#dock-koth).
 - The Catalina race (`its-better-than-i-ever-even-knew-race`) requires one connected human to start.
 
-## 128-player validation
-
-There is no recorded 128-human combat start for any indexed arena or matchup.
-The [Core load case](../../MilSlopCore/docs/product/TEST_STRATEGY.md#required-population-cases)
-uses 126 bots and one human observer.
-
-On 2026-11-27 the dedicated placement probe queued 128 warm-up characters at
-once and timed the last body created. Each comparison used the same polygon
-and spacing on a fresh server capped at 60 FPS. One second after the final
-body appeared, all 128 were standing at full health inside the active area.
-
-The stock infantry profile specifies 1.25 m between centers. For the warm-up
-characters, the smallest spacing that cleared every tested approach was 1.028 m.
-The probe alternated the two staging prefabs across six sites per area. It
-checked native clearance every half degree, to the nearest millimetre, both
-immediately after creation and after settling. At 1.027 m an oblique approach
-on the beach still failed.
-
-| Warm-up area | 128-human result | Previous time to 128 bodies | Updated time, two runs |
-| --- | --- | ---: | ---: |
-| `WarmUpArea_1` | Unverified | 3.367 s | 1.502–1.566 s |
-| `WarmUpArea_2` | Unverified | 3.546 s | 1.477–1.493 s |
-| `WarmUpArea_3` | Unverified | 3.981 s | 1.607–1.619 s |
-| `WarmUpArea_4_FFA` | Unverified | 3.773 s | 1.575–1.605 s |
-
-The eight updated waves completed without rescheduling a placement request.
-Area 1's saved beach polygon covers 5,635 m². On its original 457 m² footprint
-the previous solver placed 119 bodies by the 60-second cutoff. The updated
-solver placed all 128 in 1.538 s and 1.548 s there.
-
-### Initial infantry placement
-
-On 2026-11-27, dedicated Everon servers running `b47c04c6b` queued 128
-synthetic human requests in one opening wave. Each test used the matchup's
-team ratios, spawn areas, combat character prefabs and 1.25 m infantry
-clearance floor. The test world allowed 128 players and omitted backfill bots.
-Times run from submission to creation of the last body. In every completed
-wave, all 128 bodies were at full health inside the arena and any selected
-team region one second later. Client possession was outside the probe.
-
-| Matchup | Infantry per team in faction order above | Time to 128 bodies |
-| --- | --- | ---: |
-| Vanilla TTDM | 44 / 42 / 42 | 4.825 s |
-| Vanilla Fort KOTH | 44 / 42 / 42 | 4.879 s |
-| Pils TTDM | 44 / 42 / 42 | 8.787 s |
-| Pils Dock KOTH | 64 / 64 | 3.433 s |
-| Skau Point TTDM | 64 / 64 | 5.115 s with the VoroDeploy terrain cache (`0cb30c6f`) |
-| Saint-Pierre TTDM | 32 / 32 / 32 / 32 | 2.960 s |
-| Argent Artifact Assault TTDM | 64 / 64 | 4.355 s |
-| islanded in a stream of stars | 44 / 42 / 42 | 3.200 s |
-| sine qua non | 128 FFA | 3.550 s |
-| Adelaide, Bismarck, Chase (infantry on ship decks) | 64 / 64 | 7.595 s |
-
-Skau Point's USSR side placed all 64 within 2.8 s on both original runs. The US
-side repeatedly exhausted VoroDeploy's physical validation budget in its
-designated opening zone. It placed 31 of 64 by 100 s on the first run.
-The second run placed all 128 in 93.785 s.
-In two test runs, the US search sampled fresh points across that same zone.
-All 64 US bodies landed inside it, and the full 128-body wave completed in
-4.385 s and 4.399 s with the usual spacing and final placement checks.
-A separate test opened all four existing US zones for the initial wave
-and placed all 128 in 3.571 s.
-
-The opening infantry search now tries another point in the same zone when a
-4 m cell has yielded water, steep ground or a fixed obstacle. In a fresh
-Skau Point comparison, time to the last body fell from 26.119 s to 5.115 s
-and failed US placement attempts fell from 136 to 10. All 64 per side were
-at full health inside their designated zones. Two additional runs with
-per-attempt performance logging took 5.150 s and 5.229 s with the cache.
-The corresponding control runs took 18.454 s and 11.482 s.
-
 ## Remaining
 
 ### Shared
@@ -139,7 +68,7 @@ The corresponding control runs took 18.454 s and 11.482 s.
 
 Copy only the open checks under the owning matchup or shared section. Remove
 each check when complete, and remove a matchup's **Remaining** entry when it
-has no open work. Keep recorded results in the index.
+has no open work.
 
 ```markdown
 ### Matchup ID

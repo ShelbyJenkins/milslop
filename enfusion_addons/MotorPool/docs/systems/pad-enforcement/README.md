@@ -464,18 +464,11 @@ Engine API:
 
 Local sources:
 
-- `RainbowVeil/Scripts/Game/Rules/RV_RuleVehicleEffectsComponent.c` applies
+- `RainbowVeil/addon/Scripts/Game/Rules/RV_RuleVehicleEffectsComponent.c` applies
   default-hit-zone `TRUE` DOT with baseline preservation, authority checks,
   and replicated feedback anchors.
-- `RainbowVeil/Scripts/Game/Rules/RV_RuleBleedComponent.c` creates native
+- `RainbowVeil/addon/Scripts/Game/Rules/RV_RuleBleedComponent.c` creates native
   bleeding, finds cloned effects, preserves the baseline, and terminates the
   effect.
-- `VoroDeploy/Scripts/Game/VDEP_GroundValidator.c` separates terrain height,
+- `VoroDeploy/addon/Scripts/Game/VDEP_GroundValidator.c` separates terrain height,
   world and entity traces, support resolution, and body clearance.
-- Roadblock Runners' former pad code, removed with the mode, covers oriented
-  blocker queries, queue transaction behavior, and occupant-safe cleanup:
-
-```powershell
-git show 950348b^:addons/modes/RoadblockRunners/Scripts/Game/RR_VehiclePadEntity.c
-git show 950348b^:addons/modes/RoadblockRunners/Scripts/Game/RR_VehicleSpawnComponent.c
-```

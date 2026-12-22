@@ -9,7 +9,7 @@ session enumeration, and crash-artifact preservation, and its `host` and
 `process` modules implement everything in §5, as the workspace's single
 owner of process, port, and log-signal truth. The observations below
 remain this surface's evidence record; this crate implements §1, §2, §4,
-and §6, and its doctor report consumes the launcher's triage.
+and §6.
 
 ## 1. Registry — the settings store [LIVE]
 
@@ -26,9 +26,9 @@ HKCU\SOFTWARE\Bohemia Interactive\Arma Reforger Workbench\
   <per-module keys>\…        (Script Editor, World Editor, Resource Manager, …)
 ```
 
-Verified live: writing `LSP_Enabled` before launch brought the LSP up. This
-is the library's zero-click path to guarantee both servers are on, and to assign
-**distinct ports per instance** when running more than one Workbench.
+Verified live: writing `LSP_Enabled` before launch brought the LSP up. These
+settings apply to default or manual launches.
+[Managed launches](#managed-launch-settings-live) supply their own.
 
 Another tool on a host left `NetAPI_Port` as a `REG_DWORD`. The client reads
 either type. **[UNVERIFIED]** Whether Workbench honors a `REG_DWORD` port.
@@ -103,8 +103,7 @@ Uses:
 - Directory names under `Projects\` are a record of which projects have ever
   been loaded on this machine (e.g. `DuctWorkbenchHelper` appears
   from prior sessions).
-- `autosaves\` is where crash-recovery copies live — surface it in `doctor`
-  tooling.
+- `autosaves\` is where crash-recovery copies live.
 
 ## 5. Ports & processes [LIVE]
 
@@ -113,10 +112,10 @@ Uses:
 - `127.0.0.1:5775` NET API, `127.0.0.1:5776` LSP; both refuse connections
   until their server starts during boot — TCP connect success is the first
   readiness gate.
-- Two instances race for the fixed ports; only one wins. Assign per-instance
-  ports via registry before spawn if concurrency is needed (untested whether
+- Two instances race for the fixed ports; only one wins (untested whether
   the second instance falls back or silently runs portless — assume
-  portless).
+  portless). Managed launches give each instance its own port through
+  `-forcesettings`.
 - A managed launch refuses outright when the configured NET API port is
   already occupied, rather than racing or silently attaching — checked before
   spawn.
@@ -143,12 +142,8 @@ Uses:
   reported an already-dead reporter as having survived.
 - `DebugBreakProcess` does not crash or usefully interrupt the Workbench: the
   engine absorbs the injected breakpoint and keeps running indefinitely. Not
-  a viable way to force a crash for recovery testing. The
-  `crash_recovery_against_live_workbench` test used one raw, deliberately
-  invalid `OverrideMeshObjectMaterial` call as a deterministic fault
-  injector; it was removed with `tests/live_workbench.rs`, so this
-  approach is retained here only as a note for whatever recovery coverage
-  replaces it.
+  a viable way to force a crash for recovery testing. One raw, deliberately
+  invalid `OverrideMeshObjectMaterial` call crashes it reliably.
 
 ## 6. Project files as data [LIVE]
 
@@ -161,12 +156,7 @@ Uses:
 - Scripts in this project tree have **no `.meta` files** — script
   registration is not meta-based [LIVE observation in `MilSlopCore`].
 
-## Managed launch settings correction [LIVE]
-
-> Deprecated for managed launches: the registry-write prescription in the
-> registry section and the separate `wbSettingsDump.ini` location in the
-> profile section are historical observations for default or manual launch
-> shapes. They are not the managed-launch settings path.
+## Managed launch settings [LIVE]
 
 Every managed launch supplies a generated `-forcesettings` file containing
 the allocated NET API port, `NetAPI_Enabled=1`, and

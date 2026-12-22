@@ -96,13 +96,14 @@ nodes cannot load beside it.
 
 ## Manual test
 
-Run `Open-World-STS_VanillaShootingSeats.cmd` and press Play for a
-16-vehicle lineup with sound. The trucks, open M151A2 and UH-1H
+Run `Open-World-STS_VanillaShootingSeats.cmd` from
+[TestContent/tools](TestContent/tools) and press Play for a 16-vehicle lineup with sound. The trucks, open M151A2 and UH-1H
 use test-only seats.
 
 ## Release checks
 
-Run `Open-World-STS_NeutralSeat.cmd` without Catalina and press Play.
+Run `Open-World-STS_NeutralSeat.cmd` from the same folder without Catalina and
+press Play.
 The test boards 81 seats across the 16 layouts and their stock counterparts.
 Test graphs fix random passenger idles for both sides of the comparison.
 

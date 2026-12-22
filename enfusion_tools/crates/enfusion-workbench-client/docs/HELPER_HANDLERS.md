@@ -62,25 +62,10 @@ Protocol `5.1` replaces the multiplexed `EWC_EditorControl` route with the
 allowlisted module, Workbench, and resource-manager primitives. A `5.0`
 runtime must reload scripts or restart before those routes are available.
 
-The entity contract below described the removed scene-CRUD surface and is
-the contract a reimplementation inherits, not a description of the current
-payload.
-
-Entity operations preferred the stable string form of `IEntitySource.GetID()`.
-Authored names and editor indexes were fallback locators only. The handlers
-that have returned take the id alone, and `EWC_EntityList` reports it.
-Responses that identified an entity carried the stable id. **[LIVE]** Stable ids are opaque
+Entity handlers take the stable string form of `IEntitySource.GetID()`, which
+`EWC_EntityList` reports. **[LIVE]** Stable ids are opaque
 strings and may include trailing decoration; callers round-trip them
 verbatim rather than parsing or normalizing them.
-
-Mutation and query rejections carried a machine-readable `code` alongside the
-human message. Mutations rejected editor-action collisions and locked-layer
-targets before beginning their own editor action.
-
-Create, move, rotate, and delete verified the resulting editor state. Property
-writes could include `expectedValue` to reject stale observations. Delete calls
-required a confirmed stable id; callers previewed the target with
-`EWC_GetEntity` before sending the destructive request.
 
 ## Handler surface
 
@@ -256,10 +241,8 @@ The aggregate handler itself has not been rerun since consolidation. Two
 results go beyond presence detection itself:
 
 - `DialogueEditor` is the one module in the set this build refused to open
-  at all — `OpenModule` returned `false` and `GetModule` stayed null. A
-  live confirmation of what its own README already suspected from the
-  static evidence (no on-disk dialogue content anywhere in shipped
-  Reforger data).
+  at all — `OpenModule` returned `false` and `GetModule` stayed null.
+  Shipped Reforger data has no dialogue content on disk.
 - `Workbench.CloseModule(ResourceManager)` crashed the whole Workbench
   process — confirmed once, deliberately not repeated. See
   the [Resource Manager reference](../src/editors/resource/README.md). `CloseModule`

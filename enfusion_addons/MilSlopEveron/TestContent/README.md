@@ -76,9 +76,18 @@ This project depends on Mil Slop Everon, Shootin' Seats tests and the base game.
 - [Everon runtime validation](../docs/RUNTIME_VALIDATION.md#ms-rv-runtime-001---shared-curtain-lookup-and-host-rotation)
   is Everon plus the loaded-world scenario checks that
   `enfusion_addons/MilSlopEveron/tools/Assert-EveronRuntime.ps1` requires.
+- These checks have their own pages:
+  [startup validation](Worlds/Testing/MS_StartupValidation/README.md),
+  [arena geometry](Worlds/Testing/AL_ArenaGeometryValidation/README.md),
+  [identity color](Worlds/Testing/MS_IdentityColorValidation/README.md),
+  [warm-up presentation](Worlds/Testing/MS_WarmupPresentationValidation/README.md),
+  [Montique lift](Worlds/Testing/MS_MontiqueLiftExperiment/README.md) and
+  [OnePointZeroOne](../../MilSlopCore/docs/systems/one-point-zero-one/validation.md).
+
+Every other world opens with its `tools/Open-World-*.cmd`.
 
 `tools/Run-MS_MatchCheck.cmd` checks each enabled matchup once in a shuffled
-cycle, with clyde hosting and this PC connected. It waits for
+cycle, with the burn-in server below hosting and this PC connected. It waits for
 the client before selecting the first match and stops at the first host failure.
 Edit `Prefabs/Testing/MS_BurnInSettings.et` in Workbench to tune its timings:
 a 10-second warm-up, long enough to stage the client; zero start, splash,
@@ -94,15 +103,15 @@ timer instead of wall progress.
 Disabled matchups stay disabled.
 
 `tools/Run-MS_BurnIn.cmd` burns in the production rotation with a dedicated
-server on clyde and the game on this PC. A temporary copy of MS_Everon plays
+server on a Linux host reached by SSH and the game on this PC. A temporary copy of MS_Everon plays
 every enabled matchup twice in shuffled cycles with 31 bots beside the PC's
-client. The runner copies changed add-ons to clyde's `~/reforger/burnin`, updates
-clyde's server build to match this PC's, waits for the client before selecting
+client. The runner copies changed add-ons to the host's `~/reforger/burnin`, updates
+its server build to match this PC's, waits for the client before selecting
 the first match, and stops both peers when the rotation ends. Burn-in and match
 checks keep the temporary world loaded throughout the rotation. The runner needs
-the `clyde` SSH alias, clyde's `~/reforger/server` and steamcmd install, and a
-current `resourceDatabase.rdb` in each local add-on, which Workbench writes.
-Logs and `summary.txt` go to
+the SSH alias `linux-test` pointing at the host, its
+`~/reforger/server` and steamcmd install, and a current `resourceDatabase.rdb` in
+each local add-on, which Workbench writes. Logs and `summary.txt` go to
 `%LOCALAPPDATA%\Mil Slop\burn-in`.
 `slowdowns.log` groups both peers' timings by match sequence and phase. Each
 five-second window includes a baseline or slowdown average. Windows averaging
@@ -149,8 +158,8 @@ ten seconds, and verifies that an older epoch cannot acknowledge the new world.
 The test reports a recovery verdict for every loaded world.
 
 While a burn-in runs, any other PC on the network with Steam and Arma
-Reforger can join it with `tools/Join-MS_BurnIn.cmd`, which the runner's
-output links on clyde's share (`http://<clyde>:2080/`). It downloads the
+Reforger can join it with the `Join-MS_BurnIn.cmd` that the runner's
+output links on the host's share (`http://<host>:2080/`). It downloads the
 server's add-ons and world, then starts the game. Each extra player takes the
 seat of one team bot.
 

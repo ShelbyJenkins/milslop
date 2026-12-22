@@ -27,7 +27,7 @@ color sequence. Removing a plasma emitter also removes its puffs and lights.
 Each RGB section selects a **Master Particle Effect** and **Palette Definition**.
 Edit the master PTC for particle behavior. Plasma's **Puff Motion** and
 **Puff Light** settings control the moving carriers and the optional
-`trail_glow` emitter. [TastyWax physics puffs](https://github.com/ShelbyJenkins/milslop/blob/bdeb86f18bb4c4a13156d3ef2858bd22c3f30a11/enfusion_addons/TastyWax/docs/PHYSICS_PUFFS.md)
+`trail_glow` emitter. [TastyWax physics puffs](../../TastyWax/docs/PHYSICS_PUFFS.md)
 
 The palette generator discovers the shipped masters through
 `RV_CurtainSmokePaletteSource.et` and `RV_RGBSmokePaletteSource.et` in
@@ -39,7 +39,7 @@ Smoke Palettes** and track the generated PTCs and metadata. The build hook
 refreshes registered palettes when a master is saved. **Size Multiplier**
 scales the particles themselves. Restart Play to reload it along with birth
 rate, lifetime and velocity.
-[TastyWax authoring](https://github.com/ShelbyJenkins/milslop/blob/bdeb86f18bb4c4a13156d3ef2858bd22c3f30a11/enfusion_addons/TastyWax/docs/IMPLEMENTATION_GUIDE.md)
+[TastyWax authoring](../../TastyWax/docs/IMPLEMENTATION_GUIDE.md)
 
 ## Placement and fitting
 

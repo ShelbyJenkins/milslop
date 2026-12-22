@@ -24,8 +24,8 @@ spans. Refresh after property edits, including boundary or shadow offset
 changes, and before packaging.
 
 Linux test runners use the saved snapshot references from the checkout. For
-missing generated files, they look in Clyde's prepared `~/reforger/burnin/addons`
-cache or the add-on roots in `REFORGER_ADDONS`. Each receipt and placement must
+missing generated files, they look in the test host's prepared
+`~/reforger/burnin/addons` cache or the add-on roots in `REFORGER_ADDONS`. Each receipt and placement must
 match its saved path and metadata GUID. Refresh the owning world in Workbench
 and supply its generated files when the cache lacks a referenced snapshot.
 

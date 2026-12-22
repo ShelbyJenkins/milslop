@@ -4,13 +4,14 @@ Joins a running Run-MS_BurnIn from any PC with Steam and Arma Reforger installed
 
 .DESCRIPTION
 Downloads the server's add-ons and its temporary world from the share the
-burn-in serves on clyde, keeping unchanged add-ons from earlier joins, then
+burn-in serves on its host, keeping unchanged add-ons from earlier joins, then
 starts the diagnostic game client against the server. Needs no repository or
 Workbench. Files stay under %LOCALAPPDATA%\MilSlop\burn-in-join.
 #>
 [CmdletBinding()]
 param(
-    [string]$ServerHost = 'clyde',
+    # The share's copy of this script has the server's address here.
+    [string]$ServerHost = 'linux-test',
     [string]$GameDirectory
 )
 $ErrorActionPreference = 'Stop'

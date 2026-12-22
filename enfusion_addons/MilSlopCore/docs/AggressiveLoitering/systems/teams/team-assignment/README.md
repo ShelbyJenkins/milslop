@@ -45,7 +45,7 @@ cannot reliably change its authored faction in place. AL then notifies the
 physical bot adapter of the new desired slots and issues the one-shot
 round-start respawn batch. Before submitting it, AL retires the warm-up
 characters and restores RainbowVeil through the
-[match handoff](../../match/README.md#starting). It requires every VoroDeploy replacement
+[match handoff](../../match/README.md#preparing-and-starting). It requires every VoroDeploy replacement
 body to match the committed faction before LIVE. AL remains in `PREPARING`
 until the roster postcondition succeeds, then begins the full configured
 `STARTING` delay.

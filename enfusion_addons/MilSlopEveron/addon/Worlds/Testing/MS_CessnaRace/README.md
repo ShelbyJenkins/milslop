@@ -5,7 +5,7 @@ MP test terrain. Three armed bots fly about ten minutes through three 90-degree
 turns and a 180-degree hairpin, change altitude, then attempt to land on the
 moving Adelaide, brake and get out alive to finish. Failed legs respawn at the
 last cleared air pad. This is a bot preview outside the multiplayer rotation.
-MotorPool supplies [aircraft automation](https://github.com/ShelbyJenkins/milslop/blob/a411f6e516c8d91df876911c34ff46839e10b490/enfusion_addons/MotorPool/docs/systems/aircraft-automation/README.md).
+MotorPool supplies [aircraft automation](../../../../../MotorPool/docs/systems/aircraft-automation/README.md).
 This world owns the course, credit, retries, weapons, standings and deck finish.
 
 Select `MS_CessnaRaceTest`. Its **MotorPool / Aircraft Route** component sets

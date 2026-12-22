@@ -221,7 +221,7 @@ checks and reachable deck points for characters. Extend observation windows to
 cover the hull's fill, drain and settling times. An invalid setup is a failed
 setup, not passing coverage.
 
-### Montique and Catalina 79 flooding checks
+### Montique flooding checks
 
 Use Montique's flooding world for its Hull and Engine regions:
 
@@ -233,8 +233,7 @@ Use Montique's flooding world for its Hull and Engine regions:
 ```
 
 Its Bow and Stern regions are both Hull regions; `hull-flood` damages every Hull
-region to half its capacity. Inside the private repository, the Catalina's flooding
-world serves the same four checks with `-Boat Catalina_79`.
+region to half its capacity.
 
 Observe damage, progressive filling, draft change, native repair and drainage.
 Verify the authored repair contexts and at-sea ceiling through real held wrench
@@ -275,9 +274,7 @@ progressively, matching starboard damage must reduce it, repair must drain and
 recover attitude, and destruction must sink the hull without a teleport or
 violent spin. Inspect both machines' state alongside the visible motion.
 
-Each client capture requires five seconds after Adelaide settles. Increasing
-the hold from 45 s to 55 s gave the port capture 14.3 s (up from 4.3 s)
-and the paired capture 11.4 s (up from 2.8 s).
+Each client capture requires five seconds after Adelaide settles.
 
 ### CBM-OBS-FLOODING-REPLICATION — Joining and piloting an already damaged ship
 

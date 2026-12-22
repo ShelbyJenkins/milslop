@@ -117,4 +117,5 @@ direct dependency on it.
 [`docs/GAME_DATA.md`](docs/GAME_DATA.md) specifies Reforger-specific game-data
 selection and source-corpus ownership.
 [`docs/LAUNCH_DESIGN.md`](docs/LAUNCH_DESIGN.md) specifies the launch and
-supervision side in detail.
+supervision side in detail. [`docs/README.md`](docs/README.md) lists every
+reference page.

@@ -210,6 +210,8 @@ The [regression suite](tools/tests/README.md) describes the staged fixtures and 
 | Workbench field | Draft value |
 | --- | --- |
 | Project name | Baiae Bridge |
+| Preview Image | [baiae-bridge-workshop-1920x1080.jpg](docs/art/workshop/baiae-bridge-workshop-1920x1080.jpg) |
+| Screenshots | [docs/art/workshop/screenshots/](docs/art/workshop/screenshots/) |
 | Summary | Hinged floating docks on mooring cables with a bolted shore bridge that players walk and drive across, shoot loose, flood and repair with a wrench. |
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |

@@ -27,7 +27,7 @@ From the repository root:
 ./enfusion_addons/RainbowVeil/tools/Invoke-RVValidation.ps1 -World RV_GeometryValidation
 ```
 
-The runner uses the dedicated server. The world passes only when all six
+The runner uses the dedicated server. The world passes only when all five
 lines appear, each with `failed=0`:
 
 ```text
@@ -39,7 +39,7 @@ RV_TEST event=zone_registry_complete passed=<n> failed=0
 ```
 
 A missing line is a failure. When the registry check cannot select a zone it
-prints its result early and never schedules the motion check. Each failed
+prints its result early. Each failed
 assertion logs its case name with `result=failed` at error level.
 
 The fixture provokes some `SCRIPT (E)` lines on purpose; they do not affect the

@@ -28,24 +28,7 @@ exception. The scene has an authored spatial field and explicit wind, not
 simulated buoyancy. A bounded log is not a visible review: the COM coordinates,
 shared force budget, and handoff blend need watching in Workbench.
 
-The no-impact diagnostic isolated an alternating velocity from render-timed
-counter-gravity and fixed-frame restraint. The corrected boat uses native
-simulation callbacks for both forces and physical rather than interpolated
-attachment coordinates. Dedicated samples at 60 FPS (`6bdf0f20`) and 20 FPS
-(`6c218b18`) matched over consecutive 1/60-second physical steps. The
-no-load-break control remained intact carrying several thousand Newtons,
-despite its authored 1 N threshold. The user's attended confirmation above
-establishes the quiet visible-motion result; these measurements supplement it.
-
-Overload baseline: before the native-step correction, the 20 FPS stress run
-(`827d412e`) released the user's first and third lines at approximately
-43.30 kN and 26.90 kN against 35 kN and 25 kN limits. The saved high-threshold
-second line did not release. This was the existing scripted hull impulse,
-not a cut or native collision. The native-step change still needs overload
-requalification. That legacy scene also reached below-floor coordinates;
-its collision fixture is not accepted.
-
-Limits: real vehicle impact stability, extreme stiffness,
+Limits: overload release, real vehicle impact stability, extreme stiffness,
 rotational effective mass, ground contact and destruction transitions require
 review. Do not tune an intact hull using a run that has already destroyed it.
 Bullet cuts, manual release and anchor-damage actions are deliberately deferred.
@@ -192,12 +175,10 @@ infer usable collision from rope bending or an impulse API call alone.
 
 The experiment integrates its force cap over frame duration. It still uses
 the dependency's public particle API and bounded segment traces, not native
-cable constraints. No contact-strength increase was made during this pass.
-The current relay now applies native-vehicle contact impulses on the server
+cable constraints. The relay applies native-vehicle contact impulses on the server
 as well as routing them to the predicting owner, with a per-peer request-ID
-duplicate guard. The earlier owner-only route omitted the authority force.
-This correction has not yet been requalified by a controlled crossing; do not
-infer a perceptible or stable barrier response from the revised route alone.
+duplicate guard. This has not been checked with a controlled crossing; do not
+infer a perceptible or stable barrier response from the route alone.
 
 Limits: the contact-deformed path currently remains server-local, so matching
 its attachment-force prediction on a client-owned target is still unfinished.
@@ -206,7 +187,7 @@ performance and reliable force continuity across ownership changes remain accept
 items. PhysicsRope's inspected particle collision routine does not apply
 reaction impulses to contacted bodies. Its `LayerMask` alone does not prove
 that dynamic geometry is excluded by the response matrix. Rope environmental
-gravity/wind matching and additional destruction actions are outside this pass.
+gravity/wind matching and additional destruction actions are out of scope.
 
 ## LLG-R06: restraint package boundary
 

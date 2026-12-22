@@ -1,8 +1,8 @@
 # Bot Population
 
 Aggressive Loitering consumes SaltLine's stable logical bot slots and realizes
-them as vanilla AI actors. At Vanilla's 30-player capacity, each 10-seat team
-targets five bots when empty and one fewer for each assigned player.
+them as vanilla AI actors. The matchup's **Bot Share Percent** sets each team's
+bot target, reduced when assigned players leave fewer free seats than that.
 Logical slots exist for the scenario lifetime;
 physical bot actors are created during `STARTING`, remain through `LIVE` and
 the bounded `COMPLETE` interval, and are cleared before the next `PREPARING`.
@@ -47,7 +47,7 @@ at error level for a `FAILED_*` state and debug level otherwise.
 
 The damage-enabled, non-scoring `STARTING` phase opens the initial physical
 fill. `BeginStartingPopulation()` immediately
-submits every missing desired SaltLine key, rotating between the three teams.
+submits every missing desired SaltLine key, rotating between the teams.
 VoroDeploy owns the queue and retains its one-materialization-per-frame pacing;
 AL does not drip-feed one request at a time on top of that service:
 
@@ -110,7 +110,7 @@ point and emits an `AL_POPULATION event=combat_centre_adjusted` warning.
 The group and its waypoint are both spawned top-level and then attached
 beneath the host's per-match cleanup root with `IEntity.AddChild` keeping the
 world transform; the waypoint is deleted explicitly whenever its record
-retires. Two engine behaviours forced that shape (both found 2026-09-12):
+retires. Two engine behaviours forced that shape:
 naming the parent in `EntitySpawnParams` makes the engine read a WORLD
 transform as parent-local, which put every waypoint at combat centre plus
 group origin, nine kilometres off the map, where the engine completed it

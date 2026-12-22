@@ -94,7 +94,7 @@ opened the module.
 Opens the resource in whichever module owns its type. Accepted forms, all
 verified:
 
-- bare engine-relative path: `"Scripts/Game/Runtime/AA_HostComponent.c"` →
+- bare engine-relative path: `"Scripts/Game/Runtime/MS_HostComponent.c"` →
   Script Editor; `"worlds/MainMenuWorld/MainMenuWorld.ent"` → World Editor
   (**only when the module is already open — see below**);
 - canonical `{GUID}RelativePath` (GUID = the resource's own, from the sibling
@@ -147,15 +147,7 @@ stayed the same across the three calls.
 **Coverage [LIVE 2026-08-11, retested, two boots]:** `ValidateScripts`
 compiles from disk at call time. A deliberately broken `.c` written *after*
 launch was reported (`Success: false`, file/line/addon evidence), and so
-was a breaking edit to a file present at launch. An earlier `[LIVE]` note
-here recorded the opposite — new files invisible until a script reload,
-`Success: true` on a broken new file — and that claim drove the
-(since-deleted) `wb_validate` compile-baseline guard in
-`duct-ops-enfusion`; it did not reproduce on the current build. The
-regression probe that covered this
-(`compile_provenance_probes_against_live_workbench`) was removed with
-`tests/live_workbench.rs`; this note is the only record of the finding
-until a replacement live suite covers it again.
+was a breaking edit to a file present at launch.
 
 **Configuration namespace [LIVE]:** the `Configuration` argument resolves
 against the engine's script-config set, not the `.gproj`'s
@@ -518,12 +510,8 @@ their stock implementations are co-located in that script directory. They do
 not install, launch, or communicate with Blender. Unsupported functionality
 still includes `PrefabImporter*`, FBX/TXA export, XOB opening, MLOD baking,
 animation or material transfer, Blender REST integration, and modal tool
-flows. Separately, the ignored crash-recovery test makes one raw
-`OverrideMeshObjectMaterial` call with deliberately invalid input as a
-deterministic process fault injector. That isolated host-recovery test exposes
-no Blender API and exercises no asset workflow. The generic raw call is
-internal to the client. Live test fixtures reach it through the
-`test-fixtures` feature.
+flows. The generic raw call is internal to the client. Live test fixtures
+reach it through the `test-fixtures` feature.
 
 ## 6. The failure that looks like everything else [PRIOR]
 
@@ -594,8 +582,7 @@ it. Runtime qualification remains the authority for behavior.
   `Stock`), not by the generic client.
 - Write-capable handlers are called only through deliberate typed operations,
   never from discovery sweeps. Unsupported Blender and modal-dialog handlers
-  have no wrappers or workflow probes; the ignored crash-recovery test's raw
-  fault injection is the sole test-only exception.
+  have no wrappers or workflow probes.
 - Never probe unknown `APIFunc` names against a Workbench holding real work:
   dispatch executes handlers, so a name lookup can mutate or block before a
   useful reply arrives.

@@ -9,8 +9,8 @@ page is only the procedure.
 
 - Open the world with `tools/Open-World-MS_Everon.cmd`.
 - Know which warm-up area the new arena's matches stage in. The shipping
-  world authors areas `1`, `2`, and `3` under `MilSlop/WarmUpAreas` in the default
-  layer; copy one of them there if the venue needs its own.
+  world authors areas `1` to `4` under `MilSlop/WarmUpAreas` in the default
+  layer, with `4` the markerless area for individual matchups; copy one of them there if the venue needs its own.
 
 ## Procedure
 
@@ -147,7 +147,7 @@ Move its points along the line and set speed and outgoing transition on each
 point component. Add `RV_StraightWallPoint.et` children for more stages. The
 farthest point is the finish; labels appear when the path is selected. Everon
 triggers movement when the match goes live; the path's start delay begins there. See the
-[straight-wall guide](https://github.com/ShelbyJenkins/milslop/blob/fc52dd6c69c6f6db6a43467c4f28d95fd8557705/enfusion_addons/RainbowVeil/docs/STRAIGHT_WALL.md).
+[straight-wall guide](../../RainbowVeil/docs/STRAIGHT_WALL.md).
 
 ## Path arena variant
 

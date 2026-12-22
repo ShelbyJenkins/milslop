@@ -234,7 +234,7 @@ death notifications from awarding the elimination bonus more than once.
 The scoring component remains server authoritative and exposes read-only totals
 to clients and other game systems. Its state is:
 
-- one integer accumulated total for each of US, USSR, and FIA;
+- one integer accumulated total for each participating team;
 - an initialized flag and replicated revision;
 - one authority-side tracker per controllable, caching the default health hit
   zone's applied health before each ordinary damage callback; and

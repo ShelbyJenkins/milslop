@@ -9,7 +9,7 @@ This page describes product boundaries.
 - **Core** owns selection, match generation, phase transitions, deadlines,
   generic results, teardown, recovery, shared arena/matchup authoring, warm-up,
   deployment mechanisms, reusable team resources, and native faction integration.
-  The same add-on packages scenario assembly and AL, FFA, and race in separate
+  The same add-on packages scenario assembly and AL, FFA, Survivor, and race in separate
   code directories; the shared
   framework does not call AL to run other modes. World coordinates and server
   process control remain outside Core. See
@@ -19,7 +19,7 @@ This page describes product boundaries.
   matchup fields its rules require. It exposes host-neutral match
   contracts. It does not select the next match or end the engine scenario.
   [Aggressive Loitering](../AggressiveLoitering/OVERVIEW.md)
-  is one built-in implementation alongside FFA and the race.
+  is one built-in implementation alongside FFA, Survivor, and the race.
 - **A world assembly** owns the scenario, mission, engine game mode, staging
   areas, placed arena content, and explicit playlist. Its adapters translate
   shared authoring and mode lifecycle contracts into Core contracts. Each world

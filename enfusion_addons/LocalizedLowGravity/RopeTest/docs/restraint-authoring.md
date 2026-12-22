@@ -73,8 +73,8 @@ value before simulation. It is an extension-based solver quantity, not this
 mooring's Newton threshold. Editing it cannot tune or disable the adapter's
 load release. Restart Play after changing these settings.
 
-No new shooting, cutting, anchor-damage or manual-release actions are provided
-in this pass. `[LLG-ROPE] RELEASED` identifies an overload or a removed target;
+Shooting, cutting, anchor-damage and manual-release actions are not provided.
+`[LLG-ROPE] RELEASED` identifies an overload or a removed target;
 an independent visual-solver stop is logged separately.
 
 ## Optional integration hooks

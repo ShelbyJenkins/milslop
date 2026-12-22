@@ -249,5 +249,5 @@ part of this transport.
 `serde` and `serde_json` provide the wire representation. The HTTP server
 uses the Rust standard library so the connector adds no general-purpose
 HTTP runtime or JSON-RPC framework. This keeps the public and dependency
-surfaces aligned with the two fixed local endpoints and the closed
+surfaces aligned with the three fixed local endpoints and the closed
 protocol.

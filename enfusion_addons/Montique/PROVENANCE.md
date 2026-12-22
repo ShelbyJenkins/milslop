@@ -5,7 +5,7 @@
 - **Compass rose by Razorbliss, based on Ed Stevenhagen's compass rose.** The [public-domain artwork](https://commons.wikimedia.org/wiki/File:Compass_rose_nesw.svg) was adapted for the compass face. See the [shared compass artwork](../CatalinaBoatMixer/tools/source-assets/compass/README.md).
 - **Distressed Painted Planks by Rob Tuytel.** The [CC0 texture set](https://polyhaven.com/a/distressed_painted_planks) supplies the paint-chip shapes from the diffuse and roughness maps in the aft work deck textures.
 
-The project's review closed with the following credits in the [Workshop description](README.md#credits).
+The [Workshop description](README.md) carries these credits:
 
 Fishing Boat model and textures © Bohemia Interactive a.s., adapted for Montique under APL.
 

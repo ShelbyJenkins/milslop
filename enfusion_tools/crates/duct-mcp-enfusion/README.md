@@ -1,4 +1,4 @@
-# Duct MCP for Enfusion
+# Duct Tale MCP server
 
 [LIVE] Each agent starts `duct-tale-enfusion-mcp-proxy` on stdio. Its
 session shares `duct-tale-enfusion-host` with other proxies. Closing stdin
@@ -29,59 +29,28 @@ reason on each call while the refusal persists.
 
 ## Installation and registration
 
+Follow the [install steps](../../README.md#duct-tale) for Claude Code and Codex.
+
 [SRC] The server is `duct-tale-enfusion-mcp-proxy.exe` and
 `duct-tale-enfusion-host.exe` in one folder. They include the Workbench and
 script console helpers, so a copied pair runs without Rust or a checkout
 of this repository. [SRC] Both include the C runtime and load no Visual
 C++ runtime DLL.
 
-[LIVE] Run `enfusion_tools\tools\Install-DuctMcp.cmd` to build both into
-`%USERPROFILE%\.duct-tale-enfusion\mcp`. [LIVE] The installer refuses to
-replace either executable while a proxy or host from that folder is running.
-[LIVE] The folder is outside AppData: a new Local AppData folder made from a
-Claude app session is visible only to that app.
+[LIVE] `Install-DuctMcp.cmd` builds both into
+`%USERPROFILE%\.duct-tale-enfusion\mcp`. It refuses to replace them while a
+proxy or host from that folder is running. [LIVE] The folder is outside
+AppData: a new Local AppData folder made from a Claude app session is visible
+only to that app.
 
-### Claude
+[LIVE] Codex starts MCP servers in the background, so a new thread's first
+turn can start before a cold host connects and find no Duct tools. With
+`required = true` in the server's entry, the thread waits for the server
+and doesn't start if the server fails to initialize.
 
-[LIVE] Claude Code starts the server in a project whose root `.mcp.json`
-names the proxy, and expands `${USERPROFILE}` in the command:
-
-```json
-{
-  "mcpServers": {
-    "duct-tale-enfusion": {
-      "command": "${USERPROFILE}\\.duct-tale-enfusion\\mcp\\duct-tale-enfusion-mcp-proxy.exe",
-      "args": [],
-      "timeout": 1200000
-    }
-  }
-}
-```
-
-[UNVERIFIED] Claude Code asks for approval before it first uses a server
-from a project file.
-
-[UNVERIFIED] To register the server for every project, run this once in
-PowerShell. [Claude Code MCP reference](https://code.claude.com/docs/en/mcp)
-
-```powershell
-claude mcp add --scope user duct-tale-enfusion -- "$env:USERPROFILE\.duct-tale-enfusion\mcp\duct-tale-enfusion-mcp-proxy.exe"
-```
-
-Start a new session after either step. `/mcp` shows the server's connection.
-
-[UNVERIFIED] The Claude Desktop chat app takes the same entry, with the
-proxy's full path, in `%APPDATA%\Claude\claude_desktop_config.json`. Open
+[UNVERIFIED] The Claude Desktop chat app takes the `.mcp.json` entry, with
+the proxy's full path, in `%APPDATA%\Claude\claude_desktop_config.json`. Open
 that file from Settings, Developer, Edit Config, then quit and restart the app.
-
-### Codex
-
-[LIVE] Codex worktree setup writes `duct-tale-enfusion` into `.codex/config.toml`.
-[SRC] Codex is configured to end a tool call after 20 minutes. [LIVE] The
-entry is `required` because Codex starts MCP servers in the background:
-without it, a new thread's first turn can start before a cold host connects
-and find no Duct tools. [UNVERIFIED] Codex does not start a thread whose
-required server fails to initialize.
 
 ## Tools
 

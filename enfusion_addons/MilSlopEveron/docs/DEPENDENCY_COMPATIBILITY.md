@@ -17,7 +17,7 @@ published under the Arma Public License No Derivatives (APL-ND).
 `Prefabs/Vehicles/Cessna172/MS_Cessna172.et`, `MS_Cessna172Armed.et`,
 `MS_Cessna172ArmedKPVT.et`, `MS_Cessna172ArmedRocketsHE.et` and
 `MS_Cessna172ArmedRocketsHEDP.et` are Everon's variants of the
-[Armed Cessna](https://github.com/ShelbyJenkins/milslop/blob/c83c57ddef056526a64cf773a7b1f185f83a4a75/enfusion_addons/ArmedCessna/README.md) add-on's unarmed and armed
+[Armed Cessna](../../ArmedCessna/README.md) add-on's unarmed and armed
 airplanes, which own the airplane itself: its sound, handling, damage, livery,
 guns and smoke. `MS_CessnaColorComponent` passes the
 MotorPool vehicle color to the add-on's paint; zero restores the livery. On the
@@ -54,7 +54,7 @@ to the model's target for that throttle. The default air start is 75% throttle,
 2,300 RPM and 112 mph. Incoming client pilots read throttle and engine RPM
 signals before publishing controls. The server keeps the throttle and RPM
 it tracked during remote flight.
-See [aircraft automation](https://github.com/ShelbyJenkins/milslop/blob/a411f6e516c8d91df876911c34ff46839e10b490/enfusion_addons/MotorPool/docs/systems/aircraft-automation/README.md)
+See [aircraft automation](../../MotorPool/docs/systems/aircraft-automation/README.md)
 for shared guidance, adapter integration and Workbench tuning.
 
 The standalone [airplane pad fixture](../addon/Worlds/Testing/MS_AirplanePads/README.md)
@@ -170,8 +170,6 @@ Workbench 1.9.0.37 logs `resource not registered` with `Setting null GUID`
 for Suburban 1989's two armor test worlds, an HMAS Adelaide fittings material
 and three Physics Rope resources. These warnings require corrections in the
 owning Workshop packages.
-The twelve repository-owned warnings cleared when launcher, authoring and
-benchmark inputs moved outside the add-on roots.
 
 ## Live checks
 

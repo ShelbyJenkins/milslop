@@ -15,16 +15,13 @@ Each project has its own `.gproj` and launchers:
   Anchors use [Physics Moorings](../PhysicsMoorings/README.md).
 - [Montique](../Montique/README.md) contains the fishing boat and the **Try Montique** scenario. Its [model sources and export tools](../Montique/docs/model-authoring.md) live with Montique.
 - [Adelaide](../Adelaide/README-TECHNICAL.md) contains the landing ship, its playable worlds and [check launchers](../Adelaide/tools). It depends on Core and its Workshop source mod.
-- Catalina79 owns its boat content under `ArmaAssets/Catalina79` in the
-  private repository and depends on Core.
 - Each boat owns its free-drive, flooding, effects and tuning worlds. Adelaide
   also includes a playable **Demo Deck** with base-game vehicles and helicopters.
 - [Development](Trials/README.md)
   owns shared regression checks, the Montique helm and sequence worlds,
   Adelaide's recorded deck and sinking worlds, and global instrumentation.
 
-Boat configs name their fixtures and live in [`tools/boats`](tools/boats) and
-`ArmaAssets/tools/boats` in the private repository. The
+Boat configs name their fixtures and live in [`tools/boats`](tools/boats). The
 [trial launchers](Trials/tools) load the boats their worlds place.
 
 Core requires VoroDeploy for ship spawning. Standalone demos and Mil Slop share its
@@ -63,9 +60,8 @@ settings are authored in Workbench. See [engine checks](docs/checks.md#cbm-deck-
 
 The public add-ons use the Community Code License for original work. Asset sources and existing licence
 records live with [Core](PROVENANCE.md),
-[Montique](../Montique/PROVENANCE.md),
-[Adelaide](../Adelaide/PROVENANCE.md) and
-Catalina79 (`ArmaAssets/Catalina79/PROVENANCE.md` in the private repository).
+[Montique](../Montique/PROVENANCE.md) and
+[Adelaide](../Adelaide/PROVENANCE.md).
 
 ## Release gate
 

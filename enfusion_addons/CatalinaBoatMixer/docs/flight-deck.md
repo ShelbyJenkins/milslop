@@ -362,8 +362,7 @@ Reconciling a client's vehicle with the server:
 - **Removing the contact parenting.** No gain, and parked vehicles launch players again.
 - **Extrapolating playback to the present, or stepping the client's ship on the physics
   clock.** Both jump.
-- **Going back to an older revision.** October's code fails the same checks on the
-  current game. No known-good revision exists.
+- **Going back to an older revision.** Older code fails the same checks.
 - **Smoothing the gauges.** It hides the problem and is excluded by decision.
 
 Landing a bullet where a client draws someone aboard:
@@ -642,4 +641,4 @@ when the scene starts and the slot is clear.
 
 Adelaide's shared deck scene, including Demo Deck, contains `CBM_MotorPool` with
 fixed respawning `adelaide-deck` and `adelaide-wet-dock` examples. See MotorPool's
-[pad API and authoring](https://github.com/ShelbyJenkins/milslop/blob/a411f6e516c8d91df876911c34ff46839e10b490/enfusion_addons/MotorPool/docs/systems/pad-spawning/README.md).
+[pad API and authoring](../../MotorPool/docs/systems/pad-spawning/README.md).

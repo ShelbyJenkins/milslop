@@ -1,8 +1,7 @@
 # RainbowVeil authoring and default preview
 
 `RV_Authoring` is the default world for editing and reviewing RainbowVeil
-settings, rules, and presentation features. It is the existing
-`RV_DefaultPreview` world renamed, with its current geometry and tuning retained.
+settings, rules, and presentation features.
 
 Open `TestContent/tools/Open-World-RV_Authoring.cmd` from the RainbowVeil addon. It is the
 only launcher for this world. The world resource is

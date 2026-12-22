@@ -47,8 +47,7 @@ reaching for real project files.
 ## World fixture (`.ent`): live-verified, engine-authored metadata
 
 `DuctFixtureAssets/Worlds/DTF_SaveTarget.ent` (+ `.ent.meta`) is the
-minimal world `docs/workbench-save-quit/` (correction C8) calls for the
-save/quit live probes. The `.ent` body (`SubScene {\n}\n`) opens, binds,
+minimal world the save/quit live probes use. The `.ent` body (`SubScene {\n}\n`) opens, binds,
 edits, and saves cleanly with no `Parent` — confirmed across the 2026-08-11
 probe runs.
 
@@ -211,15 +210,13 @@ Both missions name the same world on purpose. Only one survives the trim that
 drives the single-mission branch, and which one survives is the caller's
 choice; leaving the other pointed somewhere unloadable would be a trap.
 
-**No `.meta` is needed, and one would not help.** An earlier reading of this
-had the mission blocked on metadata; it is not. A client resolves a bare
-relative `Missions/….conf` against the add-on roots with no metadata and no
+**A client needs no `.meta`.** It resolves a bare relative
+`Missions/….conf` against the add-on roots with no metadata and no
 resource database, which is why `MissionRef::auto` emits that form. Opening
 the project in Workbench does write a `resourceDatabase.rdb` beside every
 project here, and it does record a GUID for the mission — but it writes no
-`.conf.meta`, and a *dedicated* server never loads that database anyway.
+`.conf.meta`.
 
-**A dedicated server cannot use these missions at all**, which is a property
-of the engine rather than of this fixture: it discovers the project but does
-not load an unpublished add-on's resources, so nothing inside one can be
-named as a scenario. See `docs/LAUNCH_ARGS.md` §8.5.
+**A dedicated server cannot auto-select these missions.** It needs the
+mission's resource GUID from a `.conf.meta`, which these fixtures do not
+have. See `docs/LAUNCH_ARGS.md` §8.5 and §9.1.

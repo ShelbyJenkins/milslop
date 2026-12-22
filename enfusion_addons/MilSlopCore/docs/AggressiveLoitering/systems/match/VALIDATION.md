@@ -23,10 +23,9 @@ threshold).
    replacement is submitted before the next PREPARING placement and that the
    frozen result does not change.
 
-3. **Rotation wraps without a scenario restart.** The configured arena list
-   rotates through its declared entries and returns to the first with a new
-   generation. Require the full activation sequence and wraparound in authority
-   diagnostics, with no client disconnected by the wrap.
+3. **Rotation wraps without a scenario restart.** The rotation
+   continues past a full shuffled cycle with a new generation. Require every
+   activation in authority diagnostics, with no client disconnected by the wrap.
 
 4. **Nonvisual runtime configuration is applied.** The selected runtime
    configuration is accepted by the active host and reflected in its authority

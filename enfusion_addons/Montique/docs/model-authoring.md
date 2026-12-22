@@ -1,6 +1,6 @@
 # Montique
 
-The [Montique project](../addon/Montique.gproj) owns the runtime resources, model sources and export tools. Paths below are relative to the add-on directory.
+The [Montique project](../addon/Montique.gproj) owns the runtime resources, model sources and export tools. Resource paths below (`Assets/`, `Configs/`, `Particles/`, `Prefabs/`, `Sounds/`, `Worlds/`) are relative to `addon/`; `tools/` is beside it.
 
 Montique is the Chernarussian fishing boat from Arma 2, by Bohemia Interactive
 under the Arma Public License, rebuilt with an enterable, furnished wheelhouse
@@ -291,11 +291,9 @@ smoothing; this reading is depth below the waterline, not clearance below the ke
   mesh. It has a pilot slot and three couch
   cargo slots, and it mounts the prefabs below. After the '79 Catalina it
   carries CBM's systems: an Ural-4320 diesel sound played from the propeller
-  hub (`Sounds/Vehicles/Boats/Montique/Montique_Engine.acp`, 8 dB quieter,
-  its five RPM samples spread over the boat's 840 to 6,000 rpm at their
-  recorded pitch, 5 percent lower, randomly detuned by up to
-  about 1 percent, its other sounds 3 percent lower, and falling off faster
-  than the truck's), the M923A1 horn, crash
+  hub (`Sounds/Vehicles/Boats/Montique/Montique_Engine.acp`; see
+  [Montique's engine](../../CatalinaBoatMixer/docs/sound.md#montiques-engine)),
+  the M923A1 horn, crash
   effects for hard stops only (Core's Hard Stops Only filter, the smallest
   blast and the short-range wooden-hull knock of
   `Sounds/Vehicles/Boats/Montique/Montique_Crashes.acp`), 800 L of fuel with
@@ -483,13 +481,9 @@ shared Python helpers.
 3. **Workbench:** Open Montique and reimport the changed FBXs and TIFFs using
    their existing resource IDs. Check the model LODs and material assignments
    in Resource Manager. The compass is an adapted Fab download and is kept as
-   compiled. After a hull change, the suite's `build_water_erase.py`, with
-   the `water_erase` settings in the [Montique boat config](../../CatalinaBoatMixer/tools/boats/Montique.json), rebuilds the water
+   compiled. After a hull change, Catalina Boat Mixer's
+   [`build_water_erase.py`](../../CatalinaBoatMixer/tools/build_water_erase.py), with the `water_erase` settings in the [Montique boat config](../../CatalinaBoatMixer/tools/boats/Montique.json), rebuilds the water
    eraser from the live hull and collision FBXs and exports it through Workbench.
 
 `import_source_p3d.py` rebuilds `Montique-source.blend` from the P3D through
 ArmAToolbox 4.2.3.
-
-## Workshop
-
-The publishing checklist is in `ADDON_INDEX.md` in the private repository.

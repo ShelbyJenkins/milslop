@@ -48,8 +48,7 @@ nothing about the project.
   outer wall, nesting validation, annulus pairing and terrain tops) on a
   300-vertex rounded outline resolves with a paired annulus and finishes under
   one second; the suite logs the measurement as
-  `RV_TEST event=dense_curtain_layout elapsedMs=<n>` (97 ms on the dedicated
-  server when the bound was set).
+  `RV_TEST event=dense_curtain_layout elapsedMs=<n>`.
 - Mutable sources produce detached, recursively frozen snapshots.
 - Rejected aliased, mutable, empty, and unverified snapshots publish no usable
   query.
@@ -693,7 +692,8 @@ The shared membership layer delivers one sampling pass to every consumer.
   vehicle TRUE-DOT continuity while asleep, and one-second roster refresh
   latency.
 
-`RV_ZoneMembershipHistory` and the
+The membership suite in
+[RV_GeometryValidation](../TestContent/Worlds/Testing/RV_GeometryValidation/README.md) and the
 [membership regression fixture](../TestContent/Worlds/Testing/RV_ZoneMembershipRegression/README.md)
 guard scheduling, registration during dispatch, disconnect delivery, provider
 recovery, and bleed-state cleanup. Neither drives a connected controlled entity

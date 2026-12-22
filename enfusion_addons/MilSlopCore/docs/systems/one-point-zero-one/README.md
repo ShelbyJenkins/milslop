@@ -23,7 +23,7 @@ OPZO spans three Enfusion projects:
 - **Mil Slop: Everon** (`2B1C8E0B26D77770`) holds the Mil Slop catalog
   and registers it on its game modes. Its test project holds the OPZO test
   worlds.
-- **Mil Slop Content** (`D0CE60ED04C28ACD`, under `ArmaAssets/`) holds the
+- **Mil Slop Content** (`D0CE60ED04C28ACD`, on the Workshop) holds the
   heads, bodies, hair, and women characters the catalog references.
 
 Each project's `.gproj` declares its own dependency list; read it there rather

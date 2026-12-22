@@ -53,7 +53,7 @@ being stationary does not establish that a vehicle is asleep.
   with approach margins. Cover every deck level and arriving aircraft; verify
   discovery at edges and during landing before replacing the whole-hull query.
 - **Parked vehicle wake source:** defer the
-  [live-hull wake investigation](https://github.com/ShelbyJenkins/milslop/blob/a411f6e516c8d91df876911c34ff46839e10b490/enfusion_addons/MotorPool/docs/systems/vehicle-automation/README.md).
+  [live-hull wake investigation](../../MotorPool/docs/systems/vehicle-automation/README.md).
   Localize wake transitions around script and native physics, isolate deck carry
   and hull motion, then measure the cost before changing sleep behavior. Verify
   wake on control input, impacts and ship movement.
@@ -77,9 +77,7 @@ accepted limitation is not a passing result.
   A clean local pass does not qualify these conditions. Client frame stalls and
   transport delay are separate disturbances.
 - **Deck player respawns:** moving Adelaide respawns can settle 1.7 to 1.9 m from
-  the marker, exceeding the 1.5 m tolerance while healthy and attached. This is
-  acceptable only while spawning on deck is not production-ready. Correct the
-  offset before promoting deck spawning to production.
+  the marker, exceeding the 1.5 m tolerance while healthy and attached.
 
 Runtime mechanisms belong in [boat runtime](boat-runtime.md). Reproduce a
 problem before changing settings, inspect invalid-session diagnostics, and

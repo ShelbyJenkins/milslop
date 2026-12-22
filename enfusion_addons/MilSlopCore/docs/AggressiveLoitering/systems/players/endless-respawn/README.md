@@ -58,7 +58,7 @@ owns no rotation policy. Warm-up placement uses its separate scenario-owned
 polygon override.
 After the geographic roster locks, authority opens a retained active-location
 query and switches the adapter to combat placement. The
-[match transition](../../match/README.md#starting) retires staged bodies and
+[match transition](../../match/README.md#preparing-and-starting) retires staged bodies and
 restores public RainbowVeil state before the replacement batch is submitted.
 Each batch is resolved first, created directly at its final transform, and then
 possessed through `SCR_PossessSpawnData`. `STARTING` begins only after the

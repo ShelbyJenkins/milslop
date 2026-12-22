@@ -101,7 +101,7 @@ and estimated time from the start at that speed. Ordinary checkpoints read
 Selecting its child polyline also shows these labels.
 
 Aircraft pads require a MotorPool
-[aircraft route](https://github.com/ShelbyJenkins/milslop/blob/a411f6e516c8d91df876911c34ff46839e10b490/enfusion_addons/MotorPool/docs/systems/aircraft-automation/README.md)
+[aircraft route](../../../../MotorPool/docs/systems/aircraft-automation/README.md)
 in **Race / Bots / Aircraft Route**. Bots resume flight from their progress or
 respawn checkpoint, then approach any landing target after the last required
 checkpoint. Takeover or teardown releases flight guidance. Leave the field
@@ -167,9 +167,9 @@ continue through the remaining navigation destinations using native movement
 and fire at will, including destinations marked Direct. The native waypoint
 queue advances on arrival and allows combat to interrupt movement. Boarding
 again restores hold fire and driving from the vehicle's course position. MotorPool's
-[vehicle automation](https://github.com/ShelbyJenkins/milslop/blob/a411f6e516c8d91df876911c34ff46839e10b490/enfusion_addons/MotorPool/docs/systems/vehicle-automation/README.md)
+[vehicle automation](../../../../MotorPool/docs/systems/vehicle-automation/README.md)
 prepares drivers. Ground race vehicles need MotorPool
-[vehicle navigation](https://github.com/ShelbyJenkins/milslop/blob/a411f6e516c8d91df876911c34ff46839e10b490/enfusion_addons/MotorPool/docs/systems/vehicle-navigation/README.md);
+[vehicle navigation](../../../../MotorPool/docs/systems/vehicle-navigation/README.md);
 the race fails without it. Ground bots execute manually placed AI navigation markers in course order.
 Place `MS_RaceNavigationGroup.et` beneath the track, then put
 `MS_RaceNavigation.et` inside that group.

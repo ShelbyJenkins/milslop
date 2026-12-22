@@ -388,11 +388,11 @@ sub-groups. Everything in the shared group applies to all three effects.
 The **Default** column is the script default, what a zone with no authored
 value gets. `Prefabs/Authoring/RV_DefaultSettings.et`, which every zone and
 matchup Settings child inherits, authors the tuning that was driven in on
-`RV_VehicleEffectsTest` and differs from the script defaults in eight places:
+`RV_VehicleEffectsTest` and differs from the script defaults in nine places:
 the master switch is on, the window starts at `5%`, the exponent is `1`, the
 drag coefficient is `3`, the maximum deceleration is `7 m/s^2`, the maximum
-climb deceleration is `3 m/s^2`, the inbound scale is `0.333` and the sound
-volume is `0.5`. Damage stays off. The Rules master on that prefab is off, so
+climb deceleration is `3 m/s^2`, the inbound scale is `0.333`, damage is on
+and the sound volume is `0.5`. The Rules master on that prefab is off, so
 none of it runs until a zone or matchup enables Rules.
 
 The rule does not start when the master flag is off, when all three effect flags

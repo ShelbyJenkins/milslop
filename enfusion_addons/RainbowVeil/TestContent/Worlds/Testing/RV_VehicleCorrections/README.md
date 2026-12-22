@@ -1,8 +1,9 @@
 # Vehicle corrections
 
 Checks that a car a client drives is not corrected over and over while a
-closed wall's field pushes it. Run it with `tools/Run-VehicleCorrections.cmd`,
-or `Run-VehicleCorrections-Clyde.cmd` to put the server on clyde. The runner
+closed wall's field pushes it. Run it with `tools/Run-VehicleCorrections.cmd`.
+To put the server on your SSH alias `linux-test`, run
+`Run-VehicleCorrections-Linux.cmd`. The runner
 starts a dedicated server, then this PC's game through a relay that delays
 every packet by the test component's **Relay Delay Ms** in each direction.
 

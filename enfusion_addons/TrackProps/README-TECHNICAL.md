@@ -51,8 +51,8 @@ completion event. Match setup and teardown update only the navmesh.
 
 ## Release checks
 
-Play `TP_TireHill` in TestContent and use the S105 to check contact with the
-barriers on the slope.
+Run `TestContent/tools/Open-World-TP_TireHill.cmd`, press Play and use the S105
+to check contact with the barriers on the slope.
 
 In a hosted Mil Slop race, move a barricade and a stack with a car. Check their
 settled positions on a late-joining client. Check that arena teardown removes

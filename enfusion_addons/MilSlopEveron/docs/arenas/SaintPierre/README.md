@@ -7,8 +7,8 @@ identifies the town; the world instance supplies the authored combat boundary.
 
 The zone ID is `saintpierre` and the matchup ID is `saintpierre-ttdm`. The closed
 arena has an authored polygon and positioned bot convene marker. It inherits
-the shared RainbowVeil settings. Timing,
-time of day, and weather inherit the world/mode defaults.
+the shared RainbowVeil settings. The matchup sets its own time limit,
+time of day and weather.
 
 | Team | Player ratio | Warm-up area | Geo marker |
 | --- | --- | --- | --- |
@@ -20,8 +20,8 @@ time of day, and weather inherit the world/mode defaults.
 `WarmUpArea_3` is enabled in `default.layer` and supplies all four markers.
 Warm-up area `1` retains its original three markers.
 
-The `props_saint_pierre` group holds a driveable Adelaide whose keel rests on
-the seabed afloat and wrecked. Its world instance is an `MS_HMASAdelaide.et` with
+The `props_saint_pierre` group holds the Adelaide that runs onto the beach.
+Its world instance is an `MS_SaintPierreAdelaide.et` with
 its own helm and flooding settings and its deck props attached; the generated
 arena snapshot preserves that authored instance. Everon depends on
 [CBM: HMAS Adelaide](../../../../Adelaide/README.md)
@@ -29,9 +29,8 @@ for the ship's assets. The dependency note in
 [DEPENDENCY_COMPATIBILITY.md](../../DEPENDENCY_COMPATIBILITY.md) explains why
 the Workshop vehicle could not be placed directly.
 
-The ship's MotorPool sequence starts its engine at idle. CBM Boat Events lowers
-the port bow and stern anchors at 40 seconds and sets whole-boat compartment
-health to 10% at 55 seconds. No movement rule is authored on this sequence.
+The ship's MotorPool sequence sails it toward the beach, sets a fire, lowers its
+anchors and then cuts its health. Its times are on the sequence child.
 The deck carries a parked UH-1H and
 `Prefabs/Vehicles/Cessna172/MS_Cessna172DeckTakeoff.et`. The Cessna's scripted
 takeoff is a one-off Saint-Pierre prop. It needs no dedicated feature work or
@@ -39,7 +38,7 @@ regression tests.
 Edit their settings on the ship's children in Workbench.
 
 All teams use `Authored Zones`, with one round-start/standard zone and one
-additional standard zone per team. Each empty team fields four bots.
+additional standard zone per team.
 Player capacity inherits Everon's 30-player maximum; equal ratios do not
 require that maximum to divide evenly by four. Existing matchups keep their
 own team lists and warm-up assignments. Marker `4` is ignored when unassigned.
@@ -63,10 +62,8 @@ changes, keep Everon's player entries aligned with it.
    within its polygon. Its geo marker IDs are `1` through `4`, and the
    matchup's Warmup Area Id is `3`. Keep warm-up area `1` at its original
    three markers.
-4. Add any resettable gameplay props to `props_saint_pierre`, inside the arena. If adding props,
-   enable automatic content capture, run **Refresh Arena Snapshot**, and save
-   the generated content with the world. Capture stays disabled while there
-   are no authored props.
+4. Add any resettable gameplay props to `props_saint_pierre`, inside the arena. After
+   editing props, run **Refresh Arena Snapshot** and save the world.
 5. Confirm `Teams` is still first in `default.layer`, the native manager has
    US, USSR, FIA, SURVIVORS and neutral MILSLOP, and there is one native player
    loadout manager. Let the Teams configurator synchronize its generated

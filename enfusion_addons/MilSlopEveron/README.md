@@ -7,8 +7,7 @@ The separate [test-content project](TestContent/README.md) owns integration
 worlds and runners and is not a shipping dependency.
 
 Everon and its test project load Mil Slop Content and CBM: '79 Catalina from
-the Workshop. Inside the private repository they resolve from `ArmaAssets`
-instead.
+the Workshop.
 
 Everon owns the [custom weapons crate](docs/custom-weapons-crate/README.md).
 During warm-up, Tasty Wax applies the player's saved color to the men's
@@ -20,6 +19,10 @@ packaging; see [snapshot refresh](../MilSlopCore/docs/systems/arena-content/SNAP
 `Open-Build-MS_Everon.cmd` prepares the cache, builds PC data into a new temporary
 directory and checks that every generated resource is present. TestContent has
 the corresponding `Open-Build-MS_TestContent.cmd`.
+
+`tools/Open-World-MS_Everon.cmd` opens the world. `Run-MS_TTDM.cmd` (Argent),
+`Run-MS_PilsKOTH.cmd`, `Run-MS_ABC.cmd`, `Run-MS_DuckDown.cmd` and
+`Run-MS_LastSurvivor.cmd` each host one matchup with a connected client.
 
 Mil Slop: Everon owns the Everon terrain setup, authored arenas, and test
 worlds. It uses Core's shared scenario framework and built-in AL, FFA, Survivor, and race
@@ -33,11 +36,11 @@ MotorPool supplies reusable vehicle automation. The S105, sports coupe,
 Duckmobile and Cessna come from [Lift, Boost, Race](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_addons/LiftBoostRace/README.md),
 [Kozan GT 3000 Touge](../KozanGT3000Touge/README.md),
 [Jumping Duckmobile](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_addons/JumpingDuckmobile/README.md) and
-[Armed Cessna](https://github.com/ShelbyJenkins/milslop/blob/c83c57ddef056526a64cf773a7b1f185f83a4a75/enfusion_addons/ArmedCessna/README.md) add-ons. Everon owns their race and
+[Armed Cessna](../ArmedCessna/README.md) add-ons. Everon owns their race and
 arena variants, the MotorPool adapters, the shootin' seats, the Cessna's race,
 deck and pad demonstrations, its deck takeoff and CBM deck integration.
 Track tire stacks, barricades, and ramps come from
-[Track Props](https://github.com/ShelbyJenkins/milslop/blob/33472ab86a43d6c36464fd18cf71c6c4855879ee/enfusion_addons/TrackProps/README.md).
+[Track Props](../TrackProps/README.md).
 Future worlds receive their own sibling projects so terrain dependencies,
 scenario identities, authored layouts, and release lifecycles remain isolated.
 
@@ -159,8 +162,8 @@ editing the box.
 
 `SineQuaNon.layer` adds **sine qua non** (`sine-qua-non` / `sine-qua-non-survival`) at
 the military base south of the airfield, enabled in the rotation. Its
-individual Survivor matchup uses markerless warm-up area `4`, up to 12 replacement bots,
-a 15-minute limit and three-second respawns wherever VoroDeploy permits.
+individual Survivor matchup uses markerless warm-up area `4` and three-second
+respawns wherever VoroDeploy permits.
 **Finish With Wall** is off and **Last Contenders** is `0`; all living safe
 participants win at timeout, or the round ends without winners when nobody
 remains alive or eligible to respawn. The straight wall keeps its right side
@@ -180,8 +183,7 @@ roughly 150 metres deep; six further bands divide the remaining corridor.
 Every tier after the first requires a sound-map forest or city value of at
 least 0.5, using **Match Any Sound Map Filter** under its **Spawn Settings**.
 Open fields fail both filters; the same restrictions apply to humans and bots.
-`NoSpawnCenter` excludes a 70-metre square from every
-spawn route. Reshape these polygons with the Vector Tool.
+Reshape these polygons with the Vector Tool.
 Survivor's automatic fallback camera follows the wall at 45 degrees downward.
 The start announcement uses **sine qua non**.
 Place ordinary props beneath `props_sine_qua_non`. Arena content capture is
@@ -191,8 +193,8 @@ enabled; run **Refresh Arena Snapshot** and save after editing props.
 `SineQuaNon_BoatNavigation` owns Route and its two waypoint entities;
 the finish lies 100 metres beyond the wall's destination in its travel direction.
 It navigates at full throttle, uncrewed, and carries on past that point.
-**Departure Time** holds it for 596.4 seconds after it spawns, about a
-second before the live match, so it passes that point as the wall stops.
+**Departure Time** holds it after it spawns so it passes that point as the
+wall stops.
 Retime it after changing the ship's handling, the route or the wall's timing.
 The ship is captured with this arena's props and removed during rotation.
 
@@ -333,7 +335,8 @@ default.layer
   `-- WarmUpAreas                shared Core staging areas
       |-- WarmUpArea_1
       |-- WarmUpArea_2
-      `-- WarmUpArea_3           four-team staging for Saint-Pierre
+      |-- WarmUpArea_3           four-team staging for Saint-Pierre
+      `-- WarmUpArea_4_FFA       staging for individual matchups
 Vanilla.layer                    one MS_ArenaEntityClosed instance per arena layer
 Pils.layer
 IslandedInAStreamOfStars.layer
@@ -421,8 +424,8 @@ camera controls, environment experiments and the live validation procedure.
 
 ## Match environment
 
-Everon's global default is **Random state**: one equally weighted draw from the
-fifteen Mil Slop presets per inheriting match, held through warm-up and play. Repeats
+Everon's global default is **Random state**: one weighted draw from
+every Mil Slop preset except Squall per inheriting match, held through warm-up and play. Repeats
 are possible. Matchups with fixed weather or transitions keep their overrides.
 
 Mil Slop preset configs expose **Automatic Transitions** in Resource Manager for route
@@ -510,8 +513,8 @@ completion or teardown. A blend already in progress can finish after an early ab
 
 The engine clamps smooth blends to at least `0.167` in-game hours. Mil Slop
 rejects shorter positive durations instead of silently stretching the rule:
-the real minimum is `ceil(0.167 Ã— Day Duration / 24)` seconds (602 at real-time
-clock speed, 51 at 12Ã—). Zero still changes immediately. A frozen clock keeps
+the real minimum is `ceil(0.167 × Day Duration / 24)` seconds (602 at real-time
+clock speed, 51 at 12×). Zero still changes immediately. A frozen clock keeps
 the weather manager's authored Day Duration; the authoring world uses 1200
 seconds, permitting its 10-second demonstration blends without moving the sun.
 
@@ -585,7 +588,7 @@ again as `MS_SCENARIO event=match_started_environment`, so the log shows both th
 configuration and the clock and weather state the match actually began in.
 
 The four `Configs/Weather/MS_Vanilla*.conf` resources inherit vanilla values
-and can be selected and catalogued like the seven additional conditions.
+and can be selected and catalogued like the other presets.
 
 ### Sea conditions
 
@@ -605,7 +608,7 @@ every match the sea holds **Initial State** in that state's own wave direction,
 since following the wind would flash and rebuild the ocean at every turn.
 **Global Behavior** and every matchup's sea stay authored but unused.
 
-**Authored static condition** holds **Initial State** (0â€“8) throughout warm-up
+**Authored static condition** holds **Initial State** (0–8) throughout warm-up
 and the match. **Authored transitions** holds that initial state during warm-up,
 then runs **Periods** from elapsed live-match seconds, independently of world
 clock speed. Each period starts a transition toward its **Sea State**, reaches it
@@ -656,7 +659,7 @@ embankment, with no water between the two. `DurrasPond` draws the pond itself, m
 over the embankment.
 
 Each river's `RiverEntity` sits on a water shape that the [bank
-fit](https://github.com/ShelbyJenkins/milslop/blob/90265095f677c5eed941810cb00330b9775f9126/enfusion_addons/NobodysSea/README-TECHNICAL.md#river-bank-fit) laid out along a guide spline nested
+fit](../NobodysSea/README-TECHNICAL.md#river-bank-fit) laid out along a guide spline nested
 in it, a point every 4 m between the shores. Both fits ask for a 2 m **Target Depth**, the upper
 river's with an 8 m **Min Width** and the lower river's with 6 m. The upper river's has **Fit
 Heights** on, which carries that depth over the bed, raises the water wherever less than 8 m of it
@@ -664,7 +667,7 @@ runs unbroken and brings it down to the pond's level; its head has no water to s
 up out of the ground there. The lower river's has it off, which leaves the water at the heights its
 guide stands at.
 
-Both rivers carry a [river current](https://github.com/ShelbyJenkins/milslop/blob/90265095f677c5eed941810cb00330b9775f9126/enfusion_addons/NobodysSea/docs/river-current.md) controller in
+Both rivers carry a [river current](../NobodysSea/docs/river-current.md) controller in
 their layer, switched off, at its default 0.6 m/s with **Reverse Flow** on: both were laid out from
 the mouth upward, so reversing point order makes the current run downstream.
 
@@ -763,8 +766,8 @@ vehicle knockback or stomp damage.
 The world-level `MS_ScenarioWorldRootEntity` owns one shared garbage policy
 under **Mil Slop / Garbage**. It passes the three values through the host
 policy to Mil Slop Core once at startup; individual game modes do not retain
-corpses or schedule item deletion. The shipping world sets `111` seconds for
-dead characters and ordinary loose inventory items, and `333` seconds for
+corpses or schedule item deletion. The shipping world sets `60` seconds for
+dead characters, `111` for ordinary loose inventory items, and `333` for
 garbage-eligible vehicles.
 
 Core substitutes those lifetimes only after Reforger's native rules accept an
@@ -801,8 +804,8 @@ Profiles already retained by the running server are deliberately unchanged.
 On the first supplied identity, OPZO assigns from its default policy and keeps
 that mapping in the authoritative component's static in-memory store. Because
 this engine-level game mode remains alive while Mil Slop rotates match
-modulesâ€”and the store survives component replacement inside the same server
-processâ€”the same identity keeps the same gender and full body profile across
+modules—and the store survives component replacement inside the same server
+process—the same identity keeps the same gender and full body profile across
 every game mode for the lifetime of the running server process. A server
 restart creates a new empty store. Modes, including Aggressive Loitering,
 neither select nor reset this identity.
@@ -837,7 +840,7 @@ closes, and returns the whole batch once the match is disposed;
 `TryGetBotColor` reads a bot's color by bot key. During warm-up, the assembly
 maps the retained OPZO gender to separate MEN and WOMEN staging characters.
 Their replicated presentation garments are the neutral turtleneck and the
-neutral tactical dress
+neutral bomber jacket
 respectively, and the adapter applies the same retained color to either
 material. Late identity resolution and reconnect reconcile the staged garment;
 the selected gender prefab is required before AL submits a warm-up placement,

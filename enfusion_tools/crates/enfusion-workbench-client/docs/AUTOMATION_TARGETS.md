@@ -131,14 +131,9 @@ Decision (2026-08-08 discussion): a **fixed-handler add-on, loaded via the
 `-addons <GUID>` launch flag** — never as a `.gproj` dependency, so no
 project is ever modified. Handlers are typed Enforce Script classes compiled
 at Workbench boot (loud, log-visible failures), one per operation, with
-`BeginEntityAction`/`EndEntityAction` transactions baked in. An `Eval`-style
-handler ships **as a gated exploration escape hatch only** — it trades
-compile-time checking for flexibility and is not the architecture.
+`BeginEntityAction`/`EndEntityAction` transactions baked in.
 
-The helper add-on surface itself — handler census and trim plan,
-prior-session observations, the eval and screenshot handlers, and the
-`WorldEditorAPI` inventory the handlers must cover — is documented in
-[HELPER_HANDLERS.md](HELPER_HANDLERS.md).
+[HELPER_HANDLERS.md](HELPER_HANDLERS.md) lists the handlers.
 
 ## Future candidates and research
 
@@ -148,9 +143,6 @@ prior-session observations, the eval and screenshot handlers, and the
 - Attributed session-log streaming with known-signature classification.
 - Headless compile, data-build, validation, and startup-plugin operations.
   [LAUNCH_ARGS.md](../../enfusion-logistics/docs/LAUNCH_ARGS.md) records the confirmed launch semantics.
-- Audio Config Project (`.acp`) Bank automation — read and maintain
-  RainbowVeil's Audio Editor graphs without manual GUI wiring. Full research
-  and open questions: [AUDIO_ACP.md](AUDIO_ACP.md).
 - Per-module Save All, Save As, and Close coverage. Verify the affected
   files and editor binding, including when Workbench prompts for a
   destination or leaves an editor dirty. See the [editor notes](../src/editors/README.md).

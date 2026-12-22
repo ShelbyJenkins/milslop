@@ -11,9 +11,9 @@ Git.
 
 The crate does not search that tree on behalf of callers. Its source-corpus API
 prepares or reuses the current checkouts and exposes separate permanent roots
-for Bohemia's repository and extracted PAK files. The `duct-ops-enfusion`
-`search` tool reports the background preparation state and hands both paths to
-same-host callers when ready.
+for Bohemia's repository and extracted PAK files. `search prepare` in
+`duct-ops-enfusion` prepares or reuses the corpus and returns both paths to
+same-host callers.
 
 A later enhancement may add deterministic grep operations and a small local
 LLM agent that uses those operations to identify useful source excerpts. The
@@ -24,7 +24,7 @@ LLM is a search coordinator and relevance judge, not the source of truth.
 | Capability | Availability | Behavior |
 |---|---|---|
 | Source-corpus mechanics | Available | Fetch the upstream scripts, prepare or reuse generated PAK resources, and expose both provider roots and the game-version identity. |
-| Host source-path handoff | Available | Compose install discovery and background corpus preparation, then return both paths, identity, and extracted-PAK Git state through `search`. |
+| Host source-path handoff | Available | Compose install discovery and corpus preparation, then return both paths and the identity through `search prepare`. |
 | Typed grep and bounded reads | Deferred | Search the corpus through a narrow Rust API and return exact matching lines with source provenance. |
 | LLM-assisted search | Future | Let a local model issue searches, inspect candidates, request selected source ranges, refine queries, and return the most useful evidence. |
 
@@ -67,14 +67,13 @@ question.
 
 ### Host operation layer
 
-The host operation layer owns the background path-handoff operation. It
-prepares or reuses the corpus and returns the information needed by a same-host
-caller:
+The host operation layer owns the path-handoff operation. It prepares or
+reuses the corpus and returns the information needed by a same-host caller:
 
 ```text
+state
 source_roots.bohemia_repository
 source_roots.extracted_pak_repository
-extracted_pak_git
 corpus_identity
 file_count
 total_bytes
@@ -124,14 +123,10 @@ A typical external agent can use:
 
 The generated PAK tree is archive-scoped. Equal virtual paths from different
 PAKs remain separate. The handoff does not guess which archive overrides
-another. A ready response may report extracted-PAK Git as `finalizing`: both
-working trees are already complete and Git changes only generated repository
-metadata from that point. Generated history commands and version tags become
-ready when that nested state reaches `complete`.
+another.
 
 The central working checkouts may advance during a later locked refresh; their
-Git histories retain earlier versions. A version-changing refresh reports
-`preparing` until both provider roots form the newly prepared corpus.
+Git histories retain earlier versions.
 
 The returned corpus identity lets a caller associate its work with the
 upstream game version. A long-lived caller must not assume that a path read
@@ -144,19 +139,17 @@ No search-specific public API is required for the first phase. The operation
 returns the prepared corpus metadata rather than search results:
 
 ```text
-search
+search prepare
+    -> state
     -> source_roots.bohemia_repository
     -> source_roots.extracted_pak_repository
-    -> extracted_pak_git
     -> corpus_identity
     -> file_count
     -> total_bytes
 ```
 
-The operation reports `preparing`, `ready`, `failed`, or `unavailable` rather
-than blocking an MCP request through a clone or extraction. `ready` remains a
-searchable result while its nested `extracted_pak_git` state is `finalizing` or
-reports a finalization failure. The source-corpus mechanics expose only the
+The operation blocks through any clone, extraction and Git commit, then
+reports `built` or `reused`. The source-corpus mechanics expose only the
 values needed to construct that result.
 
 ## Typed grep and bounded reads

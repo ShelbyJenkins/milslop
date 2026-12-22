@@ -1,4 +1,4 @@
-"""Run a single authored race with the navigation probe on Clyde's dedicated server."""
+"""Run a single authored race with the navigation probe on a Linux dedicated server."""
 
 import argparse
 import json

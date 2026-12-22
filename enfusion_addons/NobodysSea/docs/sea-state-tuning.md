@@ -14,9 +14,8 @@ lists must match; editor and runtime reject a mismatch before changing the ocean
 WMO codes describe significant wave height, not period, wavelength or current, so measure
 height and spacing after tuning.
 
-State 2 uses native Everon's `oceanSimIsland.emat` and `ocean.emat` values. An offshore
-64-probe NS_OceanTest sample on game build 24903726 measured about 0.70 m H1/3
-(WMO State 3, slight seas), with a mean passing-wave period of about 4 s. This
+State 2 uses native Everon's `oceanSimIsland.emat` and `ocean.emat` values. Its waves
+measure about 0.70 m H1/3 offshore, which is WMO State 3 (slight seas); this
 preset intentionally occupies our State 2 slot.
 
 ## Workbench actions

@@ -196,6 +196,11 @@ after checkout or resource GUID changes. See [test worlds and suites](docs/testi
 [validation](docs/validation.md), and the [Everon trials](Trials/README.md). The automated
 suites live in the unpublished [test content project](TestContent/NobodysSeaTestContent.gproj).
 
+## Release gate
+
+`tools/Run-MultiplayerValidation.cmd` must end with `outcome: COMPLETE`. Then complete the
+[validation](docs/validation.md) checks for what changed.
+
 ## Workshop listing
 
 | Workbench field | Draft value |
