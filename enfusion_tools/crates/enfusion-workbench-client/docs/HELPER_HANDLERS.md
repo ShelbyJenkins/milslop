@@ -73,7 +73,7 @@ verbatim rather than parsing or normalizing them.
 |---|---|---|
 | `EWC_Ping` | Helper identity, exact protocol, and runtime generation | Used by managed readiness |
 | `EWC_Quit` with `exit-saved-session` | Recheck the helper generation, the World binding, expected untouched unnamed world or expected prefab edit mode, and the Resource Manager's container slot before invoking native File > Exit | [LIVE] The client verifies saved files before dispatch and after the retained Workbench exits |
-| `EWC_WorldBinding` | Current editor, API, world, game, and Play-mode binding, with the World's runtime entity count across its sub-scenes and its editor entity count | Wrapped for admission and post-operation observation |
+| `EWC_WorldBinding` | Current editor, API, world, game, and Play-mode binding, with the World's runtime entity count across its sub-scenes and its editor entity count | Wrapped for admission and post-operation observation. [LIVE] A call while the World Editor switches into prefab edit mode can crash Workbench |
 | `EWC_WorldFileLayers` | [LIVE] Reads the layers owned by the open World, also by its registered resource name after Save As. Inherited layers and folder rows are excluded. | [HELPER-SRC] Refuses an unavailable World or a different requested resource. |
 | `EWC_WorldLayers` | [LIVE] The layer and folder paths the World Editor holds for the open World, as `Folder/Layer` | The World save uses it to find the file of a layer the closing prompt marks deleted |
 | `EWC_SaveAll` | Recheck the generation and World Editor binding, dispatch Resource Manager File > Save All, then save the same named world | [HELPER-SRC] Dispatch evidence. The host must verify each affected document before continuing |

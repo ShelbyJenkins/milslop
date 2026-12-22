@@ -836,14 +836,9 @@ async fn prefab_world_save_as(session: &Session) {
         .invoke()
         .expect("enter prefab edit mode");
     tokio::time::timeout(Duration::from_secs(12), async {
-        while !session
-            .workbench
-            .client()
-            .helper()
-            .world_binding()
-            .await
-            .expect("prefab edit binding")
-            .is_prefab_edit_mode
+        // `world_binding` can crash Workbench while the World Editor switches.
+        while session.cli(&["editor-status", "world"]).result["documents"][0]["label"]
+            != "Prefab edit mode"
         {
             tokio::time::sleep(Duration::from_millis(100)).await;
         }

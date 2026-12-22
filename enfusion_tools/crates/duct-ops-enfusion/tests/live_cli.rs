@@ -660,11 +660,6 @@ fn search_prepare() -> TestResult {
     if !live_enabled() {
         return Ok(());
     }
-    let version = Installation::resolve()?
-        .game()?
-        .version()?
-        .and_then(|version| version.product_version)
-        .ok_or("installed game executable has no product version")?;
     let local = std::env::var_os("LOCALAPPDATA").ok_or("LOCALAPPDATA is missing")?;
     let sources = Path::new(&local).join("duct-tale-enfusion/source-corpus/sources");
     for run in 1..=2 {
@@ -687,7 +682,20 @@ fn search_prepare() -> TestResult {
             "unexpected state on run {run}: {}",
             report["state"]
         );
-        assert_eq!(report["corpus_identity"], version);
+        // Bohemia's repository can be ahead of the installed game.
+        let commit = Command::new("git")
+            .current_dir(sources.join("repository"))
+            .args(["show", "-s", "--format=%B", "HEAD"])
+            .output()?;
+        assert!(
+            commit.status.success(),
+            "{}",
+            String::from_utf8_lossy(&commit.stderr)
+        );
+        assert_eq!(
+            report["corpus_identity"],
+            std::str::from_utf8(&commit.stdout)?.trim_end()
+        );
         let stamp = report["checked_at"].as_str().ok_or("missing check time")?;
         let _: jiff::Timestamp = stamp.parse()?;
         assert!(stamp.len() == 24 && stamp.ends_with('Z'));
