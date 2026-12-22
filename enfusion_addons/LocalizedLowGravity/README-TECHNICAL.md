@@ -76,7 +76,7 @@ live in separate projects. See [gravity field validation](docs/validation.md).
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |
 | Tags | gravity physics scenario environment workbench |
-| Visibility | Unlisted |
+| Visibility | Public |
 | Version | 1.0.1 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Client-driven vehicles no longer take repeated network corrections in gravity zones. Gravity and wind now follow physics steps, and lift acts evenly across ragdolls. |

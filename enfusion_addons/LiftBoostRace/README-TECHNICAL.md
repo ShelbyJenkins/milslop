@@ -134,7 +134,7 @@ with a client connected, and verify charge, recharge, and the kart launch.
 | Screenshots | [docs/art/workshop/screenshots/](docs/art/workshop/screenshots/) |
 | Category | Vehicles |
 | Tags | vehicles racing boost suspension sirocco |
-| Visibility | Unlisted |
+| Visibility | Public |
 | Version | 1.0.1 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Improved Sirocco boost timing and driving on uneven roads. Boost now follows the physics simulation, and righting an overturned kart is less likely to eject its driver. |

@@ -148,7 +148,7 @@ Workbench exits when a `-buildData` job completes.**
 | `-filterPath "<folder-or-file>"` | With `-builddata`: limit the build to one folder or one file (and its dependents). **[WIKI only.]** |
 | `-filterTags "<expr>"` | With `-builddata`: include/exclude by the files' "Build Tags" import property; C++-style expression with `&` (AND), `\|` (OR), `!` (NOT). **[WIKI only.]** |
 | `-packAddon` / `-packAddonDir <dir>` | [LIVE] ResourceManager packs the project into the named directory and exits. Workbench 1.9.0.42 produced a nonempty PAK and copied the matching `.gproj` and resource database. |
-| `-publishAddon` + `-publishAddonDir` / `-publishAddonVersion` / `-publishAddonChangeNote[File]` / `-publishAddonPreviewImage` / `-publishAddonScreenshots` | Publish an addon **update** to the Workshop (not first publish; reuses last-session data). |
+| `-publishAddon` + `-publishAddonDir` / `-publishAddonVersion` / `-publishAddonChangeNote[File]` / `-publishAddonPreviewImage` / `-publishAddonScreenshots` | Publish an addon **update** to the Workshop (not first publish; reuses last-session data). [LIVE] The screenshots folder replaces all the listing's screenshots. |
 
 ### Other module jobs [WIKI]
 

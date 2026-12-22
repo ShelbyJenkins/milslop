@@ -24,7 +24,7 @@ Build `addon/Montique.gproj` for the Workshop. Catalina Boat Mixer's
 | Description | [Workshop description](README.md) |
 | Category | Vehicles |
 | Tags | boat boats ship vehicle water naval fishing interior |
-| Visibility | Unlisted |
+| Visibility | Public |
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with the walk-through wheelhouse and cabin, working dash and switches, flooding compartments, and black and navy colorways. |

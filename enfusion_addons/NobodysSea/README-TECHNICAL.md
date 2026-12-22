@@ -213,7 +213,7 @@ suites live in the unpublished [test content project](TestContent/NobodysSeaTest
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |
 | Tags | ocean sea waves weather current river boats water scenario gamemaster |
-| Visibility | Unlisted |
+| Visibility | Public |
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with ten sea states, ocean and river current, floating props, and scenario authoring tools. |

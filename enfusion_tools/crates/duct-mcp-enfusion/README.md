@@ -119,6 +119,9 @@ Workbench command `resources` in that project's open Workbench. The
 With `dry_run: true`, it returns the versions, local package size and SHA-256.
 Folders containing `ServerData.json` are Workshop installations and are refused.
 
+[LIVE] `preview_image` replaces the listing's cover. The pictures in the
+`screenshots` folder replace all its screenshots. Omit either to keep what is there.
+
 [SRC] Both modes check the stable listing and non-game dependencies, then pack
 afresh. The host checks for cancellation before starting the upload.
 Close editors using the release files and complete your

@@ -74,6 +74,6 @@ have one owner.
 | Description | [README.md](README.md) |
 | Category | Miscellaneous |
 | Tags | props racing tires barricades ramps |
-| Visibility | Unlisted |
+| Visibility | Public |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Version | 1.0.1 |

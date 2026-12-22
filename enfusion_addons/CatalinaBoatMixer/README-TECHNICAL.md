@@ -85,7 +85,7 @@ cover flooding, decks and effects.
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |
 | Tags | boat boats ship vehicle water naval flooding anchor framework modding |
-| Visibility | Unlisted |
+| Visibility | Public |
 | Version | 1.0.1 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Improved Helm Hold input handling for remote captains. Boat owners now receive the server's reserve buoyancy setting. |

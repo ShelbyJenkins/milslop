@@ -84,7 +84,7 @@ are manual.
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |
 | Tags | vehicle vehicles spawn ai driving aircraft boats framework modding gamemode |
-| Visibility | Unlisted |
+| Visibility | Public |
 | Version | 1.0.1 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Improved aircraft spawning, runway staging, automatic takeoff and pilot handoffs. Remote aircraft now discard stale stationary positions when flight begins. |

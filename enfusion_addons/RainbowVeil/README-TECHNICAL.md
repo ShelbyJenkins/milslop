@@ -453,7 +453,7 @@ when regenerating them.
 | Description | [Workshop description](README.md) |
 | Category | Miscellaneous |
 | Tags | boundary zone playzone wall scenario gamemode framework modding smoke |
-| Visibility | Unlisted |
+| Visibility | Public |
 | Version | 1.0.1 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Improved moving wall synchronization for joining players and vehicle reactions to impacts and boundary drag. Reduced particle file counts with the new Tasty Wax palette layout. |

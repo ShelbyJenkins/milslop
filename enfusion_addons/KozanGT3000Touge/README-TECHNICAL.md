@@ -41,7 +41,7 @@ exhaust pops with a connected client.
 | Screenshots | [docs/art/workshop/screenshots/](docs/art/workshop/screenshots/) |
 | Category | Vehicles |
 | Tags | vehicles drift racing boost coupe |
-| Visibility | Unlisted |
+| Visibility | Public |
 | Version | 1.0.0 |
 | License | Custom: Community Code License ([license.txt](addon/license.txt)) |
 | Change notes | Initial release with standard and boosted drift tunes, adjustable paint, and randomized Game Master entries. |
