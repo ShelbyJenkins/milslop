@@ -320,7 +320,7 @@ MS_ArenaEntityClosed SaintPierre {
    m_aWeatherTransitions {
     MS_MatchWeatherTransition "{7EC04B43EC0B430F}" {
      m_rStartingWeatherConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
-     m_iWeight 4
+     m_iWeight 5
      m_aPeriods {
       MS_MatchWeatherPeriod "{6AB271871B8E987E}" {
        m_iStartSeconds 60
@@ -340,7 +340,7 @@ MS_ArenaEntityClosed SaintPierre {
     }
     MS_MatchWeatherTransition "{6B0D59DAC531A863}" {
      m_rStartingWeatherConfig "{244C47675482BC6E}Configs/Weather/MS_Thunderstorm.conf"
-     m_iWeight 2
+     m_iWeight 3
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59DAC3A472E4}" {
        m_iStartSeconds 60
@@ -351,7 +351,7 @@ MS_ArenaEntityClosed SaintPierre {
     }
     MS_MatchWeatherTransition "{6B0D59DAB0FF4D21}" {
      m_rStartingWeatherConfig "{5CB5FE49BDFE1C49}Configs/Weather/MS_OvercastWithLightRainAndFog.conf"
-     m_iWeight 3
+     m_iWeight 4
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59DAA7C39DF2}" {
        m_iStartSeconds 60
@@ -362,7 +362,7 @@ MS_ArenaEntityClosed SaintPierre {
     }
     MS_MatchWeatherTransition "{6B0D59DA9D9775C3}" {
      m_rStartingWeatherConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
-     m_iWeight 4
+     m_iWeight 5
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59DA9A046101}" {
        m_iStartSeconds 60

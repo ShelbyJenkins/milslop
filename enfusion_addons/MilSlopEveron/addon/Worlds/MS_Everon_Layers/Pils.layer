@@ -444,7 +444,7 @@ MS_ArenaEntityClosed Pils {
     m_aWeatherTransitions {
      MS_MatchWeatherTransition "{7EC04B43EC0B430F}" {
       m_rStartingWeatherConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
-      m_iWeight 2
+      m_iWeight 3
       m_aPeriods {
        MS_MatchWeatherPeriod "{6B0C0B84516D65FF}" {
         m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
@@ -454,7 +454,7 @@ MS_ArenaEntityClosed Pils {
      }
      MS_MatchWeatherTransition "{6B0C0B84F4DECF89}" {
       m_rStartingWeatherConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
-      m_iWeight 2
+      m_iWeight 3
       m_aPeriods {
        MS_MatchWeatherPeriod "{6B0C0B84EFE782D8}" {
         m_rConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
@@ -463,7 +463,7 @@ MS_ArenaEntityClosed Pils {
       }
      }
      MS_MatchWeatherTransition "{6B0C0B8440F27CE4}" {
-      m_iWeight 2
+      m_iWeight 3
       m_aPeriods {
        MS_MatchWeatherPeriod "{6B0C0B843EA5B323}" {
         m_rConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
@@ -481,7 +481,7 @@ MS_ArenaEntityClosed Pils {
       }
      }
      MS_MatchWeatherTransition "{6B0C0B840FDDB023}" {
-      m_iWeight 3
+      m_iWeight 4
       m_aPeriods {
        MS_MatchWeatherPeriod "{6B0C0B840899FD02}" {
         m_rConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
@@ -491,6 +491,7 @@ MS_ArenaEntityClosed Pils {
      }
      MS_MatchWeatherTransition "{6B0C0B81685EC2E9}" {
       m_rStartingWeatherConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+      m_iWeight 2
       m_aPeriods {
        MS_MatchWeatherPeriod "{6B0C0B816298F0B4}" {
         m_rConfig "{8EB4B25522A0E0E5}Configs/Weather/MS_Gale.conf"

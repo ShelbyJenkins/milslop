@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{AE9EB327DB176247}Configs/Weather/MS_Squall.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

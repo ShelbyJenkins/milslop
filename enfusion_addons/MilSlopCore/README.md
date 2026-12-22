@@ -284,6 +284,7 @@ materials; they add no runtime event scripts or Workshop dependencies.
 | `MS_Thunderstorm.conf` | Heavy rain, strong wind, native lightning every 25 seconds |
 | `MS_DryThunderstorm.conf` | Broken tall clouds and native lightning every 35 seconds, no rain |
 | `MS_Gale.conf` | Broken clouds, 12â€“15 m/s wind, no rain |
+| `MS_Squall.conf` | Light rain and medium fog beneath tall clouds, 16–19 m/s wind that raises sea state 5–6 where the sea follows the weather |
 | `MS_Blizzard.conf` | Dense native snowfall, overcast sky, strong wind and reduced visibility |
 | `MS_OvercastSnow.conf` | Medium native snowfall, thick overcast, gentle wind |
 | `MS_ClearDayFlurries.conf` | Sparse, slow native snowfall beneath a clear sky |

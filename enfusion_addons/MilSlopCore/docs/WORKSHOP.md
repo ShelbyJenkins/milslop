@@ -33,7 +33,7 @@ MODES
 
 TEAMS AND WEATHER
 - US, USSR, FIA and Survivors teams, and a free-for-all pool.
-- Fifteen weather presets, from clear skies to fog, thunderstorms, gales and snowfall. Each match can set its own time of day, weather and sea state.
+- Seventeen weather presets, from clear skies to fog, squalls, thunderstorms, gales and snowfall. Each match can set its own time of day, weather and sea state.
 
 FOR SCENARIO MAKERS (WORKBENCH)
 - Draw arenas, matchups and warm-up areas in World Editor and set each match's rules, teams, bots, time and weather there.

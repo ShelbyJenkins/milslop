@@ -3236,7 +3236,7 @@ MS_ArenaEntityStraight SineQuaNon {
     }
     MS_MatchWeatherTransition "{6B0C478C25441991}" {
      m_rStartingWeatherConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
-     m_iWeight 3
+     m_iWeight 4
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0C478C1F8C6788}" {
        m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
@@ -3246,7 +3246,7 @@ MS_ArenaEntityStraight SineQuaNon {
     }
     MS_MatchWeatherTransition "{6B0C478C0E45EA1A}" {
      m_rStartingWeatherConfig "{5CB5FE49BDFE1C49}Configs/Weather/MS_OvercastWithLightRainAndFog.conf"
-     m_iWeight 2
+     m_iWeight 3
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0C478C066AFBEE}" {
        m_iTransitionSeconds 777
@@ -3255,7 +3255,7 @@ MS_ArenaEntityStraight SineQuaNon {
     }
     MS_MatchWeatherTransition "{6B0C478C001E1710}" {
      m_rStartingWeatherConfig "{244C47675482BC6E}Configs/Weather/MS_Thunderstorm.conf"
-     m_iWeight 2
+     m_iWeight 3
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0C478CFBE13CD9}" {
        m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
@@ -3265,7 +3265,7 @@ MS_ArenaEntityStraight SineQuaNon {
     }
     MS_MatchWeatherTransition "{6B0C478CF39DB9B7}" {
      m_rStartingWeatherConfig "{216F4BEB17304212}Configs/Weather/MS_VanillaOvercast.conf"
-     m_iWeight 4
+     m_iWeight 5
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0C478CEA9D37AE}" {
        m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"

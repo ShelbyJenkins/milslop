@@ -2,7 +2,7 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
  components {
   MS_ArenaAutoContentComponent "{6AE8972D5C61D438}" {
    m_bEnabled 1
-   m_rSnapshot "{48799B0CB65698B4}Prefabs/Generated/MilSlopEveron/Arenas/ItsBetterThanIEverEvenKnew/ItsBetterThanIEverEvenKnew_Content.4BCF8C833B486483.et"
+   m_rSnapshot "{76676541B5E81A2B}Prefabs/Generated/MilSlopEveron/Arenas/ItsBetterThanIEverEvenKnew/ItsBetterThanIEverEvenKnew_Content.8D8213696AF58B69.et"
    m_sOutputDirectory "$MilSlopEveron:Prefabs/Generated/MilSlopEveron/Arenas/ItsBetterThanIEverEvenKnew"
   }
   RV_ZoneConfigurationComponent "{71662A9185814911}" {
@@ -62,16 +62,16 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
    Position -1906.923 11.558 -426.111
   }
   ShapePoint "{6ACD77EC214EB994}" {
-   Position -1994.561 22.582 -297.811
+   Position -2029.979 22.755 -354.033
   }
   ShapePoint "{6ACD77EC1E51669D}" {
-   Position -2206.792 43.102 -164.113
+   Position -2243.793 51.075 -199.171
   }
   ShapePoint "{6ACD77EC1CE41870}" {
-   Position -2456.758 67.826 99.701
+   Position -2485.396 74.49 82.25
   }
   ShapePoint "{6ACD77EC1C0E93F1}" {
-   Position -2709.165 92.082 532.055
+   Position -2721.704 93.292 525.547
   }
   ShapePoint "{6ACD77EC1D17DCEF}" {
    Position -2939.944 114.607 976.716
@@ -98,10 +98,10 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
    Position -2347.454 66.338 207.562
   }
   ShapePoint "{6ACD77EC0D3D4461}" {
-   Position -2009.483 29.446 -178.311
+   Position -1926.58 53.286 -120.554
   }
   ShapePoint "{6ACD77EC087DF7CC}" {
-   Position -1784.398 6.99 -389.984
+   Position -1754.448 6.555 -342.825
   }
   ShapePoint "{6ACD77EC07168098}" {
    Position -1371.723 1.14 -441.194
@@ -379,16 +379,55 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
    m_iBotSharePercent 0
    m_iTimeLimitSeconds 900
    m_eTimeOverride RANDOM_TIME
-   m_eWeatherOverride RANDOM_STATE
-   m_aWeatherCandidates {
-    MS_MatchWeatherCandidate "{6B297CCC9A381B84}" {
+   m_bOverrideTimeScale 1
+   m_fTimeScale 3
+   m_eWeatherOverride RANDOM_TRANSITIONS
+   m_aWeatherTransitions {
+    MS_MatchWeatherTransition "{6B2B6CD52596F4AD}" {
+     m_rStartingWeatherConfig "{244C47675482BC6E}Configs/Weather/MS_Thunderstorm.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B2B6CD50E13ADD6}" {
+       m_iTransitionSeconds 602
+      }
+     }
     }
-    MS_MatchWeatherCandidate "{6B297CCC987A44EC}" {
-     m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+    MS_MatchWeatherTransition "{6B2B6CD50B2D4D2A}" {
+     m_rStartingWeatherConfig "{8EB4B25522A0E0E5}Configs/Weather/MS_Gale.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B2B6CD5E0E22884}" {
+       m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+       m_iTransitionSeconds 602
+      }
+     }
     }
-    MS_MatchWeatherCandidate "{6B297CCC9471B2FE}" {
-     m_rConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+    MS_MatchWeatherTransition "{6B2B6CD5D06DEFA5}" {
+     m_rStartingWeatherConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B2B6CD5C9091891}" {
+       m_rConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+       m_iTransitionSeconds 602
+      }
+     }
     }
+    MS_MatchWeatherTransition "{6B2B6CD5BAA90EE0}" {
+     m_rStartingWeatherConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{6B2B6CD5B6955B90}" {
+       m_iTransitionSeconds 602
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{4F96014FBE22DFAE}" {
+     m_rStartingWeatherConfig "{AE9EB327DB176247}Configs/Weather/MS_Squall.conf"
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{DF9C8F94EFE1C0FF}" {
+       m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+       m_iTransitionSeconds 201
+      }
+     }
+    }
+   }
+   m_Sea MS_MatchSeaSpec "{6B2B6CD53F33CF76}" {
    }
    m_iBotRespawnSeconds 60
    {
@@ -555,7 +594,7 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
          Position -3005.915 115.621 1314.696
         }
         ShapePoint "{66F62DBB697A45B2}" {
-         Position -3166.217 123.15 1541.852
+         Position -3320.658 133.993 1712.522
         }
        }
        IsClosed 0
@@ -869,8 +908,8 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
         }
        }
        ItsBetterFinish {
-        coords -3166.217 139.471 1541.852
-        angles 0 -35.21 0
+        coords -3164.441 136.982 1530.538
+        angles 0 -27.83 0
         m_eType FINISH
        }
       }
@@ -918,8 +957,14 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
       m_bMatchAcross 1
      }
      m_RGBGroundLine RV_RGBGroundLineSettings "{A92363D828A34F22}" {
-      m_fFadeRange 0.5
-      m_fThickness 6
+      m_fTransparency 0.75
+      m_fFadeRange 1
+      m_fThickness 9
+     }
+     m_Flares RV_CurtainFlareConfiguration "{6C1E84F2B7A0D935}" {
+      m_fSpacing 333
+      m_vOffset 0 100 0
+      m_fPlayerRangeMetres 666
      }
      m_aRegularSmokes {
       RV_CurtainSmokeGroupConfiguration "{20D49B593CBC456D}" {

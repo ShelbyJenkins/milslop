@@ -464,8 +464,8 @@ leaves the previous date in place; inheriting a fixed global date reapplies it
 on every match.
 
 **Allowed Automatic Presets** on the global configurator controls the automatic
-rotation. The default list includes all shared Mil Slop presets. Add or
-remove preset resources, run **Plugins > Mil Slop Weather > Refresh Weather Catalog**,
+rotation. The default list includes all shared Mil Slop presets except Squall.
+Add or remove preset resources, run **Plugins > Mil Slop Weather > Refresh Weather Catalog**,
 then save. Automatic weather connects every allowed preset to every other one,
 without immediate self-repeats. A single allowed preset stays on that condition.
 Preset Automatic Selection Weight multiplies each incoming route weight.
@@ -492,7 +492,7 @@ uses the global weather and **Fixed state** holds its **Fixed Weather Config**.
 **Random state** draws from **Weather Candidates** on a matchup or **Global
 Weather Candidates** on the world. A preset with weight 2 is twice as likely as one with weight 1.
 Everon's global pool gives Clear and Cloudy with Tall Clouds weight 3 and
-each other preset weight 1.
+each other preset weight 1, leaving out Squall.
 Empty pools, weights outside 1–1000, and unregistered presets reject startup.
 Fixed conditions and transition periods select native `WeatherVariant`
 `.conf` files with a resource picker. Each level's

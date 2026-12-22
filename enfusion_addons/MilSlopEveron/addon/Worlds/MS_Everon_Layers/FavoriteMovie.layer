@@ -587,6 +587,7 @@ MS_ArenaEntityClosed FavoriteMovie {
    m_aWeatherTransitions {
     MS_MatchWeatherTransition "{6B0D59D633CB8327}" {
      m_rStartingWeatherConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+     m_iWeight 2
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59D62B6C9CAC}" {
        m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
@@ -596,6 +597,7 @@ MS_ArenaEntityClosed FavoriteMovie {
     }
     MS_MatchWeatherTransition "{6B0D59D61B1D7C25}" {
      m_rStartingWeatherConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+     m_iWeight 2
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59D61345D837}" {
        m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
@@ -604,6 +606,7 @@ MS_ArenaEntityClosed FavoriteMovie {
      }
     }
     MS_MatchWeatherTransition "{6B0D59D6069DC369}" {
+     m_iWeight 2
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59D60082C74C}" {
        m_rConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
@@ -613,7 +616,7 @@ MS_ArenaEntityClosed FavoriteMovie {
     }
     MS_MatchWeatherTransition "{6B0D59D6F0D0C9A2}" {
      m_rStartingWeatherConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
-     m_iWeight 4
+     m_iWeight 5
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59D6E4AAE38C}" {
        m_rConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
@@ -622,7 +625,7 @@ MS_ArenaEntityClosed FavoriteMovie {
      }
     }
     MS_MatchWeatherTransition "{6B0D59D6D7771263}" {
-     m_iWeight 4
+     m_iWeight 5
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59D6D562C3D9}" {
        m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
@@ -641,6 +644,7 @@ MS_ArenaEntityClosed FavoriteMovie {
     }
     MS_MatchWeatherTransition "{6B0D59D6BBC38328}" {
      m_rStartingWeatherConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+     m_iWeight 2
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59D6B7589DBC}" {
        m_rConfig "{244C47675482BC6E}Configs/Weather/MS_Thunderstorm.conf"

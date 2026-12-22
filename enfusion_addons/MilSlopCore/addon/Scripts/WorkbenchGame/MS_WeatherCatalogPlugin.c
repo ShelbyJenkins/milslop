@@ -377,6 +377,7 @@ class MS_WeatherCatalogPlugin : WorldEditorPlugin
 		configs.Insert("{8EB4B25522A0E0E5}Configs/Weather/MS_Gale.conf");
 		configs.Insert("{C333B40F67155583}Configs/Weather/MS_LightShowers.conf");
 		configs.Insert("{6A1E9596236C4C38}Configs/Weather/MS_OvercastSnow.conf");
+		configs.Insert("{AE9EB327DB176247}Configs/Weather/MS_Squall.conf");
 		configs.Insert("{244C47675482BC6E}Configs/Weather/MS_Thunderstorm.conf");
 		configs.Insert("{4FE0EFC864294BD2}Configs/Weather/MS_VanillaClear.conf");
 		configs.Insert("{B4F45051A2424601}Configs/Weather/MS_VanillaCloudy.conf");

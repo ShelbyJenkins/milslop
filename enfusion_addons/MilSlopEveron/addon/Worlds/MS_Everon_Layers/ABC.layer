@@ -746,6 +746,7 @@ MS_ArenaEntityClosed ABC {
    m_aWeatherTransitions {
     MS_MatchWeatherTransition "{6B0D59D097E6F0C4}" {
      m_rStartingWeatherConfig "{C92C8037C871CA27}Configs/Weather/MS_DryThunderstorm.conf"
+     m_iWeight 2
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59D093DB60E8}" {
        m_iTransitionSeconds 602
@@ -763,6 +764,7 @@ MS_ArenaEntityClosed ABC {
     }
     MS_MatchWeatherTransition "{6B0D59D761758F97}" {
      m_rStartingWeatherConfig "{2FAB8FC50B7D6B64}Configs/Weather/MS_OvercastWithDenseFog.conf"
+     m_iWeight 2
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59D75229D11B}" {
        m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
@@ -772,6 +774,7 @@ MS_ArenaEntityClosed ABC {
     }
     MS_MatchWeatherTransition "{6B0D59D74D2CCEC8}" {
      m_rStartingWeatherConfig "{5CB5FE49BDFE1C49}Configs/Weather/MS_OvercastWithLightRainAndFog.conf"
+     m_iWeight 2
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59D740897DE3}" {
        m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
@@ -781,6 +784,7 @@ MS_ArenaEntityClosed ABC {
     }
     MS_MatchWeatherTransition "{6B0D59D71B362950}" {
      m_rStartingWeatherConfig "{FD587AF8D15B4636}Configs/Weather/MS_VanillaRainy.conf"
+     m_iWeight 2
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59D70CCC5BAD}" {
        m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
@@ -790,6 +794,7 @@ MS_ArenaEntityClosed ABC {
     }
     MS_MatchWeatherTransition "{6B0D59D73828ABED}" {
      m_rStartingWeatherConfig "{C333B40F67155583}Configs/Weather/MS_LightShowers.conf"
+     m_iWeight 2
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59D73387B60C}" {
        m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
@@ -799,10 +804,31 @@ MS_ArenaEntityClosed ABC {
     }
     MS_MatchWeatherTransition "{6B0D59D72D699C25}" {
      m_rStartingWeatherConfig "{7DF3D4399E1A4D3F}Configs/Weather/MS_SunnyWithMediumFog.conf"
+     m_iWeight 2
      m_aPeriods {
       MS_MatchWeatherPeriod "{6B0D59D7293EC907}" {
        m_rConfig "{C65DA6C985829A16}Configs/Weather/MS_ClearWithLightFog.conf"
        m_iTransitionSeconds 602
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{64CD85BB1C753F6D}" {
+     m_rStartingWeatherConfig "{AE9EB327DB176247}Configs/Weather/MS_Squall.conf"
+     m_iWeight 2
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{DF5425099FC6C0E0}" {
+       m_rConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+       m_iTransitionSeconds 151
+      }
+     }
+    }
+    MS_MatchWeatherTransition "{0EDC6933982F493C}" {
+     m_rStartingWeatherConfig "{AEF21D8B1C14C0D2}Configs/Weather/MS_CloudyWithTallClouds.conf"
+     m_iWeight 2
+     m_aPeriods {
+      MS_MatchWeatherPeriod "{AD38E18E8C55661C}" {
+       m_rConfig "{AE9EB327DB176247}Configs/Weather/MS_Squall.conf"
+       m_iTransitionSeconds 151
       }
      }
     }
