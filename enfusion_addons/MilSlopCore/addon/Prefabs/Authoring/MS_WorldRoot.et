@@ -3,6 +3,7 @@
 MS_WorldRootEntity {
  m_bBaseWorldOnly 0
  m_aServerJoinImages {
+  "{51CF32E4B74A18CA}UI/Textures/LoadingScreens/MS_MilSlop_UI.edds"
   "{0CB3A614092E324D}UI/Textures/LoadingScreens/MS_Airfield_UI.edds"
   "{829480DCD561735E}UI/Textures/LoadingScreens/MS_UnexplainedMysteries_UI.edds"
   "{77FA55DBCFD0031E}UI/Textures/LoadingScreens/MS_AIBreakthrough_UI.edds"
