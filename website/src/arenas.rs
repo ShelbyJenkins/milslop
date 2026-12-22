@@ -10,8 +10,9 @@
 //! Here it always shows the same one.
 //!
 //! The `opening-text` utility in `tailwind.css` draws the text box as the
-//! game does. Each arena carries its start message layout's font size, text
-//! alignment, box width and anchor.
+//! game does. Phones get the text under the picture, which it would cover.
+//! Each arena carries its start message layout's font size, text alignment,
+//! box width and anchor.
 
 use std::num::{NonZeroU8, NonZeroU16};
 
@@ -71,13 +72,13 @@ impl OpeningText {
             1.0 - x,
             1.0 - y
         );
-        // Narrow screens widen the box to nearly all of the screen.
+        // The floor keeps lines readable on tablets.
         let width = match self.width {
             Some(width) => format!(
-                "width: max({:.4}cqw, min(100cqw - 24px, 340px))",
+                "--box-width: max({:.4}cqw, 340px)",
                 f32::from(width.get()) / 19.2
             ),
-            None => "width: max-content".to_string(),
+            None => "--box-width: max-content".to_string(),
         };
         let alignment = if self.is_centered {
             "text-center"
@@ -94,8 +95,8 @@ impl OpeningText {
         );
 
         rsx! {
-            div { class: "relative grid p-3", style: tracks,
-                div { class: "opening-text col-start-2 row-start-2", style: width,
+            div { class: "relative md:grid md:p-3", style: tracks,
+                div { class: "opening-text col-start-2 row-start-2 md:w-(--box-width) md:max-w-[calc(100cqw-24px)]", style: width,
                     p { class: alignment, style: font_size, "{self.text}" }
                 }
             }
@@ -431,9 +432,7 @@ pub fn Arenas() -> Element {
                 }
             }
             Stage { noun: "arena", onstep: step_arena,
-                // A text box taller than the screen's 16:9 stretches the figure,
-                // and the image covers the extra height.
-                figure { class: "@container relative grid aspect-video grid-cols-1 rounded-xs bg-black",
+                figure { class: "@container relative rounded-xs bg-black md:grid md:aspect-video md:grid-cols-1",
                     // Keyed so a pick replaces the element. A reused one keeps the
                     // old painting under the new text until the new image loads.
                     for arena in [selected] {
@@ -444,7 +443,7 @@ pub fn Arenas() -> Element {
                             draggable: "false",
                             width: "1920",
                             height: "1080",
-                            class: "absolute inset-0 block size-full rounded-xs object-cover",
+                            class: "block aspect-video h-auto w-full rounded-xs object-cover md:absolute md:inset-0 md:h-full",
                         }
                     }
                     if let Some(opening) = &selected.opening_text {
@@ -504,8 +503,8 @@ pub fn Arenas() -> Element {
 }
 
 /// A picker's large picture. A sideways swipe or its buttons step through the
-/// list. The buttons sit under the picture on narrow screens, where the opening
-/// text can cover all of it.
+/// list. The buttons sit below it on narrow screens, where they would cover the
+/// opening text.
 #[component]
 fn Stage(
     /// What the buttons step through, for screen readers.

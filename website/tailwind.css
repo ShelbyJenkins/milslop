@@ -101,7 +101,6 @@ button.server-tip::after { left: 0; }
  */
 @utility opening-text {
   box-sizing: border-box;
-  max-width: calc(100cqw - 24px);
   padding: max(11px, 1.146cqw) max(16px, 1.667cqw) max(12px, 1.25cqw);
   background-color: rgb(0 0 0 / 0.3);
   border-radius: max(3px, 0.3125cqw);
