@@ -21,4 +21,5 @@ opt-level = "z"
 lto = true
 codegen-units = 1
 panic = "abort"
-strip = true
+# `true` also strips the custom sections wasm-bindgen reads.
+strip = "debuginfo"

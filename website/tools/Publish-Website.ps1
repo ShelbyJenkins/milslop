@@ -98,6 +98,18 @@ try {
     Invoke-Native { dx build --web --release --ssg --force-sequential }
 } finally { Pop-Location }
 
+# rustc and dx store this PC's folder paths in the app. Blank them at the same
+# length, because the file refers to its contents by position.
+$latin1 = [Text.Encoding]::GetEncoding(28591)
+foreach ($wasm in Get-ChildItem -LiteralPath $sitePath -Recurse -Filter '*.wasm') {
+    $text = $latin1.GetString([IO.File]::ReadAllBytes($wasm.FullName))
+    foreach ($folder in $websitePath, $env:USERPROFILE) {
+        $text = $text -replace [regex]::Escape($folder), ('.' * $folder.Length)
+    }
+    if ($text -match '[a-z]:[\\/]+users[\\/]') { throw "$($wasm.Name) still holds a folder path from this PC." }
+    [IO.File]::WriteAllBytes($wasm.FullName, $latin1.GetBytes($text))
+}
+
 # dx minifies JSON. Keep the same bytes as a roster-only publish.
 Copy-Item -LiteralPath $roster -Destination (Join-Path $sitePath 'hosts.json')
 
