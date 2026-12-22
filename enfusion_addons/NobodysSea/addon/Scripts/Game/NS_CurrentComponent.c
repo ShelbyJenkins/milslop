@@ -492,6 +492,9 @@ class NS_CurrentComponent : ScriptComponent
 		// A raised river can overlap lower terrain water. Prefer the volume
 		// around the body when the terrain query cannot reach that height.
 		float nearBodyY = Math.Max(position[1] - 0.5, probeY);
+		// A swimmer's origin is at the feet, only just above that lower water.
+		if (found && position[1] > surface[1])
+			nearBodyY = Math.Max(nearBodyY, surface[1] + 0.05);
 		if (nearBodyY <= probeY || (found && nearBodyY <= surface[1]))
 			return found;
 		probe[1] = nearBodyY;
