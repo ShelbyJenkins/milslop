@@ -371,6 +371,7 @@ MS_ArenaEntityClosed ItsBetterThanIEverEvenKnew {
    }
    m_sMatchupId "its-better-than-i-ever-even-knew-race"
    m_rStartMessageLayout "{8613C6C6892B7BD9}UI/layouts/StartMessages/MS_Start_ItsBetterThanIEverEvenKnew.layout"
+   m_rLoadingScreenImage "{C5304C45660C12C8}UI/Textures/LoadingScreens/MS_ItsBetterThanIEverEvenKnew_UI.edds"
    m_sLoadingScreenLocation "It's Not an Airboat"
    m_eActivation ENABLED
    m_fWeight 0.5

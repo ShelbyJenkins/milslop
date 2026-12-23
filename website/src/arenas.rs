@@ -112,7 +112,7 @@ pub struct WorldImage {
     pub alt: &'static str,
 }
 
-pub static ARENAS: [Arena; 13] = [
+pub static ARENAS: [Arena; 14] = [
     Arena {
         name: "Vanilla",
         mode: "Deathmatch, king of the hill",
@@ -288,6 +288,27 @@ pub static ARENAS: [Arena; 13] = [
             is_centered: true,
             width: None,
             anchor: (0.5, 0.0),
+        }),
+    },
+    Arena {
+        name: "It's better than i ever even knew",
+        mode: "Race",
+        details: "Race · Free for all",
+        screen: asset!(
+            "/assets/arenas/its-better-than-i-ever-even-knew.jpg",
+            SCREEN_ART
+        ),
+        thumbnail: asset!(
+            "/assets/arenas/its-better-than-i-ever-even-knew.jpg",
+            THUMBNAIL_ART
+        ),
+        screen_alt: "Painting of a woman in an apron on a river bank watching a pink-haired driver race a white speedboat past a wooden dock, an orange one chasing behind.",
+        opening_text: Some(OpeningText {
+            text: "\"WHATEVER ANIMAL OF WAR LANA!\"",
+            font_size: NonZeroU8::new(48).unwrap(),
+            is_centered: false,
+            width: None,
+            anchor: (0.0, 1.0),
         }),
     },
     Arena {
