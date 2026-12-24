@@ -5,6 +5,7 @@ edition = "2024"
 description = "Coordinate shared processes across client sessions with exclusive reservations, bounded queues and controller handoff"
 license-file.workspace = true
 repository.workspace = true
+readme = "README.md"
 documentation = "https://docs.rs/duct-fleet"
 keywords = ["process", "concurrency", "sessions", "scheduling", "tokio"]
 categories = ["concurrency", "asynchronous"]

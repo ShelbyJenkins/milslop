@@ -188,7 +188,7 @@ The tools are built on these crates:
   Workbench commands from a terminal.
 - [enfusion-connector](crates/enfusion-connector/README.md) passes messages and
   files between a running game or server and a Rust program on the same PC.
-- `duct-fleet` stops agents from changing the same Workbench at once.
+- [duct-fleet](crates/duct-fleet/README.md) coordinates access to shared processes.
 
 To work on them, run Cargo from this folder so it finds the linker setting in
 `.cargo`. The ordinary tests don't start the game or Workbench. The `Run-Live`
