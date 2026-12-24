@@ -52,6 +52,6 @@ The script rebuilds the site and replaces `gh-pages` with one commit.
 
 ## Links
 
-The Discord and Workshop links are constants in `src/main.rs`. A link left as `None` is hidden.
+The footer's Discord and Workshop links are constants in `src/main.rs`. A link left as `None` is hidden.
 
 The footer's social accounts are `SOCIAL_LINKS` in the same file. A `None` address shows the name without a link.

@@ -437,8 +437,20 @@
   .flex-1 {
     flex: 1;
   }
+  .flex-\[0_0_210px\] {
+    flex: 0 0 210px;
+  }
+  .flex-\[0_1_330px\] {
+    flex: 0 1 330px;
+  }
   .flex-\[1_1_280px\] {
     flex: 1 1 280px;
+  }
+  .flex-\[1_1_380px\] {
+    flex: 1 1 380px;
+  }
+  .flex-\[1_1_614px\] {
+    flex: 1 1 614px;
   }
   .flex-none {
     flex: none;
@@ -557,6 +569,9 @@
   }
   .gap-x-16 {
     column-gap: calc(var(--spacing) * 16);
+  }
+  .gap-y-1 {
+    row-gap: calc(var(--spacing) * 1);
   }
   .gap-y-1\.5 {
     row-gap: calc(var(--spacing) * 1.5);
@@ -716,6 +731,9 @@
   }
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
+  }
+  .py-3\.5 {
+    padding-block: calc(var(--spacing) * 3.5);
   }
   .py-4 {
     padding-block: calc(var(--spacing) * 4);

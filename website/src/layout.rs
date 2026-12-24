@@ -273,6 +273,7 @@ pub fn NotFound(segments: Vec<String>) -> Element {
 pub enum Icon {
     ArrowLeft,
     ArrowRight,
+    ArrowUpRight,
     Copy,
     Check,
     Lock,
@@ -287,6 +288,7 @@ impl Icon {
         let (paths, stroke_width): (&[&str], &str) = match self {
             Icon::ArrowLeft => (&["M19 12H6M12 6l-6 6 6 6"], "2.5"),
             Icon::ArrowRight => (&["M5 12h13M12 6l6 6-6 6"], "2.5"),
+            Icon::ArrowUpRight => (&["M7 17L17 7M9 7h8v8"], "2.5"),
             Icon::Copy => (&["M9 9h11v11H9z", "M5 15V5a1 1 0 0 1 1-1h10"], "2"),
             Icon::Check => (&["M5 12l5 5 9-10"], "2.5"),
             Icon::Lock => (&["M5 11h14v9H5z", "M8 11V8a4 4 0 0 1 8 0v3"], "2.5"),
