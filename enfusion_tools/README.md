@@ -22,17 +22,8 @@ first:
 - [Rust](https://rustup.rs). Its installer offers to add the Visual C++ build
   tools, which you need too.
 
-In PowerShell, download this folder without the rest of the repository:
-
-```powershell
-git clone --filter=blob:none --sparse https://github.com/ShelbyJenkins/milslop
-cd milslop
-git sparse-checkout set enfusion_tools
-cd enfusion_tools
-```
-
-Run the install commands below from here. To update, run `git pull` and then
-the same install commands again.
+Then install [Duct Tale](#install-duct-tale), the
+[command-line tools](#command-line-tools) or both.
 
 ## Duct Tale
 
@@ -50,13 +41,20 @@ the project and opens it on your desktop.
 
 ### Install Duct Tale
 
+In PowerShell, download this folder without the rest of the repository and run
+the installer:
+
 ```powershell
+git clone --filter=blob:none --sparse https://github.com/ShelbyJenkins/milslop
+cd milslop
+git sparse-checkout set enfusion_tools
+cd enfusion_tools
 tools\Install-DuctMcp.cmd
 ```
 
-This puts the server in `%USERPROFILE%\.duct-tale-enfusion\mcp`. Before you run
-it again to update, close your Claude and Codex sessions, because they keep the
-old version running.
+This puts the server in `%USERPROFILE%\.duct-tale-enfusion\mcp`. To update, close
+your Claude and Codex sessions, because they keep the old version running. Then
+run `git pull` and the installer again from the same folder.
 
 ### Connect Claude Code
 
@@ -108,12 +106,12 @@ tool.
 ## Command-line tools
 
 ```powershell
-cargo install --locked --path crates/duct-ops-enfusion --features cli
-cargo install --locked --path crates/enfusion-logistics --features cli
+cargo install duct-ops-enfusion --locked --features cli
+cargo install enfusion-logistics --locked --features cli
 ```
 
 The first command installs `duct-ops`, and the second installs the other three.
-Add `--help` to any of them to see its commands.
+To update, run both again. Add `--help` to any of the tools to see its commands.
 
 ### duct-ops
 
