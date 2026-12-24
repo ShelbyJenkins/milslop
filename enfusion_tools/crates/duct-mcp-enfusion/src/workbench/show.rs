@@ -86,6 +86,16 @@ impl WorkbenchErr {
     }
 }
 
+/// The one handoff in progress. Dropping it, even in a panic, lets waiting calls go on.
+struct Showing(Workbenches);
+
+impl Drop for Showing {
+    fn drop(&mut self) {
+        self.0.showing.send_replace(None);
+        self.0.verdict.send_replace(());
+    }
+}
+
 impl Workbenches {
     pub async fn show(
         &self,
@@ -147,16 +157,14 @@ impl Workbenches {
                 .await
                 .expect("the host owns the verdict sender");
         };
-        let manager = self.clone();
+        let showing = Showing(self.clone());
         let session = session.clone();
         let desktop = desktop.to_owned();
         tokio::spawn(async move {
-            let result = manager
+            showing
+                .0
                 .show_on_desktop(&session, path, target, options, &desktop, start)
-                .await;
-            manager.showing.send_replace(None);
-            manager.verdict.send_replace(());
-            result
+                .await
         })
         .await
         .map_err(WorkbenchErr::start)?
