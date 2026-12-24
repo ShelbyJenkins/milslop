@@ -230,7 +230,10 @@ impl Workbenches {
             };
             if let Some((id, owner)) = occupied {
                 drop(preparing);
-                if let Some(report) = self.take_over(&path, id, &owner, session, start).await? {
+                if let Some(report) = self
+                    .take_over(&path, id, &owner, session, &options.addons, start)
+                    .await?
+                {
                     return Ok(CallToolResult::structured(report));
                 }
                 verdict
@@ -314,10 +317,11 @@ impl Workbenches {
                 )));
             }
             Ok(Err(error)) => error,
-            Err(error) => {
-                self.fleet
-                    .quarantine_reservation(&reservation, error.to_string());
-                return Err(WorkbenchErr::start(error));
+            Err(panic) => {
+                let project = path.clone();
+                task::spawn_blocking(move || WorkbenchLaunch::end_abandoned(&project, panic))
+                    .await
+                    .unwrap_or_else(WorkbenchErr::start)
             }
         };
         match &verdict {

@@ -93,6 +93,7 @@ impl Workbenches {
         id: ReservationId,
         departed: &SessionId,
         session: &SessionId,
+        addons: &Acquire,
         start: Instant,
     ) -> Result<Option<Value>, WorkbenchErr> {
         let mut verdict = self.verdict.subscribe();
@@ -123,6 +124,7 @@ impl Workbenches {
             if current.process.reservation != id
                 || current.controller.liveness != ControllerLiveness::Orphaned
                 || current.controller.session != *departed
+                || !current.process.identity.accepts(addons)
             {
                 return Ok(None);
             }

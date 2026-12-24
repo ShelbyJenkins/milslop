@@ -116,6 +116,11 @@ impl WorkbenchLaunch {
         }
     }
 
+    fn project(row: &host::EngineProcess) -> Option<PathBuf> {
+        let argv = row.evidence.as_ref()?;
+        argv.project_path()?.canonicalize().ok()
+    }
+
     pub fn external_pid(
         path: &Path,
         owned: Option<NonZeroU32>,
@@ -126,11 +131,7 @@ impl WorkbenchLaunch {
                 continue;
             }
             let pid = row.process.pid;
-            let project = row
-                .evidence
-                .and_then(|argv| argv.project_path())
-                .and_then(|file| file.canonicalize().ok());
-            match project {
+            match Self::project(&row) {
                 Some(other) if other != path => {}
                 Some(_) => return Ok(Some(pid)),
                 None => unidentified = Some(pid),
@@ -156,6 +157,31 @@ impl WorkbenchLaunch {
             ));
         }
         Ok(())
+    }
+
+    /// End the Workbench a panicked launch left behind. The panic dropped its handle,
+    /// so its parent and project identify it.
+    pub fn end_abandoned(path: &Path, panic: impl Display) -> WorkbenchErr {
+        let rows = loop {
+            match host::engine_processes() {
+                Ok(rows) => break rows,
+                Err(_) => std::thread::sleep(Duration::from_secs(1)),
+            }
+        };
+        let abandoned = rows.iter().find(|row| {
+            row.process.is_workbench()
+                && row.process.parent_pid == NonZeroU32::new(std::process::id())
+                && Self::project(row).as_deref() == Some(path)
+        });
+        if let Some(pid) = abandoned.map(|row| row.process.pid)
+            && let Err(error) = host::stop_workbench_pid(pid, None)
+        {
+            return WorkbenchErr::Cleanup {
+                pid,
+                message: format!("{panic}. Could not verify launch cleanup: {error}"),
+            };
+        }
+        WorkbenchErr::start(panic)
     }
 
     pub fn prepare(path: &Path, addons: Acquire) -> Result<Self, WorkbenchErr> {
