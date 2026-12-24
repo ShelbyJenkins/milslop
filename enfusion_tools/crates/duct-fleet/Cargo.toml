@@ -2,8 +2,12 @@
 name = "duct-fleet"
 version = "0.1.0"
 edition = "2024"
-description = "Product-neutral fleet coordination: sessions, admission, reservations, and retained-process ownership over opaque keys."
+description = "Coordinate shared processes across client sessions with exclusive reservations, bounded queues and controller handoff"
 license-file.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/duct-fleet"
+keywords = ["process", "concurrency", "sessions", "scheduling", "tokio"]
+categories = ["concurrency", "asynchronous"]
 
 [dependencies]
 thiserror.workspace = true

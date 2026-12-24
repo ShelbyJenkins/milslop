@@ -4,8 +4,17 @@ version = "0.1.0"
 edition = "2024"
 build = "build.rs"
 autobins = false
-description = "Rust library for the Arma Reforger Workbench NET API and DuctWorkbenchHelper add-on"
+description = "Automate Arma Reforger Workbench on Windows through its NET API and the bundled helper add-on"
 license-file.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/enfusion-workbench-client"
+keywords = ["arma", "reforger", "enfusion", "workbench", "automation"]
+categories = ["game-development", "command-line-utilities"]
+
+[package.metadata.docs.rs]
+targets = ["x86_64-pc-windows-msvc"]
+features = ["cli"]
 
 [lib]
 name = "enfusion_workbench_client"

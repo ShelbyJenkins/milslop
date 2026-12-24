@@ -1,5 +1,20 @@
 # duct-ops-enfusion
 
+## Install on Windows
+
+From the [Enfusion tools workspace](https://github.com/ShelbyJenkins/milslop/tree/main/enfusion_tools),
+install `duct-ops` and check which Reforger programs Steam has installed.
+
+```powershell
+cargo install --locked --path crates/duct-ops-enfusion --features cli
+duct-ops status installation
+```
+
+The status command reports the game, dedicated server and Workbench in one
+JSON object without starting them.
+
+## Rust library
+
 The `status` module reports Arma Reforger host and installation status.
 The `game` module starts and stops clients, listen servers and dedicated servers
 and runs Enforce statements in a live mission.
@@ -70,7 +85,7 @@ diagnostic clients.
 | Command and arguments | Result |
 | --- | --- |
 | `duct-ops game <standalone\|join\|listen-server\|dedicated> stop --launch-id ID --profile DIR` | [LIVE] Returns the shutdown outcome or `already_stopped`. |
-| `duct-ops game <standalone\|join\|listen-server\|dedicated> execute-script --launch-id ID --profile DIR --script TEXT` | [SRC] Use the CLI launch ID and profile. Multiplayer requires `--script-console` on the host and all joining clients. Returns [script output](../duct-mcp-enfusion/README.md#running-enforce-script) and exits 1 on failure. |
+| `duct-ops game <standalone\|join\|listen-server\|dedicated> execute-script --launch-id ID --profile DIR --script TEXT` | [SRC] Use the CLI launch ID and profile. Multiplayer requires `--script-console` on the host and all joining clients. Returns [script output](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/crates/duct-mcp-enfusion/README.md#running-enforce-script) and exits 1 on failure. |
 | `duct-ops game standalone start --gproj FILE [--mission REF] [--timeout-ms N] [--max-fps N] [--no-sound]` | [LIVE] `started` leaves the client playing the mission and reports the project, mission, PID and readiness wait. `--no-sound` passes the engine's `-noSound`. |
 | `duct-ops game join start --gproj FILE --address IP:PORT [--timeout-ms N] [--max-fps N] [--no-sound] [--script-console]` | [LIVE] Reports the server address after player creation in the loaded mission. |
 | `duct-ops game join retail --address IPv4:PORT [--max-fps N]` | [LIVE] `joining` means the interactive server browser found the room. Complete any prompts in game. |
@@ -85,8 +100,16 @@ diagnostic clients.
 | `duct-ops addons for-project --gproj FILE [--addon-dir DIR]...` | [LIVE] `resolved` gives the project's declared GUIDs, resolved locations and roots searched. Competing locations appear in `findings` with `blocked: true`. |
 | `duct-ops addons search [--text TEXT] [--tag TAG]... [--sort ORDER] [--page N]` | [LIVE] `found` gives a page of Workshop hits and the total match count. Pages start at 1. A blank tag returns `refused` with `workshop-request-failed`. [SRC] Sort orders are `popularity` (default), `newest`, `subscribers` and `version_size`. |
 | `duct-ops addons info --mod-id ID [--version VERSION] [--addon-dir DIR]...` | [LIVE] `found` joins published metadata with installed copies. `--version` requests an exact revision. [SRC] `not_found` and `version_not_found` also return the local copies. |
-| `duct-ops addons publish --gproj FILE --version X.Y.Z --change-note TEXT [--preview-image FILE] [--screenshots DIR] [--dry-run]` | [LIVE] `--dry-run` checks and packs locally. [SRC] Omit it to request a [Workshop update](../duct-mcp-enfusion/README.md#workshop-updates). |
+| `duct-ops addons publish --gproj FILE --version X.Y.Z --change-note TEXT [--preview-image FILE] [--screenshots DIR] [--dry-run]` | [LIVE] `--dry-run` checks and packs locally. [SRC] Omit it to request a [Workshop update](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/crates/duct-mcp-enfusion/README.md#workshop-updates). |
 | `duct-ops addons download --mod-id ID [--version VERSION] [--target-directory DIR]` | [LIVE] `complete` reports installed and newly arrived copies under `DIR/addons`. The dedicated-server downloader exits before the command returns. [SRC] Omitting the target selects the game client's Workshop directory. Incomplete acquisitions return `server_exited`, `timed_out`, `requirement_conflict` or `supervision_failed`. Their `artifacts` path is under `duct-ops-workshop-acquire` in the system temp directory. |
 | `duct-ops addons remove --mod-id ID [--root DIR] [--addon-dir DIR]...` | [LIVE] `removed` reports the deleted copy under the selected root. An empty selection returns `not_installed`. [SRC] Retained copies yield `retained` or `partially_removed`. Dependents appear in `warnings`. Omitting the root selects all scanned roots. |
 | `duct-ops addons unpack --mod-id ID --target-directory DIR [--path COPY] [--addon-dir DIR]...` | [LIVE] `extracted` reports the selected copy, new output directory, file count and decompressed size. `--path` selects one of several installations of the same ID. An existing output directory returns `refused` with `destination-exists`. |
 | `duct-ops search prepare` | [LIVE] `built` or `reused` gives two Git working trees to search with file tools: Bohemia's script repository and the files extracted from the game's PAK archives. Both are under `%LOCALAPPDATA%\duct-tale-enfusion\source-corpus`. `corpus_identity` is the game version that repository names. `file_count` and `total_bytes` count the extracted files. [SRC] A game whose Steam content cannot be identified returns `refused` with `game-content-unresolved`. Any other failure of preparation returns `corpus-preparation-failed`. A corpus folder of another format revision makes logistics panic. |
+
+## License
+
+The [Community Code License](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/license.txt)
+requires written permission for commercial use by groups with at least
+US$1 million in gross revenue over the past 12 months. Products made by or
+for those groups, Bohemia Interactive or its affiliates need permission
+to include this code even in free releases.

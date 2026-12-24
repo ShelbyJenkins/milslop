@@ -27,7 +27,7 @@ type EmbeddedFiles = BTreeMap<&'static str, &'static str>;
 /// Environmental failures encountered while installing or repairing the
 /// helper package.
 ///
-/// Content differences are not errors; [`install`] repairs them.
+/// [`crate::install_helper`] repairs content differences.
 #[derive(Debug, Error)]
 pub enum HelperInstallError {
     /// The target directory is a symlink.
@@ -215,7 +215,7 @@ fn write_manifest(addon_dir: &Path, files: &EmbeddedFiles) -> Result<(), HelperI
 /// because Workbench does not compile it. A `true` result means a running
 /// Workbench still has the previous handlers until restart or relaunch.
 ///
-/// The conventional target is [`super::super::ADDON_DIR_NAME`] below an add-on root.
+/// The conventional target is [`crate::ADDON_DIR_NAME`] below an add-on root.
 /// The installer refuses a symlinked target, preserves files absent from the
 /// previous manifest, and ignores unsafe paths in a corrupt manifest.
 pub fn install(addon_dir: &Path) -> Result<bool, HelperInstallError> {

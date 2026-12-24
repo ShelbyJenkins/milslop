@@ -2,7 +2,16 @@
 name = "duct-mcp-enfusion"
 version = "0.1.0"
 edition = "2024"
+description = "Duct Tale MCP server for automating Arma Reforger Workbench, games and servers on Windows"
 license-file.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/duct-mcp-enfusion"
+keywords = ["arma", "reforger", "enfusion", "workbench", "mcp"]
+categories = ["game-development", "development-tools"]
+
+[package.metadata.docs.rs]
+targets = ["x86_64-pc-windows-msvc"]
 
 [target.'cfg(windows)'.dependencies]
 clap.workspace = true

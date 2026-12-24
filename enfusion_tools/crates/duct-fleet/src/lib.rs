@@ -1,37 +1,43 @@
 //! duct-fleet
 //! ==========
 //!
-//! Product-neutral fleet policy and retained-process ownership: session
-//! registry and liveness, admission rules, per-target serial gates with
-//! bounded queues and named slots, epochs with stale-context checks,
-//! reservations, controller ownership and transfer, retained process
-//! lifecycle, and exactly-once call outcomes over opaque product keys.
+//! Use one [`Fleet`] to coordinate clients that share long-running processes.
+//! A session reserves a target and any exclusive resources it needs before
+//! starting a process. The host implements [`Process`] and supplies the keys
+//! the fleet compares. The fleet never opens ports or launches programs.
 //!
-//! The surface a consumer must read to integrate is *defined* in [`api`] --
-//! every value you construct and the contract you implement -- and
-//! re-exported here; start there. The types the fleet hands back (granted
-//! authority, errors, and observation-only snapshots) are defined under
-//! `internal` and re-exported below: they are public because results carry
-//! them, not because integration starts with them.
+//! # Reserve a target and a port
 //!
-//! # Dependency direction
+//! Here a target is a name and each claim is a TCP port. Two different
+//! targets cannot reserve the same port in this fleet. The host supplies
+//! a shared fleet parameterized by its process type `P`.
 //!
-//! Product adapters depend on this crate. This crate must never depend on an
-//! adapter, name a product concept, perform host I/O, or inspect an opaque
-//! target/claim key. The boundary is mechanical: searching this crate for
-//! adapter vocabulary must find nothing.
+//! ```no_run
+//! use duct_fleet::{Fleet, FleetErr, Process, ReservationSnapshot, SessionId, SessionRegistration};
 //!
-//! # Visibility policy
+//! fn reserve_worker<P: Process>(
+//!     fleet: &Fleet<String, P, u16>,
+//! ) -> Result<ReservationSnapshot<String>, FleetErr> {
+//!     let id = SessionId::new("client-1")?;
+//!     fleet.register_session(SessionRegistration {
+//!         id: id.clone(),
+//!         agent_name: None,
+//!         client_info: None,
+//!         client_pid: None,
+//!     })?;
+//!     fleet.reserve_launch(&id, "worker".into(), [8080])
+//! }
+//! ```
 //!
-//! Restricted visibility (`pub(crate)`, `pub(super)`) is not used. Items are
-//! either `pub` or private, and the public API is exactly what [`api`]
-//! defines plus the re-exports below; scheduler internals stay private by
-//! module structure, with code that shares them living in the defining
-//! module's subtree. The controller-transition prepare/commit sequence and
-//! quarantine-by-reservation entry points are deliberately public: an
-//! adapter in another crate performs the same prepare, prove, and commit
-//! steps, and the crate has no external consumers yet to hold a narrower
-//! commitment to.
+//! Keep [`ReservationSnapshot::capability`] until the launcher reports its
+//! result. Pass it to [`Fleet::register_process`] on success. Only call
+//! [`Fleet::settle_failed_reservation`] when you know no process started.
+//! If the outcome is uncertain, [`Fleet::quarantine_reservation`] keeps
+//! the claims held while the host investigates.
+//!
+//! See [`api`] for call admission, controller transfer and shutdown. Host
+//! adapters own all I/O and interpret the target and claim keys. The fleet
+//! compares keys without depending on any adapter.
 
 pub mod api;
 mod internal;

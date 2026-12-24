@@ -1,3 +1,13 @@
+//! duct-mcp-enfusion - Duct Tale MCP server for Windows
+//! ====================================================
+//!
+//! Register `duct-tale-enfusion-mcp-proxy.exe` as the stdio MCP server.
+//! Each [`Proxy`] connects to a shared [`Host`] over a named pipe. To start
+//! the host, the proxy looks for `duct-tale-enfusion-host.exe` beside itself.
+//!
+//! See the [tool reference](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/crates/duct-mcp-enfusion/README.md#tools)
+//! for Workbench, game, server and Workshop operations.
+
 #![cfg(windows)]
 
 mod diagnostics;

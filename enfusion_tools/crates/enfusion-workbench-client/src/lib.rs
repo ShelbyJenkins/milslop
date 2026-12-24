@@ -1,5 +1,28 @@
-//! Rust library for automating the Arma Reforger Workbench
-//! (`ArmaReforgerWorkbenchSteamDiag.exe`) for CRUD on Enfusion projects.
+//! Automate Arma Reforger Workbench on Windows
+//! ===========================================
+//!
+//! To inspect an open Workbench, use [`WbClient::inspect_project`] on a Tokio
+//! runtime with I/O and timers enabled. The client checks that the process
+//! owns the NET API port and has loaded the selected project.
+//!
+//! ```no_run
+//! use std::{num::NonZeroU32, path::Path};
+//! use enfusion_workbench_client::{InspectErr, WbClient, WorkbenchStatus};
+//!
+//! async fn status(
+//!     pid: NonZeroU32,
+//!     port: u16,
+//!     id: &str,
+//!     gproj: &Path,
+//! ) -> Result<WorkbenchStatus, InspectErr> {
+//!     let client = WbClient::new(None, Some(port), None);
+//!     let project = client.inspect_project(pid, id, gproj).await?;
+//!     project.status().await
+//! }
+//! ```
+//!
+//! For a Workbench launched through `enfusion-logistics`, use
+//! [`WorkbenchConnect::connect`] and keep the launch handle alive.
 //!
 //! The typed API is organized by dependency tier —
 //! [`WbClient::native`] (engine built-ins),
@@ -20,7 +43,7 @@
 //! - `DESIGN.md` — the process-liveness versus Workbench-callability boundary.
 //! - `docs/HOST_STATE.md` — registry toggles, the settings dump, and the
 //!   temp mirror. Process, port, and log-signal truth is the
-//!   launcher's (`enfusion_logistics::{host, process, log}`).
+//!   launcher's (`enfusion_logistics::launch::runtime`).
 //! - `docs/AUTOMATION_TARGETS.md` — the behavior catalog and the
 //!   native-first routing of Workbench operations.
 //! - `docs/URI_SCHEME.md` — a surface documented but not implemented by

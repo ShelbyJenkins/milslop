@@ -1,5 +1,8 @@
 # Duct Tale MCP server
 
+Duct Tale lets an MCP client control Arma Reforger Workbench, run missions,
+inspect logs and manage Workshop add-ons on Windows.
+
 [LIVE] Each agent starts `duct-tale-enfusion-mcp-proxy` on stdio. Its
 session shares `duct-tale-enfusion-host` with other proxies. Closing stdin
 ends that proxy. The host exits after the last session, private Workbench
@@ -29,13 +32,15 @@ reason on each call while the refusal persists.
 
 ## Installation and registration
 
-Follow the [install steps](../../README.md#duct-tale) for Claude Code and Codex.
+Follow the [installation and registration guide](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/README.md#duct-tale)
+for Claude Code and Codex.
 
-[SRC] The server is `duct-tale-enfusion-mcp-proxy.exe` and
-`duct-tale-enfusion-host.exe` in one folder. They include the Workbench and
-script console helpers, so a copied pair runs without Rust or a checkout
-of this repository. [SRC] Both include the C runtime and load no Visual
-C++ runtime DLL.
+[SRC] Register `duct-tale-enfusion-mcp-proxy.exe` as the stdio server.
+Keep `duct-tale-enfusion-host.exe` from the same build beside it. Both
+executables come from the `duct-mcp-enfusion` package. The pair includes
+the Workbench and script console helpers and runs without Rust or a
+checkout. The workspace installer builds both with the C runtime linked
+statically. A standalone Cargo build can require the Visual C++ runtime.
 
 [LIVE] `Install-DuctMcp.cmd` builds both into
 `%USERPROFILE%\.duct-tale-enfusion\mcp`. It refuses to replace them while a
@@ -55,7 +60,7 @@ that file from Settings, Developer, Edit Config, then quit and restart the app.
 ## Tools
 
 [LIVE] The host lists seven tools. `status`, `game`, `addons`, `logs` and
-`search` use the [Duct Ops commands](../duct-ops-enfusion/README.md#cli-contract).
+`search` use the [Duct Ops commands](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/crates/duct-ops-enfusion/README.md#cli-contract).
 Name exactly one command at each level. Dashes become underscores. For
 example, send `{"scan":{"max_sessions":5,"pattern":"error"}}` to `logs`
 or `{"dedicated":{"start":{"gproj":"C:\\Projects\\Assets.gproj"}}}` to `game`.
@@ -257,7 +262,7 @@ choice. Options use their long names and positionals use their argument IDs,
 with dashes written as underscores. Flags take booleans, repeated arguments
 take arrays and numeric arguments accept JSON numbers. Give each coordinate
 triple as one `"X Y Z"` string. The host supplies the process ID, port and
-project ID. See the [client command table](../enfusion-workbench-client/README.md#cli-api).
+project ID. See the [client command table](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/crates/enfusion-workbench-client/README.md#cli-api).
 
 [LIVE] `register_resource` registers every file in its `path` array in one
 Workbench call. A `path` string returns MCP error `-32602`.
@@ -372,7 +377,7 @@ save-first close and releases the folders on observed process exit.
 [SRC] For an editor still starting at disconnect, the grace period begins
 at readiness. If the process survives the attempt, the Workbench stays
 unclaimed with its folders held until takeover or exit. The host makes one
-attempt per abandonment and follows the [client's prompt rules](../enfusion-workbench-client/README.md#prompts).
+attempt per abandonment and follows the [client's prompt rules](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/crates/enfusion-workbench-client/README.md#prompts).
 
 [SRC] Only the host writes a log. It appends JSON lines to a daily file at
 `%LOCALAPPDATA%\duct-tale-enfusion\logs\host.YYYY-MM-DD.log` and keeps
@@ -390,3 +395,11 @@ sessions. An automatic close records its result.
 Client starts include the window station. Tool calls record both command
 keys, such as `dedicated.start`. Automatic stops record the role, session
 and result state.
+
+## License
+
+The [Community Code License](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/license.txt)
+requires written permission for commercial use by groups with at least
+US$1 million in gross revenue over the past 12 months. Products made by or
+for those groups, Bohemia Interactive or its affiliates need permission
+to include this code even in free releases.

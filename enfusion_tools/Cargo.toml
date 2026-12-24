@@ -16,11 +16,11 @@ clap = { version = "4.6.6", default-features = false, features = [
     "suggestions",
     "usage",
 ] }
-duct-fleet = { path = "crates/duct-fleet" }
-duct-ops-enfusion = { path = "crates/duct-ops-enfusion" }
-enfusion-connector = { path = "crates/enfusion-connector" }
-enfusion-logistics = { path = "crates/enfusion-logistics", default-features = false }
-enfusion-workbench-client = { path = "crates/enfusion-workbench-client" }
+duct-fleet = { version = "0.1.0", path = "crates/duct-fleet" }
+duct-ops-enfusion = { version = "0.1.0", path = "crates/duct-ops-enfusion" }
+enfusion-connector = { version = "0.1.0", path = "crates/enfusion-connector" }
+enfusion-logistics = { version = "0.1.0", path = "crates/enfusion-logistics", default-features = false }
+enfusion-workbench-client = { version = "0.1.0", path = "crates/enfusion-workbench-client" }
 enfusion_pak = { version = "0.2.0", default-features = false, features = ["vfs"] }
 jiff = { version = "1", default-features = false, features = ["std"] }
 memmap2 = "0.9"

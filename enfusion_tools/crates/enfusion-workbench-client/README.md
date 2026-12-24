@@ -1,30 +1,33 @@
 # enfusion-workbench-client
 
-Typed automation for one callable Arma Reforger Workbench.
+Inspect resources, validate scripts and edit worlds in Arma Reforger
+Workbench on Windows. Install Arma Reforger Tools from Steam and enable the
+Workbench NET API.
 
-The client owns the NET API transport, native and script handlers, managed
-helper readiness, UI Automation, and the callability ladder above process
-startup. It does not define whether an engine process is running:
-`enfusion-logistics` launches and supervises the retained child, and its
-`RunningRun` remains the liveness authority.
+## Connect from Rust
+
+From your Rust project, use `cargo add --path` with the path to this
+checkout's `enfusion_tools/crates/enfusion-workbench-client` directory.
+Run the async calls on a Tokio runtime with I/O and timers enabled.
+
+For an open Workbench, create a `WbClient` with its NET API port and call
+`inspect_project` with the process ID, the `ID` field from the project file
+and the path to that `.gproj`. Call `status().await` on the returned
+`WorkbenchInspection` to check Workbench and World Editor readiness.
 
 ## Managed library sessions
 
-1. Choose launch provenance in Logistics with `LaunchOrigin::library(custom_role)`.
-2. Launch with `WorkbenchSession::run_held()` and retain the returned
-   `RunningRun`.
-3. Build `ReadinessTiming` and `WorkbenchConnect` with the launch endpoints,
-   project ID, exact `.gproj` path and required `ReadinessTier`.
-4. Call `WorkbenchConnect::connect(&mut running)` to obtain a callable
-   `Workbench`.
+To launch Workbench yourself, use `enfusion-logistics` with
+`LaunchOrigin::library(custom_role)`. For `ReadinessTier::ManagedHelper`,
+install the bundled add-on with `install_helper(&addon_root.join(ADDON_DIR_NAME))`
+before launch and include `HELPER_ADDON_GUID` in the extra add-ons.
 
-Connection verifies the launch `.gproj` and the loaded project directory.
-Calls through the returned `Workbench` verify the retained PID and launch ID
+Keep the `RunningRun` returned by `WorkbenchSession::run_held()` alive.
+Build `WorkbenchConnect` with the launch endpoints, project ID, exact
+`.gproj` path, readiness tier and `ReadinessTiming`. Await
+`connect(&mut running)` to verify the project and obtain a `(Workbench, Readiness)`
+pair. Calls through the returned `Workbench` verify the PID and launch ID
 before and after dispatch.
-
-For `ReadinessTier::ManagedHelper`, install the embedded add-on with
-`install_helper` in a launch add-on root and include `HELPER_ADDON_GUID` in
-the Workbench launch's extra add-ons. Readiness returns the helper generation.
 
 [SRC] The `cli` feature exposes `cli::Cli`. Use clap's `CommandFactory` to
 inspect the command tree and `Parser::try_parse_from` to parse an argument
@@ -40,9 +43,15 @@ On Windows, install `enfusion-workbench` from the `enfusion_tools` folder:
 cargo install --locked --path crates/enfusion-workbench-client --features cli
 ```
 
-Each command requires the PID, private loopback NET API port, add-on ID and `.gproj` of an
-already running Workbench. The CLI checks the process and project before
-dispatch and verifies the attribution before reporting the result.
+Start with `status` on an open Workbench. Substitute its process ID and
+loopback NET API port, then the project's `ID` and `.gproj` path.
+
+```powershell
+enfusion-workbench --pid 1234 --port 5775 --project-id MyMod --gproj C:\Projects\MyMod\addon.gproj status
+```
+
+Use the same options before each command. The CLI checks the process and
+project before dispatch and verifies them again before reporting the result.
 
 | Command | Result |
 | --- | --- |
@@ -113,7 +122,7 @@ emits its result on stdout and exits with code `1`. Admission, transport and
 identity errors go to stderr.
 
 `register-resource`, `rebuild-resource`, `particle-open`, `stop-play` and the entity and component edits
-run through the [operation path](DESIGN.md#operation-path).
+run through the [operation path](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/crates/enfusion-workbench-client/DESIGN.md#operation-path).
 Besides its own result, each reports `refused`, with a `code` and `message`,
 when Workbench refused before it changed anything, and `unresolved`, with a
 `reason`, when the result was not established. Both exit with code `1`.
@@ -430,5 +439,13 @@ If record cleanup fails after a settled outcome, the result contains
 `settled_record`. `particle-save-status` exits successfully when it reports
 `no_pending`, `settled` or `unresolved`.
 
-See [DESIGN.md](DESIGN.md) for the crate boundary and [docs/README.md](docs/README.md)
-for the evidence-tagged Workbench reference set.
+See the [design overview](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/crates/enfusion-workbench-client/DESIGN.md)
+and the [Workbench reference guides](https://github.com/ShelbyJenkins/milslop/tree/main/enfusion_tools/crates/enfusion-workbench-client/docs).
+
+## License
+
+The [Community Code License](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/license.txt)
+requires written permission for commercial use by groups with at least
+US$1 million in gross revenue over the past 12 months. Products made by or
+for those groups, Bohemia Interactive or its affiliates need permission
+to include this code even in free releases.
