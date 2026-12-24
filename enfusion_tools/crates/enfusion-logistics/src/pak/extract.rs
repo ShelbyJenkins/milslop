@@ -214,7 +214,7 @@ impl PakExtraction {
 
     /// Returns the number of extracted files.
     #[must_use]
-    pub fn file_count(&self) -> usize {
+    pub const fn file_count(&self) -> usize {
         self.entries.len()
     }
 

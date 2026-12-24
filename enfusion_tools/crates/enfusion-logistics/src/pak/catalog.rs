@@ -260,7 +260,7 @@ impl PakEntry<'_> {
 
     /// Returns the exact virtual path recorded in the archive.
     #[must_use]
-    pub fn path(&self) -> &str {
+    pub const fn path(&self) -> &str {
         self.file.path.as_str()
     }
 

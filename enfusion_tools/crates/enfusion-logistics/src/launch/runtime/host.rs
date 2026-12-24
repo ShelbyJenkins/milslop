@@ -771,7 +771,7 @@ pub struct CrashReporterSweep {
 
 impl CrashReporterSweep {
     #[must_use]
-    pub fn found_any(&self) -> bool {
+    pub const fn found_any(&self) -> bool {
         !self.swept.is_empty() || !self.survived.is_empty()
     }
 }

@@ -479,7 +479,7 @@ mod tests {
     #[test]
     fn blank_and_oversized_query_text_is_refused() {
         for text in [String::new(), "   ".to_owned(), "x".repeat(257)] {
-            let query = SearchQuery::new().with_text(text.clone());
+            let query = SearchQuery::new().with_text(text);
             let error = SearchRequest::validate(&query)
                 .expect_err("blank or oversized text is not a query");
             assert!(matches!(error, MetadataErr::Query { .. }));

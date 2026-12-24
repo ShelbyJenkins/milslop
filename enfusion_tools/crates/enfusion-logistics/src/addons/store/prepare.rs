@@ -80,6 +80,13 @@ impl AddonStore {
     /// [`Self::prepare`] past role resolution — the seam the tests drive
     /// with a fabricated binary, since resolving a real one requires a
     /// Steam installation the test host may not have.
+    #[cfg_attr(
+        not(feature = "workshop"),
+        expect(
+            clippy::needless_pass_by_value,
+            reason = "Workshop builds consume the revision pins in Acquire::Exact"
+        )
+    )]
     fn prepare_resolved(
         &mut self,
         role: EngineRole,
@@ -163,8 +170,6 @@ impl AddonStore {
             TargetSpec::Guid(id) => self.resolve_guid_target(id, &inventory, &classes)?,
         };
 
-        // Target-collision proof runs after classification, over the
-        // engine-visible roots the launch actually produces.
         let resolution = resolve_with_chooser(
             &target.gproj,
             &target.identity,
@@ -186,25 +191,8 @@ impl AddonStore {
             store_roots,
             extra_roots,
             &binary.emitted_base_roots,
-        )?
-        .into_vec();
-
-        // The exactly-one-provider proof, over what the engine will see:
-        // emitted roots plus the implicit ones. A claimant in a source the
-        // engine never searches is the normal state of developing a
-        // published add-on, not a collision.
-        let mut engine_roots = emitted.clone();
-        for root in &binary.implicit_roots {
-            if let Ok(canonical) = fs::canonicalize(root) {
-                EmittedRoots::push_unique(&mut engine_roots, canonical);
-            }
-        }
-        if let Some(finding) = target.collision(&inventory, &engine_roots) {
-            return Err(PrepareErr::Unresolved {
-                findings: vec![finding],
-                roots_searched: inventory.roots().to_vec(),
-            });
-        }
+        )?;
+        emitted.check_target(&target, &inventory, &binary.implicit_roots)?;
 
         Ok(LaunchPlanParts {
             role,
@@ -214,7 +202,7 @@ impl AddonStore {
             target_gproj: target.gproj,
             target_identity: target.identity,
             resolved,
-            roots: emitted,
+            roots: emitted.into_vec(),
             profile,
         }
         .into_plan())
@@ -574,6 +562,28 @@ impl EmittedRoots {
         self.0
     }
 
+    // A published copy can coexist with a checkout in a source the engine never searches.
+    fn check_target(
+        &self,
+        target: &ResolvedTarget,
+        inventory: &Inventory,
+        implicit_roots: &[PathBuf],
+    ) -> Result<(), PrepareErr> {
+        let mut engine_roots = self.0.clone();
+        for root in implicit_roots {
+            if let Ok(canonical) = fs::canonicalize(root) {
+                Self::push_unique(&mut engine_roots, canonical);
+            }
+        }
+        if let Some(finding) = target.collision(inventory, &engine_roots) {
+            return Err(PrepareErr::Unresolved {
+                findings: vec![finding],
+                roots_searched: inventory.roots().to_vec(),
+            });
+        }
+        Ok(())
+    }
+
     fn check(root: &Path) -> Result<(), PrepareErr> {
         let refuse = |reason| {
             Err(PrepareErr::RootNotEmittable {
@@ -889,7 +899,7 @@ mod tests {
             "nothing is vendored while the graph is untrusted"
         );
         #[cfg(feature = "workshop")]
-        assert!(store.cached_revision_roots().is_empty());
+        assert_eq!(store.cached_revision_roots(), Vec::<PathBuf>::new());
     }
 
     #[test]

@@ -357,7 +357,7 @@ impl RequirementResolution {
         }
     }
 
-    pub fn is_complete(&self) -> bool {
+    pub const fn is_complete(&self) -> bool {
         self.pending.is_empty() && self.conflict.is_none()
     }
 }

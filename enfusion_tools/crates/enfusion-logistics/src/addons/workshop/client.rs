@@ -189,10 +189,10 @@ impl WorkshopClient {
             id,
             version: version.cloned(),
         };
-        if freshness == Freshness::Cached {
-            if let Some(lookup) = self.cached(&key) {
-                return Ok(lookup);
-            }
+        if freshness == Freshness::Cached
+            && let Some(lookup) = self.cached(&key)
+        {
+            return Ok(lookup);
         }
         let lookup = match version {
             Some(version) => self.fetch_revision(id, version, freshness)?,
@@ -352,13 +352,13 @@ impl WorkshopClient {
                 status: status.as_u16(),
             });
         }
-        if let Some(found) = response.content_length() {
-            if found > MAX_WORKSHOP_PAGE_BYTES {
-                return Err(MetadataErr::PageTooLarge {
-                    subject: subject.clone(),
-                    found,
-                });
-            }
+        if let Some(found) = response.content_length()
+            && found > MAX_WORKSHOP_PAGE_BYTES
+        {
+            return Err(MetadataErr::PageTooLarge {
+                subject: subject.clone(),
+                found,
+            });
         }
 
         let mut body = Vec::new();

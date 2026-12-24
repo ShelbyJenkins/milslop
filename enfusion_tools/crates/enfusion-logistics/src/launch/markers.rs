@@ -505,8 +505,12 @@ mod tests {
     fn the_origin_writer_and_reader_agree() {
         for origin in [
             LaunchOrigin::Cli,
-            LaunchOrigin::mcp("sess-42").expect("valid MCP origin"),
-            LaunchOrigin::library("custom-tool").expect("valid library origin"),
+            LaunchOrigin::Mcp {
+                session_id: McpSessionId("sess-42".into()),
+            },
+            LaunchOrigin::Library {
+                role: LibraryLaunchRole("custom-tool".into()),
+            },
         ] {
             let command_line = format!("game.exe -ductLaunchId=tok {}", origin.argument());
             assert_eq!(
@@ -521,12 +525,10 @@ mod tests {
 
     #[test]
     fn origin_constructors_keep_invalid_marker_values_out_of_the_variants() {
-        let LaunchOrigin::Mcp { session_id } =
-            LaunchOrigin::mcp("sess-42").expect("valid MCP origin")
-        else {
-            panic!("MCP constructor returned the wrong origin")
-        };
-        assert_eq!(session_id.as_str(), "sess-42");
+        assert!(matches!(
+            LaunchOrigin::mcp("sess-42"),
+            Ok(LaunchOrigin::Mcp { session_id }) if session_id.as_str() == "sess-42"
+        ));
         assert_eq!(
             LaunchOrigin::mcp(""),
             Err(LaunchOriginErr::EmptyMcpSessionId)

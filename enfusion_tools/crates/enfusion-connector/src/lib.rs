@@ -11,7 +11,34 @@
 //! sidecar calls methods that game add-ons register and advertise, and game
 //! add-ons send named messages back. [`ping`] is the connector's own method.
 //!
-//! `DESIGN.md` is the crate charter.
+//! # Connect to the game
+//!
+//! Load the bundled `addon/DuctReforgerConnector.gproj` in your project.
+//! Bind [`http::HttpSidecar`] before starting Reforger and pass its port
+//! as `-ductConnectorPort <port>`. Keep the sidecar alive. The add-on
+//! registers when the game mode starts. Until it registers,
+//! [`http::HttpSidecar::current_session`] returns `Ok(None)`.
+//!
+//! # Send a first ping
+//!
+//! Once you have a `session`, queue a ping. The game caches recent replies
+//! by request ID, so give each new request a fresh ID within the session.
+//!
+//! ```no_run
+//! use enfusion_connector::{ping, protocol::RequestId};
+//!
+//! # use enfusion_connector::http::HttpSession;
+//! # fn first_ping(session: &HttpSession) -> Result<(), Box<dyn std::error::Error>> {
+//! let id = RequestId::new("ping-1".into())?;
+//! let challenge = ping::PingChallenge::new("ready".into())?;
+//! session.send_request(ping::request(id.clone(), &challenge)?)?;
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! Drain [`http::HttpSession::poll`] until your deadline. Notifications
+//! can arrive before the reply. For the success or failure matching `id`,
+//! call [`ping::validate_response`] with `record.rpc()`, `&id` and `&challenge`.
 
 #![warn(missing_docs)]
 

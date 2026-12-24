@@ -5,7 +5,7 @@
 
 use std::time::Duration;
 
-pub enum StopPolicy {}
+pub struct StopPolicy;
 
 impl StopPolicy {
     /// Grace period before a close request escalates to termination.

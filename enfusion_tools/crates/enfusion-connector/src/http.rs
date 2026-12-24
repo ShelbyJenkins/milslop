@@ -389,6 +389,8 @@ impl HttpSession {
     }
 
     /// Whether this handle still names the sidecar's active registration.
+    /// The registration can outlive the game process. Use [`crate::ping`]
+    /// to check that the game still responds.
     #[must_use]
     pub fn is_active(&self) -> bool {
         self.shared

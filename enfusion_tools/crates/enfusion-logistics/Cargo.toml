@@ -1,6 +1,6 @@
 [package]
 name = "enfusion-logistics"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.89"
 description = "Arma Reforger installation, PAK, game data, Workshop, launch planning, and runtime control"

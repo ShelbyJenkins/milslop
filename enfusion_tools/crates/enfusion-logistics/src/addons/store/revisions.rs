@@ -258,12 +258,23 @@ impl AddonStore {
             revision_roots.push(root.clone());
             mounts.insert(root, class);
         }
-        // Only the selected roots reach the second graph walk and the engine.
+        let inventory = Self::scan_mounts(spec, &mounts, seen)?;
+        *classes = mounts;
+        Ok((inventory, revision_roots))
+    }
+
+    // Only the selected roots reach the second graph walk and the engine.
+    fn scan_mounts(
+        spec: &TargetSpec,
+        mounts: &BTreeMap<PathBuf, RootClass>,
+        seen: BTreeSet<ModId>,
+    ) -> Result<Inventory, PrepareErr> {
         let mut paths = mounts.keys();
         let first = paths
             .next()
             .ok_or_else(|| PrepareErr::Revision("the project has no engine-visible root".into()))?;
         let inventory = Inventory::scan_with(first, paths);
+        let mut findings = Vec::new();
         for guid in seen {
             if matches!(spec, TargetSpec::Resolved(target) if target.planned.id == guid) {
                 continue; // The target has its own collision diagnostic.
@@ -282,8 +293,7 @@ impl AddonStore {
                 roots_searched: inventory.roots().to_vec(),
             });
         }
-        *classes = mounts;
-        Ok((inventory, revision_roots))
+        Ok(inventory)
     }
 }
 

@@ -1,16 +1,15 @@
 # enfusion-connector
 
-`enfusion-connector` is the local process boundary between an Arma
-Reforger server or client and a native Rust sidecar on the same machine.
-It carries a small, project-owned JSON-RPC protocol: the sidecar calls
-methods that game add-ons register, and add-ons send named messages back.
+`enfusion-connector` lets a Rust program call methods in an Arma Reforger
+server or client on the same machine. Game add-ons can send messages and
+files back to Rust.
 
 ## Connect a game or server
 
-Add the library with `cargo add enfusion-connector`. The crate includes the
-[game add-on](https://docs.rs/crate/enfusion-connector/latest/source/addon/)
-in `addon/`. Load `DuctReforgerConnector.gproj` (GUID `D0C7C0A4EC70BEEF`)
-as a dependency of your project.
+Add the library with `cargo add enfusion-connector`. Copy the entire
+[`addon/` directory](https://docs.rs/crate/enfusion-connector/latest/source/addon/)
+from the same crate version into an add-on root. Add
+`DuctReforgerConnector.gproj` (GUID `D0C7C0A4EC70BEEF`) as a project dependency.
 
 Before launching the game, bind a listener with
 `enfusion_connector::http::HttpSidecar::bind(Default::default())`.
@@ -19,18 +18,19 @@ game as `-ductConnectorPort <port>`. Leave backend services enabled because
 `-noBackend` disables the engine's REST API. The add-on registers when the
 game mode starts. Poll `sidecar.current_session()` for the registered session.
 
+To check that the game is responding, [send a ping](https://docs.rs/enfusion-connector/latest/enfusion_connector/#send-a-first-ping)
+and wait for its reply with a timeout. An active registration can outlive
+the game process.
+
 The listener binds only to `127.0.0.1`. Use it on a machine where you trust
 other local processes. Session tokens distinguish sessions and do not
 authenticate the game against those processes.
 
 ## Sessions and transfers
 
-Sessions and queues exist only in memory. Registration creates a fresh
-session with independent sequence spaces in each direction. Lost HTTP
-responses are handled by bounded retransmission and cumulative
-acknowledgements; ambiguous, malformed, stale, or exhausted transport
-state ends the session and requires clean registration rather than
-recovery from persisted data.
+Sessions and queues exist only in memory. If `poll` or `send_request`
+returns `SessionErr::SessionChanged`, wait for `current_session()` to
+provide a new handle.
 
 The crate owns strict wire types, the loopback HTTP listener, session
 state, sequencing, backpressure, and duplicate suppression. The checked-in
@@ -48,8 +48,8 @@ completion. `IncomingTransfer::finish` returns the received bytes in memory.
 `DTC_Transfer.SendTemporaryFile` takes ownership of a staging file and
 deletes it after reading the last chunk or ending a failed transfer.
 
-[`DESIGN.md`](DESIGN.md) records the design decisions and protocol
-boundaries.
+The [protocol reference](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/crates/enfusion-connector/DESIGN.md)
+describes the wire format, retries and limits.
 
 ## License
 

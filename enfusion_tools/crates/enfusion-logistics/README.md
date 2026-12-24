@@ -1,11 +1,23 @@
 # enfusion-logistics
 
-Resolve and launch the Arma Reforger software installed on a machine, and
-manage its Workshop add-ons, structural PAK archives, and derived game data
-without driving the game client's UI.
+Find and launch Arma Reforger, manage Workshop add-ons and work with PAK
+archives from Rust or the command line. Dedicated server hosting works on
+Windows and Linux. Workbench and game client automation require Windows.
 
-Add the library with `cargo add enfusion-logistics`. To install all three
-command-line tools, run `cargo install enfusion-logistics --locked --features cli`.
+Add the library with `cargo add enfusion-logistics`. The
+[inventory example](https://docs.rs/enfusion-logistics/latest/enfusion_logistics/#list-installed-workshop-add-ons)
+lists installed add-ons and reports incomplete scans without starting Reforger.
+
+## Command-line tools
+
+Install all three with `cargo install enfusion-logistics --locked --features cli`.
+
+```
+game-data-pak list content.pak
+reforger-quartermaster binaries
+reforger-quartermaster search --text helicopter
+reforger-launcher ps
+```
 
 ## Capabilities
 
@@ -14,22 +26,18 @@ command-line tools, run `cargo install enfusion-logistics --locked --features cl
   module assigns no game-specific selection or precedence meaning.
 - Reforger-specific packed-content lookup and a Git-backed searchable source
   corpus combining Bohemia's tracked scripts with selected PAK resources.
-- Remote metadata for any published add-on (name, author, recent
-  revisions, direct dependencies, sizes) with no download required, for
-  the current revision or an exact published one. Metadata is remote
-  truth only, which is what makes it cacheable; join it against the
-  inventory to learn what is also on this disk.
-- Search of the published catalog by free text, tags, and ordering.
-  There is no query language: `AND`, `-`, `+`, and quotation marks are
-  matched as literal text, not operators.
+- Workshop metadata for the current revision or an exact published one,
+  including author, dependencies and sizes. Compare it with the local
+  inventory to learn which revisions are installed.
+- Catalog search by free text, tags and sort order. The Workshop treats
+  `AND`, `-`, `+` and quotation marks as literal text.
 - Inventory of add-ons under caller-supplied add-on roots. Entries carry
   the mod ID, the human-readable name, the installed and target game
   versions, declared dependencies, and paths — enough to locate and
   identify an add-on with no follow-up metadata call.
-- Download of an add-on and its transitive dependencies into any
-  directory, defaulting to the game client's Workshop download
-  directory. Downloads are driven by the Arma Reforger dedicated-server
-  binary, the one sanctioned Workshop downloader that runs headless.
+- Download of an add-on and its transitive dependencies through the
+  dedicated server. Choose a destination or use the game client's
+  Workshop directory.
 - Removal from one root or from every known root, with a warning when
   another installed add-on depends on the removed one.
 - Resolution of the Reforger binaries: game client, dedicated server,
@@ -55,69 +63,35 @@ installed add-ons record as the game version they target.
 Add-on capabilities key on `ModId`, the sixteen-digit hexadecimal
 identifier the Workshop assigns to a published add-on.
 
-## Feature-oriented layout
-
-The library tree follows the capabilities callers use:
-
-- `installation` resolves the three installed products and exposes their
-  Steam evidence and well-known client paths.
-- `addons` owns add-on identity, local inventory, project dependency
-  resolution, the vendored store, and the optional `workshop` catalog and
-  acquisition surface.
-- `pak` owns structural archive discovery, reading, extraction, and writing.
-- `game_data` binds one validated game installation and Steam content signal
-  to packed-content lookup and source-corpus preparation.
-- `launch` owns validated plans and arguments, the `game`, `dedicated`, and
-  `workbench` launch families, and their shared `runtime` inspection and
-  supervision machinery.
-- `testkit` owns reusable fixtures and opt-in live-test support.
-
-The crate root keeps the commonly used types and functions re-exported for
-concise callers; the modules above are the canonical paths for feature-level
-navigation.
-
-The three binaries are three separate Steam apps: game client
-`1874880`, dedicated server `1874900`, Tools/Workbench `1874910`. The
-server is not a component of the game app.
-
-## Command-line examples
-
-```
-game-data-pak list content.pak
-reforger-quartermaster binaries
-reforger-quartermaster search --text helicopter
-reforger-launcher ps
-```
+Steam installs the game client (`1874880`), dedicated server (`1874900`)
+and Tools/Workbench (`1874910`) separately.
 
 ## Library features
 
-Structural archive support sits behind the default `pak` feature, which
-carries the PAK parser, memory mapping, and hashing stack. Keep Steam and
-other programs from updating archives while `PakFiles` has them mapped.
-Reopen the catalog after an update.
+| Feature | Default | What it enables |
+| --- | --- | --- |
+| `pak` | Yes | Read, extract and write Enfusion PAK archives. |
+| `workshop` | Yes | Query Workshop metadata over HTTP and download add-ons through the dedicated server. |
+| `game-data` | No | Look up packed resources and prepare a searchable collection of game sources. Enables `pak`. |
+| `cli` | No | Build all three commands. Enables `pak` and `workshop`. |
+| `testkit` | No | Use the bundled fixture projects and live test helpers. |
 
-The default `workshop` feature uses HTTP for metadata and the dedicated
-server for downloads. Reforger-specific source derivation sits behind the non-default
-`game-data` feature, which implies `pak`. Consumers that only need executable
-roles, local add-on inventory, or client directories take the crate with
-`default-features = false`. Consumers that need archives without Workshop use
-`default-features = false, features = ["pak"]`. `cli` is off by default and
-implies the default capability features because the binaries expose both
-surfaces.
+Installation discovery, local inventory and launch planning work with
+`default-features = false`. Add `features = ["pak"]` for archive support
+without the Workshop client.
 
-Core APIs accept explicit evidence: paths and executables in, no ambient
-discovery. Convenience constructors resolve executables through
+Keep Steam and other programs from updating archives while `PakFiles` has
+them mapped. Reopen the catalog after an update.
+
+You can pass paths and executables directly or use the convenience
+constructors to find executables through
 [`steamapps-scan`](https://crates.io/crates/steamapps-scan), whose public
 types are re-exported as `enfusion_logistics::steam` so consumers need no
 direct dependency on it.
 
-[`DESIGN.md`](DESIGN.md) is the crate charter.
-[`docs/PAK.md`](docs/PAK.md) specifies the structural PAK boundary.
-[`docs/GAME_DATA.md`](docs/GAME_DATA.md) specifies Reforger-specific game-data
-selection and source-corpus ownership.
-[`docs/LAUNCH_DESIGN.md`](docs/LAUNCH_DESIGN.md) specifies the launch and
-supervision side in detail. [`docs/README.md`](docs/README.md) lists every
-reference page.
+See the [design overview](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/crates/enfusion-logistics/DESIGN.md)
+and the [reference guides](https://github.com/ShelbyJenkins/milslop/tree/main/enfusion_tools/crates/enfusion-logistics/docs)
+for archive handling, source selection and process supervision.
 
 ## License
 

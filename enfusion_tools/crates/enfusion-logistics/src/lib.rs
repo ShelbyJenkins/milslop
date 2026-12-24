@@ -5,6 +5,26 @@
 //! prepares validated launch plans, and supervises the game client,
 //! dedicated server, and Enfusion Workbench.
 //!
+//! # List installed Workshop add-ons
+//!
+//! [`Inventory::scan`] reads a local add-on directory without launching the
+//! game or contacting the Workshop. Check [`Inventory::issues`] even when
+//! the scan found add-ons. An unreadable entry can leave the list incomplete.
+//!
+//! ```no_run
+//! use enfusion_logistics::Inventory;
+//!
+//! let inventory = Inventory::scan("profile/addons");
+//! for addon in inventory.addons() {
+//!     println!("{} {} {}", addon.id(), addon.name(), addon.version());
+//! }
+//! for issue in inventory.issues() {
+//!     eprintln!("{}: {}", issue.path.display(), issue.message);
+//! }
+//! ```
+//!
+//! # Launching Reforger
+//!
 //! A [`LaunchPlan`] is the boundary between resolution and execution. It
 //! carries the resolved executable, project, add-on roots, and profile.
 //! Role-specific sessions in [`launch`] recheck the host, compose engine

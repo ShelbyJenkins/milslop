@@ -99,7 +99,7 @@ impl DependencyResolution<'_> {
     /// results even when this is `true`, but should not treat the launch
     /// as safe.
     #[must_use]
-    pub fn is_blocked(&self) -> bool {
+    pub const fn is_blocked(&self) -> bool {
         !self.findings.is_empty()
     }
 }

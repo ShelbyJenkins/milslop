@@ -43,10 +43,10 @@ impl LaunchPath {
             Utf8TypedPath::Unix(_) => Platform::Linux,
         };
 
-        if platform == Platform::Windows {
-            if let Err(message) = Self::illegal_windows_path(&text) {
-                return Err(ParamErr::new(parameter, text, message));
-            }
+        if platform == Platform::Windows
+            && let Err(message) = Self::illegal_windows_path(&text)
+        {
+            return Err(ParamErr::new(parameter, text, message));
         }
 
         Ok(Self { platform, text })

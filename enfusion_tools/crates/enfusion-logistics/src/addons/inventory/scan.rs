@@ -359,18 +359,18 @@ impl Inventory {
                 return None;
             }
         };
-        if let Some(directory_id) = candidate.manifest.directory.directory_id {
-            if directory_id != manifest.id {
-                self.issue(
-                    InventoryIssueKind::IdentityMismatch,
-                    &candidate.manifest.directory.path,
-                    format!(
-                        "directory identifies add-on {directory_id}, but {SERVER_DATA_FILE_NAME} identifies {}",
-                        manifest.id
-                    ),
-                );
-                return None;
-            }
+        if let Some(directory_id) = candidate.manifest.directory.directory_id
+            && directory_id != manifest.id
+        {
+            self.issue(
+                InventoryIssueKind::IdentityMismatch,
+                &candidate.manifest.directory.path,
+                format!(
+                    "directory identifies add-on {directory_id}, but {SERVER_DATA_FILE_NAME} identifies {}",
+                    manifest.id
+                ),
+            );
+            return None;
         }
         if manifest.name.trim().is_empty() {
             self.issue(
