@@ -538,7 +538,11 @@ impl Workbenches {
             })
         })
         .await
-        .map_err(|e| WorkbenchErr::refused("workbench-command-failed", e))?
+        .map_err(|e| {
+            // A panic skips the wake-up above.
+            self.verdict.send_replace(());
+            WorkbenchErr::refused("workbench-command-failed", e)
+        })?
     }
 
     /// Requires the lease `run_admitted` takes with the access the command's marker chose.
