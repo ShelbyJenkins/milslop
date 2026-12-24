@@ -26,7 +26,7 @@ use serde_json::Value;
 use super::ADDON_DIR_NAME;
 use crate::{CallErr, NetApiStatus, ProtocolErr, WbClient};
 
-pub use installation::{HelperInstallError, install as install_helper};
+pub use installation::{HelperInstallErr, install as install_helper};
 pub(super) use payload::source_tag;
 
 /// `EWC_WorldBinding` — cheap current-binding query.

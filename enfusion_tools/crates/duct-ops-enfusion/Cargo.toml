@@ -2,6 +2,7 @@
 name = "duct-ops-enfusion"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.94"
 description = "Start and stop Arma Reforger games, inspect host status and logs, manage add-ons and prepare game sources"
 license-file.workspace = true
 repository.workspace = true
@@ -11,7 +12,6 @@ keywords = ["arma", "reforger", "enfusion", "workshop", "cli"]
 categories = ["game-development", "command-line-utilities"]
 
 [package.metadata.docs.rs]
-targets = ["x86_64-pc-windows-msvc"]
 features = ["cli"]
 
 [[bin]]

@@ -2,6 +2,7 @@
 name = "enfusion-workbench-client"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.91"
 build = "build.rs"
 autobins = false
 description = "Automate Arma Reforger Workbench on Windows through its NET API and the bundled helper add-on"
@@ -13,7 +14,8 @@ keywords = ["arma", "reforger", "enfusion", "workbench", "automation"]
 categories = ["game-development", "command-line-utilities"]
 
 [package.metadata.docs.rs]
-targets = ["x86_64-pc-windows-msvc"]
+# The msvc target needs a C compiler that docs.rs does not have.
+targets = ["x86_64-pc-windows-gnu"]
 features = ["cli"]
 
 [lib]

@@ -6,8 +6,7 @@ Workbench NET API.
 
 ## Connect from Rust
 
-From your Rust project, use `cargo add --path` with the path to this
-checkout's `enfusion_tools/crates/enfusion-workbench-client` directory.
+Add the library with `cargo add enfusion-workbench-client`.
 Run the async calls on a Tokio runtime with I/O and timers enabled.
 
 For an open Workbench, create a `WbClient` with its NET API port and call
@@ -37,10 +36,10 @@ flag that the binary uses.
 
 ## CLI API
 
-On Windows, install `enfusion-workbench` from the `enfusion_tools` folder:
+Install `enfusion-workbench` on Windows:
 
 ```powershell
-cargo install --locked --path crates/enfusion-workbench-client --features cli
+cargo install enfusion-workbench-client --locked --features cli
 ```
 
 Start with `status` on an open Workbench. Substitute its process ID and
@@ -441,6 +440,8 @@ If record cleanup fails after a settled outcome, the result contains
 
 See the [design overview](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/crates/enfusion-workbench-client/DESIGN.md)
 and the [Workbench reference guides](https://github.com/ShelbyJenkins/milslop/tree/main/enfusion_tools/crates/enfusion-workbench-client/docs).
+[LIVE] marks behavior observed in real runs, and [SRC] behavior read from the
+source.
 
 ## License
 

@@ -2,6 +2,7 @@
 name = "enfusion-connector"
 version = "0.1.1"
 edition = "2024"
+rust-version = "1.89"
 description = "Loopback HTTP exchange between an Arma Reforger game or server and a local Rust sidecar"
 license-file.workspace = true
 repository.workspace = true

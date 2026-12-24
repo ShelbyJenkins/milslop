@@ -397,13 +397,11 @@ Steam's launcher UI, not a `steam://run/` URI:
   directory per launch (`logs_<yyyy-MM-dd>_<HH-mm-ss>/console.log` +
   `error.log`), **not** the Workbench profile layout §1's readiness sequence
   assumes.
-- **OneDrive Known Folder gotcha.** On this dev machine, Documents is
-  OneDrive-redirected: the profile resolves to
+- **OneDrive Known Folder gotcha.** When OneDrive redirects Documents, the
+  profile resolves to
   `C:\Users\<user>\OneDrive\Documents\My Games\ArmaReforger\`, not
   `%userprofile%\Documents\...`. Any log-directory or profile-path
-  resolution needs the actual Known Folder API, not a hardcoded join —
-  this is a realistic condition on real user machines, not a quirk of this
-  box alone.
+  resolution needs the actual Known Folder API, not a hardcoded join.
 
 ### 8.4 Launch-ID / unknown-token tolerance [LIVE]
 

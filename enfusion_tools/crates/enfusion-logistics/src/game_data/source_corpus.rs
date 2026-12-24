@@ -1980,7 +1980,11 @@ fn ensure_format(corpus_dir: &Path) -> Result<(), SourceCorpusErr> {
             .to_str()
             .is_none_or(|name| name != LOCK_FILE && !is_format_temporary(name))
     }) {
-        panic_revision(corpus_dir, &marker, "missing from a nonempty corpus root");
+        return Err(revision_err(
+            corpus_dir,
+            &marker,
+            "missing from a nonempty corpus root",
+        ));
     }
 
     let temporary = corpus_dir.join(format!(
@@ -2060,7 +2064,11 @@ fn validate_format_marker(corpus_dir: &Path, marker: &Path) -> Result<(), Source
         )
     })?;
     if !metadata.is_file() || is_reparse(&metadata) {
-        panic_revision(corpus_dir, marker, "not a normal, non-reparse file");
+        return Err(revision_err(
+            corpus_dir,
+            marker,
+            "not a normal, non-reparse file",
+        ));
     }
     let bytes = fs::read(marker).map_err(|source| {
         SourceCorpusErr::io_source(
@@ -2069,13 +2077,13 @@ fn validate_format_marker(corpus_dir: &Path, marker: &Path) -> Result<(), Source
         )
     })?;
     let text = std::str::from_utf8(&bytes)
-        .unwrap_or_else(|_| panic_revision(corpus_dir, marker, "malformed non-UTF-8 value"));
+        .map_err(|_| revision_err(corpus_dir, marker, "malformed non-UTF-8 value"))?;
     let decimal = text.strip_suffix('\n').unwrap_or(text);
-    let observed = decimal.parse::<u32>().unwrap_or_else(|_| {
-        panic_revision(corpus_dir, marker, &format!("malformed value {text:?}"))
-    });
+    let observed = decimal
+        .parse::<u32>()
+        .map_err(|_| revision_err(corpus_dir, marker, &format!("malformed value {text:?}")))?;
     if observed != FORMAT_REVISION {
-        panic_revision(corpus_dir, marker, &observed.to_string());
+        return Err(revision_err(corpus_dir, marker, &observed.to_string()));
     }
     Ok(())
 }
@@ -2131,16 +2139,12 @@ fn is_staging_name(name: &str) -> bool {
     name.starts_with(STAGING_PREFIX) && name.ends_with(STAGING_SUFFIX)
 }
 
-#[expect(
-    clippy::panic,
-    reason = "a format revision mismatch intentionally stops development; no legacy migration exists"
-)]
-fn panic_revision(corpus_dir: &Path, path: &Path, observed: &str) -> ! {
-    panic!(
-        "source-corpus format revision mismatch: expected {FORMAT_REVISION}, observed {observed} at {}; no migration or cleanup was attempted; delete {} manually during development",
-        path.display(),
+fn revision_err(corpus_dir: &Path, marker: &Path, observed: &str) -> SourceCorpusErr {
+    SourceCorpusErr::config(format!(
+        "expected format revision {FORMAT_REVISION}, observed {observed} at {}; if {} holds only a corpus, delete it to prepare the corpus again",
+        marker.display(),
         corpus_dir.display()
-    )
+    ))
 }
 
 fn write_manifest(path: &Path, manifest: &CorpusManifest) -> Result<(), SourceCorpusErr> {

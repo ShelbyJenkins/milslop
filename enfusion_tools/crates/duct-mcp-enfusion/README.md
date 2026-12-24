@@ -3,6 +3,9 @@
 Duct Tale lets an MCP client control Arma Reforger Workbench, run missions,
 inspect logs and manage Workshop add-ons on Windows.
 
+[LIVE] marks behavior observed in real runs. [SRC] marks behavior read from
+the source. [UNVERIFIED] marks behavior nobody has confirmed.
+
 [LIVE] Each agent starts `duct-tale-enfusion-mcp-proxy` on stdio. Its
 session shares `duct-tale-enfusion-host` with other proxies. Closing stdin
 ends that proxy. The host exits after the last session, private Workbench

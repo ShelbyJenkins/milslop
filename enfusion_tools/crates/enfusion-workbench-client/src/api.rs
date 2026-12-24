@@ -3,11 +3,10 @@
 //! [`Workbench`] is the singleton for one live Workbench, owned by its
 //! holder: not `Clone`, minted only by the connect workflows, and carrying
 //! protocol and UI Automation authority. Process
-//! custody deliberately stays outside — duct-fleet retains the launcher's
-//! `RunningRun` as its `Process` implementation and offers no lend-back,
-//! so the process handle and this protocol handle must be separable
-//! values; [`crate::WorkbenchConnect`] borrows the run (`&mut`) only across
-//! its callability proof.
+//! custody deliberately stays outside: the caller retains the launcher's
+//! `RunningRun`, so the process handle and this protocol handle must be
+//! separable values. [`crate::WorkbenchConnect`] borrows the run (`&mut`)
+//! only across its callability proof.
 
 use crate::{UiaStartErr, WbClient, WorkbenchIdentity, WorkbenchUia, workbench::ProvenWorkbench};
 

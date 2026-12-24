@@ -29,7 +29,7 @@ type EmbeddedFiles = BTreeMap<&'static str, &'static str>;
 ///
 /// [`crate::install_helper`] repairs content differences.
 #[derive(Debug, Error)]
-pub enum HelperInstallError {
+pub enum HelperInstallErr {
     /// The target directory is a symlink.
     #[error("helper install target is a symlink, refusing to write through it: {path}")]
     SymlinkedTarget { path: String },
@@ -102,12 +102,12 @@ impl ManifestEntry {
 }
 
 trait IoResultExt<T> {
-    fn at_path(self, path: &Path) -> Result<T, HelperInstallError>;
+    fn at_path(self, path: &Path) -> Result<T, HelperInstallErr>;
 }
 
 impl<T> IoResultExt<T> for io::Result<T> {
-    fn at_path(self, path: &Path) -> Result<T, HelperInstallError> {
-        self.map_err(|source| HelperInstallError::Io {
+    fn at_path(self, path: &Path) -> Result<T, HelperInstallErr> {
+        self.map_err(|source| HelperInstallErr::Io {
             path: path.display().to_string(),
             source,
         })
@@ -126,31 +126,28 @@ fn file_matches(path: &Path, expected: &[u8]) -> bool {
     fs::read(path).is_ok_and(|actual| actual == expected)
 }
 
-fn ensure_addon_directory(addon_dir: &Path) -> Result<(), HelperInstallError> {
+fn ensure_addon_directory(addon_dir: &Path) -> Result<(), HelperInstallErr> {
     match fs::symlink_metadata(addon_dir) {
         Ok(metadata) if metadata.file_type().is_symlink() => {
-            Err(HelperInstallError::SymlinkedTarget {
+            Err(HelperInstallErr::SymlinkedTarget {
                 path: addon_dir.display().to_string(),
             })
         }
-        Ok(metadata) if !metadata.is_dir() => Err(HelperInstallError::NotADirectory {
+        Ok(metadata) if !metadata.is_dir() => Err(HelperInstallErr::NotADirectory {
             path: addon_dir.display().to_string(),
         }),
         Ok(_) => Ok(()),
         Err(error) if error.kind() == ErrorKind::NotFound => {
             fs::create_dir_all(addon_dir).at_path(addon_dir)
         }
-        Err(source) => Err(HelperInstallError::Io {
+        Err(source) => Err(HelperInstallErr::Io {
             path: addon_dir.display().to_string(),
             source,
         }),
     }
 }
 
-fn write_embedded_files(
-    addon_dir: &Path,
-    files: &EmbeddedFiles,
-) -> Result<bool, HelperInstallError> {
+fn write_embedded_files(addon_dir: &Path, files: &EmbeddedFiles) -> Result<bool, HelperInstallErr> {
     let mut changed = false;
 
     for (name, content) in files {
@@ -173,7 +170,7 @@ fn remove_retired_files(
     addon_dir: &Path,
     previous: Option<Manifest>,
     files: &EmbeddedFiles,
-) -> Result<bool, HelperInstallError> {
+) -> Result<bool, HelperInstallErr> {
     let Some(previous) = previous else {
         return Ok(false);
     };
@@ -197,7 +194,7 @@ fn remove_retired_files(
     Ok(changed)
 }
 
-fn write_manifest(addon_dir: &Path, files: &EmbeddedFiles) -> Result<(), HelperInstallError> {
+fn write_manifest(addon_dir: &Path, files: &EmbeddedFiles) -> Result<(), HelperInstallErr> {
     let manifest = Manifest::for_embedded_files(files).to_pretty_json();
     let path = addon_dir.join(MANIFEST_FILE_NAME);
 
@@ -218,7 +215,7 @@ fn write_manifest(addon_dir: &Path, files: &EmbeddedFiles) -> Result<(), HelperI
 /// The conventional target is [`crate::ADDON_DIR_NAME`] below an add-on root.
 /// The installer refuses a symlinked target, preserves files absent from the
 /// previous manifest, and ignores unsafe paths in a corrupt manifest.
-pub fn install(addon_dir: &Path) -> Result<bool, HelperInstallError> {
+pub fn install(addon_dir: &Path) -> Result<bool, HelperInstallErr> {
     ensure_addon_directory(addon_dir)?;
 
     let previous = Manifest::read(addon_dir);
@@ -404,7 +401,7 @@ mod tests {
         fs::write(&dir, "a file where the dir should be").expect("write file");
 
         match install(&dir) {
-            Err(HelperInstallError::NotADirectory { .. }) => {}
+            Err(HelperInstallErr::NotADirectory { .. }) => {}
             other => panic!("expected NotADirectory, got {other:?}"),
         }
     }
@@ -422,7 +419,7 @@ mod tests {
         }
 
         match install(&link) {
-            Err(HelperInstallError::SymlinkedTarget { .. }) => {}
+            Err(HelperInstallErr::SymlinkedTarget { .. }) => {}
             other => panic!("expected SymlinkedTarget, got {other:?}"),
         }
     }

@@ -12,7 +12,7 @@ use enfusion_logistics::GameProcessKind;
 pub use retail::Retail;
 pub use script::{Execution, Script};
 pub use start::{GameProject, LaunchMode, ServerAddress, Started};
-pub use stop::Stopped;
+pub use stop::{Outcome, Stopped};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum GameRole {

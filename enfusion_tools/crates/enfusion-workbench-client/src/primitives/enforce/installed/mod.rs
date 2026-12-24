@@ -8,7 +8,7 @@ mod helper;
 mod workbench;
 mod world_save;
 
-pub use helper::{Helper, HelperInstallError, WorldBindingResponse, install_helper};
+pub use helper::{Helper, HelperInstallErr, WorldBindingResponse, install_helper};
 pub use workbench::{WbPing, WbQuit};
 pub(crate) use world_save::{BoundWorldSaveExpectation, BoundWorldSaveStatus};
 

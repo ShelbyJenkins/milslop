@@ -24,36 +24,9 @@
 //! For a Workbench launched through `enfusion-logistics`, use
 //! [`WorkbenchConnect::connect`] and keep the launch handle alive.
 //!
-//! The typed API is organized by dependency tier —
-//! [`WbClient::native`] (engine built-ins),
-//! [`WbClient::stock`] (stock script handlers), and
-//! [`WbClient::helper`] (the `EWC_*` add-on, in `enforce::installed`)
-//! — so every callsite shows what it needs to work. A client dispatches
-//! only for a proven Workbench, and only code under `workbench` obtains
-//! one for an inspected session. A change to a session runs through
-//! `workbench::operation`.
-//!
-//! Reference documentation lives in this crate's `docs/` directory, one
-//! file per automation surface, every claim evidence-tagged:
-//!
-//! - `docs/NET_API.md` — the RPC protocol this crate speaks (raw TCP
-//!   framing on `127.0.0.1:5775`).
-//! - `docs/HELPER_HANDLERS.md` — the helper add-on's `EWC_*` scene
-//!   handlers (`enforce::installed`).
-//! - `DESIGN.md` — the process-liveness versus Workbench-callability boundary.
-//! - `docs/HOST_STATE.md` — registry toggles, the settings dump, and the
-//!   temp mirror. Process, port, and log-signal truth is the
-//!   launcher's (`enfusion_logistics::launch::runtime`).
-//! - `docs/AUTOMATION_TARGETS.md` — the behavior catalog and the
-//!   native-first routing of Workbench operations.
-//! - `docs/URI_SCHEME.md` — a surface documented but not implemented by
-//!   this crate.
-//!
-//! Process launch and log-side startup live in `enfusion-logistics`. This crate
-//! starts at endpoint callability: native status, script and project readiness,
-//! optional helper activation, and dispatch guarded by retained-process
-//! attribution. `enfusion-logistics/docs/LAUNCH_ARGS.md` records the engine
-//! flags and launch recipe; its `LSP.md` records the language-server endpoint.
+//! The [reference documentation](https://github.com/ShelbyJenkins/milslop/tree/main/enfusion_tools/crates/enfusion-workbench-client/docs)
+//! covers the NET API protocol, the helper's handlers and the state Workbench
+//! keeps on disk.
 
 mod api;
 mod camera;
@@ -81,10 +54,10 @@ pub use operations::{
     WorldTrace,
 };
 pub use primitives::{
-    ADDON_DIR_NAME, HELPER_ADDON_GUID, HelperInstallError, install_helper,
+    ADDON_DIR_NAME, HELPER_ADDON_GUID, HelperInstallErr, WbQuit, WorldBindingResponse,
+    install_helper,
     net_api_builtins::{RunningStatus, ScriptDiagnostic, ValidateScriptsResponse},
     resources::GetResourceInfoResponse,
-    uia,
 };
 #[cfg(feature = "test-fixtures")]
 pub use workbench::{Change, Evidence, Facts, NoPrompt, Planned, Requires};

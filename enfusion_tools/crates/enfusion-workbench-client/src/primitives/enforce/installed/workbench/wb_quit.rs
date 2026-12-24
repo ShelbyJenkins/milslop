@@ -15,7 +15,7 @@ impl WbQuit {
     /// Requests `Workbench.Exit(0)` after proving the managed helper is
     /// current. The caller owns document, save, and process-exit
     /// verification; an acknowledgement does not prove that Workbench exited.
-    pub async fn try_quit(client: &WbClient, confirm_token: &str) -> Result<Self, CallErr> {
+    pub(crate) async fn try_quit(client: &WbClient, confirm_token: &str) -> Result<Self, CallErr> {
         Self::require_token(confirm_token)?;
 
         let response: Response = client

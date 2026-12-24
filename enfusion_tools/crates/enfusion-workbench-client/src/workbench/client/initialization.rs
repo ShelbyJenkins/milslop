@@ -18,10 +18,12 @@ use crate::{WorkbenchIdentity, workbench::dispatch::DispatchIdentity};
 /// closes its own TCP connection - the server does not multiplex - so this
 /// type carries no socket state.
 ///
-/// Typed endpoints hang off the tier facets - [`Self::native`],
-/// [`Self::stock`], [`Self::helper`] - so every callsite shows which tier
-/// it depends on. A client dispatches only for a Workbench proven by
-/// inspection or by its retained launch.
+/// Use [`Self::inspect_project`] to reach an open Workbench.
+//
+// Typed endpoints hang off the tier facets `native`, `stock` and `helper`, so
+// every callsite shows which tier it depends on. A client dispatches only for
+// a Workbench proven by inspection or by its retained launch. The facets are
+// hidden from the docs because a raw call skips `workbench::operation`.
 #[derive(Debug)]
 pub struct WbClient {
     host: SocketAddr,
@@ -99,12 +101,14 @@ impl WbClient {
     }
 
     /// The five engine built-ins - available on every running Workbench.
+    #[doc(hidden)]
     #[must_use]
     pub const fn native(&self) -> crate::Native<'_> {
         crate::Native { client: self }
     }
 
     /// Stock script handlers - available whenever game scripts are loaded.
+    #[doc(hidden)]
     #[must_use]
     pub const fn stock(&self) -> crate::Stock<'_> {
         crate::Stock { client: self }
@@ -113,6 +117,7 @@ impl WbClient {
     /// The scene-CRUD helper add-on - only present when the Workbench was
     /// launched with the helper in `-addons` (the launcher's
     /// `WorkbenchOptions` carries the flag).
+    #[doc(hidden)]
     #[must_use]
     pub const fn helper(&self) -> crate::Helper<'_> {
         crate::Helper { client: self }

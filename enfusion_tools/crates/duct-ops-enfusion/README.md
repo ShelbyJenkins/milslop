@@ -1,12 +1,18 @@
 # duct-ops-enfusion
 
+Start and stop Arma Reforger games and servers, read their logs, manage
+add-ons and prepare the game's sources for searching, from Rust or the
+command line.
+
+[LIVE] marks behavior observed in real runs. [SRC] marks behavior read from
+the source.
+
 ## Install on Windows
 
-From the [Enfusion tools workspace](https://github.com/ShelbyJenkins/milslop/tree/main/enfusion_tools),
-install `duct-ops` and check which Reforger programs Steam has installed.
+Install `duct-ops` and check which Reforger programs Steam has installed.
 
 ```powershell
-cargo install --locked --path crates/duct-ops-enfusion --features cli
+cargo install duct-ops-enfusion --locked --features cli
 duct-ops status installation
 ```
 
@@ -14,6 +20,8 @@ The status command reports the game, dedicated server and Workbench in one
 JSON object without starting them.
 
 ## Rust library
+
+Add the library with `cargo add duct-ops-enfusion`.
 
 The `status` module reports Arma Reforger host and installation status.
 The `game` module starts and stops clients, listen servers and dedicated servers
@@ -104,7 +112,7 @@ diagnostic clients.
 | `duct-ops addons download --mod-id ID [--version VERSION] [--target-directory DIR]` | [LIVE] `complete` reports installed and newly arrived copies under `DIR/addons`. The dedicated-server downloader exits before the command returns. [SRC] Omitting the target selects the game client's Workshop directory. Incomplete acquisitions return `server_exited`, `timed_out`, `requirement_conflict` or `supervision_failed`. Their `artifacts` path is under `duct-ops-workshop-acquire` in the system temp directory. |
 | `duct-ops addons remove --mod-id ID [--root DIR] [--addon-dir DIR]...` | [LIVE] `removed` reports the deleted copy under the selected root. An empty selection returns `not_installed`. [SRC] Retained copies yield `retained` or `partially_removed`. Dependents appear in `warnings`. Omitting the root selects all scanned roots. |
 | `duct-ops addons unpack --mod-id ID --target-directory DIR [--path COPY] [--addon-dir DIR]...` | [LIVE] `extracted` reports the selected copy, new output directory, file count and decompressed size. `--path` selects one of several installations of the same ID. An existing output directory returns `refused` with `destination-exists`. |
-| `duct-ops search prepare` | [LIVE] `built` or `reused` gives two Git working trees to search with file tools: Bohemia's script repository and the files extracted from the game's PAK archives. Both are under `%LOCALAPPDATA%\duct-tale-enfusion\source-corpus`. `corpus_identity` is the game version that repository names. `file_count` and `total_bytes` count the extracted files. [SRC] A game whose Steam content cannot be identified returns `refused` with `game-content-unresolved`. Any other failure of preparation returns `corpus-preparation-failed`. A corpus folder of another format revision makes logistics panic. |
+| `duct-ops search prepare` | [LIVE] `built` or `reused` gives two Git working trees to search with file tools: Bohemia's script repository and the files extracted from the game's PAK archives. Both are under `%LOCALAPPDATA%\duct-tale-enfusion\source-corpus`. `corpus_identity` is the game version that repository names. `file_count` and `total_bytes` count the extracted files. [SRC] A game whose Steam content cannot be identified returns `refused` with `game-content-unresolved`. Any other failure of preparation returns `corpus-preparation-failed`, including for a corpus folder of another format revision. |
 
 ## License
 
