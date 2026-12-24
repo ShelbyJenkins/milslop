@@ -1,0 +1,17 @@
+[
+  {
+    "name": "milslop | 24/7 racing - rally, drift, karts, cessnas",
+    "address": "69.162.78.53:2001",
+    "lobbyId": "b786c947-725c-4131-bef8-2d3202e77cb8"
+  },
+  {
+    "name": "milslop | 24/7 mixtape - friend slop with bullet drop",
+    "address": "64.31.55.45:2001",
+    "lobbyId": "5f80c107-6695-43a5-9945-bbcd17cc5ef8"
+  },
+  {
+    "name": "milslop | 24/7 aircraft carrier ops",
+    "address": "64.31.18.131:2001",
+    "lobbyId": "8894e644-7a99-4c03-9e50-187e4ada3b34"
+  }
+]
