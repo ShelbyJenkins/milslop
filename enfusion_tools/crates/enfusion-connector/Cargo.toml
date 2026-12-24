@@ -4,8 +4,11 @@ version = "0.1.0"
 edition = "2024"
 description = "Loopback HTTP exchange between an Arma Reforger game or server and a local Rust sidecar"
 license-file.workspace = true
+repository.workspace = true
 readme = "README.md"
-exclude = ["DESIGN.md"]
+documentation = "https://docs.rs/enfusion-connector"
+keywords = ["arma", "reforger", "enfusion", "json-rpc", "ipc"]
+categories = ["game-development", "network-programming"]
 
 [dependencies]
 serde = { workspace = true }

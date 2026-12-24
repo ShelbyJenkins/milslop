@@ -5,11 +5,14 @@ edition = "2024"
 rust-version = "1.89"
 description = "Arma Reforger installation, PAK, game data, Workshop, launch planning, and runtime control"
 license-file.workspace = true
+repository.workspace = true
 readme = "README.md"
 documentation = "https://docs.rs/enfusion-logistics"
-exclude = ["DESIGN.md", "tests/pages"]
-keywords = ["reforger", "workshop", "launch", "addon"]
-categories = ["games", "filesystem"]
+keywords = ["arma", "reforger", "enfusion", "workshop", "pak"]
+categories = ["game-development", "command-line-utilities", "filesystem"]
+
+[package.metadata.docs.rs]
+features = ["game-data"]
 
 [features]
 default = ["pak", "workshop"]

@@ -364,6 +364,9 @@ impl Drop for HttpSidecar {
         if let Some(worker) = self.worker.take() {
             let _ = worker.join();
         }
+        if let Ok(mut runtime) = self.shared.runtime() {
+            runtime.active = None;
+        }
     }
 }
 
@@ -759,6 +762,8 @@ impl Runtime {
         let mut highest_game_sequence = active.highest_game_sequence;
         let mut recent_game = active.recent_game.clone();
         let mut game_inbox = active.game_inbox.clone();
+        let limit = RecordLimit::new(config.maximum_record_bytes())
+            .map_err(|error| ApiErr::internal(error.to_string()))?;
         for record in &request.game_records {
             if record.session_id() != &active.info.session_id {
                 return Err(ApiErr::invalid_transport(
@@ -794,6 +799,9 @@ impl Runtime {
             if game_inbox.len() >= config.maximum_pending_records() {
                 return Err(ApiErr::backpressure("game record inbox is full"));
             }
+            record
+                .encode_json(limit)
+                .map_err(|error| ApiErr::bad_request(error.to_string()))?;
 
             highest_game_sequence = received;
             recent_game.push_back(record.clone());

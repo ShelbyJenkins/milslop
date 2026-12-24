@@ -4,12 +4,16 @@ Resolve and launch the Arma Reforger software installed on a machine, and
 manage its Workshop add-ons, structural PAK archives, and derived game data
 without driving the game client's UI.
 
+Add the library with `cargo add enfusion-logistics`. To install all three
+command-line tools, run `cargo install enfusion-logistics --locked --features cli`.
+
+## Capabilities
+
 - Structural PAK discovery, enumeration, verification, extraction, and
   writing with physical archive provenance and exact virtual paths. The
   module assigns no game-specific selection or precedence meaning.
 - Reforger-specific packed-content lookup and a Git-backed searchable source
   corpus combining Bohemia's tracked scripts with selected PAK resources.
-
 - Remote metadata for any published add-on (name, author, recent
   revisions, direct dependencies, sizes) with no download required, for
   the current revision or an exact published one. Metadata is remote
@@ -76,29 +80,24 @@ The three binaries are three separate Steam apps: game client
 `1874880`, dedicated server `1874900`, Tools/Workbench `1874910`. The
 server is not a component of the game app.
 
-The package retains three focused command-line entry points while sharing one
-library. They sit behind the non-default `cli` feature:
+## Command-line examples
 
 ```
-cargo run -p enfusion-logistics --features cli --bin game-data-pak -- list content.pak
+game-data-pak list content.pak
+reforger-quartermaster binaries
+reforger-quartermaster search --text helicopter
+reforger-launcher ps
 ```
 
-```
-cargo run -p enfusion-logistics --features cli --bin reforger-quartermaster -- binaries
-```
-
-```
-cargo run -p enfusion-logistics --features cli --bin reforger-quartermaster -- search --text helicopter
-```
-
-```
-cargo run -p enfusion-logistics --features cli --bin reforger-launcher -- ps
-```
+## Library features
 
 Structural archive support sits behind the default `pak` feature, which
-carries the PAK parser, memory mapping, and hashing stack. Remote metadata and
-acquisition sit behind the default `workshop` feature, which carries the HTTP
-stack. Reforger-specific source derivation sits behind the non-default
+carries the PAK parser, memory mapping, and hashing stack. Keep Steam and
+other programs from updating archives while `PakFiles` has them mapped.
+Reopen the catalog after an update.
+
+The default `workshop` feature uses HTTP for metadata and the dedicated
+server for downloads. Reforger-specific source derivation sits behind the non-default
 `game-data` feature, which implies `pak`. Consumers that only need executable
 roles, local add-on inventory, or client directories take the crate with
 `default-features = false`. Consumers that need archives without Workshop use
@@ -119,3 +118,11 @@ selection and source-corpus ownership.
 [`docs/LAUNCH_DESIGN.md`](docs/LAUNCH_DESIGN.md) specifies the launch and
 supervision side in detail. [`docs/README.md`](docs/README.md) lists every
 reference page.
+
+## License
+
+The [Community Code License](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/license.txt)
+requires written permission for commercial use by groups with at least
+US$1 million in gross revenue over the past 12 months. Products made by or
+for those groups, Bohemia Interactive or its affiliates need permission
+to include this code even in free releases.

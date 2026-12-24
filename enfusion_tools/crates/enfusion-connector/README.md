@@ -5,15 +5,25 @@ Reforger server or client and a native Rust sidecar on the same machine.
 It carries a small, project-owned JSON-RPC protocol: the sidecar calls
 methods that game add-ons register, and add-ons send named messages back.
 
-All game-to-sidecar communication uses HTTP, and all of that HTTP is
-local. The sidecar binds an operating-system-selected port on
-`127.0.0.1`; the launcher passes only that port to the game, and the
-Enforce add-on fixes the host to `127.0.0.1`. There is no remote bind,
-remote coordinator, sidecarless transport, discovery file, or fallback.
-The game must load the add-on in `addon/` and start with
-`-ductConnectorPort <port>`. Without that argument and a local sidecar, or
-under `-noBackend`, which disables the engine's REST API, the connector
-remains offline.
+## Connect a game or server
+
+Add the library with `cargo add enfusion-connector`. The crate includes the
+[game add-on](https://docs.rs/crate/enfusion-connector/latest/source/addon/)
+in `addon/`. Load `DuctReforgerConnector.gproj` (GUID `D0C7C0A4EC70BEEF`)
+as a dependency of your project.
+
+Before launching the game, bind a listener with
+`enfusion_connector::http::HttpSidecar::bind(Default::default())`.
+Keep the sidecar alive and pass its `sidecar.endpoint().port()` to the
+game as `-ductConnectorPort <port>`. Leave backend services enabled because
+`-noBackend` disables the engine's REST API. The add-on registers when the
+game mode starts. Poll `sidecar.current_session()` for the registered session.
+
+The listener binds only to `127.0.0.1`. Use it on a machine where you trust
+other local processes. Session tokens distinguish sessions and do not
+authenticate the game against those processes.
+
+## Sessions and transfers
 
 Sessions and queues exist only in memory. Registration creates a fresh
 session with independent sequence spaces in each direction. Lost HTTP
@@ -40,3 +50,11 @@ deletes it after reading the last chunk or ending a failed transfer.
 
 [`DESIGN.md`](DESIGN.md) records the design decisions and protocol
 boundaries.
+
+## License
+
+The [Community Code License](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/license.txt)
+requires written permission for commercial use by groups with at least
+US$1 million in gross revenue over the past 12 months. Products made by or
+for those groups, Bohemia Interactive or its affiliates need permission
+to include this code even in free releases.

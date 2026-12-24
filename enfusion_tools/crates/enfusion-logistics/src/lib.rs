@@ -17,7 +17,7 @@
 //! The optional `pak` module retains structural archive provenance and
 //! exact virtual paths while reading, extracting, or writing Enfusion PAKs.
 //!
-//! The optional [`game_data`] module binds a validated game installation to
+//! The optional `game_data` module binds a validated game installation to
 //! Reforger-specific packed-content lookup and source-corpus preparation.
 //!
 //! An [`Installation`] snapshot carries the game, dedicated-server, and

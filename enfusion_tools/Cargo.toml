@@ -4,6 +4,7 @@ members = ["crates/*"]
 
 [workspace.package]
 license-file = "license.txt"
+repository = "https://github.com/ShelbyJenkins/milslop"
 
 [workspace.dependencies]
 bytesize = "2"

@@ -15,7 +15,7 @@ use std::{
 use enfusion_connector::{
     http::{
         ADDON_VERSION, ConfigErr, EXCHANGE_PATH, HttpConfig, HttpSidecar, MAX_BATCH_RECORDS,
-        MAX_HTTP_BODY_BYTES, MAX_PENDING_RECORDS, REGISTER_PATH, SessionErr,
+        MAX_HTTP_BODY_BYTES, MAX_PENDING_RECORDS, MAX_RECORD_BYTES, REGISTER_PATH, SessionErr,
     },
     ping::{PingChallenge, request, validate_response},
     protocol::{
@@ -632,6 +632,12 @@ fn stale_credentials_do_not_cross_the_active_session() {
     );
 
     assert_eq!(exchange(&sidecar, &credentials, 0, &[], 8).status, 200);
+    drop(sidecar);
+    assert!(!session.is_active());
+    assert!(matches!(
+        session.poll(),
+        Err(SessionErr::SessionChanged { .. })
+    ));
 }
 
 #[test]
@@ -650,6 +656,8 @@ fn malformed_exchange_envelopes_do_not_mutate_the_active_session() {
     let repeated = game_success(&credentials, 1, "too-many", 1);
     let repeated_records = vec![repeated; 9];
     let too_many_records = exchange_payload(&credentials, 0, &repeated_records, 8);
+    let mut oversized = game_success(&credentials, 1, "oversized", 1);
+    oversized["rpc"]["result"]["challenge"] = json!("x".repeat(MAX_RECORD_BYTES));
     let mut unknown_field = exchange_payload(&credentials, 0, &[], 8);
     unknown_field["unexpected"] = json!(true);
 
@@ -658,6 +666,7 @@ fn malformed_exchange_envelopes_do_not_mutate_the_active_session() {
         zero_batch,
         oversized_batch,
         too_many_records,
+        exchange_payload(&credentials, 0, &[oversized], 8),
         unknown_field,
     ] {
         assert_http_error(
