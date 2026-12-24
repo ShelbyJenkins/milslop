@@ -412,7 +412,7 @@ impl Tools {
         };
         self.workbenches
             .fleet
-            .describe_session(&self.session, format!("{} {agent}", client.name))
+            .describe_session(&self.session, &format!("{} {agent}", client.name))
             .map_err(|e| ErrorData::internal_error(e.to_string(), None))?;
         tracing::info!(session = %self.session, agent, "session described");
         Ok(())
@@ -524,9 +524,7 @@ impl ServerHandler for Tools {
             .fleet
             .register_session(SessionRegistration {
                 id: self.session.clone(),
-                agent_name: None,
                 client_info: Some(client_info),
-                client_pid: None,
             })
             .map_err(|e| ErrorData::internal_error(e.to_string(), None))?;
         context.peer.set_peer_info(request);

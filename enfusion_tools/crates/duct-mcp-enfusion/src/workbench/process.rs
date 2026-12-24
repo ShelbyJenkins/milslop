@@ -13,7 +13,7 @@ use duct_ops_enfusion::{
 };
 use enfusion_logistics::{
     Acquire, DEFAULT_NET_API_PORT, EndpointConfig, EngineRole, LaunchErr, LaunchOrigin,
-    ProcessState, ProjectRef, StopErr, StopOutcome, WorkbenchEndpoints,
+    ProcessState, ProjectRef, StopErr, WorkbenchEndpoints,
     launch::{
         RunningRun, WorkbenchOptions, WorkbenchSession,
         arguments::{addons::Addons, scripting::VmErrorMode, workbench as wb},
@@ -334,10 +334,9 @@ impl From<LaunchErr> for WorkbenchErr {
     }
 }
 
-impl duct_fleet::Process for ManagedWorkbench {
+impl Process for ManagedWorkbench {
     type Identity = Connection;
     type Err = StopErr;
-    type StopOutcome = StopOutcome;
 
     fn launch_id(&self) -> &str {
         self.run.launch_id()
@@ -348,20 +347,8 @@ impl duct_fleet::Process for ManagedWorkbench {
     fn pid(&self) -> NonZeroU32 {
         self.run.pid()
     }
-    fn try_wait(&mut self) -> Result<Option<duct_fleet::ProcessExitStatus>, StopErr> {
-        Ok(match self.run.state()? {
-            ProcessState::Running => None,
-            ProcessState::Exited { code } => Some(duct_fleet::ProcessExitStatus { code }),
-        })
-    }
-    async fn stop_graceful(&mut self, timeout: Duration) -> Result<StopOutcome, StopErr> {
-        self.run.stop_graceful(timeout)
-    }
-    async fn stop_escalating(&mut self) -> Result<StopOutcome, StopErr> {
-        self.run.stop()
-    }
-    async fn stop_force(&mut self) -> Result<StopOutcome, StopErr> {
-        self.run.stop_force()
+    fn has_exited(&mut self) -> Result<bool, StopErr> {
+        Ok(matches!(self.run.state()?, ProcessState::Exited { .. }))
     }
 }
 

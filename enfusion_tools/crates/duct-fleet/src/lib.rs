@@ -1,63 +1,91 @@
 //! duct-fleet
 //! ==========
 //!
-//! Use one [`Fleet`] to coordinate clients that share long-running processes.
-//! A session reserves a target and any exclusive resources it needs before
-//! starting a process. The host implements [`Process`] and supplies the keys
-//! the fleet compares. The fleet never opens ports or launches programs.
+//! Shares long-running processes between client sessions.
 //!
-//! # Reserve a target and a port
+//! A session reserves a target before launching its process, then controls the
+//! running process. Other sessions can read it. When the controlling session
+//! closes, another can take over everything it held.
 //!
-//! Here a target is a name and each claim is a TCP port. Two different
-//! targets cannot reserve the same port in this fleet. The host supplies
-//! a shared fleet parameterized by its process type `P`.
+//! The host launches and stops the processes. The [`Fleet`] only compares the
+//! targets `K` and claims `C` it is given. Here a target is a name and each
+//! claim is a TCP port.
 //!
 //! ```no_run
-//! use duct_fleet::{Fleet, FleetErr, Process, ReservationSnapshot, SessionId, SessionRegistration};
+//! use std::{
+//!     io,
+//!     num::NonZeroU32,
+//!     process::{Child, Command},
+//!     time::{Duration, Instant},
+//! };
 //!
-//! fn reserve_worker<P: Process>(
-//!     fleet: &Fleet<String, P, u16>,
-//! ) -> Result<ReservationSnapshot<String>, FleetErr> {
-//!     let id = SessionId::new("client-1")?;
-//!     fleet.register_session(SessionRegistration {
-//!         id: id.clone(),
-//!         agent_name: None,
-//!         client_info: None,
-//!         client_pid: None,
-//!     })?;
-//!     fleet.reserve_launch(&id, "worker".into(), [8080])
+//! use duct_fleet::{
+//!     AccessClass, Call, ControllerLiveness, Fleet, Process, SessionId, SessionRegistration,
+//! };
+//!
+//! struct Worker(Child);
+//!
+//! impl Process for Worker {
+//!     type Identity = ();
+//!     type Err = io::Error;
+//!
+//!     fn launch_id(&self) -> &str {
+//!         "worker-1"
+//!     }
+//!     fn identity(&self) {}
+//!     fn pid(&self) -> NonZeroU32 {
+//!         NonZeroU32::new(self.0.id()).expect("a child process has a PID")
+//!     }
+//!     fn has_exited(&mut self) -> io::Result<bool> {
+//!         Ok(self.0.try_wait()?.is_some())
+//!     }
 //! }
+//!
+//! # async fn run() -> Result<(), Box<dyn std::error::Error>> {
+//! let fleet = Fleet::<String, Worker, u16>::default();
+//! let session = SessionId::new("client-1")?;
+//! fleet.register_session(SessionRegistration {
+//!     id: session.clone(),
+//!     client_info: None,
+//! })?;
+//!
+//! let target = "worker".to_owned();
+//! let reservation = fleet.reserve_launch(&session, target.clone(), vec![8080], vec![])?;
+//! match Command::new("worker").arg("--port=8080").spawn() {
+//!     Ok(child) => fleet.register_process(reservation, Worker(child)),
+//!     Err(error) => {
+//!         fleet.settle_failed_reservation(reservation);
+//!         return Err(error.into());
+//!     }
+//! }
+//!
+//! let running = fleet.target(&target).expect("the worker was just registered");
+//! let call = Call {
+//!     incarnation: running.process.reservation,
+//!     caller: session,
+//!     caller_liveness: ControllerLiveness::Live,
+//!     access: AccessClass::Write,
+//!     deadline: Instant::now() + Duration::from_secs(10),
+//! };
+//! let lease = fleet.admit(&target, call)?.acquire().await?;
+//! // Talk to the worker here. Other calls wait until the lease is dropped.
+//! drop(lease);
+//!
+//! // Once the worker has stopped, this releases its name and port.
+//! fleet.observe_exit(&target)?;
+//! # Ok(())
+//! # }
 //! ```
-//!
-//! Keep [`ReservationSnapshot::capability`] until the launcher reports its
-//! result. Pass it to [`Fleet::register_process`] on success. Only call
-//! [`Fleet::settle_failed_reservation`] when you know no process started.
-//! If the outcome is uncertain, [`Fleet::quarantine_reservation`] keeps
-//! the claims held while the host investigates.
-//!
-//! See [`api`] for call admission, controller transfer and shutdown. Host
-//! adapters own all I/O and interpret the target and claim keys. The fleet
-//! compares keys without depending on any adapter.
 
-pub mod api;
-mod internal;
+#[expect(
+    clippy::expect_used,
+    clippy::indexing_slicing,
+    reason = "the fleet's own records always hold what these look up"
+)]
+mod fleet;
 
-pub use api::*;
-
-// Granted authority: values the fleet hands back that carry rights or
-// obligations, and the errors those grants can refuse with.
-pub use internal::{
-    AdmittedCall, CallOutcome, ControllerTransition, ControllerTransitionAdmission,
-    ControllerTransitionResult, ExecutionAccess, ExecutionLease, ExecutionSuccess, FleetErr,
-    HeldSlot, ProcessGuard, ProcessOpErr, RegisterProcessErr, RejectedProcess,
-    ReservationCapability, ReserveLaunchErr,
-};
-
-// Observation-only projections: snapshots, identities, and outcome
-// taxonomy for status and diagnostics. Holding one never grants authority.
-pub use internal::{
-    ActiveCallSnapshot, CallFailureKind, CallId, ControllerLiveness, ControllerSnapshot,
-    ExitObservation, FailedReservationSnapshot, InstanceGeneration, PendingReservationSnapshot,
-    ProcessId, QuarantineSnapshot, ReservationId, ReservationSnapshot, RetainedProcessSnapshot,
-    SessionLiveness, SessionSnapshot, StopRequestOutcome, TargetPhase, TargetSnapshot,
+pub use fleet::{
+    AccessClass, AdmittedCall, Call, ControllerLiveness, ControllerSnapshot, ControllerTransition,
+    ExecutionLease, Fleet, FleetErr, Process, Reservation, ReservationId, ReservationSnapshot,
+    ReserveLaunchErr, RetainedProcessSnapshot, SessionId, SessionRegistration, TargetSnapshot,
 };

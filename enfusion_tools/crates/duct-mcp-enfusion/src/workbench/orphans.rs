@@ -1,5 +1,4 @@
 use super::*;
-use duct_fleet::{ControllerTakeover, ControllerTransitionAdmission};
 use std::{collections::HashMap, sync::Mutex as StdMutex};
 
 use crate::ORPHAN_GRACE;
@@ -52,11 +51,7 @@ impl Workbenches {
                 .insert(pending.id, OrphanClose::Starting);
         }
         for target in self.fleet.targets() {
-            if target
-                .controller
-                .as_ref()
-                .is_some_and(|c| c.session == *session)
-            {
+            if target.controller.session == *session {
                 orphans
                     .entry(session.clone())
                     .or_default()
@@ -77,10 +72,7 @@ impl Workbenches {
             .fleet
             .target(path)
             .ok_or_else(|| WorkbenchErr::absent(path))?;
-        let holder = target
-            .controller
-            .as_ref()
-            .expect("a managed launch has a controller");
+        let holder = &target.controller;
         if holder.liveness == ControllerLiveness::Orphaned {
             let state = orphans
                 .entry(holder.session.clone())
@@ -129,9 +121,8 @@ impl Workbenches {
                 return Ok(None);
             };
             if current.process.reservation != id
-                || !current.controller.as_ref().is_some_and(|c| {
-                    c.liveness == ControllerLiveness::Orphaned && c.session == *departed
-                })
+                || current.controller.liveness != ControllerLiveness::Orphaned
+                || current.controller.session != *departed
             {
                 return Ok(None);
             }
@@ -140,14 +131,12 @@ impl Workbenches {
                 .prepare_controller_transition(
                     session,
                     path,
-                    ControllerTakeover::Refuse,
                     Instant::now() + Duration::from_secs(120),
                 )
                 .await;
             let transition = match prepared {
-                Ok(ControllerTransitionAdmission::Ready(transition)) => transition,
-                Ok(ControllerTransitionAdmission::Collision(_))
-                | Err(FleetErr::ProcessUnavailable) => return Ok(None),
+                Ok(transition) => transition,
+                Err(FleetErr::ProcessUnavailable) => return Ok(None),
                 Err(FleetErr::Deadline) => continue,
                 Err(error) => return Err(error.into()),
             };
@@ -163,7 +152,7 @@ impl Workbenches {
                         orphans.remove(departed);
                         Some(others)
                     }
-                    Err(FleetErr::Busy { .. }) => None,
+                    Err(FleetErr::Busy) => None,
                     Err(FleetErr::ControllerRequired | FleetErr::ProcessUnavailable) => {
                         return Ok(None);
                     }
@@ -199,11 +188,7 @@ impl Workbenches {
         let Some(target) = self.fleet.target(path) else {
             return;
         };
-        let holder = &target
-            .controller
-            .as_ref()
-            .expect("a managed launch has a controller")
-            .session;
+        let holder = &target.controller.session;
         let Some(group) = orphans.get_mut(holder) else {
             return;
         };

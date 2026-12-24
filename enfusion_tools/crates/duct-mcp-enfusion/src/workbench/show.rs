@@ -101,7 +101,7 @@ impl Workbenches {
             let preparing = self.preparing.lock().await;
             self.observe(&path).await?;
             let target = self.fleet.target(&path);
-            if let Some(holder) = target.as_ref().and_then(|t| t.controller.as_ref())
+            if let Some(holder) = target.as_ref().map(|t| &t.controller)
                 && holder.session != *session
             {
                 return Err(WorkbenchErr::controlled(
@@ -117,10 +117,7 @@ impl Workbenches {
                 .find(|r| r.target == path);
             if let Some(pending) = &pending {
                 if let Some(reason) = &pending.quarantine {
-                    return Err(WorkbenchErr::refused(
-                        "launch-cleanup-unverified",
-                        &reason.reason,
-                    ));
+                    return Err(WorkbenchErr::refused("launch-cleanup-unverified", reason));
                 }
                 if pending.owner != *session {
                     let owner = self

@@ -13,9 +13,8 @@ use std::{
 };
 
 use duct_fleet::{
-    AccessClass, AdmissionRule, Call, ControllerLiveness, ExecutionAccess, ExecutionLease,
-    ExitObservation, Fleet, FleetErr, NoProcessVerdict, Process, RegisterProcessErr, ReservationId,
-    ReservationSnapshot, ReserveLaunchErr, SessionId, TargetSnapshot,
+    AccessClass, Call, ControllerLiveness, ExecutionLease, Fleet, FleetErr, Process, Reservation,
+    ReservationId, ReserveLaunchErr, SessionId, TargetSnapshot,
 };
 use enfusion_logistics::{
     Acquire, AddonStore, LaunchPlan, StopErr,
@@ -135,7 +134,7 @@ impl From<FleetErr> for WorkbenchErr {
 impl Default for Workbenches {
     fn default() -> Self {
         Self {
-            fleet: Fleet::new(),
+            fleet: Fleet::default(),
             preparing: Arc::default(),
             showing: watch::channel(None).0,
             orphans: Arc::default(),
@@ -162,13 +161,10 @@ impl Workbenches {
     }
 
     async fn observe(&self, path: &PathBuf) -> Result<(), WorkbenchErr> {
-        if let Some(target) = self.fleet.target(path)
-            && target.active_call.is_none()
-            && let ExitObservation::Exited(_) = self
-                .fleet
-                .observe_exit(path)
-                .await
-                .map_err(|e| WorkbenchErr::refused("workbench-observation-failed", e))?
+        if let Some(target) = self
+            .fleet
+            .observe_exit(path)
+            .map_err(|e| WorkbenchErr::refused("workbench-observation-failed", e))?
         {
             self.orphans.forget(target.process.reservation);
             // A crash leaves its reporter waiting on a dialog on the host's hidden desktop.
@@ -209,11 +205,8 @@ impl Workbenches {
                         "Close this Workbench before starting it with different add-on revisions or updating its dependencies",
                     ));
                 }
-                let holder = target
-                    .controller
-                    .as_ref()
-                    .expect("a managed launch has a controller");
-                if holder.liveness == ControllerLiveness::Live && target.active_call.is_none() {
+                let holder = &target.controller;
+                if holder.liveness == ControllerLiveness::Live && !target.active_call {
                     return Ok(CallToolResult::structured(Self::opened(
                         &target,
                         session,
@@ -229,10 +222,7 @@ impl Workbenches {
                 .find(|r| r.target == path)
             {
                 if let Some(reason) = &other.quarantine {
-                    return Err(WorkbenchErr::refused(
-                        "launch-cleanup-unverified",
-                        &reason.reason,
-                    ));
+                    return Err(WorkbenchErr::refused("launch-cleanup-unverified", reason));
                 }
                 Some((other.id, other.owner))
             } else {
@@ -261,9 +251,9 @@ impl Workbenches {
                 folders,
                 port,
             } = launch;
-            let reservation =
-                self.fleet
-                    .reserve_launch_sharing(session, path.clone(), [port], folders);
+            let reservation = self
+                .fleet
+                .reserve_launch(session, path.clone(), vec![port], folders);
             drop(preparing);
             let reservation = match reservation {
                 Ok(reservation) => reservation,
@@ -272,7 +262,6 @@ impl Workbenches {
                     target,
                     holder,
                     client_info,
-                    ..
                 }) => {
                     return Err(WorkbenchErr::refused(
                         "workbench-folder-held",
@@ -284,18 +273,14 @@ impl Workbenches {
                         ),
                     ));
                 }
-                Err(ReserveLaunchErr::Fleet(
-                    FleetErr::ReservationConflict { .. }
-                    | FleetErr::TargetActive { .. }
-                    | FleetErr::TargetReserved { .. },
-                )) => continue,
+                Err(ReserveLaunchErr::Fleet(FleetErr::ReservationConflict)) => continue,
                 Err(ReserveLaunchErr::Fleet(error)) => return Err(error.into()),
             };
             let manager = self.clone();
             // The reservation and boot verdict outlive the requesting pipe.
             return tokio::spawn(async move {
                 let result = manager
-                    .launch(&reservation, plan, port, options, start)
+                    .launch(reservation, plan, port, options, start)
                     .await;
                 manager.verdict.send_replace(());
                 result
@@ -307,66 +292,51 @@ impl Workbenches {
 
     async fn launch(
         &self,
-        reservation: &ReservationSnapshot<PathBuf>,
+        reservation: Reservation<PathBuf>,
         plan: LaunchPlan,
         port: NonZeroU16,
         options: WorkbenchStart,
         start: Instant,
     ) -> Result<CallToolResult, WorkbenchErr> {
-        let owner = reservation.owner.clone();
+        let (owner, path) = (reservation.owner.clone(), reservation.target.clone());
+        let session = owner.clone();
         let boot =
-            task::spawn_blocking(move || ManagedWorkbench::launch(plan, port, &owner, options))
+            task::spawn_blocking(move || ManagedWorkbench::launch(plan, port, &session, options))
                 .await;
-        let capability = &reservation.capability;
         let verdict = match boot {
-            Ok(Ok(process)) => match self.fleet.register_process(capability, process).await {
-                Ok(registered) => {
-                    info!(gproj = %EnginePath::plain(&reservation.target), pid = registered.pid.get(), "workbench opened");
-                    let target = self.ready(&reservation.target)?;
-                    return Ok(CallToolResult::structured(Self::opened(
-                        &target,
-                        &reservation.owner,
-                        "opened",
-                        start,
-                    )));
-                }
-                Err(RegisterProcessErr::Rejected(rejected)) => {
-                    let (cause, mut process) = rejected.into_parts();
-                    match process.stop_force().await {
-                        Ok(_) => WorkbenchErr::start(cause),
-                        Err(cleanup) => WorkbenchErr::cleanup(cause, cleanup),
-                    }
-                }
-                Err(RegisterProcessErr::Retained(error)) => return Err(WorkbenchErr::start(error)),
-            },
+            Ok(Ok(process)) => {
+                let pid = process.pid();
+                self.fleet.register_process(reservation, process);
+                info!(gproj = %EnginePath::plain(&path), pid = pid.get(), "workbench opened");
+                let target = self.ready(&path)?;
+                return Ok(CallToolResult::structured(Self::opened(
+                    &target, &owner, "opened", start,
+                )));
+            }
             Ok(Err(error)) => error,
             Err(error) => {
                 self.fleet
-                    .quarantine_reservation(capability, error.to_string())?;
+                    .quarantine_reservation(&reservation, error.to_string());
                 return Err(WorkbenchErr::start(error));
             }
         };
         match &verdict {
-            WorkbenchErr::Refused { code, .. } => {
-                self.fleet
-                    .settle_failed_reservation(capability, NoProcessVerdict::new(*code)?)?;
-                self.orphans.forget(reservation.id);
+            WorkbenchErr::Refused { .. } => {
+                let id = self.fleet.settle_failed_reservation(reservation);
+                self.orphans.forget(id);
             }
             WorkbenchErr::Cleanup { pid, message } => {
                 self.fleet
-                    .quarantine_reservation(capability, message.clone())?;
-                let (pid, manager, capability) = (*pid, self.clone(), capability.clone());
+                    .quarantine_reservation(&reservation, message.clone());
+                let (pid, manager) = (*pid, self.clone());
                 tokio::spawn(async move {
                     while !host::live_processes()
                         .is_ok_and(|rows| rows.iter().all(|r| r.pid != pid))
                     {
                         tokio::time::sleep(Duration::from_secs(1)).await;
                     }
-                    let _ = manager.fleet.settle_failed_reservation(
-                        &capability,
-                        NoProcessVerdict::new("process exited").expect("printable verdict"),
-                    );
-                    manager.orphans.forget(capability.id());
+                    let id = manager.fleet.settle_failed_reservation(reservation);
+                    manager.orphans.forget(id);
                     manager.verdict.send_replace(());
                 });
             }
@@ -387,10 +357,7 @@ impl Workbenches {
         state: &str,
         start: Instant,
     ) -> Value {
-        let controller = target
-            .controller
-            .as_ref()
-            .expect("a managed launch has a controller");
+        let controller = &target.controller;
         let access = if controller.session == *session {
             "control"
         } else {
@@ -493,16 +460,14 @@ impl Workbenches {
             .target(&path)
             .filter(|t| t.process.reservation == reservation)
             .ok_or_else(|| WorkbenchErr::absent(&path))?;
-        let call = Call::new(
-            name,
-            session.clone(),
-            Instant::now() + Duration::from_secs(120),
-            AdmissionRule::plain(access),
-        )?
-        .with_caller_liveness(liveness)?;
-        let controller = target
-            .controller
-            .expect("a managed launch has a controller");
+        let call = Call {
+            incarnation: reservation,
+            caller: session.clone(),
+            caller_liveness: liveness,
+            access,
+            deadline: Instant::now() + Duration::from_secs(120),
+        };
+        let controller = target.controller;
         let controls = controller.session == *session && controller.liveness == liveness;
         let controlled = move || {
             WorkbenchErr::controlled(
@@ -512,18 +477,14 @@ impl Workbenches {
             )
         };
         let admitted = self.fleet.admit(&path, call).map_err(|error| match error {
-            FleetErr::ControllerCollision { .. } | FleetErr::ControllerRequired => controlled(),
+            FleetErr::ControllerRequired => controlled(),
             FleetErr::ProcessUnavailable => WorkbenchErr::absent(&path),
             other => other.into(),
         })?;
-        let ExecutionAccess::Acquired(lease) =
-            admitted.acquire().await.map_err(|error| match error {
-                FleetErr::ProcessUnavailable => WorkbenchErr::absent(&path),
-                other => other.into(),
-            })?
-        else {
-            unreachable!("Workbench operations require an execution lease")
-        };
+        let lease = admitted.acquire().await.map_err(|error| match error {
+            FleetErr::ProcessUnavailable => WorkbenchErr::absent(&path),
+            other => other.into(),
+        })?;
         let manager = self.clone();
         let connection = target.process.identity;
         let launch_id = target.process.launch_id;
@@ -554,11 +515,7 @@ impl Workbenches {
             let succeeded = result
                 .as_ref()
                 .is_ok_and(|(report, _)| report.is_error != Some(true));
-            if succeeded {
-                let _ = lease.record_success()?;
-            } else {
-                lease.record_failure(&name)?;
-            }
+            drop(lease);
             let observation = manager.observe(&path).await;
             manager.verdict.send_replace(());
             observation?;
