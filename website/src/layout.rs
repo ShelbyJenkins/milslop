@@ -224,7 +224,7 @@ pub fn SwipeArea(
 
 /// The picture link previews show for every page.
 const SHARE_IMAGE: Asset = asset!(
-    "/assets/arenas/the-fast-and-the-tyrannous.jpg",
+    "/assets/arenas/mil-slop.jpg",
     AssetOptions::image()
         .with_size(ImageSize::Manual {
             width: 1200,
