@@ -93,13 +93,27 @@ struct Video {
     height: NonZeroU8,
 }
 
-/// The videos the carousel shows after the main image, ahead of the arenas.
-static VIDEOS: [Video; 1] = [Video {
-    youtube_id: "JIa8C5kQtHk",
-    title: "On and around the Adelaide",
-    width: NonZeroU8::new(9).unwrap(),
-    height: NonZeroU8::new(16).unwrap(),
-}];
+/// The videos the carousel opens with, newest first.
+static VIDEOS: [Video; 3] = [
+    Video {
+        youtube_id: "Ee4ZTOL22xw",
+        title: "Aircraft carrier battle in Arma Reforger",
+        width: NonZeroU8::new(16).unwrap(),
+        height: NonZeroU8::new(9).unwrap(),
+    },
+    Video {
+        youtube_id: "BmEojaRpuqI",
+        title: "Getting weird in Arma Reforger",
+        width: NonZeroU8::new(16).unwrap(),
+        height: NonZeroU8::new(9).unwrap(),
+    },
+    Video {
+        youtube_id: "JIa8C5kQtHk",
+        title: "On and around the Adelaide",
+        width: NonZeroU8::new(9).unwrap(),
+        height: NonZeroU8::new(16).unwrap(),
+    },
+];
 
 impl Video {
     fn shape(&self) -> String {
@@ -142,16 +156,17 @@ impl Video {
 /// One screen of the carousel.
 #[derive(Clone, Copy)]
 enum Slide {
-    Main,
     Video(&'static Video),
+    Main,
     Arena(&'static Arena),
 }
 
 impl Slide {
     fn all() -> Vec<Self> {
-        let videos = VIDEOS.iter().map(Self::Video);
-        std::iter::once(Self::Main)
-            .chain(videos)
+        VIDEOS
+            .iter()
+            .map(Self::Video)
+            .chain(std::iter::once(Self::Main))
             .chain(ARENAS.iter().map(Self::Arena))
             .collect()
     }
@@ -189,7 +204,7 @@ fn screen(src: Asset, alt: &'static str) -> Element {
     }
 }
 
-/// The main image, the videos and the arenas' loading screens, the picked one
+/// The videos, the main image and the arenas' loading screens, the picked one
 /// in front and its neighbours tilted away on either side. It turns itself
 /// while the active dot fills, and stops for good once someone picks a slide or
 /// plays a video. Hover or focus holds it.
