@@ -3,7 +3,7 @@
 
 use std::collections::BTreeSet;
 
-use enfusion_logistics::pak::PakArchiveNamespace;
+use enfusion_logistics::resource::ResourceRelativePath;
 use serde::{Deserialize, de::IgnoredAny};
 use serde_json::json;
 
@@ -132,7 +132,7 @@ impl FileLayers {
 #[derive(Clone)]
 struct NewWorld {
     path: PathBuf,
-    relative: PakArchiveNamespace,
+    relative: ResourceRelativePath,
     layers: PathBuf,
 }
 
@@ -160,7 +160,7 @@ impl NewWorld {
         let relative = path
             .strip_prefix(root)
             .ok()
-            .and_then(|path| PakArchiveNamespace::from_path(path).ok())
+            .and_then(|path| ResourceRelativePath::from_path(path).ok())
             .ok_or_else(invalid)?;
         let world = Self {
             path,

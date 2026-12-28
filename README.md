@@ -13,7 +13,7 @@ These work with any Arma Reforger project. To install them, start with [Get the 
 - [Duct Tale](enfusion_tools/README.md#duct-tale) is an MCP server that lets Claude and Codex work in Workbench and run the game for you.
 - [duct-ops](enfusion_tools/README.md#duct-ops) starts games, reads logs and manages Workshop add-ons from a terminal.
 - [reforger-quartermaster and reforger-launcher](enfusion_tools/README.md#host-a-server) download an add-on and host a server with it, on Windows or Linux.
-- [game-data-pak](enfusion_tools/README.md#game-data-pak) lists, extracts and creates `.pak` archives.
+- [game-data-pak](enfusion_tools/README.md#game-data-pak) packs authored files into `.pak` archives.
 
 ## License
 

@@ -1,5 +1,62 @@
 //! Native object framing and loose resource identities.
 
+use std::path::{Component, Path, PathBuf};
+
+use thiserror::Error;
+
+use crate::host_path::HostPath;
+
+/// A resource path relative to its project, with portable file names.
+#[derive(Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+pub struct ResourceRelativePath {
+    slash_path: String,
+    host_path: PathBuf,
+}
+
+#[derive(Clone, Copy, Debug, Eq, Error, PartialEq)]
+#[error("expected a project-relative resource path with valid file names")]
+pub struct ResourceRelativePathErr;
+
+impl ResourceRelativePath {
+    pub fn new(path: impl Into<String>) -> Result<Self, ResourceRelativePathErr> {
+        let slash_path = path.into();
+        let mut host_path = PathBuf::new();
+        for component in slash_path.split('/') {
+            if matches!(component, "" | "." | "..")
+                || HostPath::validate_windows_component(component).is_err()
+            {
+                return Err(ResourceRelativePathErr);
+            }
+            host_path.push(component);
+        }
+        Ok(Self {
+            slash_path,
+            host_path,
+        })
+    }
+
+    pub fn from_path(path: &Path) -> Result<Self, ResourceRelativePathErr> {
+        let mut components = Vec::new();
+        for component in path.components() {
+            let Component::Normal(name) = component else {
+                return Err(ResourceRelativePathErr);
+            };
+            components.push(name.to_str().ok_or(ResourceRelativePathErr)?);
+        }
+        Self::new(components.join("/"))
+    }
+
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        &self.slash_path
+    }
+
+    #[must_use]
+    pub fn as_path(&self) -> &Path {
+        &self.host_path
+    }
+}
+
 #[must_use]
 pub fn native_object<'text>(text: &'text str, class: &str) -> Option<&'text str> {
     let body = text

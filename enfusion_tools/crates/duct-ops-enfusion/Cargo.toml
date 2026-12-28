@@ -1,9 +1,9 @@
 [package]
 name = "duct-ops-enfusion"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.94"
-description = "Start and stop Arma Reforger games, inspect host status and logs, manage add-ons and prepare game sources"
+description = "Manage Arma Reforger sessions and Workshop add-ons, inspect logs, and prepare Bohemia's published scripts for search"
 license-file.workspace = true
 repository.workspace = true
 readme = "README.md"
@@ -28,7 +28,7 @@ cli = ["dep:clap", "dep:windows-sys"]
 
 [dependencies]
 clap = { workspace = true, optional = true, features = ["unstable-ext"] }
-enfusion-logistics = { workspace = true, features = ["pak", "workshop", "game-data"] }
+enfusion-logistics = { workspace = true, features = ["workshop", "game-data"] }
 jiff.workspace = true
 serde.workspace = true
 serde_json.workspace = true

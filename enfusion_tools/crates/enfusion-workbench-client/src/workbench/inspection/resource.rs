@@ -1,16 +1,11 @@
 //! enfusion-workbench-client - Resource inspection
 //! ===============================================
 //!
-//! The stock reader resolves resource addresses. A local PAK lookup can
-//! supply archive provenance when the reader cannot resolve an address.
+//! Resolves resource addresses through Workbench's stock API.
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
 
-use enfusion_logistics::{
-    Installation,
-    launch::EnginePath,
-    pak::{PakFiles, PakVirtualPath},
-};
+use enfusion_logistics::{launch::EnginePath, resource::ResourceRelativePath};
 use serde::Serialize;
 
 use crate::{CallErr, GetResourceInfoResponse};
@@ -27,9 +22,6 @@ pub enum ResourceRead {
         message: String,
         /// The engine's resolved name, or the name proved by absolute lookup.
         resource_name: Option<String>,
-        /// Physical archives containing the virtual path. `None` means an
-        /// archive lookup supplied no verdict. Matches prove path presence only.
-        archive_matches: Option<Vec<String>>,
     },
 }
 
@@ -53,8 +45,9 @@ impl WorkbenchInspection<'_> {
             } else {
                 &wire
             };
-            let virtual_path = resource_virtual_path(relative)
-                .ok_or_else(|| InspectErr::ResourceAddress(address.into()))?;
+            if ResourceRelativePath::new(relative).is_err() {
+                return Err(InspectErr::ResourceAddress(address.into()));
+            }
             let local_file = self.root.join(relative);
             let context = if wire.starts_with('{') {
                 ResourceReadContext::ResourceName
@@ -62,7 +55,7 @@ impl WorkbenchInspection<'_> {
                 ResourceReadContext::ProjectRelative(&local_file)
             };
             self.loaded_projects().await?;
-            return self.read_resource(&wire, virtual_path, context).await;
+            return self.read_resource(&wire, context).await;
         }
 
         let canonical = host_path
@@ -74,8 +67,7 @@ impl WorkbenchInspection<'_> {
             .and_then(Path::to_str)
             .ok_or(InspectErr::ResourcePath)?
             .replace('\\', "/");
-        let virtual_path = resource_virtual_path(&relative).ok_or(InspectErr::ResourcePath)?;
-        if !canonical.is_file() {
+        if ResourceRelativePath::new(relative.as_str()).is_err() || !canonical.is_file() {
             return Err(InspectErr::ResourcePath);
         }
 
@@ -89,7 +81,6 @@ impl WorkbenchInspection<'_> {
             return Ok(ResourceRead::Unavailable {
                 message: lookup.error_string,
                 resource_name: None,
-                archive_matches: None,
             });
         }
         let resource_name = lookup.rel_path.replace('\\', "/");
@@ -98,18 +89,13 @@ impl WorkbenchInspection<'_> {
         {
             return Err(InspectErr::ResourceIdentity);
         }
-        self.read_resource(
-            &resource_name,
-            virtual_path,
-            ResourceReadContext::RegisteredFile,
-        )
-        .await
+        self.read_resource(&resource_name, ResourceReadContext::RegisteredFile)
+            .await
     }
 
     async fn read_resource(
         &self,
         wire: &str,
-        virtual_path: PakVirtualPath,
         context: ResourceReadContext<'_>,
     ) -> Result<ResourceRead, InspectErr> {
         let guarded = self.guarded_client();
@@ -124,8 +110,9 @@ impl WorkbenchInspection<'_> {
 
         let name = info.resource_name.replace('\\', "/");
         let matches_name = match context {
-            ResourceReadContext::ProjectRelative(_) => resource_name_path(&name)
-                .is_some_and(|path| path.eq_ignore_ascii_case(virtual_path.relative_slash_path())),
+            ResourceReadContext::ProjectRelative(_) => {
+                resource_name_path(&name).is_some_and(|path| path.eq_ignore_ascii_case(wire))
+            }
             ResourceReadContext::ResourceName | ResourceReadContext::RegisteredFile => {
                 name.eq_ignore_ascii_case(wire)
             }
@@ -141,18 +128,9 @@ impl WorkbenchInspection<'_> {
             } else {
                 None
             };
-            let archive_matches = if resource_name.is_none() {
-                tokio::task::spawn_blocking(move || installed_archive_matches(&virtual_path))
-                    .await
-                    .ok()
-                    .flatten()
-            } else {
-                None
-            };
             return Ok(ResourceRead::Unavailable {
                 message: info.message,
                 resource_name,
-                archive_matches,
             });
         }
 
@@ -182,24 +160,4 @@ impl WorkbenchInspection<'_> {
 fn resource_name_path(name: &str) -> Option<&str> {
     let (guid, path) = name.strip_prefix('{')?.split_once('}')?;
     (guid.len() == 16 && guid.bytes().all(|digit| digit.is_ascii_hexdigit())).then_some(path)
-}
-
-fn resource_virtual_path(relative: &str) -> Option<PakVirtualPath> {
-    let path = PakVirtualPath::new(format!("/{relative}")).ok()?;
-    path.extraction_path().ok()?;
-    Some(path)
-}
-
-fn installed_archive_matches(path: &PakVirtualPath) -> Option<Vec<String>> {
-    let install = Installation::resolve().ok()?;
-    let game = install.game().ok()?;
-    let files = PakFiles::from_addons_dir(game.addons_dir()).ok()?;
-    files.verify().ok()?;
-    let matches = files
-        .files()
-        .filter(|entry| entry.path().eq_ignore_ascii_case(path.as_str()))
-        .map(|entry| EnginePath::plain(entry.archive_path()))
-        .collect::<BTreeSet<_>>();
-    files.verify().ok()?;
-    Some(matches.into_iter().collect())
 }

@@ -24,7 +24,7 @@ use std::{
 };
 
 use enfusion_logistics::{
-    Acquire, AddonStore, ByteSize, CliParamsReport, EffectiveProfile, EndpointConfig, EngineRole,
+    Acquire, AddonStore, CliParamsReport, EffectiveProfile, EndpointConfig, EngineRole,
     GameProcessKind, Installation, LaunchOrigin, LiveProcess, ProcessState, ProjectRef,
     WorkbenchEndpoints,
     launch::{
@@ -485,33 +485,6 @@ fn listed_scratch_copy<'a>(
     Ok((!also_on_host).then_some(entry))
 }
 
-fn check_extraction(report: &Value, root: &Path, source: &Path) -> TestResult {
-    assert_eq!(report["id"], WORKSHOP_ID);
-    assert_eq!(report["source"], EnginePath::plain(source));
-    assert_eq!(report["root"], EnginePath::plain(&fs::canonicalize(root)?));
-    let mut directories = vec![root.to_owned()];
-    let mut sizes = Vec::new();
-    while let Some(directory) = directories.pop() {
-        for entry in fs::read_dir(directory)? {
-            let entry = entry?;
-            let metadata = entry.metadata()?;
-            if metadata.is_dir() {
-                directories.push(entry.path());
-            } else {
-                sizes.push(metadata.len());
-            }
-        }
-    }
-    assert_eq!(report["file_count"], sizes.len());
-    let total_bytes = sizes.into_iter().sum();
-    assert!(total_bytes > 0, "the extracted fixture must contain data");
-    assert_eq!(
-        report["total_bytes"],
-        ByteSize::b(total_bytes).display().si().to_string()
-    );
-    Ok(())
-}
-
 fn check_workshop_catalog(target: &Path, copy: &Value) -> TestResult {
     let info = addon_result(
         target,
@@ -550,16 +523,13 @@ fn check_workshop_catalog(target: &Path, copy: &Value) -> TestResult {
 }
 
 #[test]
-#[ignore = "downloads, inspects, extracts and removes one Workshop add-on under fresh scratch roots"]
+#[ignore = "downloads, inspects and removes one Workshop add-on under a fresh scratch root"]
 fn addons_workshop() -> TestResult {
     if !live_enabled() {
         return Ok(());
     }
     let download = tempfile::Builder::new()
         .prefix("dt-ops-download-")
-        .tempdir()?;
-    let unpack = tempfile::Builder::new()
-        .prefix("dt-ops-unpack-")
         .tempdir()?;
     let target = download.path();
     let root = target.join("addons");
@@ -589,21 +559,6 @@ fn addons_workshop() -> TestResult {
     }
     check_workshop_catalog(target, copy)?;
 
-    let destination = unpack.path().join("extracted");
-    let unpack_args = [
-        "--mod-id",
-        WORKSHOP_ID,
-        "--addon-dir",
-        "addons",
-        "--path",
-        copy_path.to_str().ok_or("invalid copy path")?,
-        "--target-directory",
-        destination.to_str().ok_or("invalid extraction path")?,
-    ];
-    let extracted = addon_result(target, "unpack", &unpack_args, "extracted")?;
-    check_extraction(&extracted, &destination, &canonical_copy)?;
-    let refusal = addon_result(target, "unpack", &unpack_args, "refused")?;
-    assert_eq!(refusal["code"], "destination-exists");
     let remove_args = [
         "--mod-id",
         WORKSHOP_ID,
@@ -655,7 +610,7 @@ fn addons_invalid_arguments() -> TestResult {
 }
 
 #[test]
-#[ignore = "fetches Bohemia's scripts and prepares the installed game's source corpus"]
+#[ignore = "fetches Bohemia's official script repository"]
 fn search_prepare() -> TestResult {
     if !live_enabled() {
         return Ok(());
@@ -699,27 +654,28 @@ fn search_prepare() -> TestResult {
         let stamp = report["checked_at"].as_str().ok_or("missing check time")?;
         let _: jiff::Timestamp = stamp.parse()?;
         assert!(stamp.len() == 24 && stamp.ends_with('Z'));
-        for (field, directory) in [
-            ("bohemia_repository", "repository"),
-            ("extracted_pak_repository", "generation"),
-        ] {
-            let root = report["source_roots"][field].as_str().ok_or(field)?;
-            let expected = fs::canonicalize(sources.join(directory))?;
-            assert_eq!(root, EnginePath::plain(&expected));
-            let git = Command::new("git")
-                .current_dir(root)
-                .args(["rev-parse", "--show-toplevel"])
-                .output()?;
-            assert!(
-                git.status.success(),
-                "{}",
-                String::from_utf8_lossy(&git.stderr)
-            );
-            assert_eq!(
-                fs::canonicalize(std::str::from_utf8(&git.stdout)?.trim_end())?,
-                expected
-            );
-        }
+        let roots = report["source_roots"]
+            .as_object()
+            .ok_or("missing source roots")?;
+        assert_eq!(roots.len(), 1);
+        let root = roots["bohemia_repository"]
+            .as_str()
+            .ok_or("missing script repository")?;
+        let expected = fs::canonicalize(sources.join("repository"))?;
+        assert_eq!(root, EnginePath::plain(&expected));
+        let git = Command::new("git")
+            .current_dir(root)
+            .args(["rev-parse", "--show-toplevel"])
+            .output()?;
+        assert!(
+            git.status.success(),
+            "{}",
+            String::from_utf8_lossy(&git.stderr)
+        );
+        assert_eq!(
+            fs::canonicalize(std::str::from_utf8(&git.stdout)?.trim_end())?,
+            expected
+        );
     }
     Ok(())
 }

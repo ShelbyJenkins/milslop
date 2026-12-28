@@ -55,7 +55,7 @@ project before dispatch and verifies them again before reporting the result.
 | Command | Result |
 | --- | --- |
 | `status` | Workbench and World Editor readiness and the loaded add-on IDs. |
-| `resource-info ADDRESS` | Shallow metadata for an absolute path inside the project, a project-relative path, or `{GUID}path`. A registered project prefab returns its root container. On a stock lookup miss, `archive_matches` can report which installed archives contain the virtual path. |
+| `resource-info ADDRESS` | Shallow metadata for an absolute path inside the project, a project-relative path, or `{GUID}path`. A registered project prefab returns its root container. |
 | `resources [--root $ADDON:FOLDER] [--extension EXT] [--term TEXT] [--offset N] [--limit N]` | One page of the resources the loaded add-ons hold, sorted by path, with each `$Addon:` path, its `{GUID}path` resource name and the count of all matches. Repeated extensions widen the search. Repeated terms narrow it: each must appear in the file name, ignoring case. A loose file without metadata has an empty resource name. The default page size is 50 and the maximum is 200. |
 | `register-resource PATH... [--timeout SECONDS]` | Register loose project files in one Workbench call, such as prefabs, effects, materials, textures and FBX models. Returns each verified resource name, and each failed path with its reason. |
 | `rebuild-resource PATH [--timeout SECONDS]` | Rebuild a registered project `.fbx` using its stored import settings. Returns `rebuilt` when the `.xob` has a fresh write and its metadata retains the same resource name. |
@@ -140,10 +140,6 @@ when the command had none.
 destination and file evidence. `unrecorded` means the record contains only
 the path. `unchanged`, `matching_bundle`, and `diverged` compare the current
 files with the recorded baseline and expected writes.
-
-On a resource lookup miss, `archive_matches` is an array of matching archive
-paths when the installed catalog was checked, or `null` when no archive
-verdict was available. Archive matches identify the virtual path.
 
 `register-resource` sends every path to Workbench in one call and checks
 each file on its own, so a failed path leaves the others registering. The

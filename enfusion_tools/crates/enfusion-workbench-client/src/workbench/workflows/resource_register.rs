@@ -17,7 +17,7 @@ use std::{
 
 use enfusion_logistics::{
     launch::{EnginePath, arguments::path::LaunchPath},
-    pak::PakArchiveNamespace,
+    resource::ResourceRelativePath,
 };
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -318,7 +318,7 @@ impl ResourceSource {
         let relative = path
             .strip_prefix(root)
             .ok()
-            .and_then(|relative| PakArchiveNamespace::from_path(relative).ok())
+            .and_then(|relative| ResourceRelativePath::from_path(relative).ok())
             .ok_or_else(invalid)?;
         let extension = path
             .extension()

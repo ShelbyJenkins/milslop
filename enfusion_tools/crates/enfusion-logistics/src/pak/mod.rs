@@ -1,19 +1,10 @@
-//! enfusion-logistics - Structural PAK operations
-//! =============================================
+//! enfusion-logistics - PAK packaging
+//! ==================================
 //!
-//! Provides structural Enfusion PAK discovery, reading, extraction, and
-//! writing. Archive provenance and exact virtual paths are retained; callers
-//! own game-specific selection, precedence, and interpretation policy.
+//! Writes Enfusion PAKs from loose files or caller-supplied entries.
 
-mod catalog;
-mod extract;
 mod path;
 mod write;
 
-pub use catalog::{PakEntry, PakErr, PakFiles, PakPath, PakPaths};
-pub use extract::{
-    PAK_EXTRACTION_MANIFEST, PakExtractErr, PakExtractLayout, PakExtractManifest,
-    PakExtractOptions, PakExtractProgress, PakExtractPublication, PakExtractedEntry, PakExtraction,
-};
-pub use path::{PakArchiveNamespace, PakPathErr, PakVirtualPath};
+pub use path::{PakPathErr, PakVirtualPath};
 pub use write::{PakWriteEntry, PakWriteErr, PakWriteOutcome, PakWriter};

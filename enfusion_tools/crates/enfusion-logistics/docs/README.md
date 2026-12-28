@@ -5,10 +5,7 @@ reference for the surface it drives.
 
 | Document | Covers | Surface |
 |---|---|---|
-| [PAK.md](PAK.md) | Structural PAK discovery, identity, extraction, writing, consistency, and qualification boundary | archive filesystem |
-| [GAME_DATA.md](GAME_DATA.md) | Reforger-specific packed-content interpretation, source selection, corpus identity, and lifecycle | installed game data |
-| [SEARCH_INDEX.md](SEARCH_INDEX.md) | Source access boundaries and deferred deterministic or model-assisted search | source corpus |
-| [CORPUS_REFRESH.md](CORPUS_REFRESH.md) | Corpus refresh, searchable handoff, and identity guarantees | source corpus |
+| [PAK.md](PAK.md) | Writing archives from loose files | archive packaging |
 | [INSTALLATION.md](INSTALLATION.md) | The Steam apps, their executables, and reading versions | installed game, server and Tools |
 | [ON_DISK.md](ON_DISK.md) | Where Workshop add-ons are installed and how they are laid out | add-on directories |
 | [METADATA_API.md](METADATA_API.md) | Reading Workshop listings and metadata | Workshop website |

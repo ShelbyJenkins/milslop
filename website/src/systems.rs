@@ -337,7 +337,7 @@ pub fn Systems() -> Element {
                         strong { class: PROGRAM_NAME, "reforger-launcher" }
                         " hosts servers with them on Windows or Linux, and "
                         strong { class: PROGRAM_NAME, "game-data-pak" }
-                        " lists, extracts and creates .pak archives."
+                        " packs authored files into .pak archives."
                     }
                     Tool {
                         name: "enfusion-workbench-client",

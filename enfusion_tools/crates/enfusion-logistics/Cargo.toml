@@ -1,9 +1,9 @@
 [package]
 name = "enfusion-logistics"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.89"
-description = "Arma Reforger installation, PAK, game data, Workshop, launch planning, and runtime control"
+description = "Find and launch Arma Reforger, manage Workshop add-ons, and pack authored files into PAK archives"
 license-file.workspace = true
 repository.workspace = true
 readme = "README.md"
@@ -16,12 +16,10 @@ features = ["game-data"]
 
 [features]
 default = ["pak", "workshop"]
-# Reforger-specific source selection, Git-backed corpus preparation, and
-# packed-content interpretation. The structural archive capability is its
-# only additional dependency surface.
-game-data = ["pak"]
-# Structural Enfusion PAK discovery, reading, extraction, and writing.
-pak = ["dep:enfusion_pak", "dep:memmap2", "dep:sha2"]
+# Local checkout of Bohemia's published scripts.
+game-data = []
+# Write-only Enfusion PAK packaging.
+pak = []
 # Remote metadata, dedicated-server acquisition and revision storage.
 workshop = ["dep:reqwest", "dep:sha2"]
 # Command-line frontend. Carries the argument parser and implies the full
@@ -55,17 +53,9 @@ required-features = ["cli"]
 name = "live_launch"
 required-features = ["testkit"]
 
-[[test]]
-name = "live_pak"
-required-features = ["pak"]
-
 [dependencies]
-# Public Workshop models and PAK extraction reports carry exact byte sizes.
-# Presentation layers choose how to render them.
 bytesize.workspace = true
 clap = { workspace = true, optional = true }
-enfusion_pak = { workspace = true, optional = true }
-memmap2 = { workspace = true, optional = true }
 nonempty.workspace = true
 non-empty-string.workspace = true
 reqwest = { workspace = true, optional = true }

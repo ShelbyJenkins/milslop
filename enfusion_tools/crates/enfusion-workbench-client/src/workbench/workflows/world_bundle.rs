@@ -11,7 +11,7 @@ use std::{
     time::Instant,
 };
 
-use enfusion_logistics::{launch::EnginePath, pak::PakArchiveNamespace};
+use enfusion_logistics::{launch::EnginePath, resource::ResourceRelativePath};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use thiserror::Error;
@@ -106,7 +106,7 @@ impl ExpectedWorldFiles {
         }
         let mut normalized = BTreeMap::new();
         for (path, digest) in files {
-            let relative = PakArchiveNamespace::from_path(&path)
+            let relative = ResourceRelativePath::from_path(&path)
                 .map_err(|_| WorldBundleErr::ExpectedOutsideBundle { path: path.clone() })?;
             if normalized
                 .insert(relative.as_path().to_owned(), digest)
@@ -143,10 +143,9 @@ impl WorldSaveEvidence {
     ) -> Result<WorldSaveFiles, WorldBundleErr> {
         let layout = WorldLayout::new(canonical_world)?;
         if !self.before.contains_key(Path::new(layout.world_name))
-            || self
-                .before
-                .keys()
-                .any(|path| PakArchiveNamespace::from_path(path).is_err() || !layout.contains(path))
+            || self.before.keys().any(|path| {
+                ResourceRelativePath::from_path(path).is_err() || !layout.contains(path)
+            })
         {
             return Err(unexpected(canonical_world));
         }
@@ -207,7 +206,7 @@ impl WorldBundle {
         let unknown = |row: &str| WorldBundleErr::UnknownAnnouncement { row: row.into() };
         let shown = |row: &str| {
             row.strip_prefix(&prefix)
-                .and_then(|path| PakArchiveNamespace::new(path).ok())
+                .and_then(|path| ResourceRelativePath::new(path).ok())
                 .ok_or_else(|| unknown(row))
         };
         let existing = |path: &Path| {

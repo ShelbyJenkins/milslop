@@ -38,13 +38,8 @@ Executable roles key on their Steam app ID.
 - Removal: delete an add-on from one root or from every root the
   inventory can see, warning when another installed add-on depends on
   it. Warnings inform; they never block. Callers own policy.
-- PAK archives: discover, enumerate, verify, extract, and write structural
-  archives while retaining physical provenance and exact virtual paths.
-  Game-specific selection, precedence, and interpretation remain outside this
-  module.
-- Game data: bind one validated game add-ons root to one freshly read Steam
-  content signal, answer whether Workbench addresses are packed, and prepare
-  the two-repository searchable source corpus.
+- PAK packaging: write uncompressed archives from caller-supplied files.
+- Game data: maintain a local checkout of Bohemia's official script repository.
 - Executable roles: resolve the game client, the dedicated server, and
   the Enfusion Workbench to validated executable paths, together with
   the installation directories and Steam evidence behind them. The game
@@ -69,19 +64,15 @@ that assume otherwise fail to find a server that is installed.
 
 ## Feature split
 
-Structural archive operations live behind the default `pak` feature, which
-uses the archive parser, memory mapping, and content hashing. Workshop
-revision storage uses the same hash dependency for filesystem-safe keys.
-Reforger-specific source selection and derived artifacts live behind the
-non-default `game-data` feature, which implies `pak` but adds no dependency.
+The default `pak` feature provides archive writing. The non-default
+`game-data` feature uses Git to prepare the official script checkout.
 The crate's MSRV is Rust 1.89 because corpus preparation uses the standard
 library's cross-process file lock to serialize publication.
 Remote metadata and acquisition live behind the default `workshop` feature;
 they are the only capabilities that need an HTTP client. Planning and runtime
 consumers may disable both. `enfusion-workbench-client` therefore depends on
-`enfusion-logistics` with default features disabled and inherits neither the
-PAK stack nor reqwest, rustls, or hyper into a crate that speaks a TCP wire
-protocol. `duct-ops-enfusion` enables `game-data` for its source-corpus worker.
+`enfusion-logistics` with default features disabled for its TCP client.
+`duct-ops-enfusion` enables `game-data` for its script checkout.
 
 Everything outside those capability features retains the core serialization
 and error dependencies (`serde`, `serde_json`, and `thiserror`) plus
@@ -111,10 +102,8 @@ to cover it.
 The source tree follows features instead of implementation mechanisms.
 `installation` owns installed-product discovery and role evidence. `addons`
 owns identity, project resolution, inventory, storage, and the feature-gated
-Workshop acquisition and catalog. `pak` owns structural archive mechanics and
-retains its namespace rather than flattening PAK types at the crate root.
-`game_data` owns Reforger-specific packed-content interpretation and the
-Git-backed source corpus. `launch` owns plans, typed arguments, the three
+Workshop acquisition and catalog. `pak` owns archive writing.
+`game_data` owns the official script checkout. `launch` owns plans, typed arguments, the three
 role-specific launch families, and their shared `runtime` machinery. `testkit`
 owns reusable fixtures and live-test support. The crate root retains the
 commonly used logistics re-exports, while these feature modules are the

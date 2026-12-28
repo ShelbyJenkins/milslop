@@ -1,6 +1,6 @@
 [package]
 name = "enfusion-workbench-client"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.91"
 build = "build.rs"
@@ -89,7 +89,7 @@ enfusion-connector.workspace = true
 clap = { workspace = true, optional = true }
 # The launch backend: spawning and binary-tier readiness belong to
 # `enfusion-logistics`; the script-tier ladder here takes its held run.
-enfusion-logistics = { workspace = true, features = ["pak"] }
+enfusion-logistics.workspace = true
 sha2.workspace = true
 tokio = { workspace = true, features = ["net", "io-util", "time", "fs", "sync", "rt"] }
 serde.workspace = true

@@ -4,8 +4,8 @@
 use std::{io, num::NonZeroU32, path::PathBuf};
 
 use enfusion_logistics::{
-    AcquisitionErr, GprojReadErr, InstallErr, LaunchErr, LookupErr, MetadataErr, ModId, PrepareErr,
-    RemoveErr, StopByPidErr, StoreErr, launch::MissionSelectErr, pak::PakExtractErr,
+    AcquisitionErr, GprojReadErr, InstallErr, LaunchErr, MetadataErr, ModId, PrepareErr, RemoveErr,
+    StopByPidErr, StoreErr, launch::MissionSelectErr,
 };
 use serde::{Serialize, Serializer, ser::SerializeStruct};
 use thiserror::Error;
@@ -86,18 +86,6 @@ pub enum Refusal {
     Acquisition(#[from] AcquisitionErr),
     #[error("could not select removal root: {0}")]
     RemovalRoot(#[from] RemoveErr),
-    #[error("could not select an installed copy: {0}")]
-    Lookup(#[from] LookupErr),
-    #[error("'{path}' is add-on {found}, requested {requested}")]
-    IdentityMismatch {
-        path: String,
-        requested: ModId,
-        found: ModId,
-    },
-    #[error("could not unpack add-on: {0}")]
-    Unpack(#[from] PakExtractErr),
-    #[error("could not identify the installed game content: {0}")]
-    GameContent(#[from] enfusion_logistics::steam::ContentSignalErr),
     #[error("could not resolve the source corpus directory: {0}")]
     CorpusDirectory(#[source] StoreErr),
     #[error("could not prepare the source corpus: {0}")]
@@ -144,15 +132,6 @@ impl Refusal {
             Self::Acquisition(_) => "download-failed",
             Self::RemovalRoot(RemoveErr::UnknownRoot { .. }) => "root-not-scanned",
             Self::RemovalRoot(RemoveErr::ResolveRoot { .. }) => "remove-root-unresolved",
-            Self::Lookup(LookupErr::NotInstalled { .. } | LookupErr::PathNotInstalled { .. }) => {
-                "addon-not-installed"
-            }
-            Self::Lookup(LookupErr::Ambiguous { .. }) => "addon-ambiguous",
-            Self::Lookup(LookupErr::ResolvePath { .. }) => "addon-path-unresolved",
-            Self::IdentityMismatch { .. } => "addon-id-mismatch",
-            Self::Unpack(PakExtractErr::OutputExists { .. }) => "destination-exists",
-            Self::Unpack(_) => "unpack-failed",
-            Self::GameContent(_) => "game-content-unresolved",
             Self::CorpusDirectory(_) | Self::SourceCorpus(_) => "corpus-preparation-failed",
         }
     }

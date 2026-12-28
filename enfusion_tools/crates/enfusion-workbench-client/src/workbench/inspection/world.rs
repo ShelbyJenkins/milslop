@@ -6,7 +6,7 @@ use std::{
     time::Instant,
 };
 
-use enfusion_logistics::{launch::EnginePath, pak::PakArchiveNamespace};
+use enfusion_logistics::{launch::EnginePath, resource::ResourceRelativePath};
 use serde::Deserialize;
 use thiserror::Error;
 use tokio::{fs, time::timeout_at};
@@ -271,12 +271,12 @@ impl NamedWorldBinding {
             && !self.editor_world_path.is_empty()
     }
 
-    fn project_relative(&self, expected_project: &str) -> Option<PakArchiveNamespace> {
+    fn project_relative(&self, expected_project: &str) -> Option<ResourceRelativePath> {
         let (project, path) = self.editor_world_path.strip_prefix('$')?.split_once(':')?;
         if project != expected_project {
             return None;
         }
-        let path = PakArchiveNamespace::new(path.replace('\\', "/")).ok()?;
+        let path = ResourceRelativePath::new(path.replace('\\', "/")).ok()?;
         path.as_path()
             .extension()
             .is_some_and(|extension| extension.eq_ignore_ascii_case("ent"))
@@ -286,7 +286,7 @@ impl NamedWorldBinding {
     async fn canonical_path(
         &self,
         root: &Path,
-        relative: &PakArchiveNamespace,
+        relative: &ResourceRelativePath,
     ) -> Result<PathBuf, NamedWorldObservationErr> {
         let requested = root.join(relative.as_path());
         let path_io = |source| NamedWorldObservationErr::PathIo {
@@ -297,7 +297,7 @@ impl NamedWorldBinding {
         let observed = canonical
             .strip_prefix(root)
             .ok()
-            .and_then(|path| PakArchiveNamespace::from_path(path).ok());
+            .and_then(|path| ResourceRelativePath::from_path(path).ok());
         if observed.is_some_and(|path| path.as_str().eq_ignore_ascii_case(relative.as_str()))
             && fs::metadata(&canonical).await.map_err(path_io)?.is_file()
         {

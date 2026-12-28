@@ -161,11 +161,7 @@ another's fields:
 | `DTF_FixtureMaterialMulti.emat` | `MatPBRMulti` | `GlobalMCRMode` |
 | `DTF_FixtureMaterialCamo.emat` | `MatPBRCamo` | `CamoBlendMode` |
 
-Those are the four fields issue #86 names. The class names came from
-enumerating what the base game's own `.emat` corpus uses (44 distinct
-classes across 838 sampled materials, read with this repo's
-`game-data-pak list`/`read`) — reading shipped content to learn *which
-class to author* is fine; copying it into this tree is not.
+Those are the four fields issue #86 names.
 
 ## Mission fixture (`Missions/*.conf`): enumeration targets, not a playable scenario
 
@@ -183,12 +179,8 @@ scratch copy (`ScratchFixture::project_file`) rather than adding a
 third project. The scratch root is per-run and disposable, so the
 removal cannot affect anything else.
 
-The header shape is a `SCR_MissionHeader` container carrying `World` and
-display members. That class name and member set were learned by reading
-the base game's own headers out of `addons/data/data007.pak` with this
-repo's `game-data-pak read` — the same "read shipped content to learn
-which class to author, never copy it in" rule the material fixtures
-follow. Every value here is original.
+The header is a `SCR_MissionHeader` container carrying `World` and display
+members.
 
 **Both missions name a base-game world, and that is what lets an
 auto-selected launch complete.** `World` is

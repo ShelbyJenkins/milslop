@@ -2,7 +2,7 @@
 
 use std::{io, path::Path, time::Duration};
 
-use enfusion_logistics::{launch::EnginePath, pak::PakArchiveNamespace};
+use enfusion_logistics::{launch::EnginePath, resource::ResourceRelativePath};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use thiserror::Error;
@@ -102,7 +102,7 @@ impl Change for ParticleOpen<'_> {
         let relative = path
             .strip_prefix(inspection.project_root())
             .ok()
-            .and_then(|path| PakArchiveNamespace::from_path(path).ok())
+            .and_then(|path| ResourceRelativePath::from_path(path).ok())
             .ok_or(ParticleOpenErr::ResourcePath)?;
         let engine_path = EnginePath::plain(&path).replace('\\', "/");
         let lookup = inspection

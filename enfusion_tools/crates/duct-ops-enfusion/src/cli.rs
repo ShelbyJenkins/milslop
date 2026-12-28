@@ -345,7 +345,7 @@ impl GameAction<'_> {
 
 #[derive(Subcommand)]
 enum Search {
-    /// Build or reuse the source corpus and report its two Git working trees.
+    /// Prepare Bohemia's official script repository for local search.
     Prepare,
 }
 
@@ -409,20 +409,6 @@ enum Addons {
         /// Limit removal to this scanned root. Omit to remove from all scanned roots.
         #[arg(long, value_name = "DIR")]
         root: Option<AbsolutePath>,
-        #[command(flatten)]
-        roots: Roots,
-    },
-    /// Extract one installed copy's archives into a new directory.
-    Unpack {
-        /// Sixteen-digit hexadecimal Workshop ID.
-        #[arg(long)]
-        mod_id: ModId,
-        /// New destination directory.
-        #[arg(long, value_name = "DIR")]
-        target_directory: AbsolutePath,
-        /// Select this installed copy when more than one has the requested ID.
-        #[arg(long, value_name = "DIR")]
-        path: Option<AbsolutePath>,
         #[command(flatten)]
         roots: Roots,
     },
@@ -514,17 +500,6 @@ impl Addons {
             } => Cli::report(addons::Removal::remove(
                 mod_id,
                 root.as_ref(),
-                &roots.addon_dirs,
-            )),
-            Self::Unpack {
-                mod_id,
-                target_directory,
-                path,
-                roots,
-            } => Cli::report(addons::Extraction::extract(
-                mod_id,
-                &target_directory,
-                path.as_ref(),
                 &roots.addon_dirs,
             )),
         }

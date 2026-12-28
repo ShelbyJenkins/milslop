@@ -8,7 +8,7 @@ Tools for making Arma Reforger add-ons and running servers.
   from a terminal.
 - [reforger-quartermaster and reforger-launcher](#host-a-server) download an
   add-on and host a server with it, on Windows or Linux.
-- [game-data-pak](#game-data-pak) lists, extracts and creates `.pak` archives.
+- [game-data-pak](#game-data-pak) packs loose files into a `.pak` archive.
 
 ## Get the tools
 
@@ -134,7 +134,7 @@ duct-ops addons search --text helicopter
 # Download Lift Boost Race and everything it depends on
 duct-ops addons download --mod-id 20A292D50A16BAD4
 
-# Unpack the game's scripts, prefabs and configs into folders you can search
+# Prepare Bohemia's official Enforce scripts for local search
 duct-ops search prepare
 ```
 
@@ -167,9 +167,6 @@ Both programs also run on Linux. There, `--foreground` in place of
 ### game-data-pak
 
 ```powershell
-game-data-pak list data.pak
-game-data-pak read data.pak Prefabs/Example.et Example.et
-game-data-pak extract data.pak C:\Unpacked
 game-data-pak pack MyFolder my.pak
 ```
 
@@ -180,7 +177,7 @@ It never overwrites a file or folder that already exists.
 The tools are built on these crates:
 
 - [enfusion-logistics](crates/enfusion-logistics/README.md) finds
-  installations, reads archives, queries the Workshop and launches the game.
+  installations, queries the Workshop and launches the game.
 - [enfusion-workbench-client](crates/enfusion-workbench-client/README.md)
   controls an open Workbench. Its `enfusion-workbench` program runs single
   Workbench commands from a terminal.

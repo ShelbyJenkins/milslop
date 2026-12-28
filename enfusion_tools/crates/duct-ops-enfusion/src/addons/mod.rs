@@ -8,7 +8,6 @@ mod project;
 mod publish;
 mod remove;
 mod revision;
-mod unpack;
 
 use enfusion_logistics::{AddonVersion, ModId, launch::EnginePath};
 use serde::Serialize;
@@ -21,4 +20,3 @@ pub use project::*;
 pub use publish::{Publish, PublishReport};
 pub use remove::*;
 pub use revision::WorkshopRevision;
-pub use unpack::*;

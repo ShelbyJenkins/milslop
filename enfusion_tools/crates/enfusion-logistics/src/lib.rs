@@ -34,11 +34,10 @@
 //! Every add-on capability keys on [`ModId`], the sixteen-digit hexadecimal
 //! identifier the Workshop assigns to a published add-on.
 //!
-//! The optional `pak` module retains structural archive provenance and
-//! exact virtual paths while reading, extracting, or writing Enfusion PAKs.
+//! The optional `pak` module writes Enfusion PAKs from caller-supplied files.
 //!
-//! The optional `game_data` module binds a validated game installation to
-//! Reforger-specific packed-content lookup and source-corpus preparation.
+//! The optional `game_data` module maintains a searchable checkout of
+//! Bohemia's published Reforger scripts.
 //!
 //! An [`Installation`] snapshot carries the game, dedicated-server, and
 //! Enfusion Workbench roles ([`GameBinary`], [`ServerBinary`],

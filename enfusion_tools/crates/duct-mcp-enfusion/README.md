@@ -110,9 +110,9 @@ report returns `ops-command-failed` with the cause.
 
 [LIVE] The `addons` operations `installed` and `for_project` and the
 `logs` operation `list` return the corresponding CLI reports. The `search`
-operation `prepare` reuses an existing source corpus. [SRC] It builds one
-when required. Add-on searches, metadata, downloads, removals and unpacking
-use the CLI defaults, as do log scans and reads. Omitting a download target
+operation `prepare` returns the local checkout of Bohemia's official script
+repository. Add-on searches, metadata, downloads and removals use the CLI
+defaults, as do log scans and reads. Omitting a download target
 selects the game's Workshop folder. Omitting a removal root selects every
 scanned root.
 

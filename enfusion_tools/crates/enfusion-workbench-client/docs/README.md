@@ -42,7 +42,7 @@ handler contract.
 | Tag | Meaning |
 |---|---|
 | **[LIVE]** | Executed against a running Workbench; the claim states what came back. Strongest evidence. |
-| **[SRC]** | Read from the shipped Enforce Script sources unpacked from the current Steam install's paks. Authoritative for supported handler schemas and logic; callable source alone does not make a handler part of Duct's contract. |
+| **[SRC]** | Verified against Bohemia's Enforce Script source for the relevant game version. Establishes the handler schema and its logic. Duct's supported operations are defined by its tool contract. |
 | **[HELPER-SRC]** | Read from the checked-in helper source under `helper-addon/`, `src/primitives/enforce/installed/scripts/`, `src/editors/` or `src/operations/scripts/`. This proves the declared handler shape, not live behavior; `[LIVE]` is still required for runtime claims. |
 | **[UNVERIFIED]** | Exists (flag, string, mechanism) but semantics were not confirmed. |
 | **[PRIOR]** | Carried from pre-2026-08-08 research. Operationally important but not re-verified by this doc set — verify before relying. `LAUNCH_ARGS.md` additionally uses **[PRIOR-VERIFIED]** for recorded runs with exit-code evidence and **[WIKI]** for Bohemia's startup-parameters page. |

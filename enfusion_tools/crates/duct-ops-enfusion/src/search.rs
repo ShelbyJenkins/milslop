@@ -1,11 +1,14 @@
 //! duct-ops-enfusion - Searchable game sources
 //! ==========================================
 //!
-//! Reports the two Git working trees after corpus preparation and Git finalization.
+//! Reports the official script checkout after corpus preparation.
 
 use std::num::NonZeroU64;
 
-use enfusion_logistics::{Installation, game_data::SourceCorpusOutcome, launch::EnginePath};
+use enfusion_logistics::{
+    game_data::{SourceCorpus, SourceCorpusOutcome},
+    launch::EnginePath,
+};
 use jiff::Timestamp;
 use serde::Serialize;
 
@@ -31,17 +34,15 @@ pub enum CorpusState {
 #[derive(Debug, Serialize)]
 pub struct SourceRoots {
     pub bohemia_repository: String,
-    pub extracted_pak_repository: String,
 }
 
 impl PreparedCorpus {
     pub fn prepare() -> Result<Self, Refusal> {
-        let input = Installation::resolve()?.game()?.game_data()?;
         let checked_at = Timestamp::now();
         let directory = crate::state::directory()
             .map_err(Refusal::CorpusDirectory)?
             .join("source-corpus");
-        let (state, corpus) = match input.prepare_source_corpus(directory)? {
+        let (state, corpus) = match SourceCorpus::prepare(directory)? {
             SourceCorpusOutcome::Built(corpus) => (CorpusState::Built, corpus),
             SourceCorpusOutcome::Reused(corpus) => (CorpusState::Reused, corpus),
         };
@@ -49,7 +50,6 @@ impl PreparedCorpus {
             state,
             source_roots: SourceRoots {
                 bohemia_repository: EnginePath::plain(corpus.bohemia_repository_root()),
-                extracted_pak_repository: EnginePath::plain(corpus.extracted_pak_repository_root()),
             },
             corpus_identity: corpus.identity().to_owned(),
             file_count: corpus.file_count(),

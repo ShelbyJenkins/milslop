@@ -1,7 +1,7 @@
 # enfusion-logistics
 
-Find and launch Arma Reforger, manage Workshop add-ons and work with PAK
-archives from Rust or the command line. Dedicated server hosting works on
+Find and launch Arma Reforger, manage Workshop add-ons and pack loose files
+from Rust or the command line. Dedicated server hosting works on
 Windows and Linux. Workbench and game client automation require Windows.
 
 Add the library with `cargo add enfusion-logistics`. The
@@ -13,7 +13,7 @@ lists installed add-ons and reports incomplete scans without starting Reforger.
 Install all three with `cargo install enfusion-logistics --locked --features cli`.
 
 ```
-game-data-pak list content.pak
+game-data-pak pack MyFolder my.pak
 reforger-quartermaster binaries
 reforger-quartermaster search --text helicopter
 reforger-launcher ps
@@ -21,11 +21,8 @@ reforger-launcher ps
 
 ## Capabilities
 
-- Structural PAK discovery, enumeration, verification, extraction, and
-  writing with physical archive provenance and exact virtual paths. The
-  module assigns no game-specific selection or precedence meaning.
-- Reforger-specific packed-content lookup and a Git-backed searchable source
-  corpus combining Bohemia's tracked scripts with selected PAK resources.
+- Write uncompressed PAK archives from loose files.
+- Prepare a searchable checkout of Bohemia's official Reforger scripts.
 - Workshop metadata for the current revision or an exact published one,
   including author, dependencies and sizes. Compare it with the local
   inventory to learn which revisions are installed.
@@ -70,18 +67,15 @@ and Tools/Workbench (`1874910`) separately.
 
 | Feature | Default | What it enables |
 | --- | --- | --- |
-| `pak` | Yes | Read, extract and write Enfusion PAK archives. |
+| `pak` | Yes | Write Enfusion PAK archives. |
 | `workshop` | Yes | Query Workshop metadata over HTTP and download add-ons through the dedicated server. |
-| `game-data` | No | Look up packed resources and prepare a searchable collection of game sources. Enables `pak`. |
+| `game-data` | No | Prepare a searchable checkout of Bohemia's official scripts using Git. |
 | `cli` | No | Build all three commands. Enables `pak` and `workshop`. |
 | `testkit` | No | Use the bundled fixture projects and live test helpers. |
 
 Installation discovery, local inventory and launch planning work with
-`default-features = false`. Add `features = ["pak"]` for archive support
+`default-features = false`. Add `features = ["pak"]` for packing
 without the Workshop client.
-
-Keep Steam and other programs from updating archives while `PakFiles` has
-them mapped. Reopen the catalog after an update.
 
 You can pass paths and executables directly or use the convenience
 constructors to find executables through
@@ -91,7 +85,7 @@ direct dependency on it.
 
 See the [design overview](https://github.com/ShelbyJenkins/milslop/blob/main/enfusion_tools/crates/enfusion-logistics/DESIGN.md)
 and the [reference guides](https://github.com/ShelbyJenkins/milslop/tree/main/enfusion_tools/crates/enfusion-logistics/docs)
-for archive handling, source selection and process supervision.
+for packing, script checkout and process supervision.
 
 ## License
 

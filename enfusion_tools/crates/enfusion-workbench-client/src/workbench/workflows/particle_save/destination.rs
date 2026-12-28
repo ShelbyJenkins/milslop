@@ -11,7 +11,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use enfusion_logistics::{launch::EnginePath, pak::PakArchiveNamespace};
+use enfusion_logistics::{launch::EnginePath, resource::ResourceRelativePath};
 use sha2::{Digest, Sha256};
 use thiserror::Error;
 
@@ -74,7 +74,7 @@ impl Destination {
             path: requested.to_owned(),
         };
         let stem = picker_stem(requested, "ptc").ok_or_else(invalid)?;
-        if project_id.contains(['/', '\\']) || PakArchiveNamespace::new(project_id).is_err() {
+        if project_id.contains(['/', '\\']) || ResourceRelativePath::new(project_id).is_err() {
             return Err(DestinationErr::InvalidProjectId {
                 project_id: project_id.into(),
             });
@@ -94,7 +94,7 @@ impl Destination {
 
         let path = parent.join(format!("{stem}.ptc"));
         let relative = path.strip_prefix(&root).map_err(|_| invalid())?;
-        let namespace = PakArchiveNamespace::from_path(relative).map_err(|_| invalid())?;
+        let namespace = ResourceRelativePath::from_path(relative).map_err(|_| invalid())?;
         let relative_name = namespace.as_str().to_owned();
         let picker_filename = relative_name
             .strip_suffix(".ptc")
