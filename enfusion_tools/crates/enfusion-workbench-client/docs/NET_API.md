@@ -400,9 +400,11 @@ of the game's own `Apis.xob` fails too. Treat this as a **source-project
 tool**; the base game's 10,312 `.emat`s and 19,448 `.et`s are all out of
 reach, whatever the address form.
 
-[LIVE] The CLI can report archive provenance after a stock lookup miss.
-On Workbench 1.9.0.37, the thermal profile's virtual path was unavailable
-through the stock reader and present in the installed `core/data.pak`.
+[LIVE] The CLI returns `unavailable` with Workbench's diagnostic when
+`GetResourceInfo` cannot resolve an address. On Tools Steam build 26634956,
+a registered project prefab resolved by all three address forms. A base-game
+prefab appeared in native resource search and returned `Resource not found`
+from `resource-info`.
 
 #### `GetResourceInfo` by resource class, build 24548213 [SRC]
 
