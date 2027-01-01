@@ -371,6 +371,7 @@ class MS_MatchupEntity : GenericEntity
 	// Names of the mode and its rules for logs, results and derived matchup IDs.
 	string GetModeId() { return ""; }
 	string GetRulesetId() { return ""; }
+	string GetModeDisplayName(int teamCount) { return GetModeId(); }
 	int GetMinimumTeams() { return 1; }
 	int GetMaximumTeams() { return 256; }
 	bool RequiresBotConvene() { return false; }

@@ -17,6 +17,8 @@ Hold the fort, outrun a rainbow wall or race a Duckmobile downriver. Everon rota
 ```text
 Choose Mil Slop - Everon from the scenario list. The server rotates through short matches and brings everyone back to a shared warm-up area between rounds.
 
+Open the pause menu during a match to vote for the next arena and mode. If nobody votes, the server uses its usual rotation. Admins can choose the next match or end the round early in Match Management.
+
 TEAM MATCHES
 - Score points for damage in timed team deathmatch at Vanilla, Pils, Skau Point, Saint-Pierre and Argent Artifact Assault. Saint-Pierre pits four factions against each other. At Argent, the US team starts aboard HMAS Adelaide and the Survivors start around the castle.
 - Play king of the hill at the Vanilla fort or contest the shore objective at Pils in Dock KOTH.

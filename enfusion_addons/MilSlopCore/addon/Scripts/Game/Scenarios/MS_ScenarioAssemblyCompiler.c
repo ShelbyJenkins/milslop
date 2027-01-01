@@ -308,6 +308,7 @@ class MS_ScenarioAssemblyCompiler
 				if (!entry.IsValid(rejectionReason))
 					return false;
 				entry.m_Source = matchup;
+				entry.m_sMenuLabel = compiledArena.GetDisplayName() + "   /   " + matchup.GetModeDisplayName(compiledMatchup.m_aTeams.Count());
 				compiled.m_Playlist.Add(entry);
 			}
 		}

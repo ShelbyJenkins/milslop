@@ -334,6 +334,7 @@ class MS_CoreTestSuite
 		TestStateTransitions(state);
 		TestMinimumHumansAtSelection(state);
 		TestRepeatPrevention(state);
+		TestMatchVotes(state);
 		TestArenaBindingLifecycle(state);
 		TestArenaActivationFailure(state);
 		TestArenaDeactivationFailure(state);
@@ -637,8 +638,82 @@ class MS_CoreTestSuite
 			&& decision.m_Entry.m_sEntryId == "entry-b",
 			"the next cycle avoids the last matchup across a reload");
 
+		state.Check(MS_PlaylistSelector.TrySelect("everon", 8, fixture.m_Playlist, fixture.m_Arenas, history, decision, failureReason, "entry-a", true)
+			&& decision.m_Entry.m_sEntryId == "entry-a", "an admin can request a repeat");
+		state.Check(MS_PlaylistSelector.TrySelect("everon", 7, fixture.m_Playlist, fixture.m_Arenas, history, decision, failureReason, "entry-b")
+			&& decision.m_Entry.m_sEntryId == "entry-a", "a player vote cannot bypass the minimum");
+		state.Check(MS_PlaylistSelector.TrySelect("everon", 7, fixture.m_Playlist, fixture.m_Arenas, history, decision, failureReason, "entry-b", true)
+			&& decision.m_Entry.m_sEntryId == "entry-b", "an admin pick survives a drop below the minimum");
+
 		state.Check(MS_PlaylistSelector.TrySelect("everon", 7, fixture.m_Playlist, fixture.m_Arenas, history, decision, failureReason)
 			&& decision.m_Entry.m_sEntryId == "entry-a", "the only compatible matchup can repeat");
+	}
+
+	protected static void TestMatchVotes(MS_CoreTestState state)
+	{
+		MS_MatchVotes votes = new MS_MatchVotes();
+		array<string> choices = {"", "entry-a", "entry-b"};
+		array<int> counts = {};
+		votes.Set(4, "entry-a");
+		votes.Set(17, "entry-b");
+		votes.Tally(3, choices, choices.Count(), counts);
+		state.Check(counts[0] == 1 && counts[1] == 1 && counts[2] == 1
+			&& votes.ChoiceAt(0) != votes.ChoiceAt(1) && votes.ChoiceAt(2).IsEmpty(),
+			"two different votes split two slots and a third player leaves one slot to rotation");
+		votes.Set(17, "entry-a");
+		votes.Tally(2, choices, choices.Count(), counts);
+		state.Check(counts[0] == 0 && counts[1] == 2 && counts[2] == 0
+			&& votes.Resolve(2, "") == "entry-a", "changing a vote can make a matchup unanimous");
+		state.Check(votes.Resolve(2, "").IsEmpty(), "votes expire after one draw");
+		votes.Set(4, "entry-b");
+		votes.Set(4, "");
+		state.Check(votes.Resolve(1, "").IsEmpty(), "a withdrawn vote leaves normal rotation");
+		votes.Set(17, "entry-b");
+		state.Check(votes.Resolve(1, "entry-a") == "entry-a", "an admin pick takes precedence");
+
+		MS_CoreTestFixture fixture = CreateTwoEntryFixture();
+		string reason;
+		int nowMs;
+		fixture.m_Policy.m_iMatchesBetweenReloads = 1;
+		state.Check(fixture.Configure(reason) && fixture.Start(0, reason)
+			&& fixture.AdvanceToPhase(MS_EHostPhase.LIVE, nowMs), "vote fixture reaches live play");
+		string current = fixture.m_Host.GetCurrentEntryId();
+		fixture.m_Host.GetVotes().Set(4, current);
+		fixture.m_Host.Tick(MS_CoreTestFixture.Time(++nowMs), 1);
+		fixture.AdvanceToPhase(MS_EHostPhase.SELECTING, nowMs);
+		MS_RotationState saved = fixture.m_Host.SaveRotation();
+		state.Check(saved && saved.m_sQueuedEntry == current,
+			"a solo repeat vote resolves at live end before the scenario reload");
+		if (!saved) return;
+		saved.Pack();
+		MS_RotationState restored = new MS_RotationState();
+		restored.ExpandFromRAW(saved.AsString());
+		fixture = CreateTwoEntryFixture();
+		fixture.Configure(reason);
+		fixture.m_Host.RestoreRotation(restored);
+		fixture.Start(0, reason);
+		fixture.Tick(1);
+		state.Check(fixture.m_Host.GetCurrentEntryId() == current && fixture.m_Host.GetQueuedEntry().IsEmpty(),
+			"the voted repeat overrides repeat prevention once across reload");
+		nowMs = 1;
+		CompleteReloadTestMatch(fixture, nowMs);
+		fixture.Tick(++nowMs);
+		state.Check(fixture.m_Host.GetCurrentEntryId() != current, "no votes resumes normal rotation with repeat prevention");
+
+		fixture.m_Policy.m_iMatchesBetweenReloads = 1;
+		fixture.m_Playlist.Get(0).m_iMinimumPlayers = 8;
+		fixture.AdvanceToPhase(MS_EHostPhase.LIVE, nowMs);
+		fixture.m_Host.RequestNextMatch("entry-a", false);
+		fixture.m_Host.Tick(MS_CoreTestFixture.Time(++nowMs), 1);
+		choices = {""};
+		array<string> labels = {"Random match"};
+		int votingChoices = fixture.m_Host.GetMatchChoices(choices, labels);
+		state.Check(votingChoices == 2 && choices.Count() == 3 && choices[2] == "entry-a",
+			"below-minimum matchups are reserved for admins");
+		fixture.AdvanceToPhase(MS_EHostPhase.SELECTING, nowMs);
+		saved = fixture.m_Host.SaveRotation();
+		state.Check(saved && saved.m_bAdminPick && saved.m_sQueuedEntry == "entry-a",
+			"reload preserves admin authority for a queued match");
 	}
 
 	protected static void TestLifecycleAndSnapshots(MS_CoreTestState state)

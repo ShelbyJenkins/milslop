@@ -18,6 +18,10 @@ class MS_HostCoordinator
 
 	protected bool m_bConfigured;
 	protected bool m_bStopRequested;
+	protected string m_sQueuedEntry;
+	protected bool m_bAdminPick;
+	protected ref MS_MatchVotes m_Votes = new MS_MatchVotes();
+	protected bool m_bAdminEnded;
 	protected bool m_bSingleMatch;
 	protected bool m_bSingleMatchFinished;
 	void SetSingleMatch() { m_bSingleMatch = true; }
@@ -166,6 +170,11 @@ class MS_HostCoordinator
 
 			case MS_EHostPhase.LIVE:
 				TickLive(now);
+				if (GetPhase() != MS_EHostPhase.LIVE)
+				{
+					m_bAdminPick = !m_sQueuedEntry.IsEmpty();
+					m_sQueuedEntry = m_Votes.Resolve(m_iPlayerCount, m_sQueuedEntry);
+				}
 				return;
 
 			case MS_EHostPhase.COMPLETE:
@@ -181,6 +190,9 @@ class MS_HostCoordinator
 	void RequestStop(WorldTimestamp now)
 	{
 		m_bStopRequested = true;
+		m_sQueuedEntry = "";
+		m_bAdminPick = false;
+		m_Votes = new MS_MatchVotes();
 		CancelReload();
 		if (m_State.GetPhase() == MS_EHostPhase.LOBBY)
 			return;
@@ -294,6 +306,8 @@ class MS_HostCoordinator
 		state.m_iMatchSequence = m_iMatchSequence;
 		state.m_iGeneration = m_iGeneration;
 		state.m_iCompletedMatches = m_iCompletedMatches;
+		state.m_sQueuedEntry = m_sQueuedEntry;
+		state.m_bAdminPick = m_bAdminPick;
 		m_History.SaveRotation(state);
 		return state;
 	}
@@ -303,6 +317,8 @@ class MS_HostCoordinator
 		m_iMatchSequence = state.m_iMatchSequence;
 		m_iGeneration = state.m_iGeneration;
 		m_iCompletedMatches = state.m_iCompletedMatches;
+		m_sQueuedEntry = state.m_sQueuedEntry;
+		m_bAdminPick = state.m_bAdminPick;
 		m_History.RestoreRotation(state);
 	}
 
@@ -364,7 +380,9 @@ class MS_HostCoordinator
 			m_Arenas,
 			m_History,
 			decision,
-			failureReason))
+			failureReason,
+			m_sQueuedEntry,
+			m_bAdminPick))
 		{
 			SetFailure(MS_EHostFailure.NO_COMPATIBLE_ENTRY, failureReason);
 			if (m_bSingleMatch && m_iPlayerCount > 0) m_bSingleMatchFinished = true;
@@ -378,6 +396,8 @@ class MS_HostCoordinator
 			return;
 		}
 
+		m_sQueuedEntry = "";
+		m_bAdminPick = false;
 		m_CurrentSelection = decision;
 		m_iMatchSequence++;
 		m_iGeneration++;
@@ -626,8 +646,48 @@ class MS_HostCoordinator
 		EnterTeardown(now);
 	}
 
+	bool CanChooseNextMatch()
+	{
+		return !m_bSingleMatch && !m_bStopRequested && GetPhase() == MS_EHostPhase.LIVE && !m_bAdminEnded;
+	}
+
+	// Keep below-minimum matchups after the voting rows for admin selection.
+	int GetMatchChoices(notnull array<string> choices, notnull array<string> labels)
+	{
+		int votingChoices = choices.Count();
+		foreach (MS_PlaylistEntry entry : m_Playlist.GetEntries())
+		{
+			MS_ArenaDefinition arena;
+			string reason;
+			if (!MS_PlaylistSelector.TryResolveCompatibility(m_sWorldId, m_iPlayerCount, entry, m_Arenas, arena, reason, true))
+				continue;
+			int index = choices.Count();
+			if (entry.SupportsPlayerCount(m_iPlayerCount)) index = votingChoices++;
+			choices.InsertAt(entry.m_sEntryId, index);
+			labels.InsertAt(entry.m_sMenuLabel, index);
+		}
+		return votingChoices;
+	}
+
+	MS_MatchVotes GetVotes() { return m_Votes; }
+	string GetQueuedEntry() { return m_sQueuedEntry; }
+	int GetPlayerCount() { return m_iPlayerCount; }
+
+	void RequestNextMatch(string entryId, bool endNow)
+	{
+		m_sQueuedEntry = entryId;
+		m_bAdminEnded = endNow;
+	}
+
 	protected void TickLive(WorldTimestamp now)
 	{
+		if (m_bAdminEnded)
+		{
+			m_CurrentMode.EndLive();
+			EnterTeardown(now);
+			return;
+		}
+
 		MS_MatchResult result;
 		string failureReason;
 		MS_EOperationStatus matchStatus = MS_EOperationStatus.FAILED;
@@ -823,7 +883,13 @@ class MS_HostCoordinator
 		// the pause before the next selection, so a failure that repeats cannot
 		// rerun selection and teardown every few ticks.
 		int delayMs;
-		if (m_CurrentResult)
+		if (m_bAdminEnded)
+		{
+			m_bAdminEnded = false;
+			m_iConsecutiveFailedMatches = 0;
+			m_iCompletedSinceReload++;
+		}
+		else if (m_CurrentResult)
 		{
 			m_iConsecutiveFailedMatches = 0;
 			m_iCompletedMatches++;

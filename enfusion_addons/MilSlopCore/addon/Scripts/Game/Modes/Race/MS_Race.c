@@ -78,6 +78,11 @@ class MS_RaceMatchupEntity : MS_RaceCourseMatchupEntity
 	int m_iShortFinishWaitSeconds;
 
 	override string GetRulesetId() { return "airfield-sprint"; }
+	override string GetModeDisplayName(int teamCount)
+	{
+		if (teamCount > 1) return "Team Race";
+		return "Race";
+	}
 	override int GetStartCheckpoint() { return m_iStartCheckpoint; }
 	override bool RearmsAtCheckpoints() { return m_bRearmAtCheckpoints; }
 	override int GetRespawnSeconds() { return m_iRespawnSeconds; }

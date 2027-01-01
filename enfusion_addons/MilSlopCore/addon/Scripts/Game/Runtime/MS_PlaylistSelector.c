@@ -159,6 +159,47 @@ class MS_SelectionHistory
 	}
 }
 
+// Each connected human owns one slot. The unfilled slots use the usual rotation.
+class MS_MatchVotes
+{
+	protected ref map<int, string> m_ByPlayer = new map<int, string>();
+
+	void Set(int playerId, string entryId)
+	{
+		if (entryId.IsEmpty()) m_ByPlayer.Remove(playerId);
+		else m_ByPlayer.Set(playerId, entryId);
+	}
+
+	void Tally(int players, notnull array<string> choices, int votingChoices, notnull array<int> counts)
+	{
+		counts.Clear();
+		counts.Resize(votingChoices);
+		counts[0] = players;
+		foreach (int playerId, string entryId : m_ByPlayer)
+		{
+			int index = choices.Find(entryId);
+			if (index <= 0 || index >= votingChoices) continue;
+			counts[index] = counts[index] + 1;
+			counts[0] = counts[0] - 1;
+		}
+	}
+
+	string ChoiceAt(int slot)
+	{
+		if (slot >= m_ByPlayer.Count()) return "";
+		return m_ByPlayer.GetElement(slot);
+	}
+
+	string Resolve(int players, string adminChoice)
+	{
+		string choice = adminChoice;
+		if (choice.IsEmpty() && players > 0 && !m_ByPlayer.IsEmpty())
+			choice = ChoiceAt(Math.RandomInt(0, players));
+		m_ByPlayer.Clear();
+		return choice;
+	}
+}
+
 class MS_SelectionDecision
 {
 	ref MS_PlaylistEntry m_Entry;
@@ -174,7 +215,9 @@ class MS_PlaylistSelector
 		MS_ArenaCatalog arenas,
 		notnull MS_SelectionHistory history,
 		out MS_SelectionDecision decision,
-		out string failureReason)
+		out string failureReason,
+		string preferredId = "",
+		bool adminPick = false)
 	{
 		decision = null;
 		failureReason = "";
@@ -189,7 +232,8 @@ class MS_PlaylistSelector
 		{
 			MS_ArenaDefinition arena;
 			string rejectionReason;
-			if (!TryResolveCompatibility(worldId, playerCount, entry, arenas, arena, rejectionReason))
+			bool preferred = entry && entry.m_sEntryId == preferredId;
+			if (!TryResolveCompatibility(worldId, playerCount, entry, arenas, arena, rejectionReason, preferred && adminPick))
 			{
 				failureReason = rejectionReason;
 				continue;
@@ -198,6 +242,12 @@ class MS_PlaylistSelector
 			MS_SelectionDecision candidate = new MS_SelectionDecision();
 			candidate.m_Entry = entry;
 			candidate.m_Arena = arena;
+			if (preferred)
+			{
+				decision = candidate;
+				failureReason = "";
+				return true;
+			}
 			compatible.Insert(candidate);
 		}
 		if (compatible.IsEmpty())
@@ -236,13 +286,14 @@ class MS_PlaylistSelector
 		return true;
 	}
 
-	protected static bool TryResolveCompatibility(
+	static bool TryResolveCompatibility(
 		string worldId,
 		int playerCount,
 		MS_PlaylistEntry entry,
 		MS_ArenaCatalog arenas,
 		out MS_ArenaDefinition arena,
-		out string rejectionReason)
+		out string rejectionReason,
+		bool ignoreMinimum = false)
 	{
 		arena = null;
 		rejectionReason = "";
@@ -275,7 +326,7 @@ class MS_PlaylistSelector
 			return false;
 		}
 
-		if (!entry.SupportsPlayerCount(playerCount))
+		if (!entry.SupportsPlayerCount(playerCount, ignoreMinimum))
 		{
 			rejectionReason = "player count is outside the matchup range";
 			return false;

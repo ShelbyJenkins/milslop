@@ -7,6 +7,7 @@ class MS_LastSurvivorRaceMatchupEntity : MS_RaceCourseMatchupEntity
 	int m_iLastContenders;
 
 	override string GetRulesetId() { return "last-survivor"; }
+	override string GetModeDisplayName(int teamCount) { return "Last Survivor Race"; }
 	override bool IsLastSurvivor() { return true; }
 	override int GetStandardTimeLimitSeconds() { return 300; }
 	override MS_ModeModule CreateRaceModule() { return new MS_LastSurvivorRaceModeModule(); }

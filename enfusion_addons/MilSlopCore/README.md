@@ -50,6 +50,16 @@ The runtime is data-driven and server-authoritative:
   connected clients to acknowledge cleanup before combat construction.
   [Weighted rotation](docs/product/AUTHORING.md#activation-and-rotation)
   avoids consecutive repeats when another matchup has an eligible turn.
+- During live play, open **Vote for next match** in the pause menu. Each
+  connected human has one share of the draw. A vote assigns that share to a
+  matchup. Abstentions use weighted rotation, which can also draw a voted
+  matchup. With no votes, the usual rotation runs. Votes can change and
+  expire when live play ends.
+  Admins use **Match Management** to vote, queue a one-match override or
+  end the round early. A forced pick can go below the player minimum.
+  **Use votes and rotation** clears the override.
+  A winning vote or admin pick can repeat a matchup and uses a remaining
+  turn if available. A vote below the player minimum falls back to rotation.
 - **Matches Between Reloads** on the world root under **Mil Slop / Rotation**
   defaults to 10 (range 1–10,000). Each match counts after results and cleanup.
   Failed starts do not count.

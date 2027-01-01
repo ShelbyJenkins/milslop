@@ -49,6 +49,76 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 	// Null in every ordinary process; see MS_PlayerTransitionValidator.
 	protected ref MS_PlayerTransitionValidator m_TransitionValidator;
 
+	// Index zero represents abstentions. Admin-only rows have no vote count.
+	[RplProp()] ref array<string> m_aMatchChoices = {};
+	[RplProp()] ref array<string> m_aMatchLabels = {};
+	[RplProp()] ref array<int> m_aVoteCounts = {};
+	[RplProp()] string m_sAdminChoice;
+	[RplProp()] int m_iBallotGeneration;
+	[RplProp()] int m_iBallotRevision;
+	protected int m_iBallotPlayers;
+	protected int m_iVotingChoices;
+
+	protected void UpdateBallot()
+	{
+		int generation;
+		if (m_Coordinator.CanChooseNextMatch()) generation = m_Coordinator.GetGeneration();
+		if (generation == m_iBallotGeneration && (!generation || m_iBallotPlayers == m_Coordinator.GetPlayerCount()))
+			return;
+
+		m_iBallotGeneration = generation;
+		m_iBallotPlayers = m_Coordinator.GetPlayerCount();
+		m_aMatchChoices.Clear();
+		m_aMatchLabels.Clear();
+		if (generation)
+		{
+			m_aMatchChoices.Insert("");
+			m_aMatchLabels.Insert("Random match");
+			m_iVotingChoices = m_Coordinator.GetMatchChoices(m_aMatchChoices, m_aMatchLabels);
+		}
+		PublishVotes();
+	}
+
+	protected void PublishVotes()
+	{
+		m_sAdminChoice = "";
+		if (m_iBallotGeneration)
+		{
+			m_sAdminChoice = m_Coordinator.GetQueuedEntry();
+			m_Coordinator.GetVotes().Tally(m_iBallotPlayers, m_aMatchChoices, m_iVotingChoices, m_aVoteCounts);
+		}
+		else m_aVoteCounts.Clear();
+		m_iBallotRevision++;
+		Replication.BumpMe();
+	}
+
+	bool SubmitMatchChoice(notnull SCR_PlayerController caller, int generation, MS_EMatchAction action, string entryId)
+	{
+		if (!m_bRunning || m_bIsProxy || !m_Coordinator || !m_Coordinator.CanChooseNextMatch()
+			|| generation != m_iBallotGeneration)
+			return false;
+
+		int index = m_aMatchChoices.Find(entryId);
+		if (index < 0) return false;
+		int playerId = caller.GetPlayerId();
+		if (playerId <= 0 || GetGame().GetPlayerManager().GetPlayerController(playerId) != caller)
+			return false;
+
+		if (action == MS_EMatchAction.VOTE)
+		{
+			if (index >= m_iVotingChoices) return false;
+			m_Coordinator.GetVotes().Set(playerId, entryId);
+		}
+		else
+		{
+			if (!SCR_Global.IsAdmin(playerId) || (action != MS_EMatchAction.QUEUE && action != MS_EMatchAction.END_ROUND))
+				return false;
+			m_Coordinator.RequestNextMatch(entryId, action == MS_EMatchAction.END_ROUND);
+		}
+		PublishVotes();
+		return true;
+	}
+
 	// Remote controllers acknowledge through their owned RPC. Later joins
 	// receive the current world state without extending the original wait.
 	[RplProp()]
@@ -373,6 +443,11 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 		int timeout)
 	{
 		if (m_mPendingRetirement) m_mPendingRetirement.Remove(playerId);
+		if (m_Coordinator && m_iBallotGeneration)
+		{
+			m_Coordinator.GetVotes().Set(playerId, "");
+			PublishVotes();
+		}
 		LogValidationConnectionEvent("disconnected", playerId);
 		super.OnPlayerDisconnected(playerId, cause, timeout);
 	}
@@ -685,6 +760,7 @@ class MS_HostComponent : SCR_BaseGameModeComponent
 	protected void PublishSnapshot()
 	{
 		if (!m_Coordinator) return;
+		UpdateBallot();
 		MS_HostSnapshot snapshot = m_Coordinator.BuildSnapshot(false);
 		if (m_Coordinator.IsTeardownBlocked())
 		{

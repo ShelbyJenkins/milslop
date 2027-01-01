@@ -18,7 +18,8 @@ Build a rotating playlist of short matches with shared warm-ups, bots and four g
 Mil Slop Core supplies the game modes and match rotation for scenario makers. To play, install Mil Slop Everon and choose "Mil Slop - Everon" from the scenario list. Core has no standalone scenario.
 
 MATCH ROTATION
-- The server picks each match from its playlist by player count, spaces out repeats and moves on by itself when a match ends.
+- During a match, open the pause menu and choose Vote for next match. Each player has one equal share of the draw. Unused shares go to the server's weighted rotation, which spaces out repeats.
+- Admins can vote, queue the next match or end the round early from Match Management. An admin pick overrides the draw for one match.
 - Everyone waits out the countdown together in a warm-up area, where teams can be picked by where players stand.
 - Each match builds its arena's props and vehicles fresh and clears the last match's bodies, vehicles and items.
 - A player who leaves mid-match while alive leaves an AI in their body and gets it back on rejoining during that match.

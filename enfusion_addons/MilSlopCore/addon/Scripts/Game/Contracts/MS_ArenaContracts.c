@@ -81,6 +81,7 @@ class MS_ArenaBinding
 class MS_PlaylistEntry : JsonApiStruct
 {
 	MS_MatchupEntity m_Source;
+	string m_sMenuLabel;
 	int m_iTimeLimitSeconds;
 	ResourceName m_rStartMessageLayout;
 	string m_sLoadingScreenLocation;
@@ -167,8 +168,8 @@ class MS_PlaylistEntry : JsonApiStruct
 		return true;
 	}
 
-	bool SupportsPlayerCount(int playerCount)
+	bool SupportsPlayerCount(int playerCount, bool ignoreMinimum = false)
 	{
-		return playerCount >= m_iMinimumPlayers && (m_iMaximumPlayers == 0 || playerCount <= m_iMaximumPlayers);
+		return (ignoreMinimum || playerCount >= m_iMinimumPlayers) && (m_iMaximumPlayers == 0 || playerCount <= m_iMaximumPlayers);
 	}
 }

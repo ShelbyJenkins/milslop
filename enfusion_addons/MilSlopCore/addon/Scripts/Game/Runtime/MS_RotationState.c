@@ -7,6 +7,8 @@ class MS_RotationState : JsonApiStruct
 	int m_iGeneration;
 	int m_iCompletedMatches;
 	string m_sLastEntryId;
+	string m_sQueuedEntry;
+	bool m_bAdminPick;
 	// JsonApiStruct omits maps. These arrays store the same entries by index.
 	ref array<string> m_aEntryIds = {};
 	ref array<float> m_aTurns = {};
@@ -20,6 +22,8 @@ class MS_RotationState : JsonApiStruct
 		RegV("m_iGeneration");
 		RegV("m_iCompletedMatches");
 		RegV("m_sLastEntryId");
+		RegV("m_sQueuedEntry");
+		RegV("m_bAdminPick");
 		RegV("m_aEntryIds");
 		RegV("m_aTurns");
 		RegV("m_aExpectedPeers");

@@ -23,6 +23,15 @@ class AL_MatchupEntity : MS_MatchupEntity
 	override MS_AuthoredModeFactory CreateModeFactory() { return new MS_AggressiveLoiteringModeFactory(); }
 	override string GetModeId() { return MS_AggressiveLoiteringModeFactory.MODE_ID; }
 	override string GetRulesetId() { return "timed-team-deathmatch"; }
+	override string GetModeDisplayName(int teamCount)
+	{
+		for (IEntity child = GetChildren(); child; child = child.GetSibling())
+		{
+			if (child.FindComponent(AL_ScoreZoneModifierComponent))
+				return "King of the Hill";
+		}
+		return "Team Deathmatch";
+	}
 	override int GetMinimumTeams() { return 2; }
 	override int GetMaximumTeams() { return 6; }
 	int GetStartDelaySeconds() { return m_iMatchStartDelayAfterSpawnSeconds; }

@@ -1,0 +1,80 @@
+FrameWidgetClass "{AAEB89A51E612100}" {
+ Name "MatchManagement"
+ Slot FrameWidgetSlot "{AAEB89A51E61210E}" {
+  Anchor 0 0 1 1
+  OffsetLeft 0
+  OffsetTop 0
+  OffsetRight 0
+  OffsetBottom 0
+ }
+ {
+  SizeLayoutWidgetClass "{AAEB89A51E612101}" {
+   Name "PanelSize"
+   Slot FrameWidgetSlot "{AAEB89A51E612102}" {
+    Anchor 0.5 0.5 0.5 0.5
+    Alignment 0.5 0.5
+    SizeToContent 1
+   }
+   AllowWidthOverride 1
+   WidthOverride 760
+   {
+    OverlayWidgetClass "{AAEB89A51E612103}" {
+     Name "Panel"
+     Slot AlignableSlot "{AAEB89A51E612104}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     {
+      SmartPanelWidgetClass "{AAEB89A51E612105}" {
+       Name "Background"
+       Slot OverlayWidgetSlot "{AAEB89A51E612106}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+       }
+       Color 0.065 0.085 0.1 0.94
+       style rounded_6px
+       "no focus" 1
+      }
+      VerticalLayoutWidgetClass "{AAEB89A51E612107}" {
+       Name "Actions"
+       Slot OverlayWidgetSlot "{AAEB89A51E612108}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+        Padding 24 20 24 20
+       }
+       {
+        TextWidgetClass "{AAEB89A51E612109}" {
+         Name "Heading"
+         Slot LayoutSlot "{AAEB89A51E61210A}" {
+          HorizontalAlign 3
+         }
+         Text "Match Management"
+         "Font Size" 34
+         Color 1 0.76 0.4 1
+        }
+        TextWidgetClass "{AAEB89A51E61210B}" {
+         Name "Selection"
+         Slot LayoutSlot "{AAEB89A51E61210C}" {
+          HorizontalAlign 3
+          Padding 0 8 0 3
+         }
+         "Font Size" 21
+         Color 0.87 0.91 0.94 1
+        }
+        TextWidgetClass "{AAEB89A51E61210F}" {
+         Name "Status"
+         Slot LayoutSlot "{AAEB89A51E612110}" {
+          HorizontalAlign 3
+          Padding 0 0 0 12
+         }
+         "Font Size" 19
+         Color 0.95 0.81 0.59 1
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

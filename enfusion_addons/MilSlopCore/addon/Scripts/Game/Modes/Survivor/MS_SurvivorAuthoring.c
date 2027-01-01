@@ -37,6 +37,11 @@ class MS_SurvivorMatchupEntity : MS_MatchupEntity
 	override MS_AuthoredModeFactory CreateModeFactory() { return new MS_SurvivorModeFactory(); }
 	override string GetModeId() { return "survivor"; }
 	override string GetRulesetId() { return "survival"; }
+	override string GetModeDisplayName(int teamCount)
+	{
+		if (UsesIndividualSpawns()) return "Individual Survivor";
+		return "Team Survivor";
+	}
 	override bool RequiresBotConvene() { return true; }
 	override bool UsesIndividualSpawns() { return m_eWinnerScope == MS_ESurvivorWinnerScope.INDIVIDUALS; }
 	override bool ValidateModeAuthoring(out string failureReason)

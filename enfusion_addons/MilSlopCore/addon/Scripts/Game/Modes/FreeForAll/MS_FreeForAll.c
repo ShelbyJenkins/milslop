@@ -7,6 +7,7 @@ class MS_FreeForAllMatchupEntity : MS_MatchupEntity
 	override MS_AuthoredModeFactory CreateModeFactory() { return new MS_FreeForAllModeFactory(); }
 	override string GetModeId() { return "free-for-all"; }
 	override string GetRulesetId() { return "deathmatch"; }
+	override string GetModeDisplayName(int teamCount) { return "Free for All"; }
 }
 
 class MS_FreeForAllModeFactory : MS_AuthoredModeFactory
